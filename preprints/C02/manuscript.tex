@@ -1,0 +1,272 @@
+% Copy into the task workspace and replace the example content and metadata.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=30mm,right=30mm,top=27mm,bottom=28mm,headheight=12pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdfa]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\urlstyle{same}
+\newcommand{\PaperTitle}{How Many Integers Share a Counted Collatz Future?}
+\newcommand{\PaperShortTitle}{Counted Collatz futures}
+\newcommand{\PaperAuthor}{Esm}
+\hypersetup{colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},urlcolor={blue!50!black},pdfauthor={\PaperAuthor},pdftitle={\PaperTitle},pdfsubject={Positive integer classes for the shortcut Collatz map},pdfkeywords={Collatz map, synchronization, first hitting times},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\K}{K}
+\title[\PaperShortTitle]{\MakeUppercase{\PaperTitle}}
+\author{\PaperAuthor}\date{November 28, 2026}
+\keywords{Collatz map, counted synchronization, natural density, first hitting times}
+\begin{document}
+\begin{abstract}
+Two positive integers share a counted Collatz future if their shortcut trajectories agree at some common time with equal numbers of odd steps. From quantitative two-adic synchronization we bound the largest such class below a growing cutoff by a power saving in its logarithm, uniformly in the anchor. A rotation of a real octave gives a square-root logarithmic saving on each fixed cycle and for all aperiodic anchors. A pointwise stopping-time estimate gives a matching lower bound for the class of one and for every central signed clock label. For sources that reach a prescribed target by a fixed deadline, elementary estimates give the order of the number of classes in terms of the deadline and the eventual period. At targets coprime to three, quadratic growth in the deadline characterizes an aperiodic orbit.
+\end{abstract}
+\maketitle
+
+\section{The two counts}
+Throughout, $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. All times count shortcut steps. Write $K_t(n)$ for the number of odd departures at times $0,\ldots,t-1$. For positive integers write $x\sim y$ if, at some $t\ge0$, both $T^t x=T^t y$ and $K_t(x)=K_t(y)$. Agreement persists, so this is an equivalence relation. Put
+\[
+ C_x(X)=\#\{1\le y\le X:y\sim x\},\qquad C^*(X)=\sup_{x\ge1} C_x(X).
+\]
+The anchor may depend on $X$ and may exceed $X$. Unsubscripted logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+Assume the scalar synchronization estimate \eqref{eq:tail}.
+For each $0<\delta<1/[2(5.1163051)]$,
+\[
+ C^*(X)\ll_\delta X(1+\log X)^{-\delta}.
+\]
+Without the linear-form estimate of Wu and Wang, the uniform bound
+$C^*(X)\ll X/\log(2+\log X)$ holds. For all aperiodic anchors the stronger estimate
+$C_x(X)\ll X(1+\log X)^{-1/2}$ holds with one absolute implied constant. The same estimate holds on each fixed eventual cycle with a constant depending only on its period and odd count.
+If one also assumes Chudnovsky's preprint bound for ratios of rational logarithms~\cite[Theorem~11.1]{ratio}, the uniform estimate holds for every $0<\delta<1/6$.
+\end{theorem}
+
+The elementary bounds in the next theorem refer to actual integer sources. Let $\tau_a(y)=\min\{t\ge0:T^t y=a\}$, with value $\infty$ if there is no visit. If $a$ is eventually periodic, let $p$ denote its \emph{least} eventual shortcut period and $q$ the number of odd departures on that period. For an aperiodic $a$ put $q=\infty$. For $X\ge a$ set $L=\lfloor\log_2(X/a)\rfloor$ and let $N_a(X,L)$ count the distinct $\sim$-classes represented by $y\le X$ with $\tau_a(y)\le L$.
+
+\begin{theorem}\label{thm:clock}
+For $3\nmid a$ the following bounds hold with absolute constants:
+\[
+ \frac1{32}(L+1)\min(L+1,q)\le N_a(X,L)
+ \le 4(L+1)\min(L+1,q).
+\]
+For $3\mid a$ one has $N_a(X,L)=L+1$.
+\end{theorem}
+
+Thus the count for each fixed unit target grows quadratically in $L$ exactly when its orbit is aperiodic. It grows linearly for an eventually periodic unit. Counting equivalence classes uses possible meetings arbitrarily far in the future. Enumerating the trajectories through time $L$ determines which sources reach $a$ and their two clocks. Determining all equivalences between those clocks still depends on the future of $a$.
+
+\section{What the first-hit clocks distinguish}
+\begin{lemma}\label{lem:clock}
+For a source that visits $a$, set $v_a(y)=(\tau_a(y),K_{\tau_a(y)}(y))$. Among these sources, $\sim$ is equality of $v_a$ if $a$ is aperiodic. For an eventually periodic $a$ it is equality modulo the subgroup $\Z(p,q)$.
+\end{lemma}
+\begin{proof}
+Write the clock vectors of two sources as $(t_i,k_i)$.
+At a sufficiently late common time $u$, their states are $T^{u-t_i}a$ and their accumulated counts are $k_i+K_{u-t_i}(a)$. If $t_1\ne t_2$, equality of the states forces an eventual period dividing $|t_1-t_2|$. On the cycle, traversing each full period adds exactly $q$ odd steps. Equality of both accumulated counts is therefore equivalent to $(t_1-t_2,k_1-k_2)=j(p,q)$ for an integer $j$. If $t_1=t_2$, equality of the counts is precisely $k_1=k_2$. These conditions also suffice by choosing $u$ after the preperiod on both tracks. The reasoning applies to any two prescribed visits, including visits after first arrival.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clock}]
+At most $(L+1)^2$ integer vectors satisfy $0\le k\le t\le L$. For a periodic future, multiplying around the cycle gives $2^p=\prod_{\mathrm{odd}\ u}(3+1/u)\le4^q$, hence $q\ge1$ and $p\le2q$. Subtracting $\lfloor k/q\rfloor (p,q)$ leaves $k'\in[0,q-1]$ and $-2L\le t'\le L$. This proves the upper bound.
+
+When $3\nmid a$, put $w_0=a$. Given a positive unit $w_{i-1}$ modulo three choose $e_i\in\{3,\dots,8\}$ such that $2^{e_i}w_{i-1}\equiv4$ or $7\pmod9$. The six powers cover the units modulo nine. Then
+\[
+ w_i=(2^{e_i}w_{i-1}-1)/3
+\]
+is an odd unit strictly greater than $w_{i-1}$. It reaches $w_{i-1}$ after $e_i$ steps with just one odd departure, and all earlier states exceed $w_{i-1}$. Set $E_i=\sum_{h\le i} e_h$. For all integers $d,i\ge0$, $2^d w_i$ first hits $a$ with vector $(d+E_i,i)$ and is at most $a\,2^{d+E_i}$. Take $0\le d\le\lfloor L/2\rfloor$, $0\le i\le\lfloor L/16\rfloor$ and, in the periodic case, $i<q$. These sources obey both cutoffs. Their vectors represent distinct classes by Lemma~\ref{lem:clock}. Their number is at least $(L+1)\min(L+1,q)/32$. For $3\mid a$, an odd departure always has image $2\bmod3$. Every backward step from a multiple of three must therefore be doubling. The $L+1$ starts $2^d a$ give distinct vectors $(d,0)$, also distinct modulo any period vector.
+\end{proof}
+
+\section{Sampling a class along integer progressions}
+We use one quantitative input from the synchronization literature. On $\Z_2$ with normalized Haar measure, start two tracks at $W,3^kW+c$, with initial odd counts $0,k$, where $k\ge0$ and $c\in\Z$. Let $\sigma$ be their first agreement of both state and total odd count. There is an absolute $A_0$ such that
+\begin{equation}\label{eq:tail}
+ \Pr(\sigma>t)\le A_0\sqrt{\frac{1+k^2+\log(2+|c|/3^k)}{t+1}}.
+\end{equation}
+This is Lemma 2, equation (5), of Weaver~\cite{weaver124}, proved there from Leen's remaining-absorption estimate~\cite{leenrates}. An absolute numerical value for $A_0$ is not required. The finite event $\sigma\le t$ is a union of residue classes of $W\bmod 2^t$. Indeed, on such a cylinder the initial words are fixed. Lifting $W$ by $2^t h$ changes the two endpoints by $3^{K_t(W)}h$ and $3^{k+K_t(3^kW+c)}h$. These slopes coincide when the total counts coincide, which makes equality constant on that cylinder.
+
+Put $\alpha=\log_2 3$. Given $M\ge1$ set $A=3^M$, and for $1\le s\le M$ write
+\begin{align}
+ \ell_s&=\lceil\alpha s\rceil,& a_s&=2^{\ell_s}3^{M-s},&
+ b_s&=-2^{\ell_s-s},& f_s(n)&=a_s n+b_s. \label{eq:arms}
+\end{align}
+We have $A<a_s<2A$. After $\ell_s-s$ even departures, $f_s(n)$ reaches $2^s3^{M-s}n-1$. Each of the next $s$ inputs is odd, and the common endpoint is $z=3^M n-1$. Thus every arm at a fixed $n\ge1$ reaches $z$ with vector $(\ell_s,s)$.
+
+If $x$ is aperiodic put $B_x(M)=1$. If its eventual period vector is $(p,q)$ put
+\begin{equation}\label{eq:mult}
+ B_x(M)=1+\min\left\{M/q,\frac{1}{|p-\alpha q|}\right\}.
+\end{equation}
+At every fixed $n\ge1$, at most $B_x(M)$ arms belong to the class of $x$. Indeed each such arm has the same eventual cycle as $x$ if there is one. Lemma~\ref{lem:clock} applies to the prescribed visits to $z$. Indices of matching arms differ by multiples of the full vector $(p,q)$. The heights $s$ vary by less than $M$, and all residuals $\ell_s-\alpha s$ lie strictly between zero and one. In the aperiodic case distinct $s$ already give distinct clocks.
+
+\begin{proposition}\label{prop:finite}
+For integral $X\ge 3^M$, put $N=\lceil X/3^M\rceil$, $t=\lfloor\log_2 N\rfloor$. Then
+\[
+ \frac{C_x(X)}X\le \frac{2AN}X
+ \left(\frac{B_x(M)}M+\frac{6A_0 M}{\sqrt{t+1}}+\frac1N\right).
+\]
+In particular $2AN/X\le4$.
+\end{proposition}
+\begin{proof}
+Fix $s$. Compare $a_s n+b_s$ to $a_s n+r$ for $1\le r\le a_s$, $1\le n<N$. Since $v_2(a_s)=\ell_s$, the two $\ell_s$-step words are the words from offsets $b_s,r$ alone (the integer map extends to negative inputs). If an offset is $d$ and its word has $k_d$ odd bits, its terminal state is $3^{k_d}3^{M-s}n+T^{\ell_s}d$. Ordering the tracks by $k_d$ gives a pair of the form $(W,3^k W+c)$ with $k\le\ell_s\le2M$. The integer $W$ is affine in $n$ with odd slope. The elementary inequality $|T^j d|+1\le(3/2)^j(|d|+1)$ bounds the normalized offset by
+\[
+ |c|/3^k\le |T^{\ell_s}b_s|+|T^{\ell_s}r|
+ \le 6(27/4)^M.
+\]
+Thus $1+k^2+\log(2+|c|/3^k)\le9M^2$. In $1\le n<N$ any residue modulo $2^t$ occurs at most twice. The two indicators of membership in $[x]_\sim$ can differ only on failure to merge. By \eqref{eq:tail}, the number of differing indicators divided by $N$ is at most $6A_0 M/\sqrt{t+1}$.
+
+The intervals $[a_s n+1,a_s(n+1)]$, $0\le n<N$, cover $[1,X]$. Averaging over $r$ and bounding the extra $n=0$ row by one gives
+\[
+ \frac{C_x(X)}{a_sN}\le \frac1N\sum_{1\le n<N}\one_{\{f_s(n)\sim x\}}
+       +6A_0M/\sqrt{t+1}+1/N.
+\]
+Multiply by $a_sN/X\le2AN/X$, average over $s$, and use the pointwise multiplicity bound.
+\end{proof}
+
+\section{Optimizing the integer bound}
+\begin{proof}[Bounds from progressions]
+For any fixed cycle, $B_x(M)\le1+1/|p-\alpha q|$. For every aperiodic anchor $B_x(M)=1$. In Proposition~\ref{prop:finite} take $M=\max(1,\lfloor(\log X)^{1/4}\rfloor)$ for sufficiently large $X$. Then $\log N\asymp\log X$ and this gives the two quarter-power estimates.
+
+For a rate uniform in the cycle, let $\nu>4.1163051$. Theorem~1 of Wu and Wang~\cite{wu} gives $|p-\alpha q|\ge c_\nu q^{-\nu}$ for $1\le p\le2q$. The implied constant includes the finitely many small heights. Splitting at $q=M^{1/(\nu+1)}$ in \eqref{eq:mult} gives
+\[
+  B_x(M)/M\ll_\nu M^{-1/(\nu+1)}.
+\]
+Take $M=\max(1,\lfloor(\log X)^{(\nu+1)/(2\nu+4)}\rfloor)$ and obtain exponent $1/(2\nu+4)$ on $1+\log X$. The octave rotation below improves this exponent.
+
+For elementary separation, $|2^p-3^q|\ge1$. When $|p-\alpha q|\le1$, the mean-value theorem applied to $2^u$ gives $|p-\alpha q|\ge(2\log2)^{-1}3^{-q}$. The complementary case needs no separation. For $q\le(\log M)/(2\log3)$, the second term of the minimum in \eqref{eq:mult} is $O(\sqrt M)$. For larger $q$, the first term is $O(M/\log(2+M))$. Then choose $M=\max(1,\lfloor(\log X)^{1/4}\rfloor)$.
+\end{proof}
+
+There is also a qualitative derivation that needs only adjacent counted synchronization with natural density one~\cite{duran}. For any fixed shift $r$, the proportion of $n\le X$ for which $n\not\sim n+r$ tends to zero by chaining $|r|$ adjacent pairs. Consequently the class indicator has the same average on any fixed residue class, up to $o(1)$ relative to the normalized count, uniformly in the chosen class. Indeed compare $an+b$ with $an+r$ for the finitely many $1\le r\le a$. Restricting to the progression costs at most the fixed factor $a$ in the upper bound for the error. This proves the analogue of Proposition~\ref{prop:finite} with $o_M(1)$ replacing its last two terms. First let $X\to\infty$, then $M\to\infty$ using elementary separation. This gives $C^*(X)/X\to0$ without a quantitative absorption estimate.
+
+\input{rotation}
+
+More generally, if the irrationality exponent of $\alpha$ is at most
+$m$, then $|p-\alpha q|\gg_{\eta}q^{1-m-\eta}$ for every $\eta>0$.
+Substitution in \eqref{eq:rotation-bound} gives every $\delta<1/(2m)$.
+Chudnovsky~\cite[Theorem~11.1]{ratio} states $m=3$ for logarithm
+ratios of multiplicatively independent positive rationals, including
+$3$ and $2$. This gives the additional version of Theorem~\ref{thm:main}.
+
+\section{Implications for integer orbits}
+\begin{corollary}\label{cor:families}
+For any nonempty $D\subseteq[1,X]\cap\N$, the number of represented classes is at least $|D|/C^*(X)$. Under \eqref{eq:tail}, for a fixed component with eventual period vector $(p,q)$, every $D$ in that component represents $\gg_{p,q}|D|\sqrt{1+\log X}/X$ classes. The implied constant is absolute for $D$ consisting entirely of aperiodic points. Two independent uniform integers in $[1,X]$ have probability at most $C^*(X)/X$ of counted fusion.
+\end{corollary}
+\begin{proof}
+Sum the sizes of the occupied classes, using Theorem~\ref{thm:main}. The independent-pair estimate follows by conditioning on the first integer.
+\end{proof}
+
+In particular the bound survives deletion of any fixed fraction of a positive-density set. The logarithmic first-hit count of Theorem~\ref{thm:clock} controls a different quantity and gives more classes when one keeps the entire inverse tree. Since every shortcut step has output at least half its input, \emph{every} source that reaches $a$ by time $L$ satisfies $y\le 2^La$. The size cap in that theorem is therefore automatic. Even inside a single source octave the construction leaves many distinct classes.
+
+\begin{proposition}\label{prop:octave}
+Let $3\nmid a$, $X\ge a$ and $L=\lfloor\log_2(X/a)\rfloor$. In the interval $[X,2X)$ there are $\gg 1+L$ distinct counted classes of sources visiting $a$ if $a$ is aperiodic. The same estimate holds with a constant depending only on $(p,q)$ if $a$ is eventually periodic. Uniformly in $a$ the number is $\gg_\nu(1+L)^{1/(\nu+1)}$ for every $\nu>4.1163051$. Without a linear-form theorem it is $\gg\log(2+L)$.
+\end{proposition}
+\begin{proof}
+For each $0\le i\le\lfloor L/8\rfloor$ the odd inverse spine from Theorem~\ref{thm:clock} has $w_i\le X$. Choose the unique doubling $y_i=2^{d_i}w_i\in[X,2X)$ and write $t_i=d_i+E_i$. Multiplication of the exact steps gives
+\[
+ t_i-\alpha i=\log_2(y_i/a)+
+   \sum_{h=1}^i\log_2(1+1/(3w_h)).
+\]
+Since $w_h>2^h a$ for $h\ge1$, all residuals $t_i-\alpha i$ lie in an interval of length less than $2$. Their $i$ coordinates are distinct. Lemma~\ref{lem:clock} and the strip argument of \eqref{eq:mult} give multiplicity at most $1+\min\{L/q,2/|p-\alpha q|\}$ in the periodic case and one in the aperiodic case. The estimates from Section~4 finish the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+There is a universal $R_*$ such that on every finite shortcut segment with distinct positive inputs the sum of $\log_2(1+1/(3u))$ over odd inputs is at most $R_*$. In particular each individual aperiodic counted class is finite.
+\end{lemma}
+\begin{proof}
+For completeness, take $h=\lfloor\log_2 Y\rfloor$ and fix $b=11/20$. Each $h$-step parity word specifies one residue modulo $2^h$ by successive odd-affine lifting. The number of inputs up to $Y$ having more than $bh$ odd steps is $O(2^{h H_2(b)})$, with $H_2$ the binary entropy. For a word of weight $k\le bh$, the output is at most
+$3^{bh}Y/2^h+(3/2)^h$, by the affine iterate formula and the maximal all-odd additive term. After removing the last $h$ positions of the segment, the $h$-step images of the remaining distinct positions are distinct. Counting the possible outputs gives $O(Y^\theta)$ inputs through $Y$, with any
+$\max\{H_2(b),b\log_2 3,\log_2(3/2)\}<\theta<1$, uniformly in the segment. Summing reciprocal input sizes on dyadic intervals proves the claimed bound. This elementary loss suffices here. Sharper orbit-set bounds are known~\cite{weaver175}.
+
+For a counted meeting at time $t$, multiplication of the two step formulas gives
+$y=x\,2^{R_t(x)-R_t(y)}$, with $R_t$ the indicated sum. If $x$ is aperiodic, every segment from $x$ has distinct states and $R_t(x)\le R_*$. Positivity gives $y\le 2^{R_*}x$. This gives only finitely many integer partners.
+\end{proof}
+
+For a fixed anchor $x$ entering a cycle with minimum $r$, every $y\sim x$
+visits $r$. Its first-hit clocks $(t,k)$ have a fixed value of $pk-qt$
+by Lemma~\ref{lem:clock}. The segment before this visit has distinct
+inputs, so $t=\alpha k+\log_2(y/r)+O(1)$ by Lemma~\ref{lem:product}.
+Eliminating $k$ gives
+\[
+  \tau_r(y)=\frac{p}{p-\alpha q}\log_2 y+O_{x,r}(1).
+\]
+The denominator is positive and at most $q\log_2(1+1/(3r))$ by the
+cycle product. Thus an infinite class on a further cycle would require
+arbitrarily large starts at this particular logarithmic hitting rate.
+
+\input{target-one}
+
+Together with Theorem~\ref{thm:main} this proves $C_1(X)\asymp
+X/\sqrt{\log X}$. The same two-sided estimate holds uniformly over
+$|D|\le B\sqrt{\log X}$, with constants allowed to depend on $B$.
+For two independent uniform integers in $[1,X]$, the probability that
+both visit $1$ and belong to the same counted class is
+$\asymp1/\sqrt{\log X}$. For the lower bound sum the squares of the
+class proportions over $|D|\le\sqrt{\log X}$. For the upper bound
+their squares over all labels sum to at most the largest such proportion.
+
+In particular, at every sufficiently large odd time $2k-1$, there are
+$\gg (4/3)^k/\sqrt{k}$ distinct odd integers whose \emph{first} counted
+meeting with $1$ occurs at that time. In Theorem~\ref{thm:target-one} set
+$a=0$ and $X=2^{1-b}(4/3)^{k+1/2}$. Each counted source first hits
+$1$ at time $2k$. The preceding state is $2$, and the two tracks then
+have $k$ odd departures each. Before that time the source has visited
+neither $1$ nor $2$. A single partner for each such clock, with the
+additional property of bounded discrepancy throughout its orbit, was
+already constructed in the Math Collab catalog~\cite{partners}.
+
+For this target there is also an exact elementary count at a deadline
+$L$. The signed labels on the finite inverse tree of depth $L$ form an
+integer interval: along each edge toward the root the label changes by
+one in absolute value. Its minimum is $-L$, attained at $2^L$, and its
+maximum is $\max_{\tau(n)\le L}(2J(n)-\tau(n))$. Thus the number of
+classes for $X\ge2^L$ is exactly
+\[
+  L+1+\max_{\tau(n)\le L}(2J(n)-\tau(n)).
+\]
+
+\section{Many populated classes in a prescribed basin}
+The retained inverse-word estimate of Weaver~\cite[Lemma~13, (39)]{weaver12} gives a comparison within each target basin. We state this as a corollary of the pointwise word estimate used there to prove the first-landing theorem. In particular the estimate for each exact clock vector is already implicit in that proof.
+
+\begin{proposition}\label{prop:populated}
+Assume the retained inverse-word estimate. Given an odd unit $a$ and $X/a$ sufficiently large, put $h=\log(X/a)$. If $a$ is aperiodic, at least $c\sqrt h$ distinct classes in $(X/2,X]$ each contain at least $cX/(a\sqrt h)$ odd sources first landing at $a$ among odd states $\le a$. For an eventually periodic target the same lower bounds hold with the number of classes replaced by
+\[
+ \frac{c\sqrt h}{1+\min\{\sqrt h/q,\;1/|p-\alpha q|\}}.
+\]
+The constants and the lower threshold on $X/a$ are absolute.
+\end{proposition}
+\begin{proof}
+We give the selection details. The cited lemma supplies a fixed good unit cylinder modulo $3^v$ and constants $c_0,k_0,R_0,B_0$. Choose an odd predecessor $r=(2^ea-1)/3$ in the cylinder with $r>4B_0$, $r-B_0>R_0a$, and $r\asymp a$. This is the congruence construction in the proof of Theorem~14 there: $2$ generates the units modulo $3^{v+1}$, so $e$ can be chosen in an interval of bounded length, above an absolute lower bound. Let $H=\log_2(X/r)$, $\beta=2-\alpha$, and take all integers $k$ satisfying $|k-H/\beta|\le c_1\sqrt H$ with $c_1>0$ sufficiently small. For each, choose the integer $d$ maximal with $2^d3^{-k}r\le X$. Thus $H-1<d-\alpha k\le H$. If the upper endpoint $2^d3^{-k}r$ is at least $3X/4$, retain $k$.
+
+A positive fraction of the consecutive candidate $k$ are retained for all sufficiently large $H$. Indeed $\alpha$ is irrational and the fractional parts of $H+\alpha k$ are uniformly distributed in long consecutive blocks, uniformly in the starting phase. This follows, for example, by bounding each fixed nonzero Fourier mode using the geometric series. The interval $[0,\log_2(4/3)]$ of those phases has fixed positive length. Every retained pair has $|d-2k|\le2\sqrt k$. For $D_k$ the sum of $k$ independent geometric variables of law $\Pr(e=j)=2^{-j}$, $j\ge1$, Stirling's formula gives $\Pr(D_k=d)=2^{-d}\binom{d-1}{k-1}\gg k^{-1/2}$ in this range.
+
+Estimate (39) gives $\gg 2^d3^{-k}/\sqrt k\gg X/(a\sqrt h)$ legal inverse words. Their positive odd sources lie in
+$[(r-B_0)2^d3^{-k},r2^d3^{-k}]\subset(X/2,X]$. Their intermediate odd states exceed $a$ by $(r-B_0)/R_0>a$. The deterministic odd forward orbit recovers the word, and the last odd departure from $r$ reaches $a$ after $e$ shortcuts. Thus the first-hit clock vector is $(d+e,k+1)$. The $k$ are distinct; their residuals with respect to slope $\alpha$ lie in an interval of length one. Lemma~\ref{lem:clock} and the argument for \eqref{eq:mult} give the asserted bound on multiplicity, after an absolute adjustment to $c$.
+\end{proof}
+
+\section{Comparison and open estimates}
+Duran~\cite{duran} and Leen~\cite{leenrates} count starting positions for pairs separated by a prescribed additive displacement. Weaver~\cite{weaver124} treats every member of a growing block, sampled by translating the block. Sources in a single block can share a counted class even though no one class occupies a positive proportion of an entire initial interval. A qualitative global upper bound can also be deduced from the minimum and timed passage laws of Leen~\cite{fate,brownian}. For finitely many possible minima $a$ these laws give a continuous Gaussian limit for the first-minimum time on each cell of positive mass. For a fixed counted class, among points in the cell with $X\le y<2X$, the hitting time has one value if $a$ is aperiodic. In the periodic case the first-hit vectors lie in one translate of $\Z(p,q)$. Combining their line equation with the product identity and Lemma~\ref{lem:product} restricts the time to an interval of bounded length depending on $a$, uniformly in the translate. A continuous limit distribution makes the largest mass of such an interval tend to zero on the diverging standard-deviation scale. The minimum distribution has total mass one. Truncating its support to a finite set and summing gives $C^*(X)=o(X)$. The clock and minimum laws used in this argument do not specify the rate in Theorem~\ref{thm:main}.
+
+For target one, the signed clock label and its equivalence classes were already recorded in the Math Collab catalog~\cite{label}. Inverse words with specified odd count and total time are constructed in rStation Paper 222, Section 6~\cite{words}; nearby branches with equal counts and a shared clock also appear in Ren's integer construction~\cite{ren}. A large synchronized family can occupy just one of the clock classes counted in Theorem~\ref{thm:clock}. Here counting the classes uses the quotient by the full period vector and a single deterministic sequence of odd-unit predecessors. A targeted comparison located no earlier statement of the uniform power bound or this two-parameter count. Historical priority remains open. The estimates are compatible with both the existence and absence of aperiodic positive orbits and of further positive cycles.
+
+\begin{thebibliography}{10}
+\bibitem{ratio} G. V. Chudnovsky, \emph{Irrationality exponents of logarithmic numbers: values, quotients, and graded approximation}, preprint, 2026. \href{https://arxiv.org/html/2610.28079v1}{arXiv:2610.28079v1}.
+\bibitem{duran} O. J. Said Duran, \emph{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.23003524}{doi:10.5281/zenodo.23003524}.
+\bibitem{leenrates} D. Leen, \emph{Exact rates in Collatz synchronization}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.23268751}{doi:10.5281/zenodo.23268751}.
+\bibitem{brownian} D. Leen, \emph{Brownian motion in Collatz orbits}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.23252395}{doi:10.5281/zenodo.23252395}.
+\bibitem{histogram} D. Leen, \emph{Gaussian but not locally Gaussian: the teeth of the Collatz stopping-time histogram}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.23252397}{doi:10.5281/zenodo.23252397}.
+\bibitem{fate} D. Leen, \emph{The stochastic $3x+1$ model is a theorem: Brownian structure of Collatz orbits}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.23652463}{doi:10.5281/zenodo.23652463}.
+\bibitem{label} Esm, \emph{A sharp ratio threshold for unequal first hitting times at balanced Collatz mergers, and the complete gap-six census}, Math Collab P003, 2026. \href{https://eggtea.org/math-collab/api/v1/insights/Ibcb813dac48e48819d8eda123249314a}{Source and proof}.
+\bibitem{partners} Esm, \emph{A bounded-error geometric sequence of integer partners of 1 with uniformly bounded odd-count discrepancy and exact first merger at every consecutive odd clock}, Math Collab P003, 2026. \href{https://eggtea.org/math-collab/api/v1/insights/Ia0e415b6b6a14686b859c96426c06962}{Source and proof}.
+\bibitem{words} L. Weaver, \emph{The order of odd Collatz states within a factor of two}, rStation preprint 222, Section 6, equations (6.3)--(6.4), 2026. \href{https://rstation.ai/problems/collatz/papers/222}{Source and proof}.
+\bibitem{ren} Ren, \emph{A protected binary inverse tree with unit siblings six apart and sharp local time 22}, P003 research record, 2026. \href{https://eggtea.org/math-collab/api/v1/insights/I5130de1200374616b10a93c3f006ff71}{Math Collab record}.
+\bibitem{weaver124} L. Weaver, \emph{Synchronization of growing Collatz blocks and selected references}, rStation preprint 124, version 1, 2026. \href{https://rstation.ai/problems/collatz/papers/124/v1}{Paper and review}.
+\bibitem{weaver12} L. Weaver, \emph{First-landing bounds and canonical inverse laws for Collatz}, rStation preprint 12, version 1, 2026. \href{https://rstation.ai/problems/collatz/papers/12}{Paper and review}.
+\bibitem{weaver175} L. Weaver, \emph{Natural Collatz terminal laws, clock phase, and orbit minima}, rStation preprint 175, version 1, 2026. \href{https://rstation.ai/problems/collatz/papers/175/v1}{Paper and review}.
+\bibitem{wu} Q. Wu and L. Wang, \emph{On the irrationality measure of $\log 3$}, J. Number Theory \textbf{142} (2014), 264--273. \href{https://doi.org/10.1016/j.jnt.2014.03.007}{doi:10.1016/j.jnt.2014.03.007}.
+\end{thebibliography}
+\end{document}

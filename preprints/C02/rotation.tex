@@ -1,0 +1,266 @@
+\section{Rotation of a logarithmically sampled octave}\label{sec:rotation}
+
+Put $\alpha=\log_2 3$. For $Y\ge2$ write
+\[
+ D_x(Y)=\frac1Y\#\{Y\le n<2Y:n\sim x\},\qquad
+ \varepsilon_Y=(1+\log Y)^{-1/2}.
+\]
+Only the adjacent-pair case of the scalar synchronization estimate is
+needed in this section.
+
+\begin{theorem}\label{thm:rotation}
+Assume the adjacent-pair bound
+$\Pr_{W\in\mathbb Z_2}(W,W+1\text{ have not counted-fused by }t)
+\ll(t+1)^{-1/2}$, with $W$ Haar. Uniformly in $x$ and $Y\ge2$, an
+aperiodic anchor satisfies $D_x(Y)\ll\varepsilon_Y$. For an eventually
+periodic anchor with least period vector $(p,q)$ one has
+\begin{equation}\label{eq:rotation-bound}
+ D_x(Y)\ll \min\left\{q^{-1}+\varepsilon_Y,\,
+         (1+|p-\alpha q|^{-1})\varepsilon_Y\right\}.
+\end{equation}
+All implied constants here are absolute. Consequently
+\[
+ C^*(X)\ll_\delta X(1+\log X)^{-\delta}
+ \quad\left(0<\delta<\frac{1}{2(1+4.1163051)}\right).
+\]
+Without a linear-form estimate one still has
+$C^*(X)\ll X/\log(2+\log X)$. For fixed $(p,q)$ the upper bound is
+$C_x(X)\ll_{p,q} X/\sqrt{1+\log X}$, and the same bound with an
+absolute constant holds simultaneously for every aperiodic anchor.
+\end{theorem}
+
+\begin{proof}
+First record a consequence of the adjacent-pair assumption. For any
+fixed $B>0$, the number of $1\le m\le BY$ for which
+$m\not\sim m+1$ is $O_B(Y\varepsilon_Y)$. Indeed, take
+$t=\lfloor\tfrac12\log_2 Y\rfloor$. Fusion by time $t$ is determined
+by $m\bmod 2^t$, since equal odd counts give equal changes of endpoint
+under every lift. Counting complete residue blocks costs at most an
+additional $2^t$ integers. A bounded number of adjacent comparisons
+therefore also suffices for a shift of bounded size.
+
+Fix the anchor $x$. Let $\mathcal E_x$ consist of the positive integers
+$y$ for which $T^t y=T^u x$ at some independently chosen times
+$t,u\ge0$. For any such meeting define
+\[
+ c(y)=(t-u,\,K_t(y)-K_u(x))\quad\text{in }\mathbb Z^2/\Lambda,
+ \qquad
+ \Lambda=
+ \begin{cases}
+   \{0\},&x\text{ aperiodic},\\
+   \mathbb Z(p,q),&x\text{ eventually periodic}.
+ \end{cases}
+\]
+This is independent of the meeting chosen. To compare two choices,
+advance both to the same sufficiently late time on the $y$-orbit.
+The resulting two indices on the $x$-orbit give the same value. In the
+aperiodic case the indices are equal. In the periodic case their
+difference is a multiple of $p$, and the corresponding difference of
+counts is the same multiple of $q$. These observations also give
+$y\sim x$ exactly when $y\in\mathcal E_x$ and $c(y)=0$. In particular
+counted-equivalent points have the same class label, including
+membership in $\mathcal E_x$. A forward step on $y$ subtracts
+$(1,\mathbf1_{y\ {\rm odd}})$ from its label.
+
+Take an integer $Y\ge2$. Draw $U$ on $[Y,2Y)$ with density
+$1/(U\log 2)$. Define $V=3U/2^j$, taking $j\in\{1,2\}$ so that
+$Y\le V<2Y$, and put
+\[
+ n=\lfloor U\rfloor,\qquad n'=\lfloor V\rfloor,\qquad
+ \theta=\log_2(U/Y),\qquad \theta'=\log_2(V/Y).
+\]
+Thus $\theta'=\theta+\alpha-j$, and $V$ has the same law as $U$ by
+rotation of the unit interval modulo one. Outside an event of
+probability $O(\varepsilon_Y)$ the two comparisons
+\[
+ 2n-1\sim2n,\qquad 3n-1\sim2^j n'
+\]
+both hold. For the second comparison the endpoints differ by at most
+four because $2^j V=3U$. Each failed comparison therefore requires a
+failed adjacent comparison at $2n-1$ or within four of $3n-1$.
+Each given position can occur for only boundedly many $n$, and each
+integer part $n$ has probability $O(1/Y)$. The adjacent exceptional
+count applies. The identities $T(2n)=n$ and $T(2n-1)=3n-1$ now show
+that on the good event membership in $\mathcal E_x$ is preserved and
+\begin{equation}\label{eq:rotation-label}
+ c(n')=c(n)+(-j,-1)
+ \quad\text{whenever } n\in\mathcal E_x .
+\end{equation}
+Indeed $c(3n-1)=c(n)+(0,-1)$, while
+$c(2^j n')=c(n')+(j,0)$.
+
+If $x$ is aperiodic, write $c(n)=(b,k)$. Give points outside
+$\mathcal E_x$ a separate, fixed symbol. On the good event the new
+$k$ is $k-1$ for component members. Since $n$ and $n'$ have the same
+law, applying this coupling to the event $k\ge0$ bounds
+$\Pr(n\in\mathcal E_x,\ k=0)$ by $O(\varepsilon_Y)$. This bounds
+$\Pr(n\sim x)$.
+
+For a periodic future write $c(n)=(b,k)\bmod\Lambda$. Define
+\[
+ r=k-q\lfloor k/q\rfloor,\qquad
+ z=b-\theta-p\lfloor k/q\rfloor-\alpha r,\qquad
+ \Delta=p-q\alpha .
+\]
+Both $r\in\{0,\ldots,q-1\}$ and $z\in\mathbb R$ are well defined
+independently of representatives. Multiplying the shortcut steps
+around the positive cycle gives $2^p=\prod_{u\ {\rm odd}}(3+1/u)>3^q$,
+so $\Delta>0$. In these coordinates \eqref{eq:rotation-label} takes
+the form
+\[
+ \Phi(z,r)=
+ \begin{cases}
+    (z,r-1),&r>0,\\
+    (z+\Delta,q-1),&r=0.
+ \end{cases}
+\]
+Give all inputs outside $\mathcal E_x$ a single extra symbol fixed by
+$\Phi$. Let $\mu$ be the resulting law for $U$. The corresponding law
+for $V$ is also $\mu$, and the preceding coupling implies
+$|\mu(E)-\mu(\Phi^{-1}E)|\ll\varepsilon_Y$ for every measurable $E$.
+
+Take $E$ to be the set of component members with $z\ge b_0$. Its
+indicator can change only on $r=0$ with $b_0-\Delta\le z<b_0$,
+where it increases. The mass on section $r=0$ of every such interval
+is therefore $O(\varepsilon_Y)$. An input with $n\sim x$ has $r=0$
+and $z=-\theta\in[-1,0]$. Covering this interval gives
+$\Pr(n\sim x)\ll(1+1/\Delta)\varepsilon_Y$. For a second bound, let
+$E$ run through consecutive arcs of residues $r\bmod q$. Subtracting
+the probabilities before and after rotation shows that the masses
+of any two individual sections differ by $O(\varepsilon_Y)$: only
+the two endpoints of the arc remain in the subtraction. Their total
+mass is at most one, so section $0$ has mass at most
+$1/q+O(\varepsilon_Y)$. This also covers $q=1$. Since each
+$Y\le n<2Y$ has probability at least $1/(2Y\log 2)$, these bounds
+prove \eqref{eq:rotation-bound}; integer rounding changes a general
+octave bound by $O(1/Y)$.
+
+For $\nu>4.1163051$, the two-logarithm estimate of Wu and
+Wang~\cite{wu} gives $\Delta\gg_\nu q^{-\nu}$. Hence the right side
+of \eqref{eq:rotation-bound} is
+$\ll_\nu\varepsilon_Y+\min(q^{-1},\varepsilon_Y q^\nu)
+\ll_\nu\varepsilon_Y^{1/(\nu+1)}$. The elementary alternative
+$\Delta\gg3^{-q}$ follows from $2^p-3^q\ge1$ when $\Delta\le1$,
+while for $\Delta>1$ the second bound already suffices. Use that
+bound for $q\le\log(1/\varepsilon_Y)/(2\log3)$ and the first bound
+for larger $q$, adjusting constants on bounded $Y$. Dyadic summation
+gives all the claimed initial-interval estimates.
+\end{proof}
+
+For the cycle of $1$ the parameters are $(p,q)=(2,1)$. Together with
+the central-label lower bound below, Theorem~\ref{thm:rotation} gives
+$C_1(X)\asymp X/\sqrt{\log X}$ under the respective synchronization
+and pointwise stopping-time inputs. The octave upper also applies
+uniformly to all central signed labels on this cycle.
+
+\begin{corollary}\label{cor:finite-rotation}
+Take an integer $Y\ge2$ and any finite deadline $h\ge0$. With the
+octave variables of the proof, let $\beta_h$ be the probability that
+at least one of the pairs $(2n-1,2n)$ and $(3n-1,2^j n')$ has not
+counted-fused by time $h$. Let $F$ be any subset of the integers in
+$[Y,2Y)$ for which a counted meeting with a prescribed positive anchor
+$x$ has been witnessed. Write
+\[
+ f=\sum_{m\in F}\log_2((m+1)/m).
+\]
+If $f>\beta_h$ then $x$ is eventually periodic. Its least period vector
+$(p,q)$ satisfies
+\[
+ f\le \min\left\{q^{-1}+\beta_h,\,
+         \left\lceil (p-q\alpha)^{-1}\right\rceil\beta_h\right\}.
+\]
+In particular, $f>3\beta_h$ forces $x$ to enter a nontrivial positive
+cycle. These tests require only finite integer trajectories.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{thm:rotation} bounds the change of the
+probability of any event under $\Phi$ by $\beta_h$ itself, since the
+two witnessed comparisons suffice for \eqref{eq:rotation-label}.
+The aperiodic half-line and the residue arcs therefore give $f\le
+\beta_h$ and $f\le q^{-1}+\beta_h$ in their respective cases.
+On section zero each interval of length $\Delta$ has mass at most
+$\beta_h$. The variable $z$ has no atom on that section, since for
+each of the finitely many integer parts $n$ it is a constant minus
+the continuous phase $\theta$. Thus $\lceil1/\Delta\rceil$ such
+intervals cover the possible phases of a counted partner up to null
+endpoints. For the cycle of $1$, $\lceil1/(2-\log_2 3)\rceil=3$.
+The inequalities also apply when $\beta_h=0$.
+
+To compute $\beta_h$, partition $[Y,2Y)$ at integers, at $4Y/3$,
+and at the points $2^j m/3$ where $V$ crosses an integer on branch $j$.
+The two pairs are constant on each resulting half-open interval
+$[v,w)$, whose mass is $\log_2(w/v)$. Checking them through $h$
+gives the exact finite log sum. If the Haar adjacent tail is at most
+$A_1/\sqrt{t+1}$, then for $t=\lfloor\log_2 Y\rfloor$ there are
+at most $(7Y+2^t)A_1/\sqrt{t+1}\le8YA_1/\sqrt{t+1}$ adjacent
+edges through $7Y$ unfused at $t$ by residue counting, each edge
+affects at most five integer parts $n$ of weight at most $1/(Y\log2)$,
+and consequently $\beta_t\le40A_1/((\log2)\sqrt{t+1})$.
+\end{proof}
+
+Under the adjacent-pair tail, if there are only finitely many positive
+cycles then $C^*(X)\ll X/\sqrt{\log X}$, whatever the behavior of
+aperiodic trajectories. Together with the lower bound at $1$ this
+gives $C^*(X)\asymp X/\sqrt{\log X}$ under the two cited inputs.
+More generally, unbounded $C^*(X)\sqrt{\log X}/X$ would require
+infinitely many distinct positive cycles with $p-q\log_2 3\to0$:
+the bound in \eqref{eq:rotation-bound} is uniform for cycles with
+this difference bounded away from zero. Necessarily $q\to\infty$
+along such a sequence, since $\log_2 3$ is irrational.
+
+\begin{corollary}\label{cor:permanent-neighbors}
+Assume the adjacent-pair tail and either the central-label lower bound
+or the positive-density basin-one clock tightness described below.
+In every sufficiently large octave $[X,2X)$ the number of integers
+$m$ for which $m\not\sim m+1$ is
+$\asymp X/\sqrt{\log X}$. Here a failed edge means that counted
+agreement never occurs, even at arbitrarily late times.
+\end{corollary}
+\begin{proof}
+The finite residue bound for adjacent pairs gives the upper estimate.
+For the lower bound first choose an integer octave $[Y,2Y)$ with
+$X/4-O(1)\le Y\le X/3+O(1)$ on which a single class in the basin
+of $1$ has log weight $\gg1/\sqrt{\log X}$. For the central-label
+lower estimate, apply its octave construction with upper cutoff
+$2X/3$ and label zero; rounding the octave endpoints changes the
+mass by $O(1/X)$.
+
+Alternatively, take $Y=\lfloor X/3\rfloor$. It suffices that on a
+positive-density subset of the basin of $1$ the two centered first-hit
+clocks $\tau_{\rm ord}-(3/d)\log n$ and
+$\tau_{\rm short}-(2/d)\log n$, with $d=\log(4/3)$, are tight
+on the $\sqrt{\log n}$ scale in octaves. This weaker input follows
+from the separate first-minimum clock laws on the positive-mass
+minimum-$1$ cell~\cite{fate,brownian}. Every odd departure contributes
+one extra ordinary step, so the signed label
+$2K_{\tau_{\rm short}}-\tau_{\rm short}
+=2\tau_{\rm ord}-3\tau_{\rm short}$ has cancelling centers.
+A union bound puts $\gg Y$ starts in $O(\sqrt{\log Y})$ labels; some
+label has the required weight.
+
+There is a direct first-landing alternative at the same $Y$. Apply
+Weaver~\cite[Theorem~14]{weaver12} with $M=a=1$ and cutoff $2Y$. Among
+the resulting $\gg Y$ odd starts in $(Y/2,2Y]$, both clocks are within
+$O(\sqrt{\log Y})$ of their centers, so the signed label takes
+$O(\sqrt{\log Y})$ values. Double the selected starts at most $Y$.
+Their images are even and their labels decrease by one. The others
+remain odd. Thus the same pigeonhole bound holds on $[Y,2Y)$, after
+discarding a possible endpoint.
+
+Let $\beta_\infty$ mean actual failure of at least one of the two
+comparisons. Passing $h\to\infty$ in Corollary~\ref{cor:finite-rotation}
+gives $\beta_\infty\gg1/\sqrt{\log X}$ since the class is in the
+cycle $(2,1)$. On a comparison failure some permanent failed adjacent
+edge occurs at $2n-1$ or within four of $3n-1$. An individual edge
+accounts for at most five possible integer parts $n$. It follows
+that the interval $[2Y-O(1),6Y+O(1)]$, contained in
+$[X/2-O(1),2X+O(1)]$, contains $\gg X/\sqrt{\log X}$ permanently
+failed edges.
+
+If $m\not\sim m+1$, then $2m\not\sim2m+2$, since doubling both
+starts adds the same clock vector. At least one of the two edges
+starting at $2m,2m+1$ must therefore fail, and different $m$ produce
+disjoint pairs of edges. This injects the failed edges of $[X/2,X)$
+into those of $[X,2X)$, up to a bounded number at the endpoints.
+Consequently the latter octave contains the claimed number.
+\end{proof}

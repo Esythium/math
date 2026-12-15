@@ -1,0 +1,843 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=30mm,right=30mm,top=27mm,bottom=28mm,headheight=12pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdfa]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\urlstyle{same}
+\newcommand{\PaperTitle}{An Effective Discrepancy Bound for Positive Collatz Cycles}
+\newcommand{\PaperShortTitle}{Discrepancy of Positive Collatz Cycles}
+\newcommand{\PaperAuthor}{Esm}
+\hypersetup{colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},urlcolor={blue!50!black},pdfauthor={\PaperAuthor},pdftitle={\PaperTitle},pdfsubject={Discrepancy bounds for periodic orbits of the shortcut Collatz map. Research draft.},pdfkeywords={Collatz problem, discrepancy span, Mahler measure, continued fractions},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\emergencystretch=1em
+\raggedbottom
+\title[\PaperShortTitle]{\MakeUppercase{\PaperTitle}}
+\author{\PaperAuthor}
+\date{12 December 2026. Research draft for discussion.}
+\keywords{Collatz problem, discrepancy span, Mahler measure, continued fractions}
+\begin{document}
+\begin{abstract}
+For a primitive positive cycle of the shortcut Collatz map, write \(A\) for its period, \(K\) for its number of odd inputs, \(s=\log_2 K\), and \(S\) for the range of \(t_i-iA/K\) over the odd input times. For cycles avoiding 1 we obtain \(S>\log_2 3-10^{-15000}\) at every period. In the wider range \(S\le A/K+1/12\) we obtain \(s>2^{20}\) and \(0<A/K-\log_2 3<2^{24}s^{24}K^{-4}\). A collision of sums forces a linear recurrence on consecutive ranks. Integer Hankel matrices bound the Mahler measure of its minimal polynomial, and a short average over roots of unity contradicts the exponential profile of the ranked inputs. Two separated pairs of shifts extend the argument past the threshold \(S=A/K\). A continued fraction certificate and two enumerations of 994,274 possible starting values cover the finite range. Larger spans and divergent trajectories remain open.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{The bound and its scope}\label{sec:start}
+Use the shortcut map \(T(n)=n/2\) for even \(n\) and \(T(n)=(3n+1)/2\)
+for odd \(n\). In a positive cycle take one least period of length \(A\).
+Start at an odd input. Write the odd times and their values as
+\[
+  0=t_0<t_1<\cdots<t_{K-1}<t_K=A,\qquad x_i=T^{t_i}(x_0).
+\]
+Thus \(2^{t_{i+1}-t_i}x_{i+1}=3x_i+1\), with \(x_K=x_0\).
+Set
+\[
+ \alpha=\log_2 3,\quad \theta=A/K,\quad \eta=\theta-\alpha,\quad
+ s=\log_2 K,\qquad
+ S=\max_{0\le i<K}(t_i-i\theta)-\min_{0\le i<K}(t_i-i\theta).
+\]
+Rotating the starting odd input translates the discrepancy set. It
+leaves its span \(S\) unchanged.
+
+\begin{theorem}\label{th:main}
+Every primitive cycle of positive integers avoiding 1 satisfies
+\begin{equation}\label{eq:bound}
+ S>\theta+1/12\quad (s\le 2^{20}),\qquad
+ S>\theta-s^6K^{-1/20}\quad (s\ge 2^{20}).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{th:clock}
+Any such cycle with \(S\le\theta+1/12\) must satisfy
+\begin{equation}\label{eq:clock}
+      s>2^{20},\qquad 0<\eta<2^{24}s^{24}K^{-4}<K^{-3.999}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:scope}
+Every cycle of Theorem~\ref{th:main} satisfies \(S>\log_2 3-10^{-15000}\).
+For each fixed \(\sigma<\log_2 3\) with a certified positive rational
+lower bound on \(\log_2 3-\sigma\), one can compute an upper bound for
+the length of any such cycle with \(S\le\sigma\).
+\end{corollary}
+
+The span agrees with that of \cite[Theorem 1.2]{span}, which gives
+\(S>1.435618\) for the positive case above and treats other signs as
+well. We restrict attention to positive integers. The main issue here
+is that the estimates must cover every denominator, including an
+isolated exceptionally good approximation to \(\alpha\). We give the
+arithmetic estimates used below and specify all finite checks. Neither
+a conjectural irrationality exponent nor a large external table of
+convergent Collatz trajectories enters the proof.
+
+\section{Ordering by discrepancy}\label{sec:order}
+We may assume \(S\le\theta+1/12\). Start at a minimum discrepancy,
+so \(0\le t_i-i\theta\le S\). Multiplication of the return equations gives
+\begin{equation}\label{eq:eta}
+   \eta\log 2=\frac1K\sum_{i=0}^{K-1}\log\left(1+\frac1{3x_i}\right)>0 .
+\end{equation}
+Here \(\log\) is natural unless its base is indicated. A direct descent
+check for each odd integer from 3 to 65535, detailed in
+Section~\ref{sec:finite}, shows that the cycle minimum exceeds \(2^{16}\).
+Indeed the minimum is odd, and each of the tested integers eventually
+falls below itself. Thus
+\[
+     \eta<1/(3\cdot .69\cdot2^{16}),\qquad
+     1.5849625<\alpha<\theta<1.585 .
+\]
+The same numerical enclosure excludes \(K<100\).
+
+Let \(d=\theta-1\) and
+\[
+  r_i=\lceil i\theta\rceil-i\theta,\quad
+  e_i=t_i-\lceil i\theta\rceil,\quad c_i=2^{e_i},\quad U_i=c_i x_i .
+\]
+Since \(0\le r_i+e_i\le S<2\), we have \(c_i\in\{1,2\}\). The value
+2 is possible only for \(r_i\le d+1/12\), and \(c_0=1\). Define
+\(D_i=1+\mathbf 1_{\{r_i<d\}}\). The actual gap is
+\(D_i+e_{i+1}-e_i\). Consequently, with \(Y_i=2^{r_i}U_i\),
+\begin{equation}\label{eq:two}
+        2^{D_i}U_{i+1}=3U_i+c_i,\qquad
+        2^\theta Y_{i+1}=3Y_i+2^{r_i}c_i .
+\end{equation}
+All \(U_i\) are distinct because their odd parts are distinct. If
+\(g=\gcd(A,K)>1\), compare indices spaced \(K/g\) apart. Their
+\(D_i\)'s agree and the difference of their \(c_i\)'s has absolute
+value at most 1. The nonzero integer difference of their \(U_i\)'s
+keeps its sign in \eqref{eq:two}. Its sum over the cycle is zero, a
+contradiction.
+
+We may therefore reindex by the rank \(j=Kr_i\), running once through
+\(0,\ldots,K-1\). From now on \(U_j,c_j,Y_j\) use this indexing. Put
+\[
+ E=A-K,\quad Jj=j-E\bmod K,\quad D_j=1+\mathbf 1_{\{j<E\}},
+ \qquad \rho=2^{1/K},\quad X=\max_jY_j .
+\]
+The representative of \(Jj\) is in \([0,K)\). At the predecessor of
+a maximum, \eqref{eq:two} gives
+\begin{equation}\label{eq:xupper}
+ X\le\frac{2^{\theta+1/12}}{2^\theta-3}<\frac2\eta.
+\end{equation}
+Each forward increase of \(Y\) is less than 2, since \(2^{r_i}c_i\le2^{\theta+1/12}\).
+Moving from a minimum to a maximum takes fewer than \(K\) steps, so
+\begin{equation}\label{eq:profile}
+              U_j=X\rho^{-j}+\epsilon_j,\qquad |\epsilon_j|<2K.
+\end{equation}
+
+\begin{lemma}\label{lem:conv}
+The clock is an upper continued fraction convergent of \(\alpha\).
+More precisely, \(K^2\eta<1/2\) and \(X>K^2/10\).
+\end{lemma}
+\begin{proof}
+Extend \(U_{j+K}=U_j/2\) and \(c_{j+K}=c_j/2\) to all integer ranks.
+Then \(2U_{j-E}=3U_j+c_j\). Set
+\(Z_j=U_j-2U_{j+1}+U_{j+2}\) and define \(b_j\) by the same expression
+with \(c\) in place of \(U\). Thus \(2Z_{j-E}=3Z_j+b_j\). With all sums
+over the \(K\) principal ranks,
+\[
+             \sum_j \rho^j Z_j=(1-\rho^{-1})^2\sum_j\rho^j U_j>0 .
+\]
+For \(j\le K-3\), \(Z_j\) is integral and \(|b_j|\le2\). At the two
+remaining ranks \(Z_j\) is half-integral, \(b_{K-2}=-1/2\) and
+\(b_{K-1}=c_1/2\). Positivity propagates around the whole cycle. If
+\(P=\sum_j\rho^j\), then
+\[
+  P-4\le\sum_j\rho^jZ_j\le(1-\rho^{-1})^2 KX,
+  \qquad
+  (2^\theta-3)(P-4)\le 2(1-\rho^{-1})^2P .
+\]
+The latter follows by summing the second equation of \eqref{eq:two}.
+Using \(P\ge K\), \(1-\rho^{-1}<(\log2)/K\), and
+\(2^\theta-3\ge3\eta\log2\), we get the claimed lower bound on \(X\)
+and \(K^2\eta\le (2\log2/3)K/(K-4)<1/2\). Apply Legendre's criterion.
+\end{proof}
+
+\section{A collision of six-term sums}\label{sec:collision}
+We first handle \(s\ge 2^{20}\) and \(S<\theta\). In this case \(c_j=2\)
+requires \(j<E\). Let
+\[
+ j_*=\max(\{0\}\cup\{j:c_j=2\}),\qquad H=E-j_* .
+\]
+If any \(c_j=2\), then \(H=K(\theta-S)\). Otherwise \(H=E\).
+In either case \(j_*<E\). The arithmetic argument of
+Section~\ref{sec:logs} gives \(X<50000K^{5.7}\).
+
+\begin{proposition}\label{prop:sums}
+If \(H\ge K^{.84}\), put \(W=\lfloor100H/s^6\rfloor\) and
+\(v=\lfloor K/2\rfloor\). The sums \(\sum_{u\in I}U_{v-u}\), as \(I\)
+runs through six-element subsets of \(\{0,\ldots,W-1\}\), are distinct.
+Consequently
+\begin{equation}\label{eq:height}
+       6X\ge \binom W6,\qquad X>50000(H/s^6)^6 .
+\end{equation}
+\end{proposition}
+
+Suppose two different sets \(I,I'\) give the same sum. Set
+\[
+ w_j=\sum_{u\in I}U_{j-u}-\sum_{u\in I'}U_{j-u},\qquad
+ B_j=\sum_{u\in I}c_{j-u}-\sum_{u\in I'}c_{j-u}.
+\]
+For \(0\le j<K\), crossing to a negative index doubles the corresponding
+entry at the end of the array. Hence \(w_j\) is integral. A color
+encountered on such a crossing is \(2\), since the rank before
+doubling exceeds \(E\). Thus \(|B_j|\le6\). The extension used in
+Lemma~\ref{lem:conv} gives
+\begin{equation}\label{eq:carry}
+              2^{D_j}w_{Jj}=3w_j+B_j .
+\end{equation}
+At \(j\ge E\) all sampled ranks exceed \(j_*\), so \(B_j=0\).
+Starting from \(w_v=0\), the bound \(|w|\le3\) propagates. For
+\(D_j=2\) use \(\lfloor(9+6)/4\rfloor=3\). For \(D_j=1\) the input
+must be even, hence has absolute value at most 2. The permutation
+\(J\) is transitive. In particular, when \(j_*+W\le j<E\) we have
+\(B_j=0\) and \(4\mid w_j\). Thus \(w_j=0\) on \(N=H-W\) consecutive
+ranks.
+
+Cancel common offsets, reverse the remaining offsets about their
+maximum and change the overall sign if necessary. With \(\mathcal T\)
+the forward shift in rank, this gives \(P(\mathcal T)U=0\) at \(N\)
+consecutive starting positions. The polynomial \(P\) is monic of
+degree \(p<W\), with constant coefficient \(\pm1\), and at most six
+terms of either sign, each of absolute coefficient 1. All \(N+p\)
+entries used here are on principal ranks. The multiplicity of 1 as
+a root is at most 6. Otherwise applying \((z\,d/dz)^k\) at 1 for
+\(1\le k\le6\) identifies the first six power sums of the two sets of
+exponents. Newton's identities would identify the sets.
+
+
+\section{Why the recurrence cannot persist}\label{sec:rec}
+For a monic polynomial \(C\), let
+\(M(C)=\prod_\lambda\max(1,|\lambda|)\), with roots counted with
+multiplicity. We first derive the upper bound forced by the
+collision. We then give an elementary lower bound, much weaker than
+the effective height estimates in \cite{voutier}, to keep the constants
+in this argument explicit.
+
+\subsection{Two integer matrices}
+Relabel the \(N+p\) entries as \(V_0,\ldots,V_{N+p-1}\). Both end
+coefficients of \(P\) are units. Thus there is a unique two-sided
+extension to integers satisfying \(P(\mathcal T)V=0\). Its monic
+minimal annihilator over \(\mathbb Q\) is a divisor \(C\) of \(P\),
+of degree \(1\le r\le p\). By Gauss's lemma it has integer coefficients
+and constant term \(\pm1\).
+
+Write \(\mathcal H_n=(V_{n+i+j})_{0\le i,j<r}\). If \(\mathcal H_0\)
+were singular, an operator of degree below \(r\) would produce a
+sequence with \(r\) initial zeros still satisfying the recurrence for
+\(C\). This sequence would vanish in both directions, contradicting
+minimality. Let \(Z\) represent multiplication by \(z\) on
+\(\mathbb Q[z]/(C)\) in the power basis, acting on coordinate columns.
+Then \(\mathcal H_n=\mathcal H_0Z^n\). Its shift matrix \(Z\) has
+characteristic polynomial \(C\).
+
+Take \(n=N-2r\ge H/3\). Both Hankel matrices have operator norm at
+most \(rX\). Let \(k\) count the roots outside the unit disk. For
+\(k>0\), the spectral radius on the \(k\)-th exterior power gives
+\[
+ M(C)^n\le\|\wedge^k Z^n\|
+  \le \|\wedge^k\mathcal H_0^{-1}\|\,
+      \|\wedge^k\mathcal H_n\|\le(rX)^r .
+\]
+Indeed the first factor in the product is the product of the largest
+\(r-k\) singular values of \(\mathcal H_0\) divided by
+\(|\det\mathcal H_0|\ge1\). For \(k=0\) we already have \(M(C)=1\).
+Using \(r\le100H/s^6\), \(X<50000K^{5.7}<K^6\), we obtain
+\begin{equation}\label{eq:mup}
+        \log_2 M(C)\le2100/s^5<\lceil s\rceil^{-4}.
+\end{equation}
+
+\subsection{A determinant lower bound}
+\begin{lemma}\label{lem:mah}
+Let \(b=\lceil s\rceil\ge2^{20}\). A monic irreducible integer
+polynomial \(f\) of degree \(1\le h\le 2^s\) with nonzero roots
+that are not roots of unity satisfies \(\log_2 M(f)\ge4/b^4\).
+\end{lemma}
+\begin{proof}
+Write its roots as \(\alpha_i\). Call a prime \(p\) bad if two distinct
+roots have equal \(p\)-th powers. By transitivity, each root then has
+a distinct neighbor differing from it by a factor of order \(p\).
+Given \(u\) different bad primes, successively choose to stay at the
+current root or pass to such a neighbor. The \(2^u\) endpoints are
+distinct, since two choices differing at one prime give a nontrivial
+component of that order in the ratio. Thus \(u\le\log_2 h\le b\).
+
+With \(n=\lfloor b^3/2\rfloor\), we have
+\(2^n\le\binom{2n}{n}\le(2n)^{\pi(2n)}\). The upper bound follows
+because each prime power contributes at most one to the corresponding
+factorial valuation difference. Hence
+\(\pi(b^3)\ge b^3/(9\log_2 b)>3b^2\). Pick \(k=b^2\) distinct good
+primes in \([b,b^3]\), forming a set \(\mathcal P\).
+The power sets \(\{\alpha_i^p\}\), for \(p\in\mathcal P\cup\{1\}\),
+are disjoint. Indeed if \(\alpha_i^p=\alpha_j^q\) with \(p\ne q\),
+iterate a Galois automorphism taking \(\alpha_i\) to \(\alpha_j\) up
+to its finite order \(t\). We would have
+\(\alpha_i^{p^t}=\alpha_i^{q^t}\).
+
+Take each original root with multiplicity \(m=b\) and each powered
+root with multiplicity one. For the \(R=h(m+k)\) rows of the
+confluent Vandermonde matrix use the entries
+\(\binom{j}{t} z^{j-t}\), where \(0\le j<R\) and \(0\le t\) is less
+than the node multiplicity, with zero entries for \(j<t\). Its
+absolute determinant is the product of the pairwise distances
+raised to the products of the multiplicities. This follows by
+splitting repeated nodes, taking successive divided differences
+within each group, and letting the nodes coalesce.
+
+The polynomials \(f_p(x)=\prod_i(x-\alpha_i^p)\) have integer
+coefficients and \(f_p\equiv f\bmod p\) by the elementary symmetric
+functions and Frobenius. In particular,
+\[
+    0\ne\operatorname{Res}(f,f_p)=\prod_i f_p(\alpha_i)\in p^h\mathbb Z .
+\]
+The divisibility follows in the algebraic integers and then in
+\(\mathbb Z\). Each such resultant occurs to power \(m\) in the
+determinant. Other grouped factors are powers of absolute nonzero
+integer resultants or square roots of absolute nonzero integer
+discriminants. Thus \(\log_2|\det|\ge hmk\log_2 b\ge20hb^3\).
+On the other hand each row has norm at most
+\(R^{1/2+t}\max(1,|z|)^{R-1}\). Hadamard's inequality gives
+\[
+  |\det|\le R^{R/2+hm(m-1)/2}
+       M(f)^{(R-1)(m+\sum_{p\in\mathcal P}p)} .
+\]
+The first exponent is \(hb^2\), \(\log_2R\le2b\), and the second
+exponent is at most \(4hb^7\). The comparison proves the lemma.
+\end{proof}
+
+\subsection{Removing the roots of unity}
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:sums}]
+By \eqref{eq:mup} and Lemma~\ref{lem:mah}, every irreducible factor of
+\(C\) is cyclotomic. Factor
+\[
+ C(z)=(z-1)^m\prod_{\ell\ge2}\Phi_\ell(z)^{e_\ell},
+ \qquad
+ R(z)=\prod_{\ell\ge2}\left(\frac{1+z+\cdots+z^{\ell-1}}{\ell}\right)^{e_\ell}.
+\]
+Here \(0\le m\le6\). The coefficients of \(R\) are nonnegative and
+sum to 1. Since the \(i\)-th distinct prime divisor of \(\ell\) is at
+least \(i+1\), we have \(\ell/\varphi(\ell)\le1+\log_2\ell\).
+For a factor occurring above, \(\varphi(\ell)\le r\le K\), whence
+\(\ell<K^2\) by monotonicity of \(x/(1+\log_2 x)\) for \(x\ge2\).
+Thus \(\deg R\le (1+2s)r<N/4\).
+
+Set \(D_0=\lfloor N/40\rfloor\ge H/82\). The polynomial
+\(R(z)(1-z^{D_0})^m\) is divisible by \(C\) and has degree below \(N\).
+Acting on the start of the segment, it annihilates the actual values.
+By \eqref{eq:profile}, the contribution of the exponential term is at least
+\[
+ \frac X2(1-2^{-D_0/K})^m
+ \ \ge\ \frac{K^{2-6\cdot .16}}{20\cdot256^6}
+ \ >\ 2^7 K .
+\]
+Indeed the average before differencing is at least \(X/2\), and
+\(1-2^{-D_0/K}\ge H/(256K)\). The absolute contribution of the
+errors is at most \(2^{m+1}K\), a contradiction.
+All sums are therefore distinct integers from 1 through \(6X\).
+Since \(W-5\ge90H/s^6\), this proves \eqref{eq:height}.
+\end{proof}
+
+If \(S\le\theta-s^6K^{-1/20}\), then \(H\ge s^6K^{.95}\), also when
+all colors are 1. Equation \eqref{eq:height} would give
+\(X>50000K^{5.7}\). Subject only to the arithmetic bound proved next,
+this proves the large-period part of \eqref{eq:bound}.
+
+
+\section{The logarithmic estimate needed at large periods}\label{sec:logs}
+We give a coarse two-logarithm estimate using the rational kernel and
+denominator substitutions of \cite[Sections 2--3]{pade}. This avoids
+needing the sharp constants of that preprint.
+
+\begin{lemma}\label{lem:log}
+For integers \(h>10^{10000}\), \(19/12<u/h<2\), one has
+\(\left|u\log 2-h\log 3\right|>h^{-4.7}\).
+\end{lemma}
+\begin{proof}
+Let \(n\) be the smallest positive odd integer with \(13^n\ge h\),
+so \(2n\ge17000\). Write
+\[
+ y=(x-35)^2,\quad z=x(70-x)=1225-y,\quad
+ F(x)=\frac{[y(y-25)(y-49)]^n}{z^{2n+1}}.
+\]
+Set \(J_i=\int_{35}^{C_i}F(x)\,dx\), with \(C_1=40,\ C_2=42\). Division and symmetry give
+\[
+ F(x)=P(x)+\sum_{\ell=1}^{2n+1} A_\ell
+ \left(x^{-\ell}+(70-x)^{-\ell}\right),\qquad
+ P\in\mathbb Z[x],\quad\deg P\le2n-2 .
+\]
+In fact the denominator has leading coefficient \(-1\). For
+\(G=x^{2n+1}F\), we have \(A_\ell=[x^{2n+1-\ell}]G\). Substitution
+gives
+\begin{align*}
+ G(420w)&=\frac{420^{2n}}{70}
+ \frac{[(1-15w)(1-14w)(1-12w)^2(2-21w)(1-10w)]^n}{(1-6w)^{2n+1}},\\
+ G(280w)&=\frac{280^{2n}}{70\,2^n}
+ \frac{[(1-10w)(3-28w)(1-8w)^2(1-7w)(3-20w)]^n}{(1-4w)^{2n+1}} .
+\end{align*}
+Hence \(70A_\ell/420^{\ell-1}\) and
+\(70\,2^n A_\ell/280^{\ell-1}\) are integers. Put \(W_0=A_1\),
+\(D_N=\operatorname{lcm}(1,\ldots,N)\), \(Q_0=70\,2^nD_{2n}\).
+Upon integration the higher poles have canceling lower endpoints,
+and \(28,30,42\mid420\), \(40\mid280\). Consequently
+\[
+ Q_0W_0,\qquad Q_0(J_1-W_0\log(4/3)),\qquad
+ Q_0(J_2-W_0\log(3/2))\quad\text{are integers}.
+\]
+
+\emph{An elementary bound on the common multiple.}
+For \(N\ge17000\), we claim \(D_N<3.1^N\). Put
+\[
+   B_N=\frac{N!\lfloor N/30\rfloor!}
+       {\lfloor N/2\rfloor!\lfloor N/3\rfloor!\lfloor N/5\rfloor!}.
+\]
+The associated floor difference
+\(\lfloor x\rfloor+\lfloor x/30\rfloor-\lfloor x/2\rfloor-
+\lfloor x/3\rfloor-\lfloor x/5\rfloor\)
+is periodic of period 30. On the 30 unit intervals it is nonnegative
+and on \(1\le x<6\) it equals 1. Factorial valuations give
+\(D_N\mid B_ND_{\lfloor N/6\rfloor}\). Integral bounds for
+\(\log(\lfloor t\rfloor!)\) differ from \(t\log t-t\) by at most
+\(1+\log t\) for \(t\ge1\). Hence for \(N\ge30\),
+\[
+ \log B_N\le cN+5(1+\log N),\qquad
+ c=\frac{\log(2^{14}3^9 5^5)}{30}<.922 .
+\]
+Iterate down to \(N'<30\), where \(\log D_{N'}<75\). There are
+at most \(\log N/\log6\) steps, so
+\[
+ \frac{\log D_N}{N}\le 1.1064+
+ \frac{5(1+\log N)\log N/1.79+75}{N}
+ \le1.1064+\frac{550/1.79+75}{17000}<\log3.1 .
+\]
+The error term decreases in this range. Thus \(Q_0\le70(19.22)^n\).
+
+\emph{Sign and size of the integrals.}
+On \(0\le y\le49\) let \(g=|y(y-25)(y-49)|/(1225-y)^2\).
+To see \(g<1/250\), subtract 250 times the numerator from the
+denominator. On \([0,25]\), with \(t=y-11\), the result is
+\(10796+7572t+(10251-250t)t^2\). On \([25,49]\), with \(t=y-39\),
+it is \(41596+1628t+(10751+250t)t^2\). The coefficients in parentheses
+are at least 6751 and 7251 respectively, giving positivity.
+On \(38.2\le x\le38.3\), we have \(10.24\le y\le10.89\), so
+\(g>151\cdot38/1215^2>1/260\).
+As \(n\) is odd, \(J_1>0\) and \(J_2-J_1<0\). Set
+\[
+    V=(u-h)J_1+(u-2h)J_2
+       =(2u-3h)J_1+(2h-u)|J_2-J_1| .
+\]
+Since \(h/6<2u-3h<h\) and \(0<2h-u<h\),
+\[
+ \frac{h}{60\cdot1225\cdot260^n}<V<\frac{7h}{1176\cdot250^n},
+ \qquad 0<Q_0V<\frac5{12}h(19.22/250)^n<\frac12 .
+\]
+The last step uses \(13\cdot19.22<250\). For
+\(\Lambda=u\log2-h\log3\), the integer \(Q_0(W_0\Lambda-V)\)
+therefore gives \(|Q_0W_0\Lambda|\ge Q_0V>0\).
+
+\emph{Bounding the residue.}
+For \(|x|=25\) and \(c=40,42\), one has
+\(|x-c|/|70-x|\le(25+c)/95\), by squaring and comparing real parts.
+Use the triangle inequality for the remaining four roots
+\(28,30,35,35\) and Cauchy's estimate for \([x^{2n}]G\). This yields
+\[
+   |W_0|\le\frac1{45}
+      \left(\frac{53\cdot55\cdot60^2\cdot65\cdot67}{25^2\cdot95^2}\right)^n
+      <8200^n/45 .
+\]
+Let \(R=260\cdot8200\). Since \(R^{100}<13^{569}\) and
+\(13^{n-2}<h\), we obtain \(R^n<R^2 h^{5.69}\). Hence
+\[
+      |\Lambda|\ge V/|W_0|>\frac{45h}{60\cdot1225R^n}
+                      >10^{-16}h^{-4.69}>h^{-4.7}.
+\]
+\end{proof}
+
+For \(s\ge2^{20}\) take \(h=K,\ u=A\). From
+\(K\eta\log 2=|\Lambda|\) and \eqref{eq:xupper} we get
+\(X<50000K^{5.7}\) with room to spare. This completes the large
+range without an additional Diophantine hypothesis.
+
+
+\section{The finite range and its certificates}\label{sec:finite}
+The integer tests below require only the displayed constants as inputs.
+
+\subsection{Small values and continued fractions}
+For each odd \(3\le x\le65535\) apply \(T\) until the value is strictly
+below \(x\), rejecting the certificate if 135 steps do not suffice.
+The maximum over 32767 inputs is 135. Put
+\[
+ L_z=\log\frac{z+1}{z-1},\qquad L_z(N)=
+            2\sum_{i=0}^{N-1}\frac1{(2i+1)z^{2i+1}} .
+\]
+Use the strict bounds
+\[
+  0<L_z-L_z(N)<\frac{2z^{-2N-1}}{(2N+1)(1-z^{-2})}.
+\]
+Taking \(N=440\) at \(z=3,5\) bounds \(\alpha=1+L_5/L_3\)
+between rationals \(\alpha_-,\alpha_+\), with
+\(1.5849625<\alpha_-<\alpha_+<1.5849626\) and \(\log2>.69\).
+For \(1\le k<100\) check matching floors at \(k\alpha_\pm\) and
+\[
+       (\lfloor k\alpha_-\rfloor+1)/k-\alpha_+
+                       > 1/(3L_3(440)2^{16}).
+\]
+Together with \eqref{eq:eta} this justifies the initial restrictions
+in Section~\ref{sec:order}. Repeatedly remove the common integer part
+of the endpoints and invert the interval of positive remainders
+until the convergent denominator exceeds \(2^{512}\).
+
+For the longer certificate let \(B=1048576,\ P=631505,\ H_0=10^P\).
+Use \(z=7,17\), with \(N=373679,256715\) respectively.
+The integer test \(z^{2N}>10H_0\) makes the scaled tail less than 1.
+For \(u_z=\lfloor H_0 L_z(N)\rfloor\) verify both floor inequalities
+by exact multiplication. Then \(u_z<H_0L_z<u_z+2\). Combine
+the intervals by
+\[
+                  \log2=2L_7+L_{17},\qquad
+                  \log3=3L_7+2L_{17}
+\]
+to enclose \(\alpha\) using opposite endpoints for numerator and
+denominator. Let \(a_0,\ldots,a_{m-1}\) be the proposed partial
+quotients. Form the exact matrix
+\[
+    \begin{pmatrix}a&b\\c&d\end{pmatrix}
+    =\prod_{i=0}^{m-1}\begin{pmatrix}a_i&1\\1&0\end{pmatrix}.
+\]
+Require \(a_i\ge1,\ ad-bc=(-1)^m,\ c>2^B\). For each enclosing
+endpoint \(n/v\) verify
+\[
+             (-1)^m(dn-bv)>(-1)^m(av-cn)>0 .
+\]
+After division by \(v\), the inequalities are linear in the endpoint.
+Thus the remaining complete quotient is greater than 1 throughout
+the interval, independently certifying the prefix.
+
+The checks give \(m=612829\), a final denominator of bit length
+1048583, and a maximum next partial quotient of 1138268 at
+zero-based index 479173 for denominators at least 2. Every eligible
+convergent denominator up to \(2^B\) has its next partial quotient
+covered. The elementary lower error bound
+\(1/((a_{\rm next}+2)K^2)\), Lemma~\ref{lem:conv} and \eqref{eq:xupper}
+give
+\begin{equation}\label{eq:medium}
+                 X<2(1138268+2)K^2<2^{23}K^2 .
+\end{equation}
+
+\subsection{Counting the possible pasts}
+At rank \(j\), let \(f_i=\lfloor i\theta+j/K\rfloor\).
+The sum of the basic steps over the preceding \(i\) odd inputs is
+\(f_i\), since the earlier rank divided by \(K\) is
+\(\{i\theta+j/K\}\). Iteration over a history of \(T\) odd inputs gives
+\begin{equation}\label{eq:res}
+      U_j\equiv\sum_{i=1}^{T}3^{i-1}2^{-f_i}c_{J^{-i}j}
+                  \pmod {3^T},
+\end{equation}
+where the inverse is modular. A color 2 is possible only at an earlier
+rank \(y_i=(j+iA)\bmod K\) satisfying \(12y_i\le12E+K\).
+As \(j/K\) varies, each floor jumps at most once, giving at most
+\(T+1\) lists. For \(3^T>X\) one residue determines at most one
+positive lift. All \(K\) lifts are distinct.
+
+Every twelve consecutive dates include at most nine possible
+positions of color 2. To verify this, for each of the twelve points
+\(\{i\cdot .5849625\}\), \(0\le i<12\), count the points on the
+closed forward arc from it of length
+\(.585+1/12+11\cdot .0000375\). The maximum is nine. These
+twelve checks suffice since the actual increments modulo one are
+between \(.5849625\) and \(.585\), and one can start an arc containing
+the maximum number of points at a point of the set.
+A final incomplete block is bounded by extending it to twelve dates.
+It follows that
+\[
+          K\le(T+1)2^{9\lfloor T/12\rfloor+\min(9,T\bmod12)}
+            \le(T+1)2^{.75T+3}.
+\]
+For \(512\le s\le2^{20}\) take the smallest \(T\) with
+\(3^T>2^{23}K^2\), allowed by \eqref{eq:medium}. Then
+\(T<1.263s+16\), while
+\(\log_2(2s)+.75(1.263s+16)+3<s\), first at 512 and then by
+the derivative bound. As \(T+1<2s\), this is a contradiction.
+
+\subsection{The last nine denominators}
+There are 148 upper convergents with \(100\le K\le2^{512}\).
+For each put \(\eta_-=A/K-\alpha_+\). Discard it if
+\(2K^2\eta_-\ge1\), and take the smallest \(T\) with
+\(3^T>2/\eta_-\). Apply the twelve-date bound. For the remaining
+clocks partition the principal ranks at the left endpoints
+\((-iA)\bmod K\) for \(0\le i\le T\). Within each interval the
+\(f_i\) are constant and each \(y_i\) increases with \(j\). Thus
+the options can only decrease as we move rightwards.
+
+Count at each left endpoint. A source of basic step 1 that takes
+color 2 forces the next color to be 2 by positivity of the actual
+gap. When this option exists the next rank is at most \(K/12\), so
+the next step is basic 2. If both dates are in the history, count
+the pair as three choices instead of four. Such pairs are disjoint.
+Allow two choices for every other optional position. Sum over the
+left endpoints and discard the clock if the bound falls below \(K\).
+The table gives all survivors. The last column gives the latest
+first failure, measured in odd steps.
+\[
+\begin{array}{r r r r r r}
+ A&K&T&n&\text{tested}&\text{gap}\\ \hline
+ 485&306&12&12&41&5\\
+ 24727&15601&20&20&519&12\\
+ 125743&79335&22&22&2927&11\\
+ 301994&190537&27&27&19777&16\\
+ 17087915&10781274&32&32&194814&19\\
+ 272500658&171928773&36&39&232599&18\\
+ 630138897&397573379&40&45&199922&24\\
+ 10439860591&6586818670&44&54&126241&18\\
+ 217976794617&137528045312&49&61&217434&22
+\end{array}
+\]
+At \(j=0\) use \eqref{eq:res} with \(n\ge T\) dates and \(M=3^n\).
+Since \(c_0=1\), the preceding basic step 1 cannot take color 2.
+Split the single and paired choices into two lists of contributions
+modulo \(M\), adding the all-ones base once. For representatives
+\(x,y\) of the two lists in \([0,M)\), use binary search to select
+all pairs satisfying
+\[
+        65537\le u=x+y-iM\le\lceil2/\eta_-\rceil-1,\qquad i=0,1 .
+\]
+Retain \(\gcd(u,6)=1\) since the input is odd and its preceding odd
+step makes it a unit at 3. From \(u\) iterate the actual odd inputs
+with gap \(v_2(3x+1)\), rejecting at the first input at most 65536
+or the first \(12(Kt_i-iA)\) outside \([0,12A+K]\).
+All 994,274 candidates fail within 24 odd steps.
+
+A second implementation uses \(\alpha=L_2/L_3\) with 600 terms each.
+It counts histories by the last color, splits at a basic step 2,
+and iterates the two affine segments separately from residue zero
+at the oldest date. For a near segment of length \(m\) it combines
+the two contributions as \(x+3^m2^{-f_m}y\bmod M\) by a circular
+sorted sweep. It then uses the lifted updates, reading the color from
+the power of 2 dividing each lift and requiring exact division in
+\eqref{eq:two}. All nine sorted candidate lists agree by their
+SHA-256 digests and the second test also rejects every entry.
+This proves the finite part of \eqref{eq:bound}.
+
+
+\section{Two separated pairs of shifts}\label{sec:wide}
+We prove Theorem~\ref{th:clock}. The finite range was handled in
+Section~\ref{sec:finite}. Assume \(s\ge2^{20}\) and
+\(S\le\theta+1/12\). Now basic steps of length 1 may carry color 2.
+The new argument uses four terms, two from each of two separated
+intervals. The separation controls the change of color at the boundary
+of the intervals of basic steps. It also requires an elimination
+argument, since the shifts together span a positive fraction of a period.
+
+\subsection{A bounded integer difference}
+Use the integers
+\[
+ a=K-E,\qquad \Delta=E-a,\qquad B=a-\Delta,\qquad
+ W=\lfloor K/s^6\rfloor,\qquad R=\lceil K/12\rceil+W ,
+\]
+and put \(L=R+W+\lfloor K/12\rfloor\) and \(v=\lfloor .77K\rfloor\).
+Then \(L<.167K<\Delta\). Choose an ordered list \(I\) of four shifts,
+two in \([0,W)\) and two in \([R,R+W)\), with repetitions allowed.
+For two lists with identical sums at rank \(v\), form the differences
+\(w_j,B_j\) of their sums of lifts and colors as in
+Section~\ref{sec:collision}. At a negative index the wrap uses a rank
+greater than \(E+K/12\), so its doubled color is 2. Hence
+\eqref{eq:carry} holds with \(|B_j|\le4\) and integer \(w_j\).
+
+Call a basic step 1 ordinary if \(j\ge E+L\), and exceptional otherwise.
+At ordinary steps \(B_j=0\), so the input is even, say \(2r\).
+At an exceptional step the rank is \(E+h\), \(0\le h<L\). The ranks
+from two steps before it through three steps after it are
+\[
+       E+\Delta+h,\quad \Delta+h,\quad E+h,\quad h,\quad a+h,\quad 2a+h .
+\]
+The first and last are ordinary, and the steps between them have
+lengths \(2,1,2,2\). This follows from \(L<\Delta\) and the bounds
+on \(\theta\). The rank \(v\) is ordinary.
+
+We show that \(|r|\le3\) persists from \(w_v=0\) through all ordinary
+steps. Write \(2t\) for the input at the next one. With just one or
+two basic steps 2 in between, we have respectively
+\[
+               8t=9r+e,\qquad 32t=27r+3e+4e',\qquad |e|,|e'|\le4.
+\]
+In the first case \(8|t-r|\le7\), so \(t=r\). In the second case
+\(32|t|\le109<128\).
+
+If there is an exceptional step between them, set
+\((f,g,k,l)=(B_{\Delta+h},B_{E+h},B_h,B_{a+h})\).
+The successive updates are
+\[
+       4u=9r+f,\qquad 2z=3u+g,\qquad 4y=3z+k,\qquad 8t=3y+l.
+\]
+Integrality gives \(|u|\le7,\ |z|\le12,\ |y|\le10,\ |t|\le4\).
+To reach \(t=4\) we would need \(y=10,z=12,u=7\), giving
+\(g+k=3+4=7\). We claim \(|g+k|\le6\).
+
+For an individual shift \(q\), if \(q<h-K/12\), the exceptional
+step has color 1. If \(q>h\), the following step has doubled color 2.
+The sum of these two colors lies between
+\(2+\mathbf1_{\{q>h\}}\) and \(3+\mathbf1_{\{q\ge h-K/12\}}\).
+Thus
+\[
+ g+k\le4+\#\{q\in I:q\ge h-K/12\}-\#\{q\in I':q>h\}\le6 .
+\]
+The last inequality uses the fact that the closed interval
+\([h-K/12,h]\) can meet only one of the two groups of shifts.
+In the other group the counts agree. Interchanging the lists gives
+the opposite bound. This excludes \(t=\pm4\), proving persistence.
+
+At every \(j_0=E+\Delta+L\le j<K\), ranks \(j\) and \(j-\Delta\)
+are ordinary with a single intervening basic step 2. Therefore
+\begin{equation}\label{eq:transfer}
+                  w_{j-\Delta}=w_j,\qquad K-j_0=B-L>K/14 .
+\end{equation}
+Here the individual differences
+may be nonzero.
+
+\subsection{A recurrence with arbitrary end coefficients}
+Set \(V_i=U_{i-\Delta}-U_i\) where both ranks are principal.
+We claim that no nonzero integer polynomial \(P\) of degree less than
+\(2W\) with at most 32 nonzero terms can annihilate \(V\) at
+\(N'\ge K/15\) consecutive starts using only these entries.
+Remove an initial power of the variable, translating the starts.
+Each \(V_i\) is an integer with \(|V_i|\le X<K^6\), and
+\[
+      V_i=(2^{\Delta/K}-1)X2^{-i/K}+\epsilon'_i,\qquad
+      2^{\Delta/K}-1>1/10,\qquad |\epsilon'_i|\le4K .
+\]
+In particular the values are nonzero.
+
+Now the recurrence may give only a rational two-sided extension.
+Use its monic rational minimal polynomial of degree \(r<2W\)
+and the matrix notation of Section~\ref{sec:rec}. With
+\(n=N'-2r>K/16\), all \(\mathcal H_i=\mathcal H_0 Z^i\) for
+\(0\le i\le n\) are integer matrices. Consider the nested lattices
+\[
+ \mathbb Z^r\subseteq\Gamma_j=\sum_{i=0}^j Z^i\mathbb Z^r
+              \subseteq\mathcal H_0^{-1}\mathbb Z^r,\qquad j\le n .
+\]
+The index between the outer lattices is at most \((rX)^r\).
+Since \(r\log_2(rX)/n\le224/s^5<\lceil s\rceil^{-4}\),
+the \(n\) inclusions cannot all be strict. At a stationary step
+\(Z\Gamma_j\subseteq\Gamma_j\). Its matrix in a lattice basis is
+integral, so its characteristic polynomial is integral.
+
+The exterior power estimate and Lemma~\ref{lem:mah} now apply.
+All roots are roots of unity. The multiplicity of 1 is at most 31
+by the Vandermonde matrix on the distinct exponents of \(P\), obtained
+by applying powers of \(x\,d/dx\) at 1. The nonnegative average of
+Section~\ref{sec:rec} has degree at most \((1+2s)r<K/100\).
+At most 31 differences of step size \(\lfloor K/2000\rfloor\)
+keep the total degree below \(N'\). The main term after applying
+these operators is at least \(X/(20\cdot5000^{31})>4\cdot2^{31}K\),
+since \(1-2^{-\lfloor K/2000\rfloor/K}>1/5000\). This exceeds
+the error, proving the claim.
+
+\subsection{Elimination and the proportional case}
+Write the shifts as \(u_1,u_2,R+u_3,R+u_4\), and put
+\[
+       P_I=x^{W-1-u_1}+x^{W-1-u_2},\qquad
+       Q_I=x^{W-1-u_3}+x^{W-1-u_4}.
+\]
+For a collision write \(P=P_I-P_{I'}\), \(Q=Q_I-Q_{I'}\).
+Equation \eqref{eq:transfer} is
+\[
+        P(\mathcal T)V_i+Q(\mathcal T)V_{i-R}=0,
+        \qquad j_0-W+1\le i<K-W+1.
+\]
+A nonzero relation cannot have a zero component, by the preceding
+claim. If two relations have nonzero determinant \(P_1Q_2-P_2Q_1\),
+multiply their equations by the shift operators for \(Q_2,Q_1\) and
+subtract. The determinant has at most 32 terms, degree at most \(2W-2\)
+and at least \(K-j_0-W+1>K/15\) consecutive valid starts. All indices
+used are principal, since the smallest is at least \(E+L-W+1-R>0\)
+and the upper endpoint was shortened by \(W-1\). This too is impossible.
+
+If every relation is zero, the sum has at most four preimages by
+permutations. Otherwise fix a nonzero relation \((P_*,Q_*)\).
+The vanishing determinants imply that equal sums give equal formal
+polynomials
+\[
+                            Q_*P_I-P_*Q_I .
+\]
+This is a sum of four shifted polynomials, each with at most four
+terms. Discard the lists for which any two of these four supports
+intersect. Each pair excludes at most 16 differences of shifts and
+hence at most \(16W^3\) lists. At least \(W^4-96W^3\ge W^4/2\)
+remain. With no cancellation, the smallest exponent of each translated
+polynomial must appear among at most 16 exponents of the result.
+Each shift thus has at most 16 choices for a given sum.
+
+The sums are integers in \([1,4X]\). Since \(W\ge K/(2s^6)\),
+\[
+           4X\ge \frac{W^4}{2\cdot16^4},\qquad
+                       X\ge2^{-23}K^4/s^{24}.
+\]
+Apply \eqref{eq:xupper} and \(24+24\log_2s<.001s\) for
+\(s\ge2^{20}\). This proves Theorem~\ref{th:clock}.
+
+
+\section{Consequences and audit trail}\label{sec:end}
+At \(s=2^{20}\) we have \(6\log_2s-s/20=120-52428.8<
+-15000\log_2 10\). This function decreases thereafter.
+Since \(\theta>\alpha\), \eqref{eq:bound} proves the uniform bound
+in Corollary~\ref{cor:scope}. For \(0<\epsilon<\alpha-\sigma\) rational,
+double an integer \(s_0\) starting at \(2^{20}\) until
+\(s_0^{120}<2^{s_0}\epsilon^{20}\). This process terminates.
+Then \(S\le\sigma\) implies \(K<2^{s_0}\) and \(A<2^{s_0+1}\).
+
+The argument retains a positive error. In particular the rank spacing
+\(1/K\) has no uniform positive lower bound. The proof does not
+exclude every cycle with \(S<\alpha\), provide an upper bound
+independent of the span, or treat divergent trajectories.
+
+\smallskip
+\noindent\textsc{Reproduction.}
+The accompanying Python 3.11 scripts use only the standard library with
+assertions enabled. Run \textit{clock\_finite.py} for small descent,
+\textit{two\_blocks\_finite.py} and \textit{two\_blocks\_second.py} for the
+wider range, and \textit{cfbinary.py 1048576} for the long certificate. The long prefix, encoded as decimal
+integers with one line feed after each, has SHA-256 digest
+\begin{center}
+\footnotesize\upshape
+20f16f3a8154371aa277f75c881fdeedc0ada09fa9cc9029dd7e6febcc6c4a64
+\end{center}
+The certificate checks both exact endpoints. The digest identifies
+the output for comparison across runs.
+
+\smallskip
+\noindent\textsc{Status.}
+Research draft for discussion. OpenAI Codex assisted with the
+mathematical derivations, code, consistency checks and exposition.
+The manuscript has not undergone external peer review or formal proof
+verification. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{span}
+GPT-6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 and Claude Opus 5.5,
+\emph{Collatz cycles of small discrepancy span}, project directed
+by J.~Woods, preprint, 2026,
+\href{https://aixiv.online/html/2612.00005v1}{aiXiv 2612.00005v1}.
+\bibitem{pade}
+H.~Sadeghi, E.~Ma and R.~K.~Pasumarthi,
+\emph{Effective simultaneous Pad\'e measures for \(1,\ln 2,\ln 3\)},
+preprint, 2026,
+\href{https://hexagonmath.org/pdf/2612.01142v1}{Hexagon 2612.01142v1}.
+\bibitem{voutier}
+P.~Voutier, \emph{An effective lower bound for the height of
+algebraic numbers}, Acta Arith. \textbf{74} (1996), 81--95,
+\href{https://doi.org/10.4064/aa-74-1-81-95}{\mbox{doi:10.4064/aa-74-1-81-95}}.
+\end{thebibliography}
+\end{document}

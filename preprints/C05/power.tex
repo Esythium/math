@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=25mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,titlesec}
+\usepackage{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{sea}{HTML}{006D68}
+\definecolor{ink}{HTML}{152F3B}
+\newcommand{\Title}{Additive energy and parity entropy of Collatz orbit segments}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={\Title},pdfsubject={Research draft on distinct integer orbits of the shortcut Collatz map.}}
+\urlstyle{same}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\la}{\lambda}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rd}{\mathbb R}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\lg}{\operatorname{lg}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.4pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\ifdefined\AttachReport\pagestyle{empty}\else\pagestyle{plain}\fi
+\begin{document}
+{\noindent\small\bfseries\color{sea} NUMBER THEORY \quad / \quad RESEARCH DRAFT \hfill 13 DECEMBER 2026\par}
+\vspace{8pt}
+{\noindent\LARGE\bfseries\color{ink}Additive energy and parity entropy\\[3pt]of Collatz orbit segments\par}
+\vspace{7pt}
+\hrule
+\vspace{8pt}
+\noindent\textbf{Abstract.}
+For $A$ distinct consecutive positive states of the shortcut Collatz map
+we prove a weighted fourth moment estimate with a power saving over the trivial
+bound. It is uniform in the initial state, the largest state and the weights.
+The proof uses a rotation of ternary logarithms, high derivatives and a Gram
+matrix estimate. We then use a four-block count to show that limiting parity
+entropy per step exceeds the logarithmic density of an orbit segment by
+a fixed positive function of that density. This second argument uses the
+classical Subspace Theorem at the places $\infty,2,3$. Both conclusions apply
+to unions of complete positive cycles. They leave open the finiteness of such
+cycles.
+
+\section{Statements}
+Let $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
+Let $\CC$ be a set of $A$ distinct consecutive positive integer states, or
+the union of any finite number of disjoint complete positive cycles, of total
+cardinality $A$. Write $\ee(t)=\exp(2\pi i t)$, $\lg x=\log_2 x$ and
+$\alpha=\lg 3$. Absolute constants below need not be small.
+
+\begin{theorem}\label{energy}
+Put $\delta=2^{-152}$. For arbitrary complex weights $w_x$,
+\begin{equation}\label{eq:main}
+ \int_0^1\left|\sum_{x\in\CC}w_x\ee(tx)\right|^4\dd t
+       \ll A^{1-\delta}\left(\sum_{x\in\CC}|w_x|^2\right)^2 .
+\end{equation}
+In particular the number of ordered solutions to $x+y=z+w$ in any
+$S\subseteq\CC$ is $O(A^{1-\delta}|S|^2)$. For nonzero integers $a,b$
+and arbitrary $S_1,S_2\subseteq\CC$,
+\[
+                |aS_1+bS_2|\gg A^{-1+\delta}|S_1||S_2| .
+\]
+\end{theorem}
+Here $aS=\{ax:x\in S\}$. For example, a translated generalized arithmetic
+progression of rank $k$ and parameter volume $V$ contains
+$O((2^k V A^{1-\delta})^{1/2})$ points of $\CC$, since its difference set has
+size at most $2^k V$. In particular this gives power savings for $V=O(A)$
+and $k=o(\lg A)$. Weaver \cite{weaver} gives, among other results for segments,
+an energy bound of order $A^3/(\log\log\log A)^c$ for some $c>0$.
+Our proof takes a different approach, using an interval of real frequencies
+of length slightly greater than $A$.
+\par
+For a sequence of such sets with $A\to\infty$, consider the law of the
+two-sided parity word as seen from a uniformly chosen date. A finite
+segment can be read cyclically for this definition. Its last transition
+is never assumed to be a true orbit edge. For a union of cycles we read
+inside the component of the chosen date. On a subsequence take a weak limit
+$\mu$ of these stationary laws. Write
+\[
+      h=\lim_{j\to\infty}\frac1j\HH_\mu(\omega_0,\ldots,\omega_{j-1}),
+\]
+where $\HH$ denotes entropy in bits. The limit exists by subadditivity.
+We take the limit of orbit laws before the limit in $j$.
+
+\begin{theorem}\label{gap}
+Suppose $\CC\subseteq[1,2^N]$ and $\lg A/N\to d>0$. Then
+\[
+               h\ \ge\ d+2^{-540}d^3.
+\]
+If $\max_{x\in\CC}\lg x-\min_{x\in\CC}\lg x=o(N)$, then
+$h\ge(1+2^{-176})d$.
+\end{theorem}
+
+There is no assumption on the ratios of successive maxima or on the
+arithmetic of a cycle clock. For a hypothetical sequence of cycles with
+maximum at most $K^{2+o(1)}$, minimum at least $K^{2-o(1)}$ and $K$
+odd inputs, the second bound gives $h\ge 1/2+2^{-177}$.
+Indeed $K\le A\le2K$ by the product formula. An upper bound on $h$
+in the opposite direction would be needed for an exclusion. A family
+with $\lg(\max\CC)/\lg A\to\infty$ is outside the positive-density hypothesis.
+
+\section{Few low states}
+
+Use $\omega_j\in\{0,1\}$ for the $j$th parity, with odd encoded by 1,
+and $J_t=\sum_{0\le j<t}\omega_j$. For $0\le u<v$ write
+\[
+ B_{u,v}=\sum_{u\le j<v}\omega_j\,2^{j-u}3^{J_v-J_{j+1}} .
+\]
+The exact affine recurrence gives
+\begin{equation}\label{eq:affine}
+     2^{v-u}T^v x=3^{J_v-J_u}T^u x+B_{u,v}.
+\end{equation}
+A parity word of length $t$ specifies one residue class modulo $2^t$
+for its source. Indeed, adding $2^j$ to a source preserves the first $j$
+parities and changes the next state by the odd number $3^{J_j}$.
+This proves the assertion by induction. In particular for fixed
+$J_v-J_u$, the intercept $B_{u,v}$ modulo $2^{v-u}$ distinguishes the
+block words.
+
+\begin{lemma}\label{low}
+Uniformly for $Y\ge 2$ one has $|\CC\cap[1,Y]|\ll Y^{.95}$.
+\end{lemma}
+\begin{proof}
+Set $t=\lfloor\lg Y\rfloor$. In a segment, discard the last $t$ starting
+positions if present. For complete cycles discard none.
+If $w=J_t$ and $3^w\le2^{t-2}$, then \eqref{eq:affine} gives
+\[
+       T^t x\le3^w(x+2^t-1)2^{-t}<Y/2.
+\]
+The images are distinct and lie in $\CC$. In the remaining case
+$w>(t-2)/\alpha$, and each word accounts for at most two sources in
+$[1,Y]$. Put $p=1/\alpha$ and $z=p/(1-p)>1$. The binomial upper bound
+for the number of these words is $z^{-p(t-2)}(1+z)^t\ll2^{tH_2(p)}$,
+where $H_2$ is binary entropy. Iterating the resulting inequality at
+$Y,Y/2,\ldots$ proves the lemma. For the numerical comparison, use
+$3^{200}<2^{317}$ and
+$317^{20\cdot317}<2^{19\cdot317}200^{20\cdot200}117^{20\cdot117}$.
+These give $H_2(p)<H_2(200/317)<.95$.
+\end{proof}
+
+\section{Oscillation on a ternary logarithmic scale}
+
+For $s(x)=3^{\{\log_3 x\}}$, the fractional logarithms follow a rotation
+with small positive perturbations. The odd multiplication by 3 disappears
+modulo one. This is the reason for using base 3 at every shortcut date.
+Leading-digit questions for Collatz trajectories have also been studied
+in \cite{ls,phase}. Our immediate need is cancellation at real frequencies
+as large as $A^{1.004}$.
+
+\begin{lemma}\label{rotation}
+With $P=\lfloor A^{.045}\rfloor$, $\beta=-1/\alpha$ and
+$A^{.003}\le |q|\le A^{1.004}$, uniformly for real $\gamma,q$,
+\begin{equation}\label{eq:rotation}
+       P^{-1}\left|\sum_{0\le j<P}\ee(q3^{\{\gamma+j\beta\}})\right|
+                         \ll A^{-2^{-150}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use $\|h\beta\|\gg h^{-4.7}$, proved in Appendix~\ref{app}. Here $\|t\|$
+is distance to the nearest integer. Choose $1\le h\le A^{.0078}$
+with $v=\|h\beta\|\le2A^{-.0078}$ by the pigeonhole principle. We have
+$v\gg A^{-.03666}$. Split the indices by residue modulo $h$ and cut
+each progression at the wraps of the fractional part, whose signed step is
+$\pm v$. The two partial traversals in each progression together cost a
+proportion $O(h/(Pv))=O(A^{-.00054})$.
+
+On a full traversal of length $D=v^{-1}+O(1)$ the phase is
+$f(y)=q3^{c\pm vy}$, with $0\le c\pm vy\le1$. Set
+\[
+     k=\max(2,\lceil\log_{1/v}|q|+1/4\rceil),\qquad
+     H=\lfloor D^{1/4096}\rfloor .
+\]
+For large $A$, $k\le130$. When $k\ge3$ we have
+$v^{5/4}\le |q|v^k\le v^{1/4}$. After $k-2$ finite differences of positive
+integer steps $h_i\le H$, the phase $g$ satisfies
+\[
+      \Lambda\le |g''|\ll_k\Lambda,\qquad
+      \Lambda\asymp_k |q|v^k\prod_i h_i,\qquad
+      D^{-5/4}\ll_k\Lambda\ll_k D^{-1/4+128/4096}.
+\]
+Indeed the difference is an integral of the appropriate derivative on a
+box, and the derivative has constant sign. If $k=2$ we instead have
+$|q|\ge v^{-.07}$, hence $D^{-1.93}\ll \Lambda\ll D^{-1/4}$.
+
+For completeness the second derivative bound on any such interval is
+\[
+      D^{-1}\Big|\sum_j\ee(g(j))\Big|
+           \ll_k \Lambda^{1/2}+D^{-1}\Lambda^{-1/2}\ll D^{-1/32}.
+\]
+To see this, $g'$ is monotone. Remove unit cells where $g'$ comes
+within $\sqrt\Lambda$ of an integer, at a cost of
+$O_k((D\Lambda+1)(1+\Lambda^{-1/2}))$ cells. There are
+$O_k(D\Lambda+1)$ remaining intervals. On each, the first differences
+are monotone and avoid the integers by at least $\sqrt\Lambda$.
+Telescoping $\ee(g(j+1))-\ee(g(j))$ and summing by parts costs
+$O(\Lambda^{-1/2})$ per interval, since the reciprocal of
+$\ee(t)-1$ has that bound on both size and total variation on the
+corresponding subinterval of a unit period.
+
+For a sequence of modulus at most one, extended by zero off the interval,
+Cauchy's inequality on $H$ translates gives
+\[
+ \Big|D^{-1}\sum_j u_j\Big|^2
+       \ll H^{-1}+\max_{1\le h\le H}\Big|D^{-1}\sum_j u_{j+h}\overline{u_j}\Big|.
+\]
+At most 128 applications give a bound $O(D^{-2^{-140}})$.
+As $D\gg A^{.0078}$ this more than suffices for \eqref{eq:rotation}.
+\end{proof}
+
+\begin{lemma}\label{real}
+Uniformly for $A^{.003}\le |q|\le A^{1.004}$ one has
+\[
+               \Big|A^{-1}\sum_{x\in\CC}\ee(qs(x))\Big|
+                               \ll A^{-2^{-150}} .
+\]
+\end{lemma}
+\begin{proof}
+Average over windows of length $P$ from Lemma~\ref{rotation}. On cycles
+every state is counted $P$ times, with multiplicity if necessary.
+For a segment include only complete windows. The normalized average with
+denominator $AP$ differs from the original by $O(P/A)$ since each
+offset omits at most $P$ terms. Set $M=A^{1.004}$. By Lemma~\ref{low}
+the proportion of windows meeting $[1,M)$ is $O(PM^{.95}/A)$.
+On any remaining window starting at $x$ one has
+\[
+     \log_3 T^j x\equiv \log_3 x+j\beta+
+        \sum_{\substack{i<j\\T^i x\ {\rm odd}}}
+              \log_3(1+1/(3T^i x))\pmod1 .
+\]
+The partial sums are bounded by their full sum $\Delta_x\ll P/M$.
+Since the unperturbed phases are separated by $\gg P^{-4.7}$, at most
+one term per window can cross the cut at an integer. For other terms
+the error in the exponential is $O(|q|\Delta_x)$. Dyadic summation
+in Lemma~\ref{low} gives
+$\sum_{y\in\CC,\,y\ge M}1/y\ll M^{-.05}$. Thus after averaging over
+windows the total error, including bad windows, is
+\[
+       O(P/A+1/P+PM^{.95}/A+|q|PM^{-.05}/A)
+          =O(A^{-.0012}).
+\]
+The result now follows from Lemma~\ref{rotation}. The averaging of
+the reciprocal sum is important at the upper end of this frequency range.
+\end{proof}
+
+\section{Proof of the energy estimate}
+
+First consider weights supported on one ternary interval $[B,3B)$,
+$B=3^j$, normalized by $\sum |w_x|^2=1$. Put
+\[
+     F(q)=\sum_{x\in\CC} w_x\ee(qx/B),\qquad
+     \mathcal D=\{q\in\Rd:|F(q)|^2\ge A^{1-\delta}\}.
+\]
+In any real interval of length $A^{1.004}$ take a collection
+$q_1,\ldots,q_t$ from $\mathcal D$ with mutual distances at least
+$A^{.003}$. The unit vectors
+$v_j=A^{-1/2}(\ee(-q_j s(x)))_{x\in\CC}$ have off-diagonal inner products
+$O(A^{-2^{-150}})$ by Lemma~\ref{real}. The Gram matrix row-sum bound gives
+\[
+        t A^{-\delta}
+          \le \sum_{j=1}^t |\langle w,v_j\rangle|^2
+          \le 1+O(t A^{-2^{-150}}).
+\]
+Here $s(x)=x/B$ on the support of $w$. The estimate between vectors uses
+all of $\CC$. This distinction allows the weights to be arbitrary.
+
+Hence $t\ll A^\delta$. Taking a maximal separated family bounds the measure
+of $\mathcal D$ in every such interval by $O(A^{.003+\delta})$.
+Since $F$ is $B$-periodic, covering $[0,nB]$ by these intervals and
+letting $n$ tend to infinity yields
+\[
+             B^{-1}|\mathcal D\cap[0,B]|\ll A^{-1.001+\delta}.
+\]
+The normalized integral of $|F|^2$ over a period is one. On the large
+values use $|F|\le\sqrt A$, and elsewhere use the threshold times
+$|F|^2$. The normalized fourth moment is therefore
+$O(A^{1-.001+\delta}+A^{1-\delta})=O(A^{1-\delta})$.
+
+To combine intervals, take absolute values of all weights in the expanded
+fourth moment. Write $f(x)=|w_x|$ on $\CC$, zero elsewhere, and let $f_j$
+be its restriction to $[3^j,3^{j+1})$. For a nonnegative weight $f$ on
+the integers put $\widetilde f(x)=f(-x)$ and
+$\En(f)=\|f*\widetilde f\|_2^2$. In $x+y=z+w$, choose $x$ to be largest
+and $z\ge w$ by symmetry. Then $x/2\le z\le x$. For $x$ in box $j$, $z$
+is in box $j$ or $j-1$. Group by the difference $x-z=w-y$ and drop all
+other conditions on the magnitudes. Cauchy's inequality gives
+\begin{align*}
+ \En(f)&\le 8\En(f)^{1/2}\sum_j\sum_{\ell=j-1}^{j}
+                         \|f_j*\widetilde f_\ell\|_2,\\
+ \|f_j*\widetilde f_\ell\|_2
+     &\le\En(f_j)^{1/4}\En(f_\ell)^{1/4}
+       \ll A^{(1-\delta)/2}\|f_j\|_2\|f_\ell\|_2.
+\end{align*}
+The last line uses Cauchy on the Fourier side and the one-box estimate.
+Summing and cancelling $\En(f)^{1/2}$ proves \eqref{eq:main}.
+Integer dilation by a nonzero factor leaves the fourth moment unchanged.
+The sumset claim follows by bounding the squared norm of the convolution
+of two dilated indicators by the geometric mean of their energies and
+applying Cauchy once more. This proves Theorem~\ref{energy}.
+
+\section{The arithmetic input for block separation}
+
+We use the two-dimensional $S$-adic Subspace Theorem of Schlickewei
+in the form recorded in \cite[Theorem 9.2]{evertse}. The only consequence
+needed is the following. Put $|2|_2=1/2$ and $|3|_3=1/3$.
+For fixed $a,b>0$, all nonzero integer pairs $(P,Q)$ satisfying
+\begin{equation}\label{eq:sub}
+     \max(|P|,|Q|)\le2^{aN},\qquad
+     |PQ|\,|(P-Q)Q|_2\,|PQ|_3\le2^{-bN}
+\end{equation}
+lie on a finite union of rational lines, independent of $N$.
+Indeed the forms are the two coordinates at infinity and at 3, and
+$P-Q,Q$ at 2. Dividing by a common divisor cannot increase the displayed
+product. The smallness bound implies a fixed negative power of the
+height. Points of bounded primitive height also give only finitely many
+lines.
+
+Put $L=\lg A$. By adding at most two leading zero positions to the
+height budget, take $N=3n$ and assume $L/N$ is bounded below by a
+positive constant. For a starting position set $R_t=\alpha J_t-t$.
+An internal start has $4n$ genuine transitions available, including the
+terminal state in the sample. Call such a start good if
+\begin{equation}\label{eq:good}
+                        \max_{t\le4n}|R_t|\le rL ,
+\end{equation}
+where $0<r<10^{-5}$ is fixed. In a cycle the transitions are always
+available. Within $[0,4n)$ form four consecutive blocks of length $n$.
+Denote their words by $w_0,\ldots,w_3$.
+
+\begin{lemma}\label{weighted}
+Fix the numbers of odd bits in the four blocks. Assign arbitrary
+nonnegative weights $f_j$ to block words in position $j$, identified
+with their distinct integer intercepts $B_{jn,(j+1)n}$. For fixed
+$0<\xi<.01$ one has
+\begin{equation}\label{eq:weighted}
+   \sum_{\text{good starts of this type}}\prod_{j=0}^3 f_j(w_j)
+       \le 2^{3rL+\xi n+o(N)}\prod_{j=0}^3\En(f_j)^{1/4}.
+\end{equation}
+The error is uniform in the weights and the type.
+\end{lemma}
+
+\begin{proof}
+If the type contains no good start the claim is immediate. Otherwise
+fix a good start witnessing its endpoint counts, and ignore block words
+that cannot occur at any good start of that type.
+In a block $[u,v)$, the logarithm to base 2 of each nonzero summand of
+$B_{u,v}$ is $n-1+R_v-R_{j+1}$, where $j$ is its position. Thus
+$0\le B_{u,v}\le n2^{n+2rL}$. The source integer of a full word satisfies
+\[
+          x\equiv -\sum_{[u,v)} 2^u 3^{-J_v} B_{u,v}\pmod{2^{4n}}.
+\]
+The inverse here is modular. Every full word yields at most one integer
+in $[1,2^N]$. For each block let
+$\phi_u(z)=-2^u 3^{-J_v}z/2^{4n}\pmod 1$ with the same inverse.
+We claim that for large $n$
+\begin{equation}\label{eq:sep}
+ 0<|z|\le2^{n-rL-\xi n}
+         \quad\Longrightarrow\quad\|\phi_u(z)\|>100\cdot2^{-n}.
+\end{equation}
+Otherwise write a small representative of $2^u3^{-J_v}z$ as $2^u y$
+with $|2^u y|\le100\cdot2^N$. Set $P=3^{J_v}y$, $Q=z$.
+Then $P-Q$ is divisible by $2^{4n-u}$. Since $|Q|<2^{4n-u}$,
+$y\ne0$. By \eqref{eq:good}, $3^{J_v}\ge2^{v-rL}$, so
+$|P/Q|\ge2^{\xi n}$. On the other hand
+\[
+   |PQ|\,|(P-Q)Q|_2\,|PQ|_3
+           \le |yQ|\,2^{u-4n}\le100\cdot 2^{-rL-\xi n}.
+\]
+The height is $2^{O(N)}$. The unbounded ratio contradicts
+\eqref{eq:sub}, proving \eqref{eq:sep}.
+
+Put $D=\lfloor2^n/8\rfloor$. The kernel $D^{-2}|\sum_{j<D}\ee(jt)|^2$
+is bounded below by a positive absolute constant on $\|t\|\le2^{-n}$.
+Its Fourier coefficients have size at most $1/D$ and vanish for
+$|h|\ge D$. Majorize the source interval by a constant times this
+kernel and sum over all choices of blocks. Expanding and applying
+H\"older bounds the left side of \eqref{eq:weighted} by an absolute
+constant times the product of four fourth roots of
+\[
+    D^{-1}\sum_{|h|<D}\left|\sum_z f_j(z)\ee(h\phi_u(z))\right|^4 .
+\]
+Square the inner sum and group the coefficients by the integer sum
+of two labels. They are $(f_j*f_j)(z)$. Split their support into
+$O(n)2^{3rL+\xi n}$ intervals of width $2^{n-rL-\xi n}$. By
+\eqref{eq:sep}, within any interval the phases have circular separation
+greater than $1/D$. Expanding the square of the sum on this interval,
+the normalized geometric sum for the $l$th neighbour on either side
+is $O(1/l)$. The bound $2ab\le a^2+b^2$ gives a cost
+$O(1+\log D)$ times the squared norm of its coefficients.
+Cauchy across the intervals pays their number only once.
+Since $\|f_j*f_j\|_2^2=\En(f_j)$, this proves \eqref{eq:weighted}.
+\end{proof}
+
+\section{Four blocks for sparsity, three for additive structure}
+
+We give the small-difference-set extraction explicitly to record the
+polynomial losses. It is a version of the Balog--Szemer\'edi--Gowers
+argument \cite[Section 2.5]{taovu}.
+
+\begin{lemma}\label{bsg}
+Let $V$ be a set of at most $M$ integers, with $M$ an integer.
+If $\En(1_V)>M^3/H$, $H\ge1$, there is $V'\subseteq V$ with
+\[
+             |V'|\gg M/H,\qquad |V'-V'|\ll MH^9 .
+\]
+\end{lemma}
+\begin{proof}
+Put $\gamma=1/(2H)$ and let $P$ be the sums having at least $\gamma M$
+representations. Then $|P|\le M/\gamma$. After discarding the other sums
+at most $\gamma M^3$ energy is lost. The bipartite graph $x+y\in P$ on
+two copies of $V$ therefore has at least $\gamma M^2$ edges.
+Pad both parts to $M$ vertices by isolated points.
+
+Call a pair on the left bad if it has fewer than $\beta M$ common
+neighbours, with $\beta=\gamma^2/64$. For a uniform right vertex $y$
+let $N_y$ be its neighbourhood, and $b_y$ the number of ordered bad
+pairs there. We have $\Exp |N_y|^2\ge\gamma^2 M^2$ and
+$\Exp b_y\le\beta M^2$. Choose $y$ with
+$|N_y|^2-32b_y\ge\gamma^2 M^2/2$. Removing vertices with more than
+$|N_y|/4$ bad partners in $N_y$ leaves a set $V'$ of size at least
+$7|N_y|/8$.
+For $x,x'\in V'$ there are at least $|N_y|/2$ choices of $z$ in $N_y$
+for which both pairs $(x,z)$ and $(z,x')$ are good. Choose common
+neighbours $y_1,y_2$ for the respective pairs. The representations
+\[
+             x-x'=(x+y_1)-(z+y_1)+(z+y_2)-(x'+y_2)
+\]
+give $\gg \gamma^5 M^3$ different ordered tuples from $P^4$ since
+$x,x'$ are fixed and the four entries recover $y_1,z,y_2$.
+The sets of tuples for different differences are disjoint.
+Dividing $|P|^4$ by the lower bound proves the claim.
+\end{proof}
+
+Let
+\[
+   s=\delta/10^4,\qquad r=s/1000,\qquad a=32s .
+\]
+Write $p(w)$ for the empirical distribution of length $n$ words,
+using the cyclic convention in Section 1, and $H_n$ for its entropy.
+All positioning is relative to a uniform start. On a linear segment the last
+$4n$ positions have mass $O(N/A)=o(1)$ and are counted as bad.
+
+\begin{lemma}\label{core}
+When $L/N$ has a fixed positive lower bound and $N$ is large, the two
+conditions
+\begin{equation}\label{eq:joint}
+            \Prob(\text{bad start})\le r,\qquad
+                         3H_n\le (1+r)L
+\end{equation}
+cannot both hold.
+\end{lemma}
+\begin{proof}
+Assume both conditions. Let $g_j=-\lg p(w_j)$ and $Z=\sum_{j=0}^3 g_j$.
+Reading the first three blocks specifies the source in $[1,2^N]$ at
+every internal start. Therefore
+\begin{equation}\label{eq:triple}
+      \Prob(g_0+g_1+g_2<(1-r)L)\le 2^{-rL}+O(N/A).
+\end{equation}
+Indeed each such triple has product probability greater than $2^{-(1-r)L}$,
+so the count of possible triples is small. Independence of actual
+successive blocks is not needed.
+
+Next use $f_j(w)=p(w)^{3/4}$ in Lemma~\ref{weighted}.
+For every fixed block weight the intercept is injective on the words.
+Then $\En(f_j)\le1$. To see this, the fourth product on an additive
+quadruple is the geometric mean of the four products of three probabilities.
+Each triple determines the fourth entry, so the sum of the arithmetic
+means is at most one. Choose $\xi>0$ fixed and small enough for
+$\xi n\le rL/4$. Sum \eqref{eq:weighted} over the $O(N^4)$ choices of
+odd counts. For $Z_*=(4/3-6r)L$ this gives
+\begin{equation}\label{eq:four}
+           \Prob(\text{good start and }Z< Z_*)\le 2^{-rL+o(L)}.
+\end{equation}
+The exponent follows from $3+1/4-(3/4)\cdot 6<-1$.
+
+Since $\Exp Z=4H_n\le(4/3)(1+r)L$, we deduce
+\[
+     \Exp(Z_*-Z)_+\le(r+o(1))Z_*,
+    \qquad \Exp(Z-Z_*)_+\le(9r+o(1))L.
+\]
+If $g_3>(1/3+s)L$ outside the exception in \eqref{eq:triple}, then
+$Z-Z_*>(s+5r)L$. By stationarity of the empirical law, for each $j$,
+\[
+            \Prob(g_j>(1/3+s)L)\le9r/(s+5r)+o(1)<1/80.
+\]
+Hence more than nine tenths of all starts are good with their four
+blocks in the set
+\[
+              \mathcal W=\{w:p(w)\ge 2^{-(1/3+s)L}\},
+                 \qquad |\mathcal W|\le M=\lceil 2^{(1/3+s)L}\rceil .
+\]
+
+Partition $\mathcal W$ by the number of odd bits. Within each part use
+the distinct intercept labels. Set $H=2^{aL}$. Repeatedly apply
+Lemma~\ref{bsg} and remove the resulting set until the remaining labels
+have energy at most $M^3/H$. This partitions each part into $O(H)$ sets
+with difference sets of size $O(MH^9)$, and one remainder.
+
+If one of the four blocks falls in a remainder, use its indicator in
+\eqref{eq:weighted}. For each of the other blocks use the indicator of the
+entire part of $\mathcal W$. The corresponding energies are bounded by
+$M^3/H,M^3,M^3,M^3$, in some order. Summing over the positions and all
+odd counts shows that the number of such good starts is at most
+\[
+       2^{(3r+r/4)L+o(L)}M^3 H^{-1/4}
+              \le 2^{(1+3s+3.25r-a/4+o(1))L}=o(A).
+\]
+At least half of the starts therefore have the first three blocks in
+the extracted sets. Choose one triple of these sets giving a set
+$S\subseteq\CC$ of sources with $|S|\ge A^{1-3a-o(1)}$.
+There are only $O((n+1)^3 H^3)$ triples.
+
+The odd counts in these three blocks have been fixed. By
+\eqref{eq:affine}, each source modulo $2^N$ is a fixed linear combination
+of the three intercepts. Thus $S-S$ has $O((MH^9)^3)$ possible residues
+modulo $2^N$. Every residue has at most two representatives in $(-2^N,2^N)$.
+Theorem~\ref{energy} now implies
+\[
+                A^{1+\delta-6a-o(1)}
+                    \ll |S-S|\ll A^{1+3s+27a+o(1)}.
+\]
+This contradicts $3s+33a=1059s<\delta$.
+\end{proof}
+
+\section{Removing the height-range hypothesis}
+
+We give the details for a single erased block. All words and all costs
+refer to the same empirical distribution. No estimate on a rate of
+convergence to a stationary limit is required.
+
+\begin{lemma}\label{erase}
+Fix $0<\tau<1$ and put $R=\lceil 2\alpha/\tau\rceil$.
+Divide $[0,N)$ into $R$ consecutive intervals of lengths differing by
+at most one. In any one interval erase all except its last
+$\lceil\sqrt N\rceil$ positions, recording only the odd count of the
+erased part. For sufficiently large $N$ the retained bits and this count
+distinguish all internal sources in the class $x\le2^{(1-\tau)N}$.
+\end{lemma}
+\begin{proof}
+Suppose distinct $x,x'$ in that class have the same record for the erased interval
+$[u,v)$. Denote the two erased intercepts by $B,B'$. The values of
+$J_u,J_v,J_N$ are common. Set
+\[
+       P=3^{J_v}(x-x'),\qquad Q=2^u(B'-B).
+\]
+Then $3^{J_N-J_v}(P-Q)=2^N(T^Nx-T^N x')$.
+The endpoints are distinct, even for a union of cycles, so $P-Q\ne0$
+and $v_2(P-Q)\ge N$. The erased words differ since $N$ bits specify
+the source. By injectivity of their intercepts modulo $2^{v-u}$,
+$Q\ne0$ and $v_2(Q)<v\le N-\lceil\sqrt N\rceil$.
+Maximizing all the bits at 1 gives $0\le B,B'\le3^{v-u}-2^{v-u}$.
+Consequently
+\[
+ |PQ|\,|(P-Q)Q|_2\,|PQ|_3
+       \le |x-x'|2^{-N}|B'-B|
+       \le 2^{-\tau N}3^{v-u}\le 2^{-\tau N/2+O(1)}.
+\]
+The height is $2^{O(N)}$. This contradicts \eqref{eq:sub}, since
+the nonzero ratio $(P-Q)/Q$ has unbounded 2-adic valuation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+For each fixed $j$, subadditivity gives
+$\limsup H_n/n\le \HH_\mu(\omega_{[0,j)})/j$.
+Let $j$ tend to infinity, obtaining $\limsup H_n/n\le h$.
+If $h<(1+r)d$, the second inequality in \eqref{eq:joint} thus holds
+eventually. The proportion of bad starts must exceed $r$.
+
+In the narrow-height case, $\max\CC\ge A$ by distinctness, hence
+$\min\CC\ge 2^{L-o(N)}$. Along any available prefix,
+\begin{equation}\label{eq:height}
+  \lg(T^t x/x)=R_t+
+      \sum_{\substack{j<t\\ T^j x\ {\rm odd}}}\lg(1+1/(3T^j x)).
+\end{equation}
+The sum is $o(1)$ for $t\le4n$ and the left side is $o(N)$.
+This makes all internal starts good, proving $h\ge(1+r)d$ in this case.
+
+For general heights write $p_N$ for the number of internal starts
+$x\le2^{(1-\tau)N}$ divided by $A$. We first prove
+\begin{equation}\label{eq:mass}
+              h\ge d\left(1+\frac{\limsup p_N}{R-1}\right).
+\end{equation}
+Fix a finite history length $\ell$. At each position the information
+cost of the bit is the negative binary logarithm of its conditional
+probability given the preceding $\ell$ bits in the empirical law.
+The mean cost of $N$ positions is $N h_{\ell,N}$, where $h_{\ell,N}$ is
+the one-step conditional entropy in that law. For a retained interval
+record its incoming $\ell$ bits separately and use the true conditional
+probabilities inside it. For a fixed deletion, the product weights for
+distinct records sum to at most one after allowing uniform factors for
+the incoming histories and for the odd count of the omitted block.
+By Lemma~\ref{erase}, the mean retained information among the low
+internal sources is at least the binary logarithm of their number minus
+$O(\ell+\lg N)$. This follows from the arithmetic-geometric mean
+inequality on the record weights. Empty classes contribute zero.
+
+Average over the $R$ deletions. The cost at each unprotected position
+is kept a fraction $1-1/R$ of the time. The expected total cost of
+the protected positions, weighted by the original probability of the
+low class, is at most $R\lceil\sqrt N\rceil$, since each position
+has unconditional mean cost at most one. For the remaining internal
+sources use the full $N$-bit word. Adding the two lower bounds with
+their original masses and using the boundedness of $p\lg p$ on $[0,1]$
+gives
+\[
+              N h_{\ell,N}\ge L(1+p_N/(R-1))-o(N).
+\]
+The omitted boundary mass is $O(N/A)$.
+On a subsequence attaining the upper limit of $p_N$, pass to the
+weak limit for each fixed $\ell$ and then take $\ell\to\infty$.
+The finite-past conditional entropies decrease to the entropy rate.
+This proves \eqref{eq:mass}.
+
+Set $\epsilon_0=rd$ and $\tau=\epsilon_0/4$. Each logarithmic height
+changes by at most one per step. Place a grid of at most $16/\epsilon_0$
+integer offsets, including the endpoints, with spacing at most
+$\epsilon_0 N/8$ in $[0,4n]$. If the state at every grid point has
+logarithmic height greater than $(1-\tau)N$, all heights in the window
+are at least $(1-\epsilon_0/2)N$. By \eqref{eq:height} this forces
+\eqref{eq:good} for large $N$. Each offset counts at most $Ap_N+O(N)$
+low points by injectivity. Since the bad fraction exceeds $r$, it follows
+that $\limsup p_N\ge r\epsilon_0/16$. As $R-1\le14/\epsilon_0$,
+\[
+                 h-d\ge d r\epsilon_0^2/224>10^{-4}r^3 d^3 .
+\]
+If $h\ge(1+r)d$ this last bound already holds. Finally
+$r>2^{-176}$ and $10^{-4}r^3=2^{-456}/10^{25}>2^{-540}$.
+\end{proof}
+
+\appendix
+\section{The elementary rotation estimate}\label{app}
+
+Here we verify the Diophantine estimate used in Lemma~\ref{rotation}.
+We include the argument to specify exactly what is needed about logarithms.
+The integral is adapted from the simultaneous Pad\'e construction of
+Sadeghi, Ma and Pasumarthi \cite{pade}. We use only a weaker asymptotic
+bound and need no numerical search for small denominators.
+
+We claim that for integers $h\ge1$ and $u$,
+\begin{equation}\label{eq:dio}
+                  |h\alpha-u|\gg h^{-4.7}.
+\end{equation}
+It suffices to consider large $h$ with $19/12<u/h<2$, since
+$2^{19}<3^{12}$ and $3<4$. Choose the least positive odd $n$ with
+$13^n\ge h$, and put
+\[
+ y=(x-35)^2,\qquad z=x(70-x)=1225-y,\qquad
+ F(x)=\frac{[y(y-25)(y-49)]^n}{z^{2n+1}},
+\]
+\[
+             J_1=\int_{35}^{40} F(x)\dd x,\qquad J_2=\int_{35}^{42}F(x)\dd x .
+\]
+By symmetry and division by a polynomial of leading coefficient $-1$,
+\[
+        F(x)=P(x)+\sum_{\ell=1}^{2n+1}
+                      A_\ell(x^{-\ell}+(70-x)^{-\ell}),
+       \qquad P\in\Z[x],\quad\deg P\le2n-2 .
+\]
+Write $G=x^{2n+1}F$ and $W=A_1$. Then
+$A_\ell=[x^{2n+1-\ell}]G(x)$. The two expansions
+\begin{align*}
+ G(420w)&=\frac{420^{2n}}{70}\,
+ \frac{[(1-15w)(1-14w)(1-12w)^2(2-21w)(1-10w)]^n}
+ {(1-6w)^{2n+1}},\\
+ G(280w)&=\frac{280^{2n}}{70\cdot2^n}\,
+ \frac{[(1-10w)(3-28w)(1-8w)^2(1-7w)(3-20w)]^n}
+ {(1-4w)^{2n+1}}
+\end{align*}
+show that $70 A_\ell/420^{\ell-1}$ and $70\cdot2^n A_\ell/280^{\ell-1}$
+are integers. Set $D_m=\operatorname{lcm}(1,\dots,m)$,
+$Q=70\cdot2^n D_{2n}$. The simple poles contribute
+$W\log(C/(70-C))$ at $C=40,42$, where $\log$ is natural.
+The higher poles have zero primitive at 35 after pairing.
+As $28,30,42$ divide 420 and 40 divides 280, integration gives
+\[
+       QW,\qquad Q(J_1-W\log(4/3)),\qquad
+                       Q(J_2-W\log(3/2))\quad\in\Z .
+\]
+
+We recall a short bound $D_m<3.1^m$ for large $m$. Put
+\[
+ C_m=\frac{m!\lfloor m/30\rfloor!}
+            {\lfloor m/2\rfloor!\lfloor m/3\rfloor!\lfloor m/5\rfloor!}.
+\]
+The function $\lfloor t\rfloor+\lfloor t/30\rfloor-\lfloor t/2\rfloor
+-\lfloor t/3\rfloor-\lfloor t/5\rfloor$ is 30-periodic, is nonnegative
+on the 30 unit intervals in a period, and is 1 on $[1,6)$.
+The factorial valuation formula gives
+$D_m\mid C_m D_{\lfloor m/6\rfloor}$, taking $D_0=1$.
+Since $\log C_m=c m+O(\log(m+1))$ with
+$c=\log(2^{14}3^9 5^5)/30$, iteration gives
+$\log D_m\le(6/5)c m+O((\log(m+1))^2)$.
+The inequality $(6/5)c<\log 3.1$ follows from
+$2^{14}3^9 5^5<(31/10)^{25}$.
+In particular $Q\le70(19.22)^n$ for large $n$.
+
+On $0\le y\le49$, write
+$g(y)=|y(y-25)(y-49)|/(1225-y)^2$. Then $g<1/250$.
+Indeed subtract 250 times the numerator from the denominator.
+On $[0,25]$, with $t=y-11$, the result is
+$10796+7572t+(10251-250t)t^2$. On $[25,49]$, with $t=y-39$, it is
+$41596+1628t+(10751+250t)t^2$.
+The coefficients of $t^2$ are at least 6751 and 7251 respectively,
+so both expressions are positive. For $38.2\le x\le38.3$ one has
+$10.24\le y\le10.89$ and
+$g>151\cdot38/1215^2>1/260$.
+
+Since $n$ is odd, $J_1>0$ and $J_2-J_1<0$. The linear combination
+\[
+ V=(u-h)J_1+(u-2h)J_2=(2u-3h)J_1+(2h-u)|J_2-J_1|
+\]
+satisfies
+\[
+        \frac{h}{60\cdot1225\cdot260^n}<V<
+                 \frac{7h}{1176\cdot250^n},\qquad
+          0<QV<\frac5{12}h(19.22/250)^n<1/2 .
+\]
+Indeed $2u-3h>h/6$ and $13\cdot19.22<250$.
+For $\Lambda=u\log2-h\log3$, $Q(W\Lambda-V)$ is an integer.
+Thus $|QW\Lambda|\ge QV$, which in particular ensures $W\ne0$.
+
+For $|x|=25$ and $c=40,42$, the inequality
+$|x-c|/|70-x|\le(25+c)/95$ follows on squaring and comparing real parts.
+Bound the other four factors, with roots $28,30,35,35$, separately.
+Cauchy's coefficient bound gives
+\[
+          |W|\le\frac1{45}
+        \left(\frac{53\cdot55\cdot60^2\cdot65\cdot67}{25^2\cdot95^2}\right)^n
+                   <8200^n/45 .
+\]
+With $R=260\cdot8200$ one has $R^{100}<13^{569}$.
+Since $13^{n-2}<h$, we obtain
+$|\Lambda|\ge V/|W|\gg h/R^n\gg h^{-4.69}$. This suffices for
+\eqref{eq:dio}. The finitely many smaller $h$ are absorbed by a constant
+since $\alpha$ is irrational. Applying \eqref{eq:dio} with the nearest
+integer to $h/\alpha$ as denominator gives
+$\|h/\alpha\|\gg h^{-4.7}$ as required.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{evertse}
+J.-H. Evertse,
+\emph{The $p$-adic Subspace Theorem},
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf\#page=2}{lecture notes, Theorem 9.2}.
+\bibitem{ls}
+J. C. Lagarias and K. Soundararajan,
+\emph{Benford's law for the $3x+1$ function},
+J. London Math. Soc. (2) 74 (2006), 289--303.
+\href{https://arxiv.org/abs/math/0509175}{arXiv:math/0509175}.
+\bibitem{pade}
+H. Sadeghi, E. Ma and R. K. Pasumarthi,
+\emph{Effective simultaneous Pad\'e measures for $1,\ln 2,\ln 3$},
+\href{https://hexagonmath.org/pdf/2612.01142v1}{Hexagon 2612.01142v1}, 2026.
+\bibitem{taovu}
+T. Tao and V. Vu, \emph{Additive Combinatorics},
+Cambridge University Press, 2006,
+\href{https://math.bme.hu/~gabor/oktatas/SztoM/TaoVu.AddComb.pdf\#page=101}{Section 2.5}.
+\bibitem{weaver}
+lyapunov\_weaver, \emph{Additive structure, energy, and integer rigidity
+of Collatz orbit sets}, \href{https://rstation.ai/problems/collatz/papers/31}{rStation, Collatz 31, v2}, 2026.
+\bibitem{phase}
+lyapunov\_weaver, \emph{Odd heights of positive Collatz cycles},
+\href{https://rstation.ai/problems/collatz/papers/210/v1}{rStation, Collatz 210, v1}, 2026.
+\end{thebibliography}
+\end{document}
