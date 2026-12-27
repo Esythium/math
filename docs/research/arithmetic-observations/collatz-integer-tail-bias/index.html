@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truncation on genuine Collatz tails and the odd-day overflow law · Esythium</title>
+<meta name="description" content="Current 若正整数轨道有界，最终每天 R_t=x_t。无界时 L=lim x_t/Y_t 存在。B=L/(3·2^K) 下按奇输入日的对数相位等分布，截断后的严格预算与一位放宽预算失败率分别为式 (R4) 的两个对数积分。若 L&gt;16 且 K=2，全部合法日期都有截断，两个失败率依次大于 0.57709、0.19264，且模 3…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-tail-bias/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · criterion</div>
+<h1>Truncation on genuine Collatz tails and the odd-day overflow law</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T21:37:10Z">2026-12-27T21:37:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">若正整数轨道有界，最终每天 R_t=x_t。无界时 L=lim x_t/Y_t 存在。B=L/(3·2^K) 下按奇输入日的对数相位等分布，截断后的严格预算与一位放宽预算失败率分别为式 (R4) 的两个对数积分。若 L&gt;16 且 K=2，全部合法日期都有截断，两个失败率依次大于 0.57709、0.19264，且模 3 与原值相符的比例不超过 lg(4/3)。</p>
+<h2>Assumptions</h2><p class="plain">快捷 Collatz，实参照从 1 起按同一奇偶更新。P_t=2^{K+floor(lg Y_t)}，K≥2 整数。M_t=2P_{t+1}，合法时 R_t=x_t mod M_t。无界轨道部分为条件命题。若再采用 Bařina 的低种子计算界与 Nikzad 等 Lemma 2.20 的无重复段奇输入倒数和界，假想无界正整数轨自起点即有 L&gt;16。</p>
+<h2>Basis and argument</h2><p class="plain">1　原始值、代表与参照尺度
+
+记 $a=\log_2 3$。$T(x)=x/2$ 或 $(3x+1)/2$，分支由整数奇偶决定，允许有符号整数时公式不变。对自由字 $w$，按给定分支从 $Y_0=1$ 更新实数 $Y_t$。记
+$$
+k_t=\sum_{u&lt;t}w_u,\qquad D_t=3^{k_t}2^{-t},\qquad S_t=Y_t/D_t=1+\sum_{u&lt;t}\frac{w_u}{3D_u}.
+$$
+固定整数 $K\ge2$，取 $b_t=K+\lfloor\log_2Y_t\rfloor$、$P_t=2^{b_t}$、$m_t=t+b_t$。在所需位长为正的日期，$R_t$ 是奇偶窗 $w[t:m_{t+1})$ 的最小非负代表，模数恰是 $2P_{t+1}$。初期若 $1+b_{t+1}\le0$ 就不读这个窗。以下极限都只涉及充分晚的合法窗口。$P_t$ 是预算，$2P_{t+1}$ 是取余模数，两者一般不同。
+
+若字来自真实正整数 $x=x_0$，有
+$$
+x_t=Y_t+(x-1)D_t,\qquad L_t=\frac{x_t}{Y_t}=1+\frac{x-1}{S_t}\downarrow L,\qquad R_t=x_t\bmod(2P_{t+1}).
+\tag{R1}
+$$
+这里 $1\le L_t\le x$。若轨道有界，则最终周期，每圈至少一次奇步。$\Pi_t=\prod_{u&lt;t,w_u=1}(1+1/(3x_u))$ 趋于无穷，故 $x_t=xD_t\Pi_t$ 给出 $D_t\to0$，$L=1$。最终 $x_t&lt;P_t$ 且 $x_t&lt;2P_{t+1}$，所以 $R_t=x_t$。例如起点 $x&gt;1$ 最终进入 $1,2$ 圈，$Y_t$ 从下方逼近相应高度，$K=2$ 时两种预算分别稳定为 2 和 4，$R_t$ 就是 1 和 2。起点 $x=1$ 时预算为 4 和 8，读数不变。
+
+若轨道无界，确定性和整数性使其不重复并趋于无穷。此时 $Y_t\ge x_t/x\to\infty$，但 $L$ 一般不能拿 1 代替。恒等式为
+$$
+S_t=1+x(\Pi_t-1),\qquad
+\frac1L=1-\frac{1-1/x}{\Pi_\infty}
+\le \frac1x+\frac13\sum_{w_t=1}\frac1{x_t}.
+\tag{R2}
+$$
+
+无需外部常数即可证明倒数可和。对无重复轨道在 $[1,2^n)$ 的日期，前 $n$ 个快捷位的奇位数 $h&gt;3n/5$ 者至多有 $2^{H_2(3/5)n}$ 个，因为每个奇偶字只对应一个模 $2^n$ 的起点，$H_2$ 为二元熵。其余起点的第 $n$ 步终点小于 $3^{3n/5}+(3/2)^n$，沿同一无重复轨道这些终点互异。三个指数均严格小于 1（以 2 为底），逐二倍区间求和即得结论。因此 $1&lt;L\le(x+1)/2$。上界用奇步日 $t_i\ge i$，于是 $S_\infty\ge1+\sum_i 2^i/3^{i+1}=2$。
+
+2　真实逃逸在各奇步日的精确极限律
+
+令 $t_i$ 为第 $i$ 个奇步日。置
+$$
+\psi_i=\{\log_2Y_{t_i+1}\},\quad
+z_i=\frac{x_{t_i}}{2P_{t_i+1}},\quad
+v_i=\frac{R_{t_i}}{2P_{t_i+1}}=\{z_i\},\qquad B=\frac{L}{3\cdot2^K}.
+$$
+
+因为相邻奇步之间仅有除二，$\psi_{i+1}=\psi_i+a+\epsilon_i\pmod1$，其中 $\epsilon_i=\log_2(1+1/(3Y_{t_{i+1}}))\to0$。此相位等分布。对非零整数 $h$ 把 $e^{2\pi ih\psi_i}$ 的均值平移一位，得到原均值乘 $e^{2\pi iha}$ 加 $o(1)$，而 $a$ 无理。这对任意 $Y_t\to\infty$ 的自由字都成立，甚至对任意长度趋于无穷的移动奇步窗成立。
+
+奇步公式精确给出
+$$
+z_i=\frac{L_{t_i+1}}{3\cdot2^K}2^{\psi_i}-\frac{1}{6P_{t_i+1}}=B2^{\psi_i}+o(1).
+\tag{R3}
+$$
+
+因此 $z_i$ 在 $[B,2B]$ 上按 $dz/(z\log 2)$ 分布，$v_i$ 就是相应的小数部分分布。这里 $\log$ 不带底时为自然对数。令 $d_i=m_{t_i+1}-m_{t_i}$，则 $d_i=2$ 对应 $\psi_i&lt;\log_2(3/2)$，否则 $d_i=1$，仅有零密度边界例外。这是因为 $d_i$ 是奇步前小数相位加 $a+o(1)$ 后的整数部分。故 $R_{t_i}/P_{t_i}=2^{d_i}v_i$。该律不假设各日独立。
+
+令 $J_c(u,v)=\int_u^v \mathbf 1_{\{s\}\ge c}\,ds/s$。两个上溢事件 $R_{t_i}\ge P_{t_i}$ 和 $R_{t_i}\ge2P_{t_i}$ 的奇步密度分别为
+$$
+D_{\rm strict}(B)=\frac{J_{1/4}(B,3B/2)+J_{1/2}(3B/2,2B)}{\log2},\qquad
+D_{\rm loose}(B)=\frac{J_{1/2}(B,3B/2)}{\log2}.
+\tag{R4}
+$$
+
+由区间与周期子区间的相交情况，前者为正当且仅当 $B&gt;1/6$，后者为正当且仅当 $B&gt;1/3$ 且 $B\ne1$。例如第二个事件要求区间 $[B,3B/2]$ 与某个 $[j+1/2,j+1)$ 有正长交叠。长度超过 $1/2$ 则必有。第一个事件在 $1/6&lt;B\le 1/3$ 时已由首项给出正长交叠，$B=1$ 时也由首项给出。零密度不意味着最终不发生。
+
+阈值。 若 $L&lt;2^{K-1}$，最终 $x_t&lt;P_t$，故逐日原预算通过且 $R_t=x_t$。若 $L&gt;2^{K-1}$，奇步日已有正密度原预算失效。临界 $L=2^{K-1}$ 时只由本论证得到零密度上溢。因而真实逃逸种子所需的最小最终通过参数 $K$，在 $L$ 非 2 的整数幂时恰为 $1+\lceil\log_2 L\rceil$。幂点有相邻两种可能。这里不需要第 3 节的强界。
+
+实际取余的模数误差。 对任意奇数 $m\ge3$，$R_{t_i}\equiv x_{t_i}\pmod m$ 当且仅当 $\lfloor z_i\rfloor\equiv0\pmod m$。当 $B\ge1$，这种相符的奇步密度不超过 $\log_2(1+1/m)$。设 $g(u)=\mathbf1_{\lfloor u\rfloor\equiv0\bmod m}$。积分 $G(B)=\int_B^{2B}g(u)\,du/u$ 关于 $\log B$ 的导数在各开段上是 $g(2B)-g(B)$。在每个周期内，它仅在 $[mj+1/2,mj+1)$ 下降、在 $[mj+m/2,mj+(m+1)/2)$ 上升。故 $B\ge1$ 的最大值可在 $B=mn,n\ge1$ 中找。此时 $\exp(G)=\prod_{j=n}^{2n-1}(1+1/(mj))$，相邻积之比为
+$$
+\frac{(2mn+1)(2mn+m+1)}{2(2mn+m)(mn+1)}&lt;1.
+$$
+取 $n=1$ 即得。
+
+* 另一条可替换输入是 Nikzad、Frinkle、Bagherzadeh，Lemma 2.20。它给出输入全高于 $28\,019\,077\,177\,231\,758\,495$ 的有限无重复段的奇输入倒数和 $&lt;9/50$。借用 Bařina 低于 2^71 的外部核验确保高度，此界就给出 $L&gt;16$。以下结论只需这个较弱的数。未独立重做该预印本附录内的计算。
+* 甚至完全不用已核低种子范围，每条真逃逸的充分晚移尾重置，均自动满足所需界，这需要另外重置实参照。不能由此替代从第 0 日设置的原始参照。
+
+真实种子、原始参照、固定 $K=2$。 此处假定 $L&gt;16$，故 $B&gt;4/3$。每一个有定义的窗均会截断真值。事实上奇日有
+$$
+x_t/(2P_{t+1})=x_{t+1}/(3P_{t+1})-1/(6P_{t+1})&gt;16/12-1/6&gt;1,
+$$
+偶日则 $x_t/(2P_{t+1})=x_{t+1}/P_{t+1}&gt;4$。因此这里的 $R_t$ 永远不是 $x_t$。若某个合法窗口恰好 $R_t=x_t$，则种子轨道有界，未必已经证明它到 1。对于有界轨道，最终所有合法窗口都恰好恢复真值。判别的力量来自高度及奇步倒数和输入。
+
+进一步，公式 (R4) 给出
+$$
+D_{\rm strict}\ge\log_2(640/429)&gt;0.57709,\qquad
+D_{\rm loose}\ge\log_2(8/7)&gt;0.19264.
+$$
+这两个常数是相位模型在 $B\ge4/3$ 的下确界，不宣称可由实际逃逸取得。关于 $\log B$ 的导数在相邻 $1/12$ 网格点之间为常数，变化只会在端点 $B,3B/2,2B$ 跨整点及相应的 $1/4,1/2$ 切点时发生。对 $4/3\le B\le20$ 逐格以有理数比较积分指数，严格最小比为 $640/429$，在 $B=11/4,17/6$ 取得。宽松最小比 $8/7$ 在 $B=3$ 取得，已作有理数自检。对 $B\ge20$，用均值为零的周期函数 $\mathbf1_{\{s\}\ge c}-(1-c)$ 的原函数振幅 $c(1-c)$ 分部积分，得
+$$
+\left|J_c(u,v)-(1-c)\log(v/u)\right|\le c(1-c)/u.
+$$
+故两个分子的下界分别为 $\tfrac34\log(3/2)+\tfrac12\log(4/3)-17/(48B)$ 与 $\tfrac12\log(3/2)-1/(4B)$，都严格大于上述极小值的自然对数。
+
+同一模 3 见证会有假阳性。 在奇步日，原代表违反真实模 3 前史的比例至少是 $1-\log_2(4/3)=\log_2(3/2)$。置 $E_t=3^{w_t}R_t+w_t-2R_{t+1}$。每次在 $t_i$ 日违反这一前史，前一区间 $[t_{i-1},t_i)$ 必有 $3\nmid E_t$，因为上一个奇步更新模 3 时已抹掉其输入，其后只做除二。各区间不重叠。由 $x_t=x3^{k_t}2^{-t}\Pi_t$ 和 $\Pi_\infty&lt;\infty$，奇步日期下密度至少 $1/a$。故普通快捷日期中 $3\nmid E_t$ 的下密度至少 $1-1/a$。在《逃逸》E3a 的有限系数图内，对应归一化像长下平均至少为 $\log(3/2)$。这里未假定一位放宽，不能反称每个 $3\mid E_t$ 的地方都接上了。单向检出已足够。这是对截断造成的失配测量，不是排逃。</p>
+<h2>Limitations</h2><p class="plain">没有给出真实逃逸样本，也没有排除逃逸。低种子核验和外部倒数和证书未重新验证。 这是 AI 辅助的阶段推导与自检，未经过外部同行评审或完整形式化。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · equidistribution · odd dates · overflow</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://hexagonmath.org/pdf/2611.00033" class="">https://hexagonmath.org/pdf/2611.00033 ↗</a><a href="https://pcbarina.fit.vut.cz/" class="">https://pcbarina.fit.vut.cz/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T21:37:10Z">2026-12-27T21:37:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>746ed5fbe77f876d724ea7312200599d2d4cda5f65332e7c2f7cefc800072c94</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

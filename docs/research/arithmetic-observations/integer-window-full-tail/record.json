@@ -1,0 +1,34 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://arxiv.org/abs/0907.2098",
+    "https://arxiv.org/abs/1609.07339",
+    "https://arxiv.org/abs/math/0403522",
+    "https://doi.org/10.1214/15-AOP1059",
+    "https://doi.org/10.1214/aoap/1177005985",
+    "https://esythium.github.io/math/research/arithmetic-observations/integer-window-population/",
+    "https://rstation.ai/problems/collatz/papers/9/v2"
+  ],
+  "tags": [
+    "Collatz",
+    "S-units",
+    "finite populations",
+    "window tails"
+  ],
+  "previous": "",
+  "assumptions": "快捷 Collatz，偶步 x↦x/2，奇步 x↦(3x+1)/2。w_t 为种子真轨奇偶。从 Y₀=1 按同字更新 Y_{t+1}=(3^{w_t}Y_t+w_t)/2。T=t+1，m=3+floor(lg Y_T)，M_t=2^m，R_t=x_t mod M_t 取最小非负余数，m≤0 时约定 R_t=0。lg 是二进对数，ln 是自然对数。令 v=r/2^floor(lg r)，μ=3ln3/4−ln2，σ=√3 ln3/4，C=1/(4μ)，G_T(r)=Φ̄((ln r−μT)/(σ√T))，Φ̄ 为标准正态上尾。 依赖实仿射递推的 Goldie 尾及有限时钟截断、Corvaja–Zannier 有理 S 单位逼近定理。T=t+1。",
+  "basis": "1　结果\n\n令 $t\\to\\infty$，正整数起点均匀取自 $x_*+b_0 u$，$0\\le u<L$，$b_0$ 为正奇数，$x_*$ 可任意大。置 $N=\\lg L-t$。本章始终用 $K=2$ 的窗口。若对固定 $\\delta>0$ 最终满足\n$$\n N-\\lg b_0\\ge\\delta t, \\tag{1}\n$$\n则对任意整数 $r\\to\\infty$ 都有\n$$\n r\\Pr(R_t\\ge r)=4Cv(1-v/3)\\,\n \\overline\\Phi\\left(\\frac{\\log r-\\mu(t+1)}{\\sigma\\sqrt{t+1}}\\right)+o(1),\n \\qquad \\mathbb E R_t\\sim\\frac{t}{2\\log2}.\n \\tag{2}\n$$\n符号见整数总体。式 (1) 不含 $r$。特别地，取全体 $1,\\ldots,2^n$，只需 $t\\le(1-\\epsilon)n$，无论 $\\epsilon>0$ 多小。第一式给的是加法精度。没有用它推出稀薄尾部的相对精度或相邻整数点的概率。\n\n对 $x_0$ 在 $1,\\ldots,2^n$ 中均匀，\n$$\n \\boxed{\\frac{1}{n^2}\\mathbb E\\sum_{0\\le t<n} R_t\\longrightarrow\n       \\frac{1}{4\\log2}.} \\tag{3}\n$$\n与同一批整数的依概率结论并列，\n$$\n \\frac{1}{n\\log n}\\sum_{0\\le t<n} R_t\n \\ \\xrightarrow{\\mathbb P}\\ \\frac{2}{(\\log2)\\log(27/16)} .\n$$\n这量化了平均值受到极少量轨道影响的程度。后一个收敛不能加强到 $L^1$。\n\n2　所需的丢番图输入\n\n只用 Corvaja–Zannier 2004，第 2 页主定理 的有理数特例，也可直接用含有限素点的子空间定理。对每个固定 $C_0$，非负整数 $k,m'\\le C_0t$ 和正整数 $a\\le2^{C_0t}$，若\n$$\n a3^k/2^{m'}>1,\\qquad 2^{m'}\\nmid a,\n$$\n则一致地有\n$$\n a\\left\\|a3^k/2^{m'}\\right\\|\\ge 2^{-o(t)} . \\tag{4}\n$$\n这里 $\\|\\cdot\\|$ 为到最近整数的距离，意思是对每个 $\\eta>0$ 最终不小于 $2^{-\\eta t}$。确实令 $u=3^k/2^{m'}$，这是由 2 和 3 生成的固定群的元素，有理高度至多 $2^{O_{C_0}(t)}$。主定理中乘子取 1、整数取 $a$、次数取 1。非整数有理数的迹不是整数，故不落在伪 Pisot 例外。对任意小 $\\eta'>0$，所需距离除有限例外外至少为 $H(u)^{-\\eta'}a^{-1-\\eta'}$。取 $\\eta'$ 足够小即可，有限例外的非零距离不会影响结论。\n\n也可直接验证用到的线性形式。令 $z$ 为最近整数，$(X,Y)=(a3^k,2^{m'}z)$。无穷点取 $X,X-Y$，2 和 3 处均取 $X,Y$。各点绝对值的乘积至多 $a\\|a3^k/2^{m'}\\|$。若沿无穷子列小于 $2^{-\\eta t}$，整数向量的高度至多 $2^{O(t)}$，故由子空间定理只能落在有限多条有理直线上。可先约去公因子，乘积不增，所需的相对高度界仍成立。此时 $Y/X\\to1$，但始终 $Y\\ne X$，矛盾。这个证明没有给出实际起效日的有效数值。\n\n3　逐前缀的余数均匀性\n\n给定前 $t+1+F$ 位，$F\\ge0$，令 $k=\\sum_{i<t}w_i$，$m=\\lg M_t\\ge1$。设 $F\\le m-1$ 且 $N-F\\to\\infty$。给定该前缀，起点下标 $u$ 恰在一个模 $2^{t+1+F}$ 类中。$x_t$ 因而是长度 $L'=2^{N-1-F}+O(1)$、公差 $2^{1+F} b_0 3^k$ 的等差数列。$R_t/M_t$ 的相邻项在圆上相差\n$$\n \\alpha=b_0 3^k/q,\\qquad q=2^{m-1-F}.\n$$\n写 $\\mathcal D$ 为对所有圆上区间的条件频率与区间长度之差的绝对值上确界。有一致估计\n$$\n \\boxed{\\mathcal D\\ll q^{-1}+b_0\\,2^{-N+F+o(t)} .} \\tag{5}\n$$\n\n证明。 $q=1$ 时显然。所有增长都来自奇步，忽略偶步得\n$$\n Y_{t+1}\\le 2(3/2)^{k+1}-1,\\qquad q\\le M_t/2\\le12(3/2)^k .\n$$\n故 $q\\le2^{O(t)}$，$k$ 大时 $3^k/q>1$。若 $k$ 有界，则 $q$ 有界，可用最小非零间距 $1/q$。若 $b_0>q$，走完整周期的误差至多 $O(q/L')$，每周期与均匀连续律之差至多 $1/q$，已给出 (5)。\n\n余下可设 $b_0\\le q$，且 $k$ 足够大。取 $1\\le h<q$，则 $q\\nmid hb_0$。用 (4) 得\n$$\n \\|h\\alpha\\|\\ge \\frac{2^{-o(t)}}{h b_0}.\n$$\n取一段 $H\\le h<\\min(2H,q)$。该段内各点 $h\\alpha\\bmod1$ 相互之间及与 0 之间的圆距至少 $2^{-o(t)}/(2H b_0)$，只需将同一界用于指标差。按离 0 的距离排序，第 $j$ 近者距离 $\\gg j2^{-o(t)}/(H b_0)$。所以\n$$\n \\sum_{H\\le h<\\min(2H,q)}\\frac1{h\\|h\\alpha\\|}\n \\ll b_0\\,2^{o(t)}\\log(2H).\n$$\n用有限等比和界以及 Erdős–Turán 区间差异不等式，频率截到 $q-1$，得到\n$$\n \\mathcal D\\ll\\frac1q+\\frac1{L'}\\sum_{1\\le h<q}\\frac1{h\\|h\\alpha\\|}.\n$$\n二幂分段至多 $O(t+1)$ 段，其中对数和多项式因子都能并入 $2^{o(t)}$，即得 (5)。\n\n式 (5) 是逐个前缀的估计。允许进一步按这些位任意筛选。在 $m-1-F\\to\\infty$ 且 $N-F-\\lg b_0\\ge\\delta t$ 时，条件均匀性误差一致趋零。若区间本身变小，须再用 (5) 与区间长度比较。分母奇偶位带来的离散误差 $q^{-1}$ 仍在。\n\n4　给出均值和精确常数\n\n先取 $F=0$。长度 $t+1$ 的任一奇偶字，其真实样本概率为公平概率乘 $1+O(2^{-N})$。在 $M_t>r$ 上用 (5)，得\n$$\n \\Pr(R_t\\ge r\\mid w_0,\\ldots,w_t)\n =1-r/M_t+O(r^{-1}+b_0 2^{-N+o(t)}).\n$$\n这个误差乘 $r\\Pr(M_t>r)=O(1)$ 后仍趋于零。于是整数总体的二幂层求和原封不动给出 (2) 的第一式。若要保留等差样本的前后字联合律，在保留该章 $H=o(\\min(t+1,\\lg r))$ 及其归一化条件时，再令 $F$ 满足第 3 节末的条件，例如 $F\\le\\min((1-\\eta)\\lg r,N-\\lg b_0-\\delta t)$，其中 $\\eta,\\delta>0$ 固定。\n\n对于均值，可以直接看每个模数层。令 $T=t+1,\\ s_*=\\mu/\\log2$，固定 $y>0$，$m=\\lfloor Ty\\rfloor$。实参照尾式在 $2^{m-3},2^{m-2}$ 相减给出\n$$\n 2^m\\Pr(M_t=2^m)\\longrightarrow\n \\begin{cases}4C,&0<y<s_*,\\\\   0,&y>s_* .\\end{cases}\n$$\n用 (5) 对区间尾概率积分，第一种情形的层内平均 $R_t/2^m$ 趋于 $1/2$。于是 $\\mathbb E(R_t{\\bf1}_{M_t=2^m})$ 依次趋于 $2C,0$。所有层一致有界，因为 $R_t\\le M_t\\le8Y_{t+1}$，实参照有统一尾界。由 $Y_{t+1}\\le2(3/2)^T-1$ 只有 $O(T)$ 个合法层。将 $m\\le0$ 的条带贡献置零，对 $y$ 积分并用有界收敛即得\n$$\n \\frac{\\mathbb E R_t}{T}\\ \\longrightarrow\\ 2Cs_*=\\frac1{2\\log2}.\n$$\n\n最后取全部 $1,\\ldots,2^n$，在 $0<x<1$ 固定，令 $t=\\lfloor nx\\rfloor$。此时 $N=n-t$，满足 (1) 的某个 $\\delta(x)>0$。所以 $\\mathbb E R_t/n\\to x/(2\\log2)$。对所有 $t<n$，即便 $n-t$ 很小，前 $t+1$ 位仍然严格公平，且 $0\\le R_t\\le8Y_{t+1}$，$\\mathbb E Y_{t+1}=1+(t+1)/4$。有界收敛再对 $x$ 积分，得到 (3)。\n\n边界反测。 对任意允许选择的初段，若把公差放宽到与自由位数相当的二进长度，逐前缀估计可以失败。例如选前 $t+1$ 位均为奇，$k=t$，其 $m/t\\to\\lg(3/2)$。取 $N=\\lfloor t/4\\rfloor$、样本长 $2^{t+N}$，选正奇数 $b_0$ 使 $b_0 3^t\\equiv1\\bmod 2^{m-1}$。这段前缀下所有归一化余数落在长度至多 $2^{N-m}=o(1)$ 的圆弧中。该例只反驳无条件逐前缀一致性，没有推翻一般等差总体的平均断言。",
+  "evidence": "deductive",
+  "kind": "theorem",
+  "level": "draft",
+  "limits": "误差是加法精度，不给极稀事件相对精度，也不保证在每个单点上均匀。期望不代表典型轨道，且不涉及一个固定种子是否逃逸。 这是 AI 辅助的阶段推导与自检，未经过外部同行评审或完整形式化。",
+  "project": "arithmetic-observations",
+  "slug": "integer-window-full-tail",
+  "statement": "正整数种子在任意 L 项奇公差 b 的正整数等差数列中均匀，lg L−t−lg b≥δt，δ>0 固定。对任意 t,r→∞，有 r Pr(R_t≥r)=4Cv(1−v/3)G_T(r)+o(1)，并且 E R_t∼t/(2ln2)。在 1,…,2ⁿ 上均匀时，E Σ_{0≤t<n} R_t∼n²/(4ln2)。",
+  "title": "A uniform Gaussian cutoff beyond the independent prefix and the expected total Collatz reading",
+  "version": 1,
+  "created_at": "2026-12-27T21:37:10Z",
+  "updated_at": "2026-12-27T21:37:10Z",
+  "digest": "481e87011cd1fd9f532f7ff939e6e3ad29da95dcbb664e4cf23955b30a9f8909"
+}

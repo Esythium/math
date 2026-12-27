@@ -1,0 +1,29 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://arxiv.org/abs/math/0311030"
+  ],
+  "tags": [
+    "Collatz",
+    "gcd energy",
+    "half-period collisions",
+    "near-critical cycles",
+    "short windows"
+  ],
+  "previous": "",
+  "assumptions": "F_i 为原 D 下旋转仿射分子，y_i=F_i/D 为快捷 Collatz 正有理闭圈。ρ=(Dp²)^{-1}Σ_{i,j<p}gcd(D,F_i−F_j)，含对角。p 为完整本原周期。",
+  "basis": "两半分别以首块0000111110与0101101100开头，再同序拼 r=5w−3h+5 个E块、t=2h−3w−5个C块。E前后分别110、101，C前后10110、11100。首块截距差2(2^10+3^5)。其余块差各为2(2^长−3^重)，归纳 F_A−F_B=2(X+Y)，F₀=(X+Y)N，N=F_B+2Y。互素时钟及两半不同排除重复。令 α=lg3, λ=2α−3, μ=8−5α，t组各随机取EC、CE，部分组追加E。前 l=floor(h/100) 组按 floor(μj/λ) 分配追加次数，之后连续追加 a=r−t−floor(μl/λ) 组，再 b=t−l−a组不追加。相位先有界，再沿λ−μ上升，后沿−μ下降，a/h>.043、b/h>.054，最小相位有界、峰相位>.003h，由前段 h 量级的有界相位奇日及闭圈公式得到谷≍h²。\n后半末 b 组的EC、CE 截距341、395之差54为模 d 单位。固定其余朝向，N为常数加单位乘Σ ε_i256^i243^{b−1−i}。对 q|d，lg q≤H=c₀h/lg h，任意连续≥b/6随机组有余类概率 (1+O(h^{−10}))/q，取最小绝对余数 z_i，243z_{i+1}≡256z_i mod q，m=1+ceil(log_256 q) 位块内差分 (243z_{i+1}−256z_i)/q 有至多498种非零整数。同一差分串唯一决定块首频率，每个非零差分至少一端 |z_i|≥q/512。设 θ=cos(π/512)、J为完整块数，用块乘积的J次幂的算术几何平均，所有非零频率总和≤exp(498mθ^{J/2})−1=O(h^{−10})，取足够小 c₀。在G|N下排除每个 lG|N，l 为 d/G 的素因子（允许 l|G）。小素数≤h⁶用长度ceil(100ln h)的截断容斥。较大但≤2^{H/2}的逐个均匀余类估计。最大素数只保留 floor(H/20) 个朝向使可变整数值互异且小于该素数，每个最多排除一方案。于是精确约分 Pr(gcd(N,d)=G)≫1/(hG)。\n不同半的窗口在去首块后，前半无00，后半每组含00。同半按顺序揭示每个后窗新组第2位，即公平二选一检验，重叠也成立。重窗概率≤2^{−d₀/33+O(1)}。固定涉及两窗的朝向后，剩余末 b 组仍有连续≥b/6组可使 G|N条件概率≤2/G。扣除全部重窗再按旋转去重，剩至少2^{.1h}个。首块等前缀重3个位置，E、C各2、3个，完整半周有序碰撞2(3+2r+3t)=2(w−2)，其余半周重差有界非零。非半周弧 (j,v) 取1≤a₀≤10使 |a₀j−ch|≤h/10，|c|≤21，相位跨度<.005h且跨切口加O(1/h)，故 α|a₀v−cw|<.17h。非共线得清分母后非零差≤2^{.27h}，归一误差 O(2^{−.7h})。\n令 C_*=Σ_{i<p}3^{前缀重}2^{−i} modQ，则 Q₀=Q/gcd(Q,C_*)。两半一次组朝向同步变化，使前缀权差207/64。固定除末 a'=ceil(10h/lg h) 个组外其他朝向，C_*为常数加单位乘207 Σε_i243^i256^{a'−1−i}。可变值互异且<256^{a'}，gcd(Q,207)≤23，每 q|Q、q>23·256^{a'} 至多一朝向满足 q|C_*。坏事件概率≤τ(Q)2^{−a'}=o(1/(hG))，用 τ(Q)≤2^{(2+o(1))h/lg h}及小 c。无需独立即可同时扣除，得 Q₀≥Q/(23·256^{a'})。",
+  "evidence": "deductive",
+  "kind": "construction",
+  "level": "draft",
+  "limits": "Q>1，非原映射整数圈。整个时钟公因子为2，峰高未达2^{k/10}。ρ仍趋零。误差 O(2^{−.7h}) 初等。用 Corvaja–Zannier 的 S 单位定理另可得2^{-h+o(h)}。AI 有限自检在 h=24727,w=15601两组 G=1,5 字上确认49454日期的768位窗和31198个非对角碰撞，且 Q₀=Q。",
+  "project": "arithmetic-observations",
+  "slug": "near-critical-half-period-energy",
+  "statement": "给充分大的互素时钟 (h,w)=1、c₁≤w(h−lg3·w)≤c₂。令 p=2h、k=2w、X=2^h、Y=3^w、d=X−Y、D=X²−Y²。存在绝对 c>0，对每个 G|d、lg G≤ch/lg h，至少2^{0.1h}个按旋转计的本原字，既约分母 Q=d/G、gcd(D,F₀)=(X+Y)G、最低 y≍h²、峰≥2^{.003h}，所有 ceil(1000lg k) 位圆周窗互异，且 ρ=[2h+2(w−2)]/(4h²)+O(2^{−.7h})，(lg Q)(ρ−1/p)→1/(2lg3)。还能同时使 Σ_{i<p}F_i/D 的既约分母 Q₀≥2^{h−O(h/lg h)}。",
+  "title": "Near-critical rational cycles with half-period collisions and distinct short windows",
+  "version": 1,
+  "created_at": "2026-12-27T21:37:10Z",
+  "updated_at": "2026-12-27T21:37:10Z",
+  "digest": "e100250f8c195190e4a25ceff58682cc9da837845ab691ad2aa3b3e50b1611b9"
+}

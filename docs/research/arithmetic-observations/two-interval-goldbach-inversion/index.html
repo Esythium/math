@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovering a weighted binary prime sum from two arbitrary Dirichlet zero intervals · Esythium</title>
+<meta name="description" content="Current 任给非空实开区间 I,J 和复值光滑紧支 g。P_N(g)=(D/N)Σ_{p+q=N} N(ln p)(ln q)g(ln(p/q)/2)/(2pq)，取有序素数对。可在 I,J 内预选不交闭子段，避开两条对角，只用 kN 上导子 d&gt;kN/exp(Cu²/v) 的同一本原函数的两段零点对，构造随 N 变的复权逐中心…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/two-interval-goldbach-inversion/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · reduction</div>
+<h1>Recovering a weighted binary prime sum from two arbitrary Dirichlet zero intervals</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T21:37:10Z">2026-12-27T21:37:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任给非空实开区间 I,J 和复值光滑紧支 g。P_N(g)=(D/N)Σ_{p+q=N} N(ln p)(ln q)g(ln(p/q)/2)/(2pq)，取有序素数对。可在 I,J 内预选不交闭子段，避开两条对角，只用 kN 上导子 d&gt;kN/exp(Cu²/v) 的同一本原函数的两段零点对，构造随 N 变的复权逐中心恢复 P_N(g)。给固定精度只需预定有限多个 k。误差 o(1) 时允许最大 k 按任意预定的趋于无穷上界增长。</p>
+<h2>Assumptions</h2><p class="plain">N 趋于无穷且为偶数，L=ln N，u=ln L，v=ln u，D=φ(N)。D 是 Euler 函数值。使用 Dirichlet 显式公式、零点计数、维数二上界筛及文中列明的数论估计。 使用全部本原 Dirichlet 函数及 ζ 的临界线结论作为外部输入。 C 依赖子段。通常中心表示对任意固定 E&gt;0，区间 [X,2X] 中除 O_E(X/(ln X)^E) 个偶数外。该部分另用经典带前缀二元素数平均定理。</p>
+<h2>Basis and argument</h2><p class="plain">1　陈述
+
+令 $N$ 为趋于无穷的偶数，$D=\varphi(N)$，$L=\log N,\ u=\log L,\ v=\log u,\ T=\log(N/2)$。对有序对 $n,m&gt;0$ 记
+$$
+ y=\log(2n/N),\quad z=\log(2m/N),\quad t=(y+z)/2,\quad a=(y-z)/2 .
+$$
+于是 $e^t\cosh a=(n+m)/N$，$e^{-t}/\sqrt{nm}=N/(2nm)$。反射中心 $n+m=N$ 对应于完整的曲线
+$$
+ t=-\log\cosh a=:t_0(a),\qquad a\in\mathbb R .
+$$
+对任意固定 $g\in C_c^\infty(\mathbb R)$，定义
+$$
+ \mathcal P_N(g)=\frac DN\sum_{p+q=N}\frac{N\log p\log q}{2pq}
+                 g\left(\tfrac12\log(p/q)\right).
+$$
+$p,q$ 为素数，权可为复数。若原来两端用 $W(p/N)W(q/N)/\sqrt{pq}$，只需取 $g(a)=e^{t_0(a)}W(e^{t_0(a)+a}/2)W(e^{t_0(a)-a}/2)$。有序和只见偶部，证明还给出两种次序各自的逐点权逼近。
+
+命题 A。 给任意两个非空实开区间 $I,J$。可先在内部各取一个非退化闭区间 $I_0,J_0$，使两者互不相交且 $0\notin I_0+J_0$。存在只依赖所选窗口的常数 $C&gt;2$。设 $H=\exp(Cu^2/v)$。对每个 $g$ 和每个 $\varepsilon&gt;0$，存在固定整数 $K$、下文构造的一族测试函数 $q_N(y,z)$，使每个充分大的偶数都满足
+$$
+ \left|\mathcal P_N(g)-\mathcal Z_N\right|&lt;\varepsilon ,
+$$
+其中二元变换取 $\widehat q(\xi,\eta)=\iint q(y,z)e^{i(\xi y+\eta z)}\,dy\,dz$，并且
+$$
+\boxed{\begin{aligned}
+ \mathcal Z_N={}&amp;\frac DN\sum_{k\le K}\frac{\mu(k)}{\varphi(kN)}
+ \sum_{\substack{\chi\bmod kN\\  d_\chi&gt;kN/H}}\chi(-1)\\  
+ &amp;\quad\cdot
+ \sum_{\substack{\gamma\in I_0,\ \gamma&#x27;\in J_0\\  \text{同一 }\chi^*}}
+ e^{iT(\gamma-\gamma&#x27;)}\widehat q_N(\gamma,-\gamma&#x27;).
+\end{aligned}}\tag{1}
+$$
+$d_\chi$ 是导子，每个 $\chi$ 取诱导它的本原角色 $\chi^*$ 的非平凡零点纵坐标，计重数。两段之间可以留任意事先指定的有限间距，只须把相应开区间选在那些位置。不需要近等高对或同根项。$\mathcal Z_N$ 本身可为复数。
+
+命题 B。 也能把误差改成 $o(1)$。给定任意趋于无穷的预算 $\Omega(N)$，可令 $K=K_N\to\infty$ 且最终 $K_N\le\Omega(N)$，选取缓慢变化的模板。$C,I_0,J_0$ 原样保留。模板选取只用分析逼近，不代入素数对或零点数据。没有主张固定 $K$ 和固定模板时对所有原窗有 $o(1)$ 误差。
+
+选取 $0\le g\le1$，支撑在 $|a|&lt;(\log2)/2$，且在 0 附近正。由 $2N^2/9&lt;pq$，
+$$
+ \frac{9 D L^2}{4N^2}R_{\rm mid}(N)\ \ge\ \mathcal P_N(g).
+$$
+故命题 B 中的 $\liminf_{N\ {\rm even}}\Re\mathcal Z_N&gt;0$ 是逐大偶数充分条件，等价于该给定加权和有固定正余量。用命题 A 则可要求逐大偶数 $\Re\mathcal Z_N\ge 2\varepsilon$。这是对所构造权的断言。证明只把需要估计的量移到了小段零点上，没有证明其最坏情形下界。
+
+2　为什么很窄的频带也能在目标曲线上逼近
+
+在 $I_0,J_0$ 内固定中心 $\gamma_0,\gamma&#x27;_0$，置 $r_0=\gamma_0-\gamma&#x27;_0,\ s_0=\gamma_0+\gamma&#x27;_0$。取充分小的 $b&gt;0$，使
+$$
+ |\xi-r_0|\le2b,\quad|\zeta-s_0|\le b
+ \ \Longrightarrow\
+ (\tfrac12(\xi+\zeta),\tfrac12(\zeta-\xi))\in I_0\times J_0,
+ \qquad |s_0|&gt;b.
+$$
+这一节构造一个 Schwartz 函数 $A(t,a)$，使 $\widehat A$ 支撑于
+$|\xi-r_0|\le b,\ |\zeta-s_0|\le b$，且给定任意 $\delta&gt;0$ 有
+$$
+ \sup_{a\in\mathbb R}(1+|a|)^4|A(t_0(a),a)-g(a)|&lt;\delta . \tag{2}
+$$
+
+半轴逼近引理。 若 $w$ 是 $(-\infty,0]$ 上连续、处处正、在负无穷趋零的函数，$U$ 是任一实开区间，则 $w(t)e^{-irt}$，$r\in U$ 的复线性包在 $C_0((-\infty,0])$ 中稠密。
+
+否则由 Hahn–Banach 与 Riesz 表示定理，有非零有限复测度 $\lambda$ 消去它们。函数 $\int w(t)e^{-izt}\,d\lambda(t)$ 在上半平面解析，连续至实轴，在 $U$ 上为 0。由 Schwarz 反射和恒等定理恒为 0。有限测度的 Fourier 唯一性给 $w\lambda=0$，与 $w&gt;0$ 矛盾。
+
+取处处正的偶实 Schwartz 函数 $W$，变换支撑在 $[-b/4,b/4]$。从更窄的非零偶实光滑频率窗反演得到 $h$，将 $h(x)^2,h(x-c)^2,h(x+c)^2$ 相加即可。实零点离散，取 $c$ 不等于任意两零点之差。
+
+令
+$$
+ G(a)=\frac{g(a)e^{is_0a}}{W(t_0(a))W(a)} .
+$$
+$G$ 光滑紧支。取 $G_0(t_0(a))=(G(a)+G(-a))/2$ 与 $G_1(t_0(a))=(G(a)-G(-a))/(2a)$。在 $a=0$ 处用导数定义后者。由 $t_0$ 在 $a\ge0$ 上给出到负半轴的连续双射，$G_0,G_1$ 连续紧支。应用引理，取 $w=W$，分别使 $\sup_{t\le0} W(t)|G_j(t)-P_j(t)|$ 任意小，$P_j$ 为频率在 $(r_0-b/2,r_0+b/2)$ 中的有限个 $e^{-irt}$ 的线性组合。置
+$$
+ A(t,a)=W(t)W(a)e^{-is_0a}\big(P_0(t)+aP_1(t)\big).
+$$
+因 $(1+|a|)^5 W(a)$ 有界，得到 (2)。乘 $a$ 不扩大频率支撑。该构造利用 $t\le0$，对正 $t$ 的系数和幅值没有统一的小上界。这正是需要额外处理回绕层的原因。
+
+3　让 $e^{-t}$ 不再造成固定的频带损失
+
+直接给 $e^{-t}A$ 乘一个很宽的高斯，在复移一单位后会留下不可忽略的放大。下面的阻尼把宽度代价转移到谱权的大小及导子常数上。
+
+取紧支、对称、在零附近有正密度的概率测度 $\nu$，使
+$$
+ s=\int\operatorname{sech} x\,d\nu(x)&gt;
+ \eta=\sup_{|\xi|\ge b}|\widehat\nu(\xi)|.
+$$
+先取正比于 $(\sin(bx/4)/(bx/4))^2$ 的概率密度，其变换支撑于 $[-b/2,b/2]$。在充分大的对称区间截取并重新归一化。变换因全变差收敛而一致收敛，$s$ 的极限严格正，故可行。
+
+选定 $\rho&gt;0$ 使 $\rho(s-\eta)&gt;12$，再取 $C&gt;3+\rho(1-s)$。令
+$$
+ \Phi_u(z)=\exp\bigg(-z^2/2+\rho u
+ \left[\int \cos(zx)\operatorname{sech}x\,d\nu(x)-s\right]\bigg),
+ \qquad w_u(t)=\frac{\Phi_u^\vee(t)}{\Phi_u^\vee(0)} ,
+$$
+逆变换含 $1/(2\pi)$。$\Phi_u$ 是标准正态与复合 Poisson 和的特征函数。后者的跳数均值为 $\rho u s$，每跳分布 $\operatorname{sech}(x)d\nu(x)/s$，这直接由指数的幂级数给出。因此 $\Phi_u^\vee\ge0$。又在实轴 $\Phi_u$ 非负，故 $0\le w_u\le1$。
+
+有
+$$
+ \Phi_u^\vee(0)\asymp u^{-1/2},\qquad
+ |1-w_u(t)|\ll\min(1,t^2/u).
+$$
+实轴上积分中的 $1-\cos(\xi x)$ 加权平均在零附近与 $\xi^2$ 同阶，离开零后有正下界。后一点由绝对连续、连续性和 Riemann–Lebesgue 引理得到。分别估 $\int \Phi_u(\xi)d\xi$ 及 $\int \xi^2\Phi_u(\xi)d\xi$ 即证。概率表示还给出任意固定 $j\ge0$ 下
+$$
+ \int e^{-t}|w_u^{(j)}(t)|\,dt\ll_j \sqrt u\,L^{\rho(1-s)}. \tag{3}
+$$
+对标准正态密度求导，再平移到随机跳和位置。平移后多出该随机和的负一阶指数矩，恰为 $\exp(\rho u(1-s))$。
+
+定义 (1) 的权
+$$
+ q_N(y,z)=e^{-t}A(t,a)w_u(t).
+$$
+它在两个变换坐标中有精确表示
+$$
+ \widehat q_N(\gamma,-\gamma&#x27;)=
+ \frac{2}{2\pi\Phi_u^\vee(0)}\int
+ \widehat A(r,\gamma+\gamma&#x27;)\Phi_u(\gamma-\gamma&#x27;-r+i)\,dr . \tag{4}
+$$
+因 $dy\,dz=2\,dt\,da$，复移来自 $e^{-t}$，(3) 给出绝对可积性。利用 $\cosh x\operatorname{sech}x=1$，
+$$
+ |\Phi_u(x+i)|=\exp\big((1-x^2)/2+\rho u(\widehat\nu(x)-s)\big). \tag{5}
+$$
+
+于是 $\gamma+\gamma&#x27;$ 在 $s_0$ 的 $b$ 邻域外时精确为零。其余各对只要不在 $I_0\times J_0$，就有 $|\gamma-\gamma&#x27;-r|\ge b$。对每个本原函数用单位高度区间零点计数，每带 $O(\log(2kN(2+|\gamma|)))$ 个。先在 $\gamma+\gamma&#x27;$ 方向用紧支，在差方向按单位带求高斯尾。故所有双项绝对值之和逐角色
+$$
+ \ll_A L^{2+\rho(1-s)+o(1)},\qquad
+ \text{矩形外的部分}\ll_A L^{2-\rho(s-\eta)+o(1)} . \tag{6}
+$$
+这里及下文先取 $K,A$ 固定。余项中的 $o(1)$ 作为指数时只吸收 $u$ 的固定幂等损失。
+
+4　显式公式和主角色项
+
+为了合法使用显式公式，先用 $R=\sqrt L$ 对 $y,z$ 分别乘平滑截断 $\theta_R$，在 $[-R,R]$ 为一、$[-R-1,R+1]$ 外为零，各阶导数一致有界。记截后模板 $q_N^R$。由 (3) 和 $A$ 的任意阶快速衰减，任意固定 $M&gt;0$ 有
+$$
+ |\widehat q_N^R(\gamma,-\gamma&#x27;)-\widehat q_N(\gamma,-\gamma&#x27;)|
+ \ll_{A,M} L^{-M}(1+|\gamma|)^{-2}(1+|\gamma&#x27;|)^{-2} . \tag{7}
+$$
+事实上截掉处 $|t|+|a|\ge R$。用 $A$ 的加权导数留下 $R^{-2M-2\rho(1-s)-4}$，再逐坐标至多分部积分两次即可。
+
+记 $Q=kN,\ D_Q=\varphi(Q)$。对实轴正时间支撑的一维显式公式，采用固定高度 §2.2 的归一化。令 $Z_\chi$ 为作用于 $y$ 上测试函数 $B$ 的分布
+$$
+ Z_\chi(B)=-\sum_\gamma e^{iT\gamma}\widehat B(\gamma)
+ =X_\chi(B)+R_\chi(B)-\mathbf1_{\chi=1}M(B).
+$$
+$X_\chi$ 用 $(n,Q)=1$ 的素数幂和，$R_\chi$ 收集非单位修正及无穷处项，$M$ 的密度是 $e^{(T+y)/2}+e^{-(T+y)/2}$。对 $\bar\chi$ 的根用 $-\gamma&#x27;$ 表示。把显式公式对两个坐标各作一次，即取 $Z_\chi\otimes Z_{\bar\chi}$ 作用于 $q_N^R$，得到
+$$
+\begin{aligned}
+ &amp;\frac1{D_Q}\sum_{\chi\bmod Q}\chi(-1)
+ \sum_{\gamma,\gamma&#x27;} e^{iT(\gamma-\gamma&#x27;)}
+                  \widehat q_N^R(\gamma,-\gamma&#x27;)\\  
+ &amp;\quad=\sum_{\substack{Q\mid n+m\\  (nm,Q)=1}}
+ \frac{\Lambda(n)\Lambda(m)}{\sqrt{nm}}q_N^R(y,z)
+ -\frac{(M\otimes M)(q_N^R)}{D_Q}+O_A(N^{-1/2+o(1)}).
+\end{aligned}\tag{8}
+$$
+频率和绝对收敛，可以先对一个坐标作分布配对，求另一个坐标的导数后再作第二次配对。以下核对三个容易失去主尺度的地方。
+
+1. 在该盒上 $q_N^R$ 及固定阶导数均至多 $N^{o(1)}$。把单位素幂按余类放成一族正测度，每类总质量至多 $N^{-1/2+o(1)}$，因为 $Q\ge N$。非单位 $p^j$ 用 $p$ 部分均匀分摊、其余部分固定的单位标签分解，无穷处项只用 $\pm1$。这些误差测度在全部标签上的总变差至多 $N^{-1/2+o(1)}$。角色正交后，一个标签只与其负标签配对，所有含误差的非极点项合计 $O(N^{-1+o(1)})$。
+2. 主角色满足 $X_1+R_1=M+Z_1$。展开扣除极点的乘积只剩 $-M\otimes M$ 和两个混合项。单端 $M$ 质量 $N^{1/2+o(1)}$，$Z_1$ 是 $\zeta$ 的谱分布，按单位带计数和二次分部积分，固定另一个坐标时对截后模板的作用为 $N^{o(1)}$。除以 $D_Q$ 后混合项为 $N^{-1/2+o(1)}$。
+3. $(M\otimes M)(q_N^R)$ 主部分为 $(N/2)\iint e^t q_N^R(y,z)\,dy\,dz$，其他三个符号组合至多 $N^{o(1)}$。去截断后主积分恰好为零，因为对每个 $t$ 都有 $\int A(t,a)\,da=0$，源于 $|s_0|&gt;b$。截断损失用 $w_u\le1$ 和快速衰减，经归一化后为任意负次 $L$ 的量级。
+
+最后由 (7) 去谱端的时间截断，按 (6) 只保留 $I_0\times J_0$。沿用固定高度 §2.3 的正除数尾和估计，将模数改为 $Q=kN$。被删去的角色数除以 $D_Q$ 至多
+$$
+ \frac{Q}{D_Q}\sum_{\substack{m\mid Q\\  m\ge H}}\frac1m\le L^{-C+o(1)}.
+$$
+乘上 (6) 的逐角色绝对界仍为 $o(1)$。这些估计可一致用于 $k\le u$。所有均值的分母均为 $\varphi(kN)$。使用 $\varphi(N)$ 代替它会使主权错误。
+
+5　筛掉回绕并控制误差
+
+把 (8) 乘 $D\mu(k)/N$，对 $k\le K$ 求和。物理侧可去掉 $(nm,Q)=1$。损失的位置有一端是整除 $Q$ 的素数的幂，位置总数 $N^{o(1)}$，每项 $N^{-1+o(1)}$。也可把所有 $\Lambda$ 对换成素数对，另花 $N^{-1/2+o(1)}$。理由是回绕数 $e^{O(R)}=N^{o(1)}$，真高次幂个数至多 $N^{1/2+o(1)}$。在 $n+m=\ell N$ 这一层，合并系数遂为
+$$
+ r_K(\ell)=\sum_{\substack{k\mid \ell\\  k\le K}}\mu(k).
+$$
+有 $r_K(1)=1$，$2\le\ell\le K$ 全部为零，其余绝对值不超过 $\tau(\ell)$。
+
+给出随 $K$ 可核查的上界。在任一单位带 $j\le a&lt;j+1$ 中，较大端 $\asymp \ell N$，较小端 $\asymp X_1=\ell N e^{-2|j|}$，交换次序至多一次。在截断盒中 $X_1$ 和大端均为 $N^{1+o(1)}$。按固定高度 (3) 证明中的二元上筛，每个带上
+$$
+ \frac DN\sum_{n+m=\ell N}\frac{N\Lambda(n)\Lambda(m)}{2nm}
+ \ll \frac{\ell}{\varphi(\ell)}\frac1\ell. \tag{9}
+$$
+这里只对带内且在盒内的点求和。$\ell=1$ 时用 (2)、(9) 和 $|w_u|\le1$，目标曲线上换权损失 $O(\delta)$。$g$ 紧支，故截断最终恒等且 $w_u=1+O_g(1/u)$，剩余误差 $O_g(1/u)$。
+
+由于 $|t|+|a|\ge\log\ell$，对固定 $m_0\ge6$ 记 $B_A=\sup(1+|t|+|a|)^{m_0}|A(t,a)|$。先对 $j$ 求和，余下所有层总损失至多
+$$
+ \ll_{m_0} B_A\sum_{\ell&gt;K}
+ \frac{\tau(\ell)\ell/\varphi(\ell)}{\ell(1+\log\ell)^{m_0-1}}
+ \ll_{m_0} B_A(1+\log K)^{3-m_0}. \tag{10}
+$$
+末步用 $\sum_{\ell\le Y}\tau(\ell)\ell/\varphi(\ell)\ll Y(1+\log Y)$。展开 $\ell/\varphi(\ell)=\sum_{d\mid\ell}\mu^2(d)/\varphi(d)$，应用 $\tau(dj)\le\tau(d)\tau(j)$ 和 $\sum_d\tau(d)/(d\varphi(d))&lt;\infty$ 即得。
+
+因此，先取小 $\delta$，再固定 $A$，最后取大 $K$ 才能保证总损失小于 $\varepsilon$。这证明命题 A。没有将 $B_A$ 隐去后再任意交换极限。
+
+为证命题 B，对整数 $j\ge1$ 按 (2) 选 $\delta_j=2^{-j}$ 的模板 $A_j$，再取严格递增整数 $K_j$ 使 (10) 中的 $B_{A_j}(1+\log K_j)^{3-m_0}\le2^{-j}$。取一个固定充分大的整数 $P&gt;100+10\rho(1-s)$，用
+$$
+ U_j=1+K_j+\max_{|\alpha|\le 8}\sup_{t,a}
+       (1+|t|+|a|)^P|\partial^\alpha A_j(t,a)|
+$$
+控制所用半范数，(10) 可取 $m_0=6$。令 $j=j(N)$ 是 $j\le u$ 中满足 $\max_{i\le j}U_i\le\min(u,\Omega(N))$ 的最大者，初始空集时任作定义。于是 $j(N)\to\infty$。频率带保持固定。式 (6) 的常数只用 $\widehat A$ 上界，式 (7) 可固定取 $M=8$，(8) 的有限阶导数界也只用上述半范数。额外的 $u$ 幂及至多 $u$ 个辅助模数均被已有余量吸收。物理侧误差为 $O(2^{-j})+O_g(1/u)+o(1)$，证毕。
+
+6　平均检验与具体代价
+
+取上文的非负中央权。令 $\mathfrak S$ 为固定高度 §3 的二元素数奇异级数。按该节 (C1) 作固定光滑分部求和，对每个 $E&gt;0$，在 $[X,2X]$ 除 $O_E(X/\log^E X)$ 个偶数外，
+$$
+ \mathcal P_N(g)=\frac DN\mathfrak S(N)\int_{\mathbb R}g(a)\,da+o_g(1).
+$$
+
+其中 $x=p/N$，$dx=2x(1-x)\,da$ 正好抵消 $1/(2x(1-x))$。因 $D\mathfrak S(N)/N\ge2/\pi$，命题 B 的谱量在上述范围统一有严格的正实部下界。命题 A 取 $0&lt;\varepsilon&lt;\int g/(3\pi)$ 也足够。这项平均检验使用了已有圆法输入。假如对本稿所列 $g$ 的某一无穷偶数列确实完全没有中央表示，命题 B 只会给出该列上的 $\mathcal Z_N=o(1)$，不产生矛盾。
+
+代价可以很高。 若所选窗口宽度同阶于小常数 $b$，且位置及间隔容许前述矩形，则选取的未截概率密度在 $[-1,1]$ 上有 $\gg b$ 的质量。取截断尾 $o(b)$，可使 $s-\eta\gg b$，故 $C$ 可取 $O(1/b)$。式 (6) 的单角色放大上界也随之变成 $L^{O(1/b)}$。这里的 $O$ 只说明一种可行选择。逼近系数和达到指定精度所需的辅助模数上限可能更昂贵，本文没有给它们的实用最优界。即使 $I_0,J_0$ 极窄，零点个数仍随导子增长。不能因频带窄就断言计算便宜、误差稳定或解析上容易。
+
+与原有工作的关系。 同一本原函数、模数反射和奇偶角色差在前人的公式中已有直接先例，见文献对照。这里可检验的额外断言是两段位置可以预先任意指定，保留的是两段之间的有向配对，配合辅助模数恢复任意给定中央权。没有把这个结论扩展为只依赖原模数 $N$、固定权、无额外导子费用的相同结论。
+7　每个固定非空频段内有多少零点
+
+取闭窗内部 $[a-h,a+h]$，$h&gt;0$，非零实 Schwartz 函数 $f$ 带限且 $\widehat f$ 光滑紧支。令
+$$
+ U(t)=c(h^2-(t-a)^2) f(B(t-a))^2 .
+$$
+先取大固定 $B$ 使积分为正，再取小 $c&gt;0$ 使 $U\le1$。此函数在该窗外非正，变换光滑紧支。对导子 $d&gt;1$ 的本原角色使用完整显式公式，保留零时间项及正、负时间素幂，得到
+$$
+ \sum_\gamma U(\gamma)
+ =\frac{\log d}{2\pi}\int_{\mathbb R}U(t)\,dt+O_U(1).
+$$
+这里 Gamma 项仅分两种奇偶，素幂项由 $\widehat U$ 的固定支撑限制为有限和，导子项从 $(d/\pi)^{(s+\epsilon)/2}$ 得到。没有极点。这一步需补回正文省掉的零时间项。临界线使所有 $\gamma$ 为实，故固定窗内计重零点至少为上述和。结合单位带上界，实际为 $\asymp_{I_0}\log d$，同理对 $J_0$。这个计数没有推出任何所需的带符号奇偶差。</p>
+<h2>Limitations</h2><p class="plain">未证明每个充分大偶数的谱下界，不给出全部偶数的哥德巴赫证明。外部零点结论未复跑。 未控制大系数相消或高精度数值代价。两种次序在总和中只见 g 的偶部。 这是 AI 辅助的阶段推导与自检，未经过外部同行评审或完整形式化。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Dirichlet L-functions · Fourier approximation · Goldbach · Möbius inversion · short intervals</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1403.4085" class="">https://arxiv.org/abs/1403.4085 ↗</a><a href="https://arxiv.org/abs/2005.02989" class="">https://arxiv.org/abs/2005.02989 ↗</a><a href="https://arxiv.org/abs/2611.18825" class="">https://arxiv.org/abs/2611.18825 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/ ↗</a><a href="https://hexagonmath.org/pdf/2612.01049v1" class="">https://hexagonmath.org/pdf/2612.01049v1 ↗</a><a href="https://hexagonmath.org/pdf/2612.01076v1" class="">https://hexagonmath.org/pdf/2612.01076v1 ↗</a><a href="https://hexagonmath.org/pdf/2612.02034v1" class="">https://hexagonmath.org/pdf/2612.02034v1 ↗</a><a href="https://math.mit.edu/~drew/grh/" class="">https://math.mit.edu/~drew/grh/ ↗</a><a href="https://math.mit.edu/~drew/shortgrh/" class="">https://math.mit.edu/~drew/shortgrh/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T21:37:10Z">2026-12-27T21:37:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b98586dc01af760486a790300f1f925331409ddce198b5abeef7104df3b773f6</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
