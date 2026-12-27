@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A uniform small-slope limit for Collatz fibres and the quarter-parameter comparison · Esythium</title>
+<meta name="description" content="Current 对充分小的固定正比例 $p=k/n$，归一化奇重计数在全体正单位 z 上与连续的三进极限函数相差 $O(k^{-1/2})$。相同比例的二项混合与它相差 $O(1/(np))$。在 $p=1/4$ 上，几何权算子各深度的一致双侧可比，与全部正单位目标的完整 n 步前驱数一致可比于 $(4/3)^n$ 等价。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/inverse-fixed-slope-transfer/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · synthesis</div>
+<h1>A uniform small-slope limit for Collatz fibres and the quarter-parameter comparison</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T22:22:13Z">2026-12-27T22:22:13Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对充分小的固定正比例 $p=k/n$，归一化奇重计数在全体正单位 z 上与连续的三进极限函数相差 $O(k^{-1/2})$。相同比例的二项混合与它相差 $O(1/(np))$。在 $p=1/4$ 上，几何权算子各深度的一致双侧可比，与全部正单位目标的完整 n 步前驱数一致可比于 $(4/3)^n$ 等价。</p>
+<h2>Assumptions</h2><p class="plain">本文用正整数上的快捷映射 $T(2x)=x,\ T(2x+1)=3x+2$。单位指不被 3 整除的正整数。 使用 fchvvjchvccj-cmyk [1] 的绝对值尾和与二项计数，以及 [2] 的间距接口。不同时间的生成式与四分之一参数的关系有先行工作，参见 cassian_mahler [3]。此处说明核误差和一致双侧比较的具体推导。</p>
+<h2>Basis and argument</h2><p class="plain">令 $F(n,k,z)$ 数满足 $T^nx=z$ 且前 n 个输入中恰有 k 个奇数的正整数起点，$q_j=2\cdot3^{j-1}$，$a_0=1,\ a_j(n,z)=q_j F(n,j,z)$。设 $e_j(h,z)=a_j(h,z)-a_j(h-1,z)-a_{j-1}(h-1,z)$，$h,j\ge1$。$0&lt;p&lt;1$，$t=1-p$，$w_p(j,h)=p^jt^{h-j}$，$h\ge j$。逆读间距 $b\ge1$ 时令 $z_b=(2^bz-1)/3$，称 $2^bz\bmod9\in\{4,7\}$ 为合法。最后一个间距只需更新值为整数。
+置 $G_0=1,\ G_k=p^{k+1}t^{-k}\sum_{n\ge0}a_k(n,z)t^n$。定义 $Pf(z)=3p\sum_{b\text{ 合法}} t^{b-1}f(z_b)$。按首个逆间距分解有 $G_{j+1}=P G_j$（$j\ge1$），$G_1=2t^{b_0-1}/(1+t)$，其中 $b_0=1$ 或 2 是首次使更新为整数的间距。由差分定义 $G_j-G_{j-1}=\sum_{h\ge j}w_p(j,h)e_j(h,z)$。固定 j 的 $e_j$ 在正时间上以 $q_j$ 为周期，并且在 $j\ge2$ 时同一单位模 $3^{j-1}$ 的三个模 $3^j$ 提升上取值之和为零。这里给简证。
+第 1 层直接可见。第 2 层从末次间距得到
+$$
+ e_2(h,z)=\sum_{1\le b&lt;h,\,2^bz\equiv1\bmod3}
+  \left(6\mathbf1_{2^{h-b}z_b\equiv1\bmod3}-2\right).
+$$
+三个提升分别让 $z_b$ 走遍模 3。把 $h$ 换为 $h+6$，原有项不变，新增的三个可取 $b$ 同奇偶，更新值模 3 也恰好走完一圈。对 $j\ge3$ 有
+$$
+ e_j(h,z)=3\sum_{1\le b&lt;h,\ b\ {\rm 合法}}e_{j-1}(h-b,z_b).
+$$
+提升 $z$ 时合法性不变，三个更新值给下一层同一类的三个提升。把 $h$ 增大 $q_j$，新增项按 $b\bmod q_{j-1}$ 配三元组。由 $v_3(2^{q_{j-1}}-1)=j-1$，组内合法性相同，更新值也给三个提升，时间相差整周期。三项之和为零。归纳完成。
+有 $p_0&gt;0$ 和常数 $C$，对每个 $0&lt;p\le p_0$，每个正单位 $z$ 都有
+$$
+ \sum_{j\ge1}\sum_{h\ge j}(j+ph)w_p(j,h)|e_j(h,z)|\le C .\tag{7}
+$$
+先证权 $j$。[1] 对充分深各层的二次代价有限矩形界允许单调扩大 $K,N$。固定前段由周期性有界，$\sum_{h\ge j}w_p(j,h)=p^{j-1}$。再证 $ph$。由间距表示，$F(h,j,z)-F(h-1,j,z)$ 至多为 $\binom{h-1}{j-1}$，另一项的计数也至多为它。故
+$$
+ |e_j(h,z)|\le 2\cdot3^j\binom{h-1}{j-1},\quad
+ \sum_{h\ge j}e^{ph/2}w_p(j,h)|e_j(h,z)|
+ \le 2\left(\frac{3p e^{p/2}}{1-(1-p)e^{p/2}}\right)^j\le 2A^j
+$$
+对 $p\le1/2$ 可取绝对常数 $A$。在 $ph\le Bj$ 区由 $j$ 的结论控制，补集利用 $x e^{-x/2}\le C&#x27;e^{-x/4}$，取 $B&gt;4\log A$ 后求几何和。这就得到 (7)。
+
+由此定义
+$$
+ G(p,z)=1+\sum_{j\ge1}\sum_{h\ge j}w_p(j,h)e_j(h,z).
+$$
+逐层差分给 $\|G-G_k\|_\infty\le C/k$，对 $z,p$ 一致。由 $G_1=1+O(p)$、固定层 $j\ge2$ 的贡献 $O_j(p^{j-1})$ 及 [1] 的二次代价界得 $G=1+O(p)$，缩小 $p_0$ 可使 $1/2\le G\le2$。每个固定 $p$ 下 $G$ 可连续延拓到三进单位上，因为每个 $G_k$ 只看模 $3^k$。由 $G_{k+1}=P G_k$ 得 $PG=G$。只承诺小参数，常数未显式计算。
+
+随机化奇步总数
+
+对整数 $n\ge1$ 定义
+$$
+ B_n(p,z)=\sum_{k=0}^n p^kt^{n-k}a_k(n,z)
+ =\tfrac13t^n+\tfrac23\sum_{k=0}^n(3p)^kt^{n-k}F(n,k,z).
+$$
+把 $e_j$ 的定义对 $k$ 求和，$B_n-B_{n-1}=\sum_{j=1}^{n}w_p(j,n)e_j(n,z)$，故
+$$
+ |B_n(p,z)-G(p,z)|\le C/(np).\tag{8}
+$$
+这只用第一矩，不需逐项 Tauber 定理。若固定一个足够小的 $p$，就有所有正单位目标上、带奇步权 $3p/(1-p)$ 的逆树总量的一致主项。
+
+固定奇步总数
+
+当 $1\le k\le p_0 n,\ p=k/n$ 时，纸面还得到
+$$
+ \boxed{\sup_{3\nmid z}\left|\frac{q_kF(n,k,z)}{\binom nk}-G(p,z)\right|\le C&#x27;/\sqrt k .}\tag{9}
+$$
+这里可取固定的小正比例，无需 $k/n\to0$。对 $p\to0$ 的低阶误差，有限阶展开可给出更细的低阶误差。
+
+证明如下。把 Pascal 递推展开得到
+$$
+ \frac{a_k(n,z)}{\binom nk}
+ =1+\sum_{j\ge1}\sum_{h\ge j}R(j,h)e_j(h,z),\qquad
+ R(j,h)=\frac{\binom{n-h}{k-j}}{\binom nk}
+$$
+不可行的格子取零。只需比较两个核。令 $X_m\sim\mathrm{Bin}(m,p)$。在可行处
+$$
+ R/w_p=\Pr(X_{n-h}=k-j)/\Pr(X_n=k).
+$$
+分母至少 $c/\sqrt k$，且对 $b\ge1$，$\sup_m\Pr(X_m=b)\le C_1/\sqrt b$，一致于 $p\le1/2$。前者由 Stirling 双侧界，后者由相邻 $m$ 比值在 $m+1=b/p$ 两侧变号，在 $m=\lfloor b/p\rfloor$ 取到最大值，再用 Stirling 或固定该 $m$ 时在概率参数 $b/m$ 取峰。故 $j&gt;k/2$ 时比值至多 $O(\sqrt k)$，其余时至多 $O(1)$。对 $j+ph\ge\sqrt k$ 已有
+$$
+ |R/w_p-1|\ll (j+ph)/\sqrt k.
+$$
+在剩余区，大 $k$ 时必可行。令 $L(m,d)=\sum_{i&lt;d}\log(1-i/m)$。比值对数为
+$L(k,j)+L(n-k,h-j)-L(n,h)$。第一项绝对值 $O(j^2/k)$，后两项公共部分差 $O(kh^2/n^2)$，末端 $j$ 项 $O(jh/n)$。这是因为各因子的 $i/m$ 均远离 1。故绝对值 $O((j+ph)^2/k)$，指数化后仍满足同一线性上界。有限小 $k$ 调常数。乘 $w_p|e_j|$ 求和，应用 (7) 即得 (9)。$p$ 在小区间内部变化时，逐层差分的一致收敛还给 $G$ 对 $p$ 连续。
+
+四分之一参数
+
+定义 $N_n^{\rm u}(z)$ 为 $T^n x=z$ 的正单位起点数，$N_n^{\rm a}$ 为全部正起点数。此处同一目标可在更早日期访问，使用完整的 $n$ 日计数。取 $p=1/4,\ t=3/4$，式 (8) 左边的对象化为
+$$
+ B_n=\tfrac13(3/4)^n+\tfrac23(3/4)^nN_n^{\rm a}.
+$$
+于是，若 (7) 对这个参数也成立，就能得到逐个目标、共同误差的逆树主项。即使不去证明 (7)，仅要求均匀双侧有界，也有一个可以独立验证的桥梁。
+
+五种等价形式
+
+下列常数均对正单位 $z$ 和所有非负层数一致，$\asymp$ 含正的共同下界。$P$ 用上述单位逆步，另记
+$$
+ Lf(z)=f(2z)+\mathbf1_{\text{1 合法}} f((2z-1)/3),\qquad Q=(3/4)L.
+$$
+则以下五条等价。
+
+1. $G_k(1/4,z)\asymp1$。
+2. $P^k1(z)\asymp1$。
+3. 存在正单位上的函数 $f\asymp1$，使 $Qf=f$。
+4. $N_n^{\rm u}(z)=L^n1(z)\asymp(4/3)^n$。
+5. $N_n^{\rm a}(z)\asymp(4/3)^n$。
+
+第 1 与第 2 条由 $G_{k+1}=P^k G_1$ 和 $G_1\asymp1$ 互推。若一个正算子 $A=P,Q$ 的 $A^k1$ 有上述双侧界，取其 Cesàro 平均，在可数的正单位集上抽逐点收敛子列。两者的每一行绝对可和，故可逐点取极限，得 $Af=f,\ f\asymp1$。反向由正性夹逼。分离首次间距 1 得
+$$
+ Pf(z)=(3/4)\mathbf1_{\text{1 合法}}f((2z-1)/3)+(3/4)Pf(2z).
+$$
+由此 $Pf=f$ 蕴含 $Qf=f$，逆向迭代 $Qf=f$，余项 $O((3/4)^b)$ 消失。这连接第 2 至第 4 条。
+
+对最后一条，每次首次退到 3 的倍数后只能不断加倍，故
+$$
+ N_n^{\rm u}\le N_n^{\rm a}\le N_n^{\rm u}+\sum_{i&lt;n}N_i^{\rm u}.
+$$
+第 4 推第 5。若只知第 5 条，$N_i^{\rm u}\le C(4/3)^i$，取足够大的固定 $b$ 使 $i&lt;n-b$ 的和小于全部下界的一半。其余每项不超过 $N_n^{\rm u}$，因为每个单位起点均可向前补加倍。故第 5 也推第 4。
+
+这些等价关系本身没有解决四分之一参数上的均匀可比。归一计数存在极限、有共同收敛速率、极限在三进拓扑连续都是额外要求。若能把一致的 (7) 推到 $1/4$，则 $G$ 非负、连续、有平均 1（每个长 $n$ 奇重 $k\ge1$ 的奇偶字给一个模 $2^n$ 的起点类，其末点恰好覆盖一个模 $3^k$ 的单位类。对各字求和得 $a_k$ 的单位平均为 $\binom nk$，故 $G_k$ 的平均为 1），又 $G\ge tG(2z)$。出现一个零就沿 2 的幂在三进单位稠密地为零，故 $G$ 有正最小值，这时能得到上述全部双侧界及式 (8) 的渐近。</p>
+<h2>Limitations</h2><p class="plain">小正区间未显式确定。没有证明四分之一处的双侧可比，没有把 Haar 几乎处处的结论用在指定整数目标上。 此条为 AI 辅助的项目研究记录，未经过外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · geometric law · inverse tree · local limit</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/GapFibre.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/GapFibre.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseSublinearBias.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseSublinearBias.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseSublinearBias/Hard.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseSublinearBias/Hard.lean ↗</a><a href="https://rstation.ai/problems/collatz/papers/422/v1" class="">https://rstation.ai/problems/collatz/papers/422/v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T22:22:13Z">2026-12-27T22:22:13Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>53990e504570c8b1dd91dafd8c729f02cce9885e5fa7e6f36816f51fa5e476bd</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,31 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseSublinearBias.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/RidgeMoment.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ScaleEnvelope.lean"
+  ],
+  "tags": [
+    "Collatz",
+    "interpolation",
+    "layer",
+    "period window"
+  ],
+  "previous": "",
+  "assumptions": "本文用正整数上的快捷映射 $T(2x)=x,\\ T(2x+1)=3x+2$。单位指不被 3 整除的正整数。 以 [1]、[2]、[3] 及有限阶一致展开为输入。具体假定所有 $k\\ge m,\\ n\\gg_m k$ 有 $q_kF(n,k,z)/\\binom nk=\\sum_{j=0}^{m-1}c_j(z)(k)_j/(n)_j+O_m((k/n)^m)$，其中 $(k)_j$ 为降阶乘，系数一致有界且 $c_0=1$。m 不超过 2 时展开已由 [1] 和第一层显式计数保证。",
+  "basis": "记 $F(n,k,z)$ 为满足 $T^n x=z$ 且前 $n$ 个输入中恰有 $k$ 个奇数的正整数起点数，$q_j=2\\cdot3^{j-1}$（$j\\ge1$）。从目标 z 逆读到下一奇输入，间距 $b\\ge1$ 给出 $(2^bz-1)/3$。除最后一次外要求该值仍为单位，即 $2^bz\\bmod9\\in\\{4,7\\}$，最后一次只要求为整数。富余时间以起点的连续偶步补齐。\n$P_r$ 为最短正周期至多 r 的正整数集合。令 $Y_r=\\{y\\ge1:T^2y\\in P_r,\\ Ty\\notin P_r\\}$，$A(L,r)$ 数 $2^L\\le x<2^{L+1}$ 中 $T^L x\\in Y_r$ 的起点，$O(L,r)$ 只数奇起点。用 $G=G(L,r)=LO/A$，空表置零。令 $D=\\lfloor\\log_3(4M)\\rfloor$，M 是该周期上限下所有非平凡圈的最大状态，无则 D、M 置零。这里平凡圈为 $1,2$，非平凡圈的最低点至少是 3，最高点若小于 7 可逐点排除。第 k 层只数 $3^k<y<2\\cdot3^k,3\\nmid y$ 的目标。按前 L 步奇偶字把起点平移 $2^L$，末点平移 $3^k$，且 $[0,2^L)$ 的余数起点落在 $[0,3^k)$（平移到负半轴后末点保持负）。因此这些目标的正起点恰落在指定带。平凡圈两步前的首入目标 8 不在任何层。无目标时 A 恒零。非平凡时 $D\\ge3$，各目标不超过 $4M$，最高层一定有目标。若 $4M<2\\cdot3^D$ 取 $4M$，否则采用 M 的圈内奇前驱，取 $4(2M-1)/3$，它们都是 $4z$ 且 z 在圈上、$2z>M$，满足最高层区间与单位条件。\n下文 $D_r=D$。只保留 $Y_r$ 内满足层区间且为单位的目标，记第 $k$ 层个数为 $b_k$，总数为 $N_r$。没有非平凡圈时各项为零。$D_r>0$ 时 $b_{D_r}\\ge1$，而 $b_1=0$，因为 4 和 5 最终都入平凡圈，且都不是 8。对每个 $\\epsilon>0$，\n$$\n N_r\\ll_\\epsilon r^{29/10+\\epsilon}. \\tag{23}\n$$\n由 wquietshadow 的 RidgeMoment [2]，对按最小点逐只计的任意有限圈族有 $\\sum\\Delta^{19/20}\\ll1$，其中 $\\Delta=A_C-K_C\\log_2 3$。由 Jha 的对数分离及其移植 [3]，$A_C\\le r$ 时 $\\Delta\\gg_\\epsilon r^{-2-\\epsilon}$。圈数因而至多 $O_\\epsilon(r^{19/10+\\epsilon})$，每圈至多 $r$ 个点，每点至多 4 个两步前驱。这个上界允许同一周期和奇步数对应多只圈。\n\n对 $D=D_r>0$，设 $L\\ge B D$，其中 $B$ 充分大。记第 $k$ 层的来源数为 $W_k$。固定 k 层某目标 $y$ 的奇来源数为 $F(L,k,y)-F(L-1,k,y)$。用一次展开 $q_k F/\\binom Lk=1+\\gamma(y)k/L+O((k/L)^2)$ 且 $\\gamma$ 一致有界，相邻两日归一值的差为 $O((k/L)^2)$，故该层 G 与 k 的差为 $O(k^2/L)$。由一次偏差还知，\n$$\n \\frac{W_{D-t}}{W_D}\\ll \\frac{b_{D-t}}{b_D}\n \\left(\\frac{3D}{L-D+1}\\right)^t,\\qquad 1\\le t<D .\\tag{24}\n$$\n取加权平均，对照 $D$，各层自身的误差至多 $O(D^2/L)$，下降的层数平均值至多 $O(N_rD/L)$。用 ScaleEnvelope [4] 的 $D\\le2r$，得\n$$\n \\boxed{\\quad G(L,r)=D_r+O_\\epsilon(r^{39/10+\\epsilon}/L)\\quad (L\\ge2Br).\\quad} \\tag{25}\n$$\n于是 $r\\le L^{1/4}$ 时可四舍五入恢复 $D_r$。等价地，若为了检查周期到 $r$ 而选 $L=r^4$，充分大后已经足够。此处只用 [1] 的一次偏差结论，无需高阶尾和。若能独立控制相邻层的 $b_{D-1}/b_D$ 等比值，还可进一步扩大范围。\n\n总数表的消去公式\n\n固定 $0<\\theta<1$。取正整数 $m$ 使\n$$\n m(1-\\theta)>\\tfrac{29}{10}\\theta.\n$$\n任取 $r\\le L^\\theta$，在同一周期上限 $r$ 下读取 $A(L,r),\\ldots,A(mL,r)$ 这 $m$ 个整数，即可在充分大 $L$ 上一致恢复 $D_r$ 和 $b_{D_r}$。 后一个数统计合格末点，几只圈合在一起有多少末点与圈数并不相同。无需先知道最高层，无需数奇起点。以下给出确定算法。\n\n|周期上限|用几张总数表已经足够|需要的硬截断展开|\n|---|---:|---|\n|$L^{1/4}$|1|零次，余项 $O(p)$|\n|$L^{2/5}$|2|一次，余项 $O(p^2)$|\n|$\\sqrt L$|3|二次，余项 $O(p^3)$|\n|$L^{3/4}$|9|八次，余项 $O(p^9)$|\n\n这张表给出充分张数，未证明最少。对 $1\\le d\\le 2r$，计算\n$$\n Z_d=\\sum_{i=1}^m\\lambda_i\\frac{q_d A(iL,r)}{\\binom{iL}d},\\qquad\n \\lambda_i=\\frac{(-1)^{m-i}i^{m-1}}{(i-1)!(m-i)!}.\n \\tag{26}\n$$\n从 $2r$ 向下搜索，第一个 $Z_d>1/2$ 的 $d$ 就是 $D_r$，此处最接近 $Z_d$ 的整数就是 $b_{D_r}$。若全无，读作没有非平凡圈。只用有理数运算。无需对 $d<D_r$ 的输出作任何承诺。\n\n证明。 这些权重是在 $1,1/2,\\ldots,1/m$ 各节点插值后取零点的系数，因而 $\\sum\\lambda_i=1$ 且 $\\sum\\lambda_i i^{-h}=0$ 对 $1\\le h<m$ 成立。只考察 $d\\ge D_r$。先设 $d\\ge2m$。把一个目标 $y$ 的层数写成 $k=d-t,\\ t\\ge0$。其在 (26) 第 $i$ 项中、还未乘权重的贡献为\n$$\n 3^t\\frac{(d)_t}{(iL-d+1)(iL-d+2)\\cdots(iL-d+t)}\n \\frac{q_k F(iL,k,y)}{\\binom{iL}k}.\n$$\n$(d)_t$ 为降阶乘。若 $t\\ge m$，由一次偏差或 $k=1$ 的显式公式，整个式子为 $O_m((d/L)^m)$，因为 $3d/(L-d+1)=o(1)$。若 $t<m$，此时 $k\\ge m$，用假设中的有限阶展开至 $m-1$ 次（$m=1$ 用一次偏差）。对每项\n$$\n 3^t\\frac{(d)_t}{\\prod_{\\ell=1}^t(iL-d+\\ell)}\\,\n c_j(y)\\frac{(k)_j}{(iL)_j}\n$$\n提取 $(iL)^{-t-j}$，把剩余倒数因子 $(1-a/(iL))^{-1}$ 展开到总次数 $m-1$，其中 $0\\le a\\le d$。因子数有固定上界，$|c_j|$ 仅依赖 $m$ 有界，几何余项一致为 $O_m((d/L)^m)$。得到关于 $i^{-1}$ 的次数小于 $m$ 的多项式加该余项。常数项恰为 $\\mathbf1_{t=0}$。故\n$$\n Z_d=b_d+O_m(N_r(d/L)^m)=b_d+o(1).\n$$\n最后一步用 (23) 和足够小的 $\\epsilon$。对 $d<2m$，只需处理有限多个层和有限多个可能的末点，直接用一次偏差及 $k=1$ 的公式，得到 $b_d+O_m(1/L)$。全体 $d\\ge D_r$ 一致成立。逐项误差小于 $1/2$ 后搜索即正确。",
+  "evidence": "conditional",
+  "kind": "algorithm",
+  "level": "draft",
+  "limits": "未证明张数最少。增长阶数的展开和周期上限等于位长时的整数恢复均未涉及。该恢复公式本身不限制周期点高度。 此条为 AI 辅助的项目研究记录，未经过外部同行评审。",
+  "project": "collatz",
+  "slug": "period-window-entry-extrapolation",
+  "statement": "固定 $0<\\theta<1$，周期上限 $r\\le L^\\theta$。若 $m(1-\\theta)>(29/10)\\theta$，则充分大的 L 上，同一 r 的 m 张计数表 $A(iL,r)$ 可确定最高层 D 和该层合格末点数。只用零次、一次、二次展开时分别可处理 $\\theta=1/4,2/5,1/2$。",
+  "title": "Integer recovery of the highest first-entry layer from finitely many Collatz counts",
+  "version": 1,
+  "created_at": "2026-12-27T22:22:13Z",
+  "updated_at": "2026-12-27T22:22:13Z",
+  "digest": "7af38b58050efbfbb3659cdd258070a79a163d8ce4c6ff0492dad4f2f84b5b8d"
+}

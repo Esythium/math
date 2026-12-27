@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collision probabilities at the midpoint of a fixed-endpoint Collatz fibre · Esythium</title>
+<meta name="description" content="Current 固定 $3^k&lt;y&lt;2\cdot3^k,\ 3\nmid y$。从 $[2^{2n},2^{2n+1})$ 中第 $2n$ 步为 y 的起点独立等权选两次。若 $k\ge1,n\ge20k$，中间标签相同的概率一致为 $O(k^{-3/2})$，更细界为 $O(k^{-1/2}(\gamma^k+(k/n)e^{-ck…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/split-fibre-collision/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Collision probabilities at the midpoint of a fixed-endpoint Collatz fibre</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T22:22:13Z">2026-12-27T22:22:13Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定 $3^k&lt;y&lt;2\cdot3^k,\ 3\nmid y$。从 $[2^{2n},2^{2n+1})$ 中第 $2n$ 步为 y 的起点独立等权选两次。若 $k\ge1,n\ge20k$，中间标签相同的概率一致为 $O(k^{-3/2})$，更细界为 $O(k^{-1/2}(\gamma^k+(k/n)e^{-ck^2/n}))$，$\gamma=(2+\sqrt3)/6$。</p>
+<h2>Assumptions</h2><p class="plain">本文用正整数上的快捷映射 $T(2x)=x,\ T(2x+1)=3x+2$。单位指不被 3 整除的正整数。 使用 yubosun123 关于同一末点的长段计数 [1]、短段证明中的模 9 势和 sharp_lower、sharp_upper、middleUnique [2]，以及 fchvvjchvccj-cmyk [3] 的一致偏差界。间距权和末位置移送的相关引理见 louvyu [4]、wcwishson [5]。</p>
+<h2>Basis and argument</h2><p class="plain">记 $F(n,k,z)$ 为满足 $T^n x=z$ 且前 $n$ 个输入中恰有 $k$ 个奇数的正整数起点数，$q_j=2\cdot3^{j-1}$（$j\ge1$）。从目标 z 逆读到下一奇输入，间距 $b\ge1$ 给出 $(2^bz-1)/3$。除最后一次外要求该值仍为单位，即 $2^bz\bmod9\in\{4,7\}$，最后一次只要求为整数。富余时间以起点的连续偶步补齐。
+取 $3^k&lt;y&lt;2\cdot3^k,\ 3\nmid y$。在 $[2^{2n},2^{2n+1})$ 中取 $T^{2n}x=y$ 的全部 $A$ 个起点。记 $i$ 为前 $n$ 日奇步数，$u=T^n(x\bmod 2^n)$，$N_{iu}$ 为标签 $(i,u)$ 的人数，$E=\sum N_{iu}^2$。于是 $E/A^2$ 就是两次独立等权抽取标签相同的概率。令 $\gamma=(2+\sqrt3)/6$。
+由 [2] 的 sharp_lower 给 $d\ge100,\ l\ge20d$ 时，所有单位 $z$ 上
+  $$
+    100F(l,d,z)\ \ge\ \binom{\lfloor(l+\lfloor d/2\rfloor)/3\rfloor}d .
+  $$
+  sharp_upper 给 $d\ge1,l\ge0,0.94\le t&lt;1$ 时
+  $$
+    t^l F(l,d,z)\le100\left(\frac{t(1-(1-t)/4)}{1-t^3}\right)^d .
+  $$
+  这里 $F$ 是全体正起点数。后式相对 [4] 的 GapWeight 的每层底数，比例为 $(3+t)(1+t^3)/(4(1+t^2))&lt;1$。只比较每层底数，常数和末步不同。
+
+统一估计
+
+存在绝对常数 $c,C&gt;0$，对所有 $n\ge20k,\ k\ge1$ 与上述每个 $y$ 有 $A&gt;0$，并且
+$$
+ \boxed{\frac{E}{A^2}\le\frac C{\sqrt k}
+ \left(\gamma^k+\frac{k}{n}e^{-c k^2/n}\right)
+ \ll k^{-3/2}.}\tag{13}
+$$
+对 $n\ge100k^2$ 还有下界 $\gg\gamma^k/\sqrt k$。式 (13) 第二个结论来自 $x e^{-cx}$ 有界，令 $x=k^2/n$。在固定的 $n/k$ 区间仍有指数衰减。该证明使用 [3] 的一致一次偏差估计即可。以下给出复算细节。
+
+A　分组与短段唯一性
+
+目标带内每个起点的总奇重恰为 $k$，而所有正整数的 $F(2n,k,y)$ 都落在该带。确切地，若前 $h$ 步的奇重为 $a$，则 $\lfloor T^hx/3^a\rfloor=\lfloor x/2^h\rfloor$。把输入减去 $2^h$ 的倍数保持奇偶字不变，末点随之减去相同倍数的 $3^a$，而从负起点出发末点仍为负。$A&gt;0$ 由 GapBoxes 的下界或每个逆间距均能在头 6 个位置选到得出。
+
+令 $j=k-i$。固定末半段的逆像 $w=T^n x$。前半标签的第二项恰为 $w\bmod 3^i$，因 $T^n(x\bmod2^n)&lt;3^i$。所有满足 $T^n w=y$、末半奇重为 $j$、$w\equiv u\bmod 3^i$ 的中点各贡献 $F(n,i,w)$ 个起点。当 $i&gt;0$ 时这些中点必须是单位，$F(n,i,w)$ 只依赖此余类。
+
+另取 $\ell=\lfloor3i/2\rfloor$，按时刻 $n+\ell$ 的真值 $v$ 和累计奇重 $d=i+r$ 分组。组的总人数为 $F(n+\ell,d,v)$。同一组里若标签相同，则中点 $w$ 唯一。这一步可由 [2] 的 middleUnique 与 tagged 看出。具体地，中段有 $r$ 个奇步，$2^\ell v=3^rw+B$，$0\le B&lt;2^\ell3^r\le3^d$，而 $B\bmod3^d$ 由 $v,u,r$ 确定。于是标签占组内比例至多
+$$
+ \frac{F(n,i,w)}{F(n+\ell,i+r,v)}.\tag{14}
+$$
+tagged 接口写了 $n=20k$，这段分组本身只需 $\ell\le n$ 和 $2^\ell\le3^i$。
+
+B　先覆盖 $20k\le n\le M k$，这里 $M$ 是任意预先固定的大常数
+
+若 $i&lt;k/20$，沿用 [2] 的间距偏移，每个部分和误差至多 $3k$，该层总比例至多
+$$
+ \frac{\binom{n+3k}{k-i}\binom{n+6k}i}{\binom{2n-3k}k}
+ \le \binom ki\left(\frac{n+6k}{2n-4k}\right)^k
+ \le ( (20e)^{1/20}26/36)^k .
+$$
+底数严格小于 1。对 $i\ge k/20$，只看充分大 $k$，令 $m=\lfloor(n+2i-1)/3\rfloor$，取 $t=(1-i/m)^{1/3}\ge0.94$。$m\ge7i$ 且 $m\ge 2k$。按上述下界，(14) 的分母至少为 $\binom{m}d/100\ge\binom mi/100$，分子用 sharp_upper。由 Stirling，
+$$
+ \binom mi\gg i^{-1/2}(1-t^3)^{-i}t^{-3(m-i)} .
+$$
+相除得
+$$
+ (14)\ \ll\sqrt i\,[1-(1-t)/4]^i t^{3m-n-2i}
+ \ll\sqrt k\exp(-i^2/(4(n+2i))).
+$$
+这里 $3m-n-2i\ge-3$，$1-t\ge i/(3m)$。固定 $M$ 时可吸收平方根，取较小的 $c$ 并调大 $C$，得到 (13)。最后固定一个适合 C 段的 $M$，不令它随 $n,k$ 增长。
+
+C　长时间要把切口后 $\ell$ 天再分两类
+
+下设 $n\ge M k$，$M$ 为足够大的绝对常数。[3] 的逐末点估计给 $F(l,d,z)=\binom ld(1+O(d/l))/q_d$，单位 $z$，$l\ge M_0d$。其中 $q_d=2\cdot3^{d-1}$（$d\ge1$），$q_0=1$，第 1 层直接数奇偶，零层为 1。取 $M$ 使 $n-\ell\ge M_0k$，并使相对误差不超过 $1/2$。
+
+令
+$$
+ p_i=\binom ni\binom n{k-i}/\binom{2n}k,\qquad b_i=2^{-k}\binom ki.
+$$
+先得 $\sum_u N_{iu}/A\le C p_i$，因为中点数至多 $F(n,j,y)$，每个贡献至多 $C\binom ni/q_i$，且 $q_k/(q_iq_j)\le3/2$。$p_i\ll b_i$ 一致成立，理由是 $p_i/b_i$ 在中心取最大，$k=2d$ 或 $2d+1$ 时峰值均为 $\prod_{a&lt;d}(2n-2a)/(2n-2a-1)=O(1)$。故 $\max p_i\ll1/\sqrt k$。
+
+另需偏移切口 $n+\ell$ 的任一累计奇重 $d$ 的总比例 $\ll 1/\sqrt k$。同一计数给上界为常数乘 $\binom{n+\ell}d\binom{n-\ell}{k-d}/\binom{2n}k$。此超几何分布的众数由相邻比值得 $d=\lfloor(k+1)(n+\ell+1)/(2n+2)\rfloor$（等大时任选）。峰值为 $O(1/\sqrt k)$，可用两个独立参数同为 $k/(2n)$ 的二项变量在和为 $k$ 条件下的分布看出。两个峰质量均为 $O(1/\sqrt k)$，和取均值的概率 $\gg1/\sqrt k$。
+
+情形一，$r\ge1$。 由 (14) 有
+$$
+ (14)\ll 3^r\frac{\binom ni}{\binom{n+\ell}{i+r}}
+ \le e^{-i\ell/(n+\ell)}
+       \left(\frac{3k}{n-k}\right)^r .
+$$
+按 $r$ 汇总各层总比例，用刚才的偏移切口峰值，得到每个标签的这部分比例
+$$
+ \ll k^{-1/2}(k/n)e^{-i\ell/(n+\ell)} .\tag{15}
+$$
+
+情形二，$r=0$。 这时 $w=2^\ell v$，标签固定了 $v\bmod3^i$。末段余长 $l=n-\ell$。对 $i,j\ge1$，逆读 $j-1$ 个合法间距，部分和 $s\le l$，当前目标 $z$。末间距 $b$ 满足
+$$
+ 3v=2^{l-s}z-2^{l-s-b},\quad 1\le b\le l-s.
+$$
+固定 $v\bmod3^i$ 使 $b$ 落在模 $q_{i+1}$ 的一个类中。未限制标签时只需固定奇偶。每个前缀的两个计数之差，按末类与奇偶类的比例 $2/q_{i+1}$ 折算后，为 $O(1)$。因此给定余类的中段末点数至多
+$$
+ (2/q_{i+1})F(l,j,y)+O(F(l,j-1,y)).
+$$
+前缀要求每次更新均为单位，用 $F(l,j-1,y)$ 作上界时允许末次非单位。乘 $F(n,i,w)$ 的上界，除以 $A$，得
+$$
+ \ll p_i\,(3^{-i}+k/n)\,e^{-\ell j/n}.\tag{16}
+$$
+最后一项来自 $\binom{n-\ell}j/\binom nj\le e^{-\ell j/n}$。若略过 $r=0$ 的单独处理，(15) 中至关重要的 $k/n$ 就会丢掉。
+
+合计。 在 $i,j\ge k/20$ 时 (15)、(16) 中的衰减都至少为 $e^{-c k^2/n}$ 量级。每层用最大标签质量乘该层总质量，汇总 $k/n$ 的项。对 $3^{-i}$ 的项，置 $\omega=1/(1+\sqrt3)$。有
+$$
+ \sum_i p_i^2 3^{-i}\ll\sum_i b_i^2 3^{-i}
+ =\gamma^k\sum_i \Pr\{\mathrm{Bin}(k,\omega)=i\}^2
+ \asymp\gamma^k/\sqrt k .
+$$
+末步可用峰值上界及中心 $O(\sqrt k)$ 项的 Cauchy 下界。$i&lt;k/20$ 或 $j&lt;k/20$ 时直接用 $\sum p_i^2$ 的尾部，上界 $O(k(20e)^{k/10}4^{-k})$ 可被 $\gamma^k/\sqrt k$ 吸收。得到 (13)。
+
+D　下界与可检验的主项
+
+$n\ge100k^2$ 时，[1] 给每层总比例至少 $b_i/2$，每层标签至多 $3^i$ 个。直接逐层 Cauchy 再代入上面的二项平方和，得 $\gg\gamma^k/\sqrt k$。这样能把旧下界的 $k+1$ 换成平方根量级。
+
+对更长的 $n$，在原切口（取 $\ell=0$）使用 (16) 前的末间距计数。对 $0&lt;i&lt;k$ 且 $u$ 为单位，有
+$$
+ N_{iu}/A=p_i(1/q_i+O(k/n)),\qquad
+ \sum_u N_{iu}/A=p_i(1+O(k/n)).
+$$
+第二式不能把第一式的误差直接乘 $q_i$。它来自末间距满足奇偶后，三种模 6 类恰有两种给单位中点，前缀误差仍为 $O(F(n,j-1,y))$。两端层各至多一个标签。于是若 $k\to\infty,\ k/n=o(\gamma^k)$，用 $p_i/b_i=1+O(k^2/n)$ 一致成立，得到
+$$
+ \frac{E}{A^2}\sim
+ \frac{3}{4\sqrt{\pi\omega(1-\omega)}}\,\frac{\gamma^k}{\sqrt k}.
+$$
+这里用二项平方和的等价式，可由 Fourier 积分 $(2\pi)^{-1}\int_{-\pi}^\pi(1-4\omega(1-\omega)\sin^2(v/2))^k\,dv$ 在零点缩放求得。该主项只声明在非常长的时间范围。</p>
+<h2>Limitations</h2><p class="plain">统一上界在 n 与 k 的平方同阶时只给多项式节省。主项的等价式仅在给出的长时间范围成立。 此条为 AI 辅助的项目研究记录，未经过外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · collision · fibre · odd count</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/FourthCutLift.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/FourthCutLift.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/FourthFibreDecay.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/FourthFibreDecay.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/FourthShortFibre.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/FourthShortFibre.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/GapWeight.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/GapWeight.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseSublinearBias.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseSublinearBias.lean ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T22:22:13Z">2026-12-27T22:22:13Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b05e53edd6f236489766969b6d293424fad0d4bfda5528f979708762cf2042d0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
