@@ -97,7 +97,7 @@ def layout(title, desc, url, content, schema, meta="", path=""):
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="{path or './'}"><img width="37" height="37" src="{path}mark.svg" alt="">Esythium</a>
-<a href="{path or './'}">Papers</a><a href="{path}papers.json">JSON</a><a href="{REPO}">GitHub ↗</a></nav></header>
+<a href="{path or './'}">Papers</a><a href="{path}research/">Research</a><a href="{path}papers.json">JSON</a><a href="{REPO}">GitHub ↗</a></nav></header>
 <main>{content}</main>
 <footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
 <div>{link(path+'papers.json','JSON index')}{link(path+'references.bib','BibTeX')}{link(path+'feed.atom','Atom feed')}{link(BLOB+'/lean/README.md','Verification ↗')}</div>
@@ -185,10 +185,6 @@ def home(papers):
 
 
 def feeds(papers):
-    urls = [ROOT] + [p["url"] for p in papers]
-    emit("docs/sitemap.xml", '<?xml version="1.0" encoding="utf-8"?>\n'
-         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-         ''.join(f'<url><loc>{url}</loc></url>\n' for url in urls) + '</urlset>')
     latest = max(dt.datetime.fromisoformat(p["revision_date"]) for p in papers)
     items = []
     for p in papers:
