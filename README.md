@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Extreme point processes and semistable fluctuations of dyadic Collatz window sums](https://esythium.github.io/math/research/arithmetic-observations/window-clusters-semistable-sums/) · Research draft · Current · v1 · Collatz &#183; clustering &#183; point processes &#183; semistable law
+- [Stationary masses&#44; certified quantiles and exponential coupling of Collatz window readings](https://esythium.github.io/math/research/arithmetic-observations/stationary-window-quantiles/) · Research draft · Current · v1 · Collatz &#183; coupling &#183; quantiles &#183; stationary distribution
 - [The large&#45;error side of a precision transition for quadratic prime reflections](https://esythium.github.io/math/research/arithmetic-observations/two-batch-self-shifts/) · Research draft · Current · v1 · precision &#183; prime support &#183; quadratic reflections &#183; two batches
 - [Three common levels attain the finite&#45;menu optimum with one exceptional axis per query](https://esythium.github.io/math/research/arithmetic-observations/ternary-deck-probes/) · Research draft · Current · v1 · deletion deck &#183; finite menus &#183; multiaffine recovery &#183; three levels
 - [Removing a rational root without losing any shift of a contracting row relation](https://esythium.github.io/math/research/arithmetic-observations/sliding-window-rational-root/) · Research note · Current · v1 · HD0L &#183; rational cycles &#183; shifted relations
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Sharp one&#45;batch coordinate cost for prime reflections at small absolute error](https://esythium.github.io/math/research/arithmetic-observations/one-batch-small-error/) · Research draft · Current · v1 · coordinate sampling &#183; lower bound &#183; quadratic reflections &#183; small error
 - [Random coordinates for mixed prime reflections over the full precision range](https://esythium.github.io/math/research/arithmetic-observations/one-batch-mixed-shifts/) · Research draft · Current · v2 · coordinate queries &#183; information lower bound &#183; prime shifts &#183; random sampling
 - [Nonvanishing shifted minors and a coefficient cost for morphic Collatz rows](https://esythium.github.io/math/research/arithmetic-observations/morphic-shift-minors/) · Research note · Current · v1 · HD0L &#183; coefficient height &#183; shifted minors
-- [Four probes with a movable intermediate level on four axes](https://esythium.github.io/math/research/arithmetic-observations/four-axis-varying-midpoint/) · Research note · Current · v1 · algebraic parameters &#183; deletion reconstruction &#183; finite menus
-- [The five&#45;query midpoint exception for four labelled axes](https://esythium.github.io/math/research/arithmetic-observations/four-axis-midpoint-cost/) · Research note · Current · v1 · deletion deck &#183; finite certificate &#183; three levels
 
 <!-- research:end -->
 

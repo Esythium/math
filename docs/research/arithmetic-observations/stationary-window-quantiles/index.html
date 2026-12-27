@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stationary masses, certified quantiles and exponential coupling of Collatz window readings · Esythium</title>
+<meta name="description" content="Current 固定 K=2。Y 为平稳实参照，g_j 是 [2^{j−3},2^{j−2}) 的质量，o_j=2^{1−j}g_j。正整数 r 在 [2^{j−1},2^j) 时，极限单点质量按奇偶分别为 o_j 和 Σ_{k&gt;j} o_k。读到 0 的质量为 Σ_{k&gt;1} o_k，未读概率恰为 o₁=o₂。只取可读日时极限中位数…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/stationary-window-quantiles/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Stationary masses, certified quantiles and exponential coupling of Collatz window readings</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T22:09:55Z">2026-12-27T22:09:55Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定 K=2。Y 为平稳实参照，g_j 是 [2^{j−3},2^{j−2}) 的质量，o_j=2^{1−j}g_j。正整数 r 在 [2^{j−1},2^j) 时，极限单点质量按奇偶分别为 o_j 和 Σ_{k&gt;j} o_k。读到 0 的质量为 Σ_{k&gt;1} o_k，未读概率恰为 o₁=o₂。只取可读日时极限中位数 6、90% 分位数 54、99% 分位数 571，有限总体 n=313,t=192 相应为 6、54、570。前 n 日可与平稳读数耦合，使不同日期数的期望为 O(1)。平稳读数指数绝对正则，给出整数日频率和有界计数的中心极限定理。</p>
+<h2>Assumptions</h2><p class="plain">起点在 1 到 2ⁿ 之间均匀选择。快捷步 T(x) 在偶数取 x/2、奇数取 (3x+1)/2，e_t 为输入奇偶。沿相同分支从 Y₀=1 更新实参照，M_t=8·2^{floor(lg Y_{t+1})}，M_t≥2 时 R_t 为真值模 M_t 的最小非负余数，其余为未读。lg 为二进对数，其余 log 为自然对数。 单日极限取 t 与 n−t 同趋于无穷。分位数取累计质量首次达到目标的最小整数。</p>
+<h2>Basis and argument</h2><p class="plain">1　精确分布
+
+记未读为 $\bot$。固定 $K=2$，奇偶位 $e_t=x_t\bmod2$，
+$$
+ x_{t+1}=(3^{e_t}x_t+e_t)/2,\qquad
+ Y_{t+1}=(3^{e_t}Y_t+e_t)/2,\quad Y_0=1,
+ \qquad M_t=8\cdot2^{\lfloor\lg Y_{t+1}\rfloor}.
+$$
+$M_t\ge2$ 时 $R_t=x_t\bmod M_t$，其余取 $\bot$。$\lg$ 为二进对数。任何给定的 $h$ 枚连续奇偶位确定起点模 $2^h$，不同的字恰对应不同的类。原因是加 $2^h$ 保持前 $h$ 位不动，经过 $h$ 步后两值相差奇数。这使得即便只指定一个双向无穷奇偶字，也能按当日所需的位数定义读数。
+
+以双向独立公平位为驱动，记 $Y_t^*$ 为从无限过去得到的平稳参照，$R_t^*$ 为相应的平稳读数。$Y=Y_0^*$ 仅依赖 0 以前的位。构造见第 2 节。写
+$$
+ g_j=\Pr(2^{j-3}\le Y&lt;2^{j-2}),\quad
+ o_j=2^{1-j}g_j,\qquad E_j=\sum_{k&gt;j}o_k,\qquad j\ge1 .
+$$
+
+定理 1。 每个正整数 $r$ 取唯一的 $j$ 满足 $2^{j-1}\le r&lt;2^j$。平稳边缘律为
+$$
+ \Pr(R_0^*=r)=
+ \begin{cases}o_j&amp;r\text{ 奇},\\  E_j&amp;r\text{ 偶},\end{cases}
+ \qquad \Pr(R_0^*=0)=E_1,
+ \qquad \Pr(R_0^*=\bot)=o_1=o_2.
+ \tag{1}
+$$
+在偶数入口和奇数入口上，单点概率各自分段常值。未读、读到 1、读到 3 的概率相同。观察每个二幂区间中的一枚奇数的概率，就能恢复参照所在的全部可读尺度的质量，偶数的概率不再是自由参数。
+
+证明。 在 $M_0^*=2^m$ 层，最后一步为偶的无条件质量为 $g_{m+1}/2$。这是因为偶步将 $Y$ 减半。奇步质量为 $g_m-g_{m+1}/2$。给定过去和当日奇偶，未来位均匀，故每个同奇偶的余数分得该质量的 $2^{1-m}$。每个偶数在该层得到 $o_{m+1}$，每个奇数得到 $o_m-o_{m+1}$。从 $m=j$ 开始求和。零从 $m=1$ 开始。又 $F(y)=\Pr(Y\le y)$ 满足 $F(y)=F(2y)/2$ 于 $0\le y\le1/2$，因奇支至少到 $1/2$ 且无原子。这给出 $g_1=F(1/4)$、$g_2=2g_1$，证毕。
+
+写 $Q_j^{\rm tail}=\Pr(Y\ge 2^{j-3})$。对 $r\ge1$，未读不计入超越。将 $[2^j,\infty)$ 上的质量相加，再补 $[r,2^j)$，有
+$$
+ \Pr(R_0^*\ge r)=Q_j^{\rm tail}
+       -\lfloor r/2\rfloor o_j-\lceil r/2\rceil E_j.                 \tag{2}
+$$
+注意当 $r=1$ 时，式 (2) 给出可读质量减去读到零的质量。这里及下文 $\bot$ 和 0 仍分开计。
+
+若另用前一记录（整数总体）的实尾常数 $C=1/\log(27/16)$，则 $g_j\sim4C2^{-j}$，$o_j\sim 8C4^{-j}$，$E_j/o_j\to 1/3$。这解释了大的完整二幂区间中，约四分之三的读数为奇数。式 (1) 本身不要求这条渐近。
+
+2　平稳实数落进很短区间的概率
+
+令 $A_i$ 取 $1/2,3/2$，各以概率 $1/2$，按从最近到更早的顺序独立排列。置 $Z=Y+1/2$。仿射更新为 $Z_{\rm new}=A Z_{\rm old}+1/4$，从而
+$$
+ Z=\frac14\sum_{i\ge0} A_1\cdots A_i .
+$$
+空积为一。因 $\mathbb E\log A&lt;0$，级数几乎必然收敛。又
+$$
+ \alpha=\mathbb E\sqrt A=\frac{1+\sqrt3}{2\sqrt2}&lt;1,\qquad
+ \mathbb E\sqrt Z\le\frac1{2(1-\alpha)}.
+$$
+从任意固定有界初值起算，在同一驱动上与平稳链的差乘以首段乘积，所以边缘律趋向上述分布。特别地 $Y\ge0$。
+
+小区间引理。 存在绝对常数 $C_1$，对每个区间 $I$，
+$$
+ \Pr(Y\in I)\le C_1 |I|^\eta,\qquad
+ \eta=\log(4/3)/\log16&gt;0.                                       \tag{3}
+$$
+
+证明。 两两配对，$B_i=A_{2i-1}A_{2i}$，$P_i=\prod_{h=1}^i B_h$，$P_0=1$。有
+$$
+ Z=\tfrac14\sum_{i\ge0}P_i(1+A_{2i+1}).
+$$
+条件于全部 $B_i$，乘积为 $3/4$ 的对仍有两个独立等可能的方向。对 $r\ge1$，取 $\tau_r=\min\{i:P_i\le16^{-r}\}$。这些首达时刻有限、严格增加，且
+$$
+ 16^{-r}/4&lt;P_{\tau_r}\le16^{-r}.
+$$
+这是因为一步缩小至多四倍。首达后的那一对是混合对的概率为 $1/2$。更精确地，$\tau_r$ 是乘积序列的停时，$\tau_{r+1}\ge\tau_r+2$，此前各次抽取均已揭示。逐次条件化知前 $m$ 次所抽混合对数 $H$ 服从 $\mathrm{Bin}(m,1/2)$。
+
+把全部配对乘积及未选方向固定，只让这 $H$ 个方向变化。在第 $r$ 个尺度首次不同的两个和，差的绝对值大于
+$$
+ 16^{-r}/16-\tfrac14\sum_{s&gt;r}16^{-s}
+ =\tfrac{11}{240}16^{-r}&gt;16^{-m}/24.
+$$
+所以长度不超过 $16^{-m}/24$ 的区间，条件概率至多 $2^{-H}$。取期望为 $(3/4)^m$，按区间长度选择最大可用 $m$ 即得 (3)。特别地没有原子。这个证明没有使用平稳律存在密度的假设。
+
+3　从双向公平位回到真实的前 $n$ 天
+
+定理 2。 可把平稳过程和均匀整数样本放在同一概率空间，使某些固定 $c,C_2&gt;0$ 满足
+$$
+ \Pr(R_t\ne R_t^*)\le C_2\left(e^{-c(t+1)}+2^{-(n-t)}\right),
+ \qquad 0\le t&lt;n.                                                \tag{4}
+$$
+还可用仅依赖 $e_{t+1-h},\ldots,e_{t+h-1}$ 的平稳局部函数近似 $R_t^*$，出错概率至多 $C_2e^{-ch}$。因而含未读标志的平稳读数过程指数绝对正则。此处说的是读数过程。
+
+证明。 真实起点 $1,\ldots,2^n$ 的前 $n$ 位严格均匀，用它们作为双向字中 $0,\ldots,n-1$ 的位，其余独立补齐。在同一段 $h$ 步中把参照初值换成 1，末态差的平方根期望至多 $C_3\alpha^h$。所以绝对差超过 $\alpha^h$ 的概率为 $O(\alpha^{h/2})$。在平稳末值不超过 $2^h$ 时，能改变可读模数或未读标志的边界只有 $1/4,1/2,\ldots,2^{h+1}$。由 (3)，落进所有这些边界的 $\alpha^h$ 邻域的概率为 $O((h+1)\alpha^{h\eta})$。超过 $2^h$ 的概率也指数小。
+
+为控制另一端，可用以下初等统一尾界
+$$
+ \Pr(Y&gt;y)\le \min(1,4/(y+2)),\qquad y\ge0 .                    \tag{5}
+$$
+从 0 或 1 起的有限时也成立。$y\le2$ 平凡，$y\ge2$ 时将两个逆像 $2y,(2y-1)/3$ 代入右端取平均，比原界小
+$$
+ \frac{y-2}{(y+2)(y+1)(2y+5)} .
+$$
+归纳再取极限即可。
+
+在 (4) 里取 $h=t+1$，得到决定模数时的第一项误差。若平稳模数不超过 $2^{n-t}$，且两个模数相同，读数只需已知的位。超出的概率由 (5) 至多 $O(2^{-(n-t)})$。同样，把过去截成 $h$ 步、未来最多读含今天的 $h$ 位，超出时返回任意约定符号，就得到局部函数。它可能出错，不能当作每个字的有限认证。
+
+最后，在日期 0 和 $d$ 的中点切开独立位。左半轴 $t\le0$ 与右半轴 $t\ge d$ 上，每点用不越中线的最大可用对称半径来近似。两边近似独立，任一处出错的总概率是两条几何级数之和，至多 $C_4e^{-c&#x27;d}$。用两次耦合界，原联合分布与两个边缘分布之积的总变差也指数小。
+
+4　由一天推广到整段计数
+
+从 (4) 得到三条不同层次的推论。
+
+1. 只需 $t\to\infty,\ n-t\to\infty$，当天分布就在总变差意义下趋于 (1)。相同结论适用于长度固定的连续读数串。对起止两端各留 $L$ 天，整个中间段与平稳过程不符的概率至多 $O(e^{-c&#x27;L})$。
+2. 前 $n$ 天不同读数的总期望天数为 $O(1)$。平稳过程是独立位移的因子。由遍历定理，每个符号的时间频率趋向其平稳概率，同时对可数个符号成立。先取一个质量接近 1 的有限集合，再控制其余总质量，可得在总变差意义上的经验分布收敛。移到均匀整数样本得到依概率收敛。特别地，表中被严格夹定的每个分位数，作为整段经验分位数也以趋于 1 的概率等于所列整数。
+3. 对任意有界实函数 $f$，置 $\bar f=\mathbb E f(R_0^*)$。有
+$$
+ \frac{\sum_{t&lt;n} f(R_t)-n\bar f}{\sqrt n}
+ \ \Longrightarrow\ \mathcal N(0,\sigma_f^2),\qquad
+ \sigma_f^2=\sum_{k\in\mathbb Z}\operatorname{Cov}(f(R_0^*),f(R_k^*)).
+ \tag{6}
+$$
+级数绝对收敛，允许零方差。未读日数的方差严格为正。
+
+为证明 (6)，先在平稳列上分长为 $\lfloor n^{1/3}\rfloor$ 的块，块间留 $D\log n$ 天，$D$ 足够大。协方差绝对可和，所以间隙及余块的中心化和为 $o_{L^2}(\sqrt n)$。以局部函数耦合各块，再换成独立的原块，总变差误差趋零。每块中心化和为 $O(n^{1/3})$，独立块总方差除以 $n$ 趋于 $\sigma_f^2$。正方差用 Lindeberg 定理，零方差直接用二阶矩。由 (4) 转移到整数样本。未读事件是各输入位的递减函数。有限个独立位上的同向单调函数协方差非负，可逐位条件化归纳，取极限仍成立。所以未读计数的长期方差至少为 $p(1-p)$，$p=\Pr(R^*=\bot)$ 严格介于 0 与 1 之间。
+
+附录　分位数证书
+
+这里的分位数是使 $\Pr(R\le k)\ge p$ 成立的最小整数 $k$。两种口径都保留。平稳一行是典型读数的极限，有限一行是均匀取 $1,\ldots,2^{313}$ 的真实整数种子，在第 192 步计数。初始日期是 0，未读指 $M_t&lt;2$。
+
+|总体及未读处理|25%|50%|75%|90%|95%|99%|
+|---|---:|---:|---:|---:|---:|---:|
+|平稳，未读记 0|1|5|15|51|107|508|
+|第 192 步，未读记 0|1|5|15|51|107|508|
+|平稳，只取可读日|2|6|17|54|113|571|
+|第 192 步，只取可读日|2|6|17|54|113|570|
+
+平稳时，未读概率在 $[0.07072812,0.07073344]$。可读日中读到 0 的概率在 $[0.16524518,0.16526210]$。若未读记为 0，质量在 $[0.22429026,0.22430155]$。式 (1) 说明偶点质量不增，奇点也不增，因为 $o_j-o_{j+1}$ 是第 $j$ 层中一个奇数的贡献。比较 0、1、2 三个点即证 0 是唯一众数。以上小数均向外取整。
+
+一位的差别可严格分辨。 仅取可读日，在平稳律上，$\Pr(R\le570)\le0.98999931$，$\Pr(R\le571)\ge0.99001104$。对固定的第 192 步和上述起点范围，$\Pr(R\le569)\le0.98999779$，$\Pr(R\le570)\ge0.99000205$。这些区间位于 0.99 的不同侧。不要把极限公式当成有限样本的置信区间。
+
+1　平稳参照的分布函数
+
+从平稳分解得
+$$
+ F(y)=\frac{F(2y)+F((2y-1)/3)}2,\qquad F(y)=0\quad(y\le0),
+ \quad F(y)\ge1-\frac4{y+2}\quad(y&gt;0).
+ \tag{1}
+$$
+小区间界及最后一项的证明见上文。以下所有计算都给出确定性包围。
+
+取 $W=2^{15}$，网格含 $[0,1]$ 上步长 $1/W$ 的点以及每个 $[2^j,2^{j+1}]$ 上步长 $2^j/W$ 的点，$0\le j&lt;26$。最大点为 $2^{26}$。取分布值公分母 $D=2^{58}$。初始下界全为 0，最右点另加 (1) 的下界，向下取整。初始上界全为 1，原点设 0。
+
+每轮对两个原像分别取左网格点的下界、右网格点的上界。负半轴两界均为 0，超过表尾时下界取最右点的下界，上界取 1。按 (1) 取平均后，按分母 $D$ 向外取整，并与上一轮界相交。任何一轮都包住真值，只用单调性与 (1) 归纳。运行 600 轮。没有假设有限网格满足不动点唯一性，也没有用相邻两次迭代的差作为误差。网格和分布运算分别小于 $2^{44}$ 和 $2^{61}$，可用有符号 64 位整数。最后的尾概率计算改用任意精度分数。
+
+2　两种从分布函数到余数的算法
+
+第一套按输入奇偶分别计算
+$$
+ q_{e,m}=\Pr(M\ge2^m\mid e)=1-F\left(\frac{2^{m-2}-e}{1+2e}\right).
+$$
+给定 $M=2^m$ 和 $e$，对整数 $r\ge1$，
+$$
+ f_{m,e}(r)=\left(1-\frac{\lfloor(r+1-e)/2\rfloor}{2^{m-1}}\right)_+,\qquad f_{0,e}=0
+$$
+是同奇偶余数中至少为 $r$ 的比例。故
+$$
+ \Pr(R\ge r)=\tfrac12\sum_{e=0,1}\sum_{m\ge1}
+     (f_{m,e}(r)-f_{m-1,e}(r))q_{e,m}.
+$$
+系数非负，第 $m$ 层后的每支余量至多 $(1-f_{m,e})q_{e,m}$。算至 $m=28$。可读概率为 $(q_{0,1}+q_{1,1})/2$，用两端反向相除给条件概率。取 $1-\Pr(R\ge k+1)$ 得分布函数。对每个分位点，同时检查前一整数上界严格小于目标且该整数下界大于目标。
+
+第二套只在二幂节点读取 $Q_j^{\rm tail}$，用上文第 1 节式 (2)。令 $2^{j-1}\le r&lt;2^j$，$u=\lfloor r/2\rfloor,\ v=\lceil r/2\rceil$，将尾概率写为
+$$
+ (1-2^{1-j}u) Q_j^{\rm tail}
+ +(2u-v)2^{-j}Q_{j+1}^{\rm tail}
+ +v\sum_{k\ge j+2}2^{1-k}Q_k^{\rm tail}.
+$$
+中项系数在 $r=1$ 为负，需要反转端点。截在 $m=29$，尾部至多 $v2^{1-m}Q_m^{\rm tail}$。分布值公分母换成 $2^{56}$。两份程序共用分布函数递推，用不同语言和不同的余数转换复算。以 15 位、600 轮所得 12 项分位数全部相同。第二套以 16 位、640 轮复查也相同。
+
+3　固定第 192 步的全体整数
+
+这里从 1 开始递推，不调用平稳方程。按相关记录整数总体中所用的二进网格，用两套舍入参照分别计算每一种前缀的模数下界与上界。设置 $a=2^{26}\cdot 2Y_{t+1}$，令步长为 $2^{\max(1,\operatorname{bitlength}(a)-B-1)}$，先将 $a$ 向下或向上舍到该步长的整数倍，再除以 2。每条路径从始至终使用同一方向的舍入。两支更新均单调。
+
+按第 192 步的输入奇偶 $e$ 和模数位数 $m$ 计前缀个数，将未读归入 $m=0$。每个 $e$ 各有 $2^{192}$ 个前缀。$313-192=121$ 个可用位覆盖所有上界模数，程序逐层检查。故第 2 节第一种算法仍可用，此时 $q_{e,m}$ 直接由位数不少于 $m$ 的前缀数除以 $2^{192}$ 得到。上下舍入的模数形成嵌套的二幂，给定输入时余数随模数不减，这保证真实读数被夹住。
+
+整数程序用尾数和指数为状态编号，以三个无符号 64 位字保存每一状态的前缀数，最高字有溢出检查。每个非末日的总质量不超过 $2^{191}$。末日全奇、全偶两路分离，按输入奇偶分组时也不会让所有前缀落入同一个箱。最终加权计数用任意精度整数。计算时可按舍入方向、当日输入奇偶、位长给出前缀数。17 位给出更细分箱，据此分开未读记零时 507 和 508 的临界点。</p>
+<h2>Limitations</h2><p class="plain">分位数的确定使用有向整数包围。两份平稳计算共用分布函数递推，分别按奇偶和按二幂层计算余数尾。耦合按出错天数计，不能直接转移无界读数的期望。结论不判定单个固定种子的无限将来。 AI 辅助研究，经过内部书面复核及自检，未作完整形式化或外部评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · coupling · quantiles · stationary distribution</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.1214/aoap/1177005985" class="">https://doi.org/10.1214/aoap/1177005985 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/integer-window-population/" class="">https://esythium.github.io/math/research/arithmetic-observations/integer-window-population/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/integer-window-time-extremes/" class="">https://esythium.github.io/math/research/arithmetic-observations/integer-window-time-extremes/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T22:09:55Z">2026-12-27T22:09:55Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e3328b1fac3408d4c436028c9587e56cc6891ed217e859575d1b7d200589fed8</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
