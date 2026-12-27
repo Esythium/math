@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Four or five exact probes for unlabelled derivative decks with a fixed ternary palette](https://esythium.github.io/math/research/arithmetic-observations/four-axis-fixed-ratio-cost/) · Research draft · Current · v1 · deletion reconstruction &#183; finite certificates &#183; p&#45;adic reduction &#183; ternary probes
 - [Concentration and distribution bounds for fixed&#45;block inverse Collatz offsets](https://esythium.github.io/math/research/collatz/inverse-offset-concentration/) · Research draft · Current · v1 · Collatz &#183; concentration function &#183; distribution bounds &#183; finite differences &#183; inverse paths
 - [Reading the fourth&#45;moment growth rate of a biased Syracuse law from one finite&#45;window clock distribution](https://esythium.github.io/math/research/collatz/finite-date-clock-fourth-moment/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; Syracuse &#183; conditional law &#183; fourth moment
 - [A power saving for weighted logarithmic phases of odd Collatz inputs](https://esythium.github.io/math/research/collatz/weighted-arc-discrepancy/) · Research note · Corrected · v2 · Collatz &#183; Fourier &#183; discrepancy &#183; weighted boundary
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [A small&#45;support gap for binary moments and rational Collatz denominators](https://esythium.github.io/math/research/collatz/minority-fibre-moments/) · Research draft · Corrected · v2 · Collatz &#183; binary moments &#183; cycle &#183; denominator
 - [Recovering the displacement of a lifted odd Collatz arc with bounded noise](https://esythium.github.io/math/research/collatz/lifted-displacement-decoding/) · Research note · Corrected · v2 · Collatz &#183; lifting &#183; precision
 - [Odd&#45;count oscillation on consecutive shortcut Collatz windows](https://esythium.github.io/math/research/collatz/joint-window-oscillation/) · Research note · Corrected · v2 · Collatz &#183; oscillation &#183; synchronization &#183; window
-- [Periodic inverse increments and finite&#45;order expansions for shortcut Collatz fibres](https://esythium.github.io/math/research/collatz/inverse-ternary-level-coefficients/) · Research draft · Corrected · v2 · Collatz &#183; finite expansion &#183; predecessors &#183; ternary units
 
 <!-- research:end -->
 
