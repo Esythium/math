@@ -9,6 +9,7 @@ ID | PDF | Source | Pages | Prior reference
 | C05 | [Additive energy and parity entropy of Collatz orbit segments](preprints/C05/C05.pdf) | [TeX](preprints/C05/power.tex) | 10 | research draft |
 | G03 | [A uniform gap between reflected Liouville values and completely multiplicative phases](preprints/G03/G03.pdf) | [TeX](preprints/G03/paper.tex) | 19 | research draft |
 | T01 | [Tight Degenerations and the Minimum Asymptotic Subrank of Three-Tensors](preprints/T01/T01.pdf) | [TeX](preprints/T01/paper.tex) | 19 | preprint |
+| S01 | [Synthetic Arithmetic Riemann–Roch on Graphs and the Recovery of Cycle Traces](preprints/S01/S01.pdf) | [TeX](preprints/S01/paper.tex) | 11 | preprint |
 
 ## Reading guide
 
@@ -21,6 +22,7 @@ ID | PDF | Source | Pages | Prior reference
 - **G02** · [Residue-class bias](lean/README.md). Conditional analytic tail and an unfinished finite certification problem.
 - **G03** · [A uniform gap for reflected Liouville values](preprints/G03/G03.pdf). Theorem 1.1 gives a fixed gap from modulus one for every sufficiently large integer, uniformly over completely multiplicative phases. Corollary 1.2 concerns all four ordered sign patterns on the full interval. The result gives no bound for prime pairs.
 - **T01** · [Minimum asymptotic subrank](preprints/T01/T01.pdf). Theorem 1.1 gives the minimum over every field when all three flattening ranks are at least *r*. Theorem 1.2 classifies equality, and Corollary 1.3 identifies the least value above three. An [optional script](computations/T01/verify.py) checks the numerical enclosures and finite inequalities.
+- **S01** · [Cycle traces and recovery](preprints/S01/S01.pdf). Theorem 2.1 is the graph formula of [He and Jian, Theorem 1.1](https://github.com/yyxxddjj/math-preprints/tree/4a5547c7dc731de16b7586e55fea2e05d7266e31/2026-12-sac-graph-riemann-roch). Sections 3–4 give a componentwise proof under the stated OpenAI preprint inputs. Sections 5–6 establish local realization in a short time window, exact unary query counts and the number of edge restrictions needed to separate individual traces. The [finite checks](computations/S01/verify.py) use integer arithmetic.
 
 ## Public contributions
 

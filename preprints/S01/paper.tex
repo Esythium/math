@@ -1,0 +1,798 @@
+% Standalone source. Run pdfLaTeX three times with shell escape disabled.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=30mm,right=30mm,top=27mm,bottom=28mm,headheight=12pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdfa]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\urlstyle{same}
+\newcommand{\PaperTitle}{Synthetic Arithmetic Riemann--Roch on Graphs and the Recovery of Cycle Traces}
+\newcommand{\PaperShortTitle}{Synthetic arithmetic Riemann--Roch and cycle traces}
+\newcommand{\PaperAuthor}{Esm}
+\hypersetup{colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},urlcolor={blue!50!black},pdfauthor={\PaperAuthor},pdftitle={\PaperTitle},pdfsubject={The graph formula, local realization and exact observation counts},pdfkeywords={Riemann-Roch, arithmetic cohomology, cycle traces, interpolation},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\emergencystretch=1em
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\SAC}{\cite{S}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\widowpenalty=8000
+\clubpenalty=8000
+\title[\PaperShortTitle]{\MakeUppercase{Synthetic Arithmetic Riemann--Roch on Graphs}\\
+\MakeUppercase{and the Recovery of Cycle Traces}}
+\author{\PaperAuthor}
+\date{27 December 2026}
+\keywords{Synthetic arithmetic cohomology, Riemann--Roch, cycle traces, multiaffine interpolation}
+\begin{document}
+\begin{abstract}
+Assuming the frame and analytic results of OpenAI on synthetic arithmetic
+cohomology, we give a componentwise proof of the cycle formula of He and
+Jian. Two choices of a closing increment force the error to vanish. For a wide divisor with known positive normalization, varying
+the unary poles determines the sum of the cycle traces on each vertex set.
+We show that individual traces can vary independently on an open set, even
+for nonnegative smooth seams supported in an arbitrarily short time window
+about zero. We determine the exact number of section lengths needed to
+recover the widths, energies and successive layers of trace sums. For the
+widths alone the answer is quadratic in the number of axes with unrestricted
+nonnegative increments and exponential with binary increments. We also
+compute the number of additional edge restrictions needed to separate
+individual traces.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+On a triangle with adjusted widths zero, every matching leaves a vertex
+uncovered. The matching sum therefore vanishes. The arithmetic Euler
+characteristic can still detect the relative phases of the three edge
+packets. What fraction of this information survives on a graph with
+several cycles through the same vertices?
+
+OpenAI \cite[Theorem~13.17 and pp.~110--111]{S} computes the Euler
+characteristic for forests and describes how to recover a forest from
+section lengths. The unary differences there leave a constant undetermined
+on a simple cycle. He and Jian \cite[Theorem~1.1]{HJ} compute this constant
+and give a formula on arbitrary graphs. The graph identity below is the
+same theorem. We make no priority claim for it.
+
+Our argument uses the path comparison and positive interpolation also
+used in \cite[\S\S3--5]{HJ}. We keep every other component active, so its
+cover polynomial occurs as a fixed factor in the comparison. Two boxes
+sharing the original divisor as a corner give opposite signs for the
+error. This avoids a separate factorization argument for disconnected
+graphs. The proof starts from the forest calculation in \cite{S}.
+
+Our main application is an inverse problem without a forest assumption.
+On four labeled vertices there are three undirected Hamiltonian cycles.
+All unary probes together see only the sum of their traces. We prove that
+the two missing parameters can actually vary, and determine the analogous
+defect for every support graph. The proof realizes independent trace
+directions in a single short time interval. This also gives lower bounds
+for adaptive observations of genuine divisors.
+
+More precisely, take $n\ge2$ labeled axes and known normalization
+$\lambda>0$. A query increases the unary masses of a fixed wide divisor
+by a nonnegative vector and reads one exact section length. With no graph information the following
+counts are optimal in the worst case.
+\[
+\begin{array}{lcc}
+\hline
+\text{Data recovered} & \text{Nonnegative increments} & \text{Binary increments}\\
+\hline
+\text{Widths} & \binom{n+1}{2} & 2^n-1\\
+\text{Widths and energies} & \binom{n+1}{3}+n & 2^n-1\\
+\text{These and all trace sums} & 2^n-1 & 2^n-1\\
+\hline
+\end{array}
+\]
+Theorem~\ref{thm:cost} treats every intermediate layer. Theorem~\ref{thm:mask}
+treats an additional operation in which selected edges can be suppressed.
+A forest promise changes the feasible set, so the smaller binary design of
+\cite[pp.~110--111]{S} is compatible with these counts.
+
+\section{The graph formula and its inputs}\label{sec:formula}
+We use individual real-width divisors throughout. Our input is the
+December 25 version of the frame construction in \cite{S}.
+We take its analytic results, including the zero conventions in \SAC,
+\S5.1 and their dependence on \cite[Theorem~1.1]{Ar}, as hypotheses.
+We do not reprove those preprint results or the construction of the
+arithmetic frame. The interpolation argument of Section~\ref{sec:cost}
+for abstract polynomials requires none of these arithmetic inputs.
+
+\subsection{Weights}
+At a common finite Galois level with group $G$ use the group
+$Z=\R\times G$ with measure $dz=dt\,dg$, where $dg$ is uniform probability.
+For a real signed seam $p$ in the units of its first endpoint put
+\[
+ f(t,g)=e^{t/2}p(t,g),\qquad
+ \mu(p)=\int_Z p\,dz,\qquad \nu(p)=\int_Z e^tp\,dz .
+\]
+For some $a>1/2$ all $\norm{f}_{a,j}$ are finite, where
+$\norm{f}_{a,j}=\max_{0\le l\le j}\sup_{t,g}e^{a|t|}|\partial_t^lf(t,g)|$.
+The first endpoint receives $\mu$, the second $\nu$.
+The width $w_i$ is the unary mass at $i$ plus all incident masses in
+$i$-units. Even a seam of energy zero can contribute to both widths.
+
+Index the packet by distinct pairs $\xi=(\rho,u)$ of a unitary irreducible
+type and a zero ordinate of its completed Artin function as in \SAC,
+Definitions~5.2--5.4. Write $m_\xi$ for the order of the zero. Set
+\[
+ F_p(\xi)=\int_Z f(t,g)e^{iut}\rho(g)^{-1}\,dz,\qquad
+ E(p)=\frac12\sum_\xi m_\xi\norm{F_p(\xi)}_{\HS}^2 .
+\]
+Here $\norm{A}_{\HS}^2=\Tr(AA^*)$. Reversing endpoints replaces $p$ by
+$\check p(t,g)=e^{-t}p(-t,g^{-1})$ and $F_p$ by its adjoint. For convolution
+$(p*q)(z)=\int_Z p(x)q(x^{-1}z)\,dx$, balancing commutes with convolution.
+Thus $F_{p*q}=F_qF_p$ and both masses are multiplicative. Finite
+convolutions preserve the stated decay after decreasing the exponent
+slightly while keeping it above $1/2$. Write
+\begin{equation}\label{eq:cross}
+ B(p,q)=E(p+q)-E(p)-E(q)
+       =\sum_\xi m_\xi\operatorname{Re}\Tr(F_p(\xi)F_q(\xi)^*).
+\end{equation}
+
+The graph on the axes has an edge $ij$ exactly when $E_{ij}=E(p_{ij})>0$.
+Abbreviate $F_{p_{ij}}$ to $F_{ij}$. For a simple undirected cycle
+$C=(i_1,\ldots,i_k)$, $k\ge3$, define its trace by
+\begin{equation}\label{eq:trace}
+ \tau_C=\sum_\xi m_\xi\operatorname{Re}\Tr
+  \big(F_{i_ki_1}(\xi)F_{i_{k-1}i_k}(\xi)\cdots F_{i_1i_2}(\xi)\big).
+\end{equation}
+The trace is invariant under cycling the factors, and taking the
+adjoint preserves its real part. The order in \eqref{eq:trace} gives
+$\tau_C=B(p_{i_1i_2}*\cdots*p_{i_{k-1}i_k},p_{i_1i_k})$.
+The multiplicity occurs once per cycle. Two integrations by parts and
+\SAC, Lemma~5.1 give square summability with these multiplicities.
+The absolute trace of a product of at least two factors is at most the
+product of their Hilbert--Schmidt norms. Cauchy--Schwarz for two factors
+and supremum bounds for the others give absolute convergence.
+
+For $U$ a set of axes let $\cR(U)$ be the sum over partitions into
+singletons, pairs and undirected simple cycles, counting each cyclic
+order up to reversal and rotation once. Multiply the following weights
+within each partition.
+\[
+ \{i\}\longmapsto w_i,\qquad
+ \{i,j\}\longmapsto -E_{ij},\qquad
+ C\longmapsto -\tau_C .
+\]
+Set $\cR(\varnothing)=1$. Deleting vertices always retains the full
+widths of the remaining ones.
+\begin{theorem}[He and Jian {\cite[Theorem~1.1]{HJ}}]\label{thm:rr}
+Let $R$ be a frame as in \SAC, Definition~11.7, on individual divisors
+with real widths on a nonempty finite set $V$. Suppose its wide sections
+lie in a full abelian subcategory with exact inclusion and finite
+nonnegative additive length $\ell$. With $\lambda$ the section length
+on a rectangle of unit widths, every such divisor satisfies
+\begin{equation}\label{eq:rr}
+ \chi(D)=\sum_{j=0}^{|V|}(-1)^j\ell H^jR(D)=\lambda\cR(V).
+\end{equation}
+\end{theorem}
+No faithfulness of length is required. In the arithmetic example one
+takes $\lambda=1$ by \SAC, Corollary~35.5 and p.~419.
+For a triangle with $\lambda>0$ the formula reads
+\[
+ \frac{\chi}{\lambda}=w_1w_2w_3-w_1E_{23}-w_2E_{13}-w_3E_{12}
+                   -B(p_{12}*p_{23},p_{13}).
+\]
+In the notation of \SAC, Definition~5.2 the last term is
+$-2Q(f_{12}*f_{23},f_{13})$.
+\subsection{Frame facts used below}
+For clarity we record which parts of \SAC{} are used. An effective cut is
+a nonnegative increase. Write $\Delta_A h(D)=h(D+A)-h(D)$.
+For a list $P$ of cuts, $K_P R(D')$ is the total complex with term
+$R(D'-\sum_{j\in J}P_j)$ in outer degree $-|J|$ for each subset $J$
+and alternating increase maps. Its Euler characteristic is the mixed
+difference at $D'-\sum_jP_j$. We call $D'$ its top twist.
+All lengths used here exist by \SAC, Lemma~11.9.
+
+\begin{itemize}
+\item By \SAC, Definitions~11.2 and 11.5, a twist is wide if its widths
+cover the sums of the endpoint allowances for its packets. A wide twist
+has cohomology only in degree zero. At a fixed level and $0<\eta<1/2$,
+a balanced representative $h$ of a packet gives allowances at both ends
+bounded by $C\norm{h}_{\eta,l}$ for some fixed $C,l$ (\SAC, Lemma~13.9).
+The representative need only have the same packet.
+\item By \SAC, Theorem~5.13, a real smooth balanced input $h$ of decay
+$\eta$ has the same packet as a nonnegative smooth balanced function of
+decay one supported in any prescribed time half-line. For a fixed half-line
+its two unbalanced masses are $O(\norm{h}_{\eta,l})$, enlarging $l$ if
+necessary. Indeed the output estimate of order zero integrates against
+$e^{\pm t/2}$. We use this also for $-h$.
+\item The forest bound (\SAC, Theorem~11.23) gives no negative cohomology
+for a list of compact seam cuts forming a forest with at most one unary
+mark per component. The bound concerns the cuts, regardless of the
+background graph. Its rooted variant on p.~78, with Lemma~11.19, permits
+a seam whose relative time is bounded above from child to parent.
+At wide corners any slot has no positive cohomology by totalization.
+\item A guard $C$ for $A,B$ kills the increase by $C$ on the cohomology
+of $K_{A,B}R$ at every twist. We use the triangle rule and the rule
+for disjoint compact seams on the same pair (\SAC, Definition~11.7,
+Rules~4 and~3). We spell out their use in Section~\ref{sec:compare}.
+\end{itemize}
+
+\section{Deletion and small packets}\label{sec:delete}
+To prove Theorem~\ref{thm:rr} we use the auxiliary diagrams on
+pp.~109--111 of \SAC{} with both sets of paired inactive axes empty.
+On each member of a set $S$ of axes impose one effective unary cut,
+collectively denoted by $P_S$. Fix the top unary data on $S$ and all
+seams meeting $S$. Put $Y=K_{P_S}R$ and now write $V$ for the remaining
+active axes. Let $\chi_Y$ denote alternating cohomology length.
+
+We use the following conclusions of the proof of \SAC,
+Theorem~13.17. On active rectangles (all active-to-active seams zero)
+$\chi_Y=\lambda_Y\prod_{i\in V}w_i$ with $\lambda_Y\ge0$. On a forest
+of nonzero active packets $\chi_Y=\lambda_Y\cR(V)$. At sufficiently
+wide active widths only degree zero has positive length. For the last
+assertion in this proof we can simply raise the poles of $S$ away
+from their cuts until all original corners are wide. Such an increase
+preserves the slot even after further cuts, since its comparison cone
+contains two disjoint unary cuts on one axis and is acyclic by the Chinese
+remainder rule. One may use an anchor outside the fixed anchor support
+as on p.~77 of \SAC. In particular $\lambda_Y$ is unchanged.
+These uses do not require $Y$ itself to be a frame.
+
+\begin{lemma}\label{lem:delete}
+Suppose the formula $\chi_Y=\lambda_Y\cR(V)$ holds on fewer active
+axes for all such auxiliary diagrams. Then
+$\Psi_Y=\chi_Y-\lambda_Y\cR(V)$ is independent of all active unary data.
+\end{lemma}
+\begin{proof}
+For an effective unary increase $P$ of mass $t$ at $i$, the difference of
+$\chi_Y$ equals the Euler characteristic with $i$ added to $S$ and $P$
+imposed at the increased top. To compute the new normalization, set all
+seams between the other active vertices to zero and make their full widths
+one. The old graph is a star about $i$. Its formula gives difference
+$t\lambda_Y$, since using $i$ as a singleton is the only source of $w_i$.
+This is the new normalization. Restoring the other seams and using the
+hypothesis gives
+\begin{equation}\label{eq:delete}
+ \Delta_P\chi_Y=t\lambda_Y\cR(V\setminus\{i\}).
+\end{equation}
+Exactly the singleton terms give this same difference on the proposed
+side. Compare two unary choices through a common upper bound.
+\end{proof}
+
+We induct lexicographically on $d=|V|$ and on the size of an allowed
+set $J$ of active pairs. Packets off $J$ must vanish. Those on $J$ may
+also vanish. This convention permits arbitrary translated bases in
+differences. Forests, including the empty case, were covered above.
+For the rest of the proof assume the result on fewer active axes and
+on proper subsets of $J$ in this dimension.
+
+\begin{lemma}\label{lem:small}
+Fix the level and the inactive data. Suppose the active packets admit
+balanced representatives uniformly bounded in $\norm{\cdot}_{\eta,l}$
+with $l$ as above and $l\ge2$. If on one pair in $J$ such a representative
+has norm $\eps\to0$, then $\Psi_Y=O(\eps)$, independently of the unary
+parts and the original seam masses.
+\end{lemma}
+\begin{proof}
+Use positive interpolation on $(-\infty,0]$ for the small representative
+and its negative. After unbalancing this gives effective cuts $K^+,K^-$
+with the given and opposite packets and with both masses $O(\eps)$.
+By Lemma~\ref{lem:delete} reset all active widths at $D$ to a fixed
+large number. The allowance bound makes all corners for $P_S$ wide at
+$D-K^+,D,D+K^-$ after the permissible changes on $S$.
+
+The two comparison cones for $Y$ contain the marks on $S$ and a single
+one-sided active seam. These lists satisfy the rooted forest bound with
+the second endpoint as root. Hence there is no negative cohomology of
+either cone, giving injections on $H^0Y$ and
+\[
+ \chi_Y(D-K^+)\le\chi_Y(D)\le\chi_Y(D+K^-).
+\]
+Both outside values are known by induction, since the selected packet is
+zero there. Their cover sums differ from $\cR(V)$ at $D$ by $O(\eps)$.
+Indeed the widths change by $O(\eps)$, and the square-sum norm of the
+selected packet is $O(\eps)$ by the two integrations by parts used after
+\eqref{eq:trace}. All other packet norms stay bounded. This proves the
+claim without assuming continuity of the cohomology.
+\end{proof}
+
+\section{Comparison on one component}\label{sec:compare}
+Choose a component $A$ of $(V,J)$ containing a cycle, a spanning tree $T$
+of $A$ and a chord $c\in J\setminus T$ within $A$. Label its path in $T$
+by $1\to2\to\cdots\to k$ and orient $c$ from $1$ to $k$.
+Orient the branches toward the path. Set $O=V\setminus A$, $b=|A|$,
+$H=T\cup\{c\}$. In particular $|H|=b$. On the path, branches and chord
+take smooth compact effective seam increments $a_j$ ($1\le j<k$),
+$d_e$ and $s$, respectively. Write $\Delta_T,\Delta_H$ for the products
+of the corresponding differences, and put
+\[
+ r=a_1*\cdots*a_{k-1},\qquad M=\prod_{e\text{ on branches}}\mu(d_e),
+ \qquad L=\lambda_Y\cR(O).
+\]
+We may fix the widths on $O$ at a common large value. Then
+$\cR(O)>0$ by its leading term, and allowances at these axes are covered.
+All seams from $A$ to $O$ have zero packet, even if their masses are
+nonzero. No auxiliary change below needs an edge touching $O$.
+
+\begin{lemma}\label{lem:coeff}
+For every allowed base, with unary poles fixed during each difference,
+\begin{align}
+ \lambda_Y\Delta_H\cR(V)
+ &= LM\{\mu(r)\nu(s)+\nu(r)\mu(s)-B(r,s)\},\label{eq:coeff}\\
+ \Delta_T\Delta_P\chi_Y
+ &= LM\mu(r)\mass(P)\label{eq:pin}
+\end{align}
+for a unary cut $P$ at $k$ in the second line.
+\end{lemma}
+\begin{proof}
+Only the proposed polynomial is factored across $A,O$. In the $b$
+increment parameters its $A$-factor has degree at most $b$. A term
+surviving all differences uses each parameter exactly once. A pair would
+need two degrees from one edge, and every edge of a cycle block must
+be selected. Thus the only possible cycle is the one in $H$.
+Successive removal of branch leaves forces each to supply the mass
+at the endpoint farther from the path. On the cycle there are two ways
+to assign its edges to distinct singleton vertices, accounting for the
+two mass products. Taking the cycle block itself gives $-B(r,s)$
+by \eqref{eq:trace}. This proves \eqref{eq:coeff}.
+For \eqref{eq:pin} use \eqref{eq:delete} first. The $b-1$ remaining
+vertices in $A$ must supply all tree variables. There is no cycle and
+each nonroot supplies its edge toward $k$, including edges incident to
+the deleted root. This proves the second identity.
+\end{proof}
+\begin{proposition}\label{prop:sign}
+If the sum of the projected time supports of $a_1,\ldots,a_{k-1}$ has
+positive distance from the time support of $s$, then
+$\Delta_H\Psi_Y\le0$ at every allowed base.
+\end{proposition}
+\begin{proof}
+The claim is immediate for a zero increment. Otherwise split each $a_j$
+into finitely many nonnegative smooth pieces of a single group label,
+time diameter at most $\delta$ and height at most $\delta$. A partition
+of unity followed by subdivision into equal multiples suffices. First
+work with a single tuple of pieces, still denoted $a_j$.
+
+\smallskip\noindent
+\emph{Compressing the path.}
+Let $G_1=a_1$. Having formed $G_{j-1}$ on $1,j$, choose an edge $G_j$
+on $1,j+1$ satisfying
+\[
+ G_j(xy)\ \ge\ G_{j-1}(x)+e^{-t_x}a_j(y)
+ \quad\text{when both terms are positive},\qquad x=(t_x,g_x).
+\]
+This is Rule~4 in units of vertex $1$. It makes $G_j$ a guard for the
+previous two cuts. The label of $G_j$ is the ordered product of their
+labels. Its time support can be taken in the $\delta$-neighborhood of the
+sum of their time intervals, by putting a smooth plateau over that sum.
+All times stay in a fixed compact interval, so $e^{-t_x}$ is bounded.
+Induction gives height and diameter $O_k(\delta)$, with constants also
+depending on the original support ranges. The last edge $G=G_{k-1}$
+is separated in time from $s$ for small $\delta$. Thus the cuts $G,s$
+admit a guard $P$ on axis $k$ given by the pin costs of \SAC,
+Definition~6.3.
+
+\smallskip\noindent
+\emph{Comparing quotients.}
+Take a common top $D'$ for the tree with $s$ and the tree with $P$.
+Raise the widths on $A$ and, disjointly from the marks, on $S$ so that
+the two lists and all guard triples have every corner wide. This is a
+finite requirement. It does not change $L$. By Lemma~\ref{lem:delete}
+and \eqref{eq:coeff} the mixed difference of $\chi_Y$ under consideration
+does not change under these unary choices.
+
+Write $J_U$ for the image in $H^0R(D')$ from $D'-U$. For any guard
+triple $(U,W,C)$ above,
+\[
+ J_C\subseteq J_U+J_W .
+\]
+Indeed, the quotient by $J_U+J_W$ is $H^0K_{U,W}R(D')$ by wide
+totalization. Sections from $D'-C$ map into it through the guard map
+from the double slot at $D'-C$, which is zero on cohomology.
+Successive application gives
+\[
+ J_P\subseteq J_s+J_G\subseteq J_s+\sum_{j=1}^{k-1} J_{a_j}.
+\]
+Adding the images of all tree cuts and marks to both sides gives a
+surjection from $H^0$ of the marked tree slot with $P$ to $H^0$ of the
+same slot with $s$. The source is concentrated in degree zero by the
+forest bound and wideness. The marked tree without either final cut is
+also concentrated in degree zero at both relevant twists. Adding $s$
+therefore leaves only degrees $-1,0$. In particular its Euler
+characteristic is at most its degree-zero length. By \eqref{eq:pin},
+\begin{equation}\label{eq:bound}
+ \Delta_H\chi_Y\le LM\left(\prod_j\mu(a_j)\right)\mass(P).
+\end{equation}
+The base for the right side is translated because the tops agree.
+Formula \eqref{eq:pin} is independent of that translation.
+
+\smallskip\noindent
+\emph{Integrating the cost.}
+We give the details of the estimate needed from \SAC, Lemmas~13.7--13.8,
+since the cut $G$ is a majorant, whereas the desired answer involves a
+convolution. Work over a common totally imaginary Galois field $K$,
+inflating if needed. For a place $v$ over $q$ put
+$\beta_v=[K_v:\mathbb Q_q]/[K:\mathbb Q]$. Write $V_v$ for the kernel
+of \SAC, p.~100 associated to $s$. On the compact time range in question
+the kernels are continuous and only finitely many occur. By Lemma~13.7 there,
+\begin{equation}\label{eq:kernel}
+ \int_Z r(x)\sum_v\beta_v V_v(x)\,dx
+ =\mu(r)\nu(s)+\nu(r)\mu(s)-B(r,s).
+\end{equation}
+
+For points $x_j$ in the selected supports, the pin duration at $v$
+can be taken at most $V_v(x_1\cdots x_{k-1})+o(1)$, uniformly over
+the pieces. To see this, take an active point $(t,g)$ of $G$ in a cost
+test. At infinity move its coordinate by $\sqrt\delta$ toward the
+opposite point. The other cut is uniformly separated in the test
+coordinate by compactness and time separation. The contribution of
+$G$ is $O(\delta^2/\sqrt\delta)$, since its whole coordinate diameter
+is $O(\delta)$. The other integral differs from $V_v(t,g)$ by
+$O(\sqrt\delta)$. At a finite prime $q$, the single label and diameter
+less than $\log 2$ leave at most one point of $G$ in an orbit.
+The opposite times are $t+l\log q$ with $l\ne0$. Thus $q$ and $|l|$
+are bounded and the equal-time ramification term is absent. The capped
+self contribution is $O(\delta)$ and the other contributions are
+bounded by the uncapped kernel $V_v(t,g)$ as on p.~101 of \SAC.
+Take the supremum of the tests, or zero for an empty test. Uniform
+continuity permits replacing $(t,g)$ by the indicated product point.
+No integral of the majorant $G$ is needed.
+
+Integrate this bound on $\mass(P)$ with weight
+$\prod_j a_j(x_j)\,dx_j$ in \eqref{eq:bound}. Telescope over successive
+pieces on each path edge. Every translated base is allowed, and for a
+fixed mesh all required width increases can be made simultaneously.
+The sum of the product measures pushed forward by multiplication has
+density $r$ for the original increments. The total error is
+$o(1)LM\prod_j\mu(a_j)$ in the original notation, since $L$ stayed fixed.
+Let $\delta\to0$ and use \eqref{eq:kernel} and \eqref{eq:coeff}.
+This gives the asserted sign.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:rr}]
+For each tree edge choose an effective increment with packet opposite
+to the original one using \SAC, Theorem~5.13. Use $[1,\infty)$ for
+the path edges in their specified orientations. On the chord of original
+thickness $p$ choose two effective increments $s_-,s_+$ supported on
+$(-\infty,-1]$, with packets $-F_p$ and $F_p$, respectively.
+Truncate all these increments smoothly and nonnegatively, retaining the
+support restrictions. The discarded balanced tails tend to zero in
+$\norm{\cdot}_{\eta,l}$ by the decay-one estimate and cutoffs with
+uniformly bounded derivatives. Use a subscript $N$ for truncation.
+
+Consider two boxes with the same forward increments on the tree.
+On the chord their respective intervals are
+\[
+ [p,p+s_{-,N}]\qquad\text{and}\qquad[p-s_{+,N},p].
+\]
+Both are forward differences in effective, separated increments, so both
+mixed differences of $\Psi_Y$ are nonpositive by Proposition~\ref{prop:sign}.
+Except at the original divisor $D$, every corner has a changed edge whose
+packet is represented, up to sign, by a discarded tail. The other
+packets have bounded representatives. By Lemma~\ref{lem:small} these
+corner errors tend to zero. At $D$ the sign changes because the chord
+endpoint switches, leaving
+\[
+ (-1)^b\Psi_Y(D)\le0,\qquad (-1)^{b-1}\Psi_Y(D)\le0 .
+\]
+Thus $\Psi_Y(D)=0$. This closes both inductions, and $S=\varnothing$
+gives \eqref{eq:rr}.
+\end{proof}
+\section{What unary observations determine}\label{sec:inverse}
+Return to $V=[n]$ with $n\ge2$, a wide divisor $D$ and known $\lambda>0$.
+For $x\in\R_{\ge0}^n$, a unary observation is the number
+$F(x)=\ell H^0 R(D+x)$, where $D+x$ adds unary poles of masses $x_i$.
+Wideness persists. Theorem~\ref{thm:rr} shows that the distributions of
+the added masses do not affect this value.
+
+For a nonempty subset $U$ write $\cC_U$ for the undirected simple cycles
+with vertex set exactly $U$ in the support graph. Define
+\[
+ b_U=
+ \begin{cases}
+ w_i & U=\{i\},\\
+ -E_{ij} & U=\{i,j\},\\
+ -\sum_{C\in\cC_U}\tau_C & |U|\ge3 .
+ \end{cases}
+\]
+For a set $T$ write $x^T=\prod_{i\in T}x_i$. Expanding the singleton
+weights $w_i+x_i$ gives
+\begin{equation}\label{eq:poly}
+ \frac{F(x)}{\lambda}=\sum_{U\subseteq V} c_U x^{V\setminus U},
+ \qquad
+ c_U=\sum_{\pi\in\Pi(U)}\prod_{B\in\pi} b_B,\quad c_\varnothing=1,
+\end{equation}
+where $\Pi(U)$ denotes the set of partitions of $U$.
+For nonempty $U$ the one-block term is $b_U$ and all other terms use
+proper subsets. Thus the two arrays determine each other successively
+by size. Two divisors give identical unary observations if and only if
+their $b_U$ agree, since values on the positive orthant determine a
+polynomial. It remains to show that the apparent loss of individual
+traces is genuine.
+
+\begin{theorem}[Local realization]\label{thm:open}
+Fix a simple graph $\Gamma$ on $V$ and any open interval about zero.
+In the arithmetic frame, the joint values of
+\[
+ (w_i)_{i\in V},\quad (E_e)_{e\in E(\Gamma)},\quad
+ (\tau_C)_{C\text{ a simple cycle of }\Gamma}
+\]
+contain a nonempty open set for wide divisors with support graph
+$\Gamma$. The seams can be nonnegative, smooth, independent of group
+label and compactly supported in the given interval. The unary poles
+of all nonisolated vertices may be fixed in advance of varying the
+parameters.
+\end{theorem}
+
+\begin{proof}
+We first vary the energies and traces at fixed widths. Use a nonzero
+nonnegative even $h\in C_c^\infty(\R)$ supported in a symmetric
+subinterval about zero, with $\widehat h\ge0$. Convolving a smaller
+nonnegative even bump with itself suffices. Here
+$\widehat h(u)=\int h(t)e^{iut}\,dt$. Only the trivial type contributes,
+so sums below run over the multiset of zeta zero ordinates in \SAC.
+
+Assign a different integer $a=1,\ldots,N$ to each edge and each simple
+cycle. For all sufficiently large $T$ choose a positive zero ordinate
+$\gamma_a\in[3aT,(3a+1)T]$. This follows from the Riemann--von Mangoldt
+formula (see \cite{T} for an explicit bound) and the zero convention above. No simplicity of
+zeros is needed. Put
+\[
+ q_a=\frac{\int e^{t/2}h(t)\cos(\gamma_a t)\,dt}
+           {\int e^{t/2}h(t)\,dt},\qquad
+ g_a(t)=h(t)(\cos(\gamma_a t)-q_a).
+\]
+Evenness gives $\int e^{\pm t/2}g_a(t)\,dt=0$. Thus $g_a$ as a balanced
+perturbation preserves both endpoint masses. We have
+\[
+ \widehat g_a(u)=H_a(u)-q_a\widehat h(u),\qquad
+ H_a(u)=\tfrac12\big(\widehat h(u-\gamma_a)+\widehat h(u+\gamma_a)\big).
+\]
+Integration by parts gives $q_a=O_B(T^{-B})$ for every $B>0$.
+
+Choose a distinguished edge $e(C)$ of each cycle. With one real parameter
+$z_a$ near one for every index, put on edge $e$ the balanced function
+\begin{equation}\label{eq:pert}
+ f_e=A_0h+z_e g_e+\sum_{C\ni e} d_{e,C}g_C,\qquad
+ d_{e,C}=\begin{cases}z_C&e=e(C),\\1&e\ne e(C).\end{cases}
+\end{equation}
+Take $A_0$ large enough
+that $f_e\ge h$ for all the parameters in a neighborhood of the all-ones
+vector, uniformly in $T$. Set the other seams to zero. The transforms
+in \eqref{eq:pert} are real and even, so orientations do not affect
+these scalar products.
+
+We detail the estimates for the Jacobian. A product of a fixed positive
+number of factors from $\widehat h,H_1,\ldots,H_N$ has absolute sum
+$O(\log(2+T))$ over the ordinates. Keep quadratic decay about one center,
+bound the remaining factors and sum by unit intervals using \SAC,
+Lemma~5.1. If two distinct indices occur, counting $\widehat h$ as
+index zero, the sum is $O_B(T^{-B})$ for any $B$. Indeed their center
+sets have distance at least $T$, so at every ordinate one factor yields
+arbitrary extra powers of $T^{-1}$ while retaining quadratic decay.
+The same negligible bound holds for terms carrying any $q_a$.
+These bounds persist after parameter differentiation of the finite
+expansions.
+
+At $z_a=1$ the derivative of $\tau_C$ in its own parameter is
+\[
+ \sum_u H_C(u)^{|C|}+O_B(T^{-B}).
+\]
+The main term is at least $(\widehat h(0)/2)^{|C|}$ by the term at
+$\gamma_C$ and nonnegativity. All other entries in this row are
+$O_B(T^{-B})$. Indeed a single index contributing to every edge of $C$
+must be $C$ itself, since the edge set of one simple cycle cannot properly
+contain another. For the energy rows the derivatives in the edge
+parameters form a diagonal matrix with entries
+$\sum_u H_e(u)^2+O_B(T^{-B})$, also bounded below by a positive constant.
+The remaining entries are $O(\log(2+T))$. Ordering cycles before edges
+gives a block triangular main matrix. Its determinant is bounded away
+from zero and every error term in the determinant is $o(1)$.
+
+Now fix one sufficiently large $T$. To vary widths, use $h$ and $th$
+as further balanced perturbations on each edge in its chosen orientation.
+Their mass vectors are $(a,a)$ and $(-b,b)$ for $a,b>0$, by evenness
+and the strict positivity of $t\sinh(t/2)$ away from zero. At each
+nonisolated vertex choose one incident edge and a linear combination
+changing just that endpoint by one unit. At an isolated vertex vary the
+unary mass itself. Small variations preserve nonnegativity since $t$
+is bounded on the support. The earlier parameters have zero width
+derivatives, so adjoining these width directions preserves invertibility.
+All seams on the graph have positive energy at the chosen point, since
+a zero packet would give a zero energy derivative. Choose the fixed
+unary masses large enough for wideness on a small bounded neighborhood
+using \SAC, Lemma~13.9. The inverse function theorem proves the claim.
+If the graph has no edges, varying the unary masses suffices directly.
+\end{proof}
+
+\begin{corollary}\label{cor:fiber}
+For a prescribed support graph $\Gamma$, unary data determine every
+individual trace for every input if and only if each vertex set supports
+at most one simple cycle. The dimension of the undetectable variations
+in the trace coordinates on the open set of Theorem~\ref{thm:open} is
+\begin{equation}\label{eq:defect}
+ K(\Gamma)=\sum_{U\subseteq V,\ |U|\ge3}\max\{|\cC_U|-1,0\}.
+\end{equation}
+For the complete graph, the coefficient array $(c_U)_{U\ne\varnothing}$
+itself ranges over a nonempty open subset of $\R^{2^n-1}$.
+\end{corollary}
+\begin{proof}
+Fixing the unary data fixes the widths, energies and one sum for each
+nonempty group of cycles. These sums have disjoint coordinate supports,
+giving \eqref{eq:defect}. Theorem~\ref{thm:open} permits small changes
+in all these directions. For the complete graph every subset of size
+at least three supports a cycle. Projection to the $b_U$ thus has full
+rank, and \eqref{eq:poly} is a triangular polynomial change of variables
+with polynomial inverse.
+\end{proof}
+\section{Exact observation counts}\label{sec:cost}
+We count exact real answers, including $F(0)$ if requested. Each query
+starts at the same divisor. Strategies are deterministic and may choose
+the next vector arbitrarily as a function of the previous answers.
+We count neither construction costs nor arithmetic operations.
+
+\begin{theorem}\label{thm:cost}
+For $1\le r\le n$ the minimum worst-case number of nonnegative unary
+queries for all $b_U$ with $1\le |U|\le r$ is
+\begin{equation}\label{eq:count}
+ M(n,r)=\binom{n+1}{r+1}+\sum_{j=1}^{r-1}\binom nj .
+\end{equation}
+A fixed list of nonnegative integer vectors suffices. With probes in
+$\{0,1\}^n$ the minimum is $2^n-1$ for every $r$.
+\end{theorem}
+\begin{proof}
+Subtract the known leading monomial $x^V$ from $F/\lambda$.
+By \eqref{eq:poly}, we seek all coefficients of degrees $n-r$ through
+$n-1$ in the resulting multiaffine polynomial. The following bounds
+apply to any such polynomial family whose coefficient vectors contain
+an open set, as guaranteed here by Corollary~\ref{cor:fiber}.
+
+\smallskip\noindent
+\emph{Lower bound.}
+Run a strategy at an interior coefficient vector and fix the query points
+on this transcript. For each $0\le d\le n-r$ select the squarefree
+monomials of degree $d$ on the first $d+r$ variables. For every larger
+degree below $n$, take all squarefree monomials. Their number is
+\[
+ \sum_{d=0}^{n-r}\binom{d+r}{r}+\sum_{j=1}^{r-1}\binom nj=M(n,r).
+\]
+With fewer queries a nonzero linear combination $P$ vanishes at every
+queried point. If $d=\deg P\ge n-r$, it changes a target coefficient.
+Otherwise $P$ involves only the first $d+r$ variables. Replace it by
+\[
+ P(x)\prod_{i>d+r}x_i .
+\]
+This still vanishes at the same points and is multiaffine of degree
+$n-r$. In either case a small nonzero multiple added to the interior
+input gives another feasible input. The identical responses force the
+same queries and output, which cannot be correct for both.
+
+\smallskip\noindent
+\emph{Upper bound.}
+Use $r+1$ auxiliary variables $u_0,\ldots,u_r$ and substitute
+\[
+ x_i=L_i(u)=\sum_{j=0}^r i^j u_j,\qquad 1\le i\le n .
+\]
+In degree $d\le n-r$ the image has dimension at most $\binom{d+r}r$,
+the dimension of all forms of that degree. In higher degrees it is
+bounded by the original dimension $\binom nd$. The sum is at most
+$M(n,r)$.
+
+Every target layer maps injectively. Indeed, for a degree-$d$ monomial
+$x^T$ in such a layer, choose $u$ as the coefficient vector of
+$\prod_{j\notin T}(z-j)$, padded by zeros to degree $r$. Then $L_i(u)$
+vanishes precisely off $T$, so evaluating the transformed homogeneous
+layer leaves only the coefficient of $x^T$ times a known nonzero product.
+This is a product interpolation argument, related to the hyperplane
+construction of Chung and Yao \cite{CY}. The possibly signed vector $u$
+is used only after the polynomial is reconstructed.
+
+Each transformed variable has degree at most $n-1$. The grid
+$\{0,\ldots,n-1\}^{r+1}$ therefore separates the image by successive
+univariate interpolation. Select a row basis of the evaluations of the
+transformed monomials on this grid. It has at most $M(n,r)$ rows, each
+giving a nonnegative integer probe in the original variables. This
+recovers the transformed polynomial and finishes the unrestricted case.
+
+\smallskip\noindent
+\emph{Binary increments.}
+A multiaffine polynomial is determined on the Boolean cube, and the
+alternating sum of all its values is its top coefficient. One value may
+therefore be omitted. If two points $a,b$ are missed on a transcript,
+put
+\[
+ P_a(x)=\prod_{i:a_i=1} x_i \prod_{i:a_i=0}(x_i-1).
+\]
+Then $P_a-P_b$ vanishes at all queried points, its top term cancels and
+the coefficient of $x^{V\setminus\{i\}}$ is $a_i-b_i$. The perturbation
+argument above defeats even recovery of the widths.
+\end{proof}
+
+\subsection{Separating individual cycles}
+Given the unary data, allow a query to keep
+any subset of the original packets, set all others to zero and read
+$\chi$ at specified widths. Remove the omitted seams and compensate
+their masses by unary changes. At sufficiently wide positive widths
+one can use section lengths.
+
+\begin{theorem}\label{thm:mask}
+For a given support graph $\Gamma$, the minimum worst-case number of these
+additional observations required to separate all cycle traces is
+$K(\Gamma)$ from \eqref{eq:defect}. In particular,
+\[
+ K(K_n)=\sum_{j=3}^n\binom nj\left(\frac{(j-1)!}{2}-1\right).
+\]
+\end{theorem}
+\begin{proof}
+In each nonempty group $\cC_U$ set one cycle aside. For each of the
+others retain exactly its edges. The remaining graph has one cycle,
+and the matching contribution is known. The coefficient of the cycle
+trace is $-\lambda\prod_{i\notin U}w_i$ at the chosen widths. Positive
+widths suffice for division. The remaining trace follows from its group sum.
+
+Conversely, fix the unary data at an interior realization. There is a
+relatively open set of trace vectors in an affine space of dimension
+$K(\Gamma)$ consistent with these data. On this set each fixed additional
+observation is a polynomial in the traces, by \eqref{eq:rr}. Maintain
+a nonempty connected smooth patch of possible inputs along a transcript.
+If the next polynomial is constant on the patch, give that answer.
+Otherwise it has a nonzero differential somewhere on the patch.
+Give its value there and restrict to a connected local level set at that
+point. By the implicit function theorem this costs just one dimension.
+This construction is valid even for adaptive choices, since the next
+polynomial is fixed after each answer. Fewer than $K(\Gamma)$ observations
+leave positive dimension. Finally there are $(j-1)!/2$ cycles on a given
+$j$-set in $K_n$.
+\end{proof}
+
+On $K_4$, after $15$ binary probes, two restrictions separate the three four-cycle traces.
+
+\section*{Verification and assistance}
+A \href{https://github.com/Esythium/math/blob/main/computations/S01/verify.py}{companion script}
+checks finite matrix differences, indistinguishability on four vertices
+and interpolation ranks. These checks do not evaluate arithmetic
+cohomology. OpenAI Codex assisted in the derivation, comparison with the
+literature, verification and writing. This preprint has not undergone
+external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CY}
+K.~C. Chung and T.~H. Yao, \emph{On lattices admitting unique Lagrange
+interpolations}, SIAM J. Numer. Anal. \textbf{14} (1977), 735--743.
+\href{https://doi.org/10.1137/0714050}{doi:10.1137/0714050}.
+
+\bibitem{T}
+E.~Hasanalizade, Q.~Shen and P.-J. Wong,
+\emph{Counting zeros of the Riemann zeta function}, J. Number Theory
+\textbf{235} (2022), 219--241.
+\href{https://doi.org/10.1016/j.jnt.2021.06.032}{doi:10.1016/j.jnt.2021.06.032}.
+
+\bibitem{HJ}
+K.~He and W.~Jian, \emph{A cycle formula for Riemann--Roch in synthetic
+arithmetic cohomology}, preprint, 27 December 2026.
+\href{https://github.com/yyxxddjj/math-preprints/tree/4a5547c7dc731de16b7586e55fea2e05d7266e31/2026-12-sac-graph-riemann-roch}{Manuscript and source, revision 4a5547c7}.
+
+\bibitem{Ar}
+OpenAI, \emph{Artin holomorphy and positive interpolation}, preprint,
+25 December 2026.
+\href{https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{Manuscript, revision 5fb5af03}.
+
+\bibitem{S}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and
+Riemann--Roch}, preprint, 25 December 2026.
+\href{https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{Manuscript, revision 5fb5af03}.
+\end{thebibliography}
+\end{document}

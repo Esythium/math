@@ -1,5 +1,9 @@
 # History
 
+## 2026-12-27 · S01 · Synthetic arithmetic Riemann–Roch and cycle traces
+
+Added the [S01 preprint](preprints/S01/S01.pdf), [LaTeX source](preprints/S01/paper.tex) and [finite checks](computations/S01/verify.py). The paper credits the general graph identity to [He and Jian](https://github.com/yyxxddjj/math-preprints/tree/4a5547c7dc731de16b7586e55fea2e05d7266e31/2026-12-sac-graph-riemann-roch) and gives a proof by varying the closing edge on one component. It derives identifiability and sharp observation counts from the formula, assuming the cited analytic and frame results. The script tests 48 pairs of mixed differences, two indistinguishable four-vertex examples and 20 interpolation designs. No earlier manuscript is superseded.
+
 ## 2026-12-26 · T01 · Minimum asymptotic subrank
 
 Added the [T01 preprint](preprints/T01/T01.pdf), its [standalone LaTeX source](preprints/T01/paper.tex) and the [exact numerical checks](computations/T01/verify.py). The paper proves a sharp bound under three flattening-rank constraints, gives a tight degeneration over the ground field and classifies the minimizers. The proof includes an analytic estimate for the small dimensions. The script independently checks the enclosures for q₃ and q₄ and 1,712 degree comparisons. No earlier item is superseded.
