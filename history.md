@@ -1,5 +1,9 @@
 # History
 
+## 2026-12-27 · Public catalog and article pages
+
+Added [individual article pages](https://esythium.github.io/math/), a [machine-readable index](docs/papers.json), bibliographic metadata and an [Atom feed](docs/feed.atom). The eight manuscripts and their source files are unchanged. The catalog distinguishes manuscript dates from repository revisions. C05 retains its missing byline.
+
 ## 2026-12-27 · S01 · Synthetic arithmetic Riemann–Roch and cycle traces
 
 Added the [S01 preprint](preprints/S01/S01.pdf), [LaTeX source](preprints/S01/paper.tex) and [finite checks](computations/S01/verify.py). The paper credits the general graph identity to [He and Jian](https://github.com/yyxxddjj/math-preprints/tree/4a5547c7dc731de16b7586e55fea2e05d7266e31/2026-12-sac-graph-riemann-roch) and gives a proof by varying the closing edge on one component. It derives identifiability and sharp observation counts from the formula, assuming the cited analytic and frame results. The script tests 48 pairs of mixed differences, two indistinguishable four-vertex examples and 20 interpolation designs. No earlier manuscript is superseded.

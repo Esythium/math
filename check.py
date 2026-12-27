@@ -1,4 +1,5 @@
 import pathlib,hashlib,json,re,collections,subprocess,sys
+subprocess.run([sys.executable,"build_site.py"],check=True)
 p=pathlib.Path
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 for f in p('.').rglob('*.md'):
