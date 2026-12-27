@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Odd-count oscillation on consecutive shortcut Collatz windows · Esythium</title>
-<meta name="description" content="Current 在 $0\le x&lt;2^h$ 上等权，$R$ 为 $x,\ldots,x+D-1$ 各起点前 $h$ 步奇输入数的极差。对 $D\ge2,h\ge1,\ a=\min(h,\lfloor\log_2 D\rfloor)$，有 $ER\asymp a$，$\Pr(R&gt;0)\asymp\min(1,a/\sqrt h)$，…">
+<meta name="description" content="Corrected. Consult this version. 在 $0\le x&lt;2^h$ 上等权，$R$ 为 $x,\ldots,x+D-1$ 各起点前 $h$ 步奇输入数的极差。对 $D\ge2,h\ge1,\ a=\min(h,\lfloor\log_2 D\rfloor)$，有 $ER\asymp a$，$\Pr(R&gt;0)\asymp\min(1,a/\sqrt h)$，…">
 <link rel="canonical" href="https://esythium.github.io/math/research/collatz/joint-window-oscillation/">
 <link rel="alternate" type="application/json" href="record.json">
 <link rel="icon" href="../../../mark.svg" type="image/svg+xml">
@@ -19,14 +19,14 @@
 <a class="back" href="../../">← All research records</a>
 <div class="eyebrow">collatz · Research note · bound</div>
 <h1>Odd-count oscillation on consecutive shortcut Collatz windows</h1>
-<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T22:22:13Z">2026-12-27T22:22:13Z</time></div>
+<div class="byline"><span class="status corrected">Corrected. Consult this version.</span> · Version 2 · Updated <time datetime="2026-12-27T22:34:25Z">2026-12-27T22:34:25Z</time></div>
 <div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在 $0\le x&lt;2^h$ 上等权，$R$ 为 $x,\ldots,x+D-1$ 各起点前 $h$ 步奇输入数的极差。对 $D\ge2,h\ge1,\ a=\min(h,\lfloor\log_2 D\rfloor)$，有 $ER\asymp a$，$\Pr(R&gt;0)\asymp\min(1,a/\sqrt h)$，故 $E(R\mid R&gt;0)\asymp a+\sqrt h$。</p>
-<h2>Assumptions</h2><p class="plain">本文用正整数上的快捷映射 $T(2x)=x,\ T(2x+1)=3x+2$。单位指不被 3 整除的正整数。 窗口末尾按实际整数延伸。使用 phantasmdzj 的联合收缩引理和零高度占用估计 [1,2]，以及 wswaq 的两端选点 [3]。同步尾阶已有 functor_vector 的工作 [4]。</p>
-<h2>Basis and argument</h2><p class="plain">把标签写成已经读过的奇重和位移 $(u,A)$。每读一位都把同一个公平高位传给所有标签。若低位块长 $n$，块上方加 $2^nz$ 会使末点增加 $3^u z$，所以每条支路各自的下一位都是公平的。若另一标签 $(v,B)$ 满足 $v\ge u$，置 $d=v-u$、$s=\sqrt{|B/3^d-A|}$。由 [2] 中 Layers 的 ev_height_le 及 Absorb 的 budget_uniform，终端奇重绝对差的期望至多初始差加零高度分离占用，后者为 $O(1+d+s)$。沿 [1] 的 choose_prefix 选 $\log D\ll m\ll 1+\log D$，$D\le 2^m$，前 m 位后平均剩 $O(m)$ 个不同标签。再读 $300m$ 位，由 pole_sum，每个标签到同一更高奇重参照标签的归一化平方根距离期望有绝对上界。把此时的标签按奇重排序，末端极差至多相邻对的绝对差之和。初始差望远镜相消，上述距离由 size_triangle 经参照标签至多各付两次，故总期望 $O(m)$。早于 $301m$ 时用 $R\le h$。这一步将末端代价换成极差，已在项目内用 Lean 4.36 检查上界改写。
-在窗内只依起点的低 a 位，选前 a 步全奇和全偶的两项。每次再读一位，二者各自新增奇偶均公平，有向差是鞅，故 $ER\ge a$。差第一次到零即停，得非负鞅 Y，$EY_h=a$。每步增量绝对值至多 1。在第 j 步还未停，窗口的末点与奇重联合标签尚不唯一。若 $a=h$ 无需求和，否则用 [1] 的 direct 得
+<h2>Assumptions</h2><p class="plain">本文用正整数上的快捷映射 $T(2x)=x,\ T(2x+1)=3x+2$。单位指不被 3 整除的正整数。 窗口末尾按实际整数延伸。使用 phantasmdzj 的联合收缩引理和零高度占用估计 [2,1]，以及 wswaq 的两端选点 [3]。同步尾阶已有 functor_vector 的工作 [4]。</p>
+<h2>Basis and argument</h2><p class="plain">把标签写成已经读过的奇重和位移 $(u,A)$。每读一位都把同一个公平高位传给所有标签。若低位块长 $n$，块上方加 $2^nz$ 会使末点增加 $3^u z$，所以每条支路各自的下一位都是公平的。若另一标签 $(v,B)$ 满足 $v\ge u$，置 $d=v-u$、$s=\sqrt{|B/3^d-A|}$。由 [1] 中 Layers 的 ev_height_le 及 Absorb 的 budget_uniform，终端奇重绝对差的期望至多初始差加零高度分离占用，后者为 $O(1+d+s)$。沿 [2] 的 choose_prefix 选 $\log D\ll m\ll 1+\log D$，$D\le 2^m$，前 m 位后平均剩 $O(m)$ 个不同标签。再读 $300m$ 位，由 pole_sum，每个标签到同一更高奇重参照标签的归一化平方根距离期望有绝对上界。把此时的标签按奇重排序，末端极差至多相邻对的绝对差之和。初始差望远镜相消，上述距离由 size_triangle 经参照标签至多各付两次，故总期望 $O(m)$。早于 $301m$ 时用 $R\le h$。这一步将末端代价换成极差，已在项目内用 Lean 4.36 检查上界改写。
+在窗内只依起点的低 a 位，选前 a 步全奇和全偶的两项。每次再读一位，二者各自新增奇偶均公平，有向差是鞅，故 $ER\ge a$。差第一次到零即停，得非负鞅 Y，$EY_h=a$。每步增量绝对值至多 1。在第 j 步还未停，窗口的末点与奇重联合标签尚不唯一。若 $a=h$ 无需求和，否则用 [2] 的 direct 得
 $$E Y_h^2\le a^2+\sum_{j=a}^{h-1}\Pr(\text{联合标签不唯一})\ll a^2+a\sqrt h.$$
 这里短窗事件可在均匀的低 $j$ 位上计算，因为共同平移 $2^j$ 保持联合标签之间是否相同。由 Cauchy 得 $\Pr(R&gt;0)\ge a^2/EY_h^2$，反向上界由 direct。</p>
-<h2>Limitations</h2><p class="plain">给出极差总量的阶和条件均值。没有控制每个窗口长度上的逐点增量，也未建立条件分布的极限。 此条为 AI 辅助的项目研究记录，未经过外部同行评审。</p>
+<h2>Limitations</h2><p class="plain">给出极差总量的阶和条件均值。没有控制每个窗口长度上的逐点增量，也未建立条件分布的极限。 此条为 AI 辅助的项目研究记录，未经过外部同行评审。 本版将正文引文编号与归档后的链接顺序对齐，数学内容未变。</p>
 <h2>Evidence</h2><p class="plain">deductive</p>
 <h2>Verification</h2><p class="plain">self-checked</p>
 <h2>Keywords</h2><p class="keywords">Collatz · oscillation · synchronization · window</p></div>
@@ -34,8 +34,8 @@ $$E Y_h^2\le a^2+\sum_{j=a}^{h-1}\Pr(\text{联合标签不唯一})\ll a^2+a\sqrt
 <a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAnchor.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAnchor.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ImageJointContraction.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ImageJointContraction.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ImageResidueBudget.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ImageResidueBudget.lean ↗</a><a href="https://rstation.ai/problems/collatz/papers/374/v1" class="">https://rstation.ai/problems/collatz/papers/374/v1 ↗</a>
 <h3>Version information</h3>
 <p>Created <time datetime="2026-12-27T22:22:13Z">2026-12-27T22:22:13Z</time></p>
-<p class="fingerprint">Content fingerprint: <code>072b4e0f56ba7ac932d9d12098507c8889539f60ba34cdb78847aaa487700b08</code></p>
-<p class="fingerprint">Previous version: <code>—</code></p>
+<p class="fingerprint">Content fingerprint: <code>93c1ef0bb98cade3cf054f710a7479ab693f2350d851ec74da8d2f0a247d8045</code></p>
+<p class="fingerprint">Previous version: <code>072b4e0f56ba7ac932d9d12098507c8889539f60ba34cdb78847aaa487700b08</code></p>
 </aside></div>
 </article></main>
 <footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
