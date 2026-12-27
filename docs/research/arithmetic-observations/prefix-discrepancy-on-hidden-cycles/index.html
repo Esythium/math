@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prefix discrepancy and shorter windows for large rational Collatz peaks · Esythium</title>
+<meta name="description" content="Current 对 1≤l≤n/2，记 d=n−2l，q_l=Q/B_{l−1}，ρ=K/n，λ₀=max(ρ,1−ρ)。若 q_l&gt;1 且 n&gt;4d−8，则每个循环区间的重量与 ρ 乘区间长度之差的绝对值至多 d/2。若 6d≤n，界改为 1−λ₀+λ₀d/2。故 Δ=O(1/K)、m_*≪K²、P≥2^{K/10} 时，对任意固定…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/prefix-discrepancy-on-hidden-cycles/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Prefix discrepancy and shorter windows for large rational Collatz peaks</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T21:45:34Z">2026-12-27T21:45:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对 1≤l≤n/2，记 d=n−2l，q_l=Q/B_{l−1}，ρ=K/n，λ₀=max(ρ,1−ρ)。若 q_l&gt;1 且 n&gt;4d−8，则每个循环区间的重量与 ρ 乘区间长度之差的绝对值至多 d/2。若 6d≤n，界改为 1−λ₀+λ₀d/2。故 Δ=O(1/K)、m_*≪K²、P≥2^{K/10} 时，对任意固定 ε&gt;0 和充分大 K，只需 l=ceil(n/2−K/10+(2+ε)lg K) 日或 l=ceil(n/2−K/11) 日就有 B_{l−1}=Q。若仅知 Δ=O(1/K) 且 n,K 不同时偶，存在绝对 η&gt;0 使 d≤K^η 时对充分大 K 也读全。</p>
+<h2>Assumptions</h2><p class="plain">本原二进循环字长 n，重量 K&gt;0，D=2ⁿ−3ᴷ&gt;0，Fᵢ 为从切口 i 起每一枚 1 的 2^{位置}3^{后续 1 数} 之和。yᵢ=Fᵢ/D，Q=D/gcd(D,F₀)。Y_J=Σᵢ yᵢ ∏_{t∈J}s_{i+t}，Q_d 为一切 |J|≤d 的读数分母的最小公倍数，包含空标签。lg 为二进对数。 B_r 按标签和锚点 0 的跨度至多 r 取所有分母的最小公倍数。 α=lg3，Δ=n−αK，m_*=min yᵢ，P=max yᵢ。用前一记录的双回路结构和基本分母界。</p>
+<h2>Basis and argument</h2><p class="plain">用前一记录第 2 节的双回路定理。若 1≤l≤n/2，q_l&gt;1 且 n&gt;4d−8，则 d≥3。p(l) 是不同 l 日因子数。以 l−1 日因子为顶点的图有唯一分叉。由分叉出发的两条首返回路记为 A,B，读边的首位得到同名字块，长度 a,b、重量 k_A,k_B，有长 c 的共同尾段。字可转成 A^j B A^{h−j}B，其中 h≥2，0≤2j≤h−2。p(l)=a+b−c，d=2(p(l)−l)+(h−2)a+2c。AB 与 BA 除 [l−1,p(l)) 之外相等，且不同。取 r=p(l)−l+1，故 gcd(a,b)&lt;r，否则每个位置类至多一处差异，违背各类重量守恒。下文 w(I) 为 I 中的 1 数。逐日 lg(y_{i+1}/y_i)=αs_i−1+s_i lg(1+1/(3y_i))，最后一项非负、总和 Δ，故 lg(P/m_*) ≤ α max_I |w(I)−ρ|I|| + Δ。
+
+在 $q_l&gt;1,\ n&gt;4d-8$ 下，对任意循环区间 $I$，记 $\rho=K/n,\ \lambda_0=\max(\rho,1-\rho)$。有
+
+$$
+ \boxed{\left|w(I)-\rho |I|\right|\le d/2.} \tag{1}
+$$
+
+若再有 $d\le n/6$，则
+
+$$
+ \boxed{\left|w(I)-\rho |I|\right|\le 1-\lambda_0+\lambda_0 d/2.} \tag{2}
+$$
+
+一块上的极值。 沿用双回路，$Z=AB,\ L=a+b$，$\theta=(k_A+k_B)/L$。把前缀和 $P_i=\sum_{0\le j&lt;i}(Z_j-\theta)$ 周期延拓到整数，记 $D_Z=\max P_i-\min P_i$，$\beta=P_a=k_A-a\theta$。置 $u=l-1$，$r=p(l)-l+1$。则 $Z_i=Z_{i+a}$ 在 $[u,u+r)$ 之外成立，因此
+$$
+ P_{i+a}-P_i=\beta \quad (i\notin E^\circ),\qquad
+ E^\circ=\{u+1,\ldots,u+r-1\}.
+$$
+这里下标均按 $L$。两端点 $u,u+r$ 也满足上式，因为差的逐项增量为 $Z_{i+a}-Z_i$，总和为零。又 $\gcd(a,L)&lt;r$，故每条 $+a$ 轨道都遇到 $E^\circ$。
+
+若 $\beta\ge0$，前缀和最大值可在某个 $u+x$ 取得，最小值可在某个 $u+y+a$ 取得，$1\le x,y\le r-1$。确实，从最大点沿 $+a$ 前进直至遇到 $E^\circ$，值不会下降。从最小点反向走，直至前驱在 $E^\circ$，值不会上升。若 $\beta&lt;0$，两处的最大、最小角色交换。由每步增量属于 $[-\theta,1-\theta]$，分别与左右端点比较。以 $\beta\ge0$ 为例，
+$$
+ D_Z+|\beta|\le
+ \min\{(1-\theta)x+\theta y,\ \theta(r-x)+(1-\theta)(r-y)\}.
+$$
+$\beta&lt;0$ 时只需交换右侧的 $x,y$。若 $x+y\le r$，对第一项先各扣去一步，剩余步数至多 $r-2$。否则对第二项做同样处理。由此
+$$
+ D_Z+|\beta|\le 1+\lambda(r-2)\le r-1,\qquad
+ \lambda=\max(\theta,1-\theta). \tag{3}
+$$
+另取 $t=\lceil l/a\rceil$。$0,a,\ldots,(t-1)a$ 均不超过 $l-1$，故 $P_{ta}=t\beta$，于是 $t|\beta|\le D_Z$。联立 (3) 得
+$$
+ |\beta|\le\frac{r-1}{t+1}\le\frac{(r-1)a}{l+a}. \tag{4}
+$$
+
+从一块到全圈。 把字旋成 $A^j B A^{h-j}B$，各走两次时取 $h=2,j=0$。令 $b_0=(h-2)a$。从起点到日期 $i$ 的前缀和，按密度 $\theta$ 扣去均值后，等于
+$$
+ P_{z_i}+m_i\beta.
+$$
+若 $i$ 位于某一块内，$z_i$ 是它在原 $AB$ 中的同一块内位置，$m_i$ 是此前完整 $A$ 数减完整 $B$ 数，若当前块是 $B$ 再减 1。该式由 $A,B$ 整块偏差分别为 $\beta,-\beta$ 以及 $B$ 内前缀偏差为 $P_{a+x}-P_a$ 得出。按原来的四段顺序，$m_i$ 依次取
+$$
+ 0,\ldots,j-1\ ;\qquad j-1\ ;\qquad
+ j-1,\ldots,h-2\ ;\qquad h-2.
+$$
+每个数在相应块内恒定，$j=0$ 时第一段为空。故 $m_i$ 不减，总增量至多 $h-1$。
+
+改为原密度 $\rho=\theta+(h-2)\beta/n$ 后，系数变为 $m_i-(h-2)i/n$。对 $i&lt;k$，$m_k-m_i\in[0,h-1]$ 且 $(h-2)(k-i)/n\in[0,h-2]$，故新系数的振幅至多 $h-1$。循环区间偏差是两个前缀值之差，于是令 $\xi=(h-2)|\beta|$ 后有
+$$
+ \left|w(I)-\rho|I|\right|
+ \le D_Z+(h-1)|\beta|
+ \le 1+\lambda(r-2)+\xi,\qquad
+ \xi\le\frac{(r-1)b_0}{l+a}. \tag{5}
+$$
+由 $2(r-1)+b_0+2c=d$，若 $b_0=0$ 立即得到 (1)。否则 $2(r-1)\le d-1$，且 $n&gt;4d-8,\ d\ge3$ 给出整数不等式 $l\ge d-2$，因而 $l+a\ge2(r-1)$。所以 $\xi\le b_0/2$，仍得 (1)。
+
+若 $d\le n/6$，则 $\xi\le b_0d/(n-d)\le b_0/5$，且 $|\lambda-\lambda_0|\le|\theta-\rho|=\xi/n$。故 (5) 的右侧至多
+$$
+ 1+\lambda_0(r-2)+\xi\left(1+\frac{r-2}{n}\right)
+ \le1+\lambda_0(r-2)+\frac{13b_0}{60}
+ \le1-\lambda_0+\lambda_0 d/2.
+$$
+最后用了 $\lambda_0\ge1/2$。证毕。
+
+代回真峰。 对 $\Delta=O(1/K)$ 的充分大时钟，$\lambda_0=\rho&gt;1/2$。若 $d\le n/6$，由 (2) 及 $\alpha\rho&lt;1$ 得
+$$
+ \lg(P/m_*)\le d/2+\alpha+\Delta .
+$$
+若 $P\ge2^{K/10},\ m_*\ll K^2$，则任何失察都要求
+$$
+ d\ge K/5-4\lg K-O(1).
+$$
+$d&gt;n/6$ 时因 $\alpha/6&gt;1/5$ 也自动满足。故本条所列两种日窗长度均取回完整分母，仍只用前向、阶数至多 $\lfloor\lg n\rfloor$ 的标签。若只取较短证明的 (1)，已经可取 $l=\lceil n/2-K/16\rceil$。
+
+非同时偶时钟的幂次省位
+
+若有前一记录第 2 节中 $n,K$ 不同时为偶数的条件，且 $\Delta=O(1/K)$，可把对数省位提升到某一固定正幂。这里使用关联资料所列 Baker–Wüstholz 线性形式下界（定理 10）。若失察且 $n&gt;4d-8$，必有 $h\ge3$，从而 $a\le d-2$，$0\le k_A\le a$。因 $a\log2-k_A\log3$ 非零，存在绝对常数 $c,C&gt;0$ 使
+$$
+ |\alpha k_A-a|\ge c\,d^{-C}.
+$$
+$k_A=0$ 时可直接验证。结合已核过的 $K|\alpha k_A-a|\le(d-a+2)^2/8+\Delta a$，得 $d\gg K^{1/(C+2)}$。若原图论条件不成立，$d\ge(n+8)/4$ 已更强。于是存在绝对 $\eta&gt;0$，对充分大时钟，$d\le K^\eta$ 保证 $q_l=1$，例如取 $\eta=1/(2C+4)$。此处只断言渐近加强，常数没有作实用优化。前一记录第 4 节的同时偶近临界样本解释了为何这条推理不能直接覆盖全部近临界圈。</p>
+<h2>Limitations</h2><p class="plain">这加强前一记录在指数峰假设下的 K/40 省位结论。没有断言此常数最优，也未排除 Q=1，未证明 Collatz 猜想。AI 辅助推导与书面复核，尚无完整形式化或外部评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominators · discrepancy · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/near-half-binary-cycle-classification/" class="">https://esythium.github.io/math/research/arithmetic-observations/near-half-binary-cycle-classification/ ↗</a><a href="https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf" class="">https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T21:45:34Z">2026-12-27T21:45:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d64b8ba1d33ad223e3c16c7cdeacdc92122de3349a68dfe87d0bd0bcbcae248d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

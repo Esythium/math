@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Prefix discrepancy and shorter windows for large rational Collatz peaks](https://esythium.github.io/math/research/arithmetic-observations/prefix-discrepancy-on-hidden-cycles/) · Research draft · Current · v1 · Collatz &#183; denominators &#183; discrepancy &#183; rational cycles
 - [Recovering a weighted binary prime sum from two arbitrary Dirichlet zero intervals](https://esythium.github.io/math/research/arithmetic-observations/two-interval-goldbach-inversion/) · Research draft · Current · v1 · Dirichlet L&#45;functions &#183; Fourier approximation &#183; Goldbach &#183; Möbius inversion &#183; short intervals
 - [A sparse valuation&#45;preserving perturbation with infinitely many near&#45;critical integer cycles](https://esythium.github.io/math/research/arithmetic-observations/sparse-integer-map-cycles/) · Research draft · Current · v1 · Collatz &#183; perturbed maps &#183; sparse support &#183; valuations
 - [Arbitrarily small positive heights with sign&#45;controlled wraparound for binary Goldbach](https://esythium.github.io/math/research/arithmetic-observations/small-positive-goldbach-heights/) · Research draft · Current · v1 · Goldbach &#183; sieve &#183; signed kernels &#183; small heights
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [A 5&#47;17 gap in the circular fibers of Collatz window phases](https://esythium.github.io/math/research/arithmetic-observations/phase-fiber-gap/) · Research draft · Current · v1 · Collatz &#183; phase fibers &#183; ternary digits
 - [Near&#45;half Collatz observation windows&#44; one distant tag&#44; and the critical even necklaces](https://esythium.github.io/math/research/arithmetic-observations/near-half-binary-cycle-classification/) · Research draft · Current · v1 · Collatz &#183; cyclic factor complexity &#183; denominator recovery &#183; peak height &#183; return words
 - [Near&#45;critical rational cycles with half&#45;period collisions and distinct short windows](https://esythium.github.io/math/research/arithmetic-observations/near-critical-half-period-energy/) · Research draft · Current · v1 · Collatz &#183; gcd energy &#183; half&#45;period collisions &#183; near&#45;critical cycles &#183; short windows
-- [Linear&#45;span loss of a full prime&#45;power component and a distant two&#45;label test](https://esythium.github.io/math/research/arithmetic-observations/linear-window-hidden-prime-powers/) · Research draft · Current · v1 · Collatz &#183; binary words &#183; denominator recovery &#183; prime powers &#183; span
 
 <!-- research:end -->
 
