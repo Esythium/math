@@ -2,6 +2,8 @@
   "status": "current",
   "verification": "self-checked",
   "refs": [
+    "https://github.com/Esythium/math/blob/b8b04204062395d89ee1a52fb75c8184ecdf1050/docs/research/arithmetic-observations/arbitrary-groups-joint-shifts/record.json",
+    "https://github.com/Esythium/math/blob/b8b04204062395d89ee1a52fb75c8184ecdf1050/docs/research/arithmetic-observations/large-factor-prescribed-unit/record.json",
     "https://personal.science.psu.edu/rcv4/571s25/Class571-06.pdf",
     "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf",
     "https://www.renyi.hu/~gharcos/large_sieve.pdf"
@@ -12,19 +14,19 @@
     "prime shifts",
     "random sampling"
   ],
-  "previous": "",
-  "assumptions": "N 为充分大偶数，L=ln N，u=ln L，D=φ(N)，A=N/D，Λ=Σ_{p|N}1/p（p 取素数）。真概率 P_n 正比于 1_{n 素且 (n,N)=1}(ln n)g(n/N)，g 是固定非负光滑函数，紧支于 (1/3,2/3) 且 g(1/2)>0。y=N−n。已知 P，未知同支撑概率 W，原 n 与 y 都为素数的行逐条保持，逐行相对改动≤ε，总变差和 χ²(W∥P) 均≤ε A/L，固定 0<ε<1/2。B_m(U,V)=DΣ_{i+j=m}U_iV_j。目标为 m/N 落在 1 右侧足够近且不含 1 的固定非退化小闭区间 𝓘 内的全部偶数 m。预给 y 的所有 p≤N^{0.62877} 的素因子赋值联合分布，各组还可带预设标签、给每个细组的总量和至多固定个指定实线性矩。每个赋值向量下联合标签至多 N^{0.62877} 种。所有这些量都和 P 相同。每份输入 W 在抽取私有随机数前固定。一次取行只返回一条精确 W_n。取预定充分小的固定绝对误差，要求以至少 2/3 概率对全部目标位置同时正确。成本为最坏取行数，计算量另计。",
-  "basis": "令 r=W/P−1。用三素上筛控制两移位支撑的交叠，再由容斥可知偏移较大的位置很少。按 P 独立抽样，估计 D P_{m−n}r_n。重位置用二阶矩，轻位置按真实稀少度取指数尾，足以同时并合 O(N) 个位置。对自配先用 |r| 找出有界名单，第二批只在名单内另抽行并读对应伙伴。下界取 y=dv，v>N^{0.628771} 为素数，d≥2。在各标签组按矩数加二分块，取组内线性核向量。用主点是否命中某个隐藏 m 的素数伙伴控制整块开关。同块多命中由两式上筛压低。正确答案可把隐藏位置缩至固定长名单，而每条预选行只有两种答案、变化概率 O(A/L)，故熵 O(Au/L)。总共需 Ω(L) 信息。混合下界也可改为任意正比例的可调真行和至多 cN/L 个任意组，要求行落在与伙伴分离的固定正窗且保护全部原配对。",
+  "previous": "c90b8567ca4b321f441eb1a9992b9b58277e89ebb816e513952bd2b377a0b863",
+  "assumptions": "N 为充分大偶数，L=ln N，u=ln L，D=φ(N)，A=N/D，Λ=Σ_{p|N}1/p（p 取素数）。真概率 P_n 正比于 1_{n 素且 (n,N)=1}(ln n)g(n/N)，g 是固定非负光滑函数，紧支于 (1/3,2/3) 且 g(1/2)>0。y=N−n。已知 P，未知同支撑概率 W，原 n 与 y 都为素数的行逐条保持，逐行相对改动≤ε，总变差和 χ²(W∥P) 均≤ε A/L，固定 0<ε<1/2。B_m(U,V)=DΣ_{i+j=m}U_iV_j。目标为 m/N 落在 1 右侧足够近且不含 1 的固定非退化小闭区间 𝓘 内的全部偶数 m。预给 y 的所有 p≤N^{0.62877} 的素因子赋值联合分布，各组还可带预设标签、给每个细组的总量和至多固定个指定实线性矩。每个赋值向量下联合标签至多 N^{0.62877} 种。所有这些量都和 P 相同。每份输入 W 在抽取私有随机数前固定。一次取行只返回一条精确 W_n。取绝对误差 ζ，要求以至少 2/3 概率对全部目标位置同时正确。成本为最坏取行数，计算量另计。 取 𝓘 足够靠近 1，使得 g 在 𝓘/2 附近为正。 记 T=N/L，γ=A/L，μ=u/L，ζ₀ 为充分小的固定正常数。",
+  "basis": "令 ρ_m=P(|r|1_{P_{m-i}>0})，r=W/P−1。舍去 p≤L^1000，以单根平方筛估计不同位置的协方差，超过 Cγμ 的位置只有 O(L^250) 个。按 P 抽首批，用有界指数矩在常规位置按 L 并合，少数例外按 u 并合。读全表给封顶。\n下界用 A(R)≍u 的辅助模，均匀隐藏 ≫N/R 个可能位置之一。每个保矩块的背景状态按 γ/2、γ/2、1−γ 取正、负、零。主点有伙伴的块，以增量 Δ=Kζγ/μ 把部分零概率移给正方向。总改动超额时整表改回 P，耦合只损 o(1) 成功率。ζ≥C L√(u/(AN)) 时所有位置的偏差同时集中，准确答复给含隐藏位置的常数长名单。每个固定块提供的平均散度 O(γζ ln(1+ζ/μ))，名单需 Ω(L) 信息。下端用精度单调性。",
   "evidence": "deductive",
-  "kind": "bound",
-  "level": "note",
-  "limits": "该熵下界适用于预选坐标。按回答选新坐标或允许任意随机实线性泛函时需另证。两批自配这里给的是上界。",
+  "kind": "theorem",
+  "level": "draft",
+  "limits": "只对固定输入后抽私有随机数、一批同时选坐标。未将固定坐标的信息上界用于看过答案后才选的坐标。这里的反射位置不含原中心 N。",
   "project": "arithmetic-observations",
   "slug": "one-batch-mixed-shifts",
-  "statement": "对每个充分大的偶数 N，估计全部 B_m(P,W)，一批非自适应随机取行的最少最坏次数为 Θ(L²/(A u))。若允许看完第一批再选第二批，同样的上界足以估计全部 B_m(W,W)。",
-  "title": "Optimal nonadaptive random coordinate cost for mixed prime reflections",
-  "version": 1,
+  "statement": "一批预先选定的坐标估计所有 B_m(P,W)，对全部 0<ζ≤ζ₀ 一致有 Q_mix=Θ(min{T, L/(γζ ln(1+ζ/μ))})。固定小误差时为 Θ(L²/(Au))。ζ 很小时饱和于整表规模。",
+  "title": "Random coordinates for mixed prime reflections over the full precision range",
+  "version": 2,
   "created_at": "2026-12-27T20:30:12Z",
-  "updated_at": "2026-12-27T20:30:12Z",
-  "digest": "c90b8567ca4b321f441eb1a9992b9b58277e89ebb816e513952bd2b377a0b863"
+  "updated_at": "2026-12-27T21:56:24Z",
+  "digest": "ffccc8adb974d0ab161062c58568e83f3f82de1f18c4aa0f43c4b6e45558ecee"
 }
