@@ -11,12 +11,13 @@ An independent collection of AI-assisted research manuscripts, formal proof refe
 | What would a positive cycle have to look like? | [C03 · Minima](preprints/C03/C03.pdf) and [C04 · Discrepancy](preprints/C04/C04.pdf) |
 | How much additive structure can a trajectory have? | [C05 · Energy and entropy](preprints/C05/C05.pdf) |
 | Can low-order divisibility counts identify prime pairs? | [G01 · Finite witness](computations/G01/README.md) |
+| How closely can a completely multiplicative phase match reflected Liouville values? | [G03 · Fixed-sum correlations](preprints/G03/G03.pdf) |
 
 ## Scope and citation
 
 The manuscripts retain their original claims and assumptions. Inclusion records neither peer review nor independent mathematical validation. The Collatz and binary Goldbach conjectures remain open in this work.
 
-Prefer the original publication or versioned software record. The bibliography covers all five manuscripts. For C02 and C05 it links to the original PDF revision in this repository. C05 has no printed author credit. Include the title, credited author, item ID, version and theorem or section. Report corrections against an exact revision.
+Prefer the original publication or versioned software record. The bibliography covers all six manuscripts. For C02 and C05 it links to the original PDF revision in this repository. C05 has no printed author credit. Include the title, credited author, item ID, version and theorem or section. Report corrections against an exact revision.
 
 The organization was inspired by [openai/math](https://github.com/openai/math). This project is independent of OpenAI. No collection-wide license has been assigned.
  

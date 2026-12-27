@@ -1,0 +1,824 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=30mm,right=30mm,top=27mm,bottom=28mm,headheight=12pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdfa]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\urlstyle{same}
+\newcommand{\PaperTitle}{A uniform gap between reflected Liouville values and completely multiplicative phases}
+\newcommand{\PaperShortTitle}{A uniform gap for reflected Liouville values}
+\newcommand{\PaperAuthor}{Esm}
+\hypersetup{colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},urlcolor={blue!50!black},pdfauthor={\PaperAuthor},pdftitle={\PaperTitle},pdfsubject={Fixed-sum correlations and multiplicative Fourier concentration on residue rings},pdfkeywords={Liouville function, Goldbach problem, Dirichlet characters, Fourier concentration},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\emergencystretch=1em
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\er}{\mathfrak E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\good}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Res}{\mathcal R}
+\title[\PaperShortTitle]{\MakeUppercase{\PaperTitle}}
+\author{\PaperAuthor}
+\date{26 December 2026}
+\keywords{Liouville function, fixed-sum correlations, multiplicative functions, Dirichlet characters}
+\begin{document}
+\begin{abstract}
+We prove that the absolute value of the normalized correlation of the Liouville function at $n$ with a completely multiplicative phase at $N-n$ is at most $1-c$ for an absolute $c>0$. The estimate holds for every sufficiently large integer $N$, uniformly in the phase, which may depend on $N$. Near equality would force a small set of characters of the unit group to account for almost all the mass of the Liouville function on the full residue ring. We prove this implication by interchanging two commuting families of spectral projections and replacing actual prime divisors of integer representatives. An inverse theorem on the unit orbits would then force a small reciprocal sum of primes where the Liouville function differs from a real character. An interpolation determinant rules out such an approximation. In particular, each of the four ordered Liouville sign patterns occurs in a fixed positive proportion of the representations of every sufficiently large integer.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+Write $\lambda(n)=(-1)^{\Omega(n)}$, where prime factors are counted with multiplicity, and let $\U$ consist of all completely multiplicative functions from the positive integers to the complex unit circle $\T$. Our normalization is
+\[
+ C_N(f,g)=\frac1{N-1}\sum_{1\le n<N} f(n)\overline{g(N-n)}.
+\]
+For an arbitrary unit-modulus function on the second side, one can make this correlation equal to one by reflection. We ask how closely a completely multiplicative function can do the same.
+
+\begin{theorem}\label{main}
+There are absolute constants $c>0$ and $N_0$ such that, for every integer $N\ge N_0$,
+\[
+                    \sup_{g\in\U}|C_N(\lambda,g)|\le 1-c .
+\]
+\end{theorem}
+In particular, the phase can be chosen after the integer $N$ is given. The bound applies even when every prime in a prescribed finite set divides $N$. Equivalently, the mean square distance between $g(N-n)$ and $\tau\lambda(n)$ is at least $2c$, uniformly in $g\in\U$ and $\tau\in\T$.
+
+\begin{corollary}\label{signs}
+For each $s,t\in\{-1,1\}$ and every sufficiently large integer $N$, at least $cN/5$ ordered pairs $x+y=N$ with $x,y>1$ satisfy $\lambda(x)=s$ and $\lambda(y)=t$.
+\end{corollary}
+\begin{proof}
+Include the endpoints for the moment. Four times the count is
+\[
+ (N-1)(1+stC_N(\lambda,\lambda))+(s+t)\sum_{n<N}\lambda(n).
+\]
+The last sum is $o(N)$ by the prime number theorem for the M\"obius function and $\lambda(n)=\sum_{d^2\mid n}\mu(n/d^2)$, on truncating the $d$-sum first. Apply Theorem~\ref{main} and remove at most two pairs.
+\end{proof}
+
+\subsection*{Context}
+For the diagonal correlation, Mangerel \cite[Theorem 1.2]{M1} excluded exact equality in the triangle inequality for $N\ge11$. His work on sign patterns \cite{M2} and on approximate dilation symmetry over prime moduli \cite{M3} provides context for our use of integer representatives and real characters. The diagonal estimate $C_N(\lambda,\lambda)=o(1)$, stronger on that specialization, is reported by Our Goldbach \cite[Theorem 1]{OG}. Karalis and Cleveland \cite[Theorem 1.5]{KC} give diagonal cancellation under their fixed zero-free half-plane hypothesis. Their bilinear estimates also bear on mixed correlations. We make no priority claim for diagonal sign patterns or for the mixed bound.
+
+Our purpose is to give a proof uniform in the second phase using a transfer estimate on the entire residue ring. It uses neither a two-point Chowla estimate nor a uniform zero-free half-plane for Dirichlet $L$-functions. We use the classical prime number theorem with remainder and its M\"obius form \cite[Corollary~39 and Exercise~41]{Tao}, Mertens' estimates, and elementary character bounds. The proof of the arithmetic input in Section~\ref{sec:split} adapts the interpolation determinant of OpenAI \cite{OAI} and Banks \cite{Banks}. A stronger estimate is available in \cite{PN}. We include the argument needed here to specify the dependencies.
+
+Theorem~\ref{main} bounds the correlation away from modulus one. It gives no decay to zero and imposes no lower bound after sieving both summands. In particular it gives no lower bound for prime pairs.
+
+\section{The spectral criterion and reflection}\label{sec:criterion}
+Use probability measure on $G_N=\Z/N\Z$ and write $[z]\in\{0,\ldots,N-1\}$ for the representative. Set $f(0)=0$ for $f\in\U$. Define
+\[
+ m(z)=f([z]),\qquad U_aF(z)=\overline{f(a)}F(az)\quad(a\ge1).
+\]
+The basic identity is $U_am(z)=m(z)$ whenever $a[z]<N$. Inner products are linear in the first variable. The unit group $K_N=G_N^\times$ acts by $F(z)\mapsto F(vz)$. Let $P_\chi$ project onto the space of functions with $F(vz)=\chi(v)F(z)$ for all $v\in K_N$. Define the mass missed by a sparse set of characters by
+\begin{equation}\label{miss}
+ \er_N(m)=\min_{\substack{\mathcal S\subset\widehat K_N\\
+                      |\mathcal S|\le N^{.02}}}
+ \bigg\|\bigg(I-\sum_{\chi\in\mathcal S}P_\chi\bigg)m\bigg\|_2^2 .
+\end{equation}
+We count each character once, regardless of the number of orbits on which it occurs. Throughout, $p,q$ denote primes unless otherwise specified, and $(a,b)$ in a divisibility estimate denotes the greatest common divisor. Constants in $O$ and $\ll$ are absolute unless a dependence is indicated.
+
+\begin{theorem}[Transfer on the full ring]\label{upper}
+There are absolute $Y_0,C$ such that for all sufficiently large $N$, every $f\in\U$ and $Y_0\le Y\le100\log\log N$,
+\begin{equation}\label{trans}
+ \er_N(m)\le C\left((\log Y)^{-1/2}
+     +\max_{e^Y\le p<2e^Y}\norm{U_pm-m}_2^2\right).
+\end{equation}
+\end{theorem}
+\begin{theorem}[Arithmetic obstruction]\label{lower}
+For $f=\lambda$ there is an absolute $c_*>0$ such that $\er_N(m)\ge c_*$ for all sufficiently large $N$.
+\end{theorem}
+We prove Theorem~\ref{upper} in Sections~\ref{sec:filters}--\ref{sec:iteration} and Theorem~\ref{lower} in Sections~\ref{sec:orbits}--\ref{sec:split}. We first show how a single fixed collection of dilations suffices.
+
+\begin{lemma}\label{reflection}
+For $f,g\in\U$, put $F(z)=f([z])$, $G(z)=g([z])$ and $R(x)=G(-x)-\tau F(x)$ with $\tau\in\T$. For each fixed $a\ge1$,
+\[
+  \norm{U_aF-F}_2^2\ll_a \norm{R}_2^2+1/N .
+\]
+\end{lemma}
+\begin{proof}
+Write $e_0=\norm R_2^2$. For $r\ge2$ and $N\ge4r^2$, let $N/(2r)<x<N/(2r-1)$ be an integer and put
+\[
+ A=rx,\quad B=(2r-1)x,\quad C=2rx-N,\quad D=(2r-1)C.
+\]
+All four numbers lie in $(0,N)$. We have $AD=rBC$ and
+$(N-A)(N-D)=r(N-B)(N-C)$. Hence for $u(n)=g(N-n)/(\tau f(n))$,
+\[
+                    \frac{u(B)u(C)}{u(A)u(D)}=\frac{f(r)}{g(r)}.
+\]
+Each of the four columns is injective in $x$. The interval has length greater than one and contains at least half its length in integers. Squaring the telescoping bound for the difference from one and summing gives
+\begin{equation}\label{phase}
+                    |f(r)-g(r)|^2\ll r^2 e_0 .
+\end{equation}
+
+For $V^f_a(x)=F(ax)-f(a)F(x)$ and the analogous $V^g_a$, prove the asserted bound for the sum of both squared norms by induction on $a$. The case $a=1$ is immediate. We may assume $N\ge4a^2$ by enlarging the constant. If $1\le i<a$ and $N/(i+1)<x<N/i$, put $y=N-ix$. Expanding $G(-iax)-g(a)G(-ix)$ gives
+\begin{align*}
+ V^g_a(y)={}&\tau f(i)V^f_a(x)+\tau V_i^f(ax)+R(iax)-g(a)R(ix)\\
+             &+\tau(f(a)-g(a))f(i)F(x).
+\end{align*}
+The reverse formula interchanges the functions and uses $\bar\tau$ and $-\bar\tau R(-\,\cdot\,)$. Let $T_i$ be the sum of $|V_a^f|^2+|V_a^g|^2$ on $0\le x<N/i$, divided by $N$. Then $T_a=0$. On the indicated branch $x\mapsto y$ injects into $(0,N/(i+1))$. The maps multiplying by $a,ia,i$ have at most $a,ia,i$ preimages respectively. Solving the two formulas for the defects at $x$, using \eqref{phase} and the induction hypothesis, gives $T_i\le6T_{i+1}+O_a(e_0+1/N)$. This includes the possible endpoint $x=N/(i+1)$. Descending to $i=1$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorems~\ref{upper} and \ref{lower}]
+Let $C_N=C_N(\lambda,g)\ne0$ and take $\tau=\overline{C_N}/|C_N|$. Then $\norm R_2^2=2(N-1)(1-|C_N|)/N$. Fix $Y\ge Y_0$ so large that $C/\sqrt{\log Y}\le c_*/2$. For all sufficiently large $N$, Lemma~\ref{reflection} applied to the finitely many primes in this fixed window gives
+\[
+ c_*\le\er_N(m)\le c_*/2+O_Y(1-|C_N|+1/N).
+\]
+The implied constant is independent of $g$. This gives the assertion. The case $C_N=0$ is immediate.
+\end{proof}
+
+
+\section{Two families of commuting projections}\label{sec:filters}
+
+Let $L=\log N$, $t=\log L$. Throughout this section and the next, take
+\[
+ y_0\le y\le100t,\quad X=y^8,\quad H=e^{2X},\quad k=\lceil100X\rceil ,
+\]
+where the absolute lower threshold $y_0$ may be increased. In particular $ky=o(L)$ uniformly. We call a positive integer admissible at this step if it is at most $H^3$ and has no prime factor below $e^{y^2}$.
+
+\subsection{Operators on all residues}
+For $g_d=(d,N)$ one has
+\begin{equation}\label{adj}
+ U_d^*F(w)=f(d)\sum_{dz=w}F(z),\qquad
+ U_d^*U_d F(w)=g_d\ind_{g_d\mid[w]}F(w).
+\end{equation}
+Thus $\norm{U_d}\le\sqrt d$. If $(a,d)=1$ then $U_aU_d^*=U_d^*U_a$. Indeed, multiplication by $a$ maps the fiber of $w$ under multiplication by $d$ bijectively onto that of $aw$, since $(a,g_d)=1$.
+For a prime $q\mid N$ let
+\[
+ D_qF(z)=q^{-1}\sum_{j=0}^{q-1}F(z+jN/q).
+\]
+This projects onto additive frequencies divisible by $q$. It commutes with $U_d$ and its adjoint for $q\nmid d$, whereas $D_qU_d=U_d$ for $q\mid d$.
+
+We shall use two choices of a projection $E$ together with a positive contraction $C$. We measure the loss by $\LL(E)=\norm{(I-E)m}_2^2$.
+
+\smallskip\noindent
+\textit{Additive choice.} Give primes $q\mid N$ in $[e^y,e^{y^2})$ probabilities $\pi(q)\le e^{-y/2}$. Put $J=\E_\pi D_q$ and $C=E=\ind_{[.9,1]}(J)$.
+
+\smallskip\noindent
+\textit{Multiplicative choice.} Use the uniform law $\pi$ on at least $e^y/y^3$ primes in $[e^y,2e^y)$ coprime to $N$. Choose phases $c_p\in\T$ and put
+\[
+ A_0F(z)=\E_\pi c_p F(pz),\quad T=A_0^*A_0,\quad
+ E=\ind_{[.9999,1]}(T),\quad C=Q(T),
+\]
+where the polynomials to be used below are
+\begin{align*}
+ Q(v)&=\sum_{j=0}^{20k}\binom{10000k}{j}(1-v)^j v^{10000k-j},\\
+ P(v)&=v^k\sum_{j=0}^{k-1}\binom{k+j-1}{j}(1-v)^j,\qquad R=1-P .
+\end{align*}
+On $[0,1]$, $0\le Q\le1$. For $v\ge.9999$, $1-Q(v)\le e^{-30k}$, and for $v\le.99$, $Q(v)\le e^{-30k}$. Indeed the relevant binomial variable has mean at most $k$ or at least $100k$, respectively. Apply the moment $\binom{\cdot}{20k}$ in the first case and the exponential moment with exponent $-1$ in the second. The sums of absolute coefficients of $P,R$ are at most $9^k$ by binomial expansion, and that of $Q$ is at most $3^{10000k}\le e^{11000k}$.
+
+Both choices give
+\begin{equation}\label{pos}
+ 0\le C\le I,\qquad C\ge(1-e^{-30k})E.
+\end{equation}
+All projections and contractions so obtained commute with each other. Indeed the $D_q$ commute with unit multiplication and the latter action is abelian. The current $C$ commutes with $U_a,U_a^*$ for every admissible $a$. In the multiplicative case this follows for all $a$ by commutation with the unitary action, including its inverses. In particular $F=Cm$ satisfies $\norm{U_aF}_2\le1$ for admissible $a$.
+
+\begin{proposition}[Interval estimate]\label{flat}
+For either choice, admissible $a,b$ and any half-open interval $I_0\subset[0,1)$, write $I(z)=\ind_{I_0}([z]/N)$. Then
+\[
+ \left|\E_z(I(z)-|I_0|)U_aF(z)\overline{U_bF(z)}\right|\le H^{-20}.
+\]
+\end{proposition}
+
+\subsection{Additive proof}
+Any two retained frequencies $\xi,\xi'$ are divisible by a common set of primes of total probability at least $.8$. The product of these distinct primes is at least $\exp(.8ye^{y/2})>H^{100}$. It divides $N$ and $a\xi-b\xi'$. Thus every nonzero frequency of $|V|^2$ for $V=U_aF+wU_bF$, $w\in\{1,-1,i,-i\}$, has distance at least $H^{100}$ from zero modulo $N$.
+
+Put $M=\lfloor H^{80}\rfloor$ and $\delta=H^{-35}$. The Fej\'er kernel
+$M^{-1}|\sum_{0\le j<M}e^{2\pi ijx}|^2$ has mass $O(1/(M\delta))$ at distance greater than $\delta$ from the integers. Enlarge $I_0$ on the circle by $\delta$ at each end, convolve with this kernel and divide by its mass within $\delta$ of zero. This gives a majorant with constant coefficient at most $|I_0|+O(H^{-35})$ and frequencies of size less than $M$. Only the constant survives averaging against $|V|^2$ on the grid. Treating the complement in the same way and polarizing proves Proposition~\ref{flat} in this case.
+
+\subsection{Multiplicative proof}
+For independent $p,p'$ drawn from $\pi$, put
+\[
+ SW(z)=\E W(p(p')^{-1}z),\qquad
+ l_\chi=|\E c_p\chi(p)|^2,\qquad
+ s_{\chi\psi}=|\E\chi(p)\overline{\psi(p)}|^2.
+\]
+The operator $S$ is self-adjoint and carries no phases. Its eigenvalue on $\chi\bar\psi$ is $s_{\chi\psi}$. The eigenvalue of $T$ on $\chi$ is $l_\chi$.
+
+\begin{lemma}\label{factor}
+If $\norm{g}_2,\norm{h}_2\le1$, then
+$\norm{R(S)((Cg)\overline{(Ch)})}_1\le e^{-k}$.
+\end{lemma}
+\begin{proof}
+Say a matrix has factorization bound $B$ if its entries have the form $\ip{a_\chi}{b_\psi}$ with the product of the two supremum norms at most $B$. Bounds add under addition by rescaling and direct sums and multiply under entrywise products by tensor products. The matrix $s$ has bound one using $v_\chi=c_p\bar c_{p'}\chi(p/p')$ in the probability space of the two primes. Since $\E v_\chi=l_\chi$, on the block $l_\chi,l_\psi\ge.99$ the identity
+\[
+ 1-s_{\chi\psi}=(1-l_\chi)+(1-l_\psi)
+                    -\ip{1-v_\chi}{1-v_\psi}
+\]
+gives bound $.04$. The negative binomial expansion of $R(s)$ on this block, starting at index $k$, gives bound
+$2^k\sum_{j\ge k}(.08)^j=(.16)^k/.92$. The absolutely convergent direct sum is justified by the same summable bounds. Each of the other three blocks of $Q(l_\chi)Q(l_\psi)R(s_{\chi\psi})$ has bound at most $9^ke^{-30k}$. Extending the four blocks by zero and adding, we get
+\[
+ Q(l_\chi)Q(l_\psi)R(s_{\chi\psi})=e^{-k}\ip{a_\chi}{b_\psi},
+ \qquad \norm{a_\chi},\norm{b_\psi}\le1 .
+\]
+Write $g_\chi=P_\chi g$, $h_\psi=P_\psi h$. The product $g_\chi\bar h_\psi$ transforms by $\chi\bar\psi$. Thus the function in the lemma equals $e^{-k}$ times the pointwise inner product of $\sum g_\chi a_\chi$ and $\sum h_\psi b_\psi$. Both vector-valued functions have $L^2$ norm at most one by orthogonality.
+\end{proof}
+
+\begin{lemma}\label{smoothint}
+For $k\le j<2k$ one has $\norm{S^j I-|I_0|}_2\le e^{-ky/2}$.
+\end{lemma}
+\begin{proof}
+Take two independent products of $j$ ratios, $A_1/B_1$ and $A_2/B_2$. In the second moment change variables by $z=B_1B_2v$. The resulting multipliers $a=A_1B_2$ and $b=A_2B_1$ are independent, each in $[Z,2^{2j}Z)$ with $Z=e^{2jy}$. Unique factorization bounds each atom by $(2j)!y^{6j}/Z$. As each product has at most $2^{2j}$ divisors, summing $(a,n)$ over $n\le V$ with the bound $V\tau(a)$ gives
+\[
+ \E(a,b)\le 2^{4j}(2j)!\,y^{6j}\le e^{ky/4}.
+\]
+Here and below $\tau(a)$ denotes the number of divisors. For uniform real $v$ modulo one, conditional on $\{av\}$ the variable $\{bv\}$ takes $a/(a,b)$ equally spaced values. Thus the joint probability of hitting $I_0$ differs from $|I_0|^2$ by $O((a,b)/Z)$. Passing to the grid costs $O((a+b)/N)$ by counting interval endpoints. The one-point mean is $|I_0|+O(1/N)$ since all ratios are units. The squared norm is therefore $O(e^{ky/4}/Z+e^{5ky}/N)\le e^{-ky}$.
+\end{proof}
+
+Apply Lemma~\ref{factor} with $g=U_am$, $h=U_bm$, using commutation to perform the dilations before filtering. Move $P(S)$ to the interval factor by self-adjointness. Since $P(1)=1$, Lemma~\ref{smoothint} and the coefficient bounds give a total error at most
+\[
+ e^{-k}+9^ke^{-ky/2}e^{22000k}\le H^{-20}
+\]
+for $y_0$ sufficiently large. This uses $\norm{Cg}_\infty,\norm{Ch}_\infty\le e^{11000k}$ from the coefficient bound for $Q$ and the supremum norm contraction of $T$. This completes Proposition~\ref{flat}.
+
+
+\section{Replacing an actual prime divisor}\label{sec:repl}
+
+Let $\omega$ be a probability law on $(p,b)$ with $1\le b<p\le H$, $p$ prime, all prime factors of $pb$ at least $e^{y^2}$. Write $\rho_p=\Prb_\omega(p)$ for its first marginal. For the multiplication operator $W_p(z)=p\ind_{[z]<N/p}$ put
+\[
+ B_{p,b}=U_p^*W_p U_b,\qquad A_{p,b}=U_p^*U_b,\qquad
+ B=\E_\omega B_{p,b},\quad A=\E_\omega A_{p,b}.
+\]
+The restricted inverse image in $B_{p,b}$ picks out the ordinary quotient. In fact
+\begin{equation}\label{genuine}
+ B_{p,b}F(z)=p\ind_{p\mid[z]}f(p)\overline{f(b)}F(b[z]/p),
+\end{equation}
+where the right side is evaluated only on the indicated support. This follows from $0\le p[v]<N$ on the restricted branch, even if $p\mid N$. Define three functions, the last two viewed also as multiplication operators by \eqref{adj},
+\begin{align}
+ D(w)&=\E_\omega p\ind_{b\mid[w]}\ind_{[w]<bN/p},\label{dens}\\
+ D_P&=\E_\omega U_p^*U_p,\qquad D_B=\E_\omega U_b^*U_b.\notag
+\end{align}
+Writing $[z]=p\ell$ and then $[w]=b\ell$ with $0\le\ell<N/p$ gives
+\begin{equation}\label{test}
+             \ip{BJ}{m}=\ip{DJ}{m}\quad\text{for every }J.
+\end{equation}
+Complete multiplicativity cancels the phases, and the term at zero vanishes.
+
+\begin{lemma}\label{cross}
+For the filtered table $F=Cm$ from Section~\ref{sec:filters},
+\[
+ \norm{(B-A)F}_2^2\le6\sum_p p\rho_p^2+O(H^{-15}).
+\]
+\end{lemma}
+\begin{proof}
+Draw $(p,b),(r,d)$ independently. If $p\ne r$, put
+$Z(v)=U_{br}F(v)\overline{U_{dp}F(v)}$. The four inner products
+$\ip{X_{p,b}F}{Y_{r,d}F}$ are $\E_v w(v)Z(v)$ with the following weights.
+\[
+\begin{array}{c|cc}
+ &Y=A&Y=B\\ \hline
+ X=A&1&W_r(pv)\\
+ X=B&W_p(rv)&pr\ind_{[v]<N/(pr)}
+\end{array}
+\]
+For the first three entries move the adjoints across the inner product and commute $U_r$ with $U_p^*$. For the last, both divisibilities in \eqref{genuine} are equivalent to $[z]=pr[v]$ on the displayed range. This also covers $r\mid b$ or $p\mid d$.
+Each weight has integral one on the continuous circle. For instance $W_p(rv)$ is $p$ times the indicator of $r$ intervals of length $1/(pr)$. Proposition~\ref{flat} gives error at most $prH^{-20}\le H^{-18}$ per weighted entry. The four main terms cancel.
+
+For equal denominators, \eqref{genuine} and Proposition~\ref{flat} give
+\[
+ \norm{B_{p,b}F}_2^2=p^2\E_v\ind_{[v]<N/p}|U_bF(v)|^2
+ \le p\norm{U_bF}_2^2+p^2H^{-20}\le2p .
+\]
+Also $\norm{A_{p,b}F}_2^2\le p$ by \eqref{adj}. The squared norm of their difference is at most $6p$. Cauchy--Schwarz and averaging prove the bound.
+\end{proof}
+
+\begin{proposition}\label{energy}
+Suppose that for $K\ge1$ we have, with absolute implicit constants,
+\begin{equation}\label{hyp}
+ \sum_p p\rho_p^2\ll K^{-1},\qquad
+ \norm{D-1}_2+\norm{D_P-1}_2+\norm{D_B-1}_2\ll K^{-1/2}.
+\end{equation}
+Put $m_*=C^{1/2}m$. Then
+\begin{align}
+ \E_\omega\norm{U_pm_*-U_bm_*}_2^2&\ll K^{-1/2}+H^{-7},\label{ene}\\
+ \LL(E')&\le\LL(E)+2\norm{(I-E')m_*}_2^2 \label{cost}
+\end{align}
+for any new projection of either type.
+\end{proposition}
+\begin{proof}
+Commutation, Lemma~\ref{cross} and \eqref{test} yield
+\[
+ \E_\omega\ip{U_bm_*}{U_pm_*}
+ =\ip{AF}{m}=\ip{DF}{m}+O(K^{-1/2}+H^{-7}).
+\]
+The two mean squared norms are $\ip{D_PF}{m}$ and $\ip{D_BF}{m}$. Since $\norm F_2,\norm m_\infty\le1$, each pairing with a density is $\ip Fm+O(K^{-1/2})$. Expansion gives \eqref{ene}, with no pointwise bound on $m_*$. For \eqref{cost}, decompose $(I-E')m$ by $E$. The old complement contributes at most $\LL(E)$. Commutation and $C\ge E/2$ bound the rest by $2\norm{(I-E')m_*}_2^2$.
+\end{proof}
+
+\section{Choice of divisors and iteration}\label{sec:iteration}
+
+Set $h=1/\log y$ and consider primes with $y^2\le\log q<y^4$. Their reciprocal sum is $2\log y+O(y^{-2})$. We show that one can pass from either current projection to a new one at some $y^2\le y'\le y^4$ with
+\begin{equation}\label{step}
+                 \LL(E')\le\LL(E)+O((\log y)^{-1/2}).
+\end{equation}
+
+\subsection{When many primes are units}
+Assume that the reciprocal sum over $q\nmid N$ in the band is at least $\log y$. Divide the logarithmic interval into pieces of length $h$ with a possibly shorter last piece. For a piece with left endpoint $w$, discard it if it has fewer than $4e^w/w^3$ such primes. The discarded reciprocal sum is $O((\log y)/y^4)$ by summing $4/w^3$ over the grid. In each surviving piece $J$, take equal lower and upper halves $\QQ_J,\PP_J$ in increasing order, dropping a middle prime if necessary. The total cost of these middle primes is $o(1)$.
+
+Write $\PP,\QQ$ for their respective unions and $K=\sum_{p\in\PP}1/p\asymp\log y$. Choose $p\in\PP$ with probability $1/(Kp)$, and conditionally choose $b=q$ uniformly in $\QQ_J$ from its piece. Thus $\sum p\rho_p^2=1/K$ and $D_P=D_B=1$. For a prime set $\mathcal V$ put $n_{\mathcal V}(z)=\sum_{q\in\mathcal V}\ind_{q\mid[z]}$. By \eqref{dens},
+\[
+ \ind_{[z]<e^{-h}N}\frac{n_\QQ(z)}K\le D(z)\le\frac{n_\QQ(z)}K,
+ \qquad K\le\sum_{q\in\QQ}1/q\le e^h K .
+\]
+On any interval of relative length $\alpha$ the proportion of all representatives in the interval divisible by $d$ is $\alpha/d+O(1/N)$. Expanding the first two moments therefore gives $\norm{n_\QQ/K-1}_2^2\ll K^{-1}+h^2$ and second moment $O(h)$ on the terminal interval of relative length $1-e^{-h}$. The total rounding error is $O(e^{2y^4}/N)$. This proves \eqref{hyp}.
+
+By \eqref{ene} some piece has conditional mean squared difference $O(K^{-1/2})$. On that piece $q$ is independent of $p$. The variance in $q$ alone is $\norm{m_*}_2^2-\norm{\E_q U_qm_*}_2^2$. Take $y'=w$ and the multiplicative choice on $\QQ_J$ with phases $\overline{f(q)}$. There are at least $e^w/w^3$ primes and $h<\log2$. Each excluded frequency contributes at least $10^{-4}$ times its mass to this variance. Now \eqref{cost} gives \eqref{step}.
+
+\subsection{When many primes divide the modulus}
+Otherwise let $\QQ$ be the primes in the band dividing $N$, and put
+\[
+ u_0=y^6,\quad u_1=y^8,\quad \PP=\{p:u_0\le\log p<u_1\},
+ \quad K_Q=\sum_{q\in\QQ}\frac1q,\quad K_P=\sum_{p\in\PP}\frac1p .
+\]
+Both sums are comparable to $K=\log y$. Independently select $q,p$ with probabilities $1/(qK_Q)$ and $1/(pK_P)$. Given them, choose a prime $r$ uniformly in
+\[
+                    pe^{-h}/q<r<p/q,\qquad b=qr .
+\]
+Then $r>e^{y^4}$ and $pe^{-h}<b<p$. Neither $p$ nor $r$ need be units. The number of choices is
+\begin{equation}\label{npr}
+ M_{p,q}=(1+O(h))\frac{hp}{q\log(p/q)} .
+\end{equation}
+Indeed subtract the estimates $\sum_{v\le x,\ v\ {\rm prime}}\log v=x+O(x/\log^2 x)$ at the two endpoints and divide by the logarithm on the interval. Here $\log(p/q)\ge y^6-y^4$ and the error is uniform. The same argument counts primes in $(b,e^h b)$.
+
+Let $\Res^+$ and $\Res^-$ be primes $r$ with $\log r$ in
+\[
+ [u_0-y^4-1,u_1]\quad\text{and}\quad[u_0+1,u_1-y^4-1]
+\]
+respectively. Both reciprocal sums equal $K_P+O(y^{-2})$ by Mertens' estimate. For $q\in\QQ$, $r\in\Res^+$, one has
+\begin{equation}\label{reverse}
+ \sum_{\substack{p\in\PP\\qr<p<e^hqr}}M_{p,q}^{-1}\le(1+O(h))q,
+\end{equation}
+with equality up to a relative $O(h)$ on $\Res^-$. Each term is $(1+O(h))\log r/(hr)$ and the full interval has $(1+O(h))hqr/\log(qr)$ primes. On $\Res^-$ it lies in the prescribed band, and $\log q/\log(qr)\ll y^{-2}$.
+
+Put $T^\pm=n_\QQ n_{\Res^\pm}/(K_Q K_P)$. For each $qr\mid[z]$ the factor $p$ in \eqref{dens} cancels the denominator of its sampling probability. Thus \eqref{reverse} gives
+\[
+ (1-O(h))\ind_{[z]<e^{-h}N}T^-(z)\le D(z)\le(1+O(h))T^+(z).
+\]
+In either first or second moment on a subinterval, joint divisibility by up to four primes has main term the relative length divided by the product of the distinct primes. The total error is $O(e^{4X}/N)$. The main terms are exactly those of independent Bernoulli variables of means $1/p$ multiplied by the relative length. The two prime sets in each $T^\pm$ are disjoint. Each count has variance at most its mean in that model. Hence $\norm{T^\pm-1}_2^2\ll1/K$ and $\E \ind_{[z]\ge e^{-h}N}(T^-)^2\ll h$. This proves the required estimate for $D$.
+
+For the other densities use the exact identity
+\[
+ \E_z (g_a\ind_{g_a\mid[z]})(g_{a'}\ind_{g_{a'}\mid[z]})=(g_a,g_{a'}).
+\]
+Each factor has mean one. Consequently $\norm{D_P-1}_2^2\le\sum p\rho_p^2=1/K_P$. By \eqref{reverse} and $p>qr$, the joint mass $\mu_{qr}$ satisfies $\mu_{qr}\ll1/(K_QK_Pqr)$, so $\Prb(r)\ll1/(K_Pr)$. Taking two independent copies and using disjointness of the $q$ and $r$ bands gives
+\[
+ \norm{D_B-1}_2^2
+ \le\sum_q q\Prb(q)^2+\sum_r r\Prb(r)^2+\sum_{q,r}qr\mu_{qr}^2\ll1/K .
+\]
+We have verified \eqref{hyp} with the actual joint law.
+
+Apply $I-D_q$ to the difference in \eqref{ene}. Since $D_qU_{qr}=U_{qr}$ and $p\ne q$, this gives
+$\E_{p,q}\norm{U_p(I-D_q)m_*}_2^2\ll K^{-1/2}$.
+Now $r$ has disappeared and $p,q$ are independent. For each $q$ the average over $p$ equals
+\[
+ \ip{D_P C(I-D_q)m}{m}
+   =\norm{(I-D_q)m_*}_2^2+O(K^{-1/2}),
+\]
+by commutation and $\norm{C(I-D_q)m}_2\le1$. Choose the additive projection at $y'=y^2$ with the indicated $q$ law. Its largest atom is at most $e^{-y^2}/K_Q$. The excluded spectrum has $I-\E_q D_q$ eigenvalue greater than $.1$, so \eqref{cost} again yields \eqref{step}.
+
+\subsection{The last projection}
+\begin{proof}[Proof of Theorem~\ref{upper}]
+In the initial window at $Y$ at least half the primes belong to one type, coprime to $N$ or dividing $N$. There are at least $e^Y/(4Y)$ in this class. Use their uniform law. For units choose $c_p=\overline{f(p)}$ and use
+\[
+ \ip{(I-T)m}{m}=\E_p\norm{U_pm-A_0m}_2^2\le\E_p\norm{U_pm-m}_2^2.
+\]
+For divisors of $N$ use $\norm{(I-D_p)m}_2\le\norm{U_pm-m}_2$. The initial loss is at most $2\cdot10^4$ times the mean squared defect over the entire window.
+
+Iterate \eqref{step} until the first $u\ge100t$. Since $\log y$ at least doubles, the total added loss is $O((\log Y)^{-1/2}\sum_{i\ge0}2^{-i/2})$. Here $100t\le u\le(100t)^4$. The last projection is used only through its definition. An additive choice would require at least $e^{u/2}$ distinct primes $\ge e^u$ dividing $N$, giving $L\ge ue^{u/2}>L$.
+
+The final multiplicative choice has $M_0\ge e^u/u^3$ primes. Set $j=\lfloor L/(u+\log2)\rfloor$. Products of $j$ such primes are strictly less than $N$. Congruence between two products means equality, and at most $j!$ orderings give a fixed product. For the set $\good$ of retained characters, orthogonality gives
+\[
+ |\good|(.9999)^j\le\sum_{\chi\in\widehat K_N}|\E_p c_p\chi(p)|^{2j}
+ \le\varphi(N)j!/M_0^j .
+\]
+If $\good$ is nonempty, $\log|\good|\le u+\log2+j(t+3\log u+2)\le.02L$ for all sufficiently large $N$. Thus \eqref{miss} is at most the last loss, which gives \eqref{trans}.
+\end{proof}
+
+
+\section{Unit orbits and a short interval test}\label{sec:orbits}
+
+We turn to the converse estimate. For a modulus $M$ define $m_M(a)=f([a]_M)$ on $K_M$, with probability measure on this group, and put
+\[
+ e_M(f)=\min_{|\mathcal S|\le M^{.09}}
+            \sum_{\chi\in\widehat K_M\setminus\mathcal S}|\widehat m_M(\chi)|^2 .
+\]
+On $(z,N)=d$ put $M=N/d$. For $d<N$ the representatives are $[z]=da$ with $a\in K_M$ in its standard range, so the table there is $f(d)m_M$. The map $K_N\to K_M$ is onto by lifting one prime power at a time. Each character of $K_N$ either has zero projection on this orbit or descends to a unique character of $K_M$. For $d\le\sqrt N$ we have $N^{.02}\le M^{.04}$. Even allowing independent choices on each orbit gives
+\begin{equation}\label{orbit}
+ \er_N(m)\ge\sum_{\substack{d\mid N\\ d\le\sqrt N}}
+                       \frac{\varphi(N/d)}N e_{N/d}(f).
+\end{equation}
+The coefficients sum to at least $1-\tau(N)/\sqrt N$ since the remaining orbits, including zero, have total mass at most $\sum_{d\mid N,\ d>\sqrt N}1/d$.
+
+For the rest of the proof use $M$ as modulus, $\ell=\log M$, $t=\log\ell$, $Z=M^{.4}$, $\xi=\varphi(M)/M$ and $m=m_M$ on $K_M$. We take $f$ completely multiplicative with values in $\{-1,1\}$. A character is extended by zero off the units. Real characters include the principal one. Set
+\begin{equation}\label{invdef}
+ \D_M(f)=\min_{\chi^2=1}
+ \left(\norm{m-\chi}_2^2+
+  \sum_{\substack{p\le M\exp(-t^3)\\p\nmid M}}\frac{|f(p)-\chi(p)|^2}{p}\right).
+\end{equation}
+\begin{proposition}[Inverse estimate]\label{inverse}
+Uniformly for all real signs $f\in\U$ and all sufficiently large $M$,
+\[
+                 \min(1,\D_M(f))\ll e_M(f).
+\]
+\end{proposition}
+The proof occupies this section and the next two. We will use the following elementary estimates.
+
+\begin{lemma}\label{count}
+Uniformly for $\exp(t^3)\le Y\le M$,
+\[
+ \#\{n\le Y:(n,M)=1\}=(1+o(1))\xi Y,\quad
+ \#\{n\le Y:(n,M)=1,\ P^+(n)\le Z\}\ge .07\xi Y ,
+\]
+where $P^+$ denotes the largest prime factor and $P^+(1)=1$. For every nonprincipal character $\psi\bmod M$ and every interval $I$,
+\[
+                       \left|\sum_{n\in I}\psi(n)\right|\ll\sqrt M(1+\ell).
+\]
+\end{lemma}
+\begin{proof}
+With $v=1/t$, $\sum_{d\mid M}\mu^2(d)d^{v-1}\le\exp(\sum_{p\mid M}p^{v-1})\ll(1+t)^C$ for an absolute $C$, on splitting at $\ell^2$ and using Mertens' estimate. The same split gives $\xi\gg (1+t)^{-1}$. Inclusion-exclusion, bounding both rounding and the tail by $Y^{1-v}(1+t)^C$, gives the first assertion. When $Y>Z$, sum over $Z<p\le Y\exp(-t^3)$ using this count at $Y/p$. The reciprocal sum is at most $\log(1/.4)+o(1)<.917$. The remaining primes above $Z$ contribute at most $O(Y(1+t^3)/\ell)=o(\xi Y)$ by dyadic counting with the trivial bound $Y/p$. This proves the second assertion.
+
+For the primitive character of conductor $q>1$ inducing $\psi$, complete additive Fourier sums vanish at nonunit frequencies by primitivity. Indeed a unit in the kernel of reduction to the smaller modulus of the frequency acts nontrivially on the character. The remaining sums have equal modulus $\sqrt q$ by Parseval. Fourier inversion and the geometric sum bound give the interval estimate $O(\sqrt q(1+\log q))$, removing whole periods first. Imposing the extra coprimality conditions by inclusion-exclusion costs at most $\tau(M/q)\le2\sqrt{M/q}$.
+\end{proof}
+
+Fix a sufficiently small absolute $\eta\in(0,10^{-3})$, to be specified in Section~\ref{sec:sieve}. Put $J=[.499,.501]$ and let $\pi_x$ be the uniform measure on primes in $[e^x,2e^x)$ coprime to $M$. For $x\ge.499\eta\ell$ up to $.4\ell$, there are $\asymp e^x/x$ such primes, by the prime number theorem and $\#\{p:p\mid M\}=O(\ell)$. Draw $s,s'$ independently from $\pi_x$. Independently choose $u$ uniformly in $J$ and, given $u$, draw $q,r$ independently from $\pi_{ux},\pi_{(1-u)x}$. Dilation operators now act on $K_M$. Put
+\begin{equation}\label{B}
+ B=\int_{\eta\ell}^{.4\ell}\!
+ \left(\E\norm{U_sm-U_{s'}m}_2^2+
+       \E\norm{U_sm-U_{qr}m}_2^2\right)\frac{dx}{x}.
+\end{equation}
+
+\begin{lemma}\label{gram}
+For each fixed such $\eta$, $B\ll_\eta e_M(f)$.
+\end{lemma}
+\begin{proof}
+Take an optimizing set $\mathcal S$ and split $m=m_0+m_1$ into its projection and the orthogonal remainder. For $P=e^x$, $\beta=1/(16P)$ take
+$W(z)=\beta^{-1}\ind_{[\beta,2\beta)}([z]_M/M)$.
+Lemma~\ref{count} gives $\E W=1+o(1)$ and, for $\psi\ne1$,
+\[
+ |\widehat W(\psi)|\ll\frac{\sqrt M(1+\ell)}{\beta\varphi(M)}
+ \ll \ell^2 M^{-.1}.
+\]
+Consequently, if $F$ is supported in frequency on $\mathcal S$, then
+\[
+ \E W|F|^2\ge(1+o(1))\norm F_2^2
+ -O(\ell^2 M^{-.1})\left(\sum|\widehat F|\right)^2\ge\tfrac12\norm F_2^2,
+\]
+since $|\mathcal S|\le M^{.09}$.
+
+Use $F=(U_s-U_a)m_0$ with $a=s'$ or $qr$. On the support of $W$, both integer products are less than $M$, as $s,a\in[P,4P)$. Thus $(U_s-U_a)m=0$ there and
+\[
+ \norm{(U_s-U_a)m_0}_2^2\le4\E_z W(z)
+                       (|m_1(sz)|^2+|m_1(az)|^2).
+\]
+For either multiplier $b=s$ or $a$, change variables $v=bz$. A nonzero weight requires $b\mid[v]_M$. Every prime factor of $b$ is at least $M^{.499\eta}$. Hence for fixed $v$ there are $O_\eta(1)$ candidates over the whole integral. Each has $x$-range of length at most $\log4$ and probability $O(x/P)$ at fixed $x$. For a prime product, each ordered factorization has conditional probability $O(x^2/P)$ and restricts $u$ to an interval of length at most $(\log2)/x$, giving the same estimate. Since $W\le16P$, integration against $dx/x$ costs $O(1)$ per candidate. The integrated contribution is $O_\eta(\norm{m_1}_2^2)$. The complementary difference on $m_1$ itself has squared norm at most $4\norm{m_1}_2^2$, over a bounded logarithmic length. Orthogonality gives the claim.
+\end{proof}
+
+\section{A stability estimate on logarithmic intervals}\label{sec:stability}
+We need to synchronize phases in the two comparisons of \eqref{B}. Let $H>0$, $0<X_0\le H/10$ and let $a:(0,H]\to\C$ be measurable with $|a|\le1$. Put
+\[
+ b(x)=1-|a(x)|^2+\E_{u\in J}|a(x)-a(ux)a((1-u)x)|^2,\quad
+ E=\int_{X_0}^H b(x)\,\frac{dx}{x}.
+\]
+\begin{lemma}\label{affine}
+If $E$ is sufficiently small, there exists a real $\theta$ such that
+\[
+               \int_{2X_0}^H |a(x)-e^{i\theta x}|^2\,\frac{dx}{x}\ll E .
+\]
+\end{lemma}
+\begin{proof}
+We first prove a local assertion. Let $I=[-1,1]$, $v:I\to\T$, and suppose
+$\int_{I^2}|v(s)v(t)-F(s+t)|^2\,ds\,dt\le e_0$
+for measurable functions and small $e_0$. For $|h|\le1$ write $I_h=I\cap(I-h)$ and $w_h(s)=v(s+h)\overline{v(s)}$. Comparing the two pairs $(s+h,t)$ and $(s,t+h)$ gives
+\[
+ \int_{I_h^2}|w_h(s)-w_h(t)|^2\,ds\,dt\le4e_0 .
+\]
+As $|I_h|\ge1$, normalization of the mean to modulus one gives $r(h)$ with $\int_{I_h}|w_h-r(h)|^2\ll e_0$. It is continuous by continuity of translation in $L^2$ after extension of $v$ by zero. If $h,k,h+k\in[-1,1]$, the set of $s$ with $s,s+h,s+h+k\in I$ has length at least one. The identity $w_{h+k}(s)=w_h(s)w_k(s+h)$ gives $|r(h+k)-r(h)r(k)|\ll\sqrt{e_0}$.
+
+Lift $r$ to a continuous argument $\gamma$ with $\gamma(0)=0$. The set of allowed $(h,k)$ is convex, so the argument defect stays within $O(\sqrt{e_0})$ of zero, with no nonzero multiple of $2\pi$. Subtract $\gamma(1)h$ and call the result $d(h)$. Then
+$|d(2s\bmod1)-2d(s)|\ll\sqrt{e_0}$ on $[0,1]$, using $d(s-1)=d(s)+O(\sqrt{e_0})$ in the upper half. Taking the supremum shows $\norm d_\infty\ll\sqrt{e_0}$, also on the negative half by conjugation. Integrating the estimate for $w_h$ by differences on $[-1/2,1/2]^2$ now bounds the variance of $v(s)e^{-i\gamma(1)s}$ by $O(e_0)$. Thus for some $c\in\T$ and $\alpha\in\R$,
+\begin{equation}\label{local}
+             \int_{-1/2}^{1/2}|v(s)-ce^{i\alpha s}|^2\,ds\ll e_0.
+\end{equation}
+
+For $8X_0\le X\le H$ write $E_X=\int_{X/8}^X b(x)\,dx/x$, $A(s)=a(Xs)$, and take $v=A/|A|$ where defined, one elsewhere. Then $\int_{1/8}^1|A-v|^2\ll E_X$. Substituting $(s,t)=(uz,(1-u)z)$, with Jacobian $z$, yields
+\begin{equation}\label{region}
+ \iint_{\mathcal R}|v(s)v(t)-A(s+t)|^2\,ds\,dt\ll E_X ,
+\end{equation}
+where $\mathcal R$ is given by $s,t\ge1/8$, $s+t\le1$, $s/(s+t)\in J$.
+
+Take intervals of radius $10^{-4}$ with centers between $.16$ and $.4999$. Their squares lie in $\mathcal R$. A fixed finite chain of the corresponding half-radius intervals covers $[1/6,.4999]$ with successive overlaps of length at least $10^{-4}/4$. Rescale \eqref{local} on each square. On each overlap $I'$,
+\[
+ \int_{I'}|ce^{i\alpha s}-c'e^{i\alpha' s}|^2\,ds
+ \gg\min(1,|\alpha-\alpha'|^2)+|c-c'|^2.
+\]
+Indeed minimizing over phase gives, after division by length, $2(1-|\sin z/z|)$ with $z=(\alpha-\alpha')|I'|/2$. For close frequencies the phase estimate follows by the triangle inequality. Taking the initial threshold small enough gives a single $c,\alpha$ with squared integral error $O(E_X)$ on the union.
+
+In \eqref{region} take $z=s+t\in[.4,.9996]$ and $|s/z-.5|\le.00004$. Both inputs lie in the union. Integration gives $A(z)=c^2e^{i\alpha z}$ up to squared integral error $O(E_X)$. Comparing on $[.4,.49]$ gives $|c-1|^2\ll E_X$. Next take $.4999\le s\le.5002$ and $.499\le t\le.4992$. Since $s+t\in[.9989,.9994]$, the known estimates on $A(s+t)$ and $v(t)$ extend the approximation of $v(s)$ up to $.5002$. Repeating the near-half split covers $.9996\le z\le1$. We have proved
+\[
+ \int_{X/6}^X |a(x)-e^{i\theta_X x}|^2\,dx/x\ll E_X,\qquad
+ \theta_X=\alpha/X .
+\]
+
+Finally take $X_j=2^{-j}H$ down to the last $X_j\ge8X_0$, and write $\theta_j=\theta_{X_j}$, $E_j=E_{X_j}$. Comparison on overlaps gives
+$X_j|\theta_j-\theta_{j-1}|\ll\sqrt{E_j}+\sqrt{E_{j-1}}$.
+Thus $X_j|\theta_j-\theta_0|\ll\sum_{i\le j}2^{i-j}\sqrt{E_i}$. The geometric kernel is summable and $\sum E_j\ll E$ by bounded overlap. Squaring and summing allows replacement of all frequencies by $\theta_0$. If the last $X_j>12X_0$, include $8X_0$ as a final comparable scale. The intervals now cover $[2X_0,H]$.
+\end{proof}
+
+
+\section{Separation of real characters and recovery of prime values}\label{sec:sieve}
+
+We specify $\eta$ once. Let $R=M^{3\eta}$ and let $r(n)$ indicate the integers coprime to $M$ with no prime factor $\le R$. Write
+\[
+ A(Y)=\sum_{n\le Y}r(n),\qquad
+ \omega=\prod_{p\le R\ {\rm or}\ p\mid M}(1-1/p)\asymp1/\log R .
+\]
+
+\begin{lemma}\label{rough}
+There is an absolute $D_0$ such that for all sufficiently small fixed $\eta>0$ and sufficiently large $M$ one has
+\begin{align}
+ .999\,\omega Y\le A(Y)&\le1.001\,\omega Y
+                  &&(R^{D_0}\le Y\le M),\label{sievect}\\
+ \left|\sum_{n\le M^{.55}}r(n)\psi(n)n^{iv}\right|
+       &\le.001\,\omega M^{.55} &&(\psi\ne1,\ |v|\le2).\label{sievechar}
+\end{align}
+Among the integers counted by $A(Y)$ the proportion with a prime factor greater than $Z$ is less than $.34$ for $Y=M^{.55}$ and less than $.94$ for $M^{.99}\le Y\le M$.
+\end{lemma}
+\begin{proof}
+First ignore the primes $p\mid M$ above $R$. Their reciprocal sum is $O(\ell/R)=o(\omega)$. Partition the primes up to $R$ into groups
+$(R^{2^{-j-1}},R^{2^{-j}}]$ for $j\ge0$, dropping empty groups. Each group has bounded reciprocal sum, say at most $C$. In the independent model with divisibility probabilities $1/p$, its avoidance probability $\omega_j$ is bounded below by an absolute positive constant.
+
+Let $\nu_j$ count the distinct prime divisors in group $j$. With $k_j=2(K+j)$ for a fixed large integer $K$, put
+\[
+ U_j=\sum_{l=0}^{k_j}(-1)^l\binom{\nu_j}l,\qquad
+ E_j=\binom{\nu_j}{k_j+1}.
+\]
+Truncated inclusion-exclusion gives $0\le U_j-\ind_{\nu_j=0}\le E_j$. The product of the $U_j$ majorizes avoidance with error at most $\sum_j E_j\prod_{i\ne j}U_i$. The model expectation of $E_j$ is at most $C^{k_j+1}/(k_j+1)!$. Choose $K$ so $\sum_j\E E_j/\omega_j<10^{-6}$. By independence, the expectation of the error majorant is at most $10^{-5}\prod\omega_j$.
+
+Each individual product expands in distinct squarefree divisors with coefficients of modulus one, all at most $R^{D_1}$ in size, where $D_1=\sum_{j\ge0}(k_j+1)2^{-j}$. Replacing the divisibility counts by their model values costs $O((1+t)R^{D_1})$ in total. Take $D_0=2D_1+2$ and require $3\eta D_0<.01$. This proves \eqref{sievect}. In the twisted sum use the same positive error majorant, and apply Lemma~\ref{count} and partial summation to each divisor in the upper product. After removing the divisor, each inner sum is $O(\sqrt M(1+\ell)^2)$, uniformly for $|v|\le2$. Their total is $o(\omega M^{.55})$, giving \eqref{sievechar}.
+
+To count the nonsmooth integers, write out one prime factor greater than $Z$. The count is at most
+\[
+ \sum_{k\le Y/Z}r(k)\pi(Y/k)
+ \le(1+o(1))Y\sum_{k\le Y/Z}\frac{r(k)}{k\log(Y/k)} ,
+\]
+where $\pi$ is the prime counting function. For $K_0=R^{D_0}$,
+$\sum_{k\le K_0}r(k)/k\le\prod_{R<p\le K_0}(1-1/p)^{-1}\ll D_0$.
+This range contributes $O(D_0\eta)$ after dividing the count by $\omega Y$. For larger $k$, partial summation using \eqref{sievect} and the decreasing weight $1/(k\log(Y/k))$ bounds the normalized contribution by
+\[
+ (1.001+o(1))\left(O(1/\ell)+\log\frac{\log Y}{\log Z}\right).
+\]
+Divide by $.999$ and take $\eta$ small enough, using $\log(.55/.4)<.319$ and $\log(1/.4)<.917$.
+\end{proof}
+
+\begin{lemma}\label{separate}
+For $\eta$ as above, if $\psi\bmod M$ is a character, $|v|\le2$, and
+\[
+        \sum_{\substack{R<p\le Z\\p\nmid M}}
+                    \frac{|1-\psi(p)p^{iv}|^2}{p}
+\]
+is sufficiently small in terms of $\eta$, then $\psi$ is principal.
+\end{lemma}
+\begin{proof}
+Denote the sum by $D$. Choose $n$ uniformly among those counted by $A(M^{.55})$. The probability of a squared prime divisor is $O(1/(\omega R))=o(1)$. On the smooth squarefree part, telescope the product for $\psi(n)n^{iv}$. With $Y=M^{.55}$ we have $Y/p\ge M^{.15}$ for $p\le Z$. Thus
+\[
+ \E\!\left[\ind_{\rm smooth,\ squarefree}|1-\psi(n)n^{iv}|\right]
+ \le\sum_{\substack{R<p\le Z\\p\nmid M}}
+ |1-\psi(p)p^{iv}|\frac{A(Y/p)}{A(Y)}
+ \ll\sqrt{D\log(1/\eta)} .
+\]
+By Lemma~\ref{rough}, the real part of the mean of $\psi(n)n^{iv}$ is at least $1-2(.34)-o(1)-O(\sqrt{D\log(1/\eta)})$. For small $D$ this exceeds $.2$, contradicting \eqref{sievechar} for any nonprincipal $\psi$.
+\end{proof}
+
+\subsection{From a common rotation to a real character}
+Set $X_0=\eta\ell$, $H=.4\ell$. For $\chi\in\widehat K_M$ put
+\[
+ g_\chi(p)=f(p)\overline{\chi(p)},\qquad a_\chi(x)=\E_{\pi_x}g_\chi(p)
+\]
+on the windows used in Section~\ref{sec:orbits}, with arbitrary bounded extension of modulus at most one below $.499X_0$. Let $E_\chi$ be the quantity $E$ in Section~\ref{sec:stability} for $a=a_\chi$. For $\nu(\chi)=|\widehat m(\chi)|^2$, Parseval and conditional Jensen give
+\begin{equation}\label{expect}
+ \E_\nu E_\chi\le B .
+\end{equation}
+Indeed the expected variance term is half the first integrand in \eqref{B}. For the product comparison use independence of $q,r$ given $u$, and note that $U_p$ acts on $\chi$ by $\overline{g_\chi(p)}$.
+
+If $E_\chi$ is small, Lemma~\ref{affine} and variance decomposition give
+\[
+ \int_{2X_0}^{H}\E_{\pi_x}|g_\chi(p)-e^{i\theta x}|^2\,dx/x\ll E_\chi.
+\]
+For $R<p\le Z$ the full window of logarithms $(\log p-\log2,\log p]$ is available. The reciprocal of the number of primes in that window at $x$, divided by $x$, is $\gg1/p$. Hence
+\[
+ \sum_{\substack{R<p\le Z\\p\nmid M}}\frac1p
+ \int_0^{\log2}|g_\chi(p)p^{-i\theta}-e^{-i\theta v}|^2\,dv\ll E_\chi .
+\]
+The integral is $\gg\min(1,\theta^2)+|g_\chi(p)p^{-i\theta}-1|^2$ by the overlap estimate in Lemma~\ref{affine}. The sum of the prime weights is $\gg1$. Thus $|\theta|\le1$ for a small enough threshold. Squaring the phases, since $f(p)^2=1$, allows Lemma~\ref{separate} with $\psi=\bar\chi^2$, $v=-2\theta$. It follows that $\chi$ is real. Consequently
+\[
+ \min(1,H^2\theta^2)\ll\int_{H/2}^H\sin^2(\theta x)\,dx/x\ll E_\chi
+\]
+by elementary integration and continuity. Using $\sum_{p\le Z}(\log p)^2/p\ll\ell^2$, we conclude that
+\begin{equation}\label{middle}
+ \sum_{\substack{R<p\le Z\\p\nmid M}}\frac{|1-g_\chi(p)|^2}p\ll E_\chi .
+\end{equation}
+The quotient of two qualifying characters satisfies Lemma~\ref{separate} with $v=0$, so there is at most one. The threshold here is fixed after $\eta$.
+
+\subsection{The sign and the missing primes}
+\begin{proof}[Proof of Proposition~\ref{inverse}]
+By Lemma~\ref{gram} it is enough to consider $B$ sufficiently small. By \eqref{expect}, all but $O(B)$ of the mass is on the unique qualifying real character $\chi$, with $E_\chi\ll B$. Write $h=f\bar\chi$ on unit integers and $\sigma=\operatorname{sgn}\ip m\chi$. Then
+\begin{equation}\label{bad}
+ \Prb_{n\in K_M}(h([n]_M)\ne\sigma)
+       +\sum_{\substack{R<p\le Z\\p\nmid M,\ h(p)=-1}}1/p\ll B
+\end{equation}
+by projection and \eqref{middle}. We must determine the sign.
+
+Factor the unit representative $n=dk$ where $d$ contains precisely its prime powers below or at $R$. Take $d\le T=M^{.01}$, $(d,M)=1$, $P^+(d)\le R$. By Lemma~\ref{rough} there are $\gg\omega M/d$ choices $k\le M/d$ with $r(k)=1$, $P^+(k)\le Z$. If $h(d)\ne\sigma$, then $h(n)\ne\sigma$ or $n$ has a bad prime in \eqref{bad}. The latter event has probability $O(B)$ among all units by Lemma~\ref{count} with $Y=M/p$. Uniqueness of the factorization gives
+\begin{equation}\label{dsmall}
+ \sum_{\substack{d\le T,\ (d,M)=1,\ P^+(d)\le R\\h(d)\ne\sigma}}
+                    \frac{\omega}{\xi d}\ll B .
+\end{equation}
+
+Without the truncation at $T$, the weights $\omega/(\xi d)$ form a probability law on these smooth units with independent geometric prime exponents. Write
+$D=\sum_{p\le R,\ p\nmid M,\ h(p)=-1}1/p$. Then
+\[
+ \E h(d)=\prod_{\substack{p\le R\\p\nmid M,\ h(p)=-1}}
+                       \frac{1-1/p}{1+1/p}.
+\]
+In particular $\Prb(h(d)=1)\ge1/2$ and $\Prb(h(d)=-1)\asymp\min(D,1)$. For $s=1/\log R$ one has
+\[
+ \E d^s=\prod_{p\le R,\ p\nmid M}\frac{1-1/p}{1-p^{s-1}}\ll1 ,
+\]
+using $p^s-1\ll s\log p$ and $\sum_{p\le R}(\log p)/p\ll\log R$. In particular $\Prb(d>T)\ll T^{-s}$. Since $T^{-s}=\exp(-.01/(3\eta))$, choosing $\eta$ sufficiently small at the outset excludes $\sigma=-1$ by \eqref{dsmall}. Under the law tilted by $d^s$ the divisibility probability is $p^{s-1}\le e/p$. By a union bound over the bad primes,
+\[
+ \Prb(d>T,\ h(d)=-1)\ll T^{-s}\min(D,1).
+\]
+This error can be absorbed into the lower bound for $\Prb(h(d)=-1)$. Hence $D\ll B$ and $\norm{m-\chi}_2^2\ll B$.
+
+Finally for $Z<p\le M\exp(-t^3)$, $p\nmid M$, Lemma~\ref{count} supplies $\gg\xi M/p$ smooth units $k\le M/p$ with $P^+(k)\le Z$. If $h(p)=-1$, either $h(pk)=-1$ or $pk$ has a bad prime at most $Z$. Each alternative accounts for $O(B)$ of the units by the previous estimates. The selected $pk$ determine $p$ uniquely. Therefore the remaining bad prime weights sum to $O(B)$ as well. This proves $\D_M(f)\ll B$ when $B$ is small. For larger $B$ use $1\ll B$. All constants are absolute after fixing $\eta$.
+\end{proof}
+
+
+\section{Split primes and the arithmetic obstruction}\label{sec:split}
+
+\begin{proposition}\label{ke}
+For every sufficiently large $M$ and every real character $\chi\bmod M$,
+\begin{equation}\label{split}
+                 H_M(\chi)=\sum_{\substack{p<M\\\chi(p)=1}}\frac1p>1/20 .
+\end{equation}
+\end{proposition}
+A stronger bound follows from Example~3 and Theorem~4 of \cite{PN}. For a nonprincipal real character of conductor $q$, the induced primitive character takes the value $-1$ on every prime where $\chi$ does. The cited bound gives
+\[
+ \sum_{\substack{p\le M\\\chi(p)=-1}}\frac{\log p}{p}
+ \le \tfrac12\log M+\tfrac14\log q+O(1+\log\log M).
+\]
+Since $q\le M$ and $\sum_{p\mid M}(\log p)/p=O(1+\log\log M)$ by splitting at $\log M$, subtraction yields $H_M(\chi)\ge1/4-o(1)$. Below we give a separate proof of \eqref{split}, using the biquadratic method of \cite{OAI,Banks}. We use unequal side lengths in the interpolation box and a nonnegative convolution to pass between the ranges $M$ and $M^2$.
+
+\subsection{An upper bound under a deficiency of split primes}
+The principal case follows by taking $M^{1/2}<p<M$ and deleting $p\mid M$. Suppose $\chi$ is nonprincipal and write
+\[
+ a(n)=\ind_{(n,M)=1}\sum_{d\mid n}\chi(d),\qquad
+ b(n)=\sum_{\substack{j^2\mid n\\(j,M)=1}}\mu(j)a(n/j^2).
+\]
+Both are nonnegative multiplicative functions. For every $k\ge1$, $b(p^k)$ is 2 if $\chi(p)=1$ and zero otherwise, by subtracting consecutive terms two powers apart on unit prime powers. In particular $b(M)=0$.
+
+Set $Z_0=\sum_{(j,M)=1}j^{-2}$ and $C_M=\xi L(1,\chi)/Z_0$. For fixed $u>1/2$ and uniformly for $u\le s\le t\le2$,
+\begin{equation}\label{conv}
+ \sum_{M^s<n\le M^t}\frac{b(n)}n=(t-s)\ell C_M+O_u(M^{-c_u})
+\end{equation}
+with $c_u>0$. To see this, let $B_0=1+\sup_x|\sum_{n\le x}\chi(n)|\ll M^{1/2+o(1)}$ by Lemma~\ref{count}. Partial summation gives $L(1,\chi)\ll1+\ell$. Put $u_0=(u+1/2)/2$ and take $M^{u_0}\le x\le M^2$. In $a=\ind_{(\cdot,M)=1}*\chi$, split the character variable at $Y=(xM^{1/2})^{1/2}$. For the lower part count coprime integers with error $O(\tau(M))$ and complete the sum of $\chi(n)/n$ with error $O(B_0/Y)$. In the upper part sum the character first at fixed complementary divisor. This gives
+\[
+ \sum_{n\le x}a(n)=\xi xL(1,\chi)+O(Y\tau(M)+B_0x/Y)
+                 =\xi xL(1,\chi)+O_u(xM^{-c})
+\]
+for some $c>0$. For $x\ge M^u$ apply this at $x/j^2$ for $j\le M^{(u-u_0)/2}$. For the tail use $\sum_{n\le v}a(n)\le v(1+\log v)$ for $v\ge1$. This gives a power saving in the summatory estimate for $b$, and partial summation proves \eqref{conv}. With extra weight $\log n/\ell$ the main term becomes $\ell C_M\int_s^t z\,dz$.
+
+Suppose $H_M(\chi)\le1/20$. Every $1/p$ in this sum is at most $1/20$. By \eqref{conv} on $(M^{11/20},M]$ and positivity,
+\begin{align*}
+ \tfrac9{20}\ell C_M
+ &\le\prod_{\substack{p<M\\\chi(p)=1}}\frac{1+1/p}{1-1/p}-1+o(1)\\
+ &\le\exp\left(\frac{1/10}{1-1/400}\right)-1+o(1)<.106+o(1).
+\end{align*}
+Here we used $\log((1+x)/(1-x))\le2x/(1-x^2)$. Applying the weighted estimate above $M$ gives
+\begin{equation}\label{upperdet}
+ \frac1\ell\sum_{\substack{p\le M^2\\\chi(p)=1}}\frac{\log p}p
+ \le\frac1{20}+\frac34\ell C_M+o(1)<.227+o(1).
+\end{equation}
+We next obtain a lower bound of $1/4-o(1)$ for the same expression.
+
+\subsection{Interpolation on a projected box}
+\begin{lemma}\label{interp}
+Let $\mathcal B=\prod_{i=1}^4\{0,\ldots,N_i-1\}$, $D=|\mathcal B|$, $U=\max N_i$. Suppose a surjective linear map $\Theta:\C^4\to\C^3$ has kernel spanned by a vector whose four coordinates are linearly independent over $\mathbb Q$. If $d_j\ge4U$ are integers and
+\[
+                  \prod_{j=1}^3(d_j+1-4U)>4^4D ,
+\]
+then the evaluation rows on $\Theta\mathcal B$ of all monomials of coordinate degrees at most $d_1,d_2,d_3$ span $\C^{\mathcal B}$.
+\end{lemma}
+\begin{proof}
+Suppose a nonzero column of weights annihilates every such row. Let $S$ be its support and $K$ the convex hull of $S$ in $\R^4$. The dilate $4K$ contains at most $4^4D$ lattice points. There is a nonzero polynomial $F$ of coordinate degrees at most $d_j-4U$ vanishing on $\Theta(4K\cap\Z^4)$. The nonzero polynomial $F\circ\Theta$ cannot vanish on all of $\Z^4$. Choose a lattice point $m$ where it is nonzero minimizing distance to $4K$. Compactness ensures a minimum. Let $y$ be a nearest point and $h=m-y\ne0$. Then $h\cdot(z-y)\le0$ on $4K$.
+
+The face $E$ of $K$ maximizing $h$ contains $y/4$. Its dimension is at most three, so $y/4$ is a convex combination of at most four points in $S\cap E$. Some $w$ has coefficient at least $1/4$, giving $y-w\in3K$. For $n\in S\setminus E$ we have $y-w+n\in4K$. Moving this point a small fraction $\rho$ toward $y$ reduces its distance from $m-w+n$ to $\norm{h-\rho(w-n)}<\norm h$, since $h\cdot(w-n)>0$. Minimality implies $F(\Theta(m-w+n))=0$.
+
+The differences $n-w$ for $n\in S\cap E$ have rank at most three, hence admit a common nonzero integral normal $r$. The kernel hypothesis makes $\Theta$ invertible on the affine complex hyperplane $r\cdot(z-w)=0$. Write $J$ for that affine inverse. The polynomial
+\[
+ F(z+\Theta(m-w))
+   \prod_{i=1}^4\prod_{\substack{0\le j<N_i\\j\ne w_i}}(J_i(z)-j)
+\]
+vanishes at every point of $\Theta S$ except $\Theta w$, where it is nonzero. The added total degree is at most $4U$. This contradicts the assumed annihilation.
+\end{proof}
+
+\subsection{The two possible Frobenius positions}
+For odd primes $p\nmid M$, write $\chi(p)=(d/p)$ with a signed squarefree integer $d\ne1$, $|d|\le M$. Indeed the odd prime-power factors of a real character factor through the corresponding primes, since the reduction kernels have odd order. By quadratic reciprocity each nontrivial odd local factor contributes $(-1)^{(p'-1)/2}p'$ for the corresponding odd prime $p'$. The factor at two contributes one of $1,-1,2,-2$, since odd units congruent to one modulo eight are squares modulo every higher power of two, by lifting. This also treats imprimitive characters.
+
+Put $a=\sqrt d$ and $b_0=\sqrt2$, replacing $b_0$ by $\sqrt3$ when $d=2$. The square classes are independent. Let $\sigma,\tau$ respectively change the signs of $a,b_0$ in the degree-four field $K_0=\mathbb Q(a,b_0)$. Put
+\[
+ \theta_n=n_1+n_2a+n_3b_0+n_4ab_0,\qquad
+ \Theta n=(\theta_n,\sigma\theta_n,\sigma\tau\theta_n).
+\]
+The map obtained by extending the three coordinate forms complex linearly has rank three and kernel vector $(1,1/a,-1/b_0,-1/(ab_0))$, satisfying Lemma~\ref{interp}. For every $p>3$ with $\chi(p)=-1$, Euler's criterion gives
+\begin{equation}\label{frobenius}
+ \theta_n^p\equiv g_p\theta_n\pmod{p\Z[a,b_0]},
+               \qquad g_p\in\{\sigma,\sigma\tau\}.
+\end{equation}
+The key restriction is that the right side is always the second or third coordinate.
+
+\subsection{Comparison of norms}
+Take $V=M^2$ and $N_1=N_3=\lfloor M^{7/4}\rfloor$, $N_2=N_4=\lfloor M^{5/4}\rfloor$. Thus $D\sim V^3$ and every conjugate of every $\theta_n$ has modulus at most $6M^{7/4}$. Order the monomials by increasing weight
+\[
+                 w(\alpha)=\alpha_1+\ell^3(\alpha_2+\alpha_3),
+\]
+breaking ties arbitrarily. Retain a row whenever it increases the span until $D$ rows have been chosen. Lemma~\ref{interp} with $d_1=\lceil16V\ell^2\rceil$, $d_2=d_3=\lceil16V/\ell\rceil$ applies since $U=o(V/\ell)$ and $16^3>4^4$. Thus all selected weights are at most $50V\ell^2$. For the sums of degrees over these rows we have
+\[
+ S_{23}=\sum(\alpha_2+\alpha_3)\ll DV/\ell,\qquad
+ S_1=\sum\alpha_1\gg DV\ell^2.
+\]
+Indeed fewer than $D/2$ triples in this weight range can have $\alpha_1<10^{-5}V\ell^2$ by counting the choices with $\alpha_2,\alpha_3\le50V/\ell$.
+
+The determinant $T$ is a nonzero algebraic integer. Write $W=\frac14\log|\operatorname{Norm}_{K_0/\mathbb Q}T|$. Hadamard's bound in all four embeddings gives
+\begin{equation}\label{had}
+ W\le (S_1+S_{23})(\tfrac74\ell+\log6)+\tfrac D2\log D
+       =(\tfrac74+o(1))\ell S_1.
+\end{equation}
+Fix $\ell^3<p\le V$ with $\chi(p)=-1$. For each row write $\alpha_1=pk+r$ with $0\le r<p$. Replace the first-coordinate power by
+$\theta_n^r(\theta_n^p-g_p\theta_n)^k$. Every extra term has strictly smaller weight since $p>\ell^3$. Its row is a linear combination of earlier retained rows by the greedy choice. The simultaneous transformation is unit lower triangular and preserves $T$. By \eqref{frobenius} the transformed row is divisible by $p^k$ in $\Z[a,b_0]$. Taking norms and summing the resulting valuations separately for each prime gives
+\[
+ W\ge S_1\sum_{\substack{\ell^3<p\le V\\\chi(p)=-1}}\frac{\log p}p
+                -D\sum_{p\le V}\log p .
+\]
+The last term is $O(DV)=o(S_1)$. By \eqref{had} the inert sum, with the small primes restored at cost $O(\log\ell)$, is at most $(7/4+o(1))\ell$. The total sum is $\log V+O(1)=2\ell+O(1)$ and the primes dividing $M$ cost $o(\ell)$. The split sum divided by $\ell$ is therefore at least $1/4-o(1)$, contradicting \eqref{upperdet}. All errors are uniform in the character. This proves Proposition~\ref{ke}.
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+The reciprocal sum of primes in $M\exp(-t^3)<p<M$ is $O((1+t^3)/\ell)$, by dyadic counting. Each split prime in the range of \eqref{invdef} contributes $4/p$ to the distance of $\lambda$ from the real character. Proposition~\ref{ke} gives $\D_M(\lambda)\ge1/5-o(1)$ uniformly. Proposition~\ref{inverse} thus yields $e_M(\lambda)\gg1$ on every sufficiently large modulus. Summing over the orbits in \eqref{orbit} proves the claimed absolute lower bound and completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+\section{Scope of the transfer}
+The reflection lemma and Theorem~\ref{upper} apply to any sequence $f_N\in\U$. If some $g_N\in\U$ have $|C_N(f_N,g_N)|\to1$ along a subsequence, then $\er_N(m_N)\to0$ along it, by fixing $Y$, taking the upper limit, and then sending $Y$ to infinity. Thus a positive lower bound for the omitted spectral mass suffices for a uniform gap. For real signs, \eqref{orbit} and Proposition~\ref{inverse} provide one way to certify such a bound. The constants are existential and no numerical threshold is asserted.
+
+The measure on representatives matters at three separate points. The exact identity \eqref{test} uses the full range of integer quotients. The estimates \eqref{hyp} depend on the distribution of ordinary divisibility in that range. The orbit weights in \eqref{orbit} use all representatives. Conditioning on both summands having no small prime divisors changes all three. For example, if all prime factors exceed $N^b$ with $1/4<b<1/3$, a negative Liouville value can come from one or three prime factors. Corollary~\ref{signs} gives no separation of these cases under that conditioning.
+
+\subsection*{Provenance}
+This research manuscript develops the argument designated KA11 in the arithmetic observation project. OpenAI's Codex was used in developing and checking arguments and in preparing the exposition. The proofs are mathematical arguments on paper. No computational enumeration or formal proof certificate is assumed.
+
+\begin{thebibliography}{9}
+\bibitem{Banks}
+W. D. Banks, \emph{On the OpenAI proof that Landau--Siegel zeros do not exist}, preprint (2026), \href{https://arxiv.org/abs/2610.15483}{arXiv:2610.15483}.
+
+\bibitem{KC}
+C. Karalis and R. Cleveland, \emph{A bilinear estimate at a Goldbach target: two primes and a small multiplier}, version 4, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24915629}{doi:10.5281/zenodo.24915629}.
+
+\bibitem{M1}
+A. P. Mangerel, \emph{On a Goldbach-type problem for the Liouville function}, Int. Math. Res. Not. IMRN \textbf{2024} (2024), no.~16, 11865--11877, \href{https://doi.org/10.1093/imrn/rnae149}{doi:10.1093/imrn/rnae149}.
+
+\bibitem{M2}
+A. P. Mangerel, \emph{On Shusterman's Goldbach-type problem for sign patterns of the Liouville function}, preprint (2024), \href{https://arxiv.org/abs/2412.17199}{arXiv:2412.17199}.
+
+\bibitem{M3}
+A. P. Mangerel, \emph{On a rigidity property for quadratic Gauss sums}, preprint (2025), \href{https://arxiv.org/abs/2502.16014}{arXiv:2502.16014}.
+
+\bibitem{PN}
+P. D. Nelson, \emph{Some notes on recent results on Landau--Siegel zeros}, \href{https://ultronozm.github.io/math/20261020T163023--siegel-zeros.html}{online notes}, 30 October 2026.
+
+\bibitem{OAI}
+OpenAI, \emph{Uniform exclusion of Landau--Siegel zeros}, \href{https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf}{preprint}, 1 October 2026.
+
+\bibitem{OG}
+Our Goldbach, \emph{Massively collaborative mathematics in the AI era: open communities as a path to the frontier}, preprint (2026), \href{https://arxiv.org/abs/2612.38135}{arXiv:2612.38135}.
+
+\bibitem{Tao}
+T. Tao, \emph{254A, Notes 2: Complex-analytic multiplicative number theory}, \href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}{lecture notes}, 9 December 2014.
+\end{thebibliography}
+\end{document}
