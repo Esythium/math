@@ -17,7 +17,7 @@ An independent collection of AI-assisted research manuscripts, formal proof refe
 
 The manuscripts retain their original claims and assumptions. Inclusion records neither peer review nor independent mathematical validation. The Collatz and binary Goldbach conjectures remain open in this work.
 
-Prefer the original publication or versioned software record. The bibliography covers all six manuscripts. For C02 and C05 it links to the original PDF revision in this repository. C05 has no printed author credit. Include the title, credited author, item ID, version and theorem or section. Report corrections against an exact revision.
+Prefer the original publication or versioned software record. The bibliography covers all six manuscripts. For C02, C05 and G03 it links to the original PDF revision in this repository. C05 has no printed author credit. Include the title, credited author, item ID, version and theorem or section. Report corrections against an exact revision.
 
 The organization was inspired by [openai/math](https://github.com/openai/math). This project is independent of OpenAI. No collection-wide license has been assigned.
  
