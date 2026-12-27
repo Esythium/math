@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-clock first-entry discrepancy for arbitrary adjacent cells in shortcut Collatz dynamics · Esythium</title>
+<meta name="description" content="Current 设 $T$ 在偶数处折半，在奇数处取 $(3x+1)/2$。取正整数 $X,t,m,L$，$X\ge 2t$，$S\subseteq\{1,\ldots,t\}$。记录首次入 $S$ 的落点、时间和此前的奇输入数，允许零步。$F_v$ 数 $[1,2X]$ 内首入 $S$ 于 $v$ 的起点。任取相邻整数格 $(p_j…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/adaptive-first-entry-cells/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research note · bound</div>
+<h1>Two-clock first-entry discrepancy for arbitrary adjacent cells in shortcut Collatz dynamics</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T23:38:01Z">2026-12-27T23:38:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">设 $T$ 在偶数处折半，在奇数处取 $(3x+1)/2$。取正整数 $X,t,m,L$，$X\ge 2t$，$S\subseteq\{1,\ldots,t\}$。记录首次入 $S$ 的落点、时间和此前的奇输入数，允许零步。$F_v$ 数 $[1,2X]$ 内首入 $S$ 于 $v$ 的起点。任取相邻整数格 $(p_j,p_{j+1}]$，$0\le p_0&lt;\cdots&lt;p_b\le2X$，每格长至多 $L$。仅当全格有完全相同的首入记录时，才把该格实际长度记入 $G(v,r,s)$，其中两时钟模 $m$ 的余数依次为 $r,s$。置 $z=\ln(X/t)$。对任意这样的分格一致有
+$$
+\sum_{v\in S}\sum_{0\le r,s&lt;m}\left|G(v,r,s)-\frac{(p_b-p_0)F_v}{2Xm^2}\right|\ll X\left(\frac{m}{z^{1/9}}+\frac{1+\ln L}{\sqrt z}\right).
+$$</p>
+<h2>Assumptions</h2><p class="plain">使用 phantasmdzj 在公开解答中给出的较强单点格估计和联合标签收缩。对数分离沿用该移植中的 Jha 结果。格长可各自不同，分割可看完所有轨道后再选。</p>
+<h2>Basis and argument</h2><p class="plain">令 $z=\ln(X/t)$。先在同一段 $(p_0,p_b]$ 用 ScaleMatch.improved [2] 的单点格形式。它的对数分离前提由 LogSeparation [1] 与同目录的 LogRatioMain 提供。注意原题主结论已经放宽过一次。单点格表与题设基准表的一范数误差为
+
+$$
+O\!\left(X\left(mz^{-1/9}+z^{-1/2}\right)\right).
+$$
+
+对任意相邻分格，若全格都以相同原始三元组首入，则该格贡献与单点表相同，若无人来访则两者均为零。其余格称为混格，整格表删掉其中所有访客。故新增的一范数误差至多为混格总长度。这个论证允许看完记录再选择分割。
+
+取 $h=\lfloor z/(2\ln2)\rfloor$。当 $z$ 有界或 $1+\ln L\ge\sqrt z$，直接用两张表总量之和不超过 $4X$。其余只需考虑充分大 $z$。从 $x&gt;t2^h$ 起步，前 $h$ 步含时刻 $h$ 不可能访问 $S$。若一格全在此线之上，且每个位置前 $h$ 步的奇重与末值相同，则以后首次访问的三元组一致，或全不访问。触及早段的各格总长度至多 $t2^h+L$。
+
+对其余混格内每个 $x&gt;L$，把它记到起点 $x-L$。这个起点的长 $2L$ 窗覆盖整格，因而必有两个不同的联合标签。所有被记账位置互异。$x\le L$ 至多再付 $L$。任一起点加 $2^h$，奇重为 $a$ 的末值加 $3^a$，所以整窗失配以 $2^h$ 为周期。联合收缩的 direct 引理 [3] 对一个周期给出的失配份额至多为 $O((1+\ln(2L))/\sqrt h)$。故删失的总质量至多
+
+$$
+t2^h+2L+O\!\left((2X+2^h)(1+\ln(2L))/\sqrt h\right).
+$$
+
+由于 $t2^h\le Xe^{-z/2}$，$L&lt;e^{\sqrt z}$，$X\ge e^z$，$h\asymp z$，可把各项吸收进所需上界。$b=0$ 时两表都为零。这里要求每一格共享完整时钟，若先取模再比较，表的定义便改变。推导从全区间的单点表开始，不会对每个格重复支付误差。</p>
+<h2>Limitations</h2><p class="plain">增量是任意不等长分格的统一转移及两个误差项的合用。单目标密度及奇步极差有各自的结论。此处不保证总访客数下界，不允许跳过间隙再按同一式估计。纸面推导经自检，未将本结论的证明形式化，未经过外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · adaptive partitions · first entry · odd count · synchronization</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogSeparation.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogSeparation.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/ScaleMatch.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/ScaleMatch.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ImageJointContraction.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ImageJointContraction.lean ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T23:38:01Z">2026-12-27T23:38:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>a3b2aea21145fdffb995fc035fb2ec9dde0d3dd3b37e38ec54720eb867696e9c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

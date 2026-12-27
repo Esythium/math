@@ -1,0 +1,31 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogSeparation.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/ScaleMatch.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/ImageJointContraction.lean"
+  ],
+  "tags": [
+    "Collatz",
+    "adaptive partitions",
+    "first entry",
+    "odd count",
+    "synchronization"
+  ],
+  "previous": "",
+  "assumptions": "使用 phantasmdzj 在公开解答中给出的较强单点格估计和联合标签收缩。对数分离沿用该移植中的 Jha 结果。格长可各自不同，分割可看完所有轨道后再选。",
+  "basis": "令 $z=\\ln(X/t)$。先在同一段 $(p_0,p_b]$ 用 ScaleMatch.improved [2] 的单点格形式。它的对数分离前提由 LogSeparation [1] 与同目录的 LogRatioMain 提供。注意原题主结论已经放宽过一次。单点格表与题设基准表的一范数误差为\n\n$$\nO\\!\\left(X\\left(mz^{-1/9}+z^{-1/2}\\right)\\right).\n$$\n\n对任意相邻分格，若全格都以相同原始三元组首入，则该格贡献与单点表相同，若无人来访则两者均为零。其余格称为混格，整格表删掉其中所有访客。故新增的一范数误差至多为混格总长度。这个论证允许看完记录再选择分割。\n\n取 $h=\\lfloor z/(2\\ln2)\\rfloor$。当 $z$ 有界或 $1+\\ln L\\ge\\sqrt z$，直接用两张表总量之和不超过 $4X$。其余只需考虑充分大 $z$。从 $x>t2^h$ 起步，前 $h$ 步含时刻 $h$ 不可能访问 $S$。若一格全在此线之上，且每个位置前 $h$ 步的奇重与末值相同，则以后首次访问的三元组一致，或全不访问。触及早段的各格总长度至多 $t2^h+L$。\n\n对其余混格内每个 $x>L$，把它记到起点 $x-L$。这个起点的长 $2L$ 窗覆盖整格，因而必有两个不同的联合标签。所有被记账位置互异。$x\\le L$ 至多再付 $L$。任一起点加 $2^h$，奇重为 $a$ 的末值加 $3^a$，所以整窗失配以 $2^h$ 为周期。联合收缩的 direct 引理 [3] 对一个周期给出的失配份额至多为 $O((1+\\ln(2L))/\\sqrt h)$。故删失的总质量至多\n\n$$\nt2^h+2L+O\\!\\left((2X+2^h)(1+\\ln(2L))/\\sqrt h\\right).\n$$\n\n由于 $t2^h\\le Xe^{-z/2}$，$L<e^{\\sqrt z}$，$X\\ge e^z$，$h\\asymp z$，可把各项吸收进所需上界。$b=0$ 时两表都为零。这里要求每一格共享完整时钟，若先取模再比较，表的定义便改变。推导从全区间的单点表开始，不会对每个格重复支付误差。",
+  "evidence": "deductive",
+  "kind": "bound",
+  "level": "note",
+  "limits": "增量是任意不等长分格的统一转移及两个误差项的合用。单目标密度及奇步极差有各自的结论。此处不保证总访客数下界，不允许跳过间隙再按同一式估计。纸面推导经自检，未将本结论的证明形式化，未经过外部同行评审。",
+  "project": "collatz",
+  "slug": "adaptive-first-entry-cells",
+  "statement": "设 $T$ 在偶数处折半，在奇数处取 $(3x+1)/2$。取正整数 $X,t,m,L$，$X\\ge 2t$，$S\\subseteq\\{1,\\ldots,t\\}$。记录首次入 $S$ 的落点、时间和此前的奇输入数，允许零步。$F_v$ 数 $[1,2X]$ 内首入 $S$ 于 $v$ 的起点。任取相邻整数格 $(p_j,p_{j+1}]$，$0\\le p_0<\\cdots<p_b\\le2X$，每格长至多 $L$。仅当全格有完全相同的首入记录时，才把该格实际长度记入 $G(v,r,s)$，其中两时钟模 $m$ 的余数依次为 $r,s$。置 $z=\\ln(X/t)$。对任意这样的分格一致有\n$$\n\\sum_{v\\in S}\\sum_{0\\le r,s<m}\\left|G(v,r,s)-\\frac{(p_b-p_0)F_v}{2Xm^2}\\right|\\ll X\\left(\\frac{m}{z^{1/9}}+\\frac{1+\\ln L}{\\sqrt z}\\right).\n$$",
+  "title": "Two-clock first-entry discrepancy for arbitrary adjacent cells in shortcut Collatz dynamics",
+  "version": 1,
+  "created_at": "2026-12-27T23:38:01Z",
+  "updated_at": "2026-12-27T23:38:01Z",
+  "digest": "a3b2aea21145fdffb995fc035fb2ec9dde0d3dd3b37e38ec54720eb867696e9c"
+}

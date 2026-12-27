@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spectral margins, weighted exceptions and Euler averages on arbitrary Goldbach progressions · Esythium</title>
+<meta name="description" content="Current $[X,2X]$ 内任意 $H$ 项偶数等差列 $N_j=a+hj$，$L=\log(3X)$，$B_0^*=\gcd(a,h)/\varphi(\gcd(a,h))$。若 $HB_0^*\ge C L^2$，至少 $cH$ 项的 G28、G48 同时 $S_N&gt;0.07$，从而有强中央素数对。未通过下标集 $D$ 上…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Spectral margins, weighted exceptions and Euler averages on arbitrary Goldbach progressions</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T23:38:01Z">2026-12-27T23:38:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">$[X,2X]$ 内任意 $H$ 项偶数等差列 $N_j=a+hj$，$L=\log(3X)$，$B_0^*=\gcd(a,h)/\varphi(\gcd(a,h))$。若 $HB_0^*\ge C L^2$，至少 $cH$ 项的 G28、G48 同时 $S_N&gt;0.07$，从而有强中央素数对。未通过下标集 $D$ 上任意非负权 $z$，令 $\mathcal E_r(z)=\int_0^1|\sum z_j e^{2\pi ijt}|^{2r}dt$。则 $(\sum_{j\in D}z_j B_j)^{2r}\le C_1^{2r}\sqrt H L^{2r+1}\mathcal E_r(z)$，$B_j=N_j/\varphi(N_j)$，$C_1$ 与整数 $r\ge1$ 无关；故 $\sum_{j\in D}B_j^2\ll\sqrt H L^3$，$|D|\ll\sqrt H L^3/(B_0^*)^2$。若 $HB_0^*/L^2\to\infty$ 列均谱有明确 Euler 主项；当原长度条件 $H/L^2\to\infty$ 且 $H=o(X)$ 时极值可逼近。若 $\sqrt H B_0^*/L^2\to\infty$，扣除逐点算术模型后的余差对任意圆周旋转弧的归一化和以及线性 Fourier 系数一致为 $o(1)$。</p>
+<h2>Assumptions</h2><p class="plain">本原 Dirichlet 临界线结论（含 zeta）；经典显式公式、单位高度零点数、上界筛、此前固定高度谱量逐点等式与绝对物理尾及积分界作为输入；不假定素数对均值、异常数或传播规律。所有长度与步长可随 X 变化，全列在指定区间内。通过定义同时针对两个固定高度方案。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　可直接使用的命题
+
+下文所有对数均取自然底。令 $N$ 为趋于无穷的偶数，
+$$
+ D=\varphi(N),\quad L=\log N,\quad u=\log L,\quad v=\log u,\quad
+ T=\log(N/2),\quad H=\exp(3u^2/v).
+$$
+对每个 $\chi\bmod N$ 取诱导它的本原角色 $\chi^*$，导子为 $d_\chi$。用相应 $L$ 函数的非平凡零点，按重数编号。主角色用 $\zeta$。置
+$$
+ \rho=\beta+i\gamma,\qquad z_\rho=(\rho-1/2)/i=\gamma+i(1/2-\beta).
+$$
+定义
+$$
+\begin{aligned}
+ h(t)&amp;=\left(\frac{\sin(6t)}{6t}\right)^4,\qquad h(0)=1,\\
+ f_j(t)&amp;=t^j h(t)\exp(-t/2-t^2/(2V))\qquad(j=0,2),\\
+ q_V(t,s)&amp;=f_0(t)f_0(s)-5f_2(t)f_0(s)-5f_0(t)f_2(s),\\
+ A(t,s)&amp;=(1-5t^2-5s^2)h(t)h(s).
+\end{aligned}
+$$
+Fourier 变换采用 $\widehat f(z)=\int f(t)e^{izt}\,dt$，二元情形两个变量同号。对表中两组参数，定义实数
+$$
+\boxed{\displaystyle
+ S_N=\frac1N\sum_{\chi\ \mathrm{入选}}\chi(-1)
+ \sum_{\substack{|\gamma|,|\gamma&#x27;|\le B\\ \rho\ne\rho&#x27;}}
+ \widehat q_V(z_\rho,-z_{\rho&#x27;})
+ e^{iT(z_\rho-z_{\rho&#x27;})}
+ \left(1-e^{-iu(z_\rho-z_{\rho&#x27;})}\right).
+}\tag{1}
+$$
+内层是同一 $\chi^*$ 的有序对。相等指复零点本身相等。即使编号不同，全部同根项也都消失。G48 中只同高而实部不同的根仍须保留。
+
+| 方案 | 零点位置输入 | 导子范围 | $V$ | 高度 $B$ |
+|---|---|---|---:|---:|
+| G28 | 本原 Dirichlet 临界线结论，包括 $\zeta$ | $d_\chi&gt;N/H$ | $u$ | 28 |
+| G48 | 不使用临界线结论 | 全部 | $L/128$ | 48 |
+
+令 $R_{\rm mid}(N)$ 为有序素数对 $p+q=N$、$N/3&lt;p,q&lt;2N/3$ 的个数，置
+$$
+ c_*=\frac{19\pi^2}{3888}=0.04823\ldots.
+$$
+
+**命题 1　逐中心下界。** 两组参数分别满足
+$$
+\boxed{\displaystyle
+ \frac{9D L^2}{4N^2} R_{\rm mid}(N)\ \ge\ c_*+S_N+o(1).
+}\tag{2}
+$$
+因此对任一组，若有 $\liminf_{2\mid N,\ N\to\infty} S_N&gt;-c_*$，例如逐个充分大偶数有 $S_N\ge-c_*/2$，则每个充分大偶数都有 $\gg N^2/(D L^2)$ 个中央有序表示。反过来，如有无穷多个大偶数没有中央表示，那一列上 $S_N\le-c_*+o(1)$。**没有证明所需的逐中心下界。** 右侧为负也不证明不存在表示。式 (2) 没有提供一个可直接判断小 $N$ 的有效误差常数。
+
+
+
+## 等差列的推导
+## 1　可以对每个起点给出的结论
+
+置 $L=\log(3X)$。在 $[X,2X]$ 任取 $H$ 项偶数等差列
+$$
+N_j=a+h j,\qquad 1\le j\le H,\qquad h&gt;0 .
+$$
+$a,h,H$ 均可依赖 $X$。称 $N$ **通过**，若固定高度的 G28 和 G48 同时有 $S_N&gt;0.07$。由该文 (2)，通过即有
+$$
+R_{\rm mid}(N)\gg N^2/(\varphi(N)\log^2 N).
+$$
+
+**定理 A。** 有绝对常数 $C,c&gt;0$，对所有充分大的 $X$，只要 $H\ge C L^2$，这条等差列中就有至少 $cH$ 项通过。步长没有因数分解或大小的附加限制。
+
+若 $H/L^2\to\infty$，第 6 节定理 C 还给出全列的谱平均公式。加上 $H=o(X)$ 时，所有允许的起点与公差中最差和最好平均的极限均能写出并由具体列逼近。
+
+**定理 B。** 设 $D\subset[1,H]\cap\mathbb Z$ 全由未通过的下标组成。对任意整数 $r\ge1$ 和任意非负权 $z_j$ 支撑在 $D$ 上，记
+$$
+\mathcal E_r(z)=\int_0^1 \left|\sum_j z_j e(jt)\right|^{2r}dt,\qquad e(t)=e^{2\pi it}.
+$$
+此量计两边各 $r$ 项的等和，按端点权的乘积计重。有与 $r$ 无关的常数 $C_1$ 使
+$$
+\boxed{\quad \Big(\sum_j z_j\Big)^{2r}
+\le C_1^{2r}\sqrt H\,L^{2r+1}\mathcal E_r(z).\quad}             \tag{1}
+$$
+特别地，未通过总数为 $O(\sqrt H L^3)$。当 $H/L^6\to\infty$ 时，每条这样的等差列都有 $1-o(1)$ 比例通过。第 4 节还给出固定变号权的双侧误差估计，允许各异常中心的偏离方向不同。
+
+**指定起点。** 任意充分大偶数 $N$，任意 $d\ge1$，只要 $2dH\le N/2$，则向前或向后取的 $N\pm2dj$ 各自适用两个定理，调整绝对常数即可。取 $H=\lceil C&#x27;\log^2 N\rceil$，即使 $N$ 自己没有中央表示，在每个许可方向与步长上也有正比例的强中央表示。由此排除了“一个坏中心迫使某个公差下的整段邻居也坏”这类长度达到该尺度的结论，除非已能排除这个坏中心。没有推出 $N$ 本身通过。
+
+以下先证一般卷积估计，再还原两组固定高度量。与仅证明普通 Goldbach 有表示相比，困难之一是负回绕也要有上界，另一处是要保留 $\varphi(N)/N$ 的归一化。
+
+## 2　单素数输入和有理点均方
+
+令 $M\asymp X$ 足够大，$w,v\in C_c^\infty(0,1)$ 为固定实权，定义
+$$
+S_w(t)=\sum_n\Lambda(n)w(n/M)e(nt),\quad
+V_w(\xi)=M\int w(x)e(M\xi x)\,dx,\quad
+R_{w,v}(k)=\sum_{n+m=k}\Lambda(n)\Lambda(m)w(n/M)v(m/M).
+$$
+记 $I_{w,v}(y)=\int w(x)v(y-x)\,dx$，下文 $2\le k\le M$。对 $m\le M$ 及 $1/M\le\Delta\le 1$，
+$$
+\sum_{b\bmod m}\int_{-\Delta}^{\Delta}
+\left|S_w(b/m+\xi)-\frac{c_m(b)}{\varphi(m)} V_w(\xi)\right|^2d\xi
+\ll_w mM\Delta L^2.                                             \tag{2}
+$$
+这里 $c_m(b)$ 是 Ramanujan 和。更具体地，令
+$$
+B_x(\xi)=\sum_{n\equiv x\bmod m}\Lambda(n)w(n/M)e(n\xi),\qquad
+D_x=B_x-\mathbf1_{(x,m)=1}V_w/\varphi(m).
+$$
+则左侧为 $m\sum_x\int|D_x|^2$。非单位各类总绝对权 $O(L^2)$。对单位各类用乘性正交，所需为每枚角色的去极点二次积分 $\ll_w M\Delta L^2$。本原化每角色代价 $O_w(L^2)$，足够。
+
+为明确对数次，给出该二次积分的证明。对本原角色，显式公式去极点后为
+$$
+-\sum_\rho M^\rho \int w(x)x^{\rho-1}e(M\xi x)\,dx+O_w(1).
+$$
+支撑远离 0，平凡零及无穷处项有界。取 $T=30(1+M\Delta)$。对 $|\gamma|&gt;T$，在 $\log x$ 坐标反复分部积分，积分核 $\ll_{w,J}|\gamma|^{-J}$，单位带零点数给尾和 $\ll_w\sqrt M L$，其平方积分满足要求。对 $|\gamma|\le T$ 将积分扩大到整实轴，以 Plancherel 得
+$$
+ M^{-1}\int |w(x)|^2\left|\sum_{|\gamma|\le T} M^\rho x^{\rho-1}\right|^2dx
+ \ll_w (1+T)L^2 .
+$$
+事实上临界线消去 $M$ 的幂，交叉核两次分部积分后为 $O_w((1+|\gamma-\gamma&#x27;|)^{-2})$，每行和 $O_w(L)$，根数 $O((1+T)L)$。$M\Delta\ge1$ 给 (2)。这与 Zhou 等 Lemma 2.1 和 Karalis–Cleveland Lemma 5 的有理网格估计相关，此处只需远离零的光滑权。
+
+## 3　任意步长的短列一阶平均
+
+令 $k_j=b+mj$，$mH\le M$，$k_j$ 全在 $[2,M]$。设 $\rho\in C_c^\infty(0,1)$ 固定，定义
+$$
+\mathfrak S_m(b)=\frac m{\varphi(m)^2}
+\#\{x\bmod m:(x(b-x),m)=1\}
+=\prod_{p\mid m}\left(1+\frac{c_p(b)}{(p-1)^2}\right).
+$$
+当 $k_j$ 均偶时 $\mathfrak S_m(b)\gg1$。对 $H\ge2$ 有
+$$
+\begin{aligned}
+\sum_{j=1}^H \rho(j/H)R_{w,v}(k_j)
+={}&amp;M\mathfrak S_m(b)\sum_{j=1}^H\rho(j/H)I_{w,v}(k_j/M)\\
+&amp;+O_{w,v,\rho}\!\left(M\{L^2+L\sqrt{H\mathfrak S_m(b)}
++\mathfrak S_m(b)/H\}+HL^4\right).
+\end{aligned}                                                     \tag{3}
+$$
+尤其在 $H\gg L^2$ 上，误差相对于 $MH\mathfrak S_m(b)$ 可以压到任一预选常数，所需的 $H/L^2$ 下界依赖该常数。若 $H/L^2\to\infty$ 则为相对尺度的 $o(1)$。
+
+**证明。** 先在每个 $k_j$ 的卷积删去非单位端，每个 $k_j$ 至多 $O(L^2)$ 个相关素数幂位置，绝对代价 $O_{w,v}(L^4)$。写 $K(\xi)=\sum_j\rho(j/H)e(-mj\xi)$，在 $|\xi|\le1/(2m)$ 有
+$$
+|K(\xi)|\ll_{\rho,A}H(1+mH|\xi|)^{-A}.
+$$
+按 $t=s/m+\xi,\ s\bmod m$ 分圆，在积分中合并 $s$，留下
+$$
+\int_{-1/(2m)}^{1/(2m)} K(\xi)e(-b\xi)
+\,m\!\!\sum_{(x(b-x),m)=1} B_{x,w}(\xi)B_{b-x,v}(\xi)\,d\xi .
+$$
+把每个 $B$ 拆成 $V/\varphi(m)+D$。两主项的乘积系数正是 $\mathfrak S_m(b)$。将这部分的积分补到整实轴，因 $|V_w|\ll_{w,J}M(1+M|\xi|)^{-J}$、$|K|\ll H$ 及 $M/m\ge H$，代价 $\ll M\mathfrak S_m(b)/H$，实轴反演得到 (3) 的主项。
+
+由 (2) 从 $\Delta=1/(mH)$ 开始分二进带，有
+$$
+\int |K|\,m\sum_x |D_{x,w}|^2\ll_w ML^2 .
+$$
+因此双误差项 $\ll ML^2$。对混合项，一定在**互相兼容的单位类**上作 Cauchy，其主项一边的平方积分
+$$
+\int |K|\,m\sum_{(x(b-x),m)=1}|V_w/\varphi(m)|^2
+\ll_w HM\mathfrak S_m(b).
+$$
+这就得到 (3)。过早放开 $x$ 的限制会将 $\mathfrak S_m(b)$ 换成 $m/\varphi(m)$，可能损失无界因子。
+
+### 3.1　与随中心的归一化比较
+
+对 $N_j=a+hj$ 写 $B_j=N_j/\varphi(N_j)$，$B_0^*=\prod_{p\mid(a,h)}p/(p-1)$。固定 $0\le\rho\in C_c^\infty(0,1)$，$\int\rho=1$。有
+$$
+\begin{aligned}
+H^{-1}\sum_j\rho(j/H)B_j
+&amp;\le B_0^*\prod_{p\nmid h}\left(1+\frac1{p(p-1)}\right)
++O_\rho(B_0^*L/H),\\
+H^{-1}\sum_j B_j^2 &amp;\ll (B_0^*)^2(1+L^2/H),\\
+\mathfrak S_h(a)&amp;\ge \frac2\pi B_0^*\prod_{p\nmid h}\left(1+\frac1{p(p-1)}\right).
+\end{aligned}                                                    \tag{4}
+$$
+第一式将 $B_j/B_0^*$ 展开为 $(d,h)=1,\ d\mid N_j$ 的 $\mu^2(d)/\varphi(d)$ 之和，每个 $d$ 在一类上取样，权和 $H/d+O_\rho(1)$，再用 $\sum_{d\le2X}1/\varphi(d)\ll L$。平方时局部非平凡系数变成 $(2p-1)/(p-1)^2$，除以 $p$ 后乘积绝对收敛，不除以 $p$ 的截断乘积 $\ll L^2$，由 Mertens 乘积即得。最后一式用 $2\mid h,a$，对每个奇素数比较。$p\mid h,\ p\nmid a$ 时比值因子为 $1-1/(p-1)^2$，$p\nmid h$ 时为 $(1+1/(p(p-1)))^{-1}$，后者更大。全乘积由 Wallis 积至少 $2/\pi$。还注意
+$$
+\mathfrak S_{\ell h}(\ell a)/\mathfrak S_h(a)
+\le b(\ell)=\prod_{\substack{p\mid\ell\\ p&gt;2}}\frac{p-1}{p-2}.      \tag{5}
+$$
+新增素因子给 $p/(p-1)$，由不整除 $a$ 改为整除时给 $(p-1)/(p-2)$。
+
+## 4　各阶加法能量和变号权偏离
+
+对 $k_j=b+mj$ 沿用第 3 节的范围。记 $B(k)=k/\varphi(k)$，$\mathfrak S(k)$ 为完整奇异级数。设 $z_j\ge0$，$r\ge1$ 整数，$t=1/(2r)$。有
+$$
+\boxed{\quad
+\sum_{j=1}^H z_j
+\frac{|R_{w,v}(k_j)-M\mathfrak S(k_j) I_{w,v}(k_j/M)|}{MB(k_j)}
+\ll_{w,v} L^{1+t}\big(\sqrt H\,\mathcal E_r(z)\big)^t .
+\quad}                                                         \tag{6}
+$$
+常数不随 $r,m,H,b$ 改变。这里 $r=1$ 经对偶即给归一化误差平方和 $O_{w,v}(\sqrt H L^3)$。以下给出与固定步长相配的分圆方法。它需要单独处理步长外素因子的尾。
+
+### 4.1　按 $m\theta$ 分圆
+
+可设 $H\ge4$，更短用上界筛。取 $Q=\lfloor\sqrt H\rfloor$，在 $m\theta\bmod1$ 上作 $Q$ 阶 Farey 中项分割。每个既约 $a&#x27;/q$ 的单元两侧宽度在 $[1/(2qQ),1/(qQ)]$。拉回原圆后是 $m$ 枚以 $(a&#x27;+s q)/(mq)$ 为中心的单元，$s\bmod m$，位移 $\xi$ 为原单元位移除以 $m$。设 $c$ 为该中心约分后的分母，在每枚单元置
+$$
+W_w(\theta)=\frac{\mu(c)}{\varphi(c)}V_w(\xi),\qquad U_w=S_w-W_w .
+$$
+这正是 (2) 在模 $mq$ 上对应分子的模型。全圆 $\|S_w\|_2^2+\|W_w\|_2^2\ll_w ML$，前者由 Chebyshev，后者由每个约分后有理点至多出现一次、$c\le mQ\le M$ 及 $\sum_{c\le M}1/\varphi(c)\ll L$。
+
+对任意长 $1/H$ 的弧 $J$，有
+$$
+\int_{m\theta\bmod1\in J}|U_w|^2\,d\theta\ll_w ML^2/\sqrt H.      \tag{7}
+$$
+原 $Q$ 阶单元长度至少 $Q^{-2}\ge H^{-1}$，故只交常数枚。对一枚单元，位移半宽可增至 $\Delta=1/(mqQ)$，它至少 $1/M$。对包含上述 $m$ 个分子的全部模 $mq$ 分子用 (2)，得到 $mqM\Delta L^2=ML^2/Q$。
+
+把 $S_wS_v-W_wW_v=U_w S_v+W_w U_v$ 的第 $k_j$ 系数分别取绝对值、除以 $MB(k_j)$、乘 $z_j$ 求和。选择相位后所需估计为
+$$
+M^{-1}\!\int_{\mathbb T} (|U_w S_v|+|W_w U_v|)\,|P(m\theta)|\,d\theta,
+\qquad P(x)=\sum_{j\le H}\lambda_j e(jx),\quad |\lambda_j|\le z_j .
+$$
+Cauchy 先付出 $O(\sqrt{ML})$，对另一边例如 $U_w$，由 Hölder 得
+$$
+\int |U_w|^2|P(m\theta)|^2
+\le \left(\int |U_w|^2\right)^{1-1/r}
+\left(\int |U_w|^2 |P(m\theta)|^{2r}\right)^{1/r}.
+$$
+将 $m\theta$ 分为 $H$ 个等长区间。对三角多项式有
+$$
+\sum_J\sup_J |P|^{2r}\le H\int |P|^{2r}+\int |(|P|^{2r})&#x27;|
+\ll rH\int|P|^{2r}\le C rH\,\mathcal E_r(z).
+$$
+中间可对 $P^r$ 用 Cauchy 和 Parseval，因其次数至多 $rH$。末步展开等和并取绝对值。由 (7)，上式给含 $|P|^{2r}$ 的积分 $\ll rML^2\sqrt H\,\mathcal E_r(z)$。合并并用 $r^{1/(2r)}\ll1$，得到 (6) 的所需界。
+
+### 4.2　按约分后的分母恢复主项
+
+对固定 $q$，单元宽度虽依赖分子，但可以改用**公共内弧**，同时估计余部。为避免对不同分子分别补弧而失去 Ramanujan 抵消，以下直接用公共内弧重新定义 $W_w$。在每枚单元内只保留 $|\xi|\le1/(2mqQ)$，外面置零。
+
+这一改动在 (7) 中需要验证。对固定 $a&#x27;/q$，若某中心约分后分母为 $c$，则 $c/(c,m)=q$。写 $c=qd$，$d\mid m$，$(q,m/d)=1$。对这个 $c$，乘 $m$ 后落到 $a&#x27;/q$ 的既约分子恰有 $\varphi(qd)/\varphi(q)$ 个，因为约化到模 $q$ 的单位群满射，再乘单位 $m/d$。故该单元的 $m$ 个中心的系数平方和最多为
+$$
+\sum_{d\mid m}\frac1{\varphi(q)\varphi(qd)}
+\le\frac{1}{\varphi(q)^2}\sum_{d\mid m}\frac1{\varphi(d)}
+\ll\frac{L}{\varphi(q)^2}.
+$$
+由 $V_w$ 的快速衰减，舍去部分的平方积分
+$$
+\ll_w \frac{ML}{\varphi(q)^2}\left(\frac{mqQ}M\right)^2
+\ll_w \frac{ML}{Q^2}\left(\frac q{\varphi(q)}\right)^2
+\ll_w ML^2/Q .
+$$
+这里 $mQ^2\le M$，且 $(q/\varphi(q))^2\ll\log(3q)$。因此 (7) 和 §4.1 的推导对公共内弧模型都成立。
+
+现在按 $c$ 合并全部分子。固定 $c$ 的 $q=c/(c,m)$ 相同，故公共半宽相同。$W_wW_v$ 的系数与完整主项之差至多
+$$
+C_{w,v} M \sum_{c\ge1}\frac{\mu^2(c)|c_c(k)|}{\varphi(c)^2}
+  \min\big(1,(q/Q)^2\big).                                      \tag{8}
+$$
+确实，$q\le Q$ 时补整轴积分的相对尺度代价 $\ll (mqQ/M)^2\le(q/Q)^2$，$q&gt;Q$ 时直接补全级数。这里 $c_c(k)$ 表示模 $c$ 的 Ramanujan 和。以下核对 (8) 在带权意义下的界，不能把 $Q$ 仅为对数幂时的 $M^{o(1)}$ 当成无害量。
+
+对平方自由 $c$，模 $p$ 的绝对因子在 $p\mid k$ 时为 $1/(p-1)$，否则为 $1/(p-1)^2$。所有素数上的绝对级数 $\ll B(k)$。先提掉 $p\mid m$ 的局部和，再把 $q=df$ 分成 $d\mid k$ 与 $(f,k)=1$ 两部分。利用
+$$
+\sum_f\frac{\mu^2(f)}{\varphi(f)^2}\min(1,(df/Q)^2)
+\ll\min(1,d/Q)
+$$
+处理 $d\le Q$，此式由 $\sum_{f\le y}(f/\varphi(f))^2\ll y$ 和二进求和得到，平均界可按 (4) 的平方展开。$d&gt;Q$ 时，若出现 $p&gt;Q$ 且 $p\mid k$，标记一枚并把剩余局部和全部放开，除以 $B(k)$ 后代价 $\ll\sum_{p\mid k,p&gt;Q}1/(p-1)\ll L/Q$。否则可从 $d$ 的素因子中取出 $Q&lt;d&#x27;\le Q^2$ 的除数，依次相乘直到首次超出 $Q$ 即可。标记 $d&#x27;$ 后把其余素数的局部和放开，代价 $\ll B(k)/\varphi(d&#x27;)$。综上 (8) 除以 $MB(k)$ 的上界为常数倍的
+$$
+\frac LQ+
+\sum_{\substack{d\le Q^2,\ d\mid k\\ (d,m)=1}}
+\frac{\mu^2(d)}{\varphi(d)}\min(1,d/Q).                          \tag{9}
+$$
+对 $(d,m)=1$，$d\mid k_j$ 限定 $j$ 为一类。此类内的 $r$ 项下标和至多有 $1+rH/d$ 种，故由 Cauchy
+$$
+\sum_{d\mid k_j}z_j\le \big((1+rH/d)\mathcal E_r(z)\big)^t .
+$$
+用 $d\le Q^2\le H$、$r^t\ll1$ 及
+$$
+\sum_{d\le Q^2}\frac{d^{-t}}{\varphi(d)}\min(1,d/Q)
+\le Q^{-t}\sum_{d\le Q^2}\frac1{\varphi(d)}\ll LQ^{-t},
+$$
+可把 (9) 的加权和压到 $O(L(\sqrt H\,\mathcal E_r(z))^t)$。第一项同样由 $d=1$ 的总质量界处理。这就证明了 (6)。
+
+## 5　从变号卷积回到同一列的 G28 和 G48
+
+沿用幂次例外第 4 节的固定半径截窗，但把总误差预算取得足够小。明确地，给定 $\epsilon&gt;0$，先取固定 $R_0$，在两端乘同一光滑截止 $\eta_{R_0}$ 并去掉高斯。记剩下的未归一化物理和为 $J^*(N)$。由固定高度的 (3)、(7)，对两种谱量都有
+$$
+\left|S_N+c_*-\frac{J^*(N)}{B(N)}\right|\le\epsilon+o(1),
+\qquad c_*=\frac{19\pi^2}{3888}.                                \tag{10}
+$$
+剩下的层 $n+m=\ell N$ 只需 $1\le\ell\le K$，$K$ 固定。选 $M=\lceil 10(K+1)X\rceil$，则 $\ell hH\le M$（$H\ge2$）。置 $y=N/M,\ x=n/M$，每层权为 $M^{-1}F_\ell(x,y)$，其中
+$$
+F_\ell(x,y)=
+\frac{y\,A(\log(2x/y),\log(2(\ell y-x)/y))}
+     {2x(\ell y-x)}
+\eta_{R_0}(\log(2x/y))\eta_{R_0}(\log(2(\ell y-x)/y)).
+$$
+在两对数无定义处取零。有效的 $x,\ell y-x$ 在 $(0,1)$ 固定紧集内。积分 $I_\ell=\int F_\ell(x,y)\,dx$ 与 $y$ 无关，由 $x\mapsto x/y$ 即见。按本章 (C3)–(C5)，
+$$
+ I_1\ge0.196,\qquad I_\ell\le0\quad(\ell\ge2),\qquad
+ \sum_{\ell=2}^K b(\ell)|I_\ell|&lt;0.00958 .                       \tag{11}
+$$
+固定截窗取为在中央正部为一，截去负部只改善主中心下界。
+
+由一致连续性，存在与 $X$ 无关的有限个 $y_i$，对每个 $N$ 可选其中一个使所有 $F_\ell(x,y)$ 一致逼近于 $w_{\ell,i}(x)=F_\ell(x,y_i)$。乘以在所有有效第二端为一的固定光滑 $v$。用 $\sum_{n+m=k}\Lambda(n)\Lambda(m)\ll kB(k)$、$B(\ell N)\le B(\ell)B(N)$，及非单位剔除的 $O_K(L^4/M)$ 代价，网格可取到
+$$
+\left|J^*(N)-M^{-1}\sum_{\ell\le K} R_{w_{\ell,i},v}(\ell N)\right|
+\le(\epsilon+o(1))B(N).                                         \tag{12}
+$$
+预期积分 $I_{w_{\ell,i},v}(\ell y)$ 也可同时逼近 $I_\ell$。精度可取到乘 $B(\ell)$ 后把所有层相加的总误差小于 $\epsilon$，也可额外要求乘 $b(\ell)$ 后仍如此。
+
+### 5.1　定理 B
+
+对每个 $\ell,i$ 用 (6)，步长为 $\ell h$，系数下标仍为 $j$。因 $\mathfrak S(\ell N)\le B(\ell N)$，(10)–(12) 给出
+$$
+\min(S_N^{(28)},S_N^{(48)})+c_*
+\ge B(N)^{-1}\sum_{\ell\le K}\mathfrak S(\ell N)I_\ell
+-3\epsilon-o(1)-\sum_{\ell,i}B(\ell)
+\frac{|R_{w_{\ell,i},v}(\ell N)-M\mathfrak S(\ell N)I_{w_{\ell,i},v}(\ell N/M)|}
+{MB(\ell N)}.
+$$
+由 (11)、$\mathfrak S(\ell N)/\mathfrak S(N)\le b(\ell)$ 和 $\mathfrak S(N)/B(N)\ge 2/\pi$，右侧首项减去 $c_*$ 后至少为
+$$
+ (2/\pi)(0.196-0.00958)-c_*&gt;0.0704.                             \tag{13}
+$$
+固定例如 $\epsilon=10^{-5}$。对每个未通过中心，最后的非负误差和至少为固定正常数。乘 $z_j$ 求和，再用有限次 (6)，即得 (1)。在此证明中同一条列上选择的网格标签可随 $j$ 变，因为最后对**全部**标签求和，未把随中心变化的权送入 (6)。
+
+### 5.2　定理 A
+
+一阶有符号平均需要固定标签，不能照上节把每个偏离先取绝对值。由固定截窗的一致连续性，取固定 $0&lt;\tau&lt;1$ 足够小，保留原列前 $H&#x27;=\lfloor\tau H\rfloor$ 项，以 $y_1=N_1/M$ 为共同样本。$\max_{j\le H&#x27;}|y_j-y_1|\ll\tau$，所以 (12) 和积分逼近仍成立。若 $y_1$ 不在预先选的网格内，可取最邻近的网格点，先把网格精度和允许的 $\tau$ 各压小一倍即可。这使 (3) 只涉及有限个固定权。取第 3.1 节的 $\rho$，记 $\langle Z\rangle=(H&#x27;)^{-1}\sum_{j\le H&#x27;}\rho(j/H&#x27;)Z_j$。
+
+对每层用 (3)，代入 (12) 并用 (4)、(5)。在 $\epsilon$ 和全部测试窗先定后，再把 $H&#x27;/L^2$ 的下界取得足够大，有
+$$
+\begin{aligned}
+\left\langle J^*(N_j)\right\rangle
+&amp;\ge\sum_{\ell\le K}\mathfrak S_{\ell h}(\ell a)\,I_\ell
+-2\epsilon\mathfrak S_h(a)-(\epsilon+o(1))\langle B_j\rangle \\
+&amp;\ge(0.196-0.00958-2\epsilon)\mathfrak S_h(a)
+-(\epsilon+o(1))\langle B_j\rangle .
+\end{aligned}                                                    \tag{14}
+$$
+第一行吸收了 $\langle1\rangle=1+O_\rho(1/H&#x27;)$ 造成的误差。此处 (3) 中 $\ell$ 变化的因子均由 (5) 或固定层数控制。由 (4)，$\mathfrak S_h(a)\ge(2/\pi-o(1))\langle B_j\rangle$ 且 $\langle B_j\rangle\gg B_0^*$。因此由 (10)、(13)、(14)，对某绝对 $\delta&gt;0$，
+$$
+\left\langle B_j
+\big(\min(S_{N_j}^{(28)},S_{N_j}^{(48)})-0.07\big)\right\rangle
+\ge\delta B_0^* .
+$$
+由本章 (3) 及 (10)，两谱量逐中心有界。记通过下标为 $G$，丢弃非正项，再由 (4) 的平方估计作 Cauchy，
+$$
+\delta B_0^*\ll_\rho \frac1{H&#x27;}\sum_{j\le H&#x27;,\,j\in G} B_j
+\ll B_0^* \sqrt{|G\cap[1,H&#x27;]|/H&#x27;} .
+$$
+所以通过者至少为原 $H$ 的固定正比例。常数未作实际优化。定理 A 得证。
+
+### 5.3　一个较稀疏的例子
+
+固定或随 $X$ 选择 $a,h$，对 $1\le s\le Y$ 考虑 $a+hs^2$，假设从 $a+h$ 到 $a+hY^2$ 的整条等差列都由 $[X,2X]$ 内偶数组成。未通过的平方下标数为
+$$
+O\left(Y^{3/4} L^{5/4}(\log(2Y))^{1/4}\right).
+$$
+事实上对所有平方下标的二阶能量有 $O(Y^2\log(2Y))$。等式改写为 $u^2-v^2=w^2-z^2$，零差贡献 $Y^2$，正差写成 $ab=cd$，各变量至多 $2Y$，由 $(a,c)=g$ 后 $a/g,c/g$ 互素，故 $b=(c/g)t,d=(a/g)t$。按 $\max(a/g,c/g)=s$ 分组给 $\sum_{s\le2Y}O(s)(2Y/s)^2$。负差同理。代入 (1) 的 $r=2,\ H=Y^2$ 即得。于是 $Y/(L^5\log(2Y))\to\infty$ 时，围绕指定起点几乎所有这类平方位移都通过，步长可以很大。
+
+## 6　归一谱平均的显式主项和最差等差列
+
+第 3 节还能给出正比例之外的信息。令 $I_\ell^\infty$ 是第 5 节去掉固定光滑截止后的积分，即
+$$
+I_\ell^\infty=\int_0^\ell
+\frac{A(\log(2x),\log(2(\ell-x)))}{2x(\ell-x)}\,dx.
+$$
+由本章 (C3)–(C5) 和控制收敛，它满足 (11) 的无限层版本。对奇素数定义
+$$
+f_{\ell,p}(n)=
+\begin{cases}
+1,&amp;p\mid n,\\
+p/(p-1),&amp;p\nmid n,\ p\mid\ell,\\
+1-1/(p-1)^2,&amp;p\nmid n\ell .
+\end{cases}
+$$
+记 $F_\ell^*(N)=\prod_{p&gt;2}f_{\ell,p}(N)=\mathfrak S(\ell N)/B(N)$，并置
+$$
+\mathcal A_\ell(a,h)=
+\prod_{p&gt;2,\ p\mid h} f_{\ell,p}(a)
+\prod_{p&gt;2,\ p\nmid h}
+\left(\frac1p+\left(1-\frac1p\right)f_{\ell,p}(1)\right).
+$$
+这些积对固定 $\ell$ 一致收敛，因为 $p\nmid\ell$ 时偏离 1 至多 $1/(p-1)^2$。此外 $F_\ell^*/F_1^*\le b(\ell)$，同一界对 $\mathcal A_\ell/\mathcal A_1$ 成立。
+
+**定理 C。** 当 $H/L^2\to\infty$，各自取 G28 或 G48，均有
+$$
+\frac1H\sum_{j\le H} S_{N_j}
+= -c_*+\sum_{\ell\ge1} I_\ell^\infty \mathcal A_\ell(a,h)+o(1).   \tag{15}
+$$
+这里 $o(1)$ 对允许的起点和公差一致。若另有 $H=o(X)$，在固定 $X,H$ 的所有此类偶数列上，平均的下确界和上确界分别趋于
+$$
+\boxed{\quad
+-c_*+C_2\sum_{\ell\ge1} b(\ell) I_\ell^\infty,\qquad
+-c_*+\sum_{\ell\ge1} I_\ell^\infty,\quad
+C_2=\prod_{p&gt;2}\left(1-\frac1{(p-1)^2}\right).
+\quad}                                                        \tag{16}
+$$
+最差的是强制列内各项避开越来越多小奇素数的整除，最好的是强制各项被它们整除。这里指平均的极限，未推断某个指定中心也遵从平均。
+
+**证明。** 先对第 5 节的固定截窗证明，逐层只需说明该层实际物理量除以 $B_j$ 的列平均等于 $I_\ell$ 乘 $F_\ell^*(N_j)$ 的列平均，再加 $o(1)$。固定 $P&gt;\ell$，设 $W=\prod_{2&lt;p\le P}p$。先按 $j\bmod W$ 分列，再把每条分列切为固定数目的连续小段，使样本 $y$ 可在每段以一枚固定网格点逼近，误差精度为预选的 $\epsilon$。可取等长到整数舍入，因此每段项数 $H&#x27;$ 仍满足 $H&#x27;/L^2\to\infty$。此段写作 $a&#x27;+h&#x27;i$，$h&#x27;=hW$。令 ${B&#x27;}^*=\prod_{p\mid(a&#x27;,h&#x27;)}p/(p-1)$。段内实际单层未归一量绝对值 $\ll_\ell B_j$，常数可依赖固定窗。按 (4) 第一式，$B_j/{B&#x27;}^*\ge1$，且
+$$
+ \frac1{H&#x27;}\sum_{i=1}^{H&#x27;}(B_j/{B&#x27;}^*-1)\ll 1/P+L/H&#x27;.
+$$
+不带平滑权时同样成立，因为计数恰为 $H&#x27;/d+O(1)$。在非负固定光滑试验权 $\rho(i/H&#x27;)$ 下，将实际单层分母 $B_j$ 换成 ${B&#x27;}^*$ 只花 $O_{\ell,\rho}(1/P+L/H&#x27;)$。
+
+现在对近似窗用 (3)，取 $b=\ell a&#x27;,\ m=\ell h&#x27;$。因 $\ell$ 的所有素因子已经整除 $h&#x27;$，
+$$
+\frac{\mathfrak S_{\ell h&#x27;}(\ell a&#x27;)}{{B&#x27;}^*}
+=\prod_{p&gt;2,\ p\mid h&#x27;} f_{\ell,p}(a&#x27;)
+=F_\ell^*(N_j)+O_\ell(1/P)
+$$
+一致成立。故对该段的光滑平均，实际归一量与 $I_\ell F_\ell^*(N_j)$ 的差为 $O_{\ell,\rho}(\epsilon+1/P)+o(1)$。两者逐点有界，可先选 $0\le\rho\le1$，只在任意小的两端比例上与常数 1 不同，随后取 $P$ 大、网格充分细，再令 $X$ 大，去掉光滑权。对有限段求平均即得所需结论。整个过程分段数允许依赖精度，但在 $X$ 变化前固定。
+
+对固定 $\ell$，$F_\ell^*(N_j)$ 的列平均为 $\mathcal A_\ell(a,h)+o(1)$。先截到固定素数，此时由中国剩余定理在完整周期上精确分离，余段长有固定上界。截断尾对所有 $a,h$ 一致趋于零。最后令截窗半径趋于无穷，实际端用 (10)，预期端用 $\sum_{\ell\ge2} b(\ell)|I_\ell^\infty|&lt;\infty$ 及同一积分上界，得到 (15)。
+
+最后考察全部奇素数的整除选择，可先只变动一个 $p$，把 $p\nmid N$ 换成 $p\mid N$。对 $p\mid\ell$，该层局部因子从 $p/(p-1)$ 降至 1，乘上非正 $I_\ell^\infty$ 后贡献增加。对 $p\nmid\ell$，共同因子从 $1-1/(p-1)^2$ 增至 1。这部分的总和在去掉 $p$ 因子后仍为正，因为提出首层其余素因子后下界是 $0.196-0.00958&gt;0$。所以整套归一主项严格随每个整除选择递增。未限制的素数对应两个选择的凸组合。绝对收敛允许逐素数取极限，全部不整除和全部整除分别给 (16) 的两个端点。若 $H=o(X)$，可取含越来越多首段奇素数的偶数步长 $h\le\sqrt{X/H}$，选 $a\equiv2$ 或 $0\bmod h$，在 $[X,2X]$ 内总能放下 $H$ 项。两个端点因而都能逼近。证毕。
+
+**一个可分辨的局部差。** 在同一 $X,H$ 下比较所有 $3\mid h$ 的列。若 $3\mid a$，首层因子至少为 $C_2/(3/4)\ge 8/(3\pi)$，若 $3\nmid a$ 则至多 $3/4$。因负回绕总量至多 $0.00958$，前类每列平均比后类任一列平均至少高
+$$
+\left(\frac{8}{3\pi}-\frac34\right)0.196-0.00958-o(1)&gt;0.009-o(1).
+$$
+因此在仅略长于对数平方的列上，两个固定高度谱统计量都能分出这个差异，不能把不同剩余类的平均混用。
+
+## 加权、缩短尺度和旋转筛选的加强
+## 1　任意步长的未归一化卷积误差
+
+在本章第 4 节的范围，记
+$$
+T_j=M^{-1}R_{w,v}(k_j)-\mathfrak S(k_j)I_{w,v}(k_j/M),\quad
+t=\frac1{2r},\qquad Z=(\sqrt H\,\mathcal E_r(z))^t.
+$$
+对任意非负 $z$ 以及固定的实光滑端权，包括变号权，有
+$$
+\boxed{\sum_{j\le H}z_j |T_j|\ll_{w,v} L^{1+t} Z.}\tag{R1}
+$$
+常数与 $r,m,H,b$ 无关。分母 $B(k_j)=k_j/\varphi(k_j)$ 已去掉。特别地 $\sum_{j\le H}|T_j|^2\ll_{w,v}\sqrt H L^3$。
+
+**证明。** 本章第 4.1 节的相位仅用到 $|\lambda_j|\le z_j$，直接选取抵消系数相位的权，照旧得到 (R1) 中 $S_wS_v-W_wW_v$ 的部分。公共内弧替换不依赖 $B(k_j)$。剩下的 (8) 除以 $M$，由本章 (9) 最多为
+$$
+\ll B(k_j)\left[\frac LQ+
+\sum_{\substack{d\le Q^2,\ d\mid k_j\\ (d,m)=1}}
+\frac{\mu^2(d)}{\varphi(d)}\min(1,d/Q)\right].\tag{R2}
+$$
+有 $B(k_j)\ll\log(3L)$。任意 $d\le H$ 且 $(d,m)=1$ 满足
+$$
+\sum_{\substack{j\le H\\ d\mid k_j}} z_j
+\le \big((1+rH/d)\mathcal E_r(z)\big)^t
+\ll H^td^{-t}\mathcal E_r(z)^t.
+$$
+取 $d=1$ 给 $\sum z_j\ll Q^t Z$，其中 $Q=\lfloor\sqrt H\rfloor$，$H\ge4$。若 $Q\le L$，(8) 除以 $M$ 逐项本就 $\ll B(k_j)$，由此完成，$H&lt;4$ 用上界筛处理。若 $Q&gt;L$，(R2) 首项加权后 $\ll \log(3L)L Q^{t-1}Z\ll L^{1+t}Z$。
+
+为处理余下的除数，取 $U=\exp(A L^{3/4})$，$A$ 为充分大绝对常数。对 $d\le U$，用上面的同余类估计及 $\min(1,d/Q)\le(d/Q)^t$，将 (R2) 相应项加权求和，得
+$$
+\ll \log(3L) Z\sum_{d\le U}\frac1{\varphi(d)}
+\ll L^{3/4}\log(3L) Z\ll LZ.
+$$
+对 $d&gt;U$，对每个固定的 $k=k_j$ 都有
+$$
+\sum_{\substack{d\mid k\\ d&gt;U}}\frac{\mu^2(d)}{\varphi(d)}\min(1,d/Q)
+\le Q^{-t}U^{-1/4}\prod_{p\mid k}\left(1+\frac{p^{3/4}}{p-1}\right)
+\ll Q^{-t}.
+$$
+这里用了 $t+1/4\le3/4$。乘积对数 $\ll\sum_{p\mid k}p^{-1/4}\ll (1+\omega(k))^{3/4}\ll L^{3/4}$，因为不同素数从小到大排列，第 $i$ 项至少为 $i+1$。故 $A$ 的选择与 $r$ 无关。最后利用 $\sum z_j\ll Q^t Z$ 完成。这一截断既不丢 $\log\log M$，也不要求 $Q$ 有 $M$ 的固定正幂那么大。
+
+**传回实际谱条件。** 仍用本章第 5.1 节同一固定误差预算、有限层和全部标签。未通过时把该节的比较式乘 $B_j$，$B_j B(\ell)/B(\ell N_j)\le B(\ell)$。在各层、各标签上应用 (R1)，所以对支撑于未通过集合 $D$ 的非负 $z$，
+$$
+\boxed{\left(\sum_{j\in D}z_j B_j\right)^{2r}
+\le C^{2r}\sqrt H\,L^{2r+1}\mathcal E_r(z).}\tag{R3}
+$$
+令 $r=1$、$z_j=B_j\mathbf1_D(j)$，得到
+$$
+\sum_{j\in D} B_j^2\ll\sqrt H\,L^3,\qquad
+|D|\ll \sqrt H\,L^3/(B_0^*)^2,\qquad
+B_0^*=\gcd(a,h)/\varphi(\gcd(a,h)).
+$$
+$H(B_0^*)^4/L^6\to\infty$ 即可有通过比例趋于一。该结论不要求所有 $B_j$ 相近。
+
+## 2　能缩短的正比例尺度和精确平均尺度
+
+记 $B=B_0^*$。定理 C 的 (15) 可在
+$$
+HB/L^2\longrightarrow\infty \tag{R4}
+$$
+下成立，统一于步长、首项。更精确地，令
+$$
+P(N)=-c_*+\sum_{\ell\ge1} I_\ell^\infty F_\ell^*(N),\qquad
+D^{(i)}(N)=S_N^{(i)}-P(N),\quad i=28,48 .
+$$
+则
+$$
+\frac1H\sum_{j\le H}D^{(i)}(N_j)=o(1).\tag{R5}
+$$
+两谱量之差由同一物理和的逐点等式为 $o(1)$，故可把 $S_N^{(i)}$ 换成两者最小值。应区分 (R5) 和逐项绝对值的平均。
+
+**证明。** 本章第 6 节固定精度后分成有限条子列及子段，项数 $H&#x27;\asymp H$（常数只与给定精度有关）。记子段为 $a&#x27;+h&#x27;i$，其公因子倍数关系给 ${B&#x27;}^*\ge B$。固定层上 $m=\ell h&#x27;, b=\ell a&#x27;$，有
+$$
+\mathfrak S_m(b)\asymp_\ell {B&#x27;}^*.
+$$
+这是本章 (4)、(5) 及 $\mathfrak S_{h&#x27;}(a&#x27;)\le {B&#x27;}^*$ 的直接后果，加入 $\ell$ 的局部比值至少为 1。本章 (3) 的误差除以 $MH&#x27;{B&#x27;}^*$ 后为
+$$
+\ll_{\ell,w,v,\rho}
+\frac{L^2}{H&#x27; {B&#x27;}^*}+\frac L{\sqrt{H&#x27;{B&#x27;}^*}}+\frac1{(H&#x27;)^2}+\frac{L^4}M=o(1).
+$$
+且 $B\ll\log(3L)$，(R4) 蕴含 $H&#x27;/L\to\infty$。所以换分母的平均代价仍为 $O(1/P_0+L/H&#x27;)$，其中 $P_0$ 为固定小素数截点。其余取极限同本章，先得 (R5)，再作完整周期平均即为 (15)。本章第 5.2 节的 $B_j^2$ 粗估含 $L^2/H$，不宜用它直接推出这个缩短。
+
+由于 $P(N)\ge (2/\pi)(0.196-0.00958)-c_*&gt;0.0704$，且谱量一致有界，(R5) 给出绝对常数 $c,C&gt;0$，使
+$$
+\boxed{HB_0^*\ge C L^2\quad\Longrightarrow\quad
+\#\{\text{通过下标}\}\ge cH.}\tag{R6}
+$$
+从发散比值到一个固定常数的量词可反证。固定小于上述严格余量的一半的目标误差，若无统一常数及起算点，则对每个整数 $n$ 选 $X\ge n$、$HB/L^2\ge n$ 的反例，违反 (R5)。例如令 $h$ 为所有不超过 $c_0\log X$ 的素数之积，$a$ 为其倍数。由 Chebyshev 和 Mertens，取 $c_0$ 足够小有 $h\le X^{1/2}$、$B\asymp\log\log X$，可在区间内放下长度 $C&#x27;\log^2 X/\log\log X$ 的此类列。此处缩短仅对合适公因子有效。
+
+## 3　任意圆周旋转筛选与傅里叶系数
+
+若 $\sqrt H B/L^2\to\infty$，有
+$$
+\boxed{\sup_{\alpha,\beta\in\mathbb R,\ J\text{ 为圆弧}}
+\left|\frac1H\sum_{\substack{j\le H\\ \{\alpha j+\beta\}\in J}}
+D^{(i)}(N_j)\right|=o(1).}\tag{R7}
+$$
+因此同一余差的所有线性傅里叶系数除以 $H$ 后一致为 $o(1)$，对圆弧原函数作分部求和即可。须扣除逐点算术模型 $P(N_j)$。一般频率会区分局部整除模式，只扣掉原列的常数平均不能得到该结论。
+
+**证明。** 置 $Q=\lfloor\sqrt H\rfloor$，选 $1\le q\le Q$ 使 $\|q\alpha\|\le1/Q$。按 $j\bmod q$ 分列，再每 $Q$ 项切一块，不足一块也保留。这些块共至多 $H/Q+q\ll\sqrt H$ 个。每块的实提升沿固定方向移动，总距离小于 1，故圆弧条件截出至多常数段连续子列，包括步长为零及圆弧端点命中的情形。每段仍为偶数等差列，公因子比值至少为 $B$。长度不足 $\eta Q$ 的所有段合计至多 $O(\eta H)$ 项，余差逐点有界。其余段统一满足 (R4)，按 (R5) 合计代价 $o_\eta(H)$。先让 $X$ 趋大，再令 $\eta\downarrow0$。
+
+对任意固定 $\delta&gt;0$，若圆弧筛选留下至少 $\delta H$ 项，则保留项中至少有固定正比例同时通过。只要求 $\sqrt H B\ge C_\delta L^2$ 即可，由同样分块直接用 (R6)，短段舍弃至多 $\delta H/2$ 项。这里没有假设旋转均匀。对有理频率、小公分母或只留下极少项的弧，不能擅将实际项数换成弧长乘 $H$。
+
+## 4　逐项攻击记录
+
+* **(2) 的光滑显式公式。** 取 $x=e^u$，高频相位导数为 $\gamma+2\pi M\xi e^u$，在 $|\gamma|&gt;30(1+M\Delta)$ 下绝对值 $\gg|\gamma|$。高阶相位导数为 $O(|\gamma|)$，分部积分的常数对 $\xi$ 一致。平凡零项的 Mellin 积分在 $Mx\gg_w M$ 上按几何级数绝对收敛。低频交叉核在 $u$ 上为固定紧光滑函数的变换，按单位带求和确为每行 $O_w(L)$。非单位端的 $O(L^2)$ 总权和本原化的逐角色 $O(L^2)$ 损失在积分后均为 $O(\Delta L^4)\ll M\Delta L^2$，乘性正交有 $1/\varphi(m)$，无额外模数损失。
+* **(3) 的混合项。** 分圆合并后，$x\mapsto b-x$ 在兼容类集合内为双射，故两种混合项的主项平方因子都是 $m\#\{x\}/\varphi(m)^2=\mathfrak S_m(b)$。误差端才可扩至全部类。核的首段半径 $1/(mH)$ 允许取到 $1/M$，二幂外带用衰减阶数大于 1 即可。主项补全实轴时分界为 $M/(2m)\ge H/2$，快速衰减足以给出原余项。即使 $b$ 有负号，$\exp(-2\pi i b\xi)$ 仍只作相位。本章提到相对精度时宜明确限于全偶列，或单列 $\mathfrak S_m(b)&gt;0$。全奇列、偶步长可能使该量为零。(3) 的加法估计本身仍成立。
+* **(4)、(5) 与下标边界。** $p\mid h,p\nmid a$ 时局部比值 $1-1/(p-1)^2$ 最小，其他两类至少同样大。两端均为偶数时 2 的因子已相消。全列给 $(H-1)h\le X$，所以 $H\ge2$ 时 $hH\le2X$，足供第 5 节。仅一项的情形 (1) 及 (R3) 直接由 $B_j\ll\log(3L)$ 得出，无须对任意巨大步长应用分圆。
+* **(7) 和公共内弧。** 约分后分母 $c$ 与 $q$ 的关系 $q=c/(m,c)$ 是充要条件，任一既约分子乘 $m$ 都落到该分母的某个原单元。单位群的模 $q$ 约化满射给每个纤维的精确基数。$q=1$ 及 $m$ 和 $q$ 共享素数幂也适用。故同一 $c$ 所有分子各出现一次且补弧宽度完全相同，才有 (8) 的 Ramanujan 和。对被删去的部分，用 $\int_{|\xi|&gt;1/(2mqQ)}|V_w|^2\ll_w M(mqQ/M)^2$ 乘纤维平方和。原圆的弧 $J$ 只碰常数个 Farey 单元，(7) 可保留。全圆和局部两种 $L^2$ 估计再用 Hölder，净对数次为 $1/2+(1-1/r)/2+1/r=1+t$。$r=1$ 时直接用局部估计。
+* **(9) 的稀疏除数。** 仅在 $\mu^2(c)=1$ 的项中拆开步长内外素数，此时 $(q,m)=1$。若 $d&gt;Q$ 没有大于 $Q$ 的素因子，标记从小到大第一次跨过 $Q$ 的乘积即可，余因子放开带来 $O(B(k))$。若有大素因子，多次标记只增加非负上界。合法的 $d&#x27;\le Q^2$ 仍与 $m$ 互素，故每个标记约束一个下标类。原式 $\sum_{d\mid k_j}z_j$ 解释为固定 $d$ 对所有满足 $d\mid k_j$ 的 $j$ 求和，建议显式写出 $j$。$r$ 重和至多 $1+rH/d$ 个取值，受限非负权的能量不超过全体能量。这一步不需要不同标记互斥。
+* **(10)–(14) 的权依赖。** 固定层的 $x=n/M$，$y=N/M$ 对应权 $M^{-1}F_\ell(x,y)$，积分换元无多余 $y$。先固定截窗，再取有限网格。对 (12) 可把 $v$ 取为 $[0,1]$ 值且在有效第二端为一，实际权乘 $v$ 不变，网格权与实际权之差由一致范数控制。取绝对值时全网格求和可行，保留方向的平均须固定单个网格点，本章分别处理正确。第 5.2 节保留前 $\lfloor\tau H\rfloor$ 项后常数依赖 $\tau$，但 $\tau$ 已绝对固定。余量下限为 $0.07044756\ldots$，足够承受给出的误差预算。第 5.3 节的正差参数化为上界计数，允许放掉奇偶条件，幂次正确。
+* **(15)、(16) 的极限。** 换为固定分母后只有 $B_j/{B&#x27;}^*-1$ 的一阶平均损失，去光滑权时用的是已归一的逐项有界量。有限层、有限网格和有限素数截断都先于 $X\to\infty$ 选择。每个奇素数在 $p\mid\ell$ 的负层上变为整除只增不减，其余层提出共同因子后正部仍占优，故逐素数比较合法。固定 $H=o(X)$ 时取逐渐增大的首段素数积作步长能放下整列。模 3 两组平均的数值下界为 $0.00978996\ldots-o(1)$，与本章一致。
+
+文献边界：Karalis–Cleveland 定理3、引理5、7、8 已给普通无表示例外在任意公差上的同阶上界及卷积矩；其引理8使用普通无表示例外集的均匀测度。这里复用技术脉络处理变号光滑端权、双侧误差、任意非负下标权、负回绕和同时谱余量。Zhou 等引理2.1涉及有理网格；Aquila 命题3、推论2涉及端区间缺表示及平方位移；Vynohradov 短区间定理涉及普通连续区间存在性。未认定优先权。</p>
+<h2>Limitations</h2><p class="plain">结论是固定谱量在任意许可等差族中的比例和平均，不推出列内每项、或指定中心本身通过。极值逼近需有足够空间放入含增长素数积的公差。任意旋转留下的实际项数不能用弧长乘 H 代替。比较使用条件性逐点谱公式，AI 纸面自检未重验上游形式工程。有限代数自检覆盖兼容类、分母折叠、回绕比值、归一化和 Euler 均值各部分。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Euler products · Goldbach · additive energy · arithmetic progressions · spectral margin · weighted exceptions</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.5281/zenodo.24701241" class="">https://doi.org/10.5281/zenodo.24701241 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/ ↗</a><a href="https://github.com/openai/math/blob/main/lean/docs/384.md" class="">https://github.com/openai/math/blob/main/lean/docs/384.md ↗</a><a href="https://hexagonmath.org/pdf/2611.00885v2" class="">https://hexagonmath.org/pdf/2611.00885v2 ↗</a><a href="https://hexagonmath.org/pdf/2611.01316v2" class="">https://hexagonmath.org/pdf/2611.01316v2 ↗</a><a href="https://hexagonmath.org/pdf/2612.01454v1" class="">https://hexagonmath.org/pdf/2612.01454v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T23:38:01Z">2026-12-27T23:38:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c36df47422c3e9d4e4b257a320d27b0ef3b47b31527cbafc7a2d9c1dea350ab2</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
