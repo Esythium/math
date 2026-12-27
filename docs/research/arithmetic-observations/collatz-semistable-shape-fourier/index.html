@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A circle Fourier criterion for distinct semistable Collatz sum shapes with statistical first-harmonic evidence · Esythium</title>
+<meta name="description" content="Current 对前序半稳定和极限 $W_c$（二幂相位 $c$），构造与相位无关的双边路径总量 $Z$，$\mu=\mathcal L(\{\lg Z\})$，$M_j=\mathbb E e^{2\pi i j\lg Z}$。其 Lévy 测度满足 $\int xf(x)\Lambda_c(dx)=2C\,\mathbb E\su…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-shape-fourier/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · criterion</div>
+<h1>A circle Fourier criterion for distinct semistable Collatz sum shapes with statistical first-harmonic evidence</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T23:46:11Z">2026-12-27T23:46:11Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对前序半稳定和极限 $W_c$（二幂相位 $c$），构造与相位无关的双边路径总量 $Z$，$\mu=\mathcal L(\{\lg Z\})$，$M_j=\mathbb E e^{2\pi i j\lg Z}$。其 Lévy 测度满足 $\int xf(x)\Lambda_c(dx)=2C\,\mathbb E\sum_{k\in\mathbb Z}f(2^kZ/c)$，故 $W_c,W_d$ 仅差平移当且仅当 $(d/c)^{2\pi i j/\log2}=1$ 对所有 $M_j\ne0$ 成立。原律两两不同与形状两两不同等价（存在等价相位时可另选一对原律相同）。存在确定性中心使全序列有单一极限，当且仅当 $\mu$ 均匀。给出不受平移的特征函数幅值分离检验、一侧矩表达及收缩残差证书条件。另在理想独立随机位及明示浮点模型下，6000 万次确认抽样的单侧置信下界 $|M_1|&gt;0.00025$，单次置信程序失效率 $10^{-12}$；零假设单侧 Hoeffding 上界小于 $7\times10^{-20}$。此为条件性统计证据，首频非零尚无确定性证书。</p>
+<h2>Assumptions</h2><p class="plain">使用已得真实总体的二幂相位半稳定和极限及双边尾过程。数学判据及残差界不依赖随机模拟。统计部分额外假设理想均匀独立随机字节、确认批独立、投影与样本量预先固定且不提前停止，以及明确的 binary64 基本舍入和近似误差模型。</p>
+<h2>Basis and argument</h2><p class="plain">真实样本从 $1,\ldots,2^n$ 均匀取正整数种子，在快捷 Collatz 下 $x_{t+1}=(3^{e_t}x_t+e_t)/2$, $e_t=x_t\bmod2$；实参照从 $Y_0=1$ 按相同仿射式更新，$M_t=8\cdot2^{\lfloor\lg Y_{t+1}\rfloor}$，合法时 $R_t=x_t\bmod M_t$，否则统计为0。平稳版本 $X_t$ 由双向独立公平位、$A_i=3^{w_i}/2$、$Y_t^*+1/2=(1/4)\sum_{j\ge0}\prod_{i=t-j}^{t-1} A_i$ 构造。在平稳读数的自然窗上沿用此前已推导的二幂尾系数 $r\Pr(X_0\ge r)=L(v(r))+o(1)$，$L(v)=4Cv(1-v/3)$，$C=1/\log(27/16)$。另用已得双日尾界 $\Pr(X_0&gt;u,X_j&gt;v)\ll1/(uv)+\rho^j/\sqrt{uv}$，$\rho=(1+\sqrt3)/(2\sqrt2)&lt;1$，以及平稳读数指数局部化和两端耦合：真实 $R_t$ 与 $X_t$ 的不一致概率由两端距离的指数衰减控制。不一致日总数的 $L^2$ 范数 $O(1)$。这里把真实总体与平稳双边尾过程分开。双边高度坐标 $s_i=A_i s_{i-1}$，$m_i=2^{\lfloor\lg s_i\rfloor}$；当前余数 $x$ 从第 i 日向后前进的提升为 $x&#x27;=( [3^{w_i}x]_{m_i}+j m_i)/2$，$j=0,\ldots,2m_{i+1}/m_i-1$ 均匀；反向公式为 $x_-=( [2x]_{m_{i-1}}+j m_{i-1})/3^{w_{i-1}}$，$j=0,\ldots,3^{w_{i-1}}-1$ 均匀。各有限窗与相容共同提升的构造见前序记录。极限统计先固定日距，令 $r\to\infty$，再在极限簇增大日距。对于真实样本，固定长度观测窗每一天距两端至少 $D\log r$，$D$ 充分大，方能以 $o(1/r)$ 耦合失败概率传递标记日条件律，两端距离仅趋无穷不足够。此限制不额外施加于中等门槛 FCLT。
+
+## 既有和极限的记号
+## 1　结论与正确的中心
+
+仍从 $1,\ldots,2^n$ 均匀选真实正整数起点，$K=2$，未读仅为统计目的记 0。用 $R_t$ 表真实读数，$X_t$ 表典型读数的平稳读数，亦把未读记成零。记
+$$
+ C=\frac1{\log(27/16)},\quad
+ v(x)=2^{\{\lg x\}},\quad L(v)=4Cv(1-v/3),\quad
+ a_n=\mathbb E[X_0\mathbf1_{X_0\le n}],\qquad A_n=\sum_{t=0}^{n-1}R_t.
+$$
+
+**定理。** 对任何 $v(n)\to c$ 的子列，首尾相位 $1,2$ 视为同一点，有
+$$
+  \frac{A_n-na_n}{n}\Longrightarrow W_c,\qquad
+  2W_c\ \stackrel d=\ W_c&#x27;+W_c&#x27;&#x27;-4C,                              \tag{1}
+$$
+右端取两个独立同分布的副本。$W_c$ 非退化、无限可分。$c\mapsto\mathcal L(W_c)$ 连续，且在每个非空开弧上均非常值。故这个中心化下没有全序列的单一极限。尚未证明任意两个不同相位都给不同的分布，也没有用这条结果排除其他中心化使各相位只差平移的可能。
+
+取 $t/n$ 为时间、$R_t/n$ 为高度，只登记正读数。在 $[0,1]\times(0,\infty]$ 上得到点测度
+$$
+ \mathcal N_n=\sum_{0\le t&lt;n,\ R_t&gt;0}\delta_{(t/n,R_t/n)} .
+$$
+它沿同一子列弱收敛，允许同一极限时间有多个点。第 5 节给出刻画极限的拉普拉斯泛函。另对固定有限个有界单日函数，中心化计数的 $\sqrt n$ 尺度高斯极限与上述极端点及和涨落的联合极限独立。
+
+这里 $a_n\sim(2C/\log2)\log n$，由第 2 节的尾公式在每个完整二幂区间上积分即得。式 (1) 要用实际截断均值，未把它换成只有首项的近似。超出窗口里真实总体的全期望约为 $n^2/(4\log2)$，用它中心化会令此尺度上的量趋于负无穷。
+
+## 形状与漂移推导
+## 1　只抽一条双边路径即可得到全部相位的形状
+
+记 $\ell=\log 2$，$\mathbb T=\mathbb R/\mathbb Z$。以下概率实验不含待比较的相位 $c$。
+
+1. 取 $S_0\in[1,2)$，密度 $2/s^2$。独立取各个位 $e_i$，其中 $i\le0$ 的奇率 $3/4$，$i\ge1$ 的奇率 $1/2$。令 $S_i=(3^{e_i}/2)S_{i-1}$，$m_i=2^{\lfloor\lg S_i\rfloor}$，故 $m_0=1$。
+2. 独立取 $X_0=U\in[0,1)$，密度为 **$2u$**。这是本节与《极值折点》峰值计算在抽样上的关键区别。
+3. 由第 0 日向两侧走。给定当前 $X_i=x$，向前或向后的公式分别为
+$$
+ X_{i+1}=\frac{[3^{e_i}x]_{m_i}+jm_i}{2},
+ \quad 0\le j&lt;2m_{i+1}/m_i,
+ \qquad
+ X_{i-1}=\frac{[2x]_{m_{i-1}}+jm_{i-1}}{3^{e_{i-1}}},
+ \quad 0\le j&lt;3^{e_{i-1}}.
+$$
+给定位和高度，每一步的 $j$ 在标出的整数中独立均匀。$[x]_m=x-m\lfloor x/m\rfloor$。这些是《折点分类》第 5 节的双向提升。前式在归一化后也是《总和涨落》式 (4)。
+
+令
+$$
+ Z=\sum_{i\in\mathbb Z} X_i,\qquad
+ \mu=\mathcal L(\{\lg Z\}),\qquad
+ M_j=\mathbb E e^{2\pi i j\lg Z} .
+$$
+正向和反向的对数乘数均有严格负均值，故 $0&lt;U\le Z\le\sum_i S_i&lt;\infty$ 几乎处处。若 $\rho=(1+\sqrt3)/(2\sqrt2)$，则两侧 $\mathbb E(\sqrt{S_i}\mid S_0)=\sqrt{S_0}\rho^{|i|}$，故 $\mathbb E\sqrt Z&lt;\infty$。
+
+**形状判据。** $W_c$ 仅有正跳，无高斯部分。其 Lévy 测度 $\Lambda_c$ 满足，对任意非负可测 $f$，
+$$
+ \boxed{\displaystyle\int_0^\infty x f(x)\,\Lambda_c(dx)
+  =2C\,\mathbb E\sum_{k\in\mathbb Z} f(2^kZ/c).}                       \tag{S1}
+$$
+特别是 $x\Lambda_c(dx)$ 在 $[1,2)$ 上总质量为 $2C$，将其归一化、取以 2 为底的对数，恰好是 $\mu$ 旋转 $-\lg c$ 后的分布。从而
+$$
+ W_c\text{ 与 } W_d\text{ 只差平移}
+ \quad\Longleftrightarrow\quad
+ (d/c)^{2\pi i j/\ell}=1\ \text{ 对所有 }M_j\ne0\text{ 的 }j .         \tag{S2}
+$$
+如果 $M_1\ne0$，所有不同相位的形状两两不同。更一般，若非零正频率集合非空，令其最大公因数为 $q$，则等价相位恰好相差 $1/q$ 的整数倍对数周期。若所有正频率为零，$\mu$ 为均匀分布，$\Lambda_c(dx)=(2C/\ell)x^{-2}dx$，所有形状相同。这里和下文 $c,d$ 只按二幂相位比较。
+
+## 2　整簇分摊与补偿项
+
+为证明 (S1)，先把第 1 节实验改为 $S_0$ 在整个正半轴按 $8C\,ds/s^2$ 加权，且 $X_0$ 在 $[0,m_0)$ 上均匀。这给出 $\sigma$ 有限测度 $P$。它按日期平移不变。事实上，换到 $S_1=A_1 S_0$ 时，高度权重多出 $A_1$，把 $e_1$ 从公平位改成倾斜位。每日日内余数保持均匀，反向转移正是均匀条件下对正向提升求逆。此构造与《极值折点》第 2 节的共同提升相容。几乎处处存在唯一高度最高日 $\tau$，因为两端高度趋零而不同日期的高度比不可能为 1。记 $Q=P|_{\tau=0}$，则对任意非负单日或路径函数 $F$，
+$$
+ \int F\,dP=\int\sum_{i\in\mathbb Z}F\circ\theta^i\,dQ,
+$$
+其中 $\theta$ 把下一日移至原点。这只需按 $\tau$ 分割后平移。
+
+对《总和涨落》式 (6) 的测试函数，$f$ 在 0 附近为零。用 $S_0$ 的二幂层分割 $P$，总系数为 $4Cc2^{-k}$。由上式和逐项作差，
+$$
+ B_c(f)= c\int\left[\exp\left(\sum_i f(X_i/c)\right)-1\right]dQ.
+$$
+绝对可积性由 $\int\#\{i:X_i&gt;c\varepsilon\}\,dQ=P(X_0&gt;c\varepsilon)&lt;\infty$ 保证。记 $Z_{\rm all}=\sum_i X_i$ 为 $Q$ 下的整簇总和，候选跳测度为 $\Lambda_c=cQ\circ(Z_{\rm all}/c)^{-1}$。对跳量按各日读数分摊，
+$$
+ \int x f(x)\Lambda_c(dx)
+ =\int \sum_i X_i f(Z_{\rm all}/c)\,dQ
+ =\int X_0 f(Z_{\rm all}/c)\,dP.
+$$
+在 $m_0=2^k$ 层，$P$ 给质量 $4C2^{-k}$，$X_0=2^k U$，所以加权后 $U$ 的密度变成 $2u$，层总权重为 $2C$。各层缩放完全相同，得 (S1)。每个二幂区间的 $x$ 加权质量均为 $2C$，故 $\int(1\wedge x^2)\,d\Lambda_c&lt;\infty$。
+
+再取 $D=Z_{\rm all}/c$，$x_i=X_i/c$，$D_\varepsilon=\sum_{x_i&gt;\varepsilon}x_i$。式 (8) 的对数可写成
+$$
+ c\int (e^{itD_\varepsilon}-1-itD_\varepsilon\mathbf1_{D\le1})\,dQ
+ -it c\int\sum_{\varepsilon&lt;x_i\le1}x_i\mathbf1_{D&gt;1}\,dQ .
+$$
+第一项以常数乘 $1\wedge D^2$ 支配。第二项按各日分摊、令 $\varepsilon\downarrow0$，得到通常的 $x\mathbf1_{x\le1}$ 截断下的漂移
+$$
+ b_c=-2C\mathbb E\left[
+ \lfloor\lg(c/U)\rfloor-\lfloor\lg(c/Z)\rfloor\right].           \tag{S3}
+$$
+这是 $2^kU\le c&lt;2^kZ$ 的层数乘 $-2C$，绝对期望有限，因为 $\mathbb E|\log U|+\mathbb E|\log Z|&lt;\infty$。得到完整 Lévy 表示
+$$
+ \log\phi_c(t)=it b_c+
+ \int (e^{itx}-1-itx\mathbf1_{x\le1})\Lambda_c(dx).
+$$
+特别地不需另假设小读数无独立的高斯残项。Lévy 表示的唯一性给出 (S2)，也可直接用下一节的非零乘子。
+
+**没有点质量。** 给定所有高度、位及相容提升余数，用《极值折点》共用代表以 $U$ 为参数。各 $X_i(U)=[\gamma_i(U+J)]_{m_i}$，$\gamma_0=1$，有 $S_i/S_0=\gamma_i A_i/A_0$。故 $\sum_i(\gamma_i+m_i)&lt;\infty$。第 $i$ 项的变差至多 $2\gamma_i+m_i$。逐项的分布导数等于 $\gamma_i\,dU$ 加上各回绕的负点质量，所有变差绝对可和。因此 $Z(U)$ 几乎处处的普通导数为 $\sum_i\gamma_i\ge1$。在这些点中，按足够小的半径分层，再分割为更短的区间，得到可数个集合，在其中 $|Z(u)-Z(v)|\ge|u-v|/2$。逆映射在每个这样的集合上都 Lipschitz，所以零测集的原像零测。混合后 $Z$、$\mu$ 及 $\Lambda_c$ 均绝对连续。此处不据此断言密度不恒定。
+
+## 3　直接从特征函数读取形状
+
+令 $R_c(t)=-\log|\phi_c(t)|/t$，$t&gt;0$，它不受平移影响。定义周期函数
+$$
+ K(u)=\sum_{k\in\mathbb Z}\frac{1-\cos(2^{k+u})}{2^{k+u}} .
+$$
+级数在一个周期上一致收敛，且 $0&lt;\min K\le\max K&lt;\infty$，下界只看 $2^{k+u}\in[1,2]$ 的项即可。由 (S1)，
+$$
+ R_c(2^s)=2C\,\mathbb E K(s+\lg Z-\lg c).
+$$
+写 $\omega_j=2\pi j/\ell$。周期 Fourier 系数为
+$$
+ \widehat K(j)=\frac1\ell\int_0^\infty(1-\cos x)x^{-2-i\omega_j}\,dx
+ =\frac{\pi}{2\ell\,\Gamma(2+i\omega_j)\cosh(\pi\omega_j/2)}\ne0.
+$$
+乘 $\Gamma(2+i\omega_j)$，用 $x^{-2-i\omega_j}$ 的 Laplace 积分表示，剩下 $\int_0^\infty s^{i\omega_j}/(1+s^2)\,ds$，由 beta 积分即得。于是
+$$
+ \sup_{1\le t\le2}|R_c(t)-R_d(t)|
+ \ge 2C |\widehat K(j)|\,|M_j|\,
+ |1-e^{i\omega_j\log(d/c)}| .                                  \tag{S4}
+$$
+右端只需找到一阶非零系数即可给出所有相位的定量分离。独立于这些系数是否非零，$|\phi_c(t)|$ 在两侧均有统一的指数衰减上界，所以每个 $W_c$ 有解析密度。其卷积平方根也有非负解析密度，零点至多离散，两份卷积后密度处处严格为正。
+
+## 4　任意中心、任意平移与原分布是否相同
+
+若 $1&lt;r&lt;2$ 给出形状旋转对称，记 $h=\lg r$。此时 $\Lambda_c=\Lambda_{rc}$，$\int_{(1,r]}x\Lambda_c(dx)=2Ch$。后一式在有理旋转时把圆周分成等长弧即可，无理旋转时 $\mu$ 必为均匀分布。式 (S3) 相减得
+$$
+ b_{rc}-b_c=2Ch-D_r(c).
+$$
+其中 $D_r(c)$ 为《总和涨落》中的单日截断差，因 $2^kU/c$ 在每层正好给出单日加权测度。取
+$$
+ c=\sqrt{3h/(r^2-1)}
+$$
+则 $1&lt;c&lt;2/r$，这是 $4^h&lt;1+3h$ 和 $4^{-h}&lt;1-3h/4$ 的直接推论。单日公式给 $D_r(c)=2Ch$，所以 $W_c,W_{rc}$ 本身相同，无需平移。反过来，原分布有一对相同显然蕴含形状有非平凡对称。因此“原分布两两不同”与“任意平移后仍两两不同”等价。
+
+还得到全序列的严格二分。若 $\mu$ 均匀，则以 $a_n+b_{v(n)}$ 为每一天的中心，归一化总和有单一极限。这里 $b_c$ 的连续性来自 (S3) 和无原子性。反过来，若存在任意确定性中心使全序列收敛，每个收敛相位子列上的附加平移必有界，否则违背紧性。取平移收敛的子列，即知所有 $W_c$ 的形状相同，必有 $\mu$ 均匀。因此只要有一个非零正频率，就可排除任何确定性中心消去相位。若形状在一条非空开弧上相同，旋转对称群含单位元的邻域，也迫使 $\mu$ 均匀。
+
+## 5　独立确认试验
+
+先用 3000 万次探索抽样选定首频投影方向，粗估 $M_1\approx0.0004330-0.0009987i$，此批不进入置信计算。另取固定投影
+$$
+ Q(z)=\frac{5\cos(\omega_1\log z)-12\sin(\omega_1\log z)}{13},
+ \qquad -1\le Q(z)\le1 .
+$$
+另以条件独立的随机字节作 6000 万次确认抽样，分三批各 2000 万次。初始高度取 $S_0=2/(1+V)$，标记读数取 $U=\max(U_1,U_2)$，三个均匀变量独立。报告的设计为在确认批开始前固定投影、样本量且不提前停止。
+
+
+
+| 线程 | 投影样本均值 |
+|---|---:|
+| 0 | 0.0011996990649 |
+| 1 | 0.0012010564972 |
+| 2 | 0.0013278830304 |
+| 合并 | 0.0012428795308 |
+
+合并的复数均值为 $0.0002940120573-0.0012239478012i$，投影二阶矩样本均值为 $0.5000278532$。两侧均无触及 1024 步硬帽、也无触及高值帽的样本。下文仍保留这些情况的误差。
+
+设随机源字节理想独立均匀，浮点运算符合下一节列出的 binary64 模型。由下一节保守总误差 $3\times10^{-5}$ 及单侧 Hoeffding 界，在 $10^{-12}$ 的单次置信程序失效率下，
+$$
+ |M_1|\ge\mathbb E Q(Z)\ge
+ 0.0012428795-0.00003-\sqrt{2\log(10^{12})/60000000}
+ &gt;0.00025 .
+$$
+这是频率学置信下界。若零假设 $M_1=0$ 为真，该投影达到此次观察值的单侧 Hoeffding 界小于 $7\times10^{-20}$。这些数是**给定随机位和实现模型的统计证据**，不代表数学命题为假的后验概率，也不能作为确定性非零证明。没有保存逐次随机位，不能逐位回放本次试验。此处没有对不同相位另做重复试验，单个首频通过 (S4) 同时控制全部相位。
+
+## 6　确认抽样的误差界
+
+**截断。** 每侧在 $S_i\le\delta=2^{-32}$ 时计入当日后停下，另有 $H=1024$ 步硬帽。忽略以后的和 $B$，对投影造成的变化至多 $\min(2,\omega_1 B/U)$。两侧各自有 $\mathbb E A=1$（过去用逆乘数）及 $\mathbb E\sqrt A=\rho$。停下后的头 $N=384$ 项用一阶矩，余下项用 $\min(2,x)\le\sqrt{2x}$ 及半阶矩。利用 $\mathbb E U^{-1}=2$、$\mathbb E U^{-1/2}=4/3$，两侧总误差至多
+$$
+ 4\omega_1 N\delta+
+ \frac{8\sqrt{2\omega_1}}{3(1-\rho)}
+ (\sqrt\delta\,\rho^{N+1}+\sqrt2\,\rho^{H+1})
+ &lt;3.3\times10^{-6}.
+$$
+最后一项按无条件 $H$ 步后的尾控制硬帽。超过 $2^{99}$ 的路径另由双向非负鞅最大不等式控制，概率至多 $4\cdot 2^{-99}$，覆盖程序 $2^{100}$ 的高值保护。
+
+**开关与舍入。** 以下取基本四则运算为 IEEE 754 binary64 最近舍入，正常数相对误差至多 $u_*=2^{-53}$。均匀数用 52 位小格中点，和理想均匀数耦合误差至多 $u_*$；以两个中点的最大值抽 $U$，故 $\widehat U\ge U/2$。每个前向步骤用新字节的 1 位决定下一位，另外至多 2 位决定提升；过去用 2 位决定倾斜位，另取 2 位拒绝 3 得到均匀三进提升。两侧的位均与提升独立。
+
+1. 高度初值和至多 $H$ 次乘除的相对误差小于 $2^{-41}$。固定每一侧的字，理想 $S_i$ 等于 $S_0$ 乘固定正数。其范围只有一倍宽，距二幂相对误差 $2^{-40}$ 内至多涉及 3 个边界。$S_0$ 密度至多 2，每日误判概率至多 $3\cdot2\cdot5\cdot2^{-40}$，全部 $2H+1$ 日的并界小于 $6\times10^{-8}$。这也覆盖低值停止边界。
+2. 在模数正确的情形，单位化余数 $X_i/m_i$ 的单步局部舍入误差可保守取 $2^{-48}$。这是因为取整前的归一化量小于 4，取整分支固定后只需乘 3、减整数、加至多 3 再除以 3 或二幂。任意连续段的归一化斜率积至多 6，因其等于两端 $S_i/m_i$ 之比乘两端 $A_i$ 的反向比，二者分别至多 2、3。故直到第一次错选取余分支前，误差至多 $6(H+1)2^{-48}&lt;2^{-35}$。低于最小正常数引起的绝对误差也被上述界吸收，因运行中的模数不低于 $2^{-33}$。
+3. 只有理想归一化余数乘 1、2、3 或 4 后到整数的距离至多 $2^{-32}$，才可能首次错选取整。给定字和高度，每日理想归一化余数密度至多 2，因初密度至多 2，且一步转移保持均匀分布。整数倍取小数部分也保持这个上界。故两个方向的并界至多 $2H\cdot4\cdot2^{-32}$。第 1 至 3 项所有坏事件以投影差至多 2 计，总期望损失小于 $4.0\times10^{-6}$。
+4. 好事件上，至多 $2H+1$ 项正数求和的相对累积舍入误差小于 $2^{-40}$。连同余数误差，截短总量的绝对误差至多 $2^{-34}\sum_{|i|\le H} m_i$。取对数前总量两份都至少为 $U/2$。因此投影期望误差不超过 $20\cdot 2^{-34}(2H+1)\cdot4&lt;9.6\times10^{-6}$，这里 $\mathbb E(m_i/U)\le4$。
+5. 数值计算先将总量按二幂化入 $[1,2)$。取 $z=(y-1)/(y+1)\in[0,1/3]$，用 $2\sum_{j=0}^{14}z^{2j+1}/(2j+1)$ 算对数，余项至多 $2(1/3)^{31}/(31(1-1/9))$。乘 $\omega_1$ 后按 $2\pi$ 回绕至 $[-\pi,\pi]$，用 26、27 次 Taylor 多项式算余弦、正弦，解析余项均小于 $4\times10^{-16}$。舍入可直接按多项式绝对系数和控制，三角项在 $|x|\le3.15$ 的绝对和各小于 $e^{3.15}&lt;24$，任一单项累计运算次数少于 200，含常数舍入和自变量误差在内保守取投影误差 $10^{-9}$。回绕分支即使在 $\pi$ 附近改变也只相差一整圈及常数舍入误差。投影再夹在 $[-1,1]$。每线程 2000 万个有界项的浮点累加与汇总对最终平均值的绝对误差小于 $10^{-8}$。
+
+上述均值偏差和汇总误差留量后合用 $3\times10^{-5}$。这是对明确模型的纸面界，未做编译器或随机源的形式验证。
+
+## 7　通向确定性核验的单侧公式与残差界
+
+最后给一个无需双向模拟的严格判据。以下 $U$ 恢复为通常的均匀变量，$S_0$ 仍在 $[1,2)$ 上取密度 $2/s^2$，未来按第 1 节的规则。记 $p=1+i\omega_1$，$R=\sum_{i\ge1} X_i$。则
+$$
+ \boxed{M_1=2\,\mathbb E[(U+R)^p-R^p].}                        \tag{S5}
+$$
+须先相减再取期望。证明时，$2CM_1$ 是 $Q$ 下 $1\le Z_{\rm all}&lt;2$ 的 $Z_{\rm all}^p$ 积分。按从当前日到正无穷的剩余和，将整簇的幂展开成逐日差。每项绝对值至多 $|p|X_i$，故可换序平移到 $P$ 下只取第 0 日的差。再按 $m_0=2^k$ 分层，差项乘 $2^{kp}=2^k$ 正好抵消质量中的 $2^{-k}$，且 $1\le 2^k Z_{\rm all}&lt;2$ 选中唯一一层。剩余系数为 $4C$，即得 (S5)。
+
+把 $R$ 截到未来 $h$ 步得 $R_h$。每份差项的绝对值至多 $|p|U$，相减后也至多 $2|p|(R-R_h)$。取两界几何平均，
+$$
+ |M_1-2\mathbb E[(U+R_h)^p-R_h^p]|
+ \le \frac{8\sqrt2 |p|}{3}\frac{\rho^{h+1}}{1-\rho}.
+$$
+在 $h=550$ 时小于 $5.2\times10^{-6}$。每个固定长度都可按字、模数层和提升枚举，再对 $U$ 分段用幂函数原函数积分，但直接枚举的规模过大。
+
+**另一种可审查的证书。** 令 $v=S_0\in[1,2)$，$a=\{3^{e_0}U\}\in[0,1)$，$z&gt;0$。给定 $v,a$ 后未来读数不再需要 $e_0,U$ 的其他信息。令
+$$
+ H(v,a,z)=\mathbb E[(z+R)^{i\omega_1}\mid v,a].
+$$
+定义一步算子 $T$。等概率抽 $e=0,1$，令 $A=3^e/2$，$q=2^{\lfloor\lg(Av)\rfloor}$，再均匀取 $0\le j&lt;2q$ 的整数，置
+$$
+ v&#x27;=Av/q,\qquad u&#x27;=(a+j)/(2q),\qquad
+ a&#x27;=\{3^e u&#x27;\},\qquad z&#x27;=z/q+u&#x27;,\qquad
+ TF(v,a,z)=\mathbb E F(v&#x27;,a&#x27;,z&#x27;).
+$$
+由于 $q^{i\omega_1}=1$，有 $TH=H$。在以下混合范数下，
+$$
+ \|F\|=\int_1^2\frac{dv}{\ell v}\int_0^1da\,
+    \sup_{z&gt;0}(z/v)^{1/2}|F(v,a,z)|,
+ \qquad \|TF\|\le\rho\|F\|.
+$$
+这里取关于 $z$ 连续、关于另外两元可测的函数。证明只用 $z&#x27;/v&#x27;\ge z/(Av)$。固定 $e$ 时，$v\mapsto v&#x27;$ 保持对数均匀测度，给定 $v$ 时均匀 $a$ 混合所有提升使 $u&#x27;$、$a&#x27;$ 也均匀。因而积分中剩下的系数恰为 $\mathbb E\sqrt A=\rho$。$H$ 本身未必属于这个范数空间，但 $H-z^{i\omega_1}$ 属于，因
+$$
+ |H-z^{i\omega_1}|\le\mathbb E\min(2,\omega_1R/z)
+ \le\sqrt{2\omega_1 v/z}\,\rho/(1-\rho).
+$$
+令
+$$
+ \mathcal J(F)=2p\mathbb E\int_0^U F(v,\{3^{e_0}U\},z)\,dz .
+$$
+则 $\mathcal J(H)=M_1$。任一使 $\|F-z^{i\omega_1}\|$ 有限的近似都满足
+$$
+ \boxed{|M_1-\mathcal J(F)|\le
+ \frac{8\ell |p|}{1-\rho}\|TF-F\|&lt;1485\|TF-F\|}
+                                                                    \tag{S6}
+$$
+（残差为零时右侧也取非严格不等号）。事实上 $\int_0^U z^{-1/2}\,dz\le2$，$\{3^{e_0}U\}$ 对每种 $e_0$ 都均匀，$2\sqrt v\,dv/v^2\le2\ell\,dv/(\ell v)$，再用收缩性即得。故只要给出 $|\mathcal J(F)|&gt;0.0003$、$\|TF-F\|&lt;2\times10^{-7}$ 的有向误差核验，就可脱离随机假设证明首频非零。这个范数允许 $a$ 与 $v$ 方向出现跳变，不需要逐点一致逼近取模边界。本文没有获得满足该界的有限证书。
+
+## 补充双边分摊核查
+## 2　双边极限测度与分摊
+
+超越日标记与按总量分摊使用相同的双边路径模型，标记规则不同。写 $s_0=8A_0y_0$，从 $Cdy_0/y_0^2$ 换元给出 $8CA_0\,ds_0/s_0^2$，公平的 $e_0$ 因乘数权变成奇率 $3/4$。令 $P$ 为形状稿第 2 节的平移不变测度。限制 $s_0\ge2$ 得质量 $4C$，条件密度为 $2/s_0^2$。再限 $X_0\ge v$ 得质量 $4CB$。故 $vP(X_0\ge v)=L(v)$，并且
+$$
+\mathbb P_v(A)=\frac{P(A,\ X_0\ge v)}{4CB},\qquad
+\nu_c(E)=cP(X_0/c\in E),\quad E\subset(0,\infty)
+$$
+这里 $A$ 为路径事件，$E$ 为高度集。后式使《总和涨落》式 (8) 的补偿项与形状稿的逐日分摊完全一致。
+
+反向核可由均匀测度换元直接见到。若前一日模数为 $m$、位为 $e$，后一日模数为 $M$，则均匀 $x\in[0,m)$ 给出 $a=[3^ex]_m$ 均匀，且 $\lfloor 3^ex/m\rfloor$ 在 $3^e$ 个整数上均匀、与 $a$ 独立。再独立取 $2M/m$ 个提升之一，$y=(a+jm)/2$ 在 $[0,M)$ 均匀。给定 $y$ 则 $a=[2y]_m$，故逆核正是稿中公式。结合高度换元便证 $P$ 平移不变。
+
+高度最大日锚定 $Q$ 与按末次超越锚定给出相同的簇积分。对任何非负、平移不变的路径函数 $G$，
+$$
+\int G\mathbf1_{\{\exists i:X_i\ge v\}}\,dQ
+=\int G\mathbf1_{\{X_0\ge v,\ X_j&lt;v\ (j&gt;0)\}}\,dP .
+$$
+这是因为 $Q$ 下的每条非空超越路径恰有一个末日。两边取 $G=1$ 的值均为 $\lambda(v)/v$。按超越日标记时每簇贡献其大小倍的质量，从而得到簇稿式 (1)。若按总和分摊，每日贡献 $X_i$ 的权重，这解释了形状稿的密度 $2u$，也排除了将两种抽样混用的风险。
+
+形状稿的 $B_c(f)$ 取 $h\to\infty$ 时，原点项被 $2\mathbf1_{\{X_0&gt;c\varepsilon\}}$ 控制。转到 $Q$ 后，展开整簇的逐项差由 $2\#\{i:X_i&gt;c\varepsilon\}$ 控制，积分有限。由此得到 (S1)。在 $D&gt;1$ 时小跳补偿的层数正是
+$$
+\#\{k:2^kU\le c&lt;2^k Z\}
+=\lfloor\lg(c/U)\rfloor-\lfloor\lg(c/Z)\rfloor .
+$$
+取负号与 (S3) 一致。余项由 $1\wedge D^2$ 控制，所以补偿极限未留下独立高斯部分。
+
+绝对连续性论证应固定《极值折点》式 (1) 的相容整代表余类。各有限段的余类给定高度、字后与 $U$ 独立，按可除性取一致族，加权 $2U$ 后仍独立。用 $J$ 表示这族余类时，每项只需对应的有限余类，无需假设存在一枚普通整数同时满足无穷多同余式。每个回绕函数变差至多 $2\gamma_i+m_i$，故导数测度的奇异部分只含可数点质量。几乎处处普通导数为 $\sum\gamma_i\ge1$，分层得到可数个具有 Lipschitz 逆的限制，足够推出绝对连续。单凭此处结论推不出首频非零。
+
+## 残差与统计模型核查
+## 5　形状检验、误差与随机证据边界
+
+式 (S2) 由 Lévy 测度唯一性与圆周 Fourier 唯一性得到。$K$ 的 Fourier 系数经 Laplace 换序后剩下 $\int_0^\infty s^{i\omega_j}/(1+s^2)\,ds$，换序的绝对积分有限。式 (S4) 的系数无零点。若有旋转对称，按 (S3) 作差的符号为 $2C\lg r-D_r(c)$。稿中选出的 $c$ 满足 $1&lt;c&lt;rc&lt;2$，这使原律相同与只差平移两种“存在一对”的命题等价。没有由某一对形状等价就推断同一对原律必相等。
+
+式 (S5) 中复幂按正实底定义，补 $0^p=0$。在整簇总量位于 $[1,2)$ 时，按日期展开的差项绝对和至多 $|p|Z_{\rm all}$，其 $Q$ 积分至多 $2C|p|$。在 $P$ 下分层，每条归一化路径仅有一个 $k$ 满足 $1\le2^kZ_{\rm all}&lt;2$，因此可换序。切勿把最终两大项的期望拆开。残差法用 $\|F-H\|\le\|TF-F\|+\rho\|F-H\|$，仅对差函数使用收缩性。重算 $h=550$ 的误差上界约 $5.10578\times10^{-6}$，(S6) 常数约 $1484.128$。尚无达到文末要求的有向误差证书。
+
+高值保护触发时程序该次记零，分母保持原样，可由高值坏事件覆盖。每条样本读出的字节数可变。若各线程字节流按模型相互独立且字节独立均匀，一个样本只消耗截至有限停时的字节，拒绝循环几乎必然结束，未读尾流与已用前缀独立。对各次样本重复此论证，即可对各次有界浮点投影应用 Hoeffding。先界这些单次投影的平均，再以确定性的 $10^{-8}$ 覆盖各线程浮点累加及汇总。探索批选择方向无妨，前提是确认批独立，方向和样本量在确认批前固定。汇总数值与计算规则并不能单独证明抽样独立性或预先选定的时间顺序。
+
+重算截断界约 $3.24992\times10^{-6}$，高度及取整坏事件的投影误差合计约 $3.92652\times10^{-6}$，好事件正数累加与取对数前总量误差界约 $9.54140\times10^{-6}$。加上高值保护、三角多项式与汇总后仍在 $3\times10^{-5}$ 内。以稿中向下取的均值 $0.0012428795$ 重算，单侧置信下界为 $0.0002531743\ldots$，零假设下的 Hoeffding 上界为 $6.81688\times10^{-20}$。两者均以理想随机源和明示浮点模型为条件。首频非零仍缺确定性证明。形状两两不同与无法用任何确定性中心消去相位，应分别保留相应的充分条件。
+
+报告的核对下界为0.0002531743，零假设下单侧 Hoeffding 上界为 $6.81688\times10^{-20}$。这些概率量均以确认设计、理想随机源和浮点模型为条件。</p>
+<h2>Limitations</h2><p class="plain">严格结论包括等价判据、漂移、绝对连续性和残差误差界。是否 $M_1\ne0$ 目前只有明示模型下的统计证据；未取得满足残差条件的有限有向误差证书，未独立核验随机源、编译器或预先选定的历史顺序。频率学置信界不是后验概率，不能当作确定性非零证明。若有任一非零正频率即可排除所有确定性中心，但要分离每一不同相位需要无非平凡圆周对称，例如 $M_1\ne0$。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Fourier criterion · Levy measure · Monte Carlo evidence · residual certificate · semistable laws · shape separation</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/integer-window-phase-atoms/" class="">https://esythium.github.io/math/research/arithmetic-observations/integer-window-phase-atoms/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/integer-window-time-extremes/" class="">https://esythium.github.io/math/research/arithmetic-observations/integer-window-time-extremes/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/stationary-window-quantiles/" class="">https://esythium.github.io/math/research/arithmetic-observations/stationary-window-quantiles/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/window-clusters-semistable-sums/" class="">https://esythium.github.io/math/research/arithmetic-observations/window-clusters-semistable-sums/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T23:46:11Z">2026-12-27T23:46:11Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7df57952706dec842161d53765de52ded27c12ffe5f83f294aa1700950223dab</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
