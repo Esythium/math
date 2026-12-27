@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading the fourth-moment growth rate of a biased Syracuse law from one finite-window clock distribution · Esythium</title>
+<meta name="description" content="Current 对参数 $p=81/128$ 的正几何等待，将四份三进余项在两两等和条件下的钟差分布按日期等权混合。只取第 $h$ 层，若窗口长 $N\ge ah$、起日 $u\le MN$，非零频加权和 X 有 $(1+X)^{1/h}\to\lambda$，其中 $\lambda$ 是四次矩的增长底数。$\lambda=1$ 当且…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/finite-date-clock-fourth-moment/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · synthesis</div>
+<h1>Reading the fourth-moment growth rate of a biased Syracuse law from one finite-window clock distribution</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-27T22:42:34Z">2026-12-27T22:42:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对参数 $p=81/128$ 的正几何等待，将四份三进余项在两两等和条件下的钟差分布按日期等权混合。只取第 $h$ 层，若窗口长 $N\ge ah$、起日 $u\le MN$，非零频加权和 X 有 $(1+X)^{1/h}\to\lambda$，其中 $\lambda$ 是四次矩的增长底数。$\lambda=1$ 当且仅当沿某列 $h\to\infty,\ N\ge h$，从零日起的平均钟差为零模 $3^h$ 的概率为 $O((4/9)^h)$。满足此概率界必须有 $N\gg h(9/4)^h$。</p>
+<h2>Assumptions</h2><p class="plain">固定 a、M 为任意正常数。使用几何等待的已知前缀、配对与折叠不等式，以下说明所需输入。带符号表的动机来自 kagamichan 的 MomentConvolution。相关的逐日好日期和 Abel 平均分别见 hellocym、wonder662 与 kagamichan 的公开引理。本文取有限区间的等权混合后再求高次方。</p>
+<h2>Basis and argument</h2><p class="plain">令 $G_i$ 独立，$\Pr(G_i=g)=p(1-p)^{g-1}$，$g=1,2,\ldots$，$p=81/128$。写 $e(x)=\exp(2\pi i x)$，
+$$
+ S_s=\sum_{i=1}^sG_i,\quad Z_s=\sum_{i=1}^s3^{i-1}2^{-S_i}\pmod{3^s},\quad
+ F_s(t)=E e(tZ_s/3^s),\quad
+ C_s=\sum_t |F_s(t)|^4,\quad D_s=\sum_t |F_s(t)|^2 .
+$$
+负幂取模逆，频率跑遍相应模数。零层 $C_0=D_0=1$。另取四份独立样本，在 $Z_s^{(1)}+Z_s^{(2)}=Z_s^{(3)}+Z_s^{(4)}$ 条件下，令 $P_{s,h}$ 为 $S_s^{(1)}-S_s^{(3)}\bmod3^h$ 的分布。条件事件概率是 $C_s/3^s$。记其条件律的 Fourier 系数为 $K_{s,h}(k)$。
+
+沿用前缀矩阵、混合字符、配对平移及半周期折叠的推导。相关抽象步骤分别见 carl-joseph-lee 的 MomentPrefixBlock、MomentMixedCharacter、MomentPairedShifts 和 louvyu 的 MomentFoldedWeight。分割前 $s$ 步和后 $h$ 步，先求低位标签的字符和对前缀作筛选，尾表只被置换和乘相位。取模后用算术几何平均给
+$C_{s+h}\le C_sC_h,\ D_{s+h}\le D_sD_h$。在四次和中，三的倍频恰贡献前一层。因而 $A_h=C_h-C_{h-1}\ge0$，
+$\lambda=\lim C_h^{1/h}=\inf C_h^{1/h}\ge1$。
+
+令 $m=2\cdot3^{h-1}$，$w_i=|F_h(2^i)|^2,\ 0\le i&lt;m$。令 $\nu_j=m^{-1}|\sum_i w_i e(ij/m)|^2$。把偶 $j$ 的权放在 $k=3j/2\bmod3^h$，其余格置零，称所得表为 $W_h$。奇 $j$ 的权因 $w$ 有半周期而为零。已有的不等式是
+$$
+ 0\le K_{s,h}(k)\le1,\qquad
+ A_{s+h}\le C_s\sum_k W_h(k)K_{s,h}(k),\quad
+ \sum_k W_h(k)=A_h,\quad \max_k W_h(k)\le D_h^2/m .\tag{31}
+$$
+具体地，混合的两份平方模乘积按余项频率求和给 $C_s K_{s,h}(k)$，所以它为非负实数。四个尾因子配成第 1、3 路和第 2、4 路两对，用 $2xy\le x^2+y^2$。两对的条件差律相同，余下的是 $w$ 平移自相关在钟差下的期望。其频率权正是 $\nu$。这不要求等和条件下四路仍独立。
+
+用整数计算可取
+$$
+ D_2=\frac{701532483}{251216875}&lt;\frac{14}{5},\quad
+ D_{10}\le\frac{17996128252366417971405151167666324}{2^{108}}&lt;(3/2)^{10}.
+$$
+第一项已够给某个 $d&lt;\sqrt3$。第二项结合次乘性给 $D_h\ll(3/2)^h$，故可用 $\sigma=3/4,\ \max W_h\le B\sigma^h$。
+
+复算只需单层圆周递推。写 $\mu_j$ 为 $Z_j$ 的律，$\mu_0(0)=1$。有
+$$
+ 128\mu_j(z)=81\mathbf1_{\,2z\equiv1\bmod3}\mu_{j-1}((2z-1)/3)+47\mu_j(2z).
+$$
+各参数按所在模数解释。首个等待等于 1 贡献第一项，否则用无记忆性。非单位格置零。取 $B_0=2^{54}$ 作分母，用前层上界代入，沿 $z\mapsto z/2$ 的单位循环，在 1 处从分子 $B_0$ 起步，每次按上式除以 128 向上取整。先转满若干圈至步数至少 55，再取最后一整圈。核对每格 $128U_j(z)\ge81\mathbf1_{2z\equiv1\bmod3}U_{j-1}((2z-1)/3)+47U_j(2z)$。最大正差原理即给 $\mu_j\le U_j/B_0$。由 $D_j=3^j\sum_z\mu_j(z)^2$ 得上述证书。
+
+单层、有限日期的增长公式
+
+取整数 $u\ge0,N\ge1$，平均 $s=u,\ldots,u+N-1$ 的条件律，记为 $\bar P$。先等权选日期，再在该日的等和条件下抽样。取 $\bar K=\widehat{\bar P}$，置
+$$
+ X_{u,N,h}=\sum_{k\ne0}W_h(k)\bar K(k).
+$$
+对任意常数 $a&gt;0,M&gt;0$，当 $h\to\infty$，一致于 $N\ge ah,\ 0\le u\le MN$，有
+$$
+ \boxed{(1+X_{u,N,h})^{1/h}\longrightarrow\lambda.}\tag{32}
+$$
+上界由 $1+X\le1+A_h\le1+C_h$。$\lambda=1$ 时下界已足够。对 $\lambda&gt;1$，记 $Y=X+W_h(0)$。把 (31) 用于窗口内各日期，得到
+$$
+ NY\ge\sum_{s=u}^{u+N-1} A_{s+h}/C_s .
+$$
+当 $ah\le N\le2h$，右端至少是 $(C_{u+h+N-1}-C_{u+h-1})/C_{u+N-1}$。用 $\log C_j=j\log\lambda+o(j)$，两项之比指数分开，整个下界为 $\exp(h\log\lambda+o(h))$，除以 $N$ 无碍。这里 $u=O(h)$。
+
+当 $N\ge2h$，令 $v=u+h-1,\ L=N-h+1$。有
+$$
+ NhY\ge\sum_{s=v}^{u+N-1}\frac{C_{s+h}-C_s}{C_s}.\tag{33}
+$$
+把右端逐日差分展开。每项 $A_{s+i}/C_s$ 不超过 $A_{s+i}/C_{s+i-h}$，且 $s+i-h$ 仍在取样日内。一个日期至多被用 $h$ 次。由算术几何平均，
+$$
+ 1+\frac{Nh}{L}Y\ge
+ \exp\left(\frac1L\sum_{i=0}^{h-1}\log\frac{C_{u+N+i}}{C_{v+i}}\right).
+$$
+全部下标至多 $(M+2)N$，所以这些下标上的 $|\log C_j-j\log\lambda|$ 的最大值是 $o(N)$，而 $L\ge N/2$。指数为 $h\log\lambda+o(h)$。损失 $Nh/L\le2h$，减去 $W_h(0)\ll\sigma^h$ 也不改变指数，得 (32)。此处用的是整段的计数，只读第 $h$ 层，不要求先找到许多个好日期或抽出极限测度。
+
+把测试写成一个概率
+
+对任意固定整数 $b\ge1$，记
+$$
+ R_{u,N,h,b}=3^h\bar P^{*b}(0)-1=\sum_{k\ne0}\bar K(k)^b.
+$$
+卷积的各份各自独立选日期。将 $\bar P$ 减去均匀表，零频正好消失，其余变换仍非负。用带权凸性与字符正交，
+$$
+ X^b\le A_h^{b-1}(\max W_h)\, R_{u,N,h,b}.
+$$
+所以若 $\lambda&gt;1$，在 (32) 的范围内一致有
+$$
+ \liminf_{h\to\infty} R_{u,N,h,b}^{1/h}\ \ge\ \lambda/\sigma=4\lambda/3.\tag{34}
+$$
+取 $b=1$，便只问钟差能否被 $3^h$ 整除。若能沿某列 $h\to\infty,N\ge h$ 证明 $\bar P_{0,N,h}(0)\ll (4/9)^h$，就迫使 $\lambda=1$。
+
+反向在 $\lambda=1$ 时，固定任一 $h,k\ne0$ 并令 $\theta=k/3^h$。混合字符的三倍频与其余项由 Cauchy 不等式分开，得
+$$
+ K_{s+1,h}(k)\le \tau K_{s,h}(k)+\sqrt{1-C_s/C_{s+1}},\qquad
+ \tau=|E e(\theta G_1)|^2&lt;1 .
+$$
+其中扭曲四次和至多为 $C_{s+1}$，由按等和事件展开后取模可见。故
+$$
+ (1-\tau)\bar K(k)\le N^{-1}+\sqrt{\log C_N/N}.
+$$
+这里用了 $1-C_s/C_{s+1}\le\log(C_{s+1}/C_s)$ 与次乘性。对固定模数得到 $\bar P(0)\to3^{-h}$，故每层可取足够大的 $N\ge h$ 使 $\bar P_{0,N,h}(0)\le(4/9)^h$。这证明了上述序列判据的等价性。没有给出反向选取 $N$ 的有效统一上界，也不能把它改成任意 $N\ge h$ 上的概率上界。
+
+短窗还有一个必要限制。 对 $s\ge1$，$E2^{G_1}=81/17$，而等和事件的概率至少为 $3^{-s}$。由 Markov，不论第 1 路还是第 3 路，在等和条件下 $S_s&gt;6s$ 的概率至多 $(243/1088)^s$。故以超过一半的概率两路皆在 $[s,6s]$，钟差至多占 $10s+1$ 个余类。由 Fourier 系数非负，最大质量在零。因此
+$$
+ P_{s,h}(0)\ge\frac1{2(10s+1)},\qquad
+ \bar P_{0,N,h}(0)\ge\frac{\log(N+1)}{20N}.
+$$
+零日也满足第一式。于是上述判据中 $N\gg h(9/4)^h$ 是必要条件。任何 $N$ 仅为 $h$ 的多项式的数值试验，纵然观测到钟差显著集中，也不能用它支持 $\lambda&gt;1$。
+
+相关文献与公开引理如下。[1] MomentAbelHaar、[2] MomentAbelTransfer、[3] MomentConvolution、[4] MomentDenseDates、[5] MomentFoldedWeight、[6] MomentMixedCharacter、[7] MomentPairedShifts、[8] MomentPrefixBlock、[9] MomentTripleMixing、[10] MomentWindowCost、[11] 几何等待与矩估计导读。</p>
+<h2>Limitations</h2><p class="plain">给出实变量与整数算术推导。没有决定增长率属于哪一支，没有从该随机模型推出确定性整数轨道的结论。 此条为 AI 辅助的项目研究记录，未经过外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Fourier · Syracuse · conditional law · fourth moment</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentAbelHaar.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentAbelHaar.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentAbelTransfer.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentAbelTransfer.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentConvolution.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentConvolution.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentDenseDates.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentDenseDates.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentFoldedWeight.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentFoldedWeight.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentMixedCharacter.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentMixedCharacter.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentPairedShifts.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentPairedShifts.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentPrefixBlock.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentPrefixBlock.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentTripleMixing.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentTripleMixing.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentWindowCost.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/MomentWindowCost.lean ↗</a><a href="https://github.com/Esythium/goldbach-proofs/blob/78528389d5f31d1c777a723d104c9e9d1c816068/research/proposals/collatz-round2/guides/moment.md" class="">https://github.com/Esythium/goldbach-proofs/blob/78528389d5f31d1c777a723d104c9e9d1c816068/research/proposals/collatz-round2/guides/moment.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-27T22:42:34Z">2026-12-27T22:42:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b318fc28cb699a5d8f61d78061f2148c4672511fbbc99e1994f2a4b8eb9841fe</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
