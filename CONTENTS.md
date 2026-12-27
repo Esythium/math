@@ -8,6 +8,7 @@ ID | PDF | Source | Pages | Prior reference
 | C04 | [An Effective Discrepancy Bound for Positive Collatz Cycles](preprints/C04/C04.pdf) | [TeX](preprints/C04/span.tex) | 11 | [record](https://github.com/Esythium/collatz-cycle-span/blob/0df8c7ed821b18d6a9b1e62318e73d9382d4192e/Collatz-Span.pdf) |
 | C05 | [Additive energy and parity entropy of Collatz orbit segments](preprints/C05/C05.pdf) | [TeX](preprints/C05/power.tex) | 10 | research draft |
 | G03 | [A uniform gap between reflected Liouville values and completely multiplicative phases](preprints/G03/G03.pdf) | [TeX](preprints/G03/paper.tex) | 19 | research draft |
+| T01 | [Tight Degenerations and the Minimum Asymptotic Subrank of Three-Tensors](preprints/T01/T01.pdf) | [TeX](preprints/T01/paper.tex) | 19 | preprint |
 
 ## Reading guide
 
@@ -19,6 +20,7 @@ ID | PDF | Source | Pages | Prior reference
 - **G01** · [When three visible factors do not determine prime pairs](computations/G01/README.md). A finite counterexample and executable check.
 - **G02** · [Residue-class bias](lean/README.md). Conditional analytic tail and an unfinished finite certification problem.
 - **G03** · [A uniform gap for reflected Liouville values](preprints/G03/G03.pdf). Theorem 1.1 gives a fixed gap from modulus one for every sufficiently large integer, uniformly over completely multiplicative phases. Corollary 1.2 concerns all four ordered sign patterns on the full interval. The result gives no bound for prime pairs.
+- **T01** · [Minimum asymptotic subrank](preprints/T01/T01.pdf). Theorem 1.1 gives the minimum over every field when all three flattening ranks are at least *r*. Theorem 1.2 classifies equality, and Corollary 1.3 identifies the least value above three. An [optional script](computations/T01/verify.py) checks the numerical enclosures and finite inequalities.
 
 ## Public contributions
 

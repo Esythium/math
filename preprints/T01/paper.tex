@@ -1,0 +1,1609 @@
+% Standalone source. Run pdfLaTeX until the references and contents stabilize.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=30mm,right=30mm,top=27mm,bottom=28mm,headheight=12pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdfa]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\urlstyle{same}
+\newcommand{\PaperTitle}{Tight Degenerations and the Minimum Asymptotic Subrank of Three-Tensors}
+\newcommand{\PaperShortTitle}{Minimum asymptotic subrank of three-tensors}
+\newcommand{\PaperAuthor}{Esm}
+\hypersetup{colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},
+ urlcolor={blue!50!black},pdfauthor={\PaperAuthor},pdftitle={\PaperTitle},
+ pdfsubject={Sharp lower bounds, tight degenerations and equality cases over arbitrary fields},
+ pdfkeywords={asymptotic subrank, tensor degeneration, null algebra, slice rank, entropy},
+ pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\emergencystretch=1em
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\overline{\F}}
+\newcommand{\aq}{\widetilde Q}
+\newcommand{\sr}{\operatorname{SR}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\base}{\log_2}
+\newcommand{\bp}{\boxtimes}
+\title[\PaperShortTitle]{\MakeUppercase{Tight Degenerations and the Minimum\\
+   Asymptotic Subrank of Three-Tensors}}
+\author{\PaperAuthor}
+\date{December 26, 2026}
+\keywords{Asymptotic subrank, flattening rank, tight support, null algebra, slice rank}
+\begin{document}
+\begin{abstract}
+How small can the asymptotic subrank of a three-tensor be if each
+flattening has rank at least \(r\)? Over every field the minimum is
+attained by the multiplication tensor of the \(r\)-dimensional null
+algebra. It equals \(2\sqrt{r-1}\) for \(r\ge5\). For \(r=4\)
+the minimum is \(3.388285999080\ldots\), the least attainable value
+strictly above three across all formats. After removing unused dimensions, we classify the minimizers
+over the ground field. For \(r=3,4\) the null algebra is unique up to
+equivalence and permutation of factors. For \(r\ge5\), equality holds exactly when
+two factors have dimension \(r\) and a common row and column cover every
+slice in the remaining direction. These minimizers form
+\(2r-1\) equivalence classes. The proof constructs a tight degeneration
+preserving every one-factor flattening rank in arbitrary order,
+then bounds marginal entropies using edge covers of tripartite
+hypergraphs.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+A matrix of rank \(r\) contains a diagonal of size \(r\) after row and
+column operations. For a three-tensor, the three matrix flattenings
+give upper bounds on the size of a diagonal obtainable by independent
+linear maps. How much of a diagonal do these ranks guarantee in large
+tensor powers? We determine the sharp bound and all cases of equality.
+
+\subsection{Conventions}
+All spaces are finite-dimensional over a field \(\F\) with
+algebraic closure \(\K\).
+Write \(T\in A\otimes B\otimes C\), and let \(r_A\) be the rank
+of the map \(A^\vee\to B\otimes C\) given by contraction. Its image
+is the space of \(A\)-slices. Define \(r_B,r_C\) cyclically and set
+\(\rho(T)=\min(r_A,r_B,r_C)\). The tensor is \emph{concise} if
+\(r_A=\dim A\) and likewise in the other factors. Restricting the
+ambient spaces to the annihilators of the contraction kernels gives
+the concise representative. We always discard unused dimensions
+before comparing tensors. Equivalence allows independent changes of
+basis and, throughout the classification, permutations of the factors.
+
+A \emph{restriction} of \(T\) is its image under a tensor product of
+linear maps. Put \(\Delta_s=\sum_{i=1}^s e_i\otimes e_i\otimes e_i\).
+The subrank \(Q(T)\) is the largest \(s\) for which \(\Delta_s\)
+is a restriction. Write \(\bp\) for the tensor product with like
+factors grouped together. The asymptotic subrank is
+\[
+ \aq(T)=\lim_{n\to\infty} Q(T^{\bp n})^{1/n}
+       =\sup_{n\ge1} Q(T^{\bp n})^{1/n}.
+\]
+For \(T\ne0\) this follows from supermultiplicativity and the upper
+bound \(\rho(T)^n\). Both quantities vanish for the zero tensor.
+The slice rank \(\sr(T)\) is the least number of summands needed to
+write \(T\) as a sum of tensors, each of flattening rank one in some
+direction. This direction may vary with the summand.
+
+\subsection{The extremal value}
+Let \(D=r-1\). In bases indexed from \(0\) to \(D\), put
+\begin{equation}\label{eq:null}
+ Z_r=e_0\otimes e_0\otimes e_0+
+ \sum_{i=1}^D(e_i\otimes e_0\otimes e_i+e_0\otimes e_i\otimes e_i).
+\end{equation}
+Using dual bases in the inputs, this is multiplication in the null
+algebra \(\F\oplus\F^D\), with unit \(e_0\) and all products within
+\(\F^D\) zero. All three flattenings have rank \(r\).
+Use base-two entropy, with \(0\log 0=0\), and write
+\[
+ h(x)=-x\base x-(1-x)\base(1-x),\qquad
+ L_D(x)=h(x)+x\base D\quad(D\ge1).
+\]
+
+\begin{theorem}[Minimum]\label{thm:min}
+For every field \(\F\) and every integer \(r\ge1\),
+\begin{equation}\label{eq:min}
+ \min_{\rho(T)\ge r}\aq(T)=\aq(Z_r)=q_r,\qquad
+ q_r=
+ \begin{cases}
+  1 & r=1,\\
+  2^{L_D(t_D)} & 2\le r\le4,\\
+  2\sqrt D & r\ge5.
+ \end{cases}
+\end{equation}
+For \(1\le D\le3\), \(t_D\) is the unique solution in \(0<t<1/2\) of
+\(L_D(t)=L_D(2t)\). The minimum is unchanged under either condition
+\(\rho(T)=r\) or \(r_A=r_B=r_C=r\).
+\end{theorem}
+
+In particular \(q_2=3/2^{2/3}\), \(q_3=2.683446398538\ldots\),
+\(q_4=3.388285999080\ldots\) and \(q_5=4\). The crossing in
+\eqref{eq:min} gives the exact constants. We give rational enclosures
+in Section~\ref{sec:values}.
+
+\begin{theorem}[Equality]\label{thm:eq}
+Let \(T\ne0\) be concise and \(r=\rho(T)\). Then \(\aq(T)=q_r\)
+precisely in the following cases, up to permutation of factors.
+\begin{enumerate}
+\item If \(r=1\), every such tensor attains equality.
+\item If \(r=2\), the format is \(2\times2\times2\) and the
+slice pencil \(xM+yN\) has determinant with a double projective
+root over \(\K\). Equivalently, \(T\) becomes equivalent to
+\(Z_2\) over \(\K\).
+\item If \(r=3\) or \(4\), the tensor is equivalent to \(Z_r\) over \(\F\).
+\item If \(r\ge5\), then \(\dim B=\dim C=r\) and there exist
+lines \(B_0\subset B\) and \(C_0\subset C\) over \(\F\) such that
+\begin{equation}\label{eq:cover}
+ T\in A\otimes(B_0\otimes C+B\otimes C_0).
+\end{equation}
+There are \(2r-1\) equivalence classes in this case, exactly two
+of format \(r\times r\times r\).
+\end{enumerate}
+\end{theorem}
+
+Thus in suitable bases the \emph{same} row and column cover every
+\(A\)-slice in \eqref{eq:cover}. The value alone need not determine
+the minimum flattening rank. For example, \(\Delta_4\) and \(Z_5\)
+both have asymptotic subrank four.
+
+\begin{corollary}[The gap above three]\label{cor:gap}
+Over any field, among three-tensors of all formats, the least
+asymptotic subrank greater than \(3\) is \(q_4\), attained only by
+\(Z_4\) up to equivalence. The same statement holds separately for
+the lower and upper limits of \(\sr(T^{\bp n})^{1/n}\).
+\end{corollary}
+
+At fixed \(\rho(T)=r\), both the lower and the upper limit have
+the same minimum and the same minimizers as \(\aq\)
+(Corollary~\ref{cor:slice}).
+
+\subsection{Prior work}
+Strassen's theory of the asymptotic spectrum
+\cite{Str88,Str91} supplies both the tight-support formula and the
+classical null-algebra examples. For the latter see
+\cite[\S6]{Str91}, \cite[Example~2.5]{BCLSZ25} and
+\cite[Lemma~2.4]{GZ25}. Bri\"et, Christandl, Leigh, Shpilka and
+Zuiddam \cite[Theorems~1.8 and~1.9]{BCLSZ25} proved a general lower
+bound \(\rho(T)^{1/3}\) and a square-root bound in the symmetric case.
+They raised the question of optimality and pointed to the null
+algebra. Theorem~\ref{thm:min} shows that this example gives the
+sharp general bound, with the small-dimensional values in
+\eqref{eq:min}.
+
+The first thresholds come from Christandl, Gesmundo and Zuiddam
+\cite[Theorem~6.1 in the arXiv version]{ChristandlGZ23} and
+Gesmundo and Zuiddam \cite[Section~2]{GZ25}. In particular, the
+bounds at \(r=2,3\) are known, using scalar extension for the
+numerical statement when necessary. The argument of
+\cite[Lemmas~3.1--3.4]{GZ25} also treats higher dimensions when
+two directions each admit a slice of matrix rank at least \(r\).
+A lower bound on the dimension of a matrix space alone does not
+ensure such a slice.
+
+Liu \cite[Theorems~1.1--1.2 and Remark~1.5]{Liu} established the
+geometric uniqueness at \(q_3\), determined its successor over
+algebraically closed fields and explained why uniform functional
+weights give \(2.68664\ldots\) instead of \(q_3\). See also
+\cite[Propositions~2.7, 4.1 and~4.2]{Liu} for the calculation
+and related normal forms. Singh \cite[Theorem~1.1]{SinghTen}
+lists the first ten values, counting zero, through
+\(1+3/2^{2/3}\) over arbitrary fields. Corollary~\ref{cor:gap}
+concerns a different interval and leaves the ordering between
+that threshold and \(3\) undetermined here. For the family in
+\eqref{eq:cover}, Singh \cite[Theorem~4.1]{SinghSpectrum}
+already gives the value \(2\sqrt D\) over \(\mathbb C\) for
+\(D\ge4\), allowing arbitrary overlap of the two families of
+vectors in \eqref{eq:normal}. Here we also prove that every minimizer for \(r\ge5\)
+has that form and determine the two covered dimensions.
+
+\subsection{Strategy}
+Section~\ref{sec:tight} constructs a degeneration preserving
+conciseness and making the support tight, in every order and over
+the given field. Section~\ref{sec:entropy} explains how entropy
+bounds for several such supports can be combined using ordinary
+restrictions. In Section~\ref{sec:bound} the problem becomes one
+about covering the vertices of a linear tripartite hypergraph.
+The estimate for bounded dimensions is proved in
+Appendix~\ref{sec:appendix}. For large dimensions we cover two
+parts at a time, choosing the parts according to the weights in
+a minimax problem.
+
+A cover of a degeneration need not lift to the original tensor.
+We therefore prove in Appendix~\ref{sec:ranktwo} that a minimizer
+with \(r\ge3\) already has a direction in which every contraction
+has matrix rank at most two. Appendix~\ref{sec:class} recovers the
+common row and column, descends them to the ground field and
+finishes the classification.
+
+\section{A tight degeneration preserving all local ranks}\label{sec:tight}
+
+In fixed bases the \emph{support} of a tensor is the set of index
+tuples with nonzero coefficient. It is \emph{tight} if one can
+label the basis vectors in each factor by integers, injectively
+within each factor, so that the labels sum to zero on every
+support tuple. More generally, if the sum is nonnegative on the
+support, the terms of sum zero form the \emph{initial tensor}.
+This is a degeneration by diagonal maps multiplying the coordinates
+by powers of a formal Laurent indeterminate. Labels in an intermediate step
+may coincide.
+
+Concise degenerations also occur in factorizations of degenerations
+through restrictions. See Chang, Gesmundo and Zuiddam
+\cite[Theorem~2.1 and Corollary~2.2]{ChangGZ26} and Jagie\l{}\l{}a and Jelisiejew
+\cite[Theorem~2.4 and Lemma~2.6]{JJ26}. Here we start with a
+single tensor and construct the labels and bases simultaneously.
+The preservation statement concerns the one-factor flattenings.
+It imposes no condition on the ranks of other bipartitions.
+
+\newpage
+\begin{theorem}\label{thm:tight}
+Let \(d\ge2\) and let \(T\ne0\) be a concise tensor of order \(d\)
+over \(\F\) with factor dimensions \(r_1,\ldots,r_d\). Put
+\(N=\sum_i r_i\). There are bases over \(\F\) and injective
+integer labels in each factor for which all support sums are
+nonnegative and the initial tensor is concise. The absolute
+values of the labels can be bounded by
+\[
+             \frac{(d(d-1)+1)^{N-d}-1}{d}.
+\]
+\end{theorem}
+
+\begin{proof}
+In any order, conciseness means injectivity of each single-factor
+contraction map. Regard \(T\) as a multilinear form on the dual spaces and choose
+bases in these input spaces. The corresponding dual bases give
+the stated tensor coordinates. Start with all labels zero.
+At the beginning of each round the current initial form \(S\)
+is concise and every other nonzero entry of \(T\) has positive
+total label. Partition each input basis into blocks of equal
+label. We will refine at least one block while keeping the
+current partition as a coarsening.
+
+\smallskip\noindent
+\emph{A two-entry subarray.}
+Suppose a block spans a space \(V\) of dimension at least two.
+For a word \(s\) consisting of one basis vector in each of the
+other inputs, let \(\ell_s\in V^\vee\) be the contraction of
+\(S\) restricted to \(V\). These functionals span \(V^\vee\)
+by conciseness. Choose an independent pair \(\ell_s,\ell_t\)
+minimizing the number of positions where \(s,t\) differ.
+Any other word formed by choosing between their letters at
+each position is closer to both words. Its functional lies
+in both \(\F\ell_s\) and \(\F\ell_t\), so is zero.
+
+Choose \(v_0,v_1\) in \(V\) on which \(\ell_s,\ell_t\) give
+the two coordinate functionals, and extend to a basis of \(V\).
+Mark \(v_0,v_1\) and all letters of \(s,t\). The subarray of
+\(S\) on the marked vectors has just the two entries
+\((v_0,s),(v_1,t)\). They differ in at least two positions,
+so the marked subarray is concise in all its factors, including
+those of dimension one.
+
+\smallskip\noindent
+\emph{Auxiliary labels.}
+Give \(v_0,v_1\) auxiliary labels \(0,1\). In one other input
+where the words differ, give their respective letters \(0,-1\).
+Give every remaining marked vector label zero and every unmarked
+vector label one. On \(S\) the auxiliary sums are nonnegative.
+Indeed, a negative summand can occur in only one input, and
+the two marked entries have sum zero.
+
+Let \(S'\) be the part of \(S\) of auxiliary sum zero. If a
+contraction kernel of \(S'\) is nonzero, it contains a nonzero
+vector homogeneous for both the old and the auxiliary labels.
+For each fixed word in the other inputs, a nonzero entry of
+\(S'\) determines both labels of the missing letter. Thus each
+homogeneous component of a kernel vector is again in the kernel.
+No nonzero kernel vector lies in the span of the marked vectors
+in that input, by restriction to the marked subarray. Within a
+single joint block we can therefore keep every marked basis
+vector fixed and make the chosen kernel vector a basis vector.
+Such a change preserves the joint homogeneous components and
+leaves the marked subarray unchanged.
+
+Decrease its auxiliary label by one. All nonzero entries of
+\(S\) involving this vector had strictly positive auxiliary sum,
+so the sums remain nonnegative. Recompute \(S'\) from the
+\emph{whole} of \(S\) each time, allowing new zero sums.
+The auxiliary labels never exceed one. Each is at least
+\(-(d-1)\), since every basis vector occurs in a nonzero entry
+of \(S\). Their sum decreases at each correction. This process
+ends with \(S'\) concise, and the two marked entries still
+have auxiliary sum zero.
+
+\smallskip\noindent
+\emph{Combining the labels.}
+Multiply the old labels by \(L=d(d-1)+1\) and add the auxiliary
+labels. All basis changes respected the old blocks. In the
+full tensor \(T\), an old positive sum stays positive since the
+auxiliary sum is at least \(-d(d-1)\). The new initial tensor
+is exactly \(S'\). Distinct old labels stay distinct because
+the auxiliary range has length \(d<L\). The two marked vectors
+in \(V\) now have different labels. Thus the total number of
+blocks increases, from an initial \(d\) to at most \(N\).
+After at most \(N-d\) rounds all labels are injective. The
+bound follows by summing \((d-1)\sum_{j=0}^{N-d-1}L^j\).
+\end{proof}
+
+For a tight support of order three, any two coordinates determine
+at most one entry. Its support therefore defines a \emph{linear}
+tripartite hypergraph, meaning that distinct edges share at most
+one vertex. In particular the rows of any flattening have disjoint
+supports. Such a tensor is concise exactly when every vertex occurs.
+
+\begin{lemma}[Reduction to equal dimensions]\label{lem:project}
+If \(\rho(T)\ge r\), some restriction to format \(r\times r\times r\)
+is concise over \(\F\).
+\end{lemma}
+
+\begin{proof}
+In the space of \(A\)-slices choose \(r\) independent matrices
+successively. Until the sum of their column spaces has dimension
+at least \(r\), avoid the subspace of matrices with columns in that
+sum. This subspace is proper since the sum of all column spaces
+is the image of \(A^\vee\otimes C^\vee\to B\), of dimension
+\(r_B\ge r\). Impose the
+analogous condition on the row spaces while needed. The union
+of two proper subspaces never covers a vector space, even over
+a field with two elements. Each subspace to be avoided contains
+the previous choices, so the next choice is independent of them.
+If both targets have been reached, just extend the independent
+set. Each deficient dimension increases by at least one at each
+step. For slices \(T(\alpha_i,-,-)\) so obtained, the map
+\(a\mapsto(\alpha_1(a),\ldots,\alpha_r(a))\) restricts the first
+factor while preserving all three lower bounds. Repeat on the second
+and third factors.
+\end{proof}
+
+\section{Entropy bounds by ordinary restrictions}\label{sec:entropy}
+
+For a probability distribution \(p\) on the support \(S\) of a
+three-tensor, let
+\[
+ \HH(p)=(H(p_A),H(p_B),H(p_C)),\qquad
+ H_*(S)=\max_p\min_i H(p_i).
+\]
+Here \(p_i\) is the \(i\)-th marginal and
+\(H(\mu)=-\sum_x\mu(x)\base\mu(x)\). We give the details of
+the tight-support argument to specify which combinations of
+entropy vectors are available in the equality proof. The
+tight-support formula is due to Strassen \cite[\S5]{Str91}.
+See also Christandl, Vrana and Zuiddam
+\cite[Theorem~4.4 and Corollary~4.5 in the arXiv version]{CVZ23}.
+
+\subsection{Removing parameters and field extensions}
+We will use degenerations given by three matrices over
+\(\K[\varepsilon,\varepsilon^{-1}]\). The transformed tensor must
+have no negative powers of \(\varepsilon\) and its constant term
+is the desired tensor. Such a degeneration includes a restriction
+as a special case. Two elementary observations explain why these
+operations preserve asymptotic lower bounds. For general results
+on base change and degeneration, see
+\cite[Theorem~3.10]{Str88} and
+\cite[Lemmas~6.2 and~6.4 in the arXiv version]{ChristandlGZ23}.
+For the finite-extension argument compare also
+\cite[p.~3]{SinghTen}.
+
+\begin{lemma}\label{lem:selector}
+If \(\rho(T)\ge2\), then \(Q(T^{\bp2})\ge2\) over \(\F\).
+\end{lemma}
+\begin{proof}
+A linear space of matrices of rank at most one has a common
+one-dimensional column space or row space for its nonzero
+members. Indeed, two rank-one matrices with independent factors
+on both sides have a sum of rank two. If two have independent
+column factors they must share a row factor, and comparison
+with both forces that factor for every other member.
+Consequently there is an \(A\)-slice of \(T\) of rank at least
+two. Contracting the first copy and restricting \(B,C\) gives
+the matrix \(\sum_{i=1}^2 e_i\otimes e_i\). In the second copy
+choose two pairs \((\beta_i,\gamma_i)\in B^\vee\times C^\vee\)
+for which the resulting vectors in \(A\) are independent.
+This is possible since such vectors span an \(r_A\)-dimensional
+space. On \(B\) use the map \(e_i\otimes b\mapsto\beta_i(b)e_i\)
+and likewise on \(C\) with \(\gamma_i\). Sending the two remaining
+\(A\)-vectors to \(e_1,e_2\) gives \(\Delta_2\).
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+Let \(U\) be a degeneration of \(T\) as above. Then
+\(\aq_{\F}(T)\ge\aq_{\K}(U)\). In particular
+\(\aq_{\F}(T)=\aq_{\K}(T)\).
+\end{lemma}
+\begin{proof}
+If \(U=0\) the assertion is immediate. If \(\rho(T)\le1\), flattening minors give the assertion directly.
+Otherwise fix \(k\ge1\) and a restriction of \(U^{\bp k}\) to
+\(\Delta_s\) over \(\K\), with \(s>0\). All coefficients in
+this restriction and in the degeneration belong to some finite
+extension \(E/\F\), of degree \(e\). Combine the two transformations
+into a Laurent polynomial family on \(T^{\bp k}\) with constant
+term \(\Delta_s\) and no negative powers in the transformed tensor.
+
+Take \(n\) copies of this family. Each of the three local maps
+has exponents in an interval of length \(O(n)\). The constant
+coefficient \(\Delta_{s^n}\) is a sum of \(O(n^2)\) images of
+\(T^{\bp kn}\) under product maps over \(E\), since two exponents
+determine the third. Expand each map in an \(\F\)-basis of \(E\)
+and apply an \(\F\)-linear functional \(E\to\F\) taking \(1\)
+to \(1\) to the resulting tensor entries. This gives the same
+diagonal as a sum of at most \(O(e^3 n^2)\) product-map images
+over \(\F\), with scalar coefficients absorbed in one map.
+
+A sum of \(b\) such images is a single restriction of
+\(T^{\bp kn}\bp\Delta_b\), by using the \(j\)-th maps on the
+\(j\)-th diagonal coordinate. By Lemma~\ref{lem:selector} at
+most \(2\lceil\base b\rceil\) additional copies of \(T\) suffice.
+For fixed \(k\) this is \(O(\log(n+1))\). Taking roots as
+\(n\to\infty\) gives \(\aq_{\F}(T)\ge s^{1/k}\). Now take the
+supremum over \(k\). The identity family gives one direction of
+base-change invariance, and any restriction over \(\F\) extends
+to \(\K\).
+\end{proof}
+
+\subsection{Tight supports}
+\begin{proposition}[Tight-support formula]\label{prop:entropy}
+For any three-tensor \(U\ne0\) of support \(S\),
+\[
+ \aq(U)\le\liminf_{n\to\infty}\sr(U^{\bp n})^{1/n}
+ \le\limsup_{n\to\infty}\sr(U^{\bp n})^{1/n}\le 2^{H_*(S)}.
+\]
+If \(S\) is tight, all three quantities equal \(2^{H_*(S)}\).
+\end{proposition}
+
+\begin{proof}
+First, \(\sr(\Delta_s)=s\). Given a decomposition with \(a,b,c\)
+slices in the respective directions, assume \(a<s\) and annihilate
+the \(a\) first-factor vectors with a functional having at least
+\(s-a\) nonzero coordinates. The annihilator has dimension at
+least \(s-a\), so we can choose \(s-a\) independent coordinate
+functions on it and prescribe their values to be one. The
+contracted matrix has rank at least \(s-a\) and at most \(b+c\).
+Since restrictions do not increase slice rank, \(Q\le\sr\).
+
+Group the entries of \(U^{\bp n}\) by their joint type, the
+empirical distribution of the \(n\) letters in \(S\). For
+a type \(p\), at most \(2^{nH(p_i)}\) words occur in factor
+\(i\), by the multinomial bound. Slicing along a minimizing
+factor costs at most \(2^{nH_*(S)}\) slices. There are at most
+\((n+1)^{|S|}\) types. This proves the upper bound.
+
+For the lower bound suppose \(S\) is tight, with integer labels
+\(\alpha,\beta,\gamma\). Fix rational \(p\) and take \(n\) a
+multiple of its denominator. Keep the three marginal type classes,
+of sizes \(N_i=2^{nH(p_i)-O(\log(n+1))}\) by the factorial estimates.
+Keep \emph{all} support edges between these classes, including
+those of other joint types. At least one edge exists. If there
+are \(m\) edges, simultaneous permutations of the \(n\) positions
+show that each vertex in part \(i\) has degree \(m/N_i\).
+Put \(d_*=m/\min_i N_i\).
+
+We use the arithmetic-progression method of Coppersmith and
+Winograd \cite{CW90}. Choose a fixed odd prime greater than every
+absolute difference of labels within a factor. Let \(M\) be its
+smallest power at least \(6d_*\), so \(M=O(d_*)\). There is a
+set \(P\subset\mathbb Z/M\mathbb Z\) with
+\[
+ |P|\ge M\,2^{-O(\sqrt{\log(2M)})},\qquad
+ x,y,z\in P,\quad x+y=2z\ \Longrightarrow\ x=y=z.
+\]
+Indeed, in Behrend's construction \cite{Beh46} take
+\(\ell=\lfloor\sqrt{\base M}\rfloor\), \(b=\lfloor M^{1/\ell}/4\rfloor\)
+for large \(M\). Use \(\ell\) digits in \(\{0,\ldots,b-1\}\)
+to base \(2b\), selecting the most frequent squared Euclidean
+norm. There are at least \(b^\ell/(1+\ell b^2)\) choices in this
+layer, which gives the claimed size. Addition has neither carries
+nor wraparound modulo \(M\), and a midpoint on the same sphere
+as its endpoints must equal them. Small \(M\) can use a singleton.
+
+Choose independent uniform \(x,y\in\mathbb Z/M\mathbb Z\) and
+\(z\in(\mathbb Z/M\mathbb Z)^n\). For words with label vectors
+\(\mathbf a,\mathbf b,\mathbf c\), assign respectively the hashes
+\[
+ x+z\cdot\mathbf a,\qquad y+z\cdot\mathbf b,\qquad
+ (x+y-z\cdot\mathbf c)/2.
+\]
+Division by two takes place in the auxiliary ring, independently
+of the characteristic of \(\F\). Keep a vertex if its hash belongs to \(P\). On any edge the
+third hash is the average of the first two, so survival requires
+all three to be equal in \(P\). Its probability is \(|P|/M^2\).
+Two distinct edges sharing a vertex survive together with
+probability \(|P|/M^3\). Indeed, conditional on the first edge
+surviving, \(z\) is still uniform. Equality in one of the two
+differing parts adds one homogeneous congruence on \(z\), with
+a unit coefficient by the choice of prime. The remaining hash
+is then forced by the shared one.
+
+Each edge meets at most \(3(d_*-1)\) others. Subtracting the
+expected number of ordered surviving adjacent pairs shows that
+the expected number of isolated surviving edges is at least
+\[
+ \frac{m|P|}{2M^2}\ \ge\ (\min_i N_i)\,2^{-O(\sqrt n)}.
+\]
+Here \(\log M=O(n)\) for fixed \(S\). The isolated edges form
+an induced matching, since any other edge on their vertices
+would also have survived. Projecting onto these vertices and
+rescaling nonzero coefficients gives a diagonal over the
+original field. Take \(n\)-th roots and use density of rational
+distributions and continuity of entropy.
+\end{proof}
+
+\subsection{Combining different degenerations}
+Let \(\cE(T)\) be the closed convex hull of all vectors \(\HH(p)\)
+from tight nonzero degenerations of \(T\) over \(\K\) in the
+sense above. A nonzero entry gives a one-point support, so
+\(\cE(T)\) is nonempty for \(T\ne0\). On a tight support the
+number of active coordinates in each factor equals the corresponding
+flattening rank. The latter cannot increase in a degeneration, by
+vanishing of minors. Thus all coordinates are bounded above by
+\(\base r_i\) in their respective factors and \(\cE(T)\) is compact. Let
+\(\Theta=\{\theta\in\mathbb R_{\ge0}^3:\sum_i\theta_i=1\}\).
+
+\begin{corollary}\label{cor:mix}
+For \(T\ne0\),
+\begin{equation}\label{eq:mix}
+ \base\aq(T)\ \ge\ \max_{v\in\cE(T)}\min_i v_i
+   =\min_{\theta\in\Theta}\max_{v\in\cE(T)}\theta\cdot v .
+\end{equation}
+\end{corollary}
+\begin{proof}
+For a rational convex combination take a block of \(k\) copies
+with the indicated multiplicities of the chosen degenerations.
+The product is a degeneration of \(T^{\bp k}\), since the
+transformed tensors have no negative exponents. The product
+support is tight by combining the labels in a sufficiently large
+integer base. Its product distribution has marginal entropies
+equal to the sums of the corresponding entropies. Apply
+Lemma~\ref{lem:transfer} and Proposition~\ref{prop:entropy},
+and use \(\aq(T^{\bp k})=\aq(T)^k\). Approximation gives the
+closed convex hull. The equality is the finite-dimensional
+minimax theorem for a bilinear function on compact convex sets.
+Equivalently, for any \(s\) larger than the left maximum, strictly
+separate \(\cE(T)\) from \([s,\infty)^3\). The separating normal
+pointing toward the latter set is nonnegative and can be normalized
+to belong to \(\Theta\). Then let \(s\) decrease to the maximum.
+\end{proof}
+
+In particular, if for every \(\theta\) some vector gives
+\(\theta\cdot v>R\), the minimum in \eqref{eq:mix} is also
+strictly above \(R\), since the maximum of \(\theta\cdot v\) over
+the compact set \(\cE(T)\) is continuous in \(\theta\). The
+degeneration may depend on \(\theta\). When a single support
+works for all \(\theta\), we can apply the same minimax argument
+to its entropy vectors alone. The entropy of a mixture of
+distributions dominates the corresponding mixture of entropies
+in every coordinate by concavity. Thus a single distribution on
+that support attains all three lower bounds simultaneously.
+
+\section{The sharp lower bound}\label{sec:bound}
+
+\subsection{The value of the null algebra}\label{sec:values}
+For \(r\ge2\) set
+\[
+ D=r-1,\qquad R=\base q_r,\qquad R_0=1+\tfrac12\base D .
+\]
+The support in \eqref{eq:null} is tight, with labels \(i,i,-i\)
+in the three factors. Averaging a distribution under simultaneous
+permutations of the nonzero indices and exchange of the first two
+factors cannot decrease the minimum marginal entropy, by concavity.
+Each of the two sets of \(D\) off-center entries then has mass \(t\),
+uniformly distributed, and the center has mass \(1-2t\).
+The entropies are
+\begin{equation}\label{eq:arms}
+                     L_D(t),\quad L_D(t),\quad L_D(2t).
+\end{equation}
+The function \(L_D\) increases up to \(D/(D+1)\) and decreases
+thereafter. For \(D\ge4\), \(L_D(1)=\base D\ge R_0=L_D(1/2)\),
+so \(t=1/2\) is optimal. For \(1\le D\le3\), the third entropy
+is larger than the first on \(0<t\le D/(2D+2)\), then decreases
+strictly to a value below the first. This proves existence,
+uniqueness and optimality of \(t_D\), with \(t_1=1/3\).
+In particular \(R<R_0\) for \(D\le3\), and
+Proposition~\ref{prop:entropy} proves \(\aq(Z_r)=q_r\).
+
+Here are exact comparisons used below. Set
+\[
+ P_D(d)=L_D((1-d)/2),\qquad V_D(d)=L_D(1-d).
+\]
+For \(D=2,3\) let \(d_D=1-2t_D\). The two rows below satisfy
+\begin{equation}\label{eq:small}
+ a<d_D<b,\qquad R<P_D(a)<H(\mu).
+\end{equation}
+\[
+\begin{array}{c|ccc}
+ D&a&b&\mu\\ \hline
+ 2&1/8&1/7 &(5,5,2)/12\\
+ 3&1/32&1/16&(5,4,2,1)/12
+\end{array}
+\]
+For clarity, these are integer comparisons. For a vector of integer
+counts \(n\) summing to \(N\) put \(J(n)=\prod_{n_i>0}n_i^{n_i}\).
+Larger entropy at fixed \(N\) means smaller \(J\), since
+\(2^{NH(n/N)}=N^N/J(n)\).
+For \(x=1/k\), the counts for \(P_D(x),V_D(x)\) with \(N=2Dk\) are
+\[
+ (D(k+1),(k-1)^{[D]}),\qquad (2D,(2k-2)^{[D]}),
+\]
+where \([D]\) indicates repetition. Denoting these count vectors by
+\(P,V\), we obtain \(J(P)<J(V)\) at \(a\) and \(J(P)>J(V)\)
+at \(b\).
+For \(P_D(a)<H(\mu)\), the comparisons after rescaling are
+\[
+ 54^{54}\cdot21^{42}>40^{80}\cdot16^{16},\quad
+ 99^{99}\cdot31^{93}>80^{80}\cdot64^{64}\cdot32^{32}\cdot16^{16}.
+\]
+The remaining inequality \(R<P_D(a)\) follows by monotonicity.
+
+For reference, the open intervals below enclose the exact roots
+and their exponential values.
+\begin{center}
+\small
+\begin{tabular}{c|cc}
+ \(D\)& \(t_D\) & \(q_{D+1}\)\\ \hline
+ 2& \((0.43595487745978,0.43595487745980)\)&
+ \((2.683446398538,2.683446398539)\)\\
+ 3& \((0.48054631826789,0.48054631826791)\)&
+ \((3.388285999080,3.388285999081)\)
+\end{tabular}
+\end{center}
+One way to verify the displayed precision is to use natural
+logarithms and reduce each positive argument by powers of two
+to \(1\le y\le2\). For \(x=(y-1)/(y+1)\),
+\[
+ 0\le\ln y-2\sum_{j=0}^{31}\frac{x^{2j+1}}{2j+1}
+ \le\frac{2x^{65}}{65(1-x^2)}.
+\]
+At the two endpoints \(l,u\) for \(t_D\), this gives opposite
+signs, positive then negative, for \(L_D(2t)-L_D(t)\).
+For the listed bounds \(c,C\) on \(q_{D+1}\) the same estimates give
+\(\ln c<(\ln2)L_D(l)<(\ln2)L_D(u)<\ln C\).
+The supplementary script performs these rational comparisons.
+
+\subsection{A vertex of full degree}
+We now work with a linear tripartite hypergraph \(\cH\) with
+\(r\) vertices in each part, one vertex of each part per edge,
+and no isolated vertices. We seek large marginal entropies of
+a random edge. We may assign probability zero to any edges,
+since the extraction in Proposition~\ref{prop:entropy} uses
+the full support.
+
+\begin{lemma}\label{lem:full}
+Suppose a vertex of \(A\) has degree \(r\). Label its incident
+edges by the diagonal positions of \(B\times C\), and choose one
+edge for each other vertex of \(A\). There is a distribution on
+these \(2r-1\) edges with all marginal entropies at least \(R\).
+If the \(D\) extra positions lie neither in one row nor in one
+column, all three inequalities can be made strict.
+\end{lemma}
+
+\begin{proof}
+Linearity gives a perfect matching on the diagonal and distinct
+off-diagonal positions for the extra edges. If they all lie in
+one row or column, they exhaust that row or column off the
+diagonal. The selected support is that of \eqref{eq:null} up to relabeling
+and permutation of factors. Use the distribution from \eqref{eq:arms}.
+
+Otherwise \(D\ge2\). Put mass \(1/(2D)\) on each extra edge,
+and distribute the other half on the diagonal. The \(A\)-entropy
+is \(R_0\). We will make both other entropies strictly greater
+than \(R\). We use the fact that if a vector majorizes another
+(all decreasing prefix sums are larger or equal, with equal
+totals), it has smaller or equal entropy after normalization.
+This follows from concavity of \(-x\log x\).
+
+For \(D=2\) use mass \(1/6\) on each diagonal position. The two
+other marginals are permutations of \((5,5,2)/12\). For \(D=3\)
+mark the index of a row of largest extra degree and the index
+of a column of largest extra degree. If the indices coincide,
+mark any second index as well. Give the two marked diagonal
+positions mass \(1/12\) each and the others \(1/6\) each.
+In units of \(1/12\), both the \(B\)- and \(C\)-counts are majorized by \((5,4,2,1)\).
+Indeed a degree-two vertex is unique in its part and marked,
+so the largest count is at most five. Two indices including a
+mark get at most three diagonal units and six extra units. Two
+unmarked indices miss a maximum and get at most four extra
+units. Each count is at least one. Now use \eqref{eq:small}.
+
+For \(D\ge4\), count in units of \(1/(2D)\). Give two diagonal
+positions half a unit each and the others one unit each. Each
+extra edge has one unit. Write \(f(x)=x\base x\). A count vector
+\(n\) of total \(2D\) has entropy above \(R_0\) exactly when
+\(\sum_i f(n_i)<f(D)\).
+
+If the largest extra degree is \(D-1\), assume it is a row
+degree. Halve the two diagonal positions indexed by the occupied
+rows. The row counts are
+\((D-\tfrac12,\tfrac32,1^{[D-1]})\), and
+\[
+ f(D)-f(D-\tfrac12)\ge\tfrac12\base D> f(\tfrac32).
+\]
+Among columns at most one has two extra edges and the rest
+have at most one. The column counts are thus majorized by
+\((3,2^{[D-2]},\tfrac12,\tfrac12)\), using also that each count
+is at least \(1/2\). Their sum of \(f\)-values is at most
+\(3\base3+2(D-2)-1<2D\le f(D)\).
+
+Otherwise the largest extra degree is at most \(D-2\). Choose
+the two marked indices as for \(D=3\) and halve their diagonal
+counts. In each of \(B,C\) the count vector is majorized by the
+decreasing rearrangement of
+\[
+          (D-\tfrac32,3,1^{[D-2]},\tfrac12).
+\]
+For \(D\ge5\) a vertex of extra degree \(D-2\), if present, is
+unique in its part and marked. For \(D=4\) the largest count is
+at most three. For the other prefix bounds, any \(s\le D-1\)
+counts sum to at least \(s-\tfrac12\). If both half units occur
+in them, at least one is at a vertex of positive extra degree.
+Finally
+\[
+       f(D-\tfrac32)+f(3)-\tfrac12<f(D).
+\]
+At \(D=4\) this is \(5^5\cdot3^6<2^6\cdot4^8\), and the difference
+\(f(D)-f(D-\tfrac32)\) increases thereafter.
+
+When \(D\ge4\) the \(A\)-entropy still equals \(R=R_0\).
+Increase the total extra mass slightly from \(1/2\), preserving
+relative proportions within each set. For extra mass \(p\), the \(A\)-entropy
+\(L_D(p)\) increases near \(1/2\), and both strict inequalities
+persist by continuity.
+\end{proof}
+
+\subsection{Edge covers}
+An edge cover is a set of edges meeting every vertex. For
+bounded \(r\) the following estimate suffices. Its proof in
+Appendix~\ref{sec:appendix} uses the private vertices of the
+cover and two elementary estimates for the degree sequence.
+
+\begin{lemma}\label{lem:cover}
+Suppose \(2\le r\le60\) and \(\cH\) has maximum degree at most
+\(D\). Choose an edge uniformly from an inclusion-minimal edge
+cover. Every marginal entropy is at least \(R_0\).
+If \(r\ge5\), at least one of these inequalities is strict.
+\end{lemma}
+
+For larger \(r\) we can dispense with a degree bound and even
+allow isolated vertices in the part with the smallest weight.
+
+\begin{lemma}\label{lem:stars}
+Let \(r\ge61\), and fix \(\theta\in\Theta\) with
+\(\theta_A=\min_i\theta_i\). Suppose a linear tripartite
+hypergraph has \(r\) vertices in each of \(B,C\), all incident
+to edges. Choose an inclusion-minimal edge cover of its bipartite
+projection on \(B,C\). There is a distribution on the corresponding
+triples satisfying \(\theta\cdot\HH(p)\ge R_0\). The inequality
+can be made strict if the cover has at most \(2r-3\) edges.
+\end{lemma}
+
+\begin{proof}
+Each edge in the cover has an endpoint of degree one, since
+otherwise the edge could be removed. The components are therefore
+stars. Write \(t\) for their number, so the cover has \(2r-t\)
+edges. For an isolated edge either endpoint may serve as the
+center. Write \(m_i\) for the sizes of stars with leaves in \(B\)
+and \(n_j\) for those with leaves in \(C\), counting edges.
+Let
+\[
+ z=\theta_B+\theta_C,\qquad
+ u=\frac{\theta_A+\theta_B}{z},\qquad
+ v=\frac{\theta_A+\theta_C}{z},\qquad x=\frac{u+v}{2}.
+\]
+Then \(0\le u,v\le1\), \(1/2\le x\le1\) and \(1/z=x+1/2\).
+
+Choose a star with distribution \(\pi\) and an edge uniformly
+within it. Either of \(B,C\) determines the star. Within a star
+all \(A\)-labels are distinct by linearity, so the \(A\)-entropy
+is at least the conditional entropy given the star. Consequently
+\[
+ \frac{\theta\cdot\HH(p)}z
+ \ge H(\pi)+\sum_i \pi_i^B\base m_i^u+
+                 \sum_j \pi_j^C\base n_j^v .
+\]
+Here \(\pi_i^B,\pi_j^C\) denote the probabilities of the two
+types of stars. Choosing them proportional to the powers in the
+logarithms makes the right side \(\base W\), where
+\(W=\sum_i m_i^u+\sum_j n_j^v\).
+
+If \(t=r\) all stars have size one and \(W=r\). Otherwise
+both types occur, since
+\(\sum_i(m_i-1)=\sum_j(n_j-1)=r-t>0\).
+For a concave power, transferring all excess above one to a
+single star of each type minimizes the sum. Thus \(2\le t<r\) and
+\begin{align*}
+ W&\ge t-2+(r-t+1)^u+(r-t+1)^v\\
+  &\ge t-2+2(r-t+1)^x\ \ge\ \min(2D^x,r).
+\end{align*}
+The second inequality uses the arithmetic-geometric mean inequality.
+The last
+uses concavity in \(t\) on \([2,r]\). At the endpoints we have
+\[
+ 2D^x\ge(2\sqrt D)^{x+1/2},\qquad
+ r>(2\sqrt D)^{3/2}\ge(2\sqrt D)^{x+1/2}.
+\]
+For the first inequality the ratio is
+\((\sqrt D/2)^{x-1/2}\). For the second, \(61^4>64\cdot60^3\)
+and \(r^4/(r-1)^3\) increases for \(r>4\).
+The chord between the two endpoint bounds is strictly above
+the target whenever \(t>2\). As \(1/z=x+1/2\), this gives
+\(z\base W\ge R_0\) with the asserted strictness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+The result for \(r=1\) follows by retaining one nonzero entry.
+For \(r\ge2\), use Lemma~\ref{lem:project} and
+Theorem~\ref{thm:tight} to obtain a concise tight degeneration
+in format \(r\times r\times r\). Its support is a linear tripartite
+hypergraph with no isolated vertices. For \(r\le60\), apply
+Lemma~\ref{lem:full} or Lemma~\ref{lem:cover} to obtain all
+three entropies at least \(R\). For \(r\ge61\), apply
+Lemma~\ref{lem:stars} for each \(\theta\), permuting factors
+to place a smallest weight first. In either case
+Corollary~\ref{cor:mix} gives \(\base\aq(T)\ge R\).
+By Section~\ref{sec:values}, \(Z_r\) attains equality and meets
+even the strongest of the three format constraints.
+\end{proof}
+
+\subsection{The gap above three}
+For Corollary~\ref{cor:gap}, suppose first that
+\(\rho(T)\le3\). Then slicing in a smallest factor costs at most
+\(3^n\) slices in the \(n\)-th power. Otherwise
+\(\aq(T)\ge q_4>3\), and \(Q\le\sr\). Both endpoints occur by
+Proposition~\ref{prop:entropy} applied to \(\Delta_3\) and \(Z_4\).
+If any of the three quantities is \(q_4\), then \(\rho(T)=4\),
+since \(\rho(T)\ge5\) would give at least \(q_5=4\).
+It follows that \(\aq(T)=q_4\) by the same inequalities.
+Uniqueness at \(q_4\) now follows from Theorem~\ref{thm:eq},
+proved in Appendices~\ref{sec:ranktwo} and~\ref{sec:class}.
+This argument gives no analogous gap above four, since
+the lower bound \(q_5\) meets the upper bound \(4\).
+
+\appendix
+\section{The degree estimate for a minimal cover}\label{sec:appendix}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cover}]
+Write \(m\) for the number of edges in the chosen cover and
+compute all degrees within it. If \(m\le2D\), each of the
+\(D+1\) probabilities in each marginal is at least \(1/(2D)\).
+Thus \((D,1^{[D]})/(2D)\) majorizes the marginal and gives the
+lower bound \(R_0\). For \(D\ge4\), simultaneous equality
+would require \(m=2D\) and a vertex of degree \(D\) in each part,
+by strict concavity. Their incident edge sets meet pairwise in
+at most one edge, so their union has size at least \(3D-3>2D\).
+
+Now let \(m=2D+a\) with \(a\ge1\). The largest degree \(d\)
+is at least two, and \(d\le D\) by hypothesis. The \(d\) edges
+through a vertex of degree \(d\), say in the first part, leave
+\((r-1)+2(r-d)\) vertices uncovered. Each remaining edge has
+a private vertex, one incident to no other edge of the cover.
+Choose one such vertex per remaining edge. All chosen vertices
+were uncovered by the first \(d\) edges. Since \(d<r\), some
+remaining edge meets an uncovered vertex of the second part,
+as well as an uncovered vertex of the first part. At most one
+of these two vertices can have been chosen, since both belong
+to this edge. Hence
+\[
+ m-d\le(r-1)+2(r-d)-1,\qquad d\le Q_0:=D+1-a.
+\]
+In particular \(2\le D\le59\) and \(1\le a\le D-1\).
+
+Let \(n_i\) be the degrees in any part. To obtain strictness
+in every part it suffices to prove
+\begin{equation}\label{eq:degree}
+        \sum_i n_i\ln n_i < m\ln\frac{m}{2\sqrt D}.
+\end{equation}
+We allow \(a\) to vary continuously in the estimates, keeping
+\(D\) fixed. The two bounds meet at \(a_0=(D+1)/3\), where
+\(Q_0=2a_0\).
+
+\smallskip\noindent
+\emph{First range, \(1\le a\le a_0\).}
+The vector \((Q_0,2a,1^{[D-1]})\) majorizes the degree vector
+by the bound on the largest entry and the lower bound one on
+all entries. Define
+\[
+ F(a)=m\ln\frac{m}{2\sqrt D}-Q_0\ln Q_0-2a\ln(2a).
+\]
+It is strictly concave, since \(F''(a)=1/m-1/Q_0-2/a<0\).
+For \(D\ge3\),
+\[
+ F(1)=(2D+1)\ln(1+1/(2D))+\tfrac12\ln D-\ln4
+     >1+\tfrac12\ln D-\ln4>0.
+\]
+Here \(\ln(1+s)>s/(1+s)\) for \(s>0\). For \(D=2\) the
+interval reduces to \(1=a_0\). It remains to check \(F(a_0)\).
+
+Write \(b=a_0\), so \(1\le b\le20\) and \(D=3b-1\). Then
+\[
+ F(a_0)=K(b):=(7b-2)\ln\frac{7b-2}{2\sqrt{3b-1}}-4b\ln(2b).
+\]
+To test its sign, differentiate \(K(b)/b\). We obtain
+\begin{align*}
+ J(b)&:=b^2(K(b)/b)'=\ln\frac{(7b-2)^2}{4(3b-1)}
+                         -\frac{3b^2}{2(3b-1)},\\
+ J''(b)&=-\frac{98}{(7b-2)^2}+\frac{9}{(3b-1)^2}
+                               -\frac{3}{(3b-1)^3}<0,
+\end{align*}
+using \((7b-2)/(3b-1)\le5/2\). Since \(J(1)=\ln(25/8)-3/4>0\),
+the derivative of \(K(b)/b\) can only change sign from positive
+to negative. Thus \(K(b)/b\) attains its minimum at an endpoint. The two
+endpoint values of \(K\) are positive by
+\[
+ (25/8)^5>2^8,\qquad
+ \left(\frac{138^2}{4\cdot59}\right)^{69}>80^{69}>40^{80}.
+\]
+Thus \(F(a)>0\) throughout the first range.
+
+\smallskip\noindent
+\emph{Second range, \(a_0\le a\le D-1\).}
+The function \(g(y)=y\ln y/(y-1)\) is increasing and concave
+for \(y>1\), as seen from
+\(g(y)=\int_0^1 y/(1+t(y-1))\,dt\).
+Since \(1\le n_i\le Q_0\), we have
+\(\sum_i n_i\ln n_i\le(m-r)g(Q_0)\). Put
+\[
+ G(a)=m\ln\frac{m}{2\sqrt D}-(m-r)g(Q_0).
+\]
+This is convex because \(G''(a)=1/m+2g'(Q_0)-(m-r)g''(Q_0)>0\).
+At \(a_0\) we have \(m-r=2(Q_0-1)\), giving
+\(G(a_0)=F(a_0)>0\) and
+\[
+ G'(a_0)=3+\ln\frac{m}{2Q_0}
+                 -\tfrac12\ln D-\frac{3\ln Q_0}{Q_0-1}>0.
+\]
+Indeed \(m/(2Q_0)\ge5/4\) there, so the first two terms sum
+to at least \(16/5\). Since \(\ln y/(y-1)\) decreases, the two
+subtracted terms sum to at most \(\tfrac92\ln2\) for \(D\le8\),
+and at most \(3\ln2+\tfrac35\ln6\) for \(8\le D\le59\), when
+\(Q_0\ge6\). Both are below \(16/5\), using
+\(\ln2<7/10\) and \(\ln6<9/5\), for example by the exponential
+series through degree seven. This proves \eqref{eq:degree}.
+\end{proof}
+
+\section{A direction of matrix rank two}\label{sec:ranktwo}
+
+For this appendix extend scalars to \(\K\), using
+Lemma~\ref{lem:transfer}. Write
+\[
+ m_A(T)=\max_{\alpha\in A^\vee}\rk T(\alpha,-,-)
+\]
+and define \(m_B,m_C\) cyclically, all over \(\K\). These maxima
+are ranks of individual matrices, whereas \(r_A,r_B,r_C\) are
+dimensions of spaces of matrices. We prove the following step
+in the necessity of \eqref{eq:cover}.
+
+\begin{proposition}\label{prop:ranktwo}
+If \(\rho(T)=r\ge3\) and \(\aq(T)=q_r\), then
+\(\min(m_A,m_B,m_C)=2\).
+\end{proposition}
+
+\subsection{Retaining a matching}
+The next degeneration has a different purpose from
+Theorem~\ref{thm:tight}. It retains a specified maximum-rank
+slice and every coordinate in the two factors it meets. We
+can allow some coordinates in the third factor to disappear.
+
+\begin{lemma}[A prescribed contraction]\label{lem:matching}
+Let \(T\) be concise of format \(r\times r\times r\) over
+\(\K\), with \(r\ge1\). Fix \(a_0\in A^\vee\) attaining
+\(q=m_A(T)\). There are bases with \(a_0\) first in \(A^\vee\)
+and injective integer weights in each factor with nonnegative
+sums on the support such that the initial tensor is concise in
+\(B,C\) and the slice at \(a_0\) is supported on a matching
+of size \(q\). At most \(2r-q\) support triples suffice to
+cover all \(B,C\) coordinates.
+\end{lemma}
+
+\begin{proof}
+View \(T\) as a trilinear form on the dual spaces. Complete \(a_0\) to any basis \(a_0,\ldots,a_{r-1}\) of \(A^\vee\).
+Choose bases of \(B^\vee,C^\vee\) so that the slice at \(a_0\) is
+\(\operatorname{diag}(I_q,0)\). Call the first \(q\) rows and columns
+inner, and denote the remaining row and column spaces by \(Y,W\).
+Every slice has the form
+\[
+ M_h=T(a_h,-,-)=
+ \begin{pmatrix}H_h&F_h\\ G_h^{\mathsf T}&0\end{pmatrix}.
+\]
+Indeed, any entry of the lower right block is the coefficient of \(t\)
+in the minor of \(M_0+tM_h\) obtained by bordering the inner block
+with its row and column. This minor vanishes identically by maximality
+and infinitude of the field.
+
+Set \(Y_1=Y\), \(W_1=W\) and, for \(1\le h<r\), put
+\[
+ Y_{h+1}=Y_h\cap\ker G_h,\qquad W_{h+1}=W_h\cap\ker F_h .
+\]
+Conciseness gives \(Y_r=W_r=0\). Choose a basis of a complement of
+\(Y_{h+1}\) in \(Y_h\) whose images under \(G_h\) have distinct \emph{last}
+nonzero indices \(i\), and denote its vectors by \(y_{h,i}\). Likewise
+choose a basis \(w_{h,j}\) of a complement of \(W_{h+1}\) in \(W_h\)
+whose images under \(F_h\) have distinct \emph{first} nonzero indices
+\(j\). These choices amount to lifting echelon bases of the two images.
+
+Give \(a_h\) weight \(rh\), inner row \(i\) weight \(i\), inner column \(j\)
+weight \(-j\), and assign
+\[
+ w_B(y_{h,i})=i-rh,\qquad w_C(w_{h,j})=-j-rh .
+\]
+The weights are injective in each mode since \(1\le i,j\le q\le r\).
+In the inner block only the diagonal of \(M_0\) has weight zero,
+and all other nonzero entries have positive weight. An outer row
+\(y_{h,i}\) first occurs in \(M_h\), where its entries in inner columns
+\(k\) have weight \(i-k\), nonnegative on its support and zero exactly
+at \(k=i\). In later slices the added weight is at least \(r\), so all
+totals there are positive. The same argument for \(w_{h,j}\) uses
+\(k-j\) in inner row \(k\) of \(M_h\).
+
+Thus every row and column occurs in the initial tensor. Tightness
+makes the rows of each flattening have pairwise disjoint supports,
+giving conciseness in modes \(B,C\). The \(q\) entries of \(M_0\) survive.
+Adding one triple for each uncovered row and column uses at most
+\(q+2(r-q)\) triples in all.
+\end{proof}
+
+\subsection{When a slice is invertible}
+We need a choice of basis which controls where the other
+slices first have nonzero entries.
+
+\begin{lemma}[Flags]\label{lem:flag}
+Let \(V\) have dimension \(n\ge1\) over \(\K\), and let
+\(\cM\subseteq\operatorname{End}(V)\) be a linear subspace
+containing \(I\) with \(\dim\cM\le n\). There is a complete
+flag for which the only members of \(\cM\) preserving the flag
+are scalars. Its first line can be chosen with
+\(\dim\cM v\) maximal for a generator \(v\).
+\end{lemma}
+
+\begin{proof}
+Induct on \(n\). The assertion holds for the scalar space,
+including \(n=1\). Otherwise choose a line \(L=\K v\) which
+is not invariant under some fixed nonscalar member. Also
+avoid the image lines of all rank-one members of \(\cM\).
+
+To justify the second exclusion, first suppose these lines
+span a proper subspace of \(V\). It suffices to avoid that
+subspace. Otherwise choose rank-one members
+\(N_i=u_i\otimes\ell_i\) whose image vectors
+\(u_1,\ldots,u_n\) form a basis of \(V\). Then the \(N_i\)
+are independent and hence form a basis of \(\cM\). Writing
+\(I=\sum_i c_i N_i\) gives \(c_i\ell_i=u_i^\vee\) for each
+\(i\), where \(u_i^\vee\) are the dual basis vectors.
+In this basis \(\cM\) is diagonal, so the forbidden lines
+are just the coordinate lines. In either case the exclusions
+and the condition maximizing \(\dim\cM v\) hold on nonempty
+open sets. They can be met simultaneously over the infinite
+field \(\K\), since a finite product of nonzero polynomials
+does not vanish identically.
+
+The subspace of \(\cM\) preserving \(L\) has dimension at most
+\(n-1\). Its image on \(V/L\) contains the identity. If a member
+induces a scalar on \(V/L\), subtract that scalar times \(I\).
+The image is contained in \(L\), and by our second exclusion
+the difference must be zero. Apply induction to the image on
+\(V/L\) and lift its flag.
+\end{proof}
+
+\begin{lemma}\label{lem:pivots}
+Suppose \(T\) is concise of format \(r\times r\times r\)
+and \(m_A=r\). There is a tight degeneration with one slice
+\(I\) and one nonzero entry in each of \(D\) further slices,
+in distinct strictly lower triangular positions. Exactly
+\(m_C-1\) of these positions lie in the first column, when
+\(B\) indexes rows and \(C\) indexes columns.
+\end{lemma}
+
+\begin{proof}
+Normalize an invertible \(A\)-slice to \(I\), identifying
+\(C^\vee\) with \(B=V\). The space of \(A\)-slices is now
+an \(r\)-dimensional space \(\cM\) of endomorphisms. For
+\(v\in C^\vee\), the contraction \(T(-,-,v)\colon A^\vee\to B\) has
+image \(\cM v\). Choose a basis adapted to Lemma~\ref{lem:flag},
+with \(v\) now denoting its first vector.
+Projection onto strictly lower triangular positions has kernel
+\(\K I\) in \(\cM\), since upper triangular matrices preserve
+the flag. Projection onto the first column below the diagonal
+has rank \(m_C-1\), since \(\cM v\) contains \(v\).
+
+Set \(w_i=-2^{r-i}\) for \(1\le i\le r\). Give row \(i\)
+weight \(-w_i\) and column \(j\) weight \(w_j\).
+All strictly lower triangular cells have distinct negative weights
+\(w_j-w_i\), since a difference of two powers of two determines
+both exponents. The first-column cells below the diagonal
+come first in increasing weight order, since the first gap in
+the \(w_i\) exceeds all subsequent gaps combined. Take an
+echelon basis of the projected space in this order and lift it
+to \(D\) slices. There are \(m_C-1\) first-column pivots.
+Give each corresponding \(A\)-coordinate the opposite of its
+pivot weight, and the identity slice weight zero. These weights
+are injective on each factor. The initial tensor retains the
+identity and exactly the pivots.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:ranktwo}}
+The rank-one argument of Lemma~\ref{lem:selector} shows that
+each \(m_i\ge2\). Assume for a contradiction that all \(m_i\ge3\).
+We may first pass to a concise restriction of format
+\(r\times r\times r\) preserving all three inequalities \(m_i\ge3\).
+Indeed the three maps to \(\K^r\) vary in an affine space.
+Conciseness is a nonempty open condition by Lemma~\ref{lem:project}.
+For each direction choose a contraction of rank at least three.
+We can retain the contracting functional in the image of the
+dual map on that factor, and a nonzero three-row, three-column
+minor on the other factors. This witnesses a nonempty open
+condition on the maps for the existence of such a contraction
+in the result, by fixing a witnessing functional on \(\K^r\).
+Intersect these finitely many open sets. Equality passes to
+this restriction by Theorem~\ref{thm:min} and monotonicity.
+
+\smallskip\noindent
+\emph{Large dimensions.}
+For \(r\ge61\) take any \(\theta\in\Theta\) and let \(A\)
+be a factor of minimum weight. By Lemma~\ref{lem:matching}
+we can cover the \(B,C\) coordinates of a tight degeneration
+with at most \(2r-3\) edges. Prune this cover until it is
+inclusion-minimal and apply Lemma~\ref{lem:stars}. Its strict
+conclusion for every \(\theta\) contradicts equality by
+Corollary~\ref{cor:mix}.
+
+\smallskip\noindent
+\emph{No invertible slice, \(3\le r\le60\).}
+Take the concise tight initial tensor of
+Theorem~\ref{thm:tight}. It has maximum degree at most \(D\).
+Indeed, a vertex of degree \(r\) gives a slice supported on
+a perfect matching. The corresponding determinant in the
+transformed family has nonzero constant term, impossible if
+all original contractions in that direction are singular.
+Lemma~\ref{lem:cover} gives a vector of entropies at least
+\(R_0\) in each coordinate. For \(r=3,4\) this alone is strict
+in every coordinate. For \(5\le r\le60\) one coordinate, say
+\(A\), is strictly above \(R=R_0\). For a second degeneration, apply
+Lemma~\ref{lem:matching} directly to the cubic restriction
+in direction \(A\). The uniform
+distribution on the covering set of at most \(2r-3\) edges gives
+all \(B,C\) probabilities at least \(1/(2r-3)>1/(2D)\).
+Both entropies strictly exceed \(R_0\), by comparison with
+\((D,1^{[D]})/(2D)\). Mixing a sufficiently small positive
+proportion of this second entropy vector into the first makes
+all three coordinates strictly greater than \(R\), again a
+contradiction.
+
+\smallskip\noindent
+\emph{An invertible slice, \(3\le r\le60\).}
+Suppose \(m_A=r\). Apply Lemma~\ref{lem:pivots}. At least two
+pivots lie in the first column, since \(m_C\ge3\). If they
+do not all lie there, the extra positions lie neither in one
+row nor in one column. Lemma~\ref{lem:full} would then give
+strictness. Thus all \(D\) pivots lie in the first column,
+forcing \(m_C=r\). Transposition gives \(m_B=r\) as well.
+
+The same construction can now be made in every orientation.
+The identity and a full column of off-diagonal pivots have
+support \eqref{eq:null}, with the row index in the role of
+the third factor there. We thus obtain all permutations of
+\((P_D(d),P_D(d),V_D(d))\) in \(\cE(T)\). If \(D>4\), take
+\(d=0\), when \(P_D(0)=R\) and \(V_D(0)=\base D>R\).
+For \(D=2,3,4\) the two functions agree at \(R\) when
+\(d=d_D\), putting \(d_4=0\). For \(0<d<1\),
+\[
+ \big(2P_D(d)+V_D(d)\big)'
+       =\base\frac{(1-d)^2}{D^2d(1+d)} .
+\]
+For \(D=2,3\) the ratio exceeds one at the respective upper
+bounds \(1/7,1/16\) in \eqref{eq:small} and is decreasing in
+\(d\). For \(D=4\) it tends to infinity as \(d\) decreases to
+zero. Taking \(d\) just above \(d_D\) gives
+\(2P_D(d)+V_D(d)>3R\). In every case, averaging over the three
+orientations contradicts Corollary~\ref{cor:mix}. This proves
+Proposition~\ref{prop:ranktwo}. \qed
+
+\section{Classification over the ground field}\label{sec:class}
+
+We now prove Theorem~\ref{thm:eq}. Unless otherwise specified
+\(T\) is concise, \(\rho(T)=r\ge3\) and \(\aq(T)=q_r\).
+By Proposition~\ref{prop:ranktwo} we may assume \(m_A=2\).
+
+\subsection{Recovering a common row and column}
+We first work over \(\K\). The following argument separates
+the common row and column from a possible exceptional space of
+matrices of rank at most two. Compare the normal forms in
+\cite[Propositions~4.1--4.2]{Liu}.
+
+\begin{lemma}\label{lem:recover}
+There are lines \(B_0,C_0\) over \(\K\) satisfying
+\eqref{eq:cover}.
+\end{lemma}
+\begin{proof}
+Normalize a rank-two slice \(M\) to have upper left block \(I_2\)
+and zeros elsewhere. For \(z\in A^\vee\), write the slice as
+\[
+      M_z=\begin{pmatrix}P_z&F_z\\G_z&0\end{pmatrix}.
+\]
+As in Lemma~\ref{lem:matching}, the coefficient of \(t\) in
+each bordering \(3\times3\) minor of \(M+tM_z\) gives the zero
+lower right block. The quadratic coefficients give \(G_zF_z=0\),
+by expansion along the outside row and column. Replacing \(z\)
+by \(z+w\) and subtracting gives
+\begin{equation}\label{eq:polar}
+                 G_z F_w+G_w F_z=0.
+\end{equation}
+Both outer blocks are nonzero for generic \(z\), since the
+two matrix factors have dimensions at least three and \(T\)
+is concise. Thus generically \(\im F_z=\ker G_z\) is a line
+in the common inner two-space.
+
+If this line is fixed, choose it as the first coordinate by
+a simultaneous change of inner bases preserving \(I_2\).
+Then \(F_z\) has only its first row and \(G_z\) only its second
+column, for all \(z\) by linearity. Choose entries in these
+positions which are nonzero as linear functions of \(z\).
+The corresponding minor of \(M_z\) is, up to sign, their
+product times \((P_z)_{21}\). It vanishes identically, so
+\((P_z)_{21}=0\). The first row and second column cover every
+slice.
+
+Suppose instead the line varies. The \(F_z\) form a linear
+space of matrices of rank at most one, as do the \(G_z\),
+by vanishing of the minors on a dense open set. The common
+factor argument of Lemma~\ref{lem:selector} forces a common
+row factor for \(F_z\) and a common column factor for \(G_z\),
+since the other factors vary. Thus each outer dimension is
+one by conciseness. In particular \(\dim B=\dim C=3\) and
+\(r=3\).
+
+Choose a slice \(Z\) with both blocks nonzero. In inner bases
+preserving \(I_2\), and by scaling the outside row and column,
+take \(F_Z=e_1,\ G_Z=e_2^{\mathsf T}\), using subscripts to
+denote the blocks of a slice. Choose \(W\) with
+\(F_W=(a,b)^{\mathsf T}\), \(b\ne0\). By \eqref{eq:polar}
+the first entry of \(G_W\) equals \(-b\). The three slices
+\(M,Z,W\) are independent, since the two indicated \(F\)-blocks
+are independent. Restrict to them and give the three factors
+the respective weights
+\[
+             (0,1,2),\qquad(0,-1,-2),\qquad(0,1,-1).
+\]
+In the order \(M,Z,W\), all entries of negative weight vanish,
+and the only nonzero entries of weight zero are
+\[
+               M_{11},\ M_{22},\ Z_{13},\ Z_{32},\
+               W_{23},\ W_{31}.
+\]
+Indeed \(Z_{21}=0\) by \(\det Z=0\). These six entries form
+a tight support with uniform marginals for the uniform
+distribution. Hence \(\aq(T)\ge3>q_3\), a contradiction.
+The argument, including \eqref{eq:polar}, also holds in
+characteristic two.
+\end{proof}
+
+\subsection{Descent and the two families of vectors}
+For a cover over \(\K\), take \(b_0,c_0\) spanning the two lines,
+and complete them to bases. Suppressing tensor product signs,
+write
+\begin{equation}\label{eq:normal}
+ T=w b_0c_0+\sum_{i=1}^s u_i b_i c_0+
+                  \sum_{j=1}^t v_j b_0 c_j,\qquad
+ s=\dim B-1,\quad t=\dim C-1.
+\end{equation}
+The \(u_i\) are independent, and so are the \(v_j\), by
+conciseness in \(B,C\). In particular \(s,t\ge D\ge2\).
+
+We claim that both lines are intrinsic in this direction and
+defined over \(\F\). For a generic contraction by \(z\in A^\vee\)
+the column space is
+\[
+      \langle b_0,\ \sum_i z(u_i)b_i\rangle ,
+\]
+and the row space has the analogous description with \(c_0,v_j\).
+For two independent generic contractions the column spaces intersect
+in \(\K b_0\) after scalar extension, because the two vectors
+modulo this line are generically independent. The same is true
+of the row spaces. More precisely, take two sets of indeterminates
+\(\mathbf x,\mathbf y\) for the contracting functionals in
+original \(\F\)-coordinates. The intersections are computable
+over \(\F(\mathbf x,\mathbf y)\) by linear equations. Over
+\(\K(\mathbf x,\mathbf y)\) they are the constant lines just
+identified. Normalize a nonzero coordinate to one. All ratios
+belong to
+\(\F(\mathbf x,\mathbf y)\cap\K=\F\), as follows by comparing
+a nonzero denominator coefficient. This proves descent, including
+over imperfect fields. The containment \eqref{eq:cover} is linear
+once the lines are fixed, so \eqref{eq:normal} now holds with
+all data over \(\F\).
+
+Put \(U=\langle u_i\rangle\) and \(V=\langle v_j\rangle\).
+Then \(A=U+V+\F w\). Choose a basis of \(U\cap V\), extend it
+to bases of \(U\) and \(V\) separately, and use the union as
+part of a basis of \(A\). Dual changes among the \(b_i\) and
+among the \(c_j\) allow these chosen bases to serve as the two
+families in \eqref{eq:normal}. We may add multiples of \(b_0\)
+to the \(b_i\), and of \(c_0\) to the \(c_j\), thereby changing
+the displayed \(w\) by any vector in \(U+V\). Thus we may take
+\(w=0\) or take it as one additional basis vector.
+
+For the entropy arguments below, delete the central term by
+giving \(b_0,c_0\) weight one, the other \(B,C\) vectors
+weight minus one, and \(A\) weight zero. The remaining tensor
+is tight. To see this, give distinct positive integers to the
+basis vectors of \(A\), give both centers weight zero and each
+noncentral \(B,C\) vector the negative of its partner's label
+in \(A\). Injectivity within each family suffices, even where
+the two families overlap.
+
+\subsection{The dimensions forced by equality}
+Suppose first \(r=3,4\). If \(\dim(U+V)\ge D+1\), select
+\(D\) basis vectors from each family spanning different
+subspaces. This is possible since each family has size at
+least \(D\) and their union has size at least \(D+1\).
+Let \(j\le D-1\) be the number of shared vectors in the
+selection. Assign mass \(1/(2D)\) to each of the selected
+entries. The \(B,C\) entropies both equal \(R_0\), and the
+\(A\)-entropy is
+\[
+ \base(2D)-j/D\ \ge\ \base D+1/D\ \ge\ R_0>R,
+\]
+where the penultimate inequality uses \(D=2,3\).
+This contradicts equality. Thus \(U=V\) has dimension \(D\),
+\(s=t=D\), and \(w\) supplies the remaining dimension.
+Equation~\eqref{eq:normal} is \(Z_r\) up to permutation and
+basis changes over \(\F\).
+
+For \(r\ge5\), put mass \(p\) uniformly on the \(s\) entries
+of the first family and mass \(1-p\) uniformly on the \(t\)
+entries of the other. Then
+\begin{align*}
+ H_B&=h(p)+p\base s,\qquad H_C=h(p)+(1-p)\base t,\\
+ H_A&\ge p\base s+(1-p)\base t,
+\end{align*}
+where the last inequality conditions on the family. If \(s>D\),
+then at \(p=1/2\) the \(B\)-entropy and the lower bound for
+\(H_A\) are strictly above \(R=R_0\), since \(\base D\ge R_0\).
+The \(C\)-entropy is at least \(R_0\), and its derivative is
+\(-\base t<0\) there. Decreasing \(p\) slightly makes all three
+inequalities strict. By symmetry we must have \(s=t=D\).
+
+Conversely, if \(s=t=D\) in \eqref{eq:normal}, each support
+word of the \(n\)-th power uses a noncentral letter in at most
+\(n/2\) positions on at least one of \(B,C\), since it cannot
+use one on both sides at the same position. Slicing on these
+words gives
+\[
+ \sr(T^{\bp n})\le
+ 2\sum_{k\le n/2}\binom nk D^k\le 2(2\sqrt D)^n.
+\]
+For \(r\ge5\) this proves sufficiency by Theorem~\ref{thm:min}.
+For \(r=3,4\) sufficiency for \(Z_r\) was proved directly.
+
+\subsection{Counting the classes for \(r\ge5\)}
+In \eqref{eq:normal} with \(s=t=D\), the direction of maximum
+matrix rank two is unique. Indeed, contracting on \(B\) by a
+functional taking \(b_0\) to one and \(b_i\) to \(\lambda_i\)
+gives columns
+\[
+                 w+\sum_i\lambda_i u_i,\quad v_1,\ldots,v_D.
+\]
+The first column can be chosen outside \(V\), since otherwise
+both \(w\in V\) and \(U\subseteq V\) would hold,
+contrary to \(\dim A\ge D+1\). Thus \(m_B=r\), and similarly
+\(m_C=r\). This argument includes the case \(w=0\).
+
+The recovered center lines determine \(U,V\) up to interchange.
+For example, projecting \(B\) modulo \(B_0\) leaves exactly the
+first family, whose span in \(A\) is \(U\). The intrinsic
+parameters are
+\begin{equation}\label{eq:classes}
+ \begin{gathered}
+ j=\dim(U\cap V),\qquad e=\dim A-\dim(U+V),\\
+ 0\le j\le D,\qquad e\in\{0,1\},\qquad 2D-j+e\ge D+1.
+\end{gathered}
+\end{equation}
+They also suffice, by the adapted bases and elimination of the
+component of \(w\) in \(U+V\) above. Every admissible pair is
+realized by taking two coordinate sets of size \(D\) with \(j\)
+common elements, and adjoining \(w\) as an additional basis
+vector exactly when \(e=1\). These tensors are concise by
+\eqref{eq:normal}. There are two choices of \(e\) for \(j<D\)
+and one for \(j=D\), hence \(2D+1=2r-1\) classes. In the cubic
+format the pairs are \((D,1)\), giving \(Z_r\), and \((D-1,0)\).
+For example, in format \(5\times5\times5\), the two spaces of
+matrix slices can be displayed as
+\[
+ \begin{pmatrix}
+ a&b&c&d&e\\
+ b&0&0&0&0\\
+ c&0&0&0&0\\
+ d&0&0&0&0\\
+ e&0&0&0&0
+ \end{pmatrix}
+ \qquad\text{and}\qquad
+ \begin{pmatrix}
+ 0&a&b&c&d\\
+ a&0&0&0&0\\
+ b&0&0&0&0\\
+ c&0&0&0&0\\
+ e&0&0&0&0
+ \end{pmatrix},
+\]
+where \(a,b,c,d,e\) vary independently. Both give asymptotic
+subrank four. Their overlap dimensions are four and three,
+respectively.
+
+\subsection{The two smallest ranks}
+For \(r=1\), \(1\le\aq(T)\le\rho(T)=1\). Suppose \(r=2\).
+If one factor has dimension at least three, permute the factors
+so that \(\dim A\ge3\) and \(\dim B=2\). The rank-one argument
+of Lemma~\ref{lem:selector} gives \(\gamma\in C^\vee\) for
+which \(T(-,-,\gamma)\colon A^\vee\to B\) has rank two.
+Take a nonzero \(\alpha\) in its kernel. By conciseness there
+is \(\delta\in C^\vee\) with \(T(\alpha,-,\delta)\ne0\).
+Restrict \(C\) by \(c\mapsto(\gamma(c),\delta(c))\).
+The new \(A\)-slice space has dimension at least three, since
+its first-column projection surjects onto \(B\) and has a
+nonzero kernel. Choose a three-dimensional subspace, a hyperplane in
+the space of \(2\times2\) matrices. By row and column changes its defining
+linear form has coefficient matrix \(E_{11}\) or \(I_2\),
+according to rank. Both hyperplanes contain \(E_{12},E_{21}\).
+After exchanging columns they give \(\Delta_2\) over \(\F\),
+so \(Q(T)=\aq(T)=2>q_2\).
+
+In format \(2\times2\times2\), work first over \(\K\) by
+Lemma~\ref{lem:transfer}. An invertible slice exists by the
+same rank-one argument. Write the pencil in a basis
+\(I,N\) with \(N\) nonscalar. Two distinct eigenvalues yield
+a diagonal pencil spanning \(E_{11},E_{22}\), hence \(\Delta_2\).
+With a repeated eigenvalue, subtracting the scalar part leaves
+a single nilpotent Jordan block. The pencil \(I,E_{12}\)
+gives \(Z_2\) up to permutation and equivalence. This proves
+the criterion over \(\K\), and completes Theorem~\ref{thm:eq}.
+
+The geometric condition here is essential. A homogeneous quadratic
+with a single geometric projective root has at most one rational
+root, so an invertible slice can be chosen over \(\F\) as well.
+If the root is rational the Jordan reduction works over \(\F\).
+Otherwise the characteristic is two and \(N\) generates a purely
+inseparable quadratic extension \(E/\F\). The pencil \(\F[N]\),
+acting on a one-dimensional \(E\)-space, gives the multiplication
+tensor of \(E\). Conversely this tensor has the required double
+root. Any nonzero linear functional \(\phi:E\to\F\) gives a
+nondegenerate pairing \(\phi(xy)\), so the associated trilinear
+form can be written symmetrically as \(\phi(xyz)\). In each
+direction the residue field of the unique closed point of the
+determinant zero set is \(E\). Thus the field is recovered even
+when permutations of the factors are allowed.
+
+\subsection{Slice rank at the minimum}
+The same minimizers work for slice rank in the following sense.
+
+\begin{corollary}\label{cor:slice}
+For \(\rho(T)=r\ge1\), the lower and upper limits of
+\(\sr(T^{\bp n})^{1/n}\) are both at least \(q_r\).
+If either equals \(q_r\), both do, and this happens exactly
+for the minimizers of Theorem~\ref{thm:eq}.
+\end{corollary}
+\begin{proof}
+The lower bounds and necessity follow from \(Q\le\sr\) and
+Theorem~\ref{thm:min}. For sufficiency, use the one-factor
+bound if \(r=1\), Proposition~\ref{prop:entropy} for \(Z_r\),
+and the word count in the proof for \(r\ge5\). For a form of
+\(Z_2\) the equivalence is defined over some fixed finite
+extension \(E/\F\) of degree \(e\). A slice decomposition over
+\(E\) costs at most \(e\) times as many slices over \(\F\).
+Indeed, apply an \(\F\)-linear functional taking \(1\) to \(1\)
+entrywise to the decomposition, expanding the single vector
+of each slice in an \(\F\)-basis of \(E\) and absorbing each
+basis scalar into the matrix before applying the functional.
+Compare \cite[p.~3]{SinghTen}. The factor \(e\) disappears
+after taking \(n\)-th roots. No general limit theorem for
+slice rank is needed.
+\end{proof}
+
+\section*{Reproducibility and assistance}
+The proofs use no computer enumeration. An optional
+\href{https://github.com/Esythium/math/blob/main/computations/T01/verify.py}{Python script}
+verifies the enclosures in Section~\ref{sec:values} using rational
+arithmetic. It also checks the strict inequality \eqref{eq:degree}
+independently for \(1{,}712\) pairs of dimensions and cover sizes
+under a weaker degree bound.
+
+OpenAI Codex assisted in developing and checking arguments,
+preparing the computations, searching the literature and drafting
+the manuscript. This preprint has not undergone external peer
+review or formal proof verification.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2.5pt}
+
+\bibitem{Beh46}
+Felix A. Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc. Natl. Acad. Sci. USA \textbf{32} (1946), no.~12, 331--332,
+\href{https://doi.org/10.1073/pnas.32.12.331}{\mbox{doi:\,10.1073/pnas.32.12.331}}.
+
+\bibitem{BCLSZ25}
+Jop Bri\"et, Matthias Christandl, Itai Leigh, Amir Shpilka, and Jeroen Zuiddam,
+\emph{Discreteness of asymptotic tensor ranks},
+Discrete Anal. (2025), Paper No.~15, 51 pp.,
+\href{https://doi.org/10.19086/da.143834}{\mbox{doi:\,10.19086/da.143834}}.
+
+\bibitem{ChangGZ26}
+Chia-Yu Chang, Fulvio Gesmundo, and Jeroen Zuiddam,
+\emph{Border subrank of higher order tensors and algebras},
+preprint, 2026, \href{https://arxiv.org/abs/2604.19872v1}{\mbox{arXiv:2604.19872v1}}.
+
+\bibitem{ChristandlGZ23}
+Matthias Christandl, Fulvio Gesmundo, and Jeroen Zuiddam,
+\emph{A gap in the subrank of tensors},
+SIAM J. Appl. Algebra Geom. \textbf{7} (2023), no.~4, 742--767,
+\href{https://doi.org/10.1137/22M1543276}{\mbox{doi:\,10.1137/22M1543276}},
+\href{https://arxiv.org/abs/2212.01668v2}{\mbox{arXiv:2212.01668v2}}.
+
+\bibitem{CVZ23}
+Matthias Christandl, P\'eter Vrana, and Jeroen Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+J. Amer. Math. Soc. \textbf{36} (2023), no.~1, 31--79,
+\href{https://doi.org/10.1090/jams/996}{\mbox{doi:\,10.1090/jams/996}},
+\href{https://arxiv.org/abs/1709.07851v3}{\mbox{arXiv:1709.07851v3}}.
+
+\bibitem{CW90}
+Don Coppersmith and Shmuel Winograd,
+\emph{Matrix multiplication via arithmetic progressions},
+J. Symbolic Comput. \textbf{9} (1990), no.~3, 251--280,
+\href{https://doi.org/10.1016/S0747-7171(08)80013-2}{\mbox{doi:\,10.1016/S0747-7171(08)80013-2}}.
+
+\bibitem{GZ25}
+Fulvio Gesmundo and Jeroen Zuiddam,
+\emph{The next gap in the subrank of $3$-tensors},
+Linear Algebra Appl. \textbf{722} (2025), 1--11,
+\href{https://doi.org/10.1016/j.laa.2025.04.027}{\mbox{doi:\,10.1016/j.laa.2025.04.027}}.
+
+\bibitem{JJ26}
+Jakub Jagie\l{}\l{}a and Joachim Jelisiejew,
+\emph{Unrestrictions and concise secant varieties},
+preprint, 2026, \href{https://arxiv.org/abs/2604.24879v3}{\mbox{arXiv:2604.24879v3}}.
+
+\bibitem{Liu}
+Dylan Z. Liu,
+\emph{The cap set constant is the next value of the asymptotic subrank},
+preprint, Zenodo, record 23331318, deposited October 2026,
+\href{https://doi.org/10.5281/zenodo.23331318}{\mbox{doi:\,10.5281/zenodo.23331318}}.
+
+\bibitem{SinghTen}
+Dev Pratap Singh,
+\emph{The first ten asymptotic subranks of three-tensors},
+preprint, 2026, \href{https://hexagonmath.org/2612.06525v2}{\mbox{Hexagon 2612.06525v2}}.
+
+\bibitem{SinghSpectrum}
+Dev Pratap Singh,
+\emph{The matrix-multiplication spectrum of small tensors after $\omega=9/4$:
+matched ranks, square-zero radicals and certified conversion rates},
+preprint, 2026, \href{https://hexagonmath.org/2612.06510v2}{\mbox{Hexagon 2612.06510v2}}.
+
+\bibitem{Str88}
+Volker Strassen, \emph{The asymptotic spectrum of tensors},
+J. Reine Angew. Math. \textbf{384} (1988), 102--152,
+\href{https://doi.org/10.1515/crll.1988.384.102}{\mbox{doi:\,10.1515/crll.1988.384.102}}.
+
+\bibitem{Str91}
+Volker Strassen,
+\emph{Degeneration and complexity of bilinear maps: Some asymptotic spectra},
+J. Reine Angew. Math. \textbf{413} (1991), 127--180,
+\href{https://doi.org/10.1515/crll.1991.413.127}{\mbox{doi:\,10.1515/crll.1991.413.127}}.
+
+\end{thebibliography}
+\end{document}
