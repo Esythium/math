@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Concentration and distribution bounds for fixed&#45;block inverse Collatz offsets](https://esythium.github.io/math/research/collatz/inverse-offset-concentration/) · Research draft · Current · v1 · Collatz &#183; concentration function &#183; distribution bounds &#183; finite differences &#183; inverse paths
 - [Reading the fourth&#45;moment growth rate of a biased Syracuse law from one finite&#45;window clock distribution](https://esythium.github.io/math/research/collatz/finite-date-clock-fourth-moment/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; Syracuse &#183; conditional law &#183; fourth moment
 - [A power saving for weighted logarithmic phases of odd Collatz inputs](https://esythium.github.io/math/research/collatz/weighted-arc-discrepancy/) · Research note · Corrected · v2 · Collatz &#183; Fourier &#183; discrepancy &#183; weighted boundary
 - [A lower bound for three consecutive valuations of two on bounded Collatz arcs](https://esythium.github.io/math/research/collatz/triple-two-valuation-cost/) · Research draft · Corrected · v2 · Collatz &#183; entropy &#183; odd arcs &#183; valuation words
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Recovering the displacement of a lifted odd Collatz arc with bounded noise](https://esythium.github.io/math/research/collatz/lifted-displacement-decoding/) · Research note · Corrected · v2 · Collatz &#183; lifting &#183; precision
 - [Odd&#45;count oscillation on consecutive shortcut Collatz windows](https://esythium.github.io/math/research/collatz/joint-window-oscillation/) · Research note · Corrected · v2 · Collatz &#183; oscillation &#183; synchronization &#183; window
 - [Periodic inverse increments and finite&#45;order expansions for shortcut Collatz fibres](https://esythium.github.io/math/research/collatz/inverse-ternary-level-coefficients/) · Research draft · Corrected · v2 · Collatz &#183; finite expansion &#183; predecessors &#183; ternary units
-- [A uniform small&#45;slope limit for Collatz fibres and the quarter&#45;parameter comparison](https://esythium.github.io/math/research/collatz/inverse-fixed-slope-transfer/) · Research draft · Corrected · v2 · Collatz &#183; geometric law &#183; inverse tree &#183; local limit
 
 <!-- research:end -->
 

@@ -1,0 +1,33 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseBlockThreshold.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseEndpointBias.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseOffsetComparison/Conditional.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseOffsetComparison/Replacement.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/InverseOffsetComparison/Sandwich.lean"
+  ],
+  "tags": [
+    "Collatz",
+    "concentration function",
+    "distribution bounds",
+    "finite differences",
+    "inverse paths"
+  ],
+  "previous": "",
+  "assumptions": "灵感来自 jinyouzhi 的逐位替换与差分抵消，短段均匀性参见 66maer。首位偏移与 yubosun123 所用的一次偏差参数有相同的两个余类。本推导继续利用独立尾和的平滑，按前缀长度归纳反集中。全部约定和量词见下文。",
+  "basis": "取 $B=54$ 或 $162$，$k\\ge1$，正整数 $y$ 不被 3 整除，任给固定非负整数 $h_0,\\ldots,h_{k-1}$。从 $z_0=y$ 起，选 $1\\le V_i\\le B$，\n$$\n z_{i+1}=(2^{B h_i+V_i}z_i-1)/3.\n$$\n每步须为整数，除末步外还要求 $3\\nmid z_{i+1}$。在所有合法向量上等权。以 $U_i$ 表示另取的独立均匀偏移，取值 $1,\\ldots,B$，与原向量独立。记 $S_j=\\sum_{i<j}V_i,\\ A_j=\\sum_{i<j}U_i$，$D_k=\\sup_m|\\Pr(S_k\\le m)-\\Pr(A_k\\le m)|$。\n\n下列常数只依赖 $B$，对目标、块号和切口都一致。\n\n- 对任意整数 $a$，有 $\\Pr(S_k=a)\\ll k^{-1/2}$。\n- 若 $I$ 是连续 $d\\ge1$ 个整数，记 $E_I=|\\Pr(S_k\\in I)-\\Pr(A_k\\in I)|$。有\n$$\n E_I\\ll \\frac{1+\\ln(1+\\min(d,\\sqrt k))}{\\sqrt k}\\quad (B=54),\\qquad\n E_I\\ll \\frac1{\\sqrt k}\\quad (B=162). \\qquad (1)\n$$\n在 $B=54$ 时，凡 $d\\to\\infty$ 就有 $E_I=o(d/\\sqrt k)$。只有独立样本在该窗的质量另有同阶下界时，这才给相对误差。\n- 对 $k\\ge2$，\n$$\n \\frac{c_B}{\\sqrt k}\\le D_k\\le\n \\begin{cases}\n C_B(1+\\ln k)/\\sqrt k& B=54,\\\\\n C_B/\\sqrt k& B=162 .\n \\end{cases} \\qquad (2)\n$$\n下界对每个目标和块号分别成立。不能指望直接和未平移的独立样本比较会得到 $o(k^{-1/2})$。\n\n2　逐位替换和差分\n\n以下只需两个短段事实。若 $2\\cdot3^{r+1}\\mid B$，先固定任意前缀，空出紧随其后的一位，接下来的至多 $r$ 位联合均匀。事实上，每个非末次状态有 $B/3$ 种选择，末次有 $B/2$ 种，故可以逐步均匀抽。空位遍历整周期，更新值在模 $3^{r+1}$ 的单位上均匀。指定下一偏移后，若还要保单位，则每个低一层的目标单位恰有一个高一层的前身。可用比例为 $1/3$，乘以 $3/B$ 给 $1/B$，且低一层仍均匀。若为末步，可用比例为 $1/2$，同样得到 $1/B$。从而空位以后的整段独立均匀。这个论证使用 66maer 的 InverseBlockThreshold 所对应的短段性质，前缀条件化见 jinyouzhi 的 Conditional。\n\n令 $\\Delta g(x)=g(x+1)-g(x)$。把第 $j$ 位换成独立偏移时，后面的位已经独立并纳入函数 $g$。定义\n$$\n L_j(g)=E\\{g(S_j+V_j)-g(S_j+U_j)\\}.\n$$\n对 $j\\ge r$，将 $S_j$ 写成 $S_{j-r}$ 加前面 $r$ 个偏移的和。把这 $r$ 个偏移中任意非空子集置零后，期望差都为零。取最后一个置零位置作空位，条件于它以前的原始前缀，再用短段性质即可。因此可将 $L_j$ 写成这 $r$ 个平移差分与当前位差分的乘积后取期望。按单位步展开，得到\n$$\n |L_j(g)|\\le C_B\\sum_{a=0}^{(r+1)B} E|\\Delta^{r+1}g(S_{j-r}+a)|. \\qquad (3)\n$$\n这里 $r=2$ 两种块长均可用，$r=3$ 只在 $B=162$ 使用。对前 $r$ 位总可用 $B\\|\\Delta g\\|_\\infty$。\n\n记 $p_t$ 为 $A_t$ 的质量函数。任意固定非负整数 $b$ 都有\n$$\n \\|\\Delta^b p_t\\|_1\\ll_b(1+t)^{-b/2},\\qquad\n \\|\\Delta^b p_t\\|_\\infty\\ll_b(1+t)^{-(b+1)/2}. \\qquad (4)\n$$\n把每个独立偏移写成一个公平比特加独立的均匀奇数。$t$ 个比特之和的最大点质量为 $O((1+t)^{-1/2})$，由中心二项式估计得。其质量函数单峰，故一阶差分的一范数为最大点质量的两倍。再卷积奇数部分两个界均保留。将 $t$ 尽量等分为 $b+1$ 组，给前 $b$ 组各取一阶差分，最后一组取一范数或上确界，卷积即得 (4)。小 $t$ 由常数吸收。\n\n3　先把单点压到平方根尺度\n\n固定一个充分大的整数 $L$。令 $Q_j(L)$ 为任意长 $L$ 的整数区间命中 $S_j$ 的最大概率。对同一条长度 $k$ 的随机向量逐前缀归纳证明\n$$\n Q_j(L)\\le K L/\\sqrt{1+j}\\qquad(0\\le j\\le k). \\qquad (5)\n$$\n这样不必把短前缀的末次条件改成整串末次的条件。\n\n给定区间 $I$ 长 $L$，在 $S_n$ 之后另加 $L^2$ 个独立偏移，和记作 $W$。标准差为 $O_B(L)$，故可取长 $O_B(L)$ 的区间 $J$ 覆盖 $I+EW$ 及两侧各两倍标准差，得到\n$$\n \\Pr(S_n\\in I)\\le 2\\Pr(S_n+W\\in J).\n$$\n把右侧依次从后往前替换成独立偏移。全独立项由 (4) 为 $O_B(L/\\sqrt n)$。第 $j$ 个误差是 $L_j(g_t)$，其中 $t=L^2+n-j-1,\\ g_t(x)=\\Pr(x+A_t\\in J)$。约定 $n\\ge8$，更小者由常数处理。\n\n- 对 $j=0,1$ 用一阶上确界。对 $2\\le j\\le n/2$ 用 (3) 的三阶上确界。由 $\\|\\Delta^b g_t\\|_\\infty\\ll_B L(1+t)^{-(b+1)/2}$，这一半总计 $O_B(L/n)$。\n- 对 $j>n/2$，任给可和函数 $f$，把整数分成长度 $L$ 的格。格内上确界至多为绝对值平均加格内总变差。因此对任意平移 $a$，\n$$\n E|f(S_{j-2}+a)|\\le Q_{j-2}(L)\n       \\left(\\|f\\|_1/L+\\|\\Delta f\\|_1\\right).\n$$\n在 (3) 取 $r=2,f=\\Delta^3 g_t$。由归纳假设和 (4)，后半总和至多\n$$\n C_B\\frac{KL}{\\sqrt n}\\sum_{t\\ge L^2}(t^{-3/2}+L t^{-2})\n \\le C'_B K/\\sqrt n .\n$$\n所用常数均与 $L,K$ 无关。\n\n合并后 $\\sqrt{1+n}\\,Q_n(L)\\le C_0L+C_1K$。先固定 $L>2C_1$，再取 $K\\ge2C_0$ 并包含最初八项。于是 (5) 成立。单点包含于一格，且 $L,K$ 此后都是常数。\n\n4　区间以及半直线\n\n这次无需加 $W$。取 $g_t(x)=\\Pr(x+A_t\\in I)$，$t=k-1-j$，先取 $r=2$。前半的首两位置用一阶、其余用三阶上确界。区间指示函数的一阶差分只有两个端点，故 $\\|\\Delta^b g_t\\|_\\infty\\ll_b(1+t)^{-b/2}$（$b\\ge1$），前半总计 $O_B(k^{-1/2})$。后半由单点界和 (3)，用\n$$\n \\|\\Delta^3 g_t\\|_1\\ll\n \\min((1+t)^{-1},\\,d(1+t)^{-3/2}).\n$$\n两项分别来自先对端点差分和保留区间长度。对 $t\\le d^2$ 用第一项，余下用第二项，总和 $O(1+\\ln(1+\\min(d,\\sqrt k)))$。若 $B=162$，改取 $r=3$，前 3 个位置直接估，后半用 $\\|\\Delta^4 g_t\\|_1\\ll(1+t)^{-3/2}$，和有界。小 $k$ 仍用常数吸收。半直线直接与 $[k,Bk]$ 相交即可。\n\n5　为什么有共同下界\n\n记 $\\mu=(B+1)/2$。设 $1\\le u<v\\le6$ 为使 $2^a y\\bmod9$ 属于 $\\{4,7\\}$ 的两个 $a$。$k\\ge2$ 时\n$$\n EV_0-\\mu=(u+v-7)/2=\\delta,\\qquad |\\delta|\\ge1/2,\n$$\n因为两者同奇偶。其余各位均有均匀边缘分布。取 $\\lambda=100B^2$，$f(x)=\\arctan((x-k\\mu)/(\\lambda\\sqrt k))$，仍作逐位替换。令 $a=\\lambda\\sqrt k$。一至三阶导数的上界依次为 $1/a,1/a^2,2/a^3$。\n\n第 0 位在其余独立和加 $\\mu$ 处作一阶展开，贡献为 $\\delta E f'(A_{k-1}+\\mu)$，误差至多 $B^2/a^2$。由独立和的方差及 $1/(1+x)$ 在非负轴的凸性，导数期望至少 $1/(2a)$。第 1 位先减去把 $V_0$ 置零的期望差，用二阶导数界，至多 $B^2/a^2$。其他各位直接对 (3) 前的三个平移差使用三阶导数界，每位至多 $2B^3/a^3$。于是\n$$\n \\pi D_k\\ \\ge\\ |Ef(S_k)-Ef(A_k)|\n \\ \\ge\\ 1/(4a)-2B^2/a^2-2kB^3/a^3\\ \\ge\\ 1/(5a).\n$$\n第一步由 $f$ 单调、总变差为 $\\pi$ 得。首位偏移与硬截断一次偏差方向相反，这也解释了为何平移中心值得单独考虑。\n\n三连抵消的边界。取 $B=54,\\ k=5,\\ y=40$，块号全零。第 0 至 3 位均须保单位，末位的 27 种选择等重。枚举前四位，每位对 $1\\le v\\le54$ 选 $3\\mid 2^vz-1$ 且 $9\\nmid 2^vz-1$ 的 18 个值，更新 $z=(2^vz-1)/3$。对 $18^4=104976$ 个前缀，将 $(2V_1-55)(2V_2-55)(2V_3-55)$ 相加得 $419904$，故三个中心化偏移的乘积期望为 $1/2$。这里只排除逐项抵消。\n\n参考的公开引理有 [1] InverseBlockThreshold、[2] InverseEndpointBias、[3] Conditional、[4] Replacement、[5] Sandwich。",
+  "evidence": "deductive",
+  "kind": "bound",
+  "level": "draft",
+  "limits": "未解决块长 54 的对数损失，也未给出点质量相对误差趋零或全逆树增长率。证明为纸面推导。 此条为 AI 辅助的项目研究记录，未经过外部同行评审。",
+  "project": "collatz",
+  "slug": "inverse-offset-concentration",
+  "statement": "在固定块号的逆间距模型，$B=54$ 或 $162$，合法偏移等权。任一单点质量为 $O_B(k^{-1/2})$，比较同样多的独立均匀偏移之和，分布函数最大差在 $B=162$ 时一致为 $\\Theta(k^{-1/2})$，在 $B=54$ 时介于 $c/\\sqrt k$ 与 $C(1+\\ln k)/\\sqrt k$ 之间。下界对所有目标和块号、$k\\ge2$ 成立。另给长度依赖的区间估计。",
+  "title": "Concentration and distribution bounds for fixed-block inverse Collatz offsets",
+  "version": 1,
+  "created_at": "2026-12-27T23:02:57Z",
+  "updated_at": "2026-12-27T23:02:57Z",
+  "digest": "338ec1b0e1206359a889601df6e3011ed315def4f837e557f260bf17f8290342"
+}
