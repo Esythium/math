@@ -70,7 +70,18 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
-No research records yet.
+- [Pure Walsh exact sieves with unit amplification](https://esythium.github.io/math/research/arithmetic-observations/walsh-sieve-probes/) · Research draft · Current · v1 · Walsh characters &#183; exact recovery &#183; finite fields &#183; sieve
+- [Scalar query costs after a univariate deletion deck](https://esythium.github.io/math/research/arithmetic-observations/unlabelled-deck-cost/) · Research note · Current · v1 · deletion deck &#183; multiaffine reconstruction &#183; query complexity
+- [Observation costs for mixtures of disjoint unit triangles](https://esythium.github.io/math/research/arithmetic-observations/triangle-mixture-observations/) · Research draft · Current · v1 · Poisson binomial &#183; cycle weights &#183; moment identification &#183; real&#45;rootedness
+- [Sharp periodic sampling thresholds and the modulus budget](https://esythium.github.io/math/research/arithmetic-observations/sparse-phase-extrema/) · Research note · Current · v1 · Collatz &#183; entropy &#183; integer carries &#183; sampling
+- [Sparse phase decoding on a rational Collatz cycle](https://esythium.github.io/math/research/arithmetic-observations/sparse-phase-decoding/) · Research draft · Current · v1 · Collatz &#183; phase retrieval &#183; quantization &#183; rational cycles
+- [Skolem equivalence for a bounded number of marks and nonprimitive HD0L dates](https://esythium.github.io/math/research/arithmetic-observations/sparse-markers-skolem/) · Research note · Current · v1 · HD0L &#183; Skolem problem &#183; primitive words &#183; scattered subwords
+- [A centered factorial tail for phase sieving opposite a prime](https://esythium.github.io/math/research/arithmetic-observations/shifted-prime-phase-tail/) · Research draft · Current · v1 · Goldbach &#183; factorial tails &#183; phase sieve &#183; shifted primes
+- [Matching query lower bounds with a rough reflected almost prime](https://esythium.github.io/math/research/arithmetic-observations/rough-reflection-phase-lower/) · Research note · Current · v1 · almost primes &#183; arithmetic observations &#183; minimax queries &#183; switching sieve
+- [Minimax phase probes and the instability of uniform Boolean truncation](https://esythium.github.io/math/research/arithmetic-observations/phase-chain-sieve/) · Research draft · Current · v1 · Fourier concentration &#183; adaptive queries &#183; phase probes &#183; sieve
+- [When proper induced averages decide stability without the missing constant](https://esythium.github.io/math/research/arithmetic-observations/induced-stability-constant/) · Research note · Current · v1 · Hamilton cycles &#183; induced subgraphs &#183; outerplanar graphs &#183; real stability
+- [A bounded root or bounded exponent dichotomy for entire HD0L words](https://esythium.github.io/math/research/arithmetic-observations/hd0l-root-or-exponent/) · Research note · Current · v1 · HD0L &#183; morphisms &#183; primitive roots &#183; word equations
+- [Effective denominator cutoffs for fixed morphic Collatz templates](https://esythium.github.io/math/research/arithmetic-observations/hd0l-cycle-hit-dates/) · Research note · Current · v1 · Collatz &#183; HD0L &#183; cycle denominators &#183; eventual periodicity
 
 <!-- research:end -->
 
