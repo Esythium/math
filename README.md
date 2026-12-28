@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Six&#45;Segment Dual Counting and Low&#45;Day Avoidance](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-dual-counting-and-low-day-avoidance/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
 - [Recovery of Arithmetic Labels from Time Projections and Bounded&#45;Height Spectra](https://esythium.github.io/math/research/arithmetic-observations/sac-finite-time-projections-and-bounded-height-label-recovery/) · Research draft · Current · v1 · arithmetic&#45;cohomology &#183; rigidity &#183; sac
 - [Unknown Plane Similarity Calibration of Damaged Zeta Tables](https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-unknown-plane-similarity-calibration/) · Research draft · Current · v1 · calibration &#183; goldbach &#183; spectrum
 - [Calibration of Damaged Zeta Tables with Unknown Origin and Scale](https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-unknown-origin-and-positive-scale-calibration/) · Research draft · Current · v1 · calibration &#183; goldbach &#183; spectrum
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Ten&#45;Segment Audit and Low&#45;Day Prediction Costs](https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-audit-and-low-day-prediction-cost/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy &#183; prediction
 - [Phase Separation and Date Identification for Complete Odd&#45;Day Readouts](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-high-readout-phase-and-date-identification/) · Research draft · Current · v1 · collatz &#183; collision &#183; phase &#183; remainder
 - [Position&#45;Weighted Triples and Gap&#45;Entropy Bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-position-weighted-entropy-bounds/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
-- [Fine Shift Grids and Ergodic&#45;Component Entropy Excess](https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-entropy-fine-shifts-and-ergodic-excess/) · Research draft · Current · v1 · collatz &#183; entropy &#183; ergodicity
 
 <!-- research:end -->
 
