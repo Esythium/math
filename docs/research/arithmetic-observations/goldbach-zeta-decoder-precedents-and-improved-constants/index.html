@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeta decoder precedents and improved constants · Esythium</title>
+<meta name="description" content="Current 给出逐项解码素数方案的公开先例及适用范围，并在 RH 实高度和无条件全复坐标版本改善统一精度要求；给出局部高度障碍和显式可行常数。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Zeta decoder precedents and improved constants</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:05:01Z">2026-12-28T05:05:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">给出逐项解码素数方案的公开先例及适用范围，并在 RH 实高度和无条件全复坐标版本改善统一精度要求；给出局部高度障碍和显式可行常数。</p>
+<h2>Assumptions</h2><p class="plain">完整匹配的 ζ 零点表。无条件改进使用已知零密度估计；局部障碍须有一致逼近与绝对泄漏条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 单张 ζ 表逐个恢复素数的独立审读、接近先例与加强
+
+对象为 单表判决稿。第 1 节核查原论证。第 2 节列出直接重叠，尤其应当交代已有的数值证书和平方根外推。第 3 至 5 节是本次独立推导，未做形式化证明。以 $X$ 为半块末端，$L=\log X$，$2\le n\le2X$，$h=\log n$，$\rho=\beta+i\gamma$，$z_\rho=(\rho-1/2)/i$。求和一律计重并要求匹配，不要求分离根。
+
+## 1　原论证的核、误差和适用范围
+
+未发现影响原稿 §§1–6 的实质缺口。原稿的高度和输入精度条件均为充分条件。需要保留以下细节。
+
+* 所用正时间公式与固定高度 §2.2 一致。因为 $\widehat F(z)=\int F(t)e^{izt}\,dt$，极点项是 $e^{t/2}+e^{-t/2}$。扣去的 $e^{-t/2}/(1-e^{-2t})$ 含 $s=0$ 的完成项贡献，连同第二个极点项合并才是通常的平凡零点形式。不能把负号反过来。支撑离开 $t=0$，无须补导子等时项。
+* $U_n$ 在实轴非负，正时间未来格上的衰减是立方。短窗未来的粗界实际为 $2(2/16)^3\sum k^{-3}&lt;1/128$。长窗增加的 $2n\le j\le n^{3/2}$ 部分 $\ll n^{-3/2}$，原常数足够。待判数若为真幂，中心最多 $1/2$，判决间隙不会因已判的真幂重算而消失。前缀所有非零贡献确实只需已判素数。这里不能把以前的近似读数作为以前的 $\Lambda$ 值回代。
+* 单个正弦比分量为平移后的 Logan 型函数。矩阵半迹的展开中每次换态付正数 $m_n/2$，分段总时长为 $t$，因此未平移时谱测度非负。平移只改相位。六次卷积给频宽 $6a=T/4$ 和总变差 $\le e^{3m_n}=e^{1152n/T}$。在截断高斯傅里叶变换的估计中，导数给一次 $iy$，分部积分两次已足够。长窗 $S=T/h$ 时，$S\to\infty$ 对所有 $n$ 一致，$|y|\ge h/4$ 的截断损失可取 $T^{O(1)}e^{-cTh}$。对每个谱平移先求格和再积总变差，保留的高度贡献为 $O(\log(2T))$，尾贡献 $O(e^{-c&#x27;Th})$，无隐藏 $\sqrt T$。
+* 若 $\rho$ 不在临界线，实轴因子为 $|e^{iz_\rho h}|=n^{\beta-1/2}$。取最坏的 $n^{1/2}$ 是安全的。后文用密度估计改善。小 $n$ 时尾也一致趋零，因为 $h\ge\log 2$，并用 $\max n/\log n\le3X/L$。完整复坐标的无条件结论没有从真实部不明的实高度表中读出 $\beta$。
+* 原稿 §6 的外推节点经指数后取整，保证 $ny_k=4k^2+O(1)$，最大节点的对数坐标 $\le(\log n)/256+1/n$。未扰动的外推系数模为 $2(m!)^2/((m-k)!(m+k)!)$，取整的乘积损失至多 $\exp(\pi^2/24+\pi^2/9)$，乘 2 仍低于 12。余项用实部即可。下界约束的是带限函数的总变差；未推得真实零点表的必需精度。
+* 计坐标、计输入位数、计工作位数、机器运算量四者要分开。高精度大项相消意味着给定有限数表也需安排可验证的积分、截断与重算。使用分段多项式 $C^3$ 截断时，正时间公式以紧支 $C^2$ 逼近即可延用。当前所证给出确定性读数及有限精度可实施性，没有给出次线性总工时。
+
+## 2　已有工作与能安全作出的比较
+
+### 2.1　最接近的实际先例
+
+2026 年 12 月 28 日检索，直接核读了公开仓库 basvandorst/praime 的 praime 的 RIEMANN 文档 固定版本，文件最近修改提交的作者日期为 2026 年 11 月 24 日。以下是作者报告及其标注的证据层级，未独立重跑该项目的所有证书。
+
+* §§1–3 已用显式公式的零点读数扣除已判数字的影响，并对尚待判定的二值窗口作联合搜索，再前移。这是顺序解码的直接先例。
+* §14 用紧支 Kaiser–Bessel 核及误差证书。§§20–21 做坐标舍入、有限窗口搜索、Arb 及球算术验证。作者报告用高度 479.25 以下的 256 枚正零点判出一万以内的奇素数，并报告较小范围上的链式检验。与原稿双侧计重时须留意正负零点的计数差。
+* 同一处已经提出高度与位数的乘积规律，外推高度约 $2.8\sqrt x$，总输入量约 $x\log x$ 位。其推理使用窗口宽度、每样本位数及经验阈值，作者在 §21 仍把 $x=10^4$ 时该常数的实现列为开放。不能把这种外推当作对每个充分大 $X$ 的一致定理，也不能把前缀扣除、平方根高度启发或真表上逐整数认证本身说成此前没有。
+* 仓库另有 2026 年 12 月 21 日的定位说明。其 §3 是模素数 $q$ 的全角色族和单余类隔离，§5 是对所有二值窗口的容量计算。后者所用有限窗口内“独立样本数”需要明确稳定维数及量化模型。仅凭频宽，有限个不同点的求值在带限函数空间可以线性独立，按这些点上的 sinc Gram 矩阵正定即可看出。该说明没有给出本稿单 ζ 表的一般渐近解码定理。
+
+### 2.2　解析公式和一般超分辨率
+
+Landau 公式和 Gonek 的一致版 已把单个 $\Lambda(n)$ 与零点的幂和相连。固定 $n$ 再令高度趋无穷的极限，以及带有 $n$ 依赖的一致误差，不能直接给出 $T\asymp\sqrt{X/\log X}$ 上的全表判定。
+
+Büthe 的解析计数法 §§2、6.2 已用于 $\pi(x)$ 的精确计算，采用的 Logan 核与这里的正弦比有直接亲缘。若
+$$
+ \ell_c(z)=\frac c{\sinh c}\frac{\sin\sqrt{z^2-c^2}}{\sqrt{z^2-c^2}},
+$$
+原稿 (6) 单份正弦比恰为 $(\sinh c/c)\ell_c(ay+c)$，$c=m_n/2$。选在平移后的边缘归一化使正向格点迅速衰减，负向代价由已知前缀支付。Büthe 文中仍对局部素数幂区间使用筛法。Platt 的严谨解析计算 的目标同为一个端点的精确计数。两者与用一张表且不另取局部素数资料来判所有标签，需要的输入和输出不同。
+
+Donoho 的超分辨率 和 Morgenshtern–Candès 的非负离散源 研究经过低通观测的点源，在间距、局部密度或 Rayleigh 正则性下给稳定性结果。零点位置误差与低频样本上的加性噪声不是同一输入。对数格上每单位分辨尺度内的候选标签数也会增长。这里靠每个标签的离散判决余量和已判前缀消去，不能直接援引这些定理。
+
+**检索结论。** 在上述材料和相关检索中，未找到现成的相同参数定理。较稳妥的表述是给出一个对所有充分大 $X$ 一致的解析构造，在允许任意相关坐标误差的模型中证明 $\sqrt{X/\log X}$ 的充分高度。该比较不构成首创性证明。
+
+## 3　加强一。无条件完整复表和临界线实表可以用同一位移上界
+
+在原稿 §4 的高度范围，存在绝对常数 $c,C&gt;0$，使原稿两版本均可放宽为
+$$
+             \eta\le c X^{-1/2}\log(2T)^{-1}\exp(-C X/T).
+                                                               \tag{A1}
+$$
+无条件版本仍必须给完整复坐标。实表在临界线假设下成立，不需额外零密度输入。原稿核可取任意 $C&gt;2304$ 并相应固定 $c$。
+
+### 3.1　外部输入及其用途
+
+取 $1/2&lt;\vartheta&lt;4/7$。Baluyot 2017 年博士论文定理 1.2.1，PDF 第 25 页 及其第 3 章给
+$$
+ N(1/2+v,T)\ll_\vartheta T^{1-2\vartheta v}\log T,
+                           \qquad 0\le v\le1/2 .
+$$
+这里 $N(\sigma,T)$ 计正高度、不超过 $T$、实部大于 $\sigma$ 的零点。端点差别不影响积分。该范围由 Conrey 宣布，完整证明可在上述论文查得，另可对照解析数论指数数据库 §11。令 $v_\rho=(\beta-1/2)_+$。对双侧逐根写 $T^{v_\rho}=1+(\log T)\int_0^{v_\rho}T^v\,dv$，得
+$$
+ \sum_{|\gamma|\le T} T^{v_\rho}
+     \ll T\log T+ T\log^2T\int_0^{1/2}T^{-(2\vartheta-1)v}\,dv
+     \ll T\log T ,
+$$
+$$
+ \sum_{|\gamma|\le T} n^{v_\rho}\ll
+                   T\log(2T)\,(1+n/T)^{1/2}.                      \tag{A2}
+$$
+这一点真正用到 $\vartheta&gt;1/2$，较短的经典平滑多项式所得 $\vartheta&lt;1/2$ 不能以同一积分直接给此常数界。
+
+### 3.2　不要对带内算式只用总变差
+
+对原稿的 $U_n$，令 $x=ay+m_n/2,\ m=m_n$，有
+$$
+                  \int_{\mathbb R}|U_n(y)|\,dy\ll e^{3m}/T.
+$$
+确实 $|x|\le m/2+1$ 时单个正弦比模长至多 $\sinh(m/2)/(m/2)\ll e^{m/2}/(1+m)$，外部用 $(|x|-m/2)^{-6}$ 控制六次方。$\eta h=o(1)$，且原稿 §4 的高斯乘 $e^{|y|}$ 一致有界，支撑中 $|t|\le3h/2$。从真点到测点的整段均有
+$$
+ \sup_{\text{线段}}|\widehat F_n&#x27;(z)|/h
+              \ll n^{v_\rho} e^{3m}/T .
+$$
+原稿短窗亦同。带内总位移误差至多
+$$
+  O\left(\eta\sqrt n\log(2T)(1+n/T)^{1/2}e^{1152 n/T}\right).
+$$
+取 (A1) 即可使其小于任意固定判决预算。带外仍沿用原稿 §4 对所有实部的粗界。这里按 $|\gamma|\le T$ 先用全局计数；只要傅里叶导数的一致界自带 $1/T$，就不需要短区间的零密度定理。
+
+## 4　加强二。更短的高度下界与常数
+
+本节给高度稿 定理 A 的独立证明，还可给出小总泄漏时的渐近常数。令 $h=\log n$，设 $H$ 偶，$H(h)=1$，并能被频宽 $T\ge1$ 的 Fourier–Stieltjes 积分 $f$ 在全实轴逼近到 $\delta\le1/8$。若 $H$ 仅支撑在正时间，则把 $H(t)$ 与 $f(t)$ 分别换成正负时间之和，正向标签不变，逼近误差变为 $2\delta$。偶函数情形可先对 $f$ 作平均使之偶。记
+$$
+          \mathcal L_n(H)=\sum_{j&gt;n}\sqrt{n/j}\,|H(\log j)|.
+$$
+除了高度稿的 $\mathcal L_n(H)\gg n/(T^2h)-O(1)$ 外，若 $\delta=o(1)$ 且 $\mathcal L_n(H)\le q&lt;1$，$q$ 为固定数，则
+$$
+             T\ \ge\ (\arccos q-o(1))\sqrt{n/(2h)}.                 \tag{A3}
+$$
+若只计 $j\le n^2$，同一结论可加假设 $\sup_{t\ge2h}|H(t)|=o(1)$。原稿长窗满足此附加条件。这里的假设是整条实轴上的统一带限逼近；不能用“只在给定零点集上的尾和小”作替换。
+
+### 4.1　根号代换与导数界
+
+写
+$$
+               g(u)=f(\sqrt{h^2+u^2}).
+$$
+它仍为频宽 $T$ 的有限测度积分。事实上偶 $f$ 只需叠加 $\cos(\lambda t)$。代换后的每一项是矩阵
+$$
+          \exp\left(i\lambda
+              \begin{pmatrix}u&amp;h\\ h&amp;-u\end{pmatrix}\right)
+$$
+的半迹。按非对角部分展开，频率在 $[-|\lambda|,|\lambda|]$，总变差至多 $e^{h|\lambda|}$。这项代价可以非常大，但下文只用实轴模长。
+
+为自足起见，对任意这类 $g$ 有
+$$
+       |\cos\alpha\,g(u)+T^{-1}\sin\alpha\,g&#x27;(u)|
+                   \le\|g\|_\infty \qquad(\alpha\in\mathbb R).
+                                                               \tag{A4}
+$$
+在 $-1\le v\le1$ 展开
+$$
+        (\cos\alpha+iv\sin\alpha)e^{-i\alpha v}
+      =\sum_{k\in\mathbb Z}
+        \frac{(-1)^k\sin^2\alpha}{(\alpha+k\pi)^2}e^{ik\pi v}.
+$$
+积分可直接求得系数。两端点的函数值都是 1，绝对系数和在 $v=1$ 处达到，等于 1。$\alpha\in\pi\mathbb Z$ 取极限。令 $v=\xi/T$，乘回平移相位后按测度积分即得 (A4)。故 $M=\sup_{\mathbb R}|g|$ 时有 $\|g&#x27;\|_\infty\le TM$。将 $g$ 乘任何模一相位再取实部得 $G$，则
+$$
+                    G^2+T^{-2}(G&#x27;)^2\le M^2 .
+$$
+于是 $\arccos(G/M)$ 在实轴上是 $T$-Lipschitz 的。可先将分母改为 $M+\varepsilon$ 再放开端点。
+
+### 4.2　送回整数格
+
+取 $u_0\ge0$ 使 $|g(u_0)|\ge(1-o(1))M$，其中 $M\ge 1-\delta$。在 $u_0$ 右侧长度 $1/(8T)$ 内，$|g|\ge3M/4$。变换 $u\mapsto\sqrt{h^2+u^2}$ 递增且凸，所得区间长度至少
+$$
+       \sqrt{h^2+(8T)^{-2}}-h\gg 1/(T^2h) .
+$$
+故该区间 $|H|\gg1$，用高度稿 (4) 即得所述数量下界；只计 $j\equiv n\bmod d$ 时同得 $\gg n/(dT^2h)-O(1)$。
+
+再证 (A3)。只需考虑 $T\ll\sqrt{n/h}$。此时 $t_0=\sqrt{h^2+u_0^2}=h+o(1)$。否则沿某子列 $t_0\ge h+\varepsilon$，上述区间长度由起点处导数至少得到 $\gg_\varepsilon1/(T\sqrt h)$，若 $t_0$ 很大可取前一段即可。所付泄漏 $\gg_\varepsilon n/(T\sqrt h)-O(1)$ 趋于无穷，矛盾。有限段版本若右侧越过 $2h$，额外假设已与近最大值区间相冲突。
+
+严格未来样点
+$$
+            u_j=\sqrt{(\log j)^2-h^2},\qquad j&gt;n
+$$
+的相邻距离递减，因 $\sqrt{t^2-h^2}$ 在 $t&gt;h$ 上递增凹。到 $u_0$ 最近的一个严格未来样点距离至多 $u_{n+1}=(1+o(1))\sqrt{2h/n}$。该点的 $\log j=h+o(1)$，所以 $|g(u_j)|\le q+o(1)$。转相位使 $G(u_0)=|g(u_0)|$，由 (A4) 后的角距离界，
+$$
+            \arccos q-o(1)\le T u_{n+1},
+$$
+即 (A3)。若全谱尾由 $L^1$ 控制为 $o(1)$，直接截 Fourier 积分就给所需的统一逼近。
+
+## 5　加强三。一组较小的显式指数和高度系数
+
+沿原稿的输入和标签约束，若允许在显式公式中同时使用正负时间，并将先前已判素数所产生的**全部已知幂**从当前行扣除，可以取
+$$
+ \boxed{\qquad
+     3\sqrt{X/\log X}\le T\le X,\qquad
+     \eta\le c X^{-1/2}\log(2T)^{-1}\exp(-9X/T).
+ \qquad}                                                        \tag{A5}
+$$
+此处 $c&gt;0$ 为充分小的绝对常数。高度常数以待判上限 $2X$ 计，$X$ 充分大；没有给出有限生效门槛。完整复坐标版依赖第 3 节的零密度输入，实高度版依赖临界线假设。位数和坐标数的阶不变。本节的一组参数仅为可行值，不声称最佳。
+
+### 5.1　核与两侧公式
+
+置
+$$
+  a=0.498T,\quad D=2.22,\quad m=Dn/a,\quad y=t-h,
+  \qquad W(z)=3\frac{\sin z-z\cos z}{z^3}
+              =3\int_0^1 s^2\frac{\sin(sz)}{sz}\,ds .
+$$
+$W$ 以偶整函数延拓，$W(0)=1$。取
+$$
+       F_n(t)=\left(\frac t h\right)^2 e^{-y^2}
+                 W\left(\sqrt{a^2y^2+Dny}\right)^2 .               \tag{A6}
+$$
+$F_n(h)=1$，实轴上非负，$F_n(0)=F_n&#x27;(0)=0$。在原稿 (3) 的 $M_n$ 中用全实轴积分，在 $G_n$ 中用
+$$
+     \int_0^\infty (F_n(t)+F_n(-t))\frac{e^{-t/2}}{1-e^{-2t}}\,dt .
+$$
+仍对 $\widehat F_n$ 用原双侧零点表。准确全表基准成为
+$$
+ \sum_{j\ge2}\sqrt{n/j}\frac{\Lambda(j)}h H_n(\log j),\qquad
+                    H_n(t)=F_n(t)+F_n(-t).
+$$
+这是把正时间公式分别用于两半后合并，负半利用 $\rho\mapsto1-\rho$ 的对称。严格地说，在零附近删掉宽度 $\varepsilon$ 的平滑小段，因二阶消失，差的二阶导数 $L^1$ 范数为 $O_n(\varepsilon)$；无穷远靠高斯截去。两次分部积分与计根界允许送极限，Gamma 项在零点亦可积。每次送极限时 $n,T$ 固定。
+
+### 5.2　谱尾与误差
+
+按原稿 (6) 的矩阵表示，(A6) 中的 $W^2$ 是支撑 $[-2a,2a]$、总变差至多 $e^m$ 的测度的 Fourier 积分。这里 $3s^2 ds$ 是概率测度。$2a=0.996T$ 与边界留有固定间隔。剩余因子是高斯乘二次多项式，其傅里叶变换及一阶导数在 $|\Im z|\le1$ 内相对平移后由 $O(e^{-(\Re z)^2/8})$ 控制，平移 $h$ 有原稿的 $n^{\beta-1/2}$ 与 $1+h$ 费用。故归一化后遗漏的零点贡献 $\ll X e^{m-c&#x27;T^2}$，一致为 $o(1)$，因为 $m\le(2D/0.498) X/T$ 且 $T^3/X\to\infty$。
+
+实轴上
+$$
+  \int_{\mathbb R}\left| W(\sqrt{a^2 y^2+Dny})\right|^2dy
+                     \ll e^m/T .
+$$
+与 §3.2 同样换变量，中心段内 $|W|\ll e^{m/2}/(1+m)$ 由积分表示和 $\sinh(v)/v$ 的单调性得到，外部用 $|W(z)|\ll |z|^{-2}$。高斯吸收 $e^{|y|}$ 及所有出现的固定多项式。故 (A2) 给位移代价
+$$
+                  \ll \eta\sqrt n\, \log(2T)(1+n/T)^{1/2} e^m .
+                                                               \tag{A7}
+$$
+
+### 5.3　未来项的严格余量
+
+顺序记录所有已判素数的幂，记录到 $4X$ 即可。第 $n$ 步先扣掉这些记录在上面基准中的贡献。这包括已知的当前真幂和一部分未来真幂，不会把一般倍数当作已知。若 $n$ 为素数，中心仍贡献至少 1。若 $n$ 是合数，中心剩余为零。证明只须在合数情形控制未来项。
+
+由于
+$$
+   2a^2 h\ge Dn\qquad (2\le n\le 2X)
+$$
+对充分大 $X$ 成立（极端比值对应 $9\cdot0.498^2=2.232036&gt;2.22$），在 $t=-\log j,\ j\ge n$ 时根号内非负。故 $|W|\le1$，反向未来项合计至多
+$$
+   \sum_{j\ge n}(\log j/h)^3 e^{-(h+\log j)^2}=o(1)
+$$
+当 $n\to\infty$。正向 $j\ge2n$ 时根号平方 $\ge Dn\log2$，用 $|W(z)|^2\le9(1+z^2)/z^6$ 和高斯的按二幂段求和，费用 $O(1/n)$。
+
+只剩 $j=n+k,\ 1\le k&lt;n$。除已扣掉的真幂外，非零项均来自素数。令 $z^2=a^2\log^2(1+k/n)+Dn\log(1+k/n)$。一致地 $z^2\ge Dk/2$，对固定 $k$ 更有 $z^2\ge Dk-o(1)$。其余归一化因子至多有界，对固定 $k$ 趋于 1。因此有 $O(k^{-2})$ 的可和包络。对 $k=1,3$，分别有
+$$
+      \limsup_{n\to\infty}\sup_{z^2\ge Dn\log(1+k/n)}
+                  W(z)^2 &lt; 0.632,\quad 0.225 .
+$$
+在 $[0,\pi]$ 用积分表示知 $W$ 非负递减。对 $z\ge\pi$ 用 $9(1+z^2)/z^6&lt;0.102$；对 $z^2=D,3D$ 则取交错级数
+$\sum_{j\ge0}3(-z^2)^j/((2j+1)!(2j+3))$
+至 $j=6$ 的上界再平方即可。
+
+当 $n$ 大，任意六个相邻整数中最多两个素数且相差至少 2。故每块 $k=6r+1,\ldots,6r+6$ 对单调上界只需付 $6r+1,6r+3$ 两项。这里只用该事实作估计，算法不据此删除标签。首块用上述两个数。其余块令 $P(v)=9(1+Dv)/(Dv)^3$，则
+$$
+ \sum_{r\ge1}\{P(6r+1)+P(6r+3)\}
+ \le \sum_{r=1}^{3}\{P(6r+1)+P(6r+3)\}
+        +\frac16\left(\int_{19}^\infty P(v)\,dv+
+                        \int_{21}^\infty P(v)\,dv\right)
+ &lt;0.124.
+$$
+前述可和包络允许先取有限多块再放开。三份合计 $&lt;0.981$。$n$ 有界而 $X\to\infty$ 时，所有严格未来项在两侧都趋零，由高斯控制求和。故对充分大 $X$、所有 $n$，合数的准确剩余量至多 $0.983$。可取阈值 $0.991$，把数值、位移及带外误差的合计定在 $0.005$ 以内。
+
+### 5.4　位移前因子和有限计算
+
+由于 $2D/0.498&lt;9$，(A7) 在
+$$
+             \eta\le c X^{-1/2}\log(2T)^{-1}e^{-9X/T}
+$$
+下可由充分小的绝对 $c&gt;0$ 控制到任意给定常数。若 $X/T\to\infty$，前因子取 1 也最终足够。$T$ 与 $X$ 同阶时本估计保留小前因子。根表外的已知积分可在 $|y|\le C\sqrt{L+X/T}$ 上计算并用高斯截尾，零处 Gamma 因子与 $t^2$ 合并后可去奇性。分段解析延拓及有限精度估计同原稿 §5。这里未提供一份有限 $X$ 可运行的认证程序。
+
+**复核边界。** 第 4 节限制一般的逐行绝对包络。第 5 节改用了已知真幂回扣以及未来素数的初等间距，不能把它的真实素数泄漏直接当成第 4 节对所有未来整数的假设。三项加强均未把渐近参数变为实际可用的有限阈值。</p>
+<h2>Limitations</h2><p class="plain">公开先例中的有限实验为原作者报告，未独立复跑。零密度输入为 Baluyot 2017 博士论文定理 1.2.1（p.25）及第 3 章，Rochester 档案 itemId=33320、itemFileId=183460。本记录的局部下界并非任意解码算法的复杂度下界。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1203.5712" class="">https://arxiv.org/abs/1203.5712 ↗</a><a href="https://arxiv.org/abs/1410.7008" class="">https://arxiv.org/abs/1410.7008 ↗</a><a href="https://arxiv.org/abs/1504.00717" class="">https://arxiv.org/abs/1504.00717 ↗</a><a href="https://epubs.siam.org/doi/10.1137/0523074" class="">https://epubs.siam.org/doi/10.1137/0523074 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-height-character-integer-prime-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-height-character-integer-prime-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a><a href="https://github.com/basvandorst/praime/blob/main/writeup/code/riemann/certified/localization_theorem.md" class="">https://github.com/basvandorst/praime/blob/main/writeup/code/riemann/certified/localization_theorem.md ↗</a><a href="https://teorth.github.io/expdb/blueprint/zero-density-chapter.html" class="">https://teorth.github.io/expdb/blueprint/zero-density-chapter.html ↗</a><a href="https://urresearch.rochester.edu/" class="">https://urresearch.rochester.edu/ ↗</a><a href="https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf" class="">https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:05:01Z">2026-12-28T05:05:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9bc24ffde7cb060d57113478507b5206658b23f7df334ac172e941690ca9b2b8</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

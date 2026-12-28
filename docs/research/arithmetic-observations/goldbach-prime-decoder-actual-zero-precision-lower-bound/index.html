@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precision lower bound at actual zeta zeros for absolute row decoding · Esythium</title>
+<meta name="description" content="Current 在 RH 下，对具有有界未来绝对泄漏、截谱误差及每坐标统一多项式扰动界的实偶核行，令 A=n/(Th)→∞，则 U=log(1/η)≫A log(Ah)。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-actual-zero-precision-lower-bound/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Precision lower bound at actual zeta zeros for absolute row decoding</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:05:01Z">2026-12-28T05:05:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在 RH 下，对具有有界未来绝对泄漏、截谱误差及每坐标统一多项式扰动界的实偶核行，令 A=n/(Th)→∞，则 U=log(1/η)≫A log(Ah)。</p>
+<h2>Assumptions</h2><p class="plain">RH，偶实核紧支撑于 [-C₀h,C₀h]，实际正零点逐点统一扰动界；截断误差和泄漏均须满足正文要求。</p>
+<h2>Basis and argument</h2><p class="plain"># 逐行精确恢复的真实根位移下界
+
+逐整数稿给出了从一张 $\zeta$ 零点表精确读取整块的高精度算法，及针对其特定核的反测。高度下界用端点处的分辨率给出一类认证的必要带宽。这里允许物理核随着要读的整数任意改变，证明对**实际 $\zeta$ 零点的实位移**的必要精度。证明要从整体的物理振幅出发。一个辅助 Fourier 测度的总变差很大，本身并不保证某个实际零点会读到它。
+
+本文采用 $\zeta$ 临界线输入。用零点作均方采样时只需显式公式和素数的基本上界，不调用零点对相关猜想。复坐标在临界线上的最坏误差也允许下文这一类实位移。这里的下界不在脱离临界线的情形下推广。
+
+## 1　模型与主要结论
+
+令 $n\to\infty$，$h=\log n$，$\log$ 表示自然对数，$T\ge1$。假定存在实偶连续核 $G$，满足 $G(h)=1$，支撑在 $[-C_0h,C_0h]$，$C_0$ 固定。正时间实核 $F$ 用 $G(t)=F(t)+F(-t)$。记 $P(s)=\int_{\mathbb R}G(t)e^{ist}\,dt$，为实轴上实值的偶整函数。要求
+
+$$
+ \sum_{j&gt;n}\sqrt{n/j}\,|G(\log j)|\le B_0,\qquad
+   \frac1{2\pi}\int_{|s|&gt;T}|P(s)|\,ds\le1/16 .                       \tag{1}
+$$
+
+$B_0$ 是固定数。第一式允许 $j&lt;n$ 全部扣清。第二式是用连续带外绝对值认证截断的条件，确保全轴可一致逼近。实际显式公式另需零点尾估计。两者不互相替代。
+
+
+对每个实际非平凡零点的正高度 $0&lt;\gamma\le T$，假设仅有
+$$
+       \max_{|v|\le\eta}|P(\gamma+v)-P(\gamma)|\le n^{C_2},
+                 \qquad 0&lt;\eta\le1/4 .                              \tag{2}
+$$
+$C_2\ge0$ 固定。按重数匹配，任一共轭对可反向移动、其他坐标不动。正时间核在一对上总和恰为 $P(\gamma)$。若要求最坏位移下每一行在扣前缀后绝对读数误差有界，按 $\sqrt n/\log n$ 归一时，(2) 远比真正所需的上界宽松。只要求输出标签正确而不控制读数绝对误差时，不可无证使用 (2)。
+
+**定理。** 在 (1)、(2) 下令
+$$
+        A=\frac n{Th},\qquad U=\log(1/\eta).
+$$
+沿任一 $A\to\infty$ 的序列，必有
+$$
+                  \boxed{\quad U\gg A\log(Ah).\quad}                 \tag{3}
+$$
+常数可依赖 $C_0,C_2,B_0$。推论如下。
+
+1. 如果 $\zeta$ 表按重数的坐标总数是 $o(n)$，(1) 已要求 $T\gg\sqrt{n/h}$，故 $\log T\asymp h$ 及 $A\to\infty$。没有一个固定的对数负幂位移能满足该认证，即 $U/\log h\to\infty$。
+2. 对任意固定 $\delta&gt;0$，若 $T\le n^{1-\delta}$，则 $U\gg_\delta n/T$。这与逐整数稿的指数精度同阶。特别在最低高度 $T\asymp\sqrt{n/h}$，需 $\Omega(\sqrt{n\log n})$ 位共同绝对精度。
+
+
+这里只比较同一行读数认证、同一张 $\zeta$ 表、全体未知整数的绝对包络、及固定的支撑倍数。不能把第 2 项换成任意算法对有效信息量的下界，尤其未限制先改模、使用筛或多行联合的办法。
+
+## 2　取小差分以消除未知的中心读数
+
+记 $\epsilon=\min(\eta/4,h^{-2})$，$|\tau|\le\epsilon$，
+$$
+              D_\tau(s)=P(s+\tau)-P(s).
+$$
+由 (2) 及偶性，对任一已读正负零点，$|s-\gamma|\le\epsilon$ 时，$|D_\tau(s)|\le2n^{C_2}$。此外
+$$
+            \int_{|s|&gt;T+\epsilon}|D_\tau(s)|\,ds\ll1.                \tag{4}
+$$
+这是实轴上实值、趋于零、指数型至多 $C_0h$ 的整函数，因它是紧支撑可积函数的变换。下文也可以乘一个在实轴上绝对值不超过 1、其自身为实值、型至多 $2h$ 的三角多项式。把所得函数记为 $D$，$M=\|D\|_{\mathbb R}$。它同样满足所有上述局部界及 (4)，以 $C_3=C_0+2$ 计，按高度稿式 (6)和半径 $k/(C_3h)$ 的圆，
+$$
+           \|D^{(k)}\|_{\mathbb R}\le (eC_3h)^k M
+                              \qquad(k\ge1).                        \tag{5}
+$$
+若最大模在 $|s|&gt;T+\epsilon$ 处取到，向外长 $1/(2eC_3h)$ 的区间内模至少 $M/2$，由 (4) 即有 $M\ll h$。以下只需处理最大模点 $s_0$ 满足 $|s_0|\le T+\epsilon$ 的情形。
+
+
+给定 $r$ 个互异节点 $x_i$，都距 $s_0$ 至多 $V$，且每个都在一枚已读零点的 $\epsilon$ 邻域内。若 $r\ge 4 e^2 C_3 h V$，则实变量 Lagrange 余项和 (5) 给
+$$
+             M\le 2n^{C_2}\sum_{i=1}^r
+               \prod_{j\ne i}\frac{|s_0-x_j|}{|x_i-x_j|}
+                       +4^{-r}M.                                   \tag{6}
+$$
+当 $s_0$ 已是节点，直接使用局部上界。若节点等距铺在一个半长 $\epsilon$ 的小段内，乘积和至多 $(C V/\epsilon)^{r-1}$。此式只在 $V\ge\epsilon$ 使用，由两侧的整数阶乘及二项式和得到。
+
+由 Riemann–von Mangoldt 公式的 $O(\log(2+t))$ 误差，存在固定 $V_0\ge2$，使得任一 $|s_0|\le T+\epsilon$ 距一枚已读零点小于 $V_0-1$。这里允许从输入的正高度取其相反数，零附近放大常数即可。令 $V=V_0$ 并在该根附近取 $r=\lceil4e^2 C_3hV\rceil$ 个节点，则对 $D_\tau$ 一致有
+$$
+                \log(2+\|D_\tau\|_{\mathbb R})
+                         \ll h(1+U+\log h).                         \tag{7}
+$$
+
+任何这样的差分上界 $B$ 若在 $[s_*,T+1]$ 对全部 $|\tau|\le\epsilon$ 成立，其中 $0\le s_*\le T$，则
+$$
+         \max_{s_*\le s\le T}|P(s)|\ll 1+(T/\epsilon)B .             \tag{8}
+$$
+这是因为 (1) 在 $[T,T+1]$ 给出一个有界读数，以步长至多 $\epsilon$ 走到该位置即可。
+
+
+## 3　每个长区间内都取得一批分开的实际零点
+
+令 $W\to\infty$，$Y\ge W$。在 $[Y,Y+W]$ 上总能取到
+$$
+      \gg W\log W\quad\text{个实际零点高度，彼此相距至少}\quad
+                            c/\log W .                             \tag{9}
+$$
+这里不要求 $W$ 为 $Y$ 的固定幂，常数也不随 $Y$ 变化。下面给出证明，便于核对整段采样的均匀性。
+
+取 $K(x)=(\sin x/x)^4$，$b=(\log W)/40$，$R=\log(2+Y)$。置
+$$
+              L(v)=\sum_\gamma K(b(v-\gamma)),
+$$
+按重数取全部实高度，$L\ge0$。对 $v\in[Y,Y+W]$，Weil 显式公式给
+$$
+ L(v)=O(R/b)
+        +\operatorname{Re}\sum_{2\le m\le e^{4b}} a_m m^{iv},
+ \qquad |a_m|\ll \Lambda(m)/(b\sqrt m).
+$$
+说明如下。傅里叶支撑以角频率计为 $[-4b,4b]$，变换模 $\ll 1/b$。极点项 $\ll e^{2b}(bY)^{-4}$。$\Gamma$ 因子的对数导数在所用垂直线上为 $O(\log(2+|s|))$，与 $K(b(v-s))$ 积分为 $O(R/b)$。测试可以对称化，实轴和两条边线上的四次衰减足够。由 $\sum_{m\le x}\Lambda(m)\ll x$，分部求和得 $\sum|a_m|^2\ll1$。
+
+
+长 $M_0=\lfloor W^{1/10}\rfloor$ 的和，展开模平方对 $v$ 积分，异指标 $m,l$ 的积分模至多 $2M_0/|m-l|$。用 $2|a_ma_l|\le |a_m|^2+|a_l|^2$ 即得
+$$
+       \int_Y^{Y+W} L(v)^2\,dv\ll W(R/b)^2.                          \tag{10}
+$$
+把区间中间一半切成长 $1/b$ 的完整格，舍去两端不足整格处。记各格的零点数为 $N_i$。每格内 $L(v)\ge cN_i$，由 (10) 得 $\sum N_i^2\ll WR^2/b$。另一方面 Riemann–von Mangoldt 给 $\sum N_i\gg WR$，因为只舍去有界长度，端点余项为 $O(R)$。故非空格至少有 $cWb$ 个。按格号奇偶取较多的一类，每格取一枚即得 (9)。
+
+## 4　一批根的差分外推
+
+取 $W=\sqrt A$。高度稿的定理 A 保证 $T\gg\sqrt{n/h}$，所以 $W=o(T)$，$1\ll\log W\le h$。若 $|s_0|\le T+\epsilon$，总能在 $[W,T]$ 取一段长 $W$ 的区间，距 $|s_0|$ 不超过 $3W$，随后按 $s_0$ 的符号选取根的正负高度。由 (9) 可选 $k\asymp W\log W$ 枚已读根，相邻距离 $\ge c/\log W$。以 $V=4W$，在每个根左右长 $\epsilon$ 的范围内放同样多的 $l$ 个等距节点。取
+$$
+          l=\left\lceil4e^2 C_3 h V/k\right\rceil,\qquad r=kl ,
+$$
+其中 $l=1$ 时取根本身。故 $l\ll h/\log W$ 且 $r\ll hW$。
+
+
+对第 $i$ 组的一个节点，式 (6) 中同组其余因子的乘积至多 $(C V/\epsilon)^{l-1}$。异组节点与它的距离至少是 $c&#x27;|i-j|/\log W$，因为 $\epsilon\le h^{-2}$。异组因子的乘积至多
+$$
+      \left(\frac{(C V\log W)^{k-1}}{(i-1)!(k-i)!}\right)^l
+                \le e^{C&#x27;kl}.
+$$
+故取原差分 $D_\tau$ 本身，(6) 与 (8) 给
+$$
+   \log\left(2+\int_{-T}^T |P(s)|\,ds\right)
+       \ll hW+\frac h{\log W}(U+\log h).                              \tag{11}
+$$
+若最大模在外面，(4)、(5) 后已有更强的估计。由 (1)，带内反演是一致误差 $\le1/16$ 的逼近，且最大模至多带内积分除以 $2\pi$。代入高度稿 (11)得
+$$
+            A\ll \sqrt A+\frac{U+\log h}{\log A}.                    \tag{12}
+$$
+特别当 $A\ge h$，即得 (3)。要在 $A$ 比 $h$ 小、甚至增长很慢时去掉右边的 $\log h$ 损失，必须区分高低两段频谱。
+
+## 5　较低一段允许更大振幅
+
+下设 $A&lt;h$，$T=n/(Ah)&gt;n/h^2$。若 $U&gt;h^2$ 已有 (3)，以下设 $U\le h^2$。由 (7)、(8)，整段
+$$
+                       \max_{[-T,T]}|P|\le\exp(C h^3).              \tag{13}
+$$
+在下一步的窄区间逼近中我们需要 (7) 的原始量级，保留
+$\log(2+\max|P|)\ll h(1+U+\log h)$。
+
+
+对 $n^{1/4}\le s_1\le T+1$，取
+$$
+    k=\lceil h^3\rceil,\qquad
+    D(s)=D_\tau(s)\sin^k\left(\frac{\pi s}{2s_1}\right).
+$$
+该三角因子的型 $k\pi/(2s_1)\le2h$，且在 $s_1$ 处等于 1。在 $|s|\le n^{1/8}$ 时，由 (7) 有
+$$
+               |D(s)|\le e^{O(h^3)}(2n^{-1/8})^k=o(1).
+$$
+所以要么所求界已成立，要么最大模点满足 $n^{1/8}&lt;|s_0|\le T+\epsilon$。此时距离一枚已读根 $\ll1/\log h$。由临界线下 $S(t)\ll\log t/\log\log t$ 配合 Riemann–von Mangoldt 主项即可，在截断处取向内的区间，$\epsilon$ 比上述间距还小。取 $V=C/\log h$ 并在这一枚根周围用 (6)，得
+$$
+      \log(2+|D_\tau(s_1)|)\ll h+\frac h{\log h}(U+\log h).
+$$
+对全部 $s_1$ 和全部所用差分一致。由 (8) 得
+$$
+ \log\left(2+\int_{n^{1/4}\le |s|\le T}|P(s)|\,ds\right)
+                   \ll R_1,\qquad R_1=h(1+U/\log h).               \tag{14}
+$$
+$T/\epsilon$ 带来的对数为 $O(h+U)=O(R_1)$。引入正弦因子是为了只在确有很近的真根时才按这个距离插值，不必为最低处的固定间隙重复付费。
+
+
+令 $f(t)=(2\pi)^{-1}\int_{-T}^T P(s)e^{-ist}\,ds$，在 $I=[h,h+H]$，$H=R_1/T$，按 (14) 的分界拆开。取 $m=\lceil C_4 R_1\rceil$，$C_4$ 充分大。高段在半径 $2H$ 的圆上有界于 $\exp(O(R_1))$，故 Taylor 至 $m$ 次在 $I$ 上误差 $&lt;1/128$。低段直接展开实相位，误差至多
+$$
+        \exp(O(R_1\log h))\,
+            \frac{(n^{1/4}H)^{m+1}}{(m+1)!}&lt; 1/128 .
+$$
+第一因子由 (7)、(8) 及带长给出。此处
+$n^{1/4}H\le n^{-3/4}O(h^5)$。故整体逼近误差 $&lt;1/64$。因 $f(h)\ge15/16$，可用高度稿 (5)的区间长 $H$ 版本，得
+$$
+               B_0\ge c\,n/(TR_1)-C .
+$$
+即 $A\ll1+U/\log h$。当 $A\to\infty$ 且 $A&lt;h$ 时即有 $U\gg A\log h$。与 (12) 合并，证得 (3)。
+
+## 6　外部依据和精度解释
+
+显式公式可取 Carneiro 与 Chirre 第 4 引理，本文频率是角频率。最后的最大间距只需 Carneiro、Chandee 与 Milinovich 的临界线上界 的量级形式。真根计数使用通常的 Riemann–von Mangoldt 公式。
+
+
+$T\le n^{1-\delta}$ 时，若把约 $T\log T$ 个根都按同一最坏位移精度逐个定点存储，这个费用至少是 $\gg_\delta n\log n$ 位。在最低高度，逐整数稿的充分精度也给出相同阶的上界。这里没有宣称根表不能压缩，也没有禁止使用早期判决以外的先验。$T$ 接近 $n/\log n$ 时，本稿的一般下界与特定核的精度仍可有差别。若解码器只用真根上的绝对尾作认证，必须重新核查 (1) 的第二式。</p>
+<h2>Limitations</h2><p class="plain">允许核随参数变化；针对具有指定绝对认证条件的算法行，未给一般信息论下界。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1309.1526" class="">https://arxiv.org/abs/1309.1526 ↗</a><a href="https://arxiv.org/abs/1702.04099" class="">https://arxiv.org/abs/1702.04099 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:05:01Z">2026-12-28T05:05:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>94f1d7984f92bd0f3bb00797cefbdd09e958d6fef30ca36662a51c233f456bdf</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

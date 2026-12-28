@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Height lower bounds for absolute prime-decoder row certification · Esythium</title>
+<meta name="description" content="Current 对归一化谱行，分别用带限近似及有限指数和证明未知未来的绝对泄漏下界。若 ζ 表的项数 d=O(T log T) 且泄漏有界，得到高度 T≫√(n/log n) 及整张 ζ 表的计重坐标数下界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Height lower bounds for absolute prime-decoder row certification</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:05:01Z">2026-12-28T05:05:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对归一化谱行，分别用带限近似及有限指数和证明未知未来的绝对泄漏下界。若 ζ 表的项数 d=O(T log T) 且泄漏有界，得到高度 T≫√(n/log n) 及整张 ζ 表的计重坐标数下界。</p>
+<h2>Assumptions</h2><p class="plain">带限测度的统一近似，或有限指数和、指数有界及绝对逐行泄漏条件，具体见正文。</p>
+<h2>Basis and argument</h2><p class="plain">公开先例：praime 项目在 2026-11-24 的公开版本中已有从 ζ 零点逐项解码素数的实践（§§1–3）、Kaiser–Bessel 核（§14）及其作者报告的有限零点实验（§§20–21）；此处保留一般量词、解析估计及输入精度的阶段推导，先例细节见关联研究记录。
+
+# 逐整数显式公式的高度下界和计重规模
+
+从低到高精确判决把 $\zeta$ 表的高度压到 $T=C\sqrt{X/\log X}$。这个尺度是高斯窗的偶然损失吗？下面在两类不同的逐行恢复中给出高度限制。第一类直接包含上述构造的核与截断认证。第二类允许任意系数的有限指数和直接作为整数标签上的测试。证明不使用临界线、零点间距、根位移独立性或卷积猜想。
+
+令 $n$ 为正在判定的整数，$h=\log n$，$n$ 充分大。$\log$ 为自然对数。给定实或复函数 $F$，记
+$$
+ \mathcal L_n(F;b)=\sum_{n&lt;j\le b}\sqrt{n/j}\,|F(\log j)|,\qquad
+ \mathcal L_n(F)=\mathcal L_n(F;+\infty).
+$$
+归一化为 $F(h)=1$。对照行的 $\Lambda(j)/\log n$ 属于未知量。若用所有 $j&gt;n$ 的同一个绝对包络来控制误差，按 $\log j/\log n$ 再加权只会提高费用。这里允许把所有 $j&lt;n$ 的贡献扣除得毫无误差。
+
+## 1　主结论
+
+**定理 A（统一截断认证）。** 设 $T\ge1$，$F$ 在 $(-\infty,0)$ 上为零，或 $F$ 为偶函数。只需存在一个有限复测度 $\mu$ 使
+$$
+        f(t)=\int_{-T}^T e^{ist}\,d\mu(s),\qquad
+                   \sup_{t\in\mathbb R}|F(t)-f(t)|\le1/16.              \tag{1}
+$$
+不预设 $\|\mu\|_{\rm TV}$ 的上界。则
+$$
+                 \mathcal L_n(F)\ \ge\ c\,\frac{n}{T^2 h}-C .         \tag{2}
+$$
+若 $F$ 为任意双侧显式公式核，物理标签的系数为正负时间两项之和，故可对归一化后的偶折叠使用定理。若核只有正时间支撑，直接套用即可。傅里叶变换在 $|s|&gt;T$ 外的 $L^1$ 范数除以 $2\pi$ 至多 $1/16$ 就足以取得 (1)。
+
+
+**定理 B（有限指数和的直接测试）。** 对
+$$
+       F(t)=\sum_{j=1}^d c_j e^{\lambda_j t},\qquad
+                 |\lambda_j|\le T,\qquad T\ge1 ,
+$$
+允许任意复系数，无需假设 (1)，仅用有限段便有
+$$
+            \mathcal L_n(F;n^2)\ \ge\
+                          c\,\frac{nh}{(d+Th)^2}-C .                 \tag{3}
+$$
+指数可以重合或非常接近。相同估计允许重根的指数多项式，$d$ 按多项式次数加一计。
+
+**推论。** 两式中的常数均绝对。在 A 或在 $d=O(T\log(2T))$ 的 B 下，只要上述费用有界，即有
+$$
+               T\gg\sqrt{n/\log n}.
+$$
+若读入该高度以下的整张 $\zeta$ 表，按 Riemann–von Mangoldt 计重，至少要 $\gg\sqrt{n\log n}$ 个坐标。对块末端 $n\asymp X$，与单表判决的坐标上界一致。定理 A 并不要求该核的频谱只有零点频率。定理 B 不要求它是某个连续显式公式核的截断。两个证明共同用到端点附近多项式的导数界。
+
+这里没有给任意零点解码器的坐标下界。从不断变宽的带内只选稀疏频率、只控制真零点上的带外误差、联立许多标签、利用未知素数的特殊支撑或带符号相消，都不自动满足这套逐行绝对费用条件。判决身处真实算术中，定理限制的是其认证办法。
+
+## 2　把连续区间的振幅下界送回整数格
+
+以下也允许只计 $j\equiv n\bmod q$，$q$ 为任意正整数。相应的和写作 $\mathcal L_{n,q}$。若在 $[u,u+\delta]\subset[h,\infty)$ 有 $|F|\ge b&gt;0$ 且 $0&lt;\delta\le1$，则该区间内 $j&gt;n$ 的相应样本所付费用至少为
+$$
+ b\left(e^{-1/2}\frac{n\delta}{q}-1\right).                          \tag{4}
+$$
+确实，有效标签至少 $e^u\delta/q-1$ 个，每个乘子至少是 $e^{(h-u-\delta)/2}$，且 $e^u e^{(h-u)/2}\ge n$。在 $[h,2h]$ 上使用时只需算到 $n^2$。这个估计保留了格距随位置的变化。
+
+
+若连续 $f$ 在 $I=[h,2h]$ 上的最大模为 $B\ge15/16$，有次数 $m\ge1$ 的复多项式 $P$ 在 $I$ 上一致逼近到 $B/16$，且 $|F-f|\le1/16$，则
+$$
+        \mathcal L_{n,q}(F;n^2)
+             \gg \frac n q\min(1,h/m^2)-O(1).                     \tag{5}
+$$
+实多项式的 Markov 不等式给出
+$\|P&#x27;\|_I\le(2m^2/h)\|P\|_I$，在一点乘相位取实部可用于复多项式。以 $|f|$ 达到 $B$ 的点为端点，在 $I$ 中取一侧长 $\min(1,h/(16m^2))$ 的闭段。$|P|$ 在起点至少 $15B/16$，振荡至多 $17B/128$，故整段 $|F|&gt;1/2$，代入 (4)。
+
+## 3　统一截断的证明
+
+若 $F$ 偶，将 $f$ 也对称化。记 $M=\sup_{\mathbb R}|f|\ge15/16$，$B=\max_I|f|$。复平面中有
+$$
+                   |f(x+iy)|\le M e^{T|y|}.                       \tag{6}
+$$
+例如在上半平面，$f(z)e^{iTz}$ 由积分表示先受 $\|\mu\|_{\rm TV}$ 控制，再除以 $1-i\epsilon z$ 在大半圆用最大模原理，依次送半径到无穷、$\epsilon\downarrow0$。下半平面同理。半径 $1/T$ 的圆上用 Cauchy 得 $\sup_{\mathbb R}|f&#x27;|\le eTM$。
+
+若有 $t\ge h$ 使 $|f(t)|\ge M/2$，则在 $[t,t+1/(8eT)]$ 全部有 $|F|&gt;1/4$。由 (4) 已有更强的 $c n/(qT)-C$。否则，偶性或 $t&lt;0$ 时的 $1/16$ 上界表明 $M$ 在 $[-h,h]$ 取到。
+
+
+取 $m=\lceil1000Th\rceil$。以零为中心的 Taylor 多项式 $P$ 由半径 $256h$ 的圆及 (6) 得
+$$
+   \|P-f\|_{[-h,2h]}\le 2M e^{256Th}128^{-m-1}
+                            \le \frac{M}{100(6e)^m}.               \tag{7}
+$$
+在 $I$ 上用 $m+1$ 个等距点插值，对 $[-h,2h]$ 的外推代价至多
+$$
+             \sum_{j=0}^m\frac{(3m)^m}{j!(m-j)!}\le(6e)^m .
+$$
+所以 $M\le(6e)^mB+M/50$，代回 (7) 得 $\|P-f\|_I\le B/16$。由 (5) 得
+$$
+              \mathcal L_{n,q}(F)\ge c\,\frac{n}{qT^2 h}-C.        \tag{8}
+$$
+取 $q=1$ 即 (2)。这里的关键是控制 Taylor 余项时以实轴最大模为基准，完全绕开频谱总变差可能远大于实际振幅的问题。
+
+## 4　有限指数和的证明
+
+置 $G(x)=F(h+hx)$，$b_j=h\lambda_j$，$D=d+Th$，并令 $B=\max_{[0,1]}|G|$。先证
+$$
+                       \max_{|z|\le2}|G(z)|\le e^{C D}B .          \tag{9}
+$$
+取 $R=\lceil8D\rceil$，$u_j=\exp(b_j/R)$，则 $|u_j-1|\le e^{1/8}-1&lt;1/6$，且近 1 的主值对数等于 $b_j/R$。对固定 $|z|\le2$，在节点 $u_j$ 上用次数不超过 $d-1$ 的 Newton 多项式插值
+$$
+                        H(u)=\exp(Rz\log u).
+$$
+
+
+圆 $|u-1|=1/2$ 上有 $|\log u|\le\log2$。第 $k$ 阶差商是 $H(u)$ 除以前 $k+1$ 个 $u-u_j$ 的围道积分再除以 $2\pi i$，模至多 $3^{k+1}e^{2R\log2}$。这个表示由留数给出，也允许重节点。每个 Newton 乘积的系数一范数至多 $3^k$，故插值多项式 $\sum_{a&lt;d}v_a u^a$ 满足 $\sum|v_a|\le e^{C D}$。于是
+$$
+               G(z)=\sum_{a&lt;d}v_a G(a/R).
+$$
+这对每个 $e^{b_jz}$ 成立，节点重复时对参数 $b$ 取到相应阶导仍成立，因为在 $u_j$ 的插值误差有相应重数，求导时固定插值多项式。全部 $a/R$ 在 $[0,1]$，故得 (9)。
+
+以半径 2 作 Taylor 估计，取 $m=\lceil C_1D\rceil$，$C_1$ 充分大，则 $G$ 在 $[0,1]$ 上的逼近误差不超过 $B/16$。回到 $I$，在 (5) 中取 $f=F$，得
+$$
+            \mathcal L_{n,q}(F;n^2)\ \ge\
+                          c\,\frac{nh}{q(d+Th)^2}-C .              \tag{10}
+$$
+这里 $T\ge1$ 保证 $m^2\ge h$。取 $q=1$ 即证 (3)。定理 B 的证明没有把 $d$ 个未合并的近重根看成彼此可以分开的良态坐标。
+
+
+## 5　与逐整数上界及最大振幅的接合
+
+上述第一个尺度确实可取到。用逐整数稿 §4的 $F_n$，在其公式中代入 $T=C_0\sqrt{n/h}$ 或更大，$C_0$ 充分大。该核由
+$$
+ \theta(y/h)e^{-(T/h)y^2}
+ \left(\frac{\sin\sqrt{(Ty/24)^2+16ny}}{\sqrt{(Ty/24)^2+16ny}}\right)^6 ,
+           \qquad y=t-h
+$$
+给出。在 $t&lt;0$ 为零，在 $h$ 处为 1。对 $n&lt;j&lt;2n$ 的绝对费用至多 $8^{-3}\sum_{a\ge1}a^{-3}$。从 $2n$ 到 $n^{3/2}$ 的费用至多 $n^{3/2}(16n\log2)^{-3}$，以后为零。即使带上 $\log j/\log n$ 也有充分余量。
+
+该稿 (6)、(7) 及第 4 节改宽后的同一高斯估计，对三角核的每个平移先积分，再按总变差合并，给
+$$
+   \int_{|s|&gt;T}|\widehat F_n(s)|\,ds
+            \ll \exp(1152n/T-c_1Th).
+$$
+所以这个核确实满足 (1)，取 $\mu$ 为带内连续 Fourier 反演的测度。它在**真根表**上的截断及匹配误差另由逐整数稿证明。本稿的必要高度与那里的充分高度只有常数差。
+
+还有一项不依赖频谱表示总变差的限制。在 (1) 的情形，哪怕只假设 (1) 而放开 $F$ 的偶性与半轴支撑，令 $M=\|f\|_{\mathbb R}$。若 $\mathcal L_{n,q}(F)\le B_0$，$B_0$ 为固定常数，则
+$$
+       \log(2+M)\gg_{B_0}\frac n{qT}.                               \tag{11}
+$$
+
+
+确实取 $R=\log(2+M)$ 及 $H=R/T$。在 $[h,h+H]$ 上由 (6) 对半径 $2H$ 的圆作 Taylor 估计，次数 $m=\lceil16R\rceil$ 即有绝对误差 $&lt;1/64$。将 (5) 中的区间长度 $h$ 改为 $H$，得费用下界 $cn/(qTR)-C$，因为 $H/m^2\asymp1/(TR)$。这就证明 (11)。在 (1) 下 $M$ 与实际物理核的最大模至多相差 $1/16$。因此当 $n/(qT)$ 大时，指数振幅真实存在于物理轴上。这个加强允许全轴一致逼近误差，不必把该误差逐格累加。
+
+## 6　单个同余类的限制
+
+估计 (8) 要求 $qT^2\log n\gg n$，(11) 要求 $\log(2+M)\gg n/(qT)$。例如在 $q\asymp n/\log n$ 上，常数高度与 $n$ 的固定幂振幅相容。它没有要求所有模数都付出 $\sqrt{n/\log n}$ 的高度。若测试只计算一个同余类的标签，就使用该类格距，这也说明合并根角色数时为何不能把单表 $\zeta$ 的坐标下界搬给高导子解码。
+
+一般指数和的不等式可对照 Erdélyi 的指数和导数研究。此处用近 1 的指数插值直接处理复指数与重数。通用工具只用 Cauchy 估计、最大模原理、插值和多项式的 Markov 不等式。关于已知的前缀扣除计算和平方根高度启发，可比对 praime 的第 20、21 节。该类数值算法与本稿的认证条件不必相同。</p>
+<h2>Limitations</h2><p class="plain">只约束此种绝对逐行认证模型。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a><a href="https://people.tamu.edu/~terdelyi/papers-online/upper.pdf" class="">https://people.tamu.edu/~terdelyi/papers-online/upper.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:05:01Z">2026-12-28T05:05:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>461a2c825c3a22d40c06c38c8ae197462a977a3b63a5e4d13597370d99922d3b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
