@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sublinear Third Moment of Critical-Line Sign-Change Gaps · Esythium</title>
+<meta name="description" content="Current 以不同奇数重临界线零点切分 $[Y,2Y]$（含截余段），$L=\log Y$，提出 $\sum_i g_i^3\ll_\epsilon YL^{-1/2+\epsilon}$。在 $D_0\ge64L^{1000}$ 时，长段计数 $\ll Y/[D_0^3(\log D_0)^2]$，带权改进给 $\ll Y/[D…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-sign-gap-third-moment-sublinear/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sublinear Third Moment of Critical-Line Sign-Change Gaps</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T12:03:42Z">2026-12-28T12:03:42Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">以不同奇数重临界线零点切分 $[Y,2Y]$（含截余段），$L=\log Y$，提出 $\sum_i g_i^3\ll_\epsilon YL^{-1/2+\epsilon}$。在 $D_0\ge64L^{1000}$ 时，长段计数 $\ll Y/[D_0^3(\log D_0)^2]$，带权改进给 $\ll Y/[D_0^3 L\log D_0]$ 和 $\sum_i g_i^3\log(2+g_i)\ll Y$。证明在短权 Hardy 有符号平均中控制非平凡近似乘法配对及两次格点求积。</p>
+<h2>Assumptions</h2><p class="plain">不同奇数重临界线零点高度及各段长度定义如正文。采用已有短档、四次矩、六次估计及所列公开函数方程和低阶矩输入。无需 RH、零点单重或间距统计假设。</p>
+<h2>Basis and argument</h2><p class="plain"># 临界线变号间隔的三次矩降到小于线性
+
+本稿为内部推导，新增论证尚待独立复核。记 S、J、A、E、C、D、文献核查。采用自然对数。令 $L=\log Y$，用不同的奇数重临界线零点高度切分 $[Y,2Y]$，两端截余段计入，记段长 $g_i$。
+
+**结论。** 对任意固定 $\epsilon&gt;0$，有
+$$
+ \boxed{\displaystyle \sum_i g_i^3\ll_\epsilon Y L^{-1/2+\epsilon}.}
+ \tag{1}
+$$
+其中长段的新估计不靠 E 的绝对平均下尾，适用于 $D_0\ge 64 L^{1000}$，
+$$
+ \boxed{\displaystyle
+ \#\{i:g_i\ge D_0\}\ll \frac{Y}{D_0^3(\log D_0)^2}.}
+ \tag{2}
+$$
+特别地，$g_i\ge\exp(\sqrt L)$ 部分的三次矩是 $O(Y/\sqrt L)$。第 1–5 节给 (2)，第 6 节与短档拼接。若只求 $o(Y)$ 而不采用 C 的改进，E 加 Heath-Brown 的旧定理已足以处理短档，见 §6。第 7 节把短权也带入绝对平均投影，再得
+$$
+  \boxed{\displaystyle
+   \#\{i:g_i\ge D_0\}\ll\frac{Y}{D_0^3 L\log D_0}\quad(D_0\ge64 L^{1000}),
+   \qquad \sum_i g_i^3\log(2+g_i)\ll Y.}
+$$
+无须 RH、零点单重或间距统计假设。(1) 也允许在分割中加入偶数重临界线零点，或用起点不超过 $T$ 计完整间隔，见 §8。
+
+核心做法是在有符号 Hardy 平均上乘 S 的非负短权。在四次矩展开中，除了两种平凡配对，还有一批行列式很小的近似乘法等式。对后一批若直接估计绝对值，短权带来的损失会超过节省。把相位的整格部分抽出来，再对每组八个短权指标分别作两次格点求积，所得有限指数和恰好给与平凡配对相同的算术因子。公分母只对这八个指标选取。
+
+## 1　短权和目标估计
+
+用到以下长度范围与参数。
+$$
+ L^{1000}\le b\le Y^{1/6},\quad P=\sqrt Y,\quad M=P/b,\quad J_1=P/b^2,\quad
+ Z=b^{1/10^6},\quad \ell=\log Z .
+ \tag{3}
+$$
+这里 $P\ge b^3,\ M\ge b^2,\ J_1\ge b$。$J_1$ 为计数标尺。记 $s_t=1/2+it,\ P_t=\sqrt{t/(2\pi)}$。令 $Z_H(t)=e^{i\vartheta(t)}\zeta(s_t)$ 为实 Hardy 函数。取 S §2 的短权
+$$
+  \mathscr M(s)=\sum_{a\le Z}w_a a^{-s},\qquad
+  w_a=\alpha(a) f(\log a/\ell),\qquad
+  \sum_{a\ge1}\alpha(a)a^{-s}=\zeta(s)^{-1/2}\quad(\Re s&gt;1),
+$$
+其中 $f\in C_c^\infty((-1,1))$ 为实值，$f(0)=1,\, |f|\le1$。故 $|w_a|\le1$。S §2 证明了
+$$
+ \mathscr S=\sum_{a,c,a&#x27;,c&#x27;\le Z}
+  \frac{w_aw_cw_{a&#x27;}w_{c&#x27;}(ac&#x27;,a&#x27;c)}{ac\,a&#x27;c&#x27;}\ll \ell^{-1}.
+ \tag{4}
+$$
+这里只取其中 $\sigma=0$ 的算术估计，不要求 $\log Z/L$ 有正下界。为明确一致性，在四个变量分别插入 $f(\log a/\ell)=\int\varphi(t)a^{-(2+it)/\ell}dt$，$\varphi$ 迅速衰减。无穷和的局部费用主指数为 $\max(v_p(ac&#x27;),v_p(a&#x27;c))$。指数 1 的四个单项和四个跨组双项分别给 $\zeta(1+z_i)^{-1/2}$ 和 $\zeta(1+z_i+z_j)^{1/4}$，$z_i=(2+it_i)/\ell$。其余 Euler 乘积一致有界。若所有 $|t_i|\le\sqrt\ell$，Laurent 展开给总界 $\ll \ell^{-1}\prod(1+|t_i|)^{1/2}$。其余范围用绝对收敛粗界 $O(\ell^3)$ 即可。下文还会从平方看出 $\mathscr S\ge0$。
+
+固定非负光滑概率密度 $\psi$，支撑紧含于 $(0,1)$，满足
+$$
+ W(\xi)=\int\psi(v)e^{iv\xi}dv,\qquad
+ |W(\xi)|\ll e^{-c\sqrt{|\xi|}}.
+$$
+例如从各宽度 $c_0/j^2$ 的均匀概率密度取无限卷积后平移到 $1/2$，$c_0$ 足够小。卷积所对应的独立有界变量和绝对收敛。其 Fourier 乘积中前 $\lfloor c_1\sqrt{|\xi|}\rfloor$ 项在 $c_1$ 足够小时模均至多 $1/2$，故反演给上述光滑密度。$W$ 各固定阶导数均迅速衰减。
+
+令
+$$
+ U(t)=\int\psi(v) Z_H(t+bv)|\mathscr M(s_{t+bv})|^2dv.
+$$
+我们将证存在 $S_b(t)$ 满足
+$$
+ \begin{aligned}
+ U(t)&amp;=2\Re(e^{i\vartheta(t)}S_b(t))+o(1),\\
+ \int_Y^{2Y}|S_b(t)|^4dt&amp;\ll \frac{Y}{b^2\ell^2},\\
+ \left|\int\psi(v)\zeta(s_{t+bv})\mathscr M(s_{t+bv})^2dv\right|&amp;\ge1/2.
+ \end{aligned}
+ \tag{5}
+$$
+第一、三行对所有 $t\in[Y,2Y]$ 一致。若 $(t,t+b)$ 中没有变号，则 $|U(t)|$ 等于绝对平均，至少为第三行左侧。因此例外起点总长 $\ll Y/(b^2\ell^2)$。对每一档 $D_0\le g_i&lt;2D_0$ 取 $b=D_0/64$，每段前半部起点均属例外，不同段不交，即给本档 $O(Y/(D_0^3(\log D_0)^2))$。上限 $b\le Y^{1/6}$ 足够，因为 Хайруллоев 2019 对 Карацуба 定理的复述，摘要及第 373 页 明确对奇数重给出 $O(Y^{5/32}\log^2Y)$ 最大长度，这也控制两端截段。再按二倍档求和即证 (2)。
+
+## 2　移动平方根与两个平均
+
+对每个 $a,c$，记 $h=a/c,\ r_{a,c}=w_aw_c/c$。对 $x&gt;0$，取实光滑截断 $\chi(x)$，支撑紧含于 $(0,\infty)$，在 $P_t/P$ 的所有可能值的固定邻域取 1，取值范围须覆盖 $Y/2\le t\le3Y$。令 $K(u)$ 为固定偶光滑概率密度在 $[u,\infty)$ 的积分，该密度支撑紧含于 $(-1,1)$。置
+$$
+ A_t(\lambda)=
+ \chi(\lambda/P)\,K(\log(\lambda/P_t))\,W(b\log(P_t/\lambda)),
+ \quad
+ S_b(t)=\sum_{a,c\le Z}r_{a,c}\sum_{\lambda\in h\mathbb N}
+    \lambda^{-1/2-it}A_t(\lambda).
+ \tag{6}
+$$
+
+按 A §1.1 第一行，在高度 $t+bv$ 对每组 $a,c$ 用不等长近似函数方程，Montgomery–Vaughan 定理 25.2 (25.20)。主和、对偶长度取 $P_{t+bv}e^u/h,\ P_{t+bv}h e^{-u}$，再按定义 $K$ 所用的密度平均 $u$。高度标尺若相差 $O(1)$，只需另计取整误差。交换 $a,c$ 并将 $u$ 换成 $-u$ 后，两项共轭配对。主频率 $\lambda=na/c$，分母 $\sqrt{nac}=c\sqrt\lambda$。冻结截点至 $P_t$，且
+$$
+  \vartheta(t+bv)=\vartheta(t)+bv\log P_t+O((1+b^2)/Y).
+$$
+误差按绝对值计至多
+$$
+ O\!\left(Z^4 [Y^{-1/4}(L+1+b/P)+b^2Y^{-3/4}]\right)=o(1).
+$$
+例如单组移动截点至多触及 $O(1+Z b/P)$ 个整数，端点项均 $\ll Z^{1/2}Y^{-1/4}$，线性化前绝对系数和 $\ll Z^{1/2}Y^{1/4}$。省去 $\chi$ 以外部分另付 $O(Z^4Y^{1/4}e^{-c&#x27;\sqrt b})=o(1)$。由此得 (5) 第一行。
+
+第三行更简单，直接取等长截点 $P_{t+bv}$，乘 $\mathscr M^2$ 后两行分别有频率 $nac$ 和带 $e^{-2i\vartheta}$ 的 $n/(ac)$。冻结截点及线性化的误差仍在上述界内。第一行仅 $n=a=c=1$ 给常数 1，其他项有 $|\log(nac)|\ge\log2$。第二行有 $|\log(n/(ac))-2\log P_t|\gg L$。借助 $W$ 的衰减，合计误差 $O(Z^4Y^{1/4}e^{-c&#x27;\sqrt b})=o(1)$，从而证得 (5) 第三行。
+
+## 3　四次矩中的两种平凡配对与一般相位
+
+用非负光滑大权 $\omega(t/Y)$，其支撑紧含于 $(1/2,3)$，在 $[1,2]$ 上至少为 1。展开 $S_b^2\overline{S_b}^2$，第一二项频率记为 $\lambda_1,\lambda_2$，共轭两项为 $\lambda_3,\lambda_4$。
+
+### 3.1　平凡配对
+
+按相同的正有理频率归并，令 $c_\lambda=\sum_{a,c : \,\lambda\in(a/c)\mathbb N}r_{a,c}$。两种配对 $\{\lambda_1,\lambda_2\}=\{\lambda_3,\lambda_4\}$ 的并对每个 $t$ 贡献不超过
+$$
+  2\left(\sum_\lambda c_\lambda^2|A_t(\lambda)|^2/\lambda\right)^2.
+$$
+四项全相等处被重复计入的量非负。内和展开后，$(a/c)\mathbb N$ 和 $(a&#x27;/c&#x27;)\mathbb N$ 的交是 $(aa&#x27;/(ac&#x27;,a&#x27;c))\mathbb N$。对固定一对指标，以此为步长作一维求积。函数 $|A_t(x)|^2/x$ 的积分为 $O(1/b)$，总变差 $O(1/P)$，由 $W,W&#x27;$ 迅速衰减直接得到。故
+$$
+ \sum_\lambda c_\lambda^2|A_t(\lambda)|^2/\lambda
+    =\mathscr S\int_0^\infty |A_t(x)|^2\frac{dx}{x}+O(Z^4/P)
+    \ll 1/(b\ell).
+ \tag{7}
+$$
+同样对任意非负紧支撑光滑测试作网格密度极限可见 $\mathscr S\ge0$。两种配对已满足 (5)。它们须先完整求和再估计，不对每组短权指标取绝对值。
+
+### 3.2　单组的非平凡部分
+
+固定四组 $(a_i,c_i)$，$h_i=a_i/c_i$。取
+$$
+ q=\prod_{i=1}^4 a_i c_i\le Z^8,\qquad Q=q^2,\qquad
+ m_i=q\lambda_i\in (qh_i)\mathbb N.
+$$
+每个 $qh_i$ 都为 $Q$ 的正因数。以 $\mathcal I(\mathbf h)$ 记非平凡配对部分的积分，暂不乘 $\prod_i r_{a_i,c_i}$。记 $\operatorname{den}$ 为最简正分母。以下证明
+$$
+ \mathcal I(\mathbf h)
+ =\frac{Y}{b^2}
+ \left(
+  \frac{\mathcal B_b}
+       {h_1 h_2 h_3 h_4\,
+        \operatorname{den}(h_1 h_2)\operatorname{den}(h_3 h_4)}
+      +O(q^4 b^{-1/500})\right).
+ \tag{8}
+$$
+这里 $\mathcal B_b$ 一致有界，依赖 $Y,b$ 和固定测试，**与四组指标无关**。特别不包括单组指标选出的 $q$。不需要求出它的极限。
+
+作整格可逆变换
+$$
+ m_3=m,\quad m_1=m+d,\quad m_2=m+v,\quad m_4=m+v+d+j,
+ \qquad r=m_1m_2-m_3m_4=dv-jm.
+$$
+平凡配对正是 $j=0$ 且 $dv=0$。置
+$$
+ X=\frac m{qP},\quad D=\frac d{qM},\quad V=\frac v{qM},\quad
+ K_1=\frac j{qJ_1},\quad R=\frac r{q^2 b},\quad
+ \theta=\frac{b^3}{Y}\le b^{-3}.
+$$
+有 $DV=XK_1+\theta R$。令 $x_i=\lambda_i/P$，则
+$$
+ x_3=X,\quad x_1=X+D/b,\quad x_2=X+V/b,\qquad
+ x_4=(x_1x_2-bR/Y)/X .
+$$
+以下令 $e(u)=e^{2\pi iu}$。固定四频的积分为
+$$
+ \begin{aligned}
+ &amp;\int
+  \frac{\omega(t/Y)A_t(\lambda_1)A_t(\lambda_2)
+         \overline{A_t(\lambda_3)A_t(\lambda_4)}}{\sqrt{\lambda_1\lambda_2\lambda_3\lambda_4}}\,
+  \exp\left(-it\log\frac{x_1x_2}{Xx_4}\right)\,dt\\
+ &amp;\hspace{35mm}=b^{-1}e(-r/Q)F_b(X,D,V,R).
+ \end{aligned}
+ \tag{9}
+$$
+这一定义在 $X,x_1,x_2,x_4$ 的支撑以外按零光滑延拓。$F_b$ 不依赖 $q$。相位中 $e(-r/Q)$ 被完整保留，其余因子有下列界。
+$$
+ \begin{split}
+ |F_b|&amp;\ll_A(1+|D|+|V|+|R|)^{-A}\quad (A&gt;0),\\
+ |F_b|+|\nabla F_b|&amp;\ll T^5\qquad
+       (|D|,|V|,|R|\le2T,\quad T=b^{1/500}).
+ \end{split}
+ \tag{10}
+$$
+第一式直接沿用 A 的分部积分。四个权和大权的乘积对 $t$ 作 $i$ 阶导数，一范数
+$$
+ \ll_{A,i}(Y/b)(b/Y)^i(1+|D|+|V|)^{-A}.
+$$
+由 $|\log(x_1 x_2/(X x_4))|\asymp b |R|/Y$，可取得任意 $R$ 衰减。四个平方根的分母合计 $\asymp Y$。
+
+第二式之所以不损失 $b$，需同时平移积分变量。令 $t=2\pi Y(X+w/b)^2$，取 $X+w/b&gt;0$ 的分支，记 $p=X+w/b$。去掉 $e(-r/Q)$ 后，积分的相位角为
+$$
+ 2\pi bR\left(1-\frac{p^2}{Xx_4}\frac{\log(1+z)}z\right),
+ \qquad z=\frac{bR}{Y Xx_4}.
+ \tag{11}
+$$
+零处按极限取值。在支撑内，$X,p,x_i$ 都处在一个固定正紧区间，$z=O(bT/Y)$。$p^2-Xx_4=[2Xw-X(D+V)]/b+(w^2-DV)/b^2+bR/Y$，故上式括号及其一阶偏导数均为 $O((1+|w|+T)^2/b)$。各 $b\log(p/x_i)$ 的一阶偏导也是 $O((1+|w|+T)^2)$，其中 $X$ 导数利用 $\partial_X p=1$ 且 $\partial_X x_4=1+O(T^2/b^2+bT/Y)$。$W(b\log(p/X))$ 或其导数贡献任意 $(1+|w|)^{-A}$，其余权及 $b\,dt/dw$ 除以四个平方根后的光滑因子符合上述界。积分即可得 (10)。若在 (9) 先对格点相位取模，以下第 5 节的算术因子就不会出现。
+
+## 4　去除退化格点与两次求积
+
+本节先计未乘 $1/b$ 的和。其自然标尺为 $PM=Y/b=MJ_1 b^2$。大部分误差即使再乘 $q^4$ 也够小。
+
+### 4.1　截断、零差与大公因子
+
+取 $B\ge1$。先不要求 $qh_i\mid m_i$。在 $m\asymp qP,\ |d|\ll qP$ 以及
+$$
+ |d|,|v|\le BqM,\qquad |r|\le B q^2b
+$$
+内，四元组数 $\ll q^4 PM B^3$。确实，对 $d\ne0,j\ne0$，
+$$
+ |j|\ll B(|d|/b+qb/P)\ll B |d|/b ,
+$$
+因为 $qb^2/P\le1$。设 $g=(|d|,|j|)$。$r$ 是 $g$ 的倍数，每个可解的 $r$ 使 $m$ 落在模 $|d|/g$ 的一类，$v$ 唯一。故固定 $d,j$ 至多有
+$$
+   \ll\frac{qP}{|d|}(B q^2 b+g)
+ \tag{12}
+$$
+个选择。用 $\sum_{1\le j\le x}(|d|,j)\le x\tau(|d|)$，每个 $d$ 的贡献 $\ll qP B(Bq^2+\tau(|d|)/b)$。$|d|\ll qP$，故对约数函数求和只损失 $O(L)$。取 $d=0$ 时 $|j|\ll Bqb/P$，只需再数 $m,v$。$j=0,d\ne0$ 时 $|v|\le Bq^2 b/|d|$，总数 $\ll q^2 PM B+q^3 P b B L$，也在要求内。
+
+因此 (10) 允许在 $D,V,R$ 上乘光滑截断，模各自 $\le T$ 时为 1，$\ge2T$ 时为 0，误差 $\ll q^4 PM/T$。在此截断内，$d=0,j\ne0$ 已不可能，$j=0,dv\ne0$ 的总数至多 $O(q^3 P b T L)=O(q^4 PM/T)$。对 $d j\ne0$ 另在 $|D|\le1/T$ 取零，$|D|\ge2/T$ 取 1，过渡区光滑，导数 $\ll T$。这部分去除的费用也为 $O(q^4 PM/T)$。事实上上面的每个 $d$ 估计只需对 $0&lt;|d|\le2qM/T$ 求和，再按 $1+|V|+|R|$ 作二倍档并用 (10)。这里先计平凡配对是必要的，$d=0,j=0$ 整条不能按小 $D$ 的体积处理。
+
+令 $F_b^*$ 为乘截断后的函数。现在 $|d|\le 2qMT,\ |j|\ll q J_1 T^2$。取 $G=b^{1/4}$。对 $d j\ne0,\ g&gt;G$，按共同约数求和有
+$$
+ \#\{(d,j):g&gt;G\}\ll q^2 M J_1 T^3/G,\qquad
+ \sum_{d j\ne0} g \ll q^2 M J_1 T^3 L
+$$
+（第二和限于上述矩形）。代入 (12)，用 $|d|\ge qM/T$，得大公因子总费用
+$$
+ \ll q^4 PM T^5 (G^{-1}+L/b)\ll q^4 PM/T .
+ \tag{13}
+$$
+至此仅余 $d j\ne0,\ g\le G$。
+
+### 4.2　固定两差时对两自由变量的求积
+
+定义周期函数
+$$
+ \tau_0(m,d,v,j)=e\big(-(dv-jm)/Q\big)\,
+             \prod_{i=1}^4 {\bf 1}_{q h_i\mid m_i},
+ \qquad
+ \bar\tau(d,j)=\mathbb E_{m,v\bmod Q}\tau_0(m,d,v,j).
+$$
+它在每个变量上周期都是 $Q$，模至多 1。置
+$$
+ B_b(D,K_1)=
+ \frac1{|D|}\int_{\mathbb R^2}
+   F_b^*\left(X,D,\frac{XK_1+\theta R}{D},R\right)dX\,dR
+ \tag{14}
+$$
+并在 $D=0$ 处取 0。其支撑为 $1/T\le |D|\le2T,\ |K_1|\ll T^2$，且 $|B_b|+|\nabla B_b|\ll T^{12}$。这是因为 $1/|D|\le T$，代入 (14) 后 $V$ 的一阶偏导在支撑内 $\ll T^3$，$R$ 积分长 $O(T)$，而 (10) 中的 $T^5$ 即使计入截断仍足够。
+
+固定 $d,j$ 与一对剩余类 $m_0,v_0\bmod Q$。此时 $r$ 恰遍历
+$$
+ r\equiv dv_0-jm_0\pmod {Qg}.
+$$
+对每个这样的 $r$，$m$ 遍历一条步长 $Q|d|/g$ 的等差数列，$v$ 随之确定。这由 $d((v-v_0)/Q)-j((m-m_0)/Q)=(r-dv_0+jm_0)/Q$ 的一般整数解直接得到。相应的 $R,X$ 步长为
+$$
+ \Delta_R=g/b,\qquad \Delta_X=q^2 |D|/(gb),\qquad
+ \Delta_R\Delta_X=q^2|D|/b^2 .
+$$
+二者均 $\ll b^{-2/3}$。先在每条 $R$ 纤维上对 $X$ 求积，再对 $R$ 求积。$X$ 网格的起点可以逐纤维变化。用一维不等式
+$$
+ \left|\Delta\sum_{n\in\mathbb Z} f(y+n\Delta)-\int f\right|
+          \le\Delta\|f&#x27;\|_1
+$$
+及 (10)、(14) 的支撑和导数界，该对剩余类的未加权和为
+$$
+ \sum_{\substack{m\equiv m_0,\ v\equiv v_0\bmod Q}}
+          F_b^*(X,D,V,R)
+   =\frac{b^2}{q^2}\left(B_b(D,K_1)+O(T^{16}b^{-2/3})\right).
+ \tag{15}
+$$
+例如代入后的被积函数一阶导数 $\ll T^8$，$X,R$ 的矩形面积 $\ll T$，乘 $1/|D|$ 后总误差以 $T^{16}$ 为界绰绰有余。扩到负整数不会多算，因为各 $x_i$ 的截断支撑在正实轴内。
+
+按 $\tau_0$ 加权并合并 $Q^2=q^4$ 对剩余类，主项为 $b^2 q^2\bar\tau(d,j) B_b(D,K_1)$。总的求积误差 $\ll q^4 PM T^{19} b^{-2/3}$。对该主项可放回 $g&gt;G$ 及 $j=0$，$d=0$ 处被积函数为零。由 (13) 前的对数目估计及 $|B_b|\ll T^{12}$，另付
+$$
+ \ll q^4 PM T^{15}(G^{-1}+1/J_1)\ll q^4 PM/T.
+$$
+
+### 4.3　剩下两差的求积
+
+按 $d,j\bmod Q$ 再分组，$D,K_1$ 网格步长为 $q/M,q/J_1$，都至多 $q/b$。同样的求积给
+$$
+ \sum_{d,j\in\mathbb Z}\bar\tau(d,j) B_b\!\left(\frac d{qM},\frac j{qJ_1}\right)
+ =q^2 M J_1\left(
+   \mathbb E_{m,d,v,j\bmod Q}\tau_0\ \mathcal B_b
+   +O(T^{20}q/b)\right),
+ \qquad
+ \mathcal B_b=\int_{\mathbb R^2} B_b(D,K_1)dD\,dK_1 .
+ \tag{16}
+$$
+$\mathcal B_b$ 一致有界。确实在 (14) 中用 $K_1=(DV-\theta R)/X$，Jacobian $|D|/X$ 正好去掉 $1/|D|$，余下 $F_b^*/X$ 的绝对积分由 (10) 一致控制。这里并没有把 $1/|D|$ 的积分粗估成 $\log T$。
+
+综合 (9)、(13)、(15)、(16)，恢复 $1/b$，因 $T=b^{1/500},q\le b^{8/10^6}$，所有误差可放入 $O(q^4Y/(b^2 T))$。主项为
+$$
+   \frac{Y}{b^2}\,q^4\, \mathbb E_{m,d,v,j\bmod Q}\tau_0\ \mathcal B_b .
+ \tag{17}
+$$
+
+## 5　有限指数和恰为所需的算术因子
+
+模 $Q$ 时，$(m,d,v,j)\mapsto(m_1,m_2,m_3,m_4)$ 可逆。故 (17) 中四个 $m_i$ 可独立取均匀剩余类。$qh_i\mid m_i$ 的密度乘积是 $1/(q^4\prod h_i)$。条件于此，写 $m_i=qh_i n_i$，则 $n_i$ 独立均匀模 $q/h_i$。相位为
+$$
+ e(-h_1h_2 n_1n_2+h_3h_4 n_3n_4).
+$$
+对每一对 $i,j$，$\operatorname{den}(h_ih_j)$ 同时整除 $q/h_i$ 和 $q/h_j$，因为相乘后是 $q h_j,q h_i$。先对 $n_i$ 平均，得到 $\operatorname{den}(h_i h_j)\mid n_j$ 的指示量，再对 $n_j$ 平均，结果是 $1/\operatorname{den}(h_i h_j)$。所以
+$$
+ q^4\mathbb E_{m,d,v,j\bmod Q}\tau_0
+   =\frac1{\left(\prod_i h_i\right)
+                 \operatorname{den}(h_1h_2)\operatorname{den}(h_3h_4)} .
+$$
+这就证明了 (8)。
+
+恢复四组短权，(8) 的总误差至多
+$$
+ O\!\left(\frac{Y}{b^2} Z^{40}b^{-1/500}\right)
+       =o\!\left(\frac{Y}{b^2\ell^2}\right).
+$$
+主项是两个相同算术和的积。每一个恰为
+$$
+ \begin{aligned}
+ \sum_{a,c,a&#x27;,c&#x27;\le Z}
+      \frac{r_{a,c} r_{a&#x27;,c&#x27;}}{(a/c)(a&#x27;/c&#x27;)\operatorname{den}(aa&#x27;/(cc&#x27;))}
+   &amp;=\sum_{a,c,a&#x27;,c&#x27;\le Z}
+     \frac{w_aw_cw_{a&#x27;}w_{c&#x27;}(aa&#x27;,cc&#x27;)}{ac\,a&#x27;c&#x27;}\\
+   &amp;=\mathscr S ,
+ \end{aligned}
+$$
+末步交换 $a&#x27;,c&#x27;$。因此非平凡部分合计为
+$$
+ \frac{Y}{b^2}\big(\mathcal B_b\mathscr S^2+O(Z^{40}b^{-1/500})\big).
+$$
+与 (4)、(7) 合并，得 (5) 的四次矩，进而得到 (2)。两次同一个 $\mathscr S$ 来自不同的配对。若对近等式部分漏掉 (9) 的 $e(-r/Q)$，则 $\operatorname{den}$ 的两个倒数都消失，最后的交换不再给 $\mathscr S$。
+
+## 6　短档与长档的拼接
+
+### 6.1　只证 $o(Y)$ 时所需的较少输入
+
+Heath-Brown 1993，第一页定理 直接以不同的奇数重临界线高度计，给任意固定 $0&lt;\mu&lt;2$ 的上界
+$$
+ \sum_i g_i^\mu\ll_\mu Y L^{1-\mu}.
+ \tag{18}
+$$
+两端截段可按包含它的整间隔计。取 $\mu=7/4$ 处理 $g_i\le 64 L^{1/4}$，三次费用至多 $O(Y L^{-7/16})$。接下来由 E (26)，截止至 $\exp(\sqrt L)$ 的中间档费用
+$$
+ \ll Y\sum_{\substack{D_0\ \mathrm{dyadic}\\ L^{1/4}\ll D_0\le\exp(\sqrt L)}}
+             (L^{-1}+D_0^{-1/200})
+ \ll Y(L^{-1/2}+L^{-1/800}).
+$$
+更长部分由 (2) 为 $O(Y/\sqrt L)$。所以无须 C 的新六行估计也能给出 $o(Y)$。直接把 D (C) 用于截止 $\exp(\sqrt L)$ 的所有档，则得 $O_\epsilon(Y L^{-(\sqrt{61}-1)/15+\epsilon})$ 的完整三次矩。以下进一步改进短档。
+
+### 6.2　C 的单侧六次估计可取 $\nu=1/2,\ \log N\le b^2$
+
+沿用 C §§4–5 的记号。对 $A=A_{1/2}(t;\delta,N)$、$D_{1/2}=\sum_{m\le N} d_{1/2}(m)^2m^{-1-2\delta}$，取 $0&lt;\delta\le1/4,\ \delta\log N$ 充分大，$\log N\le b^2$。记 $\langle\rangle_t$ 为 $t+b x$ 上任一固定光滑概率密度的平均，密度支撑紧含于 $(0,1)$。有
+$$
+ \big|\{t\in I : \langle |A|^2\rangle_t&lt;D_{1/2}/4\}\big|
+   \ll_\sigma |I| b^{-3+\sigma}+N^{12}\quad(\sigma&gt;0).
+ \tag{19}
+$$
+
+核对 C (C2) 的参数改变。改取 $a=\nu^2=1/4,\ M_0=2$，对每个网格 $s$ 去除 $\Omega_{Z_s}(m)&gt;[a(s+\eta)+\eta]\log b$ 的指标，沿用 C 的 $Z_s=\exp(b^{s+\eta})$，保留部分为 $B$。删失的对角质量仍为 $o_\eta(D_{1/2})$，由无限乘积概率的均值方差估计即得。用
+$$
+ 2\Re(A\overline B)-|B|^2=|A|^2-|A-B|^2
+$$
+的中心化六次矩，只出现至少一端保留的既约比，指定一端标记。C (C3)–(C7) 均容许这一 $a$。特别，按原方向或同时转置全部边、再随机全序消元时，受限侧 $m$ 条大边的档号和为 $tS+O(\eta)$，未受限侧有 $n$ 条，$1\le m,n\le5,\ 1\le t\le m$，而两侧最大档均为 $S+O(\eta)$，现在 $0&lt;S\le2$。标记权取 $\rho=t^{-1/2}$。在一条边上两端计重用 $1-\rho_i\rho_j\ge (1-\rho_i^2)/2+(1-\rho_j^2)/2$，合并外部的 $\rho^{-aS\log b}$ 后省 $aS(t-1-\log t)/2$。用 C (C8)，每点净节省至少为
+$$
+ \tfrac12\left(\frac m{m+1}+\frac n{n+1}
+                +S(B_m(t)+C_n)\right)+O(\eta),
+$$
+其中
+$$
+ \begin{aligned}
+ B_m(t)&amp;=\tfrac14+\frac{t-1}{2(m+1)}-\tfrac14\log t
+       \ \ge\ \tfrac12-\frac1{2(m+1)}-\tfrac14\log\frac{m+1}{2},\\
+ (C_1,C_2,C_3,C_4,C_5)&amp;=(1/4,1/12,0,-1/5,-5/12).
+ \end{aligned}
+$$
+
+若 $n\le3$，括号内至少为 1。若 $n=4$，用 $B_m&gt;.14$ 即够。若 $n=5$，分三种。$m=1$ 时 $B_1=1/4$，括号下界为 $1/2+5/6-2/6=1$。$m=2$ 时 $B_2&gt;.23$，下界为 $2/3+5/6+2(.23-5/12)&gt;1$。$m\ge3$ 时 $B_m&gt;.14$，下界为 $3/4+5/6+2(.14-5/12)&gt;1$。这些小数可分别用 $\log(3/2)&lt;.41,\ \log 3&lt;1.10$。$S=0$ 的顶点仍由 C 的小边或零档估计给 $1/2-O(\eta)$。合计六点净省 $3-O(\eta)$，选择一个全图排列并按 C §5 的有限分组求和。由 E (4) 的非等式费用及单侧 Chebyshev 得 (19)。这里不把 (19) 当成双侧六次估计。
+
+### 6.3　得到 (1) 并同时改进亚三次幂和
+
+固定充分小的 $\sigma&gt;0$。对 $L^{1/2}\le b\le L^{100}$，取
+$$
+ \delta=L^{-1+\sigma},\qquad N=\lfloor\exp(L^{1-\sigma/2})\rfloor.
+$$
+则 $\log N\le b^2,\ \delta\log N\gg L^{\sigma/2}$。设 $Z_N(t)=\sum_{m\le N}m^{-1/2-\delta-it}$。$A^2$ 与 $Z_N$ 的前 $N$ 个系数相同，尾部算术系数在 $[0,1]$，故
+$$
+ Y^{-1}\int_{Y/3}^{4Y}|A^2-Z_N|^2dt
+ \ll \delta^{-1} N^{-2\delta}+N^4/Y.
+$$
+再由 E (23) 之前及 C §1.1 的右移近似函数方程，$Y^{-1}\int|Z_N-\zeta(1/2+\delta+it)|^2dt$ 也小于任意固定 $L$ 负幂。于是
+$$
+ Y^{-1}\int_{Y/3}^{4Y}\big||A(t)|^2-|\zeta(1/2+\delta+it)|\big|dt
+       \ll_{k,\sigma} L^{-k}\qquad(k&gt;0).
+$$
+(19) 配合 Fubini，取平均的支撑在 E §4.1 的内段，得除 $O_\sigma(Y b^{-3+\sigma})$ 长度外，右移线上绝对平均 $\gg D_{1/2}\asymp L^{(1-\sigma)/4}$。由 E §2.2 的差分 Cauchy 核回到临界线，横边额外例外 $O(Y e^{-c b^2})$ 可吸收。原 E (24) 因而给每档
+$$
+ F_b:=\sum_{64b\le g_i&lt;128b}g_i^3
+   \ll_\sigma Y\big(b^{-1+\sigma}+L^{-1+\sigma}+L^\sigma/b\big).
+ \tag{20}
+$$
+
+* 对 $g_i&lt;64\sqrt L$，用 (18) 的 $2-\sigma$ 阶，得三次费用 $\ll_\sigma Y L^{-1/2+3\sigma/2}$。
+* $\sqrt L\le b\le L^{100}$ 按二倍档求和 (20)，得 $\ll_\sigma Y(L^{-1/2+\sigma}+L^{-1+\sigma}\log L)$。
+* $L^{100}\le b\le \exp(\sqrt L)$ 用 E (22) 末档、(24)，每档 $\ll Y/L$，共计 $\ll Y/\sqrt L$。边界相邻档选取统一的 $64b$ 起点即可。
+* $b&gt;\exp(\sqrt L)$ 用 (2)，$\sum_{k\ge c\sqrt L}1/k^2\ll1/\sqrt L$，共计 $\ll Y/\sqrt L$。
+
+于是 (1) 成立。对固定 $2\le\mu&lt;3$，在首段用 (18)，其后每档乘 $O_\mu(b^{\mu-3})$ 再求和。由 (20) 及更长各档的 $O(Y/L)$ 得
+$$
+ \boxed{\displaystyle
+ \sum_i g_i^\mu\ll_{\mu,\epsilon}Y L^{-1+(\mu-2)/2+\epsilon}
+ \qquad (2\le\mu\le3).}
+ \tag{21}
+$$
+对 $\mu=3$ 必须使用上面的末档处理。二次矩一项已有文献推论，见文献核查 §2.2。
+
+## 7　再给长间隔加一个对数权
+
+还可把 E 的绝对平均下界与 (5) **在同一份非负短权上** 合并。所得加强为
+$$
+ \boxed{\displaystyle
+ \#\{i:g_i\ge D_0\}\ll
+       \frac{Y}{D_0^3\, L\log D_0}\qquad(D_0\ge64 L^{1000}).}
+ \tag{22}
+$$
+于是对每个固定 $\beta&gt;0$，
+$$
+ \begin{aligned}
+ \sum_{g_i\ge64L^{1000}}g_i^3&amp;\ll Y(\log L)/L,\\
+ \sum_{g_i\ge64L^{1000}}g_i^3(\log g_i)^\beta&amp;\ll_\beta Y L^{\beta-1}.
+ \end{aligned}
+ \tag{23}
+$$
+特别地，完整的对数加权端点是
+$$
+ \boxed{\displaystyle \sum_i g_i^3\log(2+g_i)\ll Y.}
+ \tag{24}
+$$
+(22) 还给比固定小于 1 的对数幂更灵活的推论。对任何固定非负函数 $w(x)=o(\log x)$，若在有界区间局部有界，则 $\sum_i g_i^3 w(2+g_i)=o(Y)$，由 (1)、(24) 分两段即可。这些结果没有给出固定 $3+\epsilon$ 阶幂和的对数尺度估计。
+
+### 7.1　短权和平方根同时卷积
+
+沿用 E §4 的 $W_0=L/1000,\ N=\lfloor e^{8W_0}\rfloor,\ \delta=C_0/W_0$，其中 $C_0$ 是后选的充分大绝对常数。为免与 (6) 的 $W$ 混用，频带参数写作 $W_0$。在 (3) 中改取 $Z=b^\gamma$，$0&lt;\gamma\le10^{-6}$ 固定，按 $C_0$ 选至 $\delta\ell\le 1/10$，其中仍为 $\ell=\log Z$。§§1–5 的证明对这样的选择完全一样，最终常数可依赖这两个已固定的绝对常数。
+
+取算术系数与多项式
+$$
+ c(m)=\sum_{a\mid m} w_a d_{1/2}(m/a),\qquad
+ A_\lambda(t)=\sum_{m\le N} c(m)m^{-1/2-\lambda-it},
+ \qquad D_\lambda=\sum_{m\le N}\frac{|c(m)|^2}{m^{1+2\lambda}},
+$$
+其中 $w_a$ 在 $a&gt;Z$ 时取 0，本节 $\lambda=\delta,\delta/2$。这里 $c(m)$ 与 (7) 的有理频率系数不同。两项关键界为
+$$
+ |c(m)|\le1,\qquad
+ D_\delta\asymp D_{\delta/2}\asymp(\delta\ell)^{-1/4},
+ \tag{25}
+$$
+比较常数对大 $C_0$ 一致。第一式因为在素数幂上
+$$
+  \sum_{k\ge0} (|\alpha|*d_{1/2})(p^k)z^k
+   =(2-\sqrt{1-z})(1-z)^{-1/2}=2(1-z)^{-1/2}-1.
+$$
+各正幂系数 $2d_{1/2}(p^k)\le1$，而该卷积乘性。
+
+第二式的下界只保留 $p\mid m\Rightarrow p&gt;Z$ 的项，这些 $m$ 满足 $c(m)=d_{1/2}(m)$。对 $\lambda=\delta,\delta/2,\delta/4$，有
+$$
+ \sum_{p\mid m\Rightarrow p&gt;Z}d_{1/2}(m)^2m^{-1-2\lambda}
+     \asymp(\lambda\ell)^{-1/4}.
+$$
+确实全乘积的素数一次项系数为 $1/4$，去掉 $p\le Z$ 时 $\sum_{p\le Z}p^{-1-2\lambda}=\log\ell+O(1)$，用 $\lambda\ell\le1/10$ 和 $\sum_{p\le Z}(\log p)/p\ll\log Z$ 即可。截至 $N$ 时，用 $\lambda/2$ 替代 $\lambda$ 并乘 $N^{-\lambda}$ 控制尾部，在 $C_0$ 大时小于主量的一半。
+
+上界按 (4) 的反演在两个 $w$ 上各引入一个 $z_i=(2+it_i)/\ell$，截长 $N$ 先按正项去掉。无穷和
+$\sum_m |c(m)|^2 m^{-1-2\lambda}$
+在反演后是有界 Euler 乘积乘以下四个因子，再对 $t_1,t_2$ 用 $\varphi(t_1)\varphi(t_2)$ 积分。
+$$
+ \zeta(1+2\lambda)^{1/4}
+ \zeta(1+2\lambda+z_1)^{-1/4}
+ \zeta(1+2\lambda+z_2)^{-1/4}
+ \zeta(1+2\lambda+z_1+z_2)^{1/4}.
+$$
+这是因为一次项为 $(1-p^{-z_1})(1-p^{-z_2})/4$，高次余项一致 $O(p^{-2})$。绝对换序由第一式的正卷积上界与 $\lambda&gt;0$ 保证。若 $|t_i|\le\sqrt\ell$，用 Laurent 展开，乘积界为
+$$
+  \ll (\lambda\ell)^{-1/4}(1+|t_1|)^{1/4}(1+|t_2|)^{1/4}.
+$$
+外部按绝对 Euler 界至多 $\ll\lambda^{-1/4}\ell^{3/4}$，与 $\varphi$ 结合后足够。证得 (25)。
+
+### 7.2　投影误差要与主项同时保留短权
+
+置 $B(t)=\zeta(s_t)\mathscr M(s_t)^2$，令 $\mathcal B(t)=\int B(t+v)K_{W_0}(v)dv$，使用 E (7)–(10) 的核。则
+$$
+ |\mathcal B(t)-A_\delta(t)^2|
+ \le \frac1{2\pi}\int_{\mathbb R}|\widehat E(v)|
+                |A_{\delta/2}(t-v/W_0)|^2\,dv+O_{C_0}(W_0e^{-W_0}),
+ \qquad Y/3\le t\le4Y .
+ \tag{26}
+$$
+此处 $E$ 在 Fourier 变换中指 E §4 的误差函数。逐步验证如下。
+
+1. 移线后 $B$ 的算术系数为 $1*w*w$，绝对值至多 $d_3(m)$。在 $\Re s=3/2$ 可绝对展开，所过极点的 $\mathscr M(1)^2$ 至多 $O((1+\ell)^2)$，仍被双指数尾吸收。
+2. 对所有 $m\le N$，$A_\lambda^2$ 去掉 $m^{-\lambda}$ 后的算术系数正好为 $1*w*w$，因 $d_{1/2}*d_{1/2}=1$。投影乘子下 $m&gt;N$ 的差异由 $d_3(m)+d_2(m)\ll m^{1/8}$ 及 E (8) 控制，总误差 $\ll_{C_0} W_0 e^{2W_0}N^{-3/8}\ll_{C_0} W_0 e^{-W_0}$。
+3. 在全部 $m\le N^2$ 上应用 E (9) 后的 Fourier 恒等式，移位同时作用到 $A_{\delta/2}$ 的两个因子，便得 (26)。这避免了把 $|\mathscr M|^2$ 直接用最大值估计。$\|\widehat E\|_1/(2\pi)$ 可先取 $C_0$ 大、再取 $Y$ 大而任意小，比较常数由 (25) 控制。
+
+### 7.3　六次估计与计数
+
+对任意实平移区间 $I$ 及 §6.2 的局部平均，有
+$$
+ \int_I\left|D_\lambda^{-1}\langle |A_\lambda|^2\rangle_t-1\right|^6dt
+       \ll |I| L^{36} b^{-29/10}+Y^{1/8}.
+ \tag{27}
+$$
+这里不要求 $c(m)$ 为乘性。用 (25) 和一般公共倍数求和，非对角既约比 $p/q$ 的频率系数绝对值至多
+$$
+  C_A L(pq)^{-1/2}\big(1+b|\log(p/q)|\big)^{-A}.
+$$
+每个非等式项的积分用 $N^6$，系数绝对和用 $O(N)$ 的六次方，故合计 $O(N^{12})$。等式项直接用 E §7.2 最后一段的无算术权证明。六个既约比逐素分配为 30 条有向边，不满足 $|\log(p/q)|\le b^{-1+\eta}$ 的由快速衰减吸收。对保留项随机全序、逆序消去指向后面的边。每行自由出边乘积 $m$ 若至多 $b^{20}$，以 $\log m/\log p$ 的份额作指数节省，按短调和和及 $\tau_5(m)\ll_\eta b^\eta$ 得到。若大于 $b^{20}$，取一条 $&gt;b^4$ 的自由边，短限制省 $1-O(\eta)$。每行的期望份额为 $1/2$，故某个排列总节省至少 $3-O(\eta)$。其余调和和只付 $O(L^{30})$，另六个频率各有 $O(L)$，取 $\eta$ 足够小即为 (27)。
+
+在 (26) 右侧对 $\langle\rangle_t$ 平均，用 (27) 及 Minkowski 控制所有平移的中心化积分。与 E §8.2 一样，先令 $\|\widehat E\|_1/(2\pi)$ 相对于 (25) 的比较常数充分小，再作 Chebyshev。除去
+$$
+ O(Y L^{36} b^{-29/10}+Y^{1/8})
+$$
+测度后，$\langle|\mathcal B|\rangle_t\gg(\delta\ell)^{-1/4}$。将内平均的固定支撑选在 $\psi$ 有正下界的某个开段之内，保留固定正比例边距。对卷积换序，$|v|$ 超出该边距乘 $b$ 的部分由 $K_{W_0}$ 的双指数尾和 $|B(t)|\ll Z(2+|t|)^2$ 一致吸收。遂得
+$$
+ \int\psi(x)|Z_H(t+bx)|\,|\mathscr M(s_{t+bx})|^2dx
+     \gg (L/\ell)^{1/4}.
+$$
+剩余无变号点用 (5) 第一、二行，因 $(L/\ell)^{1/4}\gg 1$ 可吸收 $o(1)$。本档三次费用至多
+$$
+ \ll b^2(Y L^{36} b^{-29/10}+Y^{1/8})
+       +\frac{Y}{\ell^2}\frac{\ell}{L}
+   \ll \frac{Y}{L\log b}.
+$$
+最后一步用 $L^{1000}\le b\le Y^{1/6}$，以及 $\ell=\gamma\log b$。这就给 (22)。按 $k=\lfloor\log D_0\rfloor$ 分档求 $\sum_{k\ll L} k^{\beta-1}$ 即得 (23)。较短部分乘 $\log(2+g_i)\ll\log L$ 后，用 (1) 仍为 $o(Y)$，从而 (24) 成立。
+
+## 8　适用范围、可替换的最大间隔输入和前人基线
+
+### 8.1　最大间隔可直接用三阶导数法
+
+若不调用 §1 所引的奇重最大间隔定理，以下较弱估计已经够用。取任意大的固定常数 $A_0$，令 $b_*=A_0Y^{1/6}$。只在这一步取 $\mathscr M=1$，并用 (5) 第一、三行，其推导在此长度仍成立。对 (6) 的整数和，在 $n\asymp P$ 取相位 $f(x)=-t\log x/(2\pi)$，任意长至多 $M_*=P/b_*$ 的子区间上有
+$$
+ \left|\sum_n e(f(n))\right|
+       \ll M_* P^{-1/6}+M_*^{1/2}P^{1/6}.
+ \tag{28}
+$$
+例如取 $H=\lfloor P^{1/3}\rfloor&lt;M_*$，Cauchy 差分后平方至多
+$$
+ \ll M_*^2/H+(M_*/H)\sum_{1\le h\le H}
+        \big(M_*(h/P)^{1/2}+(h/P)^{-1/2}\big).
+$$
+这里 $|f&#x27;&#x27;&#x27;(x)|\asymp 1/P$ 且同号，故差函数的二阶导数模 $\asymp h/P$。二阶导数估计可直接从一阶差分求和取得。若二阶导数模 $\asymp\lambda$，一阶导数在离整数 $\le\sqrt\lambda$ 的部分落在 $O(1+M_*\lambda)$ 个小段，各长 $O(\lambda^{-1/2})$。在其余各段离整数至少 $\sqrt\lambda$ 且单调，以相邻项求差后分部求和，各付 $O(\lambda^{-1/2})$。合计即上式的括号。对 $h$ 求和并开方给 (28)。
+
+将整数按离 $P_t$ 的距离每 $M_*$ 切一档，$A_t(n)n^{-1/2}$ 在每档的上确界及总变差为 $O_N(P^{-1/2}(1+|k|)^{-N})$，$k$ 为档号。部分求和得到
+$$
+ |S_{b_*}(t)|\ll P^{-1/2}(M_*P^{-1/6}+M_*^{1/2}P^{1/6})
+     \ll A_0^{-1}+A_0^{-1/2},
+$$
+常数与 $A_0$ 无关。故取 $A_0$ 足够大后，第一、三行不容长 $b_*$ 的无变号窗。于是所有 $g_i\ll Y^{1/6}$。在 §§1–7 取 $b\le A_0Y^{1/6}$ 也完全相同，只把 $P\ge b^3,\ J_1\ge b,\ \theta\le b^{-3}$ 换成各自带常数的版本，所有幂余量仍在。此处仅为减少引用依赖，不改进既有最大间隔指数。
+
+### 8.2　依赖和整段
+
+* 仅 (2) 用 §§1–5 和最大间隔。这里没有使用六次矩或任何关于短区间 $\zeta$ 绝对值的概率下界。
+* (1) 的 $o(Y)$ 层次可由 (2)、E (26) 和 (18) 拼接，见 §6.1。$-1/2+\epsilon$ 的具体幂使用 C 的单侧标记法和 §6.2 的参数核算。无需 §7 的带权投影。
+* (22)–(24) 的长段部分只需 §§1–5、§7 和 E 的有限投影、无算术权六次估计。甚至完整 (24) 也无须 C 的标记法。短至 $64L^{1000}$ 的各档用 E (26)，其总费用可按 $\sum_{k\ll\log L}(1+k)(L^{-1}+2^{-k/200})=O(1)$ 乘 $Y$ 控制，长度小于 1 部分直接用 $\sum g_i=Y$。
+* 对加入偶数重临界线零点的较细分割，(1)、(21)、(24) 由幂和单调性直接成立。把 (22) 转给较细分割时，长度 $g_i$ 的父段至多有 $g_i/D_0$ 个长度至少 $D_0$ 的子段，按 $g_i$ 的二倍档求和即可。不能反向使用。完整间隔的起点若至多为 $T$，用最大长度 $o(Y)$，除有限初段外至多横跨一个二倍高度分界，故可切成至多两段。令 $a$ 为较长段，则整段长 $\le2a$，其 $x^3\log(2+x)$ 费用至多 $16a^3\log(2+a)$。按二倍高度加总到 $2T$，(1)、(21)、(24) 分别成立，右侧由 $Y$ 改成 $T$，对 (1)、(21) 远低于 $T^{1/2}$ 的部分可按几何衰减吸收。
+
+### 8.3　文献边界与未达结论
+
+按文献核查 §2，Ivić–Jutila 1988 第 62 页 (2.5) 后已给长段数的额外对数改良，结合其变号论证和奇重最大间隔，旧方法至少可得 $O(Y L^5\log L)$ 的三次矩，并可用 (18) 推出二次矩 $O_\epsilon(Y L^{-1+\epsilon})$。不能把奇重化本身或该二次矩当作新成果。本稿的关键差别在于给出 $o(Y)$ 的完整三次费用，并在高端把 $Y/(D_0^3 L)$ 压至 $Y/(D_0^3 L\log D_0)$。强于三次的 (24) 只增加一个对数权。这里未达到预计自然尺度 $Y/L^2$，未证明任意固定 $3+\epsilon$ 次幂和的相应界，也未核定优先权。</p>
+<h2>Limitations</h2><p class="plain">阶段推导，需进一步交叉复核。各层次所用前件不同，见 §8；此前已有奇重分割及较弱矩界，不作首创宣称。没有达到自然尺度或证明固定 $3+\epsilon$ 次幂和的相应界。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">critical-line · moments · sign-gap · zeta-function</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.1007/BF01471104" class="">https://doi.org/10.1007/BF01471104 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-gap-third-moment-audit-and-tail-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-gap-third-moment-audit-and-tail-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-zero-gap-cube-audit-and-dyadic-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-zero-gap-cube-audit-and-dyadic-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-zero-gap-third-moment-and-height-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-zero-gap-third-moment-and-height-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-height-only-precision-near-linear-heights/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-height-only-precision-near-linear-heights/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-short-critical-zero-separation-and-height-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-short-critical-zero-separation-and-height-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-variable-spacing-critical-zero-height-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-variable-spacing-critical-zero-height-precision/ ↗</a><a href="https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf" class="">https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf ↗</a><a href="https://www.mathnet.ru/rus/cheb854" class="">https://www.mathnet.ru/rus/cheb854 ↗</a><a href="https://www.researchgate.net/publication/225775523_Zeros_of_the_Riemann_Zeta-function_on_the_critical_line" class="">https://www.researchgate.net/publication/225775523_Zeros_of_the_Riemann_Zeta-function_on_the_critical_line ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T12:03:42Z">2026-12-28T12:03:42Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d88371d773829af53495fa324b2c445b3a1ff13eb712868f7827b0dc7f89c9e1</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
