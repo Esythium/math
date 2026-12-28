@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signed Shifts and Prefix Interpolation in Two Prime-Power Block Grids · Esythium</title>
+<meta name="description" content="Current 在双素幂块号的限定字族中，稀疏正负平移在同层权出现条件下使 $Q_1\gg\max(Y/D,Y/\sqrt{DG})$。逐单项式选取未使用频带给固定前缀极差 $K\ge3$ 时的阈值 $\lambda_K=2\gamma/(1+3\gamma-2\gamma^2)$，$\gamma=1/(K-1)$；若 $\lg t\…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-signed-shifts-and-prefix-rank/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Signed Shifts and Prefix Interpolation in Two Prime-Power Block Grids</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T11:55:14Z">2026-12-28T11:55:14Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在双素幂块号的限定字族中，稀疏正负平移在同层权出现条件下使 $Q_1\gg\max(Y/D,Y/\sqrt{DG})$。逐单项式选取未使用频带给固定前缀极差 $K\ge3$ 时的阈值 $\lambda_K=2\gamma/(1+3\gamma-2\gamma^2)$，$\gamma=1/(K-1)$；若 $\lg t\le Y^{\lambda_K-\epsilon}$ 则 $\lg Q_1\gg_{K,\epsilon}M$，另有变 $K$ 版及去掉先前权降阶条件的加强。极差至多 3 时不再需要任何权投影条件，并在同层权缺失分支有更宽的周期范围。</p>
+<h2>Assumptions</h2><p class="plain">仅适用于正文限定的最短周期 $t=p^aP^b$、两个不同奇素数、等长等重块和同一变化段、$2L-3&lt;M$、充分大 $M$ 的字族。变量、标签分母 $Q_1$ 和截距的阶投影按 §1 定义。式 (1)、(3) 与变 $K$ 版在相应同层权条件下；§8 极差至多 3 的结论无须该投影条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 双素幂块号的稀疏符号平移及前缀任意次插值
+
+接局部消行稿及消行复核稿。本文给出两个增量。其一，选取带正负号的平移，使所有真实坐标同时小，将局部消行的平移预算从 $Y$ 提到量级 $Y^2/G$。其二，对高次逐项幂的秩，不将各频带的秩直接相乘，改为逐单项式寻找一条未使用的频带。另在 §§7–8 由最高非零权向下归纳，消除早先所需的高层权消失假设。主要结论是式 (1)、(3) 经 §7 加强后的版本，以及完全不假设截距、权投影的式 (13)。
+
+## 1　记号与结论
+
+块表最短周期 $t=AR$，$A=p^a&lt;R=P^b$，两个不同奇素数 $p,P$，底数不必按大小排列。每块长 $M$、重 $w&gt;0$，$U=2^M&gt;V=3^w$。各块只有长 $L$、重 $v$ 的同一段可变，$2L-3&lt;M$。记
+$$
+ B=(2^{L-v}-1)(3^v-2^v),\quad Y=U/B,\quad X=\lg Y,\quad G=M+\lg t .
+$$
+$X\ge(1-\lg(3)/2)M$，所有对数底 2，以下只讨论充分大 $M$。$Q$ 为真值分母，$Q_1$ 为总和及全部单标签平移读数分母的最小公倍数，$q=Q/Q_1$。以 $x\bmod A,y\bmod R$ 表示块号，$S_i,H_i,C_i=3^{H_i}$ 分别是可变段日标签、第 $i$ 日前累计重量及其权。记变化段截距为 $F$。沿用上游“在阶 $d$ 出现”指列多项式在本原 $d$ 次根非零。定义
+$$
+ \Delta_y f(x,y)=f(x,y+R/P)-f(x,y),\quad
+ s=\max\{i : \text{某标签在 }p^iR\text{ 出现}\},\quad
+ j=\max\{i:F\text{ 在 }p^iR\text{ 出现}\}.
+$$
+$j\le s$ 由混合分相复核 §§4.4–4.5已有 $\lg Q_1\ge X-O(1)$。下设 $j&gt;s$，置 $n=p^j,\ d=nR,\ \rho=U/V$，$q_d$ 为 $q$ 中 $\operatorname{ord}_\ell\rho=d$ 的全部素幂的积。沿第一轴，$\Delta_y F$ 只依赖 $x\bmod n$。置
+$$
+ \delta_x f(x,y)=f(x+n/p,y)-f(x,y),\qquad E=\delta_x\Delta_y F
+$$
+为 $n\times R$ 整表，$|E|\le2B$，有本原 $d$ 阶投影。
+
+第一项结论只要求某个 $C_i$ 在 $d$ 出现。记
+$$
+             D=\min\{d/e:1&lt;e\mid d,\ \text{有标签在阶 }e\text{ 出现}\}.
+$$
+有 $D\le p^{j-s}\le n\le\sqrt d$。则
+$$
+ \boxed{\quad Q_1\gg \max\left\{Y/D,\ Y/\sqrt{D G}\right\}.\quad}       \tag{1}
+$$
+第一项是消行复核稿 (C)，第二项见 §2。特别是完全失察需要 $D\gg Y^2/G$。当 $j=a$，权条件自动成立。
+
+第二项结论沿用消行复核稿 §5 的条件
+$$
+          \Delta_y C_i\ \text{对所有 }i\text{ 只依赖 }x\bmod n
+                    \ \text{及 }y .                                  \tag{2}
+$$
+当 $F$ 有本原 $t$ 阶投影时 $j=a$，(2) 自动成立。设各 $H_i$ 的极差至多 $K\ge3$，记
+$$
+      \gamma=\frac1{K-1},\qquad
+      \lambda_K=\frac{2\gamma}{1+3\gamma-2\gamma^2}.
+$$
+则对每个固定 $K,\epsilon&gt;0$ 有
+$$
+ \boxed{\quad (2),\qquad \lg t\le Y^{\lambda_K-\epsilon}
+          \quad\Longrightarrow\quad \lg Q_1\gg_{K,\epsilon}M.\quad}     \tag{3}
+$$
+例如 $K=3,4,5$ 对应 $\lambda_K=1/2,3/8,4/13$。第三次的先前指数为 $1/3$。这里不要求两个底素数中有一个超过 $G$ 的常数倍。还有变 $K$ 版，若 $K\ge3$ 且 $K\lg G=o(M)$，则在 (2) 下仍有 $\lg Q_1\gg M$。可取 $K=\max(3,\min(v,L-v))$，也能按实际前缀极差另取更小的数。§6 给出一个不要求 (2) 的代换。§7 进一步证明 (3) 与变 $K$ 版只需某个日权在 $d$ 出现。§8 在 $K=3$ 时完全删去权条件，包括 $j&lt;a$、所有日权的 $d$ 阶均为零的分支。
+
+## 2　同时控制全部坐标的稀疏多项式
+
+先记录复用的整数过零方式。若整数块号多项式 $W$ 满足
+$$
+            W(1)=0,\quad W(\rho)=0\bmod q,\quad
+            W(\zeta)F(\zeta)\ne0\quad(\text{某个 }\zeta^t=1),
+$$
+则
+$$
+                U\le Q_1\max_i |(W*F)_i| .                           \tag{4}
+$$
+这里 $*$ 代表循环卷积。由分相稿 §5，将块首值与 $W$ 卷积，再乘 $Q_1/2^{M-L}$，得到非零、总和为零的整数列 $z$，满足 $U z_{i+1}=V z_i+Q_1(W*F)_i$。取 $z_i\le0&lt;z_{i+1}$ 即得 (4)。这保留了带符号卷积的真实高度。
+
+设 $\lg q_d\le K_0 D G$，先取 $D\le\sqrt d$，$K_0$ 为固定常数。由消行复核稿 §3，在 (1) 的权条件下本式成立。若 $\lg t&lt;X/3$，直接应用该节的小块范数下界（有界 $t$ 用分相稿 (2)），得 $Q_1\gg Y$。以下 $\lg t\ge X/3$，故 $G\ll\lg d$，且 $d$ 随 $M$ 增长。构造
+$$
+     I(Z)=(1-Z^{t/P})^2(1-Z^{d/p})^2,\qquad E&#x27;=I*F.
+$$
+有 $I(1)=0$，$I$ 在本原 $d$ 次根非零，$E&#x27;$ 按块号计有周期 $d$，且 $\|E&#x27;\|_\infty\le 16B$。前两点用 $d\nmid t/P,d/p$，周期性由 $1-Z^{t/P}$ 只保留第二轴满阶。由同稿 (C) 的筛法，任一 $J(\rho)\equiv0\bmod q_d$ 均有 $(IJ)(\rho)\equiv0\bmod q$。具体地，模素数的阶不含 $R$ 时由第一平方因子覆盖，降去 $P$ 至多损失一次赋值。含 $R$ 且第一轴超过 $n$ 的阶在 $F$ 不出现，阶同时含两个底素数，故无对应分母素因子。含 $R$ 而第一轴低于 $n$ 时，模素数必大于 $R&gt;A$，第二因子不损失赋值。
+
+取 $f=\varphi(d)$，$s_0=\lceil C D\rceil$，其中 $C$ 固定充分大。在 $0,\ldots,f-1$ 的任意 $s_0$ 元子集上，各点赋独立等概符号 $\pm1$，其他位置为零，得多项式 $J$。对每个坐标 $(J*E&#x27;)_i$ 是至多 $s_0$ 枚独立带号常数之和，常数模至多 $16B$。对任意 $T&gt;0$，
+$$
+        \Pr\{|(J*E&#x27;)_i|&gt;T\}\le
+                2\exp(-T^2/(2s_0(16B)^2)).
+$$
+由 $\cosh x\le\exp(x^2/2)$ 及指数矩直接得到。取 $T=64 B\sqrt{s_0 G}$，在全部 $d$ 个坐标上并集界小于 1。因而每种支撑均可选一份符号，使 $\|J*E&#x27;\|_\infty\le T$。没有要求相邻坐标独立。
+
+$\binom{f}{s_0}\ge(f/s_0)^{s_0}$，$f\ge8d/15$，$D\le\sqrt d$，故对充分大 $C$ 及其后充分大 $M$，不同支撑数超过 $q_d$。取两份在 $\rho$ 模 $q_d$ 相同的 $J_1,J_2$，则次数低于 $f$ 的非零差不灭于本原 $d$ 阶。对 $W=I(J_1-J_2)$ 用 (4) 得 $U\le2Q_1 T$，即 (1)。
+
+若仅知 $\lg q_d\le K_0 D&#x27; G$，$D&#x27;$ 不一定小于 $\sqrt d$，同理只须找到 $1\le s_0&lt;f$ 满足
+$$
+                   s_0\lg(f/s_0)&gt;K_0 D&#x27;G                              \tag{5}
+$$
+即可得 $Q_1\gg Y/\sqrt{s_0 G}$。这一步允许 $D&#x27;$ 来自比 $d$ 更高的权。
+
+## 3　相对范数中的符号平移
+
+下引理仅用 $E$ 为绝对值至多 $2B$ 的整数表，有本原 $d=nR$ 阶投影，且对模素数阶为 $d$ 的每个 $\ell$ 及 $\tau\equiv\rho\bmod\ell^{v_\ell(U^d-V^d)}$ 的本原提升满足
+$$
+         Q E(\tau)\equiv0\pmod{\ell^{v_\ell(U^d-V^d)}},\qquad
+         \lg q_d\le K_0 D&#x27;G.
+$$
+第一式由双素幂稿 §2的无损降阶与平移差得到。令 $m\mid n,\ h\mid R$，均大于 1。以 $x\bmod n/m,\ y\bmod R/h$ 切矩形，假定各 $m\times h$ 矩形上的 $E$ 秩至多 $r$，无需共同的行空间。记
+$$
+       Z_0=Y^2/G,\qquad
+       \mathcal B(m)=\min(m,Z_0)(1+\lg^+(m/Z_0)).
+$$
+
+**引理。** 当 $Z_0$ 充分大时，下式充分推出 $\lg Q_1\ge(h+D&#x27;)G$，常数只依赖 $K_0$。
+$$
+          \mathcal B(m)\ge C_0 r(1+D&#x27;/h)G .                           \tag{6}
+$$
+也可交换两轴，随之交换 $m,h$ 的作用。
+
+**证明。** 令 $f_m=\varphi(m)$，取
+$$
+      s_0=\min(\lfloor f_m/2\rfloor,\ \lfloor 2^{-20} Z_0\rfloor).
+$$
+在 $0,\ldots,f_m-1$ 的每个 $s_0$ 元支撑上，令 $E^c$ 为将 $E$ 沿第一轴平移 $(n/m)i$ 后按所选符号相加的表。每个坐标按 §2 的同一估计，绝对值超过 $U/32$ 的概率至多
+$$
+                2\exp\big(-Y^2/(8192s_0)\big)\le 2e^{-128G}.
+$$
+故每个支撑可选一份符号，使**全表**高度至多 $U/32$。选择对数 $\lg\binom{f_m}{s_0}\gg\mathcal B(m)$，由 $f_m\ge 2m/3$ 及 $\binom{f_m}{s_0}\ge(f_m/s_0)^{s_0}$，在 $m/Z_0$ 处于任何固定有界范围时下界常数可相应取小。没有另把 $\|c\|_1 B$ 加进高度。
+
+以下交代接入局部消行稿 §2的细节。设 $l=R/h,\ J=l\varphi(n)$，取 $k=\lceil C_1 (1+D&#x27;/h) G/M\rceil$，$C_1$ 充分大，随后再取 $C_0$。在本原 $d$ 次根 $\tau$ 处置 $\xi=\tau^{ln}$，取 $\omega\in\langle\xi\rangle$ 满足 $\omega^n=\xi$。沿该稿 (5)–(6) 的相对最小多项式化简
+$$
+ E^c(\tau)=\sum_{i=0}^{J-1}\tau^i H_i^c(\xi),\qquad
+ H_i^c=A_i^c-\omega^{(i&#x27;-i)/l}A_{i&#x27;}^c,\qquad
+ A_i^c=\sum_{b=0}^{h-1}E^c(i+bln)\xi^b ,
+$$
+其中 $g=ln/p,\ i&#x27;=i+(p-1-\lfloor i/g\rfloor)g$。每个 $H_i^c$ 的长 $h$ 整数向量高度至多 $U/16$，且随 $c$ 变化只用两个固定矩形及固定坐标置换，故在至多 $2r$ 维的有理空间内。记录最后 $k$ 项的长向量，可在每项取保秩坐标，总记录数对数至多 $2krM$。由 (6)，选择数对数严格更大，且选择数对数本身至多 $f_m\le J$，所以 $k&lt;J$。
+
+两份同记录的差记为 $w$。平移所对应的群元阶为 $m$，差多项式非零且次数低于 $\varphi(m)$，故 $E^w(\tau)\ne0$。于是 $i\le b_0=J-k-1$ 中仍有 $H_i^w(\xi)\ne0$，且每个向量高度至多 $U/8$，按 $\Phi_h$ 取余后幂基高度至多 $U/4$。从首个非零项模 $U$，用 $V$ 为单位知
+$$
+                  T(\xi)=\sum_{i\le b_0} U^i V^{b_0-i} H_i^w(\xi)\ne0.
+$$
+在对应局部域 $QT(\xi_\ell)$ 仍含所需的整份素幂。每个共轭的绝对值至多 $U^{b_0}(hU/8)/(1-V/U)$。结合双素幂稿 (7)的筛后分圆值，得到
+$$
+ \lg Q_1\ge\varphi(h)((k-1)M-\lg h)-K_0D&#x27;G-2\lg d.
+$$
+这正是原消行的末式，只改变了确定符号表的方式。$\varphi(h)\ge2h/3$，取 $C_1$ 充分大即可。证毕。
+
+## 4　逐项多项式的秩
+
+以下所有秩均是普通矩阵秩。矩形上有理矩阵可先在复数域估秩。对一个 $m\times h$ 矩形，按相应子群的坐标书写 Fourier 角色。设 $Z$ 仅含如下频率。两轴局部阶 $u_1,u_2$ 若均大于 1，则
+$$
+                          u_1u_2\le T,\qquad T\ge1 .
+$$
+纯单轴频率不限。任意次数 $\le k$ 的普通多项式 $P$，将 $P$ 逐项施于 $Z$，有
+$$
+           \operatorname{rank}P(Z)\le(k+1)^2 T^{k/(k+1)} .              \tag{7}
+$$
+当 $k=0$ 为常数，$T=1$ 时 $Z$ 是两个单轴项之和，直接按二项式展开即得。以下 $k\ge1,T&gt;1$。
+
+令 $u=T^{1/(k+1)}$。将所有混合频率按第一轴阶落在 $(u^{i-1},u^i]$ 分为 $k+1$ 组，组和记为 $Z_i$。另将纯第二轴及常值放在最左，纯第一轴放在最右。将 $P(Z)$ 对这些组作多项式展开，每个单项式至多使用 $k$ 个混合组。按**首次未使用的组号** $i$ 分组，先前所有混合组必须出现，后续组不受限制。记 $A$ 为第 $i$ 组左侧所有组之和，$B&#x27;$ 为右侧所有组之和，不含 $Z_i$。这批单项式之和可写作
+$$
+          \sum_{\nu=0}^k L_\nu (B&#x27;)^\nu .
+$$
+确实先展开 $P(A+B&#x27;)$，只在 $A$ 的各次幂中保留此前每个混合组均出现的项，即得 $L_\nu$。因而左因子虽可任意依赖第二轴，对第一轴仅依赖阶至多 $u^{i-1}$ 的商群。右因子虽可任意依赖第一轴，对第二轴仅依赖阶至多 $T/u^i$ 的商群。此处两轴分别是素幂，所有相应的阶嵌套，取逐项积不会增加这些商群的大小。
+
+每一对商群类形成的小矩形上，每个乘积都是外积，秩至多 1。故将这些小矩形补零后求和，得到每个乘积的秩至多 $u^{i-1}T/u^i=T^{k/(k+1)}$。总共至多 $(k+1)^2$ 个乘积。这样没有为每个频率更新逐次收取秩的乘积，也没有展开出指数多个容斥项。
+
+## 5　证明 (3)
+
+在 (2) 下，依消行复核稿 §5.1令 $H_i^\circ$ 为沿第一轴平均到模 $n$ 的列。若 $\Delta_y H_i=z\ne0$，则 $z$ 在每个提升类恒定，且 $\Delta_y C_i=(3^z-1)C_i$ 也在提升类恒定，从而 $H_i=H_i^\circ$。若 $z=0$，则前后差为零。因此可在 $\Delta_y$ 内将 $H_i$ 替换为 $H_i^\circ$，对任一逐位函数都成立。$E\ne0$ 迫使某个 $\delta_x\Delta_y C_i\ne0$，且某个 $\delta_x H_i^\circ\ne0$。这里 $\delta_x\Delta_y H_i^\circ=0$，因此同一顶层边上，$3^{H_i^\circ}$ 与 $3^{-H_i^\circ}$ 的第二轴差对第一轴顶层变化与否相同。故 $C_i$ 有 $d$ 阶投影，$D$ 及 (1) 均可使用。
+
+令 $u_0$ 为某标签在阶 $p^jP^{u_0}$ 出现的最大第二轴指数，存在且 $u_0&lt;b$。记 $m_0=p^{j-s},\ h_0=P^{b-u_0}$，则 $D\le\min(m_0,h_0)$。对 $1&lt;m\mid m_0,\ 1&lt;h\mid h_0$ 的任意矩形，置 $Z=H_i^\circ$。如上游 §5.2，$\delta_x Z=a&#x27;(x)$ 只依赖第一轴，$\Delta_y Z=b&#x27;(y)$ 只依赖第二轴。理由是顶层差保留该轴满阶，另一轴所剩阶恰好受 $u_0,s$ 控制。$Z$ 的每个混合频率在子群上的两轴阶之积不超过 $mh/D$，因原始相应阶 $p^cP^e$ 整除 $d$，在子群上两轴阶分别为 $\max(1,mp^c/n),\max(1,hP^e/R)$。
+
+在 $H_i$ 的实际整数值域上取次数 $\le K$ 的多项式 $P_i$ 插值 $3^{v-H_i}$。即使在非活跃处 $H_i^\circ$ 未必为整数，仍有
+$$
+ \delta_x\Delta_y 3^{v-H_i}
+       =P_i(Z+a&#x27;+b&#x27;)-P_i(Z+a&#x27;)-P_i(Z+b&#x27;)+P_i(Z).
+$$
+因为非活跃处两条第二轴差都等于零。右边每一项都含正次的 $a&#x27;,b&#x27;$，按二者次数归类，余下是次数 $\le K-2$ 的 $Z$ 的多项式。乘以 $a&#x27;(x)^i b&#x27;(y)^j$ 只是行列缩放。由 (7) 及
+$2F=3^v-2^{L-1}+\sum_{i=1}^{L-1}2^{i-1}3^{v-H_i}$，得到
+$$
+    r_{\rm rect}\le L K^4 \max(1,mh/D)^{1-\gamma},
+                  \qquad \gamma=1/(K-1).                              \tag{8}
+$$
+
+以下假设 $\lg t\le Y^{\lambda_K-\epsilon}$，可取 $0&lt;\epsilon&lt;\lambda_K$。因 $\lambda_K\le1/2$，总有 $G\le 2Y^{\lambda_K-\epsilon}$（充分大 $M$）。由消行复核稿 §5.1 及 (A)，若某个底素数大于固定充分大常数乘 $G$ 已有结论。故设 $p,P\ll G$。假设 $Q_1&lt;Y^\eta$，$\eta&gt;0$ 足够小，则 (1) 给
+$$
+               D\gg Z_0Y^{-2\eta},\qquad Z_0=Y^2/G .
+$$
+尤其 $D,Z_0$ 都远大于两个底素数。
+
+在 $m\le m_0$ 中取正次 $p$ 幂，在 $h\le h_0$ 中取正次 $P$ 幂，满足
+$$
+ \min(m_0,Z_0p^{-(1-\gamma)})\le m\le Z_0p^\gamma,
+ \qquad
+             P^{-(1-\gamma)}\le h/D\le P^\gamma .
+$$
+每个目标闭区间的端点之比为相应的底素数。若某个上限截断了区间中的候选幂，改取上限本身，它是合法幂，且 $h_0\ge D$。这样 $mh/D\gg1$，直接按 $m/Z_0,h/D$ 是否超过 1 分情况可得
+$$
+ \begin{split}
+ \frac{\min(m,Z_0)}{m^{1-\gamma}}
+        &amp;\gg Z_0^\gamma Y^{-2\eta\gamma}p^{-\gamma(1-\gamma)},\\
+ (h/D)^{1-\gamma}(1+D/h)&amp;\le 2P^{\gamma(1-\gamma)}.
+ \end{split}
+$$
+代入 (8)，使用 $p,P\ll G$，
+$$
+ \frac{\mathcal B(m)}{r_{\rm rect}(1+D/h)G}
+    \gg
+    \frac{Y^{2\gamma-2\eta\gamma}}
+     {L K^4 G^{1+3\gamma-2\gamma^2}} .                                \tag{9}
+$$
+按 $\lambda_K$ 的定义，先取 $\eta&gt;0$ 使 $2\eta\gamma&lt;\epsilon(1+3\gamma-2\gamma^2)$，右侧趋于无穷。§3 引理给 $\lg Q_1\ge(h+D)G$，矛盾。故 $\lg Q_1\gg_{K,\epsilon}X\gg_{K,\epsilon}M$。
+
+若 $K\lg G=o(M)$，大底素数分支可统一用上游 (A) 的固定 $\epsilon=1/2$。其余取固定 $\eta=1/8$，同一证明中 $D,Z_0$ 仍远大于 $p,P$，$mh/D\to\infty$。式 (9) 右侧对数下界为 $(7/4)\gamma X-O(\lg G)$，因 $K\le M$ 可始终约定（若给得更大可改取 $M$）。由 $\gamma X\gg M/K\gg\lg G$ 且二者之比趋于无穷，仍得矛盾。这证明所列变 $K$ 版。
+
+## 6　没有权降阶时的替代量
+
+不假定 (2)，记 $H$ 为所有 $\Delta_y C_i$ 沿第一轴的共同最小模 $p^H$ 中的指数。由双素幂稿 §6.2，$H\ge j$，有标签在 $p^H P^{u_H}$ 出现，取最大的 $u_H$，并有
+$$
+              D&#x27;=R/P^{u_H},\qquad \lg q_d\ll D&#x27;G.
+$$
+依旧有 $Q_1\gg Y/m_0$，$m_0=p^{j-s}$，见该稿 §6.1。若 $D&#x27;$ 小到能用 (5)，则也可用其后的稀疏符号界。这里明确给出与 (6) 并用的秩条件，不要求 $D&#x27;\le\sqrt d$。
+
+令
+$$
+ D_{\rm loc}=
+ \min_{\substack{0\le i\le H,\ 0\le e\le b\\
+                \text{某标签在阶 }p^iP^e\text{ 出现}}}
+                    p^{(j-i)_+} P^{b-e}.
+$$
+这个数至多为 $D&#x27;$。若所有前缀极差至多 $K\ge2$，则对任意 $1&lt;m\mid m_0$，$1&lt;h\mid R$ 有
+$$
+       r_{\rm rect}\le 2 L K^3
+               \max(1,mh/D_{\rm loc})^{\,1-1/K}.                     \tag{10}
+$$
+将此数作 (6) 的 $r$（或用交换方向的 (6)），可给出不要求 (2) 的充分条件。
+
+证明时先沿第一轴把各 $H_i$ 平均至模 $p^H$，再为每一枚模 $n$ 的 $x$ 任选一个模 $p^H$ 代表，全部 $y$ 用同一批代表。所得矩阵记为 $Z$。与 §5 相同，沿 $y$ 活跃处没有改变数值，不活跃处没有改变差分。因此 $\Delta_y 3^{v-H_i}$ 在降至 $n$ 后恰为 $P_i(Z+b&#x27;)-P_i(Z)$，其中 $b&#x27;=\Delta_y H_i$ 在矩形上只依赖 $y$。无需假设 $\delta_x Z$ 也只依赖 $x$。按 $b&#x27;$ 的次数展开，最多 $K$ 项，每项都是 $Z$ 的至多 $K-1$ 次多项式作列缩放。最后施 $\delta_x$，其平移保留矩形，秩至多翻倍。
+
+核实 (7) 的输入时，原阶 $p^iP^e$ 中 $i\le j$ 的频率在矩形上的两轴阶如 §5。$i&gt;j$ 时，任意选代表可能使第一轴频率混合，但仍然至多为 $m$，第二轴的阶仍为 $\max(1,hP^e/R)$。因此所有混合频率的局部两轴阶之积均至多 $mh/D_{\rm loc}$。由 (7) 得 (10)。若 (2) 成立，上一节利用双差把次数额外降一次，通常更强。
+
+上述结果仍未覆盖全部双素幂。特别地，当前缀重量极差与 $M$ 同量级，(8) 的秩节省可能只有常数倍。若 $G$ 大于 $Y$，正负号的并集估计也不再优于上游的确定性预算。对这两种情形，应保留原来的局部消行稿和双素幂稿中的其他分支。
+
+## 7　从最高权逐层向下，可删去 (2)
+
+本节加强 §5。**只要某个 $C_\ell$ 在 $d=p^jR$ 出现，式 (3) 与变 $K$ 版全部成立，无需 (2)。** 关键是局部矩形上只在 $\Delta_y H_\ell\ne0$ 的角度比较各个第一轴分层，不能要求原标签在所有角度都无高频。
+
+仍用 §6 的 $H$。令 $\mathcal I$ 为所有 $j\le i\le H$ 中，有某个日权在 $p^iR$ 出现并且某个标签含第一轴恰好 $p^i$ 阶的层。对 $i\in\mathcal I$ 取有标签出现于 $p^iP^{u_i}$ 的最大 $u_i$，记
+$$
+                 D_+=\min_{i\in\mathcal I} P^{b-u_i}.
+$$
+$\mathcal I$ 非空，因为双素幂稿 §6.2证明了 $H\in\mathcal I$。有 $D_+&gt;1$，因所有 $i\ge j&gt;s$。即使 $j$ 不属于 $\mathcal I$ 也有
+$$
+                         \lg q_d\ll D_+G.                            \tag{11}
+$$
+确实，沿该稿 §6.2 的配对，取 $p^iP^{u_i}$ 非零标签之本原相位 $\gamma$，则 $\eta=(\tau\gamma)^{-1}$ 的第二轴满阶，第一轴在 $i&gt;j$ 时自动保持 $p^i$ 阶，在 $i=j$ 时至多删 $1/(p-1)$ 比例。使用 $p^i R$ 非零权与标签的两个绝对范数，得到 $\lg q_d\ll P^{b-u_i}G$。只取实现最小值的一层，常数与层数无关。
+
+**局部引理。** 取 $1&lt;m\mid m_0=p^{j-s}$、$1&lt;h\mid D_+$，固定 $x\bmod n/m$ 和 $y\bmod R/h$ 的矩形。将第一轴先看成模 $A$ 的所有提升。固定一日 $\ell$，记 $Z=H_\ell$。对某个 $y$，$z(y)=\Delta_y Z$ 在该矩形的全部 $x$ 提升上恒定，因 $n/m$ 是 $p^s$ 的倍数。只保留 $z(y)\ne0$ 的 $y$，称为活跃列。令 $\mathcal A_i$ 表示沿第一轴平均至模 $p^i$。则
+$$
+              Z-\mathcal A_{j-1} Z
+             \quad\text{在活跃列上只依赖于 }x .                         \tag{12}
+$$
+这里 $x$ 可以是模 $A$ 的原始坐标。若没有活跃列，断言按空集理解。
+
+证明在固定矩形、固定日下进行。首先在活跃列，$Z=\mathcal A_H Z$，因为 $\Delta_y3^Z=(3^{z(y)}-1)3^Z$ 仅依赖模 $p^H$。从 $i=H$ 降到 $i=j$，假设 $Z-\mathcal A_i Z$ 在活跃列仅依赖 $x$，记为 $g_i(x)$。考察 $\mathcal A_i Z-\mathcal A_{i-1} Z$。
+
+* 若有某日权在 $p^iR$ 出现，则第一轴恰好 $p^i$ 阶的标签成分要么根本不存在，要么所有第二轴阶都整除 $P^{u_i}$。在同一个模 $R/h$ 类内它们均不随 $y$ 改变，因为 $h\mid D_+$。累计重量据此也有同一性质。这一步甚至不要求列活跃。
+* 若所有日权在 $p^iR$ 缺失，则 $\mathcal A_i\Delta_y3^Z$ 在每个模 $p^{i-1}$ 的父类上恒定。每个遇到的父类都完整包含在已选 $x\bmod n/m$ 类内，因 $i\ge j$ 且 $m\ge p$。在活跃列，除以公共非零因子 $3^{z(y)}-1$，可知 $\mathcal A_i3^Z$ 同样在父类上恒定。又有
+$$
+             \mathcal A_i3^Z
+                =3^{\mathcal A_i Z}\ \mathcal A_i(3^{g_i}) .
+$$
+第二因子严格为正，且在活跃列不依赖 $y$。取底 3 对数后沿父类去平均，得
+$$
+           \mathcal A_i Z-\mathcal A_{i-1} Z
+             =-(1-\mathcal A_{i-1})\log_3\mathcal A_i(3^{g_i}).
+$$
+右边只依赖 $x$。这里没有把非线性指数与平均交换。
+
+两种情形均给出 $Z-\mathcal A_{i-1}Z$ 在活跃列仅依赖 $x$。归纳完成，得到 (12)。同一归纳在 $i=j$ 步之前已给出 $Z-\mathcal A_j Z$ 也只依赖 $x$。
+
+**接入 (3)。** 现在假设某个权在 $d$ 出现，定义 $\widehat D=\min(D,D_+)$。由 (11) 及 (1) 的证明，$\lg q_d\ll\widehat D G$，$Q_1\gg Y/\sqrt{\widehat D G}$，因 $\widehat D\le D\le\sqrt d$。取 $m\mid m_0,\ h\mid D_+$，均大于 1。对矩形中的每个 $x\bmod n$ 固定一枚模 $A$ 的代表。由上述归纳，在活跃列上真正的 $Z$ 等于
+$$
+                   \widehat Z=\mathcal A_j Z+g_j(x).
+$$
+这里 $g_j$ 按代表取值；只要存在活跃列，就用该函数在所有 $y$ 上定义右边。若矩形无活跃列，该日对 $E$ 的贡献为零。由 (12)，$\delta_x\widehat Z$ 在活跃列上只依赖 $x$，记为 $a&#x27;(x)$。此外 $\mathcal A_j Z$ 在矩形中的混合频率满足 $u_1u_2\le mh/D\le mh/\widehat D$，添加单轴函数 $g_j$ 不改变此事。
+
+在所有列上，$\delta_x\Delta_y 3^{v-Z}$ **按选定代表先沿 $y$ 作差、再在代表行之间作差**，可写为
+$$
+ P_\ell(\widehat Z+a&#x27;+z)-P_\ell(\widehat Z+a&#x27;)
+           -P_\ell(\widehat Z+z)+P_\ell(\widehat Z).
+$$
+活跃处四个自变量都是真实重量。其余列 $z=0$，两侧都为零，不必把 $a&#x27;$ 延拓成 $\delta_x\widehat Z$ 在非活跃列上的真实值。将各日相加得到的 $E$ 与代表选择无关，因为整项 $\Delta_yF$ 无损降到模 $n$。从而 (8) 以 $\widehat D$ 替代 $D$ 成立，允许 $m\le m_0,\ h\le D_+$，而 $m_0,D_+$ 都不小于 $\widehat D$。
+
+还有 §5 使用的大底素数分支也须重证。若 $p$ 是较大的底素数，取 $m=p,\ h$ 为不小于 $\widehat D$ 的最小正次 $P$ 幂。若 $\widehat D=1$，(1) 的稀疏版本或原 (C) 即可，以下只说 $\widehat D&gt;1$。$\widehat Z$ 在该矩形没有混合频率，因为混合时 $u_1u_2\ge pP&gt;mh/\widehat D$。故在活跃列，$\widehat Z$ 为两轴函数之和，$3^{v-\widehat Z}$ 为外积。沿 $y$ 作差只乘 $3^{-z(y)}-1$，这个乘子在其余列为零，再沿 $x$ 作差仍为外积。秩至多 $L$。若 $P$ 较大则取 $h=P$，$m$ 为不小于 $\widehat D$ 的最小 $p$ 幂，同理，使用消行时交换方向。由局部消行稿 (4)，在 $\lg t\le Y^{1/2}$ 下，$\max(p,P)\ge C G$ 已足，因平移长 $u=\max(p,P)$ 若 $\le Y^{3/4}$ 则 $\min(u,Y)(1+|\lg u-X|)\ge u X/4$，否则该量至少 $Y^{3/4}$。余下两底素数均 $\ll G$，§5 的 (9) 照用。于是 (3) 与变 $K$ 版只需求某个权在 $d$ 出现。
+
+## 8　缺失同层权时，极差至多 3 的无条件结果
+
+**定理。** 不论两个底素数、幂次及 $F$ 是否有本原投影，当全部前缀重量极差至多 3 时，对每个固定 $0&lt;\epsilon&lt;1/2$ 有
+$$
+         \boxed{\quad \lg t\le Y^{1/2-\epsilon}
+                   \quad\Longrightarrow\quad \lg Q_1\gg_\epsilon M.\quad} \tag{13}
+$$
+若 $j&gt;s$ 且所有日权在 $d$ 缺失，则在这个分支上可放宽到 $\lg t\le Y^{1-\epsilon}$，$0&lt;\epsilon&lt;1$。该分支还可在 $\lg t\le cY/M$ 时推出 $Q_1&gt;1$。
+
+证明只剩所有日权在 $d$ 缺失的情形。用 §7 的 $m=m_0,\ h=D_+$。固定矩形及一日 $\ell$，沿原始坐标记 $Z=H_\ell$。在活跃列上，$Z$ 与 $Z+z(y)$ 同处跨度至多 3 的整数区间，$z(y)\ne0$。所以该列的 $Z$ 至多有三个值，且在全部提升上都适用。对每个这样的 $y$，可写
+$$
+                  3^{-Z}=a(y)+b(y)Z+c(y)3^Z .
+$$
+在任何三个不同整数上，右边的 $1,Z,3^Z$ 线性无关，由严格凸性即得。设 $r(y)=3^v(3^{-z(y)}-1)$。沿第一轴先平均到模 $n$，再取顶层差。因为 $\mathcal A_j\Delta_y3^Z$ 在每个模 $p^{j-1}$ 父类上恒定，在活跃列除去 $3^{z(y)}-1$ 即知 $\delta_x\mathcal A_j3^Z=0$。因此
+$$
+           \delta_x\mathcal A_j\Delta_y3^{v-Z}
+                   =r(y)b(y)\,\delta_x\mathcal A_j Z .
+$$
+由 (12)，在活跃列上 $\delta_x\mathcal A_j Z$ 仅依赖 $x$。在其余列左边为零，将右边的列因子延拓为零，即得到整个矩形的一个外积。这里确实可以平均，因为完整 $\Delta_yF$ 在每个提升类上恒定。由截距恒等式得 $E$ 在每个 $m_0\times D_+$ 矩形的秩至多 $L$。
+
+由 (11)，局部消行稿 (4)的充分条件只剩
+$$
+             \min(m_0,Y)(1+|\lg m_0-X|)\ge C L G .
+$$
+而双素幂稿 §6.1给 $Q_1\gg Y/m_0$。若 $\lg t\le Y^{1-\epsilon}$，则 $m_0&lt;Y^{1-\epsilon/2}$ 时后一式已够，其余时前一式成立。若假设 $Q_1=1$，则 $m_0\gg Y$，故 $\lg t\le cY/M$ 取足够小的绝对常数 $c$ 亦足。加上 §7 和 $j\le s$ 的既有结果，(13) 得证。这里极差至多 3 还可换成每个活跃列在相应的整个提升矩形上各自至多有三种累计重量，限用于同层权缺失分支。
+
+更普遍地，当所有日权在 $d$ 缺失、前缀极差至多 $K\ge3$ 时，在同一活跃列上至多有 $K$ 个整数值。可用 $1,Z,\ldots,Z^{K-2},3^Z$ 插值 $3^{-Z}$，线性无关性由反复用 Rolle 定理得出。$3^Z$ 一项仍被平均后的顶层差消去。写 $Z=Z_{\rm low}+g(x)$，其中 $Z_{\rm low}=\mathcal A_{j-1} Z$，$g$ 来自 (12)。将次数至多 $K-2$ 的多项式展开后，纯 $Z_{\rm low}$ 项被顶层差消去，余下每项含 $g$ 的正次幂。因而平均并取差后，每一项为一份仅依赖 $x$ 的系数、一份仅依赖 $y$ 的系数与 $Z_{\rm low}^\nu$ 的乘积，$\nu\le K-3$。在非活跃列将所有列因子置零。令
+$$
+ D_{\rm low}=\min_{\substack{i&lt;j,\ e\le b\\
+                 \text{标签在 }p^iP^e\text{ 出现}}}p^{j-i}P^{b-e}.
+$$
+最小值存在，因 $s&lt;j$。依 (7) 得到在所有 $1&lt;m\mid m_0,\ 1&lt;h\mid D_+$ 的矩形上的秩界
+$$
+           r_{\rm rect}\le L K^4
+             \max(1,mh/D_{\rm low})^{\,1-1/(K-2)} .                  \tag{14}
+$$
+这可配合 (6)，用 $D&#x27;=D_+$。其中 $K=3$ 直接用上面的 $L$ 即可。未能证明 $D_{\rm low}$ 和 $D_+$ 总有足够接近的量级。极差很大、层数很多时，(14) 仍不足以解决整支。</p>
+<h2>Limitations</h2><p class="plain">待交叉复核的阶段推导。各分支和量词以正文为准。一般前缀极差大且层数多时的缺失同层权情形仍未解决，结论不覆盖一般 FC6。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cyclotomic · fc6 · rank</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mixed-odd-blocks-primitive-phase-condition-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mixed-odd-blocks-primitive-phase-condition-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-short-difference-and-phase-rigidity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-short-difference-and-phase-rigidity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-relative-cyclotomic-norm-audit-and-low-weight-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-relative-cyclotomic-norm-audit-and-low-weight-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-axes-rank-and-layer-reduction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-axes-rank-and-layer-reduction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-blocks-relative-norms-and-local-rank/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-blocks-relative-norms-and-local-rank/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T11:55:14Z">2026-12-28T11:55:14Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1a35e1573c8b19d8a0183c37ed759972ec80c01877d67a2bff733ff590599dfb</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
