@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ternary Carry Audit and Near-Full Entropy of Remote Windows · Esythium</title>
+<meta name="description" content="Current 内部复查进位稿 (1)–(17)，通过小增量重复同一来源、投影原像界及局部熵集中，将长前段后的后窗口熵分数下界加强到 $1-\epsilon$，共享信息下界加强到 $1-d-\epsilon$。另得条件尾部与前段下的近满熵、首实坐标满熵率及与同尺度三进前段的近独立性、条件异常概率、逐点联合维数、各整数底正规性、全部二进…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-carry-audit-and-remote-window-full-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Ternary Carry Audit and Near-Full Entropy of Remote Windows</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T12:29:10Z">2026-12-28T12:29:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">内部复查进位稿 (1)–(17)，通过小增量重复同一来源、投影原像界及局部熵集中，将长前段后的后窗口熵分数下界加强到 $1-\epsilon$，共享信息下界加强到 $1-d-\epsilon$。另得条件尾部与前段下的近满熵、首实坐标满熵率及与同尺度三进前段的近独立性、条件异常概率、逐点联合维数、各整数底正规性、全部二进移位分格信息及多个远端窗口约束。含 4,896 组精确整数恒等式核对。</p>
+<h2>Assumptions</h2><p class="plain">继承相容角度及进位稿的形式砖表共同律与临界两参数可微条件 $x=p$、$0&lt;d&lt;1$。先固定压力参数、窗口比例上界及所需余量，再令长度趋于无穷。使用 Evertse 讲义定理 11.1.2 所列有限处子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 进位复核与远端三进窗口的近满熵
+
+记进位稿为 C，共同角度复核稿为 A，相容角度稿为 S。复核 C 截至 §6 的版本。符号按 C 使用。下文所有极限先固定压力参数，先固定所述各常数，再令窗口长度 $j$ 趋于无穷。
+
+**结论。** C (1)–(17) 的实质推导通过。复核期间的更新版已将 C (14) 所引讲义的定理编号改为 11.1.2。C (11) 后的“加上各 $X_i$”应明确为与同一来源合并成对，按单独来源理解则有误，详见 §8.2。C (3) 还能加强到近满熵。设 C (1) 成立，即两偏导存在，$x=p$ 且 $0&lt;d&lt;1$。则对任意 $\epsilon&gt;0$，存在固定整数 $m_0=m_0(\epsilon)$，对每个固定 $C_0\ge m_0$ 有
+$$
+ \boxed{
+ \begin{aligned}
+  \liminf_{j\to\infty}
+   \min_{m_0j\le h\le C_0j}
+     \frac{H(Z[h:h+j])}{\alpha j}
+       &amp;\ge 1-\epsilon,\\
+  \liminf_{j\to\infty}
+   \min_{m_0j\le h\le C_0j}
+     \frac{I(Z[0:h];Z[h:h+j])}{\alpha j}
+       &amp;\ge 1-d-\epsilon .
+ \end{aligned}
+ }                                                                  \tag{A}
+$$
+第二式的上极限至多为 $1-d$。在 S §6 的可微内部最小点及真轨转移输入下，已知 $.5\le d\le .526317$，故共享信息的下界可取 $.473683-\epsilon$ 倍满熵。以上仍是共同角度的必要性质，尚未排除其存在，没有对真实 Collatz 余数作分布假设。
+
+关键是 C (14) 的投影即使作用于同一来源的固定多份和，也只丢 $o(j)$ 位。若把许多来源依次加进来而总和未接近满熵，就会有某一来源使熵增加很小。把该来源在给定原部分和后重新独立抽取多次，熵仍增加很小。另一方面，这些同来源的副本经投影前的局部熵处处集中在 $d$ 附近，故相加足够多次必能接近满熵。这绕开了原来不同进位来源的高熵位置可能对齐的问题。
+
+## 1　小增量允许重复同一来源
+
+设 $T,E$ 是有限随机变量，$T$ 取值于某有限交换群，$D=f(E)$ 取值于同一群。记
+$$
+ \Delta=H(T+D)-H(T),\qquad \tau=I(T;E).
+$$
+给定 $T$ 后，将 $E$ 的原条件分布独立抽取 $t$ 遍，记为 $E_1,\ldots,E_t$，且 $D_i=f(E_i)$。$t$ 是固定的正整数。则
+$$
+ \begin{split}
+ \operatorname{TC}(T,E_1,\ldots,E_t)&amp;=t\tau,\\
+ H(D_1+\cdots+D_t)&amp;\le H(T)+t\Delta+
+                          \left(t+\tfrac{t(t+1)}2\right)\tau .
+ \end{split}                                                        \tag{B}
+$$
+第一式由给定 $T$ 后独立和各 $(T,E_i)$ 的联合律相同直接展开。为证第二式，置 $V_i=T+D_1+\cdots+D_i$。可逆平移给出
+$$
+ H(V_i)-H(V_{i-1})
+ =I(D_i;V_i)-I(D_i;V_{i-1})
+ \le I(D_i;T+D_i,D_1,\ldots,D_{i-1}).
+$$
+右端第一项 $I(D_i;T+D_i)=\Delta+I(T;D_i)\le\Delta+\tau$，其余条件互信息至多
+$$
+ I(T,D_i;D_1,\ldots,D_{i-1})
+ \le I(T,E_i;E_1,\ldots,E_{i-1})
+ =I(T;E_1,\ldots,E_{i-1})\le(i-1)\tau .
+$$
+这里第一步用 $(T+D_i,D_i)$ 与 $(T,D_i)$ 互相确定，增加条件变量进入互信息的第一组只会抬高上界。最后以 $H(V_t)\ge H(V_t\mid T)=H(\sum D_i\mid T)\ge H(\sum D_i)-t\tau$ 收束，即得 (B)。这个论证没有把总相关 $o(j)$ 当作乘积律的总变差小。
+
+## 2　同一进位的多份和仍可反推
+
+固定 C §4 的 $m,C_0$，固定 $i&lt;m$。置
+$$
+ b=m-i,\quad M=3^j,\quad Q=R_0 R^{i+1},\quad
+ c_i=R^{m-i-1},\qquad f_i(E)=[-c_i[M^{-b} E]_Q]_M .
+$$
+$M^{-b}$ 在模 $Q$ 下取逆。$Q$ 是 2 幂且 $Q\ge M$，$c_i$ 是模 $M$ 单位。C 的 $D_i&#x27;=f_i(E_i)$ 且 $|E_i|\le2M$。对任何固定 $t\ge1$、任意相依或独立的 $t$ 份 $E^{(l)}$，只要 $|E^{(l)}|\le2M$，就有
+$$
+ H\left(\left[\sum_{l=1}^t f_i(E^{(l)})\right]_M\right)
+       \ge H\left(\sum_{l=1}^t E^{(l)}\right)-o(j).                \tag{C}
+$$
+右边是普通整数和。确实，令 $F=\sum_l E^{(l)}$，则
+$$
+ \sum_l[M^{-b} E^{(l)}]_Q=[M^{-b}F]_Q+\kappa Q,
+                    \qquad 0\le\kappa&lt;t .
+$$
+故读出左侧和后，只须再告知 $\kappa$ 就能读出 $[[M^{-b}F]_Q]_M$。C (14) 的原像界在 $|F|\le2tM$ 时仍为 $2^{o(j)}$，证明见下节。因 $t$ 固定，合计候选数仍为 $2^{o(j)}$。
+
+还要保留原标签。若每个 $E^{(l)}$ 和相应 $W^{(l)}$ 来自 C (10)，则 $E^{(l)}\equiv-R W^{(l)}\pmod M$，$R$ 在模 $M$ 下可逆。由 (C) 立刻有
+$$
+ H\left(\left[\sum_l f_i(E^{(l)})\right]_M\right)
+      \ge H\left(\left[\sum_l W^{(l)}\right]_M\right)-o(j).         \tag{D}
+$$
+在 (B) 里抽取 $E^{(l)}$ 就够了，$W^{(l)}$ 完全由 $E^{(l)}$ 恢复。
+
+
+### 2.1　有限处子空间定理的复核
+
+固定 $\rho&gt;0$。若同一输出有两个输入之差 $e$ 满足 $0&lt;|e|&lt;M^{1-\rho}$，则两个模 $Q$ 的中间代表元相差 $Mv$，$|v|&lt;Q/M$。于是有
+$$
+ P=M^{b+1}v,\qquad U=Qz,\qquad P-U=e.
+$$
+$P,U$ 均非零，否则由 $Q\ge M$ 或 $M^{b+1}\ge M$ 即得矛盾。令 $\mathcal H=\max(|P|,|U|)$。有 $M\le\mathcal H\le 2^{O_{m,C_0}(j)}$。在无穷处取 $P,P-U$ 两型，在 2 和 3 处各取 $P,U$，各处两型独立。型值绝对值总乘积至多
+$$
+             |P|\,|e|\,Q^{-1} M^{-b-1}
+               =|v|\,|e|/Q &lt; M^{-\rho}
+               \le\mathcal H^{-\rho&#x27;}
+$$
+对某个固定 $\rho&#x27;&gt;0$。所用 Evertse 讲义第 11 章第 103 页定理 11.1.2 直接允许整向量，原稿中先除公因数也无妨。该定理给出有限多条有理直线。$P/U\to1$，而 $P\ne U$，故对充分大 $j$ 不可能。每份原像中任意两点间距至少 $M^{1-\rho}$，在 $[-2tM,2tM]$ 内至多有 $1+4tM^\rho$ 个点。让 $\rho\downarrow0$ 即得 (C) 所需原像界。这里不用令 $m,C_0$ 或 $t$ 随 $j$ 增长。
+
+## 3　局部前缀熵足够时，同律副本的和接近满熵
+
+沿用 C (17) 的记号。考虑某个允许的标签 $W$，各副本 $W^{(l)}$ 边际均与 $W$ 同律且 $\operatorname{TC}(W^{(1)},\ldots,W^{(t)})=o(j)$。则对任意 $\eta&gt;0$，可先选固定的 $t$，使
+$$
+     H\left(\left[\sum_{l=1}^t W^{(l)}\right]_M\right)
+                    \ge (1-\eta)\alpha j-o(j).                    \tag{E}
+$$
+$t$ 只依赖 $\eta$ 和固定压力参数，与 C (17) 中事后给出的固定 $C_0,K$ 无关。$o(j)$ 可依赖全部固定参数和总相关误差。
+
+证明如下。取大整数 $g$，再取大整数 $r$，每一整组长 $a=gr$ 位。给定各自此前低位，记本组条件概率向量为 $P_l$。由 C (17)，在组号与实际前缀上，事件
+$$
+               H(P_l\bmod 3^r)&lt; d\alpha r/2
+$$
+的平均概率可以预先取得任意小。因为 $P_l\bmod 3^r$ 恰读组首的 $r$ 位，截取每 $g$ 个不交小块中的第一块至多将平均绝对误差放大 $g+o(1)$ 倍。先固定 $g$，后取 $r$。每个副本的边际相同，因此**不论副本总数有多大**，在至少一半副本不合格的组上，平均概率也至多为前面小概率的两倍。这里没有对所有副本作并集。
+
+固定 $g,r$ 后，对任一合格向量 $P_l$，在子群 $3^r\mathbb Z/3^a$ 上非平凡的角色，其 Fourier 系数模至多为某个 $\theta&lt;1$，一致于合格向量。因为模为 1 时，支撑必在该角色的核的单个陪集里，核包含于 $3^r\mathbb Z/3^a$，从而模 $3^r$ 恒定，与合格条件矛盾。在有限概率单纯形上取紧性即可。
+
+在至少一半副本合格时，卷积 $P_1*\cdots*P_t$ 与再叠加 $3^r\mathbb Z/3^a$ 上均匀分布后的总变差至多 $3^a\theta^{t/2}$。后一律的熵至少为 $(a-r)\alpha$。故先固定 $g,r$，再取充分大但固定的 $t$，在合格组上能得任意接近 $(1-1/g)a\alpha$ 的下界。最后 C (15) 允许将逐组卷积熵相加，损失 $o(j)$，因总相关是 $o(j)$ 且 $a,t$ 都固定。取 $1/g$、不合格组平均概率和归一连续性损失都小于 $\eta/4$，即得 (E)。证明没有要求 $W$ 本身的各三进位独立，也没有要求条件熵在每个前缀上逐点成立。
+
+## 4　由小增量推出 (A)
+
+先按 §3 对 $\eta=\epsilon/3$ 选出 $t$，再取固定整数 $m$ 满足 $t/m&lt;\epsilon/3$。固定任意 $C_0\ge m$，考虑 $mj\le h\le C_0j$，令 $m_0=m$。以下所有和均在模 $M$ 下进行。按 C (12)–(13) 记
+$$
+       V_0=W_m+D_*,\qquad V_i=V_0+\sum_{k&lt;i}D_k&#x27;\quad (1\le i\le m).
+$$
+其中 $V_m=S_m$。C (11) 给出
+$$
+ I(V_i;E_i)=o(j) \qquad(i&lt;m),
+$$
+因为 $V_i$ 是除 $E_i$ 外的其他变量的函数。要用的正是完整的 C (11)，仅知 $I(V_i;D_i&#x27;)=o(j)$ 时不宜直接替换为含 $E_i$ 的结论。
+
+由 $H(V_m)\le\alpha j$、$H(V_0)\ge0$，存在 $0\le i&lt;m$ 使
+$$
+             H(V_{i+1})-H(V_i)\le\alpha j/m .
+$$
+另外，所有尚未加上的项同 $V_i$ 的互信息至多为 C (11) 的总相关，故
+$$
+                 H(V_m)\ge H(V_i)-o(j).
+$$
+均可对每个 $h,j$ 各自选取 $i$，因 $i$ 仅有固定的 $m$ 种。
+
+在 (B) 中以 $T=V_i,\ E=E_i,\ f=f_i$ 抽取 $t$ 份。于是
+$$
+ H\left(\sum_l f_i(E^{(l)})\right)
+               \le H(V_i)+t\alpha j/m+o(j).
+$$
+所对应的 $W^{(l)}$ 都与 $W_i$ 同律，总相关至多为 $t I(V_i;E_i)=o(j)$。而 $W_i$ 的位置参数 $h_i\le C_0j$，时刻偏差 $|s_i-\alpha h_i|\le m+1$。因此 C (17) 恰好保证 §3 预先选取的同一个 $t$ 有效。由 (D) 与 (E)，左端至少为 $(1-\epsilon/3)\alpha j-o(j)$。随即
+$$
+ H(S_m)=H(V_m)\ge(1-\epsilon/3-t/m)\alpha j-o(j).
+$$
+由 C (13) 转回 $B_{h,j}$ 只再损失 $\lg(m+1)$ 位。再用 $H(B_{h,j}\mid A_h)=d\alpha j+o_{C_0}(j)$，即得 (A)。各极限在固定 $m,C_0$ 下皆对允许位置一致。此处 $t$ 的选择早于 $m$，是 C (17) 在增强中不可缺少的用处。
+
+
+## 5　给出尾部和前段以后，远端窗口仍接近满熵
+
+(A) 的第一式实际上可以加条件。令 $h_0=h-mj$，如 C §4 取 $s_0=L_0=\lceil\alpha h_0\rceil$，$s_i=L_0+iL,\ L=\lceil\alpha j\rceil$。置 $U_i=2^{s_i}Y$。在 §4 同一量词下，
+$$
+      H(B_{h,j}\mid A_{h_0},U_m)\ge (1-\epsilon)\alpha j-o(j).
+                                                                    \tag{F}
+$$
+这允许在已知整个二进尾部的同时，给出前 $h-mj$ 个原始三进数字。
+
+为证明它，C (8) 与链式公式给出
+$$
+ \operatorname{TC}\big((A_{h_0},T_0),E_0,\ldots,E_{m-1},U_m\big)
+              =o(j).
+                                                                    \tag{G}
+$$
+这里含 $U_m$ 时按逆序互信息之和定义，不需给无穷变量计算离散熵。先用 $W_i$ 代替 $E_i$，所有更晚的 $W$ 和 $U_m$ 是 $U_{i+1}$ 的函数，因此第 $i$ 项至多为 $I(W_i;U_{i+1})=o(j)$。首项用 $I(A_{h_0},T_0;U_0)=o(j)$。再将 $W_i$ 换为 $E_i$，因 $W_i$ 从 $E_i$ 精确恢复，$H(E_i\mid W_i)\le\lg3$，所增总相关至多 $m\lg3$。
+
+§4 的小增量论证可从 $V_0=0$ 开始，故 $\sum_{i&lt;m}D_i&#x27;$ 自身的模 $M$ 熵已至少为 $(1-\epsilon)\alpha j-o(j)$。由 (G)，加条件 $A_{h_0},T_0,U_m$ 后也一样。这些条件已确定 $D_*,W_m$。C (13) 中的代表元歧义在给出任意条件后仍至多 $m+1$ 种，故
+$$
+ H(B_{h,j}\mid A_{h_0},T_0,U_m)\ge (1-\epsilon)\alpha j-o(j),
+$$
+推出 (F)。更一般，在一个固定有限的更长分段中，只要任选 $m$ 个较早的 $E_i$ 不公开，其他 $E_i$ 都可一并给出。只须对未公开项用同一加法论证，C (14) 的固定参数界与 (G) 仍然适用。
+
+## 6　首角度具有满熵率，且与同尺度三进前段近独立
+
+现在改读实坐标 $y_0$。这能给出另一项结论。设 C (1) 成立。对每个固定 $C_1&gt;0$，当 $n\to\infty$ 时，
+$$
+ \boxed{\qquad
+ \min_{0\le h_0\le C_1 n}
+     H\left(\lfloor2^n y_0\rfloor\mid A_{h_0}\right)=n-o(n).
+ \qquad}                                                           \tag{H}
+$$
+特别地，$y_0$ 的二进分格熵率为 1。即便 $h_0$ 占 $n$ 的固定大倍数，前 $h_0$ 个三进整数数字同 $y_0$ 的前 $n$ 个二进位也只共享 $o(n)$ 比特。证明这一节无需有限处子空间定理。下文还会加强到逐点分格维数。
+
+取 $n=L=\lceil\alpha j\rceil$，$h=h_0+mj$，其余符号如 C §4。写 $N=R_0R^m$，$Q_i=R_0R^{i+1}$。由 (10)–(12) 的展开，
+$$
+ \frac{T_m}N\equiv
+ \frac{[M^{-m}T_0]_{R_0}}{R_0}
+ +\sum_{i&lt;m}\frac{[M^{-(m-i)}E_i]_{Q_i}}{Q_i}\pmod1.
+$$
+因 $y_0=3^h y_h\bmod1$、$N y_h=T_m+u_m$，且 $3^h=3^{h_0}M^m$，逐项消去单位逆元，得到精确式
+$$
+ \boxed{
+ y_0\equiv
+ \frac{3^h u_m}{N}+\frac{3^{h_0}T_0}{R_0}
+                  +\sum_{i&lt;m}\frac{3^{h_i} E_i}{Q_i}\pmod1 .
+ }                                                                  \tag{I}
+$$
+于是令
+$$
+       c_i=\frac{3^{h_i}}{2^{s_i}}\in[2^{-m-1},1],\qquad
+       f_i^{\rm real}(E)=[\lfloor c_i E\rfloor]_R .
+$$
+读数 $\lfloor R y_0\rfloor$ 等于模 $R$ 的 $\sum_i f_i^{\rm real}(E_i)$ 加由 $T_0,U_m$ 确定的一项，及至多 $m+1$ 种进位。因为 $R\,3^{h_i}/Q_i=c_i$，且 $u_m=\pi_h U_m$。对负数仍用向下取整。
+
+与 (C) 相同的和恢复估计现在只需实数区间计数。取 $t$ 份 $|E^{(l)}|\le2M$，给定模 $R$ 的 $\sum_l f_i^{\rm real}(E^{(l)})$ 后，普通整数和 $\sum_l\lfloor c_i E^{(l)}\rfloor$ 只剩 $O_t(1)$ 种，因为 $R\ge M$。故 $c_i\sum_l E^{(l)}$ 落在有界多个长 $t$ 的区间内，原始整数和只有 $O_{m,t}(1)$ 种。仍有
+$$
+ H\left(\left[\sum_l f_i^{\rm real}(E^{(l)})\right]_R\right)
+     \ge H\left(\left[\sum_l W^{(l)}\right]_M\right)-O_{m,t}(1).
+$$
+右边的模数仍是 $M$，左边用的是 $R$，而 $\lg R=\alpha j+O(1)$，这足以在群 $\mathbb Z/R$ 上原样使用 (B) 和 §4 的小增量证明。由 (G) 也可在最后加条件 $A_{h_0},T_0,U_m$。所以任给 $\epsilon&gt;0$，先固定足够大的 $m$，有
+$$
+ H(\lfloor R y_0\rfloor\mid A_{h_0},U_m)
+                   \ge(1-\epsilon)\lg R-o(j)
+$$
+一致于 $0\le h_0\le C_1 L$。撤去 $U_m$，再让 $\epsilon$ 下降。$\lceil\alpha j\rceil$ 相邻只差一或二，任取 $n$ 时只须付有界数量的位，得到 (H)。
+
+(I) 也可直接望远镜验证。由 C (10)，
+$$
+ \frac{3^{h_{i+1}}T_{i+1}}{2^{s_{i+1}}}
+       -\frac{3^{h_i}T_i}{2^{s_i}}
+     = \frac{3^{h_i}E_i}{2^{s_{i+1}}}+3^{h_i}B_{h_i,j}.
+$$
+末项为整数，逐段相加正给 (I)。
+
+
+## 7　从熵率到指数小例外及逐点维数
+
+为区分熵率与点态结论，这里给出升级所需的条件化论证。一般情形下仅有满熵率不能直接保证逐点下维数。
+
+### 7.1　允许保留任一概率为次指数的事件
+
+固定一列长度 $j\to\infty$，允许抽子列。取任意 Borel 事件 $\mathcal E_j$，满足
+$$
+  -\lg\nu(\mathcal E_j)=o(j),\qquad
+              \nu^{[j]}=\nu(\,\cdot\mid\mathcal E_j).
+$$
+结论 (A)、(F)、(H) 对 $\nu^{[j]}$ 仍成立。在 (H) 中取 $n\asymp j$。参数 $\epsilon$ 给定后需要的 $m$ 不因事件而改变。这里不声称这些新律满足 S (1)，只对原律已经证明的指数小例外作转移。理由如下。
+
+1. **单段和条件根。** 任何概率 $O(2^{-\rho j})$ 的坏事件，在新律下仍为 $O(2^{-\rho j/2})$。S §5 的上下界证明给出 $A_r$ 在 $r\asymp j$ 时的典型表大小与原单格质量，任意固定余量均有指数例外。上界的表直接保留，下界的单格质量至多乘上 $1/\nu(\mathcal E_j)$。因此 $H_{\nu^{[j]}}(A_r)=d\alpha r+o(j)$，$r=o(j)$ 时自动成立。对于给定 $2^rY$ 后真实根的条件概率，原律用 A (I) 控制。新律下在被保留根处，该概率恰为原条件概率除以 $\nu(\mathcal E_j\mid2^rY)$，因为事件是 $Y$ 的函数。按 $\nu^{[j]}$ 取平均时，
+$$
+ \mathbb E_{\nu^{[j]}}\big[-\lg\nu(\mathcal E_j\mid2^rY)\big]
+                   \le -\lg\nu(\mathcal E_j)=o(j).
+$$
+可用 $u\lg u$ 的凸性。于是条件信息按 $j$ 归一的极限不变。下界还可直接由典型信息非负与上述平均损失推出。上界可用 A (I) 的条件候选表，典型根总数至多 $2^{(d+\xi)r}$，表外只须付 $r$ 位乘上例外概率。故 $H_{\nu^{[j]}}(Y\mid 2^rY)=dr+o(j)$，对 $0\le r\le O(j)$ 一致成立。
+2. **各保留进位的标签。** A (M) 的熵是前后两项相减，对新律同样成立。A (N) 的实质上界是一个与样本无关的候选表。当 $s,n$ 都是 $j$ 的固定正倍数量级时，坏奇重的倾斜矩给指数节约，保留列用 S §5 的指数例外表。A (G) 的 $2^{o(s)}$ 损失在 $n\asymp j$ 时不影响固定指数节约。若 $s=o(j)$，用首段长 $s+n$ 的表取后 $n$ 位即可；若 $n=o(j)$ 则平凡。故 A (N)–(P) 和 C (8) 的熵、互信息结论传到新律，尤其 (G) 仍有效。
+3. **局部熵的偏差。** C §6 在固定 $\eta,H,C_0$ 后两类失败概率都有 $O(2^{-\rho j})$ 上界，尽管第一类的 $\rho$ 可依赖 $C_0$。具体的量词核验见 §8。故同一组分段、弧表和辅助资料在 $\nu^{[j]}$ 下仍以趋于一的概率可用，辅助资料的熵上界来自取值个数，不要求先验相同。用于平衡正负偏差的总熵由第 1 项相减得到
+$$
+ H_{\nu^{[j]}}(Z[h:h+j]\mid A_h)=d\alpha j+o(j).
+$$
+因此 C §2.3 与 §6 可原样应用。给定前缀的标签转移 C (9) 使用第 2 项的互信息界。这样 C (17) 的上极限界不变，特别是 §3 所选 $t$ 无须依赖事件。后续 (B)–(I) 都是有限熵、原像数和链式公式，得出所称稳定性。
+
+以上在 $O(j)$ 的长度范围内谈一致性时，上界中的常数固定。可以对任何疑似反例取子列，使各个长度除以 $j$ 有极限，分别落在正极限和零极限两类中，故不需要随 $j$ 变化的量词互换。
+
+### 7.2　指数小的条件表上界
+
+令 $X$ 是 (F) 中的 $B_{h,j}$，$Q=(A_{h_0},U_m)$，$L&#x27;=\alpha j$；或者令 $X=\lfloor 2^n y_0\rfloor$，$Q=A_{h_0}$，$L&#x27;=n$，其中 $h_0=O(n)$。对给定 $\epsilon&gt;0$，在前一情形选取足够大的固定 $m$，均有
+$$
+  \nu\big\{-\lg\Pr_\nu(X\mid Q)&lt;(1-\epsilon)L&#x27;\big\}
+                   \ \ll_{\epsilon,C_0}\ 2^{-\kappa L&#x27;}
+                                                                    \tag{J}
+$$
+对某个 $\kappa&gt;0$。概率在真实读数处取值。事实上，若不成立，沿一列坏事件的概率即为 $2^{-o(j)}$。在这些事件上给定 $Q$ 以后，满足左侧门槛的 $X$ 至多有 $2^{(1-\epsilon)L&#x27;}$ 种，故条件化新律的熵至多为 $(1-\epsilon)L&#x27;$，与 §7.1 使用 $\epsilon/2$ 矛盾。相同证明适用于任何按 $Q$ 自适应选择的不超过该大小的表。对实坐标还可用 §6 中未撤去 $U_m$ 的条件版本。
+
+在 C (1) 的假设下，(H) 与 (J) 使实坐标在每个三进历史长度 $h_0=O(n)$ 下都满足
+$$
+ \frac{-\lg\Pr_\nu(\lfloor2^n y_0\rfloor\mid A_{h_0})}{n}
+                  \longrightarrow 1\qquad\text{几乎处处}.
+$$
+上尾由每个前缀只有 $2^n$ 格直接控制，下尾用 (J) 与 Borel–Cantelli。还可先在 $O(n)$ 种 $h_0$ 上取并，故可同时覆盖同一固定倍数内的全部历史长度。
+
+### 7.3　联合精确维数和偶数底正规性
+
+在 $(y_0,Z)\in[0,1)\times\mathbb Z_3$ 上取实距离与三进距离的最大值。在 $h_0=\lfloor n/\alpha\rfloor$ 时，联合分格
+$$
+    (\lfloor2^n y_0\rfloor,\ A_{h_0})
+$$
+内真实格的负对数质量除以 $n$，由 S (9) 和上面的条件式几乎处处趋向 $1+d$。这里 $A_{h_0}$ 是 $Z$ 的低位，三进球尺度和实格尺度只差常数倍。
+
+为把分格换成球，给出边界处理。给定 $A_{h_0}$，质量超过 $2^{-(1-\epsilon)n}$ 的实格至多为 $2^{(1-\epsilon)n}$ 个。连同其左右邻格，仍是 (J) 候选表版本使用 $\epsilon/2$ 后能排除的表。故几乎每一点在所有充分大 $n$ 上邻格的条件质量也至多 $2^{-(1-\epsilon)n}$。半径 $2^{-n}$ 的球包含在同一三进前缀和这些实格中。反过来，取 $n+3$ 的分格已包含于该球。让 $\epsilon\downarrow0$，即得
+$$
+  \boxed{\quad
+      \dim_{\rm loc}\nu(y_0,Z)=1+d,\qquad
+      \dim_{\rm loc}(\pi_0)_*\nu(y_0)=1
+             \quad\text{几乎处处}.
+       \quad}                                                       \tag{K}
+$$
+第二个等式以 $h_0=0$ 同证。此处用的是指定的乘积坐标距离，端点 $y_0=0$ 无原子。满维不等于绝对连续。
+
+因而 $y_0$ 几乎处处在**每个整数底 $b\ge2$** 正规，这补上 A §3 未处理的偶数底。直接证明是固定一个字长 $r$、一个字和频率偏差 $\epsilon&gt;0$，对 $b$ 进长度 $N$ 的串均匀计数。每个模 $r$ 的起始位置类上，所读的 $r$ 位字不重叠，出现次数是独立指示变量之和。对指数矩使用 Markov 不等式即得偏差概率指数小。取 $r$ 个类的并，故异常串覆盖的格数至多 $b^N 2^{-\rho N}$。其无穷多次出现集的 Hausdorff 维数严格小于 1，(K) 将其排除。对所有字、所有有理正偏差和所有底取可数并。对每个固定坐标 $y_i$ 亦然，因为 $3^i y_i=y_0$，有限 Lipschitz 像不会把维数小于 1 的异常集变成正质量集。
+
+
+## 8　对 C 全文的逐项核对
+
+### 8.1　局部条件熵集中 C (4)–(6)
+
+**短段的角度表。** 先固定 $\eta$，再将实际短段长度下限 $H$ 取大。预定长度在 $[H,2H)$，真实长度可在 $[H-1,2H]$，删去越界末 $O$ 后的完整表长度为实际长度减 0 或 2。故 S §4.1 的截留表与坏项格矩界可在 $H-3$ 以上统一取用。若原表合格、截留表不合格，振幅阈值之比至多 $2^{-\eta(H-1)}$，于是原表的模至多是删去项之模的两倍。整表短两位时，真实格分成四张粗格，这没有新的指数损失。真实末端相位权 $B$ 以及将阈值由完整表日长移到真实日长只带来固定因子，段数 $O(n/H)$。同一切分的坏段个数、列数和幂次外三角估计合计至多 $2^{O_q(n\lg H/H)}$。按 S §3.1 固定后段输入，沿核先平均最前段，坏段总日长超过 $\eta n$ 时的指数节约能压过这些损失。S §4.2 的公共表只依赖长度、奇重与末砖标志，先在完整表上计弧，再细分常数次到实际长度即可。这里确实用了 $x=p$ 使 $\Lambda=1$。
+
+**进位精度。** 由每个好段的密度偏差和所有坏段的总长，$|J_i-pt_i|\le2\eta(n+1)$。C (6) 第一项对 $y_0$ 的系数为
+$$
+             2^{t_{i-1}-\alpha J_i}
+             =2^{-s_i+(t_i-\alpha J_i)}
+             \le 2^{-s_i+2\alpha\eta(n+1)} .
+$$
+所以发送 $\lceil6\eta(n+1)\rceil+6$ 位一次已经足够。前序整数部分由已知前缀精确给出。第二项因 $2^{t_{i-1}}$ 与 $3^{k_i}$ 互素，随着段整数变化恰给全格。每弧容纳的格点数上界 $1+3\cdot3^{k_i}2^{-s_i}$ 正确。好段 $\alpha k_i=s_i+O(\eta s_i)$，故对数损失为 $O(\eta s_i+1)$，可在先定 $\eta$ 后放大 $H$ 吸收。若个别坏段没有三进数字，按其空段略过即可，不会增加切口费用。
+
+**撤去辅助资料。** 给定 $V,D_i$ 后，一个 $a$ 位块中所有完整好段可按前缀顺序枚举。边上交错的两个段至多 $O(H)$ 位，内部坏位照实计数，各不交块的内部坏位合计 $O(\eta n+1)$。在好坏位置依赖 $V$ 时，该界先按实取 $V,D_i$ 逐点成立，再取平均。令 $u=\mathbb E(h^V_{i,a}\mid D_i)$，由凹性 $h_{i,a}\ge u$，于是
+$$
+ (h_{i,a}-d)_+\le \mathbb E((h^V_{i,a}-d)_+\mid D_i)+h_{i,a}-u.
+$$
+右边第二项平均后乘 $\alpha a$，在不交块上合计至多 $H(V)$，因为块开始处给定的正是此前全部数字。总熵之和相对 $H(D_l)$ 最多差首尾 $2a$ 位。这给出负偏差同样的上界。逐个固定偏移证明的常数不随偏移改变，所有起点平均正是这些不交块平均的加权和。极限顺序可写成给定容许误差，先选小 $\eta$，再选大 $H$，再令 $a$ 充分大，最后令 $l$ 趋于无穷。不能只从精确维数本身推出 C (4)，本段中公共资料的长度界至关重要。
+
+### 8.2　C (7)–(14) 的标签、余数和投影
+
+样本点满足
+$$
+  2^s y_{h+j}=(T+u+2^sB_{h,j})/M,\qquad u=\{2^s y_h\}\in[0,1).
+$$
+故 C (7) 的下取整和模 $M$ 余数恒等，无端点偏差。$T$ 与 $A_h$ 各自给定另一方时只有 $O_K(1)$ 个候选，因 $2^s/3^h$ 介于 $2^{-K}$ 和 $2^K$ 之间。A (N) 中读数改为 C (8) 时，坐标位置和对数格长各相差 $O_K(1)$，故互相条件熵为 $O_K(1)$。终点时刻提前有界位只需给出有界个根编号，推迟则直接用数据处理。
+
+给定 $A_h,T$，C (7) 是低位逐级双射，故 C (9) 的条件分布按相同前缀的样本逐点相差一个置换。移去或增加一个条件后，不能逐点说每个前缀的熵增或熵减。正确比较量是每段条件律之间的平均相对熵。按链式法则合计，在 $Z$ 一侧至多 $H(T\mid A_h)=O_K(1)$，在 $W$ 一侧至多 $I(A_h,T;W)=o(j)$。对固定 $a$ 的有限单纯形，离对角线固定正距离时相对熵有正下界，熵函数一致连续。因此按块号和样本一并平均的绝对偏差误差为 $o(1)$。C 的写法正确。
+
+由 $T_i+2^{s_i}B_{h_i,j}=M v+W_i$ 得
+$$
+      T_{i+1}=R v+\lfloor R(W_i+u_i)/M\rfloor .
+$$
+这给 C (10) 的全部符号及因子。$-M&lt;E_i&lt;R$，$M\le R&lt;2M$，$H(X_i\mid W_i)\le\lg3$。$E_i\equiv-RW_i\bmod M$ 无歧义地恢复 $W_i$。逆序总相关的核对见 (G)。若 C (11) 之后的“加上各 $X_i$”指替换某一项为成对变量 $(E_i,X_i)$，没有问题。若把 $X_i$ 另列为新的总相关项，则一般增加 $H(X_i)$ 而非 $O(1)$，因为 $X_i$ 是 $E_i$ 的函数且本身熵可以线性增长。建议明确写成“把每个 $W_i$ 与其 $X_i$ 合成一项，至多多付 $m\lg3$”。后续 C (12)–(14) 不曾需要把 $X_i$ 分列。
+
+逐步把 C (10) 模 $2^{s_{i+1}}$，含 $B_{h_i,j}$ 的项正好消失。以后每前进一步都乘 $R/M$，先前代表元的一个模数误差同时升到新的模数。于是 C (12) 的 $M^{-(m-i)}$ 和 $R^{m-i-1}$ 均正确，初项在 $R_0=1$ 时为零。$m+1$ 个代表元的和在 $[0,(m+1)R_0R^m)$ 内，$T_m$ 为其模 $R_0R^m$ 的代表。把和替入 $[W_m-T_m]_M$ 时，未知进位只有 $0,\ldots,m$，故 C (13) 的双向条件熵损失均不超过 $\lg(m+1)$。C (14) 的原像证明和引文编号见 §2.1。
+
+### 8.3　C (15)–(16) 及数值
+
+对 C (15)，若每个分量只按自身过去给出当前组条件律，而联合分量按所有过去给出真实条件律，这些真实条件联合律对单项乘积的平均相对熵按所有组求和，恰等于完整分段的总相关。略去尾段后只会变小。把条件和熵按所有低位再条件化，进位已知。对固定组长和固定分量数再用有限单纯形紧性即可，故不需全局独立。保留部分独立卷积因子作下界也正确。
+
+C §5.1 的陪集分类无误。子群若大小为 $3^b$，在 $2l$ 位上全段归一熵为 $u=b/(2l)$，低 $l$ 位归一熵为 $(2u-1)_+$。点 $(d,d)$ 同此闭曲线分离。取固定大 $l$，低半的组只占所有 $l$ 位组的一半，平均误差至多多一倍。落在小邻域内的合格组上有独立于 $Q$ 的正熵增，因 $\Delta$ 连续且无零点。加 C (14) 后得到 C (2)，其中常数可以对每个后取的 $C_0$ 相同。
+
+C §5.2 中 $b&gt;0$ 意味着 $u&gt;\gamma$。高于 $u-\gamma/2$ 的分量比例至少为
+$$
+             \frac{\gamma/2}{1-u+\gamma/2}\ge\gamma/2.
+$$
+在 $3^{a-b}\mathbb Z/3^a$ 上非平凡的角色的核大小至多 $3^{b-1}$。若模为一，对应边际熵至多 $(b-1)\alpha$，与合格熵门槛相悖。有限 Fourier 反演的 $3^a\rho^{\gamma m/2}$ 上界足够，先定 $a,\gamma$ 后取 $m$。将随机的 $a-b$ 向下舍入到步长 $a/g$ 的倍数，因 $d\le1$ 只损失 $1/g$。每个非零长度 $r=b&#x27;a/g$ 的组首按步长 $a$ 抽取，可分成至多 $g$ 个模 $r$ 的偏移类，每类取相应不交组的至少 $1/g$ 比例。故 C (17) 足以控制这些低位熵的最大偏差，先固定 $g$ 后让 $a$ 变大，量词正确。由 C (14) 确有 $\mathbb E u\to d$，所以原下界 $d+(1-d)d$ 没有漏因子。
+
+在 $d\in[.5,.526317]$ 内，$2d-d^2$ 单调递增，最小值为 $.75$。$d(1-d)$ 递减，最小值为
+$$
+             .526317(1-.526317)=.249307415511&gt;.24930 .
+$$
+两处小数均有效。
+
+### 8.4　C (17) 的顺序
+
+这一步的要害是 $C_0$ 可以在选定组长以后任意固定，不能在取极限前让它随 $j$ 发散。以下写前段日长 $n_0=\operatorname{round}(\alpha h)$，后段日长 $n=\operatorname{round}(\alpha j)$。在 S (1) 右端固定总奇重、真实末端和是否删去末砖。把其完整表按第一次覆盖 $n_0$ 拆开，先对 $|J-h|&gt;\eta j$ 和其余两类用 $2^{q-1}$ 的二项凸性界。第一类不再切后段。若 $n_0&lt;\eta j/3$，则该类为空。否则 $n_0\asymp_{\eta,C_0}j$，密度偏差至少为只依赖 $\eta,C_0$ 的正数。由 S 的倾斜矩，第一类有 $2^{-\kappa_{\eta,C_0} j+o_{C_0}(j)}$ 损失。前、后段奇重和末端选择仅有多项式种。由于后段尚未细分，这个可能很小的 $\kappa_{\eta,C_0}$ 不必压过 $O(\lg H/H)$，故不影响 $H$ 的选取。
+
+其余项的前段均值只要 $2^{(\lg c)n_0+o_{C_0}(j)}$，由上极限定义在 $n_0\le O_{C_0}(j)$ 一致成立。后段按 §8.1 切分，第一切口越界只使首个短段长度少一，末段删砖只在终端出现。坏段总时长超过 $\eta n$ 的项有严格的 $2^{-\kappa_\eta j}$ 节约，全部细分指数费用为 $O_q(j\lg H/H)+o_{C_0}(j)$。先定 $\eta$ 后选 $H$，可留下 $2^{-\kappa_\eta j/2+o_{C_0}(j)}$ 的损失。两类都是固定 $C_0$ 下的指数小例外。这一分法先按不同**整列**用核拆开，各段的相位模和格均值按 S §3.1 处理，不要求非偶阶下删去任意一部分后范数单调。
+
+在成功事件上，初始 $J$ 与 $h$ 差至多 $\eta j$，加上后段全部密度误差和坏段，任一后段切口都有 $|t_i-\alpha J_i|\le O(\eta j+1)$，常数与 $C_0$ 无关。发送 $J$ 及起始越界位只需 $O(\lg(C_0j+2))$ 位，$y_0$ 只发 $O(\eta j+1)$ 位一次。初始缺口、末端缺口及跨界段共计 $O(\eta j+H+1)$ 位。§8.1 用于后段的上极限遂是 $O_q(\eta+\lg H/H+H/a)$，与 $C_0$ 无关。至于 $K$，只影响 §8.2 中对每个固定 $K$ 消失的 $o(1)$ 项。这样得到的确实是 C (17) 中先取 $j$ 的上极限、再取所有固定 $C_0,K$ 的上确界、最后令 $a\to\infty$ 的顺序。
+
+
+## 9　全部二进移位的分格熵和信息量
+
+有了 (H)，还可以将反馈给三进位的信息精确分成两段。设 $s,j,n$ 非负，$N_0=s+j+n\to\infty$，写
+$$
+  U=2^sY,\qquad u=\{2^s y_0\},\qquad
+  C_j=Z(U)\bmod3^j=[2^s A_j+\lfloor2^s y_0\rfloor]_{3^j}.
+$$
+则有
+$$
+ \boxed{
+ \begin{aligned}
+ H(\lfloor2^n u\rfloor,C_j)
+       &amp;=n+\min(s,\alpha j)+d(\alpha j-s)_++o(N_0),\\
+ I(A_j;U)&amp;=d(\alpha j-s)_++o(N_0),\\
+ H(A_j\mid U)&amp;=d\min(s,\alpha j)+o(N_0).
+ \end{aligned}
+ }                                                                  \tag{L}
+$$
+第二式中的 $U$ 换成仅有 $C_j$，一阶值亦不变。后两式本身不依赖 $n$，可以取 $n=0$。
+
+**证明。** 令 $a=\lfloor ps\rfloor$。由 A (P)，$I(A_a;U)=o(s)$，$s$ 有界时理解为 $O(1)$。若 $j\le a$，$A_j$ 是 $A_a$ 的函数，故互信息上界已得。若 $j&gt;a$，则
+$$
+    I(A_j;U)\le I(A_a;U)+H(A_j\mid A_a)
+                           \le d(\alpha j-s)+o(s+j).
+$$
+从 $C_j$ 去掉低 $a$ 位所得的整数
+$$
+      W=\lfloor C_j/3^a\rfloor
+       =\lfloor3^{j-a}\{2^s y_j\}\rfloor
+       =[\lfloor 2^s y_a\rfloor+2^s Z[a:j]]_{3^{j-a}}
+$$
+由 $A_j$ 只差 $O(1)$ 种可能便可确定。A (N)–(P) 给 $H(W)=d\alpha(j-a)+o(s+j)$，其中 $j-a=o(s+j)$ 时由平凡界即可。因而已有 $I(A_j;C_j)\ge d(\alpha j-s)+o(s+j)$，给出后两式。
+
+再看实坐标。给定 $A_j$，读 $(\lfloor2^n u\rfloor,C_j)$ 等价于从 $\lfloor2^{n+s}y_0\rfloor$ 读出末 $n$ 个二进位和前 $s$ 位整数对 $3^j$ 的余数。每个输出的原像数至多 $1+2^s/3^j$；可能输出数至多 $2^n\min(2^s,3^j)$。当 $n+s$ 占总长固定正比例时，(H) 给出
+$$
+  H(\lfloor2^n u\rfloor,C_j\mid A_j)
+              = n+\min(s,\alpha j)+o(N_0).
+$$
+若 $n+s=o(N_0)$，同式平凡成立。利用 $C_j$ 已获得 $A_j$ 对整个 $U$ 的全部一阶互信息，即得第一式。
+
+特别地，当 $s\ge\alpha j$ 且 $s=O(j)$ 时，给出同等精度的任意固定倍长三进历史，$C_j$ 仍有 $\alpha j-o(j)$ 位熵。这类近独立性是按线性熵率计算的，未宣称整份联合概率在总变差下趋向乘积律。
+
+### 9.1　多个相隔较远的原始窗口
+
+给定 $\epsilon&gt;0$ 和固定个数 $b$。取 (F) 的 $m$，在 $mj\le h_1&lt;h_2&lt;\cdots&lt;h_b\le C_0j$ 中要求 $h_{i+1}-h_i\ge(m+1)j$。记 $U^{\rm last}=2^{\lceil\alpha(h_b-mj)\rceil+m\lceil\alpha j\rceil}Y$。则
+$$
+ H\big((B_{h_i,j})_{i=1}^b\mid A_{h_1-mj},U^{\rm last}\big)
+                      \ge (1-\epsilon)b\alpha j-o(j).
+$$
+因为用正序链式公式时，所有较早窗口都已包含在第 $i$ 段的 $A_{h_i-mj}$ 内，最后的尾部是该段对应尾部的函数，可以逐段用 (F)。同时每一段在给出它的**全部**前缀 $A_{h_i}$ 后只剩 $d\alpha j+o(j)$ 位。故线性信息的来源可定位到紧靠目标段的末 $mj$ 位前缀。更精确地，
+$$
+ I\big(B_{h,j};Z[h-mj:h]\mid A_{h-mj}\big)
+                \ge (1-d-\epsilon)\alpha j-o(j).
+$$
+这是给定早期历史后的互信息，不能把该条件直接删去。这些结果未能使 $d&lt;1$ 本身产生矛盾。
+
+
+## 10　若希望从独立性得到反证，需排除哪一种相关
+
+前段和后段的联合律可以与边际乘积律几乎完全分离。这个结论在两段之间留出与窗口同阶的一段空白后仍可成立。给定
+$$
+                     0\le \gamma&lt;1/d-1,
+$$
+存在固定 $m_\gamma$，使对任意固定 $C_0\ge m_\gamma$、所有
+$$
+ m_\gamma j\le h\le C_0j,\qquad 0\le g\le\gamma j
+$$
+都有某个 $\kappa&gt;0$ 使
+$$
+ \boxed{
+ \left\|\mathcal L(A_h,B_{h+g,j})
+            -\mathcal L(A_h)\otimes\mathcal L(B_{h+g,j})\right\|_{\rm TV}
+                        \ge 1-O(2^{-\kappa j}).
+ }                                                                  \tag{M}
+$$
+同一范围内
+$$
+     I(A_h;B_{h+g,j})\ge (1-d(1+\gamma)-\epsilon)\alpha j-o(j)
+$$
+可通过依 $\epsilon$ 增大 $m_\gamma$ 达到。
+
+**证明。** 取小 $\eta&gt;0$，使 $d(1+\gamma)+3\eta&lt;1$。在 S §5 的典型前缀上，由单格上下界之差得到
+$$
+ -\lg\Pr_\nu\{Z[h:h+g+j]\mid A_h\}
+               \le d\alpha (j+g)+\eta\alpha j
+$$
+除指数小概率之外成立。左边是实际后续串的条件信息，等于两份嵌套前缀信息之差。这里 $C_0,\gamma$ 固定，故两个前缀的误差都可按 $\eta j$ 计。于是对每个 $A_h$，可列出至多 $2^{(d(1+\gamma)+\eta)\alpha j}$ 条后续串，再去掉前 $g$ 位，形成对应的 $B$ 表。联合律下命中概率至少为 $1-O(2^{-\kappa j})$。选 $m_\gamma$ 使 §7.2 的表上界对这个大小适用，乘积律下命中概率至多为 $O(2^{-\kappa&#x27; j})$，因为此时名单独立于被检验的后段，即可逐名单使用边际估计。两者相减得 (M)。熵下界直接以 (A) 减去后续整串条件熵即可。
+
+临界例中 $d\le.526317$，可统一选 $\gamma=.899$，因为 $.526317\cdot1.899&lt;1$。因此，若能独立证明在上述任一合适的固定长宽比、有线性空白的这些窗口中，联合律和乘积律始终保留固定正的重叠，就可反驳对应的 C (1)。例如按整个过去与间隔后的整个未来之间总变差定义的绝对正则系数，取所有起始位置的上确界，对每个固定间隔都已等于 1。这个系数只按 $Z$ 的概率律定义，不假设平稳。
+
+### 10.1　拆开前段后，单独两块都可能只提供极少线性信息
+
+对任意 $\epsilon&gt;0$，可先选固定 $m$，再选足够大的固定 $m&#x27;$。设 $m&#x27;j\le h\le C_0j$，$C_0\ge m&#x27;$ 固定。置
+$$
+       A=A_{h-mj},\qquad V=Z[h-mj:h],\qquad B=B_{h,j}.
+$$
+则同时有
+$$
+ \begin{aligned}
+ I(B;A)&amp;\le\epsilon\alpha j+o(j),&amp;
+ I(B;V)&amp;\le\epsilon\alpha j+o(j),\\
+ I(B;A,V)&amp;\ge(1-d-\epsilon)\alpha j-o(j),&amp;
+ I(B;V\mid A)&amp;\ge(1-d-\epsilon)\alpha j-o(j).
+ \end{aligned}                                                      \tag{N}
+$$
+第一式及第四式直接用 (F)。第三式由 (A)。第二式对长 $(m+1)j$ 的整段 $(V,B)$ 用 (A)，取余量 $\epsilon/(m+1)$，再选 $m&#x27;$ 使开头 $h-mj$ 已达到所需的长度倍数。由联合熵几乎达到字母数上界，得到第二式。因而仅仅证明末 $mj$ 个三进前缀数字与后段的互信息很小，并不足以排除这种共同律。若能证明给出更早的全部历史后，两段之间的互信息仍然小，才与 (N) 的第四式直接冲突。
+
+这和 (M) 无矛盾。(M) 所保留的空白不超过 $(1/d-1)j$ 的某个严格较小比例，(N) 第一式把末 $mj$ 位整段略去，$m$ 可以很大。熵率上的小互信息同样不能直接推出总变差小。
+
+
+## 11　对先选参数的另一路核验
+
+(A) 的无条件版还有一条只需 C (4) 的总前缀局部估计、无需 C (17) 远端一致性的证明，可用来交叉检验最容易混淆的量词。这个变体不用于 (F) 指定恰好最后 $mj$ 位作为未公开前缀的要求。
+
+给定 $h,j$，这次令 $m=\lfloor h/j\rfloor$，$0\le h_0=h-mj&lt;j$。在 $h\le C_0j$ 的固定范围内，$m$ 只有有限种取值。所有 $m$ 条 $W_i$ 对应的原始窗口恰好拼成 $Z[h_0:h]$。取 §3 中的 $g,r$。在各个窗口的 $r$ 位不交切分中，选择起始偏移使它在整个 $Z$ 中落在同一个模 $r$ 位置类，首尾不完整块可各丢弃 $O(r)$ 位。于是对所有 $i&lt;m$ 合在一起平均时，由 C (4) 在总前缀 $Z[0:h]$ 上的估计，坏块比例至多被放大
+$$
+            h/(mj)+o(1)\le 2+o(1).
+$$
+再用 C (9) 的熵比较逐个传给 $W_i$，因为对固定 $C_0,r$ 每一项的误差都是 $o(1)$，而项数至多 $C_0$。每 $g$ 个小块取一个，坏块比例至多再放大 $g+o(1)$ 倍。有限组卷积熵下界允许首端也有一个短组，只是损失有界位数。
+
+先把 $r$ 取到足够大，使所有来源平均后的坏组比例很小，则由 Markov 至少 $3m/4$ 个来源分别具有 §3 所需的合格率。对这些来源仍能选到一个小增量。事实上，任一增量 $H(V_{i+1})-H(V_i)\ge-I(V_i;D_i&#x27;)=-o(j)$，故所有合格来源的增量总和至多 $\alpha j+o(j)$。其中至少有一个增量不超过 $2\alpha j/m+o(j)$。此时仍可先按 $g,r$ 选 $t$，再取 $m_0$ 使 $2t/m_0$ 足够小，最后任意固定 $C_0\ge m_0$，对允许的有限种 $m$ 同时收束。用 (B)–(E) 即得 (A)。所以近满熵结论也可通过只在整条前段上选择一个合格来源来得到，不必先控制每一个指定远端来源。
+
+
+### 有限恒等式检查
+
+另以精确整数作 4,896 组符号核对。取 $1\le j\le8,\ 1\le m\le6,\ 0\le h_0\le5,\ 0\le k\le16$，$y_0=5k/101$，$Z$ 取
+$$
+ [(k+1)\cdot5432139874321+k^2\cdot13423215]_{3^{h_0+(m+1)j}} .
+$$
+逐步从坐标值直接计算 $T_i,u_i$，核验 $-M&lt;E_i&lt;R$ 和 C (10) 的末式，再在末端核验 C (12) 的模 $2^{s_m}$ 展开及 (I) 的望远镜和。四项均未发现偏差。此检查只覆盖整数恒等式，熵、量词及渐近结论由上述推导给出。</p>
+<h2>Limitations</h2><p class="plain">原推导为内部复核，§§1–11 增量待交叉复核。原稿已纠正引用编号与合并同源变量措辞。有限恒等式核对仅涉及符号，不证明熵渐近或量词。角度共同律不是实际 Collatz 余数分布，未排除其存在。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · odd-brick · ternary</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-angle-conditional-entropy-and-odd-base-normality/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-angle-conditional-entropy-and-odd-base-normality/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-angle-ternary-carry-linear-mutual-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-angle-ternary-carry-linear-mutual-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-solenoid-compatible-angles-and-conditional-dimension/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-solenoid-compatible-angles-and-conditional-dimension/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T12:29:10Z">2026-12-28T12:29:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f5784c4b4bc83b949415984603fb086943647e0f4e1f2db1e3218eb70b4e5d18</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
