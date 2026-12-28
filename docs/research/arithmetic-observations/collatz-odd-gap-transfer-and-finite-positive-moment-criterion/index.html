@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odd-Gap Transfer and a Finite Positive-Moment Criterion · Esythium</title>
+<meta name="description" content="Current 将奇间隔占比趋于1的真轨限制转化为带二进网格提升的正系数矩有限充分判据，给有限算子量、多个切口和终端奇重分组的归约。另有浮点粒子及FFT参数探索，但尚未证判据成立。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-gap-transfer-and-finite-positive-moment-criterion/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Odd-Gap Transfer and a Finite Positive-Moment Criterion</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T11:21:19Z">2026-12-28T11:21:19Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">将奇间隔占比趋于1的真轨限制转化为带二进网格提升的正系数矩有限充分判据，给有限算子量、多个切口和终端奇重分组的归约。另有浮点粒子及FFT参数探索，但尚未证判据成立。</p>
+<h2>Assumptions</h2><p class="plain">同一假想快捷整数逃逸，Dβ高度密度、偶间隔比例π=0（强于H1=0）。砖字I=1,O=00，0&lt;b≤(3−√5)/2，有理q&gt;2及各有限m；原定理须另满足严格统一矩不等式。</p>
+<h2>Basis and argument</h2><p class="plain"># 从奇间隔到一个带二进提升的正系数矩
+
+## 1　条件、目标和现有差距
+
+快捷动力学为 $2x_{t+1}=3^{w_t}x_t+w_t,\ w_t=x_t\bmod2$。写 $\alpha=\lg3,\ p=1/\alpha$，对数以 2 为底，$\mathrm e(x)=\exp(2\pi i x)$。沿一条假想的正整数逃逸轨道的同一批前缀，长度用快捷日数 $N$ 表示。考虑两个同时成立的前件。
+
+* $\mathcal D_\beta$ 表示对每个固定 $\epsilon&gt;0$，真值超过 $N^{\beta+\epsilon}$ 的日期为 $o(N)$。
+* 奇输入日到下一奇输入日的间隔为偶数的比例趋于零，记作 $\pi=0$。这比只要求间隔奇偶表的熵率 $H_1=0$ 强。按实际余数稿的固定自然重置，后者也就是实际余数模 3 的零熵率。
+
+本文给出一个能排除 $\mathcal D_2,\pi=0$ 并存的**有限充分条件**。不需要每个形式字都允许任意复相位。保留下来的自由度是一条二进等距格的平移，及由奇步数决定的一组相位。没有证明条件已经成立。§6 的计算是寻找可用参数，不构成矩的上界。
+
+用长度分别为 1 和 2 的砖 $I=1,O=00$ 组成完整字，$k,j$ 是两种砖的数目，$m=k+2j$。两次 1 之间的 0 总是偶数个。若把动力学的变量平移为 $x+1$，两种砖的分子更新为 $3(x+1)$ 和 $(x+1)+3$，分母分别为 2 和 4。因此定义
+$$
+ A(w)=\sum_{\text{每块 }O}2^{\text{在它之前的日数}}
+                         3^{\text{在它之后的 }I\text{ 数}},
+ \qquad B(w)=3^k-2^m+3A(w).
+$$
+$B$ 就是原坐标仿射式 $2^m x_m=3^k x_0+B(w)$ 的截距。记
+$$
+ Z_{m,k}(x)=\sum_{w : \,k,j}\mathrm e(A(w)x).
+$$
+不合法下标给 0，$Z_{0,0}=1$。取 $0&lt;b&lt;1,\ a=1-b$，令
+$$
+ F_{m,k}(x)= a^{k/2} b^{(m-k)/4} Z_{m,k}(x),
+ \qquad S_m(x)=
+  \sum_k\left(|F_{m,k}(x)|^2+b|F_{m-1,k}(2x)|^2\right).
+$$
+未定义处按零处理。对有理 $q&gt;2$ 记
+$$
+ \begin{split}
+    D_m &amp;=\sup_{0\le u\le1} 2^{-m}\sum_{s=0}^{2^m-1}
+                 S_m((s+u)/2^m)^{q/2},\\
+    H_b &amp;=-\tfrac p2\lg a-\tfrac{1-p}{4}\lg b,\qquad
+    L(q,b,\beta)=(q-1)/\beta-qH_b .
+ \end{split}                                                       \tag{1}
+$$
+
+**定理。** 若 $b\le(3-\sqrt5)/2$，对某个 $m\ge1$ 有
+$$
+              \boxed{\quad \lg D_m+\tfrac q2\lg(m+1)
+                              &lt; m L(q,b,\beta),\quad}                 \tag{2}
+$$
+则 $\mathcal D_\beta$ 和 $\pi=0$ 不可能并存。实际上 $D_m$ 可换成 §2 的整体算子量 $T_m$，同时删去开销 $\tfrac q2\lg(m+1)$。两种判据在允许任选 $m$ 时等价。特别地，若两前件并存，则所有长度、全部允许的 $b,q$ 必须满足反向的非严格不等式。
+
+例如 $q=3,\ b=.226,\ \beta=2$，有 $.05630&lt;L&lt;.05631$。在 $m=384$ 处只须 $\lg D_m/m&lt;.0227$。这里有限长度开销超过了估计常数的一半，不能拿未平移样本上的小数直接代入。§5 另给一条用终端奇步分布降低开销的规则。
+
+## 2　逐层提升与一个有限的算子上界
+
+按首砖划分，有
+$$
+  F_{m,k}(x)=\sqrt a\,F_{m-1,k-1}(2x)
+      +\sqrt b\,\mathrm e(3^kx)F_{m-2,k}(4x).                         \tag{3}
+$$
+给复向量 $z=(f_k,g_k)_{k\ge0}$，初始可取任意有限支撑，取 $f_{-1}=0$。定义
+$$
+   (L_x z)_{k}=
+     \big(\sqrt a f_{k-1}+\mathrm e(3^k x)g_k,\ \sqrt b f_k\big).
+$$
+记 $|z|^2=\sum_k(|f_k|^2+|g_k|^2)$。令 $x_0=u$，逐次独立等概取 $x_{i+1}=x_i/2$ 或 $x_i/2+1/2$。写 $z_i=L_{x_i}\cdots L_{x_1}z$。定义
+$$
+             T_m=\sup_{u,z\ne0}\ \frac{\mathbb E_u|z_m|^q}{|z|^q}.
+$$
+$3^k$ 为奇数，故两子节点的交叉项相消，$\mathbb E(|z_{i+1}|^2\mid x_i,z_i)=|z_i|^2$。尤其 $1\le T_m\le 2^{m(q/2-1)}$。条件期望给 $T_{m+n}\le T_m T_n$。从单位向量 $f_0=1$、其余为零出发，(3) 给出
+$$
+           z_m=(F_{m,k}(x_m),\sqrt b F_{m-1,k}(2x_m))_{k\ge0}.
+$$
+因此 $D_m\le T_m$。此外 $D_{m+1}\ge D_m$，因为由凸性，对于每个固定的 $u$，上面过程的 $q$ 次矩随步数不减。
+
+**上界。** 对每个 $m$ 都有
+$$
+               D_m\le T_m\le (m+1)^{q/2}D_m.                           \tag{4}
+$$
+由一个 $f_j$ 单位坐标出发，全部 $k$ 增加 $j$，相位 $x_i$ 改成 $3^jx_i$。它们是从 $3^ju\bmod1$ 出发的同类二进提升。由一个 $g_j$ 单位坐标出发，第一步只给 $f_j$ 一个模为 1 的乘子，余下 $m-1$ 步同理。因此每根单位列在输出的平均 $q$ 次矩至多 $D_m$。
+
+对固定输出 $f_k$，来自输入 $f_j$ 的可能位移 $k-j$ 在 $m,m-2,\ldots$ 中。来自 $g_j$ 时则在 $m-1,m-3,\ldots$ 中。非负位移合计至多 $m+1$ 个。输出 $g_k$ 的可能性只会更少。先在每个输出处用 Cauchy 不等式，再对单位列以输入模平方作权，用 $q/2$ 次幂的凸性，便有 (4)。这一步不要求不同列的相位独立。
+
+从而
+$$
+  \tau=\lim_{m\to\infty}\frac{\lg D_m}m
+      =\inf_{m\ge1}\frac{\lg T_m}m
+      =\inf_{m\ge1}\frac{\lg D_m+(q/2)\lg(m+1)}m.                       \tag{5}
+$$
+特别地，(2) 对某个 $m$ 成立当且仅当 $\tau&lt;L(q,b,\beta)$。只检验 $u=0$ 不能保证 (5) 的上界。对于有理 $q,b$，(2) 是完全有限的严格不等式。$S_m$ 是有限三角多项式，$x=(s+u)/2^m$ 可用 $\mathrm e(u/2^m)$ 在一条代数端点的单位圆弧上参数化，非负有理幂由非负实根表达。若 $\beta$ 也是有理数，右端有 $1/\lg3$，可用有理区间逐次收紧。严格成立时有限精度足以证出，未给实用时间上界。
+
+
+## 3　多个切口仍能使用同一个指数
+
+对任意长 $l$ 的固定字集 $\mathcal W$，其 $k$ 固定，记
+$$
+  \mathcal M(\mathcal W)=
+     \sup_u \left(2^{-l}\sum_{h&lt;2^l}
+       \left|\sum_{w\in\mathcal W}\mathrm e(B(w)(h+u)/2^l)\right|^q\right)^{1/q}.
+$$
+各求和从 0 起。若 $\mathcal W$ 是固定 $k,j$ 的所有砖字，$B(w)=3^k-2^l+3A(w)$ 且 3 为奇数，由 (1)、(5) 得
+$$
+  \lg\mathcal M(\mathcal W)
+       \le cl-\gamma(\alpha k-l)+o(l),\qquad
+    c=H_b+\tau/q,\quad
+    \gamma=\frac{\lg a/2-\lg b/4}{\alpha}\ge0 .                       \tag{6}
+$$
+$b\le(3-\sqrt5)/2$ 正好足以保证 $a\ge\sqrt b$。上式误差只依赖长度与固定参数，无须对 $k$ 逐个取极限。
+
+对相继的两个字集 $\mathcal U,\mathcal V$，分别固定各自长度与奇重，
+$$
+                 \mathcal M(\mathcal U\mathcal V)
+                           \le\mathcal M(\mathcal U)\mathcal M(\mathcal V).
+                                                                         \tag{7}
+$$
+因为 $B(uv)=3^{k_v}B(u)+2^{l_u}B(v)$。先固定 $h\bmod2^{l_v}$，对余下高位求平均，奇数 $3^{k_v}$ 保持这张带平移的格；再对低位平均。这里用的是**整份直积**的正系数和式。
+
+于是 (6) 对长度 $l\to\infty$、由 $o(l)$ 个完整砖字表和总长为 $o(l)$ 的固定字串联而成的表仍然成立。为检查误差，只要先固定 $\delta&gt;0$，对长于常数 $C(\delta)$ 的分片按 $\delta$ 乘长度付费，其余分片总长为 $o(l)$。最后令 $\delta$ 趋零即可。不曾在非偶阶矩中把任意子集当作比整个集合更小。
+
+## 4　怎样用到密度二次上界
+
+说明定理的真轨部分。除 $0&lt;\beta&lt;1$ 时仅由互异已经矛盾外，均可设 $\beta\ge1$。以下使用循环分组稿 §2的非负核及二维间距论证。
+
+取 $q=d/e$，$d,e$ 为固定正整数，$d&gt;2e$。令 $H=\lg N$。在 $\mathcal D_\beta$ 下，任意固定 $C$ 和 $\epsilon&gt;0$，有 $1-o(1)$ 比例的起日使其后 $CH$ 步全都至多 $N^{\beta+\epsilon}$。事实上若某步越线，紧随它的 $\lfloor\epsilon H/2\rfloor$ 步只会留在 $N^{\beta+\epsilon/2}$ 以上。按窗口重叠数计就得到例外为 $o(N)$，两端另丢 $O(H)$ 日。$\pi=0$ 也使 $CH$ 窗中一般只有 $o(H)$ 个偶间隔，因其全段数为 $o(N)$，每个起点在滑窗中计 $O(H)$ 次。用对角法，可同时选 $\epsilon_N\downarrow0$ 及足够慢的 $C_N\to\infty,\ C_N\le\sqrt H$，使上述两条成立，后者在长 $C_NH$ 的整段上仍只有 $o(H)$ 个例外。
+
+置 $n=\lceil(\beta+\epsilon_N)H/(d-e)\rceil,\ h=(d-e)n,\ T=dn$。在上述好窗中若未来 $T$ 步有一个值比当前低 $n/v$ 位以上，则重启于最低日。取 $v\to\infty$ 且 $v=o(C_N)$，至多重启 $(d-e)v+1$ 次。由此产生至少 $N^{1-o(1)}$ 个互异起点，并有
+$$
+  x_0\,2^{-o(n)}\le x_i\le2^h,\qquad 0\le i\le T .
+$$
+如同循环分组稿，按 $h_j=\lfloor\lg x_{jn}\rfloor$、各段奇重固定分组。设 $s_j=h_j-h_0,\ \Delta=h-h_0,\ K_j$ 是前 $jn$ 步的奇重。由互异整数的倒数和，
+$$
+       -o(n)\le s_j\le\Delta,\qquad \alpha K_j=jn+s_j+O(\lg n).          \tag{8}
+$$
+
+**在正核内扩大到完整砖表。** 在每段中把每个奇长度的 0 串单独标出其中最后一个 0。除分段和轨段端点产生的 $O(d)$ 个边界外，出现这种串就对应一个偶间隔。标记数为 $o(n)$，余下每一连片均由 $1,00$ 拼成。再在这些连片内每隔 $\lfloor\sqrt n\rfloor$ 日切一次，若切到砖内部就后移一日。记录全部切口、标记及各片的长度、奇重。记录数为 $2^{o(n)}$。确实，长 $O(n)$ 中选 $o(n)$ 个分点是这个数量级；给定各片长，若片数为 $r=o(n)$，奇重选择数的对数至多 $r\lg(1+T/r)=o(n)$。
+
+分完组后，将各片放宽成其长度、奇重的全体砖字表，标记日仍是固定的 0。形式字的总奇重和各切口的累计奇重不变。一个实际字和任何这样的形式字在任一时刻的累计奇重差为 $O(\sqrt n)$。故 (8) 的累计势 $\alpha K(t)-t$ 在整段内仍不低于 $-o(n)$，不需保留整个实数路径。扩大在非负 Fejér 核内进行，然后才展开 Fourier 和取绝对值。由字与初值模 $2^T$ 一一对应、初值小于 $2^T$，不会少计原来的起点。
+
+**代入投影界。** 对不跨端的连续组 $I=[i,j]$，长度 $l_I$，把正系数和式合成一个截距多项式，次数至多 $2^{l_I+s_j+o(n)}$，因为第 $t$ 个非零日的贡献可按组末累计势减去该日累计势估计。此时循环分组稿 §2.2 的 (7) 可用 (6)–(7) 直接代替。给定 $M&#x27;=T-(i-1)n$ 或跨端拆分后的相应模长，若 $M&#x27;\le l_I+(s_j)_+$，补至整周期求平均，用同一带平移的界。其余情形用该稿的二维子空间定理间距及弧平均，所需全圆积分也由平移平均得到。跨端时先固定尾段频率的低位，再估计余下首段，尾段按完整周期估计。因而次数过高不会多付一次末端高度。这里能用完整砖表仍保持次数界，正是加短切口的理由。
+
+由这些估计和 $d$ 个长 $e$ 的循环组上的 Hölder，原组计数对数至多
+$$
+               cT-\gamma(\alpha K_d-T)+o(n)
+                \le \frac{q}{q-1}c\,h+o(n).
+$$
+末步用 (8) 与 $\gamma\ge0$。选择的分组和重启只贡献 $o(n)$ 位。因此 $1\le\beta q c/(q-1)$，即 $\tau\ge L(q,b,\beta)$。这就证明了定理。
+
+实际只用 $o(N)$ 个偶间隔的计数，故只要 (2) 有严格余量，$\mathcal D_\beta$ 就会强迫偶间隔的下极限为正。若有子列比例趋零，沿该子列应用上述证明即可。未由此推出间隔奇偶表的熵率为正。
+
+## 5　更窄的终端分组
+
+对每个 $m$、合法 $k$，记
+$$
+ B_{m,k}=\sup_{0\le u\le1}
+       \left(2^{-m}\sum_{s&lt;2^m}
+        |F_{m,k}((s+u)/2^m)|^q\right)^{1/q},
+ \qquad P_m=\sum_k B_{m,k}.
+$$
+$P_{-1}=0,\ P_0=1$。可另取以下任一个严格检验。
+$$
+ \begin{split}
+             P_m+\sqrt b\,P_{m-1}&amp;&lt;2^{mL/q},                         \tag{9}\\
+            P_m+\sqrt b\,2^{-L/q}P_{m-1}&amp;&lt;2^{mL/q}.                  \tag{10}
+ \end{split}
+$$
+这里 $L=L(q,b,\beta)$。事实上在任一长于 $m$ 的砖字的第 $m$ 日后切断。若断在砖间，则前片是固定长度 $m$ 的完整砖字；若断在 $00$ 中间，则前片由完整的 $m-1$ 日后接一枚 $00$ 构成。对两种情形先按砖数用三角不等式，再用 (7)，得到
+$$
+           P_{m+l}\le P_m P_l+\sqrt b\, P_{m-1}P_{l-1},\quad l\ge1.
+$$
+$A$ 与 $B$ 相差的常数项和奇数乘子不改模矩。取 $\lambda=2^{L/q}$，(10) 的不等式就是 $P_m/\lambda^m+\sqrt b P_{m-1}/\lambda^{m+1}&lt;1$。由连续性把 $\lambda$ 再稍减小，此时递推仍有界，故 $P_j=O((\lambda&#x27;)^j)$，$\lambda&#x27;&lt;\lambda$。$D_j^{1/q}\le P_j+\sqrt b P_{j-1}$，由 (5) 矛盾。若 $L\le0$，(9)、(10) 都不可能，因为各 $P_m$ 至少由二次均方下界给出，或直接对 (9) 用 $D_m\ge1$。$L&gt;0$ 时 (9) 蕴含 (10)。
+
+(10) 的常数并非不可调。可以先外给正的 $\lambda$，只须 $P_m/\lambda^m+\sqrt b P_{m-1}/\lambda^{m+1}&lt;1$，便得到 $\tau&lt;q\lg\lambda$。反过来，若 $\tau&lt;q\lg\lambda$，则 $B_{m,k}\le D_m^{1/q}$，充分大的 $m$ 皆通过。这提供了小型递推的另一项检验，不会将不同奇重的最佳格平移强行设为相同。
+
+## 6　相位试算与遗漏风险
+
+以下记 $D_m(u)$ 为 (1) 中取上确界之前的平均。给定归一化向量 $z=(f,g)$ 和父相位 $x$，令
+$$
+ c_x=2\sqrt a\,\Re\sum_{k\ge1} f_{k-1}\overline{g_k}\,
+                         \mathrm e(-3^k x/2).
+$$
+两条儿子边增益为 $1+c_x,1-c_x$，均不小于 $1-\sqrt a$。以 $J$ 份相同的单位初态开始，每层形成 $2J$ 个儿子，儿子归一化，另记边权为增益的 $q/2$ 次幂。算边权均值 $Z_i$，依边权成比例重采 $J$ 份。取
+$$
+               \frac1m\sum_{i=1}^m\lg Z_i
+$$
+作 $\lg D_m(u)/m$ 的探索估计。若用精确实数和条件无偏的重采，$\prod_i Z_i$ 对 $D_m(u)$ 无偏。证明是对任意有界终端函数，把重采后的加权经验积分依次条件期望，边权按每级 $1/2$ 平均恢复，最后取终端函数为 1。**它的对数没有这项无偏保证。** 同一父粒子的大量后代也不是独立观测。程序用浮点和有限位相位，不据此给出误差概率。
+
+先用枚举完整砖字再作 Fourier 变换的另一程序抽查。$q=13/4,\ b=1/5$ 时，$m=16$ 的 $u=0,1/2$ 结果分别是 $.03955640,.03554175$，$m=20$ 结果分别是 $.04052715,.03613416$。逐一检查 $2^{-m}\sum_s S_m((s+u)/2^m)$，与 1 的偏差小于 $10^{-11}$。粒子程序 $m=16,\ u=1/2,\ J=32768$ 的一轮值为 $.03546417$。这几项检查的是程序和归一化。
+
+仍在 $q=13/4,\ b=1/5$ 下，取 $m=384,\ J=8192$，依次用整数种子 $7,29,151$，每轮重新开始。下列各列均为 $\lg D_m(u)/m$ 的粒子估计。
+
+|$u$|7|29|151|
+|---|---:|---:|---:|
+|$0$|.04419579|.04369844|.04352926|
+|$1/2$|.04144414|.04116167|.04059689|
+|$7036874417766/2^{44}$|.04133644|.04152079|.04133782|
+|$3237649709839149157/2^{64}$|.04122256|.04118362|.04124158|
+
+在这组参数下，(2) 扣除有限长度开销的门槛在 $.0623186$ 与 $.0623188$ 之间。即使把全部四个试点算到精确，也还缺对**所有** $u$ 的一致控制。程序用递推取模，保留 $3^k x$ 的最高 32 位转为两张 16 位的复指数表。相位的低位在计算后继时仍由整数路径重新取得，未把一层舍入误差连续乘 3。
+
+**零点样本的单独校验。** $u=s=0$ 的一项可以不抽样而精算。记
+$$
+       P_m^*=\sum_{0\le j\le m/2}\binom{m-j}{j}^2 4^{m-2j}5^j .
+$$
+从 (3) 或直接从砖数，得 $S_m(0)=(P_m^*+P_{m-1}^*)/5^m$。$m=384$ 时这一项单独就给出
+$$
+              \frac1m\lg D_m\ge -1+\frac{13}{8m}\lg S_m(0)&gt;.0316016 .
+$$
+三轮 $u=0$ 的重采末端中，全零路径的比例为 $.03723,.03601,.04150$。若估计总对数为 $.04380m$，已知的这一项在相应总量中的份额约 $.03890$。这解释了为何均匀抽取少量整数频率会有严重遗漏风险，即使只盯着这一个频率也会如此。它没有给其他稀有路径的上界。
+
+作为两种矩的对照，$q=3,\ b=.226,\ m=384,\ u=0,\ J=8192$，种子 50 得 $.02720251$，**高于** (2) 的有限长度门槛，虽然低于不含开销的 $.05630$。因此本次留下的首先是 $13/4$ 次矩的核验问题。
+
+## 7　复算入口
+
+一个程序按 $I,O$ 列出截距，作二进格的全和。另一个只用 (3) 做重采。下列两个程序不读取外部文件。第二个以 C++17 编译，命令行参数依次为总长、粒子数、整数种子、矩阶、参数 $b$、平移 $u$ 的二进小数位串。省略最后一项与输入 0 等效。使用的两串非平凡长输入如下。
+
+```text
+01100110011001100110011001100110011001100110
+0010110011101110011100010100000111011110000110111110100001100101
+```
+
+结果第 6 列为当前日数，第 7 列为所列均值的对数除以日数，第 8 列为 $L$，第 13 列为全零路径末端比例。第 9、10 列仅针对最靠近 $pm$ 的合格 $k$，并非全表成本。随机分布和打乱顺序可随标准库实现改变，表值用 MSVC 2022 的标准库。本地浮点计算均是复现参考。对数的严格小数比较可用 $\ln x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$，$z=(x-1)/(x+1)$，先将正参数移至 $[1,2]$，取 60 项，尾用等比数列上界。
+
+```python
+# Finite reference by direct enumeration of tilings and an unnormalised FFT.
+import os
+os.environ[&#x27;OPENBLAS_NUM_THREADS&#x27;]=&#x27;1&#x27;
+import numpy as np
+import math
+from scipy.fft import fft
+from functools import lru_cache
+@lru_cache(None)
+def support(m,k):
+    if k==m:return (0,)
+    if k&lt;0 or m&lt;0 or (m-k)%2 or k&gt;m:return ()
+    return tuple(z*2 for z in support(m-1,k-1))+tuple(3**k+4*z for z in support(m-2,k))
+def Ss(m,b,u):
+    if m&lt;0:return 0
+    out=np.zeros(1&lt;&lt;m)
+    for k in range(m%2,m+1,2):
+        h=support(m,k)
+        assert len(h)==math.comb((m+k)//2,k)
+        a=np.array(h,dtype=np.int64)
+        z=np.zeros(1&lt;&lt;m,dtype=complex)
+        z[a%(1&lt;&lt;m)]=np.exp(2j*np.pi*u*a/2**m)
+        assert np.count_nonzero(z)==len(h)
+        out+=abs(fft(z,overwrite_x=True))**2*(1-b)**k*b**((m-k)//2)
+    return out
+if __name__==&#x27;__main__&#x27;:
+    for m in (8,12,16,20):
+        for q,b in [(3,.226),(3.25,.20)]:
+            for u in (0,.5,.4,.175513):
+                a=Ss(m,b,u)+b*np.tile(Ss(m-1,b,u),2)
+                assert abs(np.mean(a)-1)&lt;1e-11
+                print(m,q,b,u,&#x27;%.10f&#x27;%(有限复算表2(np.mean(a**(q/2)))/m))
+```
+
+```cpp
+// Local floating-point experiment. No correctness inequality is inferred from these samples.
+#include &lt;algorithm&gt;
+#include &lt;cassert&gt;
+#include &lt;cmath&gt;
+#include &lt;complex&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;numeric&gt;
+#include &lt;vector&gt;
+#include &lt;random&gt;
+using namespace std;
+using C=complex&lt;double&gt;;
+constexpr int W=24, B=W*32;
+struct Root {
+ uint32_t a[W];
+ void sig(int k,int n){if(k)a[(n-1)&gt;&gt;5]|=uint32_t(1)&lt;&lt;((n-1)&amp;31);}
+ uint32_t phase(int n){
+  int s=(n-1)&gt;&gt;5,b=n-(s&lt;&lt;5);
+  return (a[s]&lt;&lt;(32-b))|(s&gt;0&amp;&amp;b&lt;32?a[s-1]&gt;&gt;b:0);
+ }
+ void times9(int n){
+  uint64_t z=0;
+  for(int j=0;j*32&lt;n;++j){
+   z+=uint64_t(a[j])*9;
+   a[j]=uint32_t(z);
+   z&gt;&gt;=32;
+  }
+ }
+ int valuation(int start){
+  int v=start;
+  while(v&lt;B&amp;&amp;!(a[v&gt;&gt;5]&gt;&gt;(v&amp;31)&amp;1))++v;
+  return v-start;
+ }
+};
+const int dic=1&lt;&lt;16;
+
+double lg(double x){return log2(x);}
+double comb(int k,int l){return (lgamma(k+l+1)-lgamma(k+1)-lgamma(l+1))/log(2.);}
+int main(int argc,char**argv){
+ if(argc&lt;6){puts(&quot;length particles seed moment b&quot;);return 1;}
+ int n=atoi(argv[1]),N=atoi(argv[2]),seed=atoi(argv[3]);
+ const double q=atof(argv[4]),b=atof(argv[5]),p=1/lg(3),a=1-b;
+ if(n&lt;2||n&gt;B||N&lt;2||q&lt;=2||b&lt;=0||b&gt;=1)return 2;
+ const int stride=n+2;
+ const double sa=sqrt(a),sb=sqrt(b), threshold=(q-1)*.5+q*.5*(p*lg(a)+.5*(1-p)*lg(b));
+ vector&lt;C&gt; e(dic),f(dic);
+ for(int j=0;j&lt;dic;j++){e[j]=polar(1.,6.2831853071795864769*j/dic); f[j]=polar(1.,6.2831853071795864769*j/dic/dic);}
+ vector&lt;Root&gt; word(N),dest(N);
+ int off=0;
+ if(argc&gt;6){
+  Root start={}; off=int(strlen(argv[6])); if(n+off&gt;B)return 4;
+  for(int i=0;i&lt;off;++i){if(argv[6][i]==&#x27;1&#x27;)start.sig(1,off-i);else if(argv[6][i]!=&#x27;0&#x27;)return 5;}
+  fill(word.begin(),word.end(),start);
+ }
+ vector&lt;C&gt; old(N*stride),now(N*stride),work(N*stride);
+ for(int i=0;i&lt;N;i++)old[stride*i]=1;
+ vector&lt;int&gt; order(N),sign(N);
+ iota(order.begin(),order.end(),0);
+ vector&lt;double&gt; prob(2*N),x(N);
+ mt19937_64 rng(seed);
+ double logmass=0;
+ for(int m=1;m&lt;=n;++m){
+  int d=m&amp;1;
+  shuffle(order.begin(),order.end(),rng);
+  // At level m-1, store f(k) where k has m-1 parity and g(k)=sqrt(b) f_previous(k) on the opposite parity.
+  double sum=0;
+  for(int ii=0;ii&lt;N;++ii){
+   int i=order[ii];
+   C *A=&amp;old[stride*i], *w=&amp;work[stride*i];
+   Root z=word[i];double v=0;
+   if(d) {
+    Root r=z;uint64_t c=0;
+    for(int j=0;j*32&lt;m+off;++j){c+=uint64_t(r.a[j])*3;z.a[j]=uint32_t(c);c&gt;&gt;=32;}
+   }
+   for(int k=d;k&lt;=m;k+=2){
+    uint32_t t=z.phase(m+off);
+    w[k]=A[k]*e[t&gt;&gt;16]*f[t&amp;65535];
+    if(k&amp;&amp;k&lt;m)v+=A[k-1].real()*w[k].real()+A[k-1].imag()*w[k].imag();
+    z.times9(m+off);
+   }
+   v*=2*sa; x[i]=v;
+   assert(fabs(v)&lt;.9999999);
+   sign[ii]=int(rng()&amp;1);
+   if(sign[ii])v=-v;
+   sum+=pow(1+v,q*.5);prob[2*ii]=sum;
+   sum+=pow(1-v,q*.5);prob[2*ii+1]=sum;
+  }
+  logmass+=lg(sum/(2*N));
+  uniform_real_distribution&lt;double&gt; uniform(0.,1.);
+  double offset=uniform(rng);
+  double h=0,pr=0,bias=0,frac=0;int eq=0;
+  int target=m-2*int((1-p)*m*.5+.5);
+  for(int r=0,slot=0;r&lt;N;++r){
+   const double key=(offset+r)*sum/N;
+   while(prob[slot]&lt;key&amp;&amp;slot&lt;2*N-1)++slot;
+   int ii=slot&gt;&gt;1,i=order[ii],sg=(slot&amp;1)^sign[ii],s=1-2*sg;
+   dest[r]=word[i];dest[r].sig(sg,m+off);
+   double scale=1/sqrt(1+s*x[i]);
+   C *o=&amp;old[stride*i],*t=&amp;now[stride*r],*u=&amp;work[stride*i];
+   if(!d)t[0]=scale*double(s)*u[0];
+   for(int k=2-d;k&lt;=m;k+=2){
+    t[k]=scale*(sa*o[k-1]+double(s)*u[k]);
+    t[k-1]=scale*sb*o[k-1];
+   }
+   if((m&amp;(m-1))==0||m%24==0||m==n){
+    double ss=0;
+    for(int k=0;k&lt;=m;k++){
+     double sq=norm(t[k]);
+     ss+=sq;pr+=sq*sq;
+    }
+    if(fabs(ss-1)&gt;1e-7){fprintf(stderr,&quot;bad norm at %d %.12g\n&quot;,m,ss);return 3;}
+    eq+=int(dest[r].valuation(off)&gt;=m);
+    frac+=int(dest[r].valuation(off)*2&gt;=m);
+    bias+=x[i]*x[i];
+    h+=pow(abs(t[target]),q);
+   }
+  }
+  old.swap(now);word.swap(dest);
+  if((m&amp;(m-1))==0||m%24==0||m==n){
+   double g=logmass+lg(h/N)-q*.5*(target*lg(a)+.5*(m-target)*lg(b));
+   double excess=g-q*.5*comb(target,(m-target)/2);
+   printf(&quot;%d %d %d %.8f %.8f %d %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.8f\n&quot;, n,N,seed,q,b,m,logmass/m,threshold,(g/m-(q-1)*.5),excess/m,N/pr,bias/N,double(eq)/N,frac/N);fflush(stdout);
+  }
+ }
+}
+```</p>
+<h2>Limitations</h2><p class="plain">阶段推导，待独立复核。§6是双精度浮点探索而非严格上界；对固定相位粒子乘积的无偏性不赋予对数无偏保证，不提供统一相位误差。不曾验证有限充分条件，也未排除D2与π=0。§7保留原两份自主代码。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-two-base-moment-growth-and-finite-endpoint-tests/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-two-base-moment-growth-and-finite-endpoint-tests/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-coefficient-moments-and-low-window-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-coefficient-moments-and-low-window-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T11:21:19Z">2026-12-28T11:21:19Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>60506fc7b126e93352f37520879110e5dda280931c3b20a5dfad70e8aa1b94cc</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

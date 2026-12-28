@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit and Linear Oversampling Cost for Time-Outlier Recovery · Esythium</title>
+<meta name="description" content="Current 独立复核原精度临界倍数与高精度免列表解码；在固定正相对余量下给对加密R线性的预处理位操作Oε(RNq⁴)和存储Oε(RNq+q³)，使奇数半数端点预处理也纳入原批量成本。另给低余量反例及小新增副本推广。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-linear-oversampling-cost-and-audit/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Audit and Linear Oversampling Cost for Time-Outlier Recovery</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T11:21:19Z">2026-12-28T11:21:19Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立复核原精度临界倍数与高精度免列表解码；在固定正相对余量下给对加密R线性的预处理位操作Oε(RNq⁴)和存储Oε(RNq+q³)，使奇数半数端点预处理也纳入原批量成本。另给低余量反例及小新增副本推广。</p>
+<h2>Assumptions</h2><p class="plain">同一潜在复谱表，全长n滑窗、整数坏点上限a0&lt;n/2，c0=(n−2a0)/n，πRc0≥1+ε固定相对余量，原误差2^{1−n}；半数端点、低余量反例及尺度限制按各节。</p>
+<h2>Basis and argument</h2><p class="plain"># 原精度复审及半数端点的改进算法与反例
+
+以下称 时间格稿 为原稿，临界倍数稿 为新稿。沿用共同潜在表、全部长度 $n$ 滑窗、$q,N,n=2Aq+1$ 及原稿输入约定。记 $c_0=(n-2a_0)/n$，其中 $0\le a_0&lt;n/2$ 是允许的整数坏点数。$\epsilon$ 表示相对余量，$\varepsilon=10^{-6}$ 则为新稿内部的小量。
+
+**结论。** 新稿 §§1–7 的原精度临界倍数通过独审。原稿 §12 的高精度免列表结论也成立，下文 §6说明该处带宽参数在 $c_0$ 大时的一项书写修正。以下先给出另一个成本上界。在固定相对余量下，可使原精度的位操作、位存储两者对采样倍数都只付线性代价。特别是奇数半数端点的预处理可以纳入原有整批后段的两项上界。本文是推导和误差审查，未运行枚举解码器。
+
+## 1　加强的统一成本
+
+固定 $\epsilon&gt;0$ 及所求精度指数 $C_*$。对全部
+$$
+      1/n\le c_0\le1,\qquad \pi R c_0\ge1+\epsilon
+$$
+使用原误差 $2^{1-n}$，可以统一选定 $A,C_0$，在原内段的全部细格达到误差 $e^{-C_*q}$，其额外位操作和位存储为
+$$
+      O_\epsilon(RNq^4),\qquad O_\epsilon(RNq+q^3).                   \tag{I}
+$$
+隐常数允许依赖 $C_*$ 及上游常数。仍按每条输入用 $O(q)$ 位、超长输入另计预处理。对任意大整数 $R$，扫描与逐块移位可按顺序流做，局部数值线性代数无需携带全局索引。若只关心 $R\asymp_\epsilon 1/c_0$，所有索引本来就只需 $O_\epsilon(q)$ 位。
+
+在 $R\asymp_\epsilon1/c_0$ 下，这给出 $O_\epsilon(Nq^4/c_0)$ 及 $O_\epsilon(Nq/c_0+q^3)$。特别地 $a_0=(n-1)/2,\ R=\lceil(1+\epsilon)n/\pi\rceil$ 时为
+$$
+                O_\epsilon(Nq^5),\qquad O_\epsilon(Nq^2+q^3).
+$$
+由于 $q=O(N)$，它们分别被整批后段的 $O(N^3q^3)$ 和 $O(N^2q)$ 吸收。这里没有将上游首段判决的独立成本也并入，且没有主张关于 $1/\epsilon$ 的多项式性。
+
+**较大交点比例。** 在 $c_0\ge c_\dagger$、$c_\dagger&gt;0$ 为任意固定常数时，直接用新稿 §7.1 的有限套参数。为使区间划分为有理数，可取 $c_\dagger=2^{-200000000}&lt;e^{-10^8}$。因 $y=1/R\le1$ 和 $\pi c_0-y\ge \pi c_\dagger\epsilon/(1+\epsilon)$，有 $\min(.32\pi,\pi c_0)-y$ 一致严格为正，从而确可把 $\sigma,c,p$ 及其余预算限在有限菜单内。逐中心成本 $O_\epsilon(n^5)$，中心数 $O(RN/n)$。若 $R$ 极大，$y$ 可以先向上按固定网格取整，仅需将 $R$ 对固定门槛截顶再比较。以下处理 $c=c_0&lt;c_\dagger$，沿用原 §§10–11 的全部分析参数，包括 $M,u,v,\lambda,\kappa,\sigma=\lambda c,\gamma=\kappa c,K,r=Kn$。关键尺度为
+$$
+  K\asymp_\epsilon c^{-1}=O_\epsilon(n),\quad
+  v\le \kappa cr\le1.1v,\quad
+  \sigma r=O_\epsilon(n),\quad
+  v\asymp n,\qquad r\le RN/8 .                                    \tag{II}
+$$
+$v/n$ 允许为极小绝对常数。统一取 $A$ 使 $v\ge10^4(C_*+1)q$。
+
+### 1.1　树上所有组合共用一次消元
+
+原 §11.3 的 (37) 在同一父结点内，拟合位置、次数、权均固定，只有拼接的右端 $z_j$ 改变。设本结点覆盖 $H$ 个读数，参数为 $t,d$，令 $h=d+1$，则
+$$
+      t\le \lg(1/c)\le\lg n,\qquad h=O(n/t)\le H .
+$$
+一次生成正规矩阵并求出或应用其近似逆。对 $S\le 2^{B_0}\le4/c\le4n$ 个组合，合计标量算术数为
+$$
+          O\big(Hh^2+h^3+S(Hh+h^2)\big)=O(Hn^2/t).               \tag{III}
+$$
+其中 $S$ 次右端生成、逆矩阵乘法、求值及跟至多两份保留向量比对均已包括。可以流式生成每行，毋须存 $H\times h$ 设计矩阵。结点候选限幅按原稿。正规矩阵 $\succeq I$，矩阵、右端及所有候选系数的上界均为 $2^{O(n)}$。将逆矩阵各项的绝对误差预先压到 $2^{-Cn}$，$C$ 足够大，即统一保证每次求解的真实目标差小于 1。因 $H\le n^2$，额外的多项式因子可计入 $C$。各候选独立使用同一近似逆，误差不沿组合顺序传播。原 (35)–(36) 和验证压缩余量均不变。
+
+对每一个固定格点，将 (III) 中的 $1/t$ 沿包含它的结点求和，恰是一条根叶路径的和，原 §11.2 给出至多 2。故整片森林的非叶部分只需 $O(rn^2)$ 次 $O(n)$ 位算术，常规乘除给 $O(rn^4)$ 位操作。叶子部分由原 §10.6 批量法也是 $O(Kn^5)=O(rn^4)$ 位操作。逐层只保留上一层、正在构建的层以及父结点临时数据即可。若树深不同，可同步推进各组，浅叶保留原向量直至处理其父结点，所保留区间总长度为 $O(r)$。存储为 $O(rn+n^3)$ 位，包括叶子批量工作区。即使用深度优先，也只须保留待合并的兄弟向量，已完成的区间互不重叠。
+
+### 1.2　终端拟合只取 $O_\epsilon(n)$ 次
+
+在原 (28) 中取精度参数 $v$，次数从 $512r$ 改为
+$$
+                  D=\lceil512(n+\sigma r)\rceil=O_\epsilon(n).
+$$
+在 $2r$ 盘上真实函数幅度至多 $\exp(5q+2\sigma r)$。所以 $r$ 盘内 Taylor 截断误差至多 $\exp(5q+2\sigma r)2^{-D}&lt;e^{-300n}$，足够原 §10.5 的比较目标、保守验证及交点误差。该处分析用的修正多项式 $W$ 无需跟 $P$ 一样低次。外圈权正规矩阵 $\succeq e^{-2\sigma r} I$，上界为 $2^{O_\epsilon(n)}$。原 §5.1 的积分生成以 $D=O_\epsilon(n)$ 个不同频率差和 $O_\epsilon(n)$ 阶 Taylor 展开即够，因为指数参数只有 $2\sigma r=O_\epsilon(n)$。$2r$ 行设计矩阵按行生成，使用 $O_\epsilon(rn^2+n^3)$ 次 $O_\epsilon(n)$ 位算术和 $O_\epsilon(rn+n^3)$ 位存储，含求解、验证和逐点 Horner 输出。每中心最终组合数 $2^{O_\epsilon(1)}$，故与前一小节同阶。
+
+### 1.3　扩大每个中心的保证区间
+
+前两步每中心仍使用原长度 $2r$ 的连续读数。取固定有理数 $0&lt;\eta&lt;\kappa/1000$。原 (28) 的任一通过者，对 $F=P-f$ 及原交点构造的 $W$ 仍满足
+$$
+       \|F-W\|_\sigma\le e^{v/15},\qquad
+       \sup_{x\in[-r,r]} |W(x)|\le e^{-15v}.
+$$
+第二式直接由原 (16b)、(27) 得出，因为 $|x-s|\le2r$ 对每一修正中心 $s\in E,\ |s|&lt;r$ 成立。外部补点只用于分析。记 $E_r=E\cap(-r,r)$。由原 §10.4 的区间计数有 $\#E_r\le2cr+4cn+2\le8cr$。
+
+对每个 $|x|\le\eta r$，在原 (16c) 的证明中改用
+$$
+      \phi(t)=\left(\log\frac{(1-\eta)r}{\sqrt{(t-x)^2+n^2}}\right)_+ .
+$$
+支撑整个落在 $(-r,r)$，积分至少 $2(1-\eta)r-\pi n$。平滑和取整的导数费用与原 (27) 相同或更小。故 $\sum_{s\in E_r}\phi(s)\ge 2(1-\eta)cr-B_c$。对 $|s|&lt;r$，$\log(r/|s-x|)\ge\phi(s)-\eta$，而 $\log|1-sx/r^2|\ge-2\eta$。对原 §3.3 的 Blaschke 因子得到
+$$
+           \sum_{s\in E_r}\log(1/|B_s(x)|)\ge2cr-B_c-26\eta cr.
+$$
+$x$ 是节点时直接用 $F(x)=W(x)$。否则用 Poisson 核上界 $(1+\eta)/(1-\eta)\le1+3\eta$，有
+$$
+ \begin{aligned}
+ \log |(F-W)(x)|
+ &amp;\le v/15+\tfrac12\log(1+3\eta)+(1+3\eta)\,2\sigma r/\pi
+                   -2cr+B_c+26\eta cr\\
+ &amp;\le v/15+\tfrac12\log(1+3\eta)-2\kappa cr+B_c+32\eta cr
+ \le -1.5v .
+ \end{aligned}
+$$
+末步用 (II)、$B_c\le v/100$。真实误差加求值误差仍可保持 $e^{-v}$。中心间隔可改为 $2\lfloor\eta r\rfloor+1$，总数 $O_\epsilon(RN/r)$。覆盖原内段时即使首尾中心各多偏出 $\eta r$，由 $r\le RN/8$ 仍完全处于输入范围。乘每中心 $O_\epsilon(rn^4)$ 位操作得到 (I)，且 $rn=O_\epsilon(n^3)$。缩短终端次数与扩大中央区间都利用了 $\sigma=O(c)$，不能照搬到原 §12 的高密度分母上。
+
+## 2　临界反例可同时使用 $o(q)$ 个新增副本和 $q/N\to0$
+
+新稿 §10 的位移引理提供了一条有用的反向加强。令
+$$
+  b=n-2a_0,\qquad \omega=(\pi Rb/n-1)_+,\qquad
+             U=\frac Nn(\omega+N^{-1/2}).
+$$
+**命题。** 沿任意允许尺度族，若 $U\to0$，则对每一套固定 $A,C_*,C&gt;0$（$A$ 为整数），新稿 §10.1 的同一读数反例仍成立，每张表新增副本数可以降为
+$$
+                O_{A,C_*,C}\big(n/\log(1/U)\big)=o(q).              \tag{IV}
+$$
+保留同一真底表、单位权、正负成对、裁剪到 $[-T,T]$，好读数精度 $2^{-Cq}$。这里 $n=O(N)$ 由允许尺度保证，故 $U\to0$ 意味着 $\omega\to0,\ \sqrt N=o(n),\ N=o(n^2)$。特别地，$q\asymp N$ 时全部 $\omega=o(1)$ 均被覆盖。另取 $T\to\infty,\ X=T^2$，有 $q\asymp T,\ q/N\asymp1/\log T\to0$，此时覆盖 $\omega=o(1/\log T)$。半数端点 $b=1$ 的最小严格整数倍数 $\lfloor n/\pi\rfloor+1$ 也在其中，且这两个例族的取整端点只用 $O(q/\log q)$ 个新增副本。
+
+### 2.1　用较短周期的共同零点代替精确计数
+
+取 $B$ 为不小于 $\sqrt N$ 的最小奇数。若 $b\le B$，取 $b&#x27;=b,\ P=n$。否则取 $b&#x27;=B,\ P=\lfloor n b&#x27;/b\rfloor$。置 $\widetilde c=b&#x27;/P$，则
+$$
+     b&#x27;\le B,\qquad b/n\le\widetilde c\le (b/n)(1+O(N^{-1/2})),
+       \qquad 1/n\le R\widetilde c\le1/3
+$$
+末式对充分大的参数成立。令 $m_j=\lfloor j/\widetilde c+1/2\rfloor$ 对一切 $j\in\mathbb Z$ 成立。因 $b&#x27;$ 为奇数，不会正好碰到半整数，故 $m_{-j}=-m_j$ 且 $m_{j+b&#x27;}=m_j+P$。相邻值严格递增。任一长 $n$ 的整数窗口 $[l,l+n)$ 含有的 $m_j$ 数，等于实区间
+$$
+            [\widetilde c(l-1/2),\widetilde c(l+n-1/2))
+$$
+内的整数数目，至少 $\lfloor n\widetilde c\rfloor\ge b$。这只用到需要至少 $b$ 个共同位置的条件，因而周期毋须整除 $n$。
+
+按新稿 §10.3 置 $v_j=\widetilde c m_j,\ t=\widetilde c k$，以 $b&#x27;$ 代替 $b$ 构造 $F(t)$。有 $F(\widetilde c m_j)=0$，且 $\sum|a_\ell|\ll (b&#x27;)^2$、$|F(t_0)|\gg (b&#x27;)^{-2}t_0$，其中 $t_0=R\widetilde c$。$|k|\le2RN$ 时 $|t|\le N$。这些只是同一奇数正弦乘积及其系数估计。
+
+### 2.2　缩窄最高频率组并降低其插值次数
+
+沿用新稿 §10.2 的 $\lambda,\xi,\rho,B_2,h$，置
+$$
+ \mu=\max(0,\pi-1/(R\widetilde c))+1/n,\qquad
+ d=\left\lceil\frac{4B_2 n}{\log(1/U)}\right\rceil .
+$$
+有 $1/n\le\mu=O(\omega+N^{-1/2})$，$N\mu/n=O(U)$，$d=o(n)$。将所有 $\omega_\ell\ge\pi-2\mu$ 合为上端组，在 $I=[\pi-3\mu,\pi-\mu]$ 上取 $d$ 个 Chebyshev 零点。其余单独处理，仍在以 $\omega_\ell$ 为中心半径 $\rho=e^{-\lambda n/2}$ 的区间上取 $h$ 个节点。因 $\rho\ll1/n\le\mu$ 且最小正频率为 $\pi/b&#x27;$，这些区间都在 $[0,\pi-\mu]$ 内。
+
+上端组的评价点变换后在 $[0,2]$，故新稿 (19) 证明中的 $|L_j(\omega_\ell)|\le2e^{2d}=e^{o(n)}$，仍然小于 $2e^{\lambda n/16}$。区间宽 $2\mu\ge2/n$，$4d^3 e^{-3\lambda n/4}/(2\mu)=o(1)$，故位移引理原样适用。对 $\cos(tX)$ 在 $\pi$ 作 $d$ 次 Taylor 截断时，整个 $[\pi-3\mu,\pi]$ 上值与一阶导数误差至多
+$$
+ (3eN\mu/(d+1))^{d+1},\qquad N(3eN\mu/d)^d .
+$$
+由于 $3eN\mu/d=O(U\log(1/U))\le U^{1/2}$，两项均 $\le e^{-B_2n}$。低频单独组只需 $\log N=o(n)$，值误差仍为 $e^{-2B_2n}$ 以内。于是新稿 (20) 保留，仅改 $t,F$ 的定义。新增副本数至多 $2(d+hb&#x27;)$，而 $\sqrt N/n\le U$，给出 (IV)。
+
+把坐标按新稿 §10.5 有理化，仍有 $RT\widetilde c/n\ge T/n^2$ 的裁剪余量。对任一 $n$ 窗口，删去指定共同点后，剩下至多 $2a_0$ 项，且是全局交替序列的连续段，即使项数为奇数也至多有 $a_0$ 项取自另一表。粗格 1 的差模 $\gg e^{-\lambda n}n^{-4}&gt;2e^{-C_*q}$，好点读数误差小于 $2^{-Cq}$。从而同一输出不能兼顾两张潜在表。
+
+这里既未排除 $\omega$ 为固定正数时某种更少副本的反例，也未处理全部 $q/N\to0$ 的尺度。对于任意给定的上限 $0\le\omega\le w(n)=o(1)$，还可以选取 $q/N\to0$ 的一族尺度使 $U\to0$。逐个固定正整数 $j$，取 $T=2^D,\ X=\lfloor T^2 D/2^j\rfloor$，此时 $n/N\to A2^{-j}$。每个 $j$ 选充分大的递增 $D_j$ 使该比值落在极限的 $[1/2,2]$ 倍内，且 $w(n)+N^{-1/2}&lt;2^{-2j}$，即得。故若只限定 $q/N\to0$ 而不限制它的速率，依赖 $n$ 的任意趋零相对余量仍无统一恢复保证。
+
+## 3　新稿 §§2–4 的核验
+
+**对数势。** 广义逆在质量平台上取左端，$D(x(u))=u$ 及 $D(x(u)+1)\ge u+c$ 同时成立，故 $c\le x(u+c)-x(u)\le1$。移位后的梯形权恰是相邻两步的半和。直接用截断常数 1 可得总质量为零，用紧支撑截断乘 $\log|t-z|$ 时尾部二阶导数的 $L^1$ 范数为 $O((1+\log M)/M)$。有限区间内的奇性对 $dt$ 及 $d\nu$ 都可积，所以逐列比较再积分合法。这里 $d$ 是密度，$d\nu$ 是分配后的测度。
+
+单边单位步亏损的部分和为
+$$
+ \sum_{j=0}^{m-1}J(a+j,1)
+ =(a+m-\tfrac12)\log(a+m)-(a-\tfrac12)\log a
+ -\log\Gamma(a+m)+\log\Gamma(a)-m .
+$$
+趋向所写 $H(a)$。不等步长使用 $\frac{s}{2}\coth(sv/2)-1/v$ 随 $s$ 增长后相消，方向正确。跨原点步的误差减去两边 $H$ 给 (1)，没有余下的一次项。三角形按水平线取最小，再分别取竖边、斜边最小即可，毋须全平面 Hessian 半负定。$a+b=1$ 用反射公式，$a=u,b=c-u$ 用 $\Gamma$ 的对数凸性。令 $x=u/c$，两式之差在未加 $.045$ 时为 $J_c(x)$，从而 (2) 对。实轴上、下界经无穷远归零及半盘极值原理同时推到全平面。
+
+**独立简算。** 新稿 (2) 的单调性检验通过。用 168 位 Arb 区间数按原 128 等分算式直接代 $\pi$，得到 $0.68830042860025\ldots$，与 §9 代 $3.14159$ 的有理上界不同。还可只用两个分割点给出略小上界。令 $c=.32$，记
+$$
+ \mathcal J(x)=-c(\log c+.24)x+
+ \tfrac{1-c}{2}x(\log x-1)+\tfrac{1+c}{2}(1-x)(\log(1-x)-1).
+$$
+则 $\mathcal J&#x27;=J_c$，$J_c(.25)\in(.0063,.0064)$，$J_c(.27)\in(.0503,.0504)$。由单调性，(2) 不大于
+$$
+ .32\left(2-\log(.32\pi)+2\left[.25\cdot.045+.02J_c(.27)
+                     +\mathcal J(.5)-\mathcal J(.27)\right]\right)&lt;.68779 .
+$$
+右式直接代 $\pi$ 为 $0.68778144124086\ldots$。也可在 $\log(.32\pi)$ 内取下界 $3.14159$ 代 $\pi$，其余各有理数对数用新稿 §9 的奇幂展开保留至 63 次，以 $2|t|^{65}/(65(1-t^2))$ 控尾，误差仍小于所留余量。此界只为核验，不影响算法参数。
+
+**比例表。** 首张表只负责坏点分母，第二张表只负责插值节点，使用格内两种需要的总测度正好 $\le (1-\beta&#x27;)dt$。完整小格取整误差 $\le1/J+1/l$，两端各加一个小格就覆盖任意实滑窗，故存在一张同时逐格覆盖的真表。边界及半格点到未平移节点距离至少 $1/(2n)$。在提升虚部的第三种离散化估计中，若实部任取，可统一改用每侧第 $j$ 个距离至少 $j/(2n)$。更直接地，距离在 $(0,s]$ 内至多 $2ns+2$ 点，且 $s&lt;1/(2n)$ 时无点，故离散截断损失至多 $2h_0+2\log(2nh_0)/n$（$2nh_0\ge1$）。这一写法涵盖边界、目标、去掉自身的导数和虚部提升。若把第三种情况的距离也逐字写成 $(j-1/2)/n$，则第 2 点可能只有 $\sqrt2/n$，需要用此较弱版本。
+
+$\nu-c\,dt$ 的非平凡部分支撑在扩张的 $[-K-2,K+2]$ 内，故外延到 $H$ 后只剩均匀背景。实轴对称主值配对确给 $\pi|\Im z|+O(K^2/H)$，对虚部积分可由 $\int_{\mathbb R}y/(s^2+y^2)\,ds=\pi$（$y&gt;0$）直接核对。$C_H$ 与所有 $U$ 在同点相消，无需实际生成外延点，也无需输入对数势。
+
+## 4　新稿 §§5–7 的交叉认证、计算与精度
+
+1. 在 $Kn\le RN/16$ 时，覆盖中心连同 $3Kn$ 邻域均不越过 $2RN$，每个指数因虚部坐标增长至多 $e^{2\ell}$。计 $O(TL)$ 个副本后不超过 $e^{5q}$，斜率模至多 $(1+2/T)n/R$。先固定 $\sigma&gt;1/R$ 再增大 $T,A$ 可同时获得 (3) 和 Taylor 余项。$Q_* f_0$ 次数 $\le102Kn$，比较向量在使用格坏点上给精确的零。真实好点上用 $2^{2-n}$ 及 $|Q_*|/M\le e^{2\varepsilon n}$，乘 $2^{n-4}$ 仍有余量。由边段增长、正则系数界得 (8)。
+2. 反向只需第二表为真。Chebyshev 离散正交在复直线参数上仍是实参数多项式正交。对边段从采样推到连续的代价至多 $2(102Kn+1)$，再付 $U$ 和 $\sigma|\Im z|$ 两笔振幅费用。(9)、(10) 的 $2\varepsilon,6\varepsilon$ 足够。在留数端，(9) 付 $2\varepsilon$，分子分母两次 (6) 各 $2\varepsilon$，(5) 一次 $\varepsilon$，高斯正项最多 $\varepsilon$，距离及总个数为多项式损耗。故 (11) 的 $10\varepsilon$ 成立，$\log2-.689-10^{-5}&gt;.004$。沿竖边 $-\tau |y|+b_0y^2\le0$，沿横边仅用 $b_0 K^2=\tau K/2$，从而两边都省至少 $\tau K/2$。在选 $K$ 时同时纳入 $2\tau/K\le\varepsilon$ 即可。
+3. 令 $C=L_xG^{-1}L_x^*$，按第一行 $p_x$、第二行 $q_x$，则 $\|p_x-\mu q_x\|_*^2=C_{11}-2\Re(\bar\mu C_{12})+|\mu|^2 C_{22}$，投影值为 $C_{12}/C_{22}$。真第二表在对角项可同时用 (8)、(12)。因 $7\varepsilon&lt;(\log 2)/10000$，$q_x$ 门槛不会误删真表，投影误差可做到 $e^{-.0029n}$。所有首表上 $\|q_x\|_*\le1$，故同一投影值通过。反向从通过者的全部首表检验选中任何真首表，(8) 在该表上即可推出 (15)，不必假设被接受的第二表为真。
+4. 复系数求值、参考乘积及其逆、Gram 矩阵与近似逆的条件支出都为 $2^{O_{\delta,R}(n)}$。特别是参考乘积的任一子积，负对数部分由 $\sum_{j\le2n}\log(2n/j)=O(n)$ 控制，避免 $n\log n$ 的错误位数。对偶内积用绝对误差，投影前检查 $C_{22}$ 的下界，保留值 $|\mu|\le2^n$ 后再算各二次式。无需判断两个指数小量恰好相等。可以把肯定通过和未通过间留一倍缓冲。解所有目标右端的成本与求逆同阶。$e^{-2C_1n}$ 正则项的大小足以使用舍入 Schur 更新，不要求精确有理求逆。
+5. 取 $m=\lfloor10^{-4}n\rfloor$，插值权和的指数支出 $\le3m$，真余项指数节省 $2m\log(2/\sigma)-\varepsilon n&gt;.00013n$ 对大 $n$ 成立。舍入中间部分积可按分母左右两侧阶乘控制到 $2^{O(m)}$。半格输出回到整数格后误差 $e^{-.0001n}$ 成立。单中心 $O_{\delta,R}(n^5)$ 位操作、$O_{\delta,R}(n^3)$ 位存储，真表候选数只在固定参数下为常数。逼近相对临界值时不能把这些隐常数视为统一有界。
+
+## 5　新稿 §10 的原反例及量词
+
+新稿 §10.1 的反例也通过核验。$q/N\to2^{-B_1-1}$ 故 $n/N\to A2^{-B_1}$，可先以 $h$ 和所需未配支撑预算定 $B_1$，再定 $\eta,\epsilon_0$。对 $\pi Rc_0\le1+\epsilon_0$，越界频率的宽度不超过 $\pi\epsilon_0+1/n$，上端组 Chebyshev 外推放大 $\le2e^{\lambda n/16}$。原 (18) 的上界用距最近点以外的距离排名，下界用正负各一次 $\sum_{j\le r}\pi/(8j)$ 及 $\log(1-u)\ge-2u$，故最坏幂次为 $-\pi/2$，足够得到 $b^{-2}$。$b=1$ 时空乘积直接满足两界。
+
+对 (19)，在变换回原区间后 $\sup|L&#x27;_j|\le4d^2/w$，位移映射余项关于无穷范数的 Lipschitz 常数 $\le 4d^3s/w$。$s\ll w/d^2$ 保证不离开区间，故压缩映射和一阶矩恢复均成立。实位移只需存在，先选实位移再以统一细格舍入即可。$|t|\le N$ 时 $d=n$ 的大组需同时控制函数与一阶导数，小组在导数评价点自身截断，两项余量按原式够用。两表差的符号应为负，正负副本贡献系数为 2，恰好得到 (20)。共同点先统一取一份，剩余全局交替，任意滑窗都有效。
+
+固定 $A,C_*,C,C_0$ 后的 $\epsilon_0$ 依赖这些量和支撑预算。先固定相对余量再选择足够大的 $A,C_0$ 的上界与之兼容。在 $2\pi R\delta=1$ 时取 $a_0=\lfloor(1/2-\delta)n\rfloor$，则 $\omega=O_R(1/n)$。故即使收紧到 $[-T,T]$ 裁剪，本稿 §2 在 $X=T^2$ 上也给原精度固定倍数等号不可行，并且副本数为 $O(q/\log q)$。这与原 §7 的常数分离应分开看，位移法保证的差距可随 $q$ 指数趋零。两份表同源，反例不证明算术标签不唯一。
+
+## 6　原稿 §12 的免列表方案
+
+**一处参数衔接。** 原文先要求 $\sigma&lt;2$，后来把 $\sigma=\lambda c_0$ 用于所有 $c_0$，后式在 $c_0$ 大时可能超过 2。取原 §11.1 的有理 $\lambda\in(\pi/(1+\epsilon),\pi)$，改为
+$$
+ \sigma=\min(\lambda c_0,3/2),\qquad
+ \pi p&lt;a&lt;\pi p+\tfrac12\pi\kappa c_0,\qquad
+ \kappa=1-\lambda/\pi,\quad p=a_0/n .
+$$
+此时 $(1+2/T)/R&lt;\sigma$ 一致成立，且 $\kappa c_0/2&lt;\Delta=c_0-\sigma/\pi-(a-\pi p)/\pi\le c_0$。于是 $K\asymp_\epsilon1/c_0$，可取 $10^9\le K\Delta\le2\cdot10^9$。固定相对余量下 $c_0\ge1/n$，故 $n\ge\log(2K)$ 对充分大 $n$ 一致成立。任意孤立参数的严格不等式 $\pi R c_0&gt;1$ 仍须满足原稿另列的实际带宽、半径、$\log(2K)$ 限制，不能由名义带宽直接省去。若担心对无理 $\Delta r$ 取上整，用有理数夹逼选整数 $D_1\in[\Delta r,1.01\Delta r]$ 代替 (17) 中的 $\lceil\Delta r\rceil$ 即可，固定相对余量时 $\pi$ 的误差取充分小的固定倍数 $1/n$ 就够。
+
+**解析上界。** 半整数坐标使所有 $2r$ 个读数保留，且 $Q(0)=1$ 的 0 不在采样中。向外补好点保持所有长度 $n$ 窗的上下界。坏点型密度 $p$、好点型密度 $1-p$ 恰为整数除以 $n$，无需取整多付 $1/n$。若 $p=0$，直接用 $Q_*=1$。其余情况下 (16b) 的分母平滑损失只需将坏点每侧第 $j$ 个距 0 的下界改成 $j/2$，放大最多一倍。$B=1000n$ 仍够用。即使 $K$ 很大，$\log r=\log K+\log n\le n+\log n$ 足以把样点个数的对数吸收到 $B$ 里。
+
+(39) 的指数 $10^{14}\log2$ 严格大于 $6000\cdot2\cdot10^9$，故真好点限幅与舍入后还满足 $e^{-6000\Delta r}$。比较对的 Taylor 余项为 $e^{-340r}$，乘 $2^{100D_1}$ 不会抵销。候选范数及逐点分母界给好点残差 $\le e^{-65\Delta r}$，修正项的外圈额外指数为 $\pi\Delta r$，故余量充分。由 (16c) 和原 §3.3 得中央误差 $\le e^{-\Delta r}$，足以取 $m=100B$ 回填。这里改为半整数目标只用到 $|x|\le n$ 的同一插值界，各中心连续覆盖即可。
+
+**成本与极限。** 该免列表版本仍按 $O((RN/n)r^5)$ 位操作和 $O(RNn+r^3)$ 位存储计，$R\asymp_\epsilon1/c_0$ 时原 (38) 及 §12 对数阶代换正确。按本文 §1 的另一种实现，保留原精度且允许列表时，$c_0\asymp1/\log X$ 的两项上界改成 $O_\epsilon(Nq^4\log X)$、$O_\epsilon(Nq\log X+q^3)$。两种实现各自的条件不能混用。
+
+
+## 7　追加核对新稿 §§11–12，及 $b=o(n)$ 时的更宽下界
+
+其逐尺度下界 (21)、唯一性上界 (22) 均通过复查。下界改在 $[N/2,N]$ 的粗格上分离后，把 $\xi,\rho,s$ 都除以 $N$，同时维持真实位移大小相对区间宽度的比例。上端组导数余项的 $N$ 与 $\xi$ 相消。$\eta\lambda^2/10^5$ 的额外内缩在实际坐标上至少为常数除以 $\ell$，舍入无碍。步长 $Rc_0\le1/3$，跨度至少 $N/(2n)-1/3$，必能找到所需粗格。新的最近因子比下界及其余因子的乘积都足以使 $|F|\gg b^{-2}$。取 $C=2A$ 即对应原始读数精度。此下界只用 $O(n)$ 个新增副本，原稿 §10 相同量级的反例则保持了粗格 1 上的分离。
+
+上界以微格的指示密度直接应用势引理。对连续起点滑窗，积分在相邻格点起点之间为仿射函数，这一步没有取整损失。前缀误差至多 $3/n$ 包括省去自身，用总变差得到 (23)。$\log(4nH)=O(\ell)$ 由 $K\le N$ 及 $n/N\le10^{-6}$，选 $A$ 足够大一致消化。高斯只估中心，毋须固定窗口版本的 $4b_0\le\varepsilon$。两端 $\tau K/2\ge999/64$ 与 $\log 2-.689&gt; .0041$ 都有余量。有限搜索中，逐点取整、求值两项误差加原始真误差小于 $3\cdot2^{-n}$，通过后加回求值误差仍小于 $2^{2-n}$。候选不需另行检验真表匹配。保留原精度时，这个逐尺度上界本身只给唯一性和有限搜索，不能把本文 §1 的多项式成本扩大到全部 (22)。
+
+**对本文 §2 的补充。** 若 $b=o(n)$，可完全去掉 $\sqrt N=o(n)$ 的附加假设。具体在新稿 §11 的 $n/N\le a_*$ 下，设
+$$
+                 U_1=N\omega/n+1/n\longrightarrow0 .
+$$
+每张表只需新增 $O(n/\log(1/U_1)+b)=o(q)$ 个副本，分离点改在粗格 $[N/2,N]$。直接取 $b&#x27;=b$、$P=n$，不压缩周期。令
+$$
+ \mu=\max\{0,\pi-1/(Rc_0)\}+1/N,\qquad
+ d=\left\lceil4B_2 n/\log(1/U_1)\right\rceil .
+$$
+沿用新稿 §11 把 $\xi,\rho,s$ 同除以 $N$ 的选择。用本文 §2.2 的 $I=[\pi-3\mu,\pi-\mu]$ 和分组，此时 $N\mu/n=O(U_1)$，上端有 $s/\mu\le e^{-3\lambda n/4}$，其他组仍有 $s/\rho=e^{-\lambda n/4}$，故位移解存在。$3eN\mu/d\le U_1^{1/2}$，上端 Taylor 导数误差中的 $N$ 被 $\xi$ 消去。实际裁剪余量至少 $RTc_0/N\ge1/(n\ell)$，有理化和较晚时刻的分离按新稿 §11 即得。这包括奇数半数端点在 $\pi R-n=o(n^2/N)$ 且 $\pi R\ge n$ 时的一切允许尺度。若该区间内没有整数 $R$，相应断言为空，不能从中推出最小向上取整失败。</p>
+<h2>Limitations</h2><p class="plain">内部独立复核及新阶段算法。固定ε参数成本并非关于1/ε统一多项式；低余量反例仅保证规定恢复目标不可统一达到，不能推出算术标签歧义或最小向上取整必失效。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-exact-time-oversampling-original-precision-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-exact-time-oversampling-original-precision-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-half-time-outliers-and-oversampling-threshold/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-half-time-outliers-and-oversampling-threshold/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-recovery-uniform-high-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-recovery-uniform-high-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-threshold-audit-and-linear-oversampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-threshold-audit-and-linear-oversampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-sampling-near-half-and-odd-window-endpoint/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-sampling-near-half-and-odd-window-endpoint/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T11:21:19Z">2026-12-28T11:21:19Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d19650990d8f598d647284a762c46631b39c3cd510ee51a36301b90f6ff50929</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
