@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Sparse&#45;Weight Threshold Readouts and Nearly Coincident Windows](https://esythium.github.io/math/research/arithmetic-observations/goldbach-threshold-readout-sparse-weights-and-nearby-windows/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
+- [All Dyadic Expansions and Reflected&#45;Sum Root Derivatives](https://esythium.github.io/math/research/arithmetic-observations/goldbach-all-dyadic-expansions-reflected-sum-root-derivative/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Order Ultrapowers and Time Rigidity in Finite&#45;Batch Approximation](https://esythium.github.io/math/research/arithmetic-observations/sac-finite-approximation-order-ultrapowers-time-rigidity/) · Research draft · Current · v1 · rigidity &#183; synthetic&#45;arithmetic&#45;cohomology &#183; ultrapowers
 - [Necessary Conditions for Individually Chosen Progression Phases](https://esythium.github.io/math/research/arithmetic-observations/goldbach-varying-step-phase-necessary-condition/) · Research draft · Current · v1 · goldbach &#183; progressions &#183; spectral&#45;margins
 - [Moment&#45;Preserving True&#45;Support Weight Obstructions for Short Progressions](https://esythium.github.io/math/research/arithmetic-observations/goldbach-true-support-weighted-obstructions-to-short-lists/) · Research draft · Current · v1 · goldbach &#183; progression&#45;obstruction &#183; weighted&#45;primes
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [General Even&#45;Trace Refinement of Linear Step Lists](https://esythium.github.io/math/research/arithmetic-observations/goldbach-general-even-trace-refinement-linear-step-lists/) · Research draft · Current · v1 · goldbach &#183; progressions &#183; spectral&#45;margins
 - [Same&#45;Window Reuse and Directional Precision in Expanded&#45;Modulus Recovery](https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-same-window-real-direction-precision/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Sharp Coordinate&#45;Perturbation Bounds for Central Double&#45;Label Decisions](https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-double-label-decision-adversary/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
-- [Zero Modulo&#45;Three Entropy&#44; Full&#45;Density High Reads and Long Odd Gaps](https://esythium.github.io/math/research/arithmetic-observations/collatz-zero-mod3-entropy-high-density-and-long-odd-gaps/) · Research draft · Current · v1 · additive&#45;energy &#183; collatz &#183; entropy
-- [Track&#45;Switching Rectangle Exclusions and Recursive Degree Barriers](https://esythium.github.io/math/research/arithmetic-observations/collatz-track-switching-finite-rectangle-and-recursive-barriers/) · Research draft · Current · v1 · collatz &#183; degree&#45;obstructions &#183; label&#45;denominators
 
 <!-- research:end -->
 
