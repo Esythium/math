@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projected Grammar Complexity from Local Slopes and Minimum Height · Esythium</title>
+<meta name="description" content="Current 整数圈上的最低值和单边游走约束投影文法大小；假想逃逸且高度至多 N^{2+o(1)}、间隔奇偶熵率为零的前缀上，推出全局和局部字种数及两端复杂度下界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-projected-grammar-complexity-from-slopes/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Projected Grammar Complexity from Local Slopes and Minimum Height</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:03:18Z">2026-12-28T07:03:18Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">整数圈上的最低值和单边游走约束投影文法大小；假想逃逸且高度至多 N^{2+o(1)}、间隔奇偶熵率为零的前缀上，推出全局和局部字种数及两端复杂度下界。</p>
+<h2>Assumptions</h2><p class="plain">快捷正整数轨道。圈上取本原圈或有固定真峰参数的允许重字；逃逸条件、子列、重置方式与熵率按正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 从最低值与局部升降限制投影字的文法
+
+设正整数快捷轨道满足 $2x_{t+1}=3^{w_t}x_t+w_t$，$w_t=x_t\bmod 2$。记 $y_t=\lg x_t$，$\alpha=\lg3$，$p=1/\alpha$，$v=\alpha-1$。奇输入日记为 $t_i$，$X_i=x_{t_i}$，$g_i=t_{i+1}-t_i$，故 $2^{g_i}X_{i+1}=3X_i+1$。以下观察的字，每个奇输入日只有一格。
+
+* 整数圈上，设 $m$ 是最低值，$A,K$ 是快捷周期和奇重，$R=m(A-\alpha K)$。设 $r\ge2$ 固定，$b=2\cdot3^{r-1}$。令 $G$ 为生成间隔模 $b$ 或真值 $X_i\bmod 3^r$ 的文法规则数。在本原圈上，或固定真峰假设下的允许重字上，有
+$$
+ \boxed{G+1\gg_b R\sqrt{1+\lg m}\;m^{-\eta_b}},\qquad
+ \eta_b=p\Gamma(v/b),\qquad
+ \Gamma(x)=(1+x)\lg(1+x)-x\lg x.                              \tag{1}
+$$
+取 $\Gamma(0)=0$。真峰情形还允许隐常数依赖真峰参数。若 $m\asymp K^2,\ R\asymp K$，则模 9、27、81 分别强迫规则数大于 $K^{.40095},K^{.73716},K^{.89093}$，只需 $K$ 充分大。此处没有要求全奇偶字可由投影唯一恢复。
+* 逃逸轨道上，沿快捷日数为 $N$ 的前缀子列设 $\max_{t\le N}x_t\le N^{2+o(1)}$，记 $H=\lg N$。取同一子列上间隔字的平稳经验极限，设 $H_1=h(g\bmod2)$、$\pi=\Pr(2\mid g)$，熵率以奇日计。若 $H_1=0$，则在间隔模 6、真值模 9 或任一固定自然重置真余数模 9 的字上，
+  * 全局文法规则数大于 $N^{.6682}$，若还有 $\pi\ge.038$，则大于 $N^{.7391}$。
+  * 对任意正比例奇日子集，从这些日子起读 $\lceil1.262H\rceil$ 格，各有超过 $N^{.6132}$ 种字。如果只取 $X_i\le N^{1.997}$ 的正比例子集，超过 $N^{.6192}$ 种。若取 $X_i\le N^{1.976667}$，超过 $N^{.6604}$ 种。这些下界也适用于仅需容纳这批字的同一份文法。更准确的局部重数及对升降对的应用见 §§5–6。
+
+圈的证明是初等的。逃逸的数值结论以既有四段投影和整数证书为输入，不给首次生效门槛。两者都是必要条件。
+
+## 1　字的种数与读数的转移
+
+规则允许二元拼接、正整数次幂、任意复用。引用可附带固定逆序及一个预定字母对合，幂的底字统一变换。按短弧复核 §5的最低覆盖节点计数，长 $j\ge2$ 的不同因子至多 $4Gj$ 种。二元拼接按跨缝位置计，幂在底字短于 $j$ 时按余类计，否则仍按跨缝位置计。循环字先复制一份，任意切口只增一条规则。即使给定字只需出现在输出的一段，估计仍成立。
+
+以下简写 $Z_i=g_i\bmod b$。因 2 在模 $3^r$ 下的阶为 $b$，连续 $j+1$ 个 $X_i$ 模值确定 $j$ 个 $Z_i$。这里 $X_{i+1}$ 是单位。故 $Z$ 的因子数上界也可由真值投影的文法给出。
+
+逃逸时还可换为任一固定重置下的前置或后置自然读数 $R_i=X_i\bmod M_i$。设 $u_i=2^{t_i}$，$a_i=2^{t_i}M_i\lfloor X_i/M_i\rfloor$，在模 $3^r$ 下有
+$$
+ (1+3R_i)u_i=R_{i+1}u_{i+1}+a_{i+1}-3a_i .
+$$
+给末端 $u$ 和同长 $a$ 字即可反解全部 $u$，从而恢复 $Z$。对每个固定重置和 $r$，**实际**长 $j$ 的 $a$ 字种数为 $2^{o(j)}$。这比只知极限熵率为零多一步。
+
+事实上按增长稿 §1和两读数复核 §6.1，旋转相位可取 $t_i+\lg X_i$ 模 $b$，它与固定初相的 $\alpha$ 旋转之差趋于零，因为真实乘积 $A_t$ 收敛。归一化 $Y_t/x_t$ 有正极限。于是除有限个取整切点的任意小邻域外，充分晚的 $a_i$ 由该旋转的有限切分精确给出。通过平移切点，理想长 $j$ 字只有 $O(j)$ 种。对任意 $\epsilon&gt;0$，用无理旋转对固定区间的均匀等分布，先选足够小的邻域，再取 $j$ 充分大，任一实际字与对应理想字至多相差 $\epsilon j$ 格，有限早期误差计入其中。按例外位置和有限字母计数并令 $\epsilon\downarrow0$ 即得。故 $j\asymp H$ 时，从同一读数字得到的 $Z$ 字至多 $N^{o(1)}$ 种。没有交换固定块经验极限和增长块极限。
+
+## 2　圈的最低值带来一个单边游走计数
+
+先取本原圈。写 $g_i=1+e_i+bC_i$，$0\le e_i&lt;b$，$C_i\ge0$，投影字固定了 $e_i$。设
+$$
+ z=(v/(b+v))^{1/b},\qquad \theta=z/(1-z^b).
+$$
+对 $b\ge6$，$1/2&lt;z&lt;1$，$\theta&lt;1$。前者等价于 $v(2^b-1)&gt;b$，后者由 $\theta^b=(v/b)(1+v/b)^{b-1}&lt;ve^v/b&lt;1$。有
+$$
+               -\lg z+p\lg\theta=\eta_b .                      \tag{2}
+$$
+
+### 2.1　一个初等概率界
+
+仅为计数，引入独立变量 $\Pr(C_i=c)=(1-z^b)z^{bc}$，令 $S_j=\sum_{i&lt;j}(v-bC_i)$，则增量均值为零、方差正。对 $h\ge1,d\ge0,u\ge0$ 有
+$$
+ \Pr\{\min_{j\le h}S_j\ge-d,\ S_h\le u\}
+ \ll_b \frac{(d+1)(d+u+1)^2}{h^{3/2}}.                        \tag{3}
+$$
+先证原增量和相反增量的单侧存活概率均为 $O_b((1+d)/\sqrt h)$。令 $L=\sqrt h$，只需 $d\le L$。从 0 首次越出 $[-d,L]$ 时停。停时有有限期望，因为充分长的一串同向固定正增量必出界。两端越界量条件于出界方向的一、二阶矩有一致上界，一端为有界步，另一端由几何尾的无记忆性得到。由一次鞅，上越概率不超过 $(d+O_b(1))/L$。由二次鞅，停时期望至多
+$$
+ O_b((d+1)^2+(L+1)^2(d+1)/L)=O_b((d+1)L).
+$$
+可以先对截断停时应用，再用上述出界矩和未出界时的有界性取极限。存活到 $h$ 需先上越或尚未停，得证。
+
+把 $h$ 步等分为三份。第一份用单侧界，第三份反向读且反号，因 $S_h\le u$，只能下探至 $-d-u$。固定这两份后，中段和在长度 $d+u$ 的区间内。中段每个点的概率 $O_b(h^{-1/2})$，由几何和的特征函数绝对值 $|(1-z^b)/(1-z^b e^{it})|\le e^{-c_b t^2}$（$|t|\le\pi$）取幂积分即得。区间含 $O_b(d+u+1)$ 个格点。三界相乘即为 (3)，小 $h$ 并入常数。
+
+### 2.2　同一投影字能有多少低起点
+
+记 $M=1+\lfloor\lg m\rfloor$，按 $m2^d\le X_i&lt;m2^{d+1}$ 分层，$d\ge0$ 为整数。取 $q=M+d+1$。这些日期的首 $q$ 位奇偶字互异，因为同字会迫使初值之差被 $2^q$ 整除，而全层初值小于 $2^q$。给定 $q$ 格投影字。先设 $d\le M$。前 $q$ 个快捷日中有 $h+1$ 个奇输入，最后一个距右开端 $r_0\ge1$ 日。写 $E_h=\sum_{i&lt;h}e_i$，在本窗口内重编号，则
+$$
+ q=h+E_h+b\sum_{i&lt;h}C_i+r_0,\qquad S_h=\alpha h-q+r_0+E_h.
+$$
+前 $h$ 个完整间隔和 $r_0$ 已确定奇偶字。各前缀的真高度改变量等于线性项加 $O(q/m)=O(1)$，且任一时刻高度不低于 $\lg m$，所以
+$$
+ \min_{j\le h}S_j\ge-d-O(1),\qquad h\ge p(q-d)-O(1)=pM-O(1). \tag{4}
+$$
+第一项用到线性高度还有 $-\sum_{i&lt;j}e_i\le0$。第二项直接在第 $q$ 日用全部 $h+1$ 个奇输入。
+
+固定 $h,r_0$ 后，每份可能的提升在上述概率下权重相同，倒数为
+$$
+              z^{-q}\theta^h z^{r_0+E_h}.
+$$
+对充分大的 $M$，令 $h_*=\lfloor pM\rfloor-O(1)$ 为 (4) 的整数下界，$j=h-h_*\ge0$。则 $S_h\le \alpha j+r_0+E_h+O(1)$。用 (3)，再对 $j,r_0$ 求和，单个投影字在本层所容纳的起点数至多
+$$
+ \ll_b z^{-d}2^{\eta_b M} M^{-3/2}(1+d)^3 .                    \tag{5}
+$$
+确实，$\theta^j z^{r_0+E_h}$ 足以支付 $j,r_0,E_h$ 的任意固定次多项式，且 (2) 给出余下指数。有限小 $M$ 直接增大常数。
+
+若 $d&gt;M$，只需粗界。固定投影字后，从第一个奇输入起，每次可读完一个长度 $1+e_i$ 的最短间隔并进入下一格，或多耗 $b$ 个快捷日而仍留在本格。可按先重复耗 $b$ 再读最短间隔来编码每个完整间隔，末尾未完间隔单独截断。等价地，若首格有额外的 $b$，删掉首个奇输入后紧接的 $b$ 个零，仍从同一奇输入和同一格投影递归。因此可能的奇偶字至多 $O_b(\lambda_b^q)$，其中 $\lambda_b^{-1}+\lambda_b^{-b}=1$。严格地，深度 $q$ 的有效叶子按首格是否附加 $b$ 来分，在 $q&gt;b$ 时递归至 $q-b$ 与 $q-1-e_0$，其余深度用常数。这里 $\lambda_b&lt;\sqrt2$。
+
+### 2.3　按整圈的倒数权相加
+
+本原圈上有
+$$
+ R=m\sum_i\lg(1+1/(3X_i))\ll \sum_{d\ge0}2^{-d}\#\{\text{本层奇日}\}.
+$$
+每层投影字种数 $\ll(G+1)q$，真值投影只需多读一格。若 $q$ 超过周期，长字种数至多等于一周期因子种数，故同一估计仍成立。由 (5)，前 $M+1$ 层总费用 $\ll_b (G+1)2^{\eta_b M}/\sqrt M$，因为 $2z&gt;1$。后层贡献
+$$
+ \ll_b(G+1)\sum_{d&gt;M} (M+d+1)2^{-d}\lambda_b^{M+d+1}
+ \ll_b(G+1)M(\lambda_b^2/2)^M .
+$$
+这证明 (1)。若给定周期为本原根的 $h_0$ 次幂，结论中自然以 $R/h_0$ 代 $R$。在 $P\ge2^{\sigma K},m\le CK^2$ 时本原长度至少 $\lg(P/m)\gg_\sigma K$，总长至多 $2K$，所以 $h_0=O_\sigma(1)$。只知真峰和二次谷上界时，不能把 $R$ 替换为 $K$。
+
+### 2.4　低一档精度的单独处理
+
+间隔模 2 或真值模 3 时，最优零漂移参数落在 $1/2$ 以下，§2.3 的求和失效。仍有
+$$
+                       G+1\gg R\,m^{-p}/(1+\lg m).
+$$
+同样先取本原圈。对 $d\le4M$ 共用一份长 $5M+1$ 的投影字，(4) 仍成立，因为 $q=O(M)$。取 $z=1/2,\theta=2/3$，用同样的独立几何权，但不再用 (3)。固定 $h,r_0$ 和高位前缀 $C_0,\ldots,C_{h-1}$ 后，$q=h+E_h+2\sum C_i+r_0$ 唯一决定层 $d$。因此对这些层一起求和，概率倒数乘 $2^{-d}$ 恰为
+$$
+                    2^{M+1}\theta^h 2^{-r_0-E_h}.
+$$
+对固定 $h,r_0$ 的前缀概率求和至多 1，再对 $h\ge pM-O(1),r_0\ge1$ 求和，费用 $\ll 2^{M}\theta^{pM}=2^{pM}$。投影字种数 $\ll(G+1)M$。后层粗估 $\ll(G+1)M(\lambda_2^5/16)^M$，其中 $\lambda_2=(1+\sqrt5)/2$，$\lambda_2^5&lt;16$。由此得证。该精度在 $m\asymp K^2$ 时不给正幂下界。
+
+## 3　逃逸时的全局计数和稀疏低日
+
+本节先给两个不涉及真峰的基本估计。
+
+1. 假设在一条互异整数弧上，有 $N^{s+o(1)}$ 个奇输入不超过 $N^{a+o(1)}$，$s&gt;0$。从每个日期起取 $q=(a+o(1))\lg N$ 格投影，其中 $2^q$ 严格超过给定的低值上界，舍去末尾不足格数的日期。§2.2 的粗界立即给出至少
+$$
+                      N^{s-a\lg\lambda_b-o(1)}
+$$
+种投影字。不需要对后续峰值设上界。若在同一条逃逸轨道上，§1 也给固定真余数的对应结论。
+2. 假设整段有 $N$ 快捷日且 $\max_{t\le N}x_t\le N^{a+o(1)}$，$1\le a&lt;\infty$。有 $pN+O(H)$ 个奇输入，因对数递推中谐和误差为 $O(H)$。取 $k=(ap+o(1))H$，使 $3^k$ 严格超过全段高度上界。以奇日为终点，前 $k$ 个完整间隔的字互异。相同过去字会给出相同的末值模 $3^k$，由 $2^{g_i}X_{i+1}=3X_i+1$ 逐次迭代即可。
+
+沿细子列记间隔高位 $C_i=\lfloor(g_i-1)/b\rfloor$ 的实际完整间隔均值趋于 $\kappa_b$。因末段长 $O(H)$，有 $\kappa_b\le v/b$。以上各个过去字所耗高位总和的平均至多 $k(\kappa_b+o(1))$。对每个固定 $\epsilon&gt;0$，有正比例的字耗用不超过 $k(\kappa_b+\epsilon)$。给定投影，提升数至多
+$$
+ \binom{k+\lfloor k(\kappa_b+\epsilon)\rfloor}{k}
+          \le2^{k\Gamma(\kappa_b+\epsilon)} .
+$$
+故对全局因子数和文法均得
+$$
+             \liminf\frac{\lg(G+1)}H\ge 1-ap\Gamma(\kappa_b).
+                                                                    \tag{6}
+$$
+式 (6) 中固定读数同样由 §1 转移。此处只需前缀的实际均值，未假设无界间隔的平稳极限保留均值。
+
+取 $a=2,b=6$。按过去配对与商位稿 (12)，若 $D$ 是长度 $1.0543n$ 的平均下降除以 $n$ 的极限，$n=(2/3+o(1))H$ 使最高值不超过 $2^{3n}$，则
+$$
+           \kappa_6\le .043958-.03018D-.302\pi+1.511H_1 .        \tag{7}
+$$
+由双向升降稿 (21)–(22)，在该处取整片 $m=n$，长度 $n$ 的平均下降除以 $n$ 已至少为
+$$
+             d_*=\tfrac43(1.5-1.539274+4p(\lg(7/5)\pi-H_1))_+ .
+$$
+较长段的下降只会增加，故 $D\ge d_*$。两个平均所用合法起点集相差 $O(n)$，必要时在同一细子列取极限。式 (6)–(7) 证明提要中的全局指数，$\pi\ge.038,H_1=0$ 时用了 $d_*&gt;.009705$。
+
+## 4　不经平均的局部间隔商费用
+
+仅用全局平均不能控制预先指定的一小批升降见证。以下仍取二次上界，并假定 $H_1=0$。给定奇日起点 $T$，设 $s=y_T/H$。以下长度、对数高度差在公式里均除以 $H$，保留原始整数时会注明。由始点高度稿 (C)与二次上界，除 $o(N)$ 个起点外，未来 $4H$ 日所有归一化高度在
+$$
+                 [L,2+o(1)],\qquad L=1.945709 .                 \tag{8}
+$$
+末端长度不足的 $O(H)$ 日可舍去。记 $c=2-L$。
+
+按始点高度稿 §3.2取四段。前三段总日数为 $q=\lfloor y_T\rfloor+1$，令 $l_j$ 为各段日长，$U_j$ 为第 $j$ 段最低点至右端回升，$D_j$ 为左端到最低点下降。取 $U=U_1+U_2+U_3$，则
+$$
+ l_j+U_j=l_4+o(1)=(s+U)/3+o(1)\quad(1\le j\le3).
+$$
+这是先连续等化再舍入，各切点误差 $O(1)$ 个快捷日。总长至多 $5s/3+o(1)&lt;4$。令 $Y_j$ 为第 $j$ 段末对数高度，$Y_0=s$。为避免混淆，以下 $K_{123}$ 表示从 $T$ 起在前三段内完成的**完整间隔**的 $C_i=\lfloor(g_i-1)/6\rfloor$ 之和除以 $H$，末日恰在右开端也计入。
+
+置
+$$
+\begin{aligned}
+ E&amp;=1.791348,\quad F=1.531483,\quad A_*=(3E+F)/12,\\
+ c_-&amp;=p\lg1.66,\quad c_+=p\lg1.8968,\quad c_4=p\lg(49/32),\\
+ r_*&amp;=F/12-(c_+-c_-).
+\end{aligned}
+$$
+其中 $c_-&gt;c_4&gt;0$ 且 $0&lt;r_*&lt;.006243$。对任意固定正误差，除 $o(N)$ 个奇日起点外，均有
+$$
+ \begin{aligned}
+ (\lg7)K_{123}
+ &amp;\le A_*s-1+r_*U-(c_--c_4)(Y_3-s)-c_4(Y_4-s)+D_1/4+o(1)\\
+ &amp;\le A_*s-1+3r_*c+(\tfrac14+c_-)(s-L)+o(1).                 \tag{9}
+ \end{aligned}
+$$
+第一行还可以在左边加上前三段偶间隔格数除以 $H$ 再乘 $\lg(9/5)$，按间隔起点计。末段不向间隔商收费，这是局部计数中选用不同证书的原因。
+
+**证明。** 逐段使用始点高度稿 §§2–3的模四次能量投影。前三段截距的对数上界是 $l_j+U_j+o(1)$，总频率指数为 $l_4+o(1)$，各项剩余二幂模长足够。第 $j$ 项的累计三幂模长按对数为 $\sum_{i\le j}l_i+Y_j-s+o(1)$。第 1 项的不足至多 $D_1+o(1)$。第 2、3 项由于 $l_1\ge L/3-c-o(1)&gt;2c$，均无正不足。第四段可以取完整周期。故四次根后的投影额外费用至多 $D_1/4+o(1)$。不同段允许不同能量界，因 Fourier 求和后用的是四份各自的四次矩和 Hölder。
+
+前三段各在最低点切开，固定所耗 $B$ 表、各片六状态入态、奇重、间隔商净计数、各切口和整数高度档。除表外所需信息 $O(\lg H)$ 位。按过去配对与商位稿 §§4.1–4.3，下降片取 $1.66$，回升片取 $1.8968$，能量开四次根后的费用上界合计为
+$$
+        Es/4-c_-(Y_3-s)-(c_+-c_-)U-(\lg7)K_{123}+o(1).
+$$
+每份完整间隔净计数恰是 $C_i$。若有尾部未完成间隔，净计数至少为 $-1$，不足可忽略。该处还舍去了带负号的偶间隔费用。第四段只需固定相应二状态入态和表，按进位复核 §1.1 一般表第一行，取 $z=49/32,\lambda=1$，得费用 $F l_4/4-c_4(Y_4-Y_3)+o(1)$。即使第四段从未完成间隔内部开始，原真实字仍是该状态的合法字。此处不需要第四段的计数状态能恢复前三段的六状态。
+
+若 (9) 第一行有正比例起点违反某个固定误差，均匀取这些违反者，起点真值熵仍为 $H+O(1)$。全表长至多 $4H+O(1)$，在全体奇日起点上该长 $B$ 字的熵为 $o(H)$，由固定短块覆盖再送块长趋于无穷。具体地，对各偏移的划分取平均，完整短块用熵的凹性混合，固定长 $j$ 的首尾余格至多多付 $2j$ 位，混合块分布趋于给定的经验 $j$ 块律。再除以 $4H$ 后取 $j\to\infty$。条件于正比例事件仍是 $o(H)$，只需另付切口位置。用前述投影界控制类内起值数的对数并平均，就与起值熵矛盾。这给出第一行。第二行用 (8)、$U\le3c+o(1)$ 和 $D_1\le s-L$。
+
+## 5　局部重数、短块与改写稳定性
+
+令
+$$
+ \begin{aligned}
+ u(s)&amp;=\frac{A_*s-1+3r_*c+(\tfrac14+c_-)(s-L)}{\lg7},\\
+ \beta(s)&amp;=1-2p\,\Gamma(u(s)/(2p)),\qquad L\le s\le2.
+ \end{aligned}                                                   \tag{10}
+$$
+对给定 $s_0\in[L,2]$，在 $X_i\le N^{s_0+o(1)}$ 的奇输入中，读 $\ell=\lceil1.262H\rceil$ 格，任给 $\epsilon&gt;0$，除 $o(N)$ 个起点外，每个这样读到的字在**这批低日内**总出现次数至多
+$$
+                       N^{1-\beta(s_0)+\epsilon}.                \tag{11}
+$$
+对于 $s_0=2$ 批次即为所有奇输入。固定真余数、真值投影或间隔投影都可使用。下表给严格方向的值。
+
+|$s_0$|$u(s_0)$ 上界|$\beta(s_0)$ 下界|
+|---:|---:|---:|
+|2|.067877587|.6132|
+|1.997|.066502500|.6192|
+|1.976667|.057182618|.6604|
+
+证明取 (8)–(9) 同时成立的好起点，误差充分小。以 $q=\lfloor y_T\rfloor+1$ 截断首段奇偶字，记前 $q$ 位的奇重为 $k$。由 $k=p(q+y_{T+q}-y_T)+O(\lg H)$ 及二次上界，$k\le(2p+o(1))H$，严格小于 $\ell-1$。给定首 $\ell-1$ 个间隔的模 6 字，给出 $q,k$ 后，前 $k-1$ 个间隔的高位字已确定全部 $q$ 位奇偶字，包括末尾的截断。其高位和至多 $(u(s_0)+o(1))H$。即使末格恰好走完一个间隔，此处也可以放弃该格。星棒计数和 §1 遂给定长投影字的好起点数上界
+$$
+                    N^{2p\,\Gamma(u(s_0)/(2p))+o(1)} .
+$$
+这里按 $q$ 分类后各起点真值均小于 $2^q$，故奇偶字确实分离它们。各整数参数选择只有 $H^{O(1)}$ 种。上式的 $o(1)$ 按先固定误差再取极限理解。
+
+把好起点重数界中的误差定为 $\epsilon/2$。全批中超过 (11) 的字至多 $N^{\beta(s_0)-\epsilon}$ 种，因此它们覆盖的好起点数为 $o(N)$，坏起点本就只有 $o(N)$ 个。这证明 (11)。相同论证说明任意正比例低日子集迫使字种数和同一份容纳文法的规则数下指数均至少为 $\beta(s_0)$。这里“正比例”一律按全部 $N$ 个快捷日计。
+
+还有两个组合推论。
+
+* 对任意 $j\to\infty,\ j=o(H)$，汇集上述正比例子集各 $\ell$ 格窗口内的全部 $j$ 格连续子字，种数至少 $2^{(\beta(s_0)/1.262-o(1))j}$。确实，按 $j$ 格切分并允许最后一段向前重叠，整字由不超过 $\lceil\ell/j\rceil$ 个这样的子字确定。此处统计的是窗口内部的全部位置，没有要求每一小段自身达到给定升降倍率。
+* 任意改写 $o(N)$ 个投影格后，以上字种数和文法下指数仍成立，窗口按原轨道的日期选取。因各改写格至多落入 $\ell$ 个窗口，除 $o(N)$ 个起点外每窗改写 $o(\ell)$ 格。固定有限字母表上相应 Hamming 球仅 $2^{o(\ell)}$ 种。此结论允许改写者先看完整轨道。
+
+## 6　双向真升降的两端都须有复杂度
+
+取 $H_1=0,\ \pi\ge.038$，沿同一前缀子列。在任意有限批预先固定重置中，按双向升降稿 §6 的定义同时要求真值和所有真余数满足倍率。
+
+* 若 $k\to\infty,\ k=o(H)$ 且 $0\le\rho&lt;.009705$，日距至多 $k$、倍率严格超过 $2^{\rho k}$ 的两种方向各有 $\gg_\rho Nk$ 对。由 (11) 可同时舍去任何一端的例外日期，每个方向只损失 $o(Nk)$ 对。余下每一端的 $\ell$ 格投影字在全前缀均至多出现 $N^{.3868}$ 次。
+* 日距至多 $\lfloor H\rfloor$、倍率严格超过 $N^{.003}$ 时，每方向均有 $\gg NH$ 对。每一对的低端真值不超过 $N^{1.997+o(1)}$，故可同时令其 $\ell$ 格字在该低端批次内至多出现 $N^{.3808}$ 次。高端在全前缀的上界仍为 $N^{.3868}$。两种方向的归一化计数下极限不变，因为每个例外日至多接触 $2\lfloor H\rfloor$ 对。若只保留不交区间，按日期贪心也有 $\gg N/H$ 个，每个入选区间至多排除 $O(H^2)$ 对。由此子集得到的字种数和文法下指数不变。
+* 双向升降稿 §7另给超过 $.00047N$ 个快捷日满足 $y_t&lt;B=1.976667H$。对 $(B-y_t)_+$ 的增量作望远镜求和。低于阈值的偶日起步使它增加 1，低于阈值的奇日起步使它减少至多 $v+\lg(1+1/(3x_t))$，其余起步贡献非负。首末值之差及倒数误差和均为 $O(H)$。所以低偶日数至多为低奇日数的 $v$ 倍加 $O(H)$。由此有超过 $.000296 N$ 个低奇日，(11) 的第三行适用。
+
+上述双向例子只在相应参数分支未被其他条件排除时有内容。没有把高度仅为对数级的小窗当作低入口短弧稿 §11中从低入口跨越多个大尺度的真峰。若只给一条整数弧上的单次巨峰和单个低日，则既无正比例低端日期，也无同一子列的经验约束，不能据此断言投影文法达到上述幂次。
+
+常数的有理检验见 fcgs-check.py，只复核本文末端代入，没有重跑上游整数能量矩阵。
+
+### fcgs-check.py
+
+```python
+&quot;&quot;&quot;Small rational checks for fc-grammar-slope.  Python standard library only.&quot;&quot;&quot;
+from fractions import Fraction as Q
+
+def ln(x, high=False):
+    x=Q(x)
+    if not x&gt;0: raise ValueError(x)
+    if x&lt;1: return -ln(1/x,not high)
+    if x&gt;2: return ln(2,high)+ln(x/2,high)
+    t=(x-1)/(x+1)
+    # 2 atanh(t), |t|&lt;=1/3
+    v=2*sum(t**j/j for j in range(1,60,2))
+    if high: v+=2*t**61/(61*(1-t*t))
+    return v
+
+def lg(x,high=False):
+    x=Q(x)
+    if x&lt;1: return -lg(1/x,not high)
+    return ln(x,high)/ln(2,not high)
+
+p=1/lg(3)
+pl=1/lg(3,True)
+def gap(k,t,high=True):
+    # upper or lower bound for k Gamma(t/k)
+    return k*lg(1+t/k,high)+t*lg(1+k/t,high)
+
+for b,low in [(6,&#x27;.2995243&#x27;),(18,&#x27;.1314176&#x27;),(54,&#x27;.0545332&#x27;)]:
+    lo=gap(pl,(1-p)/b,False)
+    hi=gap(p,(1-pl)/b)
+    assert Q(low)&lt;lo&lt;=hi&lt;Q(low)+Q(&#x27;0.0000001&#x27;)
+    print(&#x27;cycle&#x27;,b,float(hi))
+
+E,F=Q(&#x27;1.791348&#x27;),Q(&#x27;1.531483&#x27;)
+A=(3*E+F)/12
+r=F/12-pl*lg(Q(&#x27;1.8968&#x27;)/Q(&#x27;1.66&#x27;))
+c=p*lg(&#x27;1.66&#x27;,True)
+L=Q(&#x27;1.945709&#x27;)
+assert 0&lt;F/12-p*lg(Q(&quot;1.8968&quot;)/Q(&quot;1.66&quot;),True)&lt;=r&lt;Q(&#x27;.006243&#x27;)
+for s,goal,cap in [(&#x27;2&#x27;,&#x27;.6132&#x27;,&#x27;.067877587&#x27;),(&#x27;1.997&#x27;,&#x27;.6192&#x27;,&#x27;.066502500&#x27;),(&#x27;1.976667&#x27;,&#x27;.6604&#x27;,&#x27;.057182618&#x27;)]:
+    s=Q(s)
+    u=(A*s-1+(Q(1,4)+c)*(s-L)+3*r*(2-L))/lg(7)
+    # round UP to save time in the next rational log
+    u=Q(int(u*10**9)+1,10**9)
+    assert u&lt;=Q(cap)
+    result=1-gap(Q(&#x27;1.261860&#x27;),u)
+    print(&#x27;local&#x27;,float(s),float(u),float(result))
+    assert result&gt;Q(goal)
+assert 2*p&lt;Q(&#x27;1.261860&#x27;) and pl*Q(&#x27;.00047&#x27;)&gt;Q(&#x27;.000296&#x27;)
+for pi,d,goal in [(&#x27;0&#x27;,&#x27;0&#x27;,&#x27;.6682&#x27;),(&#x27;.038&#x27;,&#x27;.009705&#x27;,&#x27;.7391&#x27;)]:
+    k=Q(&#x27;.043958&#x27;)-Q(&#x27;.302&#x27;)*Q(pi)-Q(&#x27;.03018&#x27;)*Q(d)
+    result=1-2*p*gap(Q(1),k)
+    print(&#x27;global&#x27;,pi,float(result))
+    assert result&gt;Q(goal)
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">均为必要条件；逃逸数值复算仅末端代入，依赖上游四段投影和整数证书，不给首次生效门槛。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · grammar-complexity · projected-orbits</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-entropy-remainder-drawdowns-and-nonergodicity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-entropy-remainder-drawdowns-and-nonergodicity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entry-exceptional-scales-and-binary-grammar-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entry-exceptional-scales-and-binary-grammar-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-remainder-power-pairs-and-truncated-valley-constraints/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-remainder-power-pairs-and-truncated-valley-constraints/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-window-without-readout-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-window-without-readout-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-signed-rational-orbit-grammar-and-denominator-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-signed-rational-orbit-grammar-and-denominator-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-state-gap-quotient-energy-and-average-descent/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-state-gap-quotient-energy-and-average-descent/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-transition-potential-valley-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-transition-potential-valley-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:03:18Z">2026-12-28T07:03:18Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1a65913370c1cb252b5b60d8881fba3359cbbb975cd45f55f1b9343812086335</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

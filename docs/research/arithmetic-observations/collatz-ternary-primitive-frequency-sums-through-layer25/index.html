@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primitive Ternary Frequency Sums through Layer 25 · Esythium</title>
+<meta name="description" content="Current 取几何分布参数 81/128，三进单位频率四次矩严格包围 S22 与 S25，并借含时滞的递推得全层增长率。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Primitive Ternary Frequency Sums through Layer 25</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:03:18Z">2026-12-28T07:03:18Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">取几何分布参数 81/128，三进单位频率四次矩严格包围 S22 与 S25，并借含时滞的递推得全层增长率。</p>
+<h2>Assumptions</h2><p class="plain">快捷 Collatz 相关三进概率模型，几何律独立；初始层和指数均使用原稿的明确参数。</p>
+<h2>Basis and argument</h2><p class="plain"># 三进频率按同余类整批提升的整数证书
+
+**计数量。** 取 $q=81/128,\ r=47/128$ 和独立的 $\Pr(g_i=j)=qr^j$，$j\ge0$。定义
+$$
+ Y_n=\sum_{i=0}^{n-1}3^i2^{-i-g_0-\cdots-g_i}\pmod {3^n},\qquad
+ \phi_n(t)=\mathbb E\,\mathrm e(tY_n/3^n),\qquad
+ S_n=\sum_{t\bmod 3^n,\ 3\nmid t}|\phi_n(t)|^4,
+$$
+其中二的负幂在三进单位群中解释，$\mathrm e(x)=\exp(2\pi\mathrm i x)$，$\phi_0=1$。目标是给出具体有限层的严格区间，结合保留时滞的递推求出全部层的共同增长率。原定义及第 22 层见 Fable–Song §8、§11.4。本次只据公式编程，不用原作者的相位表、源程序或原始分片。
+
+**可比较的结果。** 采用 $2^{60}$ 的定点尺度，本组第 22 层输出给出
+$$
+ .001281751984077672\le S_{22}\le .001281751984310266 .
+$$
+上界比原文定理使用的 $.001281751984545$ 小，原文 §11.4 另报的整数上界 $.001281751984196714$ 仍更小。独审及低层直接算法还给出较窄的误差包络和一份显式的低层常数。此处的意义在于核对输入，并让改变层数的影响可以独立测试。
+
+## 1　沿一条短周期推进全部提升
+
+若 $g_0&gt;0$，用几何律无记忆性，$Y_j$ 服从 $Y&#x27;_j/2$。若 $g_0=0$，则有 $1+(3/2)Y&#x27;_{j-1}$。故对单位 $u$，
+$$
+         \phi_j(2u)=r\phi_j(u)+q\,\mathrm e(2u/3^j)\phi_{j-1}(u).
+                                                                    \tag{1}
+$$
+取基准层 $b$、$D=3^b$。令 $x$ 按 $2^k\bmod D$ 前进。2 在模 $3^b$ 下有阶 $2\cdot3^{b-1}$，因为 $v_3(4^h-1)=1+v_3(h)$。前半个周期经取负给出另外一半，所以求模长时可只算 $0\le k&lt;3^{b-1}$。
+
+第 $j\le b$ 层只需维护一个数 $\phi_j(x)$。较高层 $j&gt;b$ 同时维护 $x+D u$ 的所有 $0\le u&lt;3^{j-b}$。写 $2x=x&#x27;+cD$，$c$ 为 0 或 1。设 $m=3^{j-b-1}$，$u&#x27;=2u+c\bmod 3m$。在该层 (1) 变成
+$$
+ \phi_j(x&#x27;+D u&#x27;)=r\phi_j(x+D u)
+   +\mathrm e(u&#x27;/(3m))\Big(q\,\mathrm e(x&#x27;/3^j)
+                       \phi_{j-1}(x+D(u\bmod m))\Big).
+$$
+圆括号内对 $u,u+m,u+2m$ 相同，故每三个提升只须算一次。$u&#x27;$ 是一一重排。对每个 $j\ge b$，被累加的频率恰好是该层单位群按正负配对的一整套代表。
+
+## 2　有理误差包络
+
+以下只需 $1\le j\le28$，取 $\epsilon=2^{-60}$。
+
+1. **初始状态。** 把基准半周期等分为若干连续整数段，采用取整端点。各段从首项前 257 步启动，层 0 取 1，其它层初值为零。预推 256 次，再作一次更新才记第一项。用同样初值的精确递推和真函数之差至多为 $\Pr(\operatorname{Bin}(256,q)&lt;j)$。这是因为系数模为 $r,q$，沿递推每遇到后一项就降一层，降到 0 时初值差消失。此概率由整数和核验小于 $\epsilon$。
+
+2. **原始旋转。** 相位生成器用 Machin 公式和交错级数夹出 $\lfloor10^{78}\pi\rfloor$，每个角取 $2\pi(2^i\bmod 3^j)/3^j$，参数误差小于 $3\cdot10^{-78}$。正弦余弦用指数级数至 110 次，截断误差不超过 $7^{111}/111!&lt;10^{-70}$。以 $10^{78}$ 为定点尺度逐项向下取整。第 $k$ 项的递推误差至多 $(7/k)$ 乘前项误差再加 $10^{-78}$。展开后每次误差至多放大 $e^7$，111 项的总误差仍小于 $10^{-69}$。最后按实虚部分别就近取整至 $\epsilon$，复模误差小于 $\epsilon$。
+
+3. **复数乘法。** 整数程序的每个实数乘积有符号右移 60 位，误差小于 $\epsilon$，故复数乘法的本地误差小于 $3\epsilon$。乘 $q$ 或 $r$ 按高低七位各算一份，等于乘完后向下取整，每个复数的误差小于 $2\epsilon$。
+
+4. **提升误差。** 每个旋转至多相乘 32 个原始因子，低 12 位和高位各作一张表。各表误差由 $(1+\epsilon)E+4\epsilon$ 逐项递推，两个表值再乘一次，误差小于 $180\epsilon$。假定输入各复模不超过 $1.001$，则 (1) 更新前后相对于用相同输入的精确值，误差小于 $300\epsilon$。具体地，先乘 $q$ 的相位误差小于 $(180q+2)\epsilon$，再乘旧状态，约去取整误差前的精确模至多 $1.001q$。第二个相位误差另贡献至多 $180\cdot1.001q\epsilon$，两次复乘和第一项取整至多再付 $8\epsilon$，包含误差乘误差后仍有余量。故以有限预推的精确值为参照，所有步骤的误差均不超过 $500j\epsilon$，因为
+$$
+            500jr+500(j-1)q+300\le 500j.
+$$
+参照值的模不超过 1，同时封闭了 $1.001$ 的归纳。加上边界误差，所得值 $v$ 满足 $|v-\phi_j|\le(500j+1)\epsilon$。
+
+5. **求和。** 先取 $w=\epsilon(\lfloor(\Re v)^2/\epsilon\rfloor+\lfloor(\Im v)^2/\epsilon\rfloor)$，再把 $(w/\epsilon)^2$ 精确累加为整数 $A_j$。上述范围使复乘各实分量、加减及分七位取权的中间整数均在有符号 64 位内，乘积用 128 位。$w/\epsilon&lt;2^{61}$，代表数少于 $2^{43}$，所以三肢 192 位累加器不会溢出。
+
+汇总器先检查分片编号无重无漏，再用整数平方根夹逼。令 $N_j=2\cdot3^{j-1}$，在另一半频率用已算一半的共轭扩充 $v$。由 $\ell^2$ 及 $\ell^4$ 三角不等式，
+$$
+ \begin{split}
+ \left|\|v\|_4^2-\sqrt{2\epsilon^2 A_j}\right|&amp;\le 2\epsilon \sqrt{N_j},\\
+ \left|S_j^{1/4}-\|v\|_4\right|&amp;\le (500j+1)\epsilon N_j^{1/4}.
+ \end{split}
+$$
+这些根号都是对精确有理数取向外区间。不同基准层与分片边界会改变少量取整，比较时应看严格区间是否重叠。
+
+## 3　从一个有限和得到无穷层估计
+
+记 $M_j=1+\sum_{i=1}^j S_i=\sum_{t\bmod3^j}|\phi_j(t)|^4$。层相容性给出第二个等式。$M_j/3^j$ 恰为四个独立副本满足 $Y_1&#x27;+Y_2&#x27;\equiv Y_3&#x27;+Y_4&#x27;$ 的概率，这里四份都取在第 $j$ 层。
+
+对固定 $m,n$，拆开 $Y_{m+n}=Y_m+3^m A Y_n&#x27;$，其中 $A=2^{-m-\sum_{i&lt;m}g_i}$，$Y_m$ 取几何表达给出的实际提升。按 $t=v+3^n u$ 求本原频率和，$v$ 为模 $3^n$ 的单位。对四次展开先合并 $u$，前四份必须模 $3^m$ 碰撞。给定这四份，去掉剩余相位，对 $v$ 用 Hölder。四个 $A$ 都只是各自重排单位频率，故
+$$
+                  S_{m+n}\le M_m S_n .
+$$
+
+这个不等式也见 Fable–Song 命题 8.4(d)。保留层间相隔的 $n$ 步，若 $u&gt;1$ 且 $(u-1)u^{n-1}\ge S_n$，则
+$$
+ M_j\le M_{j-1}+S_n M_{j-n},\qquad
+ M_j\le\left(\max_{0\le i&lt;n}\frac{M_i}{u^i}\right)u^j .
+$$
+第一式用 $j\ge n$，第二式归纳用于所有 $j$。因此在 $n=22$ 时 $u=1.001249$ 已足够。改用更高层时，前面的有限常数允许变化。
+
+## 4　怎样复算
+
+相位数据与有理数汇总只需 Python 3.11 标准库。整数主程序支持有 128 位整数的 C++17 编译器，也可用 x64 MSVC。下附复算程序和按层汇总的整数。只重算区间无需重新遍历全部频率。分片完整性和哈希核验需重新取得完整分片表。示例命令在程序目录运行。
+
+    python -I -B s3-check.py s3-22.out
+    python -I -B s3-check.py s3-18.out
+    c++ -O3 -std=c++17 -pthread s3-lift.cpp -o s3-lift
+    python -I -B s3-batch.py 15 22 6 48 0 48
+
+运行程序 参数依次为基准层、目标层、线程数、总分片数、首片及末片后一位。它以独占新文件模式写出结果，如目录中已有同名输出，可在干净的复算目录工作或改分片数。在 MSVC 中编译命令可取
+
+    cl.exe /nologo /std:c++17 /EHsc /O2 /utf-8 s3-lift.cpp /Fe:s3-lift.exe
+
+## 5　延伸至第 25 层
+
+第二份整数输出以第 16 层为基准，144 片均已汇总。层 16 至 22 与先前的输出逐层相容。新层的有理包围如下。
+
+| $n$ | 代表数 $3^{n-1}$ | $S_n$ 下界 | $S_n$ 上界 |
+|---:|---:|---:|---:|
+|23|31381059609|.001037410049924465|.001037410050211351|
+|24|94143178827|.000845356028259622|.000845356028619118|
+|25|282429536481|.000693620892802667|.000693620893261427|
+
+以 $u=1.0006823580631$ 代入 §3 即有 $(u-1)u^{24}\ge S_{25}$，用上表的有理上界也成立。因此 $M_j\ll u^j$ 对全部 $j$ 成立。这里用的是一条递推，表中相邻两行的比值没有外推到未知层。
+
+最后一层 $A_{25}$ 的十六进制值为 16ba8386941c23d079192df3ae2b。原文件按 CRLF 换行，SHA256 为 C510B123BD99D851871F78CF6B5A96620D292B0E32CD17D1FC3B80ACFB46C28D。文件换行格式不影响整数汇总。已有完整分片时第一行可直接复算区间。第二行会重新生成全部代表的整数和。
+
+    python -I -B s3-check.py s3-25_0_144.out
+    python -I -B s3-batch.py 16 25 6 144 0 144
+
+
+## 附录 A：已有分片的十六进制层汇总
+
+每行列出基准层、目标层、总分片数及各层的 A_j（从基准层起，十六进制）。将单个整数传给 s3-check.py 的 bounds(A_j,j) 即可复算有理包围。以下仅合并既有整数数据，完整分片可按上述程序重新生成。命令所指文件名可将批处理输出改名得到，18 层使用参数 12 18 6 8 0 8，22 层使用参数 15 22 6 48 0 48。
+
+
+- 基准层 12、目标层 18，共 8 片。
+  - 12: 1d309a822f3741d4c8f80544bc288
+  - 13: 1693846e8106163309328c0a9b12e
+  - 14: 117e6f1e91b59ea7b753d30fe2886
+  - 15: d9719b272019ee337d66340213a5
+  - 16: a9788f88e53bf5ddb7a0adc8ff70
+  - 17: 849857b03465ff1ce519531dfade
+  - 18: 6835672ec89b9477d77101dce494
+
+- 基准层 15、目标层 22，共 48 片。
+  - 15: d9719b272019f1a022ffc943c937
+  - 16: a9788f88e53bf77e14ef6349d466
+  - 17: 849857b03465fedc9e43bff1fb51
+  - 18: 6835672ec89b952709fb039bf52a
+  - 19: 524fd20c0a0112455adbad82667a
+  - 20: 41605755fa9d228d8b5164288bf6
+  - 21: 343c50f66a305f1d81bc7f5d5be2
+  - 22: 2a001d6d45ead314a735e870c391
+
+- 基准层 16、目标层 25，共 144 片。
+  - 16: a9788f88e53bf84b569966407021
+  - 17: 849857b034660051d725da16326c
+  - 18: 6835672ec89b948fc9e6dc9efef8
+  - 19: 524fd20c0a01121373526d161c0b
+  - 20: 41605755fa9d2246147d27771652
+  - 21: 343c50f66a305e7ff517c4a51b8a
+  - 22: 2a001d6d45ead2b8edb3d41cb08b
+  - 23: 21fe6d1e6921e7f9adf15d221ccd
+  - 24: 1bb35c3f709799481fa675d0c431
+  - 25: 16ba8386941c23d079192df3ae2b
+
+### s3-check.py
+
+```python
+&quot;&quot;&quot;Exact bounds from sums of s3-lift.cpp.  Python 3.11, stdlib.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from math import isqrt,comb
+from pathlib import Path
+import sys
+R=10**32
+def up(x):
+    return -(-x.numerator//x.denominator)
+def root(x):
+    y=isqrt(x.numerator*R*R//x.denominator)
+    return Q(y,R),Q(y+1,R)
+def bounds(acc,n):
+    count=2*3**(n-1)
+    e=Q(1,1&lt;&lt;60)
+    tail=Q(sum(comb(256,k)*81**k*47**(256-k) for k in range(n)),128**256)
+    assert tail&lt;e
+    err=(500*n+1)*e
+    s=Q(acc*2,1&lt;&lt;120)
+    mid=root(s)
+    d=2*e*root(Q(count))[1]
+    zlow=root(max(Q(0),mid[0]-d))[0]
+    zhigh=root(mid[1]+d)[1]
+    g=root(root(Q(count))[1])[1]*err
+    return max(Q(0),zlow-g)**4,(zhigh+g)**4
+def totals(files):
+    ref=None; ids=set()
+    for file in files:
+        lines=Path(file).read_text(encoding=&quot;ascii&quot;).splitlines()
+        tag,F,b,n,m,l,r,W=lines[0].split()
+        b,n,m,l,r=map(int,[b,n,m,l,r])
+        assert (tag,F,W)==(&#x27;S3&#x27;,&#x27;60&#x27;,&#x27;256&#x27;) and 1&lt;=b&lt;=18 and b&lt;=n&lt;=28
+        assert 1&lt;=m&lt;=3**(b-1) and 0&lt;=l&lt;r&lt;=m and len(lines)==r-l+1
+        if ref is None:
+            ref=(b,n,m); sums=[0]*(n+1)
+        assert ref==(b,n,m)
+        for i,line in enumerate(lines[1:],l):
+            v=line.split()
+            assert int(v[0])==i and len(v)==n-b+2 and i not in ids
+            ids.add(i)
+            for j,x in enumerate(v[1:],b):
+                val=int(x,16)
+                assert 0&lt;=val&lt;2**192
+                sums[j]+=val
+    assert len(ids)==ref[2]
+    return {j:sums[j] for j in range(b,n+1)}
+
+def show(x,p,q=18):
+    y=up(x*10**q) if p else int(x*10**q)
+    return &#x27;%d.%0*d&#x27;%(y//10**q,q,y%10**q)
+if __name__==&#x27;__main__&#x27;:
+    for j,a in totals(sys.argv[1:]).items():
+        lo,hi=bounds(a,j)
+        print(j,show(lo,False),show(hi,True),&#x27;sum_hex&#x27;,hex(a))
+        if j==22:
+            assert hi&lt;Q(&#x27;0.001281751984545&#x27;)
+
+```
+
+### s3-phase.py
+
+```python
+&quot;&quot;&quot;Rigorous primitive rotation data for s3-lift.cpp (Python &gt;=3.9).
+Generate stdin with python s3-phase.py &gt; s3.in, using ASCII or UTF-8.
+&quot;&quot;&quot;
+from fractions import Fraction as R
+from math import factorial
+S=10**78
+F=60
+def atan(n):
+    h=sum(R((-1)**j,(2*j+1)*n**(2*j+1)) for j in range(84))
+    return h,h+R(1,169*n**169)
+a,b=atan(5)
+c,d=atan(239)
+low,high=(16*a-4*d)*S,(16*b-4*c)*S
+pi=int(low)
+assert pi&lt;=low&lt;high&lt;pi+1
+assert R(7**111,factorial(111))&lt;R(1,10**70)
+def rotation(j,i):
+    n=3**j
+    x=2*pi*pow(2,i,n)//n
+    y=S
+    v=[0,0]
+    for k in range(111):
+        v[k%2]+=(-1 if (k&amp;2) else 1)*y
+        y=y*x//(S*(k+1))
+    return tuple((z*(1&lt;&lt;F)+S//2)//S for z in v)
+if __name__==&quot;__main__&quot;:
+    print(F,28,32)
+    for j in range(1,29):
+        for i in range(32):
+            print(*rotation(j,i))
+
+```
+
+### s3-batch.py
+
+```python
+&quot;&quot;&quot;One batch of standard-input lift sums. Requires s3-lift built in this folder.&quot;&quot;&quot;
+from pathlib import Path
+import os, subprocess, sys
+root=Path(__file__).resolve().parent
+if __name__==&quot;__main__&quot;:
+    b,n,workers,chunks,first,end=map(int,sys.argv[1:])
+    assert 0&lt;=first&lt;end&lt;=chunks
+    dest=root/(&#x27;s3-%d_%d_%d.out&#x27;%(n,first,end))
+    data=subprocess.check_output([sys.executable,root/&#x27;s3-phase.py&#x27;])
+    exe=root/(&#x27;s3-lift.exe&#x27; if os.name==&#x27;nt&#x27; else &#x27;s3-lift&#x27;)
+    extra=dict(creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name==&#x27;nt&#x27; else {}
+    with dest.open(&#x27;xb&#x27;) as f:
+        subprocess.run([exe,*map(str,[b,n,workers,chunks,first,end])],input=data,stdout=f,check=True,**extra)
+    if first==0 and end==chunks:
+        subprocess.run([sys.executable,root/&#x27;s3-check.py&#x27;,dest],check=True)
+    print(&#x27;OK&#x27;,dest.name)
+
+```
+
+### s3-lift.cpp
+
+```cpp
+// Integer fourth moments on (Z/3^n)* by simultaneous lifts. No floating arithmetic in the sums.
+// c++ -O3 -std=c++17 -pthread s3-lift.cpp -o s3-lift
+// ./s3-lift 15 22 6 48 0 48 &lt; s3.in  &gt; s3.out
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;chrono&gt;
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+#include &lt;array&gt;
+#include &lt;atomic&gt;
+#include &lt;cstdlib&gt;
+#include &lt;utility&gt;
+#ifdef _MSC_VER
+#include &lt;intrin.h&gt;
+#define INL __forceinline
+#else
+#define INL inline __attribute__((always_inline))
+#endif
+using U=uint64_t;
+using I=int64_t;
+using std::vector;
+constexpr int F=60, TM=28, LG=12, WARM=256;
+constexpr I ONE=I(1)&lt;&lt;F;
+constexpr unsigned MASK=(1u&lt;&lt;LG)-1;
+void need(bool ok){ if(!ok){ std::cerr&lt;&lt;&quot;invalid parameters or stream\n&quot;;std::exit(2); } }
+INL I mul(I x,I y){
+#ifdef _MSC_VER
+ I hi; U lo=U(_mul128(x,y,&amp;hi));
+ return I((U(hi)&lt;&lt;(64-F))|(lo&gt;&gt;F));
+#else
+ return I((__int128(x)*y)&gt;&gt;F);
+#endif
+}
+struct C { I a,b; };
+INL C operator*(C x,C y){
+ return {mul(x.a,y.a)-mul(x.b,y.b),mul(x.a,y.b)+mul(x.b,y.a)};
+}
+INL C operator+(C x,C y){ return {x.a+y.a,x.b+y.b}; }
+template&lt;int v&gt; INL I weight(I x){
+ static_assert((-3&gt;&gt;1)==-2,&quot;arithmetic right shift required&quot;);
+ return (x&gt;&gt;7)*v+(((x&amp;127)*v)&gt;&gt;7);
+}
+template&lt;int v&gt; INL C times(C x){return {weight&lt;v&gt;(x.a),weight&lt;v&gt;(x.b)};}
+struct Wide { // 192-bit nonnegative integer, little endian.
+ U a=0,b=0,c=0;
+ INL void add(C x){
+   U v=U(mul(x.a,x.a)+mul(x.b,x.b));
+#ifdef _MSC_VER
+   U h, l=_umul128(v,v,&amp;h);
+   auto carry=_addcarry_u64(0,a,l,&amp;a);
+   c+=_addcarry_u64(carry,b,h,&amp;b);
+#else
+   __uint128_t p=__uint128_t(v)*v;
+   __uint128_t t=__uint128_t(a)+U(p);
+   a=U(t); t=__uint128_t(b)+(p&gt;&gt;64)+(t&gt;&gt;64);
+   b=U(t); c+=U(t&gt;&gt;64);
+#endif
+ }
+};
+struct Table {
+ C z[32];
+ vector&lt;C&gt; lo,hi;
+ void init(vector&lt;C&gt; &amp;vec,unsigned size,int start) {
+  vec.resize(size); vec[0]={ONE,0};
+  for(unsigned d=1;d&lt;size;d*=2,++start)
+    for(unsigned k=0;k&lt;d &amp;&amp; k+d&lt;size;++k) vec[d+k]=vec[k]*z[start];
+ }
+ INL C operator()(unsigned x) const { return lo[x&amp;MASK]*hi[x&gt;&gt;LG]; }
+};
+
+int base,n,parts;
+unsigned mod,span;
+U pw[TM+1];
+Table E[TM+1];
+vector&lt;C&gt; omega[TM+1];
+using Sums=std::array&lt;Wide,TM+1&gt;;
+unsigned twopow(U k) {
+ U z=1,t=2;
+ for(;k;k&gt;&gt;=1,t=t*t%mod) if(k&amp;1) z=z*t%mod;
+ return unsigned(z);
+}
+template&lt;bool record&gt;
+INL void lift(const C* mid, const C* last, C* out, const C* om, unsigned m, C q0,unsigned carry, Wide &amp;acc){
+ const unsigned size=m*3;
+ // r, r+m, r+2m have the same preceding lower-level state.
+ for(unsigned r=0;r&lt;m;++r){
+  const C v=q0*mid[r];
+  const unsigned i=2*r+carry;
+  const unsigned j=i&lt;m?i+2*m:i-m;
+  const unsigned k=i+m;
+  const C u0=times&lt;47&gt;(last[r])+om[i]*v;
+  const C u1=times&lt;47&gt;(last[r+m])+om[j]*v;
+  const C u2=times&lt;47&gt;(last[r+2*m])+om[k]*v;
+  out[i]=u0;out[j]=u1;out[k]=u2;
+  if(record){acc.add(u0);acc.add(u1);acc.add(u2);}
+ }
+}
+Sums run(int id) {
+ unsigned lo=unsigned(U(span)*id/parts),hi=unsigned(U(span)*(id+1)/parts);
+ unsigned x=twopow((U(lo)+2*span-((WARM+1)%(2*span)))%(2*span));
+ vector&lt;C&gt; v[TM+1],w[TM+1];
+ Sums ans{};
+ for(int j=0;j&lt;=n;++j){
+  v[j].resize(j&lt;=base?1:pw[j-base]);
+  w[j].resize(v[j].size());
+ }
+ v[0][0]=w[0][0]={ONE,0};
+ for(I step=I(lo)-WARM;step&lt;hi;++step){
+  const unsigned carry=2*x&gt;=mod;
+  x=x*2-(carry?mod:0);
+  for(int j=n;j&gt;base;--j){
+   C q0=times&lt;81&gt;((E[j])(x));
+   if(step&lt;I(lo))lift&lt;false&gt;(v[j-1].data(),v[j].data(),w[j].data(),omega[j].data(),unsigned(v[j-1].size()),q0,carry,ans[j]);
+   else lift&lt;true&gt;(v[j-1].data(),v[j].data(),w[j].data(),omega[j].data(),unsigned(v[j-1].size()),q0,carry,ans[j]);
+  }
+  for(int j=base;j&gt;=1;--j)
+   w[j][0]=times&lt;47&gt;(v[j][0])+times&lt;81&gt;((E[j])(x))*v[j-1][0];
+  if(step&gt;=I(lo))ans[base].add(w[base][0]);
+  for(int j=1;j&lt;=n;++j)v[j].swap(w[j]);
+ }
+ need(x==twopow(hi-1));
+ return ans;
+}
+
+int main(int argc,char** argv){
+ auto start=std::chrono::steady_clock::now();
+ if(argc!=7){ std::cerr&lt;&lt;&quot;base n threads parts first past_last\n&quot;;return 1; }
+ base=std::atoi(argv[1]); n=std::atoi(argv[2]); int threads=std::atoi(argv[3]);
+ parts=std::atoi(argv[4]);int a=std::atoi(argv[5]),b=std::atoi(argv[6]);
+ pw[0]=1; for(int j=1;j&lt;=TM;++j)pw[j]=3*pw[j-1];
+ need(1&lt;=base&amp;&amp;base&lt;=18&amp;&amp;base&lt;=n&amp;&amp;n&lt;=TM&amp;&amp;n-base&lt;=12);
+ mod=unsigned(pw[base]); span=mod/3;
+ need(1&lt;=parts&amp;&amp;U(parts)&lt;=span&amp;&amp;parts&lt;=100000&amp;&amp;a&gt;=0&amp;&amp;a&lt;b&amp;&amp;b&lt;=parts&amp;&amp;1&lt;=threads&amp;&amp;threads&lt;=256);
+ int f,top,bits;
+ std::cin&gt;&gt;f&gt;&gt;top&gt;&gt;bits;need(f==F&amp;&amp;top==TM&amp;&amp;bits==32);
+ unsigned bound=mod&gt;pw[n-base]?mod:unsigned(pw[n-base]);
+ for(int j=1;j&lt;=n;++j){
+  for(C &amp;c:E[j].z) std::cin&gt;&gt;c.a&gt;&gt;c.b;
+  need(std::cin.good());
+  E[j].init(E[j].lo,MASK+1,0);
+  E[j].init(E[j].hi,1+((bound-1)&gt;&gt;LG),LG);
+  if(j&gt;base){
+   auto &amp;o=omega[j]; o.resize(pw[j-base]);
+   for(unsigned k=0;k&lt;o.size();++k)o[k]=(E[j-base])(k);
+  }
+ }
+ std::cout&lt;&lt;&quot;S3 &quot;&lt;&lt;F&lt;&lt;&quot; &quot;&lt;&lt;base&lt;&lt;&quot; &quot;&lt;&lt;n&lt;&lt;&quot; &quot;&lt;&lt;parts&lt;&lt;&quot; &quot;&lt;&lt;a&lt;&lt;&quot; &quot;&lt;&lt;b&lt;&lt;&quot; &quot;&lt;&lt;WARM&lt;&lt;&quot;\n&quot;;
+ std::atomic&lt;int&gt; next(a);
+ vector&lt;Sums&gt; val(b-a);
+ vector&lt;std::thread&gt; team;
+ for(int j=0;j&lt;threads;++j)team.emplace_back([&amp;]{
+   for(;;){int idx=next.fetch_add(1);if(idx&gt;=b)return;val[idx-a]=run(idx);}
+ });
+ for(auto&amp; t:team)t.join();
+ for(int k=a;k&lt;b;++k){
+  std::cout&lt;&lt;std::dec&lt;&lt;k;
+  for(int j=base;j&lt;=n;++j){
+   auto c=val[k-a][j];
+   std::cout&lt;&lt;&#x27; &#x27;&lt;&lt;std::hex&lt;&lt;c.c&lt;&lt;std::setfill(&#x27;0&#x27;)&lt;&lt;std::setw(16)&lt;&lt;c.b&lt;&lt;std::setw(16)&lt;&lt;c.a;
+  }
+  std::cout&lt;&lt;&#x27;\n&#x27;;
+ }
+ std::cerr&lt;&lt;&quot;S3 ok &quot;&lt;&lt;n&lt;&lt;&quot; &quot;&lt;&lt;a&lt;&lt;&quot; &quot;&lt;&lt;b&lt;&lt;&quot; ms=&quot;&lt;&lt;std::chrono::duration_cast&lt;std::chrono::milliseconds&gt;(std::chrono::steady_clock::now()-start).count()&lt;&lt;&quot;\n&quot;;
+}
+
+```</p>
+<h2>Limitations</h2><p class="plain">只核验所列有限层的整数证书及其概率模型递推；不证明一般轨道性质。更窄包围及显式常数见配套记录。原始完整分片需独立重建。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · finite-certificates · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-collision-sums-independent-delay-verification/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-collision-sums-independent-delay-verification/ ↗</a><a href="https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf" class="">https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:03:18Z">2026-12-28T07:03:18Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d664a510b4d7bc0b72980145b32f7af453d90646dc1bd1fa5252dde457db2ba5</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent Checks of Ternary Collision Sums and Delayed Recurrence · Esythium</title>
+<meta name="description" content="Current 几何参数 81/128 的三进碰撞概率对任意非负整数层 c 不超过 2.136(1.00068235806301/3)^c。仅用第 22 层则为 2.113(1.001248601/3)^c。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-collision-sums-independent-delay-verification/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Independent Checks of Ternary Collision Sums and Delayed Recurrence</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:03:18Z">2026-12-28T07:03:18Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">几何参数 81/128 的三进碰撞概率对任意非负整数层 c 不超过 2.136(1.00068235806301/3)^c。仅用第 22 层则为 2.113(1.001248601/3)^c。</p>
+<h2>Assumptions</h2><p class="plain">沿用前件概率模型与定点整数证书。有限低层由独立程序计算；较高层读取既有完整分片。</p>
+<h2>Basis and argument</h2><p class="plain"># 三进单位频率四次矩的独立核验
+
+本附件核查三进分层计算、整数主循环、相位表生成器、汇总器 与原定理的接口。此次只运行至第 12 层，读取既存第 18、22、25 层的完整分片，未重复大算。主稿第 22、25 层结果均通过核验。第 25 层还给出
+
+$$
+ \boxed{\displaystyle \operatorname{Coll}^{(3)}_{81/128}(c)
+ \le 2.136\,(1.00068235806301/3)^c\qquad(c=0,1,\ldots).}
+$$
+
+仅用第 22 层及以下数据时，仍有
+
+$$
+ \boxed{\displaystyle \operatorname{Coll}^{(3)}_{81/128}(c)
+ \le 2.113\,(1.001248601/3)^c\qquad(c=0,1,\ldots).}
+$$
+
+这里用到了层间隔 25 和 22 的递推，详见第 5、6 节。独立脚本为 s3x-verify.py。这份核验并未重演预印本的二进计算、对偶证书或停止时间证明。
+
+## 1　对象与正向提升
+
+沿用 Fable–Song 第 34–36 页命题 8.4 的量。设 $q=81/128,\ p=47/128$，各 $g_i$ 独立且 $\Pr(g_i=t)=qp^t$，$t\ge0$。令
+
+$$
+ Y_j=\sum_{i&lt;j}3^i 2^{-i-g_0-\cdots-g_i}\pmod{3^j},\qquad
+ \phi_j(u)=\mathbb E e^{2\pi i uY_j/3^j},\quad \phi_0=1 .
+$$
+
+四个独立副本的两两和相等模 $3^j$ 的概率乘 $3^j$ 记为 $M_j$。由正交性与模数相容性，
+
+$$
+ M_j=\sum_{u\bmod 3^j}|\phi_j(u)|^4,\qquad
+ S_j=M_j-M_{j-1}=\sum_{3\nmid u\bmod 3^j}|\phi_j(u)|^4,\qquad M_0=1 .
+$$
+
+把第一个间隔分为 $g_0&gt;0$ 与 $g_0=0$。前者用无记忆性，后者给出 $1+(3/2)Y&#x27;_{j-1}$，从而
+
+$$
+ \phi_j(2u)=p\phi_j(u)+q\exp(2\pi i\,2u/3^j)\phi_{j-1}(u).
+ \tag{1}
+$$
+
+设基层为 $B$，$D=3^B$。在每一步之前频率写成 $x+Dh$，$x$ 是旧的二幂模 $D$，$0\le x&lt;D$。设 $2x=x&#x27;+aD$，$a=0,1$。对 $j&gt;B$ 令 $m=3^{j-1-B}$，则原下标 $r,r+m,r+2m$ 的低层频率相同，$0\le r&lt;m$。新下标依次是
+
+$$
+ i=2r+a,\qquad (i-m)\bmod 3m,\qquad i+m .
+$$
+
+这三支合并是 $h\mapsto 2h+a\bmod 3m$ 的一个排列。新相位分解为 $\exp(2\pi i x&#x27;/3^j)\exp(2\pi i h&#x27;/3^{j-B})$。代码里的第二相位查表下标用的是新下标。$j\le B$ 只要用 $x&#x27;$ 取相位，旧层值均从未交换的旧数组读入。
+
+因为 $v_3(4^{3^k}-1)=k+1$，二幂模 $D$ 的阶是 $2\cdot 3^{B-1}$。每个分片 $[l,h)$ 从指数 $l-257$ 开始，先推进 256 次，再记录 $l,\ldots,h-1$；各分片合并恰好覆盖半个周期。$2^{3^{B-1}}=-1\bmod D$，另一半对应整条纤维取负，且 $\phi_j(-u)=\overline{\phi_j(u)}$。所以将记录的半边复制共轭即可为另一半构造等精度近似。无需假定逐项向下截断后的程序本身保持共轭对称。
+
+## 2　误差与字长
+
+以 $\epsilon=2^{-60}$ 为一个步长。以下界仅用于程序规定的 $1\le B\le18$、$B\le n\le28$、$n-B\le12$。所有误差均为复数绝对值，除非特别说明。
+
+1. 原相位生成器用 Machin 公式与交错级数界包住 $\pi$ 的 $10^{78}$ 倍，取整角度的误差小于 $3\cdot10^{-78}$。泰勒各级向下截断传到级数和的总误差至多 $111e^7\cdot10^{-78}$，余项至多 $7^{111}/111!&lt;10^{-70}$。最后就近舍入使每个基本旋转的复误差小于 $\epsilon$。独立脚本还认证了实际 896 项的每个坐标都是最近格点，见第 4 节。
+2. 有符号乘积右移 60 位相当于向下取整。复乘实部是两个向下值之差，误差小于 $\epsilon$，虚部误差小于 $2\epsilon$，合计小于 $\sqrt5\epsilon$。权重分解 $x=128\lfloor x/128\rfloor+(x\bmod128)$ 对负数也成立，故任意一次复权乘误差小于 $\sqrt2\epsilon$。此处依赖二补码、算术右移和编译器提供的双宽整数运算。
+3. 查表的自变量小于 $3^{18}&lt;2^{29}$。两段合计至多 29 个基本旋转，至多 30 次复乘。若子树误差为 $a,b$，父节点误差加一至多 $(1+a)(1+b)(1+3\epsilon)$。因此查表复误差至多
+
+$$
+ (1+\epsilon)^{29}(1+3\epsilon)^{30}-1 &lt;120\epsilon.
+$$
+
+4. 与同样从零边界出发的有限精确递推比较，后者的模始终至多 1。设前一步近似输入的模至多 $H=1+10^{-9}$，$P=1+120\epsilon$。固定这些输入，用准确旋转与权重作一次 (1)，实际程序相对于该运算的局部误差除以 $\epsilon$ 至多
+
+$$
+ 2q\cdot120\,PH + 3\sqrt5 + 2\sqrt2\,HP &lt;180.
+$$
+
+第一项支付两个相位的误差，第二项支付两次复乘（其中前一次误差还需乘 $P$，而 $1+P&lt;3$），最后一项支付两次权乘。基层以下只用一个相位。由 $180&lt;300q$ 以及
+
+$$
+ p\cdot300j+q\cdot300(j-1)+180&lt;300j
+$$
+
+可随时间归纳，所有层相对于有限精确递推的误差均至多 $300j\epsilon$，同时闭合 $H$ 的假设。这个界不随分片长度累积。
+
+5. 追溯有限递推中到达初始边界仍未降到第 0 层的总质量，恰由二项分布的左尾控制。对每个记录值，上界可统一取
+
+$$
+ \Pr\{\operatorname{Bin}(256,q)&lt;28\}
+ =128^{-256}\sum_{k=0}^{27}\binom{256}k81^k47^{256-k}&lt;\epsilon.
+$$
+
+于是最终点态误差为 $(300j+1)\epsilon$ 以内，原汇总器的 $(500j+1)\epsilon$ 足够。
+
+6. 实乘先用完整有符号 128 位，表项、状态及权乘的复模均小于 $1+10^{-8}$，复乘拆开后各个分量的加减仍远小于有符号 64 位允许的 $8$ 个物理单位。一个非负平方模格点整数小于 $2^{61}$，平方后小于 $2^{122}$，项数小于 $3^{28}&lt;2^{45}$，故总和小于 $2^{167}$，留出的 192 位充足。$x$ 加倍不超过 32 位无符号范围，初始化二幂和切分端点的整数乘法均在 64 位内。各线程只写各自取得的分片，表为只读。
+
+## 3　从整数总和到四次矩
+
+设 $d=2\cdot3^{j-1}$，对复制共轭后的 $d$ 个近似值 $z$，记 $v=\epsilon(\lfloor(\Re z)^2/\epsilon\rfloor+\lfloor(\Im z)^2/\epsilon\rfloor)$。程序给出的半边整数和 $A$ 满足 $s=2A\epsilon^2=\sum v^2$。有
+
+$$
+ 0\le |z|^2-v&lt;2\epsilon,\qquad
+ \sqrt s\le\|z\|_4^2\le\sqrt s+2\epsilon\sqrt d.
+$$
+
+再用 $\ell^4$ 三角不等式，令 $g=d^{1/4}(300j+1)\epsilon$，可得
+
+$$
+ \max(0,s^{1/4}-g)^4\le S_j\le
+ \left(\sqrt{\sqrt s+2\epsilon\sqrt d}+g\right)^4.
+ \tag{2}
+$$
+
+原汇总器在左端也扣除了平方模截断的影响，得到较松但安全的界。它的逐层开根采用分母 $10^{32}$ 的向外取整，独立脚本用 $10^{50}$ 分母，并直接作整数四次根。
+
+第 22 层有基高 15、48 个分片，半边和为十六进制 $\mathtt{2a001d6d45ead314a735e870c391}$。以下均向外舍入。
+
+| 方法 | 下界 | 上界 |
+|---|---:|---:|
+| 原汇总器 | 0.001281751984077672 | 0.001281751984310266 |
+| 式 (2) | 0.001281751984134967 | 0.001281751984270938 |
+
+原文第 39 页定理 8.10(ii) 采用的上界为 $0.001281751984545$，上述两行都足够。第 44 页 §11.4 另报了更紧的整数上界 $0.001281751984196714$。因此此处不能宣称超过该文原有的整数精度。
+
+## 4　独立算例和复现
+
+在同目录已有可执行文件、相位生成器及第 18、22 层两份完整输出时，执行下列命令，不启用 Python 的优化开关。若有 s3.in，则同时核验该输入。还可在命令末尾追加另一组完整分片的路径，脚本会给出各层区间并比较重叠部分。第 25 层的专用检查见第 6 节。
+
+~~~text
+py -3.11 -B s3x-verify.py
+~~~
+
+* 相位检查改用 $\pi=8\arctan(1/2)-4\arctan(1/7)$，这由正切倍角与差角公式可证。以 $10^{60}$ 为格点尺度，两个反正切各截 128 项，绝对误差均小于 129 格。把角度居中到 $[-\pi,\pi]$，用 Horner 方案求 90 次指数多项式。每一级引入的复误差小于 2 格，累计小于 $2e^4$ 格，尾项小于 $4^{91}/91!&lt;10^{-80}$。连同角度误差总计小于 $10^{-50}$。所有坐标离相应格点均严格小于半步，已留出这个误差。也核实了保存的相位表与原生成器逐整数一致。
+* 第 1 至 5 层直接计算有理概率。若上一层分子为 $a(y)$，分母为 $D_{j-1}$，令 $T=2\cdot3^{j-1}$，把 $81\cdot47^t128^{T-1-t}a(y)$ 加到 $2^{-t}(1+3y/2)\bmod 3^j$ 的分子，$0\le t&lt;T$，新分母为 $D_{j-1}(128^T-47^T)$。这是对整个等比尾求和。用分子数组的循环自卷积 $b$ 得 $M_j=3^j\sum b(x)^2/D_j^4$。从 $M_0=1$ 求差，得到如下核验值，末位向下截断。
+
+| $j$ | $S_j$ |
+|---:|---:|
+| 1 | 0.337312101824239900 |
+| 2 | 0.190114356266253119 |
+| 3 | 0.148225332450465141 |
+| 4 | 0.113128860224543937 |
+| 5 | 0.086818928942269843 |
+
+* 在 $n=5$ 分别取 $(B,\text{分片数})=(1,1),(2,2),(3,5),(4,2),(5,4)$，所有可见层的 (2) 均包含相应精确有理数。另用 Python 对每个新频率显式乘模逆 $2^{-1}$ 找回旧频率，不用三支排列。五组分片的整数逐项相同，拆开分片改用双线程后仍相同。$n=12,B=8$ 又逐位重算一次，这组已用到高 12 位以外的查表因子。
+* 在 $n=12,B=5$ 另取一次输入，补齐 6 至 11 层。既存的 $n=18,B=12$ 与 $n=22,B=15$ 分别有 8、48 个分片。不同基高会改变舍入次序，故跨基高只比较同层的认证区间，所有重叠层均有公共交集。此检查检验了分片编号、完整性、数据格式以及求和，并未证明既存输出必为某段源代码的执行结果。
+
+## 5　间隔递推与速率直线
+
+由命题 8.4(d) 的 $S_{m+n}\le M_m S_n$，若已证 $S_n\le U$，则
+
+$$
+ M_c\le M_{c-1}+U M_{c-n}\quad(c\ge n).
+$$
+
+取 $\lambda\ge1$ 满足 $(\lambda-1)\lambda^{n-1}\ge U$，再取 $K\ge\max_{0\le t&lt;n} M_t/\lambda^t$。直接归纳得到 $M_c\le K\lambda^c$。在 $n=22$，有理数 $\lambda=1.001248601$ 满足
+
+$$
+ (\lambda-1)\lambda^{21}&gt;0.001281751984545.
+$$
+
+逐项以第 4 节的有理数和式 (2) 上界累加，得 $\max_{0\le t\le21}M_t/\lambda^t\le 2.112146455640$，故本文开头的界成立。对一般层数，还可用 $S_j\le M_{j-22}S_{22}$ 补足 $23\le j\le27$，核得
+
+$$
+ M_{21}&lt;2.166225,\qquad M_{24}&lt;2.171179,\qquad M_{27}&lt;2.178024.
+$$
+
+所以对于 $1\le n\le28$，可统一取 $K=2.179$，这一项只涉及固定偏置 $q=81/128$。
+
+在命题 8.4(b) 的自由偏置估计中用 $\operatorname{Coll}^{(3)}_q(c)\le K(\lambda/3)^c$，设 $\alpha=\log_3 2$，得到适用于所有 $m\ge1,\ 0\le c\le m$ 的
+
+$$
+ e_3(m,c)\le K2^{-4m L(c/m)},\qquad
+ L(x)=x\log_2(q/\alpha)+(1-x)\log_2((1-q)/(1-\alpha))
+       +\frac{x}{4}\log_2(3/\lambda).
+$$
+
+$c=0$ 仍成立。命题 8.4(a) 允许将其用于分块并与有限多条同类线取最大。与原文 8.4(f) 直接取 $1+U$ 相比，这一替换只用到了 8.4(d) 保留的层间隔。它给出单条三进输入的改进，任何新例外集指数还要另核其余输入与优化论证。
+
+## 6　主稿与第 25 层增补核验
+
+主稿 §1 的同余类推进与本附件第 1 节的逆向检查相符。§2 的 $300\epsilon$ 单步预算和 $500j\epsilon$ 累积预算均有余量。所述代表数界在程序最高层仍满足 $3^{27}=7625597484987&lt;2^{43}$。§3 中须理解 $m\ge0,n\ge1$。四个前缀先按给定的间隔向量固定，令 $Z$ 是它们的带符号和，使用原表达式在三进整数中的值。频率 $v+3^n u$ 对 $u\bmod 3^m$ 求和恰产生 $3^m\mathbf 1_{3^m\mid Z}$。余下每个尾部系数都是模 $3^n$ 的单位，故对 $v$ 的 Hölder 界为 $S_n$。取期望后前因子正是 $M_m$，没有多余的 $3^{\pm n}$。从而主稿的递推及常数适用范围成立。
+
+在第 4 节的条件下另备第 25 层原始分片，运行
+
+~~~text
+py -3.11 -I -B s3-check.py s3-25_0_144.out
+py -3.11 -I -B s3x-verify.py s3-25_0_144.out
+~~~
+
+首行为主稿的区间复算，第二行包括本附件的独立检查。原始文件 49,597 字节，145 行，均以 CRLF 结束。文件 SHA-256 与主稿 §5 一致。独立脚本在校验摘要前把换行统一为 CRLF，便于跨系统复算。表头指定 $B=16,n=25$，144 个分片从 0 至 143 各出现一次，每行十个层值。第 16 至 22 层与第 22 层作业的同层区间均相交。最后一列的整数总和为十六进制 $\mathtt{16ba8386941c23d079192df3ae2b}$。主稿 §5 三行原区间均可重现；按式 (2) 另得
+
+| $j$ | $S_j$ 下界 | $S_j$ 上界 |
+|---:|---:|---:|
+| 23 | 0.001037410049998635 | 0.001037410050165176 |
+| 24 | 0.000845356028357780 | 0.000845356028564732 |
+| 25 | 0.000693620892935618 | 0.000693620893197150 |
+
+取主稿 $u=1.0006823580631$，直接作有理数比较得到
+
+$$
+ 2.99859\cdot 10^{-14}&lt;
+ (u-1)u^{24}-0.000693620893261427
+ &lt;2.99860\cdot 10^{-14}.
+$$
+
+故用主稿自己的较宽区间已能推出其结论。用上表较窄的上界还可取 $v=1.00068235806301$，此时 $(v-1)v^{24}\ge 0.000693620893197150$。将第 5 节所用的 $M_{22}$ 上界加上这次直接算出的第 23、24 层上界，不再用间隔 22 的外推值，得
+
+$$
+ M_{24}\le 2.169389445399,\qquad
+ \max_{0\le i&lt;25} M_i/v^i\le 2.135415743037 .
+$$
+
+取 $K=2.136$，则 $M_c\le K v^c$ 对所有整数 $c\ge0$ 成立。第 5 节的直线可以取 $\lambda=v$，也可沿用主稿较大的 $u$ 与同一个 $K$。这个结论的偏置始终为 $81/128$，且不声称相邻两层的比值给出逐层衰减。
+
+
+复算说明：完整 18、22、25 层分片按前件的生成程序和参数重建；前件附有按层汇总整数。只有完整分片才能执行本附件的编号检查及原文件 CRLF 哈希比较。
+
+### s3x-verify.py
+
+```python
+&quot;&quot;&quot;Independent audit. Only execute the lift at heights &lt;=12. Run without -O.
+
+py -3.11 -B s3x-verify.py [optional paths for ONE other complete partition]
+To include all checks in section 6 pass s3-25_0_144.out explicitly.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+from hashlib import sha256
+from math import isqrt, comb, factorial
+from pathlib import Path
+from subprocess import check_output, PIPE
+import os, sys
+
+if not __debug__:
+    raise RuntimeError(&quot;assertions required&quot;)
+root = Path(__file__).resolve().parent
+unit = 1 &lt;&lt; 60
+eps = F(1, unit)
+scale = 10**60
+
+
+def arc(d):
+    assert (257*d**257) &gt; scale
+    return sum((-1)**j * (scale//((2*j+1)*d**(2*j+1))) for j in range(128))
+
+
+def check_input(data):
+    # pi = 8 atan(1/2) - 4 atan(1/7), unrelated to the generator&#x27;s identity.
+    pi = 8*arc(2)-4*arc(7)
+    assert 4**91*10**80 &lt; factorial(91)
+    a = list(map(int, data.split()))
+    assert a[:3] == [60,28,32] and len(a) == 3 + 2*28*32
+    z = {}
+    for j in range(1,29):
+        n = 3**j
+        for i in range(32):
+            x = ((1 &lt;&lt; i) + n//2) % n - n//2
+            t = (2*pi*x)//n
+            assert abs(t) &lt; 4*scale
+            # exp(i t) via Horner.
+            c,s = scale,0
+            for k in range(90,0,-1):
+                c,s = scale + (-t*s)//(scale*k), (t*c)//(scale*k)
+            offset = 3 + 2*((j-1)*32+i)
+            pair = tuple(a[offset:offset+2])
+            for coord,approx in zip(pair,(c,s)):
+                assert 2*(abs(coord*scale-unit*approx)+unit*10**10) &lt; scale
+            z[j,i] = pair
+    return z
+
+
+def exact(height):
+    # Probability masses with a common denominator, then cyclic convolution.
+    a,den,previous = [1],1,F(1)
+    out = []
+    for j in range(1,height+1):
+        n = 3**j
+        T = 2*n//3
+        b = [0]*n
+        for y,r in enumerate(a):
+            if not r:
+                continue
+            x = (1+3*pow(2,-1,n)*y) % n
+            w = r*81*128**(T-1)
+            for t in range(T):
+                b[x] += w
+                x = (x+n*(x % 2))//2
+                w = w*47//128
+        den *= 128**T-47**T
+        assert sum(b) == den
+        a = b
+        c = [0]*n
+        for x,p in enumerate(a):
+            if p:
+                for y,r in enumerate(a):
+                    if r:
+                        c[(x+y)%n] += p*r
+        m = F(n*sum(v*v for v in c),den**4)
+        out.append(m-previous)
+        previous = m
+    return out
+
+
+def mul(x,y):
+    a,b = x
+    c,d = y
+    return (a*c//unit-b*d//unit,a*d//unit+b*c//unit)
+
+
+def weight(v,x):
+    return (v*x[0]//128,v*x[1]//128)
+
+
+def scalar(z,B,N,parts):
+    # Pull back each new frequency through 2^{-1}, without triplets or carries.
+    assert B &lt;= N &lt;= 12
+    def rot(j,x):
+        value = [(unit,0),(unit,0)]
+        for i in range(x.bit_length()):
+            if x &gt;&gt; i &amp; 1:
+                value[i//12] = mul(value[i//12],z[j,i])
+        return mul(*value)
+    m = 3**B
+    for shard in range(parts):
+        a,b = [m//3*r//parts for r in (shard,shard+1)]
+        sums = [0]*(N+1)
+        old = {}
+        for step in range(a-256,b):
+            x = pow(2,step,m)
+            new = {}
+            for j in range(1,N+1):
+                mod = 3**j
+                phase = weight(81,rot(j,x))
+                for u in range(x % mod,mod,m):
+                    v = (u+mod*(u%2))//2
+                    r = weight(47,old.get((j,v),(0,0)))
+                    prev = old.get((j-1,v%(mod//3)),(0,0)) if j&gt;1 else (unit,0)
+                    t = mul(phase,prev)
+                    if j&gt;B:
+                        t = mul(rot(j-B,u//m),t)
+                    h,k = new[j,u] = (r[0]+t[0],r[1]+t[1])
+                    if step&gt;=a and j&gt;=B:
+                        sums[j] += (h*h//unit+k*k//unit)**2
+            old = new
+        yield tuple(sums[B:])
+
+
+def gridrt(x,k):
+    # directed integer roots on a 50-place grid
+    grid = 10**50
+    y = x.numerator * grid**k // x.denominator
+    assert k in (2,4)
+    t = isqrt(y) if k==2 else isqrt(isqrt(y))
+    assert t**k &lt;= y &lt; (t+1)**k
+    return F(t,grid), F(t+1,grid)
+
+
+def bounds(n,acc):
+    # The dropped real and imaginary square remainders are nonnegative.
+    count = 2*3**(n-1)
+    s = 2*acc*eps**2
+    r = gridrt(F(count),4)[1]
+    g = r*(300*n+1)*eps
+    lower = max(F(0),gridrt(s,4)[0]-g)
+    upper = gridrt(gridrt(s,2)[1]+2*r*r*eps,2)[1]+g
+    return lower**4, upper**4
+
+
+def decimals(a,b):
+    return &quot;%d .. %d *10^-18&quot; % (a*10**18//1,-((-b*10**18)//1))
+
+
+def read(blocks):
+    shards,ref = {},None
+    for block in blocks:
+        lines = block.decode(&quot;ascii&quot;).splitlines()
+        tag,f,B,N,m,a,b,w = lines[0].split()
+        B,N,m,a,b = map(int,(B,N,m,a,b))
+        assert (tag,f,w) == (&quot;S3&quot;,&quot;60&quot;,&quot;256&quot;)
+        assert 1 &lt;= B &lt;= 18 and B &lt;= N &lt;= min(B+12,28)
+        assert 0 &lt;= a &lt; b &lt;= m &lt;= min(100000,3**(B-1))
+        assert ref in (None,(B,N,m)) and len(lines) == b-a+1
+        ref = (B,N,m)
+        for k,line in enumerate(lines[1:],a):
+            ix,*v = line.split()
+            assert int(ix)==k and k not in shards and len(v)==N-B+1
+            assert all(33&lt;=len(s)&lt;=48 and all(c in &#x27;0123456789abcdef&#x27; for c in s) for s in v)
+            shards[k] = tuple(int(s,16) for s in v)
+    assert set(shards) == set(range(m))
+    return B,[shards[i] for i in range(m)]
+
+
+def check_saved(paths):
+    B,rows = read([p.read_bytes() for p in paths])
+    out = {}
+    for n,col in enumerate(zip(*rows),B):
+        out[n] = bounds(n,sum(col))
+        print(n,hex(sum(col)),decimals(*out[n]))
+    return out
+
+
+def main():
+    assert sum(comb(256,k)*81**k*47**(256-k) for k in range(28))*unit &lt; 128**256
+    assert (1+eps)**29*(1+3*eps)**30 &lt; 1+120*eps
+    assert 2*F(81,128)*120*(1+120*eps)*(1+F(1,10**9))+3*F(224,100)+2*F(142,100)*(1+F(1,10**9))*(1+120*eps) &lt; 180 &lt; 300*F(81,128)
+    generated = check_output([sys.executable,root/&#x27;s3-phase.py&#x27;])
+    data = (root/&#x27;s3.in&#x27;).read_bytes() if (root/&#x27;s3.in&#x27;).exists() else generated
+    z = check_input(data)
+    assert generated.split()==data.split()
+    print(&quot;all 896 rotations certified nearest&quot;)
+    truth = exact(5)
+    for j,x in enumerate(truth,1):
+        print(&quot;physical&quot;,j,decimals(x,x))
+    exe = root/(&#x27;s3-lift.exe&#x27; if os.name==&#x27;nt&#x27; else &#x27;s3-lift&#x27;)
+    for B,m in ((1,1),(2,2),(3,5),(4,2),(5,4)):
+        def run(a,b,t):
+            return check_output([exe,*map(str,(B,5,t,m,a,b))],input=data,stderr=PIPE)
+        _,rows = read([run(0,m,1)])
+        assert rows == list(scalar(z,B,5,m))
+        if m&gt;1:
+            assert rows == read([run(1,m,2),run(0,1,2)])[1]
+        for j,col in enumerate(zip(*rows),B):
+            lo,hi = bounds(j,sum(col))
+            assert lo &lt;= truth[j-1] &lt;= hi
+        print(&quot;match&quot;,B,5,m)
+    small = {}
+    for B in (5,8):
+        block = check_output([exe,str(B),&#x27;12&#x27;,&#x27;1&#x27;,&#x27;1&#x27;,&#x27;0&#x27;,&#x27;1&#x27;],input=data,stderr=PIPE)
+        _,rows = read([block])
+        if B==8:
+            assert rows == list(scalar(z,8,12,1))
+        for j,total in enumerate(rows[0],B):
+            lo,hi = bounds(j,total)
+            if j in small:
+                assert max(lo,small[j][0])&lt;=min(hi,small[j][1])
+            small[j] = (lo,hi)
+            print(&quot;bridge&quot;,B,j,decimals(lo,hi))
+    assert small[5][0] &lt;= truth[4] &lt;= small[5][1]
+    A = check_saved([root/&#x27;s3-18.out&#x27;])
+    D = check_saved([root/&#x27;s3-22.out&#x27;])
+    if len(sys.argv)&gt;1:
+        other = check_saved([Path(file) for file in sys.argv[1:]])
+    else:
+        other = {}
+    for j in small.keys() | A.keys() | D.keys() | other.keys():
+        ranges = [arr[j] for arr in (small,A,D,other) if j in arr]
+        assert max(a for a,b in ranges) &lt;= min(b for a,b in ranges)
+    assert F(&#x27;0.001281751984134967&#x27;) &lt;= D[22][0] &lt;= D[22][1] &lt;= F(&#x27;0.001281751984270938&#x27;)
+    levels = [F(1)]+truth+[small[j][1] for j in range(6,12)]+[A[j][1] for j in range(12,15)]+[D[j][1] for j in range(15,23)]
+    for j in range(23,28):
+        levels.append(D[22][1]*sum(levels[:j-21]))
+    for j,lim in ((21,&#x27;2.166225&#x27;),(24,&#x27;2.171179&#x27;),(27,&#x27;2.178024&#x27;)):
+        v = sum(levels[:j+1])
+        assert v &lt; F(lim)
+        print(&quot;M upper&quot;,j,-((-v*10**12)//1),&quot;*10^-12&quot;)
+    assert sum(levels) &lt; F(&#x27;2.179&#x27;)
+    lam = F(&#x27;1.001248601&#x27;)
+    assert (lam-1)*lam**21 &gt; F(&#x27;0.001281751984545&#x27;) &gt;= D[22][1]
+    K = max(sum(levels[:j+1])/lam**j for j in range(22))
+    assert K &lt;= F(&#x27;2.112146455640&#x27;)
+    print(&quot;K22 upper with delay&quot;,-((-K*10**12)//1),&quot;*10^-12&quot;)
+    if len(sys.argv)==2 and Path(sys.argv[1]).name==&#x27;s3-25_0_144.out&#x27;:
+        raw = Path(sys.argv[1]).read_bytes()
+        crlf = b&#x27;\r\n&#x27;.join(raw.splitlines())+b&#x27;\r\n&#x27;
+        assert sha256(crlf).hexdigest().upper() == &#x27;C510B123BD99D851871F78CF6B5A96620D292B0E32CD17D1FC3B80ACFB46C28D&#x27;
+        assert raw.splitlines()[0]==b&#x27;S3 60 16 25 144 0 144 256&#x27;
+        _,rows = read([raw])
+        assert sum(row[-1] for row in rows)==0x16ba8386941c23d079192df3ae2b
+        u = F(&#x27;1.0006823580631&#x27;)
+        margin = (u-1)*u**24-F(&#x27;.000693620893261427&#x27;)
+        assert F(&#x27;2.99859e-14&#x27;) &lt; margin &lt; F(&#x27;2.99860e-14&#x27;)
+        for j,lo,hi in ((23,&#x27;.001037410049998635&#x27;,&#x27;.001037410050165176&#x27;),
+                        (24,&#x27;.000845356028357780&#x27;,&#x27;.000845356028564732&#x27;),
+                        (25,&#x27;.000693620892935618&#x27;,&#x27;.000693620893197150&#x27;)):
+            assert F(lo)&lt;=other[j][0]&lt;=other[j][1]&lt;=F(hi)
+        v = F(&#x27;1.00068235806301&#x27;)
+        assert (v-1)*v**24 &gt;= F(&#x27;.000693620893197150&#x27;) &gt;= other[25][1]
+        early = levels[:23]+[other[j][1] for j in (23,24)]
+        K25,t = max((sum(early[:j+1])/v**j,j) for j in range(25))
+        print(&quot;M24 direct upper&quot;,-((-sum(early)*10**12)//1),&quot;*10^-12&quot;)
+        print(&quot;K25 upper with delay&quot;,-((-K25*10**12)//1),&quot;*10^-12 at index&quot;,t)
+        assert sum(early) &lt;= F(&#x27;2.169389445399&#x27;)
+        assert K25 &lt;= F(&#x27;2.135415743037&#x27;)
+    print(&quot;PASS&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+
+```</p>
+<h2>Limitations</h2><p class="plain">独立内部核验只直接运行至第 12 层，未重新遍历第 18、22、25 层的频率；高层误差传播、累加与递推分别审查。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · finite-certificates · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/ ↗</a><a href="https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf" class="">https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:03:18Z">2026-12-28T07:03:18Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2e146dc187e5ebc31f6a9bb7d61aeae62771640c4830d77395c6ef4b7c2d9047</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
