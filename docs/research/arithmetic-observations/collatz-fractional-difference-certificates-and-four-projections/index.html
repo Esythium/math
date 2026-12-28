@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fractional Difference Certificates and Four Projections · Esythium</title>
+<meta name="description" content="Current 两字分数阶整数验证支持 $8/3$ 等阶数。列出两种模数多行及不同模数交叉配对，四投影实例给零熵时除次线性日外超过 $N^{2.00038}$ 的必要限制。另给 $5/2,12/5$ 独立证书，保留各输入权重。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fractional-difference-certificates-and-four-projections/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Fractional Difference Certificates and Four Projections</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">两字分数阶整数验证支持 $8/3$ 等阶数。列出两种模数多行及不同模数交叉配对，四投影实例给零熵时除次线性日外超过 $N^{2.00038}$ 的必要限制。另给 $5/2,12/5$ 独立证书，保留各输入权重。</p>
+<h2>Assumptions</h2><p class="plain">固定表、统一入态与有理权的有限递推，四投影实际应用另需多列计数和四字证书。</p>
+<h2>Basis and argument</h2><p class="plain"># 分数阶差表示数的有理证书与四投影
+
+本稿对多列同格稿使用的 $q=2k/(k-1)$ 给出直接的两字分数阶上界。$\lg$ 以 2 为底，$\alpha=\lg3,\ p=1/\alpha$；$k$ 只表示投影数。沿用任意间隔表稿的二状态表。每份表指定各次奇输入到下一次奇输入之间的日数奇偶，偶间隔记表 1。读 0 翻转自由或强制状态，读 1 只允许从自由态出发，消耗一格，按表 0 或 1 转为自由或强制。有限表任意延长，末尾状态不限。
+
+## 1　接口
+
+给定日长 $l$、奇重 $j$、入态及一份表，设所耗 $j$ 格中有 $b$ 枚表 1。以任意合法子集的起值余类组成 $S\subset\mathbb Z/2^l\mathbb Z$，令
+$$
+ r_S(t)=\#\{(x,y)\in S^2:x-y=t\},\qquad
+ D_q(S)=\sum_t r_S(t)^q.
+$$
+快捷 Collatz 每一步的反式 $X=(2X&#x27;-w)3^{-w},\ w\in\{0,1\}$ 保证长 $l$ 的每个日字恰对应一个模 $2^l$ 的起值类。以截距组成 $S$ 同样可用，因为固定 $j$ 后截距和起值只差单位乘法。对短片保留这三项资料不需假设表平稳。以下上界均有
+$$
+       \lg D_q(S)\le E_q l-2q\lg z_q\,(j-pl)-2q\lg\lambda_q\,b+O(1).
+                                                                         \tag{1}
+$$
+所有常数对表、片长和入态一致。实数幂只取非负数的幂。
+
+## 2　两字递推与有限表
+
+允许左右两边有不同的表和入态。每份合法字有权 $z_q^j\lambda_q^b$，以 $f,g$ 表示两侧的权函数。定义
+$$
+ R(t)=\sum_{3^u x-y=t} f(x)g(y),\qquad
+ P_l(a)=\left(\sum_{t\equiv a\bmod M} R(t)^q\right)^{1/q}
+ \quad(l\ge \lg M).
+$$
+这里 $u\in\mathbb Z$ 是完整的相对指数，等式在模 $2^l$ 下。两边分别记入态和下一枚表 1 前的 0 数截到 $K$，一直没有 1 时记 $K$。不耗表就保持距离。耗一格时，距离为 0 则转强制态、可任选后继距离；距离属于 $1,\ldots,K-1$ 则转自由态并减一；距离为 $K$ 则转自由态并可选 $K-1,K$。每一侧首日读 0 权为 1，读 1 权为 $z_q$，若距离为 0 则再乘 $\lambda_q$。
+
+取 $M=2^m,\ D=M/2,\ m\ge3$。有限坐标 $J$ 由两侧小状态、$a\bmod M,u\bmod D$ 构成。左右首日读 $w,v$，除自身合法性还须 $w-v\equiv a\bmod2$。对两种提升 $\epsilon=0,1$，新坐标取
+$$
+       u&#x27;=u+v-w,\qquad
+       a&#x27;=\big(3^v(a+M\epsilon)+3^{u&#x27;}w-v\big)/2\bmod M .
+$$
+这来自代入反式后乘 $3^v$，分子总为偶数。因 $3^D=1\bmod 2M$，可用截断指数。记首日权为 $q_X(w),q_Y(v)$，置
+$$
+ [\Phi(V)(J)]^q=\max_{\rm 后继距离}
+   \sum_{\epsilon=0}^1\left(\sum_{w,v} q_X(w)q_Y(v)\,V(J&#x27;)\right)^q .        \tag{2}
+$$
+固定表时，每侧的潜在后继距离可在所有提升与分支中共用。对每一种提升，每对首日读数下真差的步长 $2M$ 变成 $3^vM$，是指定高位间的双射。Minkowski 对每个提升内的各首日分支取范数，随后才把两份 $q$ 次幂相加，故 $P_{l-1}\le CV$ 一致蕴涵 $P_l\le C\Phi(V)$。
+
+若 $\Phi(V)^q\le\rho V^q$ 逐格成立，且 $V=0$ 的坐标沿全部分支至多走 $h_0$ 步就无路，则 $P_{m+h_0}\le C_0 V$ 一致成立。用 $u=0$、同一表和入态，归纳后对各 $a$ 求 $q$ 次幂和。只保留给定 $j$ 及给定子集的字对，得到 (1)，其中 $E_q\ge\lg\rho-2qp\lg z_q$。短于基例的片并入常数。无论 $\lambda_q$ 是否小于 1 都合法。短片的截距拼接保持 $D_q$ 的次乘性，因低位差固定后，各对低位字只使高位差表示数函数平移，再用 $\ell^q$ 的三角不等式即可。
+
+## 3　分数次幂的整数复核
+
+程序使用原两字核的后继坐标，另建分数阶验证。试向量用
+$$
+ \|(x,y)\|_q=\max(x,y)\left(1+
+    \big(\min(x,y)/\max(x,y)\big)^q\right)^{1/q}
+$$
+在 $[0,1]$ 分成 4096 格线性插值，零向量单列。每轮归一化后把最终浮点向量乘 $2^{38}$ 并就近取整，得到整数 $V$。该步骤只寻找证人，无需浮点误差假设。
+
+设 $f_0$ 为 $z_q,\lambda_q$ 两分母之积。对每一正格、每一份潜在后继距离和提升，算
+$$
+    T_\epsilon=\sum_{w,v}\big(f_0q_X(w)\big)\big(f_0q_Y(v)\big)V(J&#x27;),
+    \qquad i_\epsilon=\left\lceil
+                    \frac{2^{19}T_\epsilon}{f_0^2V(J)}\right\rceil.
+$$
+若 $q=A/B$，对 $0\le i\le 4\cdot 2^{19}$ 建非负整数上界 $L_i$，要求
+$$
+                    L_i^B\,2^{19A}\ge i^A\,2^{30B}.                  \tag{3}
+$$
+试值可从浮点向上取整出发。逐项先约去共同 2 幂，再用五个无符号 64 位字按整数乘法比较，若不足则将 $L_i$ 递增重查，$L_0=0$。即使试值略大也只会放宽上界。因此
+$$
+          \rho=\frac1{2^{30}}\max_{J,V(J)&gt;0,\ \rm 后继距离}
+                       (L_{i_0}+L_{i_1})
+$$
+足以推出 (2) 的上界。零格另由程序依层排空，只有每个可能分支已在严格较早的一层被消除才允许标空。若无初始路可走，第一层便可消除。
+
+实用三组 $(A,B)$ 为 $(8,3),(5,2),(12,5)$。程序断言 $V\le2^{39}$，整数权不超过 1000，每个提升至多两支，故 $T_\epsilon&lt;2^{60}$。左移及整除使用两字无符号 128 位整数。各 $i&lt;2^{22}, L_i&lt;2^{38}$，约去 2 幂后 (3) 的右侧至多 253 位，左侧至多 $190+78=268$ 位。五字乘法保留每步进位，出界由断言报错。编译时不得定义 NDEBUG。控制台中迭代的 e 和 ap 均为诊断值。正式证书取最后一行的 num、den，另以有理脚本从整数比值检查所有对数上界和斜率条件。
+
+## 4　实际的分数阶行
+
+这里 $q=8/3,\ \lambda_q=5/6,\ K=6$，总格数 $2M^2(K+1)^2$，分母统一为 $2^{30}$。两个 $M=512$ 的正、负号试值共用 255 轮，两个 $M=1024$ 的试值共用 240 轮。各行只保留末轮整数上界。表中最后一列已扣除奇重 $pl$ 的费用。
+
+|$M$|$z_q$|整数分子|正格最小值|$E_q$ 上界|记录|
+|---:|---:|---:|---:|---:|---|
+|512|33/25|9442313635|17978641|1.788700|a|
+|512|37/25|13841258980|1145152|1.785045|b|
+|1024|80/61|9221601487|10337940|1.786030|a|
+|1024|100/67|14292668292|432806|1.790395|b|
+
+两种模数分别有 3417604、13696512 个零格，排空深度为 9、10。复算在 tenq 目录进行，使用带断言的 x64 MSVC，单个较大试值的两条双精度向量合计约 1.65 GB，验证前释放第二条。下面命令依次单独运行，不需并发。
+
+~~~powershell
+.\build.cmd
+.\lagq.exe 9 6 255 3 1.32 .833333333333 8 3 33 25 5 6
+.\lagq.exe 9 6 255 3 1.48 .833333333333 8 3 37 25 5 6
+.\lagq.exe 10 6 240 3 1.311475409836 .833333333333 8 3 80 61 5 6
+.\lagq.exe 10 6 240 3 1.492537313433 .833333333333 8 3 100 67 5 6
+~~~
+
+前四个参数为 $\lg M,K$、轮数和线程数；再给两个浮点搜索参数；最后六个为 $q,z_q,\lambda_q$ 的精确分子分母。原型中的滞后循环按实次范数改写。若只给到 $q$，则只搜索不验证。不同编译环境可能找到不同向量，应以复算的实际整数比值为准。脚本读的是随稿记录，若需要改成新记录应相应更换路径。
+
+**同模数两行无法只凭中间权重判断。** 对照四字稿的 $M_2=128,\lambda_2=32/25$、$z_2=7/5,17/10$。定义 $R,d$ 如下节。上表前两行给出的组合上界约 $5.00072146$、斜率差 $1.89349684$。后两行的斜率差提高到 $2.00210254$，组合上界却变为约 $5.00574183$。这些都是特定证书给出的结果，不构成不可能性结论。改变 $z_q$ 和 $M$ 的影响不能从这两组分离。
+
+## 5　非同模数的搭配过线
+
+保持 $\lambda_2=32/25$。取第 4 节的 $z_{q,-}=80/61,\ z_{q,+}=37/25$，两者的模数分别为 1024 和 512。四次能量模数为 128，统一单位 $2^{25}$，用以下三行。
+
+|$z_2$|轮数|top|bot|$E_2$ 严格上界|记录|
+|---|---:|---:|---:|---:|---|
+|139/100|180|2485284168007680|11038355|1.547330|已完成的第一行|
+|7/5|180|4443452006541312|19411480|1.545115|十段参数|
+|171/100|420|2189655894319416|5764178|1.547593|本稿新参数|
+
+第一份日志只用在第一条 CERT 处完整结束的行，不用文件尾未完成的参数。第三行调用原四支整数程序，按其最大比值法核验。新参数及标量复算命令如下，仍在 tenq 目录。若需重建 cert.exe，见四支证书 §§2–3。
+
+~~~powershell
+..\h1four\cert.exe 128 3 171 100 32 25 420 1
+py -3.11 -I -B check.py
+~~~
+
+下降线取前两条对数界的 $.7,.3$ 凸组合，回升线用第三条。换言之
+$$
+   z_{2,-}=(139/100)^{.7}(7/5)^{.3},\qquad z_{2,+}=171/100.
+$$
+这里没有把插值后的权重假装成又跑过的参数。设
+$$
+ \begin{aligned}
+ R&amp;=\tfrac32\max\{.7(1.547330)+.3(1.545115)+1.786030,\ 
+                                  1.547593+1.785045\},\\
+ c_\pm&amp;=\tfrac32(4\log_3 z_{2,\pm}+\tfrac{16}3\log_3 z_{q,\pm}),\quad
+ c=c_-,\quad d=c_+-c_-,\\
+ \gamma&amp;=6\lg(32/25)+8\lg(5/6).
+ \end{aligned}
+$$
+因 $(32/25)^{12}(5/6)^{16}&gt;1$，去权后保留表 1 奖励。两条线均有
+$$
+ \tfrac32(\lg D_2+\lg D_{8/3})\le Rl-c_\pm(\alpha j-l)-\gamma b+O(1).
+$$
+有理比较给
+$$
+            R=4.99904325&lt;4.999044,\quad c&lt;3.785,\quad d&gt;2.00011,
+             \quad\gamma&gt;.03258.
+$$
+由此 $d&gt;2R/5$，$10/R&gt;2.00038$。代入多列同格稿 §4，取 $k=4,m=14,r=10$，所有回升费用非正。按该稿或十段稿的去低日论证，若 $H_1=0$，则沿同一经验子列除 $o(N)$ 个日期以外真值超过 $N^{2.00038}$。例如直接用多列同格稿 (15)，取 $\beta=2.00038$ 时 $\beta R/10&lt;1$，所以可取充分小的固定正 $\delta$ 使 $\beta F_*&lt;1$。代 $H_1=0$ 即得所述结论。此数值是给四投影方法的独立实例，十段稿已有更大的阈值。
+
+另两份严格数值取 $M=256,K=6,\lambda_q=5/6$，仅作为独立的分数阶行，不能从每阶单条线推出两侧斜率条件。
+
+|$q$|$z_q$|分子，分母 $2^{30}$|$E_q$ 严格上界|
+|---|---:|---:|---:|
+|5/2|17/12|10632000756|1.722482|
+|12/5|43/30|10287714848|1.687299|
+
+~~~powershell
+.\lagq.exe 8 6 155 3 1.416666666667 .833333333333 5 2 17 12 5 6
+.\lagq.exe 8 6 155 3 1.433333333333 .833333333333 12 5 43 30 5 6
+~~~
+
+若改为 $\lambda_2=5/4$，在 $q=8/3$ 时有 $(5/4)^{12}(5/6)^{16}&lt;1$，所以第 4 节两行不能直接在这套权重下免除表 1 成本。此处只使用表中明确列出的有限核验及上游计数引理，不以数值搜索断言参数最优。
+
+### tenq/lagq.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+
+// Fast trial norm. Only integer verification below is used in the bounds.
+constexpr int bins=4096;
+double table[bins+1],Q;
+inline double cb(double x) {return x;}
+inline double cube_sum(double x,double y){
+    double a=max(x,y), b=min(x,y); if(!b)return a;
+    double f=b*(double)bins/a;
+    int i=min((int)f,bins-1);
+    return a*(table[i]+(f-i)*(table[i+1]-table[i]));
+}
+inline double approxroot(double x) {return x;}
+#include &lt;intrin.h&gt;
+using Z=unsigned long long;
+struct Natural {
+    Z v[5]={1,0,0,0,0};
+    void multiply(Z x) {
+        Z carry=0;
+        for(int i=0;i&lt;5;i++){
+            Z h;
+            Z low=_umul128(v[i],x,&amp;h);
+            v[i]=low+carry;
+            carry=h+(v[i]&lt;low);
+        }
+        assert(!carry);
+    }
+    void shift(int t) {
+        assert(t&gt;=0);
+        while(t&gt;=62){multiply(1ull&lt;&lt;62);t-=62;}
+        multiply(1ull&lt;&lt;t);
+    }
+};
+bool dominates(Z i,Z j,int a,int b){
+    // (j/2^30)^b &gt;= (i/2^19)^a
+    Natural L,R;
+    for(int t=0;t&lt;b;t++)L.multiply(j);
+    for(int t=0;t&lt;a;t++)R.multiply(i);
+    L.shift(max(0,19*a-30*b));R.shift(max(0,30*b-19*a));
+    for(int t=4;t&gt;=0;t--)if(L.v[t]!=R.v[t])return L.v[t]&gt;R.v[t];
+    return true;
+}
+vector&lt;Z&gt; tab;
+void make_table(int a,int b){
+    assert(2*b&lt;a&amp;&amp;a&lt;=3*b&amp;&amp;b&gt;=2&amp;&amp;b&lt;=7&amp;&amp;a&lt;=16);
+    tab.resize((4ull&lt;&lt;19)+1);tab[0]=0;
+    for(Z i=1;i&lt;tab.size();i++){
+        double val=pow(double(i)/(1ull&lt;&lt;19),Q)*(1ull&lt;&lt;30);
+        assert(val&gt;=0 &amp;&amp; val&lt; (1ull&lt;&lt;38));
+        Z j=(Z)ceil(val);
+        while(!dominates(i,j,a,b))++j;
+        assert(j&lt;(1ull&lt;&lt;38));
+        tab[i]=j;
+    }
+}
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;tab.size());
+    return v;
+}
+void verify(const vector&lt;double&gt;&amp; V,int M,int K,int zn,int zd,int ln,int ld){
+ using LL=int64_t;const int D=M/2,G=K+1,B=2*G,F=B*B;
+ assert(zn&gt;=1&amp;&amp;zd&gt;=1&amp;&amp;ln&gt;=1&amp;&amp;ld&gt;=1&amp;&amp;zn&lt;=100&amp;&amp;zd&lt;=100&amp;&amp;ln&lt;=100&amp;&amp;ld&lt;=100);
+ const Z f=zd*ld, q=zn*ld, q1=zn*ln;
+ assert(max(max(f,q),q1)&lt;=1000);
+ vector&lt;Z&gt; X(V.size());Z low=1ull&lt;&lt;38;
+ for(size_t i=0;i&lt;X.size();++i){
+    assert(V[i]&gt;=0&amp;&amp;V[i]&lt;=2);
+    X[i]=(Z)llround(V[i]*(1ull&lt;&lt;38));
+    assert(X[i]&lt;=(1ull&lt;&lt;39));
+    bool dead=(i/F%M%2==1&amp;&amp;i/B%B&gt;=G&amp;&amp;i%B&gt;=G);
+    if(dead){assert(X[i]==0);}else if(X[i]){low=min(low,X[i]);}
+ }
+ vector&lt;Z&gt;pk(D);vector&lt;int&gt;pw(D);pw[0]=1;
+ for(int i=1;i&lt;D;i++)pw[i]=pw[i-1]*3%(2*M);
+ assert(pw.back()*3%(2*M)==1);
+ auto after=[G,K]/* separator */(int s,int w,int k){
+     if(w==0)return (s+G)%(2*G);
+     if(s==0)return G+k;
+     if(s==K)return K-1+k;
+     return s-1;
+ };
+ auto opts=[K]/* separator */(int s){if(s==0)return K+1;return (s==K)?2:1;};
+ vector&lt;unsigned char&gt; dead(X.size());
+ size_t remain=0;
+ for(size_t h=0;h&lt;X.size();h++)if(!X[h])++remain;
+ printf(&quot;zero_count=%llu\n&quot;,(Z)remain);
+ for(int iter=1;remain&gt;0&amp;&amp;iter&lt;=24;iter++){
+   size_t before=remain;
+   for(size_t h=0;h&lt;X.size();h++)if(!X[h]&amp;&amp;!dead[h]){
+     int d=(int)(h/F/M),a=(h/F)%M,s=(h/B)%B,b=h%B;bool clear=true;
+     for(int i=0;i&lt;opts(s);++i)for(int j=0;j&lt;opts(b);++j)
+       for(int e=0;e&lt;2;e++)for(int w=0;w&lt;2-s/G;++w){
+         int v=(a+w)%2;if(b&gt;=G&amp;&amp;v)continue;
+         int g=(d+v-w+D)%D,na=((v?3:1)*(a+M*e)+pw[g]*w-v)/2%M;
+         size_t ix=((size_t)g*M+na)*F+after(s,w,i)*B+after(b,v,j);
+         if(!dead[ix]||dead[ix]&gt;=iter)clear=false;
+       }
+     if(clear){dead[h]=iter;--remain;}
+   }
+   printf(&quot;depth=%d remain=%llu\n&quot;,iter,(Z)remain);fflush(stdout);
+   if(before==remain)break;
+ }
+ assert(remain==0);
+ #pragma omp parallel for schedule(static)
+ for(int d=0;d&lt;D;++d){
+   Z best=0;
+   for(int a=0;a&lt;M;++a)for(int s=0;s&lt;B;++s)for(int b=0;b&lt;B;++b){
+      size_t h=((size_t)d*M+a)*F+s*B+b;
+      if(X[h]==0)continue;
+      for(int i=0;i&lt;opts(s);++i)for(int j=0;j&lt;opts(b);++j){
+         Z val=0;
+         for(int e=0;e&lt;2;e++){
+            Z term=0;
+            for(int w=0;w&lt;2-s/G;++w){
+               int v=(a+w)%2;if(b&gt;=G&amp;&amp;v)continue;
+               int g=(d+v-w+D)%D;
+               int newa=((v?3:1)*(a+M*e)+pw[g]*w-v);
+               assert(newa%2==0&amp;&amp;newa&gt;=0);
+               size_t ix=((size_t)g*M+(newa/2)%M)*F+after(s,w,i)*B+after(b,v,j);
+               Z k1=w?(s?q:q1):f,k2=v?(b?q:q1):f;
+               term+=X[ix]*k1*k2;
+            }
+            val+=tab[raise_ratio(term,X[h]*f*f)];
+         }
+         best=max(best,val);
+      }
+   }
+   pk[d]=best;
+ }
+ Z v=*max_element(pk.begin(),pk.end());
+ printf(&quot;certificate M=%d K=%d z=%d/%d l=%d/%d states=%llu min=%llu num=%llu den=%llu exp=%.12f\n&quot;,M,K,zn,zd,ln,ld,(Z)X.size(),low,v,1ull&lt;&lt;30,log2((double)v)-30-2*Q*log(double(zn)/zd)/log(3.));fflush(stdout);
+}
+
+int main(int argc,char**argv){
+ if(argc!=9 &amp;&amp; argc!=13)return 2;
+ int num=atoi(argv[7]),den=atoi(argv[8]);
+ Q=(double)num/den;
+ printf(&quot;moment q=%d/%d &quot;,num,den);fflush(stdout);
+ assert(Q&gt;2.0&amp;&amp;Q&lt;3.0);
+ for(int i=0;i&lt;=bins;i++)table[i]=pow(1+pow((double)i/bins,Q),1/Q);
+ int m=atoi(argv[1]),k=atoi(argv[2]),steps=atoi(argv[3]),th=atoi(argv[4]);
+ double z=atof(argv[5]),l=atof(argv[6]);
+ if(m&lt;3||m&gt;12||k&lt;1||k&gt;10||steps&lt;1||th&lt;1||th&gt;3||!(z&gt;0&amp;&amp;z&lt;5&amp;&amp;l&gt;0&amp;&amp;l&lt;5))return 3;
+ int M=1&lt;&lt;m,D=M/2, G=k+1,B=2*G,F=B*B;size_t N=(size_t)M*D*F;
+ if (N&gt;190000000) return 4;omp_set_num_threads(th);
+ vector&lt;double&gt;V(N,1), W(N);
+ vector&lt;int&gt;p(D);p[0]=1;
+ for(int d=1;d&lt;D;d++)p[d]=3*p[d-1]%(2*M);
+ assert(k&gt;0&amp;&amp;m&gt;=3&amp;&amp;p[D-1]*3%(2*M)==1);
+ struct Head{int a,b;double w;int u;};
+ vector&lt;Head&gt;I(G);
+ for(int i=0;i&lt;G;i++)I[i]={(i==0?G:i-1),i==0?2*G:(i==k?G:i),i==0?z*l:z,i};
+ auto clock0=chrono::steady_clock::now();
+ double peak=0,hi=0;
+ for(int it=1;it&lt;=steps;it++){
+   hi=0;peak=0;
+   vector&lt;double&gt;pk(D),ht(D);
+   #pragma omp parallel for schedule(static)
+   for(int d=0;d&lt;D;d++){
+     double &amp;peak=pk[d], &amp;hi=ht[d];
+     const size_t X=d*M,u=(d+D-1)%D,v=(d+1)%D;
+     for(int t=0;t&lt;M;t+=2){
+       size_t i=X+t/2,j=X+(3*t+p[d]-1)/2%M;
+       auto a=&amp;V[i*F],aa=&amp;V[(i^(M/2))*F],b=&amp;V[j*F],bb=&amp;V[(j^(M/2))*F];
+       i=v*M+(3*(t+1)-1)/2%M;j=u*M+(t+1+p[u])/2%M;
+       auto c=&amp;V[i*F],cc=&amp;V[(i^(M/2))*F],e=&amp;V[j*F],ee=&amp;V[(j^(M/2))*F];
+       auto w=&amp;W[(X+t)*F],r=w+F;
+       for(auto h:I)for(auto f:I){
+         int ij=h.u*B+f.u;
+         double w0=0,w1=0,w2=0,w3=0;
+         for(int x=h.a;x&lt;h.b;x++){
+           int ei=x*B+f.u;
+           w2=max(w2,cube_sum(e[ei],ee[ei]));
+           for(int y=f.a;y&lt;f.b;y++){
+             int ci=h.u*B+y,bj=x*B+y;
+             w3=max(w3,cube_sum(c[ci],cc[ci]));
+             w0=max(w0,cube_sum(a[ij+G*B+G]+h.w*f.w*b[bj],aa[ij+G*B+G]+h.w*f.w*bb[bj]));
+             w1=max(w1,cube_sum(f.w*c[ci+G*B]+h.w*e[ei+G],f.w*cc[ci+G*B]+h.w*ee[ei+G]));
+           }
+         }
+         w[ij]=w0;w[ij+G]=cube_sum(a[ij+G*B],aa[ij+G*B]);
+         w[ij+G*B]=cube_sum(a[ij+G],aa[ij+G]);w[ij+G*B+G]=cube_sum(a[ij],aa[ij]);
+         r[ij]=w1;r[ij+G]=cb(h.w)*w2;r[ij+G*B]=cb(f.w)*w3;r[ij+G*B+G]=0;
+       }
+       for(int h=0;h&lt;2*F;h++)peak=max(peak,w[h]);
+       if(it%40==0||it==steps)for(int h=0;h&lt;2*F;h++)if(w[h])hi=max(hi,w[h]/cb(V[(X+t)*F+h]));
+     }
+   }
+   peak=*max_element(pk.begin(),pk.end());hi=*max_element(ht.begin(),ht.end());
+   if(it%40==0||it==steps){
+     double seconds=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-clock0).count();
+     printf(&quot;m=%d k=%d z=%.9g l=%.9g it=%d e=%.10f ap=%.10f sec=%.3f\n&quot;,m,k,z,l,it,Q*log2(hi)-2*Q*log(z)/log(3.),Q*log2(peak)-2*Q*log(z)/log(3.),seconds);fflush(stdout);
+   }
+   V.swap(W); double inv=1/peak;
+   #pragma omp parallel for
+   for(int64_t j=0;j&lt;(int64_t)N;j++)V[j]=approxroot(V[j]*inv);
+ }
+ if(argc==13){W.clear();W.shrink_to_fit();make_table(num,den);verify(V,M,k,atoi(argv[9]),atoi(argv[10]),atoi(argv[11]),atoi(argv[12]));}
+}
+
+~~~
+
+
+### tenq/check.py
+
+~~~python
+&quot;&quot;&quot;Rational checks of post-processing. No witness generation, no floating-point decisions.&quot;&quot;&quot;
+from pathlib import Path
+from fractions import Fraction as Q
+from runpy import run_path
+import re
+here=Path(__file__).resolve().parent
+lg=run_path(str(here.parent/&#x27;rt-odd-diff-analytic.py&#x27;))[&#x27;logs&#x27;]
+A,B=lg(3)
+def weight(z,w):
+    lo,hi=lg(z)
+    assert z&gt;=1
+    return (w*lo/B,w*hi/A)
+def exact(log,num,den,z,lam):
+    t=(here/log).read_text(encoding=&#x27;utf-8-sig&#x27;)
+    assert t.startswith(&#x27;moment q=%d/%d &#x27;%(num,den))
+    s=t.splitlines()[-1]
+    assert s.startswith(&#x27;certificate&#x27;) and &#x27;remain=0\n&#x27; in t
+    vals=dict(tok.split(&#x27;=&#x27;) for tok in s.split()[1:])
+    assert Q(vals[&#x27;z&#x27;])==z and Q(vals[&#x27;l&#x27;])==lam
+    assert int(vals[&#x27;min&#x27;])&gt;0 and int(vals[&#x27;den&#x27;])==2**30
+    assert int(vals[&#x27;states&#x27;])==2*int(vals[&#x27;M&#x27;])**2*(1+int(vals[&#x27;K&#x27;]))**2
+    R=Q(int(vals[&#x27;num&#x27;]),int(vals[&#x27;den&#x27;]))
+    E=lg(R)[1]-weight(z,2*Q(num,den))[0]
+    print(log,R, float(E))
+    return E
+def e2(z,t,b):
+    return lg(Q(t,b*33554432))[1]-weight(z,4)[0]
+def pair(z,w,zm,zp,Z,W,T,maxR,lower):
+    q=Q(8,3)
+    s=Q(3,2)
+    E1,E2=Z
+    u,v=W
+    G=s*max(E1+u,E2+v)
+    d=s*(weight(w/z,4)[0]+weight(zp/zm,2*q)[0])
+    c=s*(weight(z,4)[0]+weight(zm,2*q)[0])
+    b=s*(4*lg(Q(32,25))[0]+2*q*lg(Q(5,6))[0])
+    print(T,&#x27;R&#x27;,float(G),&#x27;c&#x27;,float(c),&#x27;d&#x27;,float(d),&#x27;b&#x27;,float(b),&#x27;10/R&#x27;,float(10/G))
+    assert Q(32,25)**12 * Q(5,6)**16&gt;1 and b&gt;0
+    if maxR is not None: assert G&lt;Q(maxR)
+    assert d&gt;Q(lower)
+    return G,c,d,b
+def main():
+    z,w=Q(7,5),Q(17,10)
+    e=e2(z,4443452006541312,19411480),e2(w,2200606598650740,5882757)
+    print(&#x27;D2&#x27;,*[float(x) for x in e])
+    assert e[0]&lt;Q(&#x27;1.545115&#x27;) and e[1]&lt;Q(&#x27;1.546768&#x27;)
+    zm,zp=Q(33,25),Q(37,25)
+    G=[exact(&#x27;9k6&#x27;+side+&#x27;.log&#x27;,8,3,zz,Q(5,6)) for side,zz in zip(&#x27;ab&#x27;,(zm,zp))]
+    pair(z,w,zm,zp,e,G,&#x27;512&#x27;,None,&#x27;1.89&#x27;)
+    zm,zp=Q(80,61),Q(100,67)
+    G=[exact(&#x27;10k6&#x27;+side+&#x27;.log&#x27;,8,3,zz,Q(5,6)) for side,zz in zip(&#x27;ab&#x27;,(zm,zp))]
+    pair(z,w,zm,zp,e,G,&#x27;1024&#x27;,None,&#x27;2.0021&#x27;)
+    Gup=exact(&#x27;9k6b.log&#x27;,8,3,Q(37,25),Q(5,6))
+    E139=e2(Q(139,100),2485284168007680,11038355)
+    assert E139&lt;Q(&#x27;1.547330&#x27;)
+    line=(here/&#x27;171.log&#x27;).read_text(encoding=&#x27;utf-8-sig&#x27;).splitlines()[-1]
+    assert line.startswith(&quot;CERT M=128 z=171/100 lambda=32/25 cap=134217728 unit=33554432 &quot;)
+    E171=e2(Q(171,100),int(line.split()[6][4:]),int(line.split()[7][4:]))
+    print(&#x27;E139,E171&#x27;,float(E139),float(E171))
+    w=Q(171,100); zp=Q(37,25)
+    t=Q(7,10)
+    slope=t*weight(Q(139,100),4)[1]+(1-t)*weight(z,4)[1]
+    d=Q(3,2)*(weight(w,4)[0]-slope+weight(zp/zm,Q(16,3))[0])
+    c=Q(3,2)*(slope+weight(zm,Q(16,3))[1])
+    R=Q(3,2)*max(G[0]+t*E139+(1-t)*e[0],Gup+E171)
+    bonus=6*lg(Q(32,25))[0]+8*lg(Q(5,6))[0]
+    print(&quot;mixed&quot;, float(R),float(c),float(d),float(bonus),float(10/R))
+    assert d&gt;Q(&#x27;2.00011&#x27;) and R&lt;Q(&#x27;4.999044&#x27;) and bonus&gt;Q(&#x27;.03258&#x27;)
+    assert 10/R&gt;Q(&#x27;2.00038&#x27;) and E171&lt;Q(&#x27;1.547593&#x27;) and G[0]&lt;Q(&#x27;1.786030&#x27;) and Gup&lt;Q(&#x27;1.785045&#x27;)
+    assert c&lt;Q(&#x27;3.785&#x27;)
+    assert Q(3,2)*max(Q(&#x27;1.786030&#x27;)+t*Q(&#x27;1.547330&#x27;)+(1-t)*Q(&#x27;1.545115&#x27;),Q(&#x27;1.547593&#x27;)+Q(&#x27;1.785045&#x27;))&lt;Q(&#x27;4.999044&#x27;)
+    for file,a,b,zz in [(&#x27;q5.log&#x27;,5,2,Q(17,12)),(&#x27;q6.log&#x27;,12,5,Q(43,30))]:
+        assert exact(file,a,b,zz,Q(5,6))&lt;Q(&quot;1.722482&quot; if a==5 else &quot;1.687299&quot;)
+if __name__==&#x27;__main__&#x27;:main()
+
+~~~
+
+
+### tenq/9k6a.log
+
+~~~text
+moment q=8/3 m=9 k=6 z=1.32 l=0.833333333 it=40 e=1.8012259530 ap=1.8008530065 sec=7.995
+m=9 k=6 z=1.32 l=0.833333333 it=80 e=1.7931369915 ap=1.7931369500 sec=16.318
+m=9 k=6 z=1.32 l=0.833333333 it=120 e=1.7910232275 ap=1.7910232032 sec=24.231
+m=9 k=6 z=1.32 l=0.833333333 it=160 e=1.7899480597 ap=1.7899480459 sec=31.056
+m=9 k=6 z=1.32 l=0.833333333 it=200 e=1.7892867038 ap=1.7892867029 sec=38.807
+m=9 k=6 z=1.32 l=0.833333333 it=240 e=1.7888385360 ap=1.7888385323 sec=46.598
+m=9 k=6 z=1.32 l=0.833333333 it=255 e=1.7887056974 ap=1.7887056918 sec=49.358
+zero_count=3417604
+depth=1 remain=206340
+depth=2 remain=173572
+depth=3 remain=124420
+depth=4 remain=95748
+depth=5 remain=67076
+depth=6 remain=45572
+depth=7 remain=24260
+depth=8 remain=10180
+depth=9 remain=0
+certificate M=512 K=6 z=33/25 l=5/6 states=25690112 min=17978641 num=9442313635 den=1073741824 exp=1.788699673036
+
+~~~
+
+
+### tenq/9k6b.log
+
+~~~text
+moment q=8/3 m=9 k=6 z=1.48 l=0.833333333 it=40 e=1.8013471137 ap=1.8013468053 sec=7.008
+m=9 k=6 z=1.48 l=0.833333333 it=80 e=1.7903907726 ap=1.7903907294 sec=14.199
+m=9 k=6 z=1.48 l=0.833333333 it=120 e=1.7874161390 ap=1.7874161204 sec=21.962
+m=9 k=6 z=1.48 l=0.833333333 it=160 e=1.7861307991 ap=1.7861307900 sec=28.550
+m=9 k=6 z=1.48 l=0.833333333 it=200 e=1.7854832274 ap=1.7854832226 sec=34.994
+m=9 k=6 z=1.48 l=0.833333333 it=240 e=1.7851345309 ap=1.7851345283 sec=41.507
+m=9 k=6 z=1.48 l=0.833333333 it=255 e=1.7850473834 ap=1.7850473812 sec=43.817
+zero_count=3417604
+depth=1 remain=206340
+depth=2 remain=173572
+depth=3 remain=124420
+depth=4 remain=95748
+depth=5 remain=67076
+depth=6 remain=45572
+depth=7 remain=24260
+depth=8 remain=10180
+depth=9 remain=0
+certificate M=512 K=6 z=37/25 l=5/6 states=25690112 min=1145152 num=13841258980 den=1073741824 exp=1.785044993671
+
+~~~
+
+
+### tenq/10k6a.log
+
+~~~text
+moment q=8/3 m=10 k=6 z=1.31147541 l=0.833333333 it=40 e=1.8018696586 ap=1.7988363194 sec=22.420
+m=10 k=6 z=1.31147541 l=0.833333333 it=80 e=1.7901882027 ap=1.7901881539 sec=44.819
+m=10 k=6 z=1.31147541 l=0.833333333 it=120 e=1.7880674468 ap=1.7880674310 sec=65.679
+m=10 k=6 z=1.31147541 l=0.833333333 it=160 e=1.7870471305 ap=1.7870471217 sec=84.418
+m=10 k=6 z=1.31147541 l=0.833333333 it=200 e=1.7864388111 ap=1.7864387930 sec=103.829
+m=10 k=6 z=1.31147541 l=0.833333333 it=240 e=1.7860347537 ap=1.7860347531 sec=127.192
+zero_count=13696512
+depth=1 remain=851456
+depth=2 remain=720384
+depth=3 remain=523776
+depth=4 remain=409088
+depth=5 remain=294400
+depth=6 remain=208384
+depth=7 remain=123136
+depth=8 remain=66816
+depth=9 remain=26096
+depth=10 remain=0
+certificate M=1024 K=6 z=80/61 l=5/6 states=102760448 min=10337940 num=9221601487 den=1073741824 exp=1.786029438153
+
+~~~
+
+
+### tenq/10k6b.log
+
+~~~text
+moment q=8/3 m=10 k=6 z=1.49253731 l=0.833333333 it=40 e=1.8110688812 ap=1.8096435466 sec=23.196
+m=10 k=6 z=1.49253731 l=0.833333333 it=80 e=1.7960685352 ap=1.7959715718 sec=45.281
+m=10 k=6 z=1.49253731 l=0.833333333 it=120 e=1.7927299716 ap=1.7926745578 sec=70.317
+m=10 k=6 z=1.49253731 l=0.833333333 it=160 e=1.7913999387 ap=1.7913663728 sec=95.838
+m=10 k=6 z=1.49253731 l=0.833333333 it=200 e=1.7907499156 ap=1.7907310696 sec=117.501
+m=10 k=6 z=1.49253731 l=0.833333333 it=240 e=1.7904000406 ap=1.7903888771 sec=138.204
+zero_count=13696512
+depth=1 remain=851456
+depth=2 remain=720384
+depth=3 remain=523776
+depth=4 remain=409088
+depth=5 remain=294400
+depth=6 remain=208384
+depth=7 remain=123136
+depth=8 remain=66816
+depth=9 remain=26096
+depth=10 remain=0
+certificate M=1024 K=6 z=100/67 l=5/6 states=102760448 min=432806 num=14292668292 den=1073741824 exp=1.790394143888
+
+~~~
+
+
+### tenq/q5.log
+
+~~~text
+moment q=5/2 m=8 k=6 z=1.41666667 l=0.833333333 it=40 e=1.7314136993 ap=1.7314134948 sec=1.498
+m=8 k=6 z=1.41666667 l=0.833333333 it=80 e=1.7252776063 ap=1.7252775572 sec=3.175
+m=8 k=6 z=1.41666667 l=0.833333333 it=120 e=1.7233895971 ap=1.7233895651 sec=4.866
+m=8 k=6 z=1.41666667 l=0.833333333 it=155 e=1.7224987910 ap=1.7224987806 sec=6.377
+zero_count=851856
+depth=1 remain=49040
+depth=2 remain=40848
+depth=3 remain=28560
+depth=4 remain=21392
+depth=5 remain=14224
+depth=6 remain=8848
+depth=7 remain=3520
+depth=8 remain=0
+certificate M=256 K=6 z=17/12 l=5/6 states=6422528 min=19306866 num=10632000756 den=1073741824 exp=1.722481981086
+
+~~~
+
+
+### tenq/q6.log
+
+~~~text
+moment q=12/5 m=8 k=6 z=1.43333333 l=0.833333333 it=40 e=1.6943643016 ap=1.6943640953 sec=1.600
+m=8 k=6 z=1.43333333 l=0.833333333 it=80 e=1.6895283650 ap=1.6895283359 sec=3.285
+m=8 k=6 z=1.43333333 l=0.833333333 it=120 e=1.6880288738 ap=1.6880288600 sec=4.987
+m=8 k=6 z=1.43333333 l=0.833333333 it=155 e=1.6873120060 ap=1.6873119980 sec=6.543
+zero_count=851856
+depth=1 remain=49040
+depth=2 remain=40848
+depth=3 remain=28560
+depth=4 remain=21392
+depth=5 remain=14224
+depth=6 remain=8848
+depth=7 remain=3520
+depth=8 remain=0
+certificate M=256 K=6 z=43/30 l=5/6 states=6422528 min=18619882 num=10287714848 den=1073741824 exp=1.687298179989
+
+~~~
+
+
+### tenq/171.log
+
+~~~text
+M=128 D=64 cores=3 triples=33841 size=69306368 t=0.059
+START M=128 z=171/100 lambda=32/25 tilt=1.953349243 t=0.189
+r=1 E=3.766307225 lo=-inf scale=52.6972733 t=0.414
+r=10 E=1.648151268 lo=1.452190508 scale=11.8229961 t=2.464
+r=20 E=1.583367695 lo=1.538833727 scale=11.583703 t=4.823
+r=30 E=1.569739689 lo=1.542506327 scale=11.4859943 t=7.328
+r=40 E=1.563067069 lo=1.543284287 scale=11.4367857 t=9.603
+r=50 E=1.559124579 lo=1.543667426 scale=11.4078732 t=11.952
+r=60 E=1.556602826 lo=1.543840279 scale=11.3892212 t=14.399
+r=70 E=1.554894795 lo=1.543920865 scale=11.3765793 t=16.815
+r=80 E=1.553679575 lo=1.543983569 scale=11.3674831 t=19.214
+r=90 E=1.552770962 lo=1.544034113 scale=11.3606234 t=21.674
+r=100 E=1.552064290 lo=1.544086327 scale=11.3552942 t=24.108
+r=110 E=1.551500906 lo=1.544143786 scale=11.3510218 t=26.497
+r=120 E=1.551039805 lo=1.544204344 scale=11.347518 t=28.994
+r=130 E=1.550655236 lo=1.544258942 scale=11.3445911 t=31.696
+r=140 E=1.550330033 lo=1.544286599 scale=11.3421106 t=34.417
+r=150 E=1.550051083 lo=1.544310917 scale=11.3399782 t=37.010
+r=160 E=1.549808135 lo=1.544332375 scale=11.3381214 t=39.577
+r=170 E=1.549595465 lo=1.544352879 scale=11.3364897 t=42.256
+r=180 E=1.549407115 lo=1.544372429 scale=11.3350458 t=44.813
+r=190 E=1.549239506 lo=1.544388165 scale=11.3337612 t=47.370
+r=200 E=1.549089541 lo=1.544401993 scale=11.3326073 t=49.890
+r=210 E=1.548953881 lo=1.544415822 scale=11.331562 t=52.473
+r=220 E=1.548830618 lo=1.544427027 scale=11.3306131 t=55.116
+r=230 E=1.548717846 lo=1.544435610 scale=11.3297424 t=57.731
+r=240 E=1.548614850 lo=1.544442763 scale=11.3289471 t=60.325
+r=250 E=1.548519721 lo=1.544448485 scale=11.3282137 t=62.825
+r=260 E=1.548432459 lo=1.544453492 scale=11.3275375 t=65.224
+r=270 E=1.548351159 lo=1.544456353 scale=11.3269119 t=67.458
+r=280 E=1.548276057 lo=1.544459929 scale=11.3263302 t=69.783
+r=290 E=1.548206200 lo=1.544464697 scale=11.3257885 t=72.118
+r=300 E=1.548140397 lo=1.544470658 scale=11.3252811 t=74.344
+r=310 E=1.548079123 lo=1.544477334 scale=11.3248062 t=76.617
+r=320 E=1.548021426 lo=1.544484963 scale=11.3243589 t=78.917
+r=330 E=1.547967066 lo=1.544493546 scale=11.3239393 t=81.175
+r=340 E=1.547915806 lo=1.544502606 scale=11.3235407 t=83.390
+r=350 E=1.547867646 lo=1.544512143 scale=11.3231688 t=85.612
+r=360 E=1.547822108 lo=1.544522633 scale=11.3228149 t=87.723
+r=370 E=1.547778954 lo=1.544533600 scale=11.3224802 t=89.878
+r=380 E=1.547737708 lo=1.544544806 scale=11.3221617 t=91.897
+r=390 E=1.547698845 lo=1.544556489 scale=11.3218594 t=94.070
+r=400 E=1.547662129 lo=1.544568886 scale=11.3215723 t=96.217
+r=410 E=1.547626366 lo=1.544581284 scale=11.3213005 t=98.327
+r=420 E=1.547592988 lo=1.544594159 scale=11.3210373 t=100.419
+CERT M=128 z=171/100 lambda=32/25 cap=134217728 unit=33554432 top=2189655894319416 bot=5764178 E=1.547592891431 t=101.967
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">阶段有限证书与演绎推导待复核，不以有限搜索断言最优。附重算代码和主要小日志，不附大向量。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">certificate · collatz · fractional-moment</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-pair-recurrence-integer-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-pair-recurrence-integer-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-projection-higher-difference-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-projection-higher-difference-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-four-word-parameter-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-four-word-parameter-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-projections-without-peak-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-projections-without-peak-height/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>5447bd69b60cfe8c23400ec96fab3a0318e6985a4eb34178762f7e5a6ac29c2a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

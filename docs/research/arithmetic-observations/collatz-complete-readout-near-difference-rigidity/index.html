@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigidity of Near Differences in Complete True-Orbit Readouts · Esythium</title>
+<meta name="description" content="Current 把完整读数碰撞扩展为近差。在倒数和条件下删去 $o(N)$ 日后，任意两枚容许近读数的截去高位完全相等，读数差即真差。任意高度时对三档距离与差值幂次亦成立，其中较强两档使用额外访问界。另给区间访问及同表字典接口。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-complete-readout-near-difference-rigidity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Rigidity of Near Differences in Complete True-Orbit Readouts</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">把完整读数碰撞扩展为近差。在倒数和条件下删去 $o(N)$ 日后，任意两枚容许近读数的截去高位完全相等，读数差即真差。任意高度时对三档距离与差值幂次亦成立，其中较强两档使用额外访问界。另给区间访问及同表字典接口。</p>
+<h2>Assumptions</h2><p class="plain">固定正整数逃逸，允许有界商的完整读数、相应窗口倒数和条件或局部访问输入，三档量词分别按正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 从完整相位到近读数的真差刚性
+
+这里专门问一个由截断引起的问题。两个读数未必相等，却可能相差很小。这个小差能否由截去的两份高位相互抵消而产生？以下结果把绝对误差从 0 放宽到一个发散的幂次，在统一保留集上说明**近读数必须给出真差**。讨论一条固定正整数逃逸，不设任何高度上界。没有排空逃逸分支。
+
+## 1　结论
+
+$X_i$ 为快捷轨道第 $i$ 个奇输入日的正整数，$\lg=\log_2$。固定 $C\ge0$，每一日同时允许
+$$
+ R_i=X_i\bmod 2^{m_i},\quad
+ m_i\in\mathbb Z_{\ge0},\quad m_i\ge\lg X_i-C,\qquad
+ U_i=X_i-R_i.
+$$
+可有零商，可看完整轨后在不同日期任意选择不同层。包括原始行与任意固定多个真重置，参见完整相位稿 §1。这里 $N$ 计奇日，所有时间跨度也按奇日计。
+
+**窗口定理。** 若一段连续 $N$ 个奇日中
+$$
+             \sum_i 1/X_i\ll N^{-3/4}\lg^{-8}(2N),                 \tag{1}
+$$
+可一次删掉 $o(N)$ 日，使余下不同日期的任意两枚允许读数同时满足
+$$
+  |R_i-R_j|\le N^{3/4}/\lg^6(2N)
+                  \quad\Longrightarrow\quad
+  U_i=U_j,\qquad R_i-R_j=X_i-X_j .                                \tag{2}
+$$
+即便只要求 $|R_i-R_j|/\min(X_i,X_j)\le1/(N\lg^6(2N))$，结论仍成立。窗口起点可动。若 $X_i\gg i^{7/4}\lg^8(2i)$，则整条前缀上有同样结论，先保留 $[\tau N,N)$ 再令 $\tau\downarrow0$ 即可。
+
+**任意高度。** 在任意连续 $N$ 个奇日内，可以一次删去 $o(N)$ 日，使余下任意两日及许可读数同时满足
+$$
+  0&lt;|i-j|\le N^\beta,\qquad |R_i-R_j|\le N^\gamma
+         \quad\Longrightarrow\quad U_i=U_j,\quad R_i-R_j=X_i-X_j . \tag{3}
+$$
+以下每一行独立适用。
+
+| $\beta$ | $\gamma$ | 输入 |
+|---:|---:|---|
+| $.58$ | $.4349$ | 仅用初等全轨访问和相位稿的指数和 |
+| $.58873$ | $.4415$ | 访问复核 (A) 的 $.931420$ |
+| $.58938$ | $.4420$ | 若采用全轨访问 $X^{.9289+o(1)}$ |
+
+最后一行保留为带输入推论，本文没有复核 $.9289$ 的上游证明。三行均不要求上界、正下指数、间隔表零熵或实轨处于同一高度层。对第 1 行，例如一枚真实近读数与另一枚相差 $N^{.43}$，若在足够近的奇日窗内且两天都属于保留集，这个差只能来自真值本身。不能由本稿推出不同真值一定相差这么多。
+
+## 2　证明窗口定理
+
+写 $X_j=2^{n_j+\theta_j}$，$n_j\in\mathbb Z$，$0\le\theta_j&lt;1$。奇日时钟给出
+$$
+    \theta_{j+1}=\theta_j+\lg3+\lg(1+1/(3X_j))\pmod1 .
+$$
+使用完整相位稿 (P3) 的近似版本。两组 $\lg3$ 旋转，初相任意，两组相位误差总变差均为 $O(N^{-3/4}\lg^{-8}(2N))$。在固定内区间上，以二阶导数绝对值有正下界的固定光滑函数 $f$ 连接两组相位，容差 $o(1/(N\lg^5(2N)))$ 时，第二组中能找到第一组见证的日期只有 $o(N)$ 个。该输入的 (P7) 用离散傅里叶保留了原来的整数时间标签。这里在两端用同一段真实相位，(1) 直接满足变差条件。
+
+每个 $U_j=2^{n_j}D_j$，其中 $D_j$ 在依赖 $C$ 的有限集合中。正商 $q$ 时 $q\le2^C$ 且 $-C\le m_j-n_j\le0$，零商时 $D_j=0$。固定 $0&lt;\xi&lt;1/8$。先删去 $\theta_j$ 离 0、1 不足 $\xi$ 或存在允许 $R_j\le \xi X_j$ 的日期，共 $O_C(\xi)N+o(N)$ 个。因 (1) 的总漂移趋零，可用固定频率的几何和得到角度等分布，且对窗口初相一致。每个正 $D$ 只在长 $O(\xi)$ 的角区间上会出现这么小的读数。
+
+再删掉 $X_j&lt;N^{7/4}$ 的日期，(1) 给出 $O(N\lg^{-8}(2N))$ 个。此后 (2) 的绝对容差不超过相对容差。取满足相对容差的两日，$X_i/X_j$ 上下受只依赖 $\xi$ 的常数控制，故 $d=n_j-n_i$ 有界，且
+$$
+         2^{\theta_i}=2^d2^{\theta_j}+B+O_\xi(1/(N\lg^6(2N))),
+          \qquad B=D_i-2^dD_j .                                   \tag{4}
+$$
+当 $B\ne0$，
+$$
+    f(u)=\lg(2^d 2^u+B),\qquad
+    f&#x27;&#x27;(u)=(\ln2)\frac{2^d2^u B}{(2^d2^u+B)^2}
+$$
+在 $u\in[\xi,1-\xi]$ 且 $2^d2^u+B\in[1/2,3]$ 上满足所需曲率，角度误差只放大固定倍。每种 $D_i,D_j,d$ 用一次 (P3)，共有限种。删去所有有此类见证的 $j$，只需 $o_{C,\xi}(N)$ 个。剩下只能有 $B=0$。乘 $2^{n_i}$ 就是截去的高位**精确相等**，并非取近似。先令 $N$ 发散，后令 $\xi\downarrow0$，或取对角保留集，证毕。
+
+这里与精确相等读数的证明有一点区别。若 $B=0$，(4) 只使两真值接近，不能再借真值互异排除。因此正容差时只结论到真差，且 (2) 只谈两端都保留的日期，未将每个接触已删日的日期都判为例外。
+
+## 3　从全轨访问转给任意高度层
+
+若整条逃逸满足
+$$
+ \#\{j:X_j\le X\}\le X^{b+o(1)},\qquad b&lt;1 ,
+$$
+则任何 $b&lt;p\le1$ 都有 $\sum_j X_j^{-p}&lt;\infty$。取固定
+$$
+          \beta(1+3p/4)&lt;1,\qquad \gamma&lt;3\beta/4,\quad
+          s=\lceil N^\beta\rceil .
+$$
+分为相邻的长 $s$ 小块，取每两个相邻块之并，末块可补齐。未满足 (1) 取常数 1 的双块，每块至少消耗 $(2s)^{-3p/4}\lg^{-8p}(4s)$ 的倒数 $p$ 次幂和，因为 $p\le1$。每日期计至多两次，删去这类双块只损失 $O(s^{1+3p/4}\lg^{8p}(4s))=o(N)$ 个日期。好双块各用 (2)，误差对移动起点一致，合计只需再删 $o(N)$ 日。所有距离不超过 $s$ 的配对均由某一双块覆盖，且 $N^\gamma&lt;(2s)^{3/4}/\lg^6(4s)$ 对充分大 $N$ 成立。
+
+表中第 1 行用相位稿 §6的 $p=.9655$，其余两行依次用 $p=.931421,.92891$。三个 $\beta(1+3p/4)$ 依次为 $.9999925,.9999966139975,.99999073185$，均有严格余量。真正传递给此结论的是全体日期的计数界。若只计未来一段一直低的日期，不能直接替代。
+
+## 4　作为区间访问与表熵估计的接口
+
+固定 (3) 的同一份保留集。在其内事后任取时间直径不超过 $N^\beta$ 的一批日期，任取长至多 $N^\gamma$ 的实区间 $I$。把所有能命中 $I$ 的允许读数及其日期列出。若命中日期至少两个，(3) 使整张表中的 $U_i$ 为同一个整数 $U$，即使同一日先有多个候选，也可用另一日作比较。整个问题因而是**一处**平移区间 $U+I$ 中的真值命中。其余动作如分箱、取差、检验给定表字都可共用这个平移。日期和数值区间都无需事先选定。
+
+* 若对任意平移长 $Y$ 的区间有真值访问上界 $Y^{b+o(1)}$，则保留集中上述命中日数至多 $Y^{b+o(1)}$，其中 $Y=|I|\to\infty$。没有按商、模指或窗口数另作相加。
+* 对给定区间的这些日期再指定向后 $J\lceil 2\lg Y\rceil$ 个快捷日所消费的间隔奇偶表须在某字典 $\mathcal B$ 中，用六段对偶稿 (11)直接给 $|\mathcal B|Y^{a/(1-r^J)+o(1)}$，其中 $a=.4912655$，$r=b_0/(a+b_0)&lt;.706$，$b_0$ 为该稿 (3) 中下降费用的系数。这里 $J$ 固定。无需假设经验熵率在每个移动窗上都同样小。
+
+与逐行列出可能平移相比，新增的信息是近读数图的每一个容许边都保持真差，同一时空小框中平移唯一。单独的局部计数不说明这一点。反过来，这里还没有迫使真轨产生正比例的假近差，所以不能把必要条件说成无界分支的矛盾。</p>
+<h2>Limitations</h2><p class="plain">阶段推导待交叉复核。第三档访问指数作为条件输入，原稿未核上游；未迫使真轨产生正比例假近差。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · phase · remainder</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-orbit-visit-audit-and-multi-round-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-all-orbit-visit-audit-and-multi-round-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-high-readout-phase-and-date-identification/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-high-readout-phase-and-date-identification/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-dual-counting-and-low-day-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-dual-counting-and-low-day-avoidance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-high-readout-local-collisions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-high-readout-local-collisions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-fractional-differences-and-visit-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-fractional-differences-and-visit-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>ae96e5afb058ebd21468cbd2046e091fe0eae5960be1c9a0576ccb71be66ce8b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

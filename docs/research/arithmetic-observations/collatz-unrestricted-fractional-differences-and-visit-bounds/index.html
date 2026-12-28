@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unrestricted Fractional Differences and True-Orbit Visit Bounds · Esythium</title>
+<meta name="description" content="Current 不指定间隔表，提出任意长 $X$ 实区间内，头 $\lceil2.72\lg X\rceil$ 步一直不低于起值一半的整数起点数 $O(X^{.92822})$，固定逃逸的此区间总访问数 $X^{.92822+o(1)}$。另在任意连续 $N$ 日内有固定正比例的真值超过 $N^{1.08403}$。附完整同名程序与原…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-fractional-differences-and-visit-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Unrestricted Fractional Differences and True-Orbit Visit Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">不指定间隔表，提出任意长 $X$ 实区间内，头 $\lceil2.72\lg X\rceil$ 步一直不低于起值一半的整数起点数 $O(X^{.92822})$，固定逃逸的此区间总访问数 $X^{.92822+o(1)}$。另在任意连续 $N$ 日内有固定正比例的真值超过 $N^{1.08403}$。附完整同名程序与原计算记录。</p>
+<h2>Assumptions</h2><p class="plain">互异正整数真轨及其固定维数子空间定理，有限无表证书和有理阶对偶公式。</p>
+<h2>Basis and argument</h2><p class="plain"># 不指定间隔表的分数阶差数矩与真轨访问上界
+
+取正整数快捷映射
+$$
+ 2x_{t+1}=3^{w_t}x_t+w_t,\quad w_t=x_t\bmod2,\qquad
+ S_t=\alpha K_t-t,\quad K_t=\sum_{j&lt;t}w_j,\quad\alpha=\lg3,\quad p=1/\alpha .
+$$
+$\lg$ 指二进对数。一条无限不重复的正整数轨道必逃逸。以下对其日期计数，常数和误差都可与起值无关。对最终入圈的轨道，若只取尚未重复的前段，应用时须保留所需长度的互异后续。
+
+**主要结果。**
+
+1. 任一实区间长 $X=2^h$，头 $\lceil2.72h\rceil$ 步之前及该步，真值一直不低于起值一半的不同正整数起点数为 $O(X^{.92822})$。因而未在该期限内首次降至起值以下的起点数也满足此界。小证书给较短的 $\lceil 2.5h\rceil$ 与 $O(X^{.9293})$。
+2. 任一逃逸轨道一生中落入该区间的日期数至多 $X^{.92822+o(1)}$。允许先看到轨道后任取平移。不要求落在区间内的日期连续。
+3. 存在绝对常数 $\eta&gt;0$，充分大的每段连续 $N$ 日中，超过 $N^{1.08403}$ 的日期至少有 $\eta N$ 个。实际上在固定的 $O(\lg N)$ 日窗内几乎必有越线，见 §6 的定量式。特别地 $P_N=\max_{t&lt;N}x_t$ 有 $\liminf\lg P_N/\lg N&gt;1.08403$。
+
+论证使用六段稿的正核对偶方法和有限处子空间定理，以下展开任意有理阶数的证明及无表证书。第一项计各种起点，不要求同轨。后两项使用日期对应真值互异，不能把同一个结论套到平凡短圈反复访问时的日期计数。所有结论仍允许逃逸，且未给出首次生效长度。
+
+## 1　分段与指数
+
+令 $A(w)=\sum_{j:w_j=1}2^j3^{\sum_{v&gt;j}w_v}$。长 $l$ 的二元日字与首值模 $2^l$ 的类一一对应，由逐位反解 $X=(2X&#x27;-w)3^{-w}$ 即知。固定奇重 $u$ 时，$A(w)\equiv-3^u X\bmod2^l$，截距也互异。对截距集 $T$，记
+$$
+ r_T(d)=\#\{(a,b)\in T^2:a-b=d\},\qquad D_q(T)=\sum_d r_T(d)^q .
+$$
+若未另说明，差数按 $2^l$ 取模。令
+$$
+ 1\le k&lt;r,\quad m=2r,\quad q=\frac r{r-k}&gt;1,\qquad
+ c_\pm=2q\log_3 z_\pm,\quad 1&lt;z_-&lt;z_+,\quad d=c_+-c_- .
+$$
+假定任意长 $l$、奇重 $u$ 的字组成的截距集，有
+$$
+      \lg D_q(T)\le G l-c_\pm(\alpha u-l)+O(1).                    \tag{1}
+$$
+取 $a=G/(q+1),\ b=1+c_-/(2q)$。
+
+
+**局部界。** 给定长 $2^h$ 的实区间，取常数
+$$
+                     W&gt;1+k/((m-1)p-k+1).
+$$
+保留满足头 $\lceil Wh\rceil$ 步各处 $S_t\ge-D$ 的正整数起值，$D\ge0$。下面将它们分成 $2^{o(h)}$ 组，每组有参数 $U\ge0$ 而且起值个数 $C$ 满足
+$$
+           \lg C\le a h+bD+\frac{(q-1)a-d}{2q}\,U+o(h).            \tag{2}
+$$
+若 $d\ge(q-1)a$，可直接丢掉 $U$ 项。误差对区间、$D$ 及分组一致。
+
+把 $S$ 线性插值。用 $v-u+S_v-\min_{[u,v]}S$ 作区间 $[u,v]$ 的长度，在 $[0,s]$ 内取 $m-1$ 段同长，记公长 $n(s)$。公长连续且 $s/(m-1)\le n(s)\le\alpha s/(m-1)$。确实，给定右端，长度对左端连续严格递减，给定左端，对右端连续不减。由右向左反解 $m-2$ 次，假定公长太大时左端截到零。首段的长度减假定公长连续严格下降，唯一零点就是所求，且随 $s$ 连续变化。取 $s-(k-1)n(s)=h$，由介值定理有解。末尾再接恰为 $n$ 日的一段，$n$ 为舍入的公长，其余切口也舍入。
+
+记日号为 $[a_i,b_i)$，长 $l_i$。前 $m-1$ 段取 $U_i=S_{b_i}-\min_{[a_i,b_i]} S$，约定 $U_m=0$。令 $U=\sum U_i,\ L=b_m$。则
+$$
+ \begin{gathered}
+    l_i+U_i=n+O(1),\quad pn-O(1)\le l_i\le n+O(1),\\
+    L=h+kn+O(1)=mn-U+O(1),\quad (m-k)n=h+U+O(1),\\
+   h/(m-k)-O(1)\le n\le h/((m-1)p-k+1)+O(1),\quad L&lt;Wh.             \tag{3}
+ \end{gathered}
+$$
+可先在足够长的轨道上取切口，最后一式保证只用规定范围内的日字。
+
+
+## 2　投影间距与核质量
+
+令 $\theta_i=(3^{-K_{b_i}}\bmod2^{L-a_i})/2^{L-a_i}$。对任意两两不相邻的 $k$ 段，取共同次线性损失后
+$$
+   0&lt;|v|\le 2^{kn-D-o(h)}
+      \quad\Longrightarrow\quad\max_i\|v\theta_i\|&gt;8\cdot2^{-n}.    \tag{4}
+$$
+这里 $v$ 为整数，$\|\cdot\|$ 指到最近整数的距离，最大值只取所选段。这是六段稿 §3的任意 $k$ 形式。以下复述证明以便核查其适用范围。
+
+按从左向右的选择次序重编号 $j=1,\ldots,k$。令 $u_j=L-a_{i_j},\ c_j^*=\alpha K_{b_{i_j}}$。有 $u_j-u_{j+1}\ge n-O(1)$，其中 $u_{k+1}=0$，因末段为 $n$，且 $2p&gt;1$。由段内最低点及 (3) 得 $c_j^*\ge a_{i_j}+n-D-O(1)\ge jn-D-O(1)$，末段直接用 $S_L\ge-D$。
+
+固定 $\epsilon&gt;0$，若 $|v|\le2^{kn-D-\epsilon h}$ 仍有无穷多反例且 $h\to\infty$，则有整数
+$$
+ X_j=3^{K_{b_{i_j}}}t_j,\qquad Y_j=X_j-v,\qquad
+ 2^{u_j}\mid Y_j,\qquad |X_j|\le8\cdot2^{c_j^*+u_j-n}.
+$$
+取容纳无界 $h$ 反例 $(v,X_1,\ldots,X_k)$ 的最小维有理子空间，在其对偶空间中模去 $v$ 后从右到左贪心选 $X$ 基，指标记作 $J$。实处用它们和 $v$。3 处也用它们，加上 $X_{j_0}$，其中 $j_0$ 是满足 $v\in\operatorname{span}(X_j,\ldots,X_k)$ 的最大下标。若不存在，设 $j_0=0$ 并加上 $v$。确实，有此下标时，$X_{j_0}$ 是更右侧型的组合加上非零倍 $v$，更右侧型在模去 $v$ 后不降秩，故可补成基。
+
+
+2 处由左向右贪心取 $Y$，必要时用 $v$ 补。每个前缀 $Y_1,\ldots,Y_j$ 的秩至少为 $|J\cap[1,j]|$，因模去 $v$ 后与 $X$ 相同。若 $j&gt;j_0$ 且 $j\notin J$，还至少多一维。此时若 $X_j$ 的像非零，它是更右边基的非零组合。若其像为零，则 $X_j=0$，故 $Y_j=-v$。把各前缀的秩乘 $u_j-u_{j+1}$ 后相加，2 处的对数节省量除 $\sum_{j\in J}u_j$ 外，对每个 $j&gt;j_0$ 且 $j\notin J$ 还节省 $n-O(1)$。
+
+合并三处，各 $j\in J$ 各得 $n-O(1)$，3 处补型还得至少 $j_0 n-D-O(1)$。除实处 $|v|$ 外总节省至少 $kn-D-O(1)$。各坐标高度至多 $2^{O(h)}$，乘积至多 $2^{-\epsilon h+O(1)}$。限制到该固定有理子空间并选独立的整数坐标，约掉公因子不会增大乘积。由有限处子空间定理 11.1.2这与维数最小矛盾，有界本原高度只有有限条直线，一维用乘积公式即得矛盾。故逐个固定余量成立，对角取共同损失可得 (4)。
+
+选整数 $Q\ge1$ 使 $kn-\lg Q\le D+o(h),\ Q 2^{h-L}&lt;1/16$ 且 (4) 适用于 $0&lt;|v|\le2(Q-1)$，不够时取 $Q=1$。记
+$$
+ p_t=Q^{-1}(1-|t|/Q)_+,\quad
+ \mathcal K(x)=\sum_t p_t e(tx)=Q^{-2}\left|\sum_{j=0}^{Q-1}e(jx)\right|^2,\quad
+ e(x)=\exp(2\pi\mathrm i x).
+$$
+任意 $k$ 个不相邻段及相应的长至多 $2^{n+o(h)}$ 的整数区间 $I_i$，均有
+$$
+     \sup_x\ \sum_{d_i\in I_i}\mathcal K(x+\textstyle\sum_i d_i\theta_i)
+        \le 2^{kn+o(h)}/Q\le2^{D+o(h)}.                          \tag{5}
+$$
+左侧在所选各坐标上联合求和。展开核取绝对值，得到 $Q^{-1}$ 乘 $|t|&lt;Q$ 上几何和模的乘积之和。将每一轴等分 $2^n$ 格，由 (4) 每个格盒至多有一枚样本。单轴几何和模不超过 $\min(|I_i|,(2\|t\theta_i\|)^{-1})$，各格上确界之和为 $2^{n+o(h)}$，直接乘起来即可。
+
+
+## 3　分数阶差数矩出现的原因
+
+按切点及前 $m-1$ 段最低点分组。在这些点切开后，按至多 $\lceil\sqrt h\rceil$ 日的短片固定奇重。记录仅需 $O(\sqrt h\lg h)$ 位。每组放宽到短片的任意直积，因而各段的截距集 $T_i$ 独立取用。记 $F_i(y)=\sum_{x\in T_i}e(xy),\ d_i=\lg D_q(T_i)$，差数取模 $2^{l_i}$。
+
+相邻两片有拼接公式 $A(uv)=3^{|v|_1}A(u)+2^{|u|}A(v)$。固定低位差后，每对低字只给高位差函数加一次平移，高字奇重固定，低位的乘数为奇数。对高位用 $\ell^q$ 三角不等式，再对低差求 $q$ 次方和，故拼接的 $D_q$ 至多为两片的 $D_q$ 之积。用 (1)，每段到最低点用负号行，之后用正号行，末段整段用负号行，得
+$$
+             \sum_i d_i\le GL-c_- S_L-dU+o(h).                    \tag{6}
+$$
+前 $m-1$ 段截距每个非零项的二进对数是段长加该日到段末的势差再减 $\alpha$。放宽后短片内部势差改变至多 $O(\sqrt h)$，边界不变。故各截距至多 $2^{n+o(h)}$。末段不作此限制。
+
+按真实仿射式 $\sum_i\theta_i A(w_i)\equiv-x_0/2^L\bmod1$，给长 $2^h$ 的原区间左端除以 $2^L$ 后加在相位上，则每个真解的 $\mathcal K$ 值至少 $1/2$。因 $L&gt;h$，完整日字至多对应一个起值。先用非负性放宽到全部直积，再展开取绝对值，得
+$$
+       C/2\le\sum_t p_t\prod_i|F_i(t\theta_i)| .
+$$
+奇数段号和偶数段号各有 $r$ 列。用 Cauchy 后，对每组 $P$ 只需估计
+$$
+ \sum_t p_t\prod_{i\in P}|F_i(t\theta_i)|^2
+     =\sum_{\boldsymbol u}\mathcal K(\textstyle\sum_{i\in P}u_i\theta_i)
+                                      \prod_{i\in P} r_i(u_i).      \tag{7}
+$$
+前 $m-1$ 列用普通整数差表示数 $r_i$，合并到模群只使 $q$ 次方和增大。最后一列因 $2^n\theta_m\in\mathbb Z$，直接用模 $2^n$ 的差数及标准代表。故各轴支撑都能包在 (5) 要求的区间内。
+
+
+在 $\boldsymbol u$ 的区间直积上取核为非负权，遍历 $P$ 内所有大小为 $r-k$ 的子集 $B$。各坐标在其中出现比例为 $1/q$，故 $\prod r_i(u_i)$ 是各 $\prod_{i\in B}r_i(u_i)^q$ 的几何平均。逐个固定 $B$ 内的差，余下 $k$ 个差在 (5) 上求和。广义 Hölder 给 (7) 上界
+$$
+      2^{D+o(h)}\prod_{i\in P}2^{d_i/q}.
+$$
+两组开平方相乘，由 (6) 得
+$$
+       \lg C\le D+(GL+c_-D-dU)/(2q)+o(h).
+$$
+代入 (3) 即得 (2)。此处差数矩的阶数只由所选列的比例决定，无需阶数为整数。
+
+## 4　无表的两字计算
+
+对长 $l$ 的每个字赋权 $z^{|w|_1}$。令 $R_l(t)$ 为起值满足 $3^u X-Y=t\bmod2^l$ 的有序两字权积之和，这里 $u$ 为任意整数。取 $M=2^j,\ j\ge2,\ J=M/2$，记
+$$
+ P_l(u,a)=\left(\sum_{t\equiv a\bmod M} R_l(t)^q\right)^{1/q},
+ \qquad l\ge j .
+$$
+求严格正的向量 $V(u\bmod J,a\bmod M)$，要求每个格子满足
+$$
+ \begin{aligned}
+  \sum_{\epsilon=0}^1\left(\sum_{w=0}^1 z^{w+v} V(u&#x27;,a&#x27;)\right)^q
+                         &amp;\le\rho V(u,a)^q ,\\
+  v=(a-w)\bmod2,\qquad u&#x27;=u+v-w,\qquad
+  a&#x27;&amp;=\frac{3^v(a+\epsilon M)+3^{u&#x27;}w-v}{2}\bmod M .               \tag{8}
+ \end{aligned}
+$$
+除二前按 $2M$ 取代表，$3^J\equiv1\bmod 2M$。确实，若首日分别读 $w,v$，由反解得余下两字的新差为 $(3^v t+3^{u&#x27;}w-v)/2$。固定 $t\bmod2M$ 和首日后，高位步长从 $2M$ 变成 $3^vM$，高位间双射。每个提升内用 $\ell^q$ 三角不等式，提升之间相加 $q$ 次幂。由 $P_j\le C V$ 得 $P_l\le C\rho^{(l-j)/q}V$，起始常数只需有限个格子及首层的平凡界。取 $u=0$，对 $a$ 的 $q$ 次方求和，只留两边有同一指定奇重的字。由截距和起值类间的置换得 (1)，可取
+$$
+                         G=\lg\rho-2q\log_3 z
+$$
+或两行的共同上界。短于 $j$ 的字改动常数即可。
+
+
+复算程序先用 NumPy 找向量，再由独立的 Python 整数循环穷尽所有格和提升。若 $z=A/B$，提升内先把和乘 $B^2$ 成整数。$q=11/2$ 时用 $\lfloor 2^{32}\sqrt x\rfloor=\operatorname{isqrt}(2^{64}x)$ 和它加一分别给分母、分子定向取整。$\lg$ 先约到 $[1,2]$，用 $\log x=2\operatorname{arctanh}((x-1)/(x+1))$ 的有理级数及上界余项。用 Python 3 保留断言运行 python rt-odd-dual.py all，本次记录中 $\rho$ 的分母都是 $2^{52}$。换平台可使用不同整数向量，只需最后的逐项及标量检验通过。
+
+|行|$M$|$(r,k)$|$z_-,z_+$|$\rho_-$ 分子|$\rho_+$ 分子|
+|---|---:|---:|---|---:|---:|
+|小|128|$(5,4)$|$277/200,\ 521/250$|1676340119004423050|22075621632142119320|
+|无上限|1024|$(11,9)$|$173/125,\ 2101/1000$|2813865970034171681|50980577207171756477|
+|有上限|1024|$(6,5)$|$289/200,\ 2011/1000$|6423605302912959240|78408400551712637495|
+
+|行|$a$ 可取|$b$ 小于|$W$ 可取|$d$ 大于|使用的条件|
+|---|---:|---:|---:|---:|---|
+|小|.9293|1.30|2.50|3.7191|$d&gt;(q-1)a$|
+|无上限|.92822|1.30|2.72|4.1796|$d&gt;(q-1)a$|
+|有上限|.92248|1.34|2.71|3.6102|$d&gt;(q-1-2q/(m-1))a$|
+
+表中各项都有严格余量，$a$ 也可微降。
+
+
+## 5　首次下降与任意平移的回访
+
+对每个起值及 $s\ge0$ 有
+$$
+ x_s=2^{S_s}x_0+\frac13\sum_{0\le j&lt;s,\ w_j=1}2^{S_s-S_j}.
+                                                                    \tag{9}
+$$
+若 $s$ 是头 $\lceil Wh\rceil$ 步（含零时刻）的最低势日，则求和项总贡献至多 $\lceil Wh\rceil/3$。若这段时间不低于起值一半且 $x_0\ge 4\lceil Wh\rceil$，就有 $S_s\ge-2$。小起值只有 $O(h)$ 个。用 (2) 第一或第二行可略降 $a$ 以吸收 $o(h)$，得第一项。
+
+对任意轨道只考虑真值互异的情形。取固定正整数 $J_0$，$B_0=\lceil Wh\rceil$。对每个命中日重新计时，取 $s_i$ 为 $0\le s\le i B_0$ 的首次最低势日。记 $D_i=-S_{s_i}$。若 $D_{J_0}\ge h$，则固定 $s_{J_0},K_{s_{J_0}}$ 后，(9) 把原区间送入一个长至多 $1+J_0 B_0$ 的区间。新值仍互异，记录也只有多项式种，所以这部分为 $2^{o(h)}$。
+
+其余命中日可选某个 $0\le i&lt;J_0$ 满足 $D_{i+1}-D_i\le h/J_0$。固定 $i,s_i,K_{s_i}$ 后，新起值在长度至多 $2^h+J_0 B_0$ 的区间内，可盖以两个原长区间。新起值之后 $B_0$ 步内从它起算的势均不低于 $-h/J_0$。用 (2) 无上限行，总数至多 $2^{(.92822+1.30/J_0)h+o(h)}$。先让 $h$ 趋于无穷，再任取大的固定 $J_0$，得第二项。
+
+
+## 6　有上限的窗口及越线比例
+
+任给 $B\to\infty$。考察一条逃逸轨道中，从某日起连续 $1+J_0 B_0$ 天全部不超过 $2^B$ 的窗，$B_0=\lceil2.71(B+1)\rceil$，$J_0$ 为任意固定正整数。计所有窗首，不要求窗口互不相交。对任意长度 $v$ 的子窗
+$$
+        \lg x_v-\lg x_0=S_v+O(\lg(v+1)).
+$$
+事实上每个奇日的额外增量为 $\lg(1+1/(3x_t))$，真值互异，故总和有调和级数上界。于是 §5 定义的 $D_{J_0}\le B+O_{J_0}(\lg B)$。选 $i$ 使 $D_{i+1}-D_i\le B/J_0+O_{J_0}(\lg B)$，平移到 $s_i$ 重新计时。可固定 $s_i$ 后计数，只有 $O_{J_0}(B)$ 种。新起值若小于 $2^{B/2}$ 直接计整数，否则分组到 $h=\lceil\lg x_0\rceil$，此时 $B/2\le h\le B+1$。
+
+对新起值用有上限行，$D=B/J_0+O_{J_0}(\lg B)$。各日有 $S_t\le B-h+1$，又 $S_t\ge-D$，所以 $U\le(m-1)(B+1-h+D)$。由 $0\le ((q-1)a-d)/(2q)\le a/(m-1)$ 得
+$$
+   \lg C\le a(B+1)+(a+b)D+o(B).
+$$
+故这样的窗首总数至多
+$$
+                  2^{(.92248+2.263/J_0)B+o(B)}.                  \tag{10}
+$$
+
+
+取 $J_0=2000000,\ H=\lg N,\ B=1.084031H$，$(.92248+2.263/J_0)1.084031&lt;.999999$。因此在任意连续 $N$ 日中，除 $o(N)$ 个起日外，随后 $1+J_0 B_0$ 日内总有一天超过 $2^B$。去掉两端 $O(H)$ 天，每次越线前（含当天）至少有 $\lfloor10^{-6}H\rfloor$ 天超过 $N^{1.08403}$，因一日上升至多一位。每个高日被计至多 $1+J_0 B_0+\lceil10^{-6}H\rceil$ 次。于是绝对比例可取 $10^{-13}$，最高值指数下极限也至少为 $1.084031$。这里选取的大常数只为了把严格正余量写成数值，不能解释成实际可用的搜索长度。
+
+### rt-odd-dual.py
+
+~~~python
+&quot;&quot;&quot;Positive vectors by iteration, followed by an independent integer check.
+Python 3 with NumPy. No floating-point output is used as a certificate.
+Use python rt-odd-dual.py [basic|main|peak|all]. Do not disable asserts.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from math import isqrt
+import sys
+import numpy as np
+
+def fit(M, n, z, steps=120):
+    &quot;&quot;&quot;n is twice the exponent q.&quot;&quot;&quot;
+    D=M//2
+    grid=np.arange(M,dtype=np.int32)[None,:]
+    u=np.arange(D,dtype=np.int32)[:,None]
+    pw=np.array([pow(3,j,2*M) for j in range(D)],dtype=np.int32)
+    nxt=[]
+    for w in (0,1):
+        v=(grid+w)%2
+        j=(u+v-w)%D
+        a=((1+2*v)*grid + pw[j]*w-v)//2%M
+        nxt.append((M*j+a, float(z)**(v.astype(float)+w)))
+    (a,y),(b,t)=nxt
+    o=a^(M//2)
+    p=b^(M//2)
+    x=np.ones(M*D)
+    for _ in range(steps):
+        r=(x[a]*y+x[b]*t)**(n/2)+(x[o]*y+x[p]*t)**(n/2)
+        x=(r.reshape(-1)/r.max())**(2/n)
+    return [max(1,int(i)) for i in np.rint(x*2**47)]
+
+def verify(M, n, z, V):
+    assert n&gt;2 and M&gt;=4 and not M&amp;(M-1)
+    D=M//2
+    assert len(V)==M*D and min(V)&gt;0 and all(type(x) is int for x in V)
+    assert pow(3,D,2*M)==1
+    if n%2:
+        def low(x):return x**(n//2)*isqrt(x&lt;&lt;64)
+        def up(x):return x**(n//2)*(1+isqrt(x&lt;&lt;64))
+    else:
+        def low(x):return x**(n//2)
+        up=low
+    A,B=z.numerator,z.denominator
+    qwt=[B*B,A*B,A*A]
+    shift=52
+    top=0
+    powers=[pow(3,j,2*M) for j in range(D)]
+    for i in range(D):
+        for a in range(M):
+            pairs=[]
+            for w in (0,1):
+                v=(a-w)%2
+                j=(i+v-w)%D
+                pairs.append((j*M,v,powers[j]*w-v,qwt[v+w]))
+            num=0
+            for eps in (0,1):
+                s=0
+                for row,v,c,k in pairs:
+                    m=3**v*(a+eps*M)+c
+                    assert m%2==0
+                    s+=k*V[row+(m//2)%M]
+                num+=up(s)
+            den=low(V[i*M+a])*B**n
+            top=max(top,((num&lt;&lt;shift)+den-1)//den)
+    return Q(top,1&lt;&lt;shift)
+
+def ln(x):
+    t=(x-1)/(x+1)
+    s=sum(2*t**i/i for i in range(1,62,2))
+    return s,s+2*t**63/(63*(1-t*t))
+def logs(x):
+    x=Q(x)
+    assert x&gt;0
+    n=0
+    while x&gt;=2:
+        x/=2
+        n+=1
+    while x&lt;1:
+        x*=2
+        n-=1
+    a,b=ln(x)
+    c,d=ln(Q(2))
+    return n+a/d,n+b/c
+def lo(x):return logs(x)[0]
+def hi(x):return logs(x)[1]
+
+p0,p1=1/hi(3),1/lo(3)
+def prove(M, r, k, z0, z1, a, D, W, beta):
+    n=2*r//(r-k)
+    assert n*(r-k)==2*r and 0&lt;k&lt;r
+    m=2*r
+    a,D,W,beta,z0,z1=map(Q,(a,D,W,beta,z0,z1))
+    vals=[]
+    for z in (z0,z1):
+        rho=verify(M,n,z,fit(M,n,z))
+        E=hi(rho)-n*p0*lo(z)
+        vals.append(E)
+        print(&#x27;row&#x27;,M,r,k,z,int(rho*2**52),float(E),float(E*2/(n+2)),flush=True)
+    s=n*p0*lo(z1/z0)
+    c=n*p1*hi(z0)
+    req=(Q(n,2)-1)*a
+    if beta:
+        req-=n*a/(m-1)
+    print(&#x27;d&#x27;,float(s),&#x27;required&#x27;,float(req),&#x27;cost&#x27;,float(1+c/n),&#x27;window&#x27;,float(1+k/((m-1)*p0-(k-1))),flush=True)
+    assert s&gt;req and max(vals)*2&lt;(n+2)*a and 1+c/n&lt;D
+    assert 1+k/((m-1)*p0-(k-1))&lt;W and beta*a&lt;1
+    print(&#x27;PASS&#x27;,a,flush=True)
+
+if __name__==&#x27;__main__&#x27;:
+    mode=sys.argv[1] if len(sys.argv)&gt;1 else &#x27;basic&#x27;
+    assert __debug__ and mode in (&#x27;basic&#x27;,&#x27;main&#x27;,&#x27;peak&#x27;,&#x27;all&#x27;)
+    if mode in (&#x27;basic&#x27;,&#x27;all&#x27;):
+        prove(128,5,4,&#x27;1.385&#x27;,&#x27;2.084&#x27;,&#x27;.9293&#x27;,&#x27;1.30&#x27;,&#x27;2.50&#x27;,&#x27;0&#x27;)
+    if mode in (&#x27;main&#x27;,&#x27;all&#x27;):
+        prove(1024,11,9,&#x27;1.384&#x27;,&#x27;2.101&#x27;,&#x27;.92822&#x27;,&#x27;1.30&#x27;,&#x27;2.72&#x27;,&#x27;0&#x27;)
+    if mode in (&#x27;peak&#x27;,&#x27;all&#x27;):
+        prove(1024,6,5,&#x27;1.445&#x27;,&#x27;2.011&#x27;,&#x27;.92248&#x27;,&#x27;1.34&#x27;,&#x27;2.71&#x27;,&#x27;1.08403&#x27;)
+
+~~~
+
+
+### rt-odd-dual.log
+
+~~~text
+row 128 5 4 277/200 1676340119004423050 5.57537016840181 0.9292283614003017
+row 128 5 4 521/250 22075621632142119320 5.575300223951743 0.9292167039919571
+d 3.719137210336205 required 3.7172 cost 1.296465043217531 window 2.4934468771123615
+PASS 9293/10000
+row 1024 11 9 173/125 2813865970034171681 6.033375792334555 0.9282116603591624
+row 1024 11 9 2101/1000 50980577207171756477 6.033069502157181 0.9281645387934125
+d 4.17962848104316 required 4.17699 cost 1.2958075934044586 window 2.714440887513845
+PASS 46411/50000
+row 1024 6 5 289/200 6423605302912959240 6.457278427356543 0.9224683467652204
+row 1024 6 5 2011/1000 78408400551712637495 6.456573806868626 0.922367686695518
+d 3.6102576965727384 required 3.606058181818182 cost 1.3350675441749051 window 2.7005488039035708
+PASS 11531/12500
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">阶段推导待交叉复核，未给有效起算长度。访日结论不适用于短圈重复访问。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · fractional-moment · visits</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-projection-higher-difference-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-projection-higher-difference-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-dual-counting-and-low-day-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-dual-counting-and-low-day-avoidance/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>72fa57dd06333ed9e4e3c69856593ca7c90e85b5565d1e6628e9b67b9d25fbe1</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

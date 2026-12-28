@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixed-Resolution Diagnostics for Six-Word Difference Counts · Esythium</title>
+<meta name="description" content="Current 针对六字转移放宽至任意间隔表，给同掩码及分层精度的数值诊断，比较类间代价和六字分层实现，并记录未达到两字滞后界的结果。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-mixed-resolution-diagnostics/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Mixed-Resolution Diagnostics for Six-Word Difference Counts</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">针对六字转移放宽至任意间隔表，给同掩码及分层精度的数值诊断，比较类间代价和六字分层实现，并记录未达到两字滞后界的结果。</p>
+<h2>Assumptions</h2><p class="plain">基于明确试验参数和近似迭代，未对混合模数独立整数重放。</p>
+<h2>Basis and argument</h2><p class="plain"># 六字直接转移放宽到任意间隔表时的数值诊断
+
+本稿独立于全奇固定重量证书及其有限长度核验。以下计算用于筛选可能的方法。未对这里的混合模数重作独立整数重放，表中的结果只作诊断，不接入熵率定理。
+
+## 1　何处损失精度
+
+六份字的强制掩码为 $s$，相对指数为 $e$。设 $\delta_i=s_i\oplus (e_i\bmod2)$，所有位同时取反视作相同。在表全零时，读 0 改变强制位，读 1 改变指数奇偶，故 $\delta$ 仅可能全反及重排。三对中 $\delta$ 不同的对数 $r$ 保持不变。额外消耗一个表中 1 时，恰好再翻动对应的 $\delta_i$。
+
+按类试算固定 $M=16,z=13/10$，按三对置换、两侧同换与全反划出八类。第 130 轮仅 $r=0$ 的两类在 $1.93$ 左右，其余六类在 $1.8862$ 至 $1.8958$ 之间。这提示只在 $r=0$ 保留全部高位。
+
+允许表中 1 的权为 $\lambda$。在量级向量 $V$ 上施加 $V_s\ge\lambda V_{s\cup\{i\}}$，则任何一支从表中读 1 后的加权后继，可由同分支从全零表产生的后继控制。多个表中 1 可逐个应用。有限掩码上取包络可以实行此不等式。不同精度层之间要把所有可能高位转到同一低位，并计入规范化并列置换。
+
+## 2　小表与分层结果
+
+|计算|$z$|$\lambda$|轮数|末轮较大比值换算的近似指数|
+|---|---:|---:|---:|---:|
+|全部掩码同为 16|4/3|.80|150|1.932116|
+|$r=0$ 用 32，其余 16|13/10|.60|65|1.921616|
+|16 与 8，低层保留对内指数多一位|13/10|.60|95|1.937835|
+|同上|13/10|.72|95|1.942624|
+|同上|13/10|.75|95|1.944867|
+
+上述第二项占用 $725639168+47562752$ 个向量坐标，滚动更新。高层若保留全部掩码，单份 32 位向量已超过 23 GB。三种实现分别见全掩码、两层与对内多一位。现有分层结果不足以替代双字滞后法的 $1.913544$，也没有证明无限模数或改进的六字转移不能到达它。
+
+### diff/class.cpp
+
+~~~cpp
+// Six words. E_i = e[i] mod D, C_j = (X_{2j}3^{-e[2j]}-X_{2j+1}3^{-e[2j+1]})-D0 mod M.
+// All masks. Estimate Phi_zero(T_lambda V), T_lambda the upward envelope over supersets.
+#ifdef NDEBUG
+#error Assertions must be enabled
+#endif
+#include &lt;vector&gt;
+#include &lt;array&gt;
+#include &lt;algorithm&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdint&gt;
+#include &lt;cassert&gt;
+#include &lt;chrono&gt;
+#include &lt;omp.h&gt;
+#include &lt;intrin.h&gt;
+using namespace std;
+using I=uint64_t;
+using H=uint32_t;
+using S=uint16_t;
+constexpr I cap=1000000000;
+const auto start0=chrono::steady_clock::now();
+double elapsed(){return chrono::duration&lt;double&gt;(chrono::steady_clock::now()-start0).count();}
+int parity(int w){return __popcnt(w)&amp;1;}
+int parity2(int w){return (parity(w&amp;3)*3)^(parity((w&gt;&gt;2)&amp;3))^(parity((w&gt;&gt;4)&amp;3)&lt;&lt;1);}
+struct Ratio{
+ I a=0,b=1;
+ bool lt(I n, I d) const {
+   I hi1,hi2,lo1=_umul128(a,d,&amp;hi1),lo2=_umul128(b,n,&amp;hi2);
+   return hi1==hi2 ? lo1&lt;lo2 : hi1&lt;hi2;
+ }
+};
+struct Stats{I maxW=0;H minV=cap,maxV=0;Ratio rat;I empty=0,bad=0,worst=0;};
+template&lt;int M&gt;struct Solver{
+ static constexpr int D=M/2, N=M*M, Q=D*D*D*D*D;
+ using E=array&lt;int,6&gt;;
+ E perms[12]; int pows[D],inv[D];
+ vector&lt;int&gt;id,per;vector&lt;E&gt; reps;
+ struct Edge {int dst,kbase;H wf;};
+ struct Row {int src,h,beg,end;};
+ vector&lt;Edge&gt; edges;vector&lt;Row&gt; rows;vector&lt;unsigned char&gt; allowed;
+ vector&lt;S&gt; coord;
+ int zn,zd,rounds,logst,nt;H wk[7];
+ Solver(int a,int b,int r,int n,int log):zn(a),zd(b),rounds(r),logst(log),nt(n) {
+  assert(a&gt;0&amp;&amp;b&gt;0&amp;&amp;a&lt;=26&amp;&amp;b&lt;=26&amp;&amp;n&gt;=1&amp;&amp;n&lt;=4);
+  for(int j=0;j&lt;=6;++j){wk[j]=1;for(int k=0;k&lt;6;k++)wk[j]*=k&lt;j?a:b;}
+  int v=1;
+  for(int i=0;i&lt;D;++i){assert(!i||v!=1);pows[i]=v;inv[-i&amp;(D-1)]=v;v=v*3%(2*M);}
+  assert(v==1);
+  int t=0;array&lt;int,3&gt; pp={0,1,2};
+  do {for(int o=0;o&lt;2;o++,t++)for(int l=0;l&lt;6;l++)perms[t][l]=2*pp[l/2]+((l&amp;1)^o);}while(next_permutation(pp.begin(),pp.end()));
+  id.resize(Q);per.resize(Q);reps.reserve(Q/12+D*D*D);
+  for(int i=0;i&lt;Q;i++){
+   E e=decode(i);int best=Q,u=-1;
+   for(int j=0;j&lt;12;j++){int z=encode(e,j);if(z&lt;best){best=z;u=j;}}
+   assert(best&lt;=i);per[i]=u;
+   if(best==i){id[i]=(int)reps.size();reps.push_back(e);}else id[i]=id[best];
+  }
+  // For each choice of permutation and scalar 3^k, store 2-D carry permutation, doubling inside row.
+  coord.resize(12*D*N*2);
+  for(int j=0;j&lt;12;j++)for(int k=0;k&lt;D;k++)for(int y=0;y&lt;M;y++)for(int x=0;x&lt;2*M;x++){
+   int c[3]={0,x%M,y},a=perms[j][0]/2,b=perms[j][2]/2,d=perms[j][4]/2;
+   int g=(j&amp;1)?-pows[k]:pows[k];
+   coord[((j*D+k)*M+y)*(2*M)+x]=S(((c[b]-c[a])*g&amp;(M-1))+M*((c[d]-c[a])*g&amp;(M-1)));
+  }
+  edges.reserve(reps.size()*729);rows.reserve(reps.size()*256); allowed.resize(64*reps.size());
+  for(int r=0;r&lt;int(reps.size());r++)for(int s0=0;s0&lt;64;s0++){
+   E e=reps[r];int s=s0;
+   for(int h=0;h&lt;4;h++){
+    int beg=(int)edges.size();
+    for(int w=0;w&lt;64;w++)if(!(w&amp;s)&amp;&amp;h==parity2(w)){
+      E f=e;int add[3]={};
+      for(int j=0;j&lt;6;j++)if(w&gt;&gt;j&amp;1){
+       f[j]=(f[j]+1)&amp;(D-1);add[j/2]+=((j&amp;1)?-1:1)*inv[f[j]];
+      }
+      int c1=add[1]-add[0]+(h&amp;1),c2=add[2]-add[0]+(h&gt;&gt;1);
+      assert(!((c1|c2)&amp;1));c1=c1/2&amp;(M-1);c2=c2/2&amp;(M-1);
+      int ik=encode(f,0),pp=per[ik],rk=id[ik],x=f[perms[pp][0]],snew=0;
+      for(int j=0;j&lt;6;j++)snew|=((63-s-w)&gt;&gt;perms[pp][j]&amp;1)&lt;&lt;j;
+      assert(snew&gt;=0&amp;&amp;snew&lt;64);
+      int kbase=((pp*D+x)*M+c2)*(2*M)+c1;
+      edges.push_back({(64*rk+snew)*N,kbase,wk[__popcnt(w)]});
+    }
+    assert((int)edges.size()-beg&lt;=16);
+    if((int)edges.size()&gt;beg){
+     rows.push_back({(64*r+s0)*N,h,beg,(int)edges.size()});
+     allowed[64*r+s0]|=(1u&lt;&lt;h);
+    }
+   }
+  }
+ }
+ int state(int r,int s)const{int t=0;for(int j=0;j&lt;6;j++)t|=((reps[r][j]^s)&amp;1)&lt;&lt;j;return t;}
+ E decode(int i)const{E e{};for(int j=5;j&gt;0;j--){e[j]=i%D;i/=D;}return e;}
+ int encode(const E&amp;e,int t)const{int i=0;for(int j=1;j&lt;6;j++)i=i*D+((e[perms[t][j]]-e[perms[t][0]])&amp;(D-1));return i;}
+ void power(int ln,int ld){
+   assert(0&lt;=ln&amp;&amp;ln&lt;=ld&amp;&amp;ld&lt;=1000);printf(&quot;lambda=%d/%d\n&quot;,ln,ld);int sz=int(reps.size()*64*N);printf(&quot;M=%d D=%d reps=%zu states=%d rows=%zu edges=%zu z=%d/%d unit=%u threads=%d t=%.3f\n&quot;,M,D,reps.size(),sz,rows.size(),edges.size(),zn,zd,wk[0],nt,elapsed());
+   vector&lt;H&gt; V(sz,cap),T(sz);vector&lt;I&gt; W(sz);const S*map=coord.data();int nr=(int)rows.size();
+   omp_set_num_threads(nt);
+   int clsTab[64]={0,2,2,1,2,3,4,5,2,4,3,5,1,5,5,1,2,3,4,5,3,6,7,3,4,7,7,4,5,3,4,2,2,4,3,5,4,7,7,4,3,7,6,3,5,4,3,2,1,5,5,1,5,3,4,2,5,4,3,2,1,2,2,0};
+   vector&lt;int&gt; cls(reps.size()*64);
+   for(int i=0;i&lt;int(cls.size());i++)cls[i]=clsTab[(i%64)^state(i/64,0)];
+   for(int r=1;r&lt;=rounds;r++){
+    bool report=(r%logst==0||r==rounds||r==1||r==2);
+    Stats global;
+    #pragma omp parallel
+    {
+     Stats local;alignas(64) I buf[N];
+     #pragma omp for schedule(static)
+     for(int j=0;j&lt;nr;j++){
+       auto row=rows[j];int h=(row.h&amp;1)+M*(row.h&gt;&gt;1);
+       for(int i=row.beg;i&lt;row.end;i++){
+         auto e=edges[i];const H*base=V.data()+e.dst;const S*tab=map+e.kbase;
+         int lim=M-((e.kbase/(2*M))%M);
+         for(int y=0;y&lt;M;y++){
+           const S* loc=tab+2*M*(y&lt;lim?y:y-M);I *dst=buf+y*M;
+           if(i==row.beg){for(int x=0;x&lt;M;x++)dst[x]=I(e.wf)*base[loc[x]];}
+           else {for(int x=0;x&lt;M;x++)dst[x]+=I(e.wf)*base[loc[x]];}
+         }
+       }
+       const int m=M/2;
+       for(int y=0;y&lt;m;y++)for(int x=0;x&lt;m;x++){
+         int u=y*M+x,k=row.src+h+2*u;
+         I val=max(max(buf[u],buf[u+m]),max(buf[u+N/2],buf[u+N/2+m]));
+         W[k]=val;local.maxW=max(local.maxW,val);
+       }
+     }
+     #pragma omp critical
+     {global.maxW=max(global.maxW,local.maxW);}
+    }
+    I maxima[8]={};Ratio rats[8];
+    #pragma omp parallel
+    {
+     I locmax[8]={};Ratio rr[8];
+     #pragma omp for schedule(static)
+     for(int j=0;j&lt;sz;j++){
+       I a=W[j];H b=V[j];int cc=cls[j/N];
+       if(a&gt;locmax[cc])locmax[cc]=a;
+       if(report&amp;&amp;b&amp;&amp;rr[cc].lt(a,b))rr[cc]={a,b};
+     }
+     #pragma omp critical
+     {
+       for(int cc=0;cc&lt;8;cc++){
+          maxima[cc]=max(maxima[cc],locmax[cc]);
+          if(rats[cc].lt(rr[cc].a,rr[cc].b))rats[cc]=rr[cc];
+       }
+     }
+    }
+    I scales[8],rem;for(int i=0;i&lt;8;i++){assert(maxima[i]&gt;cap);scales[i]=_udiv128(cap,0,maxima[i],&amp;rem);}
+    #pragma omp parallel for schedule(static)
+    for(int j=0;j&lt;sz;j++){
+      I a=W[j],high;_umul128(a,scales[cls[j/N]],&amp;high);V[j]=a?max(1u,H(high)):0;
+    }
+    if(report){
+       double z1=6*log2(double(zn)/zd)/log2(3.);
+       printf(&quot;r=%d&quot;,r);for(int i=0;i&lt;8;i++)printf(&quot; %.8f&quot;,log2(double(rats[i].a)/rats[i].b/wk[0])-z1);
+       printf(&quot; t=%.3f\n&quot;,elapsed());
+    }
+#if 0
+       if(report){
+         bool ok=(allowed[j/N]&gt;&gt;((j&amp;1)+2*((j/M)&amp;1)))&amp;1;
+         if(!b){local.empty++;if(a||ok)local.bad++;}
+         else{
+           if(!ok&amp;&amp;r&gt;1)local.bad++;
+           local.minV=min(local.minV,b);local.maxV=max(local.maxV,b);
+           if(local.rat.lt(a,b)){local.rat={a,b};local.worst=j;}
+         }
+       }
+       I high;_umul128(a,scale,&amp;high);
+       V[j]=a?max(1u,H(high)):0;
+     }
+     #pragma omp critical
+     {
+       global.empty+=local.empty;global.bad+=local.bad;
+       global.minV=min(global.minV,local.minV);global.maxV=max(global.maxV,local.maxV);
+       if(global.rat.lt(local.rat.a,local.rat.b)||
+          (!local.rat.lt(global.rat.a,global.rat.b)&amp;&amp;global.worst&gt;local.worst)){
+           global.rat=local.rat;global.worst=local.worst;
+       }
+     }
+    }
+    if(report){
+      assert(!global.bad);double z1=6*log2(double(zn)/zd)/log2(3.);
+      double en=log2(double(global.rat.a)/global.rat.b/wk[0])-z1,ap=log2(double(global.maxW)/cap/wk[0])-z1;
+      printf(&quot;r=%d empty=%llu top=%llu bot=%llu min=%u max=%u k=%llu E=%.10f ap=%.10f t=%.3f\n&quot;,r,global.empty,global.rat.a,global.rat.b,global.minV,global.maxV,global.worst,en,ap,elapsed());
+    }
+#endif
+   }
+ }
+};
+int main(int argc,char**argv){
+ setvbuf(stdout,nullptr,_IONBF,0);if(argc!=9)return 2;
+ int m=atoi(argv[1]),z=atoi(argv[2]),d=atoi(argv[3]),r=atoi(argv[4]),n=atoi(argv[5]),l=atoi(argv[6]),ln=atoi(argv[7]),ld=atoi(argv[8]);
+ switch(m){
+  case 8: Solver&lt;8&gt;(z,d,r,n,l).power(ln,ld);break;
+  case 16: Solver&lt;16&gt;(z,d,r,n,l).power(ln,ld);break;
+  default:return 2;
+ }
+}
+
+~~~
+
+
+### diff/mix.cpp
+
+~~~cpp
+// Six words. E_i = e[i] mod D, C_j = (X_{2j}3^{-e[2j]}-X_{2j+1}3^{-e[2j+1]})-D0 mod M.
+// All masks. Estimate Phi_zero(T_lambda V), T_lambda the upward envelope over supersets.
+#ifdef NDEBUG
+#error Assertions must be enabled
+#endif
+#include &lt;vector&gt;
+#include &lt;array&gt;
+#include &lt;algorithm&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdint&gt;
+#include &lt;cassert&gt;
+#include &lt;chrono&gt;
+#include &lt;omp.h&gt;
+#include &lt;intrin.h&gt;
+using namespace std;
+using I=uint64_t;
+using H=uint32_t;
+using S=uint16_t;
+constexpr I cap=1000000000;
+const auto start0=chrono::steady_clock::now();
+double elapsed(){return chrono::duration&lt;double&gt;(chrono::steady_clock::now()-start0).count();}
+int parity(int w){return __popcnt(w)&amp;1;}
+int parity2(int w){return (parity(w&amp;3)*3)^(parity((w&gt;&gt;2)&amp;3))^(parity((w&gt;&gt;4)&amp;3)&lt;&lt;1);}
+struct Ratio{
+ I a=0,b=1;
+ bool lt(I n, I d) const {
+   I hi1,hi2,lo1=_umul128(a,d,&amp;hi1),lo2=_umul128(b,n,&amp;hi2);
+   return hi1==hi2 ? lo1&lt;lo2 : hi1&lt;hi2;
+ }
+};
+struct Stats{I maxW=0;H minV=cap,maxV=0;Ratio rat;I empty=0,bad=0,worst=0;};
+template&lt;int M&gt;struct Solver{
+ static constexpr int D=M/2, N=M*M, Q=D*D*D*D*D;
+ using E=array&lt;int,6&gt;;
+ E perms[12]; int pows[D],inv[D];
+ vector&lt;int&gt;id,per;vector&lt;E&gt; reps;
+ struct Edge {int dst,kbase;H wf;};
+ struct Row {int src,h,beg,end;};
+ vector&lt;Edge&gt; edges;vector&lt;Row&gt; rows;vector&lt;unsigned char&gt; allowed;
+ vector&lt;S&gt; coord;
+ int zn,zd,rounds,logst,nt;H wk[7];
+ Solver(int a,int b,int r,int n,int log):zn(a),zd(b),rounds(r),logst(log),nt(n) {
+  assert(a&gt;0&amp;&amp;b&gt;0&amp;&amp;a&lt;=26&amp;&amp;b&lt;=26&amp;&amp;n&gt;=1&amp;&amp;n&lt;=4);
+  for(int j=0;j&lt;=6;++j){wk[j]=1;for(int k=0;k&lt;6;k++)wk[j]*=k&lt;j?a:b;}
+  int v=1;
+  for(int i=0;i&lt;D;++i){assert(!i||v!=1);pows[i]=v;inv[-i&amp;(D-1)]=v;v=v*3%(2*M);}
+  assert(v==1);
+  int t=0;array&lt;int,3&gt; pp={0,1,2};
+  do {for(int o=0;o&lt;2;o++,t++)for(int l=0;l&lt;6;l++)perms[t][l]=2*pp[l/2]+((l&amp;1)^o);}while(next_permutation(pp.begin(),pp.end()));
+  id.resize(Q);per.resize(Q);reps.reserve(Q/12+D*D*D);
+  for(int i=0;i&lt;Q;i++){
+   E e=decode(i);int best=Q,u=-1;
+   for(int j=0;j&lt;12;j++){int z=encode(e,j);if(z&lt;best){best=z;u=j;}}
+   assert(best&lt;=i);per[i]=u;
+   if(best==i){id[i]=(int)reps.size();reps.push_back(e);}else id[i]=id[best];
+  }
+  // For each choice of permutation and scalar 3^k, store 2-D carry permutation, doubling inside row.
+  coord.resize(12*D*N*2);
+  for(int j=0;j&lt;12;j++)for(int k=0;k&lt;D;k++)for(int y=0;y&lt;M;y++)for(int x=0;x&lt;2*M;x++){
+   int c[3]={0,x%M,y},a=perms[j][0]/2,b=perms[j][2]/2,d=perms[j][4]/2;
+   int g=(j&amp;1)?-pows[k]:pows[k];
+   coord[((j*D+k)*M+y)*(2*M)+x]=S(((c[b]-c[a])*g&amp;(M-1))+M*((c[d]-c[a])*g&amp;(M-1)));
+  }
+  edges.reserve(reps.size()*729);rows.reserve(reps.size()*256); allowed.resize(64*reps.size());
+  for(int r=0;r&lt;int(reps.size());r++)for(int s0=0;s0&lt;64;s0++){
+   E e=reps[r];int s=s0;
+   for(int h=0;h&lt;4;h++){
+    int beg=(int)edges.size();
+    for(int w=0;w&lt;64;w++)if(!(w&amp;s)&amp;&amp;h==parity2(w)){
+      E f=e;int add[3]={};
+      for(int j=0;j&lt;6;j++)if(w&gt;&gt;j&amp;1){
+       f[j]=(f[j]+1)&amp;(D-1);add[j/2]+=((j&amp;1)?-1:1)*inv[f[j]];
+      }
+      int c1=add[1]-add[0]+(h&amp;1),c2=add[2]-add[0]+(h&gt;&gt;1);
+      assert(!((c1|c2)&amp;1));c1=c1/2&amp;(M-1);c2=c2/2&amp;(M-1);
+      int ik=encode(f,0),pp=per[ik],rk=id[ik],x=f[perms[pp][0]],snew=0;
+      for(int j=0;j&lt;6;j++)snew|=((63-s-w)&gt;&gt;perms[pp][j]&amp;1)&lt;&lt;j;
+      assert(snew&gt;=0&amp;&amp;snew&lt;64);
+      int kbase=((pp*D+x)*M+c2)*(2*M)+c1;
+      edges.push_back({(64*rk+snew)*N,kbase,wk[__popcnt(w)]});
+    }
+    assert((int)edges.size()-beg&lt;=16);
+    if((int)edges.size()&gt;beg){
+     rows.push_back({(64*r+s0)*N,h,beg,(int)edges.size()});
+     allowed[64*r+s0]|=(1u&lt;&lt;h);
+    }
+   }
+  }
+ }
+ int state(int r,int s)const{int t=0;for(int j=0;j&lt;6;j++)t|=((reps[r][j]^s)&amp;1)&lt;&lt;j;return t;}
+ E decode(int i)const{E e{};for(int j=5;j&gt;0;j--){e[j]=i%D;i/=D;}return e;}
+ int encode(const E&amp;e,int t)const{int i=0;for(int j=1;j&lt;6;j++)i=i*D+((e[perms[t][j]]-e[perms[t][0]])&amp;(D-1));return i;}
+ void power(int ln,int ld){
+   assert(0&lt;=ln&amp;&amp;ln&lt;=ld&amp;&amp;ld&lt;=1000);printf(&quot;lambda=%d/%d\n&quot;,ln,ld);int sz=int(reps.size()*64*N);printf(&quot;M=%d D=%d reps=%zu states=%d rows=%zu edges=%zu z=%d/%d unit=%u threads=%d t=%.3f\n&quot;,M,D,reps.size(),sz,rows.size(),edges.size(),zn,zd,wk[0],nt,elapsed());
+   vector&lt;H&gt; V(sz,cap),T(sz);vector&lt;I&gt; W(sz);const S*map=coord.data();int nr=(int)rows.size();
+   omp_set_num_threads(nt);
+   for(int r=1;r&lt;=rounds;r++){
+    #pragma omp parallel for schedule(static)
+    for(int a=0;a&lt;(int)reps.size();a++){
+      int lo=a*64*N;copy_n(V.data()+lo,64*N,T.data()+lo);
+      for(int j=0;j&lt;6;j++)for(int s=0;s&lt;64;s++)if(!(s&gt;&gt;j&amp;1)){
+       auto* A=T.data()+lo+s*N;auto* C=A+(1&lt;&lt;j)*N;
+       for(int k=0;k&lt;N;k++) A[k]=max(A[k],H((I(C[k])*ln+ld-1)/ld));
+      }
+    }
+    bool report=(r%logst==0||r==rounds||r==1||r==2);
+    Stats global;
+    #pragma omp parallel
+    {
+     Stats local;alignas(64) I buf[N];
+     #pragma omp for schedule(static)
+     for(int j=0;j&lt;nr;j++){
+       auto row=rows[j];int h=(row.h&amp;1)+M*(row.h&gt;&gt;1);
+       for(int i=row.beg;i&lt;row.end;i++){
+         auto e=edges[i];const H*base=T.data()+e.dst;const S*tab=map+e.kbase;
+         int lim=M-((e.kbase/(2*M))%M);
+         for(int y=0;y&lt;M;y++){
+           const S* loc=tab+2*M*(y&lt;lim?y:y-M);I *dst=buf+y*M;
+           if(i==row.beg){for(int x=0;x&lt;M;x++)dst[x]=I(e.wf)*base[loc[x]];}
+           else {for(int x=0;x&lt;M;x++)dst[x]+=I(e.wf)*base[loc[x]];}
+         }
+       }
+       const int m=M/2;
+       for(int y=0;y&lt;m;y++)for(int x=0;x&lt;m;x++){
+         int u=y*M+x,k=row.src+h+2*u;
+         I val=max(max(buf[u],buf[u+m]),max(buf[u+N/2],buf[u+N/2+m]));
+         W[k]=val;local.maxW=max(local.maxW,val);
+       }
+     }
+     #pragma omp critical
+     {global.maxW=max(global.maxW,local.maxW);}
+    }
+    assert(global.maxW&gt;cap);
+    I rem; I scale=_udiv128(cap,0,global.maxW,&amp;rem);
+    #pragma omp parallel
+    {
+     Stats local;
+     #pragma omp for schedule(static)
+     for(int j=0;j&lt;sz;j++){
+       I a=W[j];H b=V[j];
+       if(report){
+         bool ok=(allowed[j/N]&gt;&gt;((j&amp;1)+2*((j/M)&amp;1)))&amp;1;
+         if(!b){local.empty++;if(a||ok)local.bad++;}
+         else{
+           if(!ok&amp;&amp;r&gt;1)local.bad++;
+           local.minV=min(local.minV,b);local.maxV=max(local.maxV,b);
+           if(local.rat.lt(a,b)){local.rat={a,b};local.worst=j;}
+         }
+       }
+       I high;_umul128(a,scale,&amp;high);
+       V[j]=a?max(1u,H(high)):0;
+     }
+     #pragma omp critical
+     {
+       global.empty+=local.empty;global.bad+=local.bad;
+       global.minV=min(global.minV,local.minV);global.maxV=max(global.maxV,local.maxV);
+       if(global.rat.lt(local.rat.a,local.rat.b)||
+          (!local.rat.lt(global.rat.a,global.rat.b)&amp;&amp;global.worst&gt;local.worst)){
+           global.rat=local.rat;global.worst=local.worst;
+       }
+     }
+    }
+    if(report){
+      assert(!global.bad);double z1=6*log2(double(zn)/zd)/log2(3.);
+      double en=log2(double(global.rat.a)/global.rat.b/wk[0])-z1,ap=log2(double(global.maxW)/cap/wk[0])-z1;
+      printf(&quot;r=%d empty=%llu top=%llu bot=%llu min=%u max=%u k=%llu E=%.10f ap=%.10f t=%.3f\n&quot;,r,global.empty,global.rat.a,global.rat.b,global.minV,global.maxV,global.worst,en,ap,elapsed());
+    }
+   }
+ }
+};
+int main(int argc,char**argv){
+ setvbuf(stdout,nullptr,_IONBF,0);if(argc!=9)return 2;
+ int m=atoi(argv[1]),z=atoi(argv[2]),d=atoi(argv[3]),r=atoi(argv[4]),n=atoi(argv[5]),l=atoi(argv[6]),ln=atoi(argv[7]),ld=atoi(argv[8]);
+ switch(m){
+  case 8: Solver&lt;8&gt;(z,d,r,n,l).power(ln,ld);break;
+  case 16: Solver&lt;16&gt;(z,d,r,n,l).power(ln,ld);break;
+  default:return 2;
+ }
+}
+
+
+~~~
+
+
+### diff/joint.cpp
+
+~~~cpp
+// Two precision levels for arbitrary eta. Use joint.exe 16 13 10 140 3 10 3 5 10400000
+#ifdef NDEBUG
+#error Assertions must be enabled
+#endif
+#include &lt;vector&gt;
+#include &lt;array&gt;
+#include &lt;algorithm&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdint&gt;
+#include &lt;cassert&gt;
+#include &lt;chrono&gt;
+#include &lt;omp.h&gt;
+#include &lt;intrin.h&gt;
+using namespace std;
+using I=uint64_t;
+using H=uint32_t;
+using S=uint16_t;
+constexpr I cap=1000000000;
+const auto start0=chrono::steady_clock::now();
+double elapsed(){return chrono::duration&lt;double&gt;(chrono::steady_clock::now()-start0).count();}
+int parity(int w){return __popcnt(w)&amp;1;}
+int parity2(int w){return (parity(w&amp;3)*3)^(parity((w&gt;&gt;2)&amp;3))^(parity((w&gt;&gt;4)&amp;3)&lt;&lt;1);}
+struct Ratio{
+ I a=0,b=1;
+ bool lt(I n, I d) const {
+   I hi1,hi2,lo1=_umul128(a,d,&amp;hi1),lo2=_umul128(b,n,&amp;hi2);
+   return hi1==hi2 ? lo1&lt;lo2 : hi1&lt;hi2;
+ }
+};
+struct Stats{I maxW=0;H minV=cap,maxV=0;Ratio rat;I empty=0,bad=0,worst=0;};
+using Code=uint16_t;
+constexpr int LMAX=43008;
+H decv[LMAX+1];Code rise[LMAX+1];
+inline Code pack(I a){
+ if(a&lt;4096)return (Code)a;
+ if(a&gt;=I(1)&lt;&lt;31)return LMAX;
+ H x=H(a-1); unsigned long b; _BitScanReverse(&amp;b,x);
+ H s=b-11;
+ return Code((s&lt;&lt;11)+(x&gt;&gt;s)+1);
+}
+void make_table(int num,int den){
+ assert(0&lt;num&amp;&amp;num&lt;=den&amp;&amp;den&lt;1000);
+ for(int i=0;i&lt;=LMAX;i++){
+   decv[i]=i&lt;4096?i:H(2048+(i&amp;2047))&lt;&lt;((i&gt;&gt;11)-1);
+   assert(pack(decv[i])==i);
+   rise[i]=pack((I(decv[i])*num+den-1)/den);
+   assert(I(decv[rise[i]])*den&gt;=I(decv[i])*num);
+ }
+}
+int spread(int i){return (i&amp;1)*3+((i&gt;&gt;1)&amp;1)*12+((i&gt;&gt;2)&amp;1)*48;}
+int compact(int m){return (m&amp;1)+((m&gt;&gt;1)&amp;2)+((m&gt;&gt;2)&amp;4);}
+bool aligned(int d){return !((d^(d&gt;&gt;1))&amp;21);}
+template&lt;int M,bool high&gt;struct Solver{
+ static constexpr int D=M/2, N=M*M, Q=D*D*D*D*D, Z=high?8:64;
+ using E=array&lt;int,6&gt;;
+ E perms[12]; int pows[D],inv[D];
+ vector&lt;int&gt;id,per;vector&lt;E&gt; reps;
+ struct Edge {int dst,kbase;H wf;};
+ struct Row {int src,h,beg,end;};
+ vector&lt;Edge&gt; edges;vector&lt;Row&gt; rows;vector&lt;unsigned char&gt; allowed;
+ vector&lt;S&gt; coord;vector&lt;Code&gt; V,W;
+ int zn,zd,rounds,logst,nt;H wk[7];
+ Solver(int a,int b,int r,int n,int log):zn(a),zd(b),rounds(r),logst(log),nt(n) {
+  assert(a&gt;0&amp;&amp;b&gt;0&amp;&amp;a&lt;=26&amp;&amp;b&lt;=26&amp;&amp;n&gt;=1&amp;&amp;n&lt;=4);
+  for(int j=0;j&lt;=6;++j){wk[j]=1;for(int k=0;k&lt;6;k++)wk[j]*=k&lt;j?a:b;}
+  int v=1;
+  for(int i=0;i&lt;D;++i){assert(!i||v!=1);pows[i]=v;inv[-i&amp;(D-1)]=v;v=v*3%(2*M);}
+  assert(v==1);
+  int t=0;array&lt;int,3&gt; pp={0,1,2};
+  do {for(int o=0;o&lt;2;o++,t++)for(int l=0;l&lt;6;l++)perms[t][l]=2*pp[l/2]+((l&amp;1)^o);}while(next_permutation(pp.begin(),pp.end()));
+  id.resize(Q);per.resize(Q);reps.reserve(Q/12+D*D*D);
+  for(int i=0;i&lt;Q;i++){
+   E e=decode(i);int best=Q,u=-1;
+   for(int j=0;j&lt;12;j++){int z=encode(e,j);if(z&lt;best){best=z;u=j;}}
+   assert(best&lt;=i);per[i]=u;
+   if(best==i){id[i]=(int)reps.size();reps.push_back(e);}else id[i]=id[best];
+  }
+  // For each choice of permutation and scalar 3^k, store 2-D carry permutation, doubling inside row.
+  coord.resize(12*D*N*2);
+  for(int j=0;j&lt;12;j++)for(int k=0;k&lt;D;k++)for(int y=0;y&lt;M;y++)for(int x=0;x&lt;2*M;x++){
+   int c[3]={0,x%M,y},a=perms[j][0]/2,b=perms[j][2]/2,d=perms[j][4]/2;
+   int g=(j&amp;1)?-pows[k]:pows[k];
+   coord[((j*D+k)*M+y)*(2*M)+x]=S(((c[b]-c[a])*g&amp;(M-1))+M*((c[d]-c[a])*g&amp;(M-1)));
+  }
+  edges.reserve(reps.size()*(high?98:729));rows.reserve(reps.size()*(high?32:256));allowed.resize(Z*reps.size());
+  for(int r=0;r&lt;int(reps.size());r++)for(int s0=0;s0&lt;Z;s0++){
+   E e=reps[r];int s=high?(spread(s0)^state(r,0)):s0;if(!high&amp;&amp;aligned(s^state(r,0)))continue;
+   for(int h=0;h&lt;4;h++){
+    int beg=(int)edges.size();
+    for(int w=0;w&lt;64;w++)if(!(w&amp;s)&amp;&amp;h==parity2(w)){
+      E f=e;int add[3]={};
+      for(int j=0;j&lt;6;j++)if(w&gt;&gt;j&amp;1){
+       f[j]=(f[j]+1)&amp;(D-1);add[j/2]+=((j&amp;1)?-1:1)*inv[f[j]];
+      }
+      int c1=add[1]-add[0]+(h&amp;1),c2=add[2]-add[0]+(h&gt;&gt;1);
+      assert(!((c1|c2)&amp;1));c1=c1/2&amp;(M-1);c2=c2/2&amp;(M-1);
+      int ik=encode(f,0),pp=per[ik],rk=id[ik],x=f[perms[pp][0]],snew=0;
+      for(int j=0;j&lt;6;j++)snew|=((63-s-w)&gt;&gt;perms[pp][j]&amp;1)&lt;&lt;j;
+      assert(snew&gt;=0&amp;&amp;snew&lt;64);int delta=snew^state(rk,0);assert(aligned(delta)==high);if(high)snew=compact(delta);
+      int kbase=((pp*D+x)*M+c2)*(2*M)+c1;
+      edges.push_back({(Z*rk+snew)*N,kbase,wk[__popcnt(w)]});
+    }
+    assert((int)edges.size()-beg&lt;=16);
+    if((int)edges.size()&gt;beg){
+     rows.push_back({(Z*r+s0)*N,h,beg,(int)edges.size()});
+     allowed[Z*r+s0]|=(1u&lt;&lt;h);
+    }
+   }
+  }
+ }
+ int state(int r,int s)const{int t=0;for(int j=0;j&lt;6;j++)t|=((reps[r][j]^s)&amp;1)&lt;&lt;j;return t;}
+ E decode(int i)const{E e{};for(int j=5;j&gt;0;j--){e[j]=i%D;i/=D;}return e;}
+ int encode(const E&amp;e,int t)const{int i=0;for(int j=1;j&lt;6;j++)i=i*D+((e[perms[t][j]]-e[perms[t][0]])&amp;(D-1));return i;}
+
+ void init(){
+   int sz=int(reps.size())*Z*N;
+   printf(&quot;M=%d Z=%d reps=%zu states=%d rows=%zu edges=%zu\n&quot;,M,Z,reps.size(),sz,rows.size(),edges.size());
+   V.resize(sz);W.resize(sz);
+   #pragma omp parallel for schedule(static)
+   for(int k=0;k&lt;sz;k++){
+     int h=(k&amp;1)+2*((k/M)&amp;1);
+     if((allowed[k/N]&gt;&gt;h)&amp;1)V[k]=pack(1&lt;&lt;24);
+   }
+ }
+ Stats step(I denom,bool report){
+    const S*map=coord.data();int nr=(int)rows.size();
+    I inv=~I(0)/denom;Stats global;
+    #pragma omp parallel
+    {
+     Stats local;alignas(64) I buf[N];
+     #pragma omp for schedule(static)
+     for(int j=0;j&lt;nr;j++){
+       auto row=rows[j];int h=(row.h&amp;1)+M*(row.h&gt;&gt;1);
+       for(int i=row.beg;i&lt;row.end;i++){
+         auto e=edges[i];const Code*base=V.data()+e.dst;const S*tab=map+e.kbase;
+         int lim=M-((e.kbase/(2*M))%M);
+         for(int y=0;y&lt;M;y++){
+           const S* loc=tab+2*M*(y&lt;lim?y:y-M);I *dst=buf+y*M;
+           if(i==row.beg){for(int x=0;x&lt;M;x++)dst[x]=I(e.wf)*decv[base[loc[x]]];}
+           else {for(int x=0;x&lt;M;x++)dst[x]+=I(e.wf)*decv[base[loc[x]]];}
+         }
+       }
+       const int m=M/2;
+       for(int y=0;y&lt;m;y++)for(int x=0;x&lt;m;x++){
+         int u=y*M+x,k=row.src+h+2*u;
+         I val=max(max(buf[u],buf[u+m]),max(buf[u+N/2],buf[u+N/2+m]));
+         I approx;_umul128(val,inv,&amp;approx);
+         W[k]=pack(approx+(val&gt;0));
+         if(report){
+           H v=decv[V[k]];assert(v&gt;0&amp;&amp;val&gt;0);local.minV=min(local.minV,v);local.maxV=max(local.maxV,v);
+           if(local.rat.lt(val,v)){local.rat={val,v};local.worst=k;}
+         }
+       }
+     }
+     #pragma omp critical
+     {
+       global.minV=min(global.minV,local.minV);global.maxV=max(global.maxV,local.maxV);
+       if(global.rat.lt(local.rat.a,local.rat.b)||
+          (!local.rat.lt(global.rat.a,global.rat.b)&amp;&amp;global.worst&gt;local.worst)){
+           global.rat=local.rat;global.worst=local.worst;
+       }
+     }
+    }
+    return global;
+ }
+};
+template&lt;int M&gt; struct Both {
+ static constexpr int n=M*M,m=2*M,NN=4*n;
+ Solver&lt;M,false&gt; L;Solver&lt;m,true&gt; H;
+ struct Bridge{int rid,idx,mask[8];};
+ vector&lt;vector&lt;Bridge&gt;&gt; list_;
+ Both(int a,int b,int r,int nt,int logst):L(a,b,r,nt,logst),H(a,b,r,nt,logst){
+   L.init();H.init();
+   list_.resize(L.reps.size());
+   for(int i=0;i&lt;(int)H.reps.size();i++){
+      auto e=H.reps[i];int k=L.encode(e,0);
+      int j=L.id[k],t=L.per[k];auto p=L.perms[t];
+      Bridge br;br.rid=i;br.idx=(t*L.D+(e[p[0]]%L.D))*2*n;
+      int ep=H.state(i,0);
+      for(int s=0;s&lt;8;s++){
+       int sm=spread(s)^ep,mask=0;
+       for(int k1=0;k1&lt;6;k1++)mask|=((sm&gt;&gt;p[k1])&amp;1)&lt;&lt;k1;
+       assert(aligned(mask^L.state(j,0)));br.mask[s]=mask;
+      }
+      list_[j].push_back(br);
+   }
+   for(auto&amp;b:list_)assert(b.size());
+ }
+ void project(bool check=false){
+   #pragma omp parallel for schedule(static)
+   for(int j=0;j&lt;(int)L.reps.size();j++){
+    Code* g=L.W.data()+j*64*n;int ep=L.state(j,0);
+    for(int a=0;a&lt;8;a++){
+      int s=ep^spread(a);fill(g+s*n,g+(s+1)*n,0);
+    }
+    for(const auto&amp; br:list_[j]){
+      const S* tab=L.coord.data()+br.idx;
+      for(int a=0;a&lt;8;a++){
+        const Code* f=H.W.data()+(br.rid*8+a)*NN;Code* dest=g+br.mask[a]*n;
+        for(int y=0;y&lt;M;y++)for(int x=0;x&lt;M;x++){
+          int i=y*m+x;Code v=max(max(f[i],f[i+M]),max(f[i+2*n],f[i+2*n+M]));
+          int k=tab[i];dest[k]=max(dest[k],v);
+        }
+      }
+    }
+    // Low canonical tuples may have extra stabilizers not inherited by high lifts.
+    // Take the whole low orbit maximum before extending the envelope.
+    auto le=L.reps[j];const int me=L.encode(le,0);
+    for(int t=1;t&lt;12;t++)if(L.encode(le,t)==me){
+      auto p=L.perms[t];const S* tab=L.coord.data()+2*n*(t*L.D+le[p[0]]);
+      for(int a=0;a&lt;8;a++){
+        int s=ep^spread(a),s1=0;
+        for(int i=0;i&lt;6;i++)s1|=((s&gt;&gt;p[i])&amp;1)&lt;&lt;i;
+        Code* f=g+s*n;Code* z=g+s1*n;
+        for(int y=0;y&lt;M;y++)for(int x=0;x&lt;M;x++){
+          int k=tab[y*m+x];z[k]=max(z[k],f[y*M+x]);
+        }
+      }
+    }
+    for(int s=62;s&gt;=0;s--)for(int i=0;i&lt;6;i++)if(!(s&gt;&gt;i&amp;1)){
+       Code* f=g+s*n;const Code* z=f+(1&lt;&lt;i)*n;
+       for(int k=0;k&lt;n;k++){
+         if(check&amp;&amp;!aligned(s^ep))assert(f[k]&gt;=rise[z[k]]);
+         f[k]=max(f[k],rise[z[k]]);
+       }
+    }
+    for(int a=0;a&lt;8;a++){
+      int s=ep^spread(a);Code* f=g+s*n;fill(f,f+n,0);
+      for(int i=0;i&lt;6;i++)if(!(s&gt;&gt;i&amp;1)){
+        const Code* z=f+(1&lt;&lt;i)*n;for(int k=0;k&lt;n;k++)f[k]=max(f[k],rise[z[k]]);
+      }
+    }
+    for(const auto&amp; br:list_[j]){
+      const S* tab=L.coord.data()+br.idx;
+      for(int a=0;a&lt;8;a++){
+        Code* f=H.W.data()+(br.rid*8+a)*NN;const Code* src=g+br.mask[a]*n;
+        for(int y=0;y&lt;M;y++)for(int x=0;x&lt;M;x++){
+          int i=y*m+x;Code v=src[tab[i]];
+          if(check)assert(f[i]&gt;=v&amp;&amp;f[i+M]&gt;=v&amp;&amp;f[i+2*n]&gt;=v&amp;&amp;f[i+2*n+M]&gt;=v);
+          f[i]=max(f[i],v);f[i+M]=max(f[i+M],v);
+          f[i+2*n]=max(f[i+2*n],v);f[i+2*n+M]=max(f[i+2*n+M],v);
+        }
+      }
+    }
+   }
+ }
+ void run(int rounds,int logst,I rate){
+   for(int r=1;r&lt;=rounds;r++){
+     if(r%5==0&amp;&amp;m==32){
+       FILE*fp=nullptr;
+       if(!fopen_s(&amp;fp,&quot;joint-limit.txt&quot;,&quot;r&quot;)&amp;&amp;fp){
+         int nr=0;if(fscanf_s(fp,&quot;%d&quot;,&amp;nr)==1&amp;&amp;nr&gt;=r&amp;&amp;nr&lt;=500)rounds=nr;fclose(fp);
+       }
+     }
+     bool rep=r&lt;=3||r%logst==0||r==rounds;
+     auto l=L.step(rate,rep);auto h=H.step(rate,rep);
+     if(rep){
+       printf(&quot;round %d t=%.3f\n&quot;,r,elapsed());
+       for(auto&amp; q:{l,h}){
+         double E=log2((double)q.rat.a/q.rat.b/L.wk[0])-6*log2((double)L.zn/L.zd)/log2(3.);
+         printf(&quot;top=%llu bot=%llu k=%llu min=%u max=%u E=%.9f\n&quot;,q.rat.a,q.rat.b,q.worst,q.minV,q.maxV,E);
+       }
+     }
+     if(r==rounds){
+       H.V.swap(H.W);L.V.swap(L.W);project(true);printf(&quot;closure verified t=%.3f\n&quot;,elapsed());return;
+     }
+     project();H.V.swap(H.W);L.V.swap(L.W);
+   }
+ }
+};
+int main(int argc,char**argv){
+ setvbuf(stdout,nullptr,_IONBF,0);if(argc!=10)return 2;
+ int m=atoi(argv[1]),z=atoi(argv[2]),d=atoi(argv[3]),r=atoi(argv[4]),nt=atoi(argv[5]),l=atoi(argv[6]),ln=atoi(argv[7]),ld=atoi(argv[8]);
+ I rate=strtoull(argv[9],nullptr,10);
+ printf(&quot;M=%d z=%d/%d nt=%d lambda=%d/%d rate=%llu\n&quot;,m,z,d,nt,ln,ld,rate);
+ make_table(ln,ld);omp_set_num_threads(nt);
+ switch(m){
+  case 16: Both&lt;8&gt;(z,d,r,nt,l).run(r,l,rate);break;
+  case 32: Both&lt;16&gt;(z,d,r,nt,l).run(r,l,rate);break;
+  default:return 2;
+ }
+}
+
+~~~
+
+
+### diff/pair.cpp
+
+~~~cpp
+// Two precision levels for arbitrary eta. Use pair.exe 16 13 10 140 3 10 3 5 10400000
+#ifdef NDEBUG
+#error Assertions must be enabled
+#endif
+#include &lt;vector&gt;
+#include &lt;array&gt;
+#include &lt;algorithm&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdint&gt;
+#include &lt;cassert&gt;
+#include &lt;chrono&gt;
+#include &lt;omp.h&gt;
+#include &lt;intrin.h&gt;
+using namespace std;
+using I=uint64_t;
+using H=uint32_t;
+using S=uint16_t;
+constexpr I cap=1000000000;
+const auto start0=chrono::steady_clock::now();
+double elapsed(){return chrono::duration&lt;double&gt;(chrono::steady_clock::now()-start0).count();}
+int parity(int w){return __popcnt(w)&amp;1;}
+int parity2(int w){return (parity(w&amp;3)*3)^(parity((w&gt;&gt;2)&amp;3))^(parity((w&gt;&gt;4)&amp;3)&lt;&lt;1);}
+struct Ratio{
+ I a=0,b=1;
+ bool lt(I n, I d) const {
+   I hi1,hi2,lo1=_umul128(a,d,&amp;hi1),lo2=_umul128(b,n,&amp;hi2);
+   return hi1==hi2 ? lo1&lt;lo2 : hi1&lt;hi2;
+ }
+};
+struct Stats{I maxW=0;H minV=cap,maxV=0;Ratio rat;I empty=0,bad=0,worst=0;};
+using Code=uint16_t;
+constexpr int LMAX=43008;
+H decv[LMAX+1];Code rise[LMAX+1];
+inline Code pack(I a){
+ if(a&lt;4096)return (Code)a;
+ if(a&gt;=I(1)&lt;&lt;31)return LMAX;
+ H x=H(a-1); unsigned long b; _BitScanReverse(&amp;b,x);
+ H s=b-11;
+ return Code((s&lt;&lt;11)+(x&gt;&gt;s)+1);
+}
+void make_table(int num,int den){
+ assert(0&lt;num&amp;&amp;num&lt;=den&amp;&amp;den&lt;1000);
+ for(int i=0;i&lt;=LMAX;i++){
+   decv[i]=i&lt;4096?i:H(2048+(i&amp;2047))&lt;&lt;((i&gt;&gt;11)-1);
+   assert(pack(decv[i])==i);
+   rise[i]=pack((I(decv[i])*num+den-1)/den);
+   assert(I(decv[rise[i]])*den&gt;=I(decv[i])*num);
+ }
+}
+int spread(int i){return (i&amp;1)*3+((i&gt;&gt;1)&amp;1)*12+((i&gt;&gt;2)&amp;1)*48;}
+int compact(int m){return (m&amp;1)+((m&gt;&gt;1)&amp;2)+((m&gt;&gt;2)&amp;4);}
+bool aligned(int d){return !((d^(d&gt;&gt;1))&amp;21);}
+template&lt;int M,bool high&gt;struct Solver{
+ static constexpr int D=M/2, N=M*M, R=high?D:2*D, Q=R*R*R*D*D, Z=high?8:64;
+ using E=array&lt;int,6&gt;;
+ E perms[12]; int pows[D],inv[D];
+ vector&lt;int&gt;id,per;vector&lt;E&gt; reps;
+ struct Edge {int dst,kbase;H wf;};
+ struct Row {int src,h,beg,end;};
+ vector&lt;Edge&gt; edges;vector&lt;Row&gt; rows;vector&lt;unsigned char&gt; allowed;
+ vector&lt;S&gt; coord;vector&lt;Code&gt; V,W;
+ int zn,zd,rounds,logst,nt;H wk[7];
+ Solver(int a,int b,int r,int n,int log):zn(a),zd(b),rounds(r),logst(log),nt(n) {
+  assert(a&gt;0&amp;&amp;b&gt;0&amp;&amp;a&lt;=26&amp;&amp;b&lt;=26&amp;&amp;n&gt;=1&amp;&amp;n&lt;=4);
+  for(int j=0;j&lt;=6;++j){wk[j]=1;for(int k=0;k&lt;6;k++)wk[j]*=k&lt;j?a:b;}
+  int v=1;
+  for(int i=0;i&lt;D;++i){assert(!i||v!=1);pows[i]=v;inv[-i&amp;(D-1)]=v;v=v*3%(2*M);}
+  assert(v==1);
+  int t=0;array&lt;int,3&gt; pp={0,1,2};
+  do {for(int o=0;o&lt;2;o++,t++)for(int l=0;l&lt;6;l++)perms[t][l]=2*pp[l/2]+((l&amp;1)^o);}while(next_permutation(pp.begin(),pp.end()));
+  id.resize(Q);per.resize(Q);reps.reserve(Q/12+D*D*D);
+  for(int i=0;i&lt;Q;i++){
+   E e=decode(i);int best=Q,u=-1;
+   for(int j=0;j&lt;12;j++){int z=encode(e,j);if(z&lt;best){best=z;u=j;}}
+   assert(best&lt;=i);per[i]=u;
+   if(best==i){id[i]=(int)reps.size();reps.push_back(e);}else id[i]=id[best];
+  }
+  // For each choice of permutation and scalar 3^k, store 2-D carry permutation, doubling inside row.
+  coord.resize(12*D*N*2);
+  for(int j=0;j&lt;12;j++)for(int k=0;k&lt;D;k++)for(int y=0;y&lt;M;y++)for(int x=0;x&lt;2*M;x++){
+   int c[3]={0,x%M,y},a=perms[j][0]/2,b=perms[j][2]/2,d=perms[j][4]/2;
+   int g=(j&amp;1)?-pows[k]:pows[k];
+   coord[((j*D+k)*M+y)*(2*M)+x]=S(((c[b]-c[a])*g&amp;(M-1))+M*((c[d]-c[a])*g&amp;(M-1)));
+  }
+  edges.reserve(reps.size()*(high?98:729));rows.reserve(reps.size()*(high?32:256));allowed.resize(Z*reps.size());
+  for(int r=0;r&lt;int(reps.size());r++)for(int s0=0;s0&lt;Z;s0++){
+   E e=reps[r];int s=high?(spread(s0)^state(r,0)):s0;if(!high&amp;&amp;aligned(s^state(r,0)))continue;
+   for(int h=0;h&lt;4;h++){
+    int beg=(int)edges.size();
+    for(int w=0;w&lt;64;w++)if(!(w&amp;s)&amp;&amp;h==parity2(w)){
+      E f=e;int add[3]={};
+      for(int j=0;j&lt;6;j++)if(w&gt;&gt;j&amp;1){
+       f[j]=(f[j]+1)&amp;(R-1);add[j/2]+=((j&amp;1)?-1:1)*inv[f[j]&amp;(D-1)];
+      }
+      int c1=add[1]-add[0]+(h&amp;1),c2=add[2]-add[0]+(h&gt;&gt;1);
+      assert(!((c1|c2)&amp;1));c1=c1/2&amp;(M-1);c2=c2/2&amp;(M-1);
+      int ik=encode(f,0),pp=per[ik],rk=id[ik],x=f[perms[pp][0]]&amp;(D-1),snew=0;
+      for(int j=0;j&lt;6;j++)snew|=((63-s-w)&gt;&gt;perms[pp][j]&amp;1)&lt;&lt;j;
+      assert(snew&gt;=0&amp;&amp;snew&lt;64);int delta=snew^state(rk,0);assert(aligned(delta)==high);if(high)snew=compact(delta);
+      int kbase=((pp*D+x)*M+c2)*(2*M)+c1;
+      edges.push_back({(Z*rk+snew)*N,kbase,wk[__popcnt(w)]});
+    }
+    assert((int)edges.size()-beg&lt;=16);
+    if((int)edges.size()&gt;beg){
+     rows.push_back({(Z*r+s0)*N,h,beg,(int)edges.size()});
+     allowed[Z*r+s0]|=(1u&lt;&lt;h);
+    }
+   }
+  }
+ }
+ int state(int r,int s)const{int t=0;for(int j=0;j&lt;6;j++)t|=((reps[r][j]^s)&amp;1)&lt;&lt;j;return t;}
+ E decode(int i)const{E e{};for(int j=5;j&gt;0;j--){int base=(j&amp;1)?R:D;e[j]=i%base;i/=base;}return e;}
+ int encode(const E&amp;e,int t)const{
+   int i=0;auto p=perms[t];
+   for(int l=0;l&lt;6;l+=2){
+     int a=(e[p[l]]-e[p[0]])&amp;(D-1);
+     int b=(e[p[l+1]]-e[p[l]]+a)&amp;(R-1);
+     i=(i*D+a)*R+b;
+   }
+   return i;
+ }
+
+ void init(){
+   int sz=int(reps.size())*Z*N;
+   printf(&quot;M=%d Z=%d reps=%zu states=%d rows=%zu edges=%zu\n&quot;,M,Z,reps.size(),sz,rows.size(),edges.size());
+   V.resize(sz);W.resize(sz);
+   #pragma omp parallel for schedule(static)
+   for(int k=0;k&lt;sz;k++){
+     int h=(k&amp;1)+2*((k/M)&amp;1);
+     if((allowed[k/N]&gt;&gt;h)&amp;1)V[k]=pack(1&lt;&lt;23);
+   }
+ }
+ Stats step(I denom,bool report){
+    const S*map=coord.data();int nr=(int)rows.size();
+    I inv=~I(0)/denom;Stats global;
+    #pragma omp parallel
+    {
+     Stats local;alignas(64) I buf[N];
+     #pragma omp for schedule(static)
+     for(int j=0;j&lt;nr;j++){
+       auto row=rows[j];int h=(row.h&amp;1)+M*(row.h&gt;&gt;1);
+       for(int i=row.beg;i&lt;row.end;i++){
+         auto e=edges[i];const Code*base=V.data()+e.dst;const S*tab=map+e.kbase;
+         int lim=M-((e.kbase/(2*M))%M);
+         for(int y=0;y&lt;M;y++){
+           const S* loc=tab+2*M*(y&lt;lim?y:y-M);I *dst=buf+y*M;
+           if(i==row.beg){for(int x=0;x&lt;M;x++)dst[x]=I(e.wf)*decv[base[loc[x]]];}
+           else {for(int x=0;x&lt;M;x++)dst[x]+=I(e.wf)*decv[base[loc[x]]];}
+         }
+       }
+       const int m=M/2;
+       for(int y=0;y&lt;m;y++)for(int x=0;x&lt;m;x++){
+         int u=y*M+x,k=row.src+h+2*u;
+         I val=max(max(buf[u],buf[u+m]),max(buf[u+N/2],buf[u+N/2+m]));
+         I approx;_umul128(val,inv,&amp;approx);
+         W[k]=pack(approx+(val&gt;0));
+         if(report){
+           H v=decv[V[k]];assert(v&gt;0&amp;&amp;val&gt;0);local.minV=min(local.minV,v);local.maxV=max(local.maxV,v);
+           if(local.rat.lt(val,v)){local.rat={val,v};local.worst=k;}
+         }
+       }
+     }
+     #pragma omp critical
+     {
+       global.minV=min(global.minV,local.minV);global.maxV=max(global.maxV,local.maxV);
+       if(global.rat.lt(local.rat.a,local.rat.b)||
+          (!local.rat.lt(global.rat.a,global.rat.b)&amp;&amp;global.worst&gt;local.worst)){
+           global.rat=local.rat;global.worst=local.worst;
+       }
+     }
+    }
+    return global;
+ }
+};
+template&lt;int M&gt; struct Both {
+ static constexpr int n=M*M,m=2*M,NN=4*n;
+ Solver&lt;M,false&gt; L;Solver&lt;m,true&gt; H;
+ struct Bridge{int rid,idx,mask[8];};
+ vector&lt;vector&lt;Bridge&gt;&gt; list_;
+ Both(int a,int b,int r,int nt,int logst):L(a,b,r,nt,logst),H(a,b,r,nt,logst){
+   L.init();H.init();
+   list_.resize(L.reps.size());
+   for(int i=0;i&lt;(int)H.reps.size();i++){
+      auto e=H.reps[i];int k=L.encode(e,0);
+      int j=L.id[k],t=L.per[k];auto p=L.perms[t];
+      Bridge br;br.rid=i;br.idx=(t*L.D+(e[p[0]]%L.D))*2*n;
+      int ep=H.state(i,0);
+      for(int s=0;s&lt;8;s++){
+       int sm=spread(s)^ep,mask=0;
+       for(int k1=0;k1&lt;6;k1++)mask|=((sm&gt;&gt;p[k1])&amp;1)&lt;&lt;k1;
+       assert(aligned(mask^L.state(j,0)));br.mask[s]=mask;
+      }
+      list_[j].push_back(br);
+   }
+   for(auto&amp;b:list_)assert(b.size());
+ }
+ void project(bool check=false){
+   #pragma omp parallel for schedule(static)
+   for(int j=0;j&lt;(int)L.reps.size();j++){
+    Code* g=L.W.data()+j*64*n;int ep=L.state(j,0);
+    for(int a=0;a&lt;8;a++){
+      int s=ep^spread(a);fill(g+s*n,g+(s+1)*n,0);
+    }
+    for(const auto&amp; br:list_[j]){
+      const S* tab=L.coord.data()+br.idx;
+      for(int a=0;a&lt;8;a++){
+        const Code* f=H.W.data()+(br.rid*8+a)*NN;Code* dest=g+br.mask[a]*n;
+        for(int y=0;y&lt;M;y++)for(int x=0;x&lt;M;x++){
+          int i=y*m+x;Code v=max(max(f[i],f[i+M]),max(f[i+2*n],f[i+2*n+M]));
+          int k=tab[i];dest[k]=max(dest[k],v);
+        }
+      }
+    }
+    // Low canonical tuples may have extra stabilizers not inherited by high lifts.
+    // Take the whole low orbit maximum before extending the envelope.
+    auto le=L.reps[j];const int me=L.encode(le,0);
+    for(int t=1;t&lt;12;t++)if(L.encode(le,t)==me){
+      auto p=L.perms[t];const S* tab=L.coord.data()+2*n*(t*L.D+(le[p[0]]%L.D));
+      for(int a=0;a&lt;8;a++){
+        int s=ep^spread(a),s1=0;
+        for(int i=0;i&lt;6;i++)s1|=((s&gt;&gt;p[i])&amp;1)&lt;&lt;i;
+        Code* f=g+s*n;Code* z=g+s1*n;
+        for(int y=0;y&lt;M;y++)for(int x=0;x&lt;M;x++){
+          int k=tab[y*m+x];z[k]=max(z[k],f[y*M+x]);
+        }
+      }
+    }
+    for(int s=62;s&gt;=0;s--)for(int i=0;i&lt;6;i++)if(!(s&gt;&gt;i&amp;1)){
+       Code* f=g+s*n;const Code* z=f+(1&lt;&lt;i)*n;
+       for(int k=0;k&lt;n;k++){
+         if(check&amp;&amp;!aligned(s^ep))assert(f[k]&gt;=rise[z[k]]);
+         f[k]=max(f[k],rise[z[k]]);
+       }
+    }
+    for(int a=0;a&lt;8;a++){
+      int s=ep^spread(a);Code* f=g+s*n;fill(f,f+n,0);
+      for(int i=0;i&lt;6;i++)if(!(s&gt;&gt;i&amp;1)){
+        const Code* z=f+(1&lt;&lt;i)*n;for(int k=0;k&lt;n;k++)f[k]=max(f[k],rise[z[k]]);
+      }
+    }
+    for(const auto&amp; br:list_[j]){
+      const S* tab=L.coord.data()+br.idx;
+      for(int a=0;a&lt;8;a++){
+        Code* f=H.W.data()+(br.rid*8+a)*NN;const Code* src=g+br.mask[a]*n;
+        for(int y=0;y&lt;M;y++)for(int x=0;x&lt;M;x++){
+          int i=y*m+x;Code v=src[tab[i]];
+          if(check)assert(f[i]&gt;=v&amp;&amp;f[i+M]&gt;=v&amp;&amp;f[i+2*n]&gt;=v&amp;&amp;f[i+2*n+M]&gt;=v);
+          f[i]=max(f[i],v);f[i+M]=max(f[i+M],v);
+          f[i+2*n]=max(f[i+2*n],v);f[i+2*n+M]=max(f[i+2*n+M],v);
+        }
+      }
+    }
+   }
+ }
+ void run(int rounds,int logst,I rate){
+   for(int r=1;r&lt;=rounds;r++){
+     if(r%5==0&amp;&amp;m==32){
+       FILE*fp=nullptr;
+       if(!fopen_s(&amp;fp,&quot;pair-limit.txt&quot;,&quot;r&quot;)&amp;&amp;fp){
+         int nr=0;if(fscanf_s(fp,&quot;%d&quot;,&amp;nr)==1&amp;&amp;nr&gt;=r&amp;&amp;nr&lt;=500)rounds=nr;fclose(fp);
+       }
+     }
+     bool rep=r&lt;=3||r%logst==0||r==rounds;
+     auto l=L.step(rate,rep);auto h=H.step(rate,rep);
+     if(rep){
+       printf(&quot;round %d t=%.3f\n&quot;,r,elapsed());
+       for(auto&amp; q:{l,h}){
+         double E=log2((double)q.rat.a/q.rat.b/L.wk[0])-6*log2((double)L.zn/L.zd)/log2(3.);
+         printf(&quot;top=%llu bot=%llu k=%llu min=%u max=%u E=%.9f\n&quot;,q.rat.a,q.rat.b,q.worst,q.minV,q.maxV,E);
+       }
+     }
+     if(r==rounds){
+       H.V.swap(H.W);L.V.swap(L.W);project(true);printf(&quot;closure verified t=%.3f\n&quot;,elapsed());return;
+     }
+     project();H.V.swap(H.W);L.V.swap(L.W);
+   }
+ }
+};
+int main(int argc,char**argv){
+ setvbuf(stdout,nullptr,_IONBF,0);if(argc!=10)return 2;
+ int m=atoi(argv[1]),z=atoi(argv[2]),d=atoi(argv[3]),r=atoi(argv[4]),nt=atoi(argv[5]),l=atoi(argv[6]),ln=atoi(argv[7]),ld=atoi(argv[8]);
+ I rate=strtoull(argv[9],nullptr,10);
+ printf(&quot;M=%d z=%d/%d nt=%d lambda=%d/%d rate=%llu\n&quot;,m,z,d,nt,ln,ld,rate);
+ make_table(ln,ld);omp_set_num_threads(nt);
+ switch(m){
+  case 16: Both&lt;8&gt;(z,d,r,nt,l).run(r,l,rate);break;
+  case 32: Both&lt;16&gt;(z,d,r,nt,l).run(r,l,rate);break;
+  default:return 2;
+ }
+}
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">本条仅为数值诊断，不接入熵率定理、不宣称严格全局界或最优性。</p>
+<h2>Evidence</h2><p class="plain">numerical</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · difference-energy · numerical</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-fixed-weight-all-length-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-fixed-weight-all-length-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>23ae3aae4fd4a06d2415233301a60a669d63b717f50e39ba26124f38f68e2ea0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,2234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Difference Lag Truncation and Synchronized Tables · Esythium</title>
+<meta name="description" content="Current 提出条件差数矩截断相对指数的柯西界，利用对角回退压缩有限状态，并给同步表头、越界后读若干低位、新七段和十段倾斜参数证书。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-difference-lag-truncation-and-synchronized-tables/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Difference Lag Truncation and Synchronized Tables</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">提出条件差数矩截断相对指数的柯西界，利用对角回退压缩有限状态，并给同步表头、越界后读若干低位、新七段和十段倾斜参数证书。</p>
+<h2>Assumptions</h2><p class="plain">固定任意表及有限整数证书，截断回退与同步限制按具体递推。</p>
+<h2>Basis and argument</h2><p class="plain"># 条件差数矩截断相对指数与新的倾斜参数
+
+沿用固定间隔表稿 §2的滞后状态。这里给一个对整数阶差数矩适用的降维法。保留的相对指数层数可独立于低位模数选择。截断处用同一层、同一入态的对角值返回，代价由最后的逐格不等式检验。无需假设两条词的奇重长期接近。
+
+## 1　条件三次差数矩的柯西界
+
+设 $M=2^b,\ m\ge b$，$G=\mathbb Z/2^m\mathbb Z$，$f,g:G\to[0,\infty)$ 是任意权函数，$u$ 为整数，$a$ 是模 $M$ 的剩余类。对整数 $j\ge2$ 定义
+$$
+ P^{f,g}_j(u,a)^j=\sum_{t\equiv a\bmod M}
+             \left(\sum_{3^u X-Y=t}f(X)g(Y)\right)^j .
+$$
+则
+$$
+ \boxed{\quad
+ P^{f,g}_j(u,a)\ \le\
+ \sqrt{P^{f,f}_j(0,0)P^{g,g}_j(0,0)}
+ \ \le\ \tfrac12\{P^{f,f}_j(0,0)+P^{g,g}_j(0,0)\}.
+ \quad}                                                        \tag{1}
+$$
+右侧是**给定低位为零**的同表范数。没有因对全部低位求和而增加 $M^{1/j}$。
+
+证明如下。对 $h=(h_2,\ldots,h_j)\in G^{j-1}$、$x\bmod M$ 令
+$$
+ B_f(x,h)=\sum_{X\equiv x\bmod M} f(X)\prod_{\nu=2}^j f(X+h_\nu).
+$$
+在原式展开各项，取第一对的 $X$ 的低位为 $x$，其余 $j-1$ 个 $X$ 相对第一项的差为 $h$。对应 $Y$ 的资料恰为 $(3^ux-a,3^uh)$。第一对只是要求低位关系，给定 $X,Y$ 后由它们唯一确定 $t$。因此
+$$
+ P^{f,g}_j(u,a)^j=\sum_{x,h} B_f(x,h) B_g(3^u x-a,3^u h).
+$$
+第二项指标是双射，柯西不等式及 $\sum B_f^2=P^{f,f}_j(0,0)^j$ 给出 (1)。此证法也适用于有限阿贝尔群及保持指定子群的自同构。这里需要整数 $j$，没有将展开移植到分数阶。
+
+## 2　只存 $0\le u\le L$
+
+取 $j=3$。仍记录精确入态与下一次表 1 之前零数截到 $K$ 得到的状态 $\sigma,\tau$。保留 $|u|\le L$，$L\ge1$ 任取。使用恒等式
+$$
+       P^{f,g}_3(u,a)= P^{g,f}_3(-u,-3^{-u}a)
+$$
+把负指数转回正指数，交换两侧状态。$u=0$ 时令两种表示的证人完全相同。读首位 $w,v$ 后，两提升、幂次及新低位按原式计算，
+$$
+    u&#x27;=u+v-w,\qquad
+    a&#x27;=(3^v(a+\epsilon M)+3^{u&#x27;}w-v)/2\bmod M.
+$$
+两侧读取 1 后的后继距离仍须在两提升和全部出位分支共用。若 $|u&#x27;|=L+1$，则在该项将 $V(u&#x27;,a&#x27;,\sigma&#x27;,\tau&#x27;)$ 换成
+$$
+       \left\lceil\frac{V(0,0,\sigma&#x27;,\sigma&#x27;)+
+                         V(0,0,\tau&#x27;,\tau&#x27;)}{2}\right\rceil .       \tag{2}
+$$
+否则按通常后继查整数向量。把使用 (2) 后的转移记为 $\Psi$。若 $\Psi(V)^3\le \rho V^3$，对角值全正且每一零格沿一切分支都在有界深度内无路，则每一保留状态有 $P_3\le C\rho^{m/3}V$，常数统一于任意两张表。归纳时先对长度 $m-1$ 的**所有**表使用假设，越界支由 (1) 转成两个同表项，它们同样在假设内。选取足够长的基例来处理零格，正格有限。整数上取整只在检查 $V$ 时用一次，不把上取整当成齐次算子。最后固定同一真表、同一奇重并对 $a$ 求和，仍得
+$$
+ \lg D_3(S)\le E_3m-6\lg z_3(k-pm)-6\lg\lambda_3\,h+O(1),\qquad
+ E_3=\lg\rho-6\log_3 z_3.
+$$
+
+常规全表需 $M^2(2K+2)^2/2$ 格，截断后仅 $(L+1)M(2K+2)^2$ 格。相邻层只需读 $u-1,u,u+1$，按连续区间分配给线程，先缓存两边界，再在每个线程内沿 $u$ 方向滚动覆盖。若用浮点数选择候选向量，单份大向量已够，额外仅需按格记录一个字节的零格消除层数。程序最后从整数向量按定义重建转移，浮点预估既不充当证书，也不用于判断比值是否达标。
+
+## 3　七段接口的两端斜率
+
+全周期半表第一行仍取 $u\bmod M/2$，交换折叠到闭半区间，两个自反端点都强制交换一致。截断表第二行则用 (2)。整数证人取候选向量乘 $2^{38}$ 后四舍五入，证书均使用原核验稿的提升上取整 $2^{19}$，$\rho$ 分母为 $2^{57}$。二者均 $K=4,\lambda_3=11/14$。
+
+|$M$|$L$|$z_3$|坐标数|零格|最大消除层|$\rho$ 分子|$E_3$ 上界|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|2048|全半表|13/10|105062400|14766840|11|1469680718437257489|1.917324|
+|8192|88|19/14|72908800|10255761|13|1732392668617600446|1.919650|
+
+详见第一行和第二行。四字采用四字稿的整数转移，$M_2=128$。下表前两行为新增的 192 轮，后两行见原有计算。比值要再除以 $2^{25}$。
+
+|$z_2$|$\lambda_2$|分子|分母|$E_2$ 上界|
+|---:|---:|---:|---:|---:|
+|7/5|6/5|4166127206914320|18205026|1.544714|
+|17/10|6/5|1826896705042200|4901759|1.541454|
+|73/50|5/4|2445939314786304|9682175|1.534540|
+|41/25|5/4|2136557998465308|6310053|1.533822|
+
+低行二次矩以 $.667,.333$ 混合第 1、3 行，高行以 $.831,.169$ 混合第 2、4 行。每一个 $\lambda_2$ 都满足 $\lambda_2^4(11/14)^3&gt;1$。合并后两行的 $E_2+E_3/2$ 至多为 $2.499988058,2.499989192$。两斜率为相应混合的 $4\log_3 z_2$ 加 $3\log_3 z_3$，差大于 $.75139$。这仍小于七段法抵消全部回升所需的约 1。按标量脚本用有理对数区间复核。
+
+在本稿所在目录的 diff 子目录运行。最后一个整数为是否检查，截断版另有 $L$ 以及浮点初始化参数。所有程序都要保留断言。
+
+~~~powershell
+.\lag-build.cmd
+.\lagcap-build.cmd
+.\lag.exe 11 4 380 2 13 10 11 14 1
+.\lagcap.exe 13 4 540 4 19 14 11 14 1 88 8
+..\h1four\cert.exe 128 2 7 5 6 5 192 1 17 10 6 5 192 1
+py -3.11 -B lagbound.py
+~~~
+
+## 4　同步两份表头
+
+回到同一给定表和同一起始入态的三次差数矩。两份字已读相同天数，相对指数 $u$ 是右字已消耗的表格数减左字已消耗的表格数。在 $u\ge0$ 时，右侧尚未读取的表是左侧尚未读取的表删去前 $u$ 格的结果。设两侧状态为 $(s,r),(t,h)$，其中 $s,t$ 为强制位，$r,h$ 为到下一枚 1 前的零数截到 $K$。左侧未读表记作 $\eta$。逐日转移给出
+$$
+              s\oplus t=(u\bmod 2)\oplus\bigoplus_{0\le i&lt;u}\eta_i .
+                                                                    \tag{3}
+$$
+因为各自读 0 翻强制位而读 1 时原强制位必为零，强制位等于初值异或零日数奇偶再异或已消耗表格的 1 数奇偶。只在保留的**真实**相对指数上施加 (3)，没有把模周期相等解释为表头相等。
+
+下表是必要条件。$u&lt;0$ 时先交换两侧。
+
+* $u=0$ 要求 $(s,r)=(t,h)$。
+* $1\le u\le r$ 时要求 $s\oplus t=u\bmod2$。若 $r&lt;K$ 则 $h=r-u$，否则 $h\ge K-u$。
+* $r=u-1&lt;K$ 时要求 $s\oplus t\ne u\bmod2$。
+
+其余状态全留。对每侧可读 1 的假想后继，先在所有出位对中测试上列条件，包括本次低位奇偶不允许而两边状态允许的出位对。因为读 1 后的表头完全由真表决定，(3) 的递推与低位无关，每一个真实后继组合必通过测试。$u=0$ 时两边同读 1 还须采用相同的新距离。超出 $K+1$ 时这些测试不再起作用。原来不满足条件的坐标可直接置零，其他零格照旧作有界深度消除。边界的同表回退继续满足同步假设。
+
+同步程序单独以 $M=512,K=6,L=64,\lambda_3=1,z_3=29/20$ 给出 $\rho$ 分子 $2278959555437568250$，即 $E_3&lt;1.953811$，见记录。六段对偶稿 §6同一权重的原上界为 $1.965062$。同参数低端的改进还需要下一节。
+
+## 5　越界后先读若干低位，再回对角
+
+直接使用 (2) 有时损失较大。取 $1\le r\le b$，在 $u=L+1$ 时先读 $r$ 日，解掉差的前 $r$ 位。对每个其余低位 $a\bmod 2^r$ 只需记录满足此条件的词对。确切地说，固定前 $r$ 日两支及 $a$ 的全部 $b$ 位后，余下真差的低位指定到模 $M/2^r$，高位映射仍为双射。先在同一 $a$ 下对各支用三范数三角不等式。各支的剩余低位可能不同，但由 (1) 可统一回到模 $M/2^r$ 的零格。对入态、距离合成的小状态 $x$，取
+$$
+ C_x\ \ge\ \left(\sum_{v\equiv0\bmod M/2^r} V(0,v,x,x)^3\right)^{1/3}.
+$$
+这就是剩余长度的对角上界，求和中的 $v$ 取模 $M$。对所有相对幂都可使用 (1)。故第 $r$ 日后可用 $B_0(x,y)=\lceil(C_x+C_y)/2\rceil$。
+
+从这里反向作 $r$ 层**低位计数**。取 $T&gt;0$ 为整数，并令 $\rho\ge(T/2^{19})^3$。在第 $i$ 层以 $a\bmod2^i$ 和当前 $u$ 为参数，$i=1,\ldots,r$，使用
+$$
+ B_i(u,a,x,y)=\left\lceil\frac{2^{19}}{T}
+     \max_{\rm 后继选择}\sum_{\substack{w,v\ \rm 合法\\ w-v\equiv a\bmod2}}
+       q_x(w)q_y(v) B_{i-1}(u+v-w,a&#x27;,x&#x27;,y&#x27;)\right\rceil ,
+ \qquad
+ a&#x27;=(3^va+3^{u+v-w}w-v)/2\bmod2^{i-1}.
+$$
+这里不分两提升，也不取立方和，因为只对固定前缀词对用三角不等式。$q$ 是滞后稿的当日权。越界时用 $B_r(L+1,a\bmod2^r,x,y)$ 代替 (2)。逐层 $2^{19}/T\ge\rho^{-1/3}$，故从长度 $m-r-1$ 的归纳界即可放宽到原来所需的长度 $m-1$ 界。只要归纳基例覆盖足够长的连续 $r+1$ 个长度即可。若这里的 $B_r=0$，因终值都正，所以相应越界支在 $r$ 步内必死。零格总消除日数至多为外层消除深度加 $r$。
+
+程序用 $r=8,T=1046791$。证人按 $2^{44}$ 取整，每项至多 $2^{45}$。$C_x$ 先把各项除 $2^{14}$ 上取整，取立方和的整数上根，再乘回 $2^{14}$。至多 256 项，每项缩小后至多 $2^{31}$，和至多 $2^{101}$，用两字无符号整数累加，二分时最大立方 $2^{108}$。内层每项取整数权 $33,40$，两项和小于 $2\cdot40^2\cdot 2^{49}&lt;2^{61}$，左移 19 位用双字整除。外层最后的三次方按原稿同样检查 $U_\epsilon\le3\cdot2^{19}$。高行的同步程序则直接用 (2)，证人按 $2^{45}$ 取整。低行和高行均为 $K=6,\lambda_3=1$，每次均由整数程序逐格复验。
+
+|记录|$z_3$|$M$|$L$|总格数|零格数|消除层|$\rho$ 分子|$E_3$ 严格上界|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|低|40/33|2048|56|22880256|4433508|11|1153026659480910039|1.949505|
+|高|29/20|512|64|6522880|1212265|9|2278959555437568250|1.953811|
+
+## 6　六段与十段接口
+
+由上表，$d=6\log_3((29/20)/(40/33))&gt;.97864&gt;1.953811/2$，可直接代入六段对偶稿。保留第六段的较小截距，按不等格宽审稿 §3取
+$$
+  e=1.953811,\qquad F=5e+1.949505.
+$$
+前五段最低点前使用低行并将截距放宽到 $e$，之后用高行。第六段全用低行。于是 $F/4-e-d&lt;0$，起值长度指数为
+$$
+           F/24&lt;.48827334,\qquad .48827334\cdot 2.04803&lt;1.
+$$
+因此若原稿所设的正整数快捷逃逸轨道沿指定经验子列有 $H_1=0$，则对任意固定 $\beta&gt;0,\gamma\ge0$ 满足 $.48827334\beta+\gamma&lt;1$，即使看过轨道再选至多 $N^\gamma$ 个长至多 $N^\beta$ 的区间，除 $o(N)$ 个起日外，随后任意固定 $C\lg N$ 日内都不命中这些区间。特别可取 $[0,N^{2.04803}]$。这个推论使用原稿的投影间距、局部计数和追低步骤，未作新的独立验证，也不排除高位逃逸。
+
+在十段接口上，固定原有 $z_2=7/5,17/10$ 与 $\lambda_2=32/25$，三次矩取 $M=4096,K=5,\lambda_3=17/20$。低行用同步及 (2)，$z_3=49/40,L=88$，分子 $1192904518570729326$。高行用双表及 (2)，$z_3=17/12,L=80$，分子 $2066550818047457222$。两行的 $E_3$ 分别小于 $1.940836,1.939677$，可取 $R=3.486445,d&gt;1.50081$。所有标量比较见有理脚本和运行记录。
+
+~~~powershell
+.\sixsync-build.cmd
+.\gate2-build.cmd
+.\sync-build.cmd
+.\boost-build.cmd
+.\sixsync.exe 9 6 300 4 29 20 1 1 1 64 6
+.\gate2.exe 11 6 420 4 40 33 1 1 1 56 1.8 8 1.942
+.\sync.exe 12 5 600 4 49 40 17 20 1 88 6
+.\boost.exe 12 5 600 4 17 12 17 20 1 80 7
+py -3.11 -B lagbound.py
+~~~
+
+以上为本机计算所得的候选整数证书。对各程序的最终比值作了从定义逐格整数检查，尚未由另一实现独立重放同步状态和越界回退。复算若候选末位不同，应对实际比值重验。
+
+### diff/lag.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;immintrin.h&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+template&lt;class R&gt; R cb(R x){return x*x*x;}
+template&lt;class R&gt; R cube_sum(R x,R y){return cb(x)+cb(y);}
+#if defined(_MSC_VER)
+#include &lt;intrin.h&gt;
+#endif
+using Z=unsigned long long;
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;=3ull&lt;&lt;19);
+    return v;
+}
+
+using R=float;
+inline void normalize(R* a,size_t n,R inv){
+ assert(n%8==0);const auto c=_mm256_set1_ps(inv);
+ for(size_t i=0;i&lt;n;i+=8){
+  auto x=_mm256_mul_ps(_mm256_loadu_ps(a+i),c);
+  const auto bits=_mm256_castps_si256(x);
+  auto u=_mm256_add_ps(_mm256_mul_ps(_mm256_cvtepi32_ps(bits),_mm256_set1_ps(1.f/3)),_mm256_set1_ps(709921077.f));
+  auto y=_mm256_castsi256_ps(_mm256_cvtps_epi32(u));
+  auto k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  _mm256_storeu_ps(a+i,_mm256_and_ps(y,_mm256_cmp_ps(x,_mm256_setzero_ps(),_CMP_GT_OQ)));
+ }
+}
+template&lt;int K&gt; struct Runner{
+ static constexpr int G=K+1,T=G*G,F=T*4,B=G*2;
+ int M,D,H,S;size_t N;
+ vector&lt;int&gt;P;
+ vector&lt;R&gt;A;
+ R z,l;
+ struct Head{int a,b;R w;};
+ Head L[G];
+ double shift;
+ Runner(int m,int zn,int zd,int ln,int ld):M(1&lt;&lt;m),D(M/2),H(D/2),S(M*F),N((size_t)(H+1)*S),
+    P(D),A(N,1),z(R(zn)/zd),l(R(ln)/ld),shift(6*log(double(zn)/zd)/log(3.)){
+  P[0]=1;for(int d=1;d&lt;D;d++)P[d]=3*P[d-1]%(2*M);assert(3*P.back()%(2*M)==1);
+  for(int h=0;h&lt;G;h++)L[h]={(h==0?0:h-1),h==0?G:(h==K?G:h),h==0?z*l:z};
+ }
+ static inline int loc(int x,int y){return (x/G*2+y/G)*T+(x%G)*G+y%G;}
+ inline size_t idx(int d,int a,int x,int y) const{
+  if(d&gt;H){d=D-d;a=(-a*P[d])&amp;(M-1);swap(x,y);}
+  return (size_t)d*S+a*F+loc(x,y);
+ }
+ template&lt;class V&gt;void ghost(const V* src,V* dst,int d){
+  assert(d==1||d==H-1);
+  for(int t=0;t&lt;M;t++){
+    int a=(-t*P[d])&amp;(M-1);
+    for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      dst[t*F+loc(x,y)]=src[a*F+loc(y,x)];
+  }
+ }
+ void close(){
+  for(int d=0;d&lt;=H;d+=H){
+    R*src=&amp;A[(size_t)d*S];
+    for(int t=0;t&lt;M;t++){
+     int a=(-t*P[d])&amp;(M-1);
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       int i=t*F+loc(x,y),j=a*F+loc(y,x);
+       if(i&lt;j)src[j]=src[i];
+     }
+    }
+  }
+ }
+ inline void slab(const R* minus,const R* equal,const R* plus,R* dest,int d,bool show,R&amp; peak,R&amp;hi){
+   int p=P[d],pm=P[(d+D-1)%D],M0=M,mask=M0-1,m2=M0/2;
+   for(int t=0;t&lt;M0;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     auto a=equal+i*F,aa=equal+(i^m2)*F,b=equal+j*F,bb=equal+(j^m2)*F;
+     i=(3*t+2)/2&amp;mask;j=(t+1+pm)/2&amp;mask;
+     auto c=plus+i*F,cc=plus+(i^m2)*F,e=minus+j*F,ee=minus+(j^m2)*F;
+     R*w=dest+t*F,*r=w+F;
+     for(int x=0;x&lt;G;x++)for(int y=0;y&lt;G;y++){
+       int ix=x*G+y;
+       R w0=0,w1=0,w2=0,w3=0;
+       int o=(x==0?2*T:0)+(y==0?T:0);
+       R p=L[x].w*L[y].w;
+       R a0=a[ix+3*T],a1=aa[ix+3*T];
+       for(int i=L[x].a;i&lt;L[x].b;i++){
+         int ei=(x==0?2*T:0)+i*G+y;
+         w2=max(w2,cube_sum(e[ei],ee[ei]));
+         R e0=L[x].w*e[ei+T],e1=L[x].w*ee[ei+T];
+         for(int j=L[y].a;j&lt;L[y].b;j++){
+           int ci=(y==0?T:0)+x*G+j,bj=o+i*G+j;
+           w3=max(w3,cube_sum(c[ci],cc[ci]));
+           w0=max(w0,cube_sum(a0+p*b[bj],a1+p*bb[bj]));
+           w1=max(w1,cube_sum(L[y].w*c[ci+2*T]+e0,L[y].w*cc[ci+2*T]+e1));
+         }
+       }
+       w[ix]=w0; w[ix+T]=cube_sum(a[ix+2*T],aa[ix+2*T]);
+       w[ix+2*T]=cube_sum(a[ix+T],aa[ix+T]); w[ix+3*T]=cube_sum(a[ix],aa[ix]);
+       r[ix]=w1;r[ix+T]=cb(L[x].w)*w2;r[ix+2*T]=cb(L[y].w)*w3;r[ix+3*T]=0;
+     }
+     for(int i=0;i&lt;2*F;i++)peak=max(peak,w[i]);
+     if(show)for(int i=0;i&lt;2*F;i++)if(w[i])hi=max(hi,w[i]/cb(equal[t*F+i]));
+   }
+ }
+ void run(int rounds,int threads){
+  auto tm=chrono::steady_clock::now();
+  vector&lt;vector&lt;R&gt;&gt;halo(threads,vector&lt;R&gt;(4*S));
+  vector&lt;R&gt;tops(threads),high(threads);
+  vector&lt;int&gt;cut(threads+1);for(int i=0;i&lt;=threads;i++)cut[i]=(H+1)*i/threads;
+  for(int it=1;it&lt;=rounds;it++){
+    bool show=(it%20==0||it==1||it==rounds);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S;
+      if(i==0)ghost(&amp;A[S],left,1);
+      else memcpy(left,&amp;A[(size_t)(cut[i]-1)*S],S*sizeof(R));
+      if(i==threads-1)ghost(&amp;A[(size_t)(H-1)*S],right,H-1);
+      else memcpy(right,&amp;A[(size_t)cut[i+1]*S],S*sizeof(R));
+    }
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S,*cur=right+S;
+      R pk=0,hi=0;
+      for(int d=cut[i];d&lt;cut[i+1];d++){
+        R* dst=&amp;A[(size_t)d*S];
+        memcpy(cur,dst,S*sizeof(R));
+        slab(left,cur,d==cut[i+1]-1?right:dst+S,dst,d,show,pk,hi);
+        swap(cur,left);
+      }
+      tops[i]=pk;high[i]=hi;
+    }
+    R peak=*max_element(tops.begin(),tops.end()),hi=*max_element(high.begin(),high.end());
+    assert(peak&gt;0);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++)normalize(&amp;A[(size_t)cut[i]*S],(size_t)(cut[i+1]-cut[i])*S,1/peak);
+    close();
+    if(show){
+       double sec=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-tm).count();
+       printf(&quot;M=%d K=%d z=%.8f l=%.8f it=%d E=%.9f ap=%.9f sec=%.3f\n&quot;,M,K,z,l,it,log2(hi)-shift,log2(peak)-shift,sec);fflush(stdout);
+    }
+  }
+ }
+ void verify(int zn,int zd,int ln,int ld);
+};
+
+template&lt;int K&gt; void Runner&lt;K&gt;::verify(int zn,int zd,int ln,int ld){
+  const Z f=zd*ld,q=zn*ld,q1=zn*ln;
+  assert(min({f,q,q1})&gt;0&amp;&amp;max({f,q,q1})&lt;=1000);
+  auto X=[&amp;]/* separator */(size_t h)-&gt;Z{
+    assert(A[h]&gt;=0&amp;&amp;A[h]&lt;=2);
+    return (Z)(A[h]*double(1ull&lt;&lt;38)+.5);
+  };
+  auto nxt=[]/* separator */(int x,int w,int j){
+     if(!w)return (x+G)%B;
+     assert(x&lt;G);
+     return x==0?G+j:(x==K?K-1+j:x-1);
+  };
+  auto opt=[]/* separator */(int x){return x==0?G:(x==K?2:1);};
+  vector&lt;unsigned char&gt; dead(N);
+  size_t remain=0;Z low=1ull&lt;&lt;39;
+  for(size_t h=0;h&lt;N;h++){auto n=X(h);if(n)low=min(low,n);else remain++;}
+  for(int d=0;d&lt;=H;d+=H)for(int t=0;t&lt;M;t++)
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)assert(X(idx(d,t,x,y))==X(idx(d,(-t*P[d])&amp;(M-1),y,x)));
+  printf(&quot;stored=%llu zeros=%llu min=%llu\n&quot;,(Z)N,(Z)remain,low);fflush(stdout);
+  for(int it=1;remain&amp;&amp;it&lt;32;it++){
+     size_t before=remain;
+     for(size_t h=0;h&lt;N;h++)if(!dead[h]&amp;&amp;!X(h)){
+       int d=h/S,t=h%S/F,z=h%F;
+       int x=z/(2*T)*G+z%T/G,y=z/T%2*G+z%G;
+       assert(idx(d,t,x,y)==h);
+       bool ok=true;
+       for(int w=0;w&lt;2-x/G;w++){
+         int v=(t+w)&amp;1;
+         if(y&gt;=G&amp;&amp;v)continue;
+         int g=(d+D+v-w)%D;
+         for(int b=0;b&lt;2;b++){
+            int a=((v?3:1)*(t+b*M)+w*P[g]-v)/2%M;
+            for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+               auto r=dead[idx(g,a,nxt(x,w,i),nxt(y,v,j))];
+               if(!r||r&gt;=it)ok=false;
+            }
+         }
+       }
+       if(ok){dead[h]=it;remain--;}
+     }
+     printf(&quot;nil_depth=%d remain=%llu\n&quot;,it,(Z)remain);fflush(stdout);
+     assert(before&gt;remain);
+  }
+  assert(!remain);
+  vector&lt;Z&gt;peaks(H+1);
+  #pragma omp parallel for schedule(static)
+  for(int d=0;d&lt;=H;d++){
+     Z pk=0;
+     for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       Z base=X(idx(d,t,x,y));if(!base)continue;
+       for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+          Z value=0;
+          for(int b=0;b&lt;2;b++){
+             Z top=0;
+             for(int w=0;w&lt;2-x/G;w++){
+                int v=(t+w)&amp;1;
+                if(y&gt;=G&amp;&amp;v)continue;
+                int g=(d+D+v-w)%D;
+                int num=(v?3:1)*(t+b*M)+w*P[g]-v;
+                assert(num&gt;=0&amp;&amp;num%2==0);
+                int a=num/2%M;
+                int xx=nxt(x,w,i),yy=nxt(y,v,j);
+                top+=X(idx(g,a,xx,yy))*(w?(x?q:q1):f)*(v?(y?q:q1):f);
+             }
+             value+=cb(raise_ratio(top,base*f*f));
+          }
+          pk=max(pk,value);
+       }
+     }
+     peaks[d]=pk;
+  }
+  Z num=*max_element(peaks.begin(),peaks.end());
+  printf(&quot;CERT M=%d K=%d z=%d/%d lambda=%d/%d num=%llu den=%llu E=%.12f\n&quot;,M,K,zn,zd,ln,ld,num,1ull&lt;&lt;57,log2((double)num)-57-shift);fflush(stdout);
+}
+template&lt;int K&gt;void test(int m,int it,int th,int zn,int zd,int ln,int ld,int chk){
+  Runner&lt;K&gt; r(m,zn,zd,ln,ld);
+  r.run(it,th);if(chk)r.verify(zn,zd,ln,ld);
+}
+int main(int argc,char**argv){
+  if(argc!=10)return 2;
+  int a[9];for(int i=0;i&lt;9;i++)a[i]=atoi(argv[i+1]);
+  assert(a[0]&gt;=4&amp;&amp;(a[0]&lt;=12||(a[0]==13&amp;&amp;a[1]==3)));
+  assert(a[1]==3||a[1]==4);assert(a[2]&gt;=1&amp;&amp;a[3]&gt;=1&amp;&amp;a[3]&lt;=4);
+  for(int i=4;i&lt;8;i++)assert(a[i]&gt;0&amp;&amp;a[i]&lt;=150);
+  omp_set_num_threads(a[3]);
+  auto run=a[1]==3?test&lt;3&gt;:test&lt;4&gt;;
+  run(a[0],a[2],a[3],a[4],a[5],a[6],a[7],a[8]);
+}
+
+~~~
+
+
+### diff/lagcap.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;immintrin.h&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+template&lt;class R&gt; R cb(R x){return x*x*x;}
+template&lt;class R&gt; R cube_sum(R x,R y){return cb(x)+cb(y);}
+#if defined(_MSC_VER)
+#include &lt;intrin.h&gt;
+#endif
+using Z=unsigned long long;
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;=3ull&lt;&lt;19);
+    return v;
+}
+
+using R=float;
+int cap=0;
+double smooth=0;
+inline void normalize(R* a,size_t n,R inv){
+ assert(n%8==0);const auto c=_mm256_set1_ps(inv);
+ for(size_t i=0;i&lt;n;i+=8){
+  auto x=_mm256_mul_ps(_mm256_loadu_ps(a+i),c);
+  const auto bits=_mm256_castps_si256(x);
+  auto u=_mm256_add_ps(_mm256_mul_ps(_mm256_cvtepi32_ps(bits),_mm256_set1_ps(1.f/3)),_mm256_set1_ps(709921077.f));
+  auto y=_mm256_castsi256_ps(_mm256_cvtps_epi32(u));
+  auto k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  _mm256_storeu_ps(a+i,_mm256_and_ps(y,_mm256_cmp_ps(x,_mm256_setzero_ps(),_CMP_GT_OQ)));
+ }
+}
+template&lt;int K&gt; struct Runner{
+ static constexpr int G=K+1,T=G*G,F=T*4,B=G*2;
+ int M,D,H,S;size_t N;
+ vector&lt;int&gt;P;
+ vector&lt;R&gt;A;
+ R z,l;
+ struct Head{int a,b;R w;};
+ Head L[G];
+ double shift;
+ Runner(int m,int zn,int zd,int ln,int ld):M(1&lt;&lt;m),D(M/2),H(cap),S(M*F),N((size_t)(H+1)*S),
+    P(D),A(N,1),z(R(zn)/zd),l(R(ln)/ld),shift(6*log(double(zn)/zd)/log(3.)){
+  P[0]=1;for(int d=1;d&lt;D;d++)P[d]=3*P[d-1]%(2*M);assert(3*P.back()%(2*M)==1);
+  for(int h=0;h&lt;G;h++)L[h]={(h==0?0:h-1),h==0?G:(h==K?G:h),h==0?z*l:z};
+ }
+ static inline int loc(int x,int y){return (x/G*2+y/G)*T+(x%G)*G+y%G;}
+ inline size_t idx(int d,int a,int x,int y) const{
+  if(d&gt;H){assert(d==D-1);d=D-d;a=(-int64_t(a)*P[d])&amp;(M-1);swap(x,y);}
+  return (size_t)d*S+a*F+loc(x,y);
+ }
+ template&lt;class V&gt;void ghost(const V* src,V* dst,int d){
+  assert(d==1||d==H-1);
+  for(int t=0;t&lt;M;t++){
+    int a=(-int64_t(t)*P[d])&amp;(M-1);
+    for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      dst[t*F+loc(x,y)]=src[a*F+loc(y,x)];
+  }
+ }
+ void close(){
+  for(int d=0;d==0;d++){
+    R*src=&amp;A[(size_t)d*S];
+    for(int t=0;t&lt;M;t++){
+     int a=(-int64_t(t)*P[d])&amp;(M-1);
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       int i=t*F+loc(x,y),j=a*F+loc(y,x);
+       if(i&lt;j)src[j]=src[i];
+     }
+    }
+  }
+ }
+ inline void slab(const R* minus,const R* equal,const R* plus,R* dest,int d,bool show,R&amp; peak,R&amp;hi){
+   int p=P[d],pm=P[(d+D-1)%D],M0=M,mask=M0-1,m2=M0/2;
+   for(int t=0;t&lt;M0;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     auto a=equal+i*F,aa=equal+(i^m2)*F,b=equal+j*F,bb=equal+(j^m2)*F;
+     i=(3*t+2)/2&amp;mask;j=(t+1+pm)/2&amp;mask;
+     auto c=plus+i*F,cc=plus+(i^m2)*F,e=minus+j*F,ee=minus+(j^m2)*F;
+     R*w=dest+t*F,*r=w+F;
+     for(int x=0;x&lt;G;x++)for(int y=0;y&lt;G;y++){
+       int ix=x*G+y;
+       R w0=0,w1=0,w2=0,w3=0;
+       int o=(x==0?2*T:0)+(y==0?T:0);
+       R p=L[x].w*L[y].w;
+       R a0=a[ix+3*T],a1=aa[ix+3*T];
+       for(int i=L[x].a;i&lt;L[x].b;i++){
+         int ei=(x==0?2*T:0)+i*G+y;
+         w2=max(w2,cube_sum(e[ei],ee[ei]));
+         R e0=L[x].w*e[ei+T],e1=L[x].w*ee[ei+T];
+         for(int j=L[y].a;j&lt;L[y].b;j++){
+           int ci=(y==0?T:0)+x*G+j,bj=o+i*G+j;
+           w3=max(w3,cube_sum(c[ci],cc[ci]));
+           w0=max(w0,cube_sum(a0+p*b[bj],a1+p*bb[bj]));
+           w1=max(w1,cube_sum(L[y].w*c[ci+2*T]+e0,L[y].w*cc[ci+2*T]+e1));
+         }
+       }
+       w[ix]=w0; w[ix+T]=cube_sum(a[ix+2*T],aa[ix+2*T]);
+       w[ix+2*T]=cube_sum(a[ix+T],aa[ix+T]); w[ix+3*T]=cube_sum(a[ix],aa[ix]);
+       r[ix]=w1;r[ix+T]=cb(L[x].w)*w2;r[ix+2*T]=cb(L[y].w)*w3;r[ix+3*T]=0;
+     }
+     for(int i=0;i&lt;2*F;i++)peak=max(peak,w[i]);
+     if(show)for(int i=0;i&lt;2*F;i++)if(w[i])hi=max(hi,w[i]/cb(equal[t*F+i]));
+   }
+ }
+ void run(int rounds,int threads){
+  auto tm=chrono::steady_clock::now();
+  printf(&quot;cap=%d smooth=%.6f\n&quot;,cap,smooth);
+  for(int d=0;d&lt;=H;d++)fill(A.begin()+(size_t)S*d,A.begin()+(size_t)S*(d+1),R(exp(smooth*(d-H)/H)));
+  vector&lt;vector&lt;R&gt;&gt;halo(threads,vector&lt;R&gt;(4*S));
+  vector&lt;R&gt;tops(threads),high(threads);
+  vector&lt;int&gt;cut(threads+1);for(int i=0;i&lt;=threads;i++)cut[i]=(H+1)*i/threads;
+  for(int it=1;it&lt;=rounds;it++){
+    bool show=(it%20==0||it==1||it==rounds);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S;
+      if(i==0)ghost(&amp;A[S],left,1);
+      else memcpy(left,&amp;A[(size_t)(cut[i]-1)*S],S*sizeof(R));
+      if(i==threads-1){
+       for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+          right[t*F+loc(x,y)]=(A[loc(x,x)]+A[loc(y,y)])*.5f;
+      }
+      else memcpy(right,&amp;A[(size_t)cut[i+1]*S],S*sizeof(R));
+    }
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S,*cur=right+S;
+      R pk=0,hi=0;
+      for(int d=cut[i];d&lt;cut[i+1];d++){
+        R* dst=&amp;A[(size_t)d*S];
+        memcpy(cur,dst,S*sizeof(R));
+        slab(left,cur,d==cut[i+1]-1?right:dst+S,dst,d,show,pk,hi);
+        swap(cur,left);
+      }
+      tops[i]=pk;high[i]=hi;
+    }
+    R peak=*max_element(tops.begin(),tops.end()),hi=*max_element(high.begin(),high.end());
+    assert(peak&gt;0);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++)normalize(&amp;A[(size_t)cut[i]*S],(size_t)(cut[i+1]-cut[i])*S,1/peak);
+    close();
+    if(show){
+       double sec=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-tm).count();
+       printf(&quot;M=%d K=%d z=%.8f l=%.8f it=%d E=%.9f ap=%.9f sec=%.3f\n&quot;,M,K,z,l,it,log2(hi)-shift,log2(peak)-shift,sec);fflush(stdout);
+    }
+  }
+ }
+ void verify(int zn,int zd,int ln,int ld);
+};
+
+template&lt;int K&gt; void Runner&lt;K&gt;::verify(int zn,int zd,int ln,int ld){
+  const Z f=zd*ld,q=zn*ld,q1=zn*ln;
+  assert(min({f,q,q1})&gt;0&amp;&amp;max({f,q,q1})&lt;=1000);
+  auto X=[&amp;]/* separator */(size_t h)-&gt;Z{
+    assert(A[h]&gt;=0&amp;&amp;A[h]&lt;=2);
+    return (Z)(A[h]*double(1ull&lt;&lt;38)+.5);
+  };
+  auto nxt=[]/* separator */(int x,int w,int j){
+     if(!w)return (x+G)%B;
+     assert(x&lt;G);
+     return x==0?G+j:(x==K?K-1+j:x-1);
+  };
+  auto opt=[]/* separator */(int x){return x==0?G:(x==K?2:1);};
+  vector&lt;unsigned char&gt; dead(N);
+  size_t remain=0;Z low=1ull&lt;&lt;39;
+  for(int i=0;i&lt;B;i++)assert(X(loc(i,i))&gt;0);
+  for(size_t h=0;h&lt;N;h++){auto n=X(h);if(n)low=min(low,n);else remain++;}
+  for(int d=0;d==0;d++)for(int t=0;t&lt;M;t++)
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)assert(X(idx(d,t,x,y))==X(idx(d,(-int64_t(t)*P[d])&amp;(M-1),y,x)));
+  printf(&quot;stored=%llu zeros=%llu min=%llu\n&quot;,(Z)N,(Z)remain,low);fflush(stdout);
+  for(int it=1;remain&amp;&amp;it&lt;32;it++){
+     size_t before=remain;
+     for(size_t h=0;h&lt;N;h++)if(!dead[h]&amp;&amp;!X(h)){
+       int d=h/S,t=h%S/F,z=h%F;
+       int x=z/(2*T)*G+z%T/G,y=z/T%2*G+z%G;
+       assert(idx(d,t,x,y)==h);
+       bool ok=true;
+       for(int w=0;w&lt;2-x/G;w++){
+         int v=(t+w)&amp;1;
+         if(y&gt;=G&amp;&amp;v)continue;
+         int g=(d+D+v-w)%D;
+         for(int b=0;b&lt;2;b++){
+            int a=((v?3:1)*(t+b*M)+w*P[g]-v)/2%M;
+            for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+               if(g==H+1){ok=false;continue;}
+               auto r=dead[idx(g,a,nxt(x,w,i),nxt(y,v,j))];
+               if(!r||r&gt;=it)ok=false;
+            }
+         }
+       }
+       if(ok){dead[h]=it;remain--;}
+     }
+     printf(&quot;nil_depth=%d remain=%llu\n&quot;,it,(Z)remain);fflush(stdout);
+     assert(before&gt;remain);
+  }
+  assert(!remain);
+  vector&lt;Z&gt;peaks(H+1);
+  #pragma omp parallel for schedule(static)
+  for(int d=0;d&lt;=H;d++){
+     Z pk=0;
+     for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       Z base=X(idx(d,t,x,y));if(!base)continue;
+       for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+          Z value=0;
+          for(int b=0;b&lt;2;b++){
+             Z top=0;
+             for(int w=0;w&lt;2-x/G;w++){
+                int v=(t+w)&amp;1;
+                if(y&gt;=G&amp;&amp;v)continue;
+                int g=(d+D+v-w)%D;
+                int num=(v?3:1)*(t+b*M)+w*P[g]-v;
+                assert(num&gt;=0&amp;&amp;num%2==0);
+                int a=num/2%M;
+                int xx=nxt(x,w,i),yy=nxt(y,v,j);
+                Z term=g==H+1?(X(loc(xx,xx))+X(loc(yy,yy))+1)/2:X(idx(g,a,xx,yy));
+                top+=term*(w?(x?q:q1):f)*(v?(y?q:q1):f);
+             }
+             value+=cb(raise_ratio(top,base*f*f));
+          }
+          pk=max(pk,value);
+       }
+     }
+     peaks[d]=pk;
+  }
+  Z num=*max_element(peaks.begin(),peaks.end());
+  printf(&quot;CERT M=%d K=%d z=%d/%d lambda=%d/%d num=%llu den=%llu E=%.12f\n&quot;,M,K,zn,zd,ln,ld,num,1ull&lt;&lt;57,log2((double)num)-57-shift);fflush(stdout);
+}
+template&lt;int K&gt;void test(int m,int it,int th,int zn,int zd,int ln,int ld,int chk){
+  Runner&lt;K&gt; r(m,zn,zd,ln,ld);
+  r.run(it,th);if(chk)r.verify(zn,zd,ln,ld);
+}
+int main(int argc,char**argv){
+  if(argc!=12)return 2;
+  int a[9];for(int i=0;i&lt;9;i++)a[i]=atoi(argv[i+1]);
+  cap=atoi(argv[10]);smooth=atof(argv[11]);
+  assert(a[0]&gt;=5&amp;&amp;a[0]&lt;=16&amp;&amp;cap&gt;=4&amp;&amp;cap&lt;(1&lt;&lt;(a[0]-2))&amp;&amp;((int64_t)cap+1)*(1&lt;&lt;a[0])*100&lt;850000000);
+  assert(a[1]==3||a[1]==4);assert(a[2]&gt;=1&amp;&amp;a[3]&gt;=1&amp;&amp;a[3]&lt;=4);
+  for(int i=4;i&lt;8;i++)assert(a[i]&gt;0&amp;&amp;a[i]&lt;=150);
+  omp_set_num_threads(a[3]);
+  auto run=a[1]==3?test&lt;3&gt;:test&lt;4&gt;;
+  run(a[0],a[2],a[3],a[4],a[5],a[6],a[7],a[8]);
+}
+
+~~~
+
+
+### diff/sixsync.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;immintrin.h&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+template&lt;class R&gt; R cb(R x){return x*x*x;}
+template&lt;class R&gt; R cube_sum(R x,R y){return cb(x)+cb(y);}
+#if defined(_MSC_VER)
+#include &lt;intrin.h&gt;
+#endif
+using Z=unsigned long long;
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;=3ull&lt;&lt;19);
+    return v;
+}
+
+using R=float;
+int cap=0;
+double smooth=0;
+inline void normalize(R* a,size_t n,R inv){
+ assert(n%8==0);const auto c=_mm256_set1_ps(inv);
+ for(size_t i=0;i&lt;n;i+=8){
+  auto x=_mm256_mul_ps(_mm256_loadu_ps(a+i),c);
+  const auto bits=_mm256_castps_si256(x);
+  auto u=_mm256_add_ps(_mm256_mul_ps(_mm256_cvtepi32_ps(bits),_mm256_set1_ps(1.f/3)),_mm256_set1_ps(709921077.f));
+  auto y=_mm256_castsi256_ps(_mm256_cvtps_epi32(u));
+  auto k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  _mm256_storeu_ps(a+i,_mm256_and_ps(y,_mm256_cmp_ps(x,_mm256_setzero_ps(),_CMP_GT_OQ)));
+ }
+}
+template&lt;int K&gt; struct Runner{
+ static constexpr int G=K+1,T=G*G,F=T*4,B=G*2;
+ int M,D,H,S;size_t N;
+ vector&lt;int&gt;P;
+ vector&lt;R&gt;A;
+ R z,l;
+ struct Head{int a,b;R w;};
+ Head L[G];
+ double shift;
+ Runner(int m,int zn,int zd,int ln,int ld):M(1&lt;&lt;m),D(M/2),H(cap),S(M*F),N((size_t)(H+1)*S),
+    P(D),A(N,1),z(R(zn)/zd),l(R(ln)/ld),shift(6*log(double(zn)/zd)/log(3.)){
+  P[0]=1;for(int d=1;d&lt;D;d++)P[d]=3*P[d-1]%(2*M);assert(3*P.back()%(2*M)==1);
+  for(int h=0;h&lt;G;h++)L[h]={(h==0?0:h-1),h==0?G:(h==K?G:h),h==0?z*l:z};
+ }
+ static inline int loc(int x,int y){return (x/G*2+y/G)*T+(x%G)*G+y%G;}
+ inline size_t idx(int d,int a,int x,int y) const{
+  if(d&gt;H){assert(d==D-1);d=D-d;a=(-int64_t(a)*P[d])&amp;(M-1);swap(x,y);}
+  return (size_t)d*S+a*F+loc(x,y);
+ }
+ template&lt;class V&gt;void ghost(const V* src,V* dst,int d){
+  assert(d==1||d==H-1);
+  for(int t=0;t&lt;M;t++){
+    int a=(-int64_t(t)*P[d])&amp;(M-1);
+    for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      dst[t*F+loc(x,y)]=src[a*F+loc(y,x)];
+  }
+ }
+ // d = (digits used in right table)-(digits used in left table).
+ static bool legal(int d,int x,int y){
+    if(d&lt;0){d=-d;swap(x,y);}
+    int r=x%G,h=y%G,a=x/G,b=y/G;
+    if(!d)return x==y;
+    if(r&gt;=d)return ((a^b)==(d&amp;1))&amp;&amp;(r==K?h&gt;=K-d:h==r-d);
+    if(r==d-1&amp;&amp;r&lt;K)return ((a^b)!= (d&amp;1));
+    return true;
+ }
+ static int next(int x,int w,int j){
+    if(!w)return (x+G)%B;
+    assert(x&lt;G);
+    return x==0?G+j:(x==K?K-1+j:x-1);
+ }
+ static int count(int x){return x==0?G:(x==K?2:1);}
+ static bool possible(int d,int x,int y,int i,int j){
+    if(!legal(d,x,y))return false;
+    if(d==0&amp;&amp;i!=j)return false;
+    if(x&lt;G&amp;&amp;!legal(d-1,next(x,1,i),next(y,0,0)))return false;
+    if(y&lt;G&amp;&amp;!legal(d+1,next(x,0,0),next(y,1,j)))return false;
+    if(x&lt;G&amp;&amp;y&lt;G&amp;&amp;!legal(d,next(x,1,i),next(y,1,j)))return false;
+    return true;
+ }
+ struct Edge{int i,j;R x,y;};
+ vector&lt;Edge&gt; rows[K+2][F*2];
+ void prepare(){
+    for(int d=0;d&lt;=K+1;d++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      for(int i=0;i&lt;count(x);i++)for(int j=0;j&lt;count(y);j++)if(possible(d,x,y,i,j)){
+        for(int b=0;b&lt;2;b++){
+          Edge e{0,0,0,0};int num=0;
+          for(int w=0;w&lt;2-x/G;w++){
+            int v=w^b;if(y&gt;=G&amp;&amp;v)continue;
+            int idx=(2*v+w)*F+loc(next(x,w,i),next(y,v,j));
+            R fac=(w?(x?z:z*l):1)*(v?(y?z:z*l):1);
+            if(num++==0){e.i=idx;e.x=fac;}else{e.j=idx;e.y=fac;}
+          }
+          if(num)rows[d][b*F+loc(x,y)].push_back(e);
+        }
+      }
+ }
+ void tight(const R*minus,const R*equal,const R*plus,R*dest,int d,bool show,R&amp;peak,R&amp;hi){
+   int p=P[d],pm=P[(d+D-1)%D],mask=M-1,m2=M/2;
+   for(int t=0;t&lt;M;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     int k=(3*t+2)/2&amp;mask,r=(t+1+pm)/2&amp;mask;
+     const R* u[]={equal+i*F,minus+r*F,plus+k*F,equal+j*F};
+     const R* v[]={equal+(i^m2)*F,minus+(r^m2)*F,plus+(k^m2)*F,equal+(j^m2)*F};
+     R* w=dest+t*F;
+     for(int a=0;a&lt;2*F;a++){
+       R val=0;
+       for(auto e:rows[d][a]){
+         int x=e.i/F,y=e.j/F,k=e.i%F,l=e.j%F;
+         val=max(val,cube_sum(u[x][k]*e.x+u[y][l]*e.y,v[x][k]*e.x+v[y][l]*e.y));
+       }
+       w[a]=val;peak=max(peak,val);
+       if(show&amp;&amp;val)hi=max(hi,val/cb(equal[t*F+a]));
+     }
+   }
+ }
+
+ void close(){
+  for(int d=0;d==0;d++){
+    R*src=&amp;A[(size_t)d*S];
+    for(int t=0;t&lt;M;t++){
+     int a=(-int64_t(t)*P[d])&amp;(M-1);
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       int i=t*F+loc(x,y),j=a*F+loc(y,x);
+       if(i&lt;j)src[j]=src[i];
+     }
+    }
+  }
+ }
+ inline void slab(const R* minus,const R* equal,const R* plus,R* dest,int d,bool show,R&amp; peak,R&amp;hi){
+   if(d&lt;=K+1){ tight(minus,equal,plus,dest,d,show,peak,hi);return; }
+   int p=P[d],pm=P[(d+D-1)%D],M0=M,mask=M0-1,m2=M0/2;
+   for(int t=0;t&lt;M0;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     auto a=equal+i*F,aa=equal+(i^m2)*F,b=equal+j*F,bb=equal+(j^m2)*F;
+     i=(3*t+2)/2&amp;mask;j=(t+1+pm)/2&amp;mask;
+     auto c=plus+i*F,cc=plus+(i^m2)*F,e=minus+j*F,ee=minus+(j^m2)*F;
+     R*w=dest+t*F,*r=w+F;
+     for(int x=0;x&lt;G;x++)for(int y=0;y&lt;G;y++){
+       int ix=x*G+y;
+       R w0=0,w1=0,w2=0,w3=0;
+       int o=(x==0?2*T:0)+(y==0?T:0);
+       R p=L[x].w*L[y].w;
+       R a0=a[ix+3*T],a1=aa[ix+3*T];
+       for(int i=L[x].a;i&lt;L[x].b;i++){
+         int ei=(x==0?2*T:0)+i*G+y;
+         w2=max(w2,cube_sum(e[ei],ee[ei]));
+         R e0=L[x].w*e[ei+T],e1=L[x].w*ee[ei+T];
+         for(int j=L[y].a;j&lt;L[y].b;j++){
+           int ci=(y==0?T:0)+x*G+j,bj=o+i*G+j;
+           w3=max(w3,cube_sum(c[ci],cc[ci]));
+           w0=max(w0,cube_sum(a0+p*b[bj],a1+p*bb[bj]));
+           w1=max(w1,cube_sum(L[y].w*c[ci+2*T]+e0,L[y].w*cc[ci+2*T]+e1));
+         }
+       }
+       w[ix]=w0; w[ix+T]=cube_sum(a[ix+2*T],aa[ix+2*T]);
+       w[ix+2*T]=cube_sum(a[ix+T],aa[ix+T]); w[ix+3*T]=cube_sum(a[ix],aa[ix]);
+       r[ix]=w1;r[ix+T]=cb(L[x].w)*w2;r[ix+2*T]=cb(L[y].w)*w3;r[ix+3*T]=0;
+     }
+     for(int i=0;i&lt;2*F;i++)peak=max(peak,w[i]);
+     if(show)for(int i=0;i&lt;2*F;i++)if(w[i])hi=max(hi,w[i]/cb(equal[t*F+i]));
+   }
+ }
+ void run(int rounds,int threads){
+  auto tm=chrono::steady_clock::now();
+  printf(&quot;cap=%d smooth=%.6f\n&quot;,cap,smooth);
+  for(int d=0;d&lt;=H;d++)fill(A.begin()+(size_t)S*d,A.begin()+(size_t)S*(d+1),R(exp(smooth*(d-H)/H)));
+  vector&lt;vector&lt;R&gt;&gt;halo(threads,vector&lt;R&gt;(4*S));
+  vector&lt;R&gt;tops(threads),high(threads);
+  prepare();
+  vector&lt;int&gt;cut(threads+1);for(int i=0;i&lt;=threads;i++)cut[i]=(H+1)*i/threads;
+  for(int it=1;it&lt;=rounds;it++){
+    bool show=(it%20==0||it==1||it==rounds);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S;
+      if(i==0)ghost(&amp;A[S],left,1);
+      else memcpy(left,&amp;A[(size_t)(cut[i]-1)*S],S*sizeof(R));
+      if(i==threads-1){
+       for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+          right[t*F+loc(x,y)]=(A[loc(x,x)]+A[loc(y,y)])*.5f;
+      }
+      else memcpy(right,&amp;A[(size_t)cut[i+1]*S],S*sizeof(R));
+    }
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S,*cur=right+S;
+      R pk=0,hi=0;
+      for(int d=cut[i];d&lt;cut[i+1];d++){
+        R* dst=&amp;A[(size_t)d*S];
+        memcpy(cur,dst,S*sizeof(R));
+        slab(left,cur,d==cut[i+1]-1?right:dst+S,dst,d,show,pk,hi);
+        swap(cur,left);
+      }
+      tops[i]=pk;high[i]=hi;
+    }
+    R peak=*max_element(tops.begin(),tops.end()),hi=*max_element(high.begin(),high.end());
+    assert(peak&gt;0);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++)normalize(&amp;A[(size_t)cut[i]*S],(size_t)(cut[i+1]-cut[i])*S,1/peak);
+    close();
+    if(show){
+       double sec=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-tm).count();
+       printf(&quot;M=%d K=%d z=%.8f l=%.8f it=%d E=%.9f ap=%.9f sec=%.3f\n&quot;,M,K,z,l,it,log2(hi)-shift,log2(peak)-shift,sec);fflush(stdout);
+    }
+  }
+ }
+ void verify(int zn,int zd,int ln,int ld);
+};
+
+template&lt;int K&gt; void Runner&lt;K&gt;::verify(int zn,int zd,int ln,int ld){
+  const Z f=zd*ld,q=zn*ld,q1=zn*ln;
+  assert(min({f,q,q1})&gt;0&amp;&amp;max({f,q,q1})&lt;=1000);
+  int bits=45;
+  while((1ull&lt;&lt;(bits+1))*max({f*f,q*q,q1*q1})&gt;=(1ull&lt;&lt;60))--bits;
+  printf(&quot;bits=%d\n&quot;,bits);
+  auto X=[&amp;]/* separator */(size_t h)-&gt;Z{
+    assert(A[h]&gt;=0&amp;&amp;A[h]&lt;=2);
+    return (Z)(A[h]*double(1ull&lt;&lt;bits)+.5);
+  };
+  auto nxt=[]/* separator */(int x,int w,int j){
+     if(!w)return (x+G)%B;
+     assert(x&lt;G);
+     return x==0?G+j:(x==K?K-1+j:x-1);
+  };
+  auto opt=[]/* separator */(int x){return x==0?G:(x==K?2:1);};
+  vector&lt;unsigned char&gt; dead(N);
+  size_t remain=0;Z low=1ull&lt;&lt;(bits+1);
+  for(int i=0;i&lt;B;i++)assert(X(loc(i,i))&gt;0);
+  for(size_t h=0;h&lt;N;h++){auto n=X(h);if(n)low=min(low,n);else remain++;}
+  for(int d=0;d==0;d++)for(int t=0;t&lt;M;t++)
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)assert(X(idx(d,t,x,y))==X(idx(d,(-int64_t(t)*P[d])&amp;(M-1),y,x)));
+  printf(&quot;stored=%llu zeros=%llu min=%llu\n&quot;,(Z)N,(Z)remain,low);fflush(stdout);
+  for(int it=1;remain&amp;&amp;it&lt;32;it++){
+     size_t before=remain;
+     for(size_t h=0;h&lt;N;h++)if(!dead[h]&amp;&amp;!X(h)){
+       int d=h/S,t=h%S/F,z=h%F;
+       int x=z/(2*T)*G+z%T/G,y=z/T%2*G+z%G;
+       assert(idx(d,t,x,y)==h);
+       if(!legal(d,x,y)){dead[h]=1;remain--;continue;}
+       bool ok=true;
+       for(int w=0;w&lt;2-x/G;w++){
+         int v=(t+w)&amp;1;
+         if(y&gt;=G&amp;&amp;v)continue;
+         int g=(d+D+v-w)%D;
+         for(int b=0;b&lt;2;b++){
+            int a=((v?3:1)*(t+b*M)+w*P[g]-v)/2%M;
+            for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+               if(!possible(d,x,y,i,j))continue;
+               if(g==H+1){ok=false;continue;}
+               auto r=dead[idx(g,a,nxt(x,w,i),nxt(y,v,j))];
+               if(!r||r&gt;=it)ok=false;
+            }
+         }
+       }
+       if(ok){dead[h]=it;remain--;}
+     }
+     printf(&quot;nil_depth=%d remain=%llu\n&quot;,it,(Z)remain);fflush(stdout);
+     assert(before&gt;remain);
+  }
+  assert(!remain);
+  vector&lt;Z&gt;peaks(H+1);
+  #pragma omp parallel for schedule(static)
+  for(int d=0;d&lt;=H;d++){
+     Z pk=0;
+     for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       Z base=X(idx(d,t,x,y));if(!base)continue;
+       for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+          if(!possible(d,x,y,i,j))continue;
+          Z value=0;
+          for(int b=0;b&lt;2;b++){
+             Z top=0;
+             for(int w=0;w&lt;2-x/G;w++){
+                int v=(t+w)&amp;1;
+                if(y&gt;=G&amp;&amp;v)continue;
+                int g=(d+D+v-w)%D;
+                int num=(v?3:1)*(t+b*M)+w*P[g]-v;
+                assert(num&gt;=0&amp;&amp;num%2==0);
+                int a=num/2%M;
+                int xx=nxt(x,w,i),yy=nxt(y,v,j);
+                Z term=g==H+1?(X(loc(xx,xx))+X(loc(yy,yy))+1)/2:X(idx(g,a,xx,yy));
+                top+=term*(w?(x?q:q1):f)*(v?(y?q:q1):f);
+             }
+             value+=cb(raise_ratio(top,base*f*f));
+          }
+          pk=max(pk,value);
+       }
+     }
+     peaks[d]=pk;
+  }
+  Z num=*max_element(peaks.begin(),peaks.end());
+  printf(&quot;CERT M=%d K=%d z=%d/%d lambda=%d/%d num=%llu den=%llu E=%.12f\n&quot;,M,K,zn,zd,ln,ld,num,1ull&lt;&lt;57,log2((double)num)-57-shift);fflush(stdout);
+}
+template&lt;int K&gt;void test(int m,int it,int th,int zn,int zd,int ln,int ld,int chk){
+  Runner&lt;K&gt; r(m,zn,zd,ln,ld);
+  r.run(it,th);if(chk)r.verify(zn,zd,ln,ld);
+}
+int main(int argc,char**argv){
+  if(argc!=12)return 2;
+  int a[9];for(int i=0;i&lt;9;i++)a[i]=atoi(argv[i+1]);
+  cap=atoi(argv[10]);smooth=atof(argv[11]);
+  assert(a[0]&gt;=5&amp;&amp;a[0]&lt;=16&amp;&amp;cap&gt;=4&amp;&amp;cap&lt;(1&lt;&lt;(a[0]-2))&amp;&amp;((int64_t)cap+1)*(1&lt;&lt;a[0])*256&lt;850000000);
+  assert(a[1]==6||a[1]==7);assert(cap&gt;a[1]+1);assert(a[2]&gt;=1&amp;&amp;a[3]&gt;=1&amp;&amp;a[3]&lt;=4);
+  for(int i=4;i&lt;8;i++)assert(a[i]&gt;0&amp;&amp;a[i]&lt;=150);
+  omp_set_num_threads(a[3]);
+  auto run=a[1]==6?test&lt;6&gt;:test&lt;7&gt;;
+  run(a[0],a[2],a[3],a[4],a[5],a[6],a[7],a[8]);
+}
+
+~~~
+
+
+### diff/gate2.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;immintrin.h&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+template&lt;class R&gt; R cb(R x){return x*x*x;}
+template&lt;class R&gt; R cube_sum(R x,R y){return cb(x)+cb(y);}
+#if defined(_MSC_VER)
+#include &lt;intrin.h&gt;
+#endif
+using Z=unsigned long long;
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;=3ull&lt;&lt;19);
+    return v;
+}
+
+using R=float;
+int cap=0;
+double smooth=0;
+int peek=0,divisor=0;
+inline void normalize(R* a,size_t n,R inv){
+ assert(n%8==0);const auto c=_mm256_set1_ps(inv);
+ for(size_t i=0;i&lt;n;i+=8){
+  auto x=_mm256_mul_ps(_mm256_loadu_ps(a+i),c);
+  const auto bits=_mm256_castps_si256(x);
+  auto u=_mm256_add_ps(_mm256_mul_ps(_mm256_cvtepi32_ps(bits),_mm256_set1_ps(1.f/3)),_mm256_set1_ps(709921077.f));
+  auto y=_mm256_castsi256_ps(_mm256_cvtps_epi32(u));
+  auto k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  _mm256_storeu_ps(a+i,_mm256_and_ps(y,_mm256_cmp_ps(x,_mm256_setzero_ps(),_CMP_GT_OQ)));
+ }
+}
+template&lt;int K&gt; struct Runner{
+ static constexpr int G=K+1,T=G*G,F=T*4,B=G*2;
+ int M,D,H,S;size_t N;
+ vector&lt;int&gt;P;
+ vector&lt;R&gt;A;
+ R z,l;
+ struct Head{int a,b;R w;};
+ Head L[G];
+ double shift;
+ Runner(int m,int zn,int zd,int ln,int ld):M(1&lt;&lt;m),D(M/2),H(cap),S(M*F),N((size_t)(H+1)*S),
+    P(D),A(N,1),z(R(zn)/zd),l(R(ln)/ld),shift(6*log(double(zn)/zd)/log(3.)){
+  P[0]=1;for(int d=1;d&lt;D;d++)P[d]=3*P[d-1]%(2*M);assert(3*P.back()%(2*M)==1);
+  for(int h=0;h&lt;G;h++)L[h]={(h==0?0:h-1),h==0?G:(h==K?G:h),h==0?z*l:z};
+ }
+ static inline int loc(int x,int y){return (x/G*2+y/G)*T+(x%G)*G+y%G;}
+ inline size_t idx(int d,int a,int x,int y) const{
+  if(d&gt;H){assert(d==D-1);d=D-d;a=(-int64_t(a)*P[d])&amp;(M-1);swap(x,y);}
+  return (size_t)d*S+a*F+loc(x,y);
+ }
+ template&lt;class V&gt;void ghost(const V* src,V* dst,int d){
+  assert(d==1||d==H-1);
+  for(int t=0;t&lt;M;t++){
+    int a=(-int64_t(t)*P[d])&amp;(M-1);
+    for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      dst[t*F+loc(x,y)]=src[a*F+loc(y,x)];
+  }
+ }
+ // d = (digits used in right table)-(digits used in left table).
+ static bool legal(int d,int x,int y){
+    if(d&lt;0){d=-d;swap(x,y);}
+    int r=x%G,h=y%G,a=x/G,b=y/G;
+    if(!d)return x==y;
+    if(r&gt;=d)return ((a^b)==(d&amp;1))&amp;&amp;(r==K?h&gt;=K-d:h==r-d);
+    if(r==d-1&amp;&amp;r&lt;K)return ((a^b)!= (d&amp;1));
+    return true;
+ }
+ static int next(int x,int w,int j){
+    if(!w)return (x+G)%B;
+    assert(x&lt;G);
+    return x==0?G+j:(x==K?K-1+j:x-1);
+ }
+ static int count(int x){return x==0?G:(x==K?2:1);}
+ static bool possible(int d,int x,int y,int i,int j){
+    if(!legal(d,x,y))return false;
+    if(d==0&amp;&amp;i!=j)return false;
+    if(x&lt;G&amp;&amp;!legal(d-1,next(x,1,i),next(y,0,0)))return false;
+    if(y&lt;G&amp;&amp;!legal(d+1,next(x,0,0),next(y,1,j)))return false;
+    if(x&lt;G&amp;&amp;y&lt;G&amp;&amp;!legal(d,next(x,1,i),next(y,1,j)))return false;
+    return true;
+ }
+ struct Edge{int i,j;R x,y;};
+ vector&lt;Edge&gt; rows[K+3][F*2];
+ void prepare(){
+    for(int d=0;d&lt;=K+2;d++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      for(int i=0;i&lt;count(x);i++)for(int j=0;j&lt;count(y);j++)if(possible(d,x,y,i,j)){
+        for(int b=0;b&lt;2;b++){
+          Edge e{0,0,0,0};int num=0;
+          for(int w=0;w&lt;2-x/G;w++){
+            int v=w^b;if(y&gt;=G&amp;&amp;v)continue;
+            int idx=(2*v+w)*F+loc(next(x,w,i),next(y,v,j));
+            R fac=(w?(x?z:z*l):1)*(v?(y?z:z*l):1);
+            if(num++==0){e.i=idx;e.x=fac;}else{e.j=idx;e.y=fac;}
+          }
+          if(num)rows[d][b*F+loc(x,y)].push_back(e);
+        }
+      }
+ }
+ void tight(const R*minus,const R*equal,const R*plus,R*dest,int d,bool show,R&amp;peak,R&amp;hi){
+   int p=P[d],pm=P[(d+D-1)%D],mask=M-1,m2=M/2;
+   for(int t=0;t&lt;M;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     int k=(3*t+2)/2&amp;mask,r=(t+1+pm)/2&amp;mask;
+     const R* u[]={equal+i*F,minus+r*F,plus+k*F,equal+j*F};
+     const R* v[]={equal+(i^m2)*F,minus+(r^m2)*F,plus+(k^m2)*F,equal+(j^m2)*F};
+     R* w=dest+t*F;
+     for(int a=0;a&lt;2*F;a++){
+       R val=0;
+       for(auto e:rows[d][a]){
+         int x=e.i/F,y=e.j/F,k=e.i%F,l=e.j%F;
+         val=max(val,cube_sum(u[x][k]*e.x+u[y][l]*e.y,v[x][k]*e.x+v[y][l]*e.y));
+       }
+       w[a]=val;peak=max(peak,val);
+       if(show&amp;&amp;val)hi=max(hi,val/cb(equal[t*F+a]));
+     }
+   }
+ }
+
+ void close(){
+  for(int d=0;d==0;d++){
+    R*src=&amp;A[(size_t)d*S];
+    for(int t=0;t&lt;M;t++){
+     int a=(-int64_t(t)*P[d])&amp;(M-1);
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       int i=t*F+loc(x,y),j=a*F+loc(y,x);
+       if(i&lt;j)src[j]=src[i];
+     }
+    }
+  }
+ }
+ inline void slab(const R* minus,const R* equal,const R* plus,R* dest,int d,bool show,R&amp; peak,R&amp;hi){
+   if(d&lt;=K+1){ tight(minus,equal,plus,dest,d,show,peak,hi);return; }
+   int p=P[d],pm=P[(d+D-1)%D],M0=M,mask=M0-1,m2=M0/2;
+   for(int t=0;t&lt;M0;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     auto a=equal+i*F,aa=equal+(i^m2)*F,b=equal+j*F,bb=equal+(j^m2)*F;
+     i=(3*t+2)/2&amp;mask;j=(t+1+pm)/2&amp;mask;
+     auto c=plus+i*F,cc=plus+(i^m2)*F,e=minus+j*F,ee=minus+(j^m2)*F;
+     R*w=dest+t*F,*r=w+F;
+     for(int x=0;x&lt;G;x++)for(int y=0;y&lt;G;y++){
+       int ix=x*G+y;
+       R w0=0,w1=0,w2=0,w3=0;
+       int o=(x==0?2*T:0)+(y==0?T:0);
+       R p=L[x].w*L[y].w;
+       R a0=a[ix+3*T],a1=aa[ix+3*T];
+       for(int i=L[x].a;i&lt;L[x].b;i++){
+         int ei=(x==0?2*T:0)+i*G+y;
+         w2=max(w2,cube_sum(e[ei],ee[ei]));
+         R e0=L[x].w*e[ei+T],e1=L[x].w*ee[ei+T];
+         for(int j=L[y].a;j&lt;L[y].b;j++){
+           int ci=(y==0?T:0)+x*G+j,bj=o+i*G+j;
+           w3=max(w3,cube_sum(c[ci],cc[ci]));
+           w0=max(w0,cube_sum(a0+p*b[bj],a1+p*bb[bj]));
+           w1=max(w1,cube_sum(L[y].w*c[ci+2*T]+e0,L[y].w*cc[ci+2*T]+e1));
+         }
+       }
+       w[ix]=w0; w[ix+T]=cube_sum(a[ix+2*T],aa[ix+2*T]);
+       w[ix+2*T]=cube_sum(a[ix+T],aa[ix+T]); w[ix+3*T]=cube_sum(a[ix],aa[ix]);
+       r[ix]=w1;r[ix+T]=cb(L[x].w)*w2;r[ix+2*T]=cb(L[y].w)*w3;r[ix+3*T]=0;
+     }
+     for(int i=0;i&lt;2*F;i++)peak=max(peak,w[i]);
+     if(show)for(int i=0;i&lt;2*F;i++)if(w[i])hi=max(hi,w[i]/cb(equal[t*F+i]));
+   }
+ }
+
+ struct Wide {
+   Z hi=0,lo=0;
+   static Wide cube(Z v){
+      #if defined(_MSC_VER)
+      Z h,m,l=_umul128(v,v,&amp;m);l=_umul128(l,v,&amp;h);h+=m*v;
+      return {h,l};
+      #else
+      unsigned __int128 c=(unsigned __int128)v*v*v;
+      return {Z(c&gt;&gt;64),Z(c)};
+      #endif
+   }
+   void add(Wide v){lo+=v.lo;hi+=v.hi+(lo&lt;v.lo);}
+   bool less(Wide v){return hi&lt;v.hi||(hi==v.hi&amp;&amp;lo&lt;v.lo);}
+ };
+ // On exit, resolve r more low bits before applying the diagonal Cauchy bound.
+ void buffer(R*dst){
+   int r=peek,U=1&lt;&lt;r;
+   R C[B];for(int x=0;x&lt;B;x++){
+      double w=0;for(int a=0;a&lt;M;a+=M/U)w+=cb(double(A[a*F+loc(x,x)]));
+      C[x]=R(cbrt(w));
+   }
+   R ratio=R(1&lt;&lt;19)/R(divisor);
+   vector&lt;R&gt; X((2*r+1)*F);
+   for(int k=0;k&lt;=2*r;k++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)X[k*F+loc(x,y)]=(C[x]+C[y])*.5f;
+   for(int h=1;h&lt;=r;h++){
+     int D0=H+1-(r-h),count=2*(r-h)+1,m=1&lt;&lt;h,m2=m/2;
+     vector&lt;R&gt; Y(count*m*F);
+     for(int b=0;b&lt;count;b++)for(int t=0;t&lt;m;t+=2){
+        int d=D0+b;
+        const R*W=&amp;X[b*m2*F];
+        const R*B0[]={W+(m2+t/2)*F,W+(((t+1+P[d-1])/2)&amp;(m2-1))*F,
+          W+(2*m2+((3*t+2)/2&amp;(m2-1)))*F,W+(m2+((3*t+P[d]-1)/2&amp;(m2-1)))*F};
+        R*o=&amp;Y[(b*m+t)*F];
+        for(int s=0;s&lt;2*F;s++){
+          R best=0;
+          for(auto e:rows[K+2][s]){
+             R v=e.x*B0[e.i/F][e.i%F]+e.y*B0[e.j/F][e.j%F];
+             best=max(best,v);
+          }
+          o[s]=best*ratio;
+        }
+     }
+     X.swap(Y);
+   }
+   for(int a=0;a&lt;M;a+=U)memcpy(dst+a*F,X.data(),U*F*sizeof(R));
+ }
+ template&lt;class Reader&gt;vector&lt;Z&gt; exact_buffer(Reader read,int bits,int zn,int zd,int ln,int ld){
+    int r=peek,U=1&lt;&lt;r;
+    Z f=zd*ld,q=zn*ld,q1=zn*ln,C[B],unit=1ull&lt;&lt;(bits-30);
+    for(int x=0;x&lt;B;x++){
+       Wide w{};
+       for(int a=0;a&lt;M;a+=M/U){
+          Z v=(read(a*F+loc(x,x))+unit-1)/unit;
+          assert(v&lt;=(1ull&lt;&lt;31));
+          w.add(Wide::cube(v));
+       }
+       Z lo=0,hi=1ull&lt;&lt;36;
+       assert(w.less(Wide::cube(hi))&amp;&amp;(w.hi||w.lo));
+       while(hi-lo&gt;1){
+          auto mid=(hi+lo)/2;
+          if(Wide::cube(mid).less(w))lo=mid;else hi=mid;
+       }
+       C[x]=unit*hi;
+    }
+    vector&lt;Z&gt;X((2*r+1)*F);
+    for(int k=0;k&lt;=2*r;k++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)X[k*F+loc(x,y)]=(C[x]+C[y]+1)/2;
+    for(int h=1;h&lt;=r;h++){
+       int D0=H+1-(r-h),dcount=2*(r-h)+1,m=1&lt;&lt;h;
+       vector&lt;Z&gt;Y(dcount*m*F);
+       for(int b=0;b&lt;dcount;b++)for(int t=0;t&lt;m;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+          Z best=0;
+          for(int i=0;i&lt;count(x);i++)for(int j=0;j&lt;count(y);j++){
+             Z value=0;
+             for(int w=0;w&lt;2-x/G;w++){
+                int v=(t+w)&amp;1;if(y&gt;=G&amp;&amp;v)continue;
+                int d=D0+b+v-w;
+                int num=(v?3:1)*t+P[d]*w-v;
+                assert(num&gt;=0&amp;&amp;num%2==0);
+                int k=(b+1+v-w)*(m/2)+num/2%(m/2);
+                Z term=X[k*F+loc(next(x,w,i),next(y,v,j))];
+                assert(term&lt;(1ull&lt;&lt;(bits+5)));
+                value+=term*(w?(x?q:q1):f)*(v?(y?q:q1):f);
+             }
+             best=max(best,value);
+          }
+          Z den=Z(divisor)*f*f;
+          assert(den&gt;0&amp;&amp;best&gt;&gt;45&lt;den);
+          Z rem=0;
+          #if defined(_MSC_VER)
+          Z top=_udiv128(best&gt;&gt;45,best&lt;&lt;19,den,&amp;rem);
+          #else
+          auto v=(unsigned __int128)best&lt;&lt;19;
+          Z top=v/den;rem=v%den;
+          #endif
+          Y[(b*m+t)*F+loc(x,y)]=top+(rem!=0);
+       }
+       X.swap(Y);
+    }
+    Z peak=*max_element(X.begin(),X.end());
+    assert(peak&lt;(1ull&lt;&lt;(bits+5)));
+    printf(&quot;buffer_max=%llu\n&quot;,peak);
+    return X;
+ }
+
+ void run(int rounds,int threads){
+  auto tm=chrono::steady_clock::now();
+  printf(&quot;cap=%d smooth=%.6f\n&quot;,cap,smooth);
+  for(int d=0;d&lt;=H;d++)fill(A.begin()+(size_t)S*d,A.begin()+(size_t)S*(d+1),R(exp(smooth*(d-H)/H)));
+  vector&lt;vector&lt;R&gt;&gt;halo(threads,vector&lt;R&gt;(4*S));
+  vector&lt;R&gt;tops(threads),high(threads);
+  prepare();
+  vector&lt;int&gt;cut(threads+1);for(int i=0;i&lt;=threads;i++)cut[i]=(H+1)*i/threads;
+  for(int it=1;it&lt;=rounds;it++){
+    bool show=(it%20==0||it==1||it==rounds);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S;
+      if(i==0)ghost(&amp;A[S],left,1);
+      else memcpy(left,&amp;A[(size_t)(cut[i]-1)*S],S*sizeof(R));
+      if(i==threads-1)buffer(right);
+      else memcpy(right,&amp;A[(size_t)cut[i+1]*S],S*sizeof(R));
+    }
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S,*cur=right+S;
+      R pk=0,hi=0;
+      for(int d=cut[i];d&lt;cut[i+1];d++){
+        R* dst=&amp;A[(size_t)d*S];
+        memcpy(cur,dst,S*sizeof(R));
+        slab(left,cur,d==cut[i+1]-1?right:dst+S,dst,d,show,pk,hi);
+        swap(cur,left);
+      }
+      tops[i]=pk;high[i]=hi;
+    }
+    R peak=*max_element(tops.begin(),tops.end()),hi=*max_element(high.begin(),high.end());
+    assert(peak&gt;0);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++)normalize(&amp;A[(size_t)cut[i]*S],(size_t)(cut[i+1]-cut[i])*S,1/peak);
+    close();
+    if(show){
+       double sec=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-tm).count();
+       printf(&quot;M=%d K=%d z=%.8f l=%.8f it=%d E=%.9f ap=%.9f sec=%.3f\n&quot;,M,K,z,l,it,log2(hi)-shift,log2(peak)-shift,sec);fflush(stdout);
+    }
+  }
+ }
+ void verify(int zn,int zd,int ln,int ld);
+};
+
+template&lt;int K&gt; void Runner&lt;K&gt;::verify(int zn,int zd,int ln,int ld){
+  const Z f=zd*ld,q=zn*ld,q1=zn*ln;
+  assert(min({f,q,q1})&gt;0&amp;&amp;max({f,q,q1})&lt;=1000);
+  int bits=45;
+  while((1ull&lt;&lt;(bits+1))*max({f*f,q*q,q1*q1})&gt;=(1ull&lt;&lt;56))--bits;
+  printf(&quot;bits=%d\n&quot;,bits);
+  auto X=[&amp;]/* separator */(size_t h)-&gt;Z{
+    assert(A[h]&gt;=0&amp;&amp;A[h]&lt;=2);
+    return (Z)(A[h]*double(1ull&lt;&lt;bits)+.5);
+  };
+  auto nxt=[]/* separator */(int x,int w,int j){
+     if(!w)return (x+G)%B;
+     assert(x&lt;G);
+     return x==0?G+j:(x==K?K-1+j:x-1);
+  };
+  auto opt=[]/* separator */(int x){return x==0?G:(x==K?2:1);};
+  vector&lt;Z&gt; gate=exact_buffer(X,bits,zn,zd,ln,ld);
+  vector&lt;unsigned char&gt; dead(N);
+  size_t remain=0;Z low=1ull&lt;&lt;(bits+1);
+  for(int i=0;i&lt;B;i++)assert(X(loc(i,i))&gt;0);
+  for(size_t h=0;h&lt;N;h++){auto n=X(h);if(n)low=min(low,n);else remain++;}
+  for(int d=0;d==0;d++)for(int t=0;t&lt;M;t++)
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)assert(X(idx(d,t,x,y))==X(idx(d,(-int64_t(t)*P[d])&amp;(M-1),y,x)));
+  printf(&quot;stored=%llu zeros=%llu min=%llu\n&quot;,(Z)N,(Z)remain,low);fflush(stdout);
+  for(int it=1;remain&amp;&amp;it&lt;32;it++){
+     size_t before=remain;
+     for(size_t h=0;h&lt;N;h++)if(!dead[h]&amp;&amp;!X(h)){
+       int d=h/S,t=h%S/F,z=h%F;
+       int x=z/(2*T)*G+z%T/G,y=z/T%2*G+z%G;
+       assert(idx(d,t,x,y)==h);
+       if(!legal(d,x,y)){dead[h]=1;remain--;continue;}
+       bool ok=true;
+       for(int w=0;w&lt;2-x/G;w++){
+         int v=(t+w)&amp;1;
+         if(y&gt;=G&amp;&amp;v)continue;
+         int g=(d+D+v-w)%D;
+         for(int b=0;b&lt;2;b++){
+            int a=((v?3:1)*(t+b*M)+w*P[g]-v)/2%M;
+            for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+               if(!possible(d,x,y,i,j))continue;
+               if(g==H+1){if(gate[(a&amp;((1&lt;&lt;peek)-1))*F+loc(nxt(x,w,i),nxt(y,v,j))])ok=false;continue;}
+               auto r=dead[idx(g,a,nxt(x,w,i),nxt(y,v,j))];
+               if(!r||r&gt;=it)ok=false;
+            }
+         }
+       }
+       if(ok){dead[h]=it;remain--;}
+     }
+     printf(&quot;nil_depth=%d remain=%llu\n&quot;,it,(Z)remain);fflush(stdout);
+     assert(before&gt;remain);
+  }
+  assert(!remain);
+  vector&lt;Z&gt;peaks(H+1);
+  #pragma omp parallel for schedule(static)
+  for(int d=0;d&lt;=H;d++){
+     Z pk=0;
+     for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       Z base=X(idx(d,t,x,y));if(!base)continue;
+       for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+          if(!possible(d,x,y,i,j))continue;
+          Z value=0;
+          for(int b=0;b&lt;2;b++){
+             Z top=0;
+             for(int w=0;w&lt;2-x/G;w++){
+                int v=(t+w)&amp;1;
+                if(y&gt;=G&amp;&amp;v)continue;
+                int g=(d+D+v-w)%D;
+                int num=(v?3:1)*(t+b*M)+w*P[g]-v;
+                assert(num&gt;=0&amp;&amp;num%2==0);
+                int a=num/2%M;
+                int xx=nxt(x,w,i),yy=nxt(y,v,j);
+                Z term=g==H+1?gate[(a&amp;((1&lt;&lt;peek)-1))*F+loc(xx,yy)]:X(idx(g,a,xx,yy));
+                top+=term*(w?(x?q:q1):f)*(v?(y?q:q1):f);
+             }
+             value+=cb(raise_ratio(top,base*f*f));
+          }
+          pk=max(pk,value);
+       }
+     }
+     peaks[d]=pk;
+  }
+  Z num=max(cb(Z(divisor)),*max_element(peaks.begin(),peaks.end()));
+  printf(&quot;CERT M=%d K=%d z=%d/%d lambda=%d/%d num=%llu den=%llu E=%.12f\n&quot;,M,K,zn,zd,ln,ld,num,1ull&lt;&lt;57,log2((double)num)-57-shift);fflush(stdout);
+}
+template&lt;int K&gt;void test(int m,int it,int th,int zn,int zd,int ln,int ld,int chk){
+  Runner&lt;K&gt; r(m,zn,zd,ln,ld);
+  r.run(it,th);if(chk)r.verify(zn,zd,ln,ld);
+}
+int main(int argc,char**argv){
+  if(argc!=14)return 2;
+  int a[9];for(int i=0;i&lt;9;i++)a[i]=atoi(argv[i+1]);
+  cap=atoi(argv[10]);smooth=atof(argv[11]);
+  assert(a[0]&gt;=5&amp;&amp;a[0]&lt;=16&amp;&amp;cap&gt;=4&amp;&amp;cap&lt;(1&lt;&lt;(a[0]-2))&amp;&amp;((int64_t)cap+1)*(1&lt;&lt;a[0])*256&lt;850000000);
+  assert(a[1]==6||a[1]==7);assert(cap&gt;a[1]+1);assert(a[2]&gt;=1&amp;&amp;a[3]&gt;=1&amp;&amp;a[3]&lt;=4);
+  for(int i=4;i&lt;8;i++)assert(a[i]&gt;0&amp;&amp;a[i]&lt;=150);
+  peek=atoi(argv[12]);divisor=int((1&lt;&lt;19)*exp2((atof(argv[13])+6*log(double(a[4])/a[5])/log(3.))/3));
+  assert(1&lt;=peek&amp;&amp;peek&lt;=a[0]&amp;&amp;peek&lt;=12&amp;&amp;cap&gt;peek+a[1]+2&amp;&amp;cap+peek+1&lt;(1&lt;&lt;(a[0]-1)));
+  assert(divisor&gt;(1&lt;&lt;18)&amp;&amp;divisor&lt;(3&lt;&lt;19));
+  printf(&quot;peek=%d divisor=%d\n&quot;,peek,divisor);
+  omp_set_num_threads(a[3]);
+  auto run=a[1]==6?test&lt;6&gt;:test&lt;7&gt;;
+  run(a[0],a[2],a[3],a[4],a[5],a[6],a[7],a[8]);
+}
+
+~~~
+
+
+### diff/sync.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;immintrin.h&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+template&lt;class R&gt; R cb(R x){return x*x*x;}
+template&lt;class R&gt; R cube_sum(R x,R y){return cb(x)+cb(y);}
+#if defined(_MSC_VER)
+#include &lt;intrin.h&gt;
+#endif
+using Z=unsigned long long;
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;=3ull&lt;&lt;19);
+    return v;
+}
+
+using R=float;
+int cap=0;
+double smooth=0;
+inline void normalize(R* a,size_t n,R inv){
+ assert(n%8==0);const auto c=_mm256_set1_ps(inv);
+ for(size_t i=0;i&lt;n;i+=8){
+  auto x=_mm256_mul_ps(_mm256_loadu_ps(a+i),c);
+  const auto bits=_mm256_castps_si256(x);
+  auto u=_mm256_add_ps(_mm256_mul_ps(_mm256_cvtepi32_ps(bits),_mm256_set1_ps(1.f/3)),_mm256_set1_ps(709921077.f));
+  auto y=_mm256_castsi256_ps(_mm256_cvtps_epi32(u));
+  auto k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  _mm256_storeu_ps(a+i,_mm256_and_ps(y,_mm256_cmp_ps(x,_mm256_setzero_ps(),_CMP_GT_OQ)));
+ }
+}
+template&lt;int K&gt; struct Runner{
+ static constexpr int G=K+1,T=G*G,F=T*4,B=G*2;
+ int M,D,H,S;size_t N;
+ vector&lt;int&gt;P;
+ vector&lt;R&gt;A;
+ R z,l;
+ struct Head{int a,b;R w;};
+ Head L[G];
+ double shift;
+ Runner(int m,int zn,int zd,int ln,int ld):M(1&lt;&lt;m),D(M/2),H(cap),S(M*F),N((size_t)(H+1)*S),
+    P(D),A(N,1),z(R(zn)/zd),l(R(ln)/ld),shift(6*log(double(zn)/zd)/log(3.)){
+  P[0]=1;for(int d=1;d&lt;D;d++)P[d]=3*P[d-1]%(2*M);assert(3*P.back()%(2*M)==1);
+  for(int h=0;h&lt;G;h++)L[h]={(h==0?0:h-1),h==0?G:(h==K?G:h),h==0?z*l:z};
+ }
+ static inline int loc(int x,int y){return (x/G*2+y/G)*T+(x%G)*G+y%G;}
+ inline size_t idx(int d,int a,int x,int y) const{
+  if(d&gt;H){assert(d==D-1);d=D-d;a=(-int64_t(a)*P[d])&amp;(M-1);swap(x,y);}
+  return (size_t)d*S+a*F+loc(x,y);
+ }
+ template&lt;class V&gt;void ghost(const V* src,V* dst,int d){
+  assert(d==1||d==H-1);
+  for(int t=0;t&lt;M;t++){
+    int a=(-int64_t(t)*P[d])&amp;(M-1);
+    for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      dst[t*F+loc(x,y)]=src[a*F+loc(y,x)];
+  }
+ }
+ // d = (digits used in right table)-(digits used in left table).
+ static bool legal(int d,int x,int y){
+    if(d&lt;0){d=-d;swap(x,y);}
+    int r=x%G,h=y%G,a=x/G,b=y/G;
+    if(!d)return x==y;
+    if(r&gt;=d)return ((a^b)==(d&amp;1))&amp;&amp;(r==K?h&gt;=K-d:h==r-d);
+    if(r==d-1&amp;&amp;r&lt;K)return ((a^b)!= (d&amp;1));
+    return true;
+ }
+ static int next(int x,int w,int j){
+    if(!w)return (x+G)%B;
+    assert(x&lt;G);
+    return x==0?G+j:(x==K?K-1+j:x-1);
+ }
+ static int count(int x){return x==0?G:(x==K?2:1);}
+ static bool possible(int d,int x,int y,int i,int j){
+    if(!legal(d,x,y))return false;
+    if(d==0&amp;&amp;i!=j)return false;
+    if(x&lt;G&amp;&amp;!legal(d-1,next(x,1,i),next(y,0,0)))return false;
+    if(y&lt;G&amp;&amp;!legal(d+1,next(x,0,0),next(y,1,j)))return false;
+    if(x&lt;G&amp;&amp;y&lt;G&amp;&amp;!legal(d,next(x,1,i),next(y,1,j)))return false;
+    return true;
+ }
+ struct Edge{int i,j;R x,y;};
+ vector&lt;Edge&gt; rows[K+2][F*2];
+ void prepare(){
+    for(int d=0;d&lt;=K+1;d++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      for(int i=0;i&lt;count(x);i++)for(int j=0;j&lt;count(y);j++)if(possible(d,x,y,i,j)){
+        for(int b=0;b&lt;2;b++){
+          Edge e{0,0,0,0};int num=0;
+          for(int w=0;w&lt;2-x/G;w++){
+            int v=w^b;if(y&gt;=G&amp;&amp;v)continue;
+            int idx=(2*v+w)*F+loc(next(x,w,i),next(y,v,j));
+            R fac=(w?(x?z:z*l):1)*(v?(y?z:z*l):1);
+            if(num++==0){e.i=idx;e.x=fac;}else{e.j=idx;e.y=fac;}
+          }
+          if(num)rows[d][b*F+loc(x,y)].push_back(e);
+        }
+      }
+ }
+ void tight(const R*minus,const R*equal,const R*plus,R*dest,int d,bool show,R&amp;peak,R&amp;hi){
+   int p=P[d],pm=P[(d+D-1)%D],mask=M-1,m2=M/2;
+   for(int t=0;t&lt;M;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     int k=(3*t+2)/2&amp;mask,r=(t+1+pm)/2&amp;mask;
+     const R* u[]={equal+i*F,minus+r*F,plus+k*F,equal+j*F};
+     const R* v[]={equal+(i^m2)*F,minus+(r^m2)*F,plus+(k^m2)*F,equal+(j^m2)*F};
+     R* w=dest+t*F;
+     for(int a=0;a&lt;2*F;a++){
+       R val=0;
+       for(auto e:rows[d][a]){
+         int x=e.i/F,y=e.j/F,k=e.i%F,l=e.j%F;
+         val=max(val,cube_sum(u[x][k]*e.x+u[y][l]*e.y,v[x][k]*e.x+v[y][l]*e.y));
+       }
+       w[a]=val;peak=max(peak,val);
+       if(show&amp;&amp;val)hi=max(hi,val/cb(equal[t*F+a]));
+     }
+   }
+ }
+
+ void close(){
+  for(int d=0;d==0;d++){
+    R*src=&amp;A[(size_t)d*S];
+    for(int t=0;t&lt;M;t++){
+     int a=(-int64_t(t)*P[d])&amp;(M-1);
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       int i=t*F+loc(x,y),j=a*F+loc(y,x);
+       if(i&lt;j)src[j]=src[i];
+     }
+    }
+  }
+ }
+ inline void slab(const R* minus,const R* equal,const R* plus,R* dest,int d,bool show,R&amp; peak,R&amp;hi){
+   if(d&lt;=K+1){ tight(minus,equal,plus,dest,d,show,peak,hi);return; }
+   int p=P[d],pm=P[(d+D-1)%D],M0=M,mask=M0-1,m2=M0/2;
+   for(int t=0;t&lt;M0;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     auto a=equal+i*F,aa=equal+(i^m2)*F,b=equal+j*F,bb=equal+(j^m2)*F;
+     i=(3*t+2)/2&amp;mask;j=(t+1+pm)/2&amp;mask;
+     auto c=plus+i*F,cc=plus+(i^m2)*F,e=minus+j*F,ee=minus+(j^m2)*F;
+     R*w=dest+t*F,*r=w+F;
+     for(int x=0;x&lt;G;x++)for(int y=0;y&lt;G;y++){
+       int ix=x*G+y;
+       R w0=0,w1=0,w2=0,w3=0;
+       int o=(x==0?2*T:0)+(y==0?T:0);
+       R p=L[x].w*L[y].w;
+       R a0=a[ix+3*T],a1=aa[ix+3*T];
+       for(int i=L[x].a;i&lt;L[x].b;i++){
+         int ei=(x==0?2*T:0)+i*G+y;
+         w2=max(w2,cube_sum(e[ei],ee[ei]));
+         R e0=L[x].w*e[ei+T],e1=L[x].w*ee[ei+T];
+         for(int j=L[y].a;j&lt;L[y].b;j++){
+           int ci=(y==0?T:0)+x*G+j,bj=o+i*G+j;
+           w3=max(w3,cube_sum(c[ci],cc[ci]));
+           w0=max(w0,cube_sum(a0+p*b[bj],a1+p*bb[bj]));
+           w1=max(w1,cube_sum(L[y].w*c[ci+2*T]+e0,L[y].w*cc[ci+2*T]+e1));
+         }
+       }
+       w[ix]=w0; w[ix+T]=cube_sum(a[ix+2*T],aa[ix+2*T]);
+       w[ix+2*T]=cube_sum(a[ix+T],aa[ix+T]); w[ix+3*T]=cube_sum(a[ix],aa[ix]);
+       r[ix]=w1;r[ix+T]=cb(L[x].w)*w2;r[ix+2*T]=cb(L[y].w)*w3;r[ix+3*T]=0;
+     }
+     for(int i=0;i&lt;2*F;i++)peak=max(peak,w[i]);
+     if(show)for(int i=0;i&lt;2*F;i++)if(w[i])hi=max(hi,w[i]/cb(equal[t*F+i]));
+   }
+ }
+ void run(int rounds,int threads){
+  auto tm=chrono::steady_clock::now();
+  printf(&quot;cap=%d smooth=%.6f\n&quot;,cap,smooth);
+  for(int d=0;d&lt;=H;d++)fill(A.begin()+(size_t)S*d,A.begin()+(size_t)S*(d+1),R(exp(smooth*(d-H)/H)));
+  vector&lt;vector&lt;R&gt;&gt;halo(threads,vector&lt;R&gt;(4*S));
+  vector&lt;R&gt;tops(threads),high(threads);
+  prepare();
+  vector&lt;int&gt;cut(threads+1);for(int i=0;i&lt;=threads;i++)cut[i]=(H+1)*i/threads;
+  for(int it=1;it&lt;=rounds;it++){
+    bool show=(it%20==0||it==1||it==rounds);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S;
+      if(i==0)ghost(&amp;A[S],left,1);
+      else memcpy(left,&amp;A[(size_t)(cut[i]-1)*S],S*sizeof(R));
+      if(i==threads-1){
+       for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+          right[t*F+loc(x,y)]=(A[loc(x,x)]+A[loc(y,y)])*.5f;
+      }
+      else memcpy(right,&amp;A[(size_t)cut[i+1]*S],S*sizeof(R));
+    }
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S,*cur=right+S;
+      R pk=0,hi=0;
+      for(int d=cut[i];d&lt;cut[i+1];d++){
+        R* dst=&amp;A[(size_t)d*S];
+        memcpy(cur,dst,S*sizeof(R));
+        slab(left,cur,d==cut[i+1]-1?right:dst+S,dst,d,show,pk,hi);
+        swap(cur,left);
+      }
+      tops[i]=pk;high[i]=hi;
+    }
+    R peak=*max_element(tops.begin(),tops.end()),hi=*max_element(high.begin(),high.end());
+    assert(peak&gt;0);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++)normalize(&amp;A[(size_t)cut[i]*S],(size_t)(cut[i+1]-cut[i])*S,1/peak);
+    close();
+    if(show){
+       double sec=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-tm).count();
+       printf(&quot;M=%d K=%d z=%.8f l=%.8f it=%d E=%.9f ap=%.9f sec=%.3f\n&quot;,M,K,z,l,it,log2(hi)-shift,log2(peak)-shift,sec);fflush(stdout);
+    }
+  }
+ }
+ void verify(int zn,int zd,int ln,int ld);
+};
+
+template&lt;int K&gt; void Runner&lt;K&gt;::verify(int zn,int zd,int ln,int ld){
+  const Z f=zd*ld,q=zn*ld,q1=zn*ln;
+  assert(min({f,q,q1})&gt;0&amp;&amp;max({f,q,q1})&lt;=1000);
+  int bits=45;
+  while((1ull&lt;&lt;(bits+1))*max({f*f,q*q,q1*q1})&gt;=(1ull&lt;&lt;60))--bits;
+  printf(&quot;bits=%d\n&quot;,bits);
+  auto X=[&amp;]/* separator */(size_t h)-&gt;Z{
+    assert(A[h]&gt;=0&amp;&amp;A[h]&lt;=2);
+    return (Z)(A[h]*double(1ull&lt;&lt;bits)+.5);
+  };
+  auto nxt=[]/* separator */(int x,int w,int j){
+     if(!w)return (x+G)%B;
+     assert(x&lt;G);
+     return x==0?G+j:(x==K?K-1+j:x-1);
+  };
+  auto opt=[]/* separator */(int x){return x==0?G:(x==K?2:1);};
+  vector&lt;unsigned char&gt; dead(N);
+  size_t remain=0;Z low=1ull&lt;&lt;(bits+1);
+  for(int i=0;i&lt;B;i++)assert(X(loc(i,i))&gt;0);
+  for(size_t h=0;h&lt;N;h++){auto n=X(h);if(n)low=min(low,n);else remain++;}
+  for(int d=0;d==0;d++)for(int t=0;t&lt;M;t++)
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)assert(X(idx(d,t,x,y))==X(idx(d,(-int64_t(t)*P[d])&amp;(M-1),y,x)));
+  printf(&quot;stored=%llu zeros=%llu min=%llu\n&quot;,(Z)N,(Z)remain,low);fflush(stdout);
+  for(int it=1;remain&amp;&amp;it&lt;32;it++){
+     size_t before=remain;
+     for(size_t h=0;h&lt;N;h++)if(!dead[h]&amp;&amp;!X(h)){
+       int d=h/S,t=h%S/F,z=h%F;
+       int x=z/(2*T)*G+z%T/G,y=z/T%2*G+z%G;
+       assert(idx(d,t,x,y)==h);
+       if(!legal(d,x,y)){dead[h]=1;remain--;continue;}
+       bool ok=true;
+       for(int w=0;w&lt;2-x/G;w++){
+         int v=(t+w)&amp;1;
+         if(y&gt;=G&amp;&amp;v)continue;
+         int g=(d+D+v-w)%D;
+         for(int b=0;b&lt;2;b++){
+            int a=((v?3:1)*(t+b*M)+w*P[g]-v)/2%M;
+            for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+               if(!possible(d,x,y,i,j))continue;
+               if(g==H+1){ok=false;continue;}
+               auto r=dead[idx(g,a,nxt(x,w,i),nxt(y,v,j))];
+               if(!r||r&gt;=it)ok=false;
+            }
+         }
+       }
+       if(ok){dead[h]=it;remain--;}
+     }
+     printf(&quot;nil_depth=%d remain=%llu\n&quot;,it,(Z)remain);fflush(stdout);
+     assert(before&gt;remain);
+  }
+  assert(!remain);
+  vector&lt;Z&gt;peaks(H+1);
+  #pragma omp parallel for schedule(static)
+  for(int d=0;d&lt;=H;d++){
+     Z pk=0;
+     for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       Z base=X(idx(d,t,x,y));if(!base)continue;
+       for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+          if(!possible(d,x,y,i,j))continue;
+          Z value=0;
+          for(int b=0;b&lt;2;b++){
+             Z top=0;
+             for(int w=0;w&lt;2-x/G;w++){
+                int v=(t+w)&amp;1;
+                if(y&gt;=G&amp;&amp;v)continue;
+                int g=(d+D+v-w)%D;
+                int num=(v?3:1)*(t+b*M)+w*P[g]-v;
+                assert(num&gt;=0&amp;&amp;num%2==0);
+                int a=num/2%M;
+                int xx=nxt(x,w,i),yy=nxt(y,v,j);
+                Z term=g==H+1?(X(loc(xx,xx))+X(loc(yy,yy))+1)/2:X(idx(g,a,xx,yy));
+                top+=term*(w?(x?q:q1):f)*(v?(y?q:q1):f);
+             }
+             value+=cb(raise_ratio(top,base*f*f));
+          }
+          pk=max(pk,value);
+       }
+     }
+     peaks[d]=pk;
+  }
+  Z num=*max_element(peaks.begin(),peaks.end());
+  printf(&quot;CERT M=%d K=%d z=%d/%d lambda=%d/%d num=%llu den=%llu E=%.12f\n&quot;,M,K,zn,zd,ln,ld,num,1ull&lt;&lt;57,log2((double)num)-57-shift);fflush(stdout);
+}
+template&lt;int K&gt;void test(int m,int it,int th,int zn,int zd,int ln,int ld,int chk){
+  Runner&lt;K&gt; r(m,zn,zd,ln,ld);
+  r.run(it,th);if(chk)r.verify(zn,zd,ln,ld);
+}
+int main(int argc,char**argv){
+  if(argc!=12)return 2;
+  int a[9];for(int i=0;i&lt;9;i++)a[i]=atoi(argv[i+1]);
+  cap=atoi(argv[10]);smooth=atof(argv[11]);
+  assert(a[0]&gt;=5&amp;&amp;a[0]&lt;=16&amp;&amp;cap&gt;=4&amp;&amp;cap&lt;(1&lt;&lt;(a[0]-2))&amp;&amp;((int64_t)cap+1)*(1&lt;&lt;a[0])*144&lt;850000000);
+  assert(a[1]==3||a[1]==4||a[1]==5);assert(cap&gt;a[1]+1);assert(a[2]&gt;=1&amp;&amp;a[3]&gt;=1&amp;&amp;a[3]&lt;=4);
+  for(int i=4;i&lt;8;i++)assert(a[i]&gt;0&amp;&amp;a[i]&lt;=150);
+  omp_set_num_threads(a[3]);
+  auto run=a[1]==3?test&lt;3&gt;:(a[1]==4?test&lt;4&gt;:test&lt;5&gt;);
+  run(a[0],a[2],a[3],a[4],a[5],a[6],a[7],a[8]);
+}
+
+~~~
+
+
+### diff/boost.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;immintrin.h&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+template&lt;class R&gt; R cb(R x){return x*x*x;}
+template&lt;class R&gt; R cube_sum(R x,R y){return cb(x)+cb(y);}
+#if defined(_MSC_VER)
+#include &lt;intrin.h&gt;
+#endif
+using Z=unsigned long long;
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;=3ull&lt;&lt;19);
+    return v;
+}
+
+using R=float;
+int cap=0;
+double smooth=0;
+inline void normalize(R* a,size_t n,R inv){
+ assert(n%8==0);const auto c=_mm256_set1_ps(inv);
+ for(size_t i=0;i&lt;n;i+=8){
+  auto x=_mm256_mul_ps(_mm256_loadu_ps(a+i),c);
+  const auto bits=_mm256_castps_si256(x);
+  auto u=_mm256_add_ps(_mm256_mul_ps(_mm256_cvtepi32_ps(bits),_mm256_set1_ps(1.f/3)),_mm256_set1_ps(709921077.f));
+  auto y=_mm256_castsi256_ps(_mm256_cvtps_epi32(u));
+  auto k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  k=_mm256_mul_ps(_mm256_mul_ps(y,y),y);
+  y=_mm256_mul_ps(y,_mm256_div_ps(_mm256_add_ps(k,_mm256_add_ps(x,x)),_mm256_add_ps(_mm256_add_ps(k,k),x)));
+  _mm256_storeu_ps(a+i,_mm256_and_ps(y,_mm256_cmp_ps(x,_mm256_setzero_ps(),_CMP_GT_OQ)));
+ }
+}
+template&lt;int K&gt; struct Runner{
+ static constexpr int G=K+1,T=G*G,F=T*4,B=G*2;
+ int M,D,H,S;size_t N;
+ vector&lt;int&gt;P;
+ vector&lt;R&gt;A;
+ R z,l;
+ struct Head{int a,b;R w;};
+ Head L[G];
+ double shift;
+ Runner(int m,int zn,int zd,int ln,int ld):M(1&lt;&lt;m),D(M/2),H(cap),S(M*F),N((size_t)(H+1)*S),
+    P(D),A(N,1),z(R(zn)/zd),l(R(ln)/ld),shift(6*log(double(zn)/zd)/log(3.)){
+  P[0]=1;for(int d=1;d&lt;D;d++)P[d]=3*P[d-1]%(2*M);assert(3*P.back()%(2*M)==1);
+  for(int h=0;h&lt;G;h++)L[h]={(h==0?0:h-1),h==0?G:(h==K?G:h),h==0?z*l:z};
+ }
+ static inline int loc(int x,int y){return (x/G*2+y/G)*T+(x%G)*G+y%G;}
+ inline size_t idx(int d,int a,int x,int y) const{
+  if(d&gt;H){assert(d==D-1);d=D-d;a=(-int64_t(a)*P[d])&amp;(M-1);swap(x,y);}
+  return (size_t)d*S+a*F+loc(x,y);
+ }
+ template&lt;class V&gt;void ghost(const V* src,V* dst,int d){
+  assert(d==1||d==H-1);
+  for(int t=0;t&lt;M;t++){
+    int a=(-int64_t(t)*P[d])&amp;(M-1);
+    for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+      dst[t*F+loc(x,y)]=src[a*F+loc(y,x)];
+  }
+ }
+ void close(){
+  for(int d=0;d==0;d++){
+    R*src=&amp;A[(size_t)d*S];
+    for(int t=0;t&lt;M;t++){
+     int a=(-int64_t(t)*P[d])&amp;(M-1);
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       int i=t*F+loc(x,y),j=a*F+loc(y,x);
+       if(i&lt;j)src[j]=src[i];
+     }
+    }
+  }
+ }
+ inline void slab(const R* minus,const R* equal,const R* plus,R* dest,int d,bool show,R&amp; peak,R&amp;hi){
+   int p=P[d],pm=P[(d+D-1)%D],M0=M,mask=M0-1,m2=M0/2;
+   for(int t=0;t&lt;M0;t+=2){
+     int i=t/2,j=(3*t+p-1)/2&amp;mask;
+     auto a=equal+i*F,aa=equal+(i^m2)*F,b=equal+j*F,bb=equal+(j^m2)*F;
+     i=(3*t+2)/2&amp;mask;j=(t+1+pm)/2&amp;mask;
+     auto c=plus+i*F,cc=plus+(i^m2)*F,e=minus+j*F,ee=minus+(j^m2)*F;
+     R*w=dest+t*F,*r=w+F;
+     for(int x=0;x&lt;G;x++)for(int y=0;y&lt;G;y++){
+       int ix=x*G+y;
+       R w0=0,w1=0,w2=0,w3=0;
+       int o=(x==0?2*T:0)+(y==0?T:0);
+       R p=L[x].w*L[y].w;
+       R a0=a[ix+3*T],a1=aa[ix+3*T];
+       for(int i=L[x].a;i&lt;L[x].b;i++){
+         int ei=(x==0?2*T:0)+i*G+y;
+         w2=max(w2,cube_sum(e[ei],ee[ei]));
+         R e0=L[x].w*e[ei+T],e1=L[x].w*ee[ei+T];
+         for(int j=L[y].a;j&lt;L[y].b;j++){
+           int ci=(y==0?T:0)+x*G+j,bj=o+i*G+j;
+           w3=max(w3,cube_sum(c[ci],cc[ci]));
+           w0=max(w0,cube_sum(a0+p*b[bj],a1+p*bb[bj]));
+           w1=max(w1,cube_sum(L[y].w*c[ci+2*T]+e0,L[y].w*cc[ci+2*T]+e1));
+         }
+       }
+       w[ix]=w0; w[ix+T]=cube_sum(a[ix+2*T],aa[ix+2*T]);
+       w[ix+2*T]=cube_sum(a[ix+T],aa[ix+T]); w[ix+3*T]=cube_sum(a[ix],aa[ix]);
+       r[ix]=w1;r[ix+T]=cb(L[x].w)*w2;r[ix+2*T]=cb(L[y].w)*w3;r[ix+3*T]=0;
+     }
+     for(int i=0;i&lt;2*F;i++)peak=max(peak,w[i]);
+     if(show)for(int i=0;i&lt;2*F;i++)if(w[i])hi=max(hi,w[i]/cb(equal[t*F+i]));
+   }
+ }
+ void run(int rounds,int threads){
+  auto tm=chrono::steady_clock::now();
+  printf(&quot;cap=%d smooth=%.6f\n&quot;,cap,smooth);
+  for(int d=0;d&lt;=H;d++)fill(A.begin()+(size_t)S*d,A.begin()+(size_t)S*(d+1),R(exp(smooth*(d-H)/H)));
+  vector&lt;vector&lt;R&gt;&gt;halo(threads,vector&lt;R&gt;(4*S));
+  vector&lt;R&gt;tops(threads),high(threads);
+  vector&lt;int&gt;cut(threads+1);for(int i=0;i&lt;=threads;i++)cut[i]=(H+1)*i/threads;
+  for(int it=1;it&lt;=rounds;it++){
+    bool show=(it%20==0||it==1||it==rounds);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S;
+      if(i==0)ghost(&amp;A[S],left,1);
+      else memcpy(left,&amp;A[(size_t)(cut[i]-1)*S],S*sizeof(R));
+      if(i==threads-1){
+       for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)
+          right[t*F+loc(x,y)]=(A[loc(x,x)]+A[loc(y,y)])*.5f;
+      }
+      else memcpy(right,&amp;A[(size_t)cut[i+1]*S],S*sizeof(R));
+    }
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++){
+      R*left=halo[i].data(),*right=left+S,*cur=right+S;
+      R pk=0,hi=0;
+      for(int d=cut[i];d&lt;cut[i+1];d++){
+        R* dst=&amp;A[(size_t)d*S];
+        memcpy(cur,dst,S*sizeof(R));
+        slab(left,cur,d==cut[i+1]-1?right:dst+S,dst,d,show,pk,hi);
+        swap(cur,left);
+      }
+      tops[i]=pk;high[i]=hi;
+    }
+    R peak=*max_element(tops.begin(),tops.end()),hi=*max_element(high.begin(),high.end());
+    assert(peak&gt;0);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i&lt;threads;i++)normalize(&amp;A[(size_t)cut[i]*S],(size_t)(cut[i+1]-cut[i])*S,1/peak);
+    close();
+    if(show){
+       double sec=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-tm).count();
+       printf(&quot;M=%d K=%d z=%.8f l=%.8f it=%d E=%.9f ap=%.9f sec=%.3f\n&quot;,M,K,z,l,it,log2(hi)-shift,log2(peak)-shift,sec);fflush(stdout);
+    }
+  }
+ }
+ void verify(int zn,int zd,int ln,int ld);
+};
+
+template&lt;int K&gt; void Runner&lt;K&gt;::verify(int zn,int zd,int ln,int ld){
+  const Z f=zd*ld,q=zn*ld,q1=zn*ln;
+  assert(min({f,q,q1})&gt;0&amp;&amp;max({f,q,q1})&lt;=1000);
+  int bits=45;
+  while((1ull&lt;&lt;(bits+1))*max({f*f,q*q,q1*q1})&gt;=(1ull&lt;&lt;60))--bits;
+  printf(&quot;bits=%d\n&quot;,bits);
+  auto X=[&amp;]/* separator */(size_t h)-&gt;Z{
+    assert(A[h]&gt;=0&amp;&amp;A[h]&lt;=2);
+    return (Z)(A[h]*double(1ull&lt;&lt;bits)+.5);
+  };
+  auto nxt=[]/* separator */(int x,int w,int j){
+     if(!w)return (x+G)%B;
+     assert(x&lt;G);
+     return x==0?G+j:(x==K?K-1+j:x-1);
+  };
+  auto opt=[]/* separator */(int x){return x==0?G:(x==K?2:1);};
+  vector&lt;unsigned char&gt; dead(N);
+  size_t remain=0;Z low=1ull&lt;&lt;(bits+1);
+  for(int i=0;i&lt;B;i++)assert(X(loc(i,i))&gt;0);
+  for(size_t h=0;h&lt;N;h++){auto n=X(h);if(n)low=min(low,n);else remain++;}
+  for(int d=0;d==0;d++)for(int t=0;t&lt;M;t++)
+     for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++)assert(X(idx(d,t,x,y))==X(idx(d,(-int64_t(t)*P[d])&amp;(M-1),y,x)));
+  printf(&quot;stored=%llu zeros=%llu min=%llu\n&quot;,(Z)N,(Z)remain,low);fflush(stdout);
+  for(int it=1;remain&amp;&amp;it&lt;32;it++){
+     size_t before=remain;
+     for(size_t h=0;h&lt;N;h++)if(!dead[h]&amp;&amp;!X(h)){
+       int d=h/S,t=h%S/F,z=h%F;
+       int x=z/(2*T)*G+z%T/G,y=z/T%2*G+z%G;
+       assert(idx(d,t,x,y)==h);
+       bool ok=true;
+       for(int w=0;w&lt;2-x/G;w++){
+         int v=(t+w)&amp;1;
+         if(y&gt;=G&amp;&amp;v)continue;
+         int g=(d+D+v-w)%D;
+         for(int b=0;b&lt;2;b++){
+            int a=((v?3:1)*(t+b*M)+w*P[g]-v)/2%M;
+            for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+               if(g==H+1){ok=false;continue;}
+               auto r=dead[idx(g,a,nxt(x,w,i),nxt(y,v,j))];
+               if(!r||r&gt;=it)ok=false;
+            }
+         }
+       }
+       if(ok){dead[h]=it;remain--;}
+     }
+     printf(&quot;nil_depth=%d remain=%llu\n&quot;,it,(Z)remain);fflush(stdout);
+     assert(before&gt;remain);
+  }
+  assert(!remain);
+  vector&lt;Z&gt;peaks(H+1);
+  #pragma omp parallel for schedule(static)
+  for(int d=0;d&lt;=H;d++){
+     Z pk=0;
+     for(int t=0;t&lt;M;t++)for(int x=0;x&lt;B;x++)for(int y=0;y&lt;B;y++){
+       Z base=X(idx(d,t,x,y));if(!base)continue;
+       for(int i=0;i&lt;opt(x);i++)for(int j=0;j&lt;opt(y);j++){
+          Z value=0;
+          for(int b=0;b&lt;2;b++){
+             Z top=0;
+             for(int w=0;w&lt;2-x/G;w++){
+                int v=(t+w)&amp;1;
+                if(y&gt;=G&amp;&amp;v)continue;
+                int g=(d+D+v-w)%D;
+                int num=(v?3:1)*(t+b*M)+w*P[g]-v;
+                assert(num&gt;=0&amp;&amp;num%2==0);
+                int a=num/2%M;
+                int xx=nxt(x,w,i),yy=nxt(y,v,j);
+                Z term=g==H+1?(X(loc(xx,xx))+X(loc(yy,yy))+1)/2:X(idx(g,a,xx,yy));
+                top+=term*(w?(x?q:q1):f)*(v?(y?q:q1):f);
+             }
+             value+=cb(raise_ratio(top,base*f*f));
+          }
+          pk=max(pk,value);
+       }
+     }
+     peaks[d]=pk;
+  }
+  Z num=*max_element(peaks.begin(),peaks.end());
+  printf(&quot;CERT M=%d K=%d z=%d/%d lambda=%d/%d num=%llu den=%llu E=%.12f\n&quot;,M,K,zn,zd,ln,ld,num,1ull&lt;&lt;57,log2((double)num)-57-shift);fflush(stdout);
+}
+template&lt;int K&gt;void test(int m,int it,int th,int zn,int zd,int ln,int ld,int chk){
+  Runner&lt;K&gt; r(m,zn,zd,ln,ld);
+  r.run(it,th);if(chk)r.verify(zn,zd,ln,ld);
+}
+int main(int argc,char**argv){
+  if(argc!=12)return 2;
+  int a[9];for(int i=0;i&lt;9;i++)a[i]=atoi(argv[i+1]);
+  cap=atoi(argv[10]);smooth=atof(argv[11]);
+  assert(a[0]&gt;=5&amp;&amp;a[0]&lt;=16&amp;&amp;cap&gt;=4&amp;&amp;cap&lt;(1&lt;&lt;(a[0]-2))&amp;&amp;((int64_t)cap+1)*(1&lt;&lt;a[0])*144&lt;850000000);
+  assert(a[1]==3||a[1]==4||a[1]==5);assert(a[2]&gt;=1&amp;&amp;a[3]&gt;=1&amp;&amp;a[3]&lt;=4);
+  for(int i=4;i&lt;8;i++)assert(a[i]&gt;0&amp;&amp;a[i]&lt;=150);
+  omp_set_num_threads(a[3]);
+  auto run=a[1]==3?test&lt;3&gt;:(a[1]==4?test&lt;4&gt;:test&lt;5&gt;);
+  run(a[0],a[2],a[3],a[4],a[5],a[6],a[7],a[8]);
+}
+
+~~~
+
+
+### diff/lagbound.py
+
+~~~python
+# Rational transcript of the scalar comparisons. Each machine ratio must be certified separately.
+from fractions import Fraction as Q
+from pathlib import Path
+from functools import lru_cache
+import re
+@lru_cache(None)
+def ln0(x):
+    assert 1&lt;=x&lt;=2
+    t=(x-1)/(x+1)
+    v=sum(2*t**i/i for i in range(1,57,2))
+    return v,v+2*t**57/(57*(1-t*t))
+@lru_cache(None)
+def lg(x):
+    x=Q(x)
+    s=0
+    while x&lt;1:x*=2;s-=1
+    while x&gt;=2:x/=2;s+=1
+    a,b=ln0(x); c,d=ln0(Q(2))
+    return s+a/d,s+b/c
+def log3(z):
+    a,b=lg(Q(z));c,d=lg(Q(3))
+    return a/d,b/c
+def E2(z,a,b,e):
+    x=lg(Q(a,b*2**25))[1]-4*log3(z)[0]
+    print(&#x27;D2&#x27;,z,float(x))
+    assert x&lt; Q(e)
+def E3(fn,z,n,e):
+    s=Path(fn).read_text(encoding=&#x27;utf-8&#x27;)
+    assert len(re.findall(&#x27;CERT&#x27;,s))==1 and &#x27;remain=0&#x27; in s
+    assert f&#x27;z={z} &#x27; in s and f&#x27;num={n} den={2**57}&#x27; in s
+    x=lg(Q(n,2**57))[1]-6*log3(z)[0]
+    print(&#x27;D3&#x27;,z,float(x))
+    assert x&lt;Q(e)
+def mix(a,b,w):
+    return (w*Q(a)+(1000-w)*Q(b))/1000
+def slope(u,v,w,z,j=3):
+    return [4*mix(log3(u)[i],log3(v)[i],w)+j*log3(z)[i] for i in [0,1]]
+def seven():
+    E2(&#x27;7/5&#x27;,4166127206914320,18205026,&#x27;1.544714&#x27;)
+    E2(&#x27;17/10&#x27;,1826896705042200,4901759,&#x27;1.541454&#x27;)
+    E2(&#x27;73/50&#x27;,2445939314786304,9682175,&#x27;1.534540&#x27;)
+    E2(&#x27;41/25&#x27;,2136557998465308,6310053,&#x27;1.533822&#x27;)
+    E3(&#x27;lag11-130.log&#x27;,&#x27;13/10&#x27;,1469680718437257489,&#x27;1.917324&#x27;)
+    E3(&#x27;cap13-19-14.log&#x27;,&#x27;19/14&#x27;,1732392668617600446,&#x27;1.919650&#x27;)
+    assert Q(5,4)&gt;Q(6,5) and Q(6,5)**4*Q(11,14)**3&gt;1
+    a=mix(&#x27;1.544714&#x27;,&#x27;1.534540&#x27;,667)+Q(&#x27;1.917324&#x27;)/2
+    b=mix(&#x27;1.541454&#x27;,&#x27;1.533822&#x27;,831)+Q(&#x27;1.919650&#x27;)/2
+    c=slope(&#x27;7/5&#x27;,&#x27;73/50&#x27;,667,&#x27;13/10&#x27;)
+    d=slope(&#x27;17/10&#x27;,&#x27;41/25&#x27;,831,&#x27;19/14&#x27;)
+    assert max(a,b)&lt;Q(&#x27;2.499990&#x27;)
+    assert d[0]-c[1]&gt;Q(&#x27;.75139&#x27;) and c[0]&gt;Q(&#x27;1.9924&#x27;)
+    print(&#x27;seven&#x27;,float(a),float(b),float(c[0]),float(d[0]-c[1]))
+if __name__==&#x27;__main__&#x27;:seven()
+
+def six():
+    E3(&#x27;six9-pos.log&#x27;,&#x27;29/20&#x27;,2278959555437568250,&#x27;1.953811&#x27;)
+    E3(&#x27;gate11-neg.log&#x27;,&#x27;40/33&#x27;,1153026659480910039,&#x27;1.949505&#x27;)
+    assert 1046791**3&lt;=1153026659480910039
+    c=6*log3(&#x27;40/33&#x27;)[1]
+    d=6*log3(&#x27;29/20&#x27;)[0]-c
+    e=Q(&#x27;1.953811&#x27;); low=Q(&#x27;1.949505&#x27;)
+    F=5*e+low
+    assert d&gt;Q(&#x27;.97864&#x27;)&gt;e/2 and F/4-e&lt;d
+    assert F/24&lt;Q(&#x27;.48827334&#x27;) and Q(&#x27;.48827334&#x27;)*Q(&#x27;2.04803&#x27;)&lt;1
+    assert c&lt;Q(&#x27;1.051&#x27;)
+    print(&#x27;six&#x27;,float(c),float(d),float(F/24),float(24/F))
+def ten():
+    E3(&#x27;ten12-pos.log&#x27;,&#x27;17/12&#x27;,2066550818047457222,&#x27;1.939677&#x27;)
+    E3(&#x27;ten12-neg.log&#x27;,&#x27;49/40&#x27;,1192904518570729326,&#x27;1.940836&#x27;)
+    E2(&#x27;7/5&#x27;,4443452006541312,19411480,&#x27;1.545115&#x27;)
+    E2(&#x27;17/10&#x27;,2200606598650740,5882757,&#x27;1.546768&#x27;)
+    assert Q(32,25)**4 * Q(17,20)**6&gt;1
+    d=4*log3(&#x27;17/14&#x27;)[0]+6*log3(Q(17,12)/Q(49,40))[0]
+    R=max(Q(&#x27;1.940836&#x27;)+Q(&#x27;1.545115&#x27;),Q(&#x27;1.939677&#x27;)+Q(&#x27;1.546768&#x27;))
+    assert d&gt;3*R/7 and R==Q(&#x27;3.486445&#x27;)
+    print(&#x27;ten&#x27;,float(R),float(d))
+if __name__==&#x27;__main__&#x27;:six();ten()
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">阶段推导待交叉复核。原稿报告整数逐格检查，尚无另一实现完整独立重放；不夹入其他分支文件。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">certificate · collatz · difference-energy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-pair-recurrence-integer-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-pair-recurrence-integer-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-dual-counting-and-low-day-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-dual-counting-and-low-day-avoidance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-projections-without-peak-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-projections-without-peak-height/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:56:35Z">2026-12-28T13:56:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>12e2e1fd30b143485007e119895b2b780c1ffcb6aa8c581402aca346aaad3599</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
