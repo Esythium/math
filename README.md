@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Joint entropy constraints from one common odd&#45;gap length budget](https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/) · Research draft · Current · v1 · Collatz &#183; drawdown &#183; entropy
 - [Fixed&#45;fold candidate entropy&#44; finite shape screening and ideal&#45;based denominator removal](https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-fold-candidate-entropy-and-ideal-removal/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
 - [Explicit constants four and six for prime&#45;power first&#45;label losses](https://esythium.github.io/math/research/arithmetic-observations/collatz-explicit-four-six-prime-power-loss/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
 - [Reciprocal allocation and integral&#45;lattice counts for sign templates](https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Near&#45;corner realizations&#44; inverse regularity and two&#45;step joint noise](https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-corner-realization-and-two-step-noise/) · Research draft · Current · v1 · Dirichlet characters &#183; Goldbach &#183; spectral recovery
 - [Actual multi&#45;output error balls and minimal common inverse dimension](https://esythium.github.io/math/research/arithmetic-observations/goldbach-multi-output-actual-error-balls/) · Research draft · Current · v1 · Dirichlet characters &#183; Goldbach &#183; spectral recovery
 - [Real projection exceptions on arbitrary progressions and generalized arithmetic grids](https://esythium.github.io/math/research/arithmetic-observations/goldbach-grid-real-projection-exceptions/) · Research draft · Current · v1 · Dirichlet characters &#183; Goldbach &#183; spectral recovery
-- [Adaptive digit rules for real&#45;centre avoidance with residue energy](https://esythium.github.io/math/research/arithmetic-observations/goldbach-digit-rules-and-residue-energy/) · Research draft · Current · v1 · Goldbach &#183; additive energy &#183; spectral statistics
 
 <!-- research:end -->
 
