@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drift-Split Collisions and Full Peaks across Denominator Jumps · Esythium</title>
+<meta name="description" content="Current 相邻分母无幂次跳跃时把原碰撞界推广到全部前缀；有正幂次跳跃时按相位漂移分组，得到超过 1/3 的条件落差指数，具体参数允许 .36。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-full-peak-drawdown-drift-split-and-denominator-jumps/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Drift-Split Collisions and Full Peaks across Denominator Jumps</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:53:04Z">2026-12-28T02:53:04Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">相邻分母无幂次跳跃时把原碰撞界推广到全部前缀；有正幂次跳跃时按相位漂移分组，得到超过 1/3 的条件落差指数，具体参数允许 .36。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 逃逸，x_i≤i^{2+o(1)}；N 计全快捷日，q 为 log_3 2 的收敛分母。自然固定重置的读数熵率沿相配经验子列，按每奇输入日的二进位数计。其他条件见正文。</p>
+<h2>Basis and argument</h2><p class="plain">后续同一研究链已证明每个固定自然重置的模 9 熵率严格大于 .378，因此正文 H2≤.36、.36012、.35701、.35745 等前提在上述二次高度上界真轨情形均为空。保留这些历史条件推导及通用碰撞判据供比较，不作为存在满足低熵条件的证据。
+
+# 全峰落差的复核与按漂移分段的碰撞判据
+
+复核全峰落差稿（下称《落差》），以及其中所用的长度分配复核（下称《分配》）第 5 节。本文假设正整数快捷 Collatz 轨道逃逸，$x_i\le i^{2+o(1)}$，$w_i=x_i\bmod2$，$\alpha=\lg3,\ p=1/\alpha$，$N$ 计快捷日。以 $H_j$ 记固定重置的模 $3^j$ 自然余数熵率，按每奇日的二进位数计。$H_2$ 对应模 9。每项熵条件均限于结论所用的那条前缀子列。
+
+**审查结论。** 《落差》的碰撞证明、逼近 $1/3$ 的参数、非峰追低、连续窗选取及两类熵条件均通过本次书面核查。$1/3$ 确是其式 (3) 这条估计链的限制。本文 §1–2 复核该稿。§3–5 另给两种扩展。
+
+* 若 $p$ 的相邻收敛分母满足 $q^+=q^{1+o(1)}$，原稿第 3 节的落差参数可在**任意**前缀长度上使用，仍须在所选前缀的极限上检查相应熵条件。
+* 若分母有给定幅度的幂次跳跃，可另把连续段按相位漂移量拆开。一组具体参数为
+$$
+ \rho=1.999,\quad d=.36,\quad W=\lceil N^{.864}\rceil,\qquad
+ N=\lfloor q^{1000/773}\rfloor .
+$$
+沿满足 $q^+\ge q^{1050/773}$ 的无穷子列即可。若收敛分数在 $p$ 上方，只需 $q^+\ge q^{865/773}$。在此子列上，若模 9 读数边际遍历且 $H_2\le.35745$，每个固定倍数对数长的快捷日窗有比例 $1-o(1)$ 全部通过增强检验。若仅有 $H_2\le.357003$、不要求遍历，长 $\lfloor .0004\lg N\rfloor+1$ 的快捷日窗中通过比例下极限仍大于 $.9975$。两行都有 $\gg N^{.136}$ 组不交的整窗与双侧奇日低谷，落差倍数大于 $N^{.36}$。
+
+**未证明**上述任一指定分母性状在 $p=\log_3 2$ 上成立，也未证明真轨会实现所用低熵极限。§5 说明任意正的分母跳跃指数都可以给某个严格超过 $1/3$ 的落差参数。若无正跳跃指数，则使用第一种扩展。
+
+## 1　原判据、追低与选择
+
+设 $\rho&lt;2$，$T=N^d$，$W=\lceil N^\omega\rceil$，$0&lt;\omega&lt;1$。沿用《落差》(2)，合格日 $i$ 满足
+$$
+ x_i&gt;N^\rho,\qquad
+ x_i\sum_{t\in I\setminus D_I}w_t/x_t&gt;T|I|
+$$
+对每个含 $i$ 的前缀内连续快捷日区间 $I$、$|I|\ge W$ 及每个许可删集 $D_I$ 成立。删集可由至多 $\lfloor |I|/W\rfloor$ 个整数区间组成，总长至多 $|I|/\log^4 N$。允许删去被检日。所需的上游结论是从全部不合格日中删去 $O(N/\log^3 N)$ 天，其余集合 $\mathcal S$ 对所有整数 $M\ge N^{\rho-o(1)}$ 同时满足
+$$
+ \#\{i,j\in\mathcal S:x_i\equiv x_j\bmod M\}\le N^{1+o(1)}.                \tag{F1}
+$$
+本文局部式号 (F1) 即《落差》(4)。
+
+### 1.1　原稿的分母成本
+
+原稿用 $\omega=\gamma=1-u$，$N=\lfloor q^{1/\gamma}\rfloor$。按 $Y\le x_i&lt;2Y$ 取高箱，$h=\log_N Y$，$a=h-\rho$，$z=h-d$，$A=2-\rho$。可从 $N^\rho$ 起作二倍箱，末端容许 $o(1)$。低箱只用互异性。每个高箱内，不可约子覆盖对完整见证区间选取，右端点随左端点严格递增，隔一个的两区间不相交，所以计重总长度至多 $2N$。保留各自删集后，剩余连续段数 $O(N/W)$。逐个剩余段作局部倒数均值标记，再按完整见证区间的剩余总倒数估计标记点数。各箱总删量 $O(N/\log^4 N)$，不要求每个剩余段的平均值都小。真日期有多份副本时一份可用即够。
+
+在上述小段上，未标记点之间累积对数修正项的平均斜率至多 $N^{-z+o(1)}$，且非负。线性插值、两端延常数，得到合成相位
+$$
+ y_i=\Psi_i-ip,\qquad 0\le\Psi_{i+1}-\Psi_i\le J_0=N^{-z+o(1)} .
+$$
+在保留点相位与 $\log_3(x_i/Y)$ 模一相同。对原稿的延长权，计数切块按 $q$ 做，权差只在延长段内取，因而每个频带 $U\ge q/16$ 的频率平方和用 $\kappa=\min(\gamma,z-\gamma)$ 确实成立。间距部分按每块的实际长度求和，否则会多出错误的副本数因子。低频要求 $7\gamma/2-2z+(a-v)/2\le0$，$0\le v\le a$，原条件足够。
+
+对差倍数合并，权和曲线积分给出的费用是《落差》(7)。应用带权矩 (D5) 时固定一边，和的另一指标平移后恰是任意中心版本，且 $V\ge q,\ B\ge1/q$。频带升到 $P=N^{1+a}$ 后，$Y_1\ge N^{1+v-o(1)}$，先合并 $\sqrt{Y_1}$ 再用 $V\ll P N^{o(1)}$，不等号方向正确。对 $v$ 每支斜率为 1 或 $1/2$，故取 $v=a$。$\kappa$ 的负数是凸函数，最大值项也凸，检查两个端点足够。
+
+只用 $|Z|\le1$，则 $E(a)=3a/2-\kappa(a)-b+1/2$，$b=\rho-d-1$。代入 $\kappa(A)=1-\max(u,d-u)$ 得 $\rho\ge9/5+2(d+\max(u,d-u))/5$。在 $u\le d/2$ 这支，$\rho&lt;2$ 迫使 $d&lt;1/4+u/2$，所以低频上界 $-.1+.4d-2.7u&lt;-2.5u$。另一支 $-.1+1.2d-4.3u$ 也为负。$u=d/2$ 时上式是 $\rho\ge9/5+3d/5$，可取任意固定 $d&lt;1/3$。对正矩阶 $r$，若 $L=1+A$、$M_0$ 为原式 (3) 中的最大值，则
+$$
+ L-b-M_0\le rA-b/4,\qquad
+ 1+E(A)\ge-1/2+2A+3d/2 .
+$$
+所以只调整该式的矩阶不能过 $1/3$。这个结论限于该式。
+
+### 1.2　从未通过日到整窗
+
+若 $x_{j+s}&lt;N^{-\varepsilon}x_j$，追到 $[j,j+s]$ 最小值位置。原见证区间必要时右扩，原删集长度和区间数两项许可只会增加，新增部分每一项乘新最小值后至多 1。低箱起点也保持低箱。因此即使允许原删集包含起点，追低仍成立。去掉碰到删点的扩展窗只损失 $O(N/\log^2 N)$ 个起点。扩窗长度 $O_{\varepsilon,C}(\log N)$，保留正比例失败窗就能取 $\gg N/\log N$ 个不交扩窗。所选段完整间隔数之和为 $\gg N$，这一步是受支配平稳律的来源。按所有完整间隔均匀抽样，长字条件熵上界按段内间隔数加权，不能按段数等权。与追低稿 §1–2 的证明一致，支配系数允许依赖固定的 $\varepsilon$。读数遍历只用于传其边际，分层熵上界中 $\beta$ 的系数与 $1/\rho$ 的大小决定使用哪条不等式。原稿第 3 节首七行的 $\delta$ 只用于确定 $\rho$，实际 $d,u$ 决定的是另一组前缀和谷峰参数。不能把旧前缀上的熵条件移到新前缀。
+
+若合格窗 $[a,b]$ 短于 $W$，在两侧长 $L\ge W$ 的指定区间中检验全窗真最小值。每选一枚谷日，删除其半径 $\lfloor W/\log^5 N\rfloor$ 邻域，交回该区间即可。前 $\lfloor L/W\rfloor$ 个邻域并长至多 $3L/\log^5 N$。第 $\lfloor L/W\rfloor+1$ 枚存在，严格距离和严格落差均成立。取 $L=W$，忽略靠近两端的 $O(W)$ 个起点，再以间距 $2W$ 贪心选窗，即得每侧至少两枚低奇日、各组之间不交。原稿末尾的中间层计数也成立，选极大分离集后余下奇日贡献至多 $N^\lambda$，其中真值至少 $2X_*N^{-d}$ 者单项至多 $N^d/2$。这里的次数按每一侧分别计算。
+
+
+## 2　不要求遍历的比例复核
+
+《分配》(A10) 的输入为模 $3^k$ 碰撞界，$k=\lceil\rho\lg N/\alpha\rceil$，故可用 (F1)。在长度 $M$ 的循环过去字中，标出相对末日偏移 $0\le v\le m=\lfloor c\lg N\rfloor$ 的可保留末日及其长 $k$ 子字。条件 $c\alpha&lt;2-\rho$ 保证 $M-k\ge m$。过去 $k$ 字相同迫使末值模 $3^k$ 相同，由 Cauchy，代价低于 $(1-\beta)\lg N$ 的可保留末日只有 $N^{1-\beta/2+o(1)}$ 个，固定上下文数可吸收。乘上 $m+1$ 仍可略去。剩余片段的长度分别是 $M-k-v$ 与 $v$。从固定的最左 $M-k$ 位、最右 $m$ 位按标签投影，条件散度的平均增量各自至多为标签熵。先按标签条件化再投影没有将变化的位置当作固定位置。长度 $M$ 的字除首尾处外因互异性不重复，有限循环律单位熵按长度非增。因此《分配》(A7) 对两段均适用，(A10) 给定的 $1+c\alpha/(2-\rho)$ 因子足够。
+
+在快捷日历中，若 $t_j$ 合格，$(t_{j-1},t_j]$ 中提前的偶日 $s$ 对任意检验区间均可右扩到 $t_j$，原删集不变。新增部分的倒数和乘 $X_j$ 后至多为 1，且 $x_s\ge2X_j$。所以提前的偶日也合格。环缝至多 $O(\log^2 N)$ 日，坏起点按 $\sum_j g_{j-1}B_j$ 控制的下标正确。
+
+标记 $B_j$ 表示最近 $m+1$ 枚奇日中至少有一日不合格。标记块的长 1 连通段至少有 $m+1$ 位，全 1 时也满足所需过渡界。固定 $\ell$ 时含过渡的标记块概率 $O(\ell/m)$，标记块熵至多 $1+o(1)$。对各层先后条件化的散度增量是加权条件互信息，权重不超过 1，故合计至多标记块熵。对标记位置换用参数 $v_i X^{k_i b_i}$，先将原散度权重降到 $1/b_i$，再用换参后散度非负，便得到原稿 (9)。此处固定 $\ell$ 后先取前缀极限，参考交叉熵中的均值按**有限前缀**合并，再令 $\ell\to\infty$。因此未丢失稀少长间隔。十行窗口参数均有 $c&gt;0$，不能直接对 $c=0$ 使用标记块熵 $1+o(1)$ 的断言。
+
+独立脚本重新核对《落差》第 3 节 9 行共 18 组 $(d,u,r)$、3 个近端点熵缺口及第 4 节的 10 行 (A10)、(9) 组合，全部通过。数值记录见本次复算。其中三行近端点缺口依次大于 $1.41645\cdot10^{-6},2.27048\cdot10^{-7},2.32141\cdot10^{-8}$。未向下取整奇日比例而直接使用 (A10) 时，十行快捷日比例下限按原次序还可分别写为严格大于
+$$
+ .74193,\ .49926,\ .91686,\ .95378,\ .99637,\
+ .74346,\ .99756,\ .99779,\ .70556,\ .98384 .
+$$
+
+## 3　大分母间隙时将两类漂移分开
+
+从现在起 $q=N^{\gamma+o(1)}$，$W=\lceil N^\omega\rceil$，**允许 $\gamma&lt;\omega$**。$c_q/q$ 是 $p$ 的一个收敛分数，$q^+$ 为下一分母。对某固定 $0&lt;\theta\le1$，按下表两端的数作仿射插值，左端只用来表示参数，不取 $\theta=0$。固定全部参数后取 $N=\lfloor q^{1/\gamma}\rfloor$。
+
+|参数|$\theta=0$|$\theta=1$|
+|---|---:|---:|
+|$\rho$|2|1.999|
+|$d$|$1/3$|.36|
+|$\gamma$|$5/6$|.773|
+|$\omega$|$5/6$|.864|
+|$\eta$|0|.091|
+|$e$|0|.001|
+|$\gamma_+$|$5/6$|1.050|
+|$\gamma_f$|$5/6$|.865|
+
+假设沿所取的无穷分母子列有
+$$
+ q^+\ge q^{\gamma_+/\gamma},
+ \qquad\text{或}\qquad c_q/q&gt;p,\quad q^+\ge q^{\gamma_f/\gamma}.        \tag{F2}
+$$
+
+**命题。** 此时 (F1) 成立，适用于上述增强检验，且不需要短乘法和矩界。
+
+### 3.1　先分连续段，再给小块分类
+
+作 §1.1 的不可约覆盖、删集和标记、单调插值。小段总数为 $O(N/W)$，长度合计 $O(N)$，原始插值误差增量上界 $J_0=N^{-z+o(1)}$。沿每条小段切成长至多 $W$ 的链，链数仍是 $O(N/W)$。链内从左到右切成完整的 $q$ 日块，丢掉每链末端不足 $q$ 天的部分，总损失 $O(Nq/W)=o(N/\log^4 N)$。以下不要求在相邻链之间保留相位关系。
+
+令 $J_1=N^{-z-\eta}$。对一个完整块 $[a_0,a_0+q)$，若
+$$
+ \Psi_{a_0+q-1}-\Psi_{a_0}\ge qJ_1 ,
+$$
+称为大漂移块，其余称为小漂移块。大漂移块继续用原相位。对小漂移块，标记落在某个连续子区间内、该子区间增量均值大于 $J_1\log^4 N$ 的位置。具体可将 $\Delta_i=\Psi_{i+1}-\Psi_i$ 放在日 $i$ 上，块末位置置零。由 $\sum\Delta_i\le qJ_1$，不可约覆盖给标记数 $O(q/\log^4 N)$。在未新标记的位置间重新线性插值，两端延常数，新的误差增量不超过 $J_1\log^4 N$。此轮标记和第一次标记均只影响哪些真实日期可留，不将块继续切开。
+
+各完整块独立取权，块首尾为零，在两侧各用 $\lceil q/\log^5 N\rceil$ 天线性升降，余处恒为 1。丢掉权不满 1 的比较日期，共 $O(N/\log^5 N)$ 个副本。未删日期只要有一个可用副本即可。按高度箱求和后总损失 $O(N/\log^3 N)$。每个保留日期任选一个可用副本并按该副本的大、小类型分组。跨两类的同余对用剩余类内 Cauchy，最多损失因子 2。以下每一类单独估算，但同一类的全部块必须在傅里叶展开前合并。
+
+### 3.2　大漂移块在窄弧中的点数
+
+写
+$$
+ \sigma=z+\eta-\gamma+e .
+$$
+当 $U\ge N^\sigma$ 时，任一长 $1/U$ 的圆弧在同一链内至多含 **两个** 大漂移块上的位置。只计这些块，不计小漂移块中重新插值的位置。证明仍在这条链最初的同一份 $\Psi$ 上进行。
+
+若两点相距 $s&lt;W$，它们相位差为
+$$
+ -s c_q/q+\Psi_{i+s}-\Psi_i-s(p-c_q/q).
+$$
+总误差至多 $WJ_0+W/(q q^+)=o(1/q)$，因 $\omega+\gamma&lt;z$ 且 $\omega&lt;\gamma_f\le\gamma_+$。又 $\sigma&gt;\gamma$，故在同一窄弧的两点必须满足 $q\mid s$。每个完整块因而至多一个点。若同一弧命中至少三个不同大漂移块，取首末两点，它们之间有一个完整的大漂移块。由最初的 $\Psi$ 单调，有
+$$
+ \Psi_{i+s}-\Psi_i\ge qJ_1 .
+$$
+若 $c_q/q&gt;p$，最后的修正项同号。另一种情形由 $2\gamma+\gamma_+&gt;\omega+z+\eta$，有 $W/(qq^+)=o(qJ_1)$。故去掉整数后，相位差至少 $(1-o(1))qJ_1$ 且为 $o(1/q)$，而 $qJ_1=N^{-\sigma+e+o(1)}\gg 1/U$ 并有固定幂次余量。矛盾。
+
+综上，宽 $1/U$ 的弧在大漂移组的点数为 $O(N/W)$。若 $q/16\le U&lt;N^\sigma$，则每个 $q$ 日块到纯旋转的偏差至多 $qJ_0=o(1/q)$，每弧每块 $O(1)$ 日，总计 $O(N/q)$。小漂移组在全部 $U\ge q/16$ 时也可用 $O(N/q)$。
+
+
+## 4　分组后的频带和指数
+
+写 $J=J_0$（大漂移）或 $J=J_1\log^4 N$（小漂移），以 $K$ 记圆弧计数的分母，等于 §3.2 的 $W$ 或 $q$。$\omega_k=(1+\|kp\|/B_U)^{-1}$，其中
+$$
+ B_U=q^{-1}\log^5 N+UJ .
+$$
+整组带权相位和记为 $F_k$，按 $N$ 归一化。对 $q/16\le U\le N^{10}$，有
+$$
+ \sum_{|k|\le4U}|F_k/\omega_k|^2\ll N^{o(1)}U/K.                      \tag{F3}
+$$
+无权版由 §3.2 的 $O(N/K)$ 点数展开频率平方和得到，仍可用任意模长有界的日权。对每个块单独差分，首尾权为零，权差除以 $B_U$ 后有界。漂移差分除以 $B_U$ 后按指数级数展开，$UJ\le1$ 时系数受 $(8\pi)^l/l!$ 控制，$UJ&gt;1$ 时只用无权版。所有含非零权或权差的日期都在对应完整块内。**不能先把大漂移块逐一平移到互不相干的相位原点**，否则 §3.2 的整链点数就会失效。
+
+对同一箱同一类中的正差 $Ml$，沿用《落差》分组 $L\le l&lt;2L$，$v=\log_N L$，$D=ML/Y$，$P=N^{1+a}$。有 $v\le a+o(1)$，$D\ge N^{v-a-o(1)}$，$D\le 2$。周期化非负主函数仍覆盖每一对保留真日，辅助点只增加上界。低频用权总变差 $O(N/q)$ 及 $J\le N^{-z+o(1)}$，同原稿，由
+$$
+ 7\gamma/2-2z+(a-v)/2\le0
+$$
+得归一化代价 $N^{-1+o(1)}$。高频一律用 $|Z|\le1$。令 $Y_1=1+UD$，由 (F3) 及曲线积分行、列和，每带归一化代价至多
+$$
+ N^{o(1)}\frac{L}{K}\frac UP(1+U/P)^{-6}B_U
+       \left(\sqrt{Y_1}+\frac{q}{\sqrt{Y_1}}\right).                  \tag{F4}
+$$
+具体地，任一长 $O(Y_1)$ 的指标区间中 $\omega_k^2$ 之和为 $O((Y_1+q)B_U)$，积分中央区界 $Y_1^{-1/2}$，远侧按 $|m+n|^{-3}$ 衰减。用对称二次型和 (F3) 得 (F4)。$|n|&gt;N^{10}$ 时用光滑核的任意次衰减。
+
+置 $b=\rho-d-1$。若在一组频带上固定 $K$，则 (F4) 除快速衰减外，$U/\sqrt{Y_1}$ 随 $U$ 递增，其余正幂至多固定次数，故可先按 $U=P$ 估计。此时 $Y_1\ge N^{1+v-o(1)}$，$Y_1\ll P$，故两根式和 $\ll\sqrt P N^{o(1)}$。小漂移组有
+$$
+ K=q,\quad B_P=N^{-b-\eta+o(1)};
+$$
+大漂移组 $U\ge N^\sigma$ 时有
+$$
+ K=W,\quad B_P=N^{-b+o(1)}.
+$$
+于是两组相对 $N^{-1}$ 的上指数分别至多为
+$$
+ \tfrac32(1+A)-\gamma-b-\eta,\qquad
+ \tfrac32(1+A)-\omega-b .                                           \tag{F5}
+$$
+这里 $A=2-\rho$，$\gamma&gt;b+\eta$ 保证小漂移组的差分成本成立。
+
+**大漂移组的较低频带。** 若 $q/16\le U&lt;N^\sigma$，其 $K=q$，会比上段多付 $N^{\omega-\gamma+o(1)}$。不能将 (F4) 中所有因子同时放大到 $U=P$。令
+$$
+ t=1+a-\sigma&gt;0,\quad U/P\le N^{-t}.
+$$
+因 $\sigma-z=\eta-\gamma+e$，有 $B_U/B_P\le N^{-t+o(1)}$，且 $\sqrt{Y_1}/\sqrt P\ll N^{-t/2}$。故第一根式一项净省 $5t/2$，其中 $U/P$ 自身也省 $t$。第二根式只需保留
+$$
+ \frac UP\,\frac q{\sqrt{Y_1}\sqrt P}
+ \le \sqrt{\frac UP}\frac q{P\sqrt D}
+ \le N^{\gamma-1-a+(a-v)/2+o(1)}
+ \le N^{\gamma-1+o(1)} .
+$$
+因此当 $5t/2\ge\omega-\gamma$ 且 $1-\gamma\ge\omega-\gamma$ 时两项都能用 (F5) 第二式。以上算式仅在指定组内估计一轴频带，(F3) 覆盖另一轴的全部 $|m|\le4U$，不要求另一轴也大于 $N^\sigma$。
+
+**余量。** 所用约束在 $0\le a\le A$ 及 $0\le\theta\le1$ 的三角形上均为仿射式。$\theta=0$ 时所需非严格关系全成立。$\theta=1$ 时诸余量对两个 $a$ 端点取小，列在下表。
+
+|余量|下界|余量|下界|
+|---|---:|---|---:|
+|$\omega-\gamma$|.091|$z-\gamma-\omega$|.002|
+|$\gamma_f-\omega$|.001|$\gamma_++2\gamma-\omega-z-\eta$|.001|
+|$z-2\gamma$|.093|$\gamma-b-\eta$|.043|
+|$\sigma-\gamma$|.185|$t$|.042|
+|$2z-7\gamma/2-a/2$|.5725|$5t/2-\omega+\gamma$|.014|
+|$\omega+b-3(1+A)/2$|.0015|$\gamma+b+\eta-3(1+A)/2$|.0015|
+
+这些量在 $\theta&gt;0$ 时严格为正。按组、按箱合并，得到 (F1)。这一步用到的正性是合成漂移的单调性，不要求原始真轨每天有统一的漂移下界。
+
+## 5　可用前缀和熵条件
+
+### 5.1　跨过三分之一的条件版本
+
+对 §3 的固定 $\theta&gt;0$，由 (F1) 及非峰追低，任何相配固定重置的模 9 遍历边际若满足
+$$
+ H_2\le .357002334+.000447666\,\theta ,
+$$
+就有任意固定 $C&gt;0$ 的对数长整窗比例趋于 1。理由是《分配》第一套给 $P_0=-\lg(.07961175)/6&gt;1/\rho$，熵费用至多 $.849\cdot.000447666\,\theta$，而
+$$
+ \alpha/\rho-\alpha/2\ge(\alpha/4)\cdot.001\,\theta
+   &gt;.849\cdot.000447666\,\theta.
+$$
+$\theta=1$ 时即 $H_2\le.35745$，实际余量大于 $.000016$。此档 $W=\lceil N^{.864}\rceil$，由 §1.2 取得 $\gg N^{.136}$ 个不交组，每组在两侧各有至少两个分散的低奇日，全部峰值分别超过这些谷值 $N^{.36}$ 倍。
+
+若 $\theta=1$ 且只有 $H_2\le.357003$，可将高度门槛提高至 $\rho&#x27;=133/75+.226&gt;1.999$。原条件下 (F1) 已有的删点集不变，增加的非合格日满足 $x_i\le N^{\rho&#x27;}$，对模 $M\ge N^{\rho&#x27;-o(1)}$ 只增加平凡的同余界，跨组用 Cauchy。故 (F1) 适用于新门槛。取 §2 所核的 $c=.0004$ 行，快捷日整窗通过比例下极限大于 $.99756$。此处无遍历前提，仍需相配前缀上的熵上界。相同办法对 $H_2\le.3570024$、$\delta=.2266$ 行给出 $c=.00004$ 和下界 $.99779$。
+
+### 5.2　任意分母增长情形的二择
+
+令
+$$
+ \Lambda=\limsup_q\left(\frac{\log q^+}{\log q}-1\right).
+$$
+若 $\Lambda&gt;0$，因 $\gamma_+/\gamma\to1$ 当 $\theta\downarrow0$，可取固定正 $\theta$ 使 $\gamma_+/\gamma&lt;1+\Lambda$。于是 (F2) 在一条无穷子列上成立，$d=1/3+2\theta/75&gt;1/3$。在这条子列上有 §3 的碰撞界，使用 §5.1 的峰结论另须熵条件。没有对 $\Lambda$ 的大小给出无条件判定。
+
+若 $\Lambda=0$，给定原稿参数 $u,d,\rho$，任意大 $N$ 都可取不超过 $N^{1-u}$ 的最大收敛分母 $q$，则 $q=N^{1-u+o(1)}$。原稿可全程取 $W=\lceil N^{1-u}\rceil$。按 $q$ 切分的总块数为 $O(N/q)$，不小于延拓前的段数上界所需量级，延拓长度仍为 $O(N)$。权差上界 $O(1/W)$ 仍可用 $O(1/q)$。低频、曲线行列和、(D5) 中均使用实际 $q$，指数仅有 $o(1)$ 改动。故原稿的 (4) 在**全部**前缀上成立，包括原先的端点等号。若只有某条经验收敛子列满足阈值，峰结论只沿该子列成立。若每个前缀极限均满足相同的熵和遍历条件，可由反证抽子列得到全前缀结论。
+
+两种情况合起来给出关于 (F1) 的二择，不要求先知道 $p$ 的定量无理性度。现有证明没有在无分母条件时对全部前缀得到 $d&gt;1/3$，也没有去掉真读数的熵条件。
+
+**复算范围。** 在研究目录运行 py -3.11 rcf-check.py。脚本以有理区间核算有限参数，使用 256 位定点区间逐次平方提取 90 位二进制对数，屏幕小数只供阅读。未由程序证明无穷子列或渐近蕴含式。
+
+### rcf-check.py
+
+```python
+&quot;&quot;&quot;Independent numerical certificate for rt-caps-final.md; Python 3.11 without -O.&quot;&quot;&quot;
+from fractions import Fraction as F
+from functools import lru_cache
+from math import isqrt
+if not __debug__: raise RuntimeError(&#x27;Run without -O&#x27;)
+
+class I:
+    def __init__(self,x,y=None):
+        self.l=F(x); self.h=F(y if y is not None else x)
+        assert self.l&lt;=self.h
+    def __add__(self,a):
+        a=B(a); return I(self.l+a.l,self.h+a.h)
+    __radd__=__add__
+    def __neg__(self): return I(-self.h,-self.l)
+    def __sub__(self,a): return self+-B(a)
+    def __rsub__(self,a): return B(a)+-self
+    def __mul__(self,a):
+        a=B(a)
+        w=[x*y for x in (self.l,self.h) for y in (a.l,a.h)]
+        return I(min(w),max(w))
+    __rmul__=__mul__
+    def __truediv__(self,a):
+        a=B(a); assert a.l*a.h&gt;0;return self*I(1/a.h,1/a.l)
+    def __rtruediv__(self,a): return B(a)/self
+def B(x): return x if isinstance(x,I) else I(x)
+@lru_cache(None)
+def lg(x):
+    x=F(x);assert x&gt;0
+    e=0
+    while x&lt;1:x*=2;e-=1
+    while x&gt;=2:x/=2;e+=1
+    if x==1:return I(e)
+    D=1&lt;&lt;256
+    a=x*D//1;b=a+1
+    for _ in range(90):
+        A=a*a;B=b*b
+        assert A&gt;=2*D*D or B&lt;2*D*D
+        j=int(A&gt;=2*D*D)
+        e=e*2+j
+        a=A//(D&lt;&lt;j);b=B//(D&lt;&lt;j)+1
+    return I(F(e,1&lt;&lt;90),F(e+1,1&lt;&lt;90))
+def row(s):return list(map(F,s.split()))
+def dec(x):return str(float(B(x).l))
+def check(s):
+    assert min(B(x).l for x in s)&gt;0
+    return min(B(x).l for x in s)*10**10//1
+a=lg(3);D=a-1;h0=F(&#x27;.00014&#x27;)
+
+def criterion(d,u,r,rho):
+    g=1-u;b=rho-1-d
+    assert 0&lt;b&lt;=g and 0&lt;u&lt;=d and F(7,2)*g&lt;=2*(rho-d)
+    def gap(x):
+        tau=1/(2*r) if r else F(0)
+        k=min(g,rho+x-d-g)
+        e=x-k-(1-tau)*b+(F(1,2)-tau)*(1+x)
+        e+=tau*max(0,1+x-3*b/4-r*x,3*(1+x)/4-b/4-r*x)
+        return -1-e
+    out=min(gap(0),gap(2-rho))
+    assert out&gt;=0
+    return out*10**8//1
+print(&#x27;old nine d-pairs x1e8&#x27;)
+for s in [
+ &#x27;.05 .0546 4 .0716 4 12500 4166&#x27;,
+ &#x27;.125 .1359 6 .1822 7 16597 7142&#x27;,
+ &#x27;.147 .1604 8 .2155 8 1666 260&#x27;,
+ &#x27;1/6 .1824 10 .2443 11 4000 10909&#x27;,
+ &#x27;.20 .2197 22 .2939 23 13863 3188&#x27;,
+ &#x27;.22 .2424 85 .3234 88 3411 13229&#x27;,
+ &#x27;.225 .2481 340 .3308 350 308 10859&#x27;,
+ &#x27;.226 .2492 1000 .3323 1000 5860 5015&#x27;,
+ &#x27;.2266 .2499 0 .3332 0 3333 3333&#x27;]:
+    delta,d1,r1,d2,r2,g1,g2=row(s);rho=F(133,75)+delta
+    assert criterion(d1,d1,r1,rho)==g1 and criterion(d2,d2/2,r2,rho)==g2
+    print(delta,g1,g2)
+def Z(n,v):
+    return sum(v**j for j in range(n)) if n else 1/(1-v)
+def model(two):
+    if two:
+        return [ (F(&#x27;.000007588&#x27;),2,27,1),(F(&#x27;.077124390&#x27;),3,3,2),(F(&#x27;.065503439&#x27;),0,1,6) ],F(&#x27;.646&#x27;),F(&#x27;.41910936&#x27;)
+    return [(F(&#x27;.06189153&#x27;),6,7,1),(F(&#x27;.07961175&#x27;),0,1,6)],F(&#x27;.849&#x27;),F(&#x27;.357002334&#x27;)
+def reference(two):
+    vals,fac,base=model(two)
+    P=-lg(vals[-1][0])/6
+    G=[k*P/(-lg(v)) for v,n,b,k in vals]
+    G[-1]=I(1)
+    assert all(g.l&gt;=F(1,b) for g,(_,_,b,_) in zip(G,vals))
+    assert all((h-g).l&gt;0 for g,h in zip(G,G[1:]))
+    top=(1-G[-2])*base+sum(g*lg(Z(n,v)) for g,(v,n,b,k) in zip(G,vals))+P*D
+    if two:top+=(G[1]-G[0])*h0
+    assert top.h&lt;(a/2).l and (1-G[-2]).h&lt;fac
+    return G,P
+G,P=reference(False)
+print(&#x27;near 1/3 margins&#x27;)
+for line in [
+ &#x27;.35701 1.99998 .249975 .3333 .000001416&#x27;,
+ &#x27;.357003 1.999998 .2499975 .33333 .000000227&#x27;,
+ &#x27;.3570024 1.9999998 .24999975 .333333 .00000002321&#x27;]:
+    h,rho,u,d,goal=row(line)
+    criterion(u,u,F(0),rho);criterion(d,d/2,F(0),rho)
+    gap=a/rho-a/2-F(&#x27;.849&#x27;)*(h-F(&#x27;.357002334&#x27;))
+    assert gap.l&gt;goal and P.l&gt;1/rho
+    print(h,dec(gap))
+best_bounds=iter(row(&#x27;.74193 .49926 .91686 .95378 .99637 .74346 .99756 .99779 .70556 .98384&#x27;))
+def window(s,delta,c,share,X,target,tau,V,two):
+    vals,fac,base=model(two)
+    g,_=reference(two)
+    eps=fac*(s-base);A=2-F(133,75)-delta
+    assert (A-c*a).l&gt;0
+    cost=lg(X);K=I(0)
+    for (v,n,b,k),gamma,tilt in zip(vals,g,V):
+        assert v*X**(k*b)&lt;1
+        cost+=lg(Z(n,v*X**(k*b))/Z(n,v))/b
+        assert (gamma-tau).l&gt;0 and (gamma*lg(1/v)-(gamma-tau)*lg(1/tilt)).l&gt;0
+        K+=gamma*lg(Z(n,v))-(gamma-tau)*lg(Z(n,tilt))
+    K/=tau
+    pi=eps*(2/A+(1+c*a/A)/tau)/K
+    value=1-((1-share)*cost+eps)/(a*lg(X))
+    best=1-(pi*cost+eps)/(a*lg(X))
+    assert (1-pi).l&gt;share and value.l&gt;target and best.l&gt;next(best_bounds)
+    print(&#x27;series&#x27;,int(two)+1,s,delta,dec(1-pi),dec(value),dec(best))
+print(&#x27;odd bound and shortcut bounds (printed decimals only for orientation)&#x27;)
+for line in [
+ &#x27;.36 .147 .050 .779 1.057 .7417 .084 .0019489 .0631239&#x27;,
+ &#x27;.36 .20 .016 .551 1.042 .4989 .050 .0157353 .0696842&#x27;,
+ &#x27;.3575 .20 .016 .925 1.041 .9163 .050 .0157353 .0696842&#x27;,
+ &#x27;.3571 .22 .004 .956 1.025 .9531 .027 .0338653 .0742131&#x27;,
+ &#x27;.35701 .22 .004 .9965 1.025 .9962 .027 .0338653 .0742131&#x27;,
+ &#x27;.35701 .2266 .00004 .745 1.003 .7431 .003 .0585105 .0790079&#x27;,
+ &#x27;.357003 .226 .0004 .9976 1.009 .9975 .009 .0519229 .0778030&#x27;,
+ &#x27;.3570024 .2266 .00004 .9978 1.003 .9977 .003 .0585105 .0790079&#x27;,
+ &#x27;.42 .22 .004 .724 1.027 .7053 .038 .000000001 .056704542 .058817330&#x27;,
+ &#x27;.41911 .2266 .00004 .9839 1.003 .9837 .004 .000001937 .074902264 .064790323&#x27;]:
+    w=row(line)
+    window(*w[:7],w[7:],len(w)==10)
+
+
+print(&#x27;new drift split, endpoint inequalities&#x27;)
+for theta in (F(0),F(1)):
+    def mix(x,y):
+        return (1-theta)*F(x)+theta*F(y)
+    rho=2-F(&#x27;.001&#x27;)*theta;d=mix(&#x27;1/3&#x27;,&#x27;.36&#x27;)
+    gam=mix(&#x27;5/6&#x27;,&#x27;.773&#x27;);om=mix(&#x27;5/6&#x27;,&#x27;.864&#x27;);et=F(&#x27;.091&#x27;)*theta
+    el=F(&#x27;.001&#x27;)*theta;plus=mix(&#x27;5/6&#x27;,&#x27;1.05&#x27;);plus_fav=mix(&#x27;5/6&#x27;,&#x27;.865&#x27;)
+    b=rho-d-1
+    need=F(3,2)*(1+2-rho)-b
+    for j in (F(0),2-rho):
+        z=rho+j-d; cut=z+et-gam+el
+        loss=om-gam
+        vals=[
+         om-gam,z-gam-om,plus_fav-om,plus+2*gam-om-z-et,
+         z-2*gam,gam-b-et,cut-gam,1+j-cut,
+         2*z-F(7,2)*gam-j/2,
+         om-need,gam+et-need,
+         F(5,2)*(1+j-cut)-loss,1-gam-loss]
+        assert min(vals)&gt;=0 and (not theta or min(vals)&gt;0)
+        print(theta,j,*map(dec,vals))
+    assert P.l&gt;1/rho
+rho=F(&#x27;1.999&#x27;)
+gap=a/rho-a/2-F(&#x27;.849&#x27;)*(F(&#x27;.35745&#x27;)-F(&#x27;.357002334&#x27;))
+assert gap.l&gt;F(&#x27;.000016&#x27;)
+assert ((a/4)*F(&#x27;.001&#x27;)-F(&#x27;.849&#x27;)*F(&#x27;.000447666&#x27;)).l&gt;0
+print(&#x27;new gap&#x27;,dec(gap))
+assert rho&lt;=F(133,75)+F(&#x27;.226&#x27;)
+print(&#x27;OK&#x27;)
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">后续同一研究链已证明每个固定自然重置的模 9 熵率严格大于 .378，因此正文 H2≤.36、.36012、.35701、.35745 等前提在上述二次高度上界真轨情形均为空。保留这些历史条件推导及通用碰撞判据供比较，不作为存在满足低熵条件的证据。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · drawdowns · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-almost-all-logarithmic-windows-full-peaks/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-almost-all-logarithmic-windows-full-peaks/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-eight-day-energy-and-6792-drawdown/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-eight-day-energy-and-6792-drawdown/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-full-peak-drawdown-exponents-near-one-third/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-full-peak-drawdown-exponents-near-one-third/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-near-optimal-entropy-height-and-peak-string-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-near-optimal-entropy-height-and-peak-string-density/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-near-optimal-residue-entropy-and-calendar-frequencies/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-near-optimal-residue-entropy-and-calendar-frequencies/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reciprocal-average-two-sided-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reciprocal-average-two-sided-drawdowns/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:53:04Z">2026-12-28T02:53:04Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f97b3004da3165faacf3d75536cf00c2db0c2bd0820d7fd5a1a81b90b954807f</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

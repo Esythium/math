@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An A/50 Candidate Bound for Nonpaired Binary Folds · Esythium</title>
+<meta name="description" content="Current 完全一阶失效的非成对二元折叠候选，排除 d=2 后，获得 A/50 指数上界。证明从 A/32 的界出发，细分大折与固定小折；有限线性代数核验及精确复现程序见附录。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-nonpaired-binary-fold-candidate-count-one-fiftieth/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>An A/50 Candidate Bound for Nonpaired Binary Folds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:53:04Z">2026-12-28T02:53:04Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">完全一阶失效的非成对二元折叠候选，排除 d=2 后，获得 A/50 指数上界。证明从 A/32 的界出发，细分大折与固定小折；有限线性代数核验及精确复现程序见附录。</p>
+<h2>Assumptions</h2><p class="plain">本原正有理快捷 Collatz 圈，n=2m 为二的幂。Q 为真实分母，Q1 为一阶观测的剩余分母，d 为实际折长，m=dt，U=2^d，V=3^w，D_+=U^t+V^t。具体输入与量词见各证明。</p>
+<h2>Basis and argument</h2><p class="plain">## 5　去掉两日成对模板后，位数可降到总字长的 $1/32$
+
+下面将原稿 (17) 后的 $15/256$ 改进为
+$$
+       \boxed{\quad \lg(1+\mathcal N_{\ne2}(n))\le n/32+o(n).\quad} \tag{VI}
+$$
+$\mathcal N_{\ne2}(n)$ 指剔除能用 $d=2$ 取反成对表示的字以后，仍完全失察的本原二幂字数。计数保留切口。这里仍用 此前的折叠计数结果 §§4–6 的增长块长归结与高斯质量估计，只需逐个**固定的**最短折叠形状证明 $\lg\max(1,\mathcal N)/m\le1/16+o(1)$。令 $\theta=\lg N/m$，首个通用界仍为 $\theta L/d+o(1)$。充分大的 $t$ 有 $Q=N$，因为原稿 §7 的负号分母限制要求其任一素因子至少为 $2t-1$，而这部分整除固定 $U-V$。所以所有等高边界的相反日值之和都是正整数。
+
+### 5.1　每一行最多只需和另一行合算
+
+先给任一固定形状的另一个界
+$$
+          \frac{\lg\max(1,\mathcal N)}m
+             \le \frac Ld\,\Psi(2^{d\theta/2})+o(1) .            \tag{VII}
+$$
+这是符号计数补证 §4 的半块同余与原稿 (12) 的结合。为说明为何可以按实际起伏数 $L$ 计，详述如下。令 $E(X)=\sum_{i&lt;m}e_i X^i$，$z_i$ 是无序两前缀所给的正整列，$z_{i+d}=Vz_i$。日平移记 $T_0$，有 $E(T_0/2)z=0\bmod N$。令 $P$ 是 $z$ 的有理最小递推多项式，首一整系数，整除 $X^d-V$。用 $P$ 除 $E(X/2)$ 并取余，余式系数在 $\mathbb Z[1/2]$ 中。$z$ 的前 $\deg P$ 个平移在前 $d$ 行中已有一个固定非零子式，充分大的 $t$ 时它与 $N$ 互素。故 $P$ 在模 $N$ 下整除 $E(X/2)$。
+
+若 $w$ 奇，$X^d-V$ 本身不可约，每个错位位置的行分别满足 (15)。若 $w$ 偶，$P$ 具有因子 $X^{d/2}+3^{w/2}$。否则 $d/2$ 为有理射影周期，与最短性矛盾。该因子的不可约性可见逐层稿 §5.2 的次数证明，即每个负扭转根给出本原 $(d,w)$ 次单位根轨道，轨长为 $d/2$。
+
+置 $\lambda=-3^{w/2}/2^{d/2}$，则 $\lambda^2=\rho,\ \lambda^{2t}=-1\bmod N$。把 $E(X/2)$ 按上述因子取余得
+$$
+    \sum_{j&lt;t} e_{a+jd}\rho^j+
+           \lambda\sum_{j&lt;t}e_{a+d/2+jd}\rho^j=0\bmod N
+                           \qquad(0\le a&lt;d/2).
+$$
+各个和都是 0 或 $\pm H_i(\rho)$。若只含一条符号行，包括出现同一行两次的情形，则该行在 $\rho$ 处为零，因为 $1\pm\lambda$ 为模 $N$ 单位。若两行为不同的 $i,j$，就在它们间连边。每个顶点至少受到单行约束或与另一行有边。
+
+对非单点连通分量，先取一条边。把这两行交错排列并按等式固定两行的整体正负号，得到长 $2t$ 的符号行，在 $\lambda$ 处模 $N$ 为零。原稿 (12) 给这对行的候选数位数至多 $2t\Psi(N^{1/(2t)})$。然后沿生成树每次加入新行，已知一端就指定了另一端的 $H_j(\rho)\bmod N$。这种仿射约束也满足同一计数证明，因为两解之差除以 2 仍在齐次格内，平移高斯质量不增。每个后续行和单点各花至多 $t\Psi(N^{1/t})$ 位。由 $\Psi$ 递减得 (VII)。给定 $N$ 时所有图、系数、顺序都由形状确定。$N\mid D_+$ 与切口的费用只是 $o(m)$。即使 $N=1$ 也只需平凡计数，此时首个通用界已经足够。
+
+### 5.2　$d=8,16$ 用短截距组合
+
+沿用符号计数补证 §7 中的组合。这里固定 $Q_1=1$，因而可直接在 (II) 的格中计数。将 $A x=f=\sum_i C_i H_i$ 的系数取最大公因数 $c=\gcd_i|C_i|$。选 $k&gt;0$ 和短整数使
+$$
+      Vp_i+U q_i=k C_i/c,\qquad S=\sum_i(|p_i|+|q_i|),\qquad
+      G=\sum_i(p_i+q_i Z)H_i\in R .
+$$
+由 (15)，$G\in I_N$。另一方面 $f=Ax$ 且 $Nx\in R$，故 $f(\rho^{-1})=0\bmod D_+/N$，因为 $Nf$ 为 $A$ 的倍数。在 $\rho^{-1}$ 处 $cV G=k f$，对充分大的 $t$，$ck$ 与 $D_+$ 互素。故 $G\in\overline{I_{D_+/N}}$。两理想互素，$y=G/A\in\Lambda_N$。$G$ 的坐标奇偶固定，故 $v=(1-Z)y/2$ 也在该格。
+
+相同的 $G$ 只给 $O_d(1)$ 张表。事实上它确定 $f(\rho^{-1})\bmod D_+$，从而确定块首实际差 $x_0$ 模整数的值。后者由迭代 $U x_{j+1}=Vx_j+f_j$ 和 $x_t=-x_0$ 立即得到。又 $|x_0|\le\sum_i|C_i|/(U-V)$，每个 $x_0$ 再用固定的相反日值之和便唯一确定第一天。奇分母日值的奇偶性随后恢复整字。
+
+由
+$$
+       (U-V)^2\|y\|^2+4UV\|v\|^2=\|G\|^2\le S^2t
+$$
+知 $\min(\|y\|^2,2\|v\|^2)\le\beta t$，其中 $\beta=S^2/(U^2+V^2)$。固定两平方长度只需 $O_d(\lg t)$ 位。像符号计数前件 §4 那样对 $y$ 和 $v$ 用内积多项式，前者用到 $(y-y&#x27;)/2\in\Lambda_N$，后者只用到交叉内积为整数。于是可取次数 $\lfloor\beta t\rfloor$，变量为 $G$ 的 $t$ 个坐标。这里不能使用布尔约化，改用总维数 $\binom{t+\lfloor\beta t\rfloor}t$，得按 $m$ 归一的上界
+$$
+    F(\beta)/d+o(1),\qquad F(z)=(1+z)\lg(1+z)-z\lg z .
+$$
+
+复算脚本 在 §1 筛出的 $d=8,L\ge2$ 及 $d=16,L\ge5$ 全部形状上，对 $1\le k\le4096$ 取 $p_i$ 的两个模 $U$ 相邻代表，再解 $q_i$。不必找到最优值。有限核验表 中 $S$ 的最大上界分别为 49、31440，逐项全用整数核对 $\beta&lt;1/25$、$\beta&lt;1/7$。故分别用 $F(1/25)&lt;1/2$、$F(1/7)&lt;1$，得到位数小于 $m/16+o(m)$。$d=8,L=1$ 可直接取 $k=V,\ p_1=\pm1,\ q_1=0$。
+
+### 5.3　$d=32$ 的稠密形状
+
+当 $d=32,\ L\ge10$，下一段证明只需有限检查就能把 (14) 的有理秩确认到至少 $L-1$。这里检查的是切口移到某个最小和边界后的形状，不遍历符号表。任一零高度位置都可作切口，起伏保持完整，同一行若经过原来的半圈缝，只是循环移位并按反周期延拓。
+
+记 $X,Y$ 为上、下两列，$r=d-2L\le12$。在日 $i$ 的前缀重量差为 $h_i\ge0$。以两列的实际顺序记相反日值为 $y_i^+,y_i^-$，定义 $W_i=y_i^++3^{h_i}y_i^-$。每次起伏两列可以交换，所以也可在起伏开始处按上、下重新命名。相位等高时只用它们的和。若当天的上、下字位为 $a,b$，则
+$$
+        h_{i+1}=h_i+a-b,\qquad
+        2 W_{i+1}=3^a W_i+a+3^{h_{i+1}}b .                      \tag{VIII}
+$$
+起点 $W_0=S_0$ 是整数。由奇分母性沿 (VIII) 归纳，$W_i$ 始终是整数，所以指定 $a$ 后 $b$ 必为 $(W_i+a)\bmod2$。在每个等高点，$W_i$ 只由形状决定，且末尾 $W_d=W_0$。
+
+下列两个上界用来控制有限检验。
+
+* 任一等高边界 $S$ 至多 9653。令切口移至该处，按每次起伏的首尾各选一位，每对在上下各列都恰有一个 1、一个 0，未选位置不超过 12。在长 $k$ 的后缀中，至多有一对被截断。因此 $k\ge12$ 时至少有 $\lfloor(k-12)/2\rfloor$ 个完整对。后缀的 $3$ 幂与 $2$ 幂比至多 $(3/2)^{13}(3/4)^{\lfloor(k-12)/2\rfloor}$，$k&lt;12$ 时至多 $(3/2)^k$。每个 1 对截距除以 $U$ 的贡献等于后缀比值的一半。求两个几何级数得每列 $F/U\le7(3/2)^{12}$。因 $w\le20$，$S=(F_X+F_Y)/(U-V)\le14(3/2)^{12}/(1-3^{20}/2^{32})&lt;9654$。
+* 最小等高边界 $S_{\min}$ 不超过 1200。将每个完整起伏和每个零高度同位日分别作段，写段长 $a_i$、段重 $w_i$、两列截距之和除以 $3^{w_i}$ 为 $b_i$。等高边界和为 $S_i$。对 $2^{a_i}S_{i+1}=3^{w_i}(S_i+b_i)$ 连乘得
+$$
+        S_{\min}(32\log 2-w\log3)
+          \le \sum_i b_i .
+$$
+一段的两截距用 1 全靠后的极值给 $b_i\le 2^{1+a_i-w_i}(1-(2/3)^{w_i})$。每个起伏至少一枚 0，用掉此枚后合计剩余零位至多 $22-w$。因此全部起伏贡献至多 $4(2^{22-w}+15)$，因为 $L\le16$，非负整数 $j_i$ 满足 $\sum 2^{j_i}\le2^{\sum j_i}+L-1$。若 $w=10$，每个起伏恰重 1，上一上界再除以 3。同位日最多 12 个，总贡献再加 24 即足够。用 $\log2&gt;0.693,\ \log3&lt;1.099$ 对 $10\le w\le20$ 逐个代入得到所需界。
+
+独立枚举脚本 从所有 $1\le S_{\min}\le1200$ 出发，按 (VIII) 到下一等高点。一次起伏消耗超额长度 $a_i-2$，单个等高日消耗 1，总预算 12。到达 32 位时核对闭合、重量及半块重复，再取 (14) 的秩。按模 $1000000007$ 的消元所得秩只作有理秩的下界。输出 在这一计数约定下给出 2018 对。除 12 对 $w=16,L=12$ 只需采用秩下界 11 外，其余全部满列秩，且 $L\le14$。只要取相应非零子式，充分大的 $t$ 时该子式在模 $N$ 下成为单位。
+
+### 5.4　合并
+
+下表均按 $m$ 归一，目标是 $1/16$。固定形状后 $o(1)$ 省略。
+
+* $d=4$ 没有形状。$d=8$ 和 $d=16,L\ge5$ 已由 §5.2 得到。$d=16,L\le4$ 时，$\theta\le1/4$ 用 $\theta L/d$。否则用 $(L/d)\Psi(16)$。
+* $d=32,L\le9$ 时，$\theta\le7/32$ 用 $\theta L/d\le63/1024$。否则 (VII) 给 $(9/32)\Psi(2^{7/2})&lt;1/16$。
+* $d=32,L\ge10$ 且满列秩时，$\theta\le1/8$ 直接用 $\theta L/d$。否则用 $(L/d)\Psi(16)$。剩余的 $L=12$ 情形在 $\theta\le1/6$ 时用 $\theta L/d$，否则固定一行，独立子式指定其余 11 行在 $\rho$ 的余数，各行用仿射版 (12)，得到 $(1+11\Psi(2^{16/3}))/32&lt;1/16$。
+* $d\ge64$ 时，$\theta\le1/8$ 仍用 $\theta L/d$。否则由 (VII) 得 $\Psi(16)/2&lt;1/16$。
+
+原稿 §5 的增长块长归结即可完成 (VI)。这一步没有把按 $t$ 逐一有效的门槛错当作对全部形状统一的门槛。保留两日成对形状时，全体的主系数仍由 $H_2(1/26)/4$ 控制。
+
+
+
+## 4　交叉整性、外部输入和原 $1/32$ 系数
+
+### 4.1　符号交叉复核稿
+
+该稿 $A_0=3-4X$ 处用的 $\rho=4/3$ 是本稿两日模板中 $\rho$ 的倒数。代入方向与主理想匹配。反号平移 $T$ 不含实特征值，$x=A_0^{-1}h,\ v=(1-T)x/2$ 均在对应自对偶整格内。$x\equiv-h\bmod4$，所以它是该格的特征向量，$s=\|v\|^2$ 同反周期变号数一样为奇数。$r+48s=t$ 及 $s&lt;r$ 均成立。平方长度 1 会给出 $t$ 个正交单位平移，特征向量因而平方长度至少 $t$，与 $s&gt;0$ 冲突。若有平方长度 2 的向量，取 $(1-T)$ 深度最大者可消去所有内积为 $\pm1$ 的非平凡平移。得到正交系 $\Gamma$ 后，$\Lambda/\Gamma$ 在 $\Gamma^\vee/\Gamma$ 上是维数 $t/2$ 的循环二元理想，唯一可能为 $(1+X^{t/2})$，又推出平方长度 1。于是两候选的半差平方长度至少 3，其一阶平移差平方长度为正偶数且至少 4，故海明距离下界确为 $3+12\cdot4=51$。
+
+内积多项式部分，去掉相反向量后两组的平方距离至少分别为 4 和 12，奇多项式次数 $2s-3,r-5$ 无误。一般行组合的分组须保留额外的 $U^2-V^2$ 因子供两点插值；该稿已保留。其第 7 节先固定 $L-r$ 行，再对其余 $r$ 行同时作子式约束，未把单行条件数错误相乘。组合 $G$ 确定 $kJ_0\bmod D_+$ 后，块首实际差在长度有界的区间中至多有固定多个选择，乘法重数不影响指数。
+
+### 4.2　高斯界
+
+核对了 Letwin、Reis、Rothvoss 预印本 v2，推论 4.4 的弱稳定假设、对偶方向和式 (4.6)。所用的是
+$$
+ \sum_{v\in L} e^{-\pi\|v\|^2/s^2}
+ \le (1-e^{-1/(2\mathrm e s^2)})^{-b}
+$$
+对所有 $s&gt;0$ 成立，$L$ 为秩 $b$ 的弱稳定格。预印本中的拉普拉斯作用在对偶环面，所得高斯和正好在原格上。本文把这条外部定理作输入，没有重证其主定理。交叉复核稿较弱的独立来源也相容。Vritsiou 所列 Pisier 定理 取参数 1 允许所用的双向覆盖数。Regev、Stephens-Davidowitz 的推导 中，各向同性所需的迹零导数及式 (17) 的原始子格分解都对固定正尺度有效。文中指定的对数尺度用于质量常数，未阻碍交叉复核稿改用固定参数。亦可直接由上面更强的输入推出其式 (5)。
+
+记
+$$
+ F(z)=\lg(1+z)+z\lg(1+1/z),\qquad
+ P(x)=F\big(\pi\mathrm e/(2\cdot4^x)\big).
+$$
+$P$ 递减，相当于理想稿的 $\Psi(2^x)$。一个余体积为 $D_0$、维数为二幂 $b$、在反号平移下稳定的整数格，等比伸缩到余体积 1 后满足高斯界的假设。确实取余体积最小的子格并在其中选最大秩者。交格与和格的余体积乘积不超过原两格的余体积乘积。若极小值小于 1，与平移像取和迫使其实张成空间不变，与 $X^b+1$ 的有理不可约性冲突。因格由整数向量统一伸缩，所考虑的平移不变空间确为有理空间。
+
+若 $D_0$ 奇，同一整数仿射格中的符号向量之差除以 2 仍属该格的平移群。由平移高斯质量不增，除以二再归一化，优化 $1/(2\mathrm e s^2)$，所得位数至多
+$$
+ b P((\lg D_0)/b).
+ \tag{3}
+$$
+平移高斯质量不增也可将高斯写成两个等宽高斯的卷积，在基本域上用 Cauchy–Schwarz。这里的 $P(x)$ 与有理递推多项式不再共用下标。
+
+### 4.3　原 $1/32$ 的分支检验
+
+令 $d$ 为最短真实折叠块长，$m=dt$，$L$ 为起伏数，$N=Q\mid D_+$，$\theta=\lg N/m$。固定形状、$t\to\infty$ 时 $N=Q$ 来自半圈和分母的余类排除，使用该分母整除固定 $U-V$，而其素因子至少 $2t-1$。因此等高边界和是整数。沿用此前的折叠计数结果第 5、6 节增长块长归结及截距计数，只需逐个固定形状算上极限，且首个界为 $\theta Lt+O_d(1)$ 位。这个首界固定后段后，用 $D_+/N$ 约束前段合成截距，先前各段实数值无需另计。
+
+$d=32,L\ge10$ 时原稿使用的 $W=y^++3^h y^-$ 递推正确。处在起伏中时固定上下方向，到零高度可重新命名；此时 $W$ 不变。较短的后缀至多切断一对首尾位，故扣去 12 个额外位置后至少留 $\lfloor(k-12)/2\rfloor$ 个完整对。短、长后缀对单列截距除以 $U$ 的贡献分别不超过 $(3/2)^{12}-1$ 和 $6(3/2)^{12}$。$w\le20$ 后原上界 9653 正确。下文第 6 节给另一证明，将最小边界上限从 1200 降到 295，并从逐日递推独立复得原稿的 2018 对和 12 个秩差一的例外。
+
+按 $m$ 归一时，原稿 $d=16$ 的两个分支分别是 $L\ge5$ 的短截距组合及 $L\le4$ 的**满秩单行界**，后一支在 $\theta&gt;1/4$ 时用 $P(4)$ 是合理的，不能只靠半块界。$d=32,L\le9$ 的大 $\theta$ 分支给 $(9/32)P(7/2)&lt;1/16$。$L\ge10$ 时满列秩且 $\theta&gt;1/8$ 给 $(L/32)P(4)&lt;1/16$。秩差一的 $L=12$ 在 $\theta&gt;1/6$ 时给 $(1+11P(16/3))/32&lt;1/16$。$d\ge64$ 时 $P(4)/2&lt;1/16$ 覆盖 $\theta&gt;1/8$。其余低 $\theta$ 分支直接由 $\theta L/d$。故原系数 $n/32$ 成立。两日模板保留时，额外按正号数奇偶分组，$x$ 内积步长变为 4，与 $v$ 的步长 1 合并有 $\min(r/2,2s)\le t/26$，对应 $H_2(1/26)n/4$ 无误。
+
+## 5　按秩亏数计数及缩短剩余截距
+
+以下引入三个改进。整块的两列记为 $X,Y$，前缀重 $a_i\ge b_i$，$z_i=3^{a_i}+3^{b_i}$，故 $z_{i+d}=V z_i$。第 $\ell$ 次起伏的错位集合为 $E_\ell$，其上 $\varepsilon_i=X_i-Y_i$。反周期符号行 $H_\ell(Z)$ 在 $Z=\rho$ 处的值组成向量 $h$。由单标签与半圈配对，
+$$
+ \mathcal B h=0\bmod N,\qquad
+ \mathcal B_{j\ell}=\sum_{i\in E_\ell}\varepsilon_i 2^{d-i} z_{i+j},
+       \quad 0\le j&lt;d .
+$$
+记 $s=L-\operatorname{rank}_{\mathbb Q}\mathcal B$，$x=\lg N/t=d\theta$。对固定形状，有理矩阵上的消元只用有限个非零分母及主元。因 $p\mid N$ 时 $p\ge2t+1$，充分大 $t$ 时这些消元及特定非零子式均可直接模 $N$ 使用。以下候选位数都先按 $t$ 归一化。
+
+### 5.1　只为确实自由的行付半块费用
+
+**命题。** 固定形状的候选位数除以 $t$ 后不超过
+$$
+ \min\big\{\theta L,\ s+(L-s)P(x),\
+                  2sP(x/2)+(L-2s)P(x)\big\}+o(1).
+ \tag{4}
+$$
+并且 $s\le \lfloor L/2\rfloor$。当 $L\ge4$ 时还有 $s\le\lfloor L/2\rfloor-1$。
+
+第一项是前述截距界。第二项直接指定 $s$ 条自由符号行，再由其余列独立知其余 $L-s$ 行各自的模 $N$ 值已定，逐行应用 (3)。第三项需要刻画有理核。记 $T$ 为日序列向前平移，$P_z$ 为 $z_i$ 的有理最小递推多项式。其整除 $X^d-V$。对有理列 $c$，$\mathcal Bc=0$ 等价于
+$$
+ P_z(X)\mid\sum_\ell c_\ell\sum_{i\in E_\ell}\varepsilon_i(X/2)^i .
+ \tag{5}
+$$
+前 $d$ 个方程已够，因为所有后续方程按 $z_{i+d}=Vz_i$ 延拓。$P_z$ 含正根 $\alpha=3^{w/d}$，因为归一化的正周期列 $z_i\alpha^{-i}$ 的均值非零。$w$ 奇时 $X^d-V$ 不可约，$s=0$。$w$ 偶时，最短性迫使 $P_z$ 含 $X^{d/2}+3^{w/2}$ 这一整因子。否则 $z_{i+d/2}=3^{w/2}z_i$，三进制的两前缀无序对可恢复，导致更短折叠。不可约性的直接证明是对根 $\xi$ 及 $g=(d,w)$，$\xi^{d/g}/3^{w/g}$ 为本原 $g$ 次单位根。在该二幂分圆域上，模 3 约化无重根，按第 3 节相同的赋值论证得相对次数是 $d/g$，因为 $w/g$ 奇。总次数 $(d/g)\varphi(g)=d/2$。
+
+令 $\lambda=-3^{w/2}/2^{d/2}$。按负扭转因子取余，(5) 使相距 $d/2$ 的两个位置上对应的带符号变量满足
+$$
+ \varepsilon_i c_{\ell(i)}+\lambda\varepsilon_{i+d/2}c_{\ell(i+d/2)}=0,
+ \tag{6}
+$$
+无错位时相应项为零。只出现一个变量、同一变量出现两次，都会强制该变量为零。其余方程给两个不同变量之间连边，每个连通分量至多有一个自由值。非零分量至少有两个顶点。取每个可能非零分量的一个代表，投影在核上单射。再从中选出 $s$ 个独立代表，于是整个核向量由这 $s$ 个值确定。此结论模充分大的 $N$ 的全部素因子幂也成立。每个选中的分量取含代表的一条边，共 $s$ 对互不相交的行。按 (6) 指定符号后将两行交错成一行长 $2t$ 的符号向量，在 $\lambda$ 处模 $N$ 为零，因为 $\lambda^2=\rho$。其格指数 $N$，且 $\lambda^{2t}=-1$。由 (3) 这两行只需 $2tP(x/2)$ 位。确定这 $s$ 对后其余行的求值已全部固定，每行至多 $tP(x)$ 位。这证明第三项，并给 $s\le\lfloor L/2\rfloor$。
+
+为证严格改进，若 $L\ge4$ 且 $s=\lfloor L/2\rfloor$，图上必有一个恰含两行的非零分量，且可取核向量只在此分量非零。每条边连接前后半中的两个错位。如果两行互换前后顺序的边都有，则代回得 $1=\pm\lambda^2$，不可能。因此其中一行的全部错位都在前半，另一行在后半，且错位集恰好平移 $d/2$。两行第一处错位都为 $+1$，故 (6) 使两非零坐标**同号**。但每次起伏在正根处都有
+$$
+ \sum_{i\in E_\ell}\varepsilon_i(\alpha/2)^i&gt;0,
+$$
+因为 $0&lt;\alpha/2&lt;1$，起伏的累积和在内部严格为正而末尾为零，分部求和即可。这违反 (5)。严格改进得证。
+
+### 5.2　固定若干行后可以用一段连续区间合并剩余行
+
+设已固定若干符号行，且其余 $J$ 中各行的 $H_\ell(\rho)\bmod N$ 唯一确定。真实半圈差满足 $Ay=\sum C_\ell H_\ell$，$C_\ell$ 为把第 $\ell$ 次起伏从上列换成下列导致的截距差。通常各行只剩**仿射**求值约束。取 $c=\gcd_{\ell\in J}|C_\ell|$，选正整数 $k$ 与整数 $p_\ell,q_\ell$ 满足
+$$
+ V p_\ell+U q_\ell=k C_\ell/c,\quad
+ G=\sum_{\ell\in J}(p_\ell+q_\ell Z)H_\ell,\quad
+ S=\sum_{\ell\in J}(|p_\ell|+|q_\ell|),\quad
+ \beta=S^2/(U^2+V^2).
+$$
+则固定行之后的位数除以 $t$ 至多 $F(\beta)+o(1)$。确实，每对候选的 $\Delta G/2$ 属于 $I_N\cap\bar I_{D_+/N}$。第一端由仿射值相同，另一端由实际差方程和 $Ny\in R$，再用 $cV\Delta G(\rho^{-1})=k\sum C_\ell\Delta H_\ell(\rho^{-1})$。整数 2、$c$ 对充分大的 $t$ 为单位。置 $Y_0=G/A,\ V_0=(1-Z)Y_0/2$，则
+$$
+ \|\Delta Y_0\|^2/4,\qquad\|\Delta V_0\|^2/2
+$$
+对不同 $G$ 均为正整数，因为 $\Delta Y_0/2\in\Lambda_N$，而 $(1-Z)$ 作用后的范数平方为偶数。再由
+$$
+ (U-V)^2\|Y_0\|^2+4UV\|V_0\|^2=\|G\|^2\le S^2t
+$$
+将候选分为 $\|Y_0\|^2\le\beta t$ 或 $2\|V_0\|^2\le\beta t$ 两组。各组对应的距离不超过 $\beta t$。取从 1 至 $\lfloor\beta t\rfloor$ 的距离多项式，坐标用 $G$ 的 $t$ 个分量并另加一个相应平方长度变量，次数至多 $\lfloor\beta t\rfloor$，维数至多 $\binom{t+1+\lfloor\beta t\rfloor}{t+1}$。这一步不需要仿射平移后的单点长度为整数。相同 $G$ 的重数为 $O_d(1)$，因为它确定真实半圈差模 1 的值，实际差有界，半圈和固定，首日值唯一决定整字。得到所称界。
+
+特别地，若剩下 $r$ 行全部落在同一段长 $D$、两端等高的连续区间内，则取 $k=V,p_\ell=C_\ell/c,q_\ell=0$，有
+$$
+ S\le 2^r3^{D-r}. \tag{7}
+$$
+把切口移到这一区间最前的等高处，已有各行的仿射求值只差固定的反周期移位，仍然成立。全部 $C_\ell$ 共有区间外的乘数，约去后就是区间内部截距差。让各次起伏分别选择较大、较小的局部截距，可知这些差的绝对值之和等于区间内最大、最小截距之差。区间内实际重 $w&#x27;\le D-r$，因每个起伏至少有一个 0，所以
+$S&lt;2^{D-w&#x27;}3^{w&#x27;}\le 2^r3^{D-r}$。若 $L$ 行原本全部独立，选 $r$ 个连续起伏即可令 $D\le\lfloor dr/L\rfloor$，因为将各起伏与跟在其后的同位日合成 $L$ 段，连续 $r$ 段循环平均长 $dr/L$。这是在原单行高斯计数后再合并尚未指定的行。
+
+### 5.3　四行共一个自由值时的格
+
+有一类特定例外满足四个行值依次正比于
+$$
+ (-v^3,\ v^2 u,\ -v u^2,\ u^3),\qquad u=2^{d/4},\quad v=3^{w/4}.
+$$
+按交替符号调整后，这四个值是 $b(1,\eta^{-1},\eta^{-2},\eta^{-3})$，其中 $\eta=v/u,\ \eta^4=\rho$。把四行依次交错成长度 $4t$ 的整数向量，在各自模 4 的坐标上取 $\rho$ 求值，得满射至 $(\mathbb Z/N)^4$。上述一维子模的原像指数为 $N^3$，并且在反号平移下不变。确实四个求值的平移为
+$(x_0,x_1,x_2,x_3)\mapsto(\rho x_3,x_0,x_1,x_2)$，保持该直线。于是 (3) 给出四行合计至多 $4tP(3x/4)$ 位。这里使用了四行的三条独立同余，不能只用一条半块关系就宣称此指数。
+
+## 6　独立枚举和精确整数证书
+
+计算只需固定长度 $d$ 的形状，不枚举 $t$ 列符号。复算入口为 fcir-repro.ps1，调用 fcir-wide.cs、fcir-fast.cs 与 fcir-verify.py，有限核验表 包括访问数、各类秩和常数核对。
+
+### 6.1　先给一个更小的最小边界上界
+
+把每个起伏和每个零高度同位日分别作段。段长 $a_i$、重 $w_i$，令 $b_i$ 为两截距和除以 $3^{w_i}$，边界和为 $S_i$，最小者为 $S$。则
+$$
+ \frac{2^d}{3^w}=\prod_i(1+b_i/S_i)
+ \le\big(1+4\cdot2^{d-w-L}/S\big)(1+4/S)^{L-1}(1+1/S)^{w-L}. \tag{8}
+$$
+每个起伏有至少一枚零位，若另有 $j_i$ 枚，则 $b_i\le4\cdot 2^{j_i}$。所有额外零位不超过 $d-w-L$。将不同起伏的额外零位集中到一处只会增大右端，因为 $1+2^{a+b}\ge2^a+2^b$。同位日为 0 时无贡献，为 1 时 $b_i=2/3$，这样的日子至多 $w-L$ 个。由此得到 (8)。
+
+对每个 $L_{\min}\le L\le d/2$ 和 $L\le w\le d-L,\ 3^w&lt;2^d$，把 $S=S_{\max}+1$ 代入 (8) 直接交叉乘整式，均不成立。右端递减，故只须搜索下表的范围。$d=32,L_{\min}=10$ 时另可取 295。
+
+|$d$|$L_{\min}$|$S_{\max}$|按最小边界选出的形状数|
+|---:|---:|---:|---:|
+|2|1|1256|1|
+|4|1|1256|0|
+|8|1|1256|35|
+|16|1|1256|1153|
+|32|7|744|27068|
+|64|22|281|390938|
+
+### 6.2　完整性、剪枝和算术范围
+
+第一天置 $h=0,W=S$。走过每一日，任选上列位 $a\in\{0,1\}$，下列位必为 $b=(W+a)\bmod2$，再置
+$$
+ h&#x27;=h+a-b,\qquad W&#x27;=(3^aW+a+3^{h&#x27;}b)/2 .
+$$
+原因是分母奇，且 $W$ 为整数会强制上式右侧分子为偶数。故递推没有遗漏。记录已开始的起伏数 $L_0$，还需至少 $j=\max(0,L_{\min}-L_0)$ 次。若剩 $k$ 日，必要 $k\ge h+2j$，并且 $2^k S\ge3^j W$，因为新起伏各至少有一枚上列的 1。程序只在 $k\le31$ 时用后一剪枝。任何等高处 $W&lt;S$ 也排除。闭合时检验 $W=S$、$h=0$、重量范围、无共同半块重复。多重最小处只保留以低位为首日时上列二进制整数最小的切口；若有平局可都保留。至少一个切口留下，恢复任意切口最多付日长倍数。
+
+程序使用无符号 64 位。$3^{40}&lt;2^{64}&lt;3^{41}$，故最大上列重量 40。可继续扩展的节点有 $h\le(d-2L_{\min}+2)/2\le10$，这是将已走高度与还需回落的高度一并计入。再增一步最多 11。故全过程
+$$
+ W&lt;(1256+3^{11}+1)(3/2)^{64}&lt;2^{56}.
+$$
+整数更新时三倍仍安全。$S\cdot 2^k$ 只算至 $k=31$。64 位字的全长位移在程序中另作分支，无将移位 64 当成实际乘 $2^{64}$ 的步骤。
+
+### 6.3　秩与系数核对
+
+在素数 $p_0=1000000007$ 上计算有理秩的下界，素性用逐除法核对。构造列系数 $\varepsilon_i 2^{-i}$ 只与 $\mathcal B$ 差公用单位。加速时先查
+$$
+ \gcd\left(X^d-V,\ \sum_{i&lt;d} z_iX^{d-1-i}\right)=1\bmod p_0 .
+$$
+若互素，则扭转矩阵 $(z_{i+j})$ 可逆。事实上，在 $X^d=V$ 的环中 $\sum z_iX^{-i}$ 只与被检多项式差一个单位，且 $X^k\sum z_iX^{-i}$ 的常数项为 $z_k$。各起伏的错位支撑不交，故列独立。若不互素，直接对 $\mathcal B$ 模 $p_0$ 消元。程序用交叉乘消元，模后再乘，绝对值小于 $2p_0^2&lt;2^{63}$。下表 $s_0$ 是 $L$ 减模秩，故只主张 $s\le s_0$，已足够。
+
+|$d$|$L$|$s_0&gt;0$ 的形状数，括号内为 $s_0$|
+|---:|---:|---|
+|32|8|3（1）|
+|32|12|1（1）|
+|64|22|15（1）、5（2）、3（3）|
+|64|24|3（1）、8（2）、6（3）、1（4）|
+|64|26|1（3）|
+|64|28|2（1）、1（5）|
+
+未列者均满列秩。$d=32$ 最高 $L=14$，$d=64$ 最高 $L=30$。另两类须精确核查有理核。行编号从 0 开始，程序以整数重算下列向量与 $\mathcal B$ 的乘积。
+
+* $d=32,L=12,s_0=1$ 唯一形状为 $w=16,S=3,(X,Y)=(488461653,2998053546)$。在行 $(0,4,8,10)$ 上放 $(-v^3,v^2u,-vu^2,u^3)$，其余置零，其中 $u=2^8,v=3^4$，得到非零核向量。故第 10 行值可作唯一自由坐标。
+* $d=64,L=28,s_0=5$ 唯一形状为 $w=32,S=3,(X,Y)=(2113627852461397333,12874298930869480106)$。取 $u=2^{16},v=3^8$，对 $0\le j&lt;5$，分别在 $(j,8+j,16+j,22+j)$ 放同样的四个系数。五个核向量支撑不交，故恰为有理核的一组基。其他 8 行的求值必为零。
+
+以上两类的模 $N$ 核也分别由该基表示，对充分大 $t$ 只需将一个非零秩子式及所选自由坐标子式同时变成单位，无需把有理维数结论无条件照搬到所有有限特征。
+
+## 7　合并到 $n/50$
+
+目标按 $t$ 归一是 $d/25$。若 $\theta L\le d/25$，用截距计数。否则
+$$
+ x\ge x_0=d^2/(25L).
+$$
+所有 $P$ 项递减，可以用 $x_0$ 代入。以下右侧数字均为向上放宽后的界。数值复算 以 $4.271&gt;\pi\mathrm e/2$ 代替分子，对 $4^x$ 用整数幂比较取下端二进制近似。对数先提取 2 的整数幂，再对 $1\le y\le2$ 写 $u=(y-1)/(y+1)$，取 $2\sum_{j=0}^{19}u^{2j+1}/(2j+1)$，上界另加 $2u^{41}/(41(1-u^2))$。所有断言按有理数比较，显示的浮点仅供阅读。
+
+**$d=4,8,16$。** 4 无形状。8、16 的保留形状全部满列秩，所以无需先固定行。用第 5.2 节对所有 $C_\ell$ 同时搜索 $k=1,\ldots,4096$，每个 $p_\ell$ 试模 $U$ 邻接的两个代表，再解 $q_\ell$。单行直接取 $p=\pm1,q=0,k=V$。8 的各 $L=1,2$ 所用 $S$ 上界为 1、49。16 的各 $L=1,\ldots,6$ 上界分别为 1、3711、10235、21396、31440。按实际 $V$ 逐项检验 $\beta&lt;1/25$ 和 $\beta&lt;1/7$，从而代价分别小于 0.245、0.622，均低于 $d/25$。
+
+**$d=32$，目标 1.28。**
+
+* $L\le5$ 直接用 $L P(x/2)$，至多 0.552。$L=6$ 用 $s\le2$ 代 (4)，至多 0.943。
+* $7\le L\le10$ 的满列秩形状代价至多 $10P(1024/250)&lt;1.104$。$L=8$ 的例外用 $1+7P(1024/200)&lt;1.239$。
+* $L=11,12$ 的满秩形状先指定 4 行，各花 $P(x)$，剩下 $r=L-4$ 行按第 5.2 节合并。取 $D=\lfloor32r/L\rfloor$，总界 $4P(x_0)+F((2^r3^{D-r}/2^{32})^2)$ 分别低于 0.691、1.01。
+* $L=12,s_0=1$ 先花 1 指定第 10 行，再花 $P(x)$ 指定第 11 行。其余 10 行按上面打印出的形状直接去截距公因数，得 $S=25682959$，取 $k=V,q_\ell=0$。总界 $1+P(1024/300)+F((25682959/2^{32})^2)&lt;1.236$。
+* $L=13,14$ 共 3 个形状。先指定最后两行，余下取 $k=V,q_\ell=0$。$L=13$ 的两形状上列整数为 1129665877、852841813，所需 $S$ 均为 4017157。$L=14$ 时上列为 492131669，所需 $S=16245775$。因此 $S&lt;2^{24}$，总界 $2P(1024/350)+F(2^{-16})&lt;0.779$。
+
+**$d=64$，目标 2.56。** 下表除最后一个特殊情形外，都用 (4) 第三项。写 $k$ 为按 $P(x/2)$ 计价的行数上界，剩余用 $P(x)$。$L,k$ 同时增加只会使界变大，故每个区间取最大端即可。
+
+|$L$|$k$|按 $t$ 归一的上界|
+|---:|---:|---:|
+|$\le20$|20|2.207|
+|21|18|2.473|
+|22|6|1.034|
+|23、24|8|1.938|
+|25、26|6|2.014|
+|27、28，排除 $s_0=5$|2|1.147|
+|29、30|0|0.680|
+
+其中 $L=21$ 用严格界 $s\le9$，其他从第 6 节读出。$L=28,s_0=5$ 时，第 5.3 节同时应用于五组互不相交的四行，余下八行直接单行计数。总界为
+$$
+ 20P(3x_0/4)+8P(x_0)&lt;1.699,\qquad x_0=4096/700.
+$$
+
+**$d\ge128$。** 直接用 $L P(x/2)$。由 $L\le d/2$ 得 $x_0/2\ge d/25$，故按 $m$ 归一至多 $P(128/25)/2&lt;1/25$。
+
+## 8　量词与复算范围
+
+每个固定 $d$ 只含有限形状，$N\mid D_+$ 的约数选择数为 $2^{o(m)}$，旋转切口也只花 $O(\lg m)$ 位。取上极限前先固定一个充分大的块长阈值，超过该阈值及无真实折叠的部分由此前的折叠计数结果的统一估计压到任意小的指数。阈值内才使用各固定形状的最终门槛。故按 $m$ 归一至多 $1/25+o(1)$，按 $n=2m$ 归一即 (1)。
+
+有限部分只验证形状、秩、特殊核向量、短截距与常数，不把某个有限 $t$ 的搜索外推成所有 $t$ 的结论。原题的两日模板没有在 (1) 中计入。理想移除判据及格上短向量分类也都不足以直接排除全部符号解。
+
+### fc-ideal-32.py
+
+```python
+&quot;&quot;&quot;All d=32 shapes with &gt;=10 excursions, cutting at minimum boundary sum.&quot;&quot;&quot;
+from collections import Counter
+from functools import cache
+from itertools import accumulate
+def max_sum(d,r):
+    # simple bound 14*(3/2)^r / (1-3^w/2^d)
+    maxw=max(w for w in range(d) if 3**w&lt;2**d and 2*w&lt;=d+r)
+    return 14*3**r*2**(d-r)//(2**d-3**maxw)
+def cycles(d, Lmin):
+    maxr=d-2*Lmin
+    K=max_sum(d,maxr)
+    for w in range(10,21):
+        tripled = (12 if w&gt;10 else 4)*(2**(22-w)+15)+72
+        assert 3600*(32*693-1099*w)&gt;1000*tripled
+    @cache
+    def transitions(S,r):
+        out=[]
+        def add(W,h,a,b):
+            if len(a)&gt;r+2: return
+            if a and h==0:
+                if W&lt;=K and (len(a)&gt;=2 or r&gt;=1):out.append((W,a,b))
+                return
+            for i in (0,1):
+                j=(W+i)%2
+                if h+i&lt;j:continue
+                new=h+i-j
+                if new+len(a)+1&gt;r+2:continue
+                T=(3**i*W+i+3**new*j)//2
+                add(T,new,a+(i,),b+(j,))
+        add(S,0,(),())
+        return out
+    count=Counter()
+    def step(s0,s,r,X,Y,L):
+        if len(X)==d:
+            if s==s0 and L&gt;=Lmin and 3**sum(X)&lt;2**d:
+                count[sum(X),L]+=1
+                yield s0,X,Y
+            return
+        for new,a,b in transitions(s,r):
+            if new&lt;s0 or len(a)+len(X)&gt;d:continue
+            e=int(len(a)&gt;1)
+            cost=len(a)-2*e
+            if cost&gt;r:continue
+            yield from step(s0,new,r-cost,X+a,Y+b,L+e)
+    for start in range(1,min(K,1200)+1):
+        yield from step(start,start,maxr,(),(),0)
+    print(&#x27;counts including repeated&#x27;,K,sorted(count.items()))
+
+def rankmod(rows,p):
+    r=0
+    for j in range(len(rows[0])):
+        k=next((k for k in range(r,len(rows)) if rows[k][j]%p),None)
+        if k==None:continue
+        rows[k],rows[r]=rows[r],rows[k]
+        inv=pow(rows[r][j],-1,p)
+        for k in range(r+1,len(rows)):
+            c=rows[k][j]*inv%p
+            rows[k]=[(a-b*c)%p for a,b in zip(rows[k],rows[r])]
+        r+=1
+    return r
+def check_dense(d=32,lmin=10):
+    stats=Counter()
+    maxS=0
+    for S,X,Y in cycles(d,lmin):
+        if X[:d//2]==X[d//2:] and Y[:d//2]==Y[d//2:]: continue
+        px=list(accumulate(X,initial=0))
+        py=list(accumulate(Y,initial=0))
+        w=px[-1]
+        ends=[i for i in range(d+1) if px[i]==py[i]]
+        exc=[(a,b) for a,b in zip(ends,ends[1:]) if b-a&gt;=2]
+        z=[3**a+3**b for a,b in zip(px,py)][:-1]
+        z+= [3**w*t for t in z]
+        M=[[sum((X[j]-Y[j])*z[i+j]*(1&lt;&lt;(d-j)) for j in range(a,b)) for a,b in exc] for i in range(d)]
+        rank=rankmod(M,1000000007)
+        assert rank==len(exc) or (w,len(exc),rank)==(16,12,11)
+        maxS=max(maxS,S)
+        stats[w,len(exc),rank]+=1
+    print(&#x27;total without repeated halves&#x27;,sum(stats.values()))
+    assert sum(stats.values())==2018
+    assert stats[16,12,11]==12
+    print(&#x27;d, min L, max S, counts by w L rank&#x27;,d,lmin,maxS,sorted(stats.items()))
+if __name__==&#x27;__main__&#x27;:
+    check_dense()
+
+
+```
+
+### fcir-wide.cs
+
+```csharp
+using System;
+using System.IO;
+public class IdealReviewWide {
+    StreamWriter log;
+    int d,Lmin;
+    ulong visits;
+    uint hits;
+    ulong[] pow3=new ulong[41];
+    ulong mask;
+    void visit(ulong X,ulong Y,int a,int w,int h,ulong S,ulong W,int L){
+       ++visits;
+       int need=Math.Max(0,Lmin-L);
+       int left=d-a;
+       if(left&lt;h+2*need||pow3[w]&gt;(d==64?ulong.MaxValue:(1UL&lt;&lt;d)))return;
+       if(h==0&amp;&amp;W&lt;S)return;
+       if(W&gt;0&amp;&amp;left&lt;=31&amp;&amp;W &gt; (S&lt;&lt;left)/pow3[need])return;
+       if(left==0){
+          if(h!=0||W!=S||L&lt;Lmin)return;
+          if((X&amp;mask)==(X&gt;&gt;(d/2))&amp;&amp;(Y&amp;mask)==(Y&gt;&gt;(d/2)))return;
+          ulong B0=S; int h0=0;
+          for(int cut=1;cut&lt;d;cut++){
+             int x0=(int)((X&gt;&gt;(cut-1))&amp;1UL),y0=(int)((Y&gt;&gt;(cut-1))&amp;1UL);
+             h0+=x0-y0;
+             B0=(B0*(1UL+2UL*(ulong)x0)+(ulong)x0+pow3[h0]*(ulong)y0)&gt;&gt;1;
+             if(h0==0&amp;&amp;B0==S){
+                ulong RX=(X&gt;&gt;cut)|((X&amp;((1UL&lt;&lt;cut)-1))&lt;&lt;(d-cut));
+                if(RX&lt;X)return;
+             }
+          }
+          ++hits;
+          log.WriteLine(&quot;{0} {1} {2} {3} {4} {5}&quot;, d,L,w,S,X,Y);
+          return;
+       }
+       for(int x=0;x&lt;=1;x++){
+          int y=(int)((W+(ulong)x)&amp;1UL);
+          int next=h+x-y;
+          if(next&lt;0||w+x&gt;40)continue;
+          ulong W1=(W*(1UL+2UL*(ulong)x)+(ulong)x+pow3[next]*(ulong)y)&gt;&gt;1;
+          visit(X|((ulong)x&lt;&lt;a),Y|((ulong)y&lt;&lt;a),a+1,w+x,next,S,W1,L+((h==0&amp;&amp;next&gt;0)?1:0));
+       }
+    }
+    public void Run(string path,int bits,int minL,int maxS){
+       d=bits;Lmin=minL;mask=(1UL&lt;&lt;(d/2))-1;
+       pow3[0]=1;
+       for(int j=1;j&lt;=40;j++)pow3[j]=3*pow3[j-1];
+       visits=0;hits=0;
+       using(log=new StreamWriter(path)){
+          for(int s=1;s&lt;=maxS;s++)visit(0,0,0,0,0,(ulong)s,(ulong)s,0);
+       }
+       Console.WriteLine(&quot;d={0}, Lmin={1}, Smax={2}, hits={3}, visits={4}&quot;,d,Lmin,maxS,hits,visits);
+    }
+}
+
+```
+
+### fcir-fast.cs
+
+```csharp
+using System;
+using System.IO;
+using System.Collections.Generic;
+public class IdealRankReviewFast{
+    const long P=1000000007;
+    static int Rank(int d,ulong X,ulong Y,int L,int w){
+        long[] z=new long[2*d], coeffs=new long[d];
+        int[] indices=new int[d];
+        long a=1,b=1,r=1;
+        int exc=-1,level=0;
+        for(int i=0;i&lt;d;i++){
+            z[i]=(a+b)%P;
+            int x=(int)((X&gt;&gt;i)&amp;1UL),y=(int)((Y&gt;&gt;i)&amp;1UL);
+            if(x&gt;0)a=3*a%P;
+            if(y&gt;0)b=3*b%P;
+            if(level==0&amp;&amp;x&gt;y)exc++;
+            level+=x-y; indices[i]=exc;
+            if(level&lt;0)throw new Exception(&quot;orientation&quot;);
+            coeffs[i]=r*(x-y);
+            r=r*((P+1)/2)%P;
+        }
+        if(exc+1!=L||level!=0)throw new Exception(&quot;L&quot;);
+        // d by d prefix-shift matrix has trivial kernel if z(reverse) is a unit.
+        long[] a0=new long[d+1], b0=new long[d];
+        a0[d]=1; a0[0]=-a;
+        for(int i=0;i&lt;d;i++) b0[i]=z[d-1-i];
+        int sa=d,sb=d-1;
+        while(sb&gt;0){
+            for(int i=sa;i&gt;=sb;i--){
+                long u=b0[sb],v=a0[i];
+                for(int j=0;j&lt;i-sb;j++) a0[j]=a0[j]*u%P;
+                for(int j=i-sb;j&lt;i;j++) a0[j]=(a0[j]*u-b0[j-i+sb]*v)%P;
+            }
+            sa=sb;
+            while(--sb&gt;=0&amp;&amp;a0[sb]==0){}
+            long[] tmp=a0; a0=b0; b0=tmp;
+        }
+        if(sb==0)return L;
+        for(int i=0;i&lt;d;i++)z[i+d]=a*z[i]%P;
+        long[][] pivot=new long[L][];
+        int rank=0;
+        for(int j=0;j&lt;d&amp;&amp;rank&lt;L;j++){
+            long[] row=new long[L];
+            for(int i=0;i&lt;d;i++)if(coeffs[i]!=0)
+                row[indices[i]]=(row[indices[i]]+coeffs[i]*z[i+j])%P;
+            for(int col=0;col&lt;L;col++){
+                if(row[col]==0)continue;
+                long[] q=pivot[col];
+                if(q==null){pivot[col]=row;rank++;break;}
+                long ratio=row[col];
+                for(int h=col;h&lt;L;h++)row[h]=(row[h]*q[col]-q[h]*ratio)%P;
+            }
+        }
+        return rank;
+    }
+    public void Run(string file){
+        var stats=new SortedDictionary&lt;string,int&gt;();
+        using(var log=new StreamWriter(file+&quot;.exception&quot;)){
+            foreach(var line in File.ReadLines(file)){
+               string[] a=line.Split(&#x27; &#x27;);
+               int d=int.Parse(a[0]),L=int.Parse(a[1]),w=int.Parse(a[2]);
+               ulong X=ulong.Parse(a[4]),Y=ulong.Parse(a[5]);
+               int s=L-Rank(d,X,Y,L,w);
+               string key=L.ToString()+&quot;:&quot;+s.ToString();
+               if(stats.ContainsKey(key))stats[key]++;
+               else stats.Add(key,1);
+               if(s!=0)log.WriteLine(&quot;{0} {1}&quot;,line,s);
+            }
+        }
+        foreach(var k in stats)Console.WriteLine(&quot;{0} {1}&quot;,k.Key,k.Value);
+    }
+}
+
+```
+
+### fcir-verify.py
+
+```python
+&quot;&quot;&quot;Verify coefficient bounds and all numerical comparisons from fc-ideal-review.md.&quot;&quot;&quot;
+from math import gcd, isqrt
+from fractions import Fraction as F
+from collections import Counter
+from pathlib import Path
+from functools import lru_cache
+P=1000000007
+assert all(P%x for x in range(2,isqrt(P)+1))
+
+def rows(d,L,w,S,X,Y):
+    a=b=0
+    e=[];z=[]
+    for j in range(d):
+        x=X&gt;&gt;j&amp;1;y=Y&gt;&gt;j&amp;1
+        z.append(3**a+3**b)
+        if a==b and x&gt;y:e.append([])
+        if x!=y:e[-1].append((j,x-y))
+        a+=x; b+=y
+        assert a&gt;=b
+    assert a==b==w and len(e)==L
+    z+=[3**w*v for v in z]
+    def intercept(X):
+        f=0
+        for j in range(d):
+            if X&gt;&gt;j&amp;1:f=3*f+2**j
+        return f
+    assert intercept(X)+intercept(Y)==S*(2**d-3**w)
+    C=[intercept(X)-intercept(X^sum(1&lt;&lt;j for j,_ in run)) for run in e]
+    def check(indices):
+        assert len(indices)==4
+        v=3**(w//4); u=2**(d//4)
+        r=[-v**3,v*v*u,-v*u*u,u**3]
+        for k in range(d):
+            assert sum(c*m*2**(d-j)*z[j+k] for i,c in zip(indices,r) for j,m in e[i])==0
+    return C,check
+
+def bestcost(d,w,C):
+    U=1&lt;&lt;d;V=3**w;c=gcd(*C)
+    if len(C)==1:return 1
+    best=100*U
+    terms=[(v//c, v//c*pow(V,-1,U)%U) for v in C]
+    for k in range(1,4097):
+        cur=0
+        for v,p in terms:
+            a=p*k%U;b=(v*k-V*a)//U
+            cur+=min(a+abs(b),U-a+abs(b+V))
+            if cur&gt;=best:break
+        best=min(cur,best)
+    return best
+
+def summary(d,lmin,s0):
+    for L in range(lmin,d//2+1):
+        for w in range(L,d-L+1):
+            if 3**w&gt;2**d:break
+            m=s0+1
+            assert 2**d*m**w&gt;3**w*(m+4*2**(d-w-L))*(m+4)**(L-1)*(m+1)**(w-L)
+    path=Path(&#x27;fcir-d%d.log&#x27;%d)
+    exc=Counter()
+    for line in path.with_suffix(&#x27;.log.exception&#x27;).read_text().splitlines():
+        a=list(map(int,line.split())); L=a[1];s=a[-1]
+        exc[L,s]+=1
+        if d==64 and L==28 and s==5:
+            assert a[4:6]==[2113627852461397333,12874298930869480106]
+            C,check=rows(*a[:6])
+            for j in range(5):check([j,8+j,16+j,22+j])
+        if d==32 and L==12 and s==1:
+            assert a[4:6]==[488461653,2998053546]
+            C,check=rows(*a[:6])
+            check([0,4,8,10])
+            T=C[:10]; cost=sum(map(abs,T))//gcd(*T)
+            assert cost==25682959
+    cnt=Counter()
+    costs={}
+    with path.open() as inp:
+        for l in inp:
+            D,L,w,S,X,Y=map(int,l.split())
+            assert D==d
+            cnt[L]+=1
+            if d&lt;=16 or (d==32 and L&gt;=13):
+                C,_=rows(d,L,w,S,X,Y)
+                if d&lt;=16:
+                    s=bestcost(d,w,C)
+                    if d&gt;=8:assert s*s*(25 if d==8 else 7)&lt;2**(2*d)+3**(2*w)
+                    costs[L]=max(costs.get(L,0),s)
+                else:
+                    T=C[:-2]; cost=sum(map(abs,T))//gcd(*T)
+                    assert cost&lt;2**24
+                    print(&quot;d32 large&quot;,L,w,X,Y,cost)
+    print(&quot;d&quot;,d,&quot;total&quot;,sum(cnt.values()),&quot;by L&quot;,sorted(cnt.items()),&quot;exceptions&quot;,sorted(exc.items()),&quot;cost&quot;,sorted(costs.items()))
+    expected={2:1,4:0,8:35,16:1153,32:27068,64:390938}
+    assert sum(cnt.values())==expected[d]
+    assert exc=={32:{(8,1):3,(12,1):1},64:{(22,1):15,(22,2):5,(22,3):3,(24,1):3,(24,2):8,(24,3):6,(24,4):1,(26,3):1,(28,1):2,(28,5):1}}.get(d,{})
+
+def logseries(y,upper):
+    assert F(1)&lt;=y&lt;=F(2)
+    w=(y-1)/(y+1)
+    a=sum((2*w**j/j for j in range(1,40,2)),F())
+    if upper:a+=2*w**41/(41*(1-w*w))
+    return a
+lower2=logseries(F(2),False)
+upper2=logseries(F(2),True)
+def logup(y):
+    assert y&gt;=1
+    k=0
+    while y&gt;=2:y/=2;k+=1
+    return upper2*k+logseries(y,True)
+def H(x):
+    x=F(x)
+    return (logup(1+x)+x*logup(1+1/x))/lower2
+@lru_cache(None)
+def Psi(x):
+    x=F(x)
+    lo=0;hi=1&lt;&lt;(32+2*(x.numerator//x.denominator))
+    target=1&lt;&lt;(30*x.denominator+2*x.numerator)
+    while hi-lo&gt;1:
+        m=(hi+lo)//2
+        if m**x.denominator&lt;=target:lo=m
+        else:hi=m
+    return H(F(4271*2**30,1000*lo))
+def bound(d,L,k):
+    x=F(d*d,25*L)
+    return k*Psi(x/2)+(L-k)*Psi(x)
+for d,lmin,s0 in ((2,1,1256),(4,1,1256),(8,1,1256),(16,1,1256),(32,7,744),(64,22,281)):
+    summary(d,lmin,s0)
+for d,L,k,mil in [(32,5,5,552),(32,6,4,943),(32,10,0,1104),(64,20,20,2207),(64,21,18,2473),(64,22,6,1034),(64,24,8,1938),(64,26,6,2014),(64,28,2,1147),(64,30,0,680),(128,64,64,2170)]:
+    y=bound(d,L,k)
+    print(d,L,k,round(float(y),6))
+    assert y*1000&lt;mil
+for L in (11,12):
+    D=32*(L-4)//L
+    beta=F(2**(L-4)*3**(D-L+4),2**32)**2
+    y=4*Psi(F(1024)/(25*L))+H(beta)
+    print(&#x27;d32 cluster&#x27;,L,round(float(y),6))
+    assert y&lt;F(&#x27;1.01&#x27;)
+assert 1+7*Psi(F(1024)/200)&lt;F(&#x27;1.239&#x27;)
+assert 1+Psi(F(1024)/300)+H(F(25682959)**2/2**64)&lt;F(&#x27;1.236&#x27;)
+assert 2*Psi(F(1024)/350)+H(F(1)/2**16)&lt;F(&#x27;0.779&#x27;)
+x=F(4096)/700
+assert 20*Psi(3*x/4)+8*Psi(x)&lt;F(&#x27;1.699&#x27;)
+assert H(F(1)/25)&lt;F(&#x27;0.245&#x27;) and H(F(1)/7)&lt;F(&#x27;0.622&#x27;)
+print(&#x27;all checks passed&#x27;)
+
+```
+
+### fcir-repro.ps1
+
+```powershell
+$ErrorActionPreference = &quot;Stop&quot;
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    if (-not (&#x27;IdealReviewWide&#x27; -as [type])) { Add-Type -Path ./fcir-wide.cs }
+    if (-not (&#x27;IdealRankReviewFast&#x27; -as [type])) { Add-Type -Path ./fcir-fast.cs }
+    $test=[IdealReviewWide]::new()
+    $rank=[IdealRankReviewFast]::new()
+    foreach ($triple in @(@(2,1,1256),@(4,1,1256),@(8,1,1256),@(16,1,1256),@(32,7,744),@(64,22,281))) {
+        $file=Join-Path $PSScriptRoot (&quot;fcir-d&quot;+$triple[0]+&quot;.log&quot;)
+        $test.Run($file,$triple[0],$triple[1],$triple[2])
+        $rank.Run($file)
+    }
+    py -3.11 -B fcir-verify.py
+    if ($LASTEXITCODE -ne 0) { throw &#x27;Verifier failed&#x27; }
+}
+finally {
+    Pop-Location
+}
+
+```</p>
+<h2>Limitations</h2><p class="plain">阶段性推导及有限复算。固定形状渐近不能自动推广到所有真实折长，不推出非平凡圈不存在，也不声称外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · folds · lattices</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1611.05979" class="">https://arxiv.org/abs/1611.05979 ↗</a><a href="https://arxiv.org/abs/2303.17753" class="">https://arxiv.org/abs/2303.17753 ↗</a><a href="https://arxiv.org/abs/2610.29238v2" class="">https://arxiv.org/abs/2610.29238v2 ↗</a><a href="https://erdosproblems.ai/wiki/research/erdos_774/lemmas/stable_lattice_free_energy" class="">https://erdosproblems.ai/wiki/research/erdos_774/lemmas/stable_lattice_free_energy ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-effective-eighth-power-and-weight-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-effective-eighth-power-and-weight-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-fold-candidate-entropy-and-ideal-removal/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-fold-candidate-entropy-and-ideal-removal/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-sixth-moment-denominator-savings/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-sixth-moment-denominator-savings/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-stable-lattice-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-stable-lattice-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-fold-difference-lifting-and-odd-gcd-conditions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-fold-difference-lifting-and-odd-gcd-conditions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-unfolded-binary-two-thirds-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-unfolded-binary-two-thirds-loss/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:53:04Z">2026-12-28T02:53:04Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>cbdd94c0915dc5661054d82f63c99d5aa8c4e416785cd9a2c4719f802a1cc8cb</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

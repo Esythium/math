@@ -1,0 +1,33 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-true-peak-word-complexity-and-shared-exponent-cost/",
+    "https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/affine-powers-and-skolem/record.json",
+    "https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/cycle-drawdown-identity/record.json",
+    "https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/hd0l-cycle-hit-dates/record.json",
+    "https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/morphic-shift-minors/record.json",
+    "https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/sparse-integer-map-cycles/record.json"
+  ],
+  "tags": [
+    "collatz",
+    "cycles",
+    "grammar"
+  ],
+  "previous": "",
+  "assumptions": "原整数映射 T，固定两个非空二元块，允许任意拼接、旋转及重复；a≤b 为块长，u,v 为奇重。相关计数和真峰后果各自的严格输入见证明。",
+  "basis": "## 2　同时计数所有本原圈上的小奇状态\n\n固定两个块，长度和奇重为 $(a,u),(b,v)$，$a\\le b$。允许任意拼接、旋转和重复。记 $\\mathcal C$ 为所有具有这种表示的正整数圈的状态并集，去掉重复状态。只要全字有一份表示，就可在其周期延拓上取任意长度的前后窗口。令\n$$\n M(X)=\\#\\{x\\in\\mathcal C:x\\le X,\\ x\\ {\\rm odd}\\}.\n$$\n不同圈的状态不相交，$T$ 在 $\\mathcal C$ 上是置换，奇状态到下一奇状态也是置换。下述计数不需要真峰、固定圈长或最小值假设。\n\n若 $u/a,v/b$ 都大于 $1/\\alpha$，则 $\\Delta>0$ 不能成立。若都小于 $1/\\alpha$，两块均为严格收缩的仿射映射，圈上最大的块界状态至多为两个固定点的最大值。块内状态也有固定上界。临界斜率无理，故只须考虑两密度严格跨越 $1/\\alpha$ 的情形。\n\n记 $\\xi\\in(0,1)$ 为按标签计的临界第二块比例，并以 $s,z$ 表示两个实参数，定义为\n$$\n \\frac{(1-\\xi)u+\\xi v}{(1-\\xi)a+\\xi b}=\\frac1\\alpha,\\qquad\n as+uz=-\\lg(1-\\xi),\\quad bs+vz=-\\lg\\xi .\n$$\n设\n$$\n h=s+z/\\alpha\n   =\\frac{\\mathcal H(\\xi)}{(1-\\xi)a+\\xi b},\\qquad\n \\mathcal H(x)=-x\\lg x-(1-x)\\lg(1-x).\n$$\n\n**命题。** 若 $z<0$ 或 $s<0$，则\n$$\n                     M(X)\\ll_{a,b,u,v}\\frac{X^h}{\\sqrt{\\lg(2X)}}\\qquad(X\\ge1). \\tag{A}\n$$\n这里 $h>0$。两个参数若都为非负数，下面的几何级数求和不能直接推出 (A)。\n\n### 2.1　固定长度和奇重的因子数\n\n长 $t$、奇重 $w$ 的窗口，删去有界长度的首尾残片后有 $i,j$ 个完整标签，满足\n$$\n ai+bj=t+O_b(1),\\qquad ui+vj=w+O_b(1).\n$$\n首尾残片和两项偏差只有 $O_b(1)$ 种可能。因 $av-bu\\ne0$，每一组给定偏差至多对应一对 $i,j$。固定这对数时，标签串数至多\n$$\n \\binom{i+j}{j}\\ll_{\\xi}\n \\frac{(1-\\xi)^{-i}\\xi^{-j}}{\\sqrt{1+i+j}}.\n$$\n确实，乘回概率因子得到二项分布的一点概率，其最大值在 $\\lfloor(i+j+1)\\xi\\rfloor$ 处取到，用阶乘的 Stirling 界即得。故窗口总数满足\n$$\n                    p(t,w)\\ll_{a,b,u,v}\\frac{2^{st+zw}}{\\sqrt{1+t}} . \\tag{B}\n$$\n这只对标签串作上界计数，没有给实际轨道加独立性。\n\n### 2.2　$z<0$ 时向前走固定步数\n\n暂把奇偶状态全部计入，记数为 $M_0(X)$。令 $t=1+\\lfloor\\lg X\\rfloor$。给定 $t$ 位前缀，在 $[1,X]$ 只有至多一个整数入口。若奇重为 $w$，则出口满足\n$$\n       T^t x \\le 3^w x/2^t+(3^w-1)/2 < 2\\cdot 3^w .\n$$\n上式将每次奇步增加的 $1/2$ 向后传播，略去其后所有分母，仅保留剩余奇步的 3 倍因子。若 $\\alpha w\\le\\lg X-2$，则出口 $\\le X/2$。所有这类入口用**同一个** $T^t$ 单射到较小范围。剩余入口按 (B) 求和，因 $z<0$，\n$$\n M_0(X)\\le M_0(X/2)+\n O\\left(\\frac{2^{st}}{\\sqrt t}\\sum_{w>(\\lg X-2)/\\alpha}2^{zw}\\right)\n \\le M_0(X/2)+O(X^h/\\sqrt{\\lg(2X)}).\n$$\n递推至常数范围，前半段由等比和控制，后半段为 $O(X^{h/2})$，得到 (A)。若直接把偶状态从左侧删去而把右侧也写成 $M(X/2)$，同一固定步数不一定落在奇日，因此此处分开记数。\n\n### 2.3　$s<0$ 时向后走固定奇步数\n\n取 $w=1+\\lfloor\\lg X/\\alpha\\rfloor$。对 $x\\le X$ 的奇状态，向后取奇状态置换中的第 $w$ 个前驱 $y$，设从 $y$ 到 $x$ 共 $t$ 步。区间含左不含右，奇重恰为 $w$。有\n$$\n  2^t x=3^w y+F,\\quad F\\ge0,\\qquad y\\le2^t x/3^w<2^t .\n$$\n若 $t\\le\\lg X-1$，则 $y\\le X/2$，用相同的奇步逆置换单射到小范围。否则固定这一段字，$3^w\\mid x-x'$ 使 $[1,X]$ 内的出口唯一。因此\n$$\n M(X)\\le M(X/2)+\n O\\left(2^{zw}\\sum_{t>\\lg X-1}\\frac{2^{st}}{\\sqrt{1+t}}\\right)\n \\le M(X/2)+O(X^h/\\sqrt{\\lg(2X)}).\n$$\n再次求和即得 (A)。这一方向没有把随状态改变的普通步数 $t$ 当成同一置换。\n\n## 3　临界指数、最低值和时钟\n\n下表列出原稿 §3.1 的全部短块跨临界情形，等长块允许交换。最后一列给出 (A) 使用的负参数。\n\n| $(a,b)$ | $(u,v)$ | $h$ 的开区间 | 负参数 |\n|---|---|---|---|\n| $(1,1)$ | $(0,1)$ | $(0.949,0.951)$ | $z$ |\n| $(1,2)$ | $(0,2)$ | $(0.681,0.682)$ | $z$ |\n| $(1,2)$ | $(1,0)$ | $(0.629,0.630)$ | $z$ |\n| $(1,2)$ | $(1,1)$ | $(0.617,0.618)$ | $s$ |\n| $(1,3)$ | $(0,2)$ | $(0.220,0.221)$ | $z$ |\n| $(1,3)$ | $(0,3)$ | $(0.547,0.548)$ | $z$ |\n| $(1,3)$ | $(1,0)$ | $(0.483,0.484)$ | $z$ |\n| $(1,3)$ | $(1,1)$ | $(0.550,0.551)$ | $z$ |\n| $(2,2)$ | $(0,2)$ | $(0.474,0.475)$ | $z$ |\n| $(2,2)$ | $(1,2)$ | $(0.414,0.415)$ | $s$ |\n\n表中的严格区间可作有理核算。用 $\\ln y=2\\sum_{j=0}^{63}r^{2j+1}/(2j+1)+E$，$r=(y-1)/(y+1)$，$|E|\\le2|r|^{129}/(129(1-r^2))$。先算 $\\ln 2,\\ln3$，再代入\n$$\n \\xi=\\frac{a-\\alpha u}{\\alpha(v-u)-(b-a)},\\quad\n s=\\frac{-v\\lg(1-\\xi)+u\\lg\\xi}{av-bu},\\qquad\n z=\\frac{b\\lg(1-\\xi)-a\\lg\\xi}{av-bu}.\n$$\n这十行的 $\\xi,1-\\xi$ 均在 $[0.14,0.86]$，对数余项可统一取 $|r|<0.76$。\n\n因为表中 $0<h<1$，在 $[m,\\infty)$ 上分二幂段求和可得\n$$\n \\sum_{\\substack{x\\in\\mathcal C\\ {\\rm odd}\\\\ x\\ge m}}\\frac1x\n \\ll \\sum_{j\\ge0}\\frac{(2^{j+1}m)^h}{2^j m\\sqrt{\\lg(2m)}}\n \\ll \\frac{m^{h-1}}{\\sqrt{\\lg(2m)}} . \\tag{C}\n$$\n特别是 $(1,1)$ 行容许任意二元字，(C) 给出全部正整数本原圈的 $\\Delta$ 之和有限。这里每条圈只计一次。该收敛性本身没有给出圈数有限，因为各圈的 $\\Delta$ 可以趋零。\n\n对原稿真峰条件下的一条圈，重复数有界，故由 (2) 和 (C)\n$$\n             R\\ll_\\sigma m^h/\\sqrt{\\lg(2m)}. \\tag{D}\n$$\n当 $R\\gg K$ 时，先得 $m\\gg K^{1/h}$，代回对数再得\n$$\n                 m\\gg K^{1/h}(\\lg K)^{1/(2h)} . \\tag{E}\n$$\n在 $m\\le CK^2$ 下必须严格有 $h>1/2$。这给出 $(2,2)$ 的另一排除证明，并进一步删去 $(1,3)$ 的 $(u,v)=(0,2),(1,0)$。因此 $(1,3)$ 只余\n$$\n   (U,V)=(0,111),\\qquad U=1,\\ V\\in\\{001,010,100\\}.\n$$\n保留仅指上述计数没有排除。对任意二元字用首行即可得普遍的 (E)，不要求它另有短块表示。对 $(1,3)$ 余支可用 $h<0.551$，得 $m\\gg K^{1/0.551}(\\lg K)^{1/1.102}$。故只要另有较小的谷值上界，还能排除这些余支。\n\n即使没有 $R\\gg K$，当 $m\\asymp K^2$ 且短块行满足 $h<1/2$ 时，\n$$\n   0<A/K-\\alpha\\ll K^{2h-3}/\\sqrt{\\lg K}.\n$$\n对同一行的不同有理时钟，$K'\\ge K$ 时由分母间隔推出\n$$\n                K'\\gg K^{2-2h}\\sqrt{\\lg K}.\n$$\n这条间隔无需预设换块数小。各结论均针对有指定表示的圈，即使它还有其他表示，也可逐份套用。",
+  "evidence": "deductive",
+  "kind": "theorem",
+  "level": "draft",
+  "limits": "候选圈必要条件；不构造满足真峰的原整数圈，也不推出圈不存在。理论计数的有限对数区间核验方法与适用边界见正文；无外部同行评议。",
+  "project": "arithmetic-observations",
+  "slug": "collatz-two-block-global-small-state-counts",
+  "statement": "固定二块的临界斜率参数 h 控制其允许的所有本原正整数圈的不同小奇状态：M(X)≪X^h/√lg(2X)，条件是两块跨越临界密度且至少一个方向的参数为负。由此限制真峰双边二次谷的短块候选并加强最低值下界；对 (1,1) 情形所有本原圈的 Δ 之和收敛。",
+  "title": "Global Small-State Counts for Two-Block Integer Cycles",
+  "version": 1,
+  "created_at": "2026-12-28T02:53:04Z",
+  "updated_at": "2026-12-28T02:53:04Z",
+  "digest": "d313979fee079c82b4205e34524bef9f779121a4ea2bfa6895120cae206069cc"
+}

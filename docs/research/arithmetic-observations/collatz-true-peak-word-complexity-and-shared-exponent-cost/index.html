@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>True Peaks, Low-State Word Complexity, and Shared Exponent Cost · Esythium</title>
+<meta name="description" content="Current 对真峰正整数快捷 Collatz 圈，若低值日参数 R=mΔ≥K^ε，则两块循环拼接的 b+r≫R；或者最长块长 b≫R，或者两个块长均有界且换块数 r≫R。双边二次谷给出线性代价，并限制短块长对。固定深度带符号线性电路共享指数亦需超线性的对数位代价；绝对编号调用在任意深度下有 Ω(lg K·lg lg K) 下界。另…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-peak-word-complexity-and-shared-exponent-cost/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>True Peaks, Low-State Word Complexity, and Shared Exponent Cost</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:53:04Z">2026-12-28T02:53:04Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对真峰正整数快捷 Collatz 圈，若低值日参数 R=mΔ≥K^ε，则两块循环拼接的 b+r≫R；或者最长块长 b≫R，或者两个块长均有界且换块数 r≫R。双边二次谷给出线性代价，并限制短块长对。固定深度带符号线性电路共享指数亦需超线性的对数位代价；绝对编号调用在任意深度下有 Ω(lg K·lg lg K) 下界。另给出稀疏时钟间距。</p>
+<h2>Assumptions</h2><p class="plain">仅原整数快捷映射 T；字长 A、奇重 K，α=lg3，Δ=A−αK&gt;0，最低值 m、峰高 P。真峰 P≥2^{σK}，m≤CK² 的输入用于相应结论；低值日参数 R 的附加下界分别列明，时钟部分另有范围。</p>
+<h2>Basis and argument</h2><p class="plain"># 真峰、低值日与共享指数的生成代价
+
+设 $T(x)=x/2$（偶数）、$(3x+1)/2$（奇数）。只讨论这个原映射的正整数闭圈，亦即指定奇偶字的正有理圈有 $Q=1$。记字长 $A$，奇重 $K$，$\alpha=\lg3$，$\Delta=A-\alpha K$，最低值 $m$，最高值 $P$。$\lg$ 为二进对数。考虑
+$$
+       P\ge 2^{\sigma K},\qquad m\le C K^2                       \tag{1}
+$$
+且 $K$ 充分大，$\sigma,C&gt;0$ 固定。可取 $\sigma=1/10$。允许整字是本原根的幂，允许任意旋转。恒有
+$$
+ \Delta=\sum_{i:s_i=1}\lg(1+1/(3x_i))&gt;0,\qquad A\le 2K.         \tag{2}
+$$
+下文把「二次谷」的上界和双边条件分开。结果是候选圈的必要条件，没有构造或排除所有这样的圈。
+
+## 1　主要结论和已有范围
+
+设循环字由两个非空二元块 $U,V$ 的幂依次拼成，允许块随 $K$ 改变。记长度 $a\le b$，合并相邻同类后有 $r$ 个循环幂段。置
+$$
+                           R=m\Delta\ll K .
+$$
+
+* **低值日足够多。** 对每个固定 $\epsilon&gt;0$，只要 $R\ge K^\epsilon$，就有 $b+r\gg_{\epsilon,\sigma,C} R$。更准确地，或者 $b\gg R$，或者两个块的长度都受固定常数约束且 $r\gg R$。若 $m\asymp K^2,\ K\Delta\asymp1$，代价为线性，即使每个幂次只算一个符号。此时短块支还必须有 $(a,b)\in\{(1,1),(1,2),(1,3)\}$。任意拼接直线文法也需要 $\gg K/\lg K$ 条规则。
+* **仅有 (1)。** 对次数可共享中间量、可有带符号整数系数的深度至多 $d$ 的线性电路，若两块按字面写入且每段有自己的输出行，完整费用至少 $\gg_d(\lg K)^{1+1/d}$。若允许用索引多次调用同一输出，下界除以 $(\lg\lg K)^{1/d}$。即使块免费也有依赖 $b$ 的显式式子。深度 1 对应字面次数或查表，深度 2 允许先存一个任意大的共用整数表，每个次数再作任意整数线性组合。表长与变量数不固定。
+* **稀疏时钟。** 若 $m\gg K^2$ 而 $b+r$ 小于某个固定的次线性幂，则时钟 $A/K$ 被迫是罕见的高精度近似。下文给出不同有理时钟的明确间隔。
+
+**与公开记录的分工。** HD0L 命中日期与平移子式中的常数依赖固定系统，这里不使用其高次增长或子式结论。整圈回撤恒等式已指出低值日期的因子分离及文法的接缝计数。仿射幂与 Skolem已用局部周期及子集和覆盖得到固定参数数目的平方对数型代价。因此下文的字面次数结果只是基准。新增部分在于保留 $m\Delta$、在两块长度无先验约束时排除中间尺度，以及付费一次可反复使用的任意宽度、固定深度的指数电路。这里也没有把 折叠标签逆向前件 §3 的固定幂块渐近结果当作随块长一致的估计。
+
+## 2　把低值日数直接计入因子复杂度
+
+对任一奇输入，取 $c_1=1/(4\ln2),\ c_2=1/(3\ln2)$，有
+$$
+             c_1/x_i\le\lg(1+1/(3x_i))\le c_2/x_i .
+$$
+最小值必为奇数，故 $c_1\le R\le c_2K$。取 $Y=2c_2K/\Delta\le 2c_2 K m/c_1$。所有 $x_i&gt;Y$ 的奇日贡献总和至多 $\Delta/2$，故至少 $R/(2c_2)$ 个奇日满足 $x_i\le Y$。若本原根长 $A_0$，因 $T(x)\le 2x$，
+$$
+              A_0\ge\lg(P/m)\ge\sigma K-\lg(CK^2).
+$$
+因而全字的重复次数有界。在本原根上仍有至少 $c_\sigma R$ 个这样的低值日，且不同日期的状态互异。
+
+令 $\ell=1+\lfloor\lg Y\rfloor$。两个日期若有相同的 $\ell$ 位开头，其入口差乘上 $3^{w}$ 后为 $2^\ell$ 的倍数，其中 $w$ 为这段奇重。因此两个入口之差本身为 $2^\ell$ 的倍数。$2^\ell&gt;Y$，低值日的这些开头两两不同。记 $p(\ell)$ 为不同循环因子数，得到
+$$
+   p(\ell)\ge c_\sigma R,\qquad
+   \ell\le 3\lg K+O_C(1),\qquad
+   R\gg K\ \Longrightarrow\ \ell\le2\lg K+O(1).                  \tag{3}
+$$
+这只用到整数性和 (1)。若 $m\asymp K^2$ 但只知 $\Delta=O(1/K)$，(3) 的第一式不能直接写成 $p(\ell)\gg K$。
+
+二元拼接直线文法有 $g$ 条规则时，$p(\ell)\le(g+1)\ell+2$。对不跨切口的因子，向展开树中包含它的最小节点下行，所得因子必跨该节点的拼接点，每条规则至多贡献 $\ell-1$ 种跨缝位置。切口另算一条。这证明 $g+1\gg R/\lg K$。若每个规则的两个引用用统一的 $\lceil\lg(g+2)\rceil$ 位编号，则 $R\ge K^\epsilon$ 时完整位长也 $\gg_\epsilon R$。
+
+## 3　两块的长度没有中间支
+
+### 3.1　不按最长块长乘计接缝
+
+定义 $\lambda&gt;1$ 为 $\lambda^{-a}+\lambda^{-b}=1$ 的根。按标签序列计，总长恰为 $t$ 的完整块串数 $f(t)$ 满足 $f(0)=1$，负下标为零，$f(t)=f(t-a)+f(t-b)$（$t&gt;0$），故 $f(t)\le\lambda^t$。完全落在一个块内的因子至多 $a+b$ 种。跨缝时给出首尾所占长度及两端块名，中间只能是完整块串。因此
+$$
+                     p(\ell)\le a+b+4\ell^2\lambda^\ell.         \tag{4}
+$$
+首尾即使都碰到同一循环块的不同副本也适用上界。关键是 $a+b$ 在增长项之外。
+
+令 $R\ge K^\epsilon$。若 $b&lt;c_\sigma R/4$，则 (3)、(4) 使 $\lambda\ge2^{\epsilon/4}$ 对充分大 $K$ 成立。由 $\lambda^{-b}=1-\lambda^{-a}\ge1-2^{-\epsilon/4}$，得
+$$
+                  b\le\frac4\epsilon\lg\frac1{1-2^{-\epsilon/4}} .
+                                                                  \tag{5}
+$$
+若 $R\gg K$，同理 $\liminf\lambda\ge\sqrt2$。已有 (5)，故只有有限个块长对，充分大时必有 $2^{-a/2}+2^{-b/2}\ge1$。只余 $(1,1),(1,2),(1,3),(2,2)$。
+
+### 3.2　换块数也必须多
+
+从 (3) 的低值日期取不同开头。若其中一个窗口内至多有 $t$ 个异类块接缝，记录第一块的类型与偏移，每次跨完整块后记录是否换型。至多跨 $\ell$ 次，余下位置补不换型记号，即可重建该窗口。因此这类窗口至多有
+$$
+                     2b\sum_{j=0}^t{\ell\choose j}
+$$
+种。取小固定 $\eta&gt;0$ 使二元熵 $\mathcal H(\eta)&lt;\epsilon/4$，$t=\lfloor\eta\ell\rfloor$。由 (3)、(5) 和二项式界，这个数是 $o(R)$。故至少 $c_\sigma R/2$ 个窗口各含超过 $\eta\ell$ 个异类接缝。每个循环接缝至多被 $\ell$ 个窗口计算，因而 $r\gg_{\epsilon,\sigma}R$。若初始切口在幂段中，此计数仍按循环接缝进行。
+
+### 3.3　排除恰好临界的 $(2,2)$
+
+设 $R\gg K$，则 $Y\ll K^2$，(3) 中的低值日密度有固定正下界。选足够小的固定 $\eta&gt;0$。至少固定正比例的低值日起点在未来某个 $t\in[\eta\ell,\ell]$ 又见一个低值日。事实上，将本原根按长度 $\ell$ 分段，段内除最后 $\lceil\eta\ell\rceil$ 个低值日之外的每个低值日，都可取该段最后一个低值日作为所需的返回。损失至多 $(A_0/\ell+1)\lceil\eta\ell\rceil$，选小 $\eta$ 即可。
+
+此时 $Y/m=2c_2 K/R\ll1$。对返回段，(2) 的逐步式给
+$$
+               |\alpha\,w([0,t))-t|\le\lg(Y/m)+\Delta=O(1).
+$$
+若两块等长 2，设各自奇重 $u,v$。给定窗口起点模 2 的偏移，用 $n=\lceil\ell/2\rceil+1$ 个标签就能覆盖窗口。返回要求前某 $j\gg_\eta\ell$ 个整块的平均奇重为 $2/\alpha+O(1/j)$，端点修剪及可能计入的首块只花 $O(1)$ 位。均匀独立抽取标签时，平均奇重期望为 $(u+v)/2$，与无理数 $2/\alpha$ 相差固定正量。偏离事件的概率 $\ll j^{-2}$，由有界独立居中和的四次矩 $O(j^2)$ 得到。对所有 $j\gg_\eta\ell$ 求和为 $O_\eta(1/\ell)$。两种偏移合计，具有该返回的窗口数至多 $O_\eta(2^n/\ell)=o(K)$，与低值日中固定正比例的互异开头矛盾。这里的均匀抽取只用于数标签串，没有给真实奇偶字添加随机假设。
+
+## 4　不要求低值日占正比例的覆盖引理
+
+以下只用 (1)。假定 $b&lt;\lg(P/m)$，否则 $b\gg K$ 已足够。所有给定段按实际出现计，允许相邻同名，不必事先合并。设各段长度为 $l_i=a_i n_i$，其中 $a_i\in\{a,b\}$，$n_i$ 为正整数。定义
+$$
+ \mathcal S=\left\{\sum_i\epsilon_i l_i : \epsilon_i\in\{0,1\}\right\},
+ \qquad G=2+\lg m+2b .
+$$
+有
+$$
+                       |\mathcal S|\ge A/(3G).                   \tag{6}
+$$
+
+**证明。** 对长度 $c$、奇重 $w$ 的块 $Z$，整块仿射映射为 $(3^w x+F_Z)/2^c$，$F_Z\ge0$。由每步 $T_s(x)+1\le(3/2)(x+1)$（两种仿射分支，$x\ge0$），得 $F_Z\le3^c$。设 $D_Z=2^c-3^w$。入口为 $x$ 的一整段 $Z^n$ 到达整数 $x&#x27;$，则
+$$
+             2^{cn}(D_Z x&#x27;-F_Z)=3^{wn}(D_Z x-F_Z).
+$$
+若 $D_Z x=F_Z$ 则该块走完已回到 $x$，根长至多 $c\le b$，与 (1) 及 $b&lt;\lg(P/m)$ 矛盾。由 $2^{cn}$ 整除非零的 $D_Z x-F_Z$ 得 $cn\le c\alpha+\lg(x+1)$。
+
+切至最低日。若切在段内，分成两个片段。每个片段都是相应循环移位块的完整幂加不足一块的尾。为避免再付一块，可使用相同前缀的分离。设片段长 $l$，入口为 $x$，$Z$ 是从该处起的循环移位块，$x^*=F_Z/D_Z$。它依同一仿射分支走 $l$ 步，分母仍整除奇数 $D_Z$，因为一块中的每个中间固定轨道值都是相应循环移位块的固定点。这也可由仿射复合的循环换位直接得到。故 $2^l\mid D_Z x-F_Z$。若 $l&lt;c$ 已有 $l\le b$。否则若差为零，已走的第一个整块便使实际状态重复，同样不可能。因而对每片段都有 $l\le b\alpha+\lg(x+1)$。
+
+若已走的总长为 $T$，则 $\lg(x+1)\le\lg(m+1)+(\alpha-1)T$。所以下一片段长至多 $G+(\alpha-1)T\le G+T$。前面片段的子集和含 $0,T$，最大相邻间隙若至多 $G$，并上其向右平移 $l$ 的副本后仍至多 $G$。由空集开始归纳，切开后的子集和至少有 $A/G$ 个值。一次拆段的两个片段长为 $p,q$ 时，新子集和包含于原集合与其分别向右平移 $p,q$ 的三份并中，故得 (6)。
+
+另一个直接估计是从 $T_{\rm new}\le\alpha T+G$ 得到，若有 $s$ 个原段，则
+$$
+             s+1\ge \log_\alpha(1+(\alpha-1)A/G).               \tag{7}
+$$
+仅证明段数发散，不能反映生成指数所需的位数。下面改用 (6)。
+
+## 5　共享中间量的整数线性电路
+
+**统一编码。** 先写入两个字面块，再给有向无环图。唯一输入的数值为 1。每个节点取所有来边的「源值乘带符号整数边权」之和，计算精确，不截断。常数由输入 1 的来边实现。最后列出按顺序使用的块名及指数输出编号，允许复用同一输出，次数须为正。深度 $d\ge1$ 为输入至输出最多经过的边数。允许负系数，也允许整段复用某个共用表生成的指数。
+
+可用自定界二进制整数表示计数、端点编号、绝对值，另加符号位。令 $S$ 为总位数。下界只要求每个段至少一位，每个非零边权 $c$ 至少付 $q(c)=1+\lfloor\lg |c|\rfloor$ 位，块按字面付费。也给出块免费时的界，以下令
+$$
+                 N=1+s+\sum_{e}q(c_e)
+$$
+为不计块费及编号的费用，删去零边和无用节点。设 $u_i$ 为输出序列，允许同一节点在序列内出现多次。
+
+**计数引理。** 对任一事先选定的输出位置集合 $I$，当同一节点至多作为一次输出时，
+$$
+ \lg\#\left\{\sum_{i\in I}\epsilon_i u_i : \epsilon_i=0,1\right\}
+                     \ll_d N^{d/(d+1)} .                         \tag{8}
+$$
+对有重复输出的情形，如果把来边直接复制会多付费用，故先合并到同一节点的选择数。所得到的末层选择数可能在 $[0,s]$，以下单独处理。
+
+### 5.1　先证各输出只用一次的情形
+
+设每个节点最多标为一次输出，允许内部节点亦为输出。按最长输入路径长度给节点分层，沿每条边层号严格增加，可跳层。令 $R_0=N^{1/(d+1)}$，以终点在第 $j$ 层的边权位数是否大于 $T_j=R_0^{d+1-j}$ 为标准分成大边与小边。每层的大边数至多 $N/T_j=R_0^j$。标记每条大边的终点，另标记源。对标记点 $v$，记 $B_v$ 为从 $v$ 只经小边到达所选输出的路径权积之和，允许长度零的路。
+
+知道这些整数就能重建目标和。对每条从源到所选输出的路径，按最后一条大边分组。有大边时，该组的和是「该边起点的已算数值」乘该边权再乘其终点的 $B_v$。无大边时直接取源的 $B_v$。全部相加即得结果，符号相消不会增大所需记录数。
+
+第 $j&lt;d$ 层的每个标记点（源取 $j=0$），其小边后缀路的权积的绝对值至多 $2^{d R_0^{d-j}}$。至多有 $(N+1)^{d+1}$ 条路。因此每一 $B_v$ 只需 $O_d(R_0^{d-j}+\lg(2N))$ 位。第 $d$ 层的标记点只需一位。将各层相加，得到 $O_d(R_0^d+R_0^{d-1}\lg(2N))=O_d(R_0^d)$，证毕。
+
+### 5.2　重复输出的真实费用
+
+重复使用一个节点 $u$ 共 $s_u$ 次，末层选择数有 $s_u+1$ 种可能，不能把它当一位。上述证明对第 $j&lt;d$ 层已允许额外的 $\lg(2N)$ 位，因此只需修改最后一层的记录费用并重新平衡阈值。置 $F=\lg(2+s_{\max})$，其中 $s_{\max}$ 是同一节点被选作输出的最大次数。取
+$$
+        Z=(N/F)^{1/(d+1)},\qquad T_j=F Z^{d+1-j}.
+$$
+此时每层标记点至多 $Z^j$，小边后缀的对数权积至多 $dF Z^{d-j}$，第 $d$ 层每点至多 $O(F)$ 位。故 (8) 对重复输出应改成
+$$
+ \lg\#\left\{\sum_{i\in I}\epsilon_i u_i : \epsilon_i=0,1\right\}
+                \ll_d N^{d/(d+1)} F^{1/(d+1)} .                 \tag{9}
+$$
+事实上 $Z^{d-1}\lg(2N)\ll_d F Z^d$。额外的 $F$ 无法仅以末层不同编号来消除，见 §6。
+
+### 5.3　由覆盖反推生成代价
+
+将输出位置分为使用 $U$ 和使用 $V$ 的两组。各自取子集和后乘 $a,b$ 再相加，一定包含全部 $\mathcal S$，即使两组共用内部节点或者有同一输出也给出上界。因而当 $b&lt;\lg(P/m)$ 时
+$$
+ Z_*=\max\{0,\lg(A/(3G))\},\qquad
+              N\gg_d Z_*^{\,1+1/d}/F^{1/d}.                     \tag{10}
+$$
+对任意付费方式，$N$ 至少为常数乘 $Z_*^{1+1/d}/(\lg(2+Z_*))^{1/d}$，因为 $F\le\lg(2+N)$，可先分出 $N&gt;Z_*^2$ 的情形。若 $b\le K^{1-\xi}$，$\xi&gt;0$ 固定，则 $Z_*\gg_\xi \lg K$。两块若计字面费用，直接分 $b\ge\sqrt K$ 和 $b&lt;\sqrt K$ 两支即可得到 §1 的下界。无需固定两块本身或系数的大小、符号与数目。
+
+同样结论允许多于两种字面块且块数不固定，此时总费用记作 $S$。若 $S\ge\sqrt K$ 已足够。否则直接给每个输出的选择系数乘以相应块长 $a_i\le S$，一开始就以 $S+1$ 代替 $N$。§5.1 末层每个独立位置仍只有两种取值 $0,a_i$，其他层记录费用增加 $O(\lg(2S))$。有重复且同一输出可用于不同块时，末层每个节点的选择和至多 $S^2$，在 §5.2 取 $F=3\lg(2S)$。因此两种模型下对总费用 $S$ 的下界均保留。
+
+## 6　子集和计数这一步的量级
+
+以下仅说明 (8)、(9) 作为指数电路计数引理的精度，不是整数圈构造。
+
+给定 $d$ 和大整数 $t$，取 $h=t^d$。从 1 开始依次生成 $2^j$，$0\le j&lt;h$，按 $j$ 的 $d$ 位 $t$ 进展开，从高到低逐位分支。第 $i$ 层已有 $t^i$ 个前缀节点，从父节点到该节点的边权是 $2^{v t^{d-i}}$，$v$ 为新添数位。每层费用 $O(t^{d+1})$。全部编号代价 $O_d(t^d\lg t)$，独立使用这 $h$ 个输出各一次即可给出 $2^h$ 个子集和。
+
+允许重复输出时，改成生成 $t^j$，把边权相应改成 $t^{v t^{d-i}}$，每层费用 $O(t^{d+1}\lg t)$。每个末节点调用 $t-1$ 次，即使按统一二进制编号逐次付费，合计也只需 $O_d(t^{d+1}\lg t)$。子集和恰好覆盖 $[0,t^h-1]$ 全部整数，个数的对数为 $h\lg t$。这与 (9) 在 $F\asymp\lg t$ 时同阶。故要在可复用末端模型中去掉对数损失，必须使用覆盖以外的算术条件或另给更紧的结构约束。
+
+## 7　小费用时钟的间隔
+
+由 §3 对任一固定 $0&lt;\delta&lt;1$，若 $b+r\le K^{1-\delta}$，则
+$$
+                     R\ll_{\delta,\sigma,C} K^{1-\delta}.
+$$
+确实，取 $\epsilon=(1-\delta)/2$，在 $R&lt;K^\epsilon$ 支已成立，否则用 §3。若另有 $m\gg K^2$，结合 (2) 得
+$$
+            cK^{-3}\le \frac AK-\alpha\ll K^{-2-\delta}.         \tag{11}
+$$
+下界用 $R\ge c_1$ 及 $m\le CK^2$。两只这样的圈若 $K&#x27;\ge K$ 且 $A&#x27;/K&#x27;\ne A/K$，则
+$$
+               \frac1{KK&#x27;}\le\left|\frac AK-\frac{A&#x27;}{K&#x27;}\right|
+                      \ll K^{-2-\delta},
+ \qquad\text{故}\quad K&#x27;\gg K^{1+\delta}.
+$$
+于是 $K\le X$ 的这些候选只出现 $O_\delta(\log\log(3X))$ 个不同有理时钟，隐常数还依赖峰谷界。这里按相同有理数合并，不能直接改成同样多个 $K$。若只要求费用为固定对数幂，则由 (3) 和每个幂段至多贡献一个周期内的内部因子、每个段间接缝至多贡献 $\ell$ 个因子，还可直接写成
+$$
+          R\ll b+r\lg K,\qquad
+          K&#x27;\gg \frac{K^2}{(\lg K)^{O(1)}}                       \tag{12}
+$$
+（第二式对不同有理时钟，仍要求 $m\gg K^2$）。第一式由 $p(\ell)\le a+b+r\ell$ 立即推出。
+
+## 8　范围和缺口
+
+在近临界稀疏扰动的公开记录使用的双边峰谷时钟参数下，若是在原映射上取得 $Q=1$，第 2、3 节便给出线性费用。公开记录构造的是改动后的映射，它不必给同字入口差的 $2^\ell$ 整除性。反过来，单纯知道 $\Delta=O(1/K)$ 与 $m\le CK^2$ 仍缺少 $R\gg K$。此时只保留第 4、5 节不依赖该下界的结论。
+
+共同电路计费覆盖整数线性组合。若某条规则能用一个符号输出任意长整数，或允许任意深度、任意乘法、除法及递推迭代，本稿没有将它换算成同样的位长下界。第 2 节的低值因子法对无深度限制的二元拼接直线文法仍然适用。上述结果没有证明峰谷条件本身能给出短描述上界。
+
+
+## 1　逐项核验
+
+### 1.1　日期和接缝
+
+对一条本原奇偶字，日期状态互异，因为同状态的确定性后继给出更短周期。反过来，若奇偶字是较短字的幂，短字的仿射映射斜率是 $3^w/2^c\ne1$，任一正次迭代的固定点仍是同一个固定点。故原稿用本原字长计状态没有遗漏。每步至多放大两倍，$A_0\ge\lg(P/m)$，结合 $A\le2K$ 使全字的重复数为 $O_\sigma(1)$。低值日的数目除掉这项常数后，仍为 $\gg_\sigma R$。奇偶字相同的长 $\ell$ 前缀给出 $2^\ell$ 整除入口差，因此在 $x\le Y&lt;2^\ell$ 内确实互异。若沿用与本原根边界无关的一份分块，在全字内选取每种状态的一个出现即可。
+
+原稿 (4) 中间串按标签计，即使两个标签写成相同字或不可唯一解码，也给上界。若窗口碰到多份同一块，首尾两份截段和中间完整串的记录仍成立。$f(0)=1$ 已覆盖只有一条接缝的情形。由 (3) 有 $R\ge K^\epsilon$ 且 $b&lt;c_\sigma R/4$ 时 $\ell\le3\lg K+O(1)$，因而 $\lambda^\ell\gg K^\epsilon/\ell^2$，可取 $\lambda\ge2^{\epsilon/4}$。§3.2 给定偏移后，即使第一块只有后缀，读到下一边界时也消耗一次换型记号。补零不会改变窗口。由 $2b(\ell+1)2^{\ell\mathcal H(\eta)}=o(R)$ 及每条缝至多落入 $\ell$ 个所取窗口，换型下界成立。拼接文法的接缝论证另计循环切口即可，$\ell=1$ 的两种终端由常数项处理。
+
+§3.3 的回访证明也成立。这里 $\ell\to\infty$ 可直接由互异日期数及 $Y\gg K$ 得到。一次回访的首尾修剪只改变有界个奇步，平均奇重偏离固定量。将两个等长标签等概率抽取只是给每串同样的计数权。四次矩后对 $j\gg\ell$ 求和得到 $O(1/\ell)$，与 $2^{\lceil\ell/2\rceil+1}=O(K)$ 相配。下文给出不要求回访密度的替代证明。
+
+### 1.2　覆盖及共享电路
+
+对移位块 $Z$，固定点 $F_Z/D_Z$ 可以为负，仍能按指定仿射分支计算。若读完长度 $l$ 的周期片段后移位块为 $Z&#x27;$，则固定点到达 $F_{Z&#x27;}/D_Z$，由两个仿射复合循环换位及固定点唯一性得到。故
+$$
+ 2^l(D_Z x&#x27;-F_{Z&#x27;})=3^{w_l}(D_Z x-F_Z).
+$$
+这里 $w_l$ 是片段奇重，没有假定实际圈在片段外仍继续这个周期。若片段短于一块，用 $l\le b$ 即可。否则右侧为零将给出长度至多 $b$ 的整数回返，与 $b&lt;\lg(P/m)$ 矛盾。由 $|D_Z|\le3^b,\ 0\le F_Z\le3^b$ 得 $l\le\alpha b+\lg(x+1)$。从最低日切开后，前段长度和为 $t$ 则新长度 $\le G+t$，并上平移副本时空隙至多 $G$。回到原段时，两片同取和同不取均已在原集合里，另两种选择各需一份平移。因此 (6) 中的 3 足够，旋转和切口不要求额外共享输出。
+
+原稿 (8)–(9) 按**最后**一条大边而非首条分组，使落到同一标记点的全部前缀都能复用同一个后缀整数。内部节点也作输出时须含零长度路，原稿已计入。删去零边后路径数至多 $(N+1)^{d+1}$，重复输出至多再乘 $s\le N$。在末层用 $s_u+1$ 个选择，不把它当成一次布尔选择。跨层、平行边和负权都不破坏这些界。§5.3 先分块名计数时乘法上界没有独立性要求。若使用不同块长而在末层直接计权，标记点的终值已由编码固定，单用时两个可能值即可，复用时至多 $1+S^2$。因此原稿的两种推广均通过。
+
+§6 前缀树第 $i$ 层边权的总位数至多 $O(t^i+t^{d+1}\lg B)$，其中 $B=2$ 或 $t$。前者末层生成二进制位值，后者每种重复 $t-1$ 次生成完整的 $t$ 进制数。计入编号后都与各自的引理同阶。不能据其顺序、奇重或最低值推出真实闭圈。§7 时钟比较使用约分前分母给出较弱但有效的间距，按不同有理数各挑最小的 $K$ 再排序即可。相同有理数上的不同 $K$ 仍需另计。
+
+
+
+## 4　编号写入时的无深度下界
+
+这一节只保留字面块表、逐段调用和原稿 (6)。设 $S$ 为完整位长，块表中每个字面块按其长度付费。段调用显式写出块编号 $i$ 和指数输出编号 $j$，同一对编号对应固定段长。每个编号的逐次费用至少为常数倍 $\lg(1+i)$ 或 $\lg(1+j)$，编号从 1 起。两块时块名只占一位，输出节点即使数值相同也可以有不同编号。内部数值的生成可以有任意深度。则在原稿 (1) 下
+$$
+                        S\gg_\sigma\lg K\,\lg\lg K . \tag{F}
+$$
+
+写 $L=\lg K$。若 $S&gt;L^2$ 已足够，否则所有块长至多 $L^2$，故 $b&lt;\lg(P/m)$，且 $G\ll_C L^2$。原稿 (6) 不要求恰好两种块，因为其片段论证只用了最大块长。于是
+$$
+                 \lg|\mathcal S|\ge L-O_C(\lg L).
+$$
+两个编号都小于 $L^{1/3}$ 的编号对至多 $L^{2/3}$ 种，每对出现至多 $S$ 次，选择子集时只须记下本对被选的次数。它们合计只贡献 $\le L^{2/3}\lg(1+S)=o(L)$ 位对数容量。其余每次调用至多增加一位容量，因而至少有 $L-o(L)$ 次这样的调用。它们逐次至少付 $\gg\lg L$ 位，得 (F)。即使逐次使用的是固定的一一对应二元码而非自然顺序编号，同样可将总码长短于 $(\lg L)/3$ 的编号对视作小类，因为这样的码字至多 $2L^{1/3}$ 个。
+
+单看覆盖，(F) 的量级也能达到。令 $H=2^d$，用原稿 §6 的二叉前缀树生成 $2^j$，$0\le j&lt;H$。每层权值位长总和 $O(H)$，所有编号的总位长 $O(H\lg H)$，因此子集和可覆盖 $[0,2^H-1]$。这仅说明覆盖要求下可以取深度 $\lg H$ 和总成本 $O(H\lg H)$。若允许默认取上一节点、默认按生成顺序调用，一串 $H-1$ 次翻倍就能以 $O(H)$ 位提供同样的位值。后一个编码不满足 (F) 的绝对编号条件。原稿固定深度界不依赖该条件。
+
+## 5　适用边界
+
+整数入口、确定后继和圈上单射是 §2 两向递推的共同输入。换成指定字的非整数有理圈时，即使形式仿射恒等式保留，也不能从同余直接得到 $[1,X]$ 内唯一的有理数。若只要求高点与低点之间的一段整数轨道，向前平移可能离开所计集合，向后也可能没有前驱，不能据此拿到 (A)。稀疏修改映射时须重新证明同字的首尾整除性。最后，$m\le CK^2$ 与 $\Delta=O(1/K)$ 只推出 $R=O(K)$，从这两个上界不能启用 (E)，也不能据之排除任何未满足 $R\gg K$ 的候选。</p>
+<h2>Limitations</h2><p class="plain">候选圈必要条件；不构造满足真峰的原整数圈，也不推出圈不存在。理论计数的有限对数区间核验方法与适用边界见正文；无外部同行评议。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cycles · grammar</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/affine-powers-and-skolem/record.json" class="">https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/affine-powers-and-skolem/record.json ↗</a><a href="https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/cycle-drawdown-identity/record.json" class="">https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/cycle-drawdown-identity/record.json ↗</a><a href="https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/hd0l-cycle-hit-dates/record.json" class="">https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/hd0l-cycle-hit-dates/record.json ↗</a><a href="https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/morphic-shift-minors/record.json" class="">https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/morphic-shift-minors/record.json ↗</a><a href="https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/sparse-integer-map-cycles/record.json" class="">https://github.com/Esythium/math/blob/ceff1f25cf682c9aa983bdf2aebf7ba3273f3171/docs/research/arithmetic-observations/sparse-integer-map-cycles/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:53:04Z">2026-12-28T02:53:04Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b93e1a73376682b838d3421304d66e27ba511426d5f5a2dd75a4c301d4e1769c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
