@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unshifted-Step Weighted Comparisons and a Logarithmic Barrier · Esythium</title>
+<meta name="description" content="Current 保留全网格有理点均方、真素数支撑、单点矩首项及仿射和非零差带扭转测试，构造无平移段 Q=⌊Ll^σ⌋（0≤σ&lt;1）正比例失败。§7.2 修订版成对相反符号去掉频率零项；给质量、网格迹和有限检验。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-unshifted-steps-weighted-comparison-logarithmic-barrier/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Unshifted-Step Weighted Comparisons and a Logarithmic Barrier</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:39:46Z">2026-12-28T04:39:46Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">保留全网格有理点均方、真素数支撑、单点矩首项及仿射和非零差带扭转测试，构造无平移段 Q=⌊Ll^σ⌋（0≤σ&lt;1）正比例失败。§7.2 修订版成对相反符号去掉频率零项；给质量、网格迹和有限检验。</p>
+<h2>Assumptions</h2><p class="plain">L=log(3X), l=1+log L，偶数中心在[X,2X]。沿用本原 Dirichlet 临界线、显式公式、上筛及真实两窗物理比较。各指定公差、任意平移公差段、预设频率清单的条件分别见证明。</p>
+<h2>Basis and argument</h2><p class="plain">## 6　为何不能仅靠同样的均方与上界输入去掉整个 $l$
+
+本节重新定义构造用的 $g,Q,H,K$。固定 $0\le\sigma&lt;1$，取正数 $\tau,\kappa$ 使
+$$
+           s_*=\sigma+\tau+\kappa&lt;\alpha&lt;\beta&lt;1.
+$$
+置
+$$
+   Q=\lfloor L l^\sigma\rfloor,\quad
+   H=\lfloor L l^\tau\rfloor,\quad
+   K=\lceil QH l^\kappa\rceil,\quad
+   g=\prod_{p\le\sqrt L}p,\qquad h_m=g m,\quad 1\le m\le Q .
+$$
+则 $K\asymp L^2 l^{s_*},\ g=X^{o(1)},\ B(g)\asymp l$。将证明存在同一张表 $0\le a_n\le2\Lambda(n)$，仅在 $[1,2X]$ 内改动，满足 H 稿 (H1) 的全部网格条件，且在至少 $c_\sigma Q$ 枚公差上，分别有起点 $N_m^*$，使 $N_{mj}=N_m^*+h_mj\in[X,2X]\cap2\mathbb Z$、$1\le j\le H$，并且
+$$
+   \frac1H\sum_{j\le H}\frac1{X B(N_{mj})}
+     \sum_{N_{mj}/3&lt;n&lt;2N_{mj}/3}a_n a_{N_{mj}-n}=o(1).
+ \tag{T13}
+$$
+这里 $H B_*/L\to\infty$。按 H 稿的记号，
+$$
+       \mathcal T_V(a,N)=\frac{J_0(a,N)-J_u(a,N)}{B(N)}-c_* .
+$$
+由固定高度 §2，$n+n&#x27;=\ell N,\ \ell\ge2$ 时至少一个对数偏离不小于 $\log2$，核非正。$\ell=1$ 时正部只在 $N/3&lt;n&lt;2N/3$，且含分母的核为 $O(1/X)$。$J_u/B(N)=o(1)$ 仍由 $a_n\le2\Lambda(n)$ 及原上筛得出。因此 (T13) 给两窗同时通过的比例为 $o(1)$，并有两种 $\mathcal T_V(a,N_{mj})$ 的均值都至多 $-c_*+o(1)$。相对于同一 $P(N)&gt;0.0704$ 的零相位误差也不趋于零。
+
+### 6.1　将多种方向分给彼此不交的单位类
+
+取 $\mathcal Q=\{q\text{ 为素数}:l^\alpha\le q\le l^\beta\}$，这些 $q$ 皆为 $g$ 的奇素因子。令 $\mathcal M$ 为 $m\le Q$ 中至少有一个 $q\in\mathcal Q$ 整除者，任选一个这样的因子记为 $q(m)$。由 Mertens 估计，$\sum_{q\in\mathcal Q}1/q\to\log(\beta/\alpha)&gt;0$。按 $m$ 平均，$\sum_{q\in\mathcal Q}\mathbf1_{q\mid m}$ 的二阶矩有界，一阶矩有正下界，因为 $|\mathcal Q|^2=o(Q)$。故 $|\mathcal M|\gg_\sigma Q$。
+
+每个 $q$ 独立取 $c_q\bmod g$，模 2 为零，模各奇素数为独立均匀的非零类。取 $N_q$ 为 $c_q$ 类中 $[1.247X,1.253X]$ 内的一个整数，选取只依赖 $c_q$。在 §9 的强化中会指定更具体的取法。对 $m\in\mathcal M$ 取 $N_m^*=N_{q(m)}$，则所有 $N_{mj}\in[1.245X,1.255X]$ 对充分大 $X$ 成立。写
+$$
+     \mathcal R_q=\{r\bmod g:(r,g)=(c_q-r,g)=1\}.
+$$
+在 $\mathcal R_q$ 中，按 $r\leftrightarrow c_q-r$ 反射配对。只保留不同类构成的对，且两类都不属于任何其他 $\mathcal R_{q&#x27;}$。这样全部保留的对不相交。给定 $c_q$，每个原有的不同类对被删去的概率至多 $O(l^{\beta-1})$，因为对固定单位 $r$，
+$$
+         \Pr(r\in\mathcal R_{q&#x27;})
+             =\prod_{2&lt;p\mid g}(1-1/(p-1))\ll 1/l .
+$$
+自配类至多两个，对每个中心的单类原配对总重至多 $O((X/g+1)L^2)=o(X)$。
+
+### 6.2　块内成对的相反符号
+
+取固定光滑 $0\le w\le1$ 支撑在 $(0.38,0.9)$，在 $[0.41,0.85]$ 上为 1。取固定小数 $0&lt;\varepsilon&lt;1/8$，$\psi\in C_c^\infty(0,1)$，$0\le\psi\le1$，在 $[\varepsilon,1-\varepsilon]$ 上为 1。每个保留的对任选一侧为左，写
+$$
+       n=r+g u,\qquad n&#x27;=N_q-r-g v .
+$$
+对这个类对取一个均匀的偏移 $c\in\{0,\ldots,K-1\}$。每个块号 $b_0\in\mathbb Z$ 取一个均匀的单独模 $q$ 类，剩下 $q-1$ 个类任意划成两两配对。每对赋予一个独立公平符号，在两类上分别取此符号及其相反数，在单独类上取零，得到函数 $Z_{b_0}$。只需实际支撑所用的有限块。对左、右端，分别以
+$$
+ \begin{aligned}
+   &amp;1+w(n/X)\,\psi((u-c)/K-b_0)Z_{b_0}(u\bmod q),\quad
+                 b_0=\lfloor(u-c)/K\rfloor,\\
+   &amp;1-w(n&#x27;/X)\,\psi((v-c)/K-b_1)Z_{b_1}(v\bmod q),\quad
+                 b_1=\lfloor(v-c)/K\rfloor
+ \end{aligned}                                                   \tag{T14}
+$$
+乘原权 $\Lambda$。其他位置保持不变。左右用同一份 $Z$，不同类对、不同块及不同类内配对的符号相互独立。
+
+对 $m\in\mathcal M,\ q=q(m)$，若 $n+n&#x27;=N_{mj}$ 且两端在中央区间，则 $u-v=mj$，故 $u\equiv v\bmod q$，$|u-v|\le QH=o(K)$，且 $w=1$。只要同一块、都在 $\psi=1$ 的平台上、模 $q$ 类未单独留下，两乘子的积就为零，对所有符号实现同时成立。由随机偏移和单独类选择，失败概率 $\ll\varepsilon+QH/K+1/q$。
+
+中央原有配对除了基素数整除 $g$ 的真幂以外都落在模 $g$ 的单位类中，故属于上述反射配对。真幂例外的总重对每个中心 $\ll L^4$。对其余配对，先条件于 $c_q$，给每个有序对标出自配、被删或块内条件失败等事件。以 $4\Lambda(n)\Lambda(n&#x27;)$ 乘事件指标为上界，与最后符号无关。由上面的失败概率及二元上筛
+$$
+      \sum_{N/3&lt;n&lt;2N/3}\Lambda(n)\Lambda(N-n)\ll X B(N),
+$$
+得到 (T13) 左端对 $m\in\mathcal M$ 的平均，具有一个不看最后符号的非负上界，期望 $\ll\varepsilon+o(1)$。因此可用常数倍此量使失败概率低于 $1/4$。下面会同时满足 (H1) 的条件，最后再让 $\varepsilon$ 缓慢趋零。
+
+## 7　把全网格迹降为少量非负质量
+
+### 7.1　网格正交与粗界
+
+只需在最终选符号时控制未乘外部端权的改变量 $a_n-\Lambda(n)$。构造中的 $w,\psi$ 保留。把左端和右端分为两组。每组中每个符号对应一个多项式 $V_i(\theta)=\sum_{n\in I_i}v_n e(n\theta)$，$\lvert v_n\rvert\le\Lambda(n)$，不同 $I_i$ 不交。每个 $I_i$ 含至多 $K$ 项，落在单一模 $g$ 类的一个长度 $K$ 的下标块内。以下对两组分别证明相同的界。定义
+$$
+  \Omega=\{\theta:\|b\theta\|\le b\Delta\},\qquad
+  A=\sum_i\int_\Omega |V_i(\theta)|^2\,d\theta .
+$$
+整数 $1\le b\le X$，$\Delta\ge1/X$，只考虑 $b\Delta\le1/2$。目标是在取到合适的 $c_q$ 后，对所有其余偏移、配对选择，同时有某个固定 $\gamma&gt;0$ 使
+$$
+               A\ll_{\varepsilon} X b\Delta L^2 l^{-\gamma}.
+ \tag{T15}
+$$
+
+记 $h&#x27;=(b,g),\ d=b/h&#x27;,\ \lambda=g/h&#x27;,\ \xi=\lambda b\Delta$。每个 $|V_i(\theta)|^2$ 只依赖 $x=g\theta\bmod1$。$\mathbf1_\Omega d\theta$ 在 $x$ 上的密度为
+$$
+        \lambda^{-1}\#\{j\in\mathbb Z:|dx-j|\le\xi\}.
+$$
+因 $\theta=(x+k)/g$ 时 $dk$ 模 $\lambda$ 均匀。端点歧义不影响积分。若 $\xi\ge1/4$，密度 $\ll b\Delta$，全圆正交即给 $A\ll X b\Delta L$。否则只剩 $\lambda^{-1}\mathbf1_{\|dx\|\le\xi}$。
+
+先用 $C\xi\mathcal F_{\lfloor1/(2\xi)\rfloor}(dx)$ 放大此指标函数，$\mathcal F$ 为标准 Fejér 核。只有块内差 $gdj$、$|j|\le\min(K/d,1/\xi)$ 能出现。由支撑不交、$\sum_{n\le2X}\Lambda(n)^2\ll XL$ 及非零差二元上筛 $\ll X B(gdj)$，有
+$$
+   \frac{A}{X b\Delta L^2}
+          \ll L^{-1}+\frac{l^2}{L^2}\min(K/d,1/\xi).
+ \tag{T16}
+$$
+故在 (T15) 中只剩 $d\le l^8,\ \xi\le l^8/K$。
+
+### 7.2　成对相反的符号如何去掉频率零项
+
+固定 $0\le r&lt;g$，定义复三角多项式 $F_r$ 和非负函数 $W_K,P_{q,r}$
+$$
+ \begin{aligned}
+  F_r(y)&amp;=\sum_u \Lambda(r+gu)w((r+gu)/X)e(uy),\\
+  W_K(y)&amp;=K(1+K\|y\|)^{-4},\\
+  P_{q,r}(x)&amp;=\frac1q\sum_{k=1}^{q-1}
+                   (W_K*|F_r|^2)(x+k/q).
+ \end{aligned}
+$$
+第一行只取正整数 $r+gu$。逐点有
+$$
+             \sum_i |V_i(\theta)|^2
+              \ll_\varepsilon\sum_{q\in\mathcal Q}
+                         \sum_{r\in\mathcal R_q}P_{q,r}(g\theta).
+ \tag{T17}
+$$
+右端 $\mathcal R_q$ 取的是删去重叠类之前的集合。
+
+确实，单一类的单一块内，按模 $q$ 先聚合系数为 $z_j$，则配对后的平方和
+$$
+       \sum_{\{i,j\}\text{ 配对}}|z_i-z_j|^2
+          \le2\sum_j |z_j-\bar z|^2
+          =\frac2q\sum_{k=1}^{q-1}
+                               \left|\sum_j z_j e(jk/q)\right|^2 ,
+$$
+其中 $\bar z=q^{-1}\sum z_j$。右端变换恰为块内多项式在 $x+k/q$ 的值。对于 (T14) 的右端，$v$ 是该类正向下标的反向平移，重标号及相位常数不影响平方和。
+
+再对各块求和。对任意有限列 $a_u$，$F(y)=\sum a_u e(uy)$，由 Fourier 反演及块号正交，
+$$
+ \begin{aligned}
+ &amp;\sum_b\left|\sum_u a_u\psi((u-c)/K-b)e(uy)\right|^2\\
+ &amp;=\int_0^1\left|\sum_{j\in\mathbb Z}\widehat\psi(t+j)
+            e(-c(t+j)/K)F(y+(t+j)/K)\right|^2dt\\
+ &amp;\ll_\varepsilon \int_{\mathbb R}
+        (1+|t|)^{-4}|F(y+t/K)|^2\,dt
+       \ll_\varepsilon (W_K*|F|^2)(y).
+ \end{aligned}
+$$
+这里 $\widehat\psi(t)=\int\psi(u)e(-tu)\,du$，第三行用 Cauchy 和快速衰减。反向平移用反向窗即可。合并两步得到 (T17)，特别是每个 $q$ 没有 $k=0$ 的项。
+
+当 $\|x-x&#x27;\|\le1/K$ 时，$P_{q,r}(x&#x27;)\asymp P_{q,r}(x)$，由 $W_K$ 直接可见。因此 $\xi&lt;d/K$ 时，积分可放大到 $\xi=d/K$ 再乘 $O(\xi K/d)$，每个小区间单独比较。对其余宽度取二幂上邻，只需同时考虑
+$$
+        1\le d\le l^8,\qquad
+        \xi=2^j d/K,\quad j\ge0,\qquad \xi\le 2l^8/K .
+ \tag{T18}
+$$
+
+### 7.3　总质量和单类质量
+
+对 (T18) 中的 $q,d,\xi$，记
+$$
+       A_r=\frac1{X L^2\xi}\int_{\|dx\|\le\xi}P_{q,r}(x)\,dx.
+$$
+以下两个界的常数不依赖 $q,d,\xi,r$。第一式只要求单位类，第二式可计入所有类。
+$$
+ \boxed{\qquad
+   A_r\ll l^C/\varphi(g)\quad((r,g)=1),\qquad
+   \sum_{r\bmod g} A_r\ll 1+\mathbf1_{q\mid d}\frac{l K}{dL^2}
+                        =:T_{q,d}.
+ \qquad}                                                          \tag{T19}
+$$
+
+**单类。** 在 $[1,2X]$ 中对单一单位类有
+$$
+ \begin{aligned}
+     \sum_{n\equiv r\bmod g}\Lambda(n)&amp;\ll (X/g) B(g),\\
+     \sum_{n\equiv r\bmod g}\Lambda(n)\Lambda(n+gj)
+                       &amp;\ll (X/g) B(g)^2 B(|j|),\qquad j\ne0 .
+ \end{aligned}
+ \tag{T20}
+$$
+第二行只取两个端点都在区间的项。沿用 (N14) 的一元、二元上界筛，对长度 $O(X/g)$ 的整数下标筛线性式 $r+gu,r+g(u+j)$。$p\mid g$ 时不禁任何类，否则只有 $p\mid j$ 时两类合为一类。与全维筛积的比在这两组素数上分别至多 $B(g)^2$ 和 $O(B(|j|))$。更明确地，在 $p\nmid g$ 处用 $1-2/p\le(1-1/p)^2$，碰撞时 $1-1/p$ 的相对费用为 $(1-1/p)^{-1}$。按 (N14) 取平方筛除数上限 $D_0=\lfloor(X/g)^{1/16}\rfloor$，筛限 $(X/g)^{c_2}$，$c_2$ 为充分小的固定正数。全部取整费用 $\ll D_0^6$，截断至少留下未截断逆筛积的一半，依据是 $\sum_{p\le (X/g)^{c_2}}2(\log p)/p\ll c_2\log(X/g)$。因 $\log(X/g)\asymp L$，小于筛限的端点、真幂及余项均足够小。
+
+分段两次积分给 $|\widehat W_K(j)|\ll (1+|j|/K)^{-2}$，导数跳跃与二阶导数的绝对积分总共 $O(K^2)$。在卷积展开中用 (T20) 和 $\sum_{1\le j\le Z}B(j)\ll Z$，得
+$$
+         \|P_{q,r}\|_\infty\ll (X/g)(L l+K l^2).
+$$
+这足够得到 (T19) 的第一式。
+
+**总量。** 由剩余类正交，$\sum_{r\bmod g}|F_r(y)|^2\,dy$ 是 $|S(\theta)|^2\,d\theta$ 在 $y=g\theta$ 上的推前，其中 $S(\theta)=\sum\Lambda(n)w(n/X)e(n\theta)$。取 $M=2X$ 及固定端权 $w(2\,\cdot)$，按短列稿 §2 写成 $S=U+W$。这里 $W$ 是主弧模型，与 $W_K$ 不同。
+
+用卷积核的近带和各二幂尾带，因 $\xi\ge d/K$，只需估计 $\eta\asymp 2^j\xi$、$j\ge0$ 时
+$$
+    \frac1q\sum_{k=1}^{q-1}
+        \int_{\|gd\theta-dk/q\|\le\eta}|S(\theta)|^2\,d\theta
+          \ll X L^2\eta+\mathbf1_{q\mid d}Xl .
+ \tag{T21}
+$$
+各带乘 $O(2^{-3j})$ 后可和。若 $q\mid d$，$U$ 部分用 (D4) 零心上界，$s=g,\ d/\eta\ll K$。若 $q\nmid d,\ q\eta\le1/2$，平移弧几乎不交，扩大成 $\|qgd\theta\|\le q\eta$ 后仍有前因子 $1/q$，同样适用 (D4)。若 $q\nmid d,\ q\eta&gt;1/2$，逐点覆盖次数除以 $q$ 为 $O(\eta)$，全圆二范数足够。
+
+对 $W$，固定平方自由主弧分母 $c$ 和偏移 $u$，置 $t=c/(c,gd)$。既约分子乘 $gd$ 后均匀覆盖模 $t$ 的单位分子。关键在于 $q\mid g$，故 $(t,q)=1$。将半宽放大为 $\rho=\eta+gd|u|$。若 $t&gt;1$，对分子及 $k$ 平均的命中比例至多 $O(\rho\,t/\varphi(t))$。确实 $q\mid d$ 时，非零单位分子只能落在 $O(t\rho)$ 个格点。若 $q\nmid d$，模 $qt$ 的分子由中国剩余定理互异且不为零，至多 $O(qt\rho)$ 个，除以 $q\varphi(t)$ 即得。$t=1,\ q\nmid d$ 时仍因 $k\ne0\bmod q$ 只有 $O(\rho)$ 的平均；$t=1,\ q\mid d$ 才额外付 1。
+
+使用
+$$
+      \sum_{c\le M^{1/8}}\frac c{\varphi(c)^2}\ll L,\qquad
+      \sum_{c\mid gd}\frac{\mu_{\rm Mob}(c)^2}{\varphi(c)}
+                           =B(gd)\ll l,
+$$
+以及固定光滑端权的 $\int |V_w(u)|^2du\ll X$、$\int |u|\,|V_w(u)|^2du\ll1$，得主弧贡献
+$$
+        \ll (X\eta+gd)L+\mathbf1_{q\mid d}Xl .
+$$
+由 $g K\le X$ 可吸收 $gd$，故 (T21) 成立。取近带和尾带相加后除以 $X L^2\xi$，再用 $\xi\ge d/K$ 即为 (T19) 第二式。这里对 $U$ 调用的是原素数的零心上界，没有假设改造过的权已经满足 (H1)。
+
+## 8　同时选取所有单位类和符号
+
+### 8.1　对反射配对集合取高阶矩
+
+对固定 $k\ge1$，任意模 $g$ 单位元 $r_1,\ldots,r_k$，允许重复，按 $c_q$ 取概率，有
+$$
+ \Pr(r_i\in\mathcal R_q\ \forall i)
+   \ll_k l^{-k}\prod_{1\le i&lt;j\le k}B((r_i-r_j,g)).
+ \tag{T22}
+$$
+约定 $(0,g)=g$。在每个 $2&lt;p\mid g$ 上，设 $\nu_p$ 为不同 $r_i\bmod p$ 的个数，$m_p$ 为重合的无序下标对数。实际概率为 $1-\nu_p/(p-1)$。因 $k-\nu_p\le m_p$，此数至多
+$$
+        (1-1/p)^k (1-1/p)^{-m_p}(1+O_k(p^{-2})),
+$$
+只须把有界小素数另付常数。对 $p$ 乘积即得 (T22)。
+
+把 $r_i$ 改为独立均匀的模 $g$ 单位元，令 $D(r_1,\ldots,r_k)$ 为 (T22) 的公因数乘积。则对任意固定 $v&gt;1$ 有 $\mathbb E D^v\ll_{k,v}1$。对每个下标对，模 $p$ 重合的概率为 $1/(p-1)$，相应任意固定矩的局部期望均为 $1+O_v(p^{-2})$，再对所有下标对用 Hölder 即可。
+
+现在 $A_r$ 由 (T19) 给定，与 $c_q$ 无关。置 $\rho_r=\varphi(g)A_r/T_{q,d}$，只考虑单位元。则 $\rho_r\ll l^C$，对均匀单位元有 $\mathbb E \rho_r\ll1$。按 (T22) 展开并用 Hölder，得
+$$
+ \begin{aligned}
+ \mathbb E_{c_q}\Big(\sum_{r\in\mathcal R_q}A_r\Big)^k
+ &amp;\ll_k l^{-k}T_{q,d}^k
+                  \mathbb E_{r_1,\ldots,r_k}D\prod_{i=1}^k\rho_{r_i}\\
+ &amp;\ll_{k,v} l^{-k+C k/v}T_{q,d}^k .
+ \end{aligned}                                                      \tag{T23}
+$$
+第二行用 $\|\rho\|_{v/(v-1)}\le\|\rho\|_1^{1-1/v}\|\rho\|_\infty^{1/v}$。取固定
+$$
+       0&lt;2\delta_1&lt;\min(1-\beta,\alpha-s_*).
+$$
+先选 $v$ 足够大使 $C/v&lt;\delta_1$，再选固定 $k$ 使 $k\delta_1&gt;12$。由 Markov 及 (T18) 的 $O(l^8\log l)$ 组参数，以概率 $1-o(1)$ 同时有
+$$
+      \sum_{r\in\mathcal R_q} A_r
+           \le l^{-1+2\delta_1}T_{q,d}
+        \quad(q\in\mathcal Q,\ d,\xi\text{ 如 (T18)}).
+$$
+因为 $d\le l^8$，其在 $\mathcal Q$ 内的不同素因子数至多 $8/\alpha$，有这些因子时 $d\ge l^\alpha$。从而
+$$
+ \sum_{q\in\mathcal Q}\sum_{r\in\mathcal R_q} A_r
+   \ll l^{\beta-1+2\delta_1}+l^{s_*-\alpha+2\delta_1}.
+$$
+两幂均严格为负。结合 (T16)、(T17) 及 $\lambda b\Delta=\xi$，得 (T15)。这一步中 $\mathcal R_q$ 的平均密度 $O(1/l)$ 还不够，(T23) 用来确保许多网格的同时性。
+
+### 8.2　最后的符号选择
+
+取满足 (T15) 和 §6.2 中央质量上界的一份类、偏移、配对选择。两者失败概率之和小于 1，且 (T15) 对全部偏移和配对一致。现在只剩各个独立符号待定。对左、右两组分别应用 (H4)，同一组内的 Gram 算子范数记为 $B_{\rm op}$，有
+$$
+       B_{\rm op}\le A,\qquad B_{\rm op}\ll K L^2 .
+$$
+第二式来自全圆正交和每个 $I_i$ 的大小上界。只计 $\Delta=t/X$、$t\ge1$ 为二幂。若 $bt\ge K L^2$，用 (H4) 的 $u=10L$，则 $B_{\rm op}u\ll btL$，对 $O(XL)$ 个选择求并，失败概率趋零。
+
+若 $bt&lt;K L^2$，则 $b,t\le L^5$ 对充分大 $X$ 成立。取 $u=C\log(2bt)$，$C$ 固定充分大，对正整数 $b$、二幂 $t$ 及两组求并后失败概率可小于 $1/4$。以下验证
+$$
+              B_{\rm op}u=o_\varepsilon(btL^2)
+ \tag{T24}
+$$
+一致成立。
+
+* $b,t\le l^{20}$ 时，$u=O(\log l)$，(T15) 足够。若 $\xi\ge1/4$ 或 $d&gt;l^8$，则全圆界或 (T16) 连同 $u\ll l$ 亦足够。
+* $b&gt;l^{20},\ d\le l^8$ 时，$h&#x27;=(b,g)&gt;l^{12}$。由于对模 $b$ 全部分子求和，Gram 矩阵中只留下下标差为 $b$ 倍数的项。每个 $I_i$ 落在单一模 $h&#x27;$ 类，不同类的向量正交。故可用最重的一个类的迹代替 $A$。该类至多含 $g/h&#x27;$ 个模 $g$ 单位类。用 (T20) 对每个单位类的全部 $|j|\le K$ 求和及零差界，该类的迹
+$$
+       \ll b\Delta (X/h&#x27;)(Ll+K l^2).
+$$
+这足够支付 $u\ll l$。
+* $t&gt;l^{20}$ 时，用 (H9)–(H10) 的局部上筛方法。每个非空 $I_i$ 选 $y_i\in I_i$，置 $C_i=\sum_{n\in I_i}|v_n|$。本组块的直径至多 $gK=X^{o(1)}=o(1/\Delta)$。任意长度 $T\ge1/\Delta\ge X/L^5$ 的区间 $I$ 上
+$$
+      \sum_{y_i\in I}C_i^2\ll T(L+K l^2),\qquad
+      \sum_i C_i^2\ll X(L+K l^2).
+$$
+确实把 $I$ 加宽两倍即可容纳各块，展开后只需对非零差 $gj,\ |j|\le K$ 用二元局部上筛 $\ll T B(gj)^2$，并用块内支撑不交及 $\sum_{j\le K}B(j)^2\ll K$。对角用一元局部上筛，$T&gt;X$ 时直接用全段。依 (H10) 直接积分单个指数函数，
+$$
+  |\langle V_i,V_j\rangle_\Omega|
+       \ll b\Delta\, C_i C_j(1+\Delta|y_i-y_j|)^{-1}.
+$$
+固定 $i$ 后按距离二幂带求平方和，再对 $i$ 求和，Hilbert–Schmidt 范数给
+$$
+       B_{\rm op}\ll b\sqrt t\,(L+K l^2).
+$$
+因 $t&gt;l^{20},\ K\ll L^2 l$，可支付 $u\ll l$，完成 (T24)。
+
+于是由 (H4)，一份符号同时在全部上述网格上满足 (H6)。左右端可以相关，最后仅用两项平方和放大。(H6) 扩展到任意 $\Delta$、固定尺度 $M\asymp X$ 及每个外部光滑端权的论证逐字同 H 稿 §3.2。具体而言，网格重叠时用全圆正交，$\Delta&lt;1/X$ 或二幂间隙时取上一宽度，再以端权 Fourier 反演和 Minkowski 把 $\Delta$ 放大为 $\Delta+|y|/M$。因此
+$$
+    \sum_{j\bmod b}\int_{-\Delta}^{\Delta}
+       \left|\sum_n(a_n-\Lambda(n))w_0(n/M)e(n(j/b+x))\right|^2 dx
+          =o_{w_0}(b M\Delta L^2)
+ \tag{T25}
+$$
+对所有 $b\le M,\ 1/M\le\Delta\le1$ 一致。这里 $w_0$ 是任何固定光滑端权，$w,\psi$ 只是构造的一部分。
+
+对固定 $\varepsilon$，未乘外部端权的 (H6) 是一致的 $o_\varepsilon(1)$，而中央质量在 $\mathcal M$ 上的平均至多 $C\varepsilon+o(1)$，此处 $C$ 与 $\varepsilon$ 无关。取 $\varepsilon=1/j$，从足够大的 $X_j$ 起用第 $j$ 份参数，令两个余项都小于 $1/j$。在所得慢对角上先有未加端权的 (H6)，再按上段转为每个固定端权的 (T25)。对中央质量使用 Markov，得 $\mathcal M$ 中除 $o(Q)$ 项外的一致 (T13)。
+
+## 9　同一反例还可保留的比较信息
+
+这一节将 P 稿 的额外比较测试接到 (T13)。也可跳过本节，此前的反例只用到 (H1) 所需的输入。
+
+### 9.1　平方改动、单点矩与小系数仿射乘积
+
+先用原乘子，记 $\Delta_n=a_n-\Lambda(n)$，$z_0=|\mathcal Q|/l\ll l^{\beta-1}=o(1)$。每个 $\mathcal R_q$ 的类数恰为
+$$
+       \varphi(g)\prod_{2&lt;p\mid g}(1-1/(p-1))\asymp\varphi(g)/l .
+$$
+由 (T20) 且被改动的 $\Lambda$ 支撑内 $\Lambda(n)\ll L$，对任意固定 $k&gt;0$ 有
+$$
+       \sum_n |a_n^k-\Lambda(n)^k|\ll_k X L^{k-1} z_0,\qquad
+       E_2=(XL)^{-1}\sum_n|\Delta_n|^2\ll z_0 .
+ \tag{T26}
+$$
+对 $0&lt;k&lt;1$ 的第一式可先去掉真幂，费用 $O_k(\sqrt X L^{k+1})$ 可略，剩下素数上 $\Lambda(n)\asymp L$。
+
+甚至可同时取 $E_2\asymp z_0$。在 $w=1$ 的固定子区间内，对每个 $q$ 先计原始 $\mathcal R_q$ 中的 $\Lambda^2$ 总量。其期望 $\asymp XL/l$，因为每个单位元入选概率 $\asymp1/l$，素数定理给这一区间全部单位类的总量 $\asymp XL$。由 (T20) 每项总量也至多 $O(XL/l)$。这些随机量按 $q$ 独立，$|\mathcal Q|\to\infty$，故其和以概率 $1-o(1)$ 为 $\asymp XL z_0$。删去自配类的费用 $\ll |\mathcal Q|(X/g+1)L^2=o(XLz_0)$。其他重叠删除、落在窗边缘或模 $q$ 单独类的损失总期望为 $O((\varepsilon+o(1))XL z_0)$，仍由 §6 的条件概率。固定足够小的 $\varepsilon$，再按 §8 的慢对角取极限，可使损失不超过上述下界的一半，额外失败概率低于 $1/8$。这些端点的改动平方与最后符号的选择无关。
+
+对固定整数 $d\ge1$、固定 $A,C\ge1$，允许整系数仿射式 $f_i(n)=u_i n+v_i$，$0&lt;|u_i|\le\exp(l^A)$，$|v_i|\le\exp(l^A)$，可以重复，$b_0$ 个不同有理根。对 $|n|\le CX,\ 1\le f_i(n)\le CX$，可同时有
+$$
+    \sum_n\left|\prod_{i=1}^d a_{f_i(n)}
+                       -\prod_{i=1}^d \Lambda(f_i(n))\right|
+       \ll_{A,C,d} X L^{d-b_0} z_0 (1+\log l)^{b_0+1}
+       =o_{A,C,d}(X L^{d-b_0}).
+ \tag{T27}
+$$
+这里的 $A,C$ 与先前网格的迹无关。证明按改动的端点 $i$ 和所属 $\mathcal R_q$ 求和。令 $T=l^{A+2}$，忽略 $p\le T$。对较大的筛素数，若整除某个 $u_j$ 或某个非零行列式 $u_iv_j-u_jv_i$（在全部下标对中取），也暂忽略。此类素数的倒数和 $\ll_d l^A/T$。其余素数有 $b_0$ 个原禁类，对 $T&lt;p\le\sqrt L$，另需禁去 $f_i(n)=c_q\bmod p$。这个类可能与某个原禁类重合，但每个 $p$ 的概率至多 $d/(p-1)$，且不同 $p$ 独立。记这些额外禁类碰撞的素数集为 $\mathcal D$。则
+$$
+        \mathbb E\exp\left(T\sum_{p\in\mathcal D}\frac1p\right)
+          \le\exp\left(O_d\left(T\sum_{m&gt;T}m^{-2}\right)\right)
+          \ll_d1.
+$$
+所以以概率 $1-o(1)$，所有这些式组、$q,i$ 的相应倒数和均至多 1，因总数至多 $\exp(O_d(l^A+\log l))$。忽略这些碰撞处只付常数。
+
+现用 (N14) 的固定维上界筛，维数至多 $b_0+1$，筛限 $X^{c_d}$，$c_d$ 为充分小的正常数。筛去 $b_0$ 个原类的费用 $\ll_d ((\log T)/L)^{b_0}$，至 $\sqrt L$ 的附加类再省一因子 $O_d((\log T)/l)$。各禁类在素数模下是普通单类，余项同 (N14)。任一端点为真幂或小于筛限仅付 $O_{C,d}((\sqrt X L+X^{c_d})L^d)$。乘 $X L^d$ 并按 $q,i$ 求和得到 (T27)，对整数 $d,A,C$ 可作一次慢对角。因此这些附加要求与 (T15) 可同时实现。
+
+### 9.2　非零差的带权测试
+
+按 P 稿 (P5) 的约定，在 $1\le n,n+t\le CX$，可同时保留
+$$
+   \sup_{0&lt;|t|\le CX}\sup_{I,\theta,\chi_1,\chi_2}
+    \frac{\left|\sum_{n\in I}
+        (a_na_{n+t}-\Lambda(n)\Lambda(n+t))
+                 \chi_1(n)\chi_2(n+t)e(n\theta)\right|}
+         {X B(|t|)}\ll_{A,C} z_0 .
+ \tag{T28}
+$$
+其中 $I$ 是任意区间，角色模数至多 $X^A$，允许在两端各附加一个模数至多 $X^A$ 的单余类条件。也可附加预先指定的多项式数量、模长至多 1 的测试。
+
+给定类、偏移和配对，先对最终独立符号取期望。线性变化期望为零。二次变化中只有同一枚符号的两个端点有贡献。若 $g\mid t$，按 (T20) 对所有改动类求和，至多
+$$
+       O\big(X z_0 B(g)B(|t|/g)\big).
+$$
+这里要避免在重复素因子处多付 $B(g)$。重看 (T20)，只有 $p\nmid g$ 且 $p\mid j$ 时需要支付碰撞因子，所以该式中的 $B(|t|/g)$ 可换为 $\prod_{p\mid t,\ p\nmid g}(1-1/p)^{-1}$，于是恰得 $O(X B(|t|)z_0)$。若 $g\nmid t$，同一符号只能从同一反射对的两侧进入。对固定 $q$，左端点的模 $g$ 类 $r$ 必满足 $2r\equiv c_q\pm t\bmod g$，只有至多四个类。按 $q$ 求和的费用 $\ll|\mathcal Q|(X/g+1)L^2=o(X z_0)$。
+
+每个独立符号影响至多 $2K$ 个端点，固定测试的单步变化 $\ll_C K L^2$。只保留有实际项的符号，其数 $\ll X$，因为两端支撑合起来仍不交。逐次揭示独立符号，按 P 稿 §4.2 的指数矩法，对实部和虚部分别估计，偏离期望 $X^{3/4}$ 的概率 $\ll\exp(-c_C X^{1/2}/(K^2L^4))$。取 $\theta$ 网距 $X^{-4}$、用 $O_C(X^2 L^2)$ 导数界离网，全部测试只有 $X^{O_{A,C}(1)}$ 个。故其失败概率趋零，与 (T25) 可以同时实现。对与改动量有关的一次、二次部分分别施加同一测试也成立。
+
+### 9.3　任意小的固定相对改动仍能破坏有符号结论
+
+选择 $N_q$ 时可要求对全部涉及的 $N_{mj}$，两窗均有 $\mathcal T_V(\Lambda,N_{mj})=P(N_{mj})+o(1)$。由 (H11) 的证明，固定精度时完整区间中坏中心数 $\ll_\tau\sqrt X L^3$。每个 $c_q$ 下可用起点 $\gg X/g=X^{1-o(1)}$，只需避开至多 $QH$ 个指定平移的逆像。故对每个类都能确定性选取，再对精度取慢对角。此步无需对随机 $c_q$ 附加限制。
+
+令 $a^\rho=\Lambda+\rho\Delta$，$0&lt;\rho\le1$。则 $(1-\rho)\Lambda\le a^\rho\le(1+\rho)\Lambda$。把物理量中的一次交叉项记为 $J_{\rm lin}(N)$，含分母及两端次序，有精确等式
+$$
+       \mathcal T_V(a^\rho,N)
+       =(1-\rho^2)\mathcal T_V(\Lambda,N)
+        +\rho^2\mathcal T_V(a,N)+\rho(1-\rho)J_{\rm lin}(N).
+$$
+$J_{\rm lin}$ 关于最后符号为线性、均值为零。每个已改动端点 $n\in[0.38X,0.9X]$ 与 $n&#x27;=\ell N-n$ 配对时 $n&#x27;\gg\ell X$，两窗的有效核含 $1/\sqrt{nn&#x27;}$ 后为 $O(1/(\ell X))$。因 $t^2 h(t)$ 有界且指数因子给 $O(\ell^{-1/2})$，对 $u$ 平移亦成立。由截断 $\ell\ll X^{1/5}$，故单个端点的全部费用 $\ll L^3/X$。每枚符号的系数 $\ll K L^3/X$，方差 $\ll K^2L^6/X$，足以对 $O(QH)$ 个中心求并。可与前述全部条件同时达到 $J_{\rm lin}=o(1)$。
+
+于是对每个固定 $\rho&gt;0$，在 (T13) 的那些公差和各自的起点上，两种窗都满足
+$$
+     \frac1H\sum_{j\le H}
+        \big(\mathcal T_V(a^\rho,N_{mj})-P(N_{mj})\big)
+               \le-\rho^2(0.0704+c_*)+o(1).
+ \tag{T29}
+$$
+仍有 (T25)–(T28)，且 $E_2(a^\rho)\asymp\rho^2 z_0$。若 $\rho$ 任意接近 0，此式只断言有符号平均失败。阻断正比例可以用原来的 $\rho=1$。另因所有物理测试有共同上界且 (T13) 为非负量的平均，取 $\rho&lt;1$ 充分接近 1 也能使通过比例为 $o(1)$。
+
+## 10　无平移构造的边界
+
+1. (T1) 用真实素数支撑、算术比较及上游临界线输入，处理一阶有符号误差。它不能推出二次平均，亦不保证每一枚公差都在名单里。(T2) 对单枚指定公差及全部后选相位给出不同的长度门槛。
+2. (T13)–(T25) 对每个固定 $\sigma&lt;1$ 给出反例。将 $Q$ 降至 $L l^\sigma$，仅保留 (H1)、普通筛上界和原算术模型时，即使允许 $o(Q)$ 枚例外公差，也得不到零相位的正比例结论。于是无平移且任意变动 $D$ 时，$l$ 的**固定幂指数**在这套比较信息下为 1。这一无平移构造尚未判别 $Q\asymp L l$ 或 $L l$ 除以比 $l^\delta$ 慢的任意趋无穷因子的情形。
+3. 该构造还可保留单点矩首项、(T27) 的小系数仿射乘积以及 (T28) 的非零差测试。它不改变普通素数的实际分布，也没有保留逐角色显式公式、精确对角或任意阶的逐项精确等式。它对真实零点的逐中心命题没有给出否定，只指出哪些输入还需补足。
+
+**有限校验。** gsr-check.py 核对 (T6) 的混合局部因子 116 例，(T9) 的卷积、频谱与四次迹计数 75 例，(T14) 的相反符号 190430 例及块投影 500 例，网格推前 1248 例，(T21) 的单位分子 3600 例，(T22) 的精确局部概率 480 例。脚本用 $\cos(2\pi x)$ 构造偶 Fourier 数据时配对两个相反原子。它不验证渐近估计或实际零点数据。
+
+### gsr-check.py
+
+```python
+&quot;&quot;&quot;Small independent finite identities in g-short-rate.md. No asymptotic claims.&quot;&quot;&quot;
+from collections import Counter
+from fractions import Fraction
+from itertools import product
+from math import gcd, prod
+import os
+
+for var in (&quot;OPENBLAS_NUM_THREADS&quot;, &quot;OMP_NUM_THREADS&quot;, &quot;MKL_NUM_THREADS&quot;):
+    os.environ[var] = &quot;1&quot;
+import numpy as np
+
+rng = np.random.default_rng(20261228)
+checks = Counter()
+
+
+def close(a, b):
+    assert np.allclose(a, b, atol=1e-9, rtol=1e-9), (a, b)
+
+
+def phase(x):
+    return np.exp(2j * np.pi * x)
+
+
+# (T6) The local mixed factor with either a forbidden class collision or no collision.
+for p in (2, 3, 5, 7, 11, 13, 17):
+    for j in range(2*p):
+        z = (1+1j*rng.normal(size=2))/40
+        a = -p**(-z[0]) - p**(-z[1]) + p**(-sum(z))
+        exact = sum((1+a*(r == 0)) * ((r-j) % p != 0) for r in range(p))/(p-1)
+        close(exact, 1 if j % p == 0 else 1+a/(p-1))
+        origin = sum((r != 0)*((r-j) % p != 0) for r in range(p))/(p-1)
+        close(origin / (1-1/p), (1-len({0, j % p})/p)/(1-1/p)**2)
+        checks[&quot;mixed&quot;] += 1
+
+
+# (T9) Compare physical pairs, triangular sums, full group Fourier forms and
+# four-cycle counts, including Q &lt; J, duplicated phases and label collisions.
+for Q, J in ((3, 6), (4, 7), (5, 4), (7, 3), (6, 6)):
+    for p, q in ((1, 0), (1, Q), (2, 2*Q+1), (1, 2*J*Q), (2*J, 2*J*Q+1)):
+        one = p &lt; 2*J and q &lt; 2*J*Q
+        dims = (2*J*(q+p*Q),) if one else (2*J*Q, 2*J)
+        n, gdims = prod(dims), tuple(4*j for j in dims)
+        box = np.array(list(product(*(range(j) for j in dims))))
+        labels = box[:, 0] if one else box @ np.array([p, q])
+        assert len(set(labels)) == n
+        taper = np.prod(np.sin(np.pi*box/dims)**4, axis=1)
+        x = rng.random()
+        cw = lambda a: np.cos(2*np.pi*x*a)
+        for menu in ((0.,), (0.5, 0., 0.5, 0., 0.125), tuple(rng.random(4))):
+            a = np.zeros(gdims, dtype=complex)
+            v = np.zeros(gdims, dtype=float)
+            count = Counter()
+            rhs = 0.
+            idx = np.arange(1, J+1)
+            for m in range(1, Q+1):
+                vals = (phase(np.outer(menu, idx)).real *
+                        cw((q+p*m)*idx)*(1-idx/J)).sum(axis=1)
+                ib = np.argmax(abs(vals))
+                chosen, sign = menu[ib], (1 if vals[ib] &gt;= 0 else -1)
+                rhs += abs(vals[ib])/(J*Q)
+                for i in range(1, J+1):
+                    step = (i*(q+p*m),) if one else (i*m, i)
+                    neg = tuple(-z for z in step)
+                    shifted = box - step
+                    wt = (np.prod(np.sin(np.pi*shifted/dims)**4, axis=1)
+                          * (shifted.min(axis=1) &gt;= 0))
+                    r = n/(wt @ taper)
+                    z = r*sign*(1-i/J)*phase(i*chosen)/(2*J*Q)
+                    a[step] += z
+                    a[neg] += z.conjugate()
+                    count[step] += 1
+                    count[neg] += 1
+                    v[step] += 1
+                    v[neg] += 1
+            mat = a[tuple((box[:, None, :]-box[None, :, :]).transpose(2, 0, 1))]
+            close(mat, mat.T.conj())
+            lhs = taper @ (mat*cw(labels[:, None]-labels[None, :])) @ taper / n
+            close(lhs, rhs)
+            y = np.zeros(gdims, dtype=complex)
+            y[tuple(box.T)] = taper * phase(labels*x)
+            # cos(2π k x) is the transform of the even two-atom measure.
+            kernel = (abs(np.fft.fftn(y))**2 + abs(np.fft.fftn(y.conj()))**2)/2
+            close((np.fft.fftn(a)*kernel).sum()/(n*a.size), rhs)
+            pairs = Counter()
+            for t, u in product(count, repeat=2):
+                pairs[tuple(ti+ui for ti, ui in zip(t, u))] += count[t]*count[u]
+            close(sum(z*z for z in pairs.values()),
+                  (np.fft.fftn(v)**4).mean())
+            checks[&quot;physical_spectral&quot;] += 1
+
+
+# (T14), (T17) Exact cancellation and projection off the constant component.
+for q in (3, 5, 7, 11, 17):
+    for _ in range(100):
+        order = rng.permutation(q)
+        unit = np.eye(q, dtype=int)
+        P = unit[order[1::2]] - unit[order[2::2]]
+        z = rng.normal(size=q)+1j*rng.normal(size=q)
+        close(np.linalg.norm(z-z.mean())**2, sum(abs(np.fft.fft(z)[1:])**2)/q)
+        assert np.linalg.norm(P @ z)**2 &lt;= 2*np.linalg.norm(z-z.mean())**2+1e-9
+        signs = rng.choice([-1, 1], size=len(P)) @ P
+        K = int(rng.integers(10, 100))
+        c = int(rng.integers(K))
+        for u in range(-K, 3*K):
+            if u % q == order[0]:
+                continue
+            for i in range(1, 4):
+                v = u-q*i
+                if (v-c)//K == (u-c)//K:
+                    assert (1+signs[u % q])*(1-signs[v % q]) == 0
+                    checks[&quot;opposite&quot;] += 1
+        checks[&quot;projection&quot;] += 1
+
+
+# (T15) Pushforward of each rational grid via the g-fold covering. Test exact
+# cardinalities using a common integer denominator and avoiding grid endpoints.
+for g in (6, 10, 12, 30, 42, 60):
+    for b in range(1, 53):
+        d, lam = b//gcd(g, b), g//gcd(g, b)
+        for x, den, w in ((5, 101, 1), (1, 29, 2), (4, 47, 10), (8, 97, 32)):
+            A = sum(min((b*(x+den*j)) % (g*den), (-b*(x+den*j)) % (g*den))
+                        &lt;= g*w for j in range(g))
+            B = sum(abs(d*x-den*k) &lt;= lam*w for k in range(-lam, lam+d+1))
+            assert A*lam == B*g
+            checks[&quot;cover&quot;] += 1
+
+
+# (T21) A denominator containing a square of q would need extra care. For all
+# tested squarefree major-arc denominators, check the uniform reduced image and
+# the absence of the zero numerator in exactly the three stated cases.
+for g, q in ((6, 3), (30, 5), (42, 7), (210, 3)):
+    for c in range(1, 121):
+        if any(c % (j*j) == 0 for j in range(2, 12)):
+            continue
+        for d in range(1, 13):
+            h, t = gcd(c, g*d), c//gcd(c, g*d)
+            assert gcd(t, q) == 1
+            img = Counter((g*d//h*u) % t for u in range(c) if gcd(u, c) == 1)
+            assert set(img) == {u for u in range(t) if gcd(u, t) == 1}
+            assert len(set(img.values())) == 1
+            shifts = {(q*u-d*k*t) % (q*t) for u in img for k in range(1, q)}
+            assert (0 in shifts) == (t == 1 and d % q == 0)
+            assert len(shifts) == len(img)*(q-1 if d % q else 1)
+            checks[&quot;crt&quot;] += 1
+
+
+# (T22) Exact probability for repeated or colliding units.
+for ps in ((3, 5), (3, 5, 7), (3, 5, 7, 11)):
+    g = 2*prod(ps)
+    units = [i for i in range(g) if gcd(i, g) == 1]
+    choices = [i for i in range(0, g, 2) if gcd(i, g//2) == 1]
+    for k in range(1, 9):
+        for _ in range(20):
+            rr = list(map(int, rng.choice(units, size=k)))
+            if k &gt; 2:
+                rr[0] = rr[-1]
+            num = sum(all(gcd(c-u, g) == 1 for u in rr) for c in choices)
+            expected = prod(1-Fraction(len({u % p for u in rr}), p-1) for p in ps)
+            assert Fraction(num, len(choices)) == expected
+            checks[&quot;mask&quot;] += 1
+
+print(&quot;Finite checks only.&quot;, dict(sorted(checks.items())))
+
+```</p>
+<h2>Limitations</h2><p class="plain">条件研究阶段，新增纸面证明及有限代数检验，非外部同行评议。改权比较表仅使用真实素数支撑，不能视作真实素数权或满足逐角色显式公式的新零点表。没有推出指定偶数有中央表示。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-general-even-trace-refinement-linear-step-lists/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-general-even-trace-refinement-linear-step-lists/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-high-even-traces-linear-step-lists-and-phase-geometry/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-high-even-traces-linear-step-lists-and-phase-geometry/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-phase-sensitive-square-sieve-and-short-step-lists/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-phase-sensitive-square-sieve-and-short-step-lists/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-local-fourth-moment-short-step-lists/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-local-fourth-moment-short-step-lists/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-support-comparisons-and-quadratic-stability/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-support-comparisons-and-quadratic-stability/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-shifted-step-lists-linear-power-and-phase-traces/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-shifted-step-lists-linear-power-and-phase-traces/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-step-list-critical-length-and-single-step-all-phases/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-step-list-critical-length-and-single-step-all-phases/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-true-support-weighted-obstructions-to-short-lists/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-true-support-weighted-obstructions-to-short-lists/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:39:46Z">2026-12-28T04:39:46Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>0c887904eb7a6c71dff5fe16d6b6b33eb19893cec533218abea281f874bfd88e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsieved Whole-Block Decisions from One Prime Table and Lighter Sieve Realization · Esythium</title>
+<meta name="description" content="Current 定理甲用额外 James Leng 定量 Gowers 输入，在 b≥10u/L^γ 的单素模表直接半高谱判决，无任何标签筛，整块单端误判率与任意权误差控制。定理乙保留原整块次线性坐标时将筛限缩至 X^{o(1)}，并可用同表低端系数与卷积实现因子分数。严格区分其筛作用与完全谱判决。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-one-prime-table-unsieved-block-and-lighter-sieve/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Unsieved Whole-Block Decisions from One Prime Table and Lighter Sieve Realization</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:39:46Z">2026-12-28T04:39:46Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">定理甲用额外 James Leng 定量 Gowers 输入，在 b≥10u/L^γ 的单素模表直接半高谱判决，无任何标签筛，整块单端误判率与任意权误差控制。定理乙保留原整块次线性坐标时将筛限缩至 X^{o(1)}，并可用同表低端系数与卷积实现因子分数。严格区分其筛作用与完全谱判决。</p>
+<h2>Assumptions</h2><p class="plain">整块 X≤N≤2X 偶数目标，一张指定或选出的模数表，预给有界窗；继承本原 Dirichlet 临界线、显式公式、匹配计重实位移和上筛等前件，各款的额外输入见正文。定理甲额外采用 James Leng, Efficient Equidistribution of Nilsequences v5 §5 Theorem 7 的定量估计及所述 GRH 无例外根条件；粗版约化剩余类矩的思路参考 Montgomery–Soundararajan 式(10)–(12)，本文给所需直接证明。定理乙无需该额外 Gowers 输入。</p>
+<h2>Basis and argument</h2><p class="plain"># 一张素模表的无筛判决与整块后选权
+
+沿用整块稿的本原 Dirichlet 临界线假设（含 $\zeta$）、显式公式及真实根匹配误差模型。第一部分另引用 James Leng 的定量 Gowers 范数估计，详见 §3。此处把它作为外部定理，不加素数元组猜想。第二部分仅依赖整块稿的输入，讨论继续保留次线性总坐标时能把辅助筛减到多小。
+
+## 1　结论
+
+取 $L=\log X,\ u=\log L$，固定 $0&lt;d&lt;1/2$。目标覆盖整个 $[X,2X]$ 的大偶数 $N$，中央标签 $dN\le r\le(1-d)N$。写
+$$
+ B_N=N/\varphi(N),\quad t_r=\frac{\log r}{\sqrt r},\quad
+ p_r=\mathbf1_{r\ {\rm prime}},\quad x_r=t_r p_r,\qquad
+ \mathcal G_N(w)=B_N^{-1}\sum_r w_r x_r x_{N-r},\quad |w_r|\le1 .
+$$
+
+**定理甲（完全谱判决）。** 存在一个固定绝对常数 $\gamma&gt;0$。在预给有界中心 $\omega$ 的一段窗中，只要半宽至少
+$$
+                           b=10u/L^\gamma                            \tag{1}
+$$
+即够。任意固定正半宽最终都适用。均匀取 $[32X,33X]$ 内一个素数 $P$，只读该模所有非主角色的一份本原根表，导子全为 $P$。有一个由真表决定的好模事件，失败率 $O(L^{-1/3})$。在好模上，仅作一次线性逆角色读数及实部半高判决，得到所有 $dX\le r\le2X$ 的 $z_r\in\{0,t_r\}$，一致于所有计重、无漏根的匹配实位移 $|\Delta|\le\eta\le1/(2L)$，
+$$
+  \boxed{\displaystyle
+  \frac{L^2}{X}\#\{dX\le r\le2X:z_r\ne x_r\}
+     \ll L^{-1/2}+(\eta L^2)^2 .}                                    \tag{2}
+$$
+因而 $\eta=o(L^{-2})$ 时，一张表、一套测试同时恢复整块的单端素数向量至欧氏误差 $o(1)$，所有目标的有序中央素数对集合之对称差均为 $o(X/L^2)$。在 (2) 右边乘常数即控制所有 $N$、所有后选权的绝对误差。算法不对标签用试除、奇偶剔除、预筛、同余冲突筛或小素数表。素模数本身要选为素数，此处免筛指标签。所需计重坐标为
+$$
+                    O(XL^{1-\gamma}u)=o(XL).
+$$
+这个界仍高于线性。本文未把完全免筛和 $o(X)$ 坐标同时做到。
+
+取 $32$ 这个固定比例只为使最近两枚回绕的振幅相加仍严格小于半高，连同窗的多次平移识别也可省去。主要推进是给很长的回绕做**六次矩**，在简单半高判决中越过局部稿 §9和复核稿 §6的固定正半宽门槛。那里的连续包络界要求远端二次矩本身趋零。本证明直接控制越过固定阈值的稀有标签。
+
+**定理乙（保留整块次线性坐标）。** 在原整块稿的同一窄带、选模和精度下，可把 $X^\epsilon$ 标签筛限换成 $X^{o(1)}$，给出与缩减量相关的显式代价。详见 §7。§8 还有一种实现，用同一张表在低端的一套测试和一次普通卷积产生全部标签的因子分数，可以不用单独的素数表或逐标签试除，其代数作用仍是筛。定理甲才是无此作用的判决。
+
+## 2　单端谱读数
+
+取
+$$
+  T=\log(dX),\quad y_r=\log(r/(dX)),\qquad
+  R=L^\gamma,\quad M=3u,\quad Y=e^{3R}.
+$$
+令 $A$ 为实偶 Schwartz 函数，$A(0)=1$，正号变换非负光滑支撑在 $[-1,1]$。取
+$$
+ f(y)=e^{-i\omega y}A(y/R)
+      \frac{\cosh(M\sqrt{1-(y/R)^2})}{\cosh M},\qquad
+ f_0(y)=\theta(y/R) f(y).
+$$
+$\theta$ 是 $[-1,1]$ 上恒一、支撑于 $[-2,2]$ 的光滑截断，值在 $[0,1]$。整块中央 $|f(y_r)|=1+o(1)$，全轴 $|f_0|\le1$，谱半宽 $(M+1)/R&lt;b/2$。读出
+$$
+ X_{P,r}=-\frac1{(P-1) f(y_r)}
+       \sum_{\chi\bmod P,\ \chi\ne1}\bar\chi(r)
+           \sum_\lambda e^{iT\widetilde\lambda}\widehat f(\widetilde\lambda),
+ \qquad z_r=t_r\mathbf1_{\Re X_{P,r}\ge t_r/2}.                      \tag{3}
+$$
+$\lambda$ 遍历真根高度，$\widetilde\lambda$ 是对应测量值。不加主极点。
+
+写 $x=r/X,\ v=P/X$，
+$$
+ a_j(x,v)=\frac{f_0(\log((x+jv)/d))}{\sqrt{x+jv}},\qquad
+ \mathcal Y_P(r)=\sum_{1\le j\le Y} a_j(x,v)(\Lambda(r+jP)-1).
+$$
+在固定所需紧集上 $|a_j|+j|\partial_j a_j|\ll j^{-1/2}$，任意预定有限阶 $x,v$ 导数一致 $\ll L^{O(1)}$。由单端稿 §§2–4及整块稿 §2的计算，
+$$
+ X_{P,r}-x_r=e_{P,r}
+       +\frac{\mathcal Y_P(r)+O(1)}{\sqrt X f(y_r)},\qquad
+              \|e_P\|_2\ll L^{-1}+\eta L^2 .                        \tag{4}
+$$
+确实 $P&gt;2X+1$，所有标签是互异单位且不在 $\pm1$，没有低端同余项。$T&gt;2R$，故无反向素幂和零时刻导子项。删去主角色谱和、分歧幂及中央高次幂的代价省 $X$ 的固定幂。频率导数一范数 $\|\widehat f^{(j)}\|_1\ll_j R^j$，短格均方给位移代价 $O(\eta L^2)$。换 $f_0$ 的费用 $\ll L(1+M)^{O(1)}e^{-M}$。主极点积分在乘 $\sqrt X$ 后为
+$(P/(P-1))\int_{-x/v}^\infty a_s(x,v)\,ds$
+加可忽略项。头段积分和从正指标起的积分求和差均有界，换 $P/(P-1)$ 为一只损 $O(\sqrt Y/P)$。这给出 (4)。同一短格均方累加给 (1) 的坐标上界。
+
+## 3　增长系数的七个线性式
+
+本节给出本证明所需的定量输入转接，特别处理 $j$ 高达 $e^{3L^\gamma}$ 时的系数依赖。
+
+### 3.1　使用的外部结果
+
+按 James Leng, *Efficient Equidistribution of Nilsequences*, arXiv:2312.10772v5，§5 Theorem 7，PDF 第 32 页，固定 $s=5$ 时存在 $c_5&gt;0$。在所用 GRH 下不存在其模型中的 Siegel 例外零点，故该定理给
+$$
+ \left\|\Lambda-W_{w_0}\right\|_{U^6([H])}
+       \ll \exp(-(\log H)^{c_5}),\qquad
+ w_0=\exp((\log H)^{1/10}),\qquad
+ W_w(n)=\prod_{p&lt;w}\frac p{p-1}\mathbf1_{p\nmid n}.                 \tag{5}
+$$
+只引用这个一元估计。下文自己转接到增长线性式、重复幂和小一些的局部截限，避免将固定系数的素数线性式渐近不加核查地外推。这项外部定理没有在本文重证。
+
+取 $\nu=1/1000$，$0&lt;\gamma&lt;\min(\nu,c_5)/10$，$w=\exp(L^\nu)$。置 $H=\lceil100XY\rceil$。对 $t\le6$ 个互异 $1\le j_i\le Y$，取线性式
+$$
+                  P,\quad r+j_1P,\ldots,r+j_tP .
+$$
+$F$ 为 $(x,v)$ 上光滑权，支撑在 $(d/2,3)\times(31,34)$，固定足够多阶导数 $\ll L^{O(1)}$。下式左边对整数 $P,r$ 求和。存在固定 $\gamma&#x27;&gt;\gamma$ 使
+$$
+ \begin{aligned}
+ \frac1{X^2}\sum_{P,r} F(r/X,P/X)\Lambda(P)
+                    \prod_{i=1}^t\Lambda(r+j_iP)
+ &amp;=\iint F(x,v)\,dx\,dv\ \mathbb E_n\prod_{i=1}^t W_w(n+j_i)
+             +O(e^{-L^{\gamma&#x27;}}).
+ \end{aligned}                                                       \tag{6}
+$$
+$n$ 均匀取模 $Q=\prod_{p&lt;w}p$。常数一致于上述指标和统一导数预算。
+
+### 3.2　从一元一致性到二元系统
+
+取辅助素数 $q$ 在 $[4H,8H]$，把 $[1,H]$ 上各函数在 $\mathbb F_q$ 补零。其 $U^6$ 不超过相应区间归一范数的常数倍。因为支撑在区间内的立方体每个二维面在整数上也满足平行四边形等式，模 $q$ 的等式无回绕，即准确对应整数立方体。域上将 $F(r/X,P/X)$ 作二维 Fourier 展开，其系数一范数 $\ll Y^{O(1)}L^{O(1)}$。例如先在边长 $q/X$ 的实环面上展开，四次分部积分即足够，采样后按模 $q$ 合并只减小一范数。权支撑上原有线性式值均在 $[1,H]$。
+
+这些线性式在域上两两独立。对任一目标因子，其余因子若均有界一，线性式积的均值由目标的 $U^6$ 控制。具体地，依次沿每个其余线性式的核方向引入平移平均并用 Cauchy 去掉该因子。已产生的差分变量固定，核方向对当前因子的各副本都无影响，对目标产生一个均匀新差分，因为两个线性式独立。至多六步得到相应阶 Gowers 范数，由单调性可升到六阶。外部 Fourier 相位在有至少两式时可按两式线性组合拆开吸入，$U^6$ 对线性相位不变。只有一式时沿其核平均，相位或消失或直接吸入。因而逐因子以 $W_{w_0}$ 替换 $\Lambda$，其余因子上界 $O(L)$，归一化损失 $(q/X)^2\ll Y^2$，总误差
+$$
+             \ll Y^{O(1)}L^{O(1)}\exp(-(\log H)^{c_5}).
+$$
+
+### 3.3　局部模型的完整化和缩小
+
+现在只有至多七个 $W_{w_0}$ 的乘积。置 $Q_0=\prod_{p&lt;w_0}p$，每一式的互素指示作 Möbius 展开，指标 $a\mid Q_0$ 截在 $X^{1/100}$。在整数盒中若一式命中更大的 $a$，事件质量至多
+$$
+  O(Y)\sum_{\substack{a\mid Q_0\\ a&gt;X^{1/100}}}\frac1a
+    \ll Y L^{O(1)} \exp(-cL^{9/10}).
+$$
+这里每形式非零且 $\le H$，固定 $P$ 按 $r$ 计数用 $O(X/a+1)\ll XY/a$，形式 $P$ 本身同理。最后一界用 Rankin 指数 $1/\log w_0$。绝对展开的固定阶矩至多 $Y^{O(1)}L^{O(1)}$，因为一式的绝对和至多该整数的除数函数，逐一固定 $P$ 后放大到 $[1,H]$ 用普通固定除数矩，再用 Hölder。由 Cauchy，整个截尾仍足够小。
+
+剩余每个指标组的公模 $\le X^{7/100}$，其上每个 $(P,r)$ 类的加权积分替换误差（已归一）$\ll L^{O(1)}/X$，这是普通两次格点求积。即使逐指标、逐类计费，只有 $X^{21/100}$ 项。故主项是积分乘对应的局部密度。在局部独立均匀空间中恢复被截尾的大指标，命中概率仍按上述 Rankin 和估计，单一形式绝对展开的固定矩为 $\prod_{p&lt;w_0}(1+O(1/p))\ll L^{O(1)}$。因此恢复误差也省所需指数。
+
+在每处素数，$W_{w_0}(P)$ 使 $P$ 按单位均匀，作用于 $r+j_iP$ 时令 $n=r/P\bmod p$ 即可。余下 $r$ 的局部均值为 (6) 所示。对 $w\le p&lt;w_0$，因 $p&gt;Y$，各 $j_i$ 互异，局部因子是
+$$
+                      (1-t/p)(1-1/p)^{-t}=1+O(p^{-2}).
+$$
+故移除这段素数只损 $O(L^{O(1)}/w)$，即使小素数处局部因子为零也无问题。这证明 (6)。选 $\gamma&#x27;$ 严格介于 $\gamma$ 与 $\min(\nu,c_5)$ 之间即可。
+
+## 4　局部模型的六次矩
+
+### 4.1　周期筛权的中心化矩
+
+这里证明一个足够用的粗版约化剩余类矩界。分母分组的思路可对照 Montgomery–Soundararajan, *Primes in Short Intervals*, (10)–(12) 转述的 Montgomery–Vaughan 约化剩余类矩公式。下文给出所需上界的直接证明，无需其更精细的渐近常数。
+
+对任意长 $D\ge1$ 的整数区间 $I$，
+$$
+       \mathbb E_{n\bmod Q}
+          \left|\sum_{j\in I}(W_w(n+j)-1)\right|^6
+                    \ll D^3(\log w)^{60}.                           \tag{7}
+$$
+确实将每处 $p/(p-1)\mathbf1_{p\nmid n}$ 展开为常数一和非零频率系数 $-1/(p-1)$，得到
+$$
+     \sum_{j\in I}(W_w(n+j)-1)=
+        \sum_{1&lt;q\mid Q}\sum_{a\bmod q}^{*}
+        F_q(a)e(an/q),\quad
+     F_q(a)=\frac{\mu(q)}{\varphi(q)}
+                        \sum_{j\in I}e(aj/q).
+$$
+$e(z)=\exp(2\pi i z)$。从每个整周期的非零频率和为零、余段 Parseval 得 $\|F_q\|_2\le\sqrt{qD}/\varphi(q)$，这里是未归一欧氏范数。
+
+展开六次矩，仅六个带符号频率之和为整数时留下。固定六个分母，若某个 $p$ 仅出现在一个分母中就没有贡献。若出现 $s_p\ge2$ 次，在 $p$ 分量上有一条系数均为单位的线性约束。先固定其他所有素数分量，把两个涉及 $p$ 的因子做 Cauchy 求和，另 $s_p-2$ 个因子的自由和各付 $\sqrt p$ 倍二范数。于是剩下的每个函数替换成关于自身 $p$ 分量的二范数，别处约束不变。逐素重复得上界
+$$
+                  \prod_{i=1}^6\|F_{q_i}\|_2
+                       \prod_{p:s_p\ge2}p^{(s_p-2)/2}.
+$$
+求和时可补入空分母以放大上界。除去 $D^3$，每处 Euler 因子为
+$$
+ 1+\sum_{s=2}^6{6\choose s}
+       p^{(s-2)/2}\left(\frac{\sqrt p}{p-1}\right)^s
+       =1+\frac{57}{p}+O(p^{-2}).
+$$
+Mertens 即给 (7)。因 $\nu=1/1000$，这个不追求最优性的固定对数幂足够用。
+
+### 4.2　重复下标的处理
+
+令 $J=\lfloor L\rfloor$，记
+$$
+     S(P,r)=\sum_{J&lt;j\le Y}a_j(r/X,P/X)(\Lambda(r+jP)-1).
+$$
+取固定光滑非负 $\psi(x,v)$ 在 $[d,2]\times[32,33]$ 上至少为一，支撑限于 (6) 的范围。以下证明
+$$
+       \frac1{X^2}\sum_{P,r}\psi(r/X,P/X)\Lambda(P)
+                               |S(P,r)|^6\ll L^{31/10}.             \tag{8}
+$$
+和号里的 $P$ 暂遍历整数。展开六次方时同一 $j$ 可能出现多次。对 $1\le e\le6$，把重复的
+$$
+       \Lambda(r+jP)^e
+        \quad\text{换成}\quad
+       (\log(r+jP))^{e-1}\Lambda(r+jP).
+$$
+在素数或非素幂上完全一致。对固定 $P,j$，至多 $O(\sqrt{XY}L)$ 个 $r$ 命中高次幂。因 $Y=X^{o(1)}$，即使逐组 $O(Y^6)$ 累加，误差也为 $X^{-1/2+o(1)}$。常数项按普通二项展开。
+
+为记录 (6) 在所有这些项上的替换，固定 $x,v$，先抽 $n\bmod Q$，置 $W_j=W_w(n+j)$，$\ell_j=\log(X(x+jv))$。给定 $n$ 后选独立随机变量 $D_j$，其分布为
+$$
+ D_j=\ell_j\ \text{的概率为 }W_j/\ell_j,\qquad
+ D_j=0\ \text{的概率为 }1-W_j/\ell_j.
+$$
+因 $W_j\ll L^\nu$、$\ell_j\asymp L$，这定义合法。条件矩 $\mathbb E[D_j^e\mid n]=\ell_j^{e-1} W_j$。因此 (8) 左端等于
+$$
+       \iint\psi(x,v)\,
+           \mathbb E\left|\sum_{J&lt;j\le Y}a_j(x,v)(D_j-1)\right|^6
+                           \,dx\,dv + O(L^{-100}).                  \tag{9}
+$$
+$O(Y^6)$ 个替换误差被 (6) 的 $\gamma&#x27;&gt;\gamma$ 吸收。这里的独立随机变量只是准确记录每种重数分拆的工具，实际素数从未假设相互独立。
+
+### 4.3　两部分的费用
+
+条件于 $n$，各 $D_j-W_j$ 均值为零。由 $|a_j|\ll j^{-1/2}$，
+$$
+ \begin{aligned}
+     \max_{j&gt;J}|a_j(D_j-W_j)|&amp;\ll\sqrt L,\\
+     \sum_{j&gt;J}|a_j|^2 \mathbb E[|D_j-W_j|^2\mid n]
+          &amp;\ll L^{1+\nu}\sum_{j\le Y}1/j
+           \ll L^{1+\nu+\gamma}.
+ \end{aligned}
+$$
+六次矩展开中每个下标至少出现两次，否则均值为零。记上述两界为 $B,V$，逐个重数用二次矩乘 $B^{e-2}$，所得六次矩 $\ll V^3+B^2V^2+B^4V\ll L^{3+3\nu+3\gamma}$。
+
+剩下的 $\sum a_j(W_j-1)$，按 $j\asymp U$ 的二进格分部求和。由 (7) 任何子段的六范数 $\ll\sqrt U(\log w)^{10}$，而系数上界加总变差 $\ll U^{-1/2}$。由 Minkowski，总六范数 $\ll(\log Y)(\log w)^{10}$，六次矩 $\ll L^{6\gamma+60\nu}$。两者均在 (8) 预算内。这给出 (9) 所需的统一估计。
+
+## 5　从六次矩到一张表
+
+由 $\sum_{32X\le P\le33X,\ P\ {\rm prime}}\log P\asymp X$，对均匀素模数 (8) 蕴含
+$$
+      \mathbb E_P\, \#\{dX\le r\le2X : \ |S(P,r)|&gt;L/100\}
+                          \ll X L^{-29/10}.
+$$
+所以除 $O(L^{-2/5})$ 比例外，尾项超限的标签不超过 $X L^{-5/2}$。这是固定整块和预定载频的真表事件。
+
+近端 $1\le j\le J$ 的中心化常数之和绝对值至多 $O(\sqrt L)$，除以 $\sqrt X |f(y_r)|t_r$ 后为 $O(L^{-1/2})$。各 $j$ 的高次幂实际命中总数 $X^{1/2+o(1)}$，全部记错即可。每个素数命中的单项相对 $t_r$ 之幅度至多
+$$
+            (1+o(1))\sqrt{\frac r{r+jP}}
+                 \le(1+o(1))(1+16j)^{-1/2}.                       \tag{10}
+$$
+取固定 $J_0$ 充分大。$j\le J_0$ 中若至少三枚素数，标签数为 $O_{J_0}(X L^{-3+o(1)})$。其余标签这段总幅度至多
+$$
+         (1+o(1))(1/\sqrt {17}+1/\sqrt {33})&lt;0.42 .
+$$
+$J_0&lt;j\le J$ 部分用 $w_j=j^{-1/2}$ 作上界，使 $J_0$ 足够大以保证每项不超过 $0.02/12$。若该段素数命中权和大于 $0.02$，依次取六枚不同的命中，每步还剩至少 $0.01$ 的权，故有序六元互异乘积和至少 $0.01^6$。固定六枚互异平移同时命中素数的标签数 $\ll X L^{-6+o(1)}$。于是总坏标签数
+$$
+            \ll X L^{-6+o(1)}\left(\sum_{j\le J}w_j\right)^6
+                         \ll X L^{-3+o(1)} .
+$$
+以上三式、六式上筛只用于证明，直接取整块稿 §4.1的正权，去掉各个 $-j_iP$ 剩余类。若有全覆盖则为零，否则局部损失只涉 $P\prod_{i&lt;k}|j_i-j_k|$ 的素因子，至多 $u^{O(1)}$。固定小幂筛限使至多六类展开的格点误差 $\ll X^{1/3}$，保留到筛限 $1/30$ 次幂的 Euler 积即够。
+
+尾项 $|S|\le L/100$ 时的相对误差至多 $(1+o(1))\sqrt2/100$。因此，在以上少数例外外，(4) 去除 $e_{P,r}$ 后离真实标签的相对误差小于 $0.46$。任何错判须另有 $|e_{P,r}|\ge0.04t_r$。由 (4) 得 (2)。因为整块标签一次判定，对任意反射中心每个错判影响至多两个有序对，单对权重 $\ll_d L^2/X$，故无需对 $N$ 再取异常并集。放宽到正文声明的失败率是允许的。
+
+## 6　检查和边界
+
+1. 判决只用 (3)，没有用辅助小素数表。式 (7) 涉及的局部模型、式 (9) 的独立实验和近端上筛均在证明内，实际不需要枚举 $Q$ 的剩余类或检查任何 $r+jP$ 的素性。
+2. 将 (6) 直接套在带重数的系统上会出错。比如两次同下标的正确局部替代为 $\ell_j W_j$，不是 $W_j^2$。式 (9) 专门吸收这些对角。
+3. (7) 中若不排除只出现一次的素数，Euler 积会发生超过对数幂的损失。若把 $w_0$ 直接用于 (7)，粗略的第 60 次对数也不够。先在已合并的互异下标系统上降低局部截限是必要步骤。
+4. (5) 的 $\exp(-(\log H)^{c_5})$ 给 (1) 一个严格正的 $\gamma$，没有从文献指定出实用数值。若只愿使用任意固定对数幂节省，则同一证明仍适用于固定正带宽，取 $R=C_b u$、$Y=L^{3C_b}$，所需的有限个幂次可依赖 $b$。上述论证不适用于 $Y=X^{\rho}$ 的原整块稿窄带，因 $Y^6$ 和有限群嵌入的损失已超出 (5) 的保证。
+5. 参数 $m$ 与半轴核完全没有用于甲。位移的 $O(\eta L^2)$ 在不同余类上直接支付，无需独立误差或根值量化。另一方面 (2) 只给一阶充分精度，不宣称对所有谱判决的必要性。
+
+## 7　定理乙。缩小筛限、一次筛后覆盖整块
+
+这部分独立于 (5)。保留整块稿 (1) 的参数 $m,b,\alpha=bm,G$，$Y=X^\rho$ 是正向项长度，$Z_0=X^\epsilon$ 是原证明局部模型的固定小幂，$\rho\ll\epsilon$。从 $[2X/G,3X/G]$ 中取一个好素模 $P$，读原稿的同一窗。现在任选
+$$
+                 2\le Z\le Z_0,\qquad S=\log Z,\qquad S\to\infty .
+$$
+可以只筛一份整块标签 $[dX,2X]$。更一般地，令 $\mathcal F$ 是 $\le Z$ 的某些素数，满足
+$$
+             \sum_{p\le Z,\ p\notin\mathcal F}\frac1p\le C_*        \tag{11}
+$$
+其中 $C_*$ 固定。保留的集合 $U$ 可任意后选，只要求它含有全部真正的中央素数，且每枚保留标签不被 $\mathcal F$ 中任何素数整除。这里中央素数覆盖整个 $[dX,2X]$。在 $U$ 中删除模 $P$ 非单位及 $\pm1$ 类和所有有重复的余类，余下按整块稿 (5) 的实部半高规则判决，别处一律判零。这唯一一份向量用于全部 $N$。
+
+对原共同好模数集同时有
+$$
+ \boxed{\displaystyle
+  \sup_{X\le N\le2X,\ 2\mid N}
+       \frac{L^2}{B_N X}\#(\widehat{\mathcal R}_{P,N}\triangle\mathcal R_N)
+        \ll_{C_*}
+       \left(\frac L S\right)^2
+         \left(\frac G{L\alpha}+\frac{u^C}L\right)
+                 +(L^{-1}+\eta L^2 e^{3m})^2 .}                    \tag{12}
+$$
+按标签配权的任意后选权亦满足这一上界。此处 $\mathcal F,U$ 甚至可依赖实际位移。
+
+**证明。** 正向平方和用整块稿 §§4–6，不改 §3 的共同好模事件。局部空间仍遍历所有 $p\le Z_0$，不能把 $p&gt;Z$ 全部忽略，因为 $Z$ 可以小于 $Y$。正筛权中仅保留 $p\in\mathcal F$，截断指标 $\ell\le Z$。于是原稿 (13) 的 $\mathscr H\gg_{C_*}S^2/B_N$，由限制到 $p\le Z^{1/20}$、(11) 及原 Euler 积证明。已筛位置的条件矩仍按原 (13)。没有筛的 $p\ge5$ 不揭示 $r$，$V_p=\mathbb F_p,\ h_p=p$，其均值恒一，协方差仍为原 (16)，张量系数仍受原 $c_D^+$ 控制。$p=2,3$ 直接揭示即可。原 (18) 中未筛位置没有新的例外系数，平移素因子集的界及全部偏差和保持。原 (22)–(23) 和实际对角都至多
+$$
+               O\big(L(G/\alpha+u^C)/\mathscr H\big) .
+$$
+除以 $B_N$ 就给 (12) 中的第一项。双端仅在 $r,N-r\in U$ 时要计算正向部分，按所有通过 $\mathcal F$ 的双端标签扩大非负平方和即可。测量误差在最终互异余类上求和，仍是原费用，没有乘 $L/S$。
+
+另核对删去冲突的代价。真对的一端 $r$ 若被另一标签 $r\pm iP\in U$ 挤掉，三式 $r,N-r,r\pm iP$ 都不被 $\mathcal F$ 的素数整除。$i&gt;0,\ i\ll G$。减号时因较小者为正必有 $iP&lt;r&lt;N$，加号时 $N+iP&gt;0$。故整块稿 (24)–(25) 可分别用非零乘积 $iP(N\pm iP)$，筛限改为 $Z$，(11) 至多损固定倍数。两种冲突的计数及低端同余真素数的计数合计
+$$
+                 \ll B_N X (G+u^C)/S^3 + X^{2/3}.
+$$
+其中低端小素数和高次幂照原稿补回。归一化后这个界在 $S\ll L$ 时比 (12) 的第一项可能大 $L\alpha/S$。对低端同余**素数**可第三式仍筛至原 $Z_0$，对真对的**冲突**则前两式都是真素数，仍可筛至原 $Z_0$。具体在 $\mathcal F$ 上筛三式，其他 $p\le Z_0$ 在前一种情形只筛低端素数，后一种只筛真对的两式。分类所用小素数以 $Z_0$ 为界，低端小素数按总数 $O(GZ_0)$ 支付。筛权平方前的指标限 $Z_0$，在 $p\le Z_0^{1/30}$ 的 Euler 积仍保留固定比例。因 (11) 及 $S\le\log Z_0$，三式局部乘积于是分别为
+$$
+       \ll \frac{B_N}{S^2 L}
+              \prod_{p\mid iP(N-iP)}(1+C/p),\qquad
+       \ll \frac{B_N}{S L^2}
+              \prod_{p\mid iP(N\pm iP)}(1+C/p).
+$$
+这两种加强**只用于证明坏标签数量**。若算法中某端当成正标签但实际为假，冲突导致该端判零只可能损失真对，故加强计数的前提确实满足。相加并归一化，代价 $\ll L(G+u^C)/S^2$，可由 (12) 吸收。每个 $N$ 的两式候选数 $\ll B_N X/S^2$，所以极点求积 $O(G)$ 的误差为 $O(G^2/S^2)$，因 $G\le L\alpha$ 也可吸收。证明完毕。
+
+**取值。** 当 $\eta=o(L^{-2})$ 时，取充分慢趋无穷的 $m\le u$ 使 $\eta L^2e^{3m}\to0$，$h\to\infty$ 且 $h=o(m)$，$G=L\alpha/h$。若
+$$
+           S=Lh^{-1/3},\qquad Z=\exp(Lh^{-1/3})=X^{o(1)}
+$$
+则最终 $Z\le Z_0$ 且 (12) 趋零，仍只用 $O(Xh/m)=o(X)$ 个计重坐标。一般可取 $S=L/\sigma$，其中 $\sigma\to\infty$、$\sigma=o(\sqrt h)$。这把额外素数表的范围降到次幂，且一次筛与一次同余冲突处理即服务所有 $N$。没有从这个上界推出恒定素数集足够。
+
+## 8　不用外部素数表的次线性坐标实现
+
+下面实现 §7 允许的数据相关 $U$。这个变体只要再对同一张表用一套低端谱权，外加一次确定性普通卷积。它免标签逐个试除、免外部素数表。其输出在代数上计算了一个带权因子分数，仍属额外筛，这一点与 (3) 的真正无筛结论不同。
+
+### 8.1　同窗读出低端系数
+
+取 $\epsilon&lt;1/100$。可在同一半宽 $b=C_0(u+m)/L$ 的输入中线性读出
+$$
+    y_j=\frac{\Lambda(j)}{\sqrt j}+e_j,\quad 2\le j\le Z,\qquad
+        \sum |e_j|^2\ll (L^{-1}+\eta L^2)^2 .                        \tag{13}
+$$
+这里 $C_0$ 可以预先增大。取 $R_0=L/40,\ M_0=6u$，取非负实偶带限 Schwartz 函数 $A_0$，$A_0(0)=1$、变换支撑半宽为一。定义
+$$
+ H(t)=A_0(t/R_0)
+       \frac{\cosh(M_0\sqrt{1-(t/R_0)^2})}{\cosh M_0},\qquad
+ g(t)=e^{-i\omega t}\frac{(\psi(\cdot/L)*H)(t)}{\int H}.
+$$
+$\psi$ 为实偶光滑函数，在 $[-1/40,1/40]$ 恒一，支撑于 $[-1/20,1/20]$。分母 $\asymp L/\sqrt u$，这由 $|t|\le R_0$ 内的高斯上下界及外部 $O(e^{-M_0})$ 衰减得到。$H/\int H$ 的绝对 $a$ 阶矩 $\ll_a L^a$，且在 $|t|\ge L/100$ 的绝对积分为 $o(1)$。故 $|g(\log j)|\ge1/2$ 对 $j\le Z$ 一致成立。$g$ 的谱半宽至多 $(M_0+1)/R_0&lt;b/2$。利用卷积的变换是乘积，$\widehat g$ 各阶导数一范数 $\ll_a L^a$，以 $\psi(\cdot/L)$ 的变换控制一范数，另一个因子以绝对矩控制上确界。
+
+在物理时间 $|t|\le L/10$ 外开始截断，$|t|\ge L/5$ 为零。在 $t/L$ 尺度、去载频后，所截尾部各固定 Schwartz 半范数 $\ll e^{-M_0}u^{O(1)}$，因为卷积内对应 $H$ 的自变量绝对值至少 $L/20&gt;R_0$。由短格均方得截断和位移的合计欧氏费用 $O(L^{-1}+\eta L^2)$。取单端公式的 $T=0,\ f=g$，在单位余类 $j$ 除以 $g(\log j)$。这里须用回绕复核稿 (1)的完整显式公式。正向素幂 $\le X^{1/5}&lt;P$，负向若击中则 $1&lt;jn\le X^{1/5+\epsilon}&lt;P$ 且 $jn\equiv1\bmod P$，不可能。Gamma 项仅在 $\pm1$。非主导子全为 $P$，故导子项在所取每个标签只余主角色差额 $O(L/P)$。主极点在每个标签至多 $O(L X^{1/10}/P)$，被删主角色的谱和也只有 $P^{-1/2}L^{O(1)}$ 的全单位范数。这就得到 (13)。
+
+### 8.2　统一分数及其保证
+
+用所有整数 $2\le j\le Z$ 形成非负系数 $c_j=j|y_j|^2/(\log j)^2$。取整数 $K=\lceil20X\rceil$，$\ell(s)=\lfloor K\log s\rfloor$，在长度 $O(XL)$ 的格上放两个数组
+$$
+    A_{\ell(j)}=c_j\quad(2\le j\le Z),\qquad
+    B_{\ell(s)}=1\quad(1\le s\le2X)
+$$
+其余补零。各数组内部索引不冲突。作普通线性卷积 $D=A*B$，以
+$$
+                       V_r=D_{\ell(r)}+D_{\ell(r)-1}
+$$
+为标签分数。若 $js=r$，两下取整的和必落在这两处。反过来，落在这两处迫使 $|\log(js/r)|\le2/K$，而 $r\le2X$ 及整数间距迫使 $js=r$。因此实际计算的确是
+$$
+                         V_r=\sum_{2\le j\le Z,\ j\mid r}c_j .
+$$
+用 $U=\{r\in[dX,2X]: V_r&lt;1/4\}$。每枚中央真素数 $V_r=0$。对于 $p\le Z$ 素数，若 $c_p&lt;1/4$，则 $|e_p|\ge(\log p)/(2\sqrt p)$，所以
+$$
+          \sum_{p\le Z,\ c_p&lt;1/4}\frac1p
+                      \le\frac4{(\log2)^2}\sum_j |e_j|^2=o(1).
+$$
+$U$ 不含任何被 $c_p\ge1/4$ 的小素数整除的标签，正好适用 (11)–(12)。没有要求列出或判断哪些 $p$ 属于这个证明中的素数集。也可以把 $Z$ 留在固定小幂 $Z_0$，这时恢复原整块稿的同阶误差。
+
+卷积按准确算术的标量操作可用 FFT，数量 $O(XL\log(XL))$，此处未核计位复杂度。若避开对数取整落在整数附近的问题，各 $\ell(s)$ 可以改为将 $K\log s$ 先近似至绝对误差 $1/10$ 再取最近整数，读出中心两侧各两格即可。真命中时总格差至多 $1.8$，反向差至多 $3.8/K$，仍严格小于相邻整数的最短对数距离。分数即使再有小于 $1/32$ 的统一绝对误差，只要 (11) 中取 $c_p\ge1/3$ 的素数也仍成立。此实现主要减少外部算术输入种类，没有宣称其工时优于普通小筛。
+
+## 9　量词小结
+
+甲得到整块真正无标签筛的单向量，外部定量 Gowers 估计赋予一个尚未明确数值的缩带幂。乙保留原稿 $O(u/L)$ 级的窄窗与 $o(X)$ 个计重坐标，额外算术可减为次幂小筛或一次具有筛作用的普通卷积。两者均允许同一真实根表上任意相关的实位移，都不提供对每个素数对的精确认证或正主项下界。</p>
+<h2>Limitations</h2><p class="plain">新纸面推导待独立复核。所有后选权的绝对误差估计不提供中央素数对读数的严格正下界。输入坐标次线性不代表总计算次线性，也不能推广到任意核或算法的必要精度。定理甲计重 O(XL^{1−γ}u)，仅 o(XL)，不宣称同时完全无筛且 o(X) 坐标。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/2312.10772v5" class="">https://arxiv.org/abs/2312.10772v5 ↗</a><a href="https://arxiv.org/abs/math/0409258" class="">https://arxiv.org/abs/math/0409258 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-bandlimited-half-axis-energy-exact-and-shifted-dual/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-bandlimited-half-axis-energy-exact-and-shifted-dual/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-half-axis-single-table-sharp-error-bits/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-half-axis-single-table-sharp-error-bits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-modulus-narrow-window-majority-vote/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-modulus-narrow-window-majority-vote/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-one-prime-modulus-table-whole-block-sublinear/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-one-prime-modulus-table-whole-block-sublinear/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sublinear-root-recovery-by-small-random-moduli/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-sublinear-root-recovery-by-small-random-moduli/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-prime-moduli-short-interval-selection/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-prime-moduli-short-interval-selection/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-short-progressions-and-unsieved-vectors/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-short-progressions-and-unsieved-vectors/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:39:46Z">2026-12-28T04:39:46Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>5dd5a1c3799a903602314e5077a115bcf8103f4d1a3a717240cc799f286e9b3a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
