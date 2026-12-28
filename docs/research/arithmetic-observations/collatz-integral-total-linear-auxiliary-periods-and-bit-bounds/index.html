@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integral totals with linear auxiliary-period scaling and sharp schedule-specific bounds · Esythium</title>
+<meta name="description" content="Current 另给 M=16(8k+1) 的三元组和八日块日程，完整证明整和 Q₀=1 与全阶渐近位数 $\lg(Q_q/Q_{q-1})\sim\lg Q_q\sim A\Pr(J=q)$（1≤q≤k），日值统一有界，J为各组全选概率 a_i 的独立 Bernoulli 和。平方辅助周期 R² 可缩短为只整化无完整组的分圆因子，进…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-linear-auxiliary-periods-and-bit-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Integral totals with linear auxiliary-period scaling and sharp schedule-specific bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:36:27Z">2026-12-28T02:36:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">另给 M=16(8k+1) 的三元组和八日块日程，完整证明整和 Q₀=1 与全阶渐近位数 $\lg(Q_q/Q_{q-1})\sim\lg Q_q\sim A\Pr(J=q)$（1≤q≤k），日值统一有界，J为各组全选概率 a_i 的独立 Bernoulli 和。平方辅助周期 R² 可缩短为只整化无完整组的分圆因子，进一步按 $t=97R_0$ 构造 23/97 密度并交换两点，免去符号坐标开销和周期平方。固定 k 得 $\lg Q_1\asymp_k A(\ln A)^{-(k-1)/(2k)}$；增长 k 保留1/2型指数。此日程任意辅助支撑 v 若 Q₀=1，必须 $\lg t\ge(1-o(1))Mn\prod_i b_i$，线性方案达到首项。另在 $\lg Q\sim A$ 下有 $\lg Q_1\ge(1-o(1))A\Pr(J=1)-2t\lg t$ 及完全失察的辅助周期必要条件。</p>
+<h2>Assumptions</h2><p class="plain">本原正有理快捷 Collatz 圈，周期二元日字 s 长 A、重 K&gt;0、$2^A&gt;3^K$，唯一正有理日值 $2y_{a+1}=3^{s_a}y_a+s_a$。Q 为共同最简日分母，Q_j 为全部至多 j 枚任意偏移标签读数分母最小公倍数，含空标签；Q₀为总和分母，lg 是二进对数。 本篇是另一个明确日历 M=16(8k+1)、T=2k+3，3k枚素数 p_i∈[P,2P]，k/P→0，n=∏p_i，另有 p₀、d=2p₀、m=dn。选取保证 (m,E)=1，E=U^m−V^m；前半使用 t=R² 两种方案，第7节用 t=97R₀、23R₀ 点的两点交换支撑。第8、9节才放宽为 (m,t)=1 的任意二元辅助支撑。所有逐阶读回与误差限于本日程。</p>
+<h2>Basis and argument</h2><p class="plain"># 八日块和三元组并用时的整和、全阶位数及一阶开销
+
+本文核查 三元组近满长分母跃升研究 与 整和下指定漏因子研究 §2 合并的方案。以下给完整日程，修复八日块内相邻奇位对原见证的干扰，并把需要整化的辅助周期大幅缩短。三元组全阶分母位数研究 中按完整组数分档的思想也适用于这个新族。本文另给该整和日程中一阶分母的下界。
+
+**结论。** 在下述日程内，对任意固定 $k\ge2$，也对本文给出的增长 $k$，有无穷多本原正有理圈，日值一致有界，同时
+$$
+ Q_0=1,\qquad
+ \lg(Q_k/Q_{k-1})=(1-o(1))A,\qquad
+ \lg Q=(1-o(1))A .
+$$
+设第 $i$ 组的三个素数为 $\mathcal P_i$，置
+$$
+   a_i=\prod_{p\in\mathcal P_i}(1-1/p),\qquad b_i=1-a_i .
+$$
+令 $J$ 为 $k$ 个独立 Bernoulli 变量之和，各自取 1 的概率为 $a_i$。对全部 $1\le q\le k$ 一致有
+$$
+ \boxed{\qquad
+ \lg(Q_q/Q_{q-1})\sim \lg Q_q\sim A\Pr(J=q).
+ \qquad}                                                            \tag{1}
+$$
+特别地
+$$
+ \frac{\lg Q_1}A\sim
+ \left(\prod_i b_i\right)\sum_i\frac{a_i}{b_i}.
+ \tag{2}
+$$
+这比只扣除全频率以外所有项所得的 $O(k/P)$ 更细。固定 $k$ 时，右端为 $\Theta_k(P^{1-k})$。缩短辅助周期后，固定 $k$ 可使
+$$
+ \lg Q_1\ll_k A\left(\frac{\ln\ln A}{\ln A}\right)^{(k-1)/(2k)}.
+ \tag{3}
+$$
+允许 $k$ 增长则可达
+$$
+ \lg Q_1=A(\ln A)^{-1/2+o(1)},\qquad
+ k=(1/2+o(1))\frac{\ln\ln A}{\ln\ln\ln A}.
+ \tag{4}
+$$
+这些族仍有 $Q_1\to\infty$。式 (2) 说明在本日程里无法靠优化素数选择取得绝对失察。全文的 $\lg$ 取底 2，$\ln$ 为自然对数。
+
+## 1　段号坐标、位置与需要整化的部分
+
+取 $3k$ 个不同的素数 $p_i\in[P,2P]$，$P\to\infty$，$k/P\to0$。每三枚一组。令 $n=\prod p_i$，另取不同的奇素数 $p_0$，$d=2p_0,\ m=dn$。先可取 $p_0\in[P,2P]$，固定 $k$ 时也可按第 6 节取更慢增长的 $p_0$。下文要求 $p_0\le 2P$ 且 $p_0\to\infty$。记
+$$
+ M=16(8k+1),\qquad T=2k+3,\qquad U=2^M,\quad V=3^T,\quad
+ \rho=U/V,\qquad E=U^m-V^m .
+$$
+选素数时保证 $(m,E)=1$。这是**需要安排的条件**，不能仅由素数互异推出。若所有奇素数均属同一个倍长区间，$\ell\mid m$ 为奇素数时 $(\ell-1,m)=2$，故只需避开 $U^2-V^2$ 的素因子。因 $E$ 与 6 互素，2 不构成障碍。
+
+用两种任选的 $R$，其中第二种缩短日历。记
+$$
+ \begin{split}
+ R&amp;=E\qquad\text{或}\\
+ R&amp;=\operatorname{lcm}_{p&#x27;_i\in\mathcal P_i\ (1\le i\le k)}
+            \left(U^{m/\prod_i p&#x27;_i}-V^{m/\prod_i p&#x27;_i}\right).
+ \end{split}                                                        \tag{5}
+$$
+令 $t=R^2,\ N=mt,\ A=MN,\ D=U^N-V^N$。有 $R\mid E$，所以 $(m,t)=1$ 且 $t$ 奇。每段按 $j\bmod N$ 编号。其 $n$ 坐标给三元组变量 $\mathbf1_{p_i\mid j}$。$d$ 坐标给符号
+$$
+ \sigma_j=
+ \begin{cases}
+  +1&amp; j\bmod d\in\{0,\ldots,p_0-2,p_0\},\\
+  -1&amp;\text{其他}.
+ \end{cases}
+$$
+$t$ 坐标给 $v_j=\mathbf1_{\{j\bmod t&lt;R\}}$。取 $e_j=(1-\sigma_j)/2$。
+
+第 $i$ 组三个变量的汉明重量为 $0,1,2,3$ 时，四轮更新的二元增量依次为 $1010,0011,0101,1100$。各轮按组号更新。写 $w=16(4k-1)$。前两轮的 $2k$ 个更新日定在
+$$
+     u_1=0,\qquad u_i=16(2i-3)\quad(2\le i\le2k).
+$$
+接着在相位 $w$ 至 $w+7$ 插入以下八日块，然后后两轮更新日定在 $u_{2k+i}=w+32i,\ 1\le i\le2k$。其他日期全偶。四个八日块如下，反向一栏为倒读八日的截距。
+
+|$e,v$|相对奇位|正向|反向|
+|---|---|---:|---:|
+|0,0|0,3,6|97|194|
+|0,1|1,4,7|194|97|
+|1,0|0,1,7|143|329|
+|1,1|1,2,4|46|232|
+
+段内总重量为 $T$。$u_{2k}=w-32$，末个更新日与下一段首日也隔 32。日历有两个用途。
+
+* 只有 $u_1,u_2$ 这对潜在奇位的正向距离为 16。八日块内部有相邻奇位，因此直接沿用原稿的相邻 0、1 会造成多余命中。
+* 令 $r=w+2$。从 $r$ 至任意首轮更新日 $u_i$ 的有向偏移 $u_i-r$，在段内模 $M$ 后唯一确定源相位 $r$ 和目标 $u_i$。因为更新日皆为 0 模 16，八日块的相位模 16 为 $0,\ldots,7$。距离模 16 是 $-2$，排除了更新日至更新日及更新日至八日块；八日块内部的距离绝对值至多 7，也不符合给定的模 $M$ 距离。八日块至更新日只能从相对相位 2 出发。该相位为奇恰当 $e=v=1$。
+
+任意长 $L$ 日窗中的普通更新至多 $L/16+1$ 个，八日块贡献至多 $3(L/M+2)$ 个。因此任意这样的窗的线性倍率至多 $3^7(3^{1/16+3/M}/2)^L$，有与全部参数无关的指数衰减。仿射递推向过去展开即得日值一致有界。
+
+## 2　正反截距与符号和
+
+记一组在第 $l$ 轮后累计奇位数为 $H_l$，首轮的增量记 $B$。段号为 $j$ 时，八日块起点前累计奇位为 $H(j)=\sum_i H_{2,i}(j)$。正段截距为 $F_j=\sum_x2^x3^{T-1-h_x(j)}s_{jM+x}$，倒读段截距除以 $2^{M-1}$ 为 $R_j=\sum_x2^{-x}3^{h_x(j)}s_{jM+x}$，$h_x$ 表示相位 $x$ 开始前的累计数。于是
+$$
+ \begin{split}
+ F_j&amp;=F^{(0)}_j+97\cdot2^w3^{T-3}\,\sigma_j v_j\,3^{-H(j)},\\
+ R_j&amp;=R^{(0)}_j-97\cdot2^{-w-7}\,v_j\,3^{H(j)} .
+ \end{split}                                                        \tag{6}
+$$
+两项上标 0 的序列只依赖 $j\bmod m$。整截距分别为 $F=V^{N-1}\sum_j\rho^j F_j,\ F^*=2^{M-1}U^{N-1}\sum_j\rho^{-j}R_j$。由逐日递推和倒读截距公式，
+$$
+ Q=D/(D,F),\qquad Q_0=D/(D,FF^*).
+$$
+具体地，$c_a=2^{-a}3^{\sum_{i&lt;a}s_i}$ 满足 $Dy_a\equiv Fc_a,\ 2s_ac_a=2c_{a+1}-c_a$ 模 $D$，从而 $F^*\equiv2^{A-2}\sum_a c_a\bmod D$。$D$ 与 6 互素，日递推在分母素数处保持精确负赋值，故每个 $Qy_a$ 均为模 $Q$ 单位。
+
+令 $\alpha^d=1$ 在某个奇素数幂环上成立，且 $\alpha$ 模底素数非 1。则
+$$
+ \sum_{j&lt;d}\sigma_j\alpha^j=
+ \begin{cases}
+  2(1-\alpha^{-1}),&amp;\alpha^{p_0}=1,\\
+  2(\alpha^{-1}+\alpha)/(1-\alpha),&amp;\alpha^{p_0}=-1.
+ \end{cases}                                                       \tag{7}
+$$
+因为 $\alpha^{p_0}$ 的平方为 1，只有这两种可能。第二式的分子若模底素数为零则 $\alpha$ 模底素数阶为 4，与 $4\nmid d$ 矛盾。故两者皆为单位。另有 $\sum\sigma_j=0$。对 $t$ 坐标，若 $\beta^t=1$ 且模底素数的阶不整除 $R$，则 $\sum_{j&lt;R}\beta^j=(1-\beta^R)/(1-\beta)$ 也是单位。
+
+## 3　为什么较短的 $R$ 也使总和为整数
+
+对 $e\mid N$，记
+$$
+ f(e)=\#\{i : \ \prod_{p\in\mathcal P_i}p\mid e\}.
+$$
+若 $\ell\mid E$，则 $\ell\nmid m$，令 $b=v_\ell(E)$，$e=\operatorname{ord}_\ell\rho\mid m$。提升指数给 $v_\ell(U^e-V^e)=b$。因此在短版 (5) 中，当 $f(e)=0$ 时 $v_\ell(R)=b$，当 $f(e)&gt;0$ 时 $v_\ell(R)=0$。这是逐个素幂的选择，并未只取无平方因子部分。
+
+固定 $\ell\mid D$，$a=v_\ell(D)$。记两侧去掉外部单位后的辅助变化项为 $F_v,R_v$。沿段移 $nt$ 比较，移一次保持 $n,t$ 两个坐标，遍历 $d$ 坐标。按 $0\le j&lt;nt$ 固定代表，正向在这些点的加权和含因子
+$\sum_{i&lt;d}\sigma_{j+i nt}(\rho^{nt})^i$，因 $\sum\sigma=0$，它被 $\rho^{nt}-1$ 整除。反向则含因子 $\sum_{i&lt;d}\rho^{-int}$。故在 $\mathbb Z[1/6]$ 中
+$$
+                (\rho^N-1)\mid F_vR_v .                              \tag{8}
+$$
+这一直接乘积论证自动覆盖 $\ell=p_0$ 等可能整除 $d$ 的素数。若只凭 $\rho^{nt}=1\bmod\ell$ 就推出某一侧完整消失，必须先核实 $\ell\nmid d$。当 $\ell\mid d$ 时两边可以分别只含部分赋值，(8) 仍给足全部层数。
+* $\ell\nmid E$ 时，两方向的普通项模 $\ell^a$ 都因按周期 $m$ 求和消失。由 (8) 给 $\ell^a\mid FF^*$。
+* $\ell\mid R$ 时，$a=3b$，两侧普通项按周期 $m$ 重复 $t$ 次，每侧至少含 $2b$ 层。两个辅助项在模 $\ell^b$ 时都至少含 $b$ 层。事实上 $\rho^m=1\bmod\ell^b$，对固定 $j\bmod m$，$t$ 坐标恰有 $R$ 个命中，且其余权恒定。所以短周期项与辅助项的交叉乘积均已含至少 $3b$ 层，而两个辅助项的乘积由 (8) 控制，得到 $v_\ell(FF^*)\ge3b$。
+* 短版中 $\ell\mid E$ 而 $\ell\nmid R$ 时，$a=b$ 且 $f(e)&gt;0$。按段号 CRT 对一个全选入的组先求和。对这一组三个坐标各自的非平凡权，变量为 0、1 的权和分别是 $-1,1$。对所有相位，其对 $3^{H_l}$ 的投影为零，由八行表的正向零和得出。故整圈日权 $\sum_a c_a$ 被 $\ell^b$ 整除，$F^*$ 亦然。
+
+由此 $Q_0=1$。这里第三种情形是缩短 $R$ 的理由，不需要为每个 $\ell\mid E$ 都把 $\ell^{2b}$ 放入 $t$。
+
+## 4　每一档的完整读数和见证
+
+### 4.1　先计上界，允许特征整除段数
+
+设 $e\mid N$，$\ell\mid\Phi_e(U,V)$，其中 $\Phi_e$ 为齐次分圆多项式。模 $\ell$ 的阶 $e&#x27;$ 满足 $e=e&#x27;\ell^j$，$j\ge0$。这由特征 $\ell$ 下非 $\ell$ 部分的单根性和 $\Phi_{r\ell^j}(X)=\Phi_r(X)^{\varphi(\ell^j)}\bmod\ell$（$\ell\nmid r$）给出。若 $f(e)&gt;0$，则 $\ell$ 不能是某个 $p_i$，否则 $e&#x27;$ 仍含同组的另两枚素数或含另一整组，超过 $\ell-1$。故 $f(e&#x27;)=f(e)$。在模 $\ell^{v_\ell(D)}$ 的环中，$\rho^N=1$。当某个 $p_i\mid e&#x27;$，对应 CRT 基元的权的 $p_i$ 次幂为 1，模 $\ell$ 非 1，故该坐标的全部权和为零。这在 $\ell\mid t$ 时依旧成立，不需对 $t$ 坐标作素幂上的单根假定。
+
+记 $c_{jM+x}=\rho^{-j}2^{-x}3^{h_x(j)}$。给定源相位，任意一个目标标签至多涉及一个三元组，也可能只涉及 $d,t$ 两坐标。若标签数少于 $f(e)$，有一个完整组未被目标触及。该组在源权中以 $3^{H_l}$ 出现，任意 $l$ 的全选入投影均为零。故全部这些读数分母都不含 $\ell$。由 $Q_q\mid D$ 得
+$$
+           Q_q\ \mid\
+           \prod_{\substack{e\mid N\\ f(e)\le q}}\Phi_e(U,V).
+           \tag{9}
+$$
+
+### 4.2　有足够多的整档因子读回
+
+固定 $1\le q\le k$。考察 $e\mid N$，满足
+$$
+  f(e)=q,\quad (e,d)&gt;1,\quad e_t=(e,t)&gt;100,\qquad e_t\nmid R.
+  \tag{10}
+$$
+先删去所有 $\ell\mid E$ 的赋值，合计至多 $3\lg E$ 位，因为这些素数在 $D$ 中的赋值至多为在 $E$ 中的三倍。对其余 $\ell\mid\Phi_e(U,V)$，有 $\ell\nmid N$。事实上 $\ell\mid t$ 会迫 $\ell\mid E$；$\ell\mid m$ 时，若 $\ell$ 属于某完整组，则 $e&#x27;$ 至少含另两枚素数，否则至少含一完整组，两种情形都与 $\ell\le2P$ 矛盾。所以 $e&#x27;=e,\ \ell\ge e+1&gt;200P^3$，且 $v_\ell(\Phi_e(U,V))=v_\ell(D)$。
+
+在这些素数处，任意选入的坐标给变量 $0,1$ 的权分别为 $-1,1$；未选入的坐标给 $p_i-1,1$。逆角色相同。令 $g_i^\pm$ 为 $3^{\pm H_2}$ 的投影。用三元组变量 $a,b,c$ 和 $\chi=(1-2a)(1-2b)(1-2c)$，恒有
+$$
+     3^{H_2}=2+\chi+8abc,\qquad
+     3^{-H_2}=2/3-\chi/3-8abc/9 .
+$$
+若选入 $l\ge1$ 个坐标，令 $W=(-2)^l\prod_{\text{未选入 }p}(p-2)$，则
+$$
+           g_i^+=W+8,\qquad 9g_i^-=-3W-8.
+$$
+故 $g_i^-$ 总非零，$g_i^+$ 仅在 $l=3$ 时为零。若一个也未选入，两者都正。以上非零量模 $\ell$ 仍非零，因为 $g_i^+$ 及 $9g_i^-$ 作为整数的绝对值至多 $9(2P)^3$，小于 $\ell$。全选入时 $g_i^-=16/9$，且 $3^{H_2}B$ 的投影为 $6$。
+
+$t$ 坐标非平凡，故 $F^{(0)}$ 投影为零。由 (6)，正向剩余投影是
+$$
+      97\cdot 2^w3^{T-3}
+       \left(\sum_{j&lt;d}\sigma_j\alpha^j\right)
+       \left(\sum_{j&lt;R}\beta^j\right)\prod_i g_i^- ,
+$$
+其中 $\alpha,\beta$ 是 CRT 分解得到的 $d,t$ 坐标底数。由 (7)、(10) 为单位，所以 $\ell$ 的整份 $D$ 赋值都进入 $Q$。
+
+取全选入的 $q$ 个组构成集合 $I$，令偏移为 $\tau_i=u_i-r$，$i\in I$。把源奇位也纳入一次加权和，利用
+$$
+  2\sum_a c_a s_a\prod_{i\in I}s_{a+\tau_i}
+    =2\sum_a c_a\prod_{i\in I}s_{a+\tau_i-1}
+       -\sum_a c_a\prod_{i\in I}s_{a+\tau_i}\pmod Q.                 \tag{11}
+$$
+左边虽有一枚额外指标，右边只有两项 $q$ 阶读数的权和。第 1 节的第二个点位性质使左侧只能在源相位 $r$ 命中，目标均为同段首轮更新日。源为奇要求 $e_j=v_j=1$，此时局部已走过一枚奇位。于是左边等于单位因子乘
+$$
+ \left(\sum_{j&lt;d}\frac{1-\sigma_j}{2}\alpha^{-j}\right)
+ \left(\sum_{j&lt;R}\beta^{-j}\right)
+     6^q\prod_{i\notin I} g_i^+ .
+$$
+第一项等于 $-1/2$ 乘 (7) 的逆角色版本，余项皆为单位。特别地 $q=1$ 也可用此证明，不能因原稿需要相邻两枚目标而略过一阶。右边至少一项为单位，故该素数的全部赋值进入 $Q_q$。结合 (9)，全数进入 $Q_q/Q_{q-1}$。
+
+当 $q=k$ 时还可只用一组读数。$\tau_1,\tau_2$ 相差 16，故命中迫使源相位仍是 $r$，无需在源处附加奇位。四种八日块在局部相位 2 开始前给出的 3 幂为 $3,3,9,3$，恰是 $3+3(1-\sigma)(1-v)$，交叉项系数 3 为单位。其余投影同上。因此同一组 $k$ 枚偏移就恢复了 (10) 中扣除 $E$ 的全部主因子。
+
+## 5　从阶数到位数
+
+对每个 $e$，Möbius 反演给 $\lg\Phi_e(U,V)=M\varphi(e)+O(1)$，误差由 $\sum_{j\ge1}-\lg(1-(V/U)^j)$ 控制，常数统一。全部误差至多 $O(\tau(N))=O(\sqrt N)$。以 $\varphi(e)/N$ 为 $N$ 的约数赋权，CRT 下 $n,d,t$ 三部分独立，$f(e)$ 恰服从 $J$ 的分布。$d$ 坐标非平凡的质量为 $1-1/d$，$t$ 坐标的阶整除 $R$ 或至多 100 的质量至多 $(R+5050)/t$。故
+$$
+ \begin{split}
+ \lg Q_q &amp;\le A\Pr(J\le q)+O(\sqrt N),\\
+ \lg(Q_q/Q_{q-1})&amp;\ge
+ A\Pr(J=q)(1-1/d)(1-(R+5050)/t)-O(\sqrt N+\lg E).
+ \end{split}
+$$
+两种 $R$ 下，$R$ 均至少为 $U^{dP^{2k}}-V^{dP^{2k}}$（取 $P$ 为整数），$\lg E&lt;Mm$，而 $\Pr(J=q)\ge 1/n$。所以误差相对 $A\Pr(J=q)$ 一致趋于零。又 $b_i\asymp1/P$，$\Pr(J=j-1)/\Pr(J=j)\ll k/P$，可由赔率 $b_i/a_i$ 的初等对称多项式相邻项比较得到。于是 (1)、(2) 成立。$q=k$ 时 $\Pr(J=k)=1-o(1)$。若日字有真周期，最短周期至多 $A/2$，递推的唯一正周期解在该短周期已闭合，给 $Q&lt;2^{A/2}$，与 $\lg Q\sim A$ 冲突。因此足够大的参数下全部日字本原。
+
+## 6　缩短辅助周期的实际收益
+
+短版 $R$ 还可精确计数。因 $(m,E)=1$，各 $\Phi_e(U,V)$，$e\mid m$，两两互素，$R$ 正好是其中 $f(e)=0$ 者的乘积。故
+$$
+              \lg R=Mm\prod_i b_i+O(\sqrt m),\qquad
+              \lg A\sim2Mm\prod_i b_i .                              \tag{12}
+$$
+误差相对主项趋零，因为 $n\prod b_i\ge P^{2k}$。若采用最初的 $R=E$ 则 $\lg A\sim2Mm$，阶数分布 (1) 相同，但按日长衡量的一阶开销变大。
+
+固定 $k$ 时可选 $p_0\in[(\ln P)^2,2(\ln P)^2]$，避开 $U^2-V^2$ 的素因子。在 $[P,2P]$ 选三元组素数时另避开 $1\bmod p_0$ 的整数，至多剔除 $P/p_0+1$ 个，仍有足够素数。于是每个奇 $\ell\mid m$ 仍有 $(\ell-1,m)=2$，$(m,E)=1$ 保持。由 (12)，$\ln A\asymp_k(\ln P)^2P^{2k}$，配 (2) 即得 (3)。
+
+增长的 $k$ 可用 $P=\lceil k(\ln k)^2\rceil$，所有素数取同一倍长区间。素数定理给出足够多的素数；$U^2-V^2$ 的对数为 $O(k)$，仅需剔除 $O(k/\ln P)$ 枚。此时
+$$
+ \ln\ln A=2k\ln P+O(k+\ln P),\qquad
+ \ln(\lg Q_1/A)=-(k-1)\ln P+O(k+\ln k).
+$$
+这就给出 (4)。若不压缩 $R$，相应两个增长系数均变成 $1/3$。
+
+**同一日程的下界。** 由 $b_i\ge(\prod_{p\in\mathcal P_i}p)^{-1/3}$，有 $n(\prod_i b_i)^3\ge1$，故 (2)、(12) 给
+$$
+       \frac{\lg Q_1}{A}\sqrt{\ln A}
+             \gg \sqrt{Md}\sum_i a_i/b_i\longrightarrow\infty.
+$$
+因此对这里两种 $R$，$1/2$ 是按 $\ln A$ 幂次计的一阶压缩极限。这个结论只针对本族，不能推为所有整和日字的障碍。第 4 节的见证也说明直接加上若干用于校准的独立相位组并不会自动去掉这种一阶开销；只要相位 $r$ 到首轮日的唯一差和 (6) 的非零投影仍在，就应先检查 (11) 是否仍在读回原有频率。
+## 7　进一步的整和方案。用 $23/97$ 消去整个符号坐标的开销
+
+还可把第 6 节的 $d$ 因子除去，并把辅助段数中的平方降为一次。固定 $k$ 时这给
+$$
+       \boxed{\quad
+       \lg Q_1\asymp_k A(\ln A)^{-(k-1)/(2k)} .
+       \quad}                                                       \tag{13}
+$$
+仍取 $p_0$ 与三元组素数同在 $[P,2P]$，避开 $U^2-V^2$ 的素因子即可。其余时钟和段内位置保持第 1 节，只替换 $t,v$。
+
+### 7.1　显式规则
+
+记
+$$
+ R_0=\operatorname{lcm}_{p&#x27;_i\in\mathcal P_i}
+       \left(U^{\,n/\prod_i p&#x27;_i}-V^{\,n/\prod_i p&#x27;_i}\right),
+      \qquad t=97R_0 .
+$$
+这里幂次中是 $n$，没有 $d$。$97\nmid E$。因为 $2^{24}\equiv3^{24}\equiv-1\bmod97$，$M$ 偶、$T$ 奇，故 $(U/V)^{24}=-1\bmod97$；其阶的 2 部分至少为 16，而 $m$ 只含一个 2。故 $97\nmid R_0$，且对足够大的 $P$ 有 $(t,m)=1$。
+
+用 CRT 把模 $t$ 的位置记为 $(x,y)\in\mathbb Z/R_0\times\mathbb Z/97$。初始给所有 $x$ 取 $0\le y\le22$。然后**删去 $(1,22)$，加入 $(0,23)$**，所得支撑指示量为 $v$。总点数为 $23R_0$。若 $\beta,\gamma$ 对应 $x,y$ 坐标且 $\beta$ 模底素数非 1，则
+$$
+                   \sum_{x,y}v(x,y)\beta^x\gamma^y
+                    =\gamma^{22}(\gamma-\beta).
+                    \tag{14}
+$$
+只要 $\beta^{R_0}=\gamma^{97}=1$，它就是单位，因为两个阶互素且 $\beta$ 非平凡。单用长区间并保持相同密度会损失一批频率，这两点的交换使非平凡 $R_0$ 坐标全数保留。
+
+### 7.2　整和
+
+对 $\ell\mid E$ 记 $b=v_\ell(E)$，$e=\operatorname{ord}_\ell\rho$。由 $(m,E)=1$ 可知 $\ell\mid R_0$ 等价于 $e\mid n,\ f(e)=0$，且此时 $v_\ell(R_0)=b$。
+
+* $\ell\nmid E$ 时仍用 (8) 和普通项的等比和。
+* $\ell\mid R_0$ 时，$v_\ell(D)=2b$。模 $\ell^b$ 下，$\rho^m=1$。固定段号模 $m$，普通项重复 $97R_0$ 次，特殊项命中 $23R_0$ 次，皆含 $\ell^b$。因此正、逆各含至少 $b$ 层。
+* $\ell\mid E,\ell\nmid R_0$ 时，$v_\ell(D)=b$。若 $f(e)&gt;0$，全选组使倒读截距消失。余下必有非平凡 $d$ 坐标。对固定的 $n$ 坐标及符号 $\sigma$，按 $t$ 求正截距和。八日块外的部分与符号无关。块内的未归一化正截距恰为
+$$
+                 120-23\sigma+97\sigma v.
+$$
+故总的符号系数为 $-23t+97\cdot23R_0=0$。因为 $\rho^m=1\bmod\ell^b$，以上求和时权恒定。再对非平凡 $d$ 坐标求和即模 $\ell^b$ 为零。于是正截距整份消失。
+
+这就得到 $Q_0=1$，免去所有 $d$ 非平凡频率对应的整化因子。
+
+### 7.3　位数
+
+第 4 节可把 (10) 的后两个条件换成 $(e,R_0)&gt;1$，先删去 $\ell\mid97E$ 的赋值。$\ell\mid E$ 的代价至多 $2\lg E$；$97$ 若入 $D$ 则其阶应整除 $N$，但 $N$ 只有一个 2，故不入。非平凡 $R_0$ 坐标用 (14) 处理。对 $q\ge1$，只要把 $e_t\le100$ 的极少部分继续剔除，单位大小估计与原证完全一致。保留的 $t$ 坐标质量至少 $1-1/R_0-5050/t$，所以 (1)、(2) 不变。日高和本原性也不变。
+
+与 (12) 同理，
+$$
+ \lg t=M n\prod_i b_i+O(\sqrt n+1),\qquad
+ \lg A\sim M n\prod_i b_i .
+ \tag{15}
+$$
+固定 $k$ 时 $\ln A\asymp_k P^{2k}$，由 (2) 得 (13)。增长 $k$ 的 (4) 同样保持。特别是 $k=2$ 可以同时要求 $Q_0=1$、二阶读回近乎全部位数及 $\lg Q_1\asymp A/(\ln A)^{1/4}$。
+
+## 8　辅助周期的下界。为什么第 7 节已达到这个日程的首项
+
+本节允许任意 $(m,t)=1$ 和模 $t$ 的任意二元支撑 $v$，其点数记作 $c$。保持第 1 节的 $d,\sigma$、位置和八日表。只要要求 $Q_0=1$，便有
+$$
+             \boxed{\qquad
+                     \lg t\ \ge\ (1-o(1))M n\prod_i b_i .
+                    \qquad}                                         \tag{16}
+$$
+因此 (15) 在这个范围内的首项已最小。此断言不需要先假定 $Q_k$ 或 $Q_1$ 足够大。
+
+每组恰选两枚素数，记所有选入数之积为 $e$，各组剩下的素数记为 $p&#x27;_i$。共 $3^k$ 种选择。令 $C_e=\Phi_e(U,V)$。各 $C_e$ 两两互素并与 $m$ 互素。若 $\ell^b\parallel C_e$，则 $\rho$ 模 $\ell$ 的阶为 $e$，$\rho^e=1\bmod\ell^b$，且 $v_\ell(D)=b+s$，$s=v_\ell(t)$。下面在这些素数处比较正逆截距。
+
+记 $l_i(a)$ 为相位 $a$ 之前第 $i$ 组已作更新的次数。八日块在该相位前已贡献的奇位数记作 $H_a^*(\sigma,v)$，块前为零、块后为 3。令 $B_{a,v}^\pm$ 为 $3^{\pm H_a^*(\sigma,v)}$ 关于两个符号的算术平均。每组恰选两枚素数时，$3^{\pm H_l}$ 的投影分别为
+$$
+ \begin{array}{c|ccccc}
+     l&amp;0&amp;1&amp;2&amp;3&amp;4\\ \hline
+    g_i^+(l)&amp;0&amp;2p&#x27;_i&amp;4p&#x27;_i&amp;6p&#x27;_i&amp;0\\
+    g_i^-(l)&amp;0&amp;-2p&#x27;_i/3&amp;(16-12p&#x27;_i)/9&amp;-2p&#x27;_i/9&amp;0 .
+ \end{array}                                                        \tag{17}
+$$
+这由三元组的四种汉明重量逐项代入得出。每组的负幂非零项同为负，正幂项则都含同一个因子 $p&#x27;_i$。
+
+**正截距。** 因 $e\mid n$，$\rho^{nt}=1\bmod\ell^{b+s}$，故沿 $nt$ 平移后正向特殊项由符号零和完全消去。正向普通项为周期 $m$ 的一份和乘几何和，几何和赋值恰为 $s$。一份和按模 $\ell^b$ 投影，去掉 $d$ 等单位后得到
+$$
+              F_e=\frac V2\sum_{a=1}^{M-1}
+                  2^{a-1}B_{a,0}^-\prod_i g_i^-(l_i(a)).
+$$
+这里用了 $P_a=3^{-h_a}$ 的逐日差分式，端点常数因非平凡角色消失。$F_e\ne0$，因为非零项皆同号，且在八日块内各组均完成两次更新。它的分母只有 2、3，分子位数为 $O(M+k\lg P)$。若 $v_\ell(F_e)&lt;b$，就有
+$$
+                 v_\ell(F)=s+v_\ell(F_e).
+$$
+关键是先对普通项提出几何和，再在剩余的一份上取模 $\ell^b$，否则会额外损失 $s$ 层。
+
+**反向截距。** 令
+$$
+ C_v&#x27;=\sum_{a=0}^{M-1}2^{-a}B_{a,v}^+
+          \prod_i\frac{g_i^+(l_i(a))}{p&#x27;_i}
+ \qquad (v=0,1).
+$$
+由 (17) 可知 $C_0&#x27;,C_1&#x27;$ 均为严格正的二进有理数，与选取的 $e$ 无关。取共同的 2 幂分母，分子 $L_0,L_1$ 位数均为 $O(M+k)$。模 $\ell^b$ 下，倒读截距与全部日权和只差单位。按 $t$ 坐标计数，并按 $d$ 坐标平均，得
+$$
+                  F^*\equiv \text{单位}\cdot
+                 \left(\prod_i p&#x27;_i\right)
+                  \big[(t-c)L_0+cL_1\big]\bmod\ell^b.
+$$
+这里 $\ell\nmid m$。记括号为 $J_t$，则 $0&lt;J_t\le t\max(L_0,L_1)$。若 $v_\ell(F_e)&lt;b$，由 $Q_0=1$ 和正向精度推出 $v_\ell(J_t)\ge b-v_\ell(F_e)$。若 $v_\ell(F_e)\ge b$，则无需对 $J_t$ 增加要求。综上
+$$
+       \prod_e C_e\ \bigg|\ J_t\,\prod_e |\operatorname{num}(F_e)| .
+$$
+所有 $e$ 共用同一个 $J_t$，这使所需 $\lg t$ 的下界没有除以 $3^k$。
+
+最后
+$$
+ \sum_e\lg C_e
+ = M\prod_{i=1}^k\sum_{\{p,q\}\subset\mathcal P_i}(p-1)(q-1)
+       +O(3^k)
+ = (1-o(1))M n\prod_i b_i .
+$$
+第二个等号来自每组恰选两枚的质量与未全选质量之比 $1-O(1/P)$，以及 $k/P\to0$。扣掉 $O(3^k(M+k\lg P))$ 不影响首项，故 (16) 成立。
+
+**边界。** (16) 限制该日程中整和所需的辅助周期。(1)、(2) 进一步使用具体支撑的非平凡投影为单位，从而限制该支撑下的一阶开销。任意改变辅助支撑后不能只由 (16) 断言一阶位数下界。若要追求 $Q_1=1$，至少须设法避开第 4 节用一个源奇位和一个目标奇位读回大批因子的见证，或改动四轮日程本身。
+## 9　任意辅助支撑的进一步限制
+
+在第 8 节的日程上，若还要求 $\lg Q\sim A$，则对任意二元 $v$ 有
+$$
+         \lg Q_1\ \ge\ (1-o(1))A\Pr(J=1)-2t\lg t.
+         \tag{18}
+$$
+所以只要 $\lg t=o(Mm\Pr(J=1))$，即使任意改变辅助支撑，(2) 仍成立。特别地，$\lg t=O(M n\prod b_i)$ 时满足这一条件。若追求 $Q_1=1$ 且 $\lg Q\sim A$，则本日程至少要求
+$$
+          \lg t\ \ge\ (1/2-o(1))M m\Pr(J=1).
+$$
+这是必要条件，不是达到绝对失察的构造。
+
+**证明。** 记 $W(X)=\sum_{j&lt;t}v_j X^j$，取
+$$
+    \mathcal L=\{w&#x27;\mid t : \ w&#x27;&gt;1,\ \Phi_{w&#x27;}(X)\nmid W(X)\},
+    \qquad L=\sum_{w&#x27;\in\mathcal L}\varphi(w&#x27;).
+$$
+以下 $w&#x27;$ 指阶，不是第 1 节的八日块相位。对每个 $e\mid N$，在复数域对 $\sum_{j&lt;N} F_jX^j$ 代入本原 $e$ 次根，若 $w&#x27;=(e,t)&gt;1$ 且 $w&#x27;\notin\mathcal L$，则普通项由周期 $m$ 消去，变化项由 CRT 的 $t$ 坐标消去。于是对应所有 $\Phi_e(X)$ 的乘积整除该整系数多项式。代入 $U/V$ 并清分母，因 $V$ 与 $D$ 互素，全部对应齐次因子之积整除整截距。因此
+$$
+                  \lg Q\le Mm(1+L)+O(\sqrt N).
+$$
+由第 8 节 $t\to\infty$，故 $\lg Q\sim A$ 强制 $L/t\to1$。
+
+只取 $e\mid N$ 中以下各档。$n$ 坐标恰有一组全选入，其他每组恰选两枚；$d$ 坐标非平凡；$w&#x27;=(e,t)\in\mathcal L$。这些分圆因子总位数为 $(1-o(1))A\Pr(J=1)$，因为给定未全选的组，其恰选两枚的质量占比为 $1-O(1/P)$，且 $k/P\to0$。先扣去底素数 $\ell\mid N$ 的全部贡献。若 $\ell\mid D$，$\operatorname{ord}_\ell\rho\le\ell-1$，提升指数给
+$$
+               v_\ell(D)\lg\ell\le M(\ell-1)+v_\ell(N)\lg\ell .
+$$
+故 $\ell\mid N$ 的总贡献至多 $M(m+t)+\lg N$，使用了不同素因子之和不大于其乘积。此误差相对 $A\Pr(J=1)$ 趋于零，因为 $m\Pr(J=1)\to\infty$，而 (16) 已使 $t$ 充分大。
+
+对其余 $\ell\mid\Phi_e(U,V)$，有 $\ell\nmid N$，$\rho$ 模 $\ell$ 阶为 $e$，这枚素数只属于一个 $e$。仍记 $a=v_\ell(D)$。第 4.2 节的正向投影及 (11) 的一阶见证，除单位因子后分别为
+$$
+               W(\beta),\qquad W(\beta^{-1})\pmod{\ell^a},
+$$
+其中 $\beta$ 是 $t$ 坐标的权，模 $\ell$ 的阶为 $w&#x27;$，且在模 $\ell^a$ 时 $\beta^{w&#x27;}=1$。这里不用 $e_t&gt;100$，因为其他各组恰选两枚，(17) 所有有关非零整数分子仅为 $O(P)$，$\ell&gt; P^3$ 足够。具体地，正向截距损失的日分母层数至多为 $W(\beta)$ 的截断赋值，余下日分母中未被一阶读到的层数至多为 $W(\beta^{-1})$ 的截断赋值。后一项只需在实际日分母精度使用 (11)。
+
+固定 $w&#x27;$，非零整数
+$$
+        R_{w&#x27;}=\operatorname{Res}(\Phi_{w&#x27;},W)
+             =\prod_{\operatorname{ord}\zeta=w&#x27;}W(\zeta)
+$$
+满足 $\lg|R_{w&#x27;}|\le\varphi(w&#x27;)\lg t$。由整系数 Bézout 关系，两种截断赋值各不超过 $v_\ell(R_{w&#x27;})$，因 $\Phi_{w&#x27;}(\beta^{\pm1})=0\bmod\ell^a$。同一个 $w&#x27;$ 下，各 $e$ 所用的素数互不重复。故跨所有 $e$ 的总位数损失至多 $2\sum_{w&#x27;\in\mathcal L}\lg|R_{w&#x27;}|\le2t\lg t$。这就证明 (18)，结合 (9) 的上界得其后结论。
+
+**复算范围。** 另以精确有理数逐项重算 (17) 在未选素数 $5,7,11,17$ 时的全部五个相位值，并对 $2\le k\le24$ 的全部潜在位置检查距离 16 和从 $r$ 到每一个首轮日的唯一性，均吻合。模 97 两个 24 次幂也都等于 96。这些小计算只辅助核对符号和位置；各阶渐近式与整和证明均为纸面推导。</p>
+<h2>Limitations</h2><p class="plain">新增独立日程与线性辅助周期仍为阶段纸面推导，有限局部算术复算仅帮助核对位置和符号。第8、9节的下界只适用于这一日程，并未证明所有整和日字有同样限制。没有实现完全失察，原平方辅助周期最后一步结论不能未经复核移用于这里。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · cyclotomic factors · denominator recovery · periodic words</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cube-schedule-all-order-denominator-bit-profile/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cube-schedule-all-order-denominator-bit-profile/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-with-prescribed-missing-first-layer/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-with-prescribed-missing-first-layer/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-descending-divisor-chains/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-descending-divisor-chains/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-near-full-jump-and-last-recovery-order/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-near-full-jump-and-last-recovery-order/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-shortened-square-auxiliary-periods/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-shortened-square-auxiliary-periods/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-near-full-denominator-bit-jump-at-variable-label-order/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-near-full-denominator-bit-jump-at-variable-label-order/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:36:27Z">2026-12-28T02:36:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f41a07ddc7111fb033e2cae9dcf59addce456c0917e61ef9b08e02933fb34ddb</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

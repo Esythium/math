@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparse fold-difference lifting and the role of odd common divisors · Esythium</title>
+<meta name="description" content="Current t≥4 为二幂、U=2^d&gt;V=3^w，D_+=U^t+V^t、ρ=U/V mod D_+。非零整多项式 A,B 的次数&lt;t、每个非零系数2进赋值&lt;d，合并支撑大小 s。若 $D_+\mid ZA(\rho)B(\rho^{-1})$ 且 $(d,w)$ 无奇素因子，则 $t\le s2^{s-1}k$，其中 $k=\…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-fold-difference-lifting-and-odd-gcd-conditions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sparse fold-difference lifting and the role of odd common divisors</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:36:27Z">2026-12-28T02:36:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">t≥4 为二幂、U=2^d&gt;V=3^w，D_+=U^t+V^t、ρ=U/V mod D_+。非零整多项式 A,B 的次数&lt;t、每个非零系数2进赋值&lt;d，合并支撑大小 s。若 $D_+\mid ZA(\rho)B(\rho^{-1})$ 且 $(d,w)$ 无奇素因子，则 $t\le s2^{s-1}k$，其中 $k=\max(1,1+\lfloor\log_U(ZsM_AM_B/(U-V))\rfloor)$；据此得精确 Z 下界。真实折叠两起点或同一分配翻转表的错位数在整和时至少 lg t−O(lg lg t)，并有 (Q₀,D_+) 的指数下界。推广至任意 gcd(d,w) 奇部 g 时，若互异赋值在模 d/g 同余类的最大重复数满足命题1任一条件则同样成立；特别 s 小于 g 最小素数时成立。固定两个等重块的反半模板不需要公因数限制。s=p=3 的同支撑整多项式例否定无条件移除此限制。</p>
+<h2>Assumptions</h2><p class="plain">所有有理剩余类的分母与相应模数互素。Z 正整数。真实折叠应用中 F_j+F_{j+t} 与 G_j+G_{j+t} 各为常数；对任意等重块仅比较两半可放宽常和。共同分配条件只对同一组 P,P′。任意奇部推广的赋值须计互异数值而非出现次数。</p>
+<h2>Basis and argument</h2><p class="plain"># 在稀疏错位处提升日期差，给出总和分母的指数下界
+
+考虑 $t\ge4$ 是二幂，$U=2^d&gt;V=3^w$，$d,w$ 是正整数，$\gcd(d,w)$ 是二幂（含 1）。写
+$$
+ D_+=U^t+V^t,\qquad \rho=U/V\bmod D_+ .
+$$
+二幂字长的半圈折叠研究自动符合这些假设。本文给出如下结果。
+
+* 在真实折叠里，把从两个不同块起点起的 $t$ 块逐一比较。若只有 $s$ 处不同，无论它们怎样分布，总和分母 $Q_0$ 至少是 $U$ 的 $t/(s2^{s-1})-O(1+\log_U s)$ 次幂。固定 $s$ 时，指数按 $t$ 线性增长。
+* 若总和为整数，则任意两起点的块错位至少有 $\lg t-O(\lg\lg t)$ 处。这里不要求整段连续相同。相同结论对同一截距因子分配内的不同翻转表也成立。
+* 对 $10,01$ 的单行符号模板，结果还限制短整数线性组合的非零位置数。允许在正、逆两边分别选择不同的短线性组合。结论不排除所有稠密的符号表。
+
+核心是把模 $t$ 的小差提升为有理数上的精确小差。随后同时使用分圆域和一个在该域上保持满次数的根式。只有提升一次乘积才可用，不能把同一个模数的正、逆两个因子分别假设为零。
+
+## 1　稀疏两端
+
+设 $A,B\in\mathbb Z[X]$ 的次数小于 $t$，均非零，支撑的并集为 $S\subset[0,t)$，$|S|=s$。每个非零系数的 $2$ 进赋值均小于 $d$，即没有任何非零系数被 $U$ 整除。用 $M_A,M_B$ 表示两者的最大绝对系数。设 $Z$ 为正整数，
+$$
+ D_+\mid Z A(\rho)B(\rho^{-1}).                                           \tag{1}
+$$
+逆元存在，故这种写法指整数剩余环内的等式。令
+$$
+ R=\frac{ZsM_A M_B}{U-V},\qquad
+ k=\max\{1,\,1+\lfloor\log_U R\rfloor\}.
+$$
+**定理 1。** 在上述条件下
+$$
+ \boxed{\qquad t\le s\,2^{s-1}k,\qquad
+ Z\ \ge\ \frac{U-V}{s M_A M_B}\,U^{\,\lceil t/(s2^{s-1})\rceil-1} .\qquad} \tag{2}
+$$
+此外第 3 节的具体小差方程组只要在有理数上有解，即可排除 (1)，无需用 $s2^{s-1}$ 估计行列式。
+
+
+## 2　空段会截断整数进位
+
+置 $\mathcal R=\mathbb Z[X]/(X^t+1)$，$\bar X=X^{-1}$。映射 $X\mapsto\rho$ 满射到模 $D_+$ 剩余环，其核恰为 $(U-VX)\mathcal R$。确实所列理想被送到零，乘 $U-VX$ 的整数矩阵行列式为 $U^t+V^t$。所以 (1) 给
+$$
+ Z A\bar B=(U-VX)L\quad\text{于 }\mathcal R,\qquad L\in\mathcal R.
+$$
+按 $X^i$ 读取左边的系数 $c_i$ 及 $L$ 的系数 $l_i$，都以反周期 $t$ 延拓。整数 $c_i$ 是若干 $Z A_a B_b$ 的带号和，其中 $a-b\equiv i\bmod t$，每个 $a$ 至多对应一个 $b$。于是
+$$
+ c_i=U l_i-V l_{i-1},\qquad
+ \max|l_i|\le\max|c_i|/(U-V)\le R .                                    \tag{3}
+$$
+由于 $X^t+1$ 为二幂分圆多项式，$\mathcal R$ 是整环，$L\ne0$，故 $R\ge1$。连续 $k$ 个 $c_i$ 为零，就有 $U^k$ 整除空段左侧的 $l$，由 $U^k&gt;R$ 得左侧以及段内全部 $l$ 为零。
+
+列出所有有序位置差 $a-b$（$a\in\mathrm{supp}\, A,\ b\in\mathrm{supp}\, B$）及其加上任意 $t$ 倍数的平移。相邻两个不同的位置差间距大于 $k$ 时断开。若每圈至少有一次断开，各段均有限。在任一段 $[u,v]$ 上 (3) 给
+$$
+             \sum_{i=u}^v c_i (U/V)^i=0                                  \tag{4}
+$$
+作为有理数等式。因为 $l_{u-1}=l_v=0$，中间各项严格相消。重合位置的项即使本已相消，也照样保留这个位置。
+
+
+## 3　提升方程
+
+给 $S$ 上各位置设置有理未知数 $f_a$。对任意两个实现的位置差 $a-b,c-d&#x27;$，及满足下式左边的每个整数 $\delta$，列一条方程
+$$
+ |\delta|\le k,\quad\delta\equiv a-b-c+d&#x27;\pmod t
+ \quad\Longrightarrow\quad f_a-f_b-f_c+f_{d&#x27;}=\delta .                    \tag{5}
+$$
+若在有理数上有解，则第 2 节中每圈至少有一个断口。否则绕一圈沿着相邻差各取一对位置代表，末尾回到首对，(5) 左边总增量为零，右边总增量为 $t$。同一段内给每个 $a-b\equiv i\bmod t$ 赋值 $f_a-f_b$，(5) 保证它等于 $i+\gamma$，其中 $\gamma$ 在段内为同一有理常数。
+
+若方程无解，设系数阵秩为 $r\le s-1$。取增广阵中一个非零的 $r+1$ 阶子式，它必须使用右端列。整数代入 $f_a=a$ 在模 $t$ 下满足全部方程，故该子式是 $t$ 的非零整数倍。每个系数行是两条有向边的关联行之和，因此任一 $r$ 阶系数子式绝对值不超过 $2^r$。确实按行展开成 $2^r$ 项，每项为关联矩阵子式，或有一行至多一个非零元，归纳降阶，或各行和为零。按右端列展开即得
+$$
+                        t\le(r+1)2^r k\le s 2^{s-1} k.                    \tag{6}
+$$
+秩为零时空子式取 1。以下证明 (1) 成立时不能有解。
+
+
+## 4　根式将两端重新合成
+
+令 $\zeta$ 为本原 $2t$ 次单位根，$K=\mathbb Q(\zeta)$。对任意正整数 $b$，取
+$$
+                        \xi^b=(U/V)/\zeta .
+$$
+则 $[K(\xi):K]=b$。事实上设该次数为 $e$。取到有理数的范数并分别看 2、3 的赋值得 $b\mid d\cdot e\cdot t$ 与 $b\mid w\cdot e\cdot t$。由于 $t,\gcd(d,w)$ 都是二幂，$b$ 的奇部分整除 $e$。另一方面，$K$ 含 $\sqrt2$ 与 $\sqrt{-1}$。$K(\zeta_3)$ 还含 $\sqrt3$，但不含任何本原 $4t$ 次单位根，后者会将分圆次数从 $\varphi(6t)$ 增至 $\varphi(12t)$。所以 $(U/V)/\zeta$ 在 $K$ 中不是平方。依次取平方根，每层次数都为 2，因为若新根是该二次扩张中的平方，则其相对范数（前一层该数的相反数）也是平方，而 $-1$ 已为平方。取 $b=2^j b&#x27;$，$b&#x27;$ 奇，从 $\xi^{b&#x27;}$ 见 $2^j\mid e$。故 $e=b$。
+
+反设 (5) 有解，取公共分母 $b$ 使各 $b f_a$ 都为整数。定义
+$$
+           L_a=\zeta^a\xi^{b f_a},\qquad
+           P=\sum_{a} A_a L_a,\qquad Q&#x27;=\sum_{a} B_a L_a^{-1}.
+$$
+选每段在长度 $t$ 的一周期中恰出现一次的代表。若 $i=a-b&#x27;+jt$ 位于相应段，则
+$$
+ \frac{L_a}{L_{b&#x27;}}=(-1)^j\,\xi^{b\gamma}(U/V)^i,
+$$
+这里用到了 $f_a-f_{b&#x27;}=i+\gamma$。因 $(-1)^j$ 正是反号延拓的系数，从 (4) 分段相加便得 $Z P Q&#x27;=0$。
+
+
+但是 $P\ne0$。按 $b f_a\bmod b$ 分组，$1,\xi,\ldots,\xi^{b-1}$ 在 $K$ 上线性无关。同组内写 $f_a=f_0+n_a$，$n_a$ 为整数，抽去共同因子后为
+$$
+                 \sum A_a \zeta^{a-n_a}(U/V)^{n_a}.
+$$
+再按 $a-n_a\bmod t$ 分组，$1,\zeta,\ldots,\zeta^{t-1}$ 在有理数上线性无关。剩下的每个有理和为 $\sum\pm A_a(U/V)^{n_a}$，其中幂次互异。否则两位置既同余模 $t$ 又在 $[0,t)$ 内，必为同一位置。最小幂次项的 2 进赋值严格小于其余项，因为 $0\le v_2(A_a)&lt;d$。每个非空组的和均非零。对 $Q&#x27;$ 使用相反幂次即可。矛盾。这与 (6) 以及 $R\ge1$ 一起证明 (2)。$\square$
+
+**只需核对实际支撑。** 把 $k$ 改为从 1 起使 (5) 无解的最小正整数 $k_0$，则 $Z\ge (U-V)U^{k_0-1}/(s M_A M_B)$。例如支撑包含在一个直径为 $J&lt;t/2$ 的整数弧上时，全部位置可一同提到该弧，$k&lt;t-2J$ 即可满足方程。因此 $k_0\ge t-2J$。分布在多个相距很远的短弧上时，直接检验 (5) 仍然可用。
+
+
+## 5　真实折叠中的任意两个块起点
+
+按半圈折叠研究，设全字由 $2t$ 个长 $d$、重 $w$ 的块 $Z_j$ 构成，$F_j=F_{Z_j}$ 为 $U y_{\rm end}=V y_{\rm start}+F_j$ 中的整数截距，$G_j=F_{Z_j^*}$ 是块内逆序截距。真折叠有
+$$
+             F_j+F_{j+t}=c,\qquad G_j+G_{j+t}=c&#x27;
+$$
+为常数。这里只需两条常和。总和分母记为 $Q_0$，有起点整字的正、逆截距为 $F,F^*$。
+
+先写明所用的总和公式。令全长为 $a$、全重为 $K$，$D=2^a-3^K$，$s_i$ 为字，$c_i=2^{-i}3^{\sum_{k&lt;i}s_k}\bmod D$。由每日递推得 $Dy_i\equiv F c_i\bmod D$。又 $2c_{i+1}=c_i+2s_i c_i$，所以
+$$
+ \sum_i c_i=2\sum_i s_i c_i=2^{2-a}F^*\pmod D .
+$$
+这里逆序截距为 $\sum_{i:s_i=1}2^{a-1-i}3^{\sum_{k&lt;i}s_k}$。因 $D$ 奇，故 $Q_0=D/(D,FF^*)$。在本节有 $D=(U^t-V^t)D_+$。按块展开整字截距，得
+$$
+ F\equiv V^{2t-1}\sum_{j&lt;2t} F_j\rho^j,\qquad
+ F^*\equiv U^{2t-1}\sum_{j&lt;2t} G_j\rho^{-j}\pmod{D_+}.
+$$
+因此把正向整列与逆向整列各自作整数线性组合的循环平移，新求值仍分别是原求值的倍数。
+
+
+取不同的块起点 $a_1,a_2\bmod 2t$，令
+$$
+ A_j=F_{j+a_1}-F_{j+a_2},\qquad B_j=G_{j+a_1}-G_{j+a_2},\qquad 0\le j&lt;t .
+$$
+两列均以反周期 $t$ 延拓，故用半列求值只去掉因子 2。于是 (1) 成立，$Z$ 甚至可取为 $(Q_0,D_+)$。两列的非零位置均恰为错位集合 $\{j&lt;t:Z_{j+a_1}\ne Z_{j+a_2}\}$。对不同的等重块，截距差的 2 进赋值恰为首次不同的下标，故所有非零项均满足要求。本原时 $s&gt;0$。每个截距小于 $U^2$，由 (2) 得
+$$
+ \boxed{\quad
+   (Q_0,D_+)\ \ge\ \frac{U-V}{s}
+       U^{\,\lceil t/(s2^{s-1})\rceil-5} .\quad}                          \tag{7}
+$$
+若 $Q_0=1$，直接按 (6) 有
+$$
+           t\le s2^{s-1}(5+\lg s),\qquad
+           s\ge \lg t-O(\lg\lg t) .
+$$
+这个必要条件对每一对起点同时成立，允许在两端分别选不同的起点对，届时 $s$ 改为两个错位集合并集大小。对每一对都比较 $t$ 块，另半的比较是重复的。
+
+**超出常和的一个情形。** 对任意 $2t$ 个等重块，直接取 $A_j=F_j-F_{j+t}, B_j=G_j-G_{j+t}$。不需要常和，按上式整列求值就能应用 (7)。此时只限制两个半圈的逐块比较，不直接给任意两起点的结论。
+
+
+## 6　共用分配与一般移位关系
+
+对同一真实折叠形状的两张不同翻转表，若存在相同的 $P P&#x27;=D_+$，使两表的 $F$ 均被 $P$ 整除且 $F^*$ 均被 $P&#x27;$ 整除，则两表的截距列相减也符合 (1)，$Z=1$。用上节常和，半列差仍是反周期列。因而 (7) 后的错位数下界仍成立。这里比较整个块是否相同，且要求同一分配。更一般地，$P P&#x27;\mid D_+$ 时可用 $Z=D_+/(PP&#x27;)$。
+
+对 $10,01$ 成对、后半取反的模板，$d=2,w=1$，以符号表 $h_i=\pm1$ 表示各块，$h_{i+t}=-h_i$。由反半互补符号格研究的精确公式，
+$$
+        D_+\mid Q_0 h(\rho)h(\rho^{-1}).
+$$
+任取两个整系数移位组合 $f,g$，在 $\mathcal R$ 中令 $A=fh,\ B=gh$，可分别约去所有系数共有的 2 幂。若两个结果非零、没有任何非零系数被 4 整除，定理 1 就适用。例如取 $f=g=1-X^a$，对 $0&lt;a&lt;2t$ 结果非零，约去 2 后系数为 $0,\pm1$，得到
+$$
+             Q_0\ \ge\ 4^{\,\lceil t/(s2^{s-1})\rceil-1}/s .                \tag{8}
+$$
+因此同分配的 51 位下界在很长的表上还必须随 $\lg t$ 继续增长。不声称 (8) 对短表胜过固定下界。也可以用四次平移的带符号和，约去 2 后非零系数绝对值至多为 2。若 $A,B$ 的系数满足要求，用 (2) 费用按两者的真实系数决定。
+
+
+## 奇公因数条件的补充证明及三项反例
+
+## 1　原稿逐项复核
+
+**求值、支撑和进位。** 在 $R_t=\mathbb Z[X]/(X^t+1)$ 中，$X\mapsto\rho$ 的求值核含 $(U-VX)$。其乘法矩阵行列式是 $U^t+V^t$，所以两个理想的指数相同。$X^t+1$ 经 $X\mapsto X+1$ 在 2 处 Eisenstein，故 $R_t$ 无零因子。$ZA\bar B=(U-VX)L$ 中 $L\ne0$。记反周期延拓的两侧系数为 $c_i,l_i$，则 $c_i=Ul_i-Vl_{i-1}$，固定 $a$ 后 $a-b\equiv i\bmod t$ 至多有一个 $b$。因此原稿的
+$$
+ R=\frac{ZsM_A M_B}{U-V}\ge\max|l_i|\ge1
+$$
+正确。连续 $k$ 个零先推出左侧 $l$ 被 $U^k$ 整除，再由 $U^k&gt;R$ 令其为零。连续两个被保留的位置间距大于 $k$ 正好足以给出这段零。每段的有理恒等式用 $V(U/V)=U$ 首尾相消。即使某个差处各项已相消，保留它也不会失去必要性。
+
+**小差方程。** 对实现的两对位置 $(a,b),(c,d&#x27;)$，取所有满足 $|\delta|\le k$ 且 $\delta\equiv a-b-c+d&#x27;\bmod t$ 的整数 $\delta$，列式
+$$
+ f_a-f_b-f_c+f_{d&#x27;}=\delta .                                \tag{1}
+$$
+首尾同对也包括在内。若 $k\ge t$，同对和 $\delta=t$ 已给矛盾。若有解，则绕一圈的相邻间距不可能都至多 $k$，否则逐项加总得到 $0=t$。段内相同位置差用 $\delta=0$ 联结，相邻差用实际的有符号间距联结，故 $f_a-f_b=i+\gamma$ 对整个段只有一个 $\gamma$。若无解，系数阵秩 $r\le s-1$，增广阵中非零 $r+1$ 阶子式必含右端列。右端列模 $t$ 是系数阵全部列的线性组合。即使所选子式没有选到全部列，仍可按右端列的线性组合展开，每项都是秩至多 $r$ 的子阵，故子式被 $t$ 整除。每个系数行拆成两个有向边关联行，按行展开给 $r$ 阶子式界 $2^r$，零行和重合顶点都允许。因此
+$$
+             t\le(r+1)2^r k\le s2^{s-1}k .                  \tag{2}
+$$
+若 (1) 有解，以下的分段恒等式对每个根都成立，这一点在扩展公因数时尤其重要。$b_0$ 为解的公共分母，$\zeta$ 为本原 $2t$ 次单位根，
+$$
+ \xi^{b_0}=(U/V)\zeta^{-1},\quad
+ P(\xi)=\sum A_a\zeta^a\xi^{b_0f_a},\qquad
+ P&#x27;(\xi)=\sum B_a\zeta^{-a}\xi^{-b_0f_a}.
+$$
+取一段内 $i=a-b+jt$ 时，
+$$
+ \zeta^{a-b}\xi^{b_0(f_a-f_b)}
+       =(-1)^j (U/V)^i\xi^{b_0\gamma}.
+$$
+和反号系数的符号一致。每一对 $(a,b)$ 在各段代表中恰出现一次，因此
+$$
+                       P(\xi)P&#x27;(\xi)=0                     \tag{3}
+$$
+对所有 $b_0$ 个根成立。
+
+**原稿的次数。** 令 $K=\mathbb Q(\zeta)$，$e=[K(\xi):K]$，原假设 $g=1$。从 $K(\xi)$ 到 $\mathbb Q$ 取范数确有 $b_0\mid d\cdot e\cdot t$、$b_0\mid w\cdot e\cdot t$。故 $b_0$ 的奇部整除 $e$。$K$ 含 $\sqrt2,i$，$K(\zeta_3)$ 还含 $\sqrt3$，但不能容纳本原 $4t$ 次单位根，因为 $\varphi(12t)=2\varphi(6t)$。所以 $(U/V)\zeta^{-1}$ 不是 $K$ 中的平方。每层二次扩张的平方根取相对范数给前一根的相反数，$-1$ 已是平方，故二次塔不能提前停止。由 $\xi$ 的适当奇次幂得到 $b_0$ 的 2 部也整除 $e$。这就证明了 $e=b_0$。
+
+按 $b_0f_a\bmod b_0$，再按 $a-n_a\bmod t$ 分组后，两层所用基分别是 $1,\ldots,\xi^{b_0-1}$ 和 $1,\ldots,\zeta^{t-1}$。第二层同一幂次 $n_a$ 不可能来自两个不同位置。$0\le\nu_2(A_a)&lt;d$ 使最小幂次项赋值严格最小，负幂不改变此结论。逆向用 $-b_0f_a$、$-a$ 同算。故两因子都非零，与 (3) 矛盾。由 (2) 及 $k=1+\lfloor\log_U R\rfloor$ 得原稿定理 1，包括下界中的向上取整。
+
+**真实读数及共同分配。** 设全长 $a$、全重 $K_0$，$D=2^a-3^{K_0}$，全字正逆截距为 $F,F^*$。$2c_{i+1}=c_i+2s_i c_i$ 的求和给 $\sum c_i=2\sum s_i c_i=2^{2-a}F^*\bmod D$，从而 $Q_0=D/(D,FF^*)$。全时钟在块结构下是 $D=(U^t-V^t)D_+$，两因子互素。按块展开，正逆向分别对应 $\rho,\rho^{-1}$ 求值乘一个单位。循环移动起点只改变这个单位。任取两起点，块截距及块内逆序截距的差都反周期，截取前半列只约去 2。等重块的截距差恰有首次不同位给出的 2 进赋值，逆向用末次不同位反算，故两端非零位置恰是块错位。若正逆比较选用不同起点对，应取并集，两端分别非零。本原性保证不同起点的差列非零。
+
+同形状的两表有相同的半圈截距和，表间之差亦反周期。若正向共用 $P_0$、逆向共用 $P&#x27;_0$，则差的两端分别被它们整除，乘积被 $P_0P&#x27;_0$ 整除，无须 $(P_0,P&#x27;_0)=1$。当 $P_0P&#x27;_0\mid D_+$ 时取 $Z=D_+/(P_0P&#x27;_0)$，等于 $D_+$ 的分配给 $Z=1$。若两表各自有某种分配而两种分配不同，则该推理不足以对两表之差用 $Z=1$。原稿保留了这一条件。$10,01$ 单行中取 $1-X^a$ 的非零性来自 $0&lt;a&lt;2t$ 和本原根，约去公共 2 幂合法。四次带号相加除以 2 后绝对值至多 2，故也满足赋值条件。
+
+## 2　允许任意公因数的补充定理
+
+仍取非零整系数 $A,B$，次数小于 $t$，每个非零系数的 2 进赋值小于 $d$。对 $j\mid g$ 定义
+$$
+ \mu_A(j)=\max_{r\bmod d/j}
+ \#\{v: v=\nu_2(A_a)\text{ 对某个 }A_a\ne0,\quad v\equiv r\bmod d/j\},
+$$
+对 $B$ 同样定义。这里统计**互不相同的赋值**，同一赋值反复出现只算一次。
+
+**命题 1。** 不要求 $g=1$。下列两种条件任一成立时，原稿定理 1 的两个定量界及小差方程的排除结论都成立
+$$
+          \min(\mu_A(g),\mu_B(g))=1
+ \qquad\text{或}\qquad
+          \max(\mu_A(g),\mu_B(g))&lt;p .                         \tag{4}
+$$
+这里 $g$ 为 $(d,w)$ 的奇部，$p$ 为 $g$ 的最小素因子，$g=1$ 时置 $p=\infty$。特别地 $s&lt;p$ 已足够。若已知 (1) 某个有理解的公共分母为 $b_0$，检验 (4) 时可把 $g$ 换为 $h=(b_0,g)$，$p$ 也换成 $h$ 的最小素因子。
+
+若 (1) 有解而 (3) 又成，则当 $h&gt;1$ 时，至少有一端在同一模 $d/h$ 类中有不少于 $h$ 的最小素因子个互异赋值，另一端也至少有一类含两个互异赋值。若支撑并集大小恰为 $s=p$，则较多的一端必须使用全部 $p$ 个位置，且其赋值作为无序集合为
+$$
+                     \{c+j\,d/p:0\le j&lt;p\},\qquad 0\le c&lt;d/p.    \tag{5}
+$$
+对真实块差的应用，这些赋值是首次不同的下标，或从另一端计的首次不同下标。
+
+### 2.1　全部根上的确切扩张次数
+
+写 $b_0=he$，$u=2^{d/h}/3^{w/h}$。取 $r$ 使 $hr\equiv1\bmod2t$，$\eta=\zeta^{-r}$。所有 $\xi$ 可分成 $h$ 组
+$$
+                   \xi^e=u\eta\beta,\qquad \beta^h=1.
+$$
+对每个这样的 $\beta$，置 $M=\mathbb Q(\zeta,\beta)$。则
+$$
+                        [M(\xi):M]=e .                         \tag{6}
+$$
+为证此式，先核对 $e$ 的每个素因子 $\ell$。若 $\ell$ 奇，则 $\ell$ 不能同时整除 $d/h,w/h$，否则 $h=(b_0,g)$ 还可多取一份 $\ell$。如 $u\eta\beta$ 为 $M$ 中的 $\ell$ 次幂，加入适当单位根后可知实根 $u^{1/\ell}$ 属于某个分圆域。其次数为 $\ell$，因为由 2 或 3 处的有理范数赋值即可得到次数必须被 $\ell$ 整除。这个实根生成的域并不包含它的非实共轭，不能是阿贝尔扩张的子域，矛盾。
+
+若 $\ell=2$，在 $M(\zeta_3)$ 中 $\sqrt{u}$ 已有定义，奇阶的 $\beta$ 也已有平方根。但 $\eta$ 为本原 $2t$ 次单位根，它的平方根会把该分圆域的次数加倍。故 $u\eta\beta$ 也不是平方。
+
+以上原数不为相应素数次幂。接着从 $j=1$ 起逐步证明 $X^j-u\eta\beta$ 不可约。若 $j$ 已证，根 $\gamma$ 在 $M(\gamma)$ 中是某个 $\ell\mid e/j$ 的 $\ell$ 次幂，则范数 $(-1)^{j+1}u\eta\beta$ 在 $M$ 中也是，矛盾，因为 $-1$ 在奇次幂时没有影响，平方时已有 $i$。若一个 $\ell$ 次根的次数小于 $\ell$，取范数和互素的整数线性组合又会推出 $\gamma$ 是 $\ell$ 次幂。因此每次乘入 $\ell$ 都使次数乘 $\ell$，得到 (6)。
+
+### 2.2　按两层基分组
+
+先考察 $P$。写 $b_0 f_a=k_a+e n_a$，$0\le k_a&lt;e$，$n_a\in\mathbb Z$。按 $k_a$ 分组后，(6) 保证若 $P(\xi)=0$，则每组的系数都为零。其后各项为
+$$
+                A_a u^{n_a}\zeta^{a-r n_a}\beta^{n_a}.
+$$
+因为 $\beta$ 阶为奇数，$\zeta$ 的阶为二幂，分圆次数相乘给出 $1,\zeta,\ldots,\zeta^{t-1}$ 在 $\mathbb Q(\beta)$ 上仍线性无关。再按 $a-r n_a\bmod t$ 分组，每个非空组都要求
+$$
+            \sum_a\epsilon_a A_a u^{n_a}\beta^{n_a}=0,\qquad
+                         \epsilon_a\in\{1,-1\}.               \tag{7}
+$$
+同组中 $n_a$ 互异。若有两项的有理系数 2 进赋值相等，就有
+$$
+             \nu_2(A_a)-\nu_2(A_{a&#x27;})
+                 =(n_{a&#x27;}-n_a)d/h\ne0.                     \tag{8}
+$$
+各原始赋值都在 $[0,d)$，故等赋值的那些 $n_a$ 也必两两不同模 $h$。若 $\mu_A(h)=1$，则每个非空组中最低赋值唯一。在将有理数公因子除去后模 2 约化，唯一最低项是一个单位根乘非零剩余类，不会为零。故 $P(\xi)\ne0$ 对所有根成立。此时 (3) 强制 $P&#x27;$ 在所有根都为零。
+
+但两个因子任何一个都不可能在**所有根**上为零。把其 Laurent 多项式模 $X^{b_0}-(U/V)\zeta^{-1}$ 约成次数小于 $b_0$ 的多项式，对所有根为零就要求每个系数为零。这时用 §1 按 $b_0$、再按 $t$ 的分组即可排除，因为每个非空有理组中的幂次互异、相邻幂次的赋值间隔为 $d$，与是否不可约无关。故 (4) 第一种条件成立时，(3) 不可能。对 $P&#x27;$ 的论证把 $a,f_a$ 同时取负即可。
+
+### 2.3　原始支撑至少有多少不同赋值
+
+现在只取本原 $h$ 次根 $\beta$，设 $h&gt;1$，其最小素因子记作 $p_0$。若 $P(\xi)=0$，在 (7) 的任一非空组，令有理系数的最低 2 进赋值为 $v$，除去 $2^v$，再把各 $n_a$ 按模 $h$ 折回。得到 $\mathbb Z_{(2)}[Y]$ 中次数小于 $h$ 的多项式，它在 $\beta$ 上为零，故可被首一 $\Phi_h$ 整除。模 2 约化后，所有最低项的指数模 $h$ 互异，故得到**非零**的 $\mathbb F_2$ 多项式 $C$，仍被 $\Phi_h$ 整除。
+
+下面直接证明 $|\operatorname{supp} C|\ge p_0$。若小于 $p_0$，取支撑一点 $a$。对每个素幂 $\ell^j\parallel h$，选 $k_\ell\in\{1,\ldots,\ell-1\}$ 使 $a-k_\ell h/\ell\bmod\ell^j$ 在支撑的该坐标投影中没有出现。可选是因为这个含 $a$ 的 $\ell$ 元集合未被占满。置
+$$
+                    W(Y)=\prod_{\ell\mid h,\ \ell\text{ 素}}
+                                  (1-Y^{k_\ell h/\ell}).
+$$
+在特征 2 的代数闭包中，$C$ 在所有本原 $h$ 次单位根上消失，$W$ 在其他 $h$ 次单位根上消失。$h$ 奇，故 $CW=0\bmod(Y^h-1)$。但其 $a$ 次项只有 $C_a$ 一份贡献，因为每个非空乘积项都至少改变一个已禁止的坐标，矛盾。
+
+若 $|\operatorname{supp} C|=p_0$，同样的论证说明，对最小素数 $p_0$ 的那一个坐标，含 $a$ 的 $p_0$ 元集合必须全部出现。再把所有较大的素数因子对应的 $1-Y^{k_\ell h/\ell}$ 乘进去，在模 $Y^h-1$ 下，所得多项式已经在所有阶数的 $p_0$ 部为最大、且其他素数部分任意的根上为零。因此再乘任意 $1-Y^{k h/p_0}$ 便全零。取 $a$ 次项，禁止了所有其他坐标的变化，遂得 $C_{a-k h/p_0}=C_a$。这说明支撑恰是一整个 $p_0$ 元陪集。
+
+回到 (7)。最低项至少有 $p_0$ 个，其原始赋值由 (8) 两两不同且相同模 $d/h$。$P&#x27;$ 若为零也同理。故在本原 $\beta$ 所属的根上，至少一端须有 $\mu(h)\ge p_0$，从而证明 (4) 的第二项。若 $s=p$，则 $p_0=p$，这一个非空组就用完了全部支撑。最低项的 $n_a\bmod h$ 是模 $h/p$ 的同一类，由 (8) 得原始赋值同余模 $d/p$，又有 $p$ 个不同值落在 $[0,d)$，正是 (5)。命题得证。
+
+**真实块的后果。** 只要每对不同块的首异位下标来自一个固定集合，并且该集合中不同下标互不相同模 $d/g$，就可去掉原稿对 $(d,w)$ 的限制。末异位满足该条件也行。特别是两个固定不同的等长等重块任意拼接时，每一端只有一个可能赋值。对有很多种块的情形，若每端可用下标均不到 $p$ 个也成立。这些条件可以逐次比较单独核对，无须对整个块库都成立。
+
+## 3　同支撑的三项反例
+
+取 $U=64=4^3,\ V=27=3^3$，$d=6,\ w=3,\ p=3$，$t=2^{2j+1}\ge8$。有 $t\equiv2\bmod3$，令 $a=(t+1)/3$，$Y=X^a$，置
+$$
+             A=(3Y+4)(3Y-12),\qquad B=16Y^2-12Y+9 .
+$$
+两端支撑都是 $\{0,a,2a\}$，次数小于 $t$，所有非零系数的 2 进赋值均小于 6。令 $z=(4/3)^t$。在 $X=\rho$ 处有 $Y=(4/3)z$，故
+$$
+ A(\rho)B(\rho^{-1})
+        =16\cdot9\,(z-3)\frac{z^3+1}{z^2}=0\bmod D_+ .
+$$
+但取 $Z=1$ 后，$R=3\cdot48\cdot16/37&lt;64$，故 $k=1$。若直接推广原定理，将有 $t\le3\cdot4=12$，与任意 $t\ge32$ 的本族矛盾。这里逆向系数的赋值正是 $0,2,4$，达到 (5)。
+
+## 1　提升论证的前提和奇部推广
+
+取二幂 $t\ge4$，正整数 $d,w$ 满足 $U=2^d&gt;V=3^w$，$D_+=U^t+V^t$。原定理对两个次数小于 $t$ 的非零整多项式 $A,B$ 要求每个非零系数的 2 进赋值均小于 $d$。支撑并集大小 $s$，两个最大系数绝对值为 $M_A,M_B$。置
+$$
+ \rho=U/V\bmod D_+,\qquad R=\frac{ZsM_AM_B}{U-V},\qquad
+ k=\max(1,1+\lfloor\log_U R\rfloor).
+$$
+核心输入是 $D_+\mid ZA(\rho)B(\rho^{-1})$，$Z$ 为正整数。原稿还假定 $(d,w)$ 是二幂。以下几点与后一个限制的作用有关。
+
+1. 在 $\mathbb Z[X]/(X^t+1)$ 中，代入 $\rho$ 的核恰为 $(U-VX)$，由包含关系和两个指数均等于 $D_+$ 即得。该环无零因子。若 $ZA\bar B=(U-VX)L$，反周期延拓的系数满足 $c_i=Ul_i-Vl_{i-1}$，因而 $1\le\max|l_i|\le R$。连续 $k$ 个零给空段左侧的 $l$ 被 $U^k$ 整除，故空段两端进位都是零。每段严格的有理求值恒等式由此成立。不能假定 $A,B$ 的求值各自为零。
+2. 小差方程无解时，记系数阵秩为 $r$。系数阵所有列的模 $t$ 组合等于右端列，故任意非零增广 $r+1$ 阶子式按右端列展开后都是 $t$ 的倍数，即使系数列只选了一部分也一样。每行是两个有向边关联行之和，关联阵子式绝对值至多 1，故 $t\le(r+1)2^r k\le s2^{s-1}k$。
+3. 若小差方程有解，周期内至少有一个断口，否则沿相邻差绕行把右端加成 $t$、左端加成零。对任意公共分母 $b_0$ 和任一本原 $2t$ 次单位根 $\zeta$，分段恒等式给两个根式和的乘积为零。此式对 $\xi^{b_0}=(U/V)\zeta^{-1}$ 的**全部根**成立。若移位差为 $i=a-b+jt$，则 $\zeta^{a-b-i}=(-1)^j$，正是反周期符号。
+4. 令 $g$ 为 $(d,w)$ 的奇部，$h=(b_0,g)$，$e=b_0/h$，$u=2^{d/h}/3^{w/h}$。取 $hr\equiv1\bmod2t$，$\eta=\zeta^{-r}$。按 $\xi^e=u\eta\beta,\ \beta^h=1$ 分组。对每个 $\ell\mid e$ 的奇素数，$\ell$ 不同时整除 $d/h,w/h$，故 $u^{1/\ell}$ 由 2 或 3 处范数赋值知次数为 $\ell$。它生成不正规的实扩张，不能落入任何分圆域。若 $u\eta\beta$ 是某分圆域的 $\ell$ 次幂，添入相应单位根就会得到该实根，矛盾。对 $\ell=2$，在 $\mathbb Q(\zeta,\beta,\zeta_3)$ 中已有 $\sqrt u$ 和 $\sqrt\beta$，但 $\eta$ 的平方根会把 2 幂导子从 $2t$ 提至 $4t$，使次数加倍。故不能是平方。再逐层取范数，根 $\gamma$ 满足首一不可约式 $X^j-u\eta\beta$ 时，范数为 $(-1)^{j+1}u\eta\beta$，符号因已有 $i$ 不影响平方性。每一层的次数都乘入相应素数，故 $\xi$ 在 $\mathbb Q(\zeta,\beta)$ 上的次数为 $e$。
+5. 按 $\xi$ 的 $e$ 个基元，再按 $\zeta$ 的 $t$ 个基元分组。后一组线性无关因 $\beta$ 阶为奇数。每组中 $n_a$ 互异，等低赋值时有 $\nu_2(A_a)-\nu_2(A_{a&#x27;})=(n_{a&#x27;}-n_a)d/h$，故这些原始赋值两两不同，$n_a$ 模 $h$ 也两两不同。若一端每个模 $d/h$ 类中只有一个不同赋值，则它在每个根都非零，另一端必须在全部根为零。后者不可能，因为仅按 $b_0$ 折回 Laurent 幂再按 $t$ 分组，每个非空有理组中最低赋值唯一。这一步不需要整个二项式不可约。
+6. 若 $\beta$ 为本原 $h$ 次根且 $h&gt;1$，最低项模 2 折回给非零多项式 $C$，次数小于 $h$ 且被 $\Phi_h$ 整除。因 $h$ 奇，该分圆多项式模 2 具有全部阶恰为 $h$ 的根。补证的禁止坐标法成立。若支撑小于 $h$ 的最小素因子 $p_0$，对支撑中一点 $a$，可在每个 $\ell^j\parallel h$ 坐标中找到没有出现的 $a-k_\ell h/\ell$，其中 $1\le k_\ell&lt;\ell$。乘 $\prod_\ell(1-Y^{k_\ell h/\ell})$ 后在全部 $h$ 次根上为零，但模 $Y^h-1$ 的 $a$ 次项仍为 1，矛盾。等号时先只禁止较大素数的坐标，再乘任意 $1-Y^{k h/p_0}$，比较 $a$ 次项即得支撑含全陪集。若 $s=p$ 是 $g$ 的最小素因子，必有 $p_0=p$，而且达到下界的一端的原始赋值必为 $\{c+j d/p:0\le j&lt;p\}$。因此补证命题 1 的两个充分条件、等号必要条件及固定两块反半模板的推论均通过。
+
+补证 §3 的稀疏三项例也无问题。$Y(\rho)=4z/3$，其中 $z=(4/3)^t$，从而 $A(\rho)=16(z+1)(z-3)$，$B(\rho^{-1})=9(z^2-z+1)/z^2$。乘积含 $z^3+1$。$A$ 的系数为 $-48,-24,9$，$B$ 为 $9,-12,16$，均满足赋值范围。这个例子单独只检验多项式层面。</p>
+<h2>Limitations</h2><p class="plain">禁止从乘积整除推出任一正向或逆向求值各自为零。奇部临界大小处需要原赋值同余结构，三项反例只在多项式层面，并不否定二幂全字长的结论。稀疏下界未排除所有稠密表。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery · periodic words · sparse polynomials</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-fold-candidate-entropy-and-ideal-removal/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-fold-candidate-entropy-and-ideal-removal/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:36:27Z">2026-12-28T02:36:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3e10efdb0db400c79ce810f48a8345b7d4bf7ed002733593d61806535a6a6fe1</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

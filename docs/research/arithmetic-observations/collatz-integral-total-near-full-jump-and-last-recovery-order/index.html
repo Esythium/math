@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integral totals, near-full denominator jumps and the last recovery order · Esythium</title>
+<meta name="description" content="Current 对任意固定 k≥2，以三元组更新表与八日块的整和方案构造无穷多本原圈，$Q_0=1,\lg(Q_k/Q_{k-1})=(1-o(1))A,\lg Q=(1-o(1))A$，日值统一有界。原平方辅助周期 t=E² 的族还有 $\lg(Q/Q_k)=(1+o(1))Mm=(1/2+o(1))\lg A,Q_{k+1}=Q$…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-near-full-jump-and-last-recovery-order/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Integral totals, near-full denominator jumps and the last recovery order</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:36:27Z">2026-12-28T02:36:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对任意固定 k≥2，以三元组更新表与八日块的整和方案构造无穷多本原圈，$Q_0=1,\lg(Q_k/Q_{k-1})=(1-o(1))A,\lg Q=(1-o(1))A$，日值统一有界。原平方辅助周期 t=E² 的族还有 $\lg(Q/Q_k)=(1+o(1))Mm=(1/2+o(1))\lg A,Q_{k+1}=Q$，故充分长时恰第 k+1 阶读足全部分母。全部 j≥1 有统一绝对误差公式 (B)，1≤j≤k 有 $\lg Q_j\sim\lg(Q_j/Q_{j-1})\sim A e_{k-j}(s)$；为读回指定整档大因子至少且足够 $\binom{k}{j}$ 组 j 枚标签。原增长版 k 可至 $(1/3+o(1))\log\log A/\log\log\log A$。</p>
+<h2>Assumptions</h2><p class="plain">本原正有理快捷 Collatz 圈，周期二元日字 s 长 A、重 K&gt;0、$2^A&gt;3^K$，唯一正有理日值 $2y_{a+1}=3^{s_a}y_a+s_a$。Q 为共同最简日分母，Q_j 为全部至多 j 枚任意偏移标签读数分母最小公倍数，含空标签；Q₀为总和分母，lg 是二进对数。 原日程 M=40k+20、T=2k+3、U=2^M、V=3^T、n 为3k枚主素数乘积、d=2p₀、m=dn、E=U^m−V^m、t=E²、N=mt、A=MN。按原稿的筛选条件同时选择主素数和 p₀；所有剩余式在分母为单位的环上使用。准确的最后恢复次数和绝对误差公式限定此原平方辅助周期族。</p>
+<h2>Basis and argument</h2><p class="plain"># 整数总和与接近满长的一次分母跳变可以同时实现
+
+**定理。** 给定任意整数 $k\ge2$，存在长度 $A\to\infty$ 的本原二元字，重 $K$ 满足 $0&lt;3^K&lt;2^A$ 且 $K&gt;0$。对其唯一正有理周期解 $2y_{i+1}=3^{s_i}y_i+s_i$，设 $Q$ 是共同日分母，$Q_d$ 是所有
+$$
+                 \sum_{i\bmod A} y_i \prod_{b\in I}s_{i+b},
+                  \qquad |I|\le d
+$$
+的最简分母的最小公倍数。允许空集和任意偏移。则可同时达到
+$$
+ \boxed{\displaystyle
+      Q_0=1,\qquad
+      \lg(Q_k/Q_{k-1})=(1-o(1))A,\qquad
+      \sup_{A,i}y_i&lt;\infty .}                                         \tag{1}
+$$
+其中 $\lg=\log_2$。可用单一的一组 $k$ 枚标签取回所述大因子。这蕴含 $\lg Q_{k-1}=o(A)$ 和 $\lg Q=(1-o(1))A$。增长的 $k$ 亦可，例如
+$$
+           k=(1/3+o(1))\,\frac{\log\log A}{\log\log\log A}.
+$$
+这将三元组近满长分母跃升研究的常数 1 保留下来，并严格指定总和为整数。**没有**独立预设 $Q$，也没有得到 $Q_1=1&lt;Q$。正有理圈不是整数 Collatz 猜想的反例。
+
+## 1　两个有限表
+
+每个主组占 3 个二元变量，按其中 1 的个数为偶、奇分两侧，两侧把 $000,111$ 分别放在第一行。各组按下表更新 4 次。表给的是各行**累计**奇位数，每次更新写相邻两行状态的差（逐坐标相减），均为 0 或 1。
+
+|次数 $l$|偶侧 $H_l$|奇侧 $H_l$|
+|---:|---|---|
+|0|(0,0,0,0)|(0,0,0,0)|
+|1|(1,0,0,0)|(1,0,0,0)|
+|2|(1,1,1,1)|(2,0,0,0)|
+|3|(2,1,1,1)|(2,1,1,1)|
+|4|(2,2,2,2)|(2,2,2,2)|
+
+记 $\Delta$ 为偶侧之和减奇侧之和，$J=H_1$。直接算得
+$$
+ \Delta3^{H_l}=0\ (0\le l\le4),\qquad
+ \Delta3^{-H_2}=-16/9,\qquad \Delta(3^{H_2}J)=-6.                      \tag{2}
+$$
+
+第二张是整和下指定漏因子研究的八日表。每行的 3 个奇位记作 $z_i$，$i=0,1,2$。列出正截距与逆截距，以及前两日的线性权。
+ 
+|$\sigma$|$v$|奇位|$\sum 2^{z_i}3^{2-i}$|$\sum 2^{7-z_i}3^i$|$3^{\#\{i:z_i&lt;2\}}$|
+|---:|---:|---|---:|---:|---:|
+|$+1$|0|0,3,6|97|194|3|
+|$+1$|1|1,4,7|194|97|3|
+|$-1$|0|0,1,7|143|329|9|
+|$-1$|1|1,2,4|46|232|3|
+
+将 $v$ 由 0 换成 1，最后三项的变化依次为 $97\sigma,-97,3(\sigma-1)$。
+
+## 2　把八日表放在主组都已做完两次更新的时刻
+
+设段长 $M=40k+20$，段重 $T=2k+3$，$U=2^M,V=3^T$。从 $[P,2P]$ 中选互异素数 $p_0,p_1,\ldots,p_{3k}$，均为 $5\bmod 12$，取 $P&gt;100$，令 $k/P\to0$。写
+$$
+ d=2p_0,\quad n=\prod_{i=1}^{3k}p_i,\quad m=dn,\quad
+ E=U^m-V^m,\quad t=E^2,\quad N=mt,\quad A=MN,\quad D=U^N-V^N .
+$$
+有 $(m,E)=1$。确实任一所选素数 $p_i$ 若整除 $E$，则 $U/V$ 在模 $p_i$ 的阶整除 $(m,p_i-1)=2$，与下述阶数矛盾。这里不同的这些奇素数都不整除对方减 1。更直接地，$M$ 为偶、$T$ 为奇，二次互反律给出每个 $p_i$ 上 $U/V$ 的 Legendre 符号为 $-1$。因 $p_i=1\bmod4$，其阶被 4 整除，故 $p_i$ 既不整除 $E$，也不整除 $D$（$t$ 奇）。由此 $(m,D)=1$。
+
+令段号 $j\bmod N$ 有三个独立部分。
+
+* 模 $n$ 用 $3k$ 个变量 $\mathbf1_{p_i\mid j}$，每 3 个分给 1 组。做完两次更新时所有组累计奇位数之和记为 $h(j)$。
+* 模 $d$ 在 $0,1,\ldots,p_0-2,p_0$ 上取 $\sigma_j=1$，其余取 $-1$。
+* 模 $t$ 取 $v_j=\mathbf1_{\{j\bmod t&lt;E\}}$。
+
+每段前两轮按第 1 至第 $k$ 组的顺序更新，预定日期为 $a_1=0$ 及 $a_i=8+10(i-2)$，$2\le i\le 2k$。在相位 $b=20k$ 开始写八日表，用 $\sigma_j,v_j$ 选择。后两轮的日期为 $b+20+10(i-1)$，$1\le i\le2k$。其余均写 0。只有每段的相位 0 与 8 能成为间距恰为 8 的两个奇位。因为表内最远相隔 7，表与两侧相距大于 8，其余相邻更新日的间距是 10，包括跨段。
+
+每段外侧固定顺序的主组总重 $2k$，八日表重 3，故上述 $T$ 正确。所有日值一致有界。事实上任意 $L$ 日内，在八日表以外至多有 $L/8+1$ 个奇位，在表内至多有 $3(L/M+2)$ 个奇位。任意窗的线性倍率因而至多 $3^7(3^{1/8+3/M}/2)^L$，由向过去的几何级数展开即得。
+
+## 3　所有素数上的整和
+
+设 $z_i(j)$ 为段 $j$ 的第 $i$ 个奇位，从 $i=0$ 开始，记
+$$
+ F_j=\sum_i 2^{z_i(j)}3^{T-1-i},\qquad R_j=\sum_i 2^{-z_i(j)}3^i .
+$$
+从两张表得
+$$
+ \begin{aligned}
+ F_j&amp;=A_j+97\cdot2^b3^{T-3}\,3^{-h(j)}\sigma_j v_j,\\
+ R_j&amp;=B_j-97\cdot2^{-b-7}3^{h(j)}v_j ,
+ \end{aligned}                                                           \tag{3}
+$$
+其中 $A_j,B_j$ 为 $v=0$ 时的值，周期整除 $m$。表前有 $h(j)$ 个奇位，表后奇位个数不随 $v$ 变，这就说明 (3)。
+
+取 $\rho=U/V$，在 $D$ 的任一素数幂上为单位。正、逆向整字截距为
+$$
+ F=V^{N-1}\sum_{j&lt;N}\rho^j F_j,\qquad
+ F^*=2^{M-1}U^{N-1}\sum_{j&lt;N}\rho^{-j}R_j.
+$$
+则
+$$
+           y_0=F/D,\qquad Q=D/(D,F),\qquad Q_0=D/(D,FF^*).              \tag{4}
+$$
+为核对末式，置 $c_a=3^{\sum_{u&lt;a}s_u}2^{-a}\bmod D$。有 $Dy_a\equiv Fc_a$，$2s_ac_a=2c_{a+1}-c_a$，而 $F^*=2^{A-1}\sum_a s_ac_a\bmod D$，且 $c_A=c_0$。故 $D\sum y_a$ 模 $D$ 是 $FF^*$ 乘单位。日分母共同相等是因为递推斜率在这些素数上均为单位。
+
+固定素数 $\ell\mid D$，置 $\lambda=v_\ell(D)$。在模 $\ell^\lambda$ 下，对每个中国剩余坐标 $f=d,t,p_1,\ldots,p_{3k}$ 取幂等元 $e_f$，只在该坐标为 1。写 $\omega_f=\rho^{e_f}$，有 $\omega_f^f=1$。加权和的权分解成各坐标的 $\omega_f^{\pm x_f}$。
+
+**正、逆两侧至少有一个变量项完全消失。** 令 $x=\omega_d$。若 $x\not\equiv1\bmod\ell$，则 $R_j$ 的 $v$ 项不含 $\sigma_j$，对模 $d$ 的坐标求和为零。若 $x\equiv1\bmod\ell$，则由 $\ell\nmid d$ 及 $x^d=1$ 得 $x=1\bmod\ell^\lambda$，故 $F_j$ 的 $v$ 项因 $\sum \sigma=0$ 消失。
+
+**固定项和精度。** 若 $\ell\nmid E$，两侧固定项按 $m$ 周期求和，公比 $\rho^{\pm m}$ 不等于 $1\bmod\ell$，故皆为零。若 $\ell\mid E$，写 $a=v_\ell(E)$。奇素数的二项提升公式给 $\lambda=3a$，两个固定项的重复和均至少含 $2a$ 层。又 $\omega_t=1\bmod \ell^a$，因 $e_t$ 是 $m$ 的倍数。故每个变量项在模 $t$ 的坐标上求和所得的 $\sum_{u=0}^{E-1}\omega_t^{\pm u}$ 都被 $\ell^a$ 整除。结合一个变量项完全消失，得两侧截距赋值之和至少 $2a+a$。
+
+这就对全部 $\ell^\lambda\parallel D$ 证明了 $\ell^\lambda\mid FF^*$，即 $Q_0=1$。
+
+## 4　选出占几乎所有位数的因子
+
+称 $\ell\mid D$ 为选中素数，若满足
+$$
+         \omega_{p_i}\ne1\ (1\le i\le3k),\qquad
+         \omega_d\ne1,\qquad \omega_t^E\ne1\quad\bmod\ell.             \tag{5}
+$$
+记 $C$ 为所有选中素数的 $\ell^\lambda$ 的积。首先估计未选中部分。
+
+* 若某 $\omega_{p_i}=1\bmod\ell$，则在模 $\ell^\lambda$ 下也为 1，因 $\ell\nmid m$。其素数幂整除 $U^{N/p_i}-V^{N/p_i}$。
+* 若 $\omega_d=1\bmod\ell$，同理其素数幂整除 $U^{N/d}-V^{N/d}$。
+* 若 $\omega_t^E=1\bmod\ell$，则 $\ell\mid U^{mE}-V^{mE}$。把该指数再乘 $E$ 达到 $N$，各素数仅额外增加 $v_\ell(E)$ 层。
+
+因此
+$$
+       \lg(D/C)\le A\left(\frac{3k}{P}+\frac1d+\frac1E+\frac1t\right).
+                                                                    \tag{6}
+$$
+选中素数均大于 97，因为至少一个 $\omega_{p_i}$ 迫使 $p_i\mid\ell-1$。此外选中素数不整除 $E$。
+
+对选中素数幂，任一 $\omega_t^{\pm1}$ 在 $0,\ldots,E-1$ 上的幂和为单位。设 $x=\omega_d$ 或其逆。因 $x^d=1$，$x^{p_0}$ 是 $\pm1$。检查正号位置的幂和可得
+$$
+ \tfrac12\sum_{u\bmod d}\sigma_u x^u
+   =\frac{1-x^{p_0}}{1-x}-x^{p_0-1}+x^{p_0}
+   =\begin{cases}
+      1-x^{-1}&amp;x^{p_0}=1,\\
+      (1+x^2)/(x(1-x))&amp;x^{p_0}=-1 .
+     \end{cases}                                                       \tag{7}
+$$
+两种均为单位，第二式还用了 $4\nmid d$。
+
+主组三个坐标上的投影都是 $-\Delta$。每个二元变量取值 1 时该坐标给权和 1，取值 0 时给 $-1$，因为总权和为零。故 $\sum_{j\bmod n}\omega_n^j 3^{-h(j)}$ 在主坐标上的值为 $(16/9)^k$，这里 $\omega_n=\prod_{i=1}^{3k}\omega_{p_i}$。由 (3)、(5)、(7)，$F$ 在选中素数处为单位，$C\mid Q$。
+
+## 5　低阶失察与一组标签取回
+
+在任一选中素数幂模下，$Qy_0$ 为单位，且
+$$
+     Qy_{jM+a}=Qy_0\,\rho^{-j}2^{-a}3^{h_a(j)} ,
+$$
+其中 $h_a(j)$ 是该段严格早于相位 $a$ 的奇位数。每个源相位的线性权按各主组与八日表相乘。固定一个偏移，目标只会涉及一组或八日表，可能有确定的段号平移。少于 $k$ 个标签总有一组未触及。由 (2)，该组的权投影为零。故所有低阶读数乘 $Q$ 后都被 $C$ 整除。
+
+取源相位 $r=b+2$ 与偏移 $a_i-r$，$1\le i\le k$。头两枚相距 8，故非零时源相位确为 $r$。目标是同段各组的第一次更新。每组因 (2) 给单位 6。八日表的权由最后一列给出，固定项不含 $v$，在模 $t$ 的坐标上求和为零。变量项 $3(\sigma_j-1)v_j$ 对模 $d$ 的常数部分也求和为零，剩下的 $3\sigma_j v_j$ 由 (7) 及几何和给出单位。故这一读数乘 $Q$ 后在所有选中素数处是单位，即
+$$
+                             C\mid Q_k/Q_{k-1}.                          \tag{8}
+$$
+由 (6) 和 $\lg D=A+o(1)$，得 (1)。若日字有真周期，最短周期至多 $A/2$，其唯一周期解将给 $Q&lt;2^{A/2}$，矛盾。对于增长的 $k$，取 $P=\lceil k(\log k)^2\rceil$，由固定模 12 的等差数列素数定理有足够多素数。此时 $\log\log A=\log(Mm)+O(1)=(3+o(1))k\log k$。证毕。$\square$
+
+## 6　还能同时压低所有较低阶的可见位数
+
+对每个 $1\le j&lt;k$，都有
+$$
+        \boxed{\displaystyle \lg Q_j\le
+               A\binom{k}{j}(3/P)^{k-j}.}                               \tag{9}
+$$
+为证这一点，对任一 $\ell\mid Q$ 在模 $\ell^{v_\ell(Q)}$ 下看 (3) 以后的坐标。若至少 $j+1$ 个主组各自的 3 个 $\omega_{p_i}$ 全非平凡，则即使不限制 $\omega_d,\omega_t$，第 5 节的未触及组仍使每个读数消失到这个精度。于是 $\ell\mid Q_j$ 要求存在 $k-j$ 个组，每组至少有一个 $\omega_{p_i}$ 为 1。由 $(m,D)=1$ 可将这项平凡性提升到模 $\ell^\lambda$。每组只取一个这样的 $p_i$，记乘积为 $R$，则 $\ell^\lambda$ 整除 $U^{N/R}-V^{N/R}$。对所有可能的选法取乘积，即得 (9)。
+
+固定 $k$ 时，$P\asymp_k(\log A)^{1/(3k+1)}$，故对一阶有
+$$
+      \lg Q_1\ll_k A/(\log A)^{(k-1)/(3k+1)} .
+$$
+在上述增长的 $k$ 上，$\lg Q_1\le A/(\log A)^{1/3-o(1)}$。这些上界都未迫使一阶分母为 1。
+
+
+# 整和与大幅跳变的独立核验、各阶位数及最后一阶
+
+核验对象为 整和与近满长跃升研究，下称主稿。保留主稿的全部参数和日字，不改变日历。本文的 $\lg$ 为二进对数，$Q$ 为日分母，$Q_j$ 是全部至多 $j$ 枚任意偏移标签的读数分母的最小公倍数，含总和。以下只计算主稿的构造，不是一般字上的下界。
+
+**核验结论。** 主稿的整数总和、主因子全精度、增长系数和原式 (9) 均成立。还可以精确定位分母的末两阶。主稿的一组 $k$ 枚标签已恢复几乎全部位数，合并所有至多 $k$ 枚标签后仍有
+$$
+ \boxed{\quad \lg(Q/Q_k)=(1+o(1))Mm
+             =\bigl(\tfrac12+o(1)\bigr)\lg A,\qquad Q_{k+1}=Q .\quad} \tag{A}
+$$
+特别地，沿该族充分大时，恢复全部日分母所需的最少次数恰为 $k+1$。最后一步允许不同素数用不同的偏移。
+
+把第 $g$ 个三变量组的三个素数记作 $\mathcal P_g$，令
+$$
+ \theta_g=\prod_{p\in\mathcal P_g}(1-1/p),\quad
+ \beta_g=1-\theta_g,\quad s_g=\sum_{p\in\mathcal P_g}1/p,\quad
+ W_j=\sum_{i=0}^{\min(j,k)}[X^i]\prod_{g=1}^k(\beta_g+\theta_g X).
+$$
+记 $e_r(s)$ 为 $s_1,\ldots,s_k$ 的第 $r$ 个初等对称多项式，$e_0=1$。对所有 $j\ge1$ 有统一的绝对误差式
+$$
+ \boxed{\quad
+ \lg Q_j=A(1-1/d)(1-1/E-1/E^2)W_j+O(\lg A).
+ \quad} \tag{B}
+$$
+$Q$ 本身也满足 (B) 中 $W_j=1$ 的式子。对 $1\le j\le k$，随 $k/P\to0$，一致有
+$$
+ \lg Q_j=(1+o(1))A\,e_{k-j}(s),\qquad
+ \lg(Q_j/Q_{j-1})=(1+o(1))A\,e_{k-j}(s).                  \tag{C}
+$$
+特别地固定 $k$ 时，$\lg Q_1\asymp_k A/(\log A)^{(k-1)/(3k+1)}$。在主稿增长的 $k$ 上，$\lg Q_1=A/(\log A)^{1/3+o(1)}$。这些结论不使一阶读数全部成为整数。
+
+## 1　基本方向、算术和日历
+
+主稿第一张表按三位中的 1 的个数从 0 到 3，四次实际增量分别为 $1010,0011,0101,1100$。第二轮后的 $3^{H_2}$ 取值 $3,1,3,9$，用系数 $1,-3,3,-1$ 配对给 0，同一组系数配倒数给 $-16/9$，乘第一枚标签后给 $-6$。八日表的正截距差为 $97\sigma$，逆截距差为 $-97$，相位 2 开始前的权差确为 $3(\sigma-1)$。正方向的三点插入贡献需乘上 $3^{T-h(j)-3}$，逆方向的归一化贡献乘 $3^{h(j)}$。这核对了原式 (3) 的符号和指数。
+
+日历中 $a_{2k}=b-12$，后两轮的首尾更新日在 $b+20,M-10$。八日表最远相隔 7，表内外最短间距 12，跨段最近两次预定更新相距 10。故正向间距 8 唯一对应相位 $0,8$。当源相位为 $r=b+2$ 时，原偏移 $a_i-r$ 确实都落在同一段。固定源相位后每枚标签至多使用一个主组或八日表，即使偏移为负或跨越多圈。日值上界用任意 $L$ 日的奇位数至多 $(1/8+3/M)L+7$ 即可，$M\ge100$ 使收缩率与 $k$ 无关。
+
+对所选每个 $p_i\equiv5\bmod12$，$3$ 为二次非剩余，$U$ 为平方，$V$ 为奇次幂，故 $\rho=U/V$ 的阶被 4 整除。$E$ 奇，$N=mt$ 只有一层 2，所以 $(m,D)=1$。这一步不需另查 $p_i\mid p_j-1$。各 $\ell\mid D$ 均为奇素数且不为 3。对 $\lambda=v_\ell(D)$，每个 CRT 根 $\omega_f=\rho^{e_f}$ 满足 $\omega_f^f=1\bmod\ell^\lambda$。对 $f\mid m$，若它模 $\ell$ 为 1 就能提升到全部 $\ell^\lambda$，因为 $\ell\nmid f$。对 $f=t$ 不能无条件这样提升。
+
+按日递推有 $Dy_a\equiv F c_a\bmod D$，其中 $c_a=2^{-a}3^{\sum_{u&lt;a}s_u}$，且 $2s_ac_a=2c_{a+1}-c_a$。逆截距给 $F^*\equiv 2^{A-1}\sum_a s_a c_a$，故总和分母确为 $D/(D,FF^*)$。正截距用 $\rho^j$，日权和逆截距用 $\rho^{-j}$。在任何 $\ell\mid D$ 上，若 $\omega_d$ 非平凡，反向变量项的 $d$ 坐标和在全精度为零。若平凡，正向变量项因 $\sum\sigma=0$ 在全精度为零。固定项在 $\ell\nmid E$ 时按 $m$ 周期求和消失。在 $\ell\mid E$ 时写 $a=v_\ell(E)$，则 $\lambda=3a$，固定项含 $2a$ 层，两个变量项均至少含 $a$ 层，因为 $\omega_t=1\bmod\ell^a$，区间长为 $E$。故两方向赋值和至少 $3a$。这同时得到
+$$
+ Q_0=1,\qquad v_\ell(Q)\le 2a\quad(\ell\mid E).                  \tag{D}
+$$
+
+原式 (7) 在 $x^{p_0}=-1$ 时的表达式为 $(1+x^2)/(x(1-x))$，由于 $4\nmid d$，分子不会为零模 $\ell$。所有选中素数处的区间幂和与 $\sigma$ 幂和均为单位。$p_i$ 坐标的 1、0 两类权之和依次为 $1,-1$，与正负方向无关，故原式 (8) 的一组标签同时读回所有选中素幂。第 2 节还会给出比原式 (6) 更准确的主因子质量。由 $\lg Q&gt;A/2$ 可排除真周期，因为任何更短周期的最简日分母严格小于 $2^{A/2}$。由固定模数素数定理，$P=\lceil k(\log k)^2\rceil$ 选素数有余，且
+$$
+ \lg E=Mm+o(1),\qquad
+ \lg A=2\lg E+\lg(Mm),\qquad
+ \log\log A=(3+o(1))k\log k .
+$$
+原稿的增长系数正确。本原性只在充分大参数上需要，不用于上述投影。
+
+## 2　各组频率的位数计数
+
+称 $\ell\mid D$ 为合格素数，若
+$$
+ \omega_d\ne1,\qquad \omega_t^E\ne1\pmod\ell .
+$$
+这里暂不要求 $3k$ 个主坐标全非平凡。合格素数不整除 $E$。反过来，若 $\ell\nmid E$ 且 $\ell\mid Q$，则它必合格。事实上固定项已消失，$\omega_d=1$ 会消去正向变量项。若 $\omega_t^E=1\bmod\ell$，因为 $\ell\nmid t$，此等式在模 $\ell^\lambda$ 下仍成立。而 $\omega_t\ne1\bmod\ell$，否则 $\ell\mid E$。于是长度 $E$ 的幂和在全精度消失，同样矛盾。
+
+对每个 $\ell\mid D$，把三个坐标的 $\omega_p$ 均非平凡的主组称为完整组。记 $f$ 为完整组数。$C_{\le j}$ 为所有合格且 $f\le j$ 的 $\ell^\lambda$ 的积，$C_{=k}$ 即原稿的 $C$。先不问这些素幂被读回多少，直接计算它们的位数。
+
+令 $J$ 是若干个 $p_i$（$i\ge1$）的积，允许额外再乘整个 $d$。写 $D_s=U^s-V^s$。要求 $J$ 所含坐标全部平凡时，相应 $\ell^\lambda$ 之积恰为 $D_{N/J}$。这是因为 $\rho^{N/J}=1\bmod\ell$ 等价于这些坐标全平凡，且 $\ell\nmid J$，删去这几个坐标不会损失赋值。
+
+在此条件上再要求 $\omega_t^E=1\bmod\ell$，相应 $\ell^\lambda$ 之积则恰为
+$$
+                     D_{mE/J}\,D_{m/J}.                              \tag{E}
+$$
+确实，$\rho^{mE/J}=1\bmod\ell$ 正好同时施加这两类条件。从 $mE/J$ 到 $N$ 乘了 $EJ$，补足全精度所需的层数正是 $v_\ell(E)$。在所选集合中，$\ell\mid E$ 的那些素数恰为 $D_{m/J}$ 的素因子，且 $v_\ell(D_{m/J})=v_\ell(E)$。这也验证原式 (6) 中 $1/E$ 与 $1/t$ 两种损失不能混为一种。
+
+因此先要求 $J$ 中坐标平凡及 $\omega_t^E\ne1$ 时，位数为
+$$
+ \lg\frac{D_{N/J}}{D_{mE/J}D_{m/J}}
+ =\frac AJ(1-1/E-1/E^2)+O(V/U).
+$$
+再减去 $d$ 坐标平凡的部分，主项多乘 $1-1/d$。对主坐标中给定的平凡、非平凡模式作容斥，得到每个平凡坐标贡献 $1/p$，其余贡献 $1-1/p$，故
+$$
+ \lg C_{\le j}=A(1-1/d)(1-1/E-1/E^2) W_j+O(1).                   \tag{F}
+$$
+误差一致，因为 $\lg D_s=Ms+O((V/U)^s)$ 且全部模式合计至多 $2\cdot3^{3k}$ 个容斥项，$3^{3k}V/U$ 一致有界。取 $f=k$ 的单项就得到原稿主因子的质量。
+
+## 3　位数的上界和下界
+
+完整组未被任何标签触及时，源权在该组的投影为零。故 $f&gt;j$ 时该素数在全部至多 $j$ 枚标签下都消失到 $v_\ell(Q)$ 层。这也验证主稿原式 (9)：要有 $\ell\mid Q_j$，至少 $k-j$ 个组各有一个平凡坐标，指定其中各一个后全部 $\ell^\lambda$ 已整除 $D_{N/J}$，再对选择的 $J$ 求乘积即可。由 (D) 和合格素数的判别进一步有
+$$
+ Q_j\mid C_{\le j}E^2 .                                              \tag{G}
+$$
+
+为给下界，固定合格素数及一个主组。三坐标中变量为 0 时的权和分别记 $x,y,z$。它们在非平凡坐标取 $-1$，在平凡坐标取 $p-1$，变量为 1 时的权和总是 1。置
+$$
+ \begin{aligned}
+ R(x,y,z)&amp;=3xyz+9(xy+xz+yz)+3(x+y+z)+1,\\
+ L(x,y,z)&amp;=3xyz+(xy+xz+yz)+3(x+y+z)+9.
+ \end{aligned}
+$$
+它们分别是第二轮后的 $9\cdot3^{-H_2}$ 和 $3^{H_2}$ 的投影。按平凡坐标数，可得
+
+| 平凡坐标 | $R$ | $L$ |
+|:---|---:|---:|
+|无|16|0|
+|仅 $p$|$4(4-3p)$|$4p$|
+|$p,q$|$6(p-2)(q-2)-8$|$8-2(p-2)(q-2)$|
+|三个|正|正|
+
+因此 $R$ 永远不是零整数，$L$ 在非完整组也不是零整数。它们未必在所考察的素数处总是单位，下面保留相应损失。把各组 8 种模式的 $|R|$ 和非零的 $|L|$ 全乘起来记为 $B_*$。其位数为 $O(k\log P)$。由主稿原式 (3)，正截距在模 $\ell^\lambda$ 下恰是各组 $R$ 之积乘一个单位，因 $3^{T-3}=9^k$。于是日分母对该素数的损失至多为各组 $R$ 的总赋值。
+
+若 $1\le f\le j$，只取完整组各自第一枚更新标签 $a_i-r$。任何非零的相位贡献都必须触及所有完整组，否则先对未触及组投影即为零。因此每个标签都必须在主更新日，不能有一个用于八日表。八日表外源权不依赖 $v$，故在 $t$ 坐标投影为零。余下只需看 $b+1,\ldots,b+7$ 的源相位，它们离 $r=b+2$ 至多 5 天，每个目标的预定更新日前后 5 天内没有其他可行奇位。这样即使 $f=1$，也只能留下 $r$。完整组给单位 6，其他组各给 $L$，辅助投影正如主稿。因此只再损失非完整组 $L$ 的总赋值。
+
+若 $f=0$，不能照搬上一段的定位。用一个一阶读数组合
+$$
+ \sum_a c_as_as_{a+7}
+   =\sum_a c_a s_{a+6}-\tfrac12\sum_a c_a s_{a+7}\pmod Q .          \tag{H}
+$$
+正向相距 7 的奇位只能位于表中 $0,7$，即 $\sigma=-1,v=0$。源权的八日部分为 1。条件 $(1-\sigma)(1-v)/2$ 在两个辅助坐标上的投影为单位。其余各组仍各给 $L$。故对任意 $j\ge1$，逐素数合并上述赋值界即得
+$$
+                   C_{\le j}\mid B_*\, Q_j .                        \tag{I}
+$$
+这里用 $Qy_a\equiv(Qy_0)c_a\bmod Q$，$Qy_0$ 为单位。若某个 $R$ 或 $L$ 已损失该素数的全部精度，则 (I) 在该处自动成立。$B_*$ 只乘一次就足够，各素数可以使用各自的见证，取最小公倍数不累计不同模式下同一素数的损失。
+
+由 (F)–(I)、$\lg E=O(\lg A)$ 及 $k\log P=O(\lg m)$ 得 (B)。把 $j=k$ 代入并用 $Q_k\mid Q\mid C_{\le k} E^2$ 得 $Q$ 的对应公式。因 $\beta_g=s_g(1+O(1/P))$，$\theta_g=1+O(1/P)$，每项合计相对误差 $O(k/P)$。又 $e_{l+1}(s)\le(3k/P)e_l(s)$，故 $W_j=(1+O(k/P))e_{k-j}(s)$。最小的所需主项也至少为 $A/P^k$，远大于 $\lg A$。这就得到 (C)，包括 $j=1$ 用 $Q_0=1$ 的情形。
+
+## 4　全部日分母恰在第 $k+1$ 阶读足
+
+### 4.1　段移使主投影成为单位
+
+固定 $\ell\mid Q$，在模 $\ell$ 下考虑一组的三个坐标。令 $\chi$ 是当前逆向权在该组的字符，$g=3^{H_2}$，$J=H_1$ 为第一枚更新。主组满频时 $\sum_x \chi(x)g(x)J(x)=6$。非完整组也总能找到某个段移 $v$，使
+$$
+                Z(v)=\sum_x\chi(x)g(x)J(x+v)\ne0\bmod\ell .
+$$
+证明如下。在 $\mathbb F_\ell$ 的代数闭包内选一个字符 $\eta$，支撑在恰好两个坐标上，覆盖 $\chi$ 的所有非平凡坐标。每个所选坐标都可使 $\eta$ 同时异于平凡字符及 $\chi$ 对应分量，因为 $p_i&gt;100$ 且 $\ell\nmid m$。故 $\chi\eta^{-1}$ 也恰有这两个非平凡坐标。设第三个素数为 $p$。则
+$$
+ \sum_v\eta(v)Z(v)
+ =\left(\sum_x\chi(x)\eta(x)^{-1}g(x)\right)
+  \left(\sum_y\eta(y)J(y)\right)
+ =4p\cdot p\ne0 .
+$$
+第一个因子是表中的 $L$，第二个由 $J$ 只在 $000,111$ 取 1 得到。因此至少一个 $Z(v)$ 非零。辅助域只用于证明存在性，段移仍为普通剩余类。各组的段移可由 CRT 分别实现。
+
+对任何 $\ell\mid Q$ 且 $\ell\nmid E$，它必合格。取全部 $k$ 枚第一轮更新日标签，各自加入上述段移乘 $M$，源相位仍选 $r=b+2$。前两枚的相位差模 $M$ 为 8，跨段后仍只能分别取 $0,8$，因为同段相位表中不存在跨界间距 8 的可行对。每个主投影均为单位，辅助投影亦为单位。所以
+$$
+                         Q/Q_k\mid E^2 .                            \tag{J}
+$$
+
+### 4.2　再加一枚标签处理所有 $\ell\mid E$
+
+设 $\ell\mid E$ 且 $\ell\mid Q$。改以 $b$ 为源相位，仍取全部 $k$ 个第一轮标签 $a_i-b+M v_i$，其中段移 $v_i$ 按 4.1 选择。再取一枚偏移 $6+M c$，其中
+$$
+                  c\equiv0\bmod m,\qquad c\equiv E-1\bmod t.
+$$
+另将源相位限制为奇位不增加次数。一般地，若 $S_I=\sum_a c_a\prod_{u\in I}s_{a+u}$，则
+$$
+ \sum_a c_as_a\prod_{u\in I}s_{a+u}
+       = S_{I-1}-\tfrac12S_I\pmod Q .
+$$
+两侧使用的标签数至多 $k+1$。其中第一项的 $I-1$ 指把所有偏移同时减 1。
+
+仍由头两枚定位，源相位必须为 $b$。在八日块内，相位 0 取奇等价于 $v_j=0$，相位 6 取奇等价于 $\sigma=1,v=0$。因 $c\equiv0\bmod d$，两个条件相乘等于
+$$
+         (1-v_j)(1-v_{j+c})\,\mathbf1_{\sigma_j=1}.
+$$
+模 $\ell$ 下 $\omega_t=1$，而 $v$ 的区间与其错开 $E-1$ 的平移恰交 1 点。故 $t$ 坐标的和为 $t-2E+1\equiv1\bmod\ell$。在 $d$ 坐标，若 $\omega_d=1$，则和为 $p_0$，是单位。否则由主稿原式 (7) 仍是单位。各主组已按 4.1 取成单位。由此该读数组合乘 $Q$ 后是 $\ell$ 处单位，至少一个原读数取回该素数的所有层。配合 (J) 得 $Q_{k+1}=Q$。
+
+### 4.3　第 $k$ 阶之后剩余多少
+
+令 $E_*$ 为 $E$ 中所有满足 $\omega_d\ne1$ 且 $f=k$ 的素数的全部素幂之积。因 $m$ 与 $E$ 互素，每个被排除的素数连同其在 $E$ 中的全部层都落入某个 $D_{m/p_i}$ 或 $D_{m/d}$。于是
+$$
+ 0\le \lg(E/E_*)\le Mm\left(\sum_i1/p_i+1/d\right)=o(Mm).
+$$
+对 $\ell^a\parallel E_*$，固定周期项在模 $\ell^{3a}$ 下均至少有 $2a$ 层，且
+$$
+             \sum_{z=0}^{E-1}\omega_t^{\pm z}\equiv E\bmod\ell^{a+1}.
+$$
+这来自 $\omega_t\equiv1\bmod\ell^a$ 和 $\ell^a\mid E(E-1)/2$。正向变量项的其他因子都是单位。特别地，$\ell&gt;97$，因至少一个非平凡主坐标要求 $\ell-1$ 被其素数整除。因此 $v_\ell(F)=a$，$v_\ell(Q)=2a$。
+
+任意至多 $k$ 个标签若要在某源相位留下非零贡献，必须全用于触及 $k$ 个主组，不能有一枚用于八日表。因此 $t$ 坐标上的依赖只来自源权，是 $1,v$ 的线性组合。常数部分因 $t$ 个权之和至少有 $2a$ 层而消失到 $2a$ 层，$v$ 部分至少有 $a$ 层。这里也可将 $\omega_t$ 写成 $\rho^{e_t}$，用奇素数几何和的赋值公式直接得到 $v_\ell(\sum_{z&lt;t}\omega_t^{\pm z})\ge2a$。故 $v_\ell(Q_k)\le a$。原稿无额外段移的 $k$ 枚见证在源相位 $b+2$ 恰留下 $3(\sigma-1)v$ 的非平凡部分。除长度 $E$ 的幂和外各因子均为单位，故 $v_\ell(Q_k)=a$。
+
+结合 (J) 得到真正的双边整除界
+$$
+               E_*\mid Q/Q_k\mid E_*\, (E/E_*)^2 .
+$$
+这给 (A)。这一结论也说明不能将主稿中一组 $k$ 枚标签读回几乎全部位数的结论，加强为这组标签或所有同阶标签必读回完整分母。
+
+## 5　复核范围与脚本
+
+附录独立局部复算程序 以 $k=2,3,4$ 实际排写段内奇位并逐日累加截距，遍历主变量的 64、512、4096 种非平凡坐标模式。对每种模式直接投影由四个八日块算出的混合差，核对正截距、完整组见证和无完整组时的式 (H)。它还检查跨界相位差、长度 $E$ 区间重叠所用的两个局部标记及带段移的字符恒等式。数值核验只覆盖局部等式。总和整数、各素幂、各阶位数及最后一步的结论依赖正文的一般证明，未逐日展开天文长度的整圈。
+
+
+
+## 原日程的另一次核对与最少标签组数
+
+## 1　分母和正反两侧的核对
+
+沿用主稿 $M=40k+20,T=2k+3,U=2^M,V=3^T,m=dn,d=2p_0$，$n$ 是主组 $3k$ 个素数的乘积。记 $E=U^m-V^m$。本节及下节取原值 $t=E^2,\ N=mt,\ A=MN,\ D=U^N-V^N$。段号记 $u$，以便用 $j$ 表示标签阶数。$\rho=U/V$。所有分式同余都只在分母为单位的环上使用。
+
+**周期解。** 将 $A$ 次仿射式相乘给出 $Dy_0=F&gt;0$。$D$ 与 6 互素。任一 $\ell\mid D$ 的局部环中，递推的斜率为单位，截距为整元，所以负赋值若出现就保持不变，非负赋值不会变负。除 $D$ 外也没有其他分母素数，因为从任意相位把整圈递推相乘都给 $Dy_a$ 是整数。于是各日最简分母相同，且 $Q=D/(D,F)$。
+
+记 $c_a=3^{\sum_{i&lt;a}s_i}2^{-a}$，$S=\sum_{a=0}^{A-1} c_a$，按需约化至模 $D$。则 $Dy_a\equiv F c_a$，且 $2s_ac_a=2c_{a+1}-c_a$。由 $c_A\equiv c_0$，
+$$
+ 2\sum_a s_a c_a\equiv S,\qquad
+ F^*=2^{A-1}\sum_a s_a c_a\equiv 2^{A-2}S\pmod D .
+$$
+所以 $D\sum_a y_a\equiv 2^{2-A}FF^*\pmod D$，原式 (4) 的单位因子方向正确。若不另引逆字，直接用
+$$
+ Q_0=1\quad\Longleftrightarrow\quad FS\equiv0\pmod D                \tag{2}
+$$
+也可以。下文用这个版本。
+
+**局部表。** 主组的累计数在四步后均为 2，逐次差均为二元位。按从 0 开始计数的八日表，设三个奇位为 $z_0,z_1,z_2$，正截距为 $\sum_i2^{z_i}3^{2-i}$，表内逆向量为 $R=\sum_i2^{-z_i}3^i$。若 $C$ 是八个相位开始前的线性权重之和，则逐项相减得
+$$
+ C=2R+2(1-27/256).
+$$
+八日表中 $v$ 从 0 变为 1 时，正截距、$2^7R$、$C$ 的改变量分别是 $97\sigma,-97,-97/64$。第 2 个相位开始时的权变了 $3(\sigma-1)$。因八日表总重不变，后面主组的截距和权都不受 $v$ 影响。设 $S_u$ 是第 $u$ 段内每个相位开始前的线性权之和，起始权归一为 1，则
+$$
+ \begin{aligned}
+ F&amp;=V^{N-1}\sum_{u&lt;N}\rho^u F_u,&amp;
+ F_u&amp;=A_u+97\cdot2^b3^{T-3-h(u)}\sigma_u v_u,\\
+ S&amp;=\sum_{u&lt;N}\rho^{-u} S_u,&amp;
+ S_u&amp;=C_u-97\cdot2^{-b-6}3^{h(u)}v_u .
+ \end{aligned}                                                       \tag{3}
+$$
+$A_u,C_u$ 的周期均整除 $m$。可见逆侧的变量项确实没有 $\sigma$，这是后面分支的关键。
+
+**互素和坐标。** $E,D$ 均为奇数且不被 3 整除。所选素数 $p\equiv5\bmod12$ 上，$3$ 是非平方，$M$ 偶、$T$ 奇，故 $\rho$ 是非平方。因 $4\mid p-1$，其乘法阶被 4 整除。$m$ 和 $N$ 的 2 进赋值都恰为 1，故 $(m,E)=(m,D)=1$。这一论证已足够，不必另比不同素数与对方减一的公因数。
+
+固定 $\ell^\lambda\parallel D$。中国剩余幂等元 $e_f$ 应取在**指数环 $\mathbb Z/N\mathbb Z$** 中，随后在 $\mathbb Z/\ell^\lambda\mathbb Z$ 中取 $\omega_f=\rho^{e_f}$。因 $\rho^N=1$，这些幂不依赖代表元，且 $\omega_f^f=1$、$\rho=\prod_f\omega_f$。这里即使 $\ell\mid t$ 也成立。对 $f\mid m$，$\ell\nmid f$ 保证 $\omega_f\equiv1\bmod\ell$ 即可提升到模 $\ell^\lambda$，由 $1+\cdots+\omega_f^{f-1}\equiv f\bmod\ell$ 直接可见。对 $f=t$ 不作此提升假设。
+
+**素数幂精度。** 记 $x=\omega_d$。若 $x\not\equiv1\bmod\ell$，逆侧 $S$ 的变量项在 $d$ 坐标的权和为零。若 $x\equiv1\bmod\ell$，上述提升和 $\sum\sigma_u=0$ 使 $F$ 的变量项为零。两个零都是模 $\ell^\lambda$ 的零。
+
+* 若 $\ell\nmid E$，两侧固定项按周期 $m$ 重复 $t$ 次，公比 $\rho^{\pm m}$ 减 1 是单位，故两项均为零。至少一侧整个消失。
+* 若 $\ell\mid E$，写 $a=v_\ell(E)$。奇素数二项提升给 $\lambda=a+v_\ell(t)=3a$，两侧的重复几何和赋值都是 $2a$。$e_t$ 是 $m$ 的倍数，故 $\omega_t\equiv1\bmod\ell^a$。在 $v=1$ 的 $E$ 枚坐标上，幂和模 $\ell^a$ 等于 $E\equiv0$。所以一侧至少有 $2a$ 层，另一侧至少有 $a$ 层。此处不能把长度 $E$ 的和直接说成模 $\ell^\lambda$ 为零。
+
+这逐素数幂证明了 (2)。
+
+## 2　原稿的大因子、边界和计数
+
+选中条件按模 $\ell$ 解释。若 $f=d$ 或某一主素数且 $\omega_f=1$，则 $\rho^{N/f}=1\bmod\ell^\lambda$，因为剩余坐标的阶都整除 $N/f$。若 $\omega_t^E=1\bmod\ell$，则 $\rho^{mE}=1\bmod\ell$。从 $mE$ 升至 $mE^2$ 时对应素数的额外层数恰为 $v_\ell(E)$。故后一类的总对数损失至多 $MmE+\lg E\le A/E+A/t$。加上前两类得到 (6)，重复计入只会增大上界。
+
+选中时 $\ell$ 不整除 $E$，因为 $\ell\mid E$ 会使 $\omega_t\equiv1\bmod\ell$。在 $d$ 坐标，$x=\omega_d^{\pm1}$ 满足 $x^{p_0}=\pm1$，且 $1-x$ 为单位。正号位置给
+$$
+ \tfrac12\sum_{u\bmod d}\sigma_u x^u
+ =\frac{1-x^{p_0}}{1-x}-x^{p_0-1}+x^{p_0}.
+$$
+若 $x^{p_0}=1$ 得 $1-x^{-1}$，若为 $-1$ 得 $(1+x^2)/(x(1-x))$。第二种分子也为单位，因为模 $\ell$ 出现 $x^2=-1$ 就会有阶 4，与 $4\nmid d$ 矛盾。正、逆幂使用同一结论。
+
+主组每个非平凡坐标按二元变量的 $0,1$ 两值给权 $-1,1$，三坐标合成 $-\Delta$。所以 (3) 的 $3^{-h}$ 投影等于 $(16/9)^k$，其余变量因子也都是单位。$F$ 为单位，故 $\ell^\lambda\mid Q$，并且 $Qy_0=F/(D,F)$ 为单位。对任意 $\ell^c\parallel Q$，有
+$$
+ Qy_{uM+a}\equiv Qy_0\,\rho^{-u}2^{-a}3^{h_a(u)}\pmod{\ell^c}.              \tag{4}
+$$
+标签只是各自涉及一组或八日表的二元函数。固定源相位后，段号平移由商和余数唯一确定，不随 $u$ 改变。未被触及且三坐标均非平凡的主组按 $\Delta 3^{H_l}=0$ 消去该相位。因此少于 $k$ 枚标签全失察。原稿用前两标签相差 8 来定位可行，主组最后一次更新相位为 $40k+10$，跨段间距为 10，八日表内最大间距为 7，表与两侧最近相距 12 和 13。第 3 节将给出不需要这个定位条件的证明。
+
+任意 $L$ 个连续日内，表外奇位至多 $L/8+1$，表内至多 $3(L/M+2)$，可跨任意个周期。设 $r=3^{1/8+3/60}/2&lt;1$，则 $k\ge1$ 时过去 $L$ 日的线性倍率至多 $3^7r^L$。各步截距至多 $1/2$，故 $y_i\le3^7/(2(1-r))$，界不依赖 $k$。若最短字周期 $A&#x27;&lt;A$，则 $A&#x27;\mid A$ 且 $A&#x27;\le A/2$，唯一周期解给 $Q\le2^{A&#x27;}-3^{KA&#x27;/A}&lt;2^{A/2}$。所以近满长结论保证所有充分大构造本原，有限个早期参数可以删去。
+
+原稿有 $\log A=2Mm\log2+O(\log(Mm))$。固定 $k$ 时 $m\asymp_k P^{3k+1}$，原稿的固定阶幂次正确。若 $P=\lceil k(\log k)^2\rceil$，使用原稿所列固定模数等差数列素数定理，$[P,2P]$ 间有足够多素数。$\log\log A=(3k+1)\log P+O(k+\log k)$，原稿的系数 $1/3$ 和一阶上界均成立。
+
+## 3　每一阶的大因子及其标签数
+
+本节既适用于原稿，也适用于第 4 节的缩短版。统一写成
+$$
+ B\mid E,\quad B\to\infty,\quad t=B^2,\quad N=mt,\quad
+ v_u=\mathbf1_{\{u\bmod t&lt;B\}} .
+$$
+原稿取 $B=E$。其余参数与两张局部表不变。本节只讨论非空阶，整和在第 4 节单独保证。
+
+### 3.1　从每个不完整组只去掉一枚坐标
+
+给定 $1\le j\le k$，指定 $j$ 个主组构成集合 $\mathcal J$。在剩余每组中各选一枚主素数，把它们的乘积记为 $R$，空积为 1。设
+$$
+ D_R=U^{N/R}-V^{N/R}.
+$$
+$\ell\mid D_R$ 时，$\ell\nmid m$ 且 $R\mid m$，故 $v_\ell(D_R)=v_\ell(D)=\lambda$。每枚 $p\mid R$ 的 $\omega_p$ 此时已平凡，因为 $e_p$ 是 $N/p$ 的倍数。保留 $D_R$ 中满足以下条件的全部素数幂，积记 $C_R$。
+
+* 除 $p\mid R$ 以外，所有主素数坐标在模 $\ell$ 下非平凡。
+* $\omega_d\ne1$ 且 $\omega_t^B\ne1\bmod\ell$。
+
+不同 $R$ 的 $C_R$ 两两互素，因为平凡主坐标集合恰好等于 $R$ 的素因子集。多出的平凡主坐标 $p$ 或平凡 $d$ 坐标的损失分别由 $D_{Rp}$ 或 $D_{Rd}$ 控制。若 $\omega_t^B=1\bmod\ell$，则 $\rho^{mB/R}=1\bmod\ell$，升至 $N/R$ 额外增加 $v_\ell(B)$ 层。因此
+$$
+ \lg(D_R/C_R)\le
+ \frac AR\left(\frac{3k}{P}+\frac1d+\frac1B\right)+\lg B .
+$$
+由于 $R\mid m$，$A/R\ge MB^2$，并且 $\lg D_R=A/R+o(1)$ 一致成立，得到
+$$
+                 \lg C_R=(1-o(1))\, A/R .                         \tag{5}
+$$
+误差不依赖 $j,\mathcal J,R$。特别地每个 $C_R$ 最终都大于 1。
+
+### 3.2　局部求和
+
+称三枚主坐标均非平凡的组为完整组。$C_R$ 的每个素数上，完整组恰为 $\mathcal J$。在其他每组中有一枚平凡坐标 $p$，其二元值 $0,1$ 的权分别为 $p-1,1$。另两枚坐标的权为 $-1,1$。记组内加权求和为 $\Pi$，不论用正幂还是逆幂，均有
+$$
+\begin{array}{c|ccc}
+ &amp;\Pi(3^{-H_2})&amp;\Pi(3^{H_2})&amp;\Pi(3^{H_2}J)\\ \hline
+ \text{完整组}&amp;16/9&amp;0&amp;6\\
+ \text{仅 }p\text{ 平凡}&amp;-4(3p-4)/9&amp;4p&amp;\text{不使用}
+\end{array}                                                         \tag{6}
+$$
+核对第二行时，先固定这枚变量为 0 或 1。另两变量的二次差对 $3^{-H_2}$ 依次为 $-4/3,4/9$，对 $3^{H_2}$ 都是 4，故 (6) 不依赖所选坐标在组内的位置。所有列出的非零数都是单位。确实 $\ell-1$ 被全部非平凡主素数的乘积整除，至少有 $2k+j\ge3$ 枚这样的互异素数。因此 $\ell&gt;6P$，也大于 97。
+
+$\ell\mid C_R$ 使 $\ell\nmid E$，故 $F$ 的固定项消失。由 (3)、(6) 的第一列、$d$ 坐标的正幂和及 $t$ 坐标长 $B$ 的几何和，得 $F$ 为单位。因此 $C_R\mid Q$，且 (4) 在该因子的完整精度下适用。少于 $j$ 枚标签必漏掉一个完整组，于是所有较低阶读数乘 $Q$ 后都是模 $C_R$ 的零。
+
+### 3.3　指定标签与唯一可能的源相位
+
+取 $r=b+2$，对 $i\in\mathcal J$ 取偏移 $a_i-r$。任一相位在模 $\ell^\lambda$ 下的贡献若不为零，全部 $j$ 枚标签必须恰好各触及一个完整组。否则漏掉的完整组会消去该项。故这 $j$ 枚标签不可能涉及八日表，全部都与段号的 $t$ 坐标无关。此时只有源相位自身能带入 $t$ 坐标。八日表之前及完整写完之后的累计奇位数都不依赖 $v$，在那里对 $t$ 求和为零。故可能的源相位只在 $b+1,\ldots,b+7$ 内。
+
+在这七个相位中，目标相位只比 $a_i$ 偏移 $-1,\ldots,5$ 日，该范围内唯一的主更新位置是 $a_i$。于是源相位只能是 $r$。这一步只需一枚标签，不需要两枚相距 8。目标恰好是同段中相应各组的首次更新 $J$。在此相位，主组给出的总因子为
+$$
+             6^j\prod_{p\mid R}4p .
+$$
+八日表给出 $v=0$ 的固定部分及 $3(\sigma-1)v$。前者由 $t$ 坐标消去，后者里的 $-3v$ 由 $d$ 坐标消去，余下的 $3\sigma v$ 为单位。连同 (4) 的单位前因子，这一读数乘 $Q$ 后在 $\ell$ 上为单位。故
+$$
+                   C_R\mid Q_j/Q_{j-1}.                             \tag{7}
+$$
+同一组标签只取决于 $\mathcal J$，同时适用于所有对应的 $R$。
+
+对任意其他一组 $j$ 枚标签，上述必要条件也成立。要对某个 $C_R$ 的素数有非零贡献，源相位只在那七个位置内，且每枚标签必须落在主更新位置。由于任意两个主更新位置的循环间距至少为 8，单个偏移在这七个源相位里至多在一处落到主更新位置。该处一旦固定，所有标签触及的主组也固定。所以一组标签至多处理一个 $\mathcal J$。最终每个 $\mathcal J$ 都有非空的 $C_R$，要覆盖全部 (7) 的因子，至少需要 $\binom{k}{j}$ 组。此最小数仅针对这批明确列出的因子，不断言它们包含 $Q_j$ 的每个小因子。
+
+### 3.4　逐阶合计
+
+反向看任一 $\ell\mid Q_j$。若完整组至少有 $j+1$ 个，则 (4) 在精度 $v_\ell(Q)$ 下令每个读数消失，矛盾。故至少 $k-j$ 组各有一枚平凡主素数。每组取一枚拼成 $R$，平凡性提升到模 $\ell^\lambda$，于是 $\ell^\lambda\mid D_R$。因而
+$$
+ \prod_R C_R\mid Q_j/Q_{j-1},\qquad
+ Q_j\mid\operatorname{lcm}_R D_R,\qquad
+ \sum_R\frac1R=e_{k-j}(w).
+$$
+由 (5) 的一致性给出 (A)。特别地，原稿 (9) 成立，且可把右端精确到各组自己的 $\sum_{p\in G}1/p$。在 $j=k$ 时只需一个标签组，上述论证也包含 $k=1$。
+
+## 独立有限局部计算
+
+Python 3.11，标准库，启用断言。核对 k=2,3,4 的段内奇位、截距及相关投影，不能替代天文长度整圈的全素幂及渐近证明。
+
+```python
+&quot;&quot;&quot;Independent local checks for the square auxiliary-period construction. Python 3.11.&quot;&quot;&quot;
+from math import prod
+
+def choice_primes(k):
+    out = []
+    for x in range(101, 1000, 12):
+        if all(x%d for d in range(2,int(x**0.5)+1)):
+            out.append(x)
+        if len(out)==3*k+1: return out
+
+def audit(k):
+    p0,*P=choice_primes(k)
+    M=40*k+20
+    b=20*k; r=b+2
+    first=[0]+[8+10*i for i in range(2*k-1)]
+    times=first+[b+20+10*i for i in range(2*k)]
+    gate={a:i%k for i,a in enumerate(times)}
+    for x in range(b,b+8): gate[x]=k
+    assert [a for a in gate if (a+8)%M in gate]==[0]
+    assert [a for a in gate if (a+7)%M in gate]==[b]
+    table=((1,0,1,0),(0,0,1,1),(0,1,0,1),(1,1,0,0))
+    inside=((1,4,7),(0,3,6),(1,2,4),(0,1,7))
+    sets=[[i for i in range(k) if mask&gt;&gt;i&amp;1] for mask in range(2**k)]
+    # Keep only phases where all fully active groups are reached and
+    # either a source weight or one of the labels can involve v.
+    for I in sets[1:]:
+        possible=[]
+        for a in range(M):
+            targets=[(a+first[i]-r)%M for i in I]
+            if any(t not in gate for t in targets):continue
+            if not set(I).issubset({gate[t] for t in targets}):continue
+            if b&lt;a&lt;b+8 or any(gate[t]==k for t in targets):
+                possible.append(a)
+        assert possible==[r]
+
+    rows=[]
+    for mask in range(1&lt;&lt;(3*k)):
+        steps=[table[((mask&gt;&gt;(3*i))&amp;7).bit_count()] for i in range(k)]
+        out=[0]*(1+len(sets))
+        for sub,sgn in zip(inside,(1,-1,-1,1)):
+            bits=[0]*M
+            for i,u in enumerate(times):bits[u]=steps[i%k][i//k]
+            for a in sub: bits[b+a]=1
+            f=0; w=1; weight=[]
+            for a,x in enumerate(bits):
+                weight.append(w&lt;&lt;(M-a))
+                if x:
+                    f=3*f+(1&lt;&lt;a); w*=3
+            assert w==3**(2*k+3)
+            out[0]+=sgn*f
+            out[1]+=sgn*weight[b]*bits[b]*bits[b+7]
+            for m,I in enumerate(sets[1:],2):
+                out[m]+=sgn*weight[r]*prod(bits[first[i]] for i in I)
+        rows.append(out)
+
+    # Each bit has two possible weights for its zero class.
+    for i,p in enumerate(P):
+        for x in range(len(rows)):
+            if (x&gt;&gt;i)&amp;1: continue
+            y=x+(1&lt;&lt;i)
+            A,B=rows[x],rows[y]
+            rows[x]=[v-u for u,v in zip(A,B)]
+            rows[y]=[v+(p-1)*u for u,v in zip(A,B)]
+
+    for signature,row in enumerate(rows):
+        coords=[p-1 if (signature&gt;&gt;i)&amp;1 else -1 for i,p in enumerate(P)]
+        expected_f=194&lt;&lt;b; expected_w=1
+        full=0
+        for i in range(k):
+            x,y,z=coords[3*i:3*i+3]
+            R=3*x*y*z+9*(x*y+y*z+z*x)+3*(x+y+z)+1
+            L=3*x*y*z+x*y+y*z+z*x+3*(x+y+z)+9
+            assert R!=0
+            expected_f*=R
+            if x==y==z==-1:
+                full|=1&lt;&lt;i
+                assert L==0
+            else:
+                assert L!=0
+                expected_w*=L
+        expected_w*=((1&lt;&lt;(M-r))*6**(1+full.bit_count()) if full else (1&lt;&lt;(M-b)))
+        assert row[0]==expected_f
+        assert row[1+full]==expected_w
+    print(&quot;k, local signatures, tags&quot;,k,len(rows),len(sets))
+
+def shifted():
+    from math import isqrt
+    p,q,l=5,7,11
+    m=p*q*l
+    ell=next(i for i in range(m+1,100*m,m)
+             if all(i%d for d in range(2,isqrt(i)+1)))
+    root=next(x for x in range(2,ell) if pow(x,m,ell)==1
+              and all(pow(x,m//d,ell)!=1 for d in (p,q,l)))
+    Y=list(range(m))
+    bits=[sum(j%d==0 for d in (p,q,l)) for j in Y]
+    g=[(3,1,3,9)[i] for i in bits]
+    J=[int(i in (0,3)) for i in bits]
+    for mask in range(8):
+        A=[i for i in (0,1,2) if mask&gt;&gt;i&amp;1]
+        primes=(p,q,l)
+        e=sum(m//primes[i] for i in A)
+        w=[pow(root,j*e,ell)*g[j]%ell for j in Y]
+        Z=[sum(w[x]*J[(x+t)%m] for x in Y)%ell for t in Y]
+        if mask==7:
+            assert Z[0]==6
+        else:
+            pair=(A+[i for i in range(3) if i not in A])[:2]
+            y=2*sum(m//primes[i] for i in pair)
+            rr=next(primes[i] for i in range(3) if i not in pair)
+            assert sum(pow(root,t*y,ell)*Z[t] for t in Y)%ell==4*rr*rr%ell
+    print(&quot;shifted projection&quot;,m,ell,&quot;all 8 cases OK&quot;)
+
+def extra_label():
+    for sigma,v,X in [(1,1,(1,4,7)),(1,0,(0,3,6)),
+                      (-1,1,(1,2,4)),(-1,0,(0,1,7))]:
+        assert (0 in X)==(v==0)
+        assert (6 in X)==(v==0 and sigma==1)
+    for E in (5,9,11,17,25,97):
+        t=E*E
+        assert sum(j&gt;=E and (j+E-1)%t&gt;=E for j in range(t))==t-2*E+1
+    print(&quot;extra label OK&quot;)
+
+if __name__==&quot;__main__&quot;:
+    shifted()
+    extra_label()
+    for k in (2,3,4):audit(k)
+```</p>
+<h2>Limitations</h2><p class="plain">没有得到 Q₁=1&lt;Q。最后一阶精确公式及 (B) 不直接移用于缩短辅助周期的版本。正有理圈不构成整数 Collatz 反例。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · cyclotomic factors · denominator recovery · periodic words</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cube-schedule-all-order-denominator-bit-profile/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cube-schedule-all-order-denominator-bit-profile/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-with-prescribed-missing-first-layer/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-with-prescribed-missing-first-layer/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-descending-divisor-chains/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-descending-divisor-chains/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-near-full-denominator-bit-jump-at-variable-label-order/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-near-full-denominator-bit-jump-at-variable-label-order/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:36:27Z">2026-12-28T02:36:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>58f915fc50c5708811580373c80a9d2c39f8ed6f86c64c46926cab508c109a54</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
