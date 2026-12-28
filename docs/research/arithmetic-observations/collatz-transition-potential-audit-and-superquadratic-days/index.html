@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ternary transition-potential audit and superquadratic day frequencies · Esythium</title>
+<meta name="description" content="Current 核查窄、宽相位转移势的独立证书，无须遍历得零熵时 π&lt;.039328 及一般 1.5+4p(gπ−H₁)≤1.5587071553；新增无先验峰值上界的正比例超二次日及给定有限重置批真实余数的同步高度频率。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-transition-potential-audit-and-superquadratic-days/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Ternary transition-potential audit and superquadratic day frequencies</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:46:24Z">2026-12-28T06:46:24Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">核查窄、宽相位转移势的独立证书，无须遍历得零熵时 π&lt;.039328 及一般 1.5+4p(gπ−H₁)≤1.5587071553；新增无先验峰值上界的正比例超二次日及给定有限重置批真实余数的同步高度频率。</p>
+<h2>Assumptions</h2><p class="plain">同一假设逃逸的正整数轨和实际经验子列；窄版、宽版沿所列二次峰值和熵条件，第 5 节撤去峰值上界另须 π≥.04 及各表熵阈值。上游四斜率能量和子空间间距为输入。</p>
+<h2>Basis and argument</h2><p class="plain"># 带转移势的相位证书独审
+
+复核对象为 相位稿 的 (1)–(13) 和宽版整数证书。五组 $M=64$ 进位迭代取现有日志末轮整数对为输入，没有再次长算。该层使用 进位稿 及 独审 中已审过的带权进位不等式，间距仍依赖上游子空间定理。相位网格、凹包和势向量均另写程序从头验算，无须假定迭代收敛。
+
+## 1　核查结论
+
+固定一条假想逃逸的正整数快捷 Collatz 轨道，$2x_{t+1}=3^{w_t}x_t+w_t,\ w_t=x_t\bmod2$。沿一条实际快捷日前缀子列 $N$，设 $\max_{t\le N}x_t\le N^{2+o(1)}$。奇输入日到下一个奇输入日的间隔为偶时表格 $B$ 记 1，否则记 0。假设同一子列的奇日表格经验律收敛到平稳律 $\mu$。记 $H_1=h_\mu(B),\ \pi=\mu(B_0=1),\ y_t=\lg x_t,\ p=1/\lg3,\ g=\lg(3/2)$，$\lg$ 以 2 为底。
+
+* 窄版通过。$H_1=0$ 时 $\pi&lt;.039328$。
+* 宽版通过。任意 $H_1$ 下 $1.5+4p(g\pi-H_1)\le1.5587071553$。特别地，若 $\pi\ge.04$，则 $H_1&gt;.00013634$。两版均无须遍历。
+
+## 2　窗口、极限和额外费
+
+取整数 $n=(2/3+o(1))\lg N$ 使全前缀 $y_t\le3n$，快捷日 $T$ 从 $[0,N-4n]$ 均匀抽。前后端外常值延拓，按日线性插值。过程 $z_N(t)=3-y_{T+nt}/n$ 取进一步子列上的局部一致分布极限 $z$。初值有界，路径 1-Lipschitz，固定实移只损失 $O(n)$ 个起点并引入一致 $O(1/n)$ 舍入误差，所以极限平稳。正整数互异使每个固定 $\epsilon&gt;0$ 下至多 $N^{1-\epsilon}$ 个日子有 $y_t&lt;(1-\epsilon)\lg N$。由有理时刻与连续性，几乎必然整条极限路径都在 $[0,1.5]$。若 $H_1=0$，则由 全密度下界 §§3、5 进一步有
+$$
+     0\le z\le3-1.5\cdot1.945709=.0814365&lt;.0815 .
+$$
+平移不变与 Fubini 给出 0 时刻几乎必然可微，写 $u(t)=-z&#x27;(t)$，简记 $u=u(0)$。每片长度 $l$、奇重 $k$ 满足 $k=p(l+\Delta y)+O(\lg(1+l))$，由互异正整数的倒数和估计立即得到。于是 $-1\le u\le g&lt;.6$，且 $\mathbb E u=0$。后者也可对平稳增量作差商并有界收敛。
+
+对于 $4n$ 步所读表字 $Z$ 及其 1 数 $h$，有 $\mathbb E h/n\to4p\pi,\ \limsup H(Z)/n\le4pH_1$。全前缀读表格数为 $pN+O(\lg N)$，端点外每格的覆盖重数为 $4n$。给定长度再用循环固定短块覆盖和熵凹性，按字长加权混合的短块律趋于 $\mu$ 的相应边际，最后送短块长度趋于无穷。这里保留原起点和原律，故出现的是 $\pi$。
+
+置 $z_i=z(i/2),\ M_i=\max_{[i/2,i/2+1]} z$。前三个整段 $j=1,2,3$ 的截距对数长度除以 $n$ 后至多 $1+M_{2j-2}-z_{2j}$，三个可用间距指数为 $1+z_0,\ 5-j,\ j+z_0-z_{2j}$，都容许 $o(1)$ 误差。长度还至多 $1+g&lt;2$，模数限制可删。以其余两者最小值为间距指数，额外费的上界直接为
+$$
+       (M_{2j-2}-z_0-\min(z_{2j},j-1))_+ .
+$$
+第一项化为 $M_0-z_0$，第三项用 $\min(z_6,1)$ 放宽。第四整段另用整周期，无此额外费。用 $R(t)=\min(t,1)$ 即得
+$$
+ \frac32+4p(g\pi-H_1)\ \le
+ \mathbb E f(u)+\frac14\mathbb E\left[
+ M_0-z_0+(M_2-z_0-R(z_4))_+
+             +(M_4-z_0-R(z_6))_+\right].                         \tag{A}
+$$
+窄版恒有 $R(z_i)=z_i$。间距使用 独审稿 §1.2 的均匀 $o(n)$。弱极限只代入路径上的连续函数，未把缩放前路径的变差极限误认作极限路径变差。
+
+这里 $f$ 为相位稿 (5)、(6) 中八条直线的逐点最小，取 $s=.378,\ \lambda=3/2$，先保留精确对数。五个权的 $U$ 依序为 $256,38416,10000,65536,160000$，原文表格的 top、bot 都与末轮日志相符，逐行检查有 $8(q\lambda)^4&lt;512$。后三条用 $r=1/3,3/20,1/16$，均有 $-1.5\lg r&gt;4g$。给定入态、表格、片重及片内表 1 数 $h&#x27;$，每个 1 前额外等待的 00 对数足以编码全字，这些非负整数之和至多 $(l-k-h&#x27;+1)/2$。求几何级数，再取字数立方上界模四次能量，即得后三条。所有直线均已把 $4g h&#x27;/l$ 加回，$4su$ 由平移平均消去。四个大段各切固定个数的小片，先给各片重量等 $O(\lg n)$ 个信息位，给定低端后，高端余数只被可逆仿射映射改动，Fourier 与 Hölder 仍给四份自能量的乘积开四次根。先送 $N\to\infty$ 再送片数到无穷，利用平移与有界收敛得 $\mathbb E f(u)$。这给出了 (A) 的能量项和熵项，起值熵为 $\lg N+o(1)$。
+
+## 3　离散图
+
+把 (A) 中后两项分别平移 2、4 个半段，按相位稿 (4) 取 $b_i,c_i$ 为两个正部的取正指示，$d_i=b_i+c_i$。取 $w_i$ 表示一单位段最大值选在其后半，平手固定选前半。令 $L_i=\max_{[i/2,(i+1)/2]} z$。合并后括号期望写为
+$$
+ \mathbb E[k_i L_i-\beta_i z_i+d_{i-2}(z_i-1)_+],\quad
+ k_i=(1-w_i)(1+d_i)+w_{i-1}(1+d_{i-1}),\qquad
+ \beta_i=1+d_{i-2}+b_{i+2}+c_{i+4}.
+$$
+特别是 $d_{i-2}$ 乘阈值正部，$d_i$ 参与前半最大值，两者错开两个半段。状态按 $(b,c,e,f&#x27;,w)$ 依次编号，各位范围为 $4,16,3,3,2$，其中 $b$ 最低位是 $b_i$，$c$ 最低位是 $c_i$，按时间由低向高，$(e,f&#x27;,w)=(d_{i-2},d_{i-1},w_{i-1})$。给新三位 $(B,C,W)=(b_{i+2},c_{i+4},w_i)$ 后转到
+$$
+    (\lfloor b/2\rfloor+2B,\ \lfloor c/2\rfloor+8C,\ f&#x27;,\ (b\bmod2)+(c\bmod2),\ W).
+$$
+1152 个状态、9216 条边均可放宽到任意取位，未要求这些位对未来独立。
+
+对半段中的两个四分之一段，择含最大值者 $I$。设该四分之一段两端是 $v,w$，则 $L_i\le(v+w+\int_I|u(t)|dt)/2$。能量项平移后每半段取 $2\int f$，所以 $k_i L_i/4$ 只需在 $I$ 上把 $f$ 加上 $k_i |u|/16$，另计 $k_i(v+w)/8$。记 $G_k$ 为 $f+k|u|/16$ 在 $[-1,.6]$ 的最小凹上界。逐四分之一段 Jensen，平均斜率恰为首末高度差乘 4。可再加零均值的 $(P(z_i)+P(z_{i+1}))/2-P(z(i/2+1/4))$，其中 $P$ 连续且在每格上线性。
+
+设网距 $\Delta$，整数刻度 $S=10^{10},h=S\Delta/8$。用同一独立均匀 $\xi\in[0,1)$ 把所有高度 $v$ 变为 $[v]=\lfloor v/\Delta+\xi\rfloor$。任意差 $[v]-[w]$ 只取相邻两整数，期望为 $(v-w)/\Delta$。故只需矩阵 $A_k(d)$ 在相邻 $4\Delta d$ 之间线性插值后上界 $S G_k$。这里不要求矩阵本身凹。所有单变量成本都保持期望，宽版的折点 1 也在格上。真实宽版斜率落在 $[-1,.6]$，网格恰包含两端点。
+
+半段三高度格点记 $i,t,j$，$P_i=S P(i\Delta)$。下述整数上界除以 $S$ 即半段费用
+$$
+\begin{aligned}
+ D={}&amp;\max\bigg\{
+ \left\lceil\frac{A_k(i-t)+A_0(t-j)}2\right\rceil+kh(i+t),
+ \left\lceil\frac{A_0(i-t)+A_k(t-j)}2\right\rceil+kh(t+j)\bigg\}\\
+ &amp;+(P_i+P_j)/2-P_t-2\beta h i+e(2hi-S/4)_+ .
+\end{aligned}
+$$
+若全边全格点都满足 $D+V(\text{末态},j)-V(\text{初态},i)\le U_*$，按半段平移不变取期望即得 (A) 右端至多 $U_*/S$。该步只要求一个固定势向量。
+
+## 4　独立数证
+
+核查程序 用 $\ln x=2\sum_{j\ {\rm odd}}v^j/j,\ v=(x-1)/(x+1)$，先归到 $1\le x\le2$，取到 $j=47$，尾界为 $2v^{49}/(49(1-v^2))$。八条直线均在 $-1,1$ 独立向上舍至 $10^{-15}$，中间按仿射内插得到新的上界。列出直线交点与 0 和区间端点，以折线所有顶点间的弦验证 $A$。确实每个均值约束下，折线上任意混合可改为顶点混合，只固定质量和均值的线性最大化至多需两点。只须核对各弦的两个端点和弦内的矩阵网点。这样没有调用生成器的凹包构造。
+
+程序直接读取给定整数势，以中点为外循环消去 $t$，再逐边广播比较所有 $i,j$。无效路径用 $-500S$ 占位，势绝对值先核不超过 $100S$，矩阵元在 $[0,3S]$，各整数运算绝对值远低于 $2^{63}$。浮点值只用于打印。窄版用 $\Delta=.001,L=82,\ P(v)=.29\min(v,.01)$。宽版用 $\Delta=.005,L=300,\ P(v)=.30\min(v,.01)$，两次相邻高度差 $i-t,t-j$ 都在 $[-50,30]$，故首末差 $i-j$ 在 $[-100,60]$，反之该范围内可取整数中点。分别有 $6889,41581$ 对首末高度。相位稿 §5 的初始向量与程序相符，初值不参与最后的单轮证书判定。
+
+|版本|插值余量下界，以整数刻度计|$U_*$|取等的初态，新三位，首末格点|
+|---|---:|---:|---|
+|窄|1.0418794|15580585633|$(0,2,0,0,0),(0,0,0),(54,41)$|
+|宽|1.0447233|15587071553|$(0,0,0,0,0),(0,0,0),(48,38)$|
+
+按 $4pg&gt;1.47628098$ 代入，窄版 $(U_*/S-1.5)/(4pg)&lt;.039328$，宽版小于 $.039767$。宽版 $\pi\ge.04$ 给 $(1.5+4pg/25-U_*/S)/(4p)&gt;.00013634$。窄版只依据零熵时的支撑上界，程序打印的这一版假设 $\pi\ge.04$ 后所得熵下限，仅适用于另有窄支撑保证的情形，不能无条件推至正熵。
+
+在本目录使用 Python 3.11、NumPy，以这两行独立复核
+
+~~~powershell
+py -3.11 -B rttpc-check.py
+py -3.11 -B rttpc-check.py rtvx-wcert-matrix.txt rtvx-wcert-vector.txt 2 30
+~~~
+
+
+## 5　增量。无先验峰值上界的正比例超二次日
+
+继续假设逃逸和同一条实际经验收敛子列，撤去二次峰值上界。设 $\pi\ge .04$。则有下表的结论。$M_b$ 计 $0\le t&lt;N$ 中 $x_t&gt;N^b$ 的快捷日。$O_c$ 计奇输入日，在 $0\le t&lt;N$ 中，要求 $x_t&gt;N^c$ 且事先给定的任意固定有限批真实重置自然窗余数都同时大于 $N^c$。$O_c$ 不另要求 $x_t&gt;N^b$。这些读数沿用 读数核查 的前置或后置自然窗。可取任意固定 $c&lt;b$。
+
+|$H_1$ 上限|辅助 $a$|$b$|$\liminf M_b/N$ 严格下界|$\liminf O_c/N$ 严格下界|
+|---:|---:|---:|---:|---:|
+|0|2.001133|2.001131|$10^{-13}$|$6.7\cdot10^{-14}$|
+|0|2.00106|2.00101|$10^{-10}$|$6.9\cdot10^{-11}$|
+|0|2.00057|2.00001|$9.2\cdot10^{-9}$|$5.8\cdot10^{-9}$|
+|.00003|2.000205|2.00001|$5.3\cdot10^{-10}$|$3.3\cdot10^{-10}$|
+|.0001|2.00005|2.00001|$5.9\cdot10^{-11}$|$3.7\cdot10^{-11}$|
+|.00013|2.000005|2.000001|$1.4\cdot10^{-12}$|$9.1\cdot10^{-13}$|
+
+特别地，$H_1=0$ 与 $\pi\ge.04$ 时，沿同一子列有正比例的奇输入日在全部上述固定读数上同时超过 $N^{2.00113}$。这里的正比例依照实际快捷日数作分母。所有下界都只有渐近意义。
+
+### 5.1　截高与坏窗
+
+取 $2\le a&lt;2.01$，$n=\lceil a\lg N/3\rceil$，$T$ 如前。在表格范围内有 $g\pi-H_1\ge0$。令 $G$ 表示从 $T$ 到 $T+4n$ 含两端的全部真对数都不大于 $3n$。记 $Y_t^*=\min(y_t,3n)$，按日线性插值，用 $3-Y^*_{T+nv}/n$ 取平稳路径极限 $z(v)$。在 $G$ 上整窗均与真实路径重合。可先取任一细子列，再固定坏窗概率极限 $\delta$、全前缀奇日比例极限 $\kappa$ 和路径弱极限。由真值互异和非负终高，总奇日数至少为 $pN-O(\lg N)$，故 $\kappa\ge p$。仍有 $-1\le u=-z&#x27;\le g$，因为截高只缩短有向增量且不变号。全体极限路径几乎必然满足
+$$
+ 0\le z\le 3-3\gamma/a,\qquad
+ \gamma=1\quad\text{一般情形},\qquad
+ \gamma=1.945709\quad\text{在 }H_1=0\text{ 时}.
+$$
+后一条仍用 全密度下界 的无峰值版本。
+
+记 $\mathcal J(z)$ 为 (A) 右侧，但最后一项暂保留较小的 $(M_4-z_0-\min(z_6,2))_+$。则
+$$
+            \frac3a+4p(g\pi-H_1)\ \le \mathcal J(z)+12\delta .       \tag{B}
+$$
+证明如下。对全体原窗按原来的覆盖法，有 $\mathbb E h/n\to4\kappa\pi$ 且 $\limsup H(Z)/n\le4\kappa H_1$。只对好窗用投影计数，再乘回好窗概率。左侧起值熵除以 $n$ 后为 $(1-\delta)3/a$，因为 $\Pr(G)\lg\Pr(G)$ 一致有界。条件表熵乘概率后至多为全体表熵。$h\le4n$，故从好窗的表 1 平均改回全体至多付 $16g\delta$。好窗上各片的有向修正合计为 $-s(Y^*_{T+4n}-Y^*_T)/n$。全体上的这个均值趋零，坏窗有向升幅至多 $4gn+O(\lg n)$，故此项至多付 $4sg\delta$。
+
+其余项，即 $f$ 费用和投影额外费，均可按截高路径对全体窗放宽。八条直线在 $[-1,.6]$ 端点均为正，固定分片后截高斜率也终在此区间内。额外费取前述三个非负项。故可先扩大到全体窗，然后同前先取 $N$ 极限，再把分片数送到无穷。全程只用好窗的真实能量和真实间距，未将截高后的坏窗当成 Collatz 轨道。由 $g\pi-H_1\ge0$ 可把左侧 $\kappa$ 降回 $p$，且
+$$
+                 3/a+16g+4sg&lt;12.
+$$
+这就证明 (B)，包括好窗比例趋于零的情况。
+
+### 5.2　沿深度坐标缩放证书
+
+$f$ 为仿射函数的最小值，故凹，且由五对整数及另三条几何界有 $f(0)&gt;1.547388=:f_0$。对任意 $d\ge0$，置 $\tilde z=z/(1+d),\ \tilde u=u/(1+d)$。则
+$$
+ f(u)\le(1+d)f(\tilde u)-d f(0).
+$$
+缩放后路径仍平稳，斜率仍在 $[-1,g]$，数证只依赖这些条件和支撑，不需新路径本身来自整数。
+
+零熵时用窄版实际覆盖的全宽 $.082$，令
+$$
+ d=\max\{0,(3-3\cdot1.945709/a)/.082-1\},\qquad U=1.5580585633.
+$$
+原深度上界小于 1，三个额外费都是深度的一次正齐次函数。故
+$$
+            \mathcal J(z)\le U+d(U-f_0).                       \tag{C}
+$$
+
+一般情形用宽版，令
+$$
+ d=1-2/a,\qquad U=1.5587071553 .
+$$
+此时 $z\le 1.5(1+d)&lt;2$，故第三项仍为正齐次，缩放后再放宽到截点 1。第二项因
+$$
+  \min((1+d)t,1)\ge(1+d)\min(t,1)-d
+$$
+至多比齐次费用多 $d$。计入四次根后
+$$
+            \mathcal J(z)\le U+d(U-f_0+1/4).                    \tag{D}
+$$
+
+### 5.3　从坏窗数到严格日数
+
+记 (C) 或 (D) 的右端为 $U_a$，表中熵上限为 $h_0$。由 (B) 得
+$$
+ \delta\ge\frac{3/a+4pg/25-4ph_0-U_a}{12}.
+$$
+每个坏窗内存在真对数超过 $3n$ 的一天，此后 $L=\lfloor(a-b)\lg N\rfloor$ 日因一步最多跌 1 位，都有真值大于 $N^b$。末尾损失 $O(L)$ 个起点，同一日被至多 $4n+L+1$ 个起点计入。故
+$$
+ \liminf M_b/N\ \ge
+ \frac{3/a+4pg/25-4ph_0-U_a}{12}\cdot
+             \frac{a-b}{4a/3+a-b}=:B_{a,b}.
+$$
+任意细子列均可进一步抽出所需的极限，故该断言适用于原子列。
+
+为计奇日，在全前缀望远镜求和 $(y_t-b\lg N+1)_+$ 的增量。每个 $y_t&gt;b\lg N$ 的偶输入日恰付出 1，每次正增量都来自 $y_t&gt;b\lg N-2$ 的奇输入日，至多为 $g+o(1)$。初值为零且终值非负，故 $M_b$ 至多为这些较低门槛奇输入日数的 $(1+g+o(1))$ 倍。对任意固定有限批重置，依 真实读数核查 §3，除 $o(N)$ 个奇日外全部读数同时至少为真值除以 $\lg N$。故任意固定 $c&lt;b$ 下
+$$
+              \liminf O_c/N\ge pB_{a,b}.
+$$
+核查程序 对表格逐行作有理比较。该增量只给假想逃逸所必须达到的高度和频率，未排除存在这样的逃逸。
+
+
+
+
+本记录的独立逐边检查需要此前相位稿的窄、宽整数势证书（各自的 rtvx-certified-matrix.txt、rtvx-certified-vector.txt 与 rtvx-wcert-matrix.txt、rtvx-wcert-vector.txt）。它们不随本批附出，须另取得相位稿配套数据或按其生成程序复算。这里附出五组进位核的末轮整数及参数，使用已公开四斜率进位程序可重新生成核输入。下列 Python 脚本依赖这些整数矩阵、向量和进位核记录，并非只依赖本段文字即可运行。
+
+|label|z|iterations|U|top|bot|
+|---|---:|---:|---:|---:|---:|
+| cen | 3/2 | 145 | 256 | 15647945456473344 | 7516267281164 |
+| dn | 10/7 | 166 | 38416 | 27338535103295248 | 98644247673 |
+| up | 8/5 | 166 | 10000 | 14804595098640000 | 153994715264 |
+| down | 11/8 | 166 | 65536 | 16606303064727552 | 38434189423 |
+| upper | 17/10 | 166 | 160000 | 10516168142544000 | 5780010819 |
+
+### rttpc-check.py
+
+```python
+&quot;&quot;&quot;Independent direct check, using the five M=64 carry certificates as inputs.
+No matrix construction, no Bellman iteration. All arithmetic exact.
+Run with Python 3.11 and numpy from this directory or its parent.&quot;&quot;&quot;
+from fractions import Fraction as F
+import itertools as it
+from math import floor,ceil
+from pathlib import Path
+import re,sys
+import numpy as np
+
+if not __debug__: raise SystemExit(&quot;assertions required&quot;)
+root=Path(__file__).resolve().parent
+
+def ln_near(x):
+    assert 1&lt;=x&lt;=2
+    v=(x-1)/(x+1)
+    s=sum(2*v**k/k for k in range(1,48,2))
+    return s,s+2*v**49/(49*(1-v*v))
+l2,h2=ln_near(F(2))
+def lg(x):
+    x=F(x)
+    m=0
+    while x&lt;1: x*=2; m-=1
+    while x&gt;=2: x/=2; m+=1
+    a,b=ln_near(x)
+    return m+a/h2,m+b/l2
+
+p=(1/lg(3)[1],1/lg(3)[0])
+s=F(&#x27;0.378&#x27;)
+lam=F(3,2)
+assert lg(3)[1]&lt;F(8,5)
+C=4*p[0]*lg(lam)[0]
+lines=[]
+# If L(u)=a*u+b, first compute safe upper bounds at -1 and 1.
+def line(left,right):
+    D=10**15
+    v=F(ceil(D*left),D)
+    w=F(ceil(D*right),D)
+    lines.append(((w-v)/2,(w+v)/2))
+for name,z in zip([&#x27;cen&#x27;,&#x27;dn&#x27;,&#x27;up&#x27;,&#x27;down&#x27;,&#x27;upper&#x27;],map(F,[&#x27;3/2&#x27;,&#x27;10/7&#x27;,&#x27;8/5&#x27;,&#x27;11/8&#x27;,&#x27;17/10&#x27;])):
+    data=(root/(&#x27;rtvx-&#x27;+name+&#x27;15.log&#x27;)).read_text(encoding=&#x27;utf-8-sig&#x27;)
+    U=(lam.denominator*z.denominator)**4
+    assert f&#x27;M=64, D=32, triples=4377, rows=704697, edges=2735625, z={z}, lambda={lam}, unit={U}&#x27; in data
+    top,bot=map(int,re.findall(r&#x27;top=(\d+) bot=(\d+)&#x27;,data)[-1])
+    assert 8*(z*lam)**4&lt;512
+    a=lg(F(top,bot*U))[1]
+    assert lg(F(top,bot*U))[0]-4*p[1]*lg(z)[1]&gt;F(&#x27;1.547388&#x27;)
+    for x in (F(-1),F(&#x27;.6&#x27;)):
+        assert lg(F(top,bot*U))[0]-4*p[1]*(1+x)*lg(z)[1]+4*s*x&gt;0
+    line(a-4*s,a+4*s-8*p[0]*lg(z)[0])
+    print(&#x27;input&#x27;,z,U,top,bot)
+for r in map(F,[&#x27;1/3&#x27;,&#x27;3/20&#x27;,&#x27;1/16&#x27;]):
+    a0,a1=lg(1-r);b0,b1=lg(r)
+    assert -3*b1/2&gt;4*lg(lam)[1]
+    assert min(-3*b1/2*(1-u)-3*a1*u for u in p)&gt;F(&#x27;1.547388&#x27;)
+    for x in (F(-1),F(&#x27;.6&#x27;)):
+        assert min(-3*b/2*(1-t*(1+x))-3*a*t*(1+x)+4*s*x for t,a,b in it.product(p,[a0,a1],[b0,b1]))&gt;0
+    line(-3*b0/2-4*s,max(-3*b*F(1,2)*(1-2*t)-6*a*t for t,a,b in it.product(p,[a0,a1],[b0,b1]))+4*s)
+def vertical(row,L,S,h,T,R,k):
+    # test every chord of the piecewise affine graph, no hull algorithm
+    a=F(32*h,S)
+    assert -1&lt;=-T*a and R*a&lt;=F(3,5)
+    nodes={F(-1),F(0),F(3,5)}
+    for (m,b),(r,c) in it.combinations(lines,2):
+        if m!=r and -1&lt;(x:=(c-b)/(m-r))&lt;F(3,5):
+            nodes.add(x)
+    ys=[(x,S*(min(m*x+b for m,b in lines)+k*abs(x)/16)) for x in sorted(nodes)]
+    # throw away collinear interior nodes
+    points=[ys[0]]
+    for (x,y),(z,v),(t,w) in zip(ys,ys[1:],ys[2:]):
+        if (v-y)*(t-x)!=(w-y)*(z-x): points.append((z,v))
+    points.append(ys[-1])
+    slack=S
+    for (x,y),(z,v) in it.combinations(points,2):
+        if z&lt;-T*a or x&gt;R*a: continue
+        for d in range(max(-T,ceil(x/a)),min(R,floor(z/a))+1):
+            slack=min(slack,row[d+L]-(y+(v-y)*(d*a-x)/(z-x)))
+    for x,y in points:
+        if -T*a&lt;=x&lt;=R*a:
+            d=min(R-1,floor(x/a))
+            slack=min(slack,row[d+L]+(row[d+L+1]-row[d+L])*(x/a-d)-y)
+    assert slack&gt;=0,(k,float(slack))
+    return slack
+
+def check(matrix,vector,r=10,k100=29):
+    raw=(root/matrix).read_text(encoding=&#x27;utf-8-sig&#x27;).splitlines()
+    (L,S,h,*tr),*A=[list(map(int,l.split())) for l in raw]
+    T,R=tr or (L,L)
+    assert S==10**10 and 0&lt;h and 0&lt;L and S*2&gt;=8*h*L
+    assert 0&lt;=r&lt;=L and 0&lt;=k100&lt;=100 and 0&lt;T&lt;=L and 0&lt;R&lt;=L
+    if tr: assert (T*32*h,R*32*h)==(S,3*S//5) and 8*h*L&gt;=3*S//2
+    else: assert S*815&lt;=8*h*L*10000&lt;=S*10000
+    assert len(A)==7 and all(len(a)==2*L+1 and min(a)&gt;=0 and max(a)&lt;=3*S for a in A)
+    slack=min(vertical(a,L,S,h,T,R,k) for k,a in enumerate(A))
+    print(matrix,&#x27;continuous slack &gt;=&#x27;,floor(10**9*slack)/10**9,&#x27;units&#x27;)
+    if matrix==&#x27;rtvx-certified-matrix.txt&#x27;:
+        assert slack&gt;=F(&#x27;1.0418794&#x27;) and (L,h,r,k100)==(82,1250000,10,29)
+    if matrix==&#x27;rtvx-wcert-matrix.txt&#x27;:
+        assert slack&gt;=F(&#x27;1.0447233&#x27;) and (L,h,r,k100,T,R)==(300,6250000,2,30,50,30)
+    values=list(map(int,(root/vector).read_text(encoding=&#x27;utf-8-sig&#x27;).split()))
+    assert len(values)==1152*(L+1) and max(map(abs,values))&lt;=100*S
+    V=np.asarray(values,dtype=np.int64).reshape(4,16,3,3,2,L+1)
+    X=np.arange(L+1,dtype=np.int64)
+    assert k100*8*h%100==0 and (k100*8*h//100)%2==0
+    P=(k100*8*h//100)*np.minimum(X,r)
+    A=np.array(A,dtype=np.int64)
+    # independent quarter-to-half elimination by iterating the midpoint
+    H=np.full((7,L+1,L+1),-500*S,dtype=np.int64)
+    for t in X:
+        i=X[(t-T&lt;=X)&amp;(X&lt;=t+R)]
+        j=X[(t-R&lt;=X)&amp;(X&lt;=t+T)]
+        I=i[:,None]
+        a=A[0,L+I-t]+P[I]
+        b=A[0,L+t-j]+P[j]
+        sel=np.ix_(i,j)
+        for k in range(7):
+            c=A[k,L+I-t]+P[I]+2*k*h*(I+t)
+            d=A[k,L+t-j]+P[j]+2*k*h*(j+t)
+            H[k][sel]=np.maximum(H[k][sel],(np.maximum(a+d,b+c)+1)//2-P[t])
+    # directly test all 9216 transitions, over every initial and final height
+    best=-500*S
+    excess=np.maximum(2*h*X-S//4,0)
+    for b,c,e,f,w in it.product(range(4),range(16),range(3),range(3),range(2)):
+        u=(b%2)+(c%2)
+        for i,j,v in it.product(range(2),repeat=3):
+            k=(1+u)*(1-v)+(1+f)*w
+            src=V[b,c,e,f,w]+2*h*X*(1+i+j+e)-e*excess
+            dst=V[b//2+2*i,c//2+8*j,f,u,v]
+            cost=H[k]+dst-src[:,None]
+            high=int(cost.max())
+            if high&gt;best:
+                best=high
+                arg=(b,c,e,f,w,i,j,v,*map(int,np.unravel_index(cost.argmax(),cost.shape)))
+    pressure=F(best,S)
+    print(&#x27;certified numerator&#x27;,best,&#x27;witness&#x27;,arg,&#x27;pi upper&#x27;,float((pressure-F(3,2))/C))
+    print(&#x27;H1 lower if pi&gt;=.04&#x27;,float((C/25+F(3,2)-pressure)/(4*p[1])))
+    if matrix==&#x27;rtvx-wcert-matrix.txt&#x27;:
+        assert pressure==F(15587071553,10**10)
+        assert (C/25+F(3,2)-pressure)/(4*p[1])&gt;F(&#x27;.00013634&#x27;)
+        assert (pressure-F(3,2))/C&lt;F(&#x27;.039767&#x27;)
+    return pressure
+
+def extension():
+    assert C&gt;F(&#x27;1.47628098&#x27;)
+    assert p[1]&lt;F(&#x27;.630929754&#x27;)
+    assert F(3,2)+(16+4*s)*lg(lam)[1]&lt;12
+    assert all(min(b-m,b+m*F(3,5))&gt;F(&#x27;0.1&#x27;) for m,b in lines)
+    a=F(&#x27;2.00113&#x27;)
+    r=(3-3*F(&#x27;1.945709&#x27;)/a)/F(&#x27;.082&#x27;)-1
+    U=F(&#x27;1.5580585633&#x27;)
+    assert r&gt;=0 and (1+r)*F(&#x27;.082&#x27;)&lt;1
+    assert 3/a+C/25-U-r*(U-F(&#x27;1.547388&#x27;))&gt;F(&#x27;.0000045&#x27;)
+    W=F(&#x27;1.5587071553&#x27;)
+    for a,h in ((F(&#x27;2.0003&#x27;),F(&#x27;.00003&#x27;)),(F(&#x27;2.00039&#x27;),F(&#x27;.00000025&#x27;))):
+        t=1-2/a
+        assert 0&lt;t&lt;1 and (1+t)*F(&#x27;1.5&#x27;)&lt;2
+        assert 3/a+C/25-4*p[1]*h-W-t*(W-F(&#x27;1.547388&#x27;)+F(&#x27;.25&#x27;))&gt;0
+    tests=[
+        (&#x27;2.001133&#x27;,&#x27;2.001131&#x27;,&#x27;0&#x27;,&#x27;1e-13&#x27;,&#x27;6.7e-14&#x27;),
+        (&#x27;2.00106&#x27;,&#x27;2.00101&#x27;,&#x27;0&#x27;,&#x27;1e-10&#x27;,&#x27;6.9e-11&#x27;),
+        (&#x27;2.00057&#x27;,&#x27;2.00001&#x27;,&#x27;0&#x27;,&#x27;9.2e-9&#x27;,&#x27;5.8e-9&#x27;),
+        (&#x27;2.000205&#x27;,&#x27;2.00001&#x27;,&#x27;.00003&#x27;,&#x27;5.3e-10&#x27;,&#x27;3.3e-10&#x27;),
+        (&#x27;2.00005&#x27;,&#x27;2.00001&#x27;,&#x27;.0001&#x27;,&#x27;5.9e-11&#x27;,&#x27;3.7e-11&#x27;),
+        (&#x27;2.000005&#x27;,&#x27;2.000001&#x27;,&#x27;.00013&#x27;,&#x27;1.4e-12&#x27;,&#x27;9.1e-13&#x27;)]
+    for test in tests:
+        a,b,h,v,o=map(F,test)
+        assert 2&lt;b&lt;a&lt;F(&#x27;2.01&#x27;) and h&lt;lg(lam)[0]/25
+        if h==0:
+            d=max(F(0),(3-3*F(&#x27;1.945709&#x27;)/a)/F(&#x27;.082&#x27;)-1)
+            assert F(&#x27;.082&#x27;)*(1+d)&lt;1
+            rate=U+d*(U-F(&#x27;1.547388&#x27;))
+        else:
+            d=1-2/a
+            assert (1+d)*F(&#x27;1.5&#x27;)==3-3/a&lt;2
+            rate=W+d*(W-F(&#x27;1.547388&#x27;)+F(&#x27;.25&#x27;))
+        B=(3/a+C/25-4*p[1]*h-rate)/12*(a-b)/(4*a/3+a-b)
+        assert B&gt;v and p[0]*B&gt;o
+        print(&#x27;extension&#x27;,test[:3],float(B),float(p[0]*B))
+if __name__==&#x27;__main__&#x27;:
+    extension()
+    if len(sys.argv)&gt;1:
+        check(sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]))
+    else:
+        x=check(&#x27;rtvx-certified-matrix.txt&#x27;,&#x27;rtvx-certified-vector.txt&#x27;)
+        assert x==F(15580585633,10**10)
+        assert (x-F(3,2))/C&lt;F(&#x27;.039328&#x27;)
+
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">五份进位核末轮整数按前件输入，宽窄候选势向量另需相位稿配套文件。未重跑五份大核，也未排除这样的假设轨道。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · energy · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-drawdown-frequency-and-local-endpoint-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-drawdown-frequency-and-local-endpoint-windows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:46:24Z">2026-12-28T06:46:24Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e45c5e1a370fb80849a5030e9d706044ad2a67e9bae05bd93cde6aadff7575d9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

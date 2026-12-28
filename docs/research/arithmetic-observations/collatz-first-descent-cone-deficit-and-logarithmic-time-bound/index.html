@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First-descent cone deficits and logarithmic hitting-time bounds · Esythium</title>
+<meta name="description" content="Current 独立重算二进第 20 层本原频率和，复核有限时段首次下降；推广到任意整数块和变动锥亏，得到指定高度 Y 的 O(log X) 时限及 O(X√log X Y^{-.06674823}) 的未到达计数，在远距离目标时可使用线性漂移加平方根余量的时钟。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-cone-deficit-and-logarithmic-time-bound/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>First-descent cone deficits and logarithmic hitting-time bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:46:24Z">2026-12-28T06:46:24Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立重算二进第 20 层本原频率和，复核有限时段首次下降；推广到任意整数块和变动锥亏，得到指定高度 Y 的 O(log X) 时限及 O(X√log X Y^{-.06674823}) 的未到达计数，在远距离目标时可使用线性漂移加平方根余量的时钟。</p>
+<h2>Assumptions</h2><p class="plain">轨道无先验上界；沿前稿固定时段、奇重锥条件和有理子空间定理。二进本原和作独立整数重算，三进第 22 层采用文献中较宽上界，未重跑其大变换。</p>
+<h2>Basis and argument</h2><p class="plain"># 两种本原频率和的独立核对与指定高度的线性时限
+
+核对对象为有限时段首次下降计数的 (D1)–(D17)。原始来源为 Fable 与 Song，Mixed additive energies and exceptional sets for the 3x + 1 map。沿用被核稿 $\alpha=\lg 3,\ p=1/\alpha$，原文用 $\alpha$ 表示这里的 $p$。以下核验不假定轨道有上界。第 5 节起给出固定长度窗口之外的推论。
+
+## 1　原文中实际可取出的量
+
+在原文第 14–15 页和第 33–36 页，两处模数记为 $P=2,3$。若 $Z_j$ 为相应的随机余类，则
+$$
+ M_j=P^j\Pr(Z_j^{(1)}+Z_j^{(2)}=Z_j^{(3)}+Z_j^{(4)}\bmod P^j),
+ \qquad S_j=M_j-M_{j-1},
+$$
+其中四份独立。$S_j$ 恰为本原频率的**和**。不再除以频率数。这里 $j$ 在二进制表示总长，在三进制表示奇重。两者不能共用段长。
+
+记 $d_a(x)=x\lg(a/p)+(1-x)\lg((1-a)/(1-p))$。按原文的较粗层间增长取法，密度 $x$ 处的两条单偏置直线记作 $G_2,G_3$。本节的 $G_2$ 仅指 (iii) 新加的直线，原文整体的二进速率函数还取了其他直线的最大值。两式为
+$$
+ G_2(x)=d_{a_D}(x)+(1-\lg(1+S_{20}))/4,\qquad
+ G_3(x)=d_{a_T}(x)+x(\alpha-\lg(1+S_{22}))/4 .
+$$
+二进取 $a_D=15773/25000$，三进取 $a_T=81/128$。定理 8.10(ii)–(iii)的 $G_0$ 是 $G_2(p)$。$G_2$ 的斜率为
+$\lg(a_D/(1-a_D))-\lg(p/(1-p))=-.00006042905\ldots$，故不可把 $G_0$ 当作所有密度共享的增益。三进以有限上界替换直线中的 $S_{22}$，直线只会降低。取
+$S_{22}\le256350396909/200000000000000=.001281751984545$ 即足。原文第 44 页还给出更紧的整数复算。此处没有重做大规模三进变换。独立于论文的本地 22 层输出可用区间程序汇总。下文采用原文较宽上界。
+
+要引用原文已有的短窗结论，适用的是其定理 8.9–8.10。在 $U/2&lt;x\le U$ 持续高于 $U/2$ 时，乘积公式给 $K_j\ge pj-1$，两块 $q_0=0,1$、$k=\lfloor\lg U\rfloor$ 覆盖全部起点。令附加窗长 $\lfloor .3337154045117 k\rfloor$、$\sigma=.04917577485717$，有 $h-.3337154045117\sigma&lt;.9335448135897$。这是直接引用论文定理的核对。新的 (D1) 不需要该文优化程序，也不依靠从无限时结论倒推有限时结论。
+
+## 2　二进第 20 层的整数重算
+
+整数程序对 $0\le x&lt;2^j$ 实跑 $j$ 步，赋权
+$u_x=15773^{K_j(x)}9227^{j-K_j(x)}$。记循环卷积 $v=u*u$，不归一化傅里叶变换记 $F$。由奇频率的角色和，
+$$
+ 25000^{4j} S_j=
+ \sum_{t\ {\rm odd}}\big(F(t)F(-t)\big)^2
+ =2^{j-1}\sum_{0\le i&lt;2^{j-1}}(v_i-v_{i+2^{j-1}})^2 .
+$$
+最右边表明不同素域中实际计算的量来自同一个非负整数，不依赖所选本原根。上界为 $2^{j-1}25000^{4j}$，理由是 $|F(t)|\le\sum u_x=25000^j$。程序枚举 $1+c2^j&lt;2^{31}$ 的奇素数并逐个试除，检验根的 $2^{j-1}$ 次幂为 $-1$，用 64 位有符号整数完成蝶形与乘法取余。$j=20$ 时模数用 39 个，积严格超过上界。中国剩余定理恢复的整数保存在独立有理核验程序的 N20。第 6 层还直接作卷积比对。
+
+    Add-Type -Path ./rtfdc-exact.cs -CompilerOptions &#x27;/optimize&#x27;
+    [FirstDescentExact]::Run(6)
+    [FirstDescentExact]::Run(20)
+    py -3.11 -I -B rtfdc-verify.py
+
+复算得 $S_{20}=.000006951918374131056\ldots$，
+$.24999749233947573&lt;G_0&lt;.24999749233947574$。后者使用 $1+S_{20}$，与 (D1) 为书写方便选的 $1.000006952$ 略有区别。
+
+## 3　从随机余类到真实频率
+
+**除权。** 固定总长 $l$、奇重 $k$，二进的 $B(w)$ 是首余类乘统一单位 $-3^k$。三进从右向左读到第 $k$ 个 1 后停止，若每个 1 前所遇零数为 $g_i$，其贡献对应 $3^i 2^{l-1-i-\sum_{j\le i}g_j}$。几何模型只省去了字左端的零，故单字概率至少为 $a^k(1-a)^{l-k}$。即使不同字同余，先在字四元组层面比较非负质量仍有效。任意共同平移在四次展开后只添单位复数。不能在非整数阶使用这个论证。
+
+**递推。** 在 $m+n$ 层先固定四份前部，分别留下独立的第 $n$ 层余类和由前部决定的四个单位。二进单位为 $3^{-K_m}$，三进为 $2^{-m-\sum_{i&lt;m}g_i}$。在频率 $v+P^n u$ 上先对 $u$ 求和，代价为 $P^m$ 乘以前段四元碰撞概率。再去相位，四个后段变换在本原 $v$ 上分别作置换，四次 Hölder 给 $S_n$。这证明 $S_{m+n}\le M_m S_n$。保留 $M_{j-N}$，若 $(u-1)u^{N-1}\ge S_N$，则
+$$
+  M_j\le M_{j-1}+S_N M_{j-N}\le P^{N-1}u^j
+$$
+由归纳成立，初值只要 $M_i\le P^i$。被核稿的两项 $u_D,u_T$ 均满足。此处避免了把延迟项先换成 $M_{j-1}$。除权后，三进代价含 $-k\alpha/4+k\lg u_T/4$，利用 $\alpha k=l+\Delta$ 正得到 (D4) 的 $-(\gamma_T+1/4)\Delta$。
+
+**切口。** 分组需固定所有切口间的奇重和每个基本区间的最低点。每一局部表只取本组真实出现的局部字。形式直积仍保留所有切口高度，以及被指定的最低值，理由是每个内部日期都属于一个起始高度固定的局部字。右端点作为最低点时允许空段。对整数频率，拼接左字的 $B$ 乘右字的 $3^{k_R}$，恰好把 $3^{-K_b}$ 还原为切口的逆，右字的 $B$ 乘 $2^{l_L}$，恰好降低分母。于是在按频率取绝对值之前可以先对形式直积用非负核，随后分解乘积。若先取绝对值再放宽字表，通常缺乏单调性。
+
+**间距。** 在 (D10) 的 $M&#x27;&gt;l+r$ 分支，若两点距离太近，整数差 $d$ 使
+$P=3^{K_b}w,\ Q=2^{M&#x27;}c,\ P-Q=d$，其中 $0&lt;|d|&lt;2^{l-\delta m}$ 且 $|w|&lt;2^{M&#x27;-l-r}$。$w=0$ 与 $|d|&lt;2^{M&#x27;}$ 矛盾，$c=0$ 与 $\alpha K_b\ge l+r-O(1)$ 矛盾。无穷处的 $P,P-Q$ 和有限处各自的 $P,Q$ 线性无关，三处乘积至多 $|w||d|2^{-M&#x27;}&lt;2^{-\delta m}$。向量高度至多 $2^{O(m)}$，约去公因数只会使乘积不增。故二维子空间定理给有限条直线，和 $P/Q\longrightarrow1,\ P\ne Q$ 矛盾。全程只用二维定理，平移在取差时消失。弧平均中的导数界可对 $F^2$ 用 Parseval 和 Cauchy 直接得出。故 (D10) 的四次根损失为 $2^{r/4+o(m)}$。
+
+**两种模数。** 在最低点切开，$A=2^{l_L},B=3^{k_R}$，令 $z=(j+\tau)/(AB)$，则 $Bz$ 与 $Az$ 分别遍历独立平移格。固定 $\tau$ 可分别用 (D4)，只有右段负担 $-r/4$，恰抵取样损失。本处的直积和互素性都必要。两条界取小后，(D11) 中折线在 $r=4\eta l$ 达峰，再减 $\delta r$ 时只要 $0\le\delta\le1/4$，最大值仍在该点。
+
+## 4　末段低阶与总开销
+
+七位核和六位核控制的是全周期上对任意 $|\epsilon_x|\le1$ 的傅里叶和。选表的指示函数即可处理删去字的低阶矩，无须声称任意删项都使非整数阶矩下降。这里使用两份已有有限核证书的结论，未重跑其全套枚举。对 $q=13/4,3$，全周期未归一化和给出的指数是 $\lambda_q$，取均值再除单字质量，得到 $H(a)+(\lambda_q-1)/q$，正是 (D13)。
+
+(D15) 对 $t=t_0+2^{4m}u$，末段固定，前段平移 $t_0\theta_I$ 与 $u$ 无关。即使 $J=2^{5m-18}$，每一类整数的个数对于充分大 $m$ 仍为 $\asymp2^m$，分母位数 $M-4m\ge m$。长 $5m$ 末段的实际频率窗只占整周期的一部分，非负矩均值的损失为常数。只有这两个场合使用低阶，没有把它套到任意短窗上。
+
+将最后的权重 $5/68$ 直接拆为阶数 $3$ 的 $1/68$ 和阶数 $13/4$ 的 $4/68$。总质量分子为 $39+8+16+1+4=68$，每个原子上的总幂分子也为 68。以下是与 (D17) 不同的核算式。设
+$$
+ d_{15}=52(\gamma_D-\gamma_0),\qquad
+ d_{14}=3(\gamma_D-\gamma_3)+13(\gamma_D-\gamma_0).
+$$
+前两列四次段和四个配对中的短段长度加权分子为 $251$。在 $15m,14m$ 两处结算斜率差，分别削去 $5d_{15}$ 和 $5d_{14}$ 份折线损耗。由此
+$$
+ 68\cdot14\,\mathcal R=
+ 4\big(251H_D+(251-5d_{15}-5d_{14})\eta\big)
+ +64\cdot2.0965314+5(1.86513742+4\cdot2.0965314).
+$$
+实算 $d_{15}&lt;13,\ d_{14}&lt;4$。核验程序对 $x\in[1,2]$ 用 $w=(x-1)/(x+1)$ 展开自然对数至 $w^{55}$，正余项至多 $2w^{57}/(57(1-w^2))$。其余尺度用二进移位，保留有理上下界，最后打印的浮点数不参与判定。结果为
+$$
+ .000284431279409&lt;\eta&lt;.000284431279410,\qquad
+ .933251764891130&lt;\mathcal R&lt;.933251764891131 .
+$$
+所以 (D1) 有严格余量。这个结果与原文命题 9.1相容，后者限制三块四次矩方法，这里的配对和低阶矩越出了其假设。
+
+## 5　允许变动的锥亏
+
+此后 $S_j$ 重新表示奇重高度 $\alpha K_j-j$，不再表示本原频率和。设 $k\ge1,\ m=\lfloor k/14\rfloor$，任取整数起点 $z$。考虑 $[z,z+2^k)$ 内 $x$ 的奇偶轨道满足
+$$
+ S_j(x)=\alpha K_j(x)-j\ge -D\qquad (0\le j\le19m),\qquad D\ge0 .
+$$
+对任意 $\mathcal R&lt;R&lt;1$，其个数一致地至多
+$$
+ C_R\,2^{Rk+\gamma_D D+
+ \left(13\sum_{i\in\{0,5,10\}}(D-im)_+
+       +4\sum_{i\in\{0,1,2,3,4,9\}}(D-im)_+\right)/68}.
+ \tag{C1}
+$$
+这里 $\gamma_D$ 仍表示被核稿二进模型的固定斜率，$D$ 单独出现时才是锥亏。特别是 $D\le m$ 时可取
+$$
+ C_R\, 2^{Rk+(\gamma_D+1/4)D}\le C_R\,2^{Rk+.739D} .       \tag{C2}
+$$
+
+证明如下。对充分大 $m$，在 (D9) 的核参数加 $z/2^{19m}$，此时量到的是 $(x-z)/2^{19m}$。块长仍小于周期，频率展开后额外相位取绝对值便消失。起点的符号与大小都不进入任何常数。
+
+长 $l$ 的前段从 $a=im$ 开始，记 $e=(D-a)_+$。此时 $\alpha K_b=b+S_b\ge l+r-e$。在 (D10) 的 $M&#x27;&gt;l+r$ 分支，把每个子窗长度改成至多 $2^{l-e-\delta m}$，若不足 1 就取单点。子窗数 $O(2^{e+\delta m})$。于是 $c=0$ 仍被排除，其余间距证明完全一致，子空间定理所用的小量仍至多 $2^{-\delta m}$，高度仍至多 $2^{O(m)}$。只在四次矩的取样环节多付 $e$ 个二进位。按 Hölder 权重求和，恰得 (C1) 的括号项。
+
+在 (D16) 中以 $s_i+D$ 替换 $s_i$，所需补偿为 $\gamma_D D$。此时两个用于削减折线开销的回升量分别不大于 $s_{14}+D,s_{15}+D$，所以原来两处的扣减仍可全用。所有分组数、间距及小阶项都对 $D,z$ 一致，有限个小 $k$ 可增大常数处理。这也给出原文 §3.1任意块、任意 $H$ 的一个版本，只需取 $D=\alpha H$。
+
+## 6　以对数级时限到达指定高度
+
+**推论。** 任意 $X\ge2,\ Y\ge1$，有
+$$
+ \boxed{\displaystyle
+ \#\{1\le n\le X : \ T^j n\ge Y\ \text{对全部 }0\le j\le
+               \lfloor409\lg X\rfloor\}
+   \ll X(1+\lg X) Y^{-.06674823}.}                            \tag{C3}
+$$
+因而相同上界适用于无限期避开下方区间的起点数。常数仍非有效。时限中的 409 只为给出一个明确选择。
+
+直接以 (C2) 证明，无须使用原文定理 3.6中带数值上限的条文。设 $L=\lfloor\lg Y\rfloor$，仅需考虑 $L$ 充分大。起始壳为 $[2^M,2^{M+1})$，$M\ge L$。固定
+$$
+ b=.06674823,\quad R=.933251766,\quad \delta=10^{-9},\quad \beta=.06 .
+$$
+当前壳 $r\ge L$，设
+$$
+ d_r=\min\{r-L+1,\ 1+\lfloor\delta r+\beta(r-L)\rfloor\},
+ \quad t_r=19\lfloor r/14\rfloor .
+$$
+从当前壳的入口值 $v$ 开始，若 $0\le j\le t_r$ 均有 $T^jv\ge 2^{r+1-d_r}$，称其为坏入口。否则在首次低于该阈值时进入壳 $r-d_r$，因为一步至多减半。壳的顺序在给定 $M,L$ 后确定，实际耗时可变。
+
+**坏入口的个数。** 乘积公式给 $S_j(v)\ge -d_r-O(r2^{d_r-r})\ge-d_r-1$。充分大 $r$ 时 $d_r+1\le\lfloor r/14\rfloor$，可套 (C2)。坏入口数 $B_r$ 满足
+$$
+ B_r2^{-r}\ll 2^{-(1-R)r+.739(d_r+1)}
+ \ll 2^{-bL- 3\cdot10^{-9}r-.02(r-L)} .                       \tag{C4}
+$$
+这里 $(1-R)-b-.739\delta&gt;3\cdot10^{-9}$，$b-.739\beta&gt;.02$。这个很小的严格余量用于吸收后面原像数中的 $r+1$。
+
+**时限。** 若尚未到最后一个壳，则 $r-L+\delta L/\beta$ 每次至少按因子 $1-\beta$ 缩小。各壳的 $r-L$ 之和至多 $(M-L)/\beta$，壳数至多
+$$
+ 1+\frac1\beta\ln\frac{M-L+\delta L/\beta}{\delta L/\beta}
+ \le1+\frac{18+\ln(M/L)}\beta
+$$
+因为 $\ln(\beta/\delta)&lt;18$。利用 $L\ln(M/L)\le M-L$，各壳 $r$ 的和至多 $301M$。总步数不超过 $(19/14)\cdot301M&lt;409M$。若在这段时间内始终不低于 $Y$，必先遇到某个坏入口，否则会进入壳 $L-1$。
+
+**原像数。** 固定坏入口 $v$、当前壳 $r$ 及到达时刻 $s$。此前各壳 $q$ 实际经历的步数至多 $t_q$，每次乘法修正所用的输入不低于 $2^{q+1-d_q}$。令 $P_s$ 为从 $n$ 到 $v$ 的总乘法修正，则
+$$
+ 0\le\ln P_s\le\sum_{q&gt;r\ {\rm 已经历}}
+ \frac{t_q}{3\cdot 2^{q+1-d_q}}\ll (r+1)2^{-r}.
+$$
+确实 $u=q-d_q$ 取互异的整数且 $u\ge r$，又由 $d_q\le1+(\beta+\delta)q$ 知 $q\ll u+1$。此处先按壳分别估计误差，避免把总时长再乘一次。
+
+在 $2^s v=3^{K_s}nP_s$ 中，$n$ 在壳 $M$，故 $3^{K_s}$ 的最大最小比小于 $2\exp(O((r+1)2^{-r}))&lt;3$，$K_s$ 唯一。于是 $n$ 落在长 $O((r+1)2^{M-r})$ 的区间，原像数也由同阶量控制。对 $s\le409M$ 求和后，壳 $M$ 中总数至多
+$$
+ \ll (1+M)2^M\sum_{r=L}^M(r+1)B_r 2^{-r}
+ \ll (1+M)2^M2^{-bL}.
+$$
+再对 $M\le\lfloor\lg X\rfloor$ 求和即得 (C3)。同理固定任意 $0&lt;b&lt;1-\mathcal R$，相应调整 $\delta,\beta,R$ 和时限常数，也可得到对数级时限和一次对数损失。
+
+对无限停止时间的计数可直接用 (C2) 逐起始壳求和，不需要 (C3) 的对数因子。以上都是起点集合的计数上界，不能排除单条逃逸轨道。
+
+## 7　再压缩到达时刻的范围
+
+(C3) 中的对数还可以降为平方根。当目标远低于起始值时，检查的主时长也可以取通常的线性漂移尺度。令 $X\ge2,\ 1\le Y\le X$，记
+$$
+ A=\lg X,\quad B=1+\lg Y,\quad \mu=1-\tfrac12\lg 3,\qquad
+ T_*=\left\lfloor\min\left(409 A,\,
+    \frac{\lg(X/Y)}{\mu}+2700\sqrt{AB}\right)\right\rfloor.
+$$
+则
+$$
+ \boxed{\displaystyle
+ \#\{1\le n\le X : \ T^j n\ge Y\ (0\le j\le T_*)\}
+      \ll X\sqrt{\lg X}\,Y^{-.06674823}.}                  \tag{C5}
+$$
+
+仍取第 6 节的壳与下降规则。只需在每个 $M\ge L$ 的壳上证明 $O(2^M\sqrt M\,2^{-b L})$。$L$ 有界情形可直接处理。若 $L&lt;7\lg M$，则 $\sqrt M\,2^{-bL}\ge1$，同样平凡。下面限于 $L\ge7\lg M$ 且 $L$ 充分大。
+
+**高壳的偏差。** 对当前壳 $q\ge36L$，标出其中满足
+$$
+ \max_{0\le j\le q}|K_j(v)-j/2|&gt;\tfrac12\sqrt{qL}
+$$
+的入口。整个壳长 $2^q$，其前 $q$ 步奇偶字恰好各有一份。固定 $j$ 应用公平位的 Hoeffding 界再求和，标出比例至多 $2q\exp(-L/2)$。也可直接对每位的中心化指数矩使用 $\cosh(t/2)\le\exp(t^2/8)$ 得此估计。对每个入口和到达时刻，用第 6 节的原像界，它只要求此前各壳按规则在规定时限内下降。对至多 $M$ 个壳、每壳至多 $1+409M$ 个到达时刻求和，遇到此类入口的起始值数至多
+$$
+ \ll 2^M M^4\exp(-L/2)\ll 2^M2^{-bL}.
+$$
+末步用了 $1/(2\ln2)-4/7&gt;b$。全壳均匀性只用于统计标出的集合大小，从未假定由上方壳到达的入口服从均匀分布。
+
+**计时。** 未标出的高壳入口必在前 $q$ 步内下降到下一指定壳。否则 $S_q\ge-d_q-1$，然而
+$$
+ S_q\le-\mu q+(\alpha/2)\sqrt{qL}
+ \le-(\mu-\alpha/12)q&lt;-.07q,\qquad d_q+1&lt;.07q .
+$$
+记首次到达时刻为 $j_q$，目标壳指数 $q-d_q$。两端所属壳和乘法修正量的对数给 $|S_{j_q}+d_q|\le2$，因此
+$$
+ |j_q-d_q/\mu|\le (2+(\alpha/2)\sqrt{qL})/\mu
+                      \le5\sqrt{qL}.
+$$
+高壳间有 $q-d_q\le .95q$，于是高壳阶段总时间与总下降壳数除以 $\mu$ 的差至多 $200\sqrt{ML}$，因为 $1/(1-\sqrt{.95})&lt;40$。余下壳总时限按第 6 节至多 $409\min(M,36L)\le2454\sqrt{ML}$。
+
+故在没有遇到标出入口的情形下，直到出现第一个坏入口并走完其时限，或已跌入壳 $L-1$，所需检查时间至多
+$$
+ \min\big(409M,\ (M-L+1)/\mu+2654\sqrt{ML}\big)\le
+ \min\big(409 A,\ \lg(X/Y)/\mu+2700\sqrt{AB}\big).
+$$
+对固定坏入口壳 $r$，到达时刻 $s$ 落在以 $(M-r)/\mu$ 为中心、半径 $O(\sqrt{ML})$ 的区间。确实所有高壳耗时的偏差已受控，所有低壳的总时限及其总下降壳数除以 $\mu$ 都是 $O(\min(M,36L))$。在 (C3) 的最后求和中，把时刻数换成 $O(\sqrt{ML})$，便得
+$$
+ \ll 2^M\sqrt{ML}\sum_{r=L}^M (r+1) B_r 2^{-r}
+ \ll 2^M\sqrt M\,2^{-bL},
+$$
+其中 $\sqrt L$ 由 (C4) 留下的指数余量吸收。加上偏差入口，再逐起始壳求和即证 (C5)。
+
+### rtfdc-exact.cs
+
+```csharp
+using System;
+using System.Numerics;
+using System.Diagnostics;
+public class FirstDescentExact
+{
+    static bool Prime(int p) {
+        for(int d=3;(long)d*d&lt;=p;d+=2) if(p%d==0) return false;
+        return true;
+    }
+    static int Power(int x,int e,int p) {
+        long a=x, r=1;
+        for(;e&gt;0;e&gt;&gt;=1,a=a*a%p) if((e&amp;1)!=0) r=r*a%p;
+        return (int)r;
+    }
+    static int Generator(int p,int n) {
+        for(int j=2;j&lt;p;j++){
+            int w=Power(j,(p-1)/n,p);
+            if(Power(w,n&gt;&gt;1,p)==p-1)return w;
+        }
+        throw new Exception(&quot;No primitive root&quot;);
+    }
+    // One forward transform. The product at t and -t is the signed pair.
+    static long Moment(int[] wt,int[] x,int[] roots,int p,int m){
+        int n=1&lt;&lt;m;
+        int[] table=new int[m+1];
+        for(int k=0;k&lt;=m;k++)table[k]=(int)((long)Power(15773,k,p)*Power(9227,m-k,p)%p);
+        int omega=Generator(p,n);
+        roots[0]=1;
+        for(int j=1;j&lt;n/2;j++) roots[j]=(int)((long)roots[j-1]*omega%p);
+        for(int j=0;j&lt;n;j++)x[j]=table[wt[j]];
+        for(int stride=n&gt;&gt;1,gap=1;gap&lt;n;gap&lt;&lt;=1,stride&gt;&gt;=1){
+            for(int baseIdx=0;baseIdx&lt;n;baseIdx+=2*gap){
+                for(int j=0,r=0;j&lt;gap;j++,r+=stride){
+                    long a=x[baseIdx+j],b=(long)x[baseIdx+j+gap]*roots[r]%p;
+                    long s=a+b,d=a-b;
+                    x[baseIdx+j]=(int)(s&gt;=p?s-p:s);
+                    x[baseIdx+j+gap]=(int)(d&lt;0?d+p:d);
+                }
+            }
+        }
+        long ans=0;
+        for(int t=1;t&lt;n;t+=2){
+            long z=(long)x[t]*x[n-t]%p;
+            ans+=z*z%p;
+        }
+        return ans%p;
+    }
+    public static void Run(int m,int stop=99) {
+        if(m&lt;1||m&gt;20) throw new Exception();
+        var sw=Stopwatch.StartNew();
+        int n=1&lt;&lt;m;
+        var wt=new int[n];var x=new int[n];var roots=new int[n/2];
+        for(int j=0;j&lt;n;j++){
+            long u=j; int r=0,k=0;
+            for(int a=0;a&lt;m;a++){
+                int b=(int)(u&amp;1);u=(b==0?u:3*u+1)&gt;&gt;1;k+=b;
+                r=2*r+((j&gt;&gt;a)&amp;1);
+            }
+            wt[r]=k;
+        }
+        BigInteger D=BigInteger.Pow(25000,4*m),B=D&lt;&lt;(m-1);
+        BigInteger crt=0,product=1;
+        int count=0;
+        for(int c=(int.MaxValue-1)/n;c&gt;0&amp;&amp;product&lt;=B&amp;&amp;count&lt;stop;c--){
+            int p=c*n+1;
+            if(!Prime(p))continue;
+            long residue=Moment(wt,x,roots,p,m);
+            long diff=residue-(long)(crt%p);
+            long inv=Power((int)(product%p),p-2,p);
+            if(inv==0)throw new Exception();
+            long t=(diff*inv)%p;
+            if(t&lt;0)t+=p;
+            crt+=product*t;
+            product*=p;
+            count++;
+        }
+        Console.WriteLine(&quot;level=&quot;+m+&quot; primes=&quot;+count+&quot; seconds=&quot;+sw.Elapsed.TotalSeconds);
+        if(product&gt;B){
+            if(crt&lt;0||crt&gt;B)throw new Exception(&quot;bad reconstruction&quot;);
+            Console.WriteLine(crt);
+        }
+    }
+}
+
+```
+
+### rtfdc-verify.py
+
+```python
+&quot;&quot;&quot;Independent integer and rational checks for rt-first-descent-check.md.&quot;&quot;&quot;
+from fractions import Fraction as Q
+assert __debug__
+N20=47566955770416640243139829115718169344493719302749837037819011367817140121070432362964658840152553502666443311271315983122256484835793481736474734246716032064146026940097316830417732229108333569448304215514324928222259444200179300280713447815241313465276884509110878865780002529960547989791196816492049121970409046795467017741819007538981813354496
+N6=1544152122920224803662529881513082452752785822413526028968590099315377622419208728286382053589104148480
+def small_check():
+    wt=[]
+    for j in range(64):
+        n=j
+        u=1
+        for _ in range(6):
+            b=n%2
+            n=(n*3+b)//2 if b else n//2
+            u*=15773 if b else 9227
+        wt.append(u)
+    pairs=[sum(wt[i]*wt[(t-i)%64] for i in range(64)) for t in range(64)]
+    assert 32*sum((pairs[t]-pairs[t+32])**2 for t in range(32))==N6
+def log_unit(t):
+    assert 1&lt;=t&lt;=2
+    w=(t-1)/(t+1)
+    s=Q(0)
+    for i in range(27,-1,-1):
+        s=Q(2,2*i+1)+w*w*s
+    return w*s,w*s+2*w**57/(57*(1-w*w))
+R=10**22
+low2,high2=log_unit(Q(2))
+def lg(t):
+    t=Q(t)
+    j=t.numerator.bit_length()-t.denominator.bit_length()
+    if Q(2)**j&gt;t:j-=1
+    l,h=log_unit(t/(Q(2)**j))
+    return j+Q((R*l)//high2,R),j-Q((-R*h)//low2,R)
+def lo(t):return lg(t)[0]
+def hi(t):return lg(t)[1]
+a,A=lg(3);p,P=1/A,1/a
+def cross(q):
+    q=Q(q);assert Q(1,2)&lt;q&lt;1
+    return -hi(1-q)-P*hi(q/(1-q)), -lo(1-q)-p*lo(q/(1-q))
+def gamma(q):
+    q=Q(q)
+    return p*lo(q/(1-q)),P*hi(q/(1-q))
+s20=Q(N20,25000**80)
+q2=Q(15773,25000)
+q3=Q(81,128)
+top=Q(256350396909,200000000000000)
+u=Q(&#x27;1.001249&#x27;)
+small_check()
+assert (u-1)*u**21&gt;top
+hL,hU=cross(p)[0],cross(P)[1]
+# h(x) decreasing here. Use the larger upper endpoint of the two cross-cost enclosures.
+hL=min(hL,cross(P)[0]); hU=max(hU,cross(p)[1])
+d0,d1=cross(q2)
+HDl,HD=d0-(1-lo(1+s20))/4,d1-(1-hi(1+s20))/4
+G0,G1=hL-HD,hU-HDl
+assert G0&gt;Q(&#x27;.24999749233947573&#x27;) and G1&lt;Q(&#x27;.24999749233947574&#x27;)
+b0L=lo(q2/(1-q2))-hi(P/(1-P))
+b0U=hi(q2/(1-q2))-lo(p/(1-p))
+print(&quot;S20&quot;,float(s20),&quot;G0&quot;,float(G0),&quot;slope&quot;,float(b0L))
+assert Q(&#x27;-.000060430&#x27;)&lt;b0L&lt;=b0U&lt;Q(&#x27;-.000060429&#x27;)
+assert hU-Q(&#x27;.04917577485717&#x27;)*Q(&#x27;.3337154045117&#x27;)&lt;Q(&#x27;.9335448135897&#x27;)
+assert 1-4*(1-hL)/3&gt;Q(&#x27;.93325177&#x27;)
+u2=Q(&#x27;1.000006952&#x27;)
+assert s20&lt;Q(&#x27;.000006951919&#x27;)&lt;(u2-1)*u2**19
+HDl,HD=d0-(1-lo(u2))/4,d1-(1-hi(u2))/4
+def estimate(lam):
+    E3=Q(&#x27;1.86513742&#x27;)
+    EQ=Q(&#x27;2.0965314&#x27;)
+    G3=gamma(&#x27;.60877&#x27;);GQ=gamma(&#x27;.616543&#x27;)
+    gd=gamma(q2)
+    t0,t1=cross(q3)
+    HT=t1-(1-P*hi(lam))/4
+    gt=gamma(q3)[0]+(1-P*hi(lam))/4
+    gap=gt-gd[1]
+    assert gap&gt;Q(&#x27;.25&#x27;) and t0-(1-p*lo(lam))/4&gt;HD
+    assert 0&lt;G3[0]&lt;G3[1]&lt;GQ[0]&lt;GQ[1]&lt;gd[0]
+    delta=(HT-HDl)/(4*gap)
+    assert delta&gt;0
+    a14=3*(gd[0]-G3[1])+13*(gd[0]-GQ[1])
+    a15=52*(gd[0]-GQ[1])
+    assert 0&lt;a14&lt;4 and 0&lt;a15&lt;13
+    weights=[0]*19
+    C=Q(0);mass=0
+    def A(start,length,mult,cut=Q(0)):
+        nonlocal C,mass
+        C+=4*length*(mult*HD+(mult-cut)*delta)
+        mass+=mult
+        for t in range(start,start+length):weights[t]+=4*mult
+    def B(start,q,mult):
+        nonlocal C
+        C+=(19-start)*mult*(E3 if q==3 else EQ)
+        for t in range(start,19):weights[t]+=q*mult
+    A(0,5,13);A(5,5,13);A(10,5,13,a15)
+    A(4,5,4);A(9,5,4,a14)
+    for i in range(4):
+        A(i,1,4);B(15,Q(13,4),4)
+    B(14,3,1);B(14,Q(13,4),4);mass+=5
+    assert mass==68 and weights==[68]*19
+    print(&quot;u, HD, HT, slope gap, delta, cuts, exponent&quot;,
+          *map(float,(lam,HD,HT,gap,delta,a14,a15,C/(68*14))))
+    if lam==u:
+        HTl=t0-(1-p*lo(lam))/4
+        gap_h=gamma(q3)[1]+(1-p*lo(lam))/4-gd[0]
+        eta_l=(HTl-HD)/(4*gap_h)
+        b14=3*(gd[1]-G3[0])+13*(gd[1]-GQ[0])
+        b15=52*(gd[1]-GQ[0])
+        assert b14&lt;4 and b15&lt;13
+        Cl=4*(251*HDl+(251-5*(b14+b15))*eta_l)+64*EQ+5*(E3+4*EQ)
+        assert Q(&#x27;.000284431279409&#x27;)&lt;eta_l&lt;=delta&lt;Q(&#x27;.000284431279410&#x27;)
+        assert Q(&#x27;.933251764891130&#x27;)&lt;Cl/(68*14)&lt;=C/(68*14)&lt;Q(&#x27;.933251764891131&#x27;)
+    return C/(68*14)
+assert estimate(1+top)&lt;Q(&#x27;.933259&#x27;)
+assert estimate(u)&lt;Q(&#x27;.93325177&#x27;)
+# Cone deficit, variable-shell descent and concentration (C1)–(C5).
+b=Q(&#x27;.06674823&#x27;)
+beta=Q(&#x27;.06&#x27;)
+delta=Q(&#x27;1e-9&#x27;)
+assert gamma(q2)[1]+Q(1,4)&lt;Q(&#x27;.739&#x27;)
+assert beta+delta&lt;Q(1,14)
+assert 1-Q(&#x27;.933251766&#x27;)-b-Q(&#x27;.739&#x27;)*delta&gt;3*delta
+assert b-Q(&#x27;.739&#x27;)*beta&gt;Q(&#x27;.02&#x27;)
+assert hi(beta/delta)*high2&lt;18
+assert (1+18/beta)*Q(19,14)&lt;409
+assert 1/(2*high2)-Q(4,7)&gt;b
+mu=1-A/2
+assert mu-A/12&gt;Q(&#x27;.07&#x27;)&gt;beta+delta
+assert (Q(2,60)+A/2)/mu&lt;5
+assert 1-beta*Q(35,36)&lt;Q(&#x27;.95&#x27;)&lt;Q(39,40)**2
+assert 409*6+5*40+2/mu&lt;2700
+
+```</p>
+<h2>Limitations</h2><p class="plain">计数、时钟常数仍依赖非有效子空间定理。有限重算只验证所列证书；对指定种子无限逃逸无结论。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · energy · exception-sets</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-general-growth-four-segment-and-cubic-energy-107230/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-general-growth-four-segment-and-cubic-energy-107230/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/ ↗</a><a href="https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf" class="">https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:46:24Z">2026-12-28T06:46:24Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>a89bf0eed98e677565541397078cc1325dfcde27dd084375cf6db7d9d438aa70</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
