@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Uniform One-Hundredth Linear Denominator Bound for Arbitrary AAB Lengths · Esythium</title>
+<meta name="description" content="Current 任意充分大块长 M 的等长等重 AAB 一致有 lg Q1&gt;M/100；奇 M 更强 lg q=o(M)，故 lg Q1≥(1/lg3−o(1))M。全证明 §§1–8 含模素幂短递推、真前缀、分圆与斜率、四分之一阈值及两半倒数权。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-arbitrary-length-one-hundredth-bound/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>A Uniform One-Hundredth Linear Denominator Bound for Arbitrary AAB Lengths</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:31:22Z">2026-12-28T04:31:22Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任意充分大块长 M 的等长等重 AAB 一致有 lg Q1&gt;M/100；奇 M 更强 lg q=o(M)，故 lg Q1≥(1/lg3−o(1))M。全证明 §§1–8 含模素幂短递推、真前缀、分圆与斜率、四分之一阈值及两半倒数权。</p>
+<h2>Assumptions</h2><p class="plain">不同二元块 A,B 同长 M、同重 w&gt;0，2^M&gt;3^w，日字 AAB 的唯一正有理周期解。Q1 合并总和及全部单标签偏移，Q+=第三分圆因子 B3 与日分母的共同部分，q=Q+/(Q+,Q1)。lg 取二进对数。</p>
+<h2>Basis and argument</h2><p class="plain">前件公开条目对应：QZ（collatz-aab-two-phase-denominator-and-candidate-count）给出两相位与分母恒等式；RA（collatz-aab-dyadic-length-two-half-periodicity）含二幂稿及定量复审；RB（collatz-cyclotomic-factors-from-initial-rational-series）给出有理短前缀和分圆压缩。下文自身证明的编号均保持原稿。外部输入为 Evertse 讲义定理1.1 的有限素位子空间定理及 Corvaja–Zannier 推论1式(1.3)；近S单位版本由 RD 另证，所用其 §2 第3页的数域子空间定理。
+
+# 任意块长的 AAB 一阶分母下界
+
+## 1　问题、界及依赖
+
+设二元块 $A\ne B$ 同长 $M$，同重 $w&gt;0$，$U=2^M&gt;V=3^w$。令 $s=AAB$，于唯一正有理周期解 $2y_{i+1}=3^{s_i}y_i+s_i$ 上定义
+$$
+ Q_1=\operatorname{lcm}\left(\operatorname{den}\sum_i y_i,\
+        \operatorname{den}\sum_i y_i s_{i+t}\ (t\bmod 3M)\right).
+$$
+令 $H_C(i)$ 表示块 $C$ 前 $i$ 位的重，$F_C=\sum_{i:C_i=1}2^i3^{w-1-H_C(i)}$。写
+$$
+ B_3=U^2+UV+V^2,\quad Q_+=B_3/(B_3,F_B-F_A),\qquad q=Q_+/(Q_+,Q_1).
+$$
+记 $\lg=\log_2,\ \alpha=\lg3$。
+
+**阶段定理。** 对充分大的任意 $M$，一致地有
+$$
+                 \boxed{\quad \lg Q_1&gt;M/100 .\quad}                   \tag{1}
+$$
+此外，当 $M$ 为奇数时 $\lg q=o(M)$，故 $\lg Q_1\ge(1/\alpha-o(1))M$。证明使用子空间定理及其一个公因数推论，未给出可用于穷举的起点。这里的块长没有限制，字型仍限于 AAB。没有排除其他字型的完全失察。
+
+证明分两层。先设沿一列有 $\lg q\ge e M$，$e&gt;0$ 固定。由两种模相位逼出真前缀的斜率、短周期，以及分圆因子的少数整段。由此已能排除奇块长。再在反设 $\lg Q_1\le M/100$ 下使前缀超过四分之一，分圆因子只余两个半段。两个半段的符号与原字截距迫出矛盾。所有 $M^{o(1)}$ 都指随该无穷列增长的次幂上界，允许依赖 $e$。正文所说对数高度是清分母后，系数及共同分母的绝对值的对数上界，二次域中同时看两个坐标。
+
+### 1.1　两个相位
+
+设 $A(X),B(X)$ 为从常数项起按日序排列的多项式。记
+$$
+ S=2A+B,\quad \varepsilon=B-A,\quad
+ a_i=H_A(i),\quad b_i=H_B(i),\quad
+ D_i=2^{-i}(3^{b_i}-3^{a_i}),\qquad D(X)=\sum_{0\le i&lt;M}D_iX^i .
+$$
+取 $\omega$ 为本原三次单位根，$K=\mathbb Q(\omega)$，$\mathcal O=\mathbb Z[\omega]$。模 $q$ 特化 $\omega\mapsto\eta=V/U$，以下只在这个特化中约化 $\mathcal O$，允许分母含 2 和 3。由三块稿 §§1–3 [QZ] AAB 两相位分母稿 (collatz-aab-two-phase-denominator-and-candidate-count)与二幂稿 §2 [RA] 二幂块长稿 (collatz-aab-dyadic-length-two-half-periodicity)，$q$ 与 6 互素，$\eta^2+\eta+1=0$，且
+$$
+ \lg Q_+&gt;M/\alpha,\qquad D(1)=0\bmod q,\qquad
+ \begin{cases}
+ D(X)S(X^{-1})=0\bmod(q,X^M-1),\\
+ D(X)\varepsilon(X^{-1})=0\bmod(q,X^M-\eta).
+ \end{cases}                                                       \tag{2}
+$$
+令 $E=(\varepsilon,X^{2M}+X^M+1)$。从 $1-X^M,\ 1-\omega^2 X^M$ 分别删去 $S,E$ 为零的根，保留的两个因子记为 $J_0,J_1$，置 $J=J_0J_1$，全归一到常数项 1。记
+$$
+ r=\deg J_0,\quad j=\deg E/2,\quad \deg J_1=M-j,\quad g=r-j,\quad
+ \deg J=M+g .
+$$
+若 $M=3^bm$，$3\nmid m$，令 $\mathcal I=\{d\mid m : \Phi_{3^{b+1}d}\mid E\}$。$r_{\mathcal I}$ 表示 $J_0$ 中阶的去 3 部分属于 $\mathcal I$ 的根数。令 $L$ 为 $\varepsilon$ 的首末非零项下标之差。前引三块稿的模 3 次数界与两相位行列式界给出
+$$
+    M-L+r_{\mathcal I}\le g=O_e(\lg M),\qquad 2j&lt;M.                 \tag{3}
+$$
+特别地，$D$ 的首非零位置至多为 $g$，其系数是带号的 2 和 3 的幂的乘积。
+
+
+## 2　从局部模环到短有理式
+
+**引理 1。** 任意固定 $\delta&gt;0$，存在 $q&#x27;\mid q$，$\lg(q/q&#x27;)\le\delta M$，以及互素的 $P,F\in\mathcal O[X]$（互素在 $K[X]$ 中），使得
+$$
+ \begin{split}
+ 0\ne F,\quad \deg F&lt;\deg P\le k=O_{e,\delta}(\lg M),\quad P(0)\ne0,\quad
+                          PD=JF\bmod q&#x27; .                         \tag{4}
+ \end{split}
+$$
+$P,F,J,JF$ 的系数对数高度为 $M^{o(1)}$。可令 $P(1)\ne0$。取 $\delta&lt;e/2$ 即可。
+
+### 2.1　整素幂与短递推
+
+逐个 $\ell^\beta\parallel q$，将 $\omega$ 提升为 $\mathbb Z_\ell$ 中相应的根。在 $\mathbb Z_\ell[X]/J$ 的两个直积分量分别乘 $S(X^{-1}),\varepsilon(X^{-1})$，所得算子的行列式非零，且各 $\ell$ 处的赋值 $v_\ell$ 满足
+$$
+                        \sum v_\ell\lg\ell=O(M\lg M)
+$$
+（三块稿 (5)–(6) 的证明 [QZ] AAB 两相位分母稿 (collatz-aab-two-phase-denominator-and-candidate-count)）。两个大多项式的差经首一化是单位，故两个分量互素。此处没有要求 $\ell\nmid M$。
+
+取固定小 $\rho&gt;0$，把 Smith 标准形中赋值至少 $\rho\beta$ 的项超过 $k$ 个的素幂整项删去。删去的对数至多 $O(M\lg M)/(\rho k)$。其余各项改用精度 $a=\lceil(1-\rho)\beta\rceil$，再损失至多 $\rho\lg q$。用 $\lg q\le2M+2$，先取 $\rho$ 小，再取 $k$ 为足够大的 $\lg M$ 的常倍数，保证总损失至多 $\delta M$ 且 $k&gt;g$。
+
+模 $\ell^a$ 后，由 (2)，$D$ 生成的理想作为 $\mathbb Z/\ell^a$ 模包含在一个秩至多 $k$ 的自由直和项中。确实 Smith 形中小赋值坐标原来被 $\ell^{\beta-v}$ 整除，故约化后为零。有限主理想链环上的这种子模最多需要 $k$ 个生成元（也可把子模拉回 $\mathbb Z_\ell^k$ 取基）。$X$ 在此理想上是可逆作用。取模极大理想后的一组基，提升为生成元；用这些生成元把乘 $X$ 写为一个矩阵，其模 $\ell$ 行列式是单位。由 Cayley–Hamilton 定理存在首一、常数项为单位、次数至多 $k$ 的 $R$ 使 $RD=0\bmod(\ell^a,J)$。零模时用 $R=1$。
+
+考虑
+$$
+                \mathcal L=D/J,\qquad W=(1-X^{3M})D/J .
+$$
+$W$ 为次数小于 $3M$ 的多项式。因此 $\mathcal L$ 的系数列有双向 $3M$ 周期延拓。每一保留的素幂上，$R\mathcal L$ 是次数小于 $\deg R$ 的多项式，所以该双向列满足首末系数皆为单位、阶数至多 $k$ 的递推。这里递推取卷积方向。
+
+### 2.2　提升极短的一段
+
+$J$ 及其倒级数前 $3M$ 项具有对数高度 $M^{o(1)}$。为见这一点，把 $J_0$ 用普通分圆因子分解，$J_1$ 用三块稿 §3 [QZ] AAB 两相位分母稿 (collatz-aab-two-phase-denominator-and-candidate-count)按去 3 部分分组。由 Möbius 反演，得到 $(1-\xi X^d)^{\pm1}$ 的乘积，$\xi^3=1,\ d\mid M$，因子数按重数为 $O(\tau(M)^2)=M^{o(1)}$。每个逆因子截到 $3M$ 处至多贡献 $3M+1$ 的系数绝对值和。同理 $\mathcal L$ 的前 $8k+1$ 个系数对数高度为 $M^{o(1)}$，共同分母仅需 $2^{8k}$。
+
+取这一段上行向量为 $(\mathcal L_i,\ldots,\mathcal L_{i+k})$ 的 Hankel 矩阵。每个 $k+1$ 阶子式模 $q&#x27;$ 为零。清 2 的幂后，代数范数若非零则被 $q&#x27;$ 整除，但其对数为 $M^{o(1)}$。故在 $K$ 上秩至多为 $k$。得到一个非零短关系。更精确地，对前缀全段，求最小的 $d\le k$ 使存在长度 $d+1$ 的非零卷积关系，在 $d\le i\le 8k$ 成立。系数可由子式取出并清分母，对数高度仍为 $M^{o(1)}$。
+
+任何这样的小系数关系，只要在至少 $k$ 个连续位置成立，就在每个素幂上向两边延拓到全周期，因其残差满足 §2.1 的递推。回到短段上所有可用的位置，由范数界再升为真等式。因此两端非零，否则可截短并延拓。记此关系为 $P$，并令 $F=[P\mathcal L]_{&lt;d}$，两者同时清分母。于是 $P\mathcal L=F\bmod q&#x27;$ 在整个形式级数上成立，给出 (4)。$F\ne0$ 由首非零位置和 $P(0)\ne0$ 得出。若 $P,F$ 有公因式，因原点非零，可在前 $8k+1$ 项上约分，得到更短关系。故在 $K$ 上互素。
+
+最后，由 $D(1)=0\bmod q&#x27;$ 和 $J_0(1)=0$，$W(1)=0\bmod q&#x27;$。用 $PW=(1-X^{3M})F\bmod q&#x27;$，两边约去 $1-X$ 后在 $X=1$ 代入。若 $P(1)=0$，则 $3M F(1)=0\bmod q&#x27;$，由高度知 $F(1)=0$，与互素矛盾。引理得证。
+
+
+## 3　有理前缀与分圆因子的分离
+
+只要 $i&lt;M$ 且
+$$
+             2\max\{i,\alpha a_i,\alpha b_i\}&lt;\lg q&#x27;-\kappa M         \tag{5}
+$$
+（$\kappa&gt;0$ 固定），(4) 在位置 $i$ 就是等式。确实乘 $2^i$ 后 $PD-JF$ 的该项属于 $\mathcal O$，两嵌入绝对值的对数至多为左端一半加 $M^{o(1)}$。一开始可取任意固定 $c&gt;0$ 使 $2\alpha c&lt;e-\delta$，并令 $0\le i\le cM$。
+
+**引理 2。** 存在 $A_*=M^{o(1)}$，使 (5) 成立且 $i\ge A_*$ 时 $(JF)_i=0$。
+
+若不然，取 $1,\omega$ 的一个坐标使之非零。将 $PD$ 该坐标中相邻的 $a_{i-t},b_{i-t}$ 替换为 $a_i,b_i$ 并吸收短段的幂。乘 $2^i3^k$ 得
+$$
+                   2^i c_i=3^{b_i}u_i-3^{a_i}v_i,\qquad c_i\ne0,    \tag{6}
+$$
+其中 $u_i,v_i,c_i$ 为对数高度 $\le B_*=M^{o(1)}$ 的普通整数。令 $A_*\ge(B_*+k+\lg M)^2$。若仅一项非零，其 3 进赋值迫使对应的指数为 $o(i)$，与左侧大小矛盾。若两项均非零，同理较小指数是 $o(i)$。置 $X=2^i c_i$，$Y$ 为右边指数较大的那一项，保留符号。则
+$$
+                 0&lt;|X-Y|\le2^{o(i)},\qquad 2^i\le |X|\le2^{i+o(i)} .
+$$
+在无穷处取 $(X,X-Y)$，在 2、3 处各取 $(X,Y)$，六个绝对值的乘积为至多 $2^{-i+o(i)}$，因为 $|X|_2\le2^{-i}$ 且 $|Y|_3\le 2^{-i+o(i)}$。由含有限素位的子空间定理，整点只落在有限条过原点的直线上。$Y/X$ 趋于 1 又不等于 1，矛盾。若使用本原整点版本，先除去普通最大公因数，它至多为 $|X-Y|=2^{o(i)}$。这一论证用的线性形式与块、位置无关。
+
+令 $Y(X)=[JF]_{&lt;A_*}$（下文 $Y$ 仅表示多项式）。由引理 2，
+$$
+                   JF=Y+O(X^{\lfloor cM\rfloor+1}).
+$$
+$F,Y$ 的首非零项位置相同，先同时约去相应 $X$ 幂，应用分圆压缩引理 §§1–4 [RB] 分圆压缩稿 (collatz-cyclotomic-factors-from-initial-rational-series)，得
+$$
+             JF=H(X)Y(X),\qquad H(X)=H_0(X)H_1(X),                   \tag{7}
+$$
+其中 $H=1+O(X^{cM-O(k)})$，$H_i$ 均常数项为 1，分别整除 $1-X^M,\ 1-\omega^2 X^M$，且 $H_0$ 在有理数上。存在有界的 $h\mid M$，使 $H_i(X)=\mathcal H_i(X^{M/h})$。同一颜色下 $H_i$ 和 $J_i$ 的根集对称差至多 $M^{o(1)}$ 个点。由 $\deg J=M+g$，$\deg H$ 为 $M/h$ 的倍数，得到
+$$
+       \deg H=M,\quad \deg H_0=j+O(M^{o(1)})\le M/2+M^{o(1)}.
+$$
+又因 $PD$ 次数小于 $M+\deg P$ 且 $JF$ 高度小，(4) 使 $\deg(JF)&lt;M+\deg P$。所以
+$$
+            f(X)=Y(X)/P(X)=\sum_{i\ge0} f_i X^i,\qquad
+          \deg Y&lt;\deg P,\quad f_i=D_i\quad(0\le i\le cM).          \tag{8}
+$$
+此处最后的等式直接用 $PD=JF$ 在前缀上的真等式及 $JF=Y$ 在前缀上成立。因前缀为有理数，交叉乘共轭后前 $2k+1$ 项相同，故 $f\in\mathbb Q(X)$。它非零且是真分式。其系数因此有一条从起点起成立、可双向延拓的最短有理递推，阶数至多 $k$。
+
+
+## 4　从有限段恢复斜率
+
+称最短递推的特征根为 $\lambda$ 时，生成函数既约分母在 $1/\lambda$ 处为零。真分式保证无瞬态项。置 $x_i=2^i f_i$。$x$ 与 $f$ 的最短递推阶数相同，根相差 2 倍。$x$ 的最短整系数递推可取系数对数高度 $O(k^2+k\lg(2k))$。确实其开头 $2k$ 项是高度至多 $3^{2k}$ 的整数，若阶数为 $s$，首个 $s$ 阶 Hankel 矩阵必可逆，否则一个短关系由递推延拓到全列，违反最短性。用 Cramer 法则即可。
+
+### 4.1　有特定形状的根只能有一条斜率
+
+若 $x$ 的某个特征根形如 $3^\theta\xi$，其中 $\xi$ 为单位根，$\theta\in[0,1]\cap\mathbb Q$，则
+$$
+                             \theta=w/M .                            \tag{9}
+$$
+且这类根均为单根。
+
+写 $\lambda=3^\theta\xi/2$。因 $P,F$ 互素，存在 $\mathcal O[X]$ 上的 Bézout 等式 $AP+BF=C\in\mathcal O\setminus\{0\}$，取结式即可，$\lg|N_{K/\mathbb Q} C|=M^{o(1)}$。在 (4) 中乘以 $(1-X^{3M})/J$ 后用此等式，便有
+$$
+              C(1-X^{3M})\equiv0\bmod(q&#x27;,P).
+$$
+这里等式右侧可写成 $P$ 乘一个系数在 $\mathcal O[1/6]$ 中的多项式，加上逐项在特化下为零的多项式。对每个 $\lambda$ 的有理共轭 $\lambda&#x27;$，$1/\lambda&#x27;$ 也为 $P$ 的根，因为 $f$ 有理。可在含这些数和 $\omega$ 的分圆与根式合成域中，在 $\ell\mid q&#x27;$ 上方延拓选定的 $\omega$ 嵌入。所有 $\lambda&#x27;$ 在这些赋值下均为单位。以
+$$
+                    q&#x27;&#x27;=q&#x27;/(q&#x27;,|N_{K/\mathbb Q} C|)
+$$
+计，得 $(\lambda&#x27;)^{3M}=1$ 在每个相应的 $\ell$ 进精度 $v_\ell(q&#x27;&#x27;)$ 下成立。若 $1/\lambda$ 为重根，对同一多项式等式求导再代入给 $q&#x27;&#x27;\mid3M$，不可能。
+
+不同共轭的比是单位根。若 $(\lambda&#x27;/\lambda)^{3M}\ne1$，其与 1 的差在所有复嵌入下至多为 2。在每个 $\ell$ 上至少有一个延拓达到上述精度。该差的绝对范数因此是 $q&#x27;&#x27;$ 的非零倍数。它的域次数至多 $k^2$，故绝对范数至多 $2^{k^2}$，矛盾。故 $\lambda^{3M}$ 为有理数，$3M\theta$ 是整数（取有理数的 3 进赋值）。于是两个正有理 $\{2,3\}$ 单位
+$$
+             u=3^{6M\theta}2^{-6M},\qquad v=3^{6w}2^{-6M}
+$$
+在模 $q&#x27;&#x27;$ 下都为 1。若 $\theta\ne w/M$，这两个数乘法独立，且对数高度为 $O(M)$，由 Corvaja–Zannier，推论 1，式 (1.3)，它们减 1 后的公因数在 2、3 之外的对数是 $o(M)$，与 $\lg q&#x27;&#x27;\gg_e M$ 矛盾。此处各 $M$ 产生不同的数对，因为 2 进赋值已确定 $M$。
+
+### 4.2　一个有限段引理
+
+给定阶至多 $k=O(\lg M)$ 且首末系数非零的有理递推。设某个非全零整数段 $z_i$ 满足这条递推，长度 $N$，具有以下性质。对非降整数 $h_i$，$h_{i+1}-h_i\in\{0,1\}$，
+$$
+                   3^{-h_i}z_i\in\mathbb Z,\qquad
+                   |z_i|\le 3^{h_i+B},\qquad B\ge1 .
+$$
+设 $N/(k+1)^{12}(B+k+1)^{-1}\to\infty$。把这段按给定递推向两侧延长，最短递推阶数 $s$，则有
+$$
+ \begin{split}
+       h_i&amp;=h_0+\theta i+O(B+s+\log(2s)),\\
+       s\theta&amp;\in\mathbb Z,\quad 0\le\theta\le1,\quad
+       \text{最短递推的每个根均形如 }3^\theta\xi,\quad \xi\text{ 为单位根}.
+ \end{split}                                                        \tag{10}
+$$
+这里把段首平移到 0，$B$ 可以随段长变化。
+
+证明。$W_t=\det(z_{t+i+j})_{0\le i,j&lt;s}$ 非零，且 $W_{t+1}/W_t$ 是与 $t$ 无关的非零有理数 $c_0$。这是最短递推的状态矩阵行列式公式。$3^{-s h_t} W_t$ 是非零整数，绝对值至多 $s!\,3^{s(2s+B)}$。取 3 进赋值得 (10) 第一行，$\theta=v_3(c_0)/s$。末尾不够一个矩阵的部分用增量界补足。用首末端及 $1/s$ 的离散步长，$\theta$ 必在 $[0,1]$ 内。
+
+对每个 $0\le j&#x27;&lt;s$，按 $i=j&#x27;+s t$ 抽取，考虑
+$$
+                z_{j&#x27;+s t}\,3^{-h_0-s\theta t+C_0},
+$$
+其中 $C_0=O(B+s+\log(2s))$ 为充分大的整数。它们是绝对值至多 $2^{O(B+s+\log(2s))}$ 的整数，延拓后各自有至多 $s$ 阶的可逆有理递推。对非零子列，使用二幂稿 §4 第二步 [RA] 二幂块长稿 (collatz-aab-dyadic-length-two-half-periodicity)的格子与判别式论证。该步只需长段有界整数。若子列最短阶数 $s&#x27;\le s$，长度 $N&#x27;\gg N/s$，整数位数 $B&#x27;=O(B+s+\log(2s))$，则前 $s&#x27;$ 个状态张成的整格指数对数为 $O(s&#x27;(B&#x27;+\log(2s&#x27;)))$。到第一次加入新状态不扩大格子时转移保持满秩整格，故特征根为代数整数。以前后两组状态及逆矩阵子式估计，各根对数模长的上界为 $O(s&#x27;(B&#x27;+\log(2s&#x27;))/N&#x27;)$。二幂稿的 Vandermonde 判别式比较所需误差 $O(s^5(B&#x27;+\log(2s))/N&#x27;)$ 趋零，故每个根为单位根。最后，把所有子列的湮灭多项式相乘，在其中以 $3^{-s\theta}$ 乘原移位算子的 $s$ 次幂代入，即得原列的湮灭式。故原列每个特征根的 $s$ 次幂除以 $3^{s\theta}$ 均为单位根。这个做法允许单一子列内相消。
+
+
+### 4.3　应用于两条前缀计数
+
+令 $B_0=\lceil(\lg M)^{60}\rceil$。若前缀 $[0,cM]$ 上 $|a_i-b_i|$ 达到 $B_0$，取最后一次在一半附近到首次达到 $B_0$ 之间的段。长度至少 $B_0/2-O(1)$，期间较高的一条不变。在这个段内 $x_i=3^{b_i}-3^{a_i}$ 的整递推拆成两条纯幂列的同一递推。确实在每个长至多 $k+1$ 的递推窗口中，低的一侧除去共同的最小 3 幂后，对数高度为 $O(k^2+k\lg(2k))$，高的一侧仍含至少 $B_0/2-O(k)$ 次 3 幂。于是两侧都只能为零。
+
+对两段纯幂用 (10)，此时 $B=1$。它们的最短递推都整除 $x$ 的递推。由 (9) 两条的斜率都是 $w/M$，段内的差至多波动 $O(k+\lg(2k))$，矛盾。因此全前缀的差小于 $B_0$。再对整个 $x$ 前缀取 $h_i=\min(a_i,b_i)$，$B=B_0+1$ 用 (10)，可知
+$$
+      a_i,b_i=\theta i+O(B_0+k),\quad 0\le i\le cM,\qquad
+      \theta=w/M .
+$$
+且 $x$ 的所有根都是 $3^\theta$ 乘单位根，均为单根。
+
+于是存在 $T=M^{o(1)}$，$T\theta\in\mathbb Z$，满足
+$$
+                 f_{i+T}=R f_i,\qquad R=3^{T\theta}2^{-T}&lt;1.         \tag{11}
+$$
+证明是将每个 $x$ 的根取 $s$ 次幂再除以 $3^{s\theta}$，所得至多 $s\le k$ 个不同单位根的集合在有理共轭下封闭。不同阶数 $l$ 满足 $\sum_l\varphi(l)\le k$。由 $\varphi(l)\ge\sqrt{l/2}$，共有 $O(k^{2/3})$ 种阶且 $l\le2k^2$，所以它们最小公倍数乘 $s$ 即为所需的 $T$。可额外乘 $k+1$，使 $T&gt;g$。
+
+### 4.4　普通高因子必须有根 1
+
+$f_T=R f_0=0$，故前 $T$ 位是等重的两个不同短块 $A&#x27;,B&#x27;$。由二幂稿 §6 [RA] 二幂块长稿 (collatz-aab-dyadic-length-two-half-periodicity)的短块求和恒等式，
+$$
+        2^{T-2}\sum_{i&lt;T} f_i=F_{(B&#x27;)^*}-F_{(A&#x27;)^*}\ne0,
+$$
+星号表示反字。由 (11)，$f(1)\ne0$。引理 1 给了 $P(1)\ne0$，所以 $Y(1)\ne0$。而 $J_0(1)=0$，由 (7) 得
+$$
+                               H_0(1)=0.                           \tag{12}
+$$
+这一步用到了空标签。仅由未约分的有理式在 1 处有有限非零值，不能推断其分子在 1 处非零。
+
+
+## 5　奇数块长及四分之一门槛
+
+### 5.1　粗分段上不可同时遗漏的根
+
+用 (7) 后的 $h$，记 $n_0=M/h$。由于 $\mathcal H_0(1)=0$，$H_0$ 包含所有 $n_0$ 次根。我们断言 $\mathcal H_1$ 包含 $z^h=\omega$ 中阶为 3 的幂的全部根。这些根阶恰为 $3^{v_3(h)+1}$，在 $K$ 上构成一个共轭轨道。若一个都不包含，考虑 $d\mid n_0$、$3\nmid d$，以及阶为 $3^{b+1}d$ 且 $x^M=\omega$ 的根 $x$。其 $n_0$ 次幂都在刚才的轨道中，因而全不属于 $H_1$。对于 $d\notin\mathcal I$，它们却都在 $J_1$ 中。每个这样的 $d$ 贡献 $3^b\varphi(d)$ 个差异，合计至多 $M^{o(1)}$。对应的 $n_0$ 次根数至多同样多。其余的 $n_0$ 次根除 $M^{o(1)}$ 个外都属于 $J_0$ 且去 3 部分在 $\mathcal I$ 中。这将使 $r_{\mathcal I}\ge n_0-M^{o(1)}$，违反 (3)。
+
+若 $M$ 为奇数，$h$ 为奇数，$\mathcal H_0$ 为有理多项式，在 $h$ 次根中含 1，故次数为奇。另一方面 $z^h=\omega$ 的遗漏轨道的去 3 部分是大于一的奇数 $d$，每个轨道大小 $3^{v_3(h)}\varphi(d)$ 为偶数。因此 $h-\deg\mathcal H_1$ 为偶数。由 $\deg H=M$，这就是 $\deg\mathcal H_0$，矛盾。奇块长的结论得证。
+
+### 5.2　提高前缀长度
+
+现反设 $\lg Q_1\le.01 M$，由 (2) 可取 $e=.6209$，$\delta=.005$，故 $\lg q&#x27;&gt;.615 M$。在 (5) 先取 $c=.19$，因为 $2\alpha c&lt;.603$。在 $i\le .255 M$ 上，由前缀斜率和每步增量至多一，
+$$
+                 a_i,b_i\le[.255-.19(1-1/\alpha)]M+o(M).
+$$
+故 (5) 仍有固定余量，因为 $2\max\{.255,\alpha[.255-.19(1-1/\alpha)]\}&lt;.59$。引理 2 给出相同的 $Y$，以及
+$$
+                           H=1+O(X^{.255 M-O(k)}).                  \tag{13}
+$$
+
+### 5.3　半段形状
+
+$H_0$ 在有理数上，故是若干 $(1-X^d)^{u_d}$ 的积，$d\mid M$，指数为整数。$H_1$ 在 $K$ 上，根全满足 $X^M=\omega$，按去 3 部分做 Möbius 反演，它是若干 $(1-\omega^{t_d} X^d)^{v_d}$ 的积，$d\mid M,\ 3\nmid M/d,\ t_d(M/d)\equiv-1\bmod 3$。对两种指数同时考察首个非零的 $d$。因 $1,\omega^{t_d}$ 在有理数上线性无关，不会在 $X^d$ 处相消。故 (13) 排除所有 $d\le M/4$。
+
+$H_1$ 只剩 $M,M/2$ 两种可能的基元。故其次数是 $M/2$ 的倍数。由 (12) 及 $\deg H_0\le M/2+M^{o(1)}$，两色次数都是 $n=M/2$，$M$ 必为偶数。$H_0$ 还允许 $M/3$，但比较次数 $u_M+u_{M/2}/2+u_{M/3}/3=1/2$ 可知 $3\mid u_{M/3}$。当 $3\mid M$ 时，取一个 $M$ 次根使其 $M/2$ 次幂为 1 且 $M/3$ 次幂不为 1，与根 1 比较重数，因 $H_0$ 平方自由，两处重数相差至多 1，故 $u_{M/3}=0$。所以 $H_i$ 都是 $X^n$ 的一次式。由 (12) 及 §5.1 取 $h=2$，
+$$
+          H_0=1-X^n,\qquad H_1=1-\omega X^n,\qquad
+          H=1+\omega^2 X^n+\omega X^{2n}.                           \tag{14}
+$$
+
+
+## 6　两个半段的提升和符号
+
+### 6.1　从系数同余回到真实前缀
+
+写 $f_{&lt;T}(X)=\sum_{i&lt;T}f_iX^i$。因 $(1-RX^T)Y=P f_{&lt;T}$，由 (4)、(7) 得
+$$
+                 (1-RX^T)D=H f_{&lt;T}\bmod q_* ,\qquad
+                  q_*\mid q&#x27;,\quad \lg(q&#x27;/q_*)=M^{o(1)}.           \tag{15}
+$$
+这里约去 $P$ 只要对每个素幂扣掉其系数最小赋值。在任意选定的 $\ell$ 进特化上，多项式的最小系数赋值在乘法下相加，合计损失被任一非零系数的范数控制。代入 (14)，比较形式级数系数得到
+$$
+ \begin{aligned}
+ D_i&amp;\equiv f_i\quad(0\le i&lt;n),\\
+ D_{n+i}&amp;\equiv f_{n+i}+\eta^2 f_i\quad(0\le i&lt;n),\\
+ 0&amp;\equiv f_{2n+i}+\eta^2 f_{n+i}+\eta f_i\quad(i\ge0)
+ \end{aligned}                                                      \tag{16}
+$$
+均模 $q_*$。由 (11)，对所有 $i\ge0$，$2^i3^{-\lfloor\theta i\rfloor}f_i$ 是分母为 3 的幂、对数高度 $O(T)$ 的有理数。并且任意连续 $T$ 项不全为零。
+
+第一行在有理数上成立。逐项提升如下。初始 $a_0=b_0=0$。每次在 $f_i\ne0$ 处已有真等式时，取 $2^i f_i$ 的 3 进赋值得到 $\min(a_i,b_i)$，再由实大小得到 $\max(a_i,b_i)$ 至多差一个绝对常数的估计，故两者均为 $\theta i+O(T)$。在下一非零处及其以前，增量至多 1，至多再走 $T$ 步，这一估计仍成立。因而在每个新位置乘 $2^i3^{-\lfloor\theta i\rfloor}$ 后，同余两侧的差是仅含 3 幂分母、对数高度 $O(T)$ 的有理数。它被 $q_*$ 整除，只能为零。在非零处上述估计从头取得，误差不累计。这样还得到 $a_n,b_n=\theta n+O(T)$。
+
+### 6.2　恢复半步相位
+
+取 $0\le i&lt;T$ 使 $f_i\ne0$。令 $r_*=2^{-n}3^{\lfloor w/2\rfloor}$。由 (16) 第二行，
+$$
+          (D_{n+i}-f_{n+i})/r_*\equiv(\eta^2/r_*) f_i\bmod q_* .
+$$
+左侧及 $f_i$ 对数高度均为 $O(T)$。平方并用 $(\eta^2/r_*)^2\equiv3^{w\bmod2}$，得有理数上的真平方等式。故 $w$ 必为偶数，并有某一固定符号 $\nu=\pm1$ 使左侧等于 $\nu f_i$。约去这个非零 $f_i$，损失至多 $O(T)$ 位模数，下文仍记 $q_*$。于是
+$$
+ r_*=r=2^{-n}3^{w/2},\qquad r^2\equiv\eta,\qquad
+                         r^3\equiv\nu\bmod q_* .
+$$
+以下的 $r$ 是半段权，替代 §1 的秩记号。对序列置 $(\sigma f)_i=r^{-1} f_{n+i}$，定义 $z=\sigma f+\nu f$。第三行除以 $r^2$ 后，乘 $2^i3^{-\lfloor\theta i\rfloor}$，三项对数高度皆为 $O(T)$，得到真等式
+$$
+                  (\sigma^2+\nu\sigma+1)f=0,\quad
+                     \sigma z=-f,\qquad \sigma^3 f=\nu f .        \tag{17}
+$$
+$z\ne0$，且 $z_{i+T}=Rz_i$。同 §6.1 逐项提升第二行，初值在 $n$ 处已经控制，任意连续 $T$ 项的 $z$ 不全为零，故
+$$
+                    D_i=f_i,\quad D_{n+i}=r z_i\quad(0\le i&lt;n)       \tag{18}
+$$
+为真等式。
+
+### 6.3　由字位差固定符号
+
+在 $0\le i\le T$ 上置 $d_i=b_i-a_i$，则 $d_T=d_0=0$，按 $T$ 周期延拓。非零数 $3^b-3^a$ 唯一决定两个整指数，零也唯一决定指数差为零。由 (11)、(18)，$b_i-a_i=d_i$ 在 $0\le i&lt;n$ 成立，且对所有 $i\ge0$，$2^if_i$ 对应的指数差就是 $d_i$。记 $e_i=d_{i+1}-d_i$，则 $e_i=\varepsilon_i$ 至少在 $0\le i&lt;n-1$ 成立。
+
+由 (14)，$X^{2n}-X^n+1$ 的根除至多 $M^{o(1)}$ 个外都属于 $E$。确实 $X^M=\omega$ 这一侧被 $H_1$ 排除的是 $X^n=-\omega^2$，另一侧取共轭。把缺失的普通因子乘积记为 $B_*(X)$，则
+$$
+               \varepsilon(X)=(1-X^n+X^{2n})\,C_*(X)/B_*(X),
+         \qquad \deg C_*&lt;\deg B_*=M^{o(1)}.
+$$
+$B_*\mid1+X^{3n}$，故 $C_*/B_*$ 是从常数项起反周期 $3n$ 的系数列。该列与 $\sum e_iX^i$ 的前 $n-1$ 项一致。二者均为真分式，分母次数之和小于 $n-1$，所以完全一致。于是 $d_{i+3n}+d_i$ 与 $i$ 无关。由 (17) 及 $f_0=0$ 知 $f_{3n}=0$，故常数为零。另一方面 $\sigma^3f=\nu f$、$3n\theta=3w/2$ 为整数给出 $d_{i+3n}=\nu d_i$。因 $d$ 不恒为零，
+$$
+                                \nu=-1 .                            \tag{19}
+$$
+
+
+## 7　倒数权与截距
+
+对 $t=2^{-i}(3^b-3^a)$（整指数可以为负），在位置 $i$ 定义 $t^\sharp=2^i(3^{-b}-3^{-a})$，零映为零。此定义无歧义。若同一位置上三个这样的差满足 $t_1+t_2=t_3$，则
+$$
+                     t_1^\sharp+t_2^\sharp=t_3^\sharp .
+$$
+确实移项后两边各为三个 3 幂之和。乘共同幂使指数非负。除非三项相同，每一侧都无进位，故多重集一致。三项相同则进位得到一个 3 幂，另一侧也只可能是相同的三个幂。
+
+由 (11)、(18) 及 $T&lt;n$，$f,z$ 的各项都是这种差。用 $(\sigma^\sharp u)_i=r u_{n+i}$，(17)、(19) 及刚才的加法律给出
+$$
+ \sigma f=f+z,\quad \sigma z=-f,\qquad
+       \sigma^\sharp f^\sharp=f^\sharp+z^\sharp,\quad
+       \sigma^\sharp z^\sharp=-f^\sharp .
+$$
+两条带 $\sharp$ 的序列每移 $T$ 项乘 $R^{-1}$，且 $D^\sharp_i=f^\sharp_i,\ D^\sharp_{n+i}=r^{-1}z^\sharp_i$ 在 $0\le i&lt;n$ 成立。
+
+现在换到一个完整的正号因子上计算。令 $u=2^n,\ v=3^{w/2}$，
+$$
+        B_\pm=u^2\pm uv+v^2,\qquad B_3=B_+B_- .
+$$
+模 $B_+$ 下 $1+r+r^2=0$。令 $I_i=f_i^\sharp+r^{-1}z_i^\sharp$。则
+$$
+               I_{i+n}-I_i=(r^{-1}-r^{-2}-1) f_i^\sharp
+                                \equiv 2r^{-1} f_i^\sharp\bmod B_+ .
+$$
+首尾求和给出
+$$
+       2r^{-1}\sum_{i&lt;T} f_i^\sharp
+       \equiv\sum_{i&lt;T}(I_{i+n}-I_i)
+       =\sum_{i&lt;n}(I_{i+T}-I_i)
+       =(R^{-1}-1)\sum_{i&lt;M}D_i^\sharp\bmod B_+ .                    \tag{20}
+$$
+对任一重 $w$ 的块，权 $c_i=2^i3^{-H(i)}$ 满足 $c_{i+1}=2c_i-(4/3)s_i c_i$。两块端点相同，故
+$$
+          \sum_{i&lt;M}D_i^\sharp=4\cdot3^{-w}(F_B-F_A).
+$$
+对前 $T$ 位的等重短块同样成立，短和非零，对数高度 $O(T)$。由 (20)，
+$$
+                         \lg(B_+,F_B-F_A)=O(T).
+$$
+而 $r^3\equiv-1\bmod q_*$ 与 $r^3\equiv1\bmod B_+$ 保证 $(q_*,B_+)=1$。$B_+/(B_+,F_B-F_A)$ 整除 $Q_+$，又与 $q_*$ 互素，故
+$$
+      \lg Q_1\ \ge\ \lg B_+-O(T)-\lg(q/q_*)
+                  \ \ge\ M-.005 M-o(M).
+$$
+这与反设矛盾，(1) 得证。
+
+## 8　边界
+
+* 证明在特征零、模 3 和模遗漏素幂之间切换。模素幂的环可以有重根，短递推处只用了 Smith 形。真前缀用的是代数范数及子空间定理，半段符号另用了字位差的有理整除。
+* (1) 控制的是日字 $AAB$ 的总和及所有单标签偏移的联合分母。它不要求每个偏移单独都大。充分大阈值没有算出，尚不能拿这条结论同一张有限表直接拼成所有块长的结论。
+* 即使彻底排除这种失察，也不能据此排除正整数循环。正整数循环本身的日分母已经为 1。逃逸问题另需真实长轨道的约束。</p>
+<h2>Limitations</h2><p class="plain">范围仅为充分大 AAB 等长等重字；外部数域子空间定理及其公因数推论的有效门槛未知。不能从该结果推断其他字型或一般 FC6，也不直接排除正整数圈。这是一较早阶段的任意块长界，后续 RE 将任意 M 增强至第三分圆遗漏仅次线性。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cyclotomic-factors · label-denominators</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/math/0311030" class="">https://arxiv.org/abs/math/0311030 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-dyadic-length-two-half-periodicity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-dyadic-length-two-half-periodicity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-finite-odd-singleton-coordinate-exclusions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-finite-odd-singleton-coordinate-exclusions/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:31:22Z">2026-12-28T04:31:22Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7c763621fb371c60fe51cfb4f5d22d4fc57308bb0fb3a8e1dca6ddc101f37ffe</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
