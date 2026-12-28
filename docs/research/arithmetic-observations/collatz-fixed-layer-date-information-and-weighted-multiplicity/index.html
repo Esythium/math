@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixed-layer date information and all-row weighted multiplicity · Esythium</title>
+<meta name="description" content="Current 复核多行真实整数重数界并改进末值门槛；固定低模层逐日读数也有定量日期熵，零奇偶熵时模 9、27 分别加强到 .76446K、.93198K。给全行逐日读数的加权重数及容错、正比例 Hamming 错误时的高度或回落检验。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-layer-date-information-and-weighted-multiplicity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Fixed-layer date information and all-row weighted multiplicity</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:04:05Z">2026-12-28T06:04:05Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核多行真实整数重数界并改进末值门槛；固定低模层逐日读数也有定量日期熵，零奇偶熵时模 9、27 分别加强到 .76446K、.93198K。给全行逐日读数的加权重数及容错、正比例 Hamming 错误时的高度或回落检验。</p>
+<h2>Assumptions</h2><p class="plain">同一假设逃逸正整数轨与原真窗逐项输入。经验熵为等概率实际始日所得整字的 Shannon 熵。普通二次前缀、半长跨度、固定层、逐日精度和零奇偶熵分支按各节分别使用。</p>
+<h2>Basis and argument</h2><p class="plain"># 多行重数独审与单行低层的日期信息
+
+复核对象为 前件研究记录。下文令 $\alpha=\lg3,\ K=\lceil\lg H\rceil$，$\lg$ 以 2 为底。讨论的轨道始终是同一条假定逃逸的正整数快捷 Collatz 轨道。重置、读数与原稿相同。本文所称经验熵是从实际起点等概率抽取的**整个读数字**的 Shannon 熵，不是固定重置的一格熵或熵率。
+
+## 1　审查结论及加强
+
+原稿第 1–8 节的主要结论成立，包括末值门槛、对普通二次前缀的多数行结论、事后选字典的高度代价以及按段内最小值选带的推广。第 2 节给出比原门槛更直接的解码和常数改进，第 3 节列出量词和逐步核验。第 4 节起另给三项加强。
+
+* **固定低层也有定量日期信息。** 在原稿第 8 节普通前缀二次高度、半长跨度 $n=\lceil K/\alpha\rceil$ 下，仍在各个始日分别选择实际重置。若每天读取该行 $R\bmod 3^h$，$h$ 为固定正整数，则每一行都有下表的经验熵下界。各数乘 $K$，对充分大的前缀成立。最后一列只在所用前缀的间隔奇偶极限熵率为零时使用。
+
+|读数|无额外熵假设|另有间隔奇偶零熵|
+|---|---:|---:|
+|模 3|.05004|.37087|
+|模 9|.25836|.70047|
+|模 27|.33285|.86858|
+|模 81|.35684|.94546|
+|模 243|.36474|.97822|
+
+  模 3 这一行还可换成每隔 $d$ 个奇日只读一次模 $3^d$，末日补读，$d\ge1$ 任意固定，或 $d\to\infty,\ d=o(K)$。两种方式读入总三元位数均为 $n+o(K)$，仍给无额外熵假设一栏的 $.05004K$。表中的下界无需给第二行、商或真实日历作为读数。第 7 节把最后一列模 9 和模 27 分别提高到 $.76446$ 和 $.93198$，还给出允许正比例 Hamming 误差时的高度或回落判据。
+* **保留逐日读数即可去掉坏行预算。** 若 $h\to\infty,\ h=o(K)$，对每个保留始日、每一行可同时得到原稿的加权重数界，仍可容许 $o(1)$ 比例的字母错误。这里取逐日读数，不声称在原稿稀疏网格上也去掉了坏行预算。关键是任意平稳极限内，给定当日三进模数单位和相邻两枚全塔读数，正整数间隔与进位几乎处处唯一。证明不要求 Haar 分布或独立性，也不用子空间定理。
+
+* **允许逐点截短精度时，普通二次前缀能进一步缩短。** 第 9 节取预定行号、由采样端按当天的实际模数决定精度。在只跨 $\lceil K/(2\alpha)\rceil$ 个奇日的段上，每个预定行仍有 $K-O(\lg K)$ 位的保留集经验熵，单个模数比所读取的三幂至少大 $2^{K/5}$ 倍。日程依赖间隔，需采用原稿线性精度档的子空间定理。若要求固定精度，可以按段内最小高度重选行号，跨度比例也可任意接近四分之一。
+
+## 2　末商和末余数可以平行恢复
+
+在一段长 $n$ 的奇日历上，假设各分段的 $G,D,B,F$ 与初始模数指数已知。合成后继续以 $G,D,B,F$ 表示全段的对应参数。$M_0=2^{m_0}$，$M_n=2^{m_n}$。由原稿 (3) 直接得
+$$
+ \begin{aligned}
+ Q_n&amp;\equiv 2^{-D} F\pmod{3^n},\\
+ R_n&amp;\equiv 2^{-G}\big(3^n R_0+B-M_0F\big)\pmod{3^{n+h}} .
+ \end{aligned} \tag{1}
+$$
+第二式只用到 $R_0\bmod3^h$。故无需先倒推 $Q_0$，也无需把 $X_0$ 本身当成已知。若首个完好读数位于 $t&gt;0$，在第二式中改用从 $t$ 起的合成式，则得 $R_n\bmod3^{n-t+h}$，补 $t$ 枚三元位即可。
+
+原稿 (1) 给 $Q_n&lt;2^{r+11}$ 及 $M_n\le 2^{10-r}X_n$。因此 $\alpha n\ge r+11$ 并且 $X_n\le 2^{r-10}3^{n+h}$ 已足以唯一恢复末值。原稿多留一位余量有效。若不要求 $\alpha n\ge r+11$，同一解码记录下仍有
+$$
+ \#\{\text{可能的普通末值}\}
+       \le (1+2^{r+11}/3^n)(1+M_n/3^{n+h}).                        \tag{2}
+$$
+这是分别计 $Q_n,R_n$ 的代表数，二者乘积是上界。于是可在原稿的加权重数左边再乘 $\min(1,3^n/2^{r+11})$，得到不要求 $r$ 与 $\alpha n$ 次序的版本。这里仍需编码中涉及的初始指数大小上界，真窗和普通前缀原有的 $r=O(K)$ 足够。
+
+对文中的后置真实重置可再改进常数。段中 $C=Y/x$ 在首次跨阈后满足 $C\ge2^{-r-1}$，且 $C\le(1+o(1))2^{-r}$。前者由重置比值小于 $2^{r+1}$ 及 $C$ 单调不降得到。后者在真窗中用倒数尾界，在普通前缀中用原稿所取的低位余量。故
+$$
+  3X_j2^{-r}&lt;4Y_{t_j+1}&lt;M_j\le 8Y_{t_j+1}
+                 \le(12+o(1))X_j2^{-r}.                            \tag{3}
+$$
+这里 $4Y_{t_j+1}=6C_{t_j}X_j+2$ 且 $2^r/X_j=o(1)$。所以 $\alpha n\ge r-\alpha$ 已有 $Q_n&lt;3^n$。固定任意 $\varepsilon&gt;0$，对充分大窗口可把末值门槛换成
+$$
+                     \widetilde W_r=\frac{2^r3^{n+h}}{12+\varepsilon}.
+$$
+若只以原稿 (1) 为公理而不再使用真实参照关系，就用上面 $2^{r-10}3^{n+h}$ 的门槛即可。
+
+对原门槛 $W_r$，每份记录的末模数 $M_n$ 固定。若末商唯一，所有可能的末值均在同一长 $M_n$ 的半开区间内，且余数在同一模 $3^{n+h}$ 类。由 $M_n/3^{n+h}\le X_n/W_r$ 得这份记录的总权重至多
+$$
+        (1+M_n/3^{n+h})\min(1,3^{n+h}/M_n)\le2 .
+$$
+只有末商有多个可能时才需再乘式 (2) 的第一因子。所有末值按日期互异，因为假设逃逸排除了重复。整个推导没有把普通 Collatz 的逆映射当作单射。
+
+## 3　原稿逐步核验
+
+### 3.1　编码、坏指数及容错
+
+1. 分段截距是 $B=\sum_{t&lt;d}3^{d-1-t}2^{G_t}$，分段进位的合成权重应为 $2^{D_t}$ 而非 $2^{G_t}$，原稿正确。上界 $|F|\le3(4^d-3^d)$ 足够。两份候选差异给出原稿 (4)。一项为 0 时另一项由绝对大小也为 0，不需在剩余环上除以非单位。
+2. 两个坏指数 $m_2&gt;m_1$ 相消后是 $2^\Delta u_2v_1\equiv u_1v_2$。若 $\Delta\le h/2$，两边绝对值之和小于 $2^{h/2+2s+1}&lt;3^h$，故是整数等式。$\Delta\le2s$ 后再把位号误差 $\pm10$ 加回去，得到每段首的计数 (6)，不需要行号单调。
+3. 对 $\Delta\le Ch$ 的定比分离，取 $x=2^\Delta u_2v_1,\ y=u_1v_2$，无穷处的 $|xy|$ 与 2 处乘积抵消 $2^\Delta$，3 处给 $3^{-h}$。约去公因子的方向、$v_3(y)\le2s/\alpha$ 和固定直线上的 $x/y\to1$ 均正确。这里沿用 前件研究记录 说明的有理 $S$ 进子空间定理，不另证明该外部输入。在线性精度下将有界比值用于绝对指数时，要先把过高末值截到 $W_rH^2$。原稿第 6 节已作这一步，截断外总权至多 $1/H$。线性精度的多项式清单只枚举 $O(\lg K)$ 辅助比特，二维有界整数规划中矩阵系数的位长仍为 $O(K)$。
+4. 网格 $l=\lfloor\sqrt h\rfloor$，坏指数预算 $s=\lfloor h^{3/4}\rfloor$，坏行比例 $O(h^{-1/4})$，经一次按行 Markov 得坏段比例 $O(h^{-1/8})$。总间隔 $\le K h^{1/16}$ 后，$G_d&gt;s/2$ 的段数至多 $2Kh^{1/16}/s$，占比 $O(h^{-3/16})$。给定损坏比例上界 $\delta=o(1)$，改用 $A_h=\min(h^{1/16},\delta^{-1/2})$ 是必要的收紧之一，它避免要求 $\delta\lg h\to0$。当 $\delta=0$ 按原定义。坏段全部 $u$ 个间隔的正数组合数不超过 $\binom{\lfloor K A_h\rfloor}{u}$，故确为 $2^{o(K)}$。若要求对一族事先不指定衰减速度的容错同时成立，需注意选出的删日集可以依赖所给 $\delta$，仍与字典无关。
+5. 自适应分段时，相邻两段总间隔和超过 $L$，从而 $q\le1+2\sum g/L$。定理 2 的慢增长版仍按日删除 $o(J)$ 行，非所有行保证。超长单项的内部间隔已由所给 $G_1$ 指定，只有有限种 $F=E$。其余坏段和受损段总长 $o(q)L=o(K)$，固定 $A$ 的组合费用合格。线性精度下 $q=O(1)$，只允许精确匹配。该稿对这些情况分别作了说明。
+
+### 3.2　普通前缀与字典量词
+
+* 在 $H$ 个普通奇日中，值低于 $2^{K-w}$ 的总数至多 $2^{K-w}$。与低值相交的长度 $n$ 段至多 $(n+1)2^{K-w}=o(H)$，因为 $w=\lceil\sqrt{Kh}\rceil$。$X_i/Y_{t_i}^{(s)}$ 随重置日不要求单调，邻项比不超过 2 和初始值不足阈值就足以保证首次跨阈的范围。参照相对变化为 $O(K2^{-w})$，时钟在段内逐步增量为 1 或 2。把第 3 节的指数带宽从 $K$ 换成 $w$ 时，$w/h\to\infty$，两档坏行计数均成立。
+* 原稿 §8.1 的 $L_i$ 若由某个段内低值决定，取达到最小值的 $j$，则 $X_{i+n}&lt;2^{L_i+1+n}$。于是 $M_{i+n}\le2^{n+v+11}&lt;3^{n+h}$，因为 $v=o(K), n\asymp K$ 且 $\alpha&gt;1$。此时不须再乘可能很大的 $H^{2p}/W_{r_i(v)}$，每份解码记录直接给唯一末值。记录 $L_i$ 代价 $O(\lg K)$。$P&lt;1$ 的普通前缀峰值假设已和正整数互异冲突，半长推广在这一段自然真空成立。
+* 对 $H^\beta$ 个模板，在 $X_{i+n}\le W_r H^{1-\beta-\epsilon}$ 下，每个命中至少有 $H^{-(1-\beta-\epsilon)}$ 权重。定理内取 $0&lt;\epsilon&lt;1-\beta$，小数指数完全正确。若应用中写任意 $\epsilon&gt;0$，可先对更小的正数证明再放宽。对全部 $O(K)$ 行取并仍为 $o(H)$。$W_r=H^{2+o(1)}$ 时，常数次幂的严格下界用部分 $\epsilon$ 吸收 $o(1)$ 即可。事后选择模板得到的共用例外集允许依赖整份字典，不是对所有可能字典共用。
+* 对单字按实际末值加权，用算术几何均值即得经验熵和平均正对数高度的互补式。若每个保留日只有 $o(J)$ 行例外，交换求和再用一次 Markov，可使除 $o(J)$ 行外每行只删 $o(H)$ 日。峰值在 $H^{2+o(1)}$ 内时，每个被保留日期的权重至少 $H^{-o(1)}$，所以保留集上每行最大字概率至多 $H^{-1+o(1)}$。全体日期上保证的是 Shannon 熵，不能把未经删日的最大概率也直接写成同样上界。起点不合法时以固定标识补全，各行都仍是同一均匀起点的确定函数，故联合熵至多 $\lg H$。
+
+
+## 4　用商的低三元位倒推整段进位
+
+接下来允许精度 $h=1,2,\ldots$ 为固定数。普通前缀仍取 $n=\lceil K/\alpha\rceil$，$w=\lceil\sqrt{Kh}\rceil$，$K-3w\le r\le K-2w$，按每个始日首次跨阈后固定该行。照旧删去段内有 $X_j&lt;2^{K-w}$ 的始日，代价 $o(H)$，与行号、字典无关。各段内 $M_{\min}\ge2^{w-11}$。下述商倒推也适用于原稿的最后退出真窗。
+
+### 4.1　时钟的记录
+
+在上述两种窗口内，$d_j$ 在所取长段上可用 $o(K)$ 位准确记录。要用到真实重置的相位公式，单有原稿 (1) 的有界偏差不自动说明这点。由真实公式，累计时钟可写成
+$$
+  D_t=\lfloor\theta+t\alpha+\epsilon_t\rfloor,\quad
+ 0\le\theta&lt;1,\quad \epsilon_0=0,\quad \max_{t\le n}|\epsilon_t|=o(1).
+$$
+例如普通前缀的总误差为 $O(K2^{-w})$。忽略 $\epsilon$ 时，$n+1$ 种相位片已经足够。发生错误必须在 $\theta+t\alpha$ 距整数 $o(1)$ 的位置，均匀只有 $o(K)$ 个。固定任意 $l$，同一段 $l$ 个连续位置中的圆周距离有与始相无关的正下界，故充分大后每段至多一个，最后送 $l$ 趋于无穷。把例外位置按子集和每处修正符号记录即可。
+
+### 4.2　每个锚点只给 $Q\bmod3^d$
+
+取 $d\ge1$，可为固定数也可缓慢增长，$d=o(K)$。在相对奇日 $0,d,2d,\ldots$ 和 $n$ 设置锚点。稀疏读数版本取 $h=d$，密集读数版本取 $d=1$，$h\ge1$。设各锚点的 $Q_j\bmod3^d$ 已知。对相邻锚点之间的每一段，只求合成进位
+$$
+             F=2^{D}Q_{\rm 右}-3^{\rm 段长}Q_{\rm 左}.
+$$
+下面证明即使未知真实间隔和模数大小，所有这些普通整数的联合可能数也至多 $2^{o(K)}$。当 $d=1$，这正是全部 $E_j$。
+
+记 $U_j=R_j/M_j\in[0,1)$。真式给
+$$
+        2^{d_j}(Q_{j+1}+U_{j+1})=3(Q_j+U_j)+M_j^{-1}.              \tag{4}
+$$
+将若干相邻锚点段从右向左分块，每块至多 $L=d\lfloor(K/d)^{1/4}\rfloor$ 个奇日，除首尾外取满。则 $L=o(K)$，$L\to\infty$，$L=o(w)$。设块右端为 $b$。对于距此端 $t$ 的锚点，令 $D_t=\sum_{j=b-t}^{b-1}d_j$。由式 (4) 得
+$$
+ Q_{b-t}+U_{b-t}=\frac{2^{D_t}}{3^t}(Q_b+U_b-\beta_t),\qquad
+ \beta_t=\sum_{j=b-t}^{b-1}\frac{3^{b-1-j}}
+                  {2^{\sum_{v=j}^{b-1}d_v}M_j}.                     \tag{5}
+$$
+$\beta_t$ 随 $t$ 单调不降，且由时钟偏差和 $M_{\min}$，有 $0\le\beta_t\le4L/M_{\min}&lt;\delta=2^{-3L}$。不可直接在取整前删去这项。
+
+把 $U_b$ 限在一枚长 $\delta$ 的已知网格格内。定义
+$$
+                    A_t=\lfloor 2^{D_t}(U_b-\beta_t)\rfloor .
+$$
+整组 $A_t$ 至多 $L+2$ 种。因为所有分界都在 $2^{-2L}\mathbb Z$ 上，而 $U_b-\beta_t$ 落在同一长不超过 $2\delta$ 的短区间内。只有一个公共分界可能有影响。遇到它的那些 $t$，因 $\beta_t$ 单调，跨越该分界的判定只会改变一次。
+
+一旦指定这些 $A_t$，有准确的整数公式
+$$
+ Q_{b-t}=\left\lfloor\frac{2^{D_t}Q_b+A_t}{3^t}\right\rfloor .     \tag{6}
+$$
+从 $t=0$ 起按锚点顺序倒读。因相邻锚点间距至多 $d$，在当前 $t$ 时已知 $Q_b\bmod3^t$。把 $Q_b$ 增加 $c3^t$ 使式 (6) 增加 $c2^{D_t}$，故由已知的 $Q_{b-t}\bmod3^d$ 唯一确定 $Q_b\bmod3^{t+d}$。至块左端时，所有相邻锚点的 $F$ 都已确定。因为将 $Q_b$ 改变 $3^{\rm 块长}$ 的整数倍时，式 (6) 在各锚点的变化恰好在 $F$ 中相消。
+
+由式 (5)–(6)，给定这一路选择，块左端小数的可能范围直径至多 $8\delta$。具体地，$Q_b$ 的未定提升对实数式和整数式贡献同一整数，余下项的变化至多 $2\delta$ 乘 $2^{D_t}/3^t\le4$。所以交给下一块只需再指定至多 10 枚长 $\delta$ 的网格格之一。全段的辅助记录费用至多
+$$
+    3L+O\big((1+n/L)\lg(L+2)\big)=o(K).                           \tag{7}
+$$
+这里的 $U$ 网格信息只在重数证明中使用，未作为额外的实际输入。若只用真实固定段且已给出 $g,M_0$，同样的计算成立。
+
+### 4.3　从模 3 倒读高层间隔
+
+先看逐日读数。对给定 $h$，设 $L_h=2\cdot3^{h-1}$。定义每个间隔的两件辅助资料
+$$
+          b_j=(g_j-1)\bmod2,\qquad
+          c_j=\lfloor(g_j-1)/L_h\rfloor.                          \tag{8}
+$$
+给定这些资料，加上按第 4.1 节编码的时钟、首个 $X_0\bmod3$ 与末日 $m_n$，可从 $R_j\bmod3^h$ 算出各 $Q_j\bmod3$。理由是 $X_{j+1}\equiv2^{-g_j}\bmod3$，而各 $m_j$ 的奇偶可由给定资料倒推。由第 4.2 节，另付 $o(K)$ 位即可得到一整列 $E_j$。
+
+现在取 $u_n=1$，向左记 $u_j=2^{-\sum_{t=j}^{n-1}g_t}\bmod3^h$。则 $u_j M_j=2^{m_n-\sum_{t=j}^{n-1}d_t}$，右边已知。由原始余数递推，
+$$
+             u_j=\frac{R_{j+1}u_{j+1}
+                    +2^{m_n-\sum_{t=j}^{n-1}d_t}E_j}{1+3R_j}
+                    \pmod{3^h}.                                  \tag{9}
+$$
+分母总是单位，故所有 $u_j$ 都能恢复。$u_{j+1}/u_j=2^{g_j}$ 给出 $g_j\bmod L_h$，再用 $c_j$ 就有真实间隔。该倒序公式在 $3\mid R_{j+1}$ 时也成立。最后用式 (1) 计算末值。
+
+对每个固定的 $b,c$ 字及读数字，均有
+$$
+ \sum_{\text{同字的保留始日}}
+                \min(1,H^2/X_{i+n})\le 2^{o(K)}.                    \tag{10}
+$$
+只需处理 $X_{i+n}\le H^4$，其余总权至多 $1/H$。因而 $m_n=O(K)$，编码它只需 $O(\lg K)$ 位。$W_r=H^{2+o(1)}$ 的差异吸收在右端。此处每个保留始日的**所有行**都成立，不再用坏指数删行。固定 $h$ 时，若只要求匹配原字到 $o(1)$ 的 Hamming 误差，先编码所有差异位置和真字母，共 $o(K)$ 位，结论不变。
+
+对稀疏读数，改为直接给出整段 $g$，并用 $d=o(K)$ 枚三元位给出 $X_0\bmod3^d$。各锚点的 $X_j,M_j\bmod3^d$ 因而已知，故可按第 4.2 节求全部跨段 $F$，而 $B$ 已由 $g$ 确定。仍得到式 (10)，其中“同字”指同一间隔字和同一稀疏读数字。传入 $o(1)$ 比例的错误时，每个字母只需 $O(d)$ 比特，费用仍为 $o(K)$。这个版本无需给定真实取样日程以外的奇日，因为网格完全预先固定。
+
+
+## 5　固定小模数的定量经验熵与字典判据
+
+令 $D=\alpha-1$。逐日观测 $R\bmod3^h$，$h$ 固定，把读数字写成 $C_r(i)$，隐藏资料为式 (8) 的 $(b^n,c^n)$。取 $0&lt;z&lt;1$，置
+$$
+ Z_h(z)=\frac{1+z}{1-z^{L_h}},\qquad
+ \lambda=\lg(1/z),\qquad
+ \kappa_h(z)=\lg Z_h(z)+\lambda D.
+$$
+由于 $b_j+L_h c_j\le g_j-1$，可以在每个隐字上放概率
+$$
+             \prod_{j=0}^{n-1}\frac{z^{b_j+L_h c_j}}{Z_h(z)}.
+$$
+把式 (10) 乘相应概率再求和，记 $G=\sum_{t=i}^{i+n-1}g_t$。真实连乘给
+$$
+ G-n=nD+\lg(X_i/X_{i+n})+o(1)
+$$
+且误差在保留段上一致。因此对每一行、每一个给定模板 $y$，有
+$$
+ \boxed{\displaystyle
+ \sum_{\substack{i\ \text{保留}\\ C_r(i)\text{匹配 }y}}
+ \min(1,H^2/X_{i+n})(X_{i+n}/X_i)^\lambda
+             \le 2^{n\kappa_h(z)+o(K)} .}                           \tag{11}
+$$
+同样适用于稀疏网格版本，采用 $h=1$ 的 $\kappa_1$，对全间隔字以 $(1-z)z^{g-1}$ 作为单格参考律。无需把极少的极高末值另行乘上可能很大的漂移因子，因为式 (10) 在乘参考概率之前已对这部分作统一控制。
+
+### 5.1　正熵下界
+
+在全部保留日期上均匀抽样，用 $\mathsf H$ 表示对应的经验熵。若峰值在所取普通前缀上满足 $\max_{j&lt;H}X_j\le H^{2+o(1)}$，则
+$$
+ \begin{aligned}
+ \mathsf H(C_r)&amp;\ge K-\mathsf H(b^n,c^n)-o(K),\\
+ \mathsf H(b^n,c^n)&amp;\le n\kappa_h(z)+o(K).
+ \end{aligned}
+$$
+第一条由式 (10) 的单组最大重数给出。第二条是正权分布的编码上界，因为所有始日的平均总间隔至多 $n\alpha+o(K)$。确实，$\sum_{j&lt;H}g_j\le H\alpha+O(K)$ 来自正整数互异、$\sum 1/X_j=O(K)$ 和真连乘。所有间隔为正，去掉 $o(H)$ 个始日后上界仍成立。全体合法日期上保留同一熵主项，因可在知道是否保留后再算熵。于是
+$$
+      \mathsf H(C_r)\ge\left(1-\frac{\kappa_h(z)}{\alpha}\right)K-o(K).
+      \tag{12}
+$$
+也可直接对式 (11) 按字分组取几何均值。此时 $\sum_{i&lt;H-n}\lg(X_i/X_{i+n})$ 只剩首尾各 $n$ 个真实对数，除以 $H-n$ 后为 $o(K)$。
+
+若该普通前缀上的间隔奇偶字的平稳经验极限熵率为零，则 $\mathsf H(b^n)=o(K)$。按固定长度 $t$ 分块并对 $t$ 个错位平均，次可加性与熵的凹性把每格上界压到固定 $t$ 字的经验熵除以 $t$，两端损失 $O(t/n)$，删去少量日期对固定 $t$ 经验律无影响。先送 $H$ 再送 $t$ 趋于无穷即可。几何参考分布对 $c^n$ 给出
+$$
+ \mathsf H(C_r)\ge
+ \left(1-\frac{\Gamma(D/L_h)}{\alpha}\right)K-o(K),\qquad
+ \Gamma(x)=(1+x)\lg(1+x)-x\lg x .                                  \tag{13}
+$$
+第 1 节表中的第一列依次用 $z=.369070,.573191,.766411,.892073,.955188$，第二列用式 (13)。严格的有理数核查见第 8 节。
+
+### 5.2　小字典命中必须付出高度或者回落
+
+式 (11) 本身不需要二次峰值假设。令每一行的模板数至多 $H^\beta$，字典允许事后选定。对任意固定 $\epsilon&gt;0$，除了对全部行共用的 $o(H)$ 个日期外，任何行只要命中，就满足
+$$
+ \lg^+(X_{i+n}/H^2)+\lambda\lg(X_i/X_{i+n})
+        &gt; (1-\beta-\kappa_h(z)/\alpha-\epsilon)\lg H .               \tag{14}
+$$
+因为反向不等式给每个被计日期的权重下界，乘 $H^\beta$ 再对 $O(K)$ 行求并仍只覆盖 $H^{1-\epsilon+o(1)}$ 个日期。这里允许使用上一节说明的容错版。例外集可依赖于字典。
+
+特别取 $z=1/2$，则 $\lambda=1$，式 (14) 左边恰等于
+$$
+                     \lg\big(X_i/\min(X_{i+n},H^2)\big).
+$$
+因此，**只给一行的固定模 9 字典**，若模板数不超过 $H^\beta$，$\beta&lt;.24750$，可取任意 $0&lt;\delta&lt;.24750-\beta$。除 $o(H)$ 个日期外，命中即要求
+$$
+             X_i&gt;H^{2+\delta}\quad\text{或}\quad
+             X_{i+n}&lt;X_i H^{-\delta}.                              \tag{15}
+$$
+事实上 $\kappa_2(1/2)=\lg(32/21)+D$，$1-\kappa_2(1/2)/\alpha&gt;.24750$。同一判据对全部行同时成立，不要求多数行同时命中。它与原稿用增长精度得到的纯末值结论不同，这里还保留首末之间的回落代价。
+
+若已知二次峰值上界，取任意 $z$ 和 $0&lt;\delta&lt;(1-\beta-\kappa_h(z)/\alpha)/\lambda$，则每个非例外命中都迫使 $X_{i+n}&lt;X_i H^{-\delta}$。但任意一段的增长对数至多 $nD+o(K)$，总漂移的平均为 $o(K)$。故即使“命中”取全部允许行的并集，其日期比例上极限也至多
+$$
+                        \frac{D/\alpha}{D/\alpha+\delta}.          \tag{16}
+$$
+若缺少这样的字典压缩输入，上式不能自行推出二次峰值不可能。
+
+
+## 6　逐日读数时对所有行的初等排除
+
+以下给出独立于第 4 节的改进。用相邻两日的低三元位，不对实际商作分布假设。主张在任意一条允许的行上，若已知模数指数，除了密度趋于零的位置外，真实间隔可由相邻两枚读数恢复。这一局部主张需区分已知模数和未给模数两种情形。在编码中只给段首指数、时钟和少量例外，按已经恢复的前缀逐步算出当前模数即可。
+
+### 6.1　平稳极限里的障碍
+
+先解释为何不需要理想核。记 $U_j=R_j/M_j$，在三进意义下把 $M_j$ 看成单位。取真实段的平稳极限，实 $M_j$ 一致趋于无穷，故实数和三进等式分别是
+$$
+ 2^{d_j}U_{j+1}=3U_j-E_j,\qquad
+ 2^{g_j}R_{j+1}=1+3R_j-M_jE_j,\qquad
+ M_{j+1}=2^{d_j-g_j}M_j.
+$$
+另保留 $z_{j+1}=3z_j/2^{d_j}$，$1/4\le z_j\le4$。在实际段上令 $z_0=1$，由时钟偏差保证这一界。这里只需联合平稳性，不要求任何 Haar 边际。
+
+若给定 $M_j,R_j,R_{j+1}$ 还能以不同整数间隔、某个进位 $e\in[-3,2]$ 通过，则
+$$
+              (1+3R_j)/M_j\in\mathbb Q.                            \tag{17}
+$$
+若两个位置同时满足式 (17)，把真实递推合成，后文式 (19) 的正整数 $P_{ij}$ 迫使相应 $M_i$ 本身是有理数，于是 $R_i$ 也有理。所有位置的 $M,R$ 随即都可当作普通有理数。若式 (17) 有正概率，复现性使它在同一行上反复出现。又因有理对可数，可取某个固定有理对 $(M_i,R_i)$ 反复出现。将两条递推相减，有
+$$
+ \frac{R_{j+1}/M_{j+1}-U_{j+1}}{z_{j+1}}
+ -\frac{R_j/M_j-U_j}{z_j}=\frac1{3M_j z_j}.
+$$
+右边同号，且在固定 $M_i$ 的复现点绝对值有正下界，左侧对应的量在固定对的复现点保持有界，矛盾。故局部错误候选几乎处处不存在。此原理也适用于没有独立进位假设的平稳极限。为避免依赖从无限模型返还有限窗的紧性步骤，下面直接给出有限的计数证明。
+
+### 6.2　同一小段内有共同的有理数近似
+
+取充分大的 $h$，令
+$$
+ S=\lfloor h/32\rfloor,\qquad L=\lfloor(\lg h)/24\rfloor .
+$$
+设所考察段上 $M_j\ge2^{10L+20}$，时钟满足原稿 (1)。称位置 $i$ 有歧义，若 $g_i\le L$ 且另有 $1\le a\le L,\ a\ne g_i$，使
+$$
+        1+3R_i-2^a R_{i+1}\equiv M_i e\pmod{3^h}
+                \qquad(e\in\mathcal E=\{-3,-2,-1,0,1,2\}).
+$$
+为每一歧义任选一个见证。令 $\Delta=a-g_i$，$p=h-\lceil\log_3(3L)\rceil$。因为 $3^{v_3(1-2^\Delta)}\le3|\Delta|$，可得
+$$
+ (1+3R_i)/M_i\equiv c_i\pmod{3^p},\qquad
+ c_i=\frac{e-2^\Delta E_i}{1-2^\Delta}.                              \tag{18}
+$$
+$c_i$ 是三进单位，普通绝对值至多 9，约分后分母不超过 $2^L$。负指数先乘二幂即可。
+
+在总间隔不超过 $S$ 的小段内，任两歧义位置 $i&lt;j$，取 $t=j-i$，按原稿 (3) 用 $G,D,B,F$ 表示从 $i$ 到 $j$ 的参数。代入式 (18) 有
+$$
+ \begin{aligned}
+ M_i C_{ij}&amp;\equiv P_{ij}\pmod{3^p},\\
+ C_{ij}&amp;=2^D c_j-3^t c_i+3F,\\
+ P_{ij}&amp;=2^G+3B-3^t
+     =\sum_{\ell=1}^t3^{t-\ell}2^{G_\ell}&gt;0 .
+ \end{aligned}                                                     \tag{19}
+$$
+有 $P_{ij}\le3^t 2^G&lt;2^{3S}$。$C_{ij}$ 的公共分母可取至多 $2^{2L}$，分子绝对值至多 $2^{2S+2L+6}$。因 $P_{ij}\not\equiv0\bmod3^p$，$C_{ij}\ne0$，且
+$$
+  m_{ij}^*:=P_{ij}/C_{ij}
+       \equiv M_i\pmod{3^{p-\lceil3S/\alpha\rceil}} .
+$$
+这个有理数的分子分母绝对值至多 $2^{3S+2L+6}$，并且是三进单位。
+
+若至少有两个歧义，取最初一对定义 $M_i^*=m_{ij}^*$，沿真实间隔、时钟用 $M_{u+1}^*=2^{d_u-g_u}M_u^*$ 向后续位置推进。各处有理数分子分母绝对值至多 $2^{5S+2L+6}$，仍有同一精度的同余。在任何歧义对 $v&lt;w$ 的左端 $v$，有**普通有理数等式** $M_v^*=m_{vw}^*$。因为交叉乘积的差绝对值至多 $2^{8S+4L+13}&lt;3^{p-\lceil3S/\alpha\rceil}$，而且被右边模数整除。由此一段内所有歧义对都服从同一个有理模数序列。
+
+### 6.3　实数单调性限制相近歧义的个数
+
+在每个歧义位置定义
+$$
+ Y_i^*=(c_i-1/M_i^*)/3,\qquad
+ T_i=(Y_i^*-U_i)/z_i,\qquad U_i=R_i/M_i ,
+$$
+最后的 $U_i$ 用真实普通整数计算。把式 (19) 的同余替换成上一步得到的普通等式，可得
+$$
+ 2^D Y_j^*=3^tY_i^*+B/M_i^*-F,\qquad
+ 2^D U_j=3^t U_i+B/M_i-F .
+$$
+于是
+$$
+             T_j-T_i=\frac{B}{3^t z_i}
+                      \left(\frac1{M_i^*}-\frac1{M_i}\right).       \tag{20}
+$$
+整段的 $M_i^*/M_i$ 为同一常数，各次差同号。
+
+若某个歧义到其下一歧义的总间隔不超过 $L$，称它为近邻位置。此时式 (19) 的大小估计中可把 $S$ 改成 $L$，故 $|M_i^*|$ 与 $|1/M_i^*|$ 都不超过 $2^{5L+6}$，从而 $|T_i|\le2^{5L+10}$。又 $B\ge3^{t-1}$，$M_i\ge2^{10L+20}$，故这一跳的绝对值至少 $2^{-5L-11}$。以所有近邻位置上的 $T_i$ 排序，单调性迫使这类位置至多 $1+2^{10L+22}$ 个。其他有后继的歧义共同消耗总间隔，每次超过 $L$，故至多 $S/L$ 个。最后一处单独计入。
+
+按原稿第 5 节的贪心法把整段切成总间隔至多 $S$ 的小段，单个大于 $S$ 的间隔列为单段。设总间隔为 $G$，小段数至多 $1+2G/S$。$g_i&gt;L$ 的位置本来就至多 $G/L$。合并得
+$$
+ \#\{i:g_i&gt;L\ \text{或有歧义}\}
+ \le G/L+(1+2G/S)(2+S/L+2^{10L+22})
+                 \ll (G+h)/\lg h .                               \tag{21}
+$$
+最后一步用 $2^{10L}\le h^{10/24}=o(h/\lg h)$。本节的对数常数只为简化交叉乘积界，不以有限实例的效率为目标。
+
+### 6.4　日期重数与量词
+
+对于原稿真窗或普通前缀的增长精度版本，$M_{\min}\ge2^{10L+20}$ 自动成立。先看 $h=o(K)$，取任一固定的容错上界 $\delta=o(1)$，令
+$$
+ A_h=\min\big((\lg h)^{1/3},\delta^{-1/2}\big)
+$$
+并对 $\delta=0$ 取第一项。只删去 $G&gt;K A_h$ 的始日和普通前缀中触及低高度的始日，代价 $o(H)$。此后每个日期**保留全部行**，每行逐日读模 $3^h$。
+
+给定模板，先编码时钟和段首模数指数。过高末值按原稿权重截去，故 $m_0=O(K A_h)$。在式 (21) 标出的位置、以及与损坏读数相接的位置，直接给出真实间隔和 $E_i$，另给受损的首枚读数。特殊位置数
+$$
+           u/K\ll A_h/\lg h+\delta=o(1).
+$$
+位置子集、正间隔组合和有限进位的代价合计
+$$
+      \lg\binom{n}{u}+\lg\binom{\lfloor K A_h\rfloor}{u}
+                        +O(u+h+\lg K)=o(K).
+$$
+在其他位置，用已知前缀算出当前 $m_i$，把 $a=1,\ldots,L$ 逐个代入局部检验，唯一的间隔和进位就是真值。进位候选绝对值至多 3，模数为单位，充分大 $h$ 时无法有两个不同进位。由式 (1) 得到原稿 (7)、(10)、(11) 的逐日读数版本，均无需再按日删去 $o(J)$ 行。所有字典、经验熵和峰值代价推论也相应逐行成立。
+
+特别地，二次高度下存在同一 $H-o(H)$ 个始日的集合，对每个保留日期及**每一行**都适用重数证明。行号可预先指定，甚至每个始日可只选任一允许行。如果要在比较不同始日时把行号也隐去，对至多 $O(K)$ 种行号求并即可，费用仍为 $2^{o(K)}$。这和原稿的稀疏版互补，增加了每日读取。若改用线性精度并容许首枚损坏，可按原稿从第一枚完好读数起合成，补齐缺失的少量三元位。
+
+还有固定精度的一致渐近版本。先固定充分大的 $h$ 再取二次高度的长前缀。以全部保留始日平均，式 (21) 给特殊位置的平均比例 $\epsilon_h=O(1/\lg h)+o_H(1)$。位置表的平均费用至多 $nH_{\rm bin}(\epsilon_h)$，在这些位置上用几何分布给间隔编码，平均费用至多 $n\epsilon_h\Gamma((\alpha+o(1))/\epsilon_h)$，进位再加 $O(n\epsilon_h)$。因此对每个足够大的固定 $h$，
+$$
+ \liminf_{H\to\infty}\ \min_r \frac{\mathsf H(C_r)}K
+             \ge 1-O\!\left(\frac{\lg\lg h}{\lg h}\right).          \tag{22}
+$$
+式 (22) 和第 1 节小模数表都不涉及把 $h$ 与一条固定重置的时间极限互换。行是在每个始日按真实的首次跨阈规则重新选出的。
+
+
+## 7　从两段互异改进零奇偶熵常数，及允许正比例误差的检验
+
+### 7.1　零奇偶熵时再扣去中间层消耗
+
+第 5 节式 (13) 对 $h\ge2$ 还可加强。仍取普通二次高度和 $n=\lceil K/\alpha\rceil$。给定连续 $2n$ 个真实间隔，末值模 $3^{2n}$ 固定，峰值上界与普通整数互异给每字至多 $H^{o(1)}$ 个日期，故整字熵至少 $K-o(K)$。两个相邻的 $n$ 间隔字的始日样本只差 $O(n)$ 个边界，去掉 $o(H)$ 日也只会改变 $o(K)$ 位的经验熵，因为每组经验样本支撑不超过 $H$。由次可加性，单段 $g^n$ 的经验熵至少 $K/2-o(K)$。
+
+令 $L=3^{h-1}$，分解
+$$
+                  g=1+b+2a+2L c,\qquad 0\le a&lt;L .
+$$
+设 $\mu,\nu$ 为一个长度 $n$ 段中逐格 $a,c$ 的均值，再对所有保留日期平均。有 $\mu+L\nu\le D/2+o(1)$。在奇偶零熵假设下，任意固定 $0&lt;x,y&lt;1$ 都有
+$$
+ \alpha/2-o(1)
+ \le n^{-1}\mathsf H(g^n)
+ \le \lg\frac{1-x^L}{1-x}+\mu\lg(1/x)
+              -\lg(1-y)+\nu\lg(1/y)+o(1).                           \tag{23}
+$$
+这是两份几何参考律和 $b^n$ 仅需 $o(K)$ 位的结果。下表每行都有 $\lg(1/x)-\lg(1/y)/L&gt;0$，把 $\mu$ 换成 $\mu_0$、$\nu$ 换成 $(D/2-\mu_0)/L$ 后，右侧常数仍严格小于 $\alpha/2$。因此充分大时 $\mu&gt;\mu_0$，相应的 $c^n$ 熵率费用至多 $\Gamma((D/2-\mu_0)/L)+o(1)$。
+
+|读数|$x$|$y$|$\mu_0$|每行 $\mathsf H(C_r)/K$ 的严格下界|
+|---|---:|---:|---:|---:|
+|模 9|.077167|.065491|.08224|.76446|
+|模 27|.141388|.014002|.16467|.93198|
+|模 81|.160440|.003741|.19110|.97748|
+|模 243|.166562|.001142|.19985|.99190|
+
+该表只需两段的正整数重数，不依赖其他稿对 $h(g\bmod6)$ 的精细门槛。
+
+### 7.2　模板近似的实测含义
+
+在上述二次前缀上，可以给每行任意 $H^{o(1)}$ 个模板，在每个开始日期事后挑出所有允许行和各自模板中距离最小的一对。令 $\bar e$ 为这一最小归一化 Hamming 误差在全部合法始日的平均值。仍有如下必要条件。
+
+|读数|无额外熵假设|另有间隔奇偶零熵|
+|---|---:|---:|
+|模 3|$\bar e&gt;.00851$|$\bar e&gt;.10455$|
+|模 9|$\bar e&gt;.04631$|$\bar e&gt;.17837$|
+|模 27|$\bar e&gt;.05068$|$\bar e&gt;.17291$|
+
+证明是先选择最近的一对。前述式 (10) 对任意同字集合都成立，把所有可能的行号取并仅增加 $O(K)$ 倍，故所选读数字的经验熵仍有第 5 节或本节的相应下界。另一方面，给出所选行号、模板号、错误位置和错误字母，按熵的凹性，总费用至多
+$$
+          o(K)+(n+1)\big[H_{\rm bin}(\bar e)+\bar e\lg(3^h-1)\big].
+$$
+若 $\bar e$ 不超过表中相应数值，这个上界严格低于已证下界。删去 $o(H)$ 日时可直接按条件熵把下界扩展到全部日期。因此即使允许事后选行、事后挑模板，表中数值仍然有效。
+
+下面给一条**无需预设高度**的正比例误差版本。逐日模 9 的各行各给 $H^{o(1)}$ 个模板，允许每个模板有 $4\%$ 的字母错误。把 Hamming 球展开为准确模板，总字典指数至多
+$$
+                  \frac{H_{\rm bin}(.04)+.04\lg8}{\alpha}+o(1)
+                         &lt; .228581+o(1).
+$$
+用式 (15)，除 $o(H)$ 个共用例外始日外，每个有任一行命中的始日都要求
+$$
+                  X_i&gt;H^{2.0189}\quad\text{或}\quad
+                  X_{i+n}&lt;X_i H^{-.0189}.                          \tag{24}
+$$
+故若 $1-o(1)$ 比例的日期都能由某个行模板在 $4\%$ 误差内近似，则至少 $(.04871-o(1))H$ 个日期有 $X_i&gt;H^{2.0189}$。确实，余下的低值命中日各回落 $.0189K+O(1)$ 位，而每个其他日期最多上升 $(D/\alpha)K+O(1)$ 位。所有段总回落的上界由前 $n$ 个位置的对数和控制，为 $O(K^2)$，不需要限制末端高度。故高值比例下极限至少为 $.0189/(.0189+D/\alpha)&gt;.04871$。
+
+同理逐日模 3，取 $z=.369070$ 并允许 $.4\%$ 误差。式 (14) 的 $\lambda&gt;1$，故当 $X_{i+n}\ge H^2$ 时左边不超过 $\lambda\lg(X_i/H^2)$，否则等于 $\lambda\lg(X_i/X_{i+n})$。可把式 (24) 内的 $.0189$ 换成 $.0165$，高值比例界换成 $.04279$。这些都是给定模板近似后的条件性结果，没有假设该近似事实已经得到。
+
+## 8　算术核验与边界
+
+在本目录运行 rrmc-check.py。
+
+~~~powershell
+py -3.11 -I -B rrmc-check.py
+~~~
+
+数值界由有理数估计。将待算的正有理数按二幂约化到 $[1,2)$，再用宽 $10^{-18}$ 的有理区间包围，以 $t=(x-1)/(x+1)$ 的奇次幂正项级数和几何尾估计自然对数。脚本另在对齐二幂截断上测试 1848 个整数段和 31416 步倒推，覆盖步长 1–8、整除和非整除的末端，并以 9360 组有理输入核对式 (19)–(20)。这些检查只验证有限算术。子空间定理仅在复审原稿的稀疏结论时作为外部输入，第 4–7 节的新增结果不用该定理。全文没有从假设逃逸的必要条件推出反例存在，也没有证明固定重置模 3 的熵率为正。
+
+### rrmc-check.py
+
+```python
+&quot;&quot;&quot;Integer/rational checks for rt-rows-many-check. Pure standard library.&quot;&quot;&quot;
+from fractions import Fraction as F
+from itertools import product
+from random import Random
+assert __debug__
+def ln(x, k=28):
+    assert 1&lt;=x&lt;3
+    z=(x-1)/(x+1)
+    v=2*sum(z**j/j for j in range(1,2*k,2))
+    return v, v+2*z**(2*k+1)/((2*k+1)*(1-z*z))
+l2,u2=ln(F(2))
+def lg(x):
+    x=F(x); assert x&gt;0
+    a=x.numerator.bit_length()-x.denominator.bit_length()
+    t=x*F(2)**(-a)
+    if t&lt;1:a-=1;t*=2
+    Q=10**18
+    k=(Q*t.numerator)//t.denominator
+    u=ln(F(k,Q))[0]/u2
+    v=ln(F(k+1,Q))[1]/l2
+    return a+u,a+v
+def constants():
+    al,au=lg(3);D=au-1
+    for h,z,c,e in [(1,&#x27;.369070&#x27;,&#x27;.05004&#x27;,&#x27;.37087&#x27;),
+                    (2,&#x27;.573191&#x27;,&#x27;.25836&#x27;,&#x27;.70047&#x27;),
+                    (3,&#x27;.766411&#x27;,&#x27;.33285&#x27;,&#x27;.86858&#x27;),
+                    (4,&#x27;.892073&#x27;,&#x27;.35684&#x27;,&#x27;.94546&#x27;),
+                    (5,&#x27;.955188&#x27;,&#x27;.36474&#x27;,&#x27;.97822&#x27;)]:
+        z=F(z);n=2*3**(h-1)
+        u=D/n
+        x=1-(lg((1+z)/(1-z**n))[1]+D*lg(1/z)[1])/al
+        y=1-((1+u)*lg(1+u)[1]+u*lg(1/u)[1])/al
+        assert x&gt;F(c) and y&gt;F(e)
+        print(h,float(x),float(y))
+    w=1-(lg(F(32,21))[1]+D)/al
+    assert w&gt;F(&#x27;.24750&#x27;)
+    print(&#x27;dictionary&#x27;,float(w))
+def verify_blocks():
+    rng=Random(931117)
+    total=0; block=0
+    for stride in range(1,9):
+        for n in range(1,34):
+            for _ in range(7):
+                xs=[(1&lt;&lt;400)+rng.getrandbits(399)|1]
+                g=[]
+                for j in range(n):
+                    y=3*xs[-1]+1
+                    t=(y&amp;-y).bit_length()-1
+                    xs.append(y&gt;&gt;t);g.append(t)
+                # Ordinary integers and a deterministic aligned dyadic modulus.
+                ms=[x.bit_length()-1-120 for x in xs]
+                M=[1&lt;&lt;t for t in ms]
+                Q=[x//m for x,m in zip(xs,M)]
+                R=[x%m for x,m in zip(xs,M)]
+                d=[m+g0-p for p,m,g0 in zip(ms,ms[1:],g)]
+                assert all(t in (1,2) for t in d)
+                E=[(q1&lt;&lt;dd)-3*q for q,q1,dd in zip(Q,Q[1:],d)]
+                assert all(-3&lt;=e&lt;=2 for e in E)
+                anch=list(range(0,n,stride))+[n]
+                # Lift the last quotient with only low residues at the anchors
+                # and the prescribed short floors A_t in the proof.
+                u=F(R[n],M[n]); qn=0
+                A={};previous=F(0)
+                for i in anch[::-1]:
+                    t=n-i;D=sum(d[i:]);G=sum(g[i:])
+                    B=sum(3**(n-j-1)&lt;&lt;sum(g[i:j]) for j in range(i,n))
+                    beta=F(B,(1&lt;&lt;D)*M[i])
+                    assert previous&lt;=beta
+                    previous=beta
+                    a=int(((1&lt;&lt;D)*(u-beta))//1)
+                    A[i]=a
+                    low=qn%3**t
+                    c=((Q[i]-(((low&lt;&lt;D)+a)//3**t))*pow(1&lt;&lt;D,-1,3**stride))%3**stride
+                    qn=low+c*3**t
+                    assert qn==Q[n]%3**(t+stride)
+                    assert (1&lt;&lt;G)*xs[n]==3**t*xs[i]+B
+                lifted={i:((qn&lt;&lt;sum(d[i:]))+A[i])//3**(n-i) for i in anch}
+                for i,j in zip(anch,anch[1:]):
+                    F1=(Q[j]&lt;&lt;sum(d[i:j]))-3**(j-i)*Q[i]
+                    F2=(lifted[j]&lt;&lt;sum(d[i:j]))-3**(j-i)*lifted[i]
+                    assert F1==F2
+                h=stride;m3=3**h
+                uu=1
+                for i in range(n-1,-1,-1):
+                    p=ms[n]-sum(d[i:])
+                    uu=((R[i+1]*uu+pow(2,p,m3)*E[i])*pow(1+3*R[i],-1,m3))%m3
+                    assert uu==pow(2,-sum(g[i:]),m3)
+                    total+=1
+                B=sum(3**(n-j-1)&lt;&lt;sum(g[:j]) for j in range(n))
+                F1=(Q[n]&lt;&lt;sum(d))-3**n*Q[0]
+                F2=sum((3**(n-j-1)*E[j])&lt;&lt;sum(d[:j]) for j in range(n))
+                assert F1==F2
+                P=3**(n+h)
+                y=pow(2,-sum(g),P)*(3**n*(R[0]%m3)+B-M[0]*F1)%P
+                assert y==R[n]%P
+                assert pow(2,-sum(d),3**n)*F1%3**n==Q[n]%3**n
+                block+=1
+    print(&#x27;reverse steps&#x27;,total,&#x27;blocks&#x27;,block)
+def verify_drift():
+    # No empirical assertion.  Create arbitrary rational shadows for Eq. (20).
+    tested=0
+    for t in range(1,5):
+        for g in product(range(1,5),repeat=t):
+            for ds in product((1,2),repeat=t):
+                G=sum(g);D=sum(ds)
+                B=sum(3**(t-1-i)&lt;&lt;sum(g[:i]) for i in range(t))
+                P=sum(3**(t-i)&lt;&lt;sum(g[:i]) for i in range(1,t+1))
+                assert P==(1&lt;&lt;G)+3*B-3**t
+                for c0,c1,E in [(F(7,3),F(-2,5),-8),(F(-3,7),F(5,2),8)]:
+                    C=(1&lt;&lt;D)*c1-3**t*c0+3*E
+                    if not C:continue
+                    m=P/C;m1=m*F(2)**(D-G)
+                    y0=(c0-1/m)/3
+                    y1=(c1-1/m1)/3
+                    assert y1*(1&lt;&lt;D)==3**t*y0+B/m-E
+                    M=1&lt;&lt;37;u0=F(1,3);z0=F(3,2);z1=z0*3**t/(1&lt;&lt;D)
+                    u1=(3**t*u0+F(B,M)-E)/(1&lt;&lt;D)
+                    assert (y1-u1)/z1-(y0-u0)/z0==B/(z0*3**t)*(1/m-F(1,M))
+                    tested+=1
+    print(&#x27;rational drifts&#x27;,tested)
+if __name__==&#x27;__main__&#x27;:
+    constants(); verify_blocks();verify_drift()
+
+def robust():
+    al,au=lg(3);D=au-1
+    def H(p):
+        p=F(p)
+        return p*lg(1/p)[1]+(1-p)*lg(1/(1-p))[1]
+    for L,x,y,t,v in [(3,&#x27;.077167&#x27;,&#x27;.065491&#x27;,&#x27;.08224&#x27;,&#x27;.76446&#x27;),
+                      (9,&#x27;.141388&#x27;,&#x27;.014002&#x27;,&#x27;.16467&#x27;,&#x27;.93198&#x27;),
+                      (27,&#x27;.160440&#x27;,&#x27;.003741&#x27;,&#x27;.19110&#x27;,&#x27;.97748&#x27;),
+                      (81,&#x27;.166562&#x27;,&#x27;.001142&#x27;,&#x27;.19985&#x27;,&#x27;.99190&#x27;)]:
+        x,y,t,v=map(F,(x,y,t,v))
+        n=(D/2-t)/L
+        assert lg(1/x)[0]&gt;lg(1/y)[1]/L
+        c=lg((1-x**L)/(1-x))[1]+t*lg(1/x)[1]+lg(1/(1-y))[1]+n*lg(1/y)[1]
+        assert c&lt;al/2
+        G=(1+n)*lg(1+n)[1]+n*lg(1/n)[1]
+        assert 1-G/al&gt;v
+        print(&#x27;refined&#x27;,L,float(al/2-c),float(1-G/al))
+    for h,a,b,c,e in [(1,&#x27;.00851&#x27;,&#x27;.05004&#x27;,&#x27;.10455&#x27;,&#x27;.37087&#x27;),
+                      (2,&#x27;.04631&#x27;,&#x27;.25836&#x27;,&#x27;.17837&#x27;,&#x27;.76446&#x27;),
+                      (3,&#x27;.05068&#x27;,&#x27;.33285&#x27;,&#x27;.17291&#x27;,&#x27;.93198&#x27;)]:
+        for p,rate in ((a,b),(c,e)):
+            assert H(p)+F(p)*lg(3**h-1)[1]&lt;al*F(rate)
+    r=(H(&#x27;.04&#x27;)+3*F(&#x27;.04&#x27;))/al
+    assert r&lt;F(&#x27;.228581&#x27;)
+    assert F(&#x27;.24750&#x27;)-r&gt;F(&#x27;.0189&#x27;)
+    v=F(&#x27;.0189&#x27;)
+    assert v/(v+D/al)&gt;F(&#x27;.04871&#x27;)
+    z=F(&#x27;.369070&#x27;)
+    r=(H(&#x27;.004&#x27;)+F(&#x27;.004&#x27;))/al
+    assert (F(&#x27;.05004&#x27;)-r)&gt;F(&#x27;.0165&#x27;)*lg(1/z)[1]
+    assert lg(1/z)[0]&gt;1
+    v=F(&#x27;.0165&#x27;)
+    assert v/(v+D/al)&gt;F(&#x27;.04279&#x27;)
+    print(&#x27;Hamming bounds passed&#x27;)
+if __name__==&#x27;__main__&#x27;:robust()
+
+```</p>
+<h2>Limitations</h2><p class="plain">逐日读数去坏行预算不意味着稀疏网格也可免费去除。有限算术核验仅验证整数式。新增推导待核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · inverse-problem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-many-sparse-rows-integer-multiplicity-and-half-span/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-many-sparse-rows-integer-multiplicity-and-half-span/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-precision-and-quarter-span-date-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-precision-and-quarter-span-date-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-read-refinements-and-polynomial-local-binary-window/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-read-refinements-and-polynomial-local-binary-window/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:04:05Z">2026-12-28T06:04:05Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1d51d1045164800c9c38bb49bba4d9d960248a574f47e96157c752fe9a3c9950</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

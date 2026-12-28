@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truncated reading precision and quarter-span date entropy · Esythium</title>
+<meta name="description" content="Current 普通多项式高度前缀中，预定行号的逐点截短精度或按段内最小值事后选带，均可用常数枚真正低于普通模数的读数获得近最大日期熵；二次高度的比例可达四分之一或任意接近四分之一。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-precision-and-quarter-span-date-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Truncated reading precision and quarter-span date entropy</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:04:05Z">2026-12-28T06:04:05Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">普通多项式高度前缀中，预定行号的逐点截短精度或按段内最小值事后选带，均可用常数枚真正低于普通模数的读数获得近最大日期熵；二次高度的比例可达四分之一或任意接近四分之一。</p>
+<h2>Assumptions</h2><p class="plain">沿前篇保留集和重数定义；每个阶段的线性精度与间隔辅助日程使用有理 S 进子空间定理，预定行号与事后重选行号必须区分。</p>
+<h2>Basis and argument</h2><p class="plain">## 9　若允许按当天实际模数截短，普通前缀的跨度可再缩短
+
+这是一种改变精度规则的加强。选定的**位号可以事先固定**，每一处读取的精度根据当天的实际模数大小截短。若只愿读同一固定精度，也可用后面的第 9.3 节。两者仍沿用原稿线性精度版的跨段编码及子空间定理输入。
+
+### 9.1　起点少读的位数由经过的奇日数补回
+
+设一段的首末模数指数分别是 $m_0,m_n$，$G,D$ 为总间隔和时钟增量。由
+$$
+ m_n=m_0+D-G,\qquad D\le\alpha n+2,\qquad G\ge n
+$$
+可知，只要首枚三元精度 $h_0$ 满足
+$$
+                         m_0-\alpha h_0\le n-2,                     \tag{25}
+$$
+就自动有 $M_n\le3^{n+h_0}$。于是式 (1) 在末商已确定后，直接给出唯一末值。换言之，首枚不需要精确读到普通整数余数，仍可以少读接近 $n$ 个二进位。这一步不要求知道段内最低高度。
+
+### 9.2　按当前模数截短精度
+
+取固定 $0&lt;p&lt;1$，在普通前 $H$ 个奇日中跨
+$$
+ n=\lceil pK/\alpha\rceil,\qquad r=\lfloor pK\rfloor-12 .
+$$
+也可取 $pK-o(K)\le r\le \lfloor pK\rfloor-12$ 的任一行。预先固定这样的行号带。按原稿方法只删去触及 $X_j&lt;2^{K-\lceil\sqrt K\rceil}$ 的段，共 $o(H)$ 个始日。在每个始日照原规则首次跨阈重置。因 $p&lt;1$，真实段中所有 $m_j\ge(1-p)K-o(K)$。取固定
+$$
+     0&lt;\lambda&lt;\min(1-p,p/\alpha),\qquad
+     h_{\max}=\lceil\eta K\rceil,\qquad \eta&gt;0 .
+$$
+在需读的位置 $j$，只读
+$$
+ h_j=\min\left(h_{\max},\left\lfloor\frac{m_j-\lambda K}{\alpha}
+                                     \right\rfloor\right)
+              \quad\text{枚低三元位}.                              \tag{26}
+$$
+即使把精度数值在传入时也一并记录，常数枚读数合计只额外花 $O(\lg K)$ 位。各处 $h_j$ 有同一个正的线性下界。且
+$$
+                 3^{h_j}/M_j\le 2^{-\lambda K}
+$$
+对所有这些读数都成立，不会在低高度处变成完整普通余数。采样者要能看到当天的模数指数，解码者不需读取原始高度。
+
+对总间隔 $G\le AK$ 的始日用原稿定理 2 的常数段日程。取统一的线性下界 $h_{\min}$ 代入原稿的坏指数预算 $s$，每段两端均先使用低 $h_{\min}$ 层解出 $B,F$。若计数的末值 $\le W_r H^2$，其中
+$$
+                     W_r=2^{r-11}3^{n+h_{\max}},
+$$
+则所有 $m_j=O_A(K)$，又有统一的正线性下界，故原稿的绝对排除和多项式辅助记录都适用。最后只用**首枚**的实际精度 $h_0$ 代入式 (1)。若首枚达到 $h_{\max}$，用原权重。若首枚按模数截短，则 $m_0-\alpha h_0&lt;\lambda K+\alpha\le n-2$，用式 (25) 直接得唯一末值。超出截断范围的总权至多 $1/H$。故对每一行、每个适用的确切读数字都有
+$$
+ \boxed{\displaystyle
+       \sum_{i : \ C_r(i)=y}\min(1,W_r/X_{i+n})\le K^{O_{A,p,\eta,\lambda}(1)} .} \tag{27}
+$$
+求和在上述保留的始日里。这个结论逐行成立，不需要再删日期对应的某些行。允许隐去精度数值时只需再对多项式个精度表取并，但采样端仍按式 (26) 读取。
+
+若普通前缀的峰值至多 $H^{P+o(1)}$，取 $2p+\alpha\eta&gt;P$，并取充分大固定 $A$。所有合法段的间隔和自动至多 $AK$，末值也低于 $W_r$。故每个预定行在 $H-o(H)$ 个共用始日上，只用常数枚真正低于各自普通模数的读数，就把任何准确模板的重数压到 $K^{O(1)}$，给出 $K-O(\lg K)$ 位经验熵。这里常数段日程依赖间隔，日程的额外描述仍只有 $O(\lg K)$ 位。
+
+二次上界有一个具体特例。取 $p=1/2$，$\lambda=1/5$，$\eta=1.01/\alpha$。跨度为 $\lceil K/(2\alpha)\rceil$，约为仅靠末值三进同余所需跨度的**四分之一**。每次读数最多约 $1.01K$ 个二进位，并且普通模数至少是实际读模数的 $2^{K/5}$ 倍。给任意固定 $p&gt;0$ 足够小并相应加大精度上限，跨度比例还可继续缩短。这里没有把 $p\downarrow0$ 与 $H\to\infty$ 互换，也没有让每枚精度保持次线性。
+
+### 9.3　固定线性精度，按段内最小高度选带
+
+这一版本每个读数都用同样的精度，改为事后按段内最低高度选位号。记 $p&gt;0,\ 0&lt;q&lt;1$ 固定，取 $n=\lceil pK/\alpha\rceil$，$h=\lceil qK/\alpha\rceil$。仍先删去触及 $X_j&lt;2^{K-\lceil\sqrt K\rceil}$ 的段。记 $\ell_i=\min_{i\le j\le i+n}\lfloor\lg X_j\rfloor$，取
+$$
+ 0&lt;\lambda&lt;\min(1-q,(\alpha-1)p/\alpha),\qquad
+ r_i=\min\big(\lfloor pK\rfloor-12,\ 
+                   \ell_i-\lceil\alpha h+\lambda K\rceil\big).
+ \tag{28}
+$$
+$r_i$ 有统一正线性下界，且每个 $m_j\ge\alpha h+\lambda K-10$。所以普通模数与读模数相隔指数级。位号只用 $O(\lg K)$ 位记录，首次跨阈重置的相位估计与原稿 §8.1 相同。若式 (28) 取第一项，原来的末值门槛为 $H^{2p+q+o(1)}$。若取第二项，最低高度日到末日至多增长 $2^n$ 倍，于是
+$$
+                 m_n\le n+\alpha h+\lambda K+12&lt;\alpha(n+h).
+$$
+第二类逐记录直接恢复唯一末值。因此把式 (27) 中的门槛换成 $2^{\lfloor pK\rfloor-23}3^{n+h}$，对这一按最小高度选位号的行也成立。用子空间定理时仍先把权重极小的末值截去。
+
+特别地，对普通二次前缀，任何固定 $1/2&lt;p&lt;1$ 都可选 $2-2p&lt;q&lt;1$。跨度比例 $p/2$ 可任意接近四分之一，单次精度保持固定且严格小于普通模数。行号则按式 (28) 在每个始日重选。若原稿要求事先固定行号、事先固定精度、同时保证所有低高度日期都保留指数级未读部分，则不能直接用此节或第 9.2 节声称四分之一结论。</p>
+<h2>Limitations</h2><p class="plain">不能同时声称预定行号、固定精度和四分之一跨度；取样精度依赖所列参数，新增证明尚待审查。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · inverse-problem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-layer-date-information-and-weighted-multiplicity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-layer-date-information-and-weighted-multiplicity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-many-sparse-rows-integer-multiplicity-and-half-span/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-many-sparse-rows-integer-multiplicity-and-half-span/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-read-refinements-and-polynomial-local-binary-window/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-read-refinements-and-polynomial-local-binary-window/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:04:05Z">2026-12-28T06:04:05Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c3218b1a0266e13c417c7d6257c210497863a1d7b6943058d429a8b3cd75e14a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

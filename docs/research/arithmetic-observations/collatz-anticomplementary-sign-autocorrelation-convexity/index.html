@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anticomplementary sign autocorrelation and convexity tests · Esythium</title>
+<meta name="description" content="Current 推导双端符号错位自相关的净重合下界，完全失察时任一移位均有非零滞后 |B_j|≥13；给远距离重合、整数平方和障碍及离散凸性蕴含 Q₁=D 的确定性判据，另构造每个非零有向差至多四次的稠密差集无穷族。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-autocorrelation-convexity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Anticomplementary sign autocorrelation and convexity tests</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:04:05Z">2026-12-28T06:04:05Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">推导双端符号错位自相关的净重合下界，完全失察时任一移位均有非零滞后 |B_j|≥13；给远距离重合、整数平方和障碍及离散凸性蕴含 Q₁=D 的确定性判据，另构造每个非零有向差至多四次的稠密差集无穷族。</p>
+<h2>Assumptions</h2><p class="plain">t≥2 为二幂，反周期符号 h_{i+t}=−h_i，D=4^t+3^t 及 J,J*、Q₁ 依正文定义。净重合按反绕变号；远滞后加强需 a=1、t≥256。</p>
+<h2>Basis and argument</h2><p class="plain"># 两日模板的错位自相关、整数平方分解与远距离重合
+
+令 $t\ge2$ 为二幂，$n=t/2$。设 $h_i\in\{\pm1\}$，$h_{i+t}=-h_i$。按符号稿记
+$$
+  D=4^t+3^t,\qquad J=\sum_{i&lt;t}h_i4^i3^{t-1-i},\qquad
+  J^*=\sum_{i&lt;t}h_i3^i4^{t-1-i},\qquad Q_1=D/(D,JJ^*).
+$$
+对任一 $1\le a&lt;t$，记
+$$
+   g_i=\frac{h_i-h_{i-a}}2,\qquad
+   B_j=\sum_{i&lt;t}g_i g_{i+j},\qquad
+   C_j=\sum_{i&lt;t}h_i h_{i+j}.
+$$
+所以 $B_0$ 是移位 $a$ 的错位数。$B_j$ 是两份错位集在相距 $j$ 处重合的带号计数，反绕时必须计入变号。以下均为确定性判据。
+
+* 如果 $D\mid JJ^*$，则对**每一个** $a$，
+$$
+                 \boxed{\max_{0&lt;j&lt;n}|B_j|\ge13.}                \tag{1}
+$$
+故只需找到一次移位，使所有非零滞后的净重合至多 12，就能否定完全失察。只看无符号错位集时，每个非零有向差的表示数至多 12 也足够。这不要求存在孤立差。第 7 节给出差位置最大间隔有绝对上界的无穷族。
+* 对 $a=1$ 的变号集，若 $t\ge256$，上述滞后可限定为
+$$
+       \boxed{ t/4-1-\lceil\log_{4/3} t\rceil\ \le j&lt;t/2.}       \tag{2}
+$$
+* 对任一 $a$，如果有一个奇数 $b$ 使 $B_0,B_b,\ldots,B_{nb}=0$ 在这段上非负且离散凸，则**直接有 $Q_1=D$**，不需先假定完全失察。这里末项本来就是零。第 3 节还给出完全失察时某个整数自相关不能表示成一类整数平方和的必要条件。$a$ 为奇数时它排除所有整数自相关之和。
+
+前两项之外，§5 给出可直接用在原符号自相关 $C_j$ 上的局部判据。本稿不解决任意错位分布的存在性。
+
+## 1　由错位恢复符号并同时保留两端
+
+用 $R=\mathbb Z[X]/(X^t+1)$，$\bar X=X^{-1}$。系数按 $X^i$ 编号，乘 $X$ 等于带号平移。记
+$$
+  H=\sum_{i&lt;t}h_iX^i,\qquad G=\sum_{i&lt;t}g_iX^i,\qquad
+  B=G\bar G,\quad C=H\bar H,\quad A=3-4X,\quad
+  L=A\bar A=25-12(X+X^{-1}).
+$$
+$B,C$ 的系数恰是前述 $B_j,C_j$，对称且反周期，故在 $j=n$ 为零。令
+$$
+ d=(a,t),\qquad M=t/d,\qquad U_k(Y)=\sum_{i=0}^{k-1}Y^i,\qquad P=U_M(X^a).
+$$
+因 $a/d$ 为奇数，$X^{aM}=-1$，所以
+$$
+                   2G=(1-X^a)H,\qquad PG=H.                    \tag{3}
+$$
+尤其 $P$ 的非零系数恰在 $d$ 的倍数位置，且为符号。
+
+假设 $D\mid JJ^*$。由符号稿 §1的双端整性，
+$$
+    x=A^{-1}H,\qquad v=A^{-1}G,\qquad
+    R_x=x\bar x\in R,\qquad Z=v\bar v\in R .
+$$
+具体而言 $\rho=4/3\bmod D$ 满足 $\rho^t=-1$。$B$ 和 $C$ 在 $\rho$ 与 $\rho^{-1}$ 都为零模 $D$，因为 $J,J^*$ 各与相应的 $H$ 值只差单位，且 (3) 中的 2 也为单位。两求值核是 $(A),(\bar A)$，由乘法行列式绝对值为 $D$ 即知。它们互素，因为两者之和包含 7 且 $7\nmid D$，这里用到 $t$ 偶。于是 $B,C$ 都是 $L$ 的倍数。特别
+$$
+  B_j=25Z_j-12(Z_{j-1}+Z_{j+1}),\qquad
+  C_j=25(R_x)_j-12((R_x)_{j-1}+(R_x)_{j+1}).                   \tag{4}
+$$
+两条关系有整数解是用到两端的地方。实数上总能求逆。后文只用这些整数关系和 $H$ 的符号条件。
+
+## 2　模 2 的一段固定自相关
+
+对 $F\in R$，写 $w_e(F)$ 表示模 $(2,X^e-1)$ 以后 $e$ 个系数中非零者的个数，$e$ 取 $t$ 的约数。下列两式分别给出项数和恢复代价，
+$$
+                w_{2d}(B)=d,\qquad w_t(PF)=M w_d(F).           \tag{5}
+$$
+若 $D\mid JJ^*$，还有 $w_{2d}(Z)=d$。
+
+为证第一式，在 $\mathbb F_2[X]/((X+1)^t)$ 内考察 $X+1$ 的重数。$H$ 全为奇数，故 $H=(X+1)^{t-1}$。$P$ 的重数为 $t-d$，可用 $P=\sum_{i&lt;M}X^{di}$ 模 2 直接算出。由 $PG=H$ 知 $G$ 重数恰为 $d-1$，故 $B$ 重数为 $2d-2$。还需确定下一位系数，单靠重数不够。令 $G=(1+X)^{d-1}V$，其中 $V(1)=1$ 模 2。因 $V(X)V(X^{-1})\equiv1\bmod (X+1)^2$，在模 $(2,X^{2d}-1)$ 下
+$$
+  B\equiv X^{1-d}(X+1)^{2d-2}
+    =X^{1-d}(1+X^2+\cdots+X^{2d-2}) .                         \tag{6}
+$$
+所以恰有 $d$ 项。$L\equiv1\bmod2$ 给出 $Z$ 同式。第二式直接由 $P$ 模 2 后是 $d$ 的所有倍数位置之和得到。
+
+## 3　整数平方和的障碍
+
+称 $F\in R$ 在这一步满足反射条件，若在模 $(2,X^{2d}-1)$ 的商环中有 $\bar F=X^k F$，其中 $k$ 任意。等价地，按 $2d$ 折起后的奇位集合关于某一轴对称。不同 $F$ 可取不同的轴。因为特征 2 下平方把下标映到两倍，恰将相差 $d$ 的坐标合并，所以
+$$
+                     w_{2d}(F\bar F)=w_d(F).                    \tag{7}
+$$
+
+**命题。** 若 $D\mid JJ^*$，则 $Z$ 没有表示
+$$
+                     Z=\sum_i F_i\bar F_i\quad(F_i\in R)         \tag{8}
+$$
+使每个 $F_i$ 都满足上述反射条件。特别地 $a$ 为奇数时，$d=1$，此条件自动成立，(8) 本身即不可能。任意带号等差数列支撑的多项式 $F_i=\sum_{k=0}^{l-1}\epsilon_k X^{u+bk}$，$\epsilon_k=\pm1$，都满足反射条件，因为模 2 以后逆序只差一个平移。
+
+**证明。** 若有 (8)，则由 (5)–(7)
+$$
+        \sum_i\|P F_i\|^2\ge M\sum_i w_d(F_i)
+          \ge M w_{2d}(Z)=Md=t .
+$$
+范数为系数平方和。另一方面 (3) 给 $A P v=H$，所以在 $L P\bar P Z$ 中取常数项有
+$$
+      t=\sum_i\|A P F_i\|^2
+       =\sum_i\left(\|P F_i\|^2+12\|(1-X)P F_i\|^2\right)&gt;t ,
+$$
+因为 $1-X$ 在有理环中可逆，且至少一项非零。矛盾。证毕。
+
+### 3.1　奇步长方向的凸性
+
+设 $b$ 为奇数。任一对称反周期列 $Y$ 在 $Y_{nb}=0$ 处截止，令
+$$
+ e_l=Y_{(l-1)b}-2Y_{lb}+Y_{(l+1)b}\quad (1\le l&lt;n),\qquad
+ e_n=Y_{(n-1)b}.
+$$
+则在 $R$ 中有
+$$
+                   Y=\sum_{l=1}^n e_l\, U_l(X^b)\overline{U_l(X^b)} .
+ \tag{9}
+$$
+确实在位置 $jb$，$0\le j\le n$，右侧每个核的系数为 $(l-j)_+$。在这些位置逐次求和恢复原列，其余位置由对称和反周期唯一确定。故完全失察时，取 $Y=Z$，每个奇步长 $b$ 都必须有 $e_l&lt;0$，包括需检查的端点 $l=n$。也不能由多个方向上非负整数个这样的核相加得到 $Z$。
+
+### 3.2　直接作用于 $B$ 可判定满分母
+
+若 $Y=B$ 时某个奇步长的 (9) 中 $e_l$ 全非负，则仍由 (5)–(7)
+$$
+ t=\sum_l e_l\|P U_l(X^b)\|^2
+    \ge M \sum_l e_l w_{2d}\!\left(U_l(X^b)\overline{U_l(X^b)}\right)
+    \ge Md=t .
+$$
+故所有不等式取等，尤其各个模 2 的支撑相加时没有任何重合。模 $(2,X^{2d}-1)$ 下，核 $U_l(X^b)\overline{U_l(X^b)}$ 为
+$$
+              \sum_{j=0}^{l-1} X^{b(2j+1-l)} .
+$$
+其支撑只依赖于 $r_l=\operatorname{dist}(l,2d\mathbb Z)$，为 $b(1-r_l),b(3-r_l),\ldots,b(r_l-1)$ 的剩余类。可先消掉完整的 $2d$ 项，再将剩下超过 $d$ 的段视作整段的补段。$r_l=0$ 时支撑为空。由 (6)，非空支撑只能取与 $d$ 同奇偶的 $r_l$。但同奇偶的非空支撑彼此嵌套，所以只能有一项，其 $r_l=d$ 且 $e_l=1$。空支撑项也不能有正系数，因为 $P U_l(X^b)$ 在有理环中非零，平方范数会破坏取等。这用 $1-X^a$ 及 $1-X^{bl}$ 均可逆，$l\le n$。
+
+于是 $C=P\bar P\, U_l(X^b)\overline{U_l(X^b)}$。对每个 $p\mid D$，$\rho$ 模 $p$ 的阶恰为 $2t$，因此几何和 $P(\rho)$ 与 $U_l(\rho^b)$ 均为单位，反向也一样。这给 $(D,JJ^*)=1$，即 $Q_1=D$。
+
+## 4　整数递推强制净重合
+
+考察整数列 $z_i$，$z_0=0$，
+$$
+             f_i=25z_i-12(z_{i-1}+z_{i+1}).
+$$
+假设 $|f_i|\le12$，$1\le i&lt;m$。若 $z_k$ 是第一个非零项，可整体翻号使 $z_k&gt;0$。对 $i=k,\ldots,m-1$，只要 $z_i&gt;0$ 就有
+$$
+      z_{i+1}-2z_i+z_{i-1}=(z_i-f_i)/12&gt;-1 .
+$$
+左边为整数，故非负。归纳得从开头到末尾整段非负、递增（允许前段恒为零）且凸。尤其非零以后每步至少增加 1。若 $m\ge k+12$，还有
+$$
+                    |z_m|\ \ge\ 12+(4/3)^{m-k-12}.              \tag{10}
+$$
+确实第一次到达至少 13 的下标 $k_0\le k+12$。在翻号后的列上，令 $y_i=z_i-12$。由 $y_{k_0}\ge1$、$y_{k_0-1}\le0$ 和
+$y_{i+1}\ge (25/12)y_i-y_{i-1}$ 得到 $y_{i+1}\ge(4/3)y_i$，这证明 (10)。
+
+假设完全失察，若某个 $a$ 的所有 $|B_j|\le12$，$0&lt;j&lt;n$，对 $z_i=Z_{n-i}$ 使用上述递推。$z_n=Z_0=\|v\|^2&gt;0$，因此实际的列本来就是非负递增凸列。倒序后取 §3.1 的 $b=1$，(9) 中 $e_l$ 全为非负整数，矛盾。即得 (1)。在 $n=1$ 时将 (1) 理解为必须存在某个 $0&lt;j&lt;n$ 满足门槛，因而根本不可能完全失察。
+
+对 $a=n$ 有 $B=C/2$，$Z=R_x/2$。此时还可以用 $C_j\equiv t-2j\bmod4$ 加强。该同余因为 $\prod_{i&lt;t} h_i h_{i+j}=(-1)^j$。由 (4)，$(R_x)_j$ 也有同样的模 4 值，故二阶差被 4 整除。设 $t\ge4$，则 $(R_x)_{n-1}\equiv2\bmod4$。假如所有 $0&lt;j&lt;n$ 都有 $|C_j|&lt;50$，从中点开始选符号令 $r_i=\pm(R_x)_{n-i}$ 满足 $r_1\ge2$。在 $r_i\ge2$ 时，二阶差 $(r_i\mp C_{n-i})/12&gt;-4$，只可能非负。于是 $r_n\ge2n=t$，与
+$$
+            t=\|Ax\|^2=\|x\|^2+12\|(1-X)x\|^2&gt;\|x\|^2
+$$
+矛盾。所以 $\max_{0&lt;j&lt;n}|C_j|\ge50$。
+
+## 5　中央一段的线性自相关迫使长常值段
+
+先给出一个只用符号的引理。设 $t$ 是 4 的倍数且 $t\ge8$，令 $q=t/4,\ L_0=q-1$。假设某个整数 $u$ 使
+$$
+                   C_j=u(t-2j)\quad(L_0\le j\le t-L_0).         \tag{11}
+$$
+则 $u=1$，并且 $h$ 在某处连续至少 $t-2L_0$ 个位置同号。
+
+**证明。** 由 $C_{n-1}\equiv2\bmod4$ 知 $u$ 奇，由 $|C_{L_0}|\le t$ 知 $|u|=1$。记 $d_j=(t-C_j)/2$。若 $u=-1$，由从 $h$ 经 $-X^{L_0}h$ 到 $X^{2L_0}h$ 的 Hamming 三角不等式，
+$$
+                    t-2L_0=d_{2L_0}\le2(t-d_{L_0})=2L_0 ,
+$$
+与 $4L_0&lt;t$ 矛盾。故 $u=1$。
+
+为便于阅读下文写 $l=L_0$。这时 $d_j=j$ 于上述整段。取
+$$
+                  E=\{i\bmod t:h_{i+l}\ne h_i\},
+                  \qquad |E|=l .
+$$
+每个 $i\in E$ 的整数代表均有
+$$
+            h_{i-p}=h_i,\qquad h_{i+l+p}=h_{i+l}
+                       \quad(l\le p\le t-2l).                   \tag{12}
+$$
+因为 $d_{p+l}=d_p+d_l$，先走 $p$ 再走 $l$ 或按相反顺序，任何起点均不能连续两次变号。若有一处发生两次变号，逐点相加的三角不等式即为严格。这给出 (12)。
+
+若 $i,i+r$ 都代表 $E$ 且 $0&lt;r\le t/2$，则 $h_i=h_{i+r}$。当 $r\ge l$ 时用 (12) 第一式即可。当 $r&lt;l$ 时，两个长 $t-3l+1&gt;l$ 的同号段 $[i-(t-2l),i-l]$ 和其平移 $r$ 互相重叠，故结论仍然成立。这也排除了 $r=t/2$，因为再走一次 $t/2$ 会变号。
+
+在长度 $2t$ 的整圈上，每个 $E$ 中的剩余类取 $h_i=1$ 的那个代表。上段结论说明这些代表两两圆距离均小于 $t/2$，否则将其中一个代表平移 $t$ 就得到一对近而异号者。因而可以把它们同时提到一个直径小于 $t/2$ 的整数区间。为证这一点，把其中一个代表移到零，其他代表取在 $(-t/2,t/2)$，此时任意两点距离小于 $t$，已经等于圆距离。
+
+
+把这些代表按大小排序。对最小和最大两个代表，若间距 $r\ge2l$，则对较大者的 (12) 第一式取 $p=r,r-l$，两次都在允许区间内，却迫使较小者及其后 $l$ 步处同号，矛盾。因此直径至多 $2l-1$。若 $l\ge2$，最大相邻间距至多 $2l-1-(l-2)=l+1$，因为其余 $l-2$ 个间距至少为 1。每个代表按 (12) 给出左侧长 $t-3l+1=l+5$ 的同号段，这些段连成一片。总长至少 $t-3l+1+(l-1)=t-2l$，$l=1$ 时直接用一段即可。证毕。
+
+**长常值段的分母后果。** 有长至少 $t/2+1$ 的同号段时，$a=1$ 的 $G$ 可经反周期平移放入一条长至多 $t/2$ 的支撑弧。记缩短的多项式为 $G_0$，长度为 $k\le t/2$，系数为 $0,\pm1$ 且非零。两个整数
+$$
+              3^{k-1}G_0(4/3),\qquad 4^{k-1}G_0(3/4)
+$$
+由最低和最高非零位看 2 进赋值均非零，绝对值都至多 $4^k-3^k$。两者的乘积绝对值小于 $D$，故 $D\nmid JJ^*$，这里用 (3) 的 $1-\rho^{\pm1}$ 均为单位。于是 (11) 本身就排除了完全失察。
+
+### 5.1　把变号集的重合位置限制在远处
+
+令 $a=1$。若完全失察，则由 (3)、(4)
+$$
+         0&lt;Z_0=\tfrac14\|(1-X)x\|^2&lt;t/49,
+         \qquad |Z_j|\le Z_0 .
+$$
+确实 $t=\|x\|^2+48Z_0$，且 $\|(1-X)x\|&lt;2\|x\|$，因为 $-1$ 不是 $X$ 的特征值。
+
+设 $t\ge256$，$K=\lceil\log_{4/3}t\rceil$，$J_0=L_0-K&gt;0$。若 $J_0\le j&lt;n$ 都有 $|B_j|\le12$，取 §4 的 $z_i=Z_{n-i}$，$m=n-J_0$。若第一个非零项 $z_k$ 在 $k\le n-L_0$，则 $m-k\ge K\ge12$，由 (10)
+$$
+           |z_m|\ \ge\ 12+(4/3)^{K-12}\ &gt;\ t/49 ,
+$$
+因为 $(4/3)^{12}&lt;49$。所以 $Z$ 在 $[L_0,t-L_0]$ 全为零。于是 $B_j=0$ 于此区间内部，由
+$$
+                    4B_j=2C_j-C_{j-1}-C_{j+1}
+$$
+知 $C_j$ 在整个区间为仿射列。其中心值为零，且中心前一项为 $2\bmod4$，故为 (11) 的形式，矛盾。这证明了 (2)。
+
+### 5.2　原符号自相关也不能在中央长段上贴近仿射列
+
+若 $t\ge256$，则完全失察时对 $\epsilon=\pm1$ 都有
+$$
+ \boxed{\quad
+    \max_{L_0-K-12\le j&lt;n}|C_j-\epsilon(t-2j)|\ge52 .
+ \quad}                                                        \tag{13}
+$$
+由于 $L_0-K-12&gt;0$，这里不含自相关原点。为证此式，假如左边小于 52，则由同余实际至多为 48。将
+$$
+           z_i=\frac{(R_x)_{n-i}-2\epsilon i}{4}
+$$
+代入 §4 的递推，右侧恰为 $(C_{n-i}-2\epsilon i)/4$，绝对值至多 12。$z_i$ 为整数，且 $|z_i|\le t/2$。取 $m=n-L_0+K+12$，(10) 强迫 $z_i=0$ 于 $0\le i\le n-L_0+1$，因为若 $k\le n-L_0+1$，则 $m-k-12\ge K-1$，故 $|z_m|\ge12+3t/4$。回到 (4) 得到 (11)，再次矛盾。
+
+## 6　范围
+
+(1) 限制的是每个移位的带号重合数，不是每对候选的 Hamming 距离下界。它排除的集合与稀疏提升按总错位数及小差方程作出的排除可以同时使用。§5.1 中把净重合移到远距离需要 $a=1$，没有把该位置限制搬到任意位移。上述结果未能由 $Z$ 的实数正定性构造出 (8) 的整数分解，也没有证明 (8) 必存在。
+
+## 7　每个非零有向差至多出现四次的稠密差集
+
+这里给出 (1) 的一个无限应用，说明它可以处理差位置非常密的情形。对每个二幂 $t\ge32$，取二幂 $q$ 使 $t=2q^2$ 或 $4q^2$。可给出至少 $2^q$ 张不同的表，变号数均为 $q+1$，有 $Q_1&gt;1$。其变号集的非零有向差中，每个位置的表示数至多 4，而且相邻不同差位置的最大圆周间隔至多 8。这里将零差位置也计入间隔表。故当 $t$ 充分大，直接对这组变号位置使用稀疏提升 §3的原步长 $1+\lfloor\log_4(q+1)\rfloor$ 时，沿差位置绕整圈不会断开，原来的小差方程组没有有理解。此比较只针对该组支撑与该步长。
+
+**构造。** 先在长 $v=q^2+q+1$ 的圆上取 $q+1$ 个点，每个非零有向差恰出现一次。给出标准有限域证明以便核对。把循环群 $\mathbb F_{q^3}^{\times}/\mathbb F_q^\times$ 识别为 $\mathbb Z/v$，取 $\mathbb F_{q^3}$ 中任一二维 $\mathbb F_q$ 子空间 $W$ 的全部直线作为点集 $S$。若 $\alpha\notin\mathbb F_q$，则 $W$ 与 $\alpha W$ 不相同，否则 $W$ 在整个 $\mathbb F_q[\alpha]=\mathbb F_{q^3}$ 的乘法下不变，矛盾。两个不同二维子空间在三维空间恰交一条直线，故每个非零差恰有一对表示。
+
+置 $\lambda=t/v$，则 $1&lt;\lambda&lt;4$。将 $s\in S$ 取在 $[0,v)$，送到
+$$
+                 f(s)=\lfloor\lambda s\rfloor+\epsilon_s\bmod t .
+$$
+原来按正向相距 1 的有序对只有一对，固定这对的前一个点取 $\epsilon_s=0$，其余点独立取 $\epsilon_s=0,1$。原间距至少 2 时取整后间距仍至少 2，原间距为 1 时前点不动，故不同点的可选位置互不重叠，跨越零点时同样成立。于是得到 $2^q$ 个不同的集合。每个集合大小为奇数 $q+1$，故都可作为一条反周期符号表的变号集，取一个起始符号便唯一恢复该表。
+
+每个有向差 $r\ne0\bmod v$ 映成的位置模 $t$ 与 $\lambda r$ 的圆距离严格小于 2，因为各点误差均在 $(-1,1]$。原差对应的理想点按间距 $\lambda&gt;1$ 排列，所以一个固定非零差至多有 4 个有序对。每个圆周位置距某个理想点不到 2，距实际差位置不到 4（零差保留原位），故相邻不同差位置间距至多 8。由 (1) 全部排除。这里没有假设变号集是均匀随机子集。
+
+
+## 8　有限核对
+
+小程序 按反周期旋转与整体翻号取代表，两者都保留自相关及 $(D,JJ^*)$。程序逐一检查 $1\le a&lt;t$，再穷尽奇数 $1\le b&lt;2t$。原先仅扫至 $n=t/2$ 会漏计，因为 $B^{(-a)}=B^{(a)}$ 以 $2t$ 为模，而 $B^{(t-a)}=C-B^{(a)}$。下表已按全范围修订。程序逐位算 $J,J^*$，用 $4B_j=2C_j-C_{j-a}-C_{j+a}$ 验证 (6)，在 $a=1$ 时另逐项形成错位列复核。它检查 §3.2 的凸性判据所命中者是否均有 $Q_1=D$，以及 $t\ge8$ 时 §5 的仿射条件是否确实给出所述长常值段。复算数字如下。
+
+| $t$ | 代表数 | 满足 (11) | 至少一组 $a,b$ 满足 §3.2 | $Q_1&lt;D$ |
+|---:|---:|---:|---:|---:|
+| 2 | 1 | — | 1 | 0 |
+| 4 | 2 | — | 2 | 0 |
+| 8 | 16 | 1 | 8 | 2 |
+| 16 | 2048 | 4 | 64 | 0 |
+
+这些短表都没有完全失察者，无法在正例上测试仅以完全失察为前提的必要条件。无限结论使用上面的独立证明。
+
+### fsboth-check.py
+
+```python
+&quot;&quot;&quot;Finite checks of the parity identity, convex criterion and central affine lemma.&quot;&quot;&quot;
+from math import gcd
+from itertools import product
+
+
+def at(h,j):
+    k,i=divmod(j,len(h))
+    return (-1 if k%2 else 1)*h[i]
+
+
+def corr(h):
+    return tuple(sum(x*at(h,i+j) for i,x in enumerate(h)) for j in range(len(h)))
+
+
+def conv_directions(B):
+    n=len(B)//2
+    for b in range(1,2*len(B),2):
+        z=[at(B,j*b) for j in range(n+1)]
+        if min(z)&gt;=0 and all(z[i-1]+z[i+1]&gt;=2*z[i] for i in range(1,n)):
+            yield b
+
+
+def check(t):
+    n=t//2
+    D=4**t+3**t
+    f=[4**i*3**(t-1-i) for i in range(t)]
+    seen=set()
+    affine=conv=low=0
+    for tail in product((-1,1),repeat=t-1):
+        h=(1,)+tail
+        if h in seen:
+            continue
+        orb={tuple(at(h,i+j)*at(h,j) for i in range(t)) for j in range(t)}
+        seen.update(orb)
+        J=sum(a*b for a,b in zip(h,f))
+        Jstar=sum(a*b for a,b in zip(h,f[::-1]))
+        C=corr(h)
+        loss=gcd(D,J*Jstar)
+        assert loss&lt;D
+        low+=loss&gt;1
+        if t&gt;=8:
+            l=t//4-1
+            if all(2*C[j]==C[n-1]*(t-2*j) for j in range(l,t-l+1)):
+                affine+=1
+                assert C[n-1]==2
+                assert any(len(set(g[:t-2*l]))==1 for g in orb)
+        admissible=False
+        for a in range(1,t):
+            d=gcd(a,t)
+            B=tuple((2*C[j]-at(C,j-a)-at(C,j+a))//4 for j in range(t))
+            if a==1:
+                assert B==corr(tuple((x-at(h,i-1))//2 for i,x in enumerate(h)))
+            assert [sum(B[j::2*d])%2 for j in range(2*d)]==[(j+d)%2 for j in range(2*d)]
+            if not admissible and any(conv_directions(B)):
+                assert loss==1
+                admissible=True
+        conv+=admissible
+    print(t,len(seen)//t,affine,conv,low)
+
+
+for t in [2,4,8,16]:
+    check(t)
+
+```</p>
+<h2>Limitations</h2><p class="plain">仅此两日模板的反周期符号类，未解决任意错位分布或所有完全失察的存在性。有限短表不存在完全失察者，不能据此验证必要条件的正例。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">autocorrelation · collatz · cycle</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fold-start-digits-and-two-sided-divisor-savings/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fold-start-digits-and-two-sided-divisor-savings/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-multiple-row-denominator-and-joint-divisor-law/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-multiple-row-denominator-and-joint-divisor-law/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-fold-difference-lifting-and-odd-gcd-conditions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-fold-difference-lifting-and-odd-gcd-conditions/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:04:05Z">2026-12-28T06:04:05Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9825c9a23c088923b3322a73abaf6f7f122484b750af6c235d1f1a3bcb071ea9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
