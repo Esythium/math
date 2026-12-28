@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-Word Carry Parameters for Ten-Segment Estimates · Esythium</title>
+<meta name="description" content="Current 固定任意奇间隔表及入态，取 $\lambda_2=32/25,z_{2,-}=7/5,z_{2,+}=17/10$，给 $M=64,128$ 各两行二次差数矩严格指数及整数比值，并报告独立 C# 逐行核验。附参数有理转算程序及对应复算命令。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ten-segment-four-word-parameter-certificates/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Four-Word Carry Parameters for Ten-Segment Estimates</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定任意奇间隔表及入态，取 $\lambda_2=32/25,z_{2,-}=7/5,z_{2,+}=17/10$，给 $M=64,128$ 各两行二次差数矩严格指数及整数比值，并报告独立 C# 逐行核验。附参数有理转算程序及对应复算命令。</p>
+<h2>Assumptions</h2><p class="plain">使用固定奇间隔四字证书的合法字、整数权和零态规则。固定表、入态、长度、奇重和消耗标记数。</p>
+<h2>Basis and argument</h2><p class="plain"># 十段参数的四字进位证书
+
+取 $\lambda_2=32/25,\ z_{2,-}=7/5,\ z_{2,+}=17/10$，完全沿用固定奇间隔表四字稿 §§1–3。任意给定表、入态、日长 $m$、奇重 $k$、消耗的 $k$ 格中表 1 个数 $b$，合法字任意子集的模 $2^m$ 截距集 $S$ 满足
+$$
+    \lg D_2(S)\le E_{2,\pm}m
+      -4\lg z_{2,\pm}(k-pm)-4\lg(\lambda_2)b+O(1).
+$$
+这里 $p=1/\lg3$。逐日先按真实固定表选择首格，归纳中对每个给定后缀使用同一上界，不需要传输任何内部分支。权单位为 $2^{25}$，向量坐标至多 $2^{27}$。整数上取整边权的最大比值为 $\rho=\mathrm{top}/(2^{25}\mathrm{bot})$。四行均已用 C++ 整数检验和 C# 独立逐行复核。
+
+| $M$ | 轮次 | $z_2$ | top | bot | $E_2$ 严格上界 | 正分母等号记录数 |
+|---:|---:|---:|---:|---:|---:|---:|
+|64|240|7/5|2478395040464896|10811359|1.547203|2|
+|64|240|17/10|2216579968783390|5904870|1.551789|1|
+|128|180|7/5|4443452006541312|19411480|1.545115|4|
+|128|180|17/10|2200606598650740|5882757|1.546768|1|
+
+与十段稿配合时，若 $\lambda_3=17/20,\ z_{3,-}=16/13,\ z_{3,+}=10/7$，则
+$$
+ \lambda_2^4\lambda_3^6=1.01240302206976&gt;1,\qquad
+ d=4\log_3(17/14)+6\log_3(65/56)&gt;1.52086 .
+$$
+因此只要 $R=\max_\pm(E_{2,\pm}+E_{3,\pm})&lt;7/2$ 就有 $d&gt;3R/7$。采用小表时，三次差数两行分别小于 $1.952797,1.948211$ 已足够。采用大表时，相应门槛为 $1.954885,1.953232$。这里只核验参数接口，三次差数的输入需另证。
+
+在 h1four 子目录、可调用 MSVC 的 PowerShell 7 终端中执行。只用小表时跳过两条 128 命令。不同编译环境若改变浮点候选，以实际重建的整数向量和比值为准。
+
+~~~powershell
+py -3.11 -B certify.py 64 --build
+$env:H1DUMP=&#x27;1&#x27;
+py -3.11 -B sweep.py 64 240 tenpair64 1.28 &#x27;1.4,1.7&#x27;
+.\ten_replay.ps1 -M 64
+py -3.11 -B sweep.py 128 180 tenpair128 1.28 &#x27;1.4,1.7&#x27;
+.\ten_replay.ps1 -M 128
+py -3.11 -B ten_four.py
+~~~
+
+64 级计算及独立重检，128 级计算及独立重检，对数的有理上界与参数核对。
+
+### ten_four.py
+
+~~~python
+&quot;&quot;&quot;Four-word arithmetic, with the two companion z3 constants taken as hypotheses.&quot;&quot;&quot;
+from certify import Q,energy,alpha,Alpha,lg
+for m,vals in [
+  (64,[(2478395040464896,10811359,&#x27;1.547203&#x27;),(2216579968783390,5904870,&#x27;1.551789&#x27;)]),
+  (128,[(4443452006541312,19411480,&#x27;1.545115&#x27;),(2200606598650740,5882757,&#x27;1.546768&#x27;)])]:
+    for z,(a,b,bound) in zip([Q(7,5),Q(17,10)],vals):
+        e=energy(z,a,b)
+        assert e&lt;Q(bound)
+        print(&#x27;M&#x27;,m,&#x27;z&#x27;,z,&#x27;E2 upper&#x27;,float(e),&#x27;G3 accept below&#x27;,float(Q(7,2)-Q(bound)))
+lam2=Q(32,25)
+lam3=Q(17,20)
+assert lam2**4*lam3**6&gt;1
+d=(4*lg(Q(17,14))[0]+6*lg(Q(65,56))[0])/Alpha
+assert d&gt;Q(&#x27;1.52086&#x27;)&gt;Q(3,2)
+print(&#x27;d lower&#x27;,float(d),&#x27;lambda product&#x27;,float(lam2**4*lam3**6))
+
+~~~
+
+
+### ten_replay.ps1
+
+~~~powershell
+param([ValidateSet(64,128)] [int]$M=64)
+$ErrorActionPreference=&#x27;Stop&#x27;
+Set-Location -LiteralPath $PSScriptRoot
+Add-Type -Path &#x27;./Replay.cs&#x27; -CompilerOptions &#x27;/optimize+&#x27;,&#x27;/checked+&#x27;
+if ($M -eq 64) {
+    [H1Replay]::Run(64,7,5,2478395040464896,10811359)
+    [H1Replay]::Run(64,17,10,2216579968783390,5904870)
+} else {
+    [H1Replay]::Run(128,7,5,4443452006541312,19411480)
+    [H1Replay]::Run(128,17,10,2200606598650740,5882757)
+}
+
+~~~
+
+
+### tenpair64.log
+
+~~~text
+M=64 D=32 cores=3 triples=4377 size=4482048 t=0.009
+START M=64 z=7/5 lambda=32/25 tilt=1.225080914 t=0.018
+r=1 E=3.709425979 lo=-inf scale=30.5797997 t=0.034
+r=10 E=1.580663734 lo=1.509665304 scale=6.9411521 t=0.290
+r=20 E=1.555170351 lo=1.545595937 scale=6.8649931 t=0.670
+r=30 E=1.550724083 lo=1.545825296 scale=6.84724331 t=0.962
+r=40 E=1.549318367 lo=1.545959049 scale=6.84139633 t=1.267
+r=50 E=1.548701339 lo=1.546081596 scale=6.8387084 t=1.686
+r=60 E=1.548345381 lo=1.546194607 scale=6.83712292 t=2.034
+r=70 E=1.548110061 lo=1.546292120 scale=6.83606005 t=2.296
+r=80 E=1.547940307 lo=1.546379619 scale=6.83528614 t=2.625
+r=90 E=1.547810369 lo=1.546461397 scale=6.834692 t=2.936
+r=100 E=1.547708326 lo=1.546535307 scale=6.83422184 t=3.254
+r=110 E=1.547624403 lo=1.546602779 scale=6.83383465 t=3.583
+r=120 E=1.547555500 lo=1.546665006 scale=6.83351517 t=3.892
+r=130 E=1.547496849 lo=1.546721512 scale=6.83324242 t=4.317
+r=140 E=1.547446304 lo=1.546772056 scale=6.83301115 t=4.733
+r=150 E=1.547403627 lo=1.546817833 scale=6.83281183 t=5.039
+r=160 E=1.547367149 lo=1.546857649 scale=6.83263969 t=5.447
+r=170 E=1.547334963 lo=1.546892458 scale=6.83249283 t=5.793
+r=180 E=1.547307544 lo=1.546922737 scale=6.83236408 t=6.046
+r=190 E=1.547283226 lo=1.546948963 scale=6.83225346 t=6.372
+r=200 E=1.547262483 lo=1.546971613 scale=6.83215618 t=6.617
+r=210 E=1.547244125 lo=1.546991163 scale=6.83207035 t=6.864
+r=220 E=1.547228390 lo=1.547007375 scale=6.83199692 t=7.078
+r=230 E=1.547214323 lo=1.547021681 scale=6.83193111 t=7.354
+r=240 E=1.547202163 lo=1.547034078 scale=6.83187485 t=7.605
+CERT M=64 z=7/5 lambda=32/25 cap=134217728 unit=33554432 top=2478395040464896 bot=10811359 E=1.547202124717 t=7.789
+START M=64 z=17/10 lambda=32/25 tilt=1.931994595 t=7.806
+r=1 E=3.763716540 lo=-inf scale=51.8298492 t=7.842
+r=10 E=1.626450143 lo=1.473278127 scale=11.6214209 t=8.071
+r=20 E=1.582810483 lo=1.542352996 scale=11.4110603 t=8.351
+r=30 E=1.570321403 lo=1.546058021 scale=11.3229456 t=8.634
+r=40 E=1.564254603 lo=1.547152839 scale=11.2795801 t=8.906
+r=50 E=1.560773692 lo=1.547711453 scale=11.2542162 t=9.123
+r=60 E=1.558568559 lo=1.548009715 scale=11.2380228 t=9.347
+r=70 E=1.557090840 lo=1.548150859 scale=11.2270412 t=9.637
+r=80 E=1.556046329 lo=1.548257670 scale=11.2192097 t=9.893
+r=90 E=1.555268607 lo=1.548341117 scale=11.2133894 t=10.165
+r=100 E=1.554673514 lo=1.548424087 scale=11.2089033 t=10.428
+r=110 E=1.554197631 lo=1.548522792 scale=11.2053175 t=10.735
+r=120 E=1.553808770 lo=1.548630557 scale=11.2023878 t=11.004
+r=130 E=1.553485236 lo=1.548742375 scale=11.1999512 t=11.324
+r=140 E=1.553213201 lo=1.548854909 scale=11.1979017 t=11.784
+r=150 E=1.552979074 lo=1.548966489 scale=11.1961327 t=12.184
+r=160 E=1.552775703 lo=1.549075446 scale=11.1945944 t=12.712
+r=170 E=1.552597127 lo=1.549180827 scale=11.1932449 t=13.198
+r=180 E=1.552439771 lo=1.549282632 scale=11.1920509 t=13.610
+r=190 E=1.552299581 lo=1.549379668 scale=11.1909904 t=14.000
+r=200 E=1.552174411 lo=1.549472652 scale=11.1900387 t=14.386
+r=210 E=1.552061877 lo=1.549561343 scale=11.189187 t=14.832
+r=220 E=1.551960788 lo=1.549645267 scale=11.1884222 t=15.135
+r=230 E=1.551870666 lo=1.549724183 scale=11.1877317 t=15.441
+r=240 E=1.551788411 lo=1.549798808 scale=11.187109 t=15.708
+CERT M=64 z=17/10 lambda=32/25 cap=134217728 unit=33554432 top=2216579968783390 bot=5904870 E=1.551788372850 t=15.884
+
+~~~
+
+
+### tenpair128.log
+
+~~~text
+M=128 D=64 cores=3 triples=33841 size=69306368 t=0.062
+START M=128 z=7/5 lambda=32/25 tilt=1.225080914 t=0.200
+r=1 E=3.709425979 lo=-inf scale=30.5797997 t=0.482
+r=10 E=1.581120783 lo=1.503019863 scale=6.94058561 t=2.912
+r=20 E=1.553077036 lo=1.543978744 scale=6.85437059 t=5.573
+r=30 E=1.548186832 lo=1.544178539 scale=6.83515835 t=8.412
+r=40 E=1.546770387 lo=1.544259840 scale=6.82934618 t=11.186
+r=50 E=1.546207243 lo=1.544329458 scale=6.82693577 t=13.986
+r=60 E=1.545910650 lo=1.544388824 scale=6.82562733 t=17.309
+r=70 E=1.545723968 lo=1.544441276 scale=6.82479 t=20.555
+r=80 E=1.545592361 lo=1.544489437 scale=6.82419395 t=24.159
+r=90 E=1.545493656 lo=1.544532829 scale=6.82374191 t=28.014
+r=100 E=1.545416170 lo=1.544571930 scale=6.82338667 t=31.497
+r=110 E=1.545353466 lo=1.544606977 scale=6.82309771 t=34.296
+r=120 E=1.545301491 lo=1.544638210 scale=6.82285786 t=37.245
+r=130 E=1.545258098 lo=1.544665390 scale=6.82265615 t=40.125
+r=140 E=1.545220667 lo=1.544687324 scale=6.82248354 t=42.861
+r=150 E=1.545188480 lo=1.544706398 scale=6.82233477 t=45.681
+r=160 E=1.545160585 lo=1.544722610 scale=6.82220554 t=48.497
+r=170 E=1.545136266 lo=1.544736677 scale=6.82209158 t=51.833
+r=180 E=1.545114570 lo=1.544749075 scale=6.82199097 t=54.999
+CERT M=128 z=7/5 lambda=32/25 cap=134217728 unit=33554432 top=4443452006541312 bot=19411480 E=1.545114632692 t=57.354
+START M=128 z=17/10 lambda=32/25 tilt=1.931994595 t=57.634
+r=1 E=3.763716540 lo=-inf scale=51.8298492 t=57.971
+r=10 E=1.641788325 lo=1.453675590 scale=11.6212683 t=60.885
+r=20 E=1.580087743 lo=1.537242732 scale=11.3876286 t=64.443
+r=30 E=1.566560349 lo=1.540359817 scale=11.292593 t=67.625
+r=40 E=1.560005746 lo=1.541209064 scale=11.245141 t=70.917
+r=50 E=1.556157908 lo=1.541551433 scale=11.2173557 t=74.443
+r=60 E=1.553706012 lo=1.541699729 scale=11.1995106 t=77.666
+r=70 E=1.552046618 lo=1.541779599 scale=11.1874275 t=80.554
+r=80 E=1.550874314 lo=1.541843257 scale=11.1787853 t=83.514
+r=90 E=1.549995742 lo=1.541896186 scale=11.1722717 t=86.542
+r=100 E=1.549315057 lo=1.541948161 scale=11.1672077 t=89.528
+r=110 E=1.548772178 lo=1.542003951 scale=11.1631565 t=92.486
+r=120 E=1.548328719 lo=1.542061410 scale=11.1598425 t=95.584
+r=130 E=1.547960362 lo=1.542116962 scale=11.1570816 t=99.033
+r=140 E=1.547649465 lo=1.542142711 scale=11.1547441 t=102.777
+r=150 E=1.547382197 lo=1.542166076 scale=11.1527357 t=106.381
+r=160 E=1.547149978 lo=1.542186818 scale=11.1509876 t=109.934
+r=170 E=1.546946607 lo=1.542205892 scale=11.1494551 t=113.651
+r=180 E=1.546767316 lo=1.542224250 scale=11.1480989 t=117.070
+CERT M=128 z=17/10 lambda=32/25 cap=134217728 unit=33554432 top=2200606598650740 bot=5882757 E=1.546767073054 t=119.572
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">有限证书阶段记录，未重跑原向量。不含原始大向量；共用核见前件。 整理时未找到 tenrep64.log, tenrep128.log，正文保留报告的取等数。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">certificate · collatz · difference-energy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>4c662451e0cf1ffce78f5b0fa084a8f7490bac73c11f30ad051748d08ff08072</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

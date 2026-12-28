@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visible Low Days and Finite Grammar Complexity of Ternary Digits · Esythium</title>
+<meta name="description" content="Current 对互异真值的有限开弧或本原圈，不假设平稳性。若有 $N^{a-o(1)}$ 个指定低日，在两类能见条件下，给奇偶字、间隔奇偶字、奇日真值模 3 及自然重置余数模 3 的指定对数长度因子数与允许复用、任意深度及幂规则的文法最少费用下界 $N^{a-\tau\beta-\lambda-o(1)}$，$\tau=.49832…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-visible-low-days-and-finite-grammar-complexity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Visible Low Days and Finite Grammar Complexity of Ternary Digits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对互异真值的有限开弧或本原圈，不假设平稳性。若有 $N^{a-o(1)}$ 个指定低日，在两类能见条件下，给奇偶字、间隔奇偶字、奇日真值模 3 及自然重置余数模 3 的指定对数长度因子数与允许复用、任意深度及幂规则的文法最少费用下界 $N^{a-\tau\beta-\lambda-o(1)}$，$\tau=.49832666$ 或 $.52570$。</p>
+<h2>Assumptions</h2><p class="plain">互异正整数快捷轨段及已给固定表计数输入。两类能见条件、自然重置成本和因子长度按正文，需严格正指数。</p>
+<h2>Basis and argument</h2><p class="plain"># 低真值可见时，单个三进位的块数和文法下界
+
+采用 任意表稿、四字证书、首切口稿 和 有向位置稿 的固定表计数输入。本文不重算大型整数向量，不假设平稳性，也不把平稳极限的正熵直接当成有限字文法下界。新论证是对一个给定表片数实际整数起点，再从任意一批低日期挑出互不相交的见证窗。下文常数和新增推理待另审，门槛未作有效化。
+
+## 1　结果和口径
+
+令 $2x_{t+1}=3^{w_t}x_t+w_t,\ w_t=x_t\bmod2$，$H=\lg N,\ \alpha=\lg3,\ p=1/\alpha,\ y_t=\lg x_t$，全为正整数真轨。以下各项都适用于长 $N$ 的开弧，允许每一尺度另换起值，要求这 $N$ 个出发值两两不同。也适用于长度 $N$ 的本原圈及固定逃逸轨道的前缀或移动弧。圈上计一次本原周期，可以取循环因子。
+
+奇输入日依次为 $t_j$，$g_j=t_{j+1}-t_j$。考察下列单独的有限字：
+
+* 每日的奇偶字 $w_t$。
+* 奇日间隔的二元字 $B_j=1_{2\mid g_j}$，只计弧内闭合的间隔。
+* 奇日真值的一位三进数字 $X_j\bmod3$，其中 $X_j=x_{t_j}$。真轨恒有 $X_{j+1}=(-1)^{g_j}\bmod3$。故此字删去第一格后与 $B$ 等价。
+* 固定自然重置后的奇日读数 $R_{t_j}\bmod3$。即从某个较早日 $s$ 置 $Y_s=1$ 并按真奇偶字同步更新，$M_j=8\cdot2^{\lfloor\lg Y_{t_j+1}\rfloor}$，$R_{t_j}=X_j\bmod M_j$。只要求被计的见证窗已处于重置之后，同一窗内沿用同一次重置。若重置真值 $x_s\le N^{\lambda+o(1)}$，下界指数另减 $\lambda$。固定逃逸轨道上任一固定重置取 $\lambda=0$。允许重置日前或无定义的位置用占位符。详见 §4。
+
+对前三类字记 $\lambda=0$。记 $P_Z(m)$ 为给定字 $Z$ 里长度 $m$ 的不同因子数，$G(Z)$ 为任意深度、允许任意复用的二元拼接直线文法的最少规则数，允许任意正整数次幂只计一条规则。也可用同一长度所有因子都能在较长的文法输出中找到的最小费用。
+
+**两种能见条件。** 固定 $0&lt;\beta\le2.01$，沿所研究尺度取 $S_N\ge N^{a-o(1)}$ 个出发日，$0&lt;a\le1$。按自然读数研究时这些日子均在相应重置之后。
+
+|假设|取 $\tau$|奇日字的因子长度 $m$|
+|---|---:|---:|
+|A　每个所取日及以后 $\lceil H^2\rceil$ 个出发日都在弧内且 $y\le \beta H+o(H)$，一致成立|$.49832666$|$\lceil1.09\beta H\rceil$|
+|B　只知各所取日 $y_t\le\beta H+o(H)$，对未来没有高度要求|$.52570$|$\lceil1.72\beta H\rceil$|
+
+A 中的 $H^2$ 可以换成任意 $D_N H$，只需 $D_N\to\infty,\ D_N\le H$。$w$ 的因子长度两种情形均取 $\lceil1.72\beta H\rceil$。在 $a&gt;\tau\beta+\lambda$ 时，
+$$
+ \boxed{\quad
+        P_Z(m)\ \ge\ N^{\,a-\tau\beta-\lambda-o(1)},\qquad
+        G(Z)\ \ge\ N^{\,a-\tau\beta-\lambda-o(1)} .
+         \quad}                                                        \tag{1}
+$$
+自然读数版还要求存在固定 $a_0$ 满足 $\lambda&lt;a_0&lt;a$。这已由严格前件保证。上式是**指定的一个对数长度**，无需把两个窗口长度相加。B 的所有低日可以分散，亦可全在上升路段。其余日期允许越过任意多项式高度。
+
+**推论。**
+
+1. 若 $\mathcal D_\beta$ 成立，即每个固定 $\epsilon&gt;0$ 下超过 $N^{\beta+\epsilon}$ 的出发日为 $o(N)$ 个，则 A 对 $a=1$ 适用。先固定 $\epsilon$ 和正整数 $D$。每个高于 $(\beta+\epsilon)H$ 的日期之前有 $\gg\epsilon H$ 个高于 $(\beta+\epsilon/2)H$ 的日期，开头 $O_\epsilon(H)$ 天单独处理。长 $DH$ 的窗若见到一个高日，向左多扩 $O_\epsilon(H)$ 后有上述数量的高日，逐窗计重即知坏窗起点 $o(N)$。再令 $\epsilon\downarrow0,\ D\uparrow\infty$ 沿对角慢取即可。
+2. 因而 $\mathcal D_2$ 下固定重置的奇日 $R\bmod3$、奇日 $X\bmod3$、$B$ 和 $w$ 都有 $N^{.00334668-o(1)}$ 的因子数和文法费用下界。$\mathcal D_{2.006}$ 下指数为 $.00035672004$，$\mathcal D_{2.00671}$ 下仍有 $.0000029081114$。只保留 任意表稿 的两行等权证书，不用有向位置改进时，A 可改用 $\tau=.4985016$，$\mathcal D_2$ 下仍有 $.0029968$。
+3. **只需一批低日。** 若有 $N^{1-o(1)}$ 天的真值不超过 $N^{1.90+o(1)}$，不论其余日期有多高，前三种投影及固定小重置均得 $N^{.00117-o(1)}$。指数 $1.902$ 时仍有 $.0001186$。反过来，若某一种上述字的文法只有 $N^{o(1)}$ 条规则且 $\lambda=0$，则对任意固定 $\beta\le2.01$，
+$$
+       \#\{t&lt;N:x_t\le N^{\beta+o(1)}\}
+                    \le N^{.52570\beta+o(1)} .                         \tag{2}
+$$
+例如 $\beta=1.8$ 的右端为 $N^{.94626+o(1)}$。A 还给任意高度带中能连续留在带内足够久的起点数上界。
+4. 在真峰路段中，若每次回到 $N^\beta$ 以下共出现 $N^{a-o(1)}$ 个互异低值，不需下降斜率信息即可套 B。若低值成段，段数 $o(S_N/H)$，可选 $D_N$ 充分慢使删去每段最后 $D_N H$ 天总计 $o(S_N)$，从而套 A。对本原圈只需全周期有上述数量的日期，见证所处路段可以不同。若给的是重字，$N$ 须按互异的本原周期或互异窗口计，不能重复收费。仅有一个低谷、一个指数高峰的条件没有给出这些低日数，不能直接把 文法稿 §11 的无条件超对数下界改成多项式下界。
+
+## 2　从单个表片数互异真起点
+
+以下证明两个局部估计。流动的是整数起点和所研究的弧，若把所有弧合在一起使用，仍只数互异起值。考虑 $7H$ 日完整窗，首值高度在 $[a_0H,\beta H+o(H)]$，全窗满足
+$$
+              y_{t+u}\ge y_t-o(H)\qquad(0\le u\le7H).                    \tag{3}
+$$
+A 时另有一致的 $y_{t+u}\le\beta H+o(H)$，B 时只用每日上升至多 1。取足够小的固定 $a_0&gt;0$，自然读数时取 $\lambda&lt;a_0&lt;a$。各 $o(H)$ 都按同一批窗的一致上界处理。以长至多 $\lceil\sqrt H\rceil$ 的日片奇重、入态、首值整位长分组，组数 $2^{o(H)}$。记局部时间和高度以 $H$ 归一化。在任何待反证的最大组子列上，能取细子列使
+$$
+  y_t/H\longrightarrow h,\qquad (y_{t+\lfloor uH\rfloor}-y_t)/H
+       \longrightarrow s(u),\qquad 0\le u\le 7
+$$
+一致成立，$a_0\le h\le\beta,\ s(0)=0,\ s\ge0,\ -1\le s&#x27;\le\alpha-1$ 几乎处处。这是因为区间内
+$$
+ y_{b}-y_{a}=\alpha(K_b-K_a)-(b-a)+O(\lg H)
+$$
+由互异正整数的倒数和成立，短片奇重确定归一化曲线至 $o(1)$。必要时再记录切口、各段最低点和各新分片奇重，组数仍是 $2^{o(H)}$。没有用到初始高度为固定常数。
+
+按 首切口稿 §§3–4 的 $\delta=0$ 情形切七个相邻区间 $[a_i,b_i]$，长度 $l_i$，令 $U_i=s(b_i)-\min_{[a_i,b_i]}s$ 对 $i\le6$，$U_7=0$ 只作计费约定。$s\ge0$ 使首段最低点即起点。切口满足
+$$
+        l_i+U_i=\nu,\qquad
+        5\nu=h+U,\qquad U=\sum_{i\le6}U_i,\qquad
+        T=b_7=h+2\nu.                                                  \tag{4}
+$$
+为避免最小段长不明，直接由每段回升速度得 $p\nu\le l_i\le\nu$，故
+$$
+            h/5\le\nu\le h/(6p-1),\qquad T\le1.71799h .
+$$
+存在性可在右端方程加入趋零的正倍段长后依次反解并取极限。确切地，前六段按给定 $\nu$ 解 $(1+\varepsilon)l_i+U_i=\nu$，最后一段长 $\nu$。左侧随右端点连续严格递增，因 $s&#x27;\ge-1$。从 $\nu=0$ 到 1，总长减 $2\nu$ 从 0 到至少 $6/(\alpha+\varepsilon)-1&gt;\beta$，再用介值。令 $\varepsilon\downarrow0$ 即可。故无需 $h\ge1$，仅须 $h$ 有固定正下界。取整后末段可取整长 $n=\lfloor\nu H\rfloor$，其余段和切口误差 $o(H)$。
+
+**要数的表片。** 每个真窗只需消费 $K$ 个奇日位置，
+$$
+        K=p(T+s(T))H+o(H).
+$$
+在 A 时 $s(T)\le\beta-h$，得 $K\le1.08393\beta H+o(H)$，在 B 时 $K\le TH+o(H)\le1.71799\beta H+o(H)$。末个奇日若下一奇日在段外，可以任选其表格值使本段合法，至多两种选择。每天的奇偶字长至多 $1.71799\beta H+o(H)$。后面只须计在同一组、给定一份这样长的表片时互异首值的数目 $C$。
+
+**同行输入的适用性。** 以 有向位置稿 (5) 为记号，若固定有向三元组权满足该处消振条件，记其局部能量系数为 $A_i,B_i$，有
+$$
+    \frac{\lg C}{H}
+       \le\frac1H\sum_i(A_i\lg D_{i,2}+B_i\lg D_{i,3})+o(1).           \tag{5}
+$$
+这里只使用固定表部分，不加概率编码费用。七段的最短格宽均为 $\nu H+o(H)$，不相邻两列的间距条件由 $s\ge0,\ a_j-a_i\ge 2p\nu&gt;\nu$ 得到。末段用完整模格，前六段的截距次数至多 $2^{\nu H+o(H)}$，由 (4) 和各片奇重放宽的统一偏差保证。正核频率指数可取 $2\nu$，因 $T=h+2\nu$。这些正是 变长间距与同行计数 的条件。最后，起值小于 $2^{hH+o(H)}$，完整日字确定起值模 $2^{TH+o(H)}$，故同一日字计至多一次。子空间定理步骤不要求不同规模来自同一条轨道。
+
+A 时按 有向位置稿 §§2–3 的 $F,c_i,r_i,\Gamma$ 及各段斜率，令其 $\delta=\rho=0$，保留未加码长的终点费用，直接得
+$$
+ \frac{\lg C}{H}
+     \le (F/5)h-\Gamma s(T)+
+             \sum_{i=1}^6\big(c_iU_i+r_i s(b_i)\big)+o(1).
+$$
+该稿的有理证书给 $0&lt;c_i,\ 0&lt;c_i+r_i,\ \sum(c_i+r_i)\le F/5&lt;.49832666$。由 $U_i\le s(b_i)\le\beta-h$，得到 $\lg C/H\le .49832666\beta+o(1)$。不依赖这些非等权行时，用下节的等权 (6) 且略去最后的折线损失，$U\le6(\beta-h)$ 及 $6d&gt;R$ 同样给 $R\beta/5$。
+
+## 3　只看一个低起点，如何去掉窗内高度上界
+
+本节仅用等权的 (5)，即 $A_i=1/7,\ B_i=1/14$。取 任意表稿 (2)–(3) 大表，
+$$
+ R=1.535736+1.913544/2=2.492508,\quad
+ c=p(4\lg(16/11)+3\lg(4/3)),\quad d=4p\lg(55/49),\quad
+ A=2R/5-d .
+$$
+这里 $c\in(2.14982,2.14983),\ d\in(.42057,.42058)$。对任一固定入态和表片，日长 $m$、奇重 $k$，记
+$$
+   q=k/m,\qquad v=\alpha q-1,\qquad
+   \mathcal E=\lg D_2+\tfrac12\lg D_3.
+$$
+原两行在同一短片上逐片择优，给 $\mathcal E\le m(R-cv-dv_+)+O(1)$。还可用一个简单的计数上界。给定相邻 1 之间零串的奇偶性后，每个内间隙只剩非负的成对零数。首尾零串各自至多 $m+1$ 种，所以集合大小至多
+$$
+             (m+1)^2 {k+\lfloor(m-k)/2\rfloor\choose k}.
+$$
+$k=0$ 时照用。对集合大小 $s$，$D_j\le s^{j+1}$，因为每个差表示数至多 $s$，其和为 $s^2$。于是
+$$
+ \mathcal E\le m f(v)+O(\lg(m+2)),\quad
+ f(v)=5\left[\frac{1+q}2\lg\frac{1+q}2-q\lg q
+                 -\frac{1-q}2\lg\frac{1-q}2\right],\quad q=p(1+v).
+$$
+取 $r=.431$。$f$ 凹，$f&#x27;(v)=(5p/2)\lg((1-q^2)/(4q^2))$。直接代入得
+$$
+ \begin{array}{c|c|c|c}
+ v &amp; f(v)\ \text{上界}&amp; f&#x27;(v)\ \text{区间}&amp; R-cv-dv_+\ \text{下界}\\ \hline
+ r&amp;1.38356&amp;(-6.54,-6.53)&amp;1.38466\\
+ -r&amp;3.38963&amp;(1.19,1.20)&amp;3.41907
+ \end{array}
+$$
+数值可先把正对数自变量乘 2 的整幂化到 $[1,2]$，以 $2\sum_{j=0}^{20}z^{2j+1}/(2j+1)$ 上下夹自然对数，$z=(x-1)/(x+1)$，尾项至多 $2|z|^{43}/(43(1-z^2))$。因此两条切线与原估计合用，在全区间得到
+$$
+        \mathcal E\le m\left(R-cv-dv_+
+                      -\tfrac12(|v|-r)_+\right)+O(\lg(m+2)).
+$$
+
+在最低点处先切开，再分长至多 $\lceil\sqrt H\rceil$ 的短片，全部附加误差 $o(H)$。短片的 $\alpha k-m$ 归一化之和是 $s(T)+o(1)$，其正部和至少 $U-o(1)$，绝对值和至少 $2U-s(T)-o(1)$。这是因为每段最低点到右端的短片合计净增长 $U_i$，末段正部可全部忽略。由同阶差数矩对给定奇重短片的乘积上界和 (5)，得到
+$$
+ \frac{\lg C}{H}
+ \le \frac17\left(RT-cs(T)-dU-\tfrac12(2U-s(T)-rT)_+\right)+o(1).
+                                                                      \tag{6}
+$$
+令 $b=A/(2-2r/5)$，则 $0&lt;b&lt;1/2&lt;c$。用 $\frac12x_+\ge bx$，再代入 $T=(7h+2U)/5$，$U$ 的系数恰好消去。$s(T)\ge0$，从而
+$$
+       \frac{\lg C}{H}
+       \le \left(\frac R5+\frac{Ar}{10-2r}\right) h+o(1)
+       \le .52570\,\beta+o(1).
+$$
+此处没有假设后面 $7H$ 日都压在某个多项式阈值以下。起点太高的情形并未处理。若只用 $U\le(1-p)(T+s(T))$ 而不加入两侧切线，系数约为 $.54842$，达不到 (2) 的指数。
+
+## 4　自然余数，有限窗内补多少信息
+
+固定自然重置稿 §2 给的是平稳极限中的熵率等式。这里需在长 $O(\lg N)$ 的实际窗口上直接计所有可能的辅助字，不能只靠等分布定性结论。允许见证之间的重置日和重置值改变。在一个见证窗内只用同一条重置行，其真重置值记为 $x_s$。以下 $a_0&gt;\lambda$，在所用奇日有 $x_{t_j}\ge N^{a_0-o(1)}$，且 $x_s\le N^{\lambda+o(1)}$。因为 $Y_t\ge x_t/x_s$，所有窗模数均有定义。
+
+令
+$$
+    P_j=t_j+\lg M_j,\qquad z_j=2^{t_j-P_j}X_j,\quad q_j=\lfloor z_j\rfloor,
+                \qquad r_j=R_{t_j}.
+$$
+这里 $P_j$ 为整数指数，与前面的因子计数分开使用。要恢复 $K$ 个奇日之间的 $K-1$ 个间隔表格，只需给定 $r_j\bmod3$、$a_j=2^{P_j}q_j\bmod3$ 和末端 $u_j=2^{t_j}\bmod3$。由
+$$
+               u_j\equiv r_{j+1}u_{j+1}+a_{j+1}\pmod3
+$$
+逐个倒推即可。这由 $2^{g_j}X_{j+1}=3X_j+1$ 直接得到，末端 $u_j$ 只有两种选择。下面证明所有 $K=O(H)$ 的此类见证窗上
+$$
+                    \#\{(a_0&#x27;,\ldots,a_{K-1}&#x27;)\}\le N^{\lambda+o(1)} .
+                                                                      \tag{7}
+$$
+撇号表示将所取窗口重新从 0 编号。
+
+**整数时钟。** 以窗口第一奇日为编号 0。$Y$ 在奇日乘 $3/2$ 后另乘 $1+1/(3Y_t)$，偶日只减半，故
+$$
+           P_i-P_0=\lfloor\phi+i\alpha+e_i\rfloor,\qquad
+             0\le\phi&lt;1,\quad 0=e_0\le e_i\le N^{\lambda-a_0+o(1)} .
+$$
+这是从 $Y_{t_0+1}$ 到 $Y_{t_i+1}$ 计入的修正。$O(H)$ 个不修正的取整共只有 $O(H)$ 种不同增量字。修正只会在 $\phi+i\alpha$ 距整数 $\le N^{\lambda-a_0+o(1)}$ 时起效。将这些日按编号分成固定个长至多 $\varepsilon H$ 的小区间，取 $\alpha\varepsilon&lt;(a_0-\lambda)/3$。每个区间至多一次逼近，因为
+$$
+                 \|d\alpha\|\gg 3^{-d}\quad (d\ge1)
+$$
+由 $3^d$ 与最近相应的 2 幂是不同整数立得。因此再付 $H^{O(1)}$ 种选择即可。$P_0\bmod2$ 另有两种。
+
+**商位。** 对固定时钟置 $c_i=3^i 2^{P_0-P_i}$，其值在两个固定正常数之间。真值递推给
+$$
+ z_i=c_i(z_0+b_i),\qquad b_i=z_0\left(\prod_{l&lt;i}(1+1/(3X_l))-1\right),
+  \quad 0=b_0\le b_i\le N^{\lambda-a_0+o(1)} .
+$$
+其中 $z_0\ll x_s$ 由 $Y_{t_0+1}\ge x_{t_0+1}/x_s$ 得到。所有 $\lfloor z_i\rfloor$ 的切点按 $z_0$ 坐标写成 $n/c_i$。相关范围内总切点数 $O(H(N^{\lambda+o(1)}+1))$。对 $0\le i&lt;j$，任意两个切点若不相同，则
+$$
+            |n/c_i-m/c_j|
+             =c_i^{-1}
+                 |3^{j-i}n-2^{P_j-P_i}m|/3^{j-i}
+             \gg 3^{-(j-i)} ,
+$$
+因为 $P_j\ge P_i$。所以在上述每个小区间内，位于 $[z_0,z_0+N^{\lambda-a_0+o(1)}]$ 的所有切点只能是同一个实数。若它出现多次，单调的 $b_i$ 使越过它的那些出现位置必为后缀，取等时按向下取整计入已越过的一侧。先给出 $z_0$ 在全切点排序中的位置，就确定所有未修正商和每个小区间可能被越过的下一个切点。再逐区间给一个后缀端点，至多 $H^{O(1)}$ 种。由此得 (7)。
+
+这同时解释了为何只给 $R\bmod3$ 一个字母就足够，而允许逐奇日任意更换重置时证明失效。后者存在多个相互独立的商位参数，不满足 (7)。这里按奇日顺序供读，无须另给日期间距。只给全体日期的 $R_t\bmod3$ 且不指明奇日，也不能直接套用本论证。
+
+## 5　选窗、去重和文法计费
+
+在 A 中用其 $D_N H$，在 B 中令 $D_N=H$，舍去末尾 $O(H^2)$ 个可能越界的起点。圈可在任意切口做同样删去。对 $\lambda&lt;a_0&lt;a$，再排除这段未来中任何一天低于 $a_0 H$ 的起点。费用 $\le O(H^2 N^{a_0})=o(S_N)$，因为真值互异。按日序贪心留下 $\gg S_N/H^2$ 个不交的长 $D_N H$ 区间。取 $\delta_N=D_N^{-1/2}$。从每个区间的起点出发，若以后 $\lceil7H\rceil$ 日中有下降超过 $\delta_N H$ 的位置，就移到该位置重做。每次下降至少 $\delta_N H$，因此至多 $(\beta+o(1))/\delta_N$ 次，给整个未来和末个窗口留有充分空间。由此每个区间留下满足 (3) 的完整见证。移后的起点仍在原高度以下，所有见证均不相交。
+
+每个见证所需的表片长度 $K$ 或日片长度 $TH+o(H)$ 均不超过 (1) 指定的 $m$，实际长度可能变化。对 $B$ 用窗内闭合的前 $K-1$ 格，末格至多补一个比特。对 $X_j\bmod3$ 用同样的间隔与奇日对应关系。对自然读数用 §4。对于日字直接可读出所有闭合间隔。于是若给定整条输出中出现的某个长 $m$ 因子，本因子所含的全部短片位置、长度及端点补齐费用共 $O(m^2)$，再乘自然读数至多 $N^{\lambda+o(1)}$ 种辅助字。一个实际短片总能扩成某一长 $m$ 因子，扩展可以向左。若弧特别短，可直接记长不超过 $m$ 的因子列。当前严格指数条件下，见证数已是正幂且各见证含 $\gg H$ 个奇日，故输出长度充分大。
+
+这给定了某一组的一个表片。为明确统一性，也可先按见证数据分组，在最大的组中取归一化曲线极限，然后按该曲线选切点。最大组仍有 $N^{a-o(1)}$ 个互异首值，切口补记只乘 $2^{o(H)}$。若表片数乘以上述 $\lg C$ 的上界仍不够，则在该组内选出现次数过多的一份表片，沿细子列直接与 (5) 矛盾。故
+$$
+     N^{a-o(1)}\le P_Z(m)\,N^{\lambda+\tau\beta+o(1)} .                 \tag{8}
+$$
+这不要求在估计子空间的例外集合后另对全部表片取并。固定表估计沿任一反例子列成立，纵使每个尺度采用不同表片也不改变该步。
+
+一个长 $m\ge2$ 的因子选一次发生，取解析树中覆盖它的最小节点。拼接节点按跨缝位置有至多 $m-1$ 种，幂节点按底字内的起始位置也只有至多 $m-1$ 种真正跨缝的因子，底字较短时用底字长度。故 $P_Z(m)\le mG(Z)$。圈上先接两份，只多一条规则。允许每次引用指定逆序、固定字母置换或两者复合时，接缝种数最多再乘有限变换群的阶。任意长输出中可有多段，规则任意复用，仍只对同一条规则计一次接缝费，见 文法稿 §8.2。从 (8) 得到 (1)。
+
+### 5.1　近似字、重复利用和多峰
+
+(1) 还适用于将所选字总共做 $o(S_N)$ 次任意单字母替换、插入、删除后得到的输出，结论指数中的 $o(1)$ 允许依赖误差量。对此不能直接只用上面的 $S_N/H^2$ 个候选。设总编辑费为 $\varepsilon_N S_N,\ \varepsilon_N\to0$。事先把 $D_N$ 再缩小到使 $D_N\varepsilon_N\to0$，并取长 $\lceil D_N H\rceil$ 的不交区间，数量 $\gg S_N/(D_N H)$。按一次给定的编辑对齐，把原字的相邻区间分成相应的不交输出段，切口处插入归入一边。每个见证仅使用本区间内的连续短片。平均每段编辑费用 $O(D_N\varepsilon_N H)=o(H)$，故至少一半所需段费为 $o(H)$。其原片长距 $m$ 有固定正比例余量，改后仍能放入长 $m$ 因子。给定改后短片，长度 $O(H)$ 内做 $o(H)$ 个反向编辑可能得到的原片至多
+$$
+              2^{o(H)} .
+$$
+例如先删指定位置，再选原字补位和错位字母，按有限字母表及二项式和计数即可。于是 (8) 的指数完全不变。这个结论允许错误位置由整条真轨决定。若有 $o(S_N/H)$ 个重置切口，还可在选 $D_N$ 时使因切口而删去的区间只占小比例，适用于每段各有一个符合 §4 的自然重置的情形。
+
+对于多条弧，若总日数为 $N$、所有被计起点的真值互异且每个低候选均有充分的弧内余量，同样得到 (8)。可在每条弧自己的所属字中取不同长度 $\le m$ 的短因子，若所有这些字都由同一套规则输出，合并所有短因子至多 $O(m^2G)$ 个。这里累加的是互异真值个数，不是把不同峰对同一条规则的使用次数重复计入。
+
+### 5.2　不给自然重置时也能读出的界
+
+对任意满足 (1) 的弧，若只给一份能生成原奇偶日字的文法，还能用有限状态机输出奇日间隔奇偶。记录是否已经见过 1，以及距上一枚 1 的奇偶。故前缀、后缀再截取及逐符号投影不会引出必须额外支付的量级。本文对日字已经直接计数，不依赖特定的文法转导实现。
+
+相反，只有平稳极限正熵不足以完成 (1)。例如按字典序接起所有长度 $n$ 的二元字，再将得到的串重复 $2^{2^n}$ 次。任一固定长块的经验分布趋于公平独立，因越过长 $n$ 字接缝的位置比例趋零。但允许整次幂的文法逐字写底串即可，规则数相对成品长度仍是次幂小量。本文真正使用的是 (5) 的固定表整数计数，而非极限熵的数值。
+
+**范围。** 这里的“看到一位”指在一个尺度内沿很多奇输入日连续观察同一三进位，每天一个字母。单独一次读数不能强制长字文法。若所有低日期都太少，又无窗内高度上界，本稿未推出任意真峰或任意逃逸轨道的无条件多项式文法下界。自然读数的重置成本也不能从 (7) 中直接抹掉。对一般高弧仍可另用 真实高位稿 的日期辨认及 移动文法稿 的反重复结论。
+
+## 6　以最低值为尺度，补上本原圈的模 3 版本
+
+斜率稿 的圈结论对 $r\ge2$ 使用初等单边游走。这里在 $r=1$ 时给出另一个指数，不带该稿的平方根对数增益。设 $m_*$ 是全弧最低真值，$G$ 生成真值的奇日模 3 字、间隔模 2 字或原奇偶字之一。对任意固定 $\epsilon&gt;0$，
+$$
+ \#\{t&lt;N:x_t\le U\}
+      \ll_\epsilon (G+1)(U+1)^{.52570+\epsilon}
+                             \qquad (U\ge1).                           \tag{9}
+$$
+这个估计完全不要求 $U$ 同 $N$ 是幂次关系。确实，把 §§2–5 的 $H$ 改为 $\lg U$，在 B 中取 $\beta=1$，末尾至多删 $O(H^2)$ 日。排除未来 $H^2$ 日内有低于 $U^{1/3}$ 的起点只损 $O(H^2 U^{1/3})$。余下的每 $O(H^2)$ 个起点可给一个互不相交的见证。文法在所有长度 $\le\lceil1.72H\rceil$ 上给 $O((G+1)H^2)$ 种因子，不必将短片向两端延长。按 (6) 每个表片至多给 $U^{.52570+o(1)}$ 个互异首值，所有辅助资料和前述损失都能吸收。$U$ 有界时直接按整数个数计。自然重置值固定的已定义读数也成立，常数另允许依赖重置真值。若读数前段统一作占位，低于固定阈值的实际整数只有固定多个，选窗时可排除碰到它们的位置。
+
+因此对任意固定 $\sigma&gt;.52570$，取 $0&lt;\epsilon&lt;\sigma-.52570$，二倍分档给
+$$
+             \sum_{t&lt;N}x_t^{-\sigma}
+                 \ll_{\sigma,\epsilon}(G+1)
+                             m_*^{.52570+\epsilon-\sigma}.             \tag{10}
+$$
+特别，对本原圈记 $A_*$ 为日长，$K$ 为奇重，$\mathcal R=m_*(A_*-\alpha K)$。沿整圈取递推式的对数，得
+$$
+     A_*-\alpha K=\sum_{w_t=1}\lg(1+1/(3x_t)).
+$$
+取 $\sigma=1$ 遂得
+$$
+         \boxed{\quad G+1\gg_\epsilon
+                         \mathcal R\,m_*^{-.52570-\epsilon}.\quad}      \tag{11}
+$$
+若同一周期重复有界次，常数再除以重复数上界。真峰假设 $P\ge 2^{\sigma_0K}$ 且 $m_*\le C K^2$ 时，因本原上升每奇日对数增幅至多 1，本原奇重至少 $\lg(P/m_*)\ge\sigma_0K-O(\lg K)$，重复次数确有界。若某族还满足 $\mathcal R\ge K^{b-o(1)},\ m_*\le K^{c+o(1)}$，(11) 给指数 $b-.52570c$。当 $b=1,c=2$ 时这个指数不正，只用最低值和总倒数质量仍不够。若另有 A 的连续低窗或 $\mathcal D_2$，则可用 (1) 的正指数。
+
+在开弧上还有无需完整圈的判据。若一条有限轨的时钟差
+$$
+       y_N-y_0+N-\alpha K_N
+$$
+足够大，则它等于上述奇日对数修正项之和，因而可用 (10) 给同样的文法下界。这个形式在分段合并时只要对所有出发真值保持互异即可，不能把同一段在重圈中的重复出现累加为独立起点。</p>
+<h2>Limitations</h2><p class="plain">待交叉复核阶段推导。不以过程熵代替有限字文法下界，不把重圈重复日期算作互异整数起点。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · complexity · grammar</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-entropy-cross-audit-and-combined-displacements/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-entropy-cross-audit-and-combined-displacements/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-position-weighted-entropy-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-position-weighted-entropy-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entry-exceptional-scales-and-binary-grammar-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entry-exceptional-scales-and-binary-grammar-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-projected-grammar-complexity-from-slopes/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-projected-grammar-complexity-from-slopes/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-periodic-approximation-and-repeat-complexity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-periodic-approximation-and-repeat-complexity/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2bce171bafbb3a9b8cc437425a1dcd71146409352b27867a3187aeb06fe2e69b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

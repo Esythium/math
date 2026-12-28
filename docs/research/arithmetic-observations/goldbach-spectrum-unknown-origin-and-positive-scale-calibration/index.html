@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calibration of Damaged Zeta Tables with Unknown Origin and Scale · Esythium</title>
+<meta name="description" content="Current 去掉实正比例和共同复偏移的先验范围，真截断高度及相对单位误差仍按真实单位给定。先以端点窄带与中位数进行粗归一，再用二阶差分秩检测提出确定性多项式恢复；正比例相对误差与按单位归一的偏移误差合计达到 $2^{-D_*q}$，同时恢复全部有限素数标签。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-unknown-origin-and-positive-scale-calibration/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Calibration of Damaged Zeta Tables with Unknown Origin and Scale</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">去掉实正比例和共同复偏移的先验范围，真截断高度及相对单位误差仍按真实单位给定。先以端点窄带与中位数进行粗归一，再用二阶差分秩检测提出确定性多项式恢复；正比例相对误差与按单位归一的偏移误差合计达到 $2^{-D_*q}$，同时恢复全部有限素数标签。</p>
+<h2>Assumptions</h2><p class="plain">双侧真实根表及匹配承诺，同一未知正实比例、复偏移、足够小固定散布异常比例和相对真实单位的小误差。输入位长按实际有理表计。</p>
+<h2>Basis and argument</h2><p class="plain"># 原点和单位均未知时，受损 ζ 复表仍可校准
+
+本稿加强比例与偏移稿，下称 A。去掉共同平移和共同正比例的全部先验范围。真表的截断高度 $T$ 仍按真实单位给定，匹配误差也以真实单位计。证明分两步。
+
+1. 不用求零点，先证明靠近两侧高度端点的真根在任何充分精确的匹配表里都要占据正比例的不同观测坐标。去掉两端少量离群读数，便能粗定实原点和比例。虚部原点由一条初等计数界与中位数给出。
+2. 剩下的水平平移可与 $T$ 同阶。A §8.3 的小误差论证在这里不再适用。改用二阶差分核，将几何项在零时刻的变化直接纳入奇异值检验。这一步对任意固定范围内的归一化水平偏移都给出统一估计，再按真高尾的带外余量选择具体范围。
+
+## 1　定理
+
+设 $X,T$ 为整数，$X$ 充分大，$L=\log X$，$\ell=\lceil\lg X\rceil$，$q=\ell+\lceil X/T\rceil$。真表含全部 $\zeta$ 非平凡零点的双侧计重坐标 $z_\rho=(\rho-1/2)/\mathrm i$，$|\Re z_\rho|\le T$。观测是一张包含 $O(TL)$ 个有理复坐标的多重表。对某个未知的 $\lambda&gt;0$、$\sigma\in\mathbb C$ 与某个未知的部分匹配，假定匹配对均满足
+$$
+             |\widetilde z-\lambda z_\rho-\sigma|\le\lambda\eta .
+ \tag{1}
+$$
+将未匹配真点和观测点各自按相同坐标合并，两个支撑大小之和至多 $p$。不要求观测表对称。$\lambda,\sigma$ 无大小约束，每个匹配对都使用同一组参数。
+
+**定理。** 任给固定 $D_*&gt;0$，存在 $c&gt;0$ 和充分大的 $C_0,C_1$，使在
+$$
+      C_0\sqrt{X/\ell}\le T\le X,\qquad
+          p\le c TL,\qquad \eta\le 2^{-C_1 q}
+$$
+下，可以用确定性算法算出有理 $\widehat\lambda&gt;0,\ \widehat\sigma\in\mathbb C$ 满足
+$$
+        T\left|\frac{\widehat\lambda}{\lambda}-1\right|
+              +\frac{|\widehat\sigma-\sigma|}{\lambda}
+                                        \le 2^{-D_*q},
+ \tag{2}
+$$
+并恢复全部 $2\le n\le2X$ 的素数指示。总位操作是关于 $X$ 及原始输入位长的多项式。这个结论保持一张受损表的口径，不需外给小素数前缀。使用行列平衡稿首段的候选乘法等式，校准后用已有小正比例解码器。
+
+输入精度 (1) 包含储存舍入。若原始单位或原点任意大或小，原始有理数本身的位长不能统一断言为 $O(q)$。经粗归一并裁去明显离群项后，每项保留足够大固定倍的 $q$ 位即可。比例假设为正实数，统一作用于实部和虚部。
+
+## 2　两端固定窄带里必须有大量不同的匹配读数
+
+取固定 $\epsilon_0=10^{-3}$，令
+$$
+    \omega=\pm(1-\epsilon_0/2)T,\qquad B=\epsilon_0 T/4 .
+$$
+两个闭频带 $|\Re z-\omega|\le B$ 分别包含在 $[(1-\epsilon_0)T,T]$ 及其负镜像内。以下论证不依赖单根重数下界，不要求真点彼此有最小间隔。
+
+**引理。** 对某个固定 $\gamma&gt;0$，$p\le cTL$ 且 $c$ 充分小时，每个频带内的匹配真点至少对应 $\gamma TL$ 个彼此不同的观测复坐标。同一个观测坐标即使对应多枚极近的真点，仍只计一次。
+
+### 2.1　用移频的平移矩阵检测带内秩
+
+取固定小的 $d_0&gt;0$，$D=d_0 L$，令 $M=\lfloor4BD\rfloor$，$N=2M+1$。仅作证明，$-M\le i,j\le M$，$k=i-j$，$u=k/B$，定义
+$$
+ \begin{aligned}
+  G(y)&amp;=\theta(y/D)e^{-By^2/D}\operatorname{sinc}^{200}(By/1600),\\
+  F_{ij}(t)&amp;=G(t-u)e^{-\mathrm i\omega(t-u)} .
+ \end{aligned}
+$$
+$\theta$ 为 A §2 使用的 $C^3$ 截断，$\operatorname{sinc} x=\sin x/x$。用双侧显式公式的完整几何项 $M_{\rm geo}$ 和算术项 $B_{\rm ar}$。以下有
+$$
+ \begin{aligned}
+    (M_{\rm geo}(F_{ij}))_{ij}&amp;=(\log B)\,P_0+R_0,\qquad
+          P_0(i,j)=F_{ij}(0),\qquad \|R_0\|_F=O_{\epsilon_0}(\sqrt N),\\
+    \|(B_{\rm ar}(F_{ij}))_{ij}\|_F&amp;\le C D\sqrt N .
+ \end{aligned}
+ \tag{3}
+$$
+
+第一式的原点项是几何侧自身产生的。在 Gamma 积分
+$$
+  \int_0^\infty g(t)(2F(0)-F(t)-F(-t))\,dt,
+            \qquad g(t)=e^{-t/2}/(1-e^{-2t}),
+$$
+保留 $t\ge1/B$ 中的 $2F(0)$，系数为 $\log B+O(1)$。对 $t\le1/B$ 用
+$|F&#x27;(t)|+|F&#x27;(-t)|\ll_{\epsilon_0} B(1+|k|)^{-200}$，费用 $O_{\epsilon_0}((1+|k|)^{-200})$。其余 $F(\pm t)$ 项以 $x=Bt$ 换元，按 A (6) 后的不等式，至多 $C(1+|k|)^{-1}$。几何点值余项同样足够。主极点积分逐格 $O(X^{.01}/B)$，这里 $d_0\le10^{-3}$，故全阵该部分为 $o(\sqrt N)$。
+
+对第二式，非零算术项满足 $2\le r\le Y=e^{9D}$。不同中心 $\pm B\log r$ 彼此相距 $\gg B/Y$，所以每个 $k$ 上的绝对核之和一致有界，每个中心沿 $k$ 求绝对值之和也一致有界。先对各中心用核绝对值加权的 Cauchy，再对 $k$ 求和，有
+$$
+    \|(B_{\rm ar}(F_{ij}))\|_F^2
+       \ll N\sum_{r\le Y}\frac{\Lambda(r)^2}{r}\ll N(\log Y)^2.
+$$
+最后的初等上界只需
+$\sum_{r\le Y}\Lambda(r)\lfloor Y/r\rfloor=\log(\lfloor Y\rfloor!)$
+及 $\lfloor Y/r\rfloor\ge Y/(2r)$。常数不依赖小的 $d_0$。这些恒等式仅用于估计，算法不计算真实 $\Lambda$。
+
+$P_0$ 的主对角线为 1，且每行每列的绝对和至多为固定常数。因此它有固定正比例的奇异值大于 $1/2$。因 $\log B\asymp L$，(3) 中先取 $d_0$ 足够小，再令 $X$ 足够大，奇异值交错给出
+$$
+      \#\{j : \sigma_j((M_{\rm geo}(F_{ij})-B_{\rm ar}(F_{ij}))_{ij})
+                            &gt; c_2\log B\}\ge c_3 N
+ \tag{4}
+$$
+其中 $c_2,c_3&gt;0$ 固定。具体地，将 (3) 余阵中超过 $(\log B)/8$ 的奇异值数按其模方和上界，所得比例可由 $d_0$ 和 $1/\log B$ 任意压低。
+
+### 2.2　从秩到不同观测坐标
+
+(4) 的矩阵正是全部真根贡献之和。真点若在指定带以外，则 $\widehat G(z_\rho-\omega)$ 有 Gaussian 指数尾，sinc 的内部频带只占 $B/8$。按显式公式复核稿 §2的完整 Gaussian 与两次分部积分估计，带外项逐格合计 $X^{O(1)}e^{-c&#x27; BD}$。相对中心的第 $j$ 个单位带可用 $O(\log(T+|j|+6))$ 的计重界。平移相位参数 $u$ 只有 $O(L)$，所需固定幂已计入。
+
+对带内匹配项，用真实但未知的校正坐标 $(\widetilde z-\sigma)/\lambda$ 替代 $z_\rho$。一阶导数界给逐格总误差 $X^{O(1)}\eta$，可远小于 $1/N$。每个不同校正坐标提供一个秩一外积，因为
+$$
+               \widehat F_{ij}(z)=e^{\mathrm i z(i-j)/B}
+                                         \widehat G(z-\omega).
+$$
+带内未配真支撑至多再提供 $p$ 个外积。由 (4)，带内对应的不同匹配观测数至少为 $c_3 N-p$。因 $N\asymp TL$，取 $c$ 足够小即得引理。这一论证也排除了在允许误差下把全部真点压成太少的相同读数。
+
+## 3　虚部中位数所需的初等计数
+
+本节只用以下较弱结论。对每个固定 $\varepsilon&gt;0$，
+$$
+    \#\{\rho:|\Im\rho|\le T,\ |\Re\rho-1/2|\ge\varepsilon\}
+                                            =O_\varepsilon(T)
+ \tag{5}
+$$
+按重数计。这里给出一个短证明，避免把零点单纯性或临界线假设带进原点估计。
+
+可令 $0&lt;\varepsilon&lt;1/4$。先证对 $1/2+\varepsilon/2\le a\le4$ 一致有
+$$
+            \int_1^{T+5}|\zeta(a+\mathrm i t)|^2\,dt\ll_\varepsilon T.
+ \tag{6}
+$$
+取整数 $P=2\lceil T+10\rceil$，$s=a+\mathrm i t$。一次 Euler 求和给
+$$
+       \zeta(s)=\sum_{n\le P}n^{-s}+\frac{P^{1-s}}{s-1}
+                             +O(P^{-a})
+ \tag{7}
+$$
+对该范围成立。为核实一致余项，除端点 $O(P^{-a})$ 外，只剩 $s$ 乘周期锯齿函数与 $x^{-s-1}$ 在 $[P,\infty)$ 上的积分。可先将锯齿用有界的 Fejér 和逼近。第 $j\ne0$ 项的系数 $O(1/|j|)$，相位 $2\pi jx-t\log x$ 的导数模 $\gg |j|$。分部积分一次，振幅 $x^{-a-1}$ 和倒数导数的总变差给 $O(P^{-a-1}/|j|)$。求和再乘 $|s|=O(P)$ 即得 (7)。有界逼近的极限由绝对可积支配。
+
+(7) 中极点项的模方积分 $O(P^{2-2a})=O(T)$。有限和的对角项 $O_\varepsilon(T)$，非对角项至多
+$$
+      C\sum_{m&lt;n\le P}\frac{(mn)^{-a}}{\log(n/m)}.
+$$
+对 $m&lt;n/2$ 用 $\sum_{n\le P}n^{-1/2-\varepsilon/2}\ll_\varepsilon P^{1/2-\varepsilon/2}$。对其余项用 $1/\log(n/m)\le n/(n-m)$，费用 $\ll \sum_{n\le P} n^{-\varepsilon}\log(2n)=O_\varepsilon(T)$。得 (6)。
+
+对 $3\le t\le T+1$，以 $2+\mathrm i t$ 为圆心，内外半径取 $r=3/2-3\varepsilon/4,\ R=3/2-\varepsilon/2$。盘内无极点，中心函数模至少 $1-\sum_{n\ge2}n^{-2}\ge1/4$。Jensen 公式给内盘根数至多 $C_\varepsilon$ 乘
+$$
+              1+\frac1{2\pi}\int_0^{2\pi}
+              \log^+|\zeta(2+\mathrm i t+R e^{\mathrm i\phi})|\,d\phi .
+$$
+沿 $t$ 积分，用 $\log^+ x\le x^2$ 与 (6)，得 $O_\varepsilon(T)$。每个满足 $\Re\rho\ge1/2+\varepsilon,\ 4\le\Im\rho\le T$ 的根被内盘覆盖的 $t$ 集长度至少为仅依赖 $\varepsilon$ 的正常数，因为 $r&gt;3/2-\varepsilon$。补上固定低段，再用函数方程与共轭，得到 (5)。
+
+## 4　可计算的粗归一
+
+先在原表中按完整有理复坐标去重，**只供本节处理位置使用**，后续仍用原计重表。设不同坐标为 $z_1,\ldots,z_m$。取 $j_0=\lfloor c_4 T\ell\rfloor$，固定正有理数 $c_4$ 充分小，使
+$$
+                   2p&lt;j_0&lt;\gamma TL/2 .
+$$
+可在 §2 选好 $\gamma$ 后再缩小 $c$。将 $m$ 个实部排序，记从小到大及从大到小的第 $j_0$ 个分别为 $a_-,a_+$。每一个靠端点的频带都有足够多不同观测坐标。只有不超过 $p$ 个不同坐标完全没有匹配真值。因此
+$$
+    |a_\pm-(\Re\sigma\pm\lambda T)|
+                              \le\lambda(\epsilon_0 T+\eta).
+ \tag{8}
+$$
+这里即使同一坐标有些副本匹配、有些未配，只要有一份匹配就可用匹配真值控制它的位置。
+
+同一批不同坐标的虚部中位数记为 $b_0$。除去至多 $p$ 个完全未匹配坐标，再除去由 (5) 中 $\varepsilon=1/100$ 的异常真点贡献的至多 $O(T)$ 个不同坐标，其余虚部离 $\Im\sigma$ 至多 $\lambda(1/100+\eta)$。因 $m\ge\gamma TL$，前两类合计严格少于一半，故
+$$
+           |b_0-\Im\sigma|\le\lambda(1/100+\eta).
+ \tag{9}
+$$
+取
+$$
+  \lambda_0=\frac{a_+-a_-}{2T},\qquad
+  \sigma_0=\frac{a_++a_-}{2}+\mathrm i b_0,\qquad
+  z^\circ=\frac{\widetilde z-\sigma_0}{\lambda_0}.
+$$
+$\lambda_0&gt;0$，由 (8)–(9)，新表的匹配模型为
+$$
+ \begin{gathered}
+   |z^\circ-\lambda&#x27; z_\rho-\sigma&#x27;|\le 2\eta,\qquad
+   \lambda&#x27;=\lambda/\lambda_0,\quad \sigma&#x27;=(\sigma-\sigma_0)/\lambda_0,\\
+   .99\le\lambda&#x27;\le1.01,\qquad
+         |\Re\sigma&#x27;|\le T/100,\qquad |\Im\sigma&#x27;|\le1/32 .
+ \end{gathered}
+ \tag{10}
+$$
+所有预处理都只用排序和有理运算。归一化后按 A §2 裁去 $|\Re z^\circ|&gt;2T$ 或 $|\Im z^\circ|&gt;3/4$ 的观测点。剩余项可以统一舍入一次，保证误差仍小于 $3\eta$ 或另一个预设的充分小上界。同一原坐标的全部副本须同样舍入。支撑数不会增加。
+
+## 5　允许水平平移达到 $T/100$ 的校准
+
+剩余问题是把 A §8 的 $T^{1-\kappa}$ 推到 (10)。沿用该节尺度，取任一固定有理 $0&lt;d&lt;10^{-4}$，不再要求依赖 $\kappa$。两档 $D$、$Y=e^{10D}$、$N=2M+1$、$k=i-j$、$v=\lambda&#x27;/\mu,\ \Delta=(\sigma&#x27;-\tau)/\mu$ 与 A 相同，试探 $\mu,\tau$ 取 (10) 的参数盒。于是
+$$
+        .98&lt;v&lt;1.021,\qquad
+        |\Re\Delta|\le T/40,\qquad |\Im\Delta|/v&lt;1/12 .
+$$
+真高尾 $|\Re z_\rho|&gt;T$ 的试探实部仍超过 $.9|\Re z_\rho|$，给 A (3) 留足余量。
+
+### 5.1　替换核
+
+用 A §3–4 的
+$$
+   P(x)=\theta(x/(TD))e^{-x^2/(TD)}\operatorname{sinc}^{200}(x/1600)
+$$
+定义二阶差分
+$$
+                \Phi(x)=P(x+1)+P(x-1)-2P(x).
+$$
+在校准检验中用 $F_{ij}(t)=\Phi(Tt-k)$。这是三次相同形状的平移，所有坏根项仍逐根为一个外积。支撑至多多出 $1/T$，$Y=e^{10D}$ 仍足够。A (3) 的所有误差界不变。**粗网格每个分支取得候选小标签的既有首段仍用原测试**，只在其后验证与细化参数时改用差分核。
+
+设 $\Phi_\infty$ 用 $P_\infty(x)=\operatorname{sinc}^{200}(x/1600)$ 代替 $P$。A §4 的双脉冲估计 (7)、(8) 对 $\Phi$ 仍成立。在该证明中，卷积密度 $w(\xi)$ 换成
+$$
+                w_1(\xi)=(2\cos\xi-2)w(\xi).
+$$
+它在 $(-1/8,1/8)$ 内除 0 外都非零，平方模仍满足原证明中的正性、矩和衰减条件。一阶导数和尾估计也不变。
+
+### 5.2　原点处的新轮廓
+
+记
+$$
+ \begin{aligned}
+  \delta&amp;=\Re\Delta/T,\qquad A_0=(1-1/v)\log T,\\
+  B_\delta(k)&amp;=\frac12\int_{\mathbb R}
+                     \frac{e^{\mathrm i\delta x}-1}{|x|}
+                                      \Phi(x-k)\,dx,\\
+  C(k)&amp;= A_0\Phi(k)+v^{-1}B_\delta(k).
+ \end{aligned}
+ \tag{11}
+$$
+$C(-k)=\overline{C(k)}$。令 $W&#x27;$ 为 A (15) 的基准，使用
+$$
+                        W&#x27;&#x27;=\max(W&#x27;,|\delta|).
+$$
+新的几何分解是
+$$
+                H(i,j)=C(i-j)+H_1(i,j),\qquad
+                           \|H_1\|_F=o(W&#x27;&#x27;\sqrt N).
+ \tag{12}
+$$
+这里 $H$ 仍表示 $M_{\rm geo}(F)-M_{\rm geo}(F_{v,\Delta})$。
+
+证明时，原几何点项和纯比例差照 A §3 处理，只将 $P$ 换成 $\Phi$。它们给 $A_0\Phi(k)$ 和 $O(|v-1|\sqrt N)$ 余量。若 $|\Re\Delta|/v\le1$，A §8.2 给 $|\Delta|\ll W&#x27;$，原来的相位差估计足够；此时 (11) 的 $B_\delta$ 可按下面 (13) 以 $O(|\Delta|\sqrt N/T)$ 的误差加入。
+
+若 $|\Re\Delta|/v&gt;1$，由 A §8.2 的有限差分下界仍得 $W&#x27;\gg_d X^{-d/2}/L$，因为 A (16) 已经覆盖 $1\le x\le10T$。主极点项逐格 $O(X^{.01}/T)$。在 Gamma 积分的相位差项中，将
+$$
+          g(v|t|)(e^{\mathrm i\Delta t}-1)
+              \quad\text{换成}\quad
+          \frac{e^{\mathrm i(\Re\Delta)t}-1}{2v|t|}.
+$$
+两者之差一致有界。在 $|t|\le1$，用 $g(v|t|)-1/(2v|t|)=O(1)$，再用 $e^{-(\Im\Delta)t}-1=O(|t|)$。其余范围用 $g$ 的指数衰减。积分代价逐格 $O(1/T)$。以 $x=Tt$ 换元，保留部分就是 $B_\delta(k)/v$。误差合计除以 $\sqrt N$ 至多 $C X^{.01}\sqrt{L/T}=o(W&#x27;)$，得 (12)。
+
+### 5.3　新轮廓的统一上界和可见性
+
+存在固定 $H_0,c_5&gt;0$，对充分大 $X$ 和全部 $|\delta|\le1/40$，有
+$$
+        |B_\delta(k)|\ll |\delta|/(1+|k|),\qquad
+        \max_{|k|\le H_0}|C(k)|\ge c_5(|A_0|+|\delta|).
+ \tag{13}
+$$
+
+**上界。** 写 $b_\delta(x)=(e^{\mathrm i\delta x}-1)/(2|x|)$。把二阶差分从 $P$ 移至 $b_\delta$。对 $|x|\le2$，其差分模 $\ll|\delta|$。对 $|x|\ge2$，在单位邻域内用二阶导数，得上界
+$$
+          C\left(\frac{|\delta|}{|x|^2}+
+                          \frac{|\delta|^2}{|x|}\right).
+$$
+求导时用 $|e^{\mathrm i\delta x}-1|\le|\delta x|$。于是二阶差分模处处 $\ll|\delta|/(1+|x|)$，与 $P(x-k)$ 的衰减包络积分即得 (13) 第一式。
+
+**下界。** 先把 $\Phi$ 换成 $\Phi_\infty$，相应的序列写 $B_{\delta,\infty}$。当 $\delta\ne0$，$B_{\delta,\infty}$ 与 $\Phi_\infty$ 的整数读数不成比例。事实上
+$$
+ B_{\delta,\infty}(k)=\int_{-1/8}^{1/8}
+     e^{-\mathrm i k\xi} w_1(\xi)
+                            \log\left|\frac{\xi}{\xi+\delta}\right|\,d\xi .
+ \tag{14}
+$$
+在 (11) 中先乘 $e^{-a|x|}$，$a&gt;0$。代入 $\Phi_\infty$ 的 Fourier 表示，内积分为
+$\frac12\log((a^2+\xi^2)/(a^2+(\xi+\delta)^2))$，可对余弦积分求导得到。$a\downarrow0$ 时用 $1+|\log|\xi||+|\log|\xi+\delta||$ 的固定倍支配。由整数 Fourier 系数的唯一性，比例关系将迫使右侧的对数在 $w_1$ 非零处几乎处处为常数，显然不成立。
+
+在 $\delta=0$，$B_{\delta,\infty}(k)/\delta$ 连续延拓成
+$$
+             \frac{\mathrm i}2\int_{\mathbb R}
+                       \operatorname{sgn}(x)\Phi_\infty(x-k)\,dx.
+$$
+在 $k=1$ 这是非零纯虚数，因实积分的一半为
+$\int_1^2 P_\infty(x)\,dx-\int_0^1 P_\infty(x)\,dx&lt;0$。在 $k=0$ 它为零，而 $\Phi_\infty(0)\ne0$。所以两列读数在极限处仍线性无关。
+
+对所有固定的 $k$，上述延拓关于 $\delta$ 连续。将 $C(k)$ 除以 $|A_0|+|\delta|$ 后，考察
+$$
+             u\Phi_\infty(k)+w v^{-1} B_{\delta,\infty}(k)/\delta,
+                         \qquad |u|+|w|=1,\quad u,w\in\mathbb R .
+$$
+参数在紧集内，且从无全零的序列。以每个位置非零的开集作有限子覆盖，再取最小值，得到某个固定 $H_0$ 和统一下界。最后
+$$
+       |(B_\delta(k)-B_{\delta,\infty}(k))/\delta|
+                       \le \tfrac12\|\Phi-\Phi_\infty\|_1=o(1)
+$$
+包括连续延拓处，$\Phi\to\Phi_\infty$ 在有界集一致成立。故下界可传回实际核，得 (13)。
+
+### 5.4　放回原秩检验
+
+以 (11) 的 $C(k)$ 代替 A §5 的单一零中心项，使用 $W&#x27;&#x27;$ 归一化。这里逐项说明 A 的证明如何变化。
+
+* $C$ 为 Hermitian 轮廓，取 Hermitian 部时全部保留，取另一部分时全部消失。若 $W&#x27;&#x27;$ 由 $|A_0|$ 的同阶项或 $|\delta|$ 控制，(13) 就是所需的内部锚定下界。若由 A (15) 的小标签项或 $\min(1,T|v-1|)$ 控制，A §8.1 的算术锚定论证仍可用。$T|v-1|\ge1$ 时真实 2 的组给固定模，且 $W_c\ll1$。$T|v-1|&lt;1$ 时同整数配对，不会要求在两列之间检验乘积唯一性。
+* A §§8.2、8.4 保持成立。有限差分只用 $|\Re\Delta|/v\le10T$，尾幂分解只用 $|\Im\Delta|/v&lt;1/12$。在粗网的拒绝方向有 $W&#x27;&#x27;\gg_d X^{-1}$，在细网中若 $W&#x27;&#x27;$ 更小，全部所需标签早已核准，且 $|\Delta|\ll W&#x27;&#x27;$。校准核的轮廓仍满足 A (7)、(8)，故其余带的逐组截断、合并和四次矩分列估计都不变。
+* 在二次矩下界中，把 $C(k)$ 临时截到 $|k|\le R_0=\lfloor T^{1/10}\rfloor$，其余项由 (13) 给 Frobenius 范数 $O(W&#x27;&#x27;\sqrt{N/R_0})=o(W&#x27;&#x27;\sqrt N)$。取 (13) 第二式所给 $|k|\le H_0$ 的锚定位置和相应负镜像，两者重合时只计一项。该组与其它正负算术中心距离 $\gg T$，可直接用 A §5.3 的径向收缩，不要求最大值一定在 $k=0$。
+* 在四次矩上，$C$ 不需要原 sinc 的高次幂衰减。由 (13)，$\|C\|_{\ell^{4/3}(\mathbb Z)}\ll W&#x27;&#x27;$。对有限 Toeplitz 矩阵 $Z_{ij}=C(i-j)$，
+$$
+  \|Z\|_{S_4}^4=\|ZZ^*\|_F^2
+       \le N\big\||C|*|\check C|\big\|_{\ell^2}^2
+       \le N\|C\|_{\ell^{4/3}}^4\ll N(W&#x27;&#x27;)^4,\qquad \check C(j)=C(-j).
+$$
+第一步将内积的每项取绝对值并扩至整轴，第二步用离散 Young 不等式。乘左右对角收缩只会减小 Schatten 范数。于是四次矩仍统一受控。
+
+因此 A (11) 的奇异值下界对 $W&#x27;&#x27;$ 成立。A §8.2 证明小标签误判或参数偏离至少 $t$ 时，$W&#x27;\gg_d t$，所以 $W&#x27;&#x27;$ 也足够。接受方向只在极小偏移和比例差时使用，二阶差分仅将 A (13) 所需的固定常数放大。用 A §6 的粗网加逐轮局部网判定即可。初始 $\Re\tau$ 的枚举宽度为 $O(T)$，仍只需多项式个试探点。所有数值制备沿用 A 及共同偏移稿的有理积分与惯性计算。得到 (10) 中参数 $\lambda&#x27;,\sigma&#x27;$ 的所需精度近似。
+
+## 6　回到原坐标
+
+令 $\widehat\lambda&#x27;,\widehat\sigma&#x27;$ 为上一步结果，定义
+$$
+      \widehat\lambda=\lambda_0\widehat\lambda&#x27;,\qquad
+      \widehat\sigma=\sigma_0+\lambda_0\widehat\sigma&#x27; .
+$$
+因 $\lambda_0/\lambda=1+O(\epsilon_0)$，在上步多留固定精度余量即可得 (2)。使用同一张校正后的计重表，匹配误差至多
+$$
+            \frac{\lambda\eta+(T+1)|\lambda-\widehat\lambda|
+                              +|\sigma-\widehat\sigma|}
+                  {\widehat\lambda}.
+$$
+按已知整块算法的充分位数选定细化终点和原始 $\eta$，全部标签即可由无共同偏差的小正比例解码恢复。粗归一中的有理加减乘除和比较保持输入位长的多项式界。没有按未知原点的绝对大小搜索，也未使用与原表独立的素数前缀。
+
+**适用边界。** (2) 是按真实单位计的准确度。若将原始表放大一亿倍，允许的原始绝对误差也相应放大。任意共同单位变化，与每一枚零点各自存在固定相对误差，是不同的观测条件。这里仍只允许足够小的固定正比例任意散布异常支撑。没有将本稿与频段损伤结论的近半数未知损伤长度同时主张。证明依赖同项目上游的显式公式和首段算法，未作外部独立审查、形式化验证或大规模真表运行。</p>
+<h2>Limitations</h2><p class="plain">待交叉复核；不要求给定前缀，但仍要求已知真实单位中的截断高度。不能转移到独立逐点比例误差或近半数异常口径。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">calibration · goldbach · spectrum</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoder-audit-and-fast-division/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoder-audit-and-fast-division/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-affine-shift-scale-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-affine-shift-scale-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-common-complex-shift-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-common-complex-shift-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-critical-bandwidth-and-frequency-band-damage/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-critical-bandwidth-and-frequency-band-damage/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e2f6545eed73cee3aaea6ff95726191f19cf5354247a092a0017f08285ad33e5</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

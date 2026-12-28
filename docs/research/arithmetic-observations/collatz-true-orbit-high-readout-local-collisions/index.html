@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Collision Counts for Complete High-Position Readouts · Esythium</title>
+<meta name="description" content="Current 对互异正整数真轨段中较晚且高的奇日重复读数，模数可事后选。提出 $E(T,H,r)\ll(r+1)(1+T/s)^2+s(1+T/H)$，在相应高位尺度给 $o(T)$ 重复日界。另讨论全部快捷日及相位极限中剩余例外。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-high-readout-local-collisions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Local Collision Counts for Complete High-Position Readouts</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对互异正整数真轨段中较晚且高的奇日重复读数，模数可事后选。提出 $E(T,H,r)\ll(r+1)(1+T/s)^2+s(1+T/H)$，在相应高位尺度给 $o(T)$ 重复日界。另讨论全部快捷日及相位极限中剩余例外。</p>
+<h2>Assumptions</h2><p class="plain">两两不同的真实快捷出发值，选层的位差最多 $r$，$s\ge r+1$ 和 $H\ge10^4s$；其余宏观高度与奇日密度条件按正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 真实高位读数的重复日期，有限计数
+
+本文给多段稿 §12以外的独立论证，主要结论只用两个时间很近的匹配及有理数高度。模数可以看完所有数据再选。在这里，“奇日”指快捷映射的奇输入日。所有时距先按快捷日计，$\lg=\log_2$，$\alpha=\lg3$。设
+$$
+  2x_{t+1}=3^{w_t}x_t+w_t,\quad w_t=x_t\bmod2,\quad
+  K_t=\sum_{v&lt;t}w_v,\quad h_t=\lg x_t .
+$$
+
+## 1　任意互异真轨段
+
+取一段 $T$ 个**两两不同**的正整数真值，日期换标为 $[0,T)$。给 $r\ge0$，同日可用品为
+$$
+       \mathcal R_t=\{x_t\bmod2^m:m\in\mathbb Z_{\ge0},
+                                           \ m\ge h_t-r\}.
+$$
+记 $E(T,H,r)$ 为满足下列条件的奇日 $j$ 的个数，每日只计一次。
+$$
+      0\le j&lt;T,\qquad h_j\ge H,\qquad
+      \mathcal R_j\cap\bigcup_{0\le i&lt;j}\mathcal R_i\ne\varnothing .
+$$
+于是对任意整数 $s\ge r+1$，若 $H\ge 10^4 s$，则有绝对常数下的界
+$$
+   \boxed{\qquad E(T,H,r)
+     \ll (r+1)(1+T/s)^2+s(1+T/H).\qquad}                         \tag{L1}
+$$
+首端不必在高处，也不必知道整段最低日。较早的匹配日期 $i$ 没有任何高度条件。若 $H\le T$ 且 $H/\sqrt{(1+r)T}\to\infty$，取 $s=\lceil((r+1)TH)^{1/3}\rceil$ 即得
+$$
+      E(T,H,r)\ll (r+1)^{1/3}T^{4/3}H^{-2/3}=o(T).               \tag{L2}
+$$
+若 $r=o(T)$ 且 $H&gt;T$ 可先减为 $T$。在 $H\asymp T$ 时，右侧为 $O((r+1)^{1/3}T^{2/3})$，允许任意 $r=o(T)$。下文特意把常数留宽，未作优化。
+
+## 2　同一日期值的短时平移
+
+每个碰撞奇日任选一组实际见证 $i&lt;j$。写
+$$
+    x_\nu=D_\nu+R,\qquad D_\nu=q_\nu2^{m_\nu}
+                      \quad(\nu=i,j).
+$$
+若 $q_\nu=0$，可用 $m_\nu=\lfloor h_\nu\rfloor+1$。于是
+$$
+          h_\nu-r\le m_\nu\le h_\nu+1,\qquad
+                         0\le q_\nu\le2^r.                        \tag{L3}
+$$
+$D_i-D_j=x_i-x_j\ne0$。$H\ge10^4s$ 时奇日的 $R$ 是正奇数，所以 $i$ 也是奇日。同一天若为不同见证所用，分别按当次选值处理。
+
+对任意 $u,v$ 且 $|u-v|\le s$，有
+$$
+     x_v=A_{uv} x_u+B_{uv},\qquad
+       A_{uv}=3^{K_v-K_u}2^{u-v}.
+$$
+前进用快捷递推，倒退用相应逆仿射式。有理数通常高度取约分后分子绝对值与正分母的最大值。$\operatorname{ht}(A_{uv}),\operatorname{ht}(B_{uv})\le2^{3s}$，直接把每步的仿射式写成齐次二乘二整数矩阵相乘，行和范数至多 4。向前的 $B_{uv}\ge0$。每步实际高度变化至多 1。因而任意两个同侧日期相隔至多 $s$ 时，其 $m$ 至多差 $s+r+1\le2s$。
+
+### 2.1　同一近似的复用次数
+
+在任何一个长度不超过 $H/10$ 的日段内，看满足 $h_j\ge H$ 且有
+$$
+    x_j=Q_j\,2^{m_j}+e_j,\qquad
+    Q_j&gt;0,\quad \operatorname{ht}(Q_j)\le 2^{100s},\quad
+    |e_j|\le 2^{100s},\quad m_j\in[h_j-r,h_j+1]\cap\mathbb Z       \tag{L4}
+$$
+的奇日。此处 $Q_j$ 为有理数，不要求误差有理。总数为 $O(s)$。确实，对两日 $j&lt;j&#x27;$ 令 $d=j&#x27;-j,\ k=K_{j&#x27;}-K_j$。代回递推，
+$$
+       2^{m_{j&#x27;}+d}Q_{j&#x27;}-3^k2^{m_j}Q_j
+                                   =O(2^{3d+100s+2}).
+$$
+向前 $2^d B_{jj&#x27;}$ 的大小可直接用递推矩阵的 $4^d$ 估计。若左边非零，绝对值至少为 $2^{H-r-200s}$，矛盾。故左边为零。对 3 取阶得 $k=v_3(Q_{j&#x27;})-v_3(Q_j)\le200s/\alpha$。从首日到末日的奇步数控制候选奇日数，至多多计 1。分成这样的日段以后，全部 (L4) 奇日合计 $O(s(1+T/H))$。
+
+### 2.2　较早一端很低
+
+若 $h_i&lt;h_j-10s$，则 $0&lt;R\le x_i&lt;x_j2^{-10s}$。这样的奇日 $j$ 在任意长度 $s$ 的日段里至多 $O(r+1)$ 个。仍取 $j&lt;j&#x27;$，则 $q_j,q_{j&#x27;}$ 都为正，且
+$$
+       \frac{2^{m_{j&#x27;}+d-m_j}q_{j&#x27;}}{3^k q_j}
+                     =1+O(2^{-10s}+2^{4s-H}).
+$$
+这是由 $x_{j&#x27;}=3^k2^{-d}x_j+B_{jj&#x27;}$ 和两个相对误差直接得到。非零偏差至少 $2^{-2s-\alpha s-r}$，负的二幂指数只需再清至多 $2s$ 位。隐常数可取 8，由 $1-2^{-10s}\ge1-2^{-10}$ 及 $\lvert B_{jj&#x27;}\rvert\le2^{3s}$ 即可。故等号精确成立，$k\le r/\alpha$。取最早与最晚两日即得计数。此类总量 $O((r+1)(1+T/s))$。
+
+## 3　两个近匹配的比较
+
+其余见证均满足 $h_i\ge h_j-10s$。把 $(i,j)$ 所在正方形 $[0,T)^2$ 分为边长 $s$ 的小方格。在同一格内比较 $(i,j)$ 与 $(i&#x27;,j&#x27;)$，不要求 $i,i&#x27;$ 有序。记 $A_i=A_{ii&#x27;},B_i=B_{ii&#x27;}$，另侧同样。由 $x_i-x_j=D_i-D_j$ 直接消去得到
+$$
+       (A_j-A_i)x_j=
+       (A_iD_i-D_{i&#x27;})+(D_{j&#x27;}-A_iD_j)+B_i-B_j .                 \tag{L5}
+$$
+
+**斜率不同。** 若 $A_i\ne A_j$，则 $j$ 满足 (L4)。为此先看 $h_i&gt;h_j+20s$。若第一括号非零，绝对值至少
+$2^{\min(m_i,m_{i&#x27;})-3s}\ge2^{h_i-5s}$，而其余项连同左侧的绝对值之和不超过 $2^{h_j+7s}$。故第一括号为零。若 $h_i\le h_j+20s$，所有 $m_\nu$ 与 $m_j$ 至多差 $23s$。两种情况均可取
+$$
+       e_j=\frac{B_i-B_j}{A_j-A_i},\qquad
+       Q_j=\frac{A_iD_i-D_{i&#x27;}+D_{j&#x27;}-A_iD_j}
+                        {2^{m_j}(A_j-A_i)} .
+$$
+大高度差时先把已消去的第一括号删除。两个有理数高度均小于 $2^{100s}$。具体地，括号和除 $2^{m_j}$ 后可共用 $2^{23s}$ 乘 $A_i$ 分母，分子绝对值至多 $2^{23s+3s+23s+r+2}$，再除以差式只多付 $6s+1$ 位。$x_j\ge2^H$ 保证 $Q_j&gt;0$。因此一个格内只要有两组见证的斜率不符，所涉及日期就受 §2.1 的**全局**界控制。删去所有 (L4) 日期后，每格剩余任意两组必有 $A_i=A_j$。
+
+**斜率相同。** 取每格删后 $j$ 最早的一组作参照，比较其余 $j&#x27;&gt;j$。由 2、3 素因子分解，
+$$
+       d=j&#x27;-j=i&#x27;-i,\qquad k=K_{j&#x27;}-K_j=K_{i&#x27;}-K_i .
+$$
+要小心，这还不自动给出 $B_i=B_j$。因匹配读数给出
+$$
+  v_2(x_i-x_j)\ge \min(m_i,m_j)\ge H-11s&gt;d ,
+$$
+从 $i,j$ 同走 $d$ 步的奇偶字逐位相同，故 $B_i=B_j$。于是
+$$
+   3^k(q_i2^{m_i}-q_j2^{m_j})=
+       q_{i&#x27;}2^{m_{i&#x27;}+d}-q_{j&#x27;}2^{m_{j&#x27;}+d}.                    \tag{L6}
+$$
+而两侧的真实法则还给出
+$$
+              |m_{\nu&#x27;}+d-m_\nu-\alpha k|\le r+2
+                            \quad(\nu=i,j).                       \tag{L7}
+$$
+这是因为两个起始高度均至少 $H-10s$，$B_\nu$ 的相对影响小于半位，再用 (L3)。
+
+置 $\Delta=|m_i-m_j|$。对每一组 $j&#x27;$，都有
+$$
+       \alpha k\le r+3 \qquad\text{或}\qquad
+                 |\alpha k-\Delta|\le 4r+7 .                     \tag{L8}
+$$
+右边这一选择的下界由 (L6) 右端 3 阶至少 $k$ 得出。约去较小的二幂，剩余非零整数绝对值至多 $2^{|m_{i&#x27;}-m_{j&#x27;}|+r+1}$，再用 (L7)。反过来，若 $\alpha k&gt;r+3$，(L7) 使 $m_{\nu&#x27;}+d\ge m_\nu$。将 (L6) 两个 $i$ 项留在一边，两个 $j$ 项移到另一边。两边不可能同时为零，否则 $3^k\mid q_{i&#x27;},q_{j&#x27;}$，只能都为零，与真值互异矛盾。所以两边相同的绝对值至少是 $2^{\max(m_i,m_j)}$，由取较小指数的那边至多为 $2^{\min(m_i,m_j)+\alpha k+2r+4}$。这给出 (L8) 另一方向。
+
+格内不同的较晚奇日 $j&#x27;$ 给出互异的整数 $k$。由 (L8) 每格至多 $O(r+1)$ 日。这里 $\Delta$ 取的是首个见证的两层差，不随 $j&#x27;$ 改动。合计所有方格及前面两类删点即得 (L1)。
+
+## 4　固定初值的含义
+
+对任意一条真逃逸取 $r_T=o(T)$。令 $H_T\le T$ 满足 $H_T/\sqrt{(1+r_T)T}\to\infty$。则
+$$
+  \#\{j&lt;T:w_j=1,\ h_j\ge H_T,\
+      \exists i&lt;j\ \mathcal R_i\cap\mathcal R_j\ne\varnothing\}=o(T).
+$$
+这对所有其他日期的回撤和峰值都没有限制。若 $\liminf h_t/t&gt;0$，先在 $[\epsilon T,T)$ 取 $H=c_\epsilon T$ 再令 $\epsilon\downarrow0$，得到全部奇日的重复数为 $o(T)$。该结论同时允许所有固定重置及任意给定 $o(T)$ 日以内的真重置，见多段稿 §12.4。若 $r_T=O(1)$ 且 $h_t/\sqrt t\to\infty$，同样成立。固定重置的范围还可用相位稿推进到多项式增长。
+
+这里按奇日计数可以改成只在同一时间段内计数的**局部结论**。任何 $T\to\infty$ 的移动真轨段，若其中的最低位长至少 $cT$，$r=o(T)$，则段内除 $O_c((r+1)^{1/3}T^{2/3})$ 个奇日外，其余奇日相互没有相同的读数。该段与其外日期的碰撞不在此量词中。
+
+不能直接把奇日改成每一个快捷日。偶日连续除二可把一个奇日的碰撞向前复制许多次。相反，在固定真逃逸上，若 $r$ 有常数上界，则充分晚的任何可用读数都为正，$v_2(R_t)$ 就是距下一奇日的天数。因为 $x_t=2^d x_{t+d}$，其中 $x_{t+d}$ 为奇且趋于无穷，所以 $m&gt;d$，精确有 $R_t=2^d(x_{t+d}\bmod 2^{m-d})$。若另有奇日间隔的一致可积性，即在前 $N$ 个奇日的间隔总和中，长度超过 $D$ 的部分除以 $N$ 的上极限随 $D\to\infty$ 趋零，则奇日的零密度重复可传给全部快捷日。先限制 $d\le D$ 即可。这一附加假设没有在此自动推出。
+
+## 5　再计入全部快捷日，剩下的例外在哪些地方
+
+其实 (L1) 的证明先控制的是**奇重时钟的像**。以下 $j$ 不再限于奇日。把 $h_j\ge H$ 且读数与某个更早日期相同的所有 $j$ 记作 $\mathcal D$，其余记号不变。同一份证明给出一个覆盖
+$$
+   \{K_j:j\in\mathcal D\}
+    \ \subseteq\
+    \bigcup_{\nu\le O((1+T/s)^2)} I_\nu\
+         \cup\ \bigcup_{\mu\le O(1+T/H)} J_\mu,\qquad
+          |I_\nu|\ll r+1,\quad |J_\mu|\ll s .                   \tag{L9}
+$$
+这里区间长度按所含整数数目计。检查时有两点。第一，读数允许为零，§2.2 只需改成 $0\le R\le x_i$，两端高位商仍为正。(L5) 和真值互异的使用也不依赖读数非零。第二，§2.1 和 §2.2 先给的是每一日段内首末 $K$ 之差的界，§3 的 (L8) 给每个小方格两段 $K$ 区间。只有在最后把这些界换成日期数时才用奇日互异的 $K$ 值。保留区间就有 (L9)。
+
+**有界误差的低奇率限制。** 若在这整个窗上
+$$
+       K_v-K_u\ge c(v-u)-P\quad(0\le u&lt;v&lt;T),\qquad c&gt;0,\quad P\ge0 ,
+$$
+则每个整数区间在时间轴上的原像长度至多 $1+(|I|+P)/c$，故
+$$
+   \#\mathcal D\ll_c (r+1+P)(1+T/s)^2+(s+P)(1+T/H).              \tag{L10}
+$$
+特别地，若 $P+r=o(T)$、$H\asymp T$，则所有快捷日的重复数为 $o(T)$。真实高度可以宏观回撤，只要回撤速度与每步整整下降 1 位留有余量。若 $h_j\ge c&#x27;j$ 对所有足够晚的日期成立，则取任意固定 $\epsilon&gt;0$ 在 $[\epsilon T,T)$ 上用 $H=c&#x27;\epsilon T$，再令 $\epsilon\downarrow0$，可得整条前缀的零密度结论。
+
+**不预设最低奇率的支撑结论。** 回到固定正整数逃逸，取任意子列使
+$$
+      K_{\lfloor uT\rfloor}/T\longrightarrow A(u),\qquad
+      h_{\lfloor uT\rfloor}/T\longrightarrow L(u)=\alpha A(u)-u
+                            \quad (0\le u\le1)
+$$
+一致收敛。可用线性插值再取子列，后式由互异轨道的调和上界成立。$A$ 连续非降，$L\ge0$。用 $U_A$ 表示 $A$ 局部为常数的点集。令 $r_T=o(T)$，考虑所有与过去碰撞的快捷日，把每个 $j/T$ 放质量 $1/T$。其任一进一步弱极限 $\nu$ 都被 Lebesgue 测度支配，且有
+$$
+ \boxed{\quad
+     \nu\left([0,1]\setminus
+      \big(\{L=0\}\cup U_A\big)\right)=0 .
+       \quad}                                                     \tag{L11}
+$$
+
+证明取任意固定 $h&gt;0$，在 $L&gt;h$ 区域的紧子区间上把计数限于这里，得测度 $\nu_0$。原测度无原子，故限制到该区间后仍弱收敛。取 $H=hT/2$，$s=\lfloor\eta T\rfloor$，其中 $0&lt;\eta&lt;h/(3\cdot10^4)$ 固定。由 (L9)，推送测度 $A_*\nu_0$ 集中在 $O_\eta(1)$ 个点和 $O_h(1)$ 个长度 $O(\eta)$ 的区间的并上。这里把整数区间除以 $T$ 后取端点收敛子列，第一类长度趋零，推送使用了时钟的一致收敛。去掉 $A_*\nu_0$ 的所有原子后，剩余无原子的有限测度只能集中在后一类区间上。令 $\eta\downarrow0$，无原子测度在长度趋零的全体区间上的质量上确界趋零，故没有剩余质量。原子只可能来自 $A$ 的有正长度的等值区间，因为 $\nu_0$ 被长度测度支配。这些区间可数，端点零质量。用可数多个 $h$ 及紧区间覆盖 $\{L&gt;0\}$ 即证 (L11)。
+
+故若 $\{L=0\}$ 为零测集且 $A$ 在每个正长度区间上严格增加，就有整段的全部快捷日重复数为 $o(T)$。所谓严格增加相当于在每个固定正比例的区间中都有正比例的奇日，比例可依赖区间。此条件允许 $L$ 上升、下降乃至多次回到 0。反向看，有正比例的高位重复必在某段正比例窗口内出现近乎纯偶的运动。这一段不必逐位全偶，所证为奇重 $o(T)$。</p>
+<h2>Limitations</h2><p class="plain">待交叉复核。完整整数高位读数的日期识别不代表固定模的过程熵率，未推得逃逸存在或不存在。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · collision · remainder</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-periodic-approximation-and-repeat-complexity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-periodic-approximation-and-repeat-complexity/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f84da20b2eadb452191b9a77f11d8efa8feb8f252cd23fd714339add242bf674</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

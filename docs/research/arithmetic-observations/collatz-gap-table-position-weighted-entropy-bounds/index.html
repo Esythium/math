@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position-Weighted Triples and Gap-Entropy Bounds · Esythium</title>
+<meta name="description" content="Current 对固定真轨同一前缀的平稳经验间隔表，逐位置有向三元组及逐片抵消给高度指数 $2,2.006,2.0067,2.00671$ 下的熵率下界分别为 $.001044,.000111,.0000024,.00000085$，并给统一公式。保留修正后的 $w$ 上、下端点分别比较和更细覆盖的有理复算。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-position-weighted-entropy-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Position-Weighted Triples and Gap-Entropy Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对固定真轨同一前缀的平稳经验间隔表，逐位置有向三元组及逐片抵消给高度指数 $2,2.006,2.0067,2.00671$ 下的熵率下界分别为 $.001044,.000111,.0000024,.00000085$，并给统一公式。保留修正后的 $w$ 上、下端点分别比较和更细覆盖的有理复算。</p>
+<h2>Assumptions</h2><p class="plain">固定正整数快捷逃逸、同一前缀高度密度、相应任意表四字及两字证书输入。</p>
+<h2>Basis and argument</h2><p class="plain"># 任意间隔表上的有向三元组、逐片抵消及熵率下界
+
+设固定正整数起值的快捷 Collatz 轨道逃逸。沿同一前缀子列计快捷日数 $N$，$H=\lg N$，$\alpha=\lg 3,\ p=1/\alpha$。按奇日编号，相邻奇日的间隔为偶数时记 1，否则记 0。以 $H_1$ 表示这一二元表的任意平稳经验极限的熵率，单位为位每奇日。$\mathcal D_\beta$ 指同一子列上对每个固定 $\epsilon&gt;0$，真值高于 $N^{\beta+\epsilon}$ 的日期只有 $o(N)$ 个。
+
+**结论。** 结合任意表稿、首切口改按累计奇重、同行计数及已有差数矩整比值，可得下列加强。
+
+|前件|结论|
+|---|---:|
+|$\mathcal D_2$|$H_1&gt;.001044$|
+|$\mathcal D_{2.006}$|$H_1&gt;.000111$|
+|$\mathcal D_{2.0067}$|$H_1&gt;.0000024$|
+|$\mathcal D_{2.00671}$|$H_1&gt;.00000085$|
+
+更一般地，若 $1\le\beta\le 2.00671$，则
+$$
+ \boxed{\displaystyle
+ H_1\ \ge\ \frac{.32625}{.631}
+       \min\left(.00202,\frac{1/\beta-.49832666}{.82626}\right).}       \tag{1}
+$$
+特别地，若 $H_1=0$，同一子列上存在固定 $\epsilon,\kappa&gt;0$，使所有充分长前缀中至少 $\kappa N$ 个日期高于 $N^{2.00671+\epsilon}$。否则取对角细子列可得相同表极限且满足 $\mathcal D_{2.00671}$。首次前缀长度没有有效界。
+
+## 1　输入与切口
+
+采用四字程序的 128 阶扫描整比值，按四字证书统一使用 $M=128$、144 轮、整数边权公共分母 $2^{25}$。三次矩用 两字核 的 $M=2048,\ K=4,\ z_*=4/3,\ \lambda_*=18/25$ 一行，$\rho_3\le 1613277178863522003/2^{57}$。本次重算整比值到指数、权重和结论的标量界，未重新生成大型向量。
+
+对长度 $m$、固定奇重 $k$、给定表片与入态、消费的表中 1 数为 $j$ 的字，令 $\Delta=\alpha k-m$。模 $2^m$ 的截距集合的二、三次差数矩采用以下输入。
+$$
+ \begin{split}
+ \lg D_2&amp;\le E_q m-m_q\Delta-4(\lg\lambda_q)j+O(1),
+                  \qquad m_q=4\log_3 z_q,\\
+ \lg D_3&amp;\le Gm-g\Delta-6(\lg\lambda_*)j+O(1),
+                  \qquad G=1.913544,\quad g=6\log_3(4/3).
+ \end{split}                                                        \tag{2}
+$$
+
+|四字行号 $q$|$z_q$|$\lambda_q$|$E_q$|
+|---:|---:|---:|---:|
+|0|$16/11$|$32/25$|1.535736|
+|1|$163/100$|$13/10$|1.535232|
+|2|$31/20$|$5/4$|1.528364|
+|3|$73/50$|$5/4$|1.534540|
+|4|$41/25$|$5/4$|1.533822|
+|5|$153/100$|$27/20$|1.532253|
+|6|$36/25$|$27/20$|1.539569|
+
+固定 $0&lt;\delta\le .00202$，$\Gamma$ 取下文第七段的净增长斜率。反设 $H_1&lt;\Gamma\delta/p$。按后缀极小点与表字计数的论证，得到 $2^{H-o(H)}$ 个互异起点。时间与对数高度都以 $H$ 为单位，固定短片资料后取细子列，记起点高度为 $h$，相对增长极限曲线为 $s$，则
+$$
+ h\in[1,\beta],\qquad s(0)=0,\qquad
+ -\delta u\le s(u)\le\beta-h,\qquad -1\le s&#x27;\le\alpha-1\quad\text{几乎处处}.
+$$
+具体地，取固定长前史的平滑表转移概率，码长 $\ell_i$ 归在间隔的左端奇日，偶日记零。因前缀奇日数为 $pN+o(N)$，可使快捷日均费小于 $\Gamma\delta$。序列 $\lg x_t-\Gamma^{-1}\sum_{i&lt;t}\ell_i+\delta t$ 的后缀最小值全程增长 $\gg N$ 且每次增幅不超过 $1+\delta$，故正比例日期是后缀极小点。去掉高度不合格的 $o(N)$ 个窗口，再按长至多 $\lceil\sqrt H\rceil$ 的短片奇重分组，取最大组即可。给定前史及总奇重后表字概率之和为 1，故对后面选出的总长 $T$，组内表字数目的对数除以 $H$ 至多
+$$
+                             \Gamma(s(T)+\delta T)+o(1).              \tag{3}
+$$
+实际切口和最低点加入小片分界只需 $o(H)$ 位。片界给定奇重决定后续表位置，各片初始状态也可单独记下。
+
+记各段为 $[a_i,b_i]$，长度为 $l_i$。置
+$$
+ s_i=s(b_i),\quad s_0=0,\quad m_i^*=\min_{[a_i,b_i]}s,\quad
+ U_i=s_i-m_i^*\quad(i\le6),\qquad U_7=0,\qquad \rho=-m_1^*.
+$$
+用变长切法取
+$$
+ l_1+s_1=\nu,\qquad l_i+U_i=\nu\ (2\le i\le6),\qquad
+ l_7=\nu,\qquad T=h+2\nu .
+$$
+前六段的左侧随终点连续不减，加任意小的正倍长度后严格递增，依次反解，再对 $\nu$ 用介值，最后让该正倍数趋零，即可取到这些切口。第七段实际日长取 $\lfloor\nu H\rfloor$。恒有
+$$
+ 5\nu=h+\sum_{i\le6} U_i-\rho,\qquad
+ b_i=i\nu+\rho-\sum_{k\le i}U_k\ (i\le6),\qquad
+ 0\le\rho\le\delta\nu/(1-\delta).
+                                                                    \tag{4}
+$$
+七段格宽指数依次为 $\nu+\rho,\nu,\ldots,\nu$，首段的次数由 $l_1+U_1=\nu+\rho$ 覆盖。最后一段直接用完整周期正交。公共频率指数可取 $2\nu$。确实每段至少 $\nu/\alpha$，对任意 $i&lt;j-1$，$a_j-a_i\ge2\nu/\alpha&gt;\nu$，第 $i$ 段累计三幂位长至少 $\nu$，第 $j$ 段至少 $2\nu$。对首段这用 $b_1+s_1=\nu$，其余用 $b_i+s_i\ge(1-\delta)(a_i+\nu)$。这已满足七段三处基复核第一节在共同宽度 $\nu$ 下的所有条件。首段格再细分只使需要排除的同时近整数事件更小。
+
+## 2　有向三元组与逐片抵消
+
+三元组 $ijk$ 以 $i$ 作同行列，另两列用格号的差数矩，不区分后两列的次序。以整数万分数取以下权重。
+
+|首列|三元组和万分数|
+|---:|---|
+|1|135 取 1307，146 取 323|
+|2|247 取 1071，257 取 354|
+|3|315 取 159，316 取 1266|
+|4|416 取 1107，427 取 318|
+|5|527 取 1076，537 取 349|
+|6|613 取 164，624 取 1466|
+|7|735 取 1040|
+
+记第 $i$ 段作首列、后两列的权重分别为 $P_i,Q_i$。各组的任两段线性下标差至少为 2，且
+$$
+  P=(.163,.1425,.1425,.1425,.1425,.163,.104),\qquad
+  4P_i+5Q_i=2 .
+$$
+定义
+$$
+ A_i=P_i/2+Q_i/4,\quad B_i=Q_i/4,\quad J_i=P_i/2+3Q_i/4 .
+$$
+同行对估计中首列的格号数费用为一份格宽加一份二次矩，后两列各为三份格宽与两种矩的总和的一半。振幅系数依次为 $4,5,5$。加权后恰把每个振幅消去，再除以 2，故二、三次矩的系数为 $A_i,B_i$，格宽系数为 $J_i$。因 $\sum J_i=2$，扣掉频率指数 $2\nu$ 后，格宽还剩 $J_1\rho$。对每个固定表字，组内起点个数 $C$ 有
+$$
+ \frac{\lg C}{H}\le J_1\rho+
+             \frac1H\sum_i(A_i\lg D_{i,2}+B_i\lg D_{i,3})+o(1).
+                                                                    \tag{5}
+$$
+这里 $D_{i,r}$ 指整段放宽直积的模差数矩。若频率分档只给 $C=2^{o(H)}$，(5) 仍成立。
+
+每段最低点之前和之后，分别用下列两套二次矩行的凸组合。$[q]$ 表示第 $q$ 行。末段全用同一组合。三次矩始终用 (2) 的同一行。
+
+|段号|最低点前 $L_i$|最低点后 $R_i$|
+|---|---|---|
+|1|$.115[2]+.885[3]$|$[4]$|
+|2 至 5|$[0]$|$.605[1]+.395[4]$|
+|6|$[3]$|$[4]$|
+|7|$.954[5]+.046[6]$|同左|
+
+把 $L_i,R_i$ 看作对行参数取加权平均的算子。每段的任一侧 $V=L_i$ 或 $R_i$ 都有
+$$
+                   4A_i V(\lg\lambda_q)+6B_i\lg\lambda_*&gt;0.         \tag{6}
+$$
+末节按有理上下界逐一核对。每片使用相同的固定表位置、同一奇重和同一消费 1 数 $j$，所以 (2) 中该片的合并 $j$ 项不为正。若只用全局 $(32/25)^4(18/25)^3&gt;1$，在非等权配置下会出问题。例如 $A_7=.1312,B_7=.0792$，用 $32/25$ 的四字行不够。这里在该列改用 $27/20$ 的两行。
+
+对各侧短片，按低位差分组以及高位差函数的三角不等式，$D_r$ 拼接时有乘积上界。$o(H)$ 个切口的常数代价也是 $o(H)$。定义
+$$
+ \begin{aligned}
+ f_i&amp;=A_i\max\{L_i(E_q),R_i(E_q)\}+B_iG,\qquad F=\sum_i f_i,\\
+ x_i&amp;=A_iL_i(m_q)+B_i g,\quad z_i&#x27;=A_iR_i(m_q)+B_i g,\qquad
+ \Gamma=x_7=z_7&#x27; .
+ \end{aligned}
+$$
+净增量只需在最低点两侧各自整批汇总，真值修正为 $O(\lg H)$。将 (5) 加上 (3)，全部真起点有 $2^{H-o(H)}$ 种，故必要条件为
+$$
+ 1\le J_1\rho+\Gamma(s_7+\delta T)
+       +\sum_{i=1}^7\{ f_i l_i-x_i(s_i-s_{i-1})-(z_i&#x27;-x_i)U_i\}.
+                                                                    \tag{7}
+$$
+
+## 3　六个回升量分别计费
+
+置 $D=\sum_{i\le6}U_i$，对 $1\le i\le6$ 定义
+$$
+ c_i=F/5-f_i+x_i-z_i&#x27;,\qquad r_i=x_{i+1}-x_i,\qquad
+ k_*=J_1+f_1-F/5.
+$$
+用 $l_i=\nu-U_i+\rho\mathbf1_{i=1}$ 和 (4)，(7) 中最后一个端点的费用恰好与码长相消，得到
+$$
+ 1\le (F/5+\Gamma\delta)h+
+         2\Gamma\delta\nu+k_*\rho+\sum_{i\le6}(c_i U_i+r_i s_i).
+                                                                    \tag{8}
+$$
+若第 $i$ 段最低点在 $\tau_i$，由 $s&#x27;\le\alpha-1$ 有
+$$
+ \tau_i\le b_i-U_i/(\alpha-1)
+ \le i\nu+\rho-\sum_{j&lt;i}U_j-2.70 U_i .
+$$
+于是
+$$
+ U_i\le s_i+\delta\left(i\nu+\rho-\sum_{j&lt;i}U_j-2.70U_i\right).
+                                                                    \tag{9}
+$$
+这让靠前一次回升同时减少多个后续的时间上界。
+
+取定
+$$
+ t=(-.11,-.03,.05,.13,.21,.30),\qquad w_i=c_i+\delta t_i .
+$$
+以下只需有理标量验证。对 $0\le\delta\le .00202$，有
+$$
+ \begin{aligned}
+ &amp; k_*&gt;0,\quad w_i&gt;0,\quad w_i+r_i&gt;0,\quad
+          t_i+2.70w_i+\sum_{j&gt;i} w_j&gt;1/2,\\
+ &amp; 2\Gamma+\sum_i i w_i+
+               \frac{k_*+\delta\sum_iw_i}{1-\delta}&lt;5/2,\\
+ &amp; \sum_i(w_i+r_i)&lt;F/5+(\Gamma+1/2)\delta .
+ \end{aligned}                                                       \tag{10}
+$$
+其中第二行左侧随 $\delta$ 递增，因为 $\sum t_i,\sum i t_i$ 均正。其余只需验两个端点。
+
+将 (9) 乘 $w_i$ 代入 (8)，保留 $c_i-w_i=-\delta t_i$ 的差额。用 $\rho\le\delta\nu/(1-\delta)$ 以及 (10)，得到
+$$
+ \begin{aligned}
+ 1&amp;\le (F/5+\Gamma\delta)h+\sum_i(w_i+r_i)s_i
+                  +\tfrac52\delta\nu-\tfrac12\delta D\\
+  &amp;\le (F/5+(\Gamma+1/2)\delta)h+\sum_i(w_i+r_i)(\beta-h)\\
+  &amp;\le (F/5+(\Gamma+1/2)\delta)\beta .
+ \end{aligned}
+$$
+第二行用 $5\nu-D=h-\rho\le h$。标量复算给
+$$
+  F/5=.49832665207744,\qquad .32625&lt;\Gamma&lt;.32626 .
+$$
+若 $\delta$ 严格小于 (1) 的最小值，最后一行不成立。故 $H_1\ge\Gamma\delta/p$，再从下取极限并用 $p&lt;.631$ 即得 (1)。
+
+## 4　有理复算
+
+**修订记录。** 旧版代码用 $w_i$ 的上界检验三项正性，不能证明所需下界。本版采纳交叉核验及位移稿 §10的建议，分别取 w 为上界、wm 为下界。对 $w_i&gt;0$、$t_i+2.70w_i+\sum_{j&gt;i}w_j&gt;1/2$、$w_i+r_i&gt;0$ 均改用 wm。重新运行下列全部断言通过，正文常数不变。
+
+下列 Python 标准库代码已复算，检验所有整数比值换算、三元组次序、逐片 $\lambda$、(10) 及表中的四个结论。对数均用正项级数与几何余项包围。大规模逐坐标检查仍依赖上游证书。
+
+```python
+from fractions import Fraction as Q
+from functools import lru_cache
+@lru_cache(None)
+def ln(x):
+    x=Q(x); q=(x-1)/(x+1)
+    assert 0&lt;=q&lt;1
+    y=sum(2*q**j/j for j in range(1,201,2))
+    return y,y+2*q**201/(201*(1-q*q))
+def check(top,bot,U,z,k,x):
+    assert ln(Q(top,bot*U))[1]/ln(2)[0]-k*ln(z)[0]/ln(3)[1]&lt;x
+def m(x,k=4):
+    return k*ln(x)[0]/ln(3)[1],k*ln(x)[1]/ln(3)[0]
+rows=[
+ (&#x27;16/11&#x27;,&#x27;32/25&#x27;,&#x27;1.535736&#x27;,2448718158626816,9777066),
+ (&#x27;163/100&#x27;,&#x27;13/10&#x27;,&#x27;1.535232&#x27;,2404680223252608,7205347),
+ (&#x27;31/20&#x27;,&#x27;5/4&#x27;,&#x27;1.528364&#x27;,2395491702669312,8188753),
+ (&#x27;73/50&#x27;,&#x27;5/4&#x27;,&#x27;1.534540&#x27;,2445939314786304,9682175),
+ (&#x27;41/25&#x27;,&#x27;5/4&#x27;,&#x27;1.533822&#x27;,2136557998465308,6310053),
+ (&#x27;153/100&#x27;,&#x27;27/20&#x27;,&#x27;1.532253&#x27;,2404526971682816,8470644),
+ (&#x27;36/25&#x27;,&#x27;27/20&#x27;,&#x27;1.539569&#x27;,2455886190608384,10030895)]
+Z=[];L=[];E=[]
+for z,l,e,t,b in rows:
+    Z.append(m(Q(z)));L.append(ln(Q(l))[0]);E.append(Q(e))
+    check(t,b,2**25,Q(z),4,Q(e))
+G=Q(&#x27;1.913544&#x27;)
+check(1613277178863522003,1,2**57,Q(4,3),6,G)
+M=m(Q(4,3),6); N=-ln(Q(25,18))[1]
+a=[Q(0)]*7; b=a.copy()
+for triple,w in [(&#x27;135&#x27;,1307),(&#x27;315&#x27;,159),(&#x27;316&#x27;,1266),(&#x27;613&#x27;,164),
+                 (&#x27;146&#x27;,323),(&#x27;416&#x27;,1107),(&#x27;624&#x27;,1466),(&#x27;247&#x27;,1071),
+                 (&#x27;427&#x27;,318),(&#x27;257&#x27;,354),(&#x27;527&#x27;,1076),(&#x27;537&#x27;,349),(&#x27;735&#x27;,1040)]:
+    i,j,k=(int(x)-1 for x in triple)
+    assert min(abs(i-j),abs(i-k),abs(j-k))&gt;=2
+    a[i]+=Q(w,10000); b[j]+=Q(w,10000); b[k]+=Q(w,10000)
+assert sum(a)==1
+lo=[{2:115,3:885}]+[{0:1000}]*4+[{3:1000},{5:954,6:46}]
+hi=[{4:1000}]+[{1:605,4:395}]*4+[{4:1000},lo[6]]
+f=[];l=[];r=[]
+for i in range(7):
+    assert 4*a[i]+5*b[i]==2
+    A=a[i]/2+b[i]/4; B=b[i]/4
+    def mix(x,V):
+        assert sum(x.values())==1000
+        return sum(w*V[j] for j,w in x.items())/1000
+    for x in (lo[i],hi[i]):
+        assert 4*A*mix(x,L)+6*B*N&gt;0
+    f.append(A*max(mix(lo[i],E),mix(hi[i],E))+B*G)
+    def slope(x):
+        return [A*mix(x,[v[j] for v in Z])+B*M[j] for j in (0,1)]
+    l.append(slope(lo[i])); r.append(slope(hi[i]))
+F=sum(f); g=l[-1]
+assert Q(&#x27;.32625&#x27;)&lt;g[0]&lt;=g[1]&lt;Q(&#x27;.32626&#x27;)
+assert F/5&lt;Q(&#x27;.49832666&#x27;)
+k=a[0]/2+3*b[0]/4+f[0]-F/5
+assert k&gt;0
+s=[Q(x,100) for x in [-11,-3,5,13,21,30]]
+for d in [Q(0),Q(&#x27;.00202&#x27;)]:
+    w=[F/5-f[i]+l[i][1]-r[i][0]+d*s[i] for i in range(6)]
+    wm=[F/5-f[i]+l[i][0]-r[i][1]+d*s[i] for i in range(6)]
+    assert min(wm)&gt;0 and sum(s)&gt;0 and sum((i+1)*x for i,x in enumerate(s))&gt;0
+    assert 2*g[1]+sum((i+1)*x for i,x in enumerate(w))+(k+d*sum(w))/(1-d)&lt;Q(&#x27;2.5&#x27;)
+    for i in range(6):
+        assert s[i]+Q(&#x27;2.70&#x27;)*wm[i]+sum(wm[i+1:])&gt;Q(&#x27;.5&#x27;)
+        assert wm[i]+l[i+1][0]-l[i][1]&gt;0
+    assert sum(w)+l[-1][1]-l[0][0]&lt;F/5+d*(g[0]+Q(&#x27;.5&#x27;))
+assert ln(2)[1]/ln(3)[0]&lt;Q(&#x27;.631&#x27;) and ln(3)[1]/ln(2)[0]&lt;Q(&#x27;1.585&#x27;)
+for x,y in [(&#x27;2&#x27;,&#x27;.001044&#x27;),(&#x27;2.006&#x27;,&#x27;.000111&#x27;),(&#x27;2.0067&#x27;,&#x27;.0000024&#x27;),
+            (&#x27;2.00671&#x27;,&#x27;.00000085&#x27;)]:
+    d=min(Q(&#x27;.00202&#x27;),(1/Q(x)-Q(&#x27;.49832666&#x27;))/Q(&#x27;.82626&#x27;))
+    H=Q(&#x27;.32625&#x27;)*d/Q(&#x27;.631&#x27;)
+    print(x,float(H))
+    assert H&gt;Q(y)
+print(&#x27;F=&#x27;,F,&#x27;F/5=&#x27;,float(F/5))
+```</p>
+<h2>Limitations</h2><p class="plain">待交叉复核阶段推导。采用修正后的附录正性检查，未重建大向量，也未给有效首次日期或排除逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · difference-energy · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-entropy-cross-audit-and-combined-displacements/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-entropy-cross-audit-and-combined-displacements/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:38:01Z">2026-12-28T13:38:01Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>10941febf44802d16e67e9131f079da61d18cc6eba43363b58d08e40165affc4</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
