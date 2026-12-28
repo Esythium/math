@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polynomial Zeta-Spectrum Decoding by Gaussian Weights · Esythium</title>
+<meta name="description" content="Current 在带复坐标误差和支撑漏报、增报的模型下，以高斯权核范数松弛和后段预测给多项式位复杂度的完整素数标签解码，允许 k≤cT√log X。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-weighted-polynomial-zeta-decoder/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Polynomial Zeta-Spectrum Decoding by Gaussian Weights</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:53:47Z">2026-12-28T08:53:47Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在带复坐标误差和支撑漏报、增报的模型下，以高斯权核范数松弛和后段预测给多项式位复杂度的完整素数标签解码，允许 k≤cT√log X。</p>
+<h2>Assumptions</h2><p class="plain">X 充分大，L=log X，C0√(X/L)≤T≤X，k≤cT√L，匹配误差 η≤exp[−C1(L+X/T+k)]；输入含计重、有符号复坐标，未匹配两侧不同支撑数合计，副本数 O(TL)。</p>
+<h2>Basis and argument</h2><p class="plain"># 零点谱纠错的多项式算法。首段用高斯行列权和核范数
+
+受损谱表稿证明小常数比例的零点坐标可任意增删，但 $k$ 大时首段枚举代价高。这里给一条无需枚举全部候选的路径。后半沿用该稿的预测算法，前半只做乘法等式筛选和盒上的凸优化。
+
+## 1　结论和成本口径
+
+记 $X$ 为充分大的整数，$L=\log X$ 为自然对数。与受损谱表稿 §§1–2 同一模型。输入为与 $|\Im\rho|\le T$ 的全部 $\zeta$ 非平凡零点的计重坐标 $(\rho-1/2)/i$ 部分配对的复表，每对误差至多 $\eta$。配对不提供，真表和观测表两边未匹配部分的不同坐标数之和至多 $k$。同坐标的未匹配重数合并，表总副本数 $O(TL)$。
+
+**定理。** 存在绝对常数 $C_0,C_1,c&gt;0$，使得
+$$
+ C_0\sqrt{X/L}\le T\le X,\qquad
+ k\le cT\sqrt L,\qquad
+ \eta\le \exp[-C_1(L+X/T+k)]                                  \tag{1}
+$$
+时，可用关于 $X$ 的确定性多项式位操作恢复所有 $2\le n\le2X$ 的素数指示。$X,T,k$ 取整数，匹配误差含输入舍入，取长度为上述精度所需量级的有理坐标。只给实高度的情形仍需前稿的额外条件。这里不利用判素、外给的素数表或重新搜索零点。算术标签间的乘法关系是显式的辅助信息。
+
+在最短高度端，(1) 覆盖 $k\asymp\sqrt X$ 的小常数倍。完全枚举时允许的 $cT\log X$ 更大。本文本身不把该整个范围的复杂度降为多项式，也不保证一般偶数有分拆。
+
+矩阵范数为奇异值的 $\ell^p$ 范数 $\|\cdot\|_{S_p}$，写 $\|\cdot\|_*,\|\cdot\|_F$ 表示 $p=1,2$ 的核范数及 Frobenius 范数。Recht、Fazel、Parrilo及核范数判别的零空间方法是这一类凸恢复的先例。下文直接证明在特定算术矩阵上需要的定量间隔。
+
+## 2　使所有候选共用一组底
+
+取 $\delta=1/1000$，$D=\delta L,\ Y=\lfloor X^{3\delta}\rfloor$。按 $2,\ldots,Y$ 的顺序构造集合 $S$，从空集开始。若加入当前整数后仍满足
+$$
+ \begin{split}
+ ab=cd,\quad a,b,c,d\in S &amp;\Longrightarrow \{a,b\}=\{c,d\}
+                      \quad\text{（含重数）},\\
+ a,b\in S &amp;\Longrightarrow a\ne b^2 ,
+ \end{split}                                                     \tag{2}
+$$
+则加入，否则略过。复杂度显然关于 $Y$ 为多项式。真素数 $p$ 一定会加入。涉及新数 $p$ 的两边若都含 $p$ 则消去，只有一边含 $p$ 时另边两个比 $p$ 小的数的乘积不被 $p$ 整除。平方条件也不会排除 $p$。允许许多合数留下。新构造的作用在于将各候选的并集也放进满足乘法 Sidon 条件的确定支撑。
+
+按大小依次判 $n\le X^\delta$。若 $n\notin S$ 直接标为非素数。否则旧标签 $a&lt;n$ 保持已知，所有 $a\in S,\ a\ge n$ 同时用连续变量 $\xi_a\in[0,1]$ 表示。记真值为 $\xi^*$。设
+$$
+ B_\xi(F)=\sum_{a\in S,\ \ell\ge1,\ a^\ell\le Y}
+ \xi_a\,\frac{\log a}{a^{\ell/2}}
+                 \big(F(\ell\log a)+F(-\ell\log a)\big).
+$$
+每个幂项的系数都与同一变量线性相关。在下文的全部平移上 $B_{\xi^*}$ 与真算术项一致。后续大标签算法不要求 $S$ 覆盖 $Y$ 以上的底。
+
+## 3　读数和权重
+
+取 $N=\lfloor TD/2\rfloor$，指标 $-N\le i,j\le N$。固定
+$$
+ R=\lfloor T^{1/10}\rfloor,\qquad m=T\sqrt L,\qquad
+ w_i=\exp(-B i^2/m^2),\quad B=10^{10}.
+$$
+这里 $B$ 只为让边界可以粗糙丢弃。核沿用前稿的
+$$
+ G(y)=\theta(y/D)e^{-Ty^2/D}\operatorname{sinc}^{200}(Ty/1600),
+ \quad F_u(t)=G(t-u),\quad u_{ij}=\log n+(i-j)/T.
+$$
+$\theta$ 为实偶、值在 $[0,1]$、在 $[-1/2,1/2]$ 上恒为 1、支撑于 $[-1,1]$ 的 $C^3$ 分段多项式，$\operatorname{sinc}(x)=\sin x/x$。$|u_{ij}|\le2D$，故至多读到 $Y$。记
+$$
+             Z(\xi)_{ij}=w_i w_j
+                 \big(\widetilde B(F_{u_{ij}})-B_\xi(F_{u_{ij}})\big)
+$$
+其中 $\widetilde B$ 由几何项减去观测表的零点项。按前稿 §2给出的显式公式和截尾估计，
+$$
+              Z(\xi^*)=E+E_0,\qquad
+        \operatorname{rank} E\le k,\quad \|E_0\|_*\le X^{-6}.     \tag{3}
+$$
+确实每个错误坐标贡献一个分离项，高斯权保持分离。把 (1) 中的常数放大即可把每格非结构误差压到 $X^{-12}$ 以下。首段的目标是求 $\|Z(\xi)\|_*$ 在上述盒上的一个加性 1 以内近似极小点，并以 $\xi_n$ 是否超过 $1/2$ 作决断。下文实际证明任何 $|\xi_n-\xi_n^*|\ge 1/4$ 的点都不能这样近似极小。
+
+
+## 4　每一条需要保留的斜线都有足够长的有效部分
+
+写 $H=Z(\xi)-Z(\xi^*)$。下面假设旧标签全对，且 $|\xi_n-\xi_n^*|\ge1/4$。置 $s_n=(\log n)/\sqrt n$。对一个带正负号的幂项，记
+$$
+  x=T(\pm\ell\log a-\log n),\qquad t=\lfloor x+1/2\rfloor .
+$$
+只留 $|i-j-t|\le R$ 的部分。由于 $|G(y)|\ll(1+T|y|)^{-200}$，被删部分每行每列绝对和为 $O(Y L^2R^{-199})=o(X^{-8})$。再删 $|t|&gt;N$ 的项。在这些带内 $|i-j|\ge N-R$，故
+$$
+ w_i w_j\le e^{-B(N-R)^2/(2m^2)}\le X^{-100}.
+$$
+这次删项也可忽略。用 $H^0$ 记留下的矩阵，$\|H-H^0\|_F\le X^{-6}$。
+
+定义斜线质量
+$$
+       b(t)=\sum_{\substack{i-j=t\\ |i|,|j|\le N}}w_i^2 w_j^2 .
+$$
+对于 $|t|\le N$ 有
+$$
+ b(t)\asymp_B m\exp(-B t^2/m^2),\qquad
+ \max_{i-j=t+v}w_i^2 w_j^2\ll_B b(t)/m\quad (|v|\le R).            \tag{4}
+$$
+这是因为 $2(i^2+j^2)=(i-j)^2+(i+j)^2$。$|t|\le N$ 时，$|i+j|\le m$ 的同奇偶整数在充分大参数下均可取，给下界。整条离散高斯和给上界。位移带来的指数改变量至多 $B(2NR+R^2)/m^2=o(1)$。这正是固定行列权可以代替依赖未知差异的平衡的原因。
+
+最近整数斜线的核值有正的固定下界。不同带符号的整数幂值的中心相距 $\gg T/Y\gg R$，其中相同幂值暂合并。斜线 $t=0$ 只来自 $+n$，因为所有较小底已精确扣除，其他底或高次幂不可能等于 $n$。因此
+$$
+                  \|H^0\|_F\gg \sqrt m\,s_n.                    \tag{5}
+$$
+
+### 4.1　高次幂
+
+记留下的 $\ell\ge3$ 部分为 $H_{\ge3}$。各条核轮廓在每行每列的绝对和为 $O(1)$，且
+$$
+          \sum_{a\ge n}\sum_{\ell\ge3}\frac{\log a}{a^{\ell/2}}
+                         \ll s_n .
+$$
+于是算子范数为 $O(s_n)$。每行绝对和还带一个 $w_i$ 因子，$\sum_iw_i^2\ll m$，故
+$$
+        \|H_{\ge3}\|_F\ll\sqrt m\,s_n,\qquad
+        \|H_{\ge3}\|_{S_4}^4\ll m s_n^4 .
+$$
+即使高次幂与低次幂重合且符号相反，也有 $\|H^0-H_{\ge3}\|_F\ll\|H^0\|_F$。
+
+
+### 4.2　一次和二次幂
+
+按两个符号及次数 1、2 分四组，记各保留项的有符号系数为 $a_t$。条件 (2) 排除了这部分的所有重合，故取每条最近整数斜线有
+$$
+              \sum_t |a_t|^2 b(t)\ll
+               \|H^0-H_{\ge3}\|_F^2\ll \|H^0\|_F^2.            \tag{6}
+$$
+一组内再取固定偏移 $v=i-j-t,\ |v|\le R$，记该矩阵为 $W_v$。由 (4)、(6)，
+$$
+ \begin{aligned}
+      \max\{\max_i\sum_j |(W_v)_{ij}|^2,\ 
+                    \max_j\sum_i |(W_v)_{ij}|^2\}
+       &amp;\ll(1+|v|)^{-400}\|H^0\|_F^2/m,\\
+       \|W_v\|_F^2&amp;\ll(1+|v|)^{-400}\|H^0\|_F^2 .
+ \end{aligned}
+$$
+第二行另用整条斜线的离散高斯上界，适用于 $|t+v|&gt;N$ 的情形。
+
+任何由同一组同一偏移的四个非零角组成的矩形，其四个整数斜线号的交错和为零。取整前则有绝对值至多 2 的误差。所以两对正整数幂乘积的对数差至多 $2/T$，因每个乘积不超过 $Y^2$ 且 $T/Y^2\to\infty$，两乘积相等。消去相同次数后用 (2)，必有行重合或列重合。展开四次迹即得
+$$
+          \|W_v\|_{S_4}^4\ll
+                (1+|v|)^{-800}\|H^0\|_F^4/m .
+$$
+对全部偏移和四组合并，用 $S_4$ 的三角不等式，再计高次幂和忽略项，得到
+$$
+                 \|H\|_{S_4}^4\ll \|H\|_F^4/m .
+$$
+对奇异值作插值，存在绝对常数 $c_2&gt;0$，使
+$$
+       \boxed{\ \|H\|_*\ge\|H\|_F^3/\|H\|_{S_4}^2
+                    \ge c_2\sqrt m\,\|H\|_F .\ }                \tag{7}
+$$
+
+## 5　判决间隔
+
+令 $P,Q$ 为 $E$ 的列、行空间的正交投影。写 $H_\perp=(I-P)H(I-Q)$，则 $H-H_\perp$ 的秩至多 $2k$，Frobenius 范数至多 $\|H\|_F$。$E$ 和 $H_\perp$ 的行、列分别正交，故
+$$
+ \begin{aligned}
+  \|E+H\|_*-\|E\|_*
+     &amp;\ge\|H_\perp\|_*-\|H-H_\perp\|_*\\
+     &amp;\ge\|H\|_*-2\sqrt{2k}\,\|H\|_F .
+ \end{aligned}
+$$
+取 (1) 中 $c$ 充分小，右侧由 (5)、(7) 至少为 $c_3 m s_n$，随 $X$ 一致趋于无穷。把 (3) 的余项计两次也不影响大于 2 的间隔。因此凸优化的任一加性 1 以内近似点在 $n$ 处都可准确舍入。按 $n$ 归纳。解完 $n\le X^\delta$ 之后，$k/(T\log n)\le c/(\delta\sqrt L)$，可直接使用前稿 §5 的校准和线性预测。首段的每次优化只交付一枚确定标签，不将别的分数变量当成已知算术量。
+
+
+## 6　有限精度和操作数
+
+这里只证明多项式位复杂度，不把大规模矩阵实现当成实用程序。
+
+1. 沿用前稿 §7首段的有理求积，矩阵的常数项和各线性项逐格近似到 $X^{-20}$。高斯权也在同一预算内算出。矩阵边长和变量数均小于 $X^2$。整个盒上核范数的改变量统一为 $o(1)$，各矩阵条目及其对盒变量的一阶导数都是 $X^{O(1)}$。整数边长若不愿直接判定 $TD/2$ 的下取整，可取任一与之相差不超过 2 的整数，前稿核宽 $D$ 不变。为使 $|u_{ij}|\le2D$ 无须增加 $Y$，实际用一个绝对误差至多 $1/4$ 的有理下近似的下取整。
+2. 对有理仿射矩阵 $A=A(\xi)$，优化凸函数
+$$
+                   f(\xi)=\operatorname{tr}(A^*A+\tau^2 I)^{1/2},
+                   \qquad \tau=X^{-5}.
+$$
+它是把 $\tau I$ 接到 $A$ 下端的核范数，与原问题相差至多 $(2N+1)\tau=o(1)$。以 $\Re\operatorname{tr}(A^*B)$ 为实内积，矩阵方向的梯度是 $A(A^*A+\tau^2 I)^{-1/2}$。该式也可由核范数与算子范数的对偶核对，接长矩阵乘此逆平方根是一个等距阵，正好给出支撑超平面。沿各有理线性方向取内积，梯度的二范数至多 $G_0=X^{O(1)}$。
+3. 逆平方根可仅用有理矩阵多项式逼近。取有理平方数 $H_0=X^{O(1)}$ 作正矩阵谱上界，展开 $(1-u)^{-1/2}$ 于 $u=0$，代入 $I-(A^*A+\tau^2 I)/H_0$，乘 $H_0^{-1/2}$。因 $0\le u\le1-\tau^2/H_0$ 且系数至多 1，取 $O((H_0/\tau^2)\log X)$ 项并调大常数即可把梯度误差及函数误差压至任意指定的固定负幂。矩阵各项可共用同一分母的幂，各中间整数位数多项式有界。
+4. 令 $D_0\ge1$ 为盒的直径上界，取整数 $G_0\ge1$ 再留 1 的余量。迭代采用步长 $\lambda=D_0/(G_0\sqrt J)$，每次沿近似负梯度移动后逐坐标截回盒，再舍入到盒内二进网格。取 $J$ 为充分大的平方整数，使 $D_0G_0/\sqrt J&lt;1/16$。若梯度二范数误差至多 $e$，每次截回后的舍入二范数代价至多 $r\le1$，对任一最优点展开平方距离再求和，最初 $J$ 个点的平均函数值与最优值之差至多
+$$
+        \frac{D_0^2}{2\lambda J}+\frac{\lambda G_0^2}{2}
+             +eD_0+\frac{2D_0r+r^2}{2\lambda}.
+$$
+$J$ 可取 $X^{O(1)}$，$e,r$ 各取充分小的固定负幂，右侧小于 $1/4$。输出这些点的算术平均，由凸性足够。每轮重新舍入，故位数不会跨轮失控。
+
+至此首段只用了关于 $X$ 多项式的位操作。后段沿用同一表、同一预算，按前稿给出的有理实现完成。$\square$
+
+**误差范围。** 式 (3) 只需一个秩至多 $k$ 的矩阵和一个很小的核范数余项。因而前稿密簇核对按展开总阶数计费的错误仍可用 (1)。如果各格来自不同损坏表，秩前提通常丧失。有限实算的 8 枚高度判决不是本算法的小规模数值验收。</p>
+<h2>Limitations</h2><p class="plain">需要同一份真实谱观测表；只给实高度另需前件条件。算术乘法关系可用，未假设外给素数表。此方法固定权范围不等于整个 cTL 容错范围，未证明一般 Goldbach。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/0706.4138" class="">https://arxiv.org/abs/0706.4138 ↗</a><a href="https://arxiv.org/abs/0809.1260" class="">https://arxiv.org/abs/0809.1260 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-outlier-decoder-audit-and-cluster-errors/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-outlier-decoder-audit-and-cluster-errors/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:53:47Z">2026-12-28T08:53:47Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bc25a7e8ef4eb84ef1365bc39fa07c0d476eb141817e4e6c82a12f7224778393</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

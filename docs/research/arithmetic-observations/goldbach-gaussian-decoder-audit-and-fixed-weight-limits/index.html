@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit of Gaussian Spectrum Decoding and Fixed-Weight Limits · Esythium</title>
+<meta name="description" content="Current 核对高斯核范数解码的几何量、秩扰动判决间隔及有限位操作；允许常数次比值碰撞及低幂重合。给固定行列权逐斜线统一有效长度的 T√log X 上界，包括对称对数凹权实际素数斜线的情况。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-decoder-audit-and-fixed-weight-limits/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Audit of Gaussian Spectrum Decoding and Fixed-Weight Limits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:53:47Z">2026-12-28T08:53:47Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">核对高斯核范数解码的几何量、秩扰动判决间隔及有限位操作；允许常数次比值碰撞及低幂重合。给固定行列权逐斜线统一有效长度的 T√log X 上界，包括对称对数凹权实际素数斜线的情况。</p>
+<h2>Assumptions</h2><p class="plain">沿用高斯稿与受损谱表输入；上界采用对应的全部斜线或对称对数凹权条件及边缘衰减。</p>
+<h2>Basis and argument</h2><p class="plain"># 固定高斯权的谱解码复审与斜线估计的上限
+
+对照 高斯核范数稿 §§1–6 与 受损谱表稿 §§1–2、5–7。未见破坏定理的漏洞。下文从判决间隔倒推需要的矩阵界与运算精度，并证明两点补充。其一，支撑可允许常数次比值碰撞和低幂重合。其二，对固定行列权逐斜线证明统一有效长度时，主稿的 $T\sqrt L$ 尺度有相应上界。后者只限制一种证明方法。
+
+## 1　从最后一位反查输入接口
+
+令 $X$ 为大整数，$L=\log X$，$\delta=10^{-3}$，$D=\delta L$，$m=T\sqrt L$。采用主稿的全部按重数列出的有符号复坐标，即 $z_\rho=(\rho-1/2)/i$。先按上游规则删去 $|\Re\tilde z|&gt;T+1$ 或 $|\Im\tilde z|&gt;1$ 的观测，误差 $\eta&lt;1/2$ 时良配对不会丢失。两侧未匹配支撑之和是预算 $k$，一枚普通替换最多占用两份，重数在同一精确位置合并。不能把不同位置的近似副本默认合为一点。输入长度与 $O(TL)$ 副本及有理坐标的位数一同计，尤其无界原始垃圾串的读入代价不受此定理控制。
+
+后段只需要首段的 $2\le n\le X^\delta$ **确定位**。对 $n&gt;X^\delta$，$h=\log n&gt;\delta L$。因 $k\le cT\sqrt L$，有 $k/(Th)\le c/(\delta\sqrt L)=o(1)$。同时 $X/T\le C_0^{-2}TL$。因此上游 §5 的长窗与初始高度下限相容。校准点取 $u_j=h/2+jh/(8K)$，$K=\max(1,k)$，$0\le j&lt;3K$。支撑半宽 $h/16$ 时，时间下端至少 $7h/16$，上端严格小于 $15h/16$，只用旧标签。目标为 $j=4K$，无需其真实算术值。已知素数的所有相关幂可由已知标签重建。
+
+上游以 $B_0=2^{10K}\lceil X\rceil^2,\ \epsilon=B_0^{-6}$ 做有理预测。已知样本误差至多 $\epsilon$ 时，任意可行预测系数在**真实序列**上形成的偏差仍为同底指数和，前 $K$ 项模至多 $(2\sqrt2 B_0+1+B_0)\epsilon\le5B_0\epsilon$。直接外推到 $2K$ 只损失一次 $B_0$，预测 $4K$ 的误差至多 $6B_0^2\epsilon$。核测度费用 $e^{1152n/T}$ 被 $e^{-c&#x27;Th}$ 吸收，余量容纳 $\log(1/\epsilon)=O(k+L)$。良配对误差由原输入精度吸收。于是归一化误差 $O(\sqrt n B_0^{-4})$ 一致趋零，单侧正向尾与中心素数、非素数的间隔保持。全程同一份观测，不需每次重新配对。
+
+同时复核上游 §7 的可调窗。$T\log 2\gg L$ 及 $n/\log n\le3X/L$ 保证 $k\le c_7T\log n$ 时尾预算一致。$k\le c_7 T\log 2$ 可从 2 开始。其余情况按该稿 $m_0=\lceil A_0k/T\rceil$ 得 $N=\lfloor Tm_0/2\rfloor\le Tm_0\log2$，且 $k/N\le3/A_0$。当 $3A_0 c_5\log2&lt;1$，$2^{3m_0}=O(\log X)$，确可在 $k\le c_5 T\log\log X$ 时作多项式枚举。高斯稿只调用上游的读数与后段算法，并没有将上游的多项式枚举范围直接代入 $k\asymp T\sqrt L$。
+
+## 2　判决间隔需要哪些几何量
+
+写 $p=2N+1$，$s_n=(\log n)/\sqrt n$。每个 $n$ 的优化都把更早的已判标签当作精确整数固定。若 $Z(\xi^*)=E+E_0$，$\operatorname{rank} E\le k$，$\|E_0\|_*\le X^{-6}$，定义 $H=Z(\xi)-Z(\xi^*)$。投影到 $E$ 列空间和行空间的正交补，所得 $H_\perp$ 与 $E$ 双侧正交。$H-H_\perp$ 是两个秩至多 $k$ 的矩阵之和，且与 $H_\perp$ 在 Frobenius 内积下正交。由三角不等式，
+$$
+ \|Z(\xi)\|_*-\|Z(\xi^*)\|_*
+ \ge \|H\|_*-2\sqrt{2k}\|H\|_F-2X^{-6}.
+$$
+这一步没有 $E$ 的振幅因子。要使 $|\xi_n-\xi_n^*|\ge1/4$ 的点都不可能是加性 1 的近似极小点，只需
+$$
+ \|H\|_F\gtrsim\sqrt m\,s_n,\qquad
+ \|H\|_{S_4}^4\lesssim \|H\|_F^4/m.                         \tag{A}
+$$
+由奇异值 Hölder 插值得 $\|H\|_*\ge\|H\|_F^3/\|H\|_{S_4}^2$，故 $k\le c m$ 时目标间隔至少是固定正数乘 $m s_n$ 减 $2X^{-6}$。最坏情形 $m\gtrsim\sqrt X$，$s_n\ge(\log 2)X^{-\delta/2}$，所以间隔一致趋于无穷。算法不必知道真表核范数的数值。其近似极小点不超过真值加 1 已足够。
+
+### 2.1　谱误差和矩阵维度
+
+由上游的完整双侧显式公式，非对称观测也可以直接保留复矩阵。跨零时 $F(0)$ 和 Gamma 项不可丢。脉冲带宽 $200T/1600=T/8$，$w=D$。仅使用 $|u_{ij}|\le2D$，故所有涉及的算术坐标都不超过 $Y=\lfloor X^{3\delta}\rfloor$。未配点各自给一项分离矩阵，左、右乘固定对角权不增加秩。已匹配与未读根费用逐项是 $X^{O(1)}(\eta+e^{-c&#x27;TL})$，可压至 $X^{-12}$。$p&lt;X^2$，故核范数误差 $\le p^{3/2}X^{-12}\le X^{-9}$，余量比 (3) 还宽。这里 $E$ 的秩是各未匹配支撑数之和，无需再按矩阵元素的个数付费。
+
+### 2.2　公共支撑和幂的重合
+
+按递增次序贪心加入整数是关键。若新数 $p$ 为素数，等式两边均含 $p$ 时消去一份，只有一侧含 $p$ 时另一侧是两个小于 $p$ 的整数之积，不可能被 $p$ 整除。新数是旧数平方或旧数是新数平方都不可能。所以所有素数保留。这个过程检验乘法关系，主动排除了一些合数。它并非完全不作算术筛选。后段并不要求猜出的实盒向量是一份合法素数表，只要求真标签属于同一盒。
+
+主稿先分离三次及以上部分再使用其余项不重合，顺序正确。还可作以下弱化。设公共支撑只要求每个非单位正有理数作为两底之比至多有 $J_0$ 种有序表达，$J_0$ 为固定常数，**不要求**排除 $a=b^2$。照样可由交叉乘积比较贪心构造。加入素数只产生新且互不碰撞的非单位比值，因为新旧比值相等会产生上述非平凡乘积等式。取 $J_0=1$ 即原乘法 Sidon 条件。
+
+把同一整数幂值的各实系数先逐份相抵至同号。剩余每份绝对值不超过原份，也不超过该位置总差系数绝对值。这个分解只用于证明，算法仍优化原来的仿射映射。最小未定底 $n$ 的正时间位置没有可抵消项。任一保留符号、一次或二次幂的组内，每个整数位置都至多一份。每组的最近斜线模方和由合并后总矩阵的相应模方和控制。三次及以上的部分依然可直接用所有整数底的粗估。这样也容许一次项与二次项相撞。
+
+### 2.3　两项范数的逐步核算
+
+写 $R=\lfloor T^{1/10}\rfloor$。截去离峰超过 $R$ 的部分，绝对行列和为 $O(YL^2R^{-199})\le X^{0.003-9.95+o(1)}=o(X^{-8})$。即使乘 $\sqrt p&lt;X$，Frobenius 损失仍小。中心斜线 $|t|&gt;N$ 的带中，$|i-j|\ge N-R$，指数
+$$
+ \frac{10^{10}(N-R)^2}{2m^2}
+ = (1250+o(1))L .
+$$
+所以丢掉这些带的误差远小于 $X^{-6}$。不同带符号的整数位置分离至少 $T/Y-O(1)\gg R$，合并同位置后没有带间干涉。$t=0$ 的最近斜线必有至少 $s_n/4$ 的系数，核值有固定正下界，直接给出 (A) 的第一项。
+
+对 $|t|\le N$，由 $2(i^2+j^2)=(i-j)^2+(i+j)^2$ 得
+$$
+ b(t)=e^{-Bt^2/m^2}\sum_{\substack{|r|\le 2N-|t|\\ r\equiv t\ (2)}} e^{-Br^2/m^2}.
+$$
+虽然 $B=10^{10}$ 很大，它是固定常数。取 $|r|\le m/\sqrt B$ 更直接给出 $\gg_B m$ 的下界，因 $N/m\to\infty$。整条高斯和给上界。偏移 $v$ 至多 $R$ 时只改动指数 $O(BNR/m^2)=o(1)$，即使 $|t+v|&gt;N$ 上界仍成立。
+
+每个高次幂脉冲的绝对行列和为 $O(1)$，总系数绝对值
+$$
+ \sum_{a\ge n}\sum_{\ell\ge3}(\log a)a^{-\ell/2}
+ \le C\sum_{a\ge n}(\log a)a^{-3/2}\ll s_n .
+$$
+利用剩余的 $w_i$，得该部分算子范数 $O(s_n)$，Frobenius 范数 $O(\sqrt m\,s_n)$，四次矩 $O(m s_n^4)$。不能只将算子上界乘整个矩阵边长来估计四次矩，那会损失 $p/m$。
+
+一次、二次各组再按偏移 $v$ 分层。记一层为 $V$，绝对平方行列和为 $r_i,c_j$。由 $b(t)$ 和合并后最近斜线质量界，
+$$
+ \max(r_i,c_j)\ll (1+|v|)^{-400}\|H^0\|_F^2/m,\quad
+ \sum_i r_i=\sum_j c_j\ll (1+|v|)^{-400}\|H^0\|_F^2.
+$$
+任两不同行共享的非零列至多 $J_0$ 个。若有两列，对应每一列的两底为 $(a,b)$ 和 $(a&#x27;,b&#x27;)$，四个取整误差给 $|\ell T\log(ab&#x27;/a&#x27;b)|\le2$。$T/Y^2\to\infty$，必有 $a/b=a&#x27;/b&#x27;\ne1$。每一对底在固定两行上只可能给一个共同列。故按非对角行使用 Cauchy，
+$$
+ \|V\|_{S_4}^4\le \sum_i r_i^2+J_0\sum_j c_j^2
+   \ll (1+J_0)(1+|v|)^{-800}\|H^0\|_F^4/m.
+$$
+取四次根后对偏移、组别求和并加回高次幂与截断损失，得到 (A)。若允许 $J_0$ 变化，该证明的秩预算相应取 $k\le c m/(1+J_0)$，固定 $J_0$ 时不改数量级。
+
+## 3　有理位操作
+
+这里按 $X$ 的多项式计，允许输入和运算量超过 $\log X$ 的多项式。
+
+1. 固定有理系数的分段多项式 $\theta$，数值边界用整数幂比较确定 $Y,\lfloor X^\delta\rfloor,R$。$N$ 用 $TD/2$ 的有理下近似取整，误差 $O(1)$ 即可，避免外扩支撑。高斯指数只用 $m^2=T^2L$。首段核、导数、Gamma 项的可积商和实轴谱因子均在 $X^{O(1)}$ 的统一界内。跨零的 $2F(0)-F(t)-F(-t)$ 至少二阶消失，分母一阶消失，故延拓后一阶导数仍有此界。按上游 §7 用负幂步长求积到 $C\log X$，超出部分保留 $2F(0)$ 的显式尾界。每次求积用足够高的固定负幂误差即可。常数矩阵和至多 $X^2$ 张线性矩阵每格精度 $X^{-20}$，整个盒上的核范数扰动至多 $p^{3/2}(1+X^2)X^{-20}=o(1)$。
+2. 有理仿射矩阵写成 $A=A_0+\sum_j x_j A_j$。取 $\tau=X^{-5}$。接长矩阵 $\binom{A}{\tau I}$ 的核范数与 $\|A\|_*$ 相差不超过 $p\tau$。接长后列满秩。其极分解中的等距因子给出支撑超平面，沿实变量的导数为 $\Re\operatorname{tr}(A_j^* A(A^*A+\tau^2I)^{-1/2})$。该矩阵因子算子范数不超过 1，因此可用 $\sqrt p(\sum_j\|A_j\|_F^2)^{1/2}+2$ 的整数上界作 $G_0$，无需猜多项式次数。
+3. 取大于 $(\sum_{j\ge0}\|A_j\|_F)^2+\tau^2$ 的整数平方 $H_0$。例如先用矩阵元素实虚部绝对值之和上界各个 Frobenius 范数即可。对 $C=A^*A+\tau^2 I$ 展开逆平方根，截到 $q-1$ 次的算子范数误差不超过
+$$
+ H_0^{-1/2}\frac{H_0}{\tau^2}\exp(-q\tau^2/H_0).
+$$
+因此逼近精度可在确定 $G_0,H_0$ 和所需误差后显式选择。系数为 $4^{-j}\binom{2j}j$，取公共分母的幂计算到多项式次，分子分母位长是次数乘以每步多项式位长的量级。求梯度已足，求函数值时还可用 $C C^{-1/2}$。
+4. 设盒维数 $a$，取 $D_0=a+1$，$J=(32D_0G_0)^2$，$\lambda=D_0/(G_0\sqrt J)$。对投影后舍入的二范数误差取 $r\le\min(1,\lambda/(64(D_0+1)))$，梯度二范数误差 $e\le1/(64D_0)$。该舍入可用网格小于 $r/(a+1)$ 的二进格。用主稿 §6 的距离递推，平均目标值差小于 $1/4$。迭代点每次回到相同有理网格，平均点另增 $\log_2 J+O(1)$ 位。平滑与仿射量化两项在两端各付一次后仍小于加性 1，故不依赖近似数和判决阈值偶然相等。
+5. 后段在正时间上需指数级精度，但所需位数是 $X^{O(1)}$。校准窗、目标窗离零至少固定常数。上游 §7 用截断几何级数与足够长的解析片幂级数，使余项达到 $\exp(-X^2)$，远小于 $B_0^{-6}$。即使按原幂级数计算，绝对中间量为 $\exp(X^{O(1)})$，位长仍是多项式。有理线性规划的约束数、维数、输入位长均为多项式。没有调用精确实数根或未知输入的判别器。
+
+## 4　固定行列权的一个上限
+
+本节解释主稿式 (4) 的尺度。记矩阵指标为 $[-N,N]$ 内的整数。固定非负行列权 $u_i,v_j\le1$，$u_0=v_0=1$。记
+$$
+ b_t=\sum_{i-j=t}u_i^2v_j^2,\quad
+ M_t=\max_{i-j=t} u_i^2 v_j^2,\quad
+ R_t=b_t/M_t
+$$
+其中 $b_t&gt;0$。主稿式 (4) 正要求每条保留斜线都有 $R_t\gtrsim m$。以下两种版本分别讨论全部整数斜线和算术实际给出的斜线。
+
+### 4.1　无形状假设，全部整数斜线
+
+若对某个固定 $A&gt;0$ 和所有 $M_t\ge X^{-A}$ 的斜线都有 $R_t\ge r$，则
+$$
+                         r\ll_A 1+N/\sqrt{\log X}.                 \tag{B}
+$$
+
+证明。按 $\lambda\in[0,A\log X/(4N)]$ 给独立整数 $I,J$ 分别赋概率正比于 $u_i^2e^{\lambda i}$ 与 $v_j^2e^{-\lambda j}$。联合归一化常数至少为 1。给定 $I-J=t$ 后，$I$ 的最大条件概率为 $1/R_t$。若 $r\ge8$，则 $R_t\ge r$ 的斜线上，任意长度 $r/4$ 区间所获概率至多 $1/2$，故 $\operatorname{Var}(I\mid I-J=t)\gg r^2$。
+
+若 $r\le N/\sqrt{\log X}$ 已经足够。否则由 $t=0$ 的条件与 Cauchy，
+$$
+ \left(\sum_i u_i^2e^{\lambda i}\right)
+ \left(\sum_j v_j^2e^{-\lambda j}\right)
+ \ge \left(\sum_i u_iv_i\right)^2\ge b_0^2\ge r^2 .
+$$
+所以 $M_t&lt;X^{-A}$ 的斜线总概率不超过 $(2N+1)^2X^{-A/2}/r^2=o(1)$。全方差公式给 $\operatorname{Var}_\lambda I\gg r^2$。另一方面
+$$
+ \frac{d}{d\lambda}\mathbb E_\lambda(I-J)
+ =\operatorname{Var}_\lambda I+\operatorname{Var}_\lambda J .
+$$
+从 0 积分到 $A\log X/(4N)$，左边变化至多 $4N$，即证 (B)。这个证明不要求权对称、单调或光滑。高斯稿所取 $N\asymp T L$ 时，右端就是 $O(T\sqrt L)$。
+
+### 4.2　对称对数凹权，实际素数斜线已足够
+
+设 $u_i=v_i=e^{-f(i)}$，$f$ 是偶的有限值离散凸函数，$f(0)=0$。仍有 $N\asymp T L$。取固定目标 $n=2$，只对保留的一次幂正向素数斜线
+$$
+ t=\operatorname{round}(T\log(p/2)),\qquad 0\le t\le N,\quad p\le Y
+$$
+要求 $R_t\ge r$。另外要求最外一层可以按固定负幂丢弃，例如 $M_{N+1}\le X^{-A}$。则仍有 (B)。这里 $N,Y$ 用主稿的具体选择。对这一类权不用假设所有格斜线都能从素数读数出现。
+
+证明。可设 $r\gg T$ 并令 $r/T$ 大于任意事先固定的绝对常数，否则 (B) 已成。依 Bertrand 定理，上述 $t/2$ 在 $[0,N/2]$ 中形成间距至多 $O(T)$ 的网。具体地，在 $x$ 附近向左取 $p\le 2e^{2x/T}$ 且 $p\gg e^{2x/T}$，小 $x$ 用 $p=2$。$2e^{N/T}\le Y$，且向左取可保证 $t\le N$。
+
+置 $q=\lfloor r/16\rfloor$，$u=\lfloor t/2\rfloor$，$v=\lceil t/2\rceil$。由对称凸性，斜线最大值取在中部。每侧距中部 $s$ 的模方比值为
+$$
+ \exp(-2D_s),\qquad D_s=f(v+s)+f(u-s)-f(u)-f(v).
+$$
+$D_0=0$，$D_s$ 凸且递增。因 $r\le2N+1$ 且 $t\le N$，中部至 $s=q$ 在矩阵内。若 $D_q\ge1$，则 $D_s\ge s/q$ 对 $s\ge q$ 成立，故
+$$
+ R_t\le2\left(q+\sum_{s\ge q}e^{-2s/q}\right)&lt;r ,
+$$
+矛盾。因此 $D_q&lt;1$。写 $d_j=f(j)-f(j-1)$，递增性给出
+$$
+ \frac q2\left(d_{v+\lfloor q/2\rfloor}
+       -d_{u-\lfloor q/2\rfloor+1}\right)
+ \le\sum_{h=1}^q(d_{v+h}-d_{u-h+1})=D_q&lt;1 .
+$$
+现在 $q$ 可设大于上述网间距的 20 倍。于是 $[0,\lceil(N+1)/2\rceil]$ 内任意长度不超过 $q/8$ 的整数段，都包含于一个上式所控的斜率区间。将全段分成 $O(N/q)$ 段，从 $d_0\le0$ 开始相加，得末端斜率 $O(N/q^2)$，所以 $f(\lceil(N+1)/2\rceil)\ll N^2/q^2$。而 $M_{N+1}\le X^{-A}$ 强迫该值至少为 $A\log X/4$，即得 (B)。
+
+若仅对达到 $M_t\ge X^{-A}$ 的上述素数斜线要求比值下界，可以在第一个低于阈值的素数斜线停止。该斜线与前一条相隔 $O(T)$，末端斜率仍落在前一条受控区间，证明相同。若没有这样的素数斜线，则仍以 $N+1$ 停止。
+
+**适用边界。** (B) 限制的是固定行列权、逐斜线控制最佳权值与总模方的证明。它未排除利用不同斜线的系数关系、相互抵消或按差异选权获得更大容错率。尤其不能据此断言多项式算法都无法容忍正比例误差，或给多组权与可变权的算法设同样的上限。</p>
+<h2>Limitations</h2><p class="plain">内部数学复核。上限仅限制固定行列权的逐斜线证明方法，不给所有解码算法的复杂度下界，不外推到依误差选权的证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-weighted-polynomial-zeta-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-weighted-polynomial-zeta-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-outlier-decoder-audit-and-cluster-errors/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-outlier-decoder-audit-and-cluster-errors/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:53:47Z">2026-12-28T08:53:47Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>5eb68c17ca604a7193cc1de65ebe5fa1ea45153c2221715348b4cbbc7d3c0288</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

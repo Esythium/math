@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radial Scaling Families for Spectral Error Separation · Esythium</title>
+<meta name="description" content="Current 构造多项式大小的通用径向行列缩放族，差向量有指定标签差时存在一组权产生足够的核范数判决间隔，适用 k≤cTL。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-radial-scaling-family-spectral-error-separation/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Radial Scaling Families for Spectral Error Separation</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:53:47Z">2026-12-28T08:53:47Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">构造多项式大小的通用径向行列缩放族，差向量有指定标签差时存在一组权产生足够的核范数判决间隔，适用 k≤cTL。</p>
+<h2>Assumptions</h2><p class="plain">双向时间读数、公用乘法 Sidon 支撑、前面标签已正确、指定标签差至少1/2及低秩观测误差，采用 §§1–5 的窗口和核。</p>
+<h2>Basis and argument</h2><p class="plain"># 正比例谱错误的首段。多项式大小的行列缩放族
+
+以下针对真实谱表纠错稿的首段。把平移中心放在零，保留公式中的正、负时间两部分。在这个选择下，非负能量矩阵关于主对角线和中心反射均对称。可以要求缩放权随着半径单调不增。这个限制在一般矩阵上可能破坏行和上界，下面证明在此处只损失绝对常数。
+
+## 1　适用的支撑与差向量
+
+记 $L=\log X$，$\delta=1/1000$，$D=\delta L$，$H=4D$，取
+$$
+ I=\{-M,\ldots,M\},\quad M=\lfloor TH\rfloor,\quad N=2M+1,
+ \qquad Y=\lceil X^{9\delta}\rceil .
+$$
+$T$ 仍在 $C_0\sqrt{X/L}\le T\le X$ 内。所有尺度若需方便取整，可把 $D$ 换成 $\lfloor\delta\log_2 X\rfloor\log 2$，$\lfloor TH\rfloor$ 也可由误差至多 1 的近似取整。取首段稿 §3 的核 $G$，宽度参数仍为 $D$，但取观测矩阵中心 $u_{ij}=(i-j)/T$。支撑涉及的标签均不超过 $Y$。矩阵误差中每个未匹配支撑仍给一项秩一矩阵。
+
+按递增顺序访问 $2,\ldots,Y$，把当前数加入集合当且仅当加入后乘法 Sidon 条件仍成立。记最后的固定集合为 $\mathcal S$。每个素数进入时，已选底全比它小，无法产生含此素数的非平凡两两乘积碰撞。因此它必被加入。无需借此认定其余保留的数是素数。只做两两乘积等式检查，候选支撑可以多项式时间生成。
+
+给每个 $a\in\mathcal S$ 配一个实标签 $b_a\in[0,1]$，代入
+$$
+ \mathcal A(b)_{ij}=\sum_{a\in\mathcal S,\ m\ge1,\ a^m\le Y}
+  b_a\frac{\log a}{a^{m/2}}
+  \big(G(m\log a-u_{ij})+G(-m\log a-u_{ij})\big).
+$$
+真标签服从此模型。任取两个实标签表 $b,b&#x27;$，要求
+$$
+   b_a=b&#x27;_a\ (a&lt;n),\qquad |b_n-b&#x27;_n|\ge1/2,\qquad
+                  n\in\mathcal S,\qquad n\le e^D .
+$$
+写 $\mathcal M=\mathcal A(b)-\mathcal A(b&#x27;)$，$d=(\log n)^2/(4n)$。首段读数同一张即可用于所有后选的 $n$。
+
+**结论。** 可以仅依 $X,T$ 显式列出 $X^{O(1)}$ 个对角矩阵 $W$，对角元为不超过 1 的正二进制有理数，位数 $O(L)$。每个合乎上述要求的差向量，至少在其中某个缩放上满足
+$$
+ \begin{aligned}
+     \|W\mathcal M W\|_{S_2}^2 &amp;\asymp Nd,\\
+     \max_i\sum_j |(W\mathcal M W)_{ij}|^2 &amp;\ll d,\qquad
+     \max_j\sum_i |(W\mathcal M W)_{ij}|^2 \ll d,\\
+     \|W\mathcal M W\|_{S_4}^4 &amp;\ll Nd^2,\qquad
+     \|W\mathcal M W\|_{S_1}\gg N\sqrt d .
+ \end{aligned}                                                     \tag{1}
+$$
+所有隐常数均为绝对常数。权族与标签、误差位置及观测值无关。
+
+## 2　径向单调缩放引理
+
+先对一般偶对称非负 Toeplitz 矩阵 $A_{ij}=a_{|i-j|}$ 作独立证明。假设
+$$
+      \max_i \sum_j A_{ij}\le X^{10},\qquad
+      a_{t_0}\ge 1,\quad 0\le t_0\le M/3.
+$$
+这里的 $a_t$ 是对角线权值，和底标号无关。令 $B=20L$，在
+$$
+                     0\ge u_0\ge u_1\ge\cdots\ge u_M\ge-B
+$$
+上最小化
+$$
+       \sum_{i,j\in I} A_{ij}\exp(u_{|i|}+u_{|j|})
+                                   -2\sum_{i\in I}u_{|i|}.
+$$
+写 $w_i=\exp(u_{|i|})$，$r_i=w_i\sum_{j\in I} A_{ij} w_j$，区间外 $w_j=0$。有
+$$
+                   r_i\le 4,\qquad \sum_i r_i\ge N-2t_0.             \tag{2}
+$$
+
+为证此点，先注意 $r_{-i}=r_i$。在任何一组半径上同时增加对应变量，目标的一阶变化系数为该组所有行上 $2(r_i-1)$ 的和。若存在达到下端的变量，把所有这些变量同时升高时，各行原来的 $r_i\le X^{10}e^{-B}&lt;1$，矛盾。于是每个极大常值段 $[p,s]$ 的末端 $s$ 均可单独向下微调，得到 $r_s\le1$。每个值小于零的常值段都可整体向上微调，故该段总质量至少为相应行数。
+
+值为零的常值段若存在则为 $[0,s]$。若 $s\ge t_0$，每个 $|i|\le s$ 都有同段内的 $j$ 使 $|i-j|=t_0$，从而 $r_i\ge1$。若 $s&lt;t_0$，最多损失 $2t_0$ 行。总质量下界成立。
+
+关键是行和的一致上界。对 $0\le i\le M$ 有
+$$
+ r_i=a_0w_i^2+\sum_{t=1}^{2M}a_t w_i(w_{|t-i|}+w_{t+i}).
+$$
+若 $s$ 是含零常值段的末端，$w_0=w_s$。对于 $t\le s$，$w_{|t-s|}=w_t=w_0$，对于 $t&gt;s$ 则 $w_{|t-s|}\ge w_t$。故 $r_0\le2r_s\le2$。现在取任意含 $i$ 的常值段 $[p,s]$。当 $0\le t\le s$，有 $w_i=w_s\le w_t$，这一段的贡献至多 $r_0$。当 $t&gt;s$，有 $w_{t+i}\le w_{|t-i|}\le w_{|t-s|}$，这部分贡献至多 $2r_s$。合并得 $r_i\le4$。
+
+这个证明用到两侧反射以及偏移只依赖 $i-j$。将测试中心换成任意正时刻，以上径向行和证明不能直接照搬。
+
+## 3　一族与数据无关的二进制权
+
+令 $J=\lceil 20\log_2 X\rceil$，$R=\lfloor T^{1/10}\rfloor$，$\ell=\lfloor N/(1000(J+1))\rfloor$。对充分大 $X$，有 $\ell\ge1$ 且 $R=o(\ell)$。把半径 $0,\ldots,M$ 按连续 $\ell$ 个一组分桶，最后一个桶可短。枚举所有取值于
+$$
+                      1,\ 2^{-1},\ldots,\ 2^{-J}
+$$
+的逐桶单调不增权 $v_r$，超过 $M$ 时延拓为 $2^{-J}$。对每组权输出
+$$
+                         W_{ii}=v_{|i|+R}.
+$$
+桶数 $m=O(\log X)$，候选数 $\binom{m+J}{J}\le2^{m+J}=X^{O(1)}$。
+
+把 §2 中的 $w_i^{1/2}$ 向下圆整到此二进制格，桶内一律用最右端的圆整值。这给出其中一组 $v$。此时 $W_{ii}^2\le w_i$。除了距某一圆整跳变或外边界不超过 $\ell+R$ 的半径，均有 $W_{ii}^2\ge w_i/4$。更精确地，每个跳变至多影响其左侧 $\ell+R$ 个半径，外端也至多影响 $\ell+R$ 个。由 (2)，这些行和列原来的合计质量至多
+$$
+                       16(J+1)(\ell+R)\le N/10 .
+$$
+因此
+$$
+              \sum_{i,j\in I} A_{ij} W_{ii}^2 W_{jj}^2\gg N.          \tag{3}
+$$
+
+此外对 $|s|\le R$，有
+$$
+          \sum_{j\in I} W_{ii}^2 W_{jj}^2 a_{|i-j-s|}\le5,          \tag{4}
+$$
+其中 $a_t$ 在 $t&gt;2M$ 处取零。确实，若 $j+s\in I$，因 $|j+s|\le |j|+R$，有 $W_{jj}^2\le w_{j+s}$，这些项用 (2) 控制。若 $j+s\notin I$，则 $W_{jj}=2^{-J}$，其余各因子按平凡上界即得。列和同理。引入 $R$ 个格点的外移就是为了在不连续的权下仍有这个控制。
+
+## 4　回到首段读数
+
+对每个 $2\le r\le Y$，把所有 $a^m=r$ 的差系数相加，得 $c_r$。有 $|c_n|\ge\sqrt d$，$|c_r|\ll L^2$。先把每个位置的正负分量逐份抵消，剩余各份与 $c_r$ 同号，绝对值各自不超过原分量。记
+$$
+       t_r=\lfloor T\log r+1/2\rfloor .
+$$
+对于镜像中心 $-T\log r$ 使用 $-t_r$。因不同中心间距 $\gg T/Y\gg R$，各条截断轮廓互不相交。令上文的 $a_{t_r}=|c_r|^2/d$，只取 $t_r\le2M$，其它偏移处取零。行和显然在 $X^{10}$ 内，且 $t_n\le M/3$。由 (3) 及 $|Ty|\le1/2$ 时 $G(y)$ 一致为正，最近整数对角线给出 (1) 的二次矩下界。
+
+严格说，截断先删去距最近整数对角线超过 $R$ 的项。各行各列被删绝对和 $\ll YL^2 R^{-199}=o(X^{-8})$。距对角线不超过 $R$ 但 $t_r&gt;2M$ 的项，行列都在边沿 $R$ 格内，两侧权均为 $2^{-J}$，缩放后仍可作为 $o(X^{-8})$ 误差。这些误差的算子范数同样小，因此不会改变以下矩估计。对保留部分，固定相对最近对角线的有符号偏移 $s$，由 (4) 和核包络，行列模方和均为 $O(d(1+|s|)^{-400})$。对 $s$ 求和即得行列模方和及二次矩上界。
+
+四次矩证明采用纠错稿 §4.3的分组。高次幂 $m\ge3$ 的行列绝对和
+$$
+                  \ll\sum_{a\ge n}\sum_{m\ge3}
+                      (\log a)a^{-m/2}\ll\sqrt d
+$$
+给出算子范数 $O(\sqrt d)$。其余按 $m=1,2$、正负时间、固定偏移 $s$ 分组。组内每个非零矩形要求四个中心交替和绝对值至多 2。因 $T/Y^2\to\infty$，对应两个整数乘积必相等。去掉共同幂次再用乘法 Sidon 条件，只能两行相同或两列相同。因此每组的四次矩至多 $CNd^2(1+|s|)^{-800}$。Schatten 四范数求和即得所需上界。最后由 $\|Q\|_{S_2}^3\le\|Q\|_{S_1}\|Q\|_{S_4}^2$ 得核范数下界，证毕。
+
+## 5　权族提供的判别量
+
+记 $Z$ 为观测矩阵，设 $Z-\mathcal A(b^*)=E+Q$，$\operatorname{rank} E\le k$，$\|Q\|_{\mathrm{op}}\le X^{-5}$，其中 $b^*$ 为真标签。若 $b$ 在当前 $n$ 有至少 $1/2$ 的误差，且更早标签已定，则存在上面枚举的一组 $W$，使
+$$
+ \|W(Z-\mathcal A(b))W\|_{S_1}
+ -
+ \|W(Z-\mathcal A(b^*))W\|_{S_1}
+                 \gg N\sqrt d                                      \tag{5}
+$$
+对 $k\le c TL$ 的充分小绝对常数 $c$ 成立。确实，对 $P=W\mathcal M W$，最佳 $k$ 项奇异值之和至多 $\sqrt k\,\|P\|_{S_2}$。由奇异值差的不等式，加入 $P$ 所导致的秩 $k$ 残差核范数增量至少 $\|P\|_{S_1}-2\sqrt k\,\|P\|_{S_2}$，再扣 $2NX^{-5}$ 足够。
+
+这里是“每个误差向量，至少有一组权”的量词。它允许用多项式多次核范数比较检出相应方向的目标差距，但 (5) 本身并未给出未知 $b^*$ 的各个基准值。把每组权的最小值代替真值，或者为所有标签一次选定一组权，均需另证。</p>
+<h2>Limitations</h2><p class="plain">本条覆盖 §§1–5。每个差向量可选择一组权；未知真标签的各权基准值尚不可读取，此分离命题本身不等于解码算法。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-decoder-audit-and-fixed-weight-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-decoder-audit-and-fixed-weight-limits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-weighted-polynomial-zeta-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-weighted-polynomial-zeta-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:53:47Z">2026-12-28T08:53:47Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2c507cbf6726ed37037e03c2298ac4d7a34b528ffd6136f24269e80a3ebf2dd3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
