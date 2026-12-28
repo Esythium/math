@@ -70,9 +70,11 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Collatz ball radius 1&#46;5209 via parity&#45;word convolution](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ball-radius-15209-via-parity-word-convolution/) · Research draft · Corrected · v2 · collatz &#183; exception&#45;sets &#183; goldbach
+- [Central Goldbach richness and the undirected&#45;ball input](https://esythium.github.io/math/research/arithmetic-observations/goldbach-central-goldbach-richness-and-undirected-ball-input/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
+- [Two&#45;read refinements and a polynomial&#45;radius local binary window](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-read-refinements-and-polynomial-local-binary-window/) · Research draft · Current · v1 · collatz &#183; entropy &#183; inverse&#45;problem
 - [Collatz 轨道与哥德巴赫例外集 用稀疏素数匹配制造孤立的分拆空缺](https://esythium.github.io/math/research/collatz/goldbach-prime-matching-isolation/) · Research draft · Current · v2 · Collatz &#183; Goldbach &#183; inverse orbits
 - [Independent separation certificate for the zeta&#45;window cone](https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-window-cone-independent-separation-certificate/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
-- [Collatz ball radius 1&#46;5209 via parity&#45;word convolution](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ball-radius-15209-via-parity-word-convolution/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [Audit of variable&#45;precision bounds for actual zeta&#45;zero orbits](https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-row-variable-precision-proof-audit/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Absolute&#45;row complex&#45;zero precision and linear height bound](https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-row-complex-zero-precision-linear-height-bound/) · Research draft · Corrected · v2 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Wide drawdown density and two&#45;sided remainder fluctuations](https://esythium.github.io/math/research/arithmetic-observations/collatz-wide-drawdown-density-and-remainder-fluctuations/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Uniform effective AAB bound and two&#45;ended proof audit](https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-uniform-effective-two-ended-proof-audit/) · Research draft · Current · v1 · collatz &#183; cycle &#183; cyclotomic
 - [Collatz 奇偶字截距的筛因子平均与真素数的短时间再访上界](https://esythium.github.io/math/research/collatz/prime-returns-averaged-offsets/) · Research draft · Current · v1 · Collatz &#183; Goldbach &#183; inverse orbits
 - [原版 Collatz 的素数分拆路径 六步模板和深逆轨道的端点盲测](https://esythium.github.io/math/research/collatz/goldbach-trajectory-witness-census/) · Research draft · Current · v1 · Collatz &#183; Goldbach &#183; inverse orbits
-- [两素数与半和沿原版 Collatz 各走不同步数后再成分拆的稀疏上界](https://esythium.github.io/math/research/collatz/goldbach-short-orbit-prime-pairs/) · Research draft · Current · v1 · Collatz &#183; Goldbach &#183; inverse orbits
-- [只删 176 个真素数&#65292;在已验证的哥德巴赫区间中孤立 20002](https://esythium.github.io/math/research/collatz/goldbach-prime-deletion-20002/) · Research note · Current · v1 · Collatz &#183; Goldbach &#183; inverse orbits
 
 <!-- research:end -->
 

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-read refinements and a polynomial-radius local binary window · Esythium</title>
+<meta name="description" content="Current 独立复核临界单行 n/3^h=O(1) 恢复、固定模型熵亏损及真窗稀疏补读；首日两次读取在知 Z,r 时精化至 lg Z+7，比特，而仅知两个精度与剩余类时仍可 lg Z+13；保持模 9 固定二元窗的 .596 熵代价并把窗半径降至分组长度 n 的 O(n^9)。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-read-refinements-and-polynomial-local-binary-window/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Two-read refinements and a polynomial-radius local binary window</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:55:38Z">2026-12-28T05:55:38Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立复核临界单行 n/3^h=O(1) 恢复、固定模型熵亏损及真窗稀疏补读；首日两次读取在知 Z,r 时精化至 lg Z+7，比特，而仅知两个精度与剩余类时仍可 lg Z+13；保持模 9 固定二元窗的 .596 熵代价并把窗半径降至分组长度 n 的 O(n^9)。</p>
+<h2>Assumptions</h2><p class="plain">固定理想核与真实移动窗分支须区分。两次读取须采样端已得正确退出日与真余数、相应参数和首末位置；固定有限窗规则在预先有限搜索后确定。</p>
+<h2>Basis and argument</h2><p class="plain"># 临界恢复、稀疏补读和固定二元窗的独立复核
+
+复核 临界恢复稿 §2–9 及 奇日窗独审稿 §9。本文式号以 C 开头，其余编号均指所审原稿。记 $\alpha=\lg3$。结论如下。
+
+* 临界的 $n/3^h=O(1)$ 恢复和熵率亏损 $o(h3^{-h})$ 成立，须固定同一个理想核模型。真窗补读的日期、精度和平均费用估计通过。第 4 节列出几处容易误用的量词。
+* 已给真窗及其参数时，首日两次读取少于 $\lg Z+13$ 比特的原结论通过。第 2 节给出两个变式。已知 $Z,r$ 时可降至 **$\lg Z+7$ 以内**。解码者只知两个模三幂精度和两个剩余类时，仍可保留 **$\lg Z+13$ 以内**。两种方法都需要采样端提供正确位置的真余数，没有从任意整数种子找到最后退出日。
+* 固定模 9 二元有限窗的 $.596$ 代价通过。第 5 节另将有限窗的半径改成分组长度 $n$ 的 $O(n^9)$，代价是预先作极大的有限搜索，保留同一熵界。
+
+## 1　首日两次读取的整数条件
+
+对假想的正整数快捷逃逸，令 $u$ 为最后一次不超过 $Z$ 的翌日，$t_0=u$。真奇值 $X_i$、间隔 $g_i$ 满足 $2^{g_i}X_{i+1}=3X_i+1$。用后置自然重置，首日 $V=X_0/Y_u\in[2^r,2^{r+1})$，$r\in[a\lg Z,b\lg Z]$，其中 $0&lt;a&lt;b&lt;\rho&lt;1/2$。写 $M_j=8\cdot 2^{\lfloor\lg Y_{t_j+1}\rfloor}$，$R_j=X_j\bmod M_j$ 取普通非负余数。参数均为充分大时的断言。
+
+有三条可直接使用的首日信息
+$$
+  Z&lt;X_0\le(3Z+1)/2,\qquad X_0\text{ 为奇数},\qquad X_0\equiv2\pmod3. \tag{C1}
+$$
+前日若为偶数不能上越 $Z$，故前日为奇数，从 $2X_0=3x_{u-1}+1$ 即得第三条。若当天为偶数，次日再降至 $Z$ 以下，矛盾。第三条专属此退出日条件，原稿并未用它。
+
+取后继奇日数 $l=r/\alpha+O(1)$，置 $G_j=\sum_{i&lt;j}g_i,\ G=G_l,\ P=\sum_{j&lt;l}3^{l-1-j}2^{G_j}$。则 $2^G X_l=3^l X_0+P$。对 $0\le j\le l$，
+$$
+ G_j\le \alpha l+\lg(X_0/Z)+O(l/Z)\le r+O(1)&lt;\lg M_0 .
+$$
+末步用 $\lg M_0\ge\lg Z-r+O(1)$ 及 $2b&lt;1$。所以已知完整 $R_0$ 时，按奇数映射迭代 $l$ 步即知 $G,P$。具体而言，真值和余数的差到第 $j$ 日仍被 $M_0/2^{G_j}$ 整除，乘 3 加 1 后由于 $g_j&lt;\lg M_0-G_j$，下一步取出的二幂完全相同。$G&lt;\lg M_0$ 的严格不等式是这一步的条件。
+
+一个同时控制首末两点的粗锐界是
+$$
+        3\cdot3^j Z/2^r &lt; 2^{G_j}M_j &lt;19\cdot3^j Z/2^r
+                    \qquad (0\le j\le l).                         \tag{C2}
+$$
+事实上 $4Y_{t_j+1}&lt;M_j\le8Y_{t_j+1}$，且
+$$
+ 2^{G_j}Y_{t_j+1}
+    = 3^j Y_{u+1}\prod_{k=1}^{j}(1+1/(3Y_{t_k})),
+ \qquad Y_{u+1}=(3X_0/V+1)/2.
+$$
+$Y_t/x_t$ 在偶日不变，在奇日按 $C\mapsto C+(1-C)/(3x_t+1)$ 不减，故 $Y_{t_k}\ge Z/2^{r+1}$。乘积为 $1+o(1)$，上端常数可取任一固定大于 18 的数。下端用 $X_0&gt;Z$ 和 $V&lt;2^{r+1}$ 即可。
+
+### 1.1　原稿式 (31)
+
+$m=\lceil\lg(3Z)\rceil-r,\ L=2^m$。由 (C2) 知 $M_0$ 为 $L,2L,4L$ 之一。第一枚精度 $h_1=\lceil(m+2)/\alpha\rceil$ 确实读全 $R_0$。原稿取 $l=\lceil(r-2)/\alpha\rceil$，在第二枚使用 $h_2=l+3$。令 $D=G+\lg M_l-\lg M_0$。取整前的时钟增量由上面的乘积等于 $l\alpha+o(1)$，且至少 $l\alpha$。所以
+$$
+ D\ge\lfloor l\alpha\rfloor\ge r-2,\qquad
+ 2^D\le(2+o(1))3^l .
+$$
+于是式 (29) 的真整数代表
+$$
+ e^\star=(3^l R_0+P-2^G R_l)/L
+$$
+存在且 $|e^\star|&lt;12\cdot3^l$。此处 $P/M_0=o(3^l)$ 由 $P/(3^l X_0)=O(l/Z)$ 及 $X_0/M_0=O(2^r)$ 得到。$3^{l+3}/2=13.5\cdot3^l$ 足取中心代表。反解出 $2^G R_l$ 后，用 (30) 的模数 $L2^{r-2}\ge3Z/4$，它严格大于区间 $(Z,(3Z+1)/2]$ 的长度。因此只需区间唯一性，不能径取这一模数下的最小正代表。
+
+每枚整数的位数按 $\lceil\alpha h_j\rceil$ 计。先对 $h_1,l$ 各付小于 $\alpha$ 的舍入，再付两枚读数各小于 1 的舍入，得到
+$$
+ \lceil\alpha h_1\rceil+\lceil\alpha h_2\rceil
+ &lt;m+r+5\alpha+2&lt;\lg Z+3+6\alpha&lt;\lg Z+13.
+$$
+该算法的原始写法把 $Z,r$ 或足以选出相同 $L,l$ 和退出区间的资料作为已知参数。预算按读到的两枚剩余类计，未把真日历、重置行的采集和定位、实参数 $Z$ 的传输当成两枚剩余类的一部分。
+
+## 2　两个改进
+
+以下将第二枚直接按中国剩余定理解码。若 $L$ 是已知二幂且 $L\mid M_0$，令 $B=3^{h_2}$，第二枚为 $b_2=R_l\bmod B$。则 $U=2^G R_l$ 满足
+$$
+ U\equiv 3^l R_0+P\pmod L,\qquad U\equiv 2^G b_2\pmod B.
+ \tag{C3}
+$$
+第一式要求 $L\mid2^GM_l$，下述选择均由 (C2) 保证。若 $2^G M_l\le LB$，则 $0\le U&lt; LB$，可唯一解出 $U$。再取任意已知二幂 $S\mid2^G M_l$，由
+$$
+           X_0\equiv3^{-l}(U-P)\pmod S,\qquad X_0\equiv2\pmod3       \tag{C4}
+$$
+得模 $3S$ 的一类。这里没有再读第三枚余数。
+
+### 2.1　已知窗口参数，少于 $\lg Z+7$ 比特
+
+保留 $m,L$，改用
+$$
+       l=\lceil(r-4)/\alpha\rceil,\qquad
+       h_1=\lceil(m+1)/\alpha\rceil,\qquad h_2=l+2.
+$$
+$A=3^{h_1}\ge2L$，而 $R_0&lt;4L\le2A$。因 $R_0$ 和 $A$ 都是奇数，在标准代表及其加 $A$ 的两项中选奇数即可得到 $R_0$。由 (C2)，
+$$
+         2^G M_l &lt; (19/3)L3^l &lt; LB .
+$$
+取 $S=L2^{r-4}$，前述时钟下界保证 $S\mid2^G M_l$。又 $3S\ge9Z/16&gt;(Z+1)/2$，故 (C4) 和退出区间唯一给出 $X_0$。
+
+逐枚上取整后有
+$$
+ \lceil\alpha h_1\rceil\le m+3,\qquad
+ \lceil\alpha h_2\rceil\le r+1,
+$$
+因为分别严格小于 $m+2+\alpha$ 和 $r-3+3\alpha$，左侧为整数。合计至多 $m+r+4&lt;\lg Z+5+\alpha&lt;\lg Z+7$。比特节约来自首余数的奇性、第二枚用单侧区间，以及退出首日已知模 3 类。
+
+### 2.2　解码端无需 $Z,r$，少于 $\lg Z+13$ 比特
+
+采样端按实际行和首日设置
+$$
+ h_1=\left\lceil\log_3(10Z/2^r)\right\rceil,\qquad
+ l=\lceil(r-1)/\alpha\rceil,\qquad h_2=l+3.
+ \tag{C5}
+$$
+解码端只需要两个依次给出的定宽读数及各自位宽。固定宽度 $\lceil\alpha h\rceil$ 严格随整数 $h$ 增大，故可还原 $h_1,h_2$。设 $A=3^{h_1}$，按 $l=h_2-3$ 取后继数。令 $L,S$ 分别为严格大于 $A/10,\ A3^l/10$ 的最小二幂。因
+$$
+           A/30&lt; Z/2^r\le A/10,
+$$
+由 (C2) 有
+$$
+   L\mid M_0,\quad M_0&lt;1.9A,\qquad
+   S\mid2^GM_l,\quad 2^GM_l&lt;1.9 A3^l&lt; L3^{l+3}.
+$$
+仍从首枚的奇性解出 $R_0$，再用 (C3) 求 $U$。由 $2^r\le2\cdot3^l$，
+$$
+             X_0\le(3Z+1)/2\le3A3^l/10+1/2&lt;3S+1/2 .
+$$
+整数性给 $1\le X_0\le3S$，故取 (C4) 的正代表即成。无需另知退出区间甚至其位长。总长度满足
+$$
+ \lceil\alpha h_1\rceil+\lceil\alpha h_2\rceil
+     &lt;\lg Z+\lg10+1+5\alpha &lt;\lg Z+13 .
+$$
+这项保证假定两枚读数的分界和定宽表示可见，前导零保留。若只给两个无前导零的普通整数，可以把每枚值 $a$ 包成 $3^h+a$，由最高三元位读出精度，每枚至多多一比特。若还要把两枚拼成一个没有任何分帧信息的串，则须另计分界编码。采样端仍需按 (C5) 正确选择精度和日期。
+
+### 2.3　一般起点的原稿 §9.1
+
+仅给 $X_i\le W$ 时，$\lg M_i\le\lfloor\lg W\rfloor-r+10$ 保证第一枚完整。避开 $R_i/M_i&lt;2^{-b_A}$ 后 $L=2^{\lfloor\lg R_i\rfloor}$ 给 $M_i/L\le2^{b_A+1}$。$D\ge r+b_A+18$ 足以令 $L2^D&gt;X_i$。这里未用退出日模 3 条件。总位数严格小于
+$$
+             \lfloor\lg W\rfloor+2b_A+40+3\alpha+2,
+$$
+左侧为整数，故至多 $\lfloor\lg W\rfloor+2b_A+46$。单行小数盒界在旋转角上用 $C2^\theta$ 取小数，$C\asymp2^r$。在连续角测度下逐单位区间积分，密度 $1/(x\ln2)$ 的变化合计 $O(2^{-r})$，并入幂次小误差。再按原稿的有限采样盒估计和所有行取并即得共同例外界。此处使用了上游旋转指数和，不适合从整数商单独的模分布直接推出。
+
+## 3　临界精度和熵率
+
+### 3.1　过去实小数唯一性及首次分叉
+
+核假设应理解成原有的平稳理想核，特别包含对实小数的零概率边界约定。给定基准后，从 $i$ 起的 $k$ 步小数是等距 $2^{\sum d}$ 点格，方向由连续的独立均匀 $J$ 给出。乘 3 在二幂模数上是置换，故在选好基准后可以按预定位置作条件下界，推出商标记 $E=-3$ 在允许的相位弧稠密。给定未来进位后，$R_i$ 仍 Haar 均匀，条件域由有限段增至全未来只需单调类。注意 $E=-3$ 要求 $d=2$，$E\bmod3=0$ 本身还可能是零进位。
+
+第 3 节的复现论证可以施于基准的可测集合，不需要被选的两条候选行服从实际核律。固定 $m,y$ 和有理闭区间，有限长度倒推的三进整性与实区间条件均可测，有限树给出无限长度事件。若有正概率则同一基准上有无穷多个复现时刻 $r$。每次用中点向前史倒推，变化倍率 $z_j/z_r\in[1/2,2]$ 确实使其落在 $[\delta/4,1-\delta/4]$。由 (1) 减 (2) 得
+$$
+ (U_{j+1}-Y_{j+1})/z_{j+1}=(U_j-Y_j)/z_j-1/(3M_jz_j).
+$$
+这给原式 (4) 的正号。所有复现点的 $1/M_r=1/m$ 同号且非零，故 $|h_r|\to\infty$。对可用的同一条基准，每个 $M_j/m$ 为正二幂或其倒数。倒推式中的除以 3 不会留下三因子分母，因为倒推结果在 $\mathbb Z_3$。在有限商群中取同一类，任意有限组的差向过去成为普通整数。此时共同平移给出的圆弧约束对所有充分负的 $j$ 成立。由无理转动稠密及有限组闭弧约束的闭性，它提升到全部 $z\in[1,2]$。在这之后才取有限多个越来越大的 $|h_r|$，逐次收缩开区间令像点覆盖细圆网格，必有最大空弧小于 $\delta/2$，矛盾。使用可数个 $m,y,I$ 已足够。
+
+第 4 节可先在固定 $L\le C$ 下，给每个 $j$ 的分歧作一次全参数并。$R_j\bmod3^j$ 在第一条候选行改选 $R_0$ 后仍由给定的未来进位决定，但均匀性只能在给定基准下用。$q$ 有 $O_C((1+j)^3)$ 种，$\Delta$ 有 $O_C((1+j)^2)$ 种，单项概率 $O_C((1+j)^2 3^{-j})$，合计可求和。因而几乎必然所有候选分歧都在同一有限前段。其后标记 $-3$ 钉住模数，尾部小数唯一。总间隔相同但首步不同，截距之差在首个变化的前缀和处有唯一最低 2 赋值。原式 (8) 两式的符号均正确。第一式迫使有理模数，首步不同又迫使有理读数，过去进位由共同等式确定，于是前段实小数差与第 3 节引理矛盾。有限坏集 $\mathcal B_p$ 放宽了共同 $R_0$ 和过去进位，故只依赖基准及实际未来进位。对角紧性后用 $L\in L^1$ 即得到 (9)。
+
+### 3.2　临界整字恢复
+
+精度截到 $\min(h,\lceil\log_3 n\rceil)$ 后仍有 $n3^{-h}=O(1)$ 且 $3^h\le3n$。前缀 $h^2$ 个间隔满足原来严格小量的充分条件。局部代价极小化在首错处给 $a_0\le L_i$，即使回退到单步也保留此界。枚举的时钟字数随块长线性增长，参数 $w=B=\lfloor h^{1/3}\rfloor$ 的局部枚举量为 $n^{o(1)}$，旋转分界和实区间均可用位长为输入长度多项式的整数比较。
+
+标记 $E=-3$ 的识别只须模 9。前缀全部标记必须在候选时钟的同一许可弧内，因而所有候选角偏差趋零。内部标记 $(.6,.8)$ 与当前角均离切点有余量时，首尾取整差相同。局部时钟一致要查到 $i+p+1$，原稿有留这一格。在模 $3^{h-1}$ 下，真实和候选模数已在当前位置相同。若首错出现在这个内区并且 $L_i\le B$，必落入 $\mathcal B_p$。其他位置用原式 (12) 中 $|r|\le1$ 的放宽。
+
+对式 (13)，固定未来及基准，尾部实际 $E_i$ 已知。小赋值差逐项付费，大赋值时必须 $c=E_i$，事件只剩同一同余的不同深度。按最弱者付费一次，$3^v\le3|\Delta|\le3L_i$。在这一步丢掉了前缀已经正确等附加事件，因此未对真实过去条件化。所有位置求和后是原式 (14)。固定 $p,\delta$ 先送 $n$，再送 $\delta$，最后送 $p$ 的顺序可行。无界 $n/3^h$ 时所引固定重尾反模型适用于模型类的必要性，不能把结论转为每个单独模型的最低精度。
+
+### 3.3　熵率式 (15)
+
+固定 $h$，在任意长块上补给首模数模 $3^h$ 和时钟字，费用 $O(h+\lg n)$。链式法则的第 $i$ 项已给真实前缀，故计算预测式时不必为首段的初始化付额外错误概率。内区出错时若 $L_i\le B$ 就有 $\mathcal B_w$ 的见证。式 (13) 在给定基准与未来进位的条件下仍可乘坏集指标，故误率 $\eta_h=o(3^{-h})$。几何最大熵给
+$$
+ H_{\rm bin}(\eta_h)+\eta_h\Gamma(b/\eta_h)
+        =O(\eta_h\lg(1/\eta_h))=o(h3^{-h}).
+$$
+末步可写 $\eta_h=3^{-h}x_h$，用 $x_h\to0$ 及 $x_h\lg(1/x_h)\to0$。两端只有 $O(w)$ 格，先固定 $h$ 再送块长时费用消失。若算法猜错后给出真实间隔，不需要按错位挑出的条件律再假设有限的统一尾界，给定出错事件的均值最多为 $b/\eta_h$。
+
+联合熵率等式也有直接复核。最低三元位给定基准后按时间倒序逐格均匀，因为当前读数的 Haar 性是在给定全部未来进位后成立，而后面的最低位只用那些进位。故有下界 $\alpha+h(g)$。上界可给定整个时钟字和总进位
+$$
+ T_n=\sum_{j&lt;n}3^{n-1-j}2^{D_j}E_j
+     =3^nU_0-2^{D_n}U_n,\qquad D_j=\sum_{i&lt;j}d_i .
+$$
+它只有 $O(3^n)$ 种。对 $j\le n$，同样定义 $T_j$，则 $3^{n-j}T_j\equiv T_n\bmod2^{D_j}$。在给定 $U_0$ 后，$0\le(3^j U_0-T_j)/2^{D_j}&lt;1$ 唯一确定 $T_j$，丢掉零概率边界即可。随 $U_0$ 变化每个 $j$ 只有常数个切点，因为 $3^j/2^{D_j}\le2$。整个进位字只再需 $O(\lg n)$ 位。首模数和首读数仅付 $O(h)$。这补足了联合上界，从而 (15) 成立。
+
+## 4　真窗补读的日期和精度
+
+下述计数使用相邻读数稿 §4 的同时移动两商盒估计。未独立重证其无理性度输入，亦不把给定日历后的商当作均匀。
+
+* §7.1 的两个搜索段在 $[0,h-1]$ 及 $[2h,3h-1]$，最后需要第 $3h$ 日读数，$n\ge3h$ 足够。相距 $h+1$ 至 $3h-1$，到后一处的下一日距离至多 $3h$。故模 $2^{6h}$ 足以确定远端取整主体模 $3^h$。所需模数满足 $2^{6h}3^h\le K^B$，因为 $(6+\alpha)(20A+60)/\alpha&lt;200A+600$。真正的 $q$ 至多为头 $3h$ 个间隔和加 $6h$，故 $|q|\le2T$ 在正常事件内成立。固定所有离散选择后才在首商模三幂部分用均匀性。错误概率 $O(h^2 K^2(KT^4 3^{-h}+K^{-B}))$ 足够。扫描期望按主行在固定扫描段开头连续零进位求和，无须假设扫描停日的商均匀。
+* §7.2 的 $c$ 表共 $O(K)$ 项，因参照副行位差只取 $O(K)$ 种，$v$ 的自由误差至多 40，时钟和误差至多 4。两行交叉时 $C_r,C_s$ 共 $O(K^2T^2)$ 项，单项至多 $O(KT3^{-h})$。这里用的是误判必满足的无条件商事件，故可对所有参照和候选先取并，再对每对行付一次总变差。位号差在共用日期坏集外只能集中在长度 $O_A(\lg K)$ 的区间内。滑窗并界乘 $n\le CK^A$ 后足够。正常始日平均补读 $O_A(n\lg K/K)$，异常始日按 $O(n)$ 付费后平均多 $O_A(1)$。
+* **副行可变的含义。** 按式 (16) 原样求参照时，两次扫描需用同一对行，或为两处分别重写进位表。最直接地，先固定初始化副行 $b_0$。其后任何位置临时改读副行 $b$ 时，式 (18) 的 $B_j$ 和 $f$ 仍取初始化对 $(a,b_0)$ 的差与候选表，仅 $D_{b,i}$ 和偏移 $v$ 使用新行。真比值的偏差仍至多 44，$c$ 的整个候选表仍有 $O(K)$ 项。这样不必为每个新副行再读取两处参照。若固定一对行，全程没有这一记号问题。式 (21) 是主行和日期的联合平均，不能推广为任一指定主行的均值。
+* §7.4 有高度上界时，真实指数候选在 $[1,\lceil PK\rceil+10]$，$g_i\le\lg(3X_i+1)&lt;T$。局部列表无须前史。§7.3 的整数恢复只要求末值上界，末值模 $3^n$ 为零时用正代表 $3^n$，从末端倒推必须保留间隔字。
+* §8.1 的 $q$ 行可用 $D_{q,j}$ 是否非零选出，其赋值从数据直接得出。式 (24) 最多损失一层。$e_*/e&#x27;$ 的非零可能值均为带符号二幂，乘上时钟误差后指数绝对值至多 5。式 (26) 两处符号由 $W_i=M_{q,i}(2^{u_i}Q_{s,i}-Q_{q,i})$ 决定。$d$ 个位置的 $3^d$ 因子确实另损 $d$ 层；四枚进位各有 $O(3^d)$ 项，合成 $O(T^2 3^{5d-h}+K^{-B})$。对全部 $d\le\lfloor\lg K\rfloor$ 和行对求并再乘滑窗长度后仍足够。初始化使用的头 $3h+1$ 枚位置已全部保留。
+* §8.3 的 $u&#x27;-u_i$ 绝对值至多 40，清分母 $2^{45}$ 足够。两侧大小各小于 $2^{94}3^d$。若 $u_i$ 为负，先把负指数移到另一侧，随后同样用 $2^{|u_i|+95}3^d&lt;3^{h_*-1}$。真实大小分离要求 $2^{|u_i|}&gt;2^{94}3^d$，放大足距常数后成立。截距恢复以标准模代表完成，最后利用最低非零二进位解内部前缀和。只知总间隔本身并不能替代这一步。
+* §8.4 的参照补读取最大精度一次即可。按初读所求总间隔作 $nK^A$ 的上限，过长时直接报失败。初读错误的始日占 $O_A(K^{-A})$，即使按此上限计也只增加平均 $O_A(n)$ 位。若限制每枚精度，递归分割时每层待分段的真实总间隔不重叠，故每层最多 $\sum g/k$ 个，深度 $O(\lg k)$。坏集已按起点和所有短长度求并，可用在自适应选择的段上。
+
+## 5　固定模 9 的二元有限窗
+
+### 5.1　原证明的复核
+
+以下针对奇日窗独审稿 §9。在模 9 下，给定首状态、$A$ 字和尾部单位 $V_{n-1}$ 后，式
+$$
+ V_{i-1}=(r_iV_i+A_i)/(1+3r_i),\qquad
+ u_i=V_i-3V_{i-1}
+$$
+逐步唯一给出所有 $u_i$，由于 2 在单位群中阶为 6，故确定 $g_{i-1}\bmod6$。对每个余类保留所有正整数间隔的几何权重，单字上界确为 $6(1-z^6)^{-n}$，首状态数为 $6\cdot2=12$。无需假设 $A$ 和间隔独立，后续计数对任意给定 $A$ 字一致成立。
+
+第 9.2 节用 $k=4n$ 次矩，独立模型中以 $w=6\Lambda^n$ 归一化，$\mathbb E S/w\le1/6$。指数矩小于 $e$ 推出 $\mathbb E(S/w)^k\le e k!$。单项至多用 $k$ 个不同自变量，故有限域插值的 $k$ 重独立足够搬运该矩，无须搬运指数矩。并集规模为 $12\cdot9^n2^n$，最终有 $48e^2 n(18/e^4)^n&lt;360n3^{-n}&lt;2^{-n}$，末步从 $n=32$ 开始成立。各组使用共同上界后可直接沿状态相乘，不必逐次另付 12。失败参数按周期计数，周期位相只需初值。故 (21) 的 $2^{-n}$ 开销成立。
+
+第 9.4 节的候选字若在距离 $&lt;L$ 的两处相同，则重叠给出短周期，故同种候选允许一起标记。剩余长空段由相邻两个 $4L$ 周期字的重叠传递原周期。涉及下标 $4L-p-q$、$4L-p$、$4L-q$ 均处在所需区间，不要求局部周期本身相同。每段至多 $L9^L$ 种读数字，付费 $\lg(6L9^L)&lt;4L$。在大块两端可有常数个额外边界段，固定 $n$ 后费用率消失。$N/L=1/n^2$ 的短段残余和至多 $4/n^2$ 的长段补费，再加标记字熵，给出 (22)。长空段内部无需有预先指定的整体周期相位。给定 $A$ 的代价为零熵率依赖其固定重置下的旋转编码，不能无条件改成移动重置极限。
+
+一般固定 $3^d$ 层中，逆分母 $1+3r_i$ 仍是单位，单位群阶和 2 的阶同为 $2\cdot3^{d-1}$。有限矩参数 $k&gt;\ln(4\cdot3^d)$ 足够。取模 27 和 $z=1/2$，多出的对数代价约 $5.5035\cdot10^{-6}$，二次高度时余量足给 $.20751$。核对了 (21)、(22) 的各档表值和 $.595993$ 的严格上界。
+
+### 5.2　固定规则半径可取 $O(n^9)$
+
+原构造有两个扩大半径的步骤。这里保留原熵不等式，简化这两步。具体给出对每个 $n\ge32$ 的纯有限窗二元规则，半径小于 $1032n^9$，满足
+$$
+       h(g)\le h(Z)+c_z+\frac{\lg(24n)}{n}
+                    +\frac{5}{n^2}+H_{\rm bin}(1/n^2).             \tag{C6}
+$$
+这只缩短窗口，没有保证规则的预计算实际可行。
+
+**固定一张合格表。** 第 9.2 节已证明合格映射存在。因为 $z$ 有理，枚举 12 个初始状态、所有 $A$ 字和全部模 6 间隔字，按余类的精确几何权重求和，即可逐个输出检查 (20)。所以可以预选有限域构造中第一张合格表，所有长度 $n$ 的组一律使用这一张。这样无需周期遍历坏参数，取 $N=n$，$L=n^2N=n^3$，也无需支付 $2^{-n}$。预搜索规模极大，但定义有限、确定，且与轨道无关。
+
+**减小候选位的颜色数。** 以候选位为顶点，两个位置相距小于 $L$ 时连边。初始颜色为其 $4L$ 字，按重叠论证是合法着色。每个顶点有至多 $2(L-1)$ 个邻点。以下用两轮局部替换减少颜色数，固定各有限域的编码及元素顺序。
+
+1. 取最小的不低于 $32L^2$ 的二幂 $q_1$，把原颜色的 $16L$ 个二进位作为 $\mathbb F_{q_1}$ 上次数小于 $16L$ 的多项式系数。对每个顶点，取首个使本多项式与所有邻点多项式取值均不相同的自变量 $t$，新颜色为 $(t,f(t))$。每一相邻差多项式非零，全部邻点禁用的自变量少于 $32L^2$，故选择存在。若两邻点新颜色相同，它们必在同一 $t$ 处取值相同，与选法矛盾。
+2. 现有至多 $q_1^2&lt;4096 L^4$ 种颜色。取最小的不低于 $16L$ 的二幂 $q_2$。因 $q_2^4&gt;q_1^2$，可把每个颜色编码成 $\mathbb F_{q_2}$ 上次数至多 3 的多项式。相同替换只禁用至多 $6(L-1)$ 个自变量，仍得合法着色，颜色数 $q_2^2&lt;1024L^2$。
+
+按新颜色顺序贪心标记，逐轮标记没有已标邻点的同色候选。每轮需把局部半径增加不到 $L$。初始判断用 $4L$，两轮减色共用不到 $2L$，贪心共用不到 $1024L^3$。所得标记间距至少 $L$，每个候选离某标记小于 $L$，这正是原长空段证明所需的两个性质。原输出规则再用 $n^2L+L$ 的标记邻域和组内读数，总半径小于 $1032L^3=1032n^9$。计数中将完整周期替换为单个合格组，其他费用不变，即得 (C6)。特别是原稿的 $.596$ 结论仍成立。
+
+## 6　有限核算及未覆盖事项
+
+本次独立脚本 rplc-verify.py 分别对原稿式 (31)、本文 §2.1 和 §2.2 各运行 2400 个局部整数样本，使用有理实参照逐步更新，三种 $M_0/L$ 均有覆盖。两种新规则分别有 21、9 次第一枚标准代表不是完整余数，均由奇性正确提升。每种规则中 800 个样本安排为所测全段奇间隔全为 1，起点符合 (C1)，整个短段保持在 $Z$ 以上。其他样本用于检验局部整数等式，未要求它们始终高于 $Z$。三种规则的每一次解码均与目标首值、完整首余数及 $2^G R_l$ 相同。高精度十进制复算得到 $c_z=0.5956783347938376\ldots$，$n=65536$ 的原稿第二个表值为 $0.5959924455779636\ldots$。这些数值是交叉检查，严格界仍可用原稿的有理包围脚本。
+
+上述算术检验没有生成无限逃逸轨道，也没有穷举有限窗的预选映射。两次准确读取是从已经取得的真窗数据确定未来的命题，未证明一定能先取得该窗口，更未证明正整数逃逸不可能。
+
+### rplc-verify.py
+
+```python
+&quot;&quot;&quot;Local integer checks for rt-predict-list-check.md. No escape assumptions tested.&quot;&quot;&quot;
+from random import Random
+from fractions import Fraction
+from decimal import Decimal, getcontext
+assert __debug__
+def c3(x, y=1):
+    e=0
+    while y&lt;x:
+        e+=1
+        y*=3
+    return e
+def low2(x):
+    return x &amp; -x
+def post_m(y):
+    return 8 &lt;&lt; ((int((3*y+1)/2)).bit_length()-1)
+def ph(x,t,y=None):
+    p,g=0,0
+    for _ in range(t):
+        p=3*p+(1&lt;&lt;g)
+        x=3*x+1
+        v=low2(x)
+        x//=v
+        if y is not None:
+            y=(3*y+1)/v
+        g+=v.bit_length()-1
+    return x,g,p,y
+def crt(a,p,b,q):
+    return a%p+p*((b-(a%p))*pow(p,-1,q)%q)
+def decode(a,b,h1,h2,Z=None,r=None,sharp=False):
+    A,B=3**h1,3**h2
+    if Z is None:
+        t=h2-3
+        L=1&lt;&lt;((A//10).bit_length())
+        S=1&lt;&lt;((A*3**t//10).bit_length())
+    else:
+        L=1&lt;&lt;((3*Z-1).bit_length()-r)
+        t=h2-(3 if sharp else 2)
+        S=L&lt;&lt;(r-(2 if sharp else 4))
+    R=a if a&amp;1 else a+A
+    _,G,P,_=ph(R,t)
+    U=crt(3**t*R+P,L,b&lt;&lt;G,B)
+    w=(U-P)*pow(3**t,-1,S)%S
+    if Z is None:
+        x=crt(w,S,2,3)
+    else:
+        if not sharp:
+            w=crt(w,S,2,3)
+            S*=3
+        x=Z+1+(w-Z-1)%S
+    return x,R,U
+def check():
+    rng=Random(112358)
+    hits=[0]*3
+    wraps=[0]*3
+    exits=0
+    levels=set()
+    for n in (192,384,768,1024):
+        for r in range(7,36,3):
+            for i in range(60):
+                Z=(1&lt;&lt;n)+rng.getrandbits(n)
+                p=3&lt;&lt;(r+6) if i%3==0 else 6
+                x=rng.randrange(Z+10,(3*Z+1)//2)
+                x-=(x+1)%p
+                if x&lt;=Z:
+                    x+=p
+                assert Z&lt;x&lt;=(3*Z+1)//2 and x%6==5
+                V=Fraction((1&lt;&lt;r)*10000+rng.randrange((1&lt;&lt;r)*10000),10000)
+                y=Fraction(x,V)
+                M=post_m(y)
+                m=(3*Z-1).bit_length()-r
+                R=x%M
+                levels.add(M&gt;&gt;m)
+                for j,(t,h1,extra,bits) in enumerate([
+                      (c3(1&lt;&lt;(r-2)),c3(1&lt;&lt;(m+2)),3,13),
+                      (c3(1&lt;&lt;(r-4)),c3(1&lt;&lt;(m+1)),2,7),
+                      (c3(1&lt;&lt;(r-1)),c3(10*Z,1&lt;&lt;r),3,13)]):
+                    h2=t+extra
+                    X,G,P,Y=ph(x,t,y)
+                    if i%3==0:
+                        assert G==t and X&gt;Z
+                        exits+=1
+                    assert G&lt;M.bit_length()-1
+                    Mt=post_m(Y)
+                    rt=X%Mt
+                    a,b=R%3**h1,rt%3**h2
+                    assert 2**((3**h1).bit_length()+(3**h2).bit_length())&lt;Z&lt;&lt;bits
+                    if j==2:
+                        rec=decode(a,b,h1,h2)
+                    else:
+                        rec=decode(a,b,h1,h2,Z,r,j==0)
+                    assert rec==(x,R,rt&lt;&lt;G)
+                    hits[j]+=1
+                    wraps[j]+=int(R!=a)
+    print(&quot;local runs&quot;,hits,&quot;parity lifts&quot;,wraps,&quot;M0/L&quot;,sorted(levels),
+          &quot;all-one finite samples (across three rules)&quot;,exits)
+def odd_table():
+    getcontext().prec=55
+    D=Decimal
+    lg=lambda x:D(x).ln()/D(2).ln()
+    z=D(&#x27;.50866&#x27;)
+    alpha=lg(3)
+    cost=(alpha-1)*lg(1/z)+lg(max(1/(1-z**6),1/(2*(1-z))))
+    assert cost&lt;D(&#x27;.595679&#x27;)
+    print(&#x27;cost&#x27;,cost)
+    for n in (64,128,256,512,1024,4096,65536):
+        p=1/D(n*n)
+        v=cost+lg(24*n)/n
+        print(n,float(v+D(2)**(-n)),float(v+6*p-p*lg(p)-(1-p)*lg(1-p)))
+    assert alpha/D(&#x27;.596&#x27;)&gt;D(&#x27;2.65933&#x27;)
+    assert 1-alpha/2-lg(1/(1-D(2)**(-18)))&gt;D(&#x27;.20751&#x27;)
+    print(&quot;offsets&quot;,float(lg(10)+1+5*alpha),float(lg(6)+4))
+if __name__==&#x27;__main__&#x27;:
+    check()
+    odd_table()
+
+```</p>
+<h2>Limitations</h2><p class="plain">有限算术复算没有生成无限逃逸轨道，也不穷举有限窗映射。两次读取的重建定理不解决如何先取得真窗，未排除逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · inverse-problem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-local-binary-window-entropy-deficit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-local-binary-window-entropy-deficit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-single-row-critical-precision-and-fixed-model-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-single-row-critical-precision-and-fixed-model-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:55:38Z">2026-12-28T05:55:38Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9bbde594a7abc07346f60618e4ec6905c34a709142969349c00f74bb660ffff4</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
