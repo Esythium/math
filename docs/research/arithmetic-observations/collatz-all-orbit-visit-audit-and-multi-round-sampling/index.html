@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit-Visit Audit, Four Sampling Rounds, and Hitting Bounds · Esythium</title>
+<meta name="description" content="Current 核验原有全轨低值访问界并用奇重宽度和四轮采样得到统一 O(X^.931420)；新增不同轨道重数、带号下降段及真实正整数轨道的统一迟到和任意有限目标集命中概率界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-orbit-visit-audit-and-multi-round-sampling/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Orbit-Visit Audit, Four Sampling Rounds, and Hitting Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:10:35Z">2026-12-28T08:10:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">核验原有全轨低值访问界并用奇重宽度和四轮采样得到统一 O(X^.931420)；新增不同轨道重数、带号下降段及真实正整数轨道的统一迟到和任意有限目标集命中概率界。</p>
+<h2>Assumptions</h2><p class="plain">快捷 Collatz，采用明确的有限矩、子空间定理及两次观察的前件。第8–9节另需入口带号质量消去式，早先全轨及短时界不需要。</p>
+<h2>Basis and argument</h2><p class="plain"># 全轨访问次数的复核与按奇重取样
+
+复核对象为主稿 §§1–6。本文一律沿用快捷 Collatz 映射，$\lg=\log_2$，$\alpha=\lg 3$。以下结论均以上游有限表、矩估计及含有限素处的子空间定理为输入。小规模有理区间复验见 rtfvc-extra.py。不涉及重造原始大表。
+
+**结论。** 主稿的 $.931475$、$.931445$ 两个界及相应应用通过本轮复核。自然重置的选行应理解为固定逃逸起点、$Z\to\infty$。另有如下加强。
+
+* 在留空稿的投影中可以改用每段的奇重宽度 $\alpha k_i$。不再限制相邻两次投影之间的空长，前缀不足也由该宽度本身处理。下降段会有新费用。
+* 在同一条互异轨道段上连续作四轮双日估计，每次把上一轮两个终点之间的**一整段**留在下一前缀。用切线表可得
+$$
+   \sup_{x\ge1}\#\{y\le X:y\in\mathcal O(x)\}\ll X^{.931420},
+   \qquad \delta=.068580.                                             \tag{A}
+$$
+  其中 $\mathcal O(x)$ 只按不同的值计数。这个固定指数留有严格余量。没有给出有效的隐常数，亦未证明每条轨道有界。
+
+## 1　主稿的双观测与日期平移
+
+**壳层降落。** 一条整数轨道出现首个重复后全部未来值已被看过，故可先截成互不相同的一段。对任意固定正整数 $M_0$，把合格日所需未来长度由 $4h$ 改成 $M_0h$，同样有至多 $M_0\sum_{j\le\lg X}j$ 的前移。末段不足者都在最后 $M_0\lfloor\lg X\rfloor$ 日中，壳号零单计。先对每一有限段统一计数，便也适用于无限段。只要合格日数的上指数严格小于目标值，就可吸收两次对数。全段始终不低于 $2^h$ 时，逐奇日 $\lg(1+1/(3x_i))=O(2^{-h})$，故全段相对于最初起日的 $S$ 一致不低于 $-2$。
+
+**中日。** 双日稿 §1.1 的末块拼接公式适用于中日。将末段截为短日以前与短日至中日两部分。固定后一部分奇重，长为 $m_2$，再固定频率模 $2^{m_2}$ 后，前一部分完整扫过一个平移网，故两次三次矩估计可连续应用。先固定三日的端点奇重，在用其中一条不等式时忘掉未使用的约束。因整字确定起值模 $2^N$，有同一个计数 $n$ 作为三次上界的左端。前缀三次份额取两套的算术平均，投影费上界与末段各段的长度费均仿射。若两次长度取整前为 $L_s,L_l$，则
+$$
+ \left|\left\lfloor\frac{\lfloor L_s\rfloor+\lfloor L_l\rfloor}{2}\right\rfloor
+          -\frac{L_s+L_l}{2}\right|&lt;2.
+$$
+实际末段用左式的整数，即使与按平均份额应取的日期差一步，频率超长损失也只相差常数。真实端点高度不需要用期望替换。由此得到主稿 (5)，再用非负的 $1-2\lambda,2\lambda$ 配重得 (6) 第二式。
+
+**同轨平移。** 先固定第一次分组的所有参数，特别是 $N_s$。同一组内的两个起日不同，平移后仍是该互异段中的两个不同日期。起值上限 $2^{h&#x27;}$ 来自原日实际高度。倒数误差在这段内为 $O(h2^{-h})$，加 3 足够。原来 $S_{N_s}/h$ 过大的组可设为终止组。比如比值超过 $.2$ 时不再平移，其余组对充分大 $h$ 都有 $N_s+1.5h&#x27;&lt;4h$。第一次计数已经排除反例沿终止组出现。
+
+**参数次序。** 每个固定的 $J$ 下，所有新起值的界、切口、最低点的位置及各处奇重都只有多项式多个选择。若需要最低高度，连同取得该高度时的奇重一起固定。先按两套分组细化，再取最大组。对固定 $J$ 可把投影引理的 $\epsilon$ 取成 $1/J$，再按 $J$ 选足够大的反例，使所有多项式组数的对数和有限方案的常数除以 $h$ 均趋于零。最后令 $J\to\infty$ 并对有限多个总量取收敛子列。无需任何关于变维子空间定理的一致性。
+
+## 2　主稿的两个大块与数值
+
+原坐标的最低高度至少为 $-2$，故重新分组后两块的回升除以 $h$ 至多是 $b+o(1),c+o(1)$。这只涉及端点与最低点，对内部峰高无要求。大块的 $e_i=0$，不会在留空稿的 $W_A$ 中产生正项。小块向后看的空段不受前置大块影响。
+
+在留空稿的总权 $2/3$ 下，两块中随机选一块，各有边际概率 $1/2$，恰好是三次矩所需概率。入选总长度和应付的两块总长的一半至多相差 1。只选第二块时，在其终点以前已有约 $\beta h/2$ 天未选。只选第一块时，第一块终点的前缀不足至多为 $(a-b)_+h+o(h)$。到后续小块的任何终点，无论选哪一块，均已有约 $\beta h/2$ 天未选。每个小段的期望入选宽度至多是该段长度的一半，故在小块处的不足至多
+$$
+             [ (a-\beta/2)h + Z+o(h)]_+\le Z+o(h).
+$$
+其中 $Z$ 是留空稿 §2 小段的最大偏差，$\mathbb E Z=O(h/\sqrt J)+O_J(1)$。这代替原 $P_A$ 的低奇重罚项。上界再增加一个非负的原罚项，仍可使用旧逐段表。两块的回升费为 $(b+c)/3$，前缀不足费为 $(a-b)_+/3$。短、长末日的相对高度均不低于 $-ah+o(h)$，负系数和为 $-G$。这正给主稿 (7)。
+
+对固定 $a$，式 (6) 给 $b,c$ 上界，代入 (7) 是仿射函数与两个仿射函数之最大值的和，最大值可在 $0,D/u$ 中取到。前一端得 $D/(2v)$，后一端 $c=0,b\le a/2$，得 $(R+G+1/3)D/u$。两版的系数 $6.34,6.22$ 均成立。最后比较式分别严格剩 $0.00000316345$、$0.00000417796$。主稿的 rtfv-check.py 从有理端点起算，本稿另从十六位代价函数和切线函数起算，两版所有舍入和比较都通过。
+
+## 3　倒数、自然重置与适用范围
+
+对 $[2^i Z,2^{i+1} Z)$ 逐层用上界，单层至多 $O_s((2^iZ)^{b-s})$，故 $s&gt;b$ 时可求和。由
+$$
+ \lg(x_t/(x_0D_t))=\sum_{0\le i&lt;t,\ x_i\ {\rm odd}}\lg(1+1/(3x_i))
+$$
+即得主稿 (9)。完整本原圈只把最后一步的输入算一次，末日输出可与首日重合。正整数圈必有奇日，故 $0&lt;n-K\alpha$ 严格成立。在非本原圈反复计同一输入时没有这一致估计。
+
+自然重置取固定逃逸起点且 $Z\to\infty$，尤其令 $Z^{a_0}&gt;x_0$。最后一次不超过 $Z$ 的翌日 $u$ 存在，且 $Z&lt;x_u\le(3Z+1)/2$。若 $x_u$ 为偶数，下一步值不超过 $(3Z+1)/4\le Z$，矛盾。真实分支下的 $C=Y/x$ 从 $(0,1]$ 启动，偶日不变，奇日增加 $(1-C)/(3x+1)$。由倒数尾界，$C_{s,t}-C_{s,u}=O(Z^{-\delta})$ 对所有 $s\le u\le t$ 同时成立。特别地 $V(0)\le x_0$。相邻重置的起始比只可能是 $1/2$ 或 2，共用的正斜率、非负截距仿射变换把比值移向 1。于是各首次穿越行均存在，并由前一日严格小于阈值得到 $V(s_k)&lt;2^{k+1}$。这也保证相邻的穿越行不同。
+
+每个奇日 $Y_{t+1}=(3Y_t+1)/2$，因 $Y_t\gg Z^{1-b_0}$，后置自然窗确为整数，且 $M_t\asymp Y_t$。得到主稿 (10) 后，三日读数 §4.1 所需的绝对相位误差仍为 $O(Z^{-\delta})$，冻结实商对数误差乘以 $O(2^k)$ 后仍趋零。固定的 $0&lt;a_0&lt;b_0&lt;\delta$ 范围足够。使用同一误差输入的双行恢复仍需其原行差、精度和时长条件。允许位带的外推只改这些误差的指数。主稿引述的显式整轨倒数总量并不直接给出这里所需的任意高门槛上的幂次尾界。
+
+## 4　加强一　投影宽度可以取奇重
+
+下面是独立于上面复核的加强。沿用留空稿 §1 记号，改写前缀长度为 $H$，$N=H+\ell$，$\ell=O(H)$ 为非负整数。固定个数的入选区间 $[a_i,b_i)\subset[0,H)$ 按先后排列、互不相交。设
+$$
+ \begin{gathered}
+ k_i=K_{b_i}-K_{a_i},\quad l_i=b_i-a_i,\quad
+ m_i=\min_{a_i\le j\le b_i}S_j,\quad
+ r_i=S_{b_i}-m_i,\quad v_i=l_i+r_i,\\
+ \Delta_i=S_{b_i}-S_{a_i},\qquad s_i=\alpha k_i=l_i+\Delta_i,
+ \qquad
+ \theta_i=\frac{(3^{-K_{b_i}}\bmod 2^{N-a_i})}{2^{N-a_i}} .
+ \end{gathered}
+$$
+
+**引理。** 所有非空入选集 $A$、固定 $\epsilon&gt;0$、充分大 $H$ 及非零整数 $t$，均有
+$$
+        |t|\le 2^{\min(\ell,\sum_{i\in A}s_i)-\epsilon H}
+        \quad\Longrightarrow\quad
+        \max_{i\in A}2^{v_i}\|t\theta_i\|\ge1.                    \tag{B}
+$$
+充分大的门槛对区间和实际奇偶字一致，只依赖 $\epsilon$、段数上限和 $\ell/H$ 的上界。
+
+**证明。** 若有无限反例，以 $u_i$ 表示 $t3^{-K_{b_i}}\bmod 2^{N-a_i}$ 的最短代表。于是
+$$
+ U_i=3^{K_{b_i}}u_i,\qquad V_i=U_i-t,\qquad
+ 2^{N-a_i}\mid V_i,\qquad |U_i|\le 2^{N+m_i}.
+$$
+固定入选个数，把 $(t,(U_i)_{i\in A})$ 限制到含有无限反例子列的最小维有理子空间。下文在这个空间上把各坐标和差视为线性型。记维数为 $d$。所有 $V_i$ 与 $t$ 一起张满对偶空间，而 $t$ 不在这些 $V_i$ 的张成中。否则存在一组固定整数 $c_i,C$，$C\ne0$，使 $Ct=\sum_i c_i V_i$，推出 $2^\ell\mid Ct$，与 $0&lt;|Ct|\le |C|2^{\ell-\epsilon H}$ 矛盾。故 $V_i$ 的秩恰为 $d-1$。
+
+在 2 处取 $t$ 及由左往右贪心选的 $V_i$，指标集记 $A_2$。在无穷处取 $t$ 及**同一组指标**的 $U_i$，仍为基。在 3 处取由右往左贪心选的 $U_i$，指标集 $A_3$，若必要以 $t$ 补齐。无穷处、2 处的联合代价至多
+$$
+   |t|\prod_{i\in A_2}2^{a_i+m_i}
+      \le |t|\prod_{i\in A_2}2^{\alpha K_{a_i}},
+$$
+因为 $m_i\le S_{a_i}$。3 处的代价至多 $\prod_{i\in A_3}2^{-\alpha K_{b_i}}$。
+
+现在按奇重坐标积分。令 $x_i=\alpha K_{a_i},\ y_i=\alpha K_{b_i},\ L=\alpha K_H$。在 $0&lt;z&lt;L$，分别取 $y_i&gt;z$ 的 $U_i$ 的秩和 $x_i&lt;z$ 的 $V_i$ 的秩。略去有限个端点，二者之和至少为 $d-1$，因为模掉 $t$ 后这两组包含了每个指标所对应的像，且这些像张满商空间。当 $x_i&lt;z&lt;y_i$ 时还同时包含 $U_i,V_i$，合起来含 $t$，故此处秩和至少为 $d$。各开区间 $(x_i,y_i)$ 互不交叠。由贪心与 $|A_2|=d-1$，
+$$
+ \sum_{i\in A_3} y_i+\sum_{i\in A_2}(L-x_i)
+       \ge (d-1)L+\sum_{i\in A}(y_i-x_i).
+$$
+空宽区间不影响积分，端点并列也不改变任何严格不等式所选批次的秩。因此三处型值乘积至多 $|t|2^{-\sum_{i\in A}s_i}\le 2^{-\epsilon H}$。
+
+在最小有理空间上取一组固定整格基。坐标高度至多 $2^{O(H)}$。同除坐标公因子只会使三处乘积减小或不变。对无界本原高度由含有限素处的子空间定理落入有限多个真子空间，矛盾。有界本原高度只给有限条直线。若 $d=1$，非零本原向量只有两个，型值乘积有固定正下界，同样矛盾。证毕。
+
+**计数推论。** 当 $\ell\gg H$，仍取均匀 $|t|&lt;2^{\ell-5}$。用 (B) 分频率小段，照留空稿 (6) 用 Bernstein 不等式与互不交叠的盒子，得
+$$
+ \lg\mathbb E_t\prod_{i\in A}Z_i^{q_i}
+ \le \sum_{i\in A} q_i\lg\|F_i\|_{q_i}
+       +\sum_{i\in A}(r_i-\Delta_i)
+       +\left(\sum_{i\in A}s_i-\ell\right)_+
+       +o_J(H).                                                  \tag{C}
+$$
+理由是盒体积的倒数为 $2^{\sum v_i}$，频率分段且取平均后再乘至多 $2^{-\min(\ell,\sum s_i)+o_J(H)}$。当 (B) 的上限不足 1 时单点分段也满足这一估计。原短弧法只用完整字长 $N$、起值跨度 $2^H$ 与频率短弧占比，不需要 $\ell\le H/2$。下降段的 $s_i$ 可小于 $l_i$，需按 (C) 实付下降费。没有断言对每一入选方案都优于原留空法。
+
+## 5　加强二　整段重用与连续四轮
+
+### 5.1　日期和分组
+
+沿主稿 §1，把合格日需要的未来长度改为 $12h$。反设合格日数的上指数至少 $.931420$。按 §1 的极限次序细分，取计数对数除以 $h$ 趋于 $r\ge.931420$ 的最大组。以下日期、宽度和费用属于该组。全部 $S$ 从最初合格日起算。
+
+共做四轮，$j=0,1,2,3$。起日为 $T_j$，$T_0=0$，前缀长
+$$
+   H_0=h,\qquad H_j=h+\lceil (S_{T_j})_+\rceil+3\quad (j\ge1).
+$$
+本轮两个观测日的相对时长写作 $N_s,N_l$，然后置
+$$
+  T_{j+1}=T_j+N_s,\qquad L_{j+1}=T_j+N_l,\qquad L_0=0.
+$$
+按绝对的 $S$ 和时长记极限
+$$
+ a_j=\lim S_{T_j}/h,\quad c_j=\lim S_{L_j}/h,\quad
+ \beta_j=\lim(L_j-T_j)/h .
+$$
+三个量非负，$a_0=c_0=\beta_0=0$，$H_j/h\to1+a_j$。本轮前缀将 $[T_j,L_j)$ 整段作为一个大块，首轮无大块。其余日期均分成 $J^2$ 个至多差 1 的块，块内在最低点切开，去掉空段。如此各小段满足 $r_i=(\Delta_i)_+$。记 $d_i=\Delta_i/l_i$，小段中不满足 $0&lt;d_i\le.025$ 的总长度除以 $h$ 趋于 $\nu_j$。
+
+为使分组在所有情形下良定，首次遇到 $S_{T_j}/h&gt;.01$、$S_{L_j}/h&gt;.01$ 或 $(L_j-T_j)/h&gt;.14$ 就终止该组，不作本轮计数。下文逐轮排除这一可能。每轮固定大块与切分小段的端点、奇重、最低点位置及该处奇重，两日期确定后再固定其奇重。只取固定轮数，仍只有 $h^{O_J(1)}$ 组。每次平移都是同一互异段中相同天数的平移，故同一个 $r$ 适用于所有已完成轮次。
+
+### 5.2　两日与随机投影
+
+三次矩、四次矩各配边际概率 $p_i=1/2,3/8$。每一轮每段宽度始终为 $s_i=\alpha k_i$。两日选择以下矩阶。
+
+|段|短日|长日|
+|---|---|---|
+|大块|3|3|
+|$d_i\le0$|3|3|
+|$0&lt;d_i\le.025$|4|3|
+|$d_i&gt;.025$|4|4|
+
+分别令 $\ell_s,\ell_l$ 为相应 $\sum p_i s_i$ 向下取整，$N_s=H_j+\ell_s,\ N_l=H_j+\ell_l$。由于前缀的真实总奇重宽度
+$$
+  \sum_i s_i=H_j+S_{T_j+H_j}-S_{T_j}\ge h-O(1),
+$$
+两末段长度均至少 $3h/8-O(1)$，至多 $\alpha H_j/2$。此处 $12h$ 的余长足够，因未终止时 $H_j\le1.01h+4$，四轮总计小于 $8h$（充分大 $h$）。对于两终点的距离，
+$$
+ \frac{1+a_j-\beta_j-\nu_j}{8}
+ \le\beta_{j+1}\le \frac{1.025(1+a_j-\beta_j)}8&lt;.13 .              \tag{D}
+$$
+
+为在 (C) 的正部取期望，记大块宽度 $s_B$，小段总宽度 $W$。在未终止的组中
+$$
+    s_B/h=\beta_j+c_j-a_j+o(1)\le .15+o(1),\qquad W/h\ge .85-o(1).
+$$
+先抛一枚公平硬币 $B$ 决定是否选大块。给定 $B$ 后，各小段独立地以概率
+$$
+                   p_i+(1/2-B)s_B/W
+$$
+入选。各概率都在 $(0,1)$ 中。无大块可只用独立小段取样。各小段的无条件边际均为原 $p_i$。给定 $B$ 的入选总宽度期望仍恰为 $\sum p_i s_i$，且条件方差至多 $\sum_{\rm small}s_i^2=O(h^2/J^2)+O_J(1)$。于是 (C) 的最后一个正部的期望为 $O(h/J)+O_J(1)$。用总权 $2/3$ 按概率加权、末段三次矩权 $1/3$，每个前缀因子恰用一次。每段的回升与下降费为 $(r_i-\Delta_i)/q_i$，$q_i$ 是该段所取的矩阶。
+
+### 5.3　费用
+
+用切线代价和双日核验的三个偏置 $a_1,b_1,c_1$ 及其配套参数。为免与日期高度 $a_j,c_j$ 混淆，下文将三个偏置写成 $z_A,z_B,z_C$。其代价分别记作 $A,B_*,C$，对应的斜率为 $G,\ G(z_B),\ F$，$\rho=3A/2$。沿双日稿 §1.2 定义
+$$
+ \begin{aligned}
+ X&amp;=B_*+(3A+C)/8,&amp;s&amp;=(3A+C)/8+G-G(z_B),\\
+ Y&amp;=T_0+3A/8,&amp;t&amp;=V_0-G+(1-\rho)/4,\\
+ d_*&amp;=(Y-X)/(s+t),&amp;R&amp;=Y-td_* .
+ \end{aligned}
+$$
+$T_0,V_0$ 为双日稿的三进四次矩常数，此处 $T_0$ 作常数时与日期原点无关。这次长日在中等上升段全取三次矩，故长日混合权为
+$$
+  \lambda=t/(s+t),\qquad v=\lambda F&gt;.124,\qquad u=G-v&gt;.274.
+$$
+短日末段和长日末段的共用部分取 $z_A$，延长部分取 $z_C$。如双日稿式 (2)，两终点贡献为 $-ua_{j+1}-vc_{j+1}+Ga_j$，此外前缀净高仍需逐段加 $G\Delta_i$。下面的每段代价已含此项及末段的长度费用。
+
+* 小段 $d\le0$。用十六位**普通**三次矩上界 $C_{\rm old}(y)$，$y=.6016$，见 rtfd-sixteen-cost.py 的 `oldC`。此处 $r_i=0$，每单位长费用为
+$$
+ C_{\rm old}(y)+A/2+
+        [G-G(y)-(1-\rho)/3]d
+   \le .930191712&lt;R-.0012 .
+$$
+  方括号内大于 $.000533$，故在全部负斜率上成立。只用 $z_A$ 的斜率会在此处付出净下降损失。
+* 小段 $0&lt;d\le.025$。均有 $r_i=\Delta_i$。短日用三进四次矩，长日用 $z_B$ 三次矩。总费用正是 $\lambda(X+sd)+(1-\lambda)(Y-td)=R$ 的上界。
+* 小段 $d&gt;.025$。两日均用三进四次矩，宽度仍取 $l_i+\Delta_i$，费用至多 $Y-td\le R-t(.025-d_*)&lt;R-.0012$。
+* 大块。用 $z_C$ 三次矩，整段不切。以 $h$ 为单位，净高为 $c_j-a_j$，$r_B-\Delta_B$ 为起点与最低点之差，至多 $a_j+o(1)$。该块在极限的费用至多
+$$
+       C\beta_j+(G-F)(c_j-a_j)
+         +\frac A2(\beta_j+c_j-a_j)+\frac{a_j}{3}.
+$$
+  这里末段使用 $z_A$ 的长度费，故出现 $A/2$。
+
+### 5.4　闭合
+
+取 $\kappa=.0012$，$D=R-r$，$L=R-C-A/2$。上节各项合并得
+$$
+ u a_{j+1}+v c_{j+1}+\kappa\nu_j
+ \le D -L\beta_j+
+      \big(R+F+(1-\rho)/3\big)a_j+
+      \big(\rho/3+G-F\big)c_j .                                  \tag{E}
+$$
+本地有理区间复算给出
+$$
+  R&lt;.931477682,\quad L&gt;.002421,\quad
+  \max\left\{\frac{R+F+(1-\rho)/3}{u},
+              \frac{\rho/3+G-F}{v}\right\}&lt;K=5.04,
+       \qquad K\kappa&gt;L/8 .
+$$
+置 $E_j=u a_j+v c_j+\kappa\nu_{j-1}$，$j\ge1$。第一轮得 $0\le E_1\le D\le D_0=.000057682$。由 (D)，$\beta_1\ge(1-\nu_0)/8$。此后 $\beta_j\ge(.87-\nu_{j-1})/8$。代回 (E)，
+$$
+ E_2\le D_0+K E_1-.002421/8,\qquad
+ E_{j+1}\le D_0+K E_j-.87\cdot.002421/8 \quad(j=2,3).
+$$
+依次给
+$$
+ E_2\le .00004577428,\qquad
+ E_3\le .0000251006212,\qquad E_4&lt;-.000079 .
+$$
+每次进入下一轮前，已有的非负上界均小于 $.00006$，故 $0\le a_j,c_j&lt;.001$，(D) 又保证 $\beta_j&lt;.13$。由此归纳排除终止组。第四轮非负量严格为负，得到矛盾。按 §1 吸收对数因子，即得 (A)。在 §3 所述应用中可统一改用 $\delta=.068580$。
+
+## 6　复算和界限
+
+仅运行以下本机短脚本即可检查标量。
+
+    py -3.11 -I -B rtfv-check.py
+    py -3.11 -I -B rtfvc-extra.py
+
+第二个脚本按输入的十六位与三进证书常数，用有理区间重算代价、斜率、阈值、四轮递推。命令不重做任何大表。本轮也未对上游矩估计重新作独立证明。核心额外步骤是 (B) 中改用与 2 处完全相同的无穷处指标，再按奇重坐标积分。取不同轨道的无关联起点时，日期平移后的去重并不自动成立，(E) 的多轮结论不适用于这种计数。
+
+## 7　加强三　不同轨道的重数及有符号区间长度
+
+对任意整数 $z$、$h\ge1$ 整数、$D\ge0$ 实数，令
+$$
+ \mathcal N(z,h,D;m)=\#\{x\in[z,z+2^h)\cap\mathbb Z:
+                         S_i(x)\ge-D\quad(0\le i\le m)\}.
+$$
+把分支按奇偶延拓到全部整数。记 $b_0=.9314197,\ \gamma=.335$。有统一短时界
+$$
+ \boxed{\quad \mathcal N(z,h,D;8h)\ll 2^{b_0h+\gamma D} .\quad}    \tag{F}
+$$
+
+### 7.1　重数和重新定位
+
+有确切的仿射式
+$$
+ 2^{-S_t(x)}T^tx-x
+       =\tfrac13\sum_{\substack{i&lt;t\\ T^ix\ {\rm odd}}}2^{-S_i(x)}.
+                                                                    \tag{G}
+$$
+同组固定 $t,K_t$，在原集合上右端属于 $[0,t2^D/3]$。任一新起值至多对应 $1+t2^D/3$ 个旧起值。全部新起值落在
+$$
+        2^{S_t}\,[z,z+2^h+t2^D/3]
+$$
+中。若 $D\ge .205h$，(F) 已由 $b_0+.205\gamma&gt;1$ 平凡成立。其余情形下区间可用整数平移的长度 $2^{h+\lceil S_t\rceil+3}$ 覆盖。**这里保留 $S_t$ 的负号**。长度的二进对数至少为 $.795h$，舍入与端点无碍。初始起值越大也无需另行扩大时限。
+
+### 7.2　复用四轮
+
+沿 §5 反设有反例子列，令 $d=\lim D/h\in[0,.205]$，$r\ge b_0+\gamma d$。只改下列参数。每次重新定位一律从最初那批整数出发，最多付**一次** $d$ 的归一化重数费。取
+$$
+ a_j=\lim(S_{T_j}+D)/h,\qquad c_j=\lim(S_{L_j}+D)/h,\qquad
+ H_j/h\longrightarrow 1-d+a_j .
+$$
+故 $a_0=c_0=d$，$H_0=h$。保留大块和小段的原定义。在 $j\ge1$ 若 $H_j/h&gt;1.01$、$(S_{L_j}+D)/h&gt;.11$ 或 $(L_j-T_j)/h&gt;.14$ 则终止该组。未终止时四轮总时长至多 $4(1+\alpha/2)\cdot1.01h&lt;8h$。前缀奇重宽度总和至少 $(1-d-o(1))h$，大块宽至多 $(.25+o(1))h$，其余宽度至少 $(.545-o(1))h$，故 §5.2 的条件概率仍合法。距离上界仍是 $.13$，下界是
+$$
+       \beta_{j+1}\ge(1-d+a_j-\beta_j-\nu_j)/8 .
+$$
+
+同样计费时，首轮起点的 $Ga_0$ 为 $Gd$，首轮无大块也无重数损失。以后各轮的小段总长变为 $1-d+a_j-\beta_j$，平移重数给左边的 $r$ 换成 $r-d$。因而
+$$
+ \begin{aligned}
+ E_1&amp;\le R-r+Gd,\\
+ E_{j+1}&amp;\le R-r+(1-R)d+K E_j-L\beta_j-K\kappa\nu_{j-1}
+                                      \qquad (1\le j\le3).
+ \end{aligned}
+$$
+代入距离下界，消去非正的 $\nu$ 项。第一步用 $\beta_1\ge(1-\nu_0)/8$，以后用 $\beta_j\ge(.87-d-\nu_{j-1})/8$。有理上界如下表。每行表示 $E_j\le e_j+f_jd$。
+
+|$j$|$e_j$|$f_j$|
+|---|---|---|
+|1|$.000057982$|$.06419$|
+|2|$.00004758628$|$.057039919$|
+|3|$.0000345331012$|$.02130613576$|
+|4|$-.000031254919952$|$-.1587921317696$|
+
+前三行给 $c_j\le E_j/v&lt;.11$，$a_j\le E_j/u&lt;.001+d$，从而逐步排除终止条件。最后一行与非负性矛盾，得到 (F)。这里 (C) 的初始短弧只增加计数区间的平移相位，任意大的 $z$ 不影响绝对值。同一个新起值即使有多个前史，其未来字只用一次，放宽成各段独立以前就已经按 (G) 扣过重数。
+
+### 7.3　仅用短时界的拼接
+
+不借用额外的频率输入即可把深度系数推向 $1-b$。固定 $\epsilon&gt;0$，存在常数 $C_\epsilon$ 使
+$$
+ \mathcal N(z,h,D;\lceil C_\epsilon h\rceil)
+                   \ll_\epsilon 2^{b h+(1-b+\epsilon)D},
+                \qquad b=.931420.                                \tag{H}
+$$
+若 $D\le(1-\epsilon)h$，还可在调整时限常数后把系数换成 $1-b$。
+
+记 $\delta_0=1-b_0$，$c_1=\gamma$。对任意固定 $m$ 归纳证明时限 $8mh$、费用 $b_0 h+c_mD+O_m(\lg(h+1))$ 的界。只需考虑 $D\le h$。取 $0&lt;\theta&lt;1$，先观察 $8h$ 步，若一直不低于 $-\theta D$，(F) 给深度费 $\gamma\theta D$。否则在首个低于该水平的日期 $t$ 平移。此前 $S_i\ge-\theta D$，$S_t=-\theta D+O(1)$。固定 $t,K_t$，按 (G) 付 $\theta D+O(\lg h)$ 的重数费，新区间对数长度 $h-\theta D+O(1)$，余下深度 $(1-\theta)D+O(1)$。对 $\theta D$ 足够大，所需 $8m(h-\theta D+O(1))$ 步不超过余下 $8mh$ 步。若 $D$ 有界可直接用 (F)。对多项式多个参数求和，第二类深度费为 $[\delta_0\theta+c_m(1-\theta)]D$。配平得到
+$$
+ c_{m+1}=\frac{\gamma c_m}{\gamma-\delta_0+c_m}
+         \ \downarrow\ \delta_0 .
+$$
+最终费用的主项为 $bh+(1-b)D-(b-b_0)(h-D)+(c_m-\delta_0)D$，先取 $m$ 足够大后吸收余项即得结论。下节处理 $h-D$ 很小时的深度损失。
+
+## 8　加强四　合并不同时间的下降段
+
+本节另输入入口稿 §6的带号质量消去式，由其 (11) 推出。只用该式，不假设本节的下降时刻分布。固定 $0&lt;\lambda\le10^{-7}$。对 $t\ge0,\ 0\le k\le t$ 的整数及 $y\in\mathbb Z$，设
+$$
+ \begin{aligned}
+     E&amp;=t-\alpha k,\\
+     \mathcal A(t,k,y)&amp;=\{x\in\mathbb Z:T^t x=y,\ K_t(x)=k,\
+                   S_{t-j}(x)-S_t(x)\ge\lambda j\ (1\le j\le t)\},\\
+     B(t,k)&amp;=2^{-E}\sup_{y\in\mathbb Z}|\mathcal A(t,k,y)|.
+ \end{aligned}
+$$
+非法的 $(t,k)$ 给 $B=0$。这里只约束各**后缀**的降幅。对 $\mathcal A$ 中的整数，(G) 给
+$$
+      0\le y-2^{-E}x\le C_\lambda,
+       \qquad C_\lambda=\tfrac13\sum_{j=1}^\infty 2^{-\lambda j}.
+                                                                    \tag{I}
+$$
+所以 $B$ 一致有界。更强的是，先分别取终点的上确界，仍有
+$$
+        \boxed{\quad \sum_{d\le t-\alpha k&lt;d+1}B(t,k)
+                                  \ll_\lambda 1 \quad(d\ge0).\quad} \tag{J}
+$$
+终点可以依赖每一对 $t,k$，这点对任意平移尤为重要。
+
+### 8.1　内区的带号消去
+
+先说明所用的带号结论。任取 $E\ge1$ 且 $E\ge1.03\lambda t$，任一模 3 零均值的函数 $a$，$|a|\le1$，则
+$$
+   \left|\sum_{x\in\mathcal A(t,k,y)}a(x)\right|
+                           \ll_{\lambda,A} 2^E (1+E)^{-A}             \tag{K}
+$$
+对任意固定 $A$ 成立。确实，在已固定 $K_t=k$ 下，对 $0\le i\le E/100$，
+$$
+             S_i+E\ge E-i\ge\lambda(t-i).
+$$
+故此处的后缀限制自动成立。剩下的检验可从任何这样的日期继续，只需同步扣掉已经走过的日数和奇重。
+
+按 (I) 限在长度 $C_\lambda2^E$ 的一个实区间，位置任意。令 $n=\lfloor E/1000\rfloor$，只需处理 $n$ 充分大。区间内能被 $2^n$ 整除的整数先舍去，代价 $O_\lambda(2^{E-n}+1)$。对其余各层 $x=2^i x_0,\ 0\le i&lt;n$，$x_0$ 奇，权换为 $a(2^i x_0)$，仍有零均值。再取 $n$ 次从奇数到后继奇数的加速步。耗时 $s&gt;3n$ 的代价指数小，因完整的 $3n+1$ 位周期上，条件首位奇后其余位仍均匀，不完整周期每层至多 $2^{3n+1}$ 个整数。剩余字都满足 $i+s\le4n&lt;E/100$。
+
+记 $e_1,\ldots,e_n$ 为这 $n$ 个奇间隔，按新到旧排列，$s=e_1+\cdots+e_n$。后继奇值
+$$
+           w=3^n2^{-s}x_0+F_n,\qquad
+           F_n=\sum_{j=1}^n3^{j-1}2^{-(e_1+\cdots+e_j)}.
+$$
+给定 $i,s$ 后，剩余检验只看 $w$，由同一个 $\mathcal A(t-i-s,k-n,y)$ 检验。这一说法对原来 $x_0$ 区间内的每个候选都成立。对每一个间隔字，输出遍历模 $2\cdot3^n$ 的一个奇数类。将输出区间统一为原 $x_0$ 区间的 $3^n2^{-s}$ 倍，因 $0\le F_n\le(3/2)^n$，每字只改动常数个点，全层合计 $O(2^{3n})$。
+
+为明确输入，取独立几何律 $\Pr(e_j=m)=2^{-m}$ 与独立均匀 $D&#x27;\in\{0,1,2\}$，$b(v)=a(2^iv)$。入口稿 §6 的带号质量为
+$$
+ \sigma_s(v)=\mathbb E\left[
+   b(D&#x27;)\mathbf1_{\sum e_j=s}
+      \mathbf1_{F_n+3^n2^{-s}D&#x27;\equiv v\pmod{3^{n+1}}}
+                  \right],\qquad \sum_{s\le3n}\|\sigma_s\|_1\ll_A n^{-A}.
+$$
+在统一的输出区间上每个奇值 $w$ 的带号系数即 $3\cdot 2^s\sigma_s(w)$。这源于三种提升分别对应 $x_0\bmod3$，反推唯一的奇输入。模数 $3^{n+1}$ 为奇数，在连续奇数中每周期恰遍历各类一次。输出区间的周期数乘 $2^s$ 至多 $O_\lambda(2^{E-i}+2^{3n})$。故对 $s$ 再对 $i$ 求和得到 (K)。负整数与任意大平移对这些周期计数均无影响。
+
+### 8.2　边缘区及所有时间的求和
+
+若 $E&lt;\lambda t$ 则 $B=0$。若 $\lambda t\le E\le1.03\lambda t$，$E$ 充分大，取 $n=\lfloor E\rfloor$，则
+$$
+              S_n\ge\lambda(t-n)-E\ge-.03E .
+$$
+故前 $n$ 位奇重至少为 $.60n$。在 (I) 的原像区间上，按完整的 $2^n$ 周期补齐，公平二项尾界给 $B(t,k)\ll_\lambda2^{-cE}$，$c&gt;0$。这里的公平性只用于完整整数余类的计数。
+
+在其余区域 $E&gt;1.03\lambda t$，首个后缀限制 $E\ge\lambda t$ 已成立。偶前身为 $2z$，奇前身为 $(2z-1)/3$ 且须 $z\equiv2\bmod3$。故 $\mathcal A(t,k,y)$ 的大小等于 $\mathcal A(t-1,k,y)$ 的大小，加上 $\mathcal A(t-1,k-1,y)$ 中模 3 余 2 的个数。后一项若有效，深度 $E&#x27;=E+\alpha-1$ 仍满足 $E&#x27;&gt;1.03\lambda(t-1)$，可用 (K) 去掉模 3 限制。归一化后，两个系数分别为 $2^{-1}$ 和 $2^{\alpha-1}/3=1/2$。把边缘区和有限小参数一起计入误差，有
+$$
+ B(t,k)\le\tfrac12B(t-1,k)+\tfrac12B(t-1,k-1)+
+ C_\lambda&#x27;\,\mathbf1_{0\le k\le t,\ E\ge\lambda t}(1+E_+)^{-5}.     \tag{L}
+$$
+对 $t=0$ 也让右边的常数项吸收。固定带 $m\le E&lt;m+1$ 上，误差支撑只有 $O_\lambda(m+1)$ 个点，故所有误差的总和有限。
+
+沿 (L) 展开到 $t=0$，从任一误差点 $(q,j)$ 到全部 $d\le t-\alpha k&lt;d+1$ 目标点的总系数至多
+$$
+ \sum_{n\ge0}\Pr\big\{n-\alpha Z_n\in[d-q+\alpha j,d+1-q+\alpha j)\big\},
+                \qquad Z_n\sim{\rm Bin}(n,1/2).
+$$
+可用独立公平增量实现此游走。其漂移 $1-\alpha/2&gt;0$，首次进入任一长度 1 的带后，隔 $l$ 步再进入要求增量不超过 1，概率有指数尾。因此上式关于带位置一致有界。对误差点求和即得 (J)。这一论证沿用入口端点稿 §2.3的游走占用思想，关键变化是边缘区直接用后缀限制，内区的 (K) 对终点取上确界前已经统一。
+
+### 8.3　任意平移上的全深度界
+
+取 $\lambda=10^{-7}$，$b=.931420$，$\delta=1-b$。则
+$$
+ \boxed{\quad \mathcal N(z,h,D;10000020h)
+                       \ll 2^{bh+\delta D}.\quad}                   \tag{M}
+$$
+只需证明 $0\le D\le h$。对每个被计数的 $x$，取 $S_i+\lambda i$ 在给定时限内的首个最小日 $t$。令 $k=K_t,E=t-\alpha k$。则 $\lambda t\le E\le D$，$t\le10^7 h$，原像满足 $\mathcal A(t,k,T^t x)$ 的全部后缀约束。其后相对新起点的高度满足 $S&#x27;_j\ge-\lambda j$，直至时限终点。
+
+固定 $t,k$，记 $d=\lfloor E\rfloor$。由 (I)，新起值所在区间长度至多 $2^{h-d}+C_\lambda$。可以用 $O_\lambda(1)$ 个整数平移、长 $2^{H}$ 的区间覆盖，$H=\max(1,h-d)$。时间尚余至少 $8H$，故由 (F) 新起值个数至多
+$$
+ C_\lambda&#x27;&#x27;2^{(b_0+8\gamma\lambda)H}
+      \ll_\lambda 2^{b(h-d)},\qquad b_0+8\gamma\lambda=.931419968&lt;b .
+$$
+每个新起值的原像数不超过 $2^{d+1}B(t,k)$。先用 (J) 合并同带所有时钟，即使各个时钟有不同的输出区间也适用。再对 $0\le d\le D$ 等比求和得 (M)。这包括 $D$ 极靠近 $h$ 的情形，没有额外的 $h$ 次幂因子。
+
+## 9　实际正整数轨道的统一迟到与任意有限目标集
+
+设 $X\ge U\ge2$，$\Pr_X$ 为正整数 $x\le X$ 上的均匀概率，$\tau_U=\inf\{i\ge0:T^ix\le U\}$。任取有限集合 $S\subset\mathbb N_{&gt;0}$，无须把 $S$ 限在门槛附近。写 $\eta=\min(1,|S|/U)$，$\Psi(0)=0$，
+$$
+       \Psi(\eta)=\eta(1+\lg(1/\eta))^{1+b}\quad(0&lt;\eta\le1).
+$$
+在本稿输入下，绝对常数 $C$ 给出
+$$
+ \boxed{\quad
+ \Pr_X\{\tau_U&gt;C\lg X\ \text{或存在 }0\le i\le\tau_U:
+                         T^ix\in S\}
+            \ll U^{-\delta}+\Psi(\eta),\qquad \delta=.068580.
+          \quad}                                                   \tag{N}
+$$
+$S$ 为空时给迟到包括永不进入的统一界。取 $S\subset(U/2,U]$ 时，特别控制从门槛以上来的第一次落点。证明使用 §8 的带号估计，这一输入不用于 (A)、(F)。
+
+### 9.1　取真实对数的最低日
+
+只需证 $U$ 充分大、$0\le |S|&lt;U$。从 $x\le U$ 出发的情形仅出现第零日命中，概率至多 $O(\eta)$。对其余起点分二倍来源块 $W/2&lt;x\le W$，$W=X2^{-l}&gt;U$。以下均以 $W$ 作分母计数，最后按块的几何权求和。
+
+取 $\lambda=5\cdot10^{-8}$，$U$ 足够大使 $\lg(1+1/(3U))\le\lambda$。在一段 $0\le i\le r$ 中，假定 $i&lt;r$ 时 $x_i=T^ix&gt;U$，$x_r&gt;U/2$。对迟到事件，取 $r=\lfloor C\lg X\rfloor$。对命中事件，取 $r$ 为相应命中日。选
+$$
+   t=\arg\min_{0\le i\le r}(\lg x_i+\lambda i)
+$$
+的最早值，$s=r-t$，$k=K_t,\ E=t-\alpha k,\ d=\lfloor E\rfloor,\ Y=W2^{-d}$。因真实奇步在对数上另有非负修正，$S_{t-j}-S_t\ge\lambda j$。所以原像适用 (I)、(J)，尤其 $t\le E/\lambda$。由 (I) 与 $x_t&gt;U/2$，增加 $U$ 的固定下限后有
+$$
+       Y/4\le x_t\le 2Y,\qquad Y\ge U/4 .
+$$
+在新起点 $x_t$ 的未来直到 $r$，真实下降不超过 $\lambda j$，扣掉奇步修正得
+$$
+                        S&#x27;_j\ge-2\lambda j\quad(0\le j\le s).         \tag{O}
+$$
+若在同带的每个 $t,k$ 上，可用作 $x_t$ 的候选至多为 $F(Y)$，则按 (J) 合并以后，原起点数除以 $W$ 至多为 $O_\lambda(F(Y)/Y)$。这一估计也适用于逐带、逐固定 $s$ 的候选上界。
+
+### 9.2　长延迟
+
+置 $h_Y=\lceil\lg(3Y)\rceil$。若 $s\ge8h_Y$，由 (O)、(F) 以及 $b_0+16\lambda\gamma&lt;b$，该带新起值数为 $O(Y^b)$。按 (J) 合并，对 $Y\ge U/4$ 的所有二倍带求和，总费用 $O(U^{-\delta})$。迟到事件全落在这一类，因 $E\le\lg(4W/U)+1$ 且 $t\le E/\lambda$，取 $C=10^8$ 足够。即使 $X$ 远大于 $U$，这里也只按每一步的局部误差作比较。
+
+### 9.3　短时命中
+
+以下 $s&lt;8h_Y$，$\eta&gt;0$。由 (F)，在任一长 $P\ge1$ 的实区间中，满足 (O) 的起点数至多
+$$
+             O\big(P\min(P,2^{s/8})^{-\delta}\big).                 \tag{P}
+$$
+实际取边长为 $2^{\lfloor\min(\lg P,s/8)\rfloor}$ 的整数平移区间补齐，前 $8\lfloor\min(\lg P,s/8)\rfloor$ 步即可使用 (F)，边长 1 的情形平凡。对 $[Y/4,2Y]$ 整段用此式，因 $s&lt;8h_Y$，每带每固定 $s$ 的归一化代价至多 $O(2^{-\delta s/8})$。
+
+另令 $R=Y/U\ge1/4$，$u_s=s\lg(1+1/(3U))\le\lambda s$。固定目标 $y=x_r\in S$ 和末段奇重 $k&#x27;$。由 $x_{t+i}&gt;U$（$0\le i&lt;s$），有
+$$
+      2^{-S&#x27;_i}\le 2R\,2^{u_s},\qquad
+      2^{s-\alpha k&#x27;}y-x_t
+               =\tfrac13\sum_{\substack{i&lt;s\\ x_{t+i}\ {\rm odd}}}2^{-S&#x27;_i}.
+$$
+所以 $x_t$ 落在一个可取长度为 $P=8(s+1)R2^{u_s}$ 的区间内。固定 $y,Y,s$ 后 $k&#x27;$ 只有 $O(1+u_s)$ 个可能，因为
+$$
+    \lg y-\lg x_t=\alpha k&#x27;-s+\epsilon,\qquad 0\le\epsilon\le u_s.
+$$
+固定 $y,s$ 而让 $Y$ 变化时也只有 $O(s+1)$ 个可能的二倍带，因 $0\le k&#x27;\le s$。如下分两种范围求和。
+
+* $\lg R&gt;s/32$。用 (P) 后，$P\ge2^{s/32}$。逐目标合并所有可能的 $Y,k&#x27;$，以各自的 $Y$ 作分母。每个固定 $s$ 的代价至多
+$$
+             O\big(\eta(s+1)^3 2^{-(\delta/32-\lambda)s}\big).
+$$
+  对全部 $s$ 可和，给 $O(\eta)$。
+* $\lg R\le s/32$。每固定 $s$ 先只有 $O(s+1)$ 个二倍带。若 $s\ge L_*=\lceil(24/\delta)\lg(2/\eta)\rceil$，对整段用 (P) 并求和，代价 $O(\eta)$。若 $s&lt;L_*$，非空整数集合保证 $\eta\ge1/U$，故 $s=O(\lg U)$，$u_s=O(1)$。上述局部区间长 $P\ll(s+1)2^{s/32}\ll 2^{s/8}$，可在 (P) 中付 $O(P^b)$。把 $S$ 全部目标合并，除以 $Y$，每个固定 $s,Y$ 只付
+$$
+                       O\big(\eta(s+1)^b R^{-\delta}\big).
+$$
+  先对 $R\ge1/4$ 的二倍带求和，再对 $s&lt;L_*$ 求和，得 $O(\eta L_*^{1+b})$。
+
+以上估计均在固定来源块内成立。回到 $x\le X$ 时求几何和，即证 (N)。没有把来自全部轨道的未来都视作互不相同。对任意高处有限目标集的结论依赖总基数 $|S|$，不直接给无穷稀疏集的全程命中界。
+
+### rtfvc-extra.py
+
+```python
+&quot;&quot;&quot;Small scalar checks for rt-first-visits-check.md.
+Use py -3.11 -I -B rtfvc-extra.py
+All large certificates remain inputs. No --prove, FFT, or new tables.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from pathlib import Path
+from runpy import run_path
+import sys
+assert __debug__ and len(sys.argv)==1
+f=run_path(str(Path(__file__).with_name(&quot;rtfd-tangent.py&quot;)))
+price,G,H,p,lg,oldC=(f[k] for k in (&quot;price&quot;,&quot;G&quot;,&quot;H&quot;,&quot;p&quot;,&quot;lg&quot;,&quot;oldC&quot;))
+z=Q(81,128)
+U=Q(&quot;1.0006823580631&quot;)
+assert (U-1)*U**24&gt;Q(&quot;.000693620893261427&quot;)
+T=H(z)-Q(1,4)+p*lg(U)/4
+V=G(z)-p*lg(U)/4
+def intervals(x,lo,hi):
+    assert Q(lo)&lt;x.a&lt;=x.b&lt;Q(hi),(x,lo,hi)
+def audit(a,b,c,A,B,C,q,cut,facts):
+    rho=3*A/2
+    X=B+(3*A+C)/8
+    Y=T+3*A/8
+    s=(3*A+C)/8+G(a)-G(b)
+    t=V-G(a)+(1-rho)/4
+    d=(Y-X)/(s+t)
+    R=Y-t*d
+    w=t/(s+t)
+    lm=w/q
+    print(&quot;G&quot;,G(a),&quot;F&quot;,G(c),&quot;rho&quot;,rho,&quot;R&quot;,R,&quot;t&quot;,t,&quot;d&quot;,d,&quot;lambda&quot;,lm)
+    assert s.a&gt;0 and t.a&gt;0 and V.a&gt;G(a).b and (A+G(a)).a&gt;1
+    assert G(c).a&gt;G(a).b and 0&lt;lm.a&lt;=lm.b&lt;1
+    assert (3+q)*(1+cut)&lt;4 and 0&lt;d.a&lt;=d.b&lt;cut
+    (R1,rhom,G0,G1,F0,F1,l0,l1,t0,d1,k,b0,de,u0,v0,K,nu,beta,ah)=map(Q,facts.split())
+    intervals(G(a),G0,G1)
+    intervals(G(c),F0,F1)
+    intervals(lm,l0,l1)
+    intervals(R,R1-Q(&quot;1e-9&quot;),R1)
+    assert rho.b&lt;rhom and (R-rho).a&gt;de
+    assert t.a&gt;t0 and d.b&lt;d1 and t0*(cut-d1)&gt;k
+    assert G0-l1*F1&gt;u0 and F0*l0&gt;v0 and G0&gt;2*l1*F1 and l1&lt;Q(1,2)
+    assert (R1-b0)/k&lt;nu and (1-nu)*q/8&gt;beta&gt;2*ah and (R1-b0)/u0&lt;ah
+    assert K&gt;max((R1+G1+Q(1,3))/u0,1/(2*v0))
+    assert K*k&gt;=de*q/8&gt;(1+K)*(R1-b0)
+    print(&quot;pass with slack&quot;,float(de*q/8-(1+K)*(R1-b0)))
+    return R,rho,t,d,w
+strict=f[&#x27;m&#x27;][&#x27;strict&#x27;]
+a,b,c=map(Q,(&quot;.607452&quot;,&quot;.616969&quot;,&quot;.61604&quot;))
+A=strict(a,&quot;.685619&quot;,rad=&quot;.046017&quot;)
+B=strict(b,&quot;.551855&quot;,rad=&quot;.1295&quot;)
+C=strict(c,&quot;.60177&quot;,rad=&quot;.12775&quot;)
+audit(a,b,c,A,B,C,Q(&quot;.95&quot;),Q(&quot;.01&quot;),&quot;.931506295 .929544504 .39742 .398 .43033 .43034 .31265 .31266 .115 .008674 .00015 .931475 .001961 .2627 .1344 6.34 .21 .09 .00013&quot;)
+a,A=price(&quot;.60791459&quot;,&quot;.6693428&quot;,&quot;.894628&quot;)
+b,B=price(&quot;.61723298&quot;,&quot;.3615714&quot;,&quot;.363536&quot;)
+c,C=price(&quot;.61489511&quot;,&quot;.57033445&quot;,&quot;.65606&quot;)
+R,rho,t,d,w=audit(a,b,c,A,B,C,Q(&quot;.952&quot;),Q(&quot;.012&quot;),&quot;.931477682 .929459538 .3991896 .39919 .425933 .425934 .308098 .308099 .11373 .008872 .00035 .931445 .002018 .2679 .1312 6.22 .094 .107 .000123&quot;)
+k=Q(&quot;.0012&quot;)
+y=Q(&quot;.6016&quot;)
+cut=Q(&quot;.025&quot;)
+v=w*G(c)
+u=G(a)-v
+assert 0&lt;w.a&lt;=w.b&lt;1 and v.a&gt;Q(&quot;.124&quot;) and u.a&gt;Q(&quot;.274&quot;)
+assert (R-oldC(y)-A/2).a&gt;k and (G(a)-G(y)-(1-rho)/3).a&gt;0
+assert (t*(cut-d)).a&gt;k
+L=R-C-A/2
+Ka=(R+G(c)+(1-rho)/3)/u
+Kc=(rho/3+G(a)-G(c))/v
+print(&quot;v&quot;,v,&quot;u&quot;,u,&quot;L&quot;,L,&quot;K_a&quot;,Ka,&quot;K_c&quot;,Kc)
+K=Q(&quot;5.04&quot;)
+L0=Q(&quot;.002421&quot;)
+assert Ka.b&lt;K and Kc.b&lt;K and L.a&gt;L0 and K*k&gt;L.b/8
+assert Q(&quot;1.025&quot;)*Q(&quot;1.01&quot;)/8&lt;Q(&quot;.13&quot;)
+assert Q(&quot;.15&quot;)/(2*Q(&quot;.84&quot;))&lt;Q(&quot;.375&quot;)
+r0=Q(&quot;.931420&quot;)
+D=Q(&quot;.931477682&quot;)-r0
+E=D
+for j in range(1,5):
+    print(&quot;E&quot;,j,E,float(E))
+    if j&lt;4:
+        assert 0&lt;E&lt;Q(&quot;.00006&quot;)&lt;min(u.a,v.a)*Q(&quot;.001&quot;)
+        assert E/k&lt;Q(&quot;.05&quot;)
+        E=D+K*E-(1 if j==1 else Q(&quot;.87&quot;))*L0/8
+    else:
+        assert E&lt;0
+base=Q(&quot;.9314197&quot;)
+cap=Q(&quot;.205&quot;)
+g=Q(&quot;.335&quot;)
+assert base+g*cap&gt;1
+e=Q(&quot;.931477682&quot;)-base
+coef=Q(&quot;.39919&quot;)-g
+for j in range(1,5):
+    print(&quot;soft E&quot;,j,float(e),float(coef))
+    if j==4:
+        assert e&lt;0 and coef&lt;0
+        break
+    assert 0&lt;e&lt;Q(&quot;.00006&quot;) and 0&lt;coef&lt;Q(&quot;.065&quot;)
+    assert e+coef*cap&lt;Q(&quot;.11&quot;)*v.a
+    assert e/u.a&lt;Q(&quot;.001&quot;) and coef/u.a&lt;1
+    e=(Q(&quot;.931477682&quot;)-base)+K*e-L0*(1 if j==1 else Q(&quot;.87&quot;))/8
+    coef=1-Q(&quot;.931477681&quot;)-g+K*coef+(0 if j==1 else L0/8)
+assert Q(1)-cap-Q(&quot;.25&quot;)&gt;Q(&quot;.54&quot;)
+assert Q(&quot;.25&quot;)/(2*Q(&quot;.54&quot;))&lt;Q(&quot;.375&quot;)
+assert 4*(1+Q(&quot;1.585&quot;)/2)*Q(&quot;1.01&quot;)&lt;8
+assert (base+8*g*Q(&quot;1e-7&quot;))&lt;r0
+assert (1-Q(&quot;1e-7&quot;))/(1+Q(&quot;.03&quot;))&gt;Q(&quot;.96&quot;)
+print(&quot;PASS&quot;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">内部复核及四轮采样的新必要性结果；无有效隐常数，不推出一般轨道有界。所有不同值仅计一次，命中概率按任意有限目标集的基数控制，不直接扩展到无限稀疏集。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · first-descent · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-low-value-visits-on-a-single-orbit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-all-low-value-visits-on-a-single-orbit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-and-weighted-fourth-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-and-weighted-fourth-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-tangent-in-odd-count-direction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-tangent-in-odd-count-direction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-day-tangent-cost-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-day-tangent-cost-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-observation-cost-and-sparse-peak-criterion/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-observation-cost-and-sparse-peak-criterion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:10:35Z">2026-12-28T08:10:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8aafd0fc56e1d06851cd49f72aa066ed7ad80b938178df5da5eb0815dce4258b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
