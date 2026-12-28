@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Mixed Odd Block Counts and Primitive&#45;Phase Visibility](https://esythium.github.io/math/research/arithmetic-observations/collatz-mixed-odd-block-counts-and-primitive-phase-visibility/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
 - [Thin Goldbach Center Sequences and Digit&#45;Cube Thresholds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-sequences-and-digit-cube-thresholds/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
 - [Stable Low&#45;Rank Matrix Diagonal Recovery from Off&#45;Diagonal Entries](https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-off-diagonal-recovery/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Linear&#45;Error Diagonal Recovery and Cross&#45;Matrix Audit](https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-diagonal-recovery-linear-error-audit/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Rational Grid Decoding with Arbitrarily Clustered Outliers](https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Audit of Local Calibration and Smaller Upper&#45;Half&#45;Plane Fits](https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-chord-fit-audit-and-dimension-reduction/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Local&#45;Band Calibration and Full&#45;Table&#45;Order Spectral Precision](https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
-- [Separated Free Bits and the Ternary Information Leading Term](https://esythium.github.io/math/research/arithmetic-observations/collatz-separated-free-bits-and-ternary-information-leading-term/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
 
 <!-- research:end -->
 
