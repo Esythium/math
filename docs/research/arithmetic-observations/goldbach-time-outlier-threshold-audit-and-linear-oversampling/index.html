@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit of Time-Outlier Thresholds and Linear Oversampling · Esythium</title>
+<meta name="description" content="Current 独立复核近半数时间污染的门槛，在同副本数、对称增补下加强严格下侧及等号反例；任意严格上侧可选绝对输入精度指数。例如2^{-2^40 n}足够。保留2^{-2s}时另给R=O(1/δ)及同阶位成本的独立证明。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-threshold-audit-and-linear-oversampling/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Audit of Time-Outlier Thresholds and Linear Oversampling</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:55:56Z">2026-12-28T10:55:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立复核近半数时间污染的门槛，在同副本数、对称增补下加强严格下侧及等号反例；任意严格上侧可选绝对输入精度指数。例如2^{-2^40 n}足够。保留2^{-2s}时另给R=O(1/δ)及同阶位成本的独立证明。</p>
+<h2>Assumptions</h2><p class="plain">同一潜在裁剪复表及原真表承诺，固定δ,R，全部连续2s+1块的伪值上限及有理精度。下界采用现有T+1裁剪框。</p>
+<h2>Basis and argument</h2><p class="plain"># 共同时间格的门槛复核、统一精度与线性加密倍数
+
+复核 时间格稿，含改写后的 §9。对接 整批稿 与 1% 复核稿。沿用 $L=\log X,\ \ell=\lceil\lg X\rceil,\ q=\ell+\lceil X/T\rceil,\ N=T\ell$，$s=Aq,\ n=2s+1$。潜在裁剪表有 $O(TL)$ 个副本，$|\Re z|\le T+1,\ |\Im z|\le1$，在细格给出 $D_R(k)=\sum_z e^{izk/(RT)}$ 的近似 $Y_k$，$|k|\le2RN$。每个完全落在输入内的连续 $n$ 点中，超过给定精度的伪值至多 $\lfloor(1/2-\delta)n\rfloor$。
+
+**独审结论。** 原稿 §§1–9 的主要结果通过。$2\pi R\delta&gt;1$ 是允许调整精度常数时统一恢复潜在时间序列的准确门槛，等号反例依赖现有裁剪框。它不否定从同一读数直接译出算术标签的可能性。以下补强下界与精度界，再给一套统一的独立证明。
+
+1. §2 说明严格下侧与等号的两张反例表都可以有**相同总副本数**，新增实坐标各自成正负对。等号甚至可沿 $q/T$ 有限且趋于一个固定正常数的子列构造。
+2. §§3–5 证明在任意严格上侧 $2\pi R\delta&gt;1$，原定理一输入精度中的指数常数可选为**绝对常数**，例如 $2^{-2^{40}n}$ 足够。这里要求的外侧拟合半径倍数只需 $O((2\delta-1/(\pi R))^{-1})$。这些巨大常数仅用于闭合不等式。
+3. §6 证明保留较低的原精度 $2^{-2s}$ 时，可取 **$R=O(\delta^{-1})$**，与改写后的原稿 §9 同阶。这里不用构造好点子集上的分段线性插值权，改对全部点同时做交叉比较，并用二进制 Toeplitz 抽样族。由于原稿在 $2\pi R\delta\le1$ 的反例可以适应任意固定精度指数，按 $\delta\downarrow0$ 比较，固定 $2^{-2s}$ 模型的所需倍数阶已经吻合。未确定这个模型的最佳乘法常数。
+
+上述两个上界仍用全滑窗承诺，对每组固定参数维持原稿 (3) 的位操作与存储阶。所用固定参数可很大。全文只给解析与算法证明，不声称已作高表数值验收。
+
+## 1　独立复核
+
+### 1.1　严格上侧
+
+原稿 §2 取 $p&gt;1/2-\delta$，$a&gt;\pi p$，$\sigma&gt;1/R$，$\tau=a+\sigma$。能同时要求 $\tau&lt;\pi(1-p)$ 当且仅当 $2\pi R\delta&gt;1$。把坏点掩码在每侧每块补到同一整数质量 $b=\lfloor pn\rfloor$ 后，半轴部分和误差至多 $\min(j,n)$，在截断点 $H$ 恰为 0。比较 $\log|1-\zeta/t|$ 的导数时，从 $1$ 至 $n$ 用 $1/t+1/n$，从 $n$ 至 $6r$ 用 $1/t+1/|t-\zeta|$，再用 $6r/t^2$，两侧共 $O(n\log(2K))$。虚部向外推 $n$ 只增大实零点的各因子模。均匀部分按正负配对后，尾损失 $\le2|\zeta|^2/H&lt;n$，正弦乘积的主项确为 $\pi|\Im\zeta|$ 而非其两倍。
+
+§3 以 $w/r$ 为幂基，半径 $2r$ 上的 $e^{8r}$ 乘 $2^{-512r}$ 小于 $e^{-340r}$。比较对在坏点同时为零，限幅后截断误差足够。外圈范数经 Parseval 使系数范数至多 $e^{cr+4B}$，故在好点用 $|Q|\le e^{3r}$ 与 $2^{-250r}$ 有足够的余量。对 $2r+1$ 个整数点的 Lagrange 多项式，一项在盘上至多 $(2e)^{2r}$，总放大不足抵消 $e^{-65r}$ 的小量。精确改零后，弧上的增长贡献为 $(2/\pi)\tau r+O(B)$，好点的 Blaschke 损失至少 $2(1-p)r-O(B)$。两项相减恰给上述门槛。每个计数区间均可舍去尾块、0 及端点，原文 $4n$ 的损失足够。
+
+§4 的内圈项至关重要，不能由外圈幂基系数界直接代替。若删去 $m$ 点，将 $Q$ 向 0 插值，权绝对和至多 $(2e)^m$，半径 $4n$ 的余项至多 $2e^{4B}3^{-m}$，矛盾。因而至少 $m+2$ 个点可用。对通过点上的商，先控制 $\widehat P-\widehat Q f$ 再除以实用门槛，避免在小分母上重复放大。取任意 $m$ 个通过点即可在整个实区间 $[-n,n]$ 回填，目标不必限于整数格。
+
+§5 的外圈矩阵由 $e^{-2cr|\sin t|}$ 的偶性得实对称 Fourier 系数。奇数频率分量为零，半圈积分公式也会直接给出这一点。权的有限级数截断、逐项积分和定长舍入只需 $O(r)$ 工作位。正规矩阵的最小特征值至少 $e^{-2\tau r}$，先舍入到足够小的 Hermitian 扰动再乘二幂，才调用 Schur 更新。所需工作位与原始读数位数可以不同。覆盖后原稿 (3) 的成本成立。
+
+### 1.2　较低精度两种算法
+
+原稿 §6 在每组上取一个不同的首一分母。至少一组满足局部坏点比例，真比较对可用，其余组只需提供受门槛约束的候选。通过者的验证点与整块真好点相交至少 $2\delta&#x27;n$，比所需的 $l$ 个多。按整块间距计算的 $(4s)^{l-1}/(l-1)!$ 确为 $\le e^{10g}$，可用 $s/g\le1024$ 与 $h!\ge(h/e)^h$。只有这一方案不依赖多组相邻滑窗。
+
+更新后的 §9.2 在全部 $2KJ$ 组使用不同组号，任一长 $g$ 的整数窗口的方差不超过 $2g^2/J$。稀疏起点并集界 $600K\cdot128/(J\xi^3)&lt;1$，移窗损失 $1+\xi g/128$ 和删去的 $4J+1$ 由 $g\ge1000J/\xi$ 吸收。延长到外侧的好点也保持间距及数量界。成功抽样确实使每个实平移同时适用。
+
+§9.3 的好点型按模 $b$ 分列，每列的相邻间距不超过 $g$。帽函数积分乘 $c/b=1/g$ 就给 $\lambda_i$，且 $\lambda_i\le1$，因此取整后是好点子集。分段线性积分余项对每段按二阶导数的测度总变差控制，端点原子至多重复一次。坏点型按居中平均消去一次项，故式 (16a) 的 $2g^2$ 倍界足够。对光滑对数差，二阶导数总模 $\le2\pi/g$，一阶导数绝对积分为 $O(1+\log K)$。从光滑比值回到离散乘积时，分母平滑损失按每侧至多两列计为 $2\pi g$，而好点型从 $v$ 自身略掉的光滑项非负。尾部须将均匀积分正负配对，差测度可按有界区间差分部积分，式 (16b) 的 $1000g$ 有余量。中央计数用平滑正部的二阶导数测度，其中两端跳跃之和不超过 $2/r$。式 (16c) 及 §9.4 代回圆盘估计时均无需再付 $g\log K$。抽中点上的额外分母罚项控制了好读数误差，第二套乘积的指数增长超额 $\pi b/g-\tau\le5\xi$ 可由拟合残差支付。
+
+§9.5 对二次验证的两条保证可同时成立。真函数在归一化幂基下的导数权费用 $\le\sqrt2 e^{5q+\sigma g}\sigma^h$，近似多项式的附加量按半径 $2g$ 的 Cauchy 系数上界求和。验证时只需 $\xi g$ 量级的真实交点，余项 $2(16e\sigma/\xi)^h\le e^{-2h}$ 足够。真实交点数量一般不足以重建任意 $m$ 次多项式，故高阶导数约束不能略去。实现 (20) 时按有向舍入证明通过，精确等号而未能确证时可舍弃，成功抽样有严格余量。
+
+### 1.3　上游接口
+
+先固定 整批稿 所需 $C_*$，再定本文块长和输入精度，最后增大 $C_0$ 使所有拟合块落在给出的细格范围内。由 $q/N=O(1/T+C_0^{-2})$，对任何已定的半径倍数均可办到。恢复 $D_R(Rj)$ 后只取每个位置的一份固定值供首段和后段共用。原表的匹配误差、独立时间样本误差、数值算法工作位数是三项不同的预算。由已裁剪有理表计算高精度读数时，潜在的 $D_R$ 即按这份固定有理表定义，不需要另求更高精度真根。异源采样情形则仍须对同一张潜在表满足滑窗误差。$|j|\le3N/2$ 的恢复范围足够覆盖所有非零测试窗，见 1% 复核稿 §1.1。
+
+## 2　下界复核及同副本数、对称增补
+
+设 $\alpha=1/(\pi R)$，$b_0=\lfloor(1/2-\delta)n\rfloor$。原稿的混合条件是每个长 $n$ 的窗口至少有 $n-2b_0$ 个共同点。对其余位置在全表上交替选两来源，任一窗口恰截取交替列的连续一段，长至多 $2b_0$，故对两个模型都满足承诺。$n-2b_0&lt;2\delta n+2$。原稿 §7.1 的二次幂因子有互不相交的根集，次数恰为 $l$，且二进制子集和保证系数是 0 或 1。实频坐标范围与 $T+1$ 相容。下界指同一组输入可对应不同时间真值，未主张它们来自不同的算术标签。
+
+下述变式可同时固定副本总数并要求新增坐标成正负对。令 $P$ 为二幂，$l&lt;P$ 且 $l\equiv3\bmod4$，写 $l=\sum_{j\in J}2^j$，取
+$$
+       A_2(Z)=(1-Z)(1-Z^2)
+                    \prod_{\substack{j\in J\\ j\ge2}}(1+Z^{2^j}).
+$$
+全部系数为 $0,\pm1$，$A_2(1)=0$，而 $Z^l A_2(1/Z)=A_2(Z)$。将正系数位置与负系数位置分别按原稿 (14) 加到两张相同底表上。于是两张表的增补数相同，每张表新增实点各自成正负对，且无 0 坐标。两个减号因子在 1 处重复一次，故在细格一个周期的 $P$ 个余类中恰有 $l-1$ 个共同位置。设 $P&#x27;=P/\gcd(P,R)$。若 $l&lt;P&#x27;$，则离散正交给
+$$
+       \frac1{P&#x27;}\sum_{j=0}^{P&#x27;-1}|A_2(e^{2\pi i Rj/P})|^2
+                           =\sum_m |[Z^m]A_2|^2\ge4 .
+$$
+中心化的相位模为 1，所以有某个非零粗格位置差至少 2。只要 $l/P&lt;1/R$ 即可，以下均满足。分离位置落在目标内段，足够精确的对称有理化保留差至少 1。
+
+严格下侧 $2\delta&lt;\alpha$ 时，取固定足够大的 $P$ 与 $l$，使 $2\delta&lt;(l-1)/P&lt;l/P&lt;\alpha$。任一长 $n$ 的块由完整周期给出 $(l-1)\lfloor n/P\rfloor&gt;2\delta n+2$ 个共同点，结论成立。$\delta=0$ 也可照用。
+
+等号时，不必令 $q/T\to\infty$。取 $T=2^d$，固定二幂 $C\ge64\pi R$，$P=CT$。令 $\tilde\ell=2d+\lg C$，取
+$$
+          X=T(P-\tilde\ell).
+$$
+对充分大 $d$，$2^{\tilde\ell-1}&lt;X&lt;2^{\tilde\ell}$，$\ell=\tilde\ell$，故 $q=P$，$q/T=C$，$n=2AP+1$。$T/\sqrt{X/L}\to\infty$，额外要求的任意固定倍数 $n=O(RN)$ 也有余量。选 $l\equiv3\bmod4$ 满足
+$$
+       \alpha+\frac{1}{4\pi RT}
+          \ \le\ \frac lP
+          \ \le\ \alpha+\frac{1}{2\pi RT} .
+$$
+允许的 $l$ 区间长至少 16，可选。新增实频绝对值至多 $T+1/2$，且 $(l-1)-\alpha P\ge15$。于是每窗至少有 $2A(l-1)&gt;\alpha n+2$ 个共同点。$P=O_R(T)=o(TL)$，所以新增支撑与副本数相容，$P&#x27;&lt;3N/2$。按所需精度有理化，两个候选在共同点只差所给精度的任意小固定比例。新增的坐标舍入误差在全格放大至多 $2\ell P$ 倍，故仍可用 $O(q)$ 位。这里仍用了未配点可到 $T+1$，没有解决强制 $|\Re z|\le T$ 时的等号。
+
+## 3　一个滑窗乘积估计
+
+原稿的 $g\log K$ 来自对分块部分和的最坏估计。全滑窗提供更强的局部信息。本节使用每个坏点附近的对称平均，令一阶偏差相消，去掉这个对数。
+
+取整数 $g,K\ge100$，$r=Kg,\ H=64K^2g$，固定 $J\ge1$。假定 $g$ 足够大使 $\log(2HJ)\le g$。每个整数单元 $(j,j+1)$，$-r\le j&lt;r$，选一个点 $v_j$，其离单元两端至少 $1/(2J)$。记 $V$ 为这些点，$E\subset V$ 为坏点集合。设每个长度 $g$ 的实区间中坏点数至多 $pg$，$0&lt;p&lt;1/2$。令 $B=1000g$。
+
+**引理 1。** 存在多项式 $\Pi$，满足 $\Pi(0)=1$，每个 $v\in E$ 都有 $\Pi(v)=0$，并且
+$$
+          \log|\Pi(w)|\le \pi p |\Im w|+B
+                               \qquad (|w|\le2r).                 \tag{21}
+$$
+只构造比较函数，算法不需要知道 $E$。其次数不受拟合次数限制。
+
+**证明。** 用计数测度 $\mu=\sum_{v\in E}\delta_v$，及以 $g$ 为长度的对称均匀平均
+$$
+       d\bar\mu(t)=\lambda(t)\,dt,\qquad
+       \lambda(t)=\frac1g\mu([t-g/2,t+g/2])\le p.
+$$
+定义缺额密度 $\rho(t)=p-\lambda(t)\ge0$。在 $[1,H]$ 和 $[-H,-1]$ 各自从内向外累积 $\rho(t)dt$，每满一单位放一个点。相应计数测度 $\nu$ 在每侧的累积量与连续缺额之差至多 1。取
+$$
+                 \Pi(w)=\prod_{u\in\mu+\nu}(1-w/u),
+$$
+乘积按重数计。没有分母为 0 的项。
+
+令 $\zeta$ 为将 $w$ 的虚部向外推 $g$ 后的点，$|\zeta|\le3r$，$|\Im\zeta|\ge g$。每一因子的模均不减。写 $G(t)=\log|1-\zeta/t|$。由于 $\bar\mu$ 的全部支撑在 $[-H,H]$ 内，
+$$
+ \int G\,d(\mu+\nu)
+   = p\int_{-H}^H G(t)\,dt
+         +\int G\,d(\mu-\bar\mu)
+         +\int_{-H}^H G(t)(d\nu(t)-\rho(t)dt).                    \tag{22}
+$$
+
+先记一个积分恒等式。对 $|\zeta|\le H/2$，
+$$
+        \left|\int_{-H}^H \log|1-\zeta/t|\,dt-\pi|\Im\zeta|\right|
+                                        \le 2|\zeta|^2/H .         \tag{23}
+$$
+对称积分的极限为 $\pi|\Im\zeta|$。例如取 $\beta=|\Im\zeta|$，对 $\log|t-\zeta|$ 平移后代入原函数 $x\log\sqrt{x^2+\beta^2}-x+\beta\arctan(x/\beta)$，再减去 $\log|t|$ 的积分并令上限趋于无穷即可。两侧尾项配对后是 $\log|1-\zeta^2/t^2|$，模至多 $2|\zeta|^2/t^2$，即得 (23)。此处 $2|\zeta|^2/H&lt;g$。
+
+(22) 的第二项分两部分估计。对于 $G_1(t)=\log|t-\zeta|$，任一 $v\in E$ 上的点值与对称平均之差至多 $g^2/(6|v-\zeta|^2)$。确实半径 $g/2$ 内有 $|G_1&#x27;&#x27;|\le4/|v-\zeta|^2$，且一次项平均为零。按 $|v-\Re\zeta|$ 每 $g$ 一带求和，每带至多 $2g+4$ 点，故总差小于 $10g$。对于 $G_2(t)=-\log|t|$，$|v|\ge g$ 时同理总差小于 $10g$。若 $|v|&lt;g$，只需上界
+$$
+     G_2(v)-\frac1g\int_{-g/2}^{g/2}G_2(v+t)\,dt
+                       \le\log(1+g/(2|v|)).
+$$
+相加至多 $2\log(1+Jg)+2\log\binom{2g}{g}$。这一估计只在靠近 0 的 $O(g)$ 个点用绝对的一阶界，远端用二阶平均，避免出现 $g\log K$。
+
+(22) 末项在 $[-1,1]$ 上非正。其余两侧按累积误差分部积分，损失不超过 $2+2\log H+4\operatorname{arsinh}(2H/g)$，因为 $|G&#x27;|\le1/|t|+1/|t-\zeta|$，$|G(\pm H)|\le1$。结合 (23) 和虚部平移的 $\pi p g$ 即得 (21)。证毕。
+
+**引理 2。** 对每个 $v\in V$ 有多项式 $L_v$，在 $V$ 上只于 $v$ 取 1，在其他点取 0，且
+$$
+           \log|L_v(w)|\le \pi|\Im w|+B\qquad (|w|\le r).         \tag{24}
+$$
+把 $V$ 在两侧每个新单元都按中点延长，得 $V_\infty$。取
+$$
+          L_v(w)=\prod_{\substack{x\in V_\infty\\ 0&lt;|x-v|\le H}}
+                          (1-(w-v)/(x-v)).
+$$
+与引理 1 同样把 $w-v$ 的虚部向外推 $g$，记为 $\zeta$。以 $v$ 为原点，两侧各自至距离 $t$ 的计数与 $t$ 之差至多 2。距原点至少 $1/J$。在 $[1/J,H]$ 及反射区间，分部积分给与连续积分之差 $\le 20(1+\log(2HJ))$，可直接用上一证明的导数界，并把下端点的 $\log|1-\zeta J|$ 也计入。漏掉的 $|t|&lt;1/J$ 上 $G\ge0$。用 (23) 即得 (24)。引理 2 只用每个整数单元有且仅有一个点。没有对好点单独构造高密度插值式。
+
+**引理 3。** 在半径 $r$ 的盘内，$V$ 的 Blaschke 乘积对 $|z|\le4g$ 有
+$$
+ \sum_{v\in V}\log\left|\frac{1-vz/r^2}{(z-v)/r}\right|
+                                  \ge 2r-B .                      \tag{25}
+$$
+分子贡献至少 $2r\log(1-4/K)\ge-10g$。把 $z$ 的虚部向外推 $g$ 得 $\zeta$，则分母取负对数的贡献至少 $\sum_v\log(r/|\zeta-v|)$。每单元一点，和式与积分的差至多 $\int_{-r}^r dt/|t-\zeta|\le2\operatorname{arsinh}(2K)$。用 $\int_{-r}^r\log(r/|t|)dt=2r$ 以及把 (23) 的 $H$ 换成 $r$，积分至少 $2r-5\pi g-50g^2/r$。这给出 (25)，对中央复盘而不只实直径成立。
+
+## 4　交叉乘积与整个中央区间的精度
+
+设 $V,E$ 如 §3，且对固定 $a&gt;\pi p,\ \sigma&gt;0$，
+$$
+      \tau=a+\sigma,\qquad \Lambda=2a+\sigma,\qquad
+                         \gamma=1-\Lambda/\pi&gt;0.
+$$
+这里 $\Lambda$ 只表示一个增长指数。取整数 $u_0$ 使
+$$
+          10^{8}g\le u_0\le (10^{8}+2)g,\qquad
+                      u_0/2\le\gamma r\le2u_0 .                  \tag{26}
+$$
+假定真函数 $f$ 在 $|w|\le2r$ 解析，$|f(w)|\le e^{3g+\sigma|\Im w|}$。限幅后样本 $y(v)$ 在好点有 $|y(v)-f(v)|\le e^{-6000u_0}$，全部样本模至多 $2^{10g}$。以下算法不使用坏点集。
+
+### 4.1　正定拟合
+
+按原稿 §9.4，用 $d=512r$，幂基 $(w/r)^j$，$Q(0)=1$，求
+$$
+ \|P\|_\tau^2+\|Q\|_a^2+\|Q\|_{\rm in}^2
+       +\sum_{v\in V}|Q(v)|^2
+       +2^{200u_0}\sum_{v\in V}|P(v)-y(v)Q(v)|^2                   \tag{27}
+$$
+至真实目标差 1。范数同原稿 §3.1，内圈半径改为 $8g$。取 $\Pi,\Pi f$ 的 Taylor 截断为比较对，用 (21) 及 $|\Pi(v)|\le e^B$，在 $2r$ 盘模至多 $e^{8r}$，截断误差在 $r$ 盘至多 $e^{-340r}$。由于 $u_0\le2r$，罚项放大后仍可忽略。比较对的目标值至多 $e^{6B}$，故实际解满足
+$$
+      \|P\|_\tau,\ \|Q\|_a,\ \|Q\|_{\rm in},\
+                        \max_{v\in V}|Q(v)|\le e^{4B}.
+$$
+令 $F=P-Qf$，则 $\|F\|_\tau\le e^{5B}$，好点 $|F(v)|\le e^{-65u_0}$。
+
+### 4.2　把全部节点同时变成零点
+
+令 $G=\Pi F$。在坏点 $\Pi$ 为零，所以在全部节点 $|G(v)|\le e^{B-65u_0}$，且 $\|G\|_\Lambda\le e^{6B}$。这里多付一次 $a$，换得可在整个近整数格上做第二次插值，Blaschke 项也用全格密度 1。构造仅作证明的
+$$
+               W(w)=\sum_{v\in V} G(v)L_v(w),\qquad Z=G-W.
+$$
+由引理 2 与 $\pi-\Lambda=\pi\gamma$，
+$$
+  \sup_{|w|\le r}|W(w)| e^{-\Lambda|\Im w|}
+         \le 2r\, e^{2B-65u_0+\pi\gamma r}\le e^{-58u_0}.          \tag{28}
+$$
+这里 $\log(2r)\le g$。$Z$ 在全部 $v\in V$ 为零，$\|Z\|_\Lambda\le e^{7B}$。取 $|z|\le4g$，Poisson 核最大值 $\le1+12/K$。对去掉全部 Blaschke 因子后的函数作对数模的 Poisson 估计，与原稿 (10) 一致。由引理 3 得
+$$
+ \log|Z(z)|\le 7B+\tfrac12\log(1+12/K)
+              +(1+12/K)\frac{2\Lambda r}{\pi}-2r+B
+           \le 9B-2\gamma r .
+$$
+由 (28) 还原 $G$，故在整个 $4g$ 盘 $\log|G|\le-\gamma r$。有边界零点可按原稿先作正则化，或取对数模的可积极限。
+
+最后需**去掉真实比较乘子**，不能假定它在中央区间不小。由 $\Pi(0)=1$，$\log|\Pi|$ 在 $4g$ 圆上的均值至少为 0，逐点至多 $B+4\pi p g\le2B$，所以其负部的平均至多 $2B$。在 $|x|\le g$，从 $4g$ 圆看 Poisson 核至多 $5/3$。对解析函数 $F$ 作 Poisson 上界，在边界几乎处处用 $\log|F|=\log|G|-\log|\Pi|$，得到
+$$
+              \sup_{|x|\le g}|P(x)-Q(x)f(x)|
+                      \le e^{-\gamma r+4B}\le e^{-0.9\gamma r}.   \tag{29}
+$$
+这个论证允许 $\Pi$ 在所求位置恰为零。若 $G$ 恒为零，由 $\Pi(0)=1$ 直接有 $F$ 恒为零。
+
+### 4.3　算法最后读取的函数
+
+置 $m=100B$，仍按原稿 §4 在 $x_j=jg/m,\ |j|\le m$ 计算 $P,Q$。由 (26)，(29) 足以代替原稿 (11)。用内圈项和 $2^{-10m}$ 门槛，至少 $m+2$ 个点可用，任意 $m$ 个的比值精度可取 $e^{-60m}$。实区间重插值可恢复 $|x|\le g$ 至 $e^{-m/2}$。若另需验证未知候选，把这些比值作插值多项式 $U$，按幂基 $(w/g)^j$ 保存系数至 $2^{-100r}$。在 $2g$ 盘有
+$$
+                      \sup_{|w|\le2g}|U-f|\le e^{-0.6m}            \tag{30}
+$$
+只要 $\sigma\le2$，因为权模和至多 $(6e)^m$，$8g$ 圆的余项至多 $(4/3)e^{19g}(3/7)^m$。所有矩阵及回填操作均按原稿 §§5、9.6 实现，工作位 $O(r)$。
+
+## 5　任意严格上侧用统一的输入精度指数
+
+设 $\eta_0=2\delta-1/(\pi R)&gt;0$。先取有理数 $p&gt;1/2-\delta,\ a&gt;\pi p,\ 2&gt;\sigma&gt;1/R$，使
+$$
+                   \eta_0/2&lt;\gamma=1-(2a+\sigma)/\pi&lt;\eta_0 .
+$$
+取 $g=n,\ J=1,\ u_0=10^{8}g$，取固定整数 $K$ 使 $10^{8}\le K\gamma\le10^{8}+2$。可用有理上下界选取，$K=O(1/\eta_0)$。令 $r=Kg$，先定 $A$ 再增大 $C_0$ 使 $r\le RN/8$。用中心 $k_0$ 覆盖全部目标，每个中心的拟合点为
+$$
+            v_j=j+1/2,\qquad -r\le j&lt;r,\qquad
+                  f(w)=D_R(k_0-1/2+w).
+$$
+这里 $D_R$ 用观测表的有限指数和作整函数延拓。各拟合点对应输入整数格 $k_0+j$，在每个实长 $g$ 的区间内至多 $p_0 n+1\le pg$ 个坏点，$p_0=1/2-\delta$。块边缘可向输入内延长。$|w|\le2r$ 上满足 §4 的增长界，因 $(T+1)/(RT)&lt;\sigma$ 且表长和虚部增长费用至多 $e^{O(\ell)}$。适当增大 $A$ 即够。
+
+输入误差取 $2^{-2^{40} n}$，按同等精度再舍入，仍有 $2^{1-2^{40}n}\le e^{-6000u_0}$。因此 §§3–4 直接恢复中央点，包括半整数坐标对应的原始时间格，误差至多 $e^{-m/2}$，符合任意预定的 $e^{-C_*q}$。这个指数常数不依赖离临界的距离。$K$、计算工作位及 $C_0$ 仍可随距离变化。每块 $O(r^5)$ 位操作及 $O(r^3)$ 位存储，块数 $O(RN/n)$，满足原稿 (3)。
+
+## 6　保留 $2^{-2s}$，使加密倍数只按 $1/\delta$ 增长
+
+本节用固定的稀疏间距把每个拟合点可支付的误差指数提高。选择在每个整数单元留一个点，每个单元都保留，允许相邻点间隔小至一个固定常数。抽样要求同时控制滑窗而非仅控制不交块。
+
+### 6.1　参数
+
+取二进有理数 $\xi\in[\delta/2,\delta)$。令
+$$
+ \begin{gathered}
+ p=1/2-\xi/2,\quad R_1=\lceil2000/\xi\rceil,\quad
+ \sigma=\xi/1000,\quad \pi p&lt;a&lt;\pi p+\xi/1000,\quad a\in\mathbb Q,\\
+ \gamma=1-(2a+\sigma)/\pi\in[0.99\xi,\xi],\qquad
+ K=\lceil10^{8}/\xi\rceil,\quad J=2^{40},\quad R=J R_1,\\
+ g=2s/J,\quad u_0=10^{8}g,\quad r=Kg,\quad B=1000g,\quad
+                   m=100B,\quad h=\lfloor\xi g\rfloor .
+ \end{gathered}
+$$
+取 $A$ 为 $J$ 的充分大倍数使 $g$ 为整数，$g\ge200(C_*+1)q/\xi$。取 $X$ 足够大使 $g\ge U_0=\lceil10^8 K/\xi^3\rceil$ 且 $\log(2HJ)\le g$，$H=64K^2g$。再增大 $C_0$ 使 $Jr\le RN/8$。各门槛可按固定参数先设定，最后统一取 $X$ 充分大。
+
+中央块以整数 $k_0$ 为中心，覆盖 $k_0-s,\ldots,k_0+s$。各中心可按间距 $n$ 预定。稀疏坐标及真函数取
+$$
+        w=(k-k_0+1/2)/J,\qquad f(w)=D_R(k_0-1/2+Jw).
+$$
+每个单元 $(j,j+1)$ 含 $J$ 个位置 $j+(t+1/2)/J$，$0\le t&lt;J$。所有点均离边界至少 $1/(2J)$。因为 $|z|/(R_1T)\le\sigma$，在 $|w|\le2r$ 上有 $|f(w)|\le e^{5q+\sigma|\Im w|}$，实轴 $|w|\le g$ 上有 $|f^{(u)}(w)|\le e^{5q}\sigma^u$。严格地说，前一式将所有单项的绝对值相加也成立。表长对数为 $O(\ell)$，具体当 $X$ 充分大时表长 $\le X^2$，实轴平移只付 $e^{2\ell}$，所以 $5q$ 足够。$5q\le h/10$。限幅和舍入后，好点误差至多 $2^{1-2s}=2^{1-Jg}\le e^{-6000u_0}$。(26) 成立。
+
+### 6.2　确定性地抽出滑窗可用的一组
+
+把 $-r,\ldots,r-1$ 编号的单元顺序分组，每组 $\lceil g/U_0\rceil$ 个，末组可短，同组共用一个相对位置 $t$。总组数 $d\le2K U_0+1$。只需一个将这些组号映到 $0,\ldots,J-1$ 的有限族，使均匀选族中一员时，各组号所用的位置均匀且两两独立。
+
+这里给出不需寻找素数的构造。令 $d_0=\lceil\lg d\rceil$，用长度 $d_0$ 的二进制向量表示组号。在 $\mathbb F_2$ 上，取均匀的 $40\times d_0$ Toeplitz 矩阵 $M$，即每条对角线使用一枚独立随机比特，另取独立均匀的 40 位列 $b$。将 $Mu+b$ 视作组号 $u$ 的位置整数。对非零 $z$，$Mz$ 的 40 个输出线性形式独立，因为沿 $z$ 第一个非零分量逐行取对角线变量给出三角主元。故不同组号的差均匀，又由独立的 $b$ 得两两独立。枚举所有 $2^{d_0+79}=O(d)$ 种选择即为确定性算法。这里的绝对常数极大。
+
+考虑连续 $g$ 个单元，共含 $Jg=n-1$ 个细格位置，延长一格可用滑窗上界。所选坏点数的期望至多
+$$
+          p_0 (Jg+1)/J\le(p_0+\xi/32)g .
+$$
+各组独立到二阶，方差至多所有相交组长平方和，即至多 $2g^2/U_0$。只测试每隔 $\lfloor\xi g/32\rfloor$ 个单元起始的一批长 $g$ 的滑窗，末端补入最后一窗，总数至多 $128K/\xi+2$。一窗坏数超过 $(p_0+\xi/8)g$ 的概率至多 $512/(U_0\xi^2)$。对全部测试窗取并仍小于 1。因此枚举中有一员使每个测试窗都达标。任意其他整单元窗口和最近测试窗相差至多 $\xi g/32$ 个新点。任意长度 $g$ 的实区间至多再多触及一个单元，边缘可向内延长。故这一员的所有实长 $g$ 区间均有
+$$
+         \#\{\text{所选坏点}\}\le(p_0+\xi/8+\xi/32)g+1
+                                 \le(p_0+\xi/4)g\le pg .
+$$
+称它为成功抽样。算法不需要识别它。
+
+### 6.3　候选验证
+
+每个抽样按 §§3–4 运行。若拟合系数超过 $2^{20r}$ 或通过分母门槛的点不足 $m$，跳过此候选。成功者由 (27) 及 Parseval 不会被跳过。依 §4.3 得插值多项式 $U(w)=\sum_{j&lt;m}u_j(w/g)^j$，保存其舍入后的系数。沿用原稿 §9.5 两项验证，在中央原始 $n$ 点中至少 $\lceil(1-p)n\rceil$ 个有
+$$
+       |\widehat U(w)-y(w)|\le 2^{-\lfloor m/2\rfloor},
+$$
+且
+$$
+       \sum_{h\le j&lt;m} (j)_h\,g^{-h}
+                        (|\Re u_j|+|\Im u_j|)\le(4\sigma)^h .       \tag{31}
+$$
+数值比较采用原稿同样的有理求值与有向舍入误差 $2^{-100r}$。采用半格平移后，中央验证点仍在 $[-g,g]$ 内，最小间距 $1/J$。
+
+成功抽样有 (30)，必通过第一项。真实函数的 Taylor 系数在第二项的总贡献至多 $\sqrt2 e^{5q+\sigma g}\sigma^h\le(2\sigma)^h$。由 (30) 在 $2g$ 圆上的估计，系数差贡献至多 $2\sqrt2 e^{-0.6m}h!g^{-h}=o((2\sigma)^h)$。故 (31) 有严格裕量。
+
+任何通过者与原始好点相交至少 $(1-p-p_0)n\ge\xi n$ 点。在其中任取 $h$ 个，$|U-f|\le3\cdot2^{-m/2}$。向整个 $[-g,g]$ 插值，权模和至多
+$$
+          \frac{(4Jg)^{h-1}}{(h-1)!}\le(12eJ/\xi)^h
+                              \le e^{30g}\le e^{m/100}.
+$$
+这里用 $\xi\le1/2$ 及 $J=2^{40}$。由 (31) 有 $|(U-f)^{(h)}|\le2(4\sigma)^h$，余项至多 $2(16e\sigma/\xi)^h\le e^{-2h}$。故任意通过者在中央块恢复误差 $\le e^{-h}\le e^{-C_*q}$。按固定顺序取首个通过者即可。
+
+### 6.4　复杂度及边界
+
+单次候选的拟合、阈值、插值与验证仍在 $O(r^5)$ 位操作、$O(r^3)$ 位存储内。因为 $J$ 固定，$n=O(r)$，辅助点数与原始验证点数都是 $O(r)$。矩阵组装、Hermitian 有理近似、正定求解及有向舍入沿用原稿 §§5、9.6。为计算抽样表，按组递推或直接对二进向量运算均在该预算内。覆盖块数 $O(RN/n)$，每块依次枚举 $O(KU_0)$ 个候选，总位操作 $O(KU_0 RN r^5/n)$，位存储 $O(RN n+r^3)$。对固定 $\delta$ 就是原稿 (3)，而 $R=2^{40}\lceil2000/\xi\rceil=O(1/\delta)$。若让 $\delta$ 随 $X$ 改变，必须保留所有明确参数条件，特别是 $g\ge U_0,\ Jr\le RN/8$，不能把隐藏常数视作统一。
+
+这一改进用到了**全滑窗**。只有彼此分离的单块比例上界时，§3 的对称平均未必低于目标密度，仍可用原稿 §6 的分组验证方案。此处确定的是固定 $2^{-2s}$ 时的加密倍数阶，以及允许更高精度时的精确门槛。强制所有未配坐标也满足 $|\Re z|\le T$ 的等号问题仍需另证。</p>
+<h2>Limitations</h2><p class="plain">内部独立复核及新加强，核查原 §§1–9。等号及下侧反例针对统一潜在时间序列恢复，若强制所有未配坐标在±T内仍需另证。保留原精度时的最佳常数未确定；不能将不同潜在表的混拼当作满足全滑窗条件。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-half-time-outliers-and-oversampling-threshold/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-half-time-outliers-and-oversampling-threshold/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:55:56Z">2026-12-28T10:55:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>28426db959562131680b82c0acbdf93de6f202149b8be0f9b56881d4f9e0052c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
