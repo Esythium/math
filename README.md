@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Joint Two&#45;Base Moment Growth and Finite Endpoint Tests](https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-two-base-moment-growth-and-finite-endpoint-tests/) · Research draft · Current · v1 · collatz &#183; finite&#45;certificates &#183; fourier&#45;moments
 - [Positive&#45;Density Thresholds&#44; Effectivity and a Single&#45;Curve Bound](https://esythium.github.io/math/research/arithmetic-observations/goldbach-positive-density-thresholds-and-explicit-single-curve/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
 - [Layered Risk Audit and Marked Poisson Approximation](https://esythium.github.io/math/research/arithmetic-observations/goldbach-layered-risk-audit-and-marked-poisson-approximation/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
 - [Residue Entropy beyond Fixed Prime Sets](https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-modulus-and-residue-entropy-audit/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Quadratic&#45;Gap Rigidity with Small Positive Uniform Upper Density](https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-gap-rigidity-small-positive-upper-density/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
 - [Local Spectral&#45;Gap Audit and Power&#45;Error Spacing Rigidity](https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-spectral-gap-audit-and-power-error-spacing/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
 - [Shifted Observation Windows and Target&#45;Height Risk Bounds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-shifted-depth-and-target-height-risk/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
-- [Translated&#45;Visit Audit and Moving Binary Digit Windows](https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/) · Research draft · Current · v1 · collatz &#183; fourier&#45;moments &#183; trajectory&#45;bounds
 
 <!-- research:end -->
 
