@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finite Endpoint Certificates and Bit Costs for Matrix Balancing · Esythium</title>
+<meta name="description" content="Current 为同表解码给解析误差的显式界、任意找到的终点的充分判决证书、有限次迭代收敛条件及首尾两个高度的早晚交接条件，保留保守的明确起效参数与有理实现。另给朴素首段矩阵求逆、梯度与滤波位操作的显式复杂度。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Finite Endpoint Certificates and Bit Costs for Matrix Balancing</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:10:40Z">2026-12-28T09:10:40Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">为同表解码给解析误差的显式界、任意找到的终点的充分判决证书、有限次迭代收敛条件及首尾两个高度的早晚交接条件，保留保守的明确起效参数与有理实现。另给朴素首段矩阵求逆、梯度与滤波位操作的显式复杂度。</p>
+<h2>Assumptions</h2><p class="plain">有界位长的有理复表、原部分匹配预算、相同观测及正文有限不等式；使用可读副本数上界给明确起效条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 同表解码的位复杂度复核与有限判决证书
+
+复核 谱流稿。沿用 受损谱稿、准多项式稿 和 径向平衡稿 的表与时间口径。$X,T$ 为整数，$X,T\ge2,\ L=\log X$，除 $\lg$ 外均用自然对数。
+
+**结论。** 在有界位长的有理输入承诺下，未发现阻断谱流稿式 (3)、早晚交接或多项式位操作的漏洞。输入位长与根表误差是不同的假设，须一并陈述。这里另给出一份全由有限不等式组成的充分证书。它有三个可以分开使用的部分。
+
+* §§1–2 从计重复表的误差预算直接上界全部平移样本的解析误差，常数显式。§5 的后段判据只检查交接后的首尾两个高度，并允许提前交接。§5.3 用一次正定有理线性求解代替每个后段标签的线性规划，判决误差预算不变。
+* §3 给谱流稿式 (3) 一个独立的、带干扰余量的有限证明。对任意找到的终点均能使用，不需先保证搜索必达终点。允许一般非对称核与有界的行交叠次数。
+* §4 给选择对数权、滤波及逐次纠正的有限收敛判据。§6 给出有理近似、证书执行方式和一组渐近可用的常数。参数保守，仅为明确可判定性。这份证书是新推导，未用高表跑算，也未把一份数值表与真实根的匹配承诺改成可由本算法自证的条件。
+
+## 1　输入、截断和双侧显式公式
+
+### 1.1　输入长度和错误计数
+
+真实表按重数给 $z_\rho=(\rho-1/2)/i$，$|\Re z_\rho|\le T$，正负高度都计。输入的每个坐标是有理复数。删除 $|\Re\widetilde z|&gt;T+1$ 或 $|\Im\widetilde z|&gt;1$ 的副本，剩余副本数记为 $P$。假设 $\eta\le1/2$，正确匹配不受删除影响。两侧未匹配部分分别按**相同坐标**合并后，支撑大小之和至多 $k$，一项普通替换可占两份。相同坐标的重数差只占一项。不能把多枚不同的错误坐标因足够接近就按一项处理。若从正高度补全负高度，匹配、误差和支撑预算在补完后计。
+
+定义 $B_{\rm in}=\lceil L+X/T+k\rceil$。关于 $X$ 的位复杂度要求原表共 $O(TL)$ 个副本，且各有理坐标的分子分母有 $X^{O(1)}$ 位。采用 $O(B_{\rm in})$ 位的整数与二进小数编码即可满足上游精度量级。若给的是任意长的原始串，复杂度须另计其输入长度。仅有 $|\widetilde z-z|\le\eta$ 并不给出字符串长度上界。可先统一舍入一次，更新 $\eta$，再固定同一表；舍入后旧坏坐标支撑不会增多。每次测量重新独立改变一枚坏坐标可能破坏低秩分解。
+
+### 1.2　公式中的实复转换
+
+查对 Guinand–Weil 显式公式，Lemma 4，第 9 页。这里用 $\widehat F(z)=\int F(t)e^{izt}\,dt$，对 $F\in C_c^2$ 将该引理中的 $h$ 取为 $\widehat F$。它整且在每一固定水平带上按 $O((1+|\Re z|)^{-2})$ 衰减，由两次分部积分即得。该引理的 Fourier 变换为 $2\pi F(2\pi x)$。若 $h$ 在实轴非实值，将其拆为 $(h(z)+\overline{h(\bar z)})/2$ 和 $(h(z)-\overline{h(\bar z)})/(2i)$ 两个整函数再复线性合并。于是
+$$
+ \begin{aligned}
+ B(F)&amp;=\sum_{j\ge2}\frac{\Lambda(j)}{\sqrt j}
+                           (F(\log j)+F(-\log j))
+          =M(F)-\sum_\rho\widehat F(z_\rho),\\
+ M(F)&amp;=\int F(t)(e^{t/2}+e^{-t/2})\,dt
+        +(\psi(1/4)-\log\pi) F(0)\\
+ &amp;\qquad+\int_0^\infty\frac{e^{-t/2}}{1-e^{-2t}}
+                            (2F(0)-F(t)-F(-t))\,dt .
+ \end{aligned}                                                    \tag{1}
+$$
+这里 $\psi=\Gamma&#x27;/\Gamma$。最后一项由 digamma 差值的积分表示和反演得出，变量代换为原 Gamma 积分变量等于 $2t$。本稿截断为 $C^3$ 分片多项式，括号在零点为 $O(t^2)$，延拓后一阶导数有界。早段必须保留 $F(0)$ 及其无穷尾。若在 $H$ 之外 $F(\pm t)=0$，$H&gt;0$，该项的剩余尾绝对值至多
+$$
+                   \frac{4|F(0)|e^{-H/2}}{1-e^{-2H}} .
+$$
+后段所有读数支撑严格在正时间，$F(0)=0$。即使真实双侧读数为实数，受损读数仍保留复数，避免错误项的秩变大。
+
+### 1.3　一个无需查表的单位带计数
+
+任意 $t\in\mathbb R$，高度 $[t,t+1]$ 的非平凡根计重数至多 $30\log(|t|+6)$。以 $s_0=2+i(t+1/2)$ 为中心，对 $f(s)=(s-1)\zeta(s)$ 用内半径 $21/10$、外半径 $5/2$ 的 Jensen 不等式。内盘覆盖要求的矩形，中心值模至少 $1/4$，因 $\sum_{n\ge2} n^{-2}\le1/4+1/2$。外盘满足 $\Re s\ge-1/2$。一次 Euler–Maclaurin 展开给
+$$
+ f(s)=1+(s-1)\left(\frac12+\frac{s}{12}
+       -\frac{s(s+1)}{2}\int_1^\infty
+                B_2(\{x\})x^{-s-2}\,dx\right),
+       \qquad |B_2(\{x\})|\le1/6 .
+$$
+故外盘上 $|f(s)|\le(|t|+6)^3$，除以 $\log(25/21)$ 得前述点数界。即使圆上有根也可以从内侧取极限。因而
+$$
+ \begin{split}
+         \#\{|\Im\rho|\le T\}&amp;\le60(T+1)\log(T+7),\\
+ \sum_{|\Im\rho|&gt;T}\frac1{|\Im\rho|^2}
+         &amp;\le J_T:=\frac{60}{T}(2\log(T+7)+4\log2).
+ \end{split}                                                     \tag{2}
+$$
+第二式把正负高度按 $[2^j T,2^{j+1} T)$ 分带，使用 $\log(2^{j+1}T+7)\le\log(T+7)+(j+1)\log2$。只用计数上界，不需要知道这些根的任何坐标。
+
+## 2　可计算的解析误差
+
+取 $0\le\theta\le1$ 偶，$|y|\le1/2$ 恒为 1，$|y|\ge1$ 为零，过渡段用
+$$
+   1-35v^4+84v^5-70v^6+20v^7,\qquad v=2|y|-1.
+$$
+则可取 $C_1&#x27;=5,\ C_2&#x27;=105$ 分别上界前两阶导数模。考虑核及平移
+$$
+ G(y)=\theta(y/w)e^{-Ty^2/w}
+           \int_{-T/4}^{T/4}e^{i\lambda y}\,d\nu(\lambda),\quad
+ \|\nu\|_{\rm TV}\le e^{A},\qquad F_u(t)=G(t-u),\quad |u|\le H .
+$$
+这里 $w&gt;0$，取同一核的所有平移。置
+$$
+ \begin{split}
+ J(w)&amp;=112\sqrt{T/w}+\frac{32C_1&#x27;}{w}
+                    +\frac{8 C_2&#x27;}{\sqrt T\,w^{3/2}},\\
+ \mathcal B(w,H,A)&amp;=
+  e^{A+H/2}J_T J(w)e^{-Tw/16}
+                 +2w(H+w)P e^{A+H+w}\eta .
+ \end{split}                                                     \tag{3}
+$$
+则用输入表构造的读数 $\widetilde B(F_u)$ 与真 $B(F_u)$ 之差，除掉一份含至多 $k$ 个频率的整指数和后，模不超过 $\mathcal B$。该式不含计算舍入，须另加。
+
+**证明。** 每个未匹配坐标单独贡献 $b_z\widehat G(z)e^{izu}$，其中 $b_z$ 为重数差。在早段 $u=(i-j)/T$ 时这是秩一矩阵，后段是同一格点上的指数序列。匹配部分对坐标求导，线段上 $|\Im z|\le1$，故导数模至多 $2w(H+w)e^{A+H+w}$。
+
+对尾根令 $\gamma=\Re z_\rho$，$|\gamma|&gt;T$。先固定 $\lambda$，有 $|\Re(z_\rho+\lambda)|\ge3|\gamma|/4$，$|\Im z_\rho|\le1/2$。全高斯变换的模至多
+$$
+  2\sqrt{w/T}\exp[-w\gamma^2/(8T)]
+        \le 32\sqrt{T/w}\,\gamma^{-2} e^{-Tw/16}.
+$$
+记 $a=T/w$。截去的高斯部分 $(1-\theta(y/w))e^{-ay^2}$ 仅在 $|y|\ge w/2$ 非零。此处 $ay^2\ge |y|$，所以
+$$
+      e^{-ay^2+|y|/2}\le e^{-Tw/16}e^{-ay^2/4}.
+$$
+二阶导数中的非指数部分按绝对值至多 $C_2&#x27;/w^2+4a C_1&#x27; |y|/w+4a^2y^2+2a$。乘 $e^{-ay^2/4}$ 后积分至多 $4C_2&#x27;/(w^2\sqrt a)+16C_1&#x27;/w+40\sqrt a$。对复频率 $z_\rho+\lambda$ 分部积分两次，另付 $2/\gamma^2$。两项合并恰得 $J(w)$。再付平移模 $e^{H/2}$，按 (2) 求和及对频率测度积分即得 (3)。
+
+只给高度时，仍需受损谱稿 §6 的附加承诺。若其中的良高度误差为 $\eta_{\rm h}$，小偏移上界为 $\Delta$，坏支撑另按该稿的 $k_0+|E|+|H_{\rm bad}|$ 计，则 (3) 中用 $\eta_{\rm h}$ 替代 $\eta$，再加
+$$
+        60(T+1)\log(T+7)\,w(H+w)^2 e^{A+H+w}\Delta^2 .
+$$
+这是投影真表到复真表之间成对抵消一阶项后的二阶余量。不能把未知实部当成无费用的对称化。
+
+## 3　首段的有限终点证书
+
+### 3.1　候选位置、核和数值口径
+
+取 $d_0=\lfloor(\lg X)/1000\rfloor$，$D=d_0\log2$，$Y=2^{9d_0}$。若要使用早段，要求 $d_0\ge1$。以 $4TD$ 的有理下近似再下取整得 $M$，要求 $4TD-2&lt;M\le4TD$，$N=2M+1$。因 $2M/T+D\le9D$，全部非零算术项的整数位置都不超过 $Y$。若 $d_0=0$，只在 §5 的直接后段证书通过时才用本方案。
+
+按谱流稿从小到大加入底，要求所有无序对的乘积互异，且不同底的正幂在 $[2,Y]$ 内不相等。若新数为素数 $p$，旧底都小于 $p$。新旧乘积冲突时要么约去公共的 $p$ 后只是相同一对，要么 $p$ 整除两个旧底的乘积，不可能。旧底的幂也不能为 $p$ 的正幂。因此贪心集合 $S$ 包含全部所需素数。此处确有整数乘法的辅助信息，不是把标签当成任意二进串。
+
+固定 $2\le n\le2^{d_0}$，只在 $n\in S$ 时做下列测试，假设 $a&lt;n$ 的所有标签已确认。取二幂有理数 $s_n$ 满足
+$$
+             \frac{\log n}{\sqrt n}\le s_n\le
+                             \frac{4\log n}{\sqrt n}.
+$$
+先取不超过真值两倍的有理上界，再取不小于它的最小二幂即可。实际读数为 $\widetilde B$ 减去候选算术量，再除以 $s_n$。对相同 $i-j$ 必须共用同一有理值。若除法前每格的累计计算误差至多 $\epsilon_{\rm num}$，则谱流稿 (2) 成立，改记
+$$
+ R=U+E+F,\qquad \operatorname{rank}E\le k,\qquad
+ \|F\|_F\le\varepsilon\sqrt N,\qquad
+ \varepsilon=\frac{\sqrt N}{s_n}\big(\mathcal B(D,2M/T,0)
+                                          +\epsilon_{\rm num}\big).
+                                                                 \tag{4}
+$$
+早段核用 $200$ 个区间均匀概率的卷积，频带半宽 $T/8$，故 $A=0$。$\epsilon_{\rm num}$ 可以取 $X^{-18}$，逐个算术底系数和几何读数做到绝对误差 $X^{-20}$ 仍有余量。式 (4) 对全体二元猜测统一。若实际底数或累计误差用别的上界，以下直接代入。
+
+平移指标可从 $-M,\ldots,M$ 改标为 $1,\ldots,N$。令每一个标签 $\gamma=(a,\ell,\sigma)$ 满足 $a\in S,\ a\ge n,\ a^\ell\le Y,\ \sigma\in\{\pm1\}$。记
+$$
+ c_\gamma=\frac{\log a}{s_n a^{\ell/2}},\qquad
+ x_\gamma=T\sigma\log(a^\ell),\qquad
+  |t_\gamma-x_\gamma|\le1,\quad t_\gamma\in\mathbb Z,\qquad
+ g_\gamma(v)=G((x_\gamma-t_\gamma-v)/T).
+$$
+最近整数可以对有理近似取整，负号作镜像。$U$ 为各标签 $c_\gamma g_\gamma(i-j-t_\gamma)$ 乘 $b_a^*-b_a$ 后求和。取带半径 $R_0\ge1$，如 $\lfloor T^{1/10}\rfloor$。要求
+$$
+     |t_\gamma-t_{\gamma&#x27;}|&gt;2R_0\quad(\gamma\ne\gamma&#x27;),\qquad
+                     TD\ge2,\qquad T/Y^2&gt;4 .                     \tag{5}
+$$
+这些条件可逐项直接检查。第一项渐近由 $\log(r+1)-\log r\ge1/(r+1)$ 和 $T/Y\gg R_0$ 得到。令 $U^0$ 只保留 $|i-j-t_\gamma|\le R_0$ 的各项。
+
+### 3.2　一般核的有限参数
+
+以下只用这些可由上界代入的量。
+
+* 最近线系数的绝对值为 $c_\gamma |g_\gamma(0)|$。记 $W$ 为所有 $c_\gamma$ 之和的上界，要求 $|g_\gamma(0)|\le1$，且当前正号一次项 $t_*=t_{(n,1,+)}$ 满足 $|t_*|&lt;N$，$(c_{(n,1,+)}|g_{(n,1,+)}(0)|)^2\ge d&gt;0$。
+* 记 $H_v$ 为各 $|g_\gamma(v)/g_\gamma(0)|$ 的共同上界，$H_\Sigma=\sum_{|v|\le R_0}H_v$ 可放大。取 $\beta$ 控制 $U-U^0$ 的每行及每列绝对和，故算子范数不超过 $\beta$。取 $B_q$ 控制 $U^0$ 中 $\ell&gt;q$ 部分的相同行列绝对和。上界要对任意标签子集及符号成立。
+* 对每个固定 $\ell,\sigma,v$，两条不同行在该组可能非零位置上，共有列的个数至多 $J$。本例 $J=1$。若有两个共有列，四个整数中心交错和为零，故四个原中心交错和模至多 4。由 (5) 两个整数乘积相等，消去同一幂次后由乘法 Sidon 得同行或同列，矛盾。
+
+谱流稿的核可直接用以下保守值。设
+$$
+ h_v=\begin{cases}
+     1,&amp; |v|\le1601,\\
+     (1600/(|v|-1))^{200},&amp;|v|&gt;1601 .
+ \end{cases}
+$$
+最近线上的值至少 $e^{-1/2}(1-1/(6\cdot1600^2))^{200}&gt;1/2$，故可用 $d=1/64$。又 $|g_\gamma(v)|\le h_v,\ \sum h_v\le3220$，从而可取
+$$
+ \begin{split}
+ H_v&amp;=2h_v,\qquad H_\Sigma\le6440,\qquad W=2Y\log Y/s_n,\\
+ \beta&amp;=W\min\{3220,\ 2(1600/R_0)^{200}(1+R_0/199)\},\\
+ B_q&amp;=3220\cdot72\cdot 2^{-(q-2)/2}\qquad(q\ge2).
+ \end{split}                                                     \tag{6}
+$$
+最后一式由 $\sum_{a\ge n}(\log a)a^{-3/2}\le9(\log n)/\sqrt n$、$\sum_{j\ge0}2^{-j/2}&lt;4$ 以及两个符号得到。前一和的界由首项加积分给出。$\beta$ 的上界也可用实际带尾的绝对和，$B_q$ 可只加实际出现的高次幂。只要这些有限参数仍满足以下条件，就可换核。非偶核要按实际读数定义 $g_\gamma$ 的符号，所有范数上界不变。
+
+### 3.3　任意找到的终点均可靠
+
+选 $A_0&gt;0$，正整数 $m$，要求 $W^2e^{-A_0}&lt;d,\ b_{\rm edge}:=m+2R_0&lt;N$。定义
+$$
+ \begin{split}
+ b_*&amp;=\frac{N-|t_*|}{2N}
+            -\frac{2 b_{\rm edge}(1+A_0)+m A_0}{N},\\
+ C_*&amp;=4(1+J)^{1/4}\sqrt d\,e^{A_0 R_0/(2m)}H_\Sigma+B_2 .
+ \end{split}
+$$
+对任意有理门槛 $\tau&gt;0$，以正惯性精确计算 $r=\#\{\sigma_j(R)&gt;\tau\}$。若
+$$
+ \boxed{\qquad d b_*&gt;
+           (\tau+\varepsilon+\beta)^2+C_*^2\sqrt{(r+k)/N},\qquad}    \tag{7}
+$$
+则当前位 $b_n$ 必准确。用 $\rho$ 替换 $r/N$ 检验更强的条件，就得到谱流稿 (3) 的有限版本。这同时给出了容许的总干扰上界
+$$
+       \varepsilon+\beta&lt;
+           \sqrt{d b_*-C_*^2\sqrt{(r+k)/N}}-\tau
+$$
+在右边有定义且为正时成立。还可把 $\tau$ 换成任意已证的 $\operatorname{dist}_F(R,\{\operatorname{rank}\le r\})/\sqrt N$ 上界，例如一份给定的有理低秩近似的直接误差。
+
+**证明。** 反设 $b_n\ne b_n^*$。把所有实际判错的最近线的系数模平方放入矩阵 $A_{ij}$，无最近线处为零。$A$ 为非负 Toeplitz 矩阵。对 $u_i,v_j\in[-A_0,0]$ 极小化
+$$
+            \sum A_{ij}e^{u_i+v_j}-d\left(\sum u_i+\sum v_j\right).
+$$
+设 $a_{ij}=A_{ij}e^{u_i+v_j}$。下端不活跃，每行和 $r_i$、列和 $s_j$ 不超过 $d$，对数权为负的行列达到 $d$。错误目标线上的每一格有 $r_i+s_j\ge d$，因为两权均为 1 时该格本身已达到 $d$。这些格行列两两不同，故总质量至少 $d(N-|t_*|)/2$。这里不要求左右权相同，也不需要 $A$ 对称。
+
+在 $1\le i\le N-m+1$ 取对数权的前向 $m$ 项平均 $\bar u_i,\bar v_i$。令内部集 $I=\{R_0+1,\ldots,N-m-R_0\}$，实际行列缩放分别取 $e^{\bar u_i/2},e^{\bar v_j/2}$，在 $I$ 外取零。缩放后最近线质量至少 $Ndb_*$。确实先删掉 $I$ 外的行列至多损失 $2b_{\rm edge}d$。用 $e^x\ge1+x$ 下估变化量，线性项换成全行列和时至多再付 $2 b_{\rm edge}d A_0$。又有
+$$
+  \sum_{i\in I}r_i(\bar u_i-u_i)\ge d\sum_{i\in I}(\bar u_i-u_i)
+                                        \ge -d m A_0/2
+$$
+及同样的列界。第一步用未饱和时 $u_i=0$，第二步按每次平移仅比较两端。加总即得。
+
+将同样缩放施于 $U^0$ 得 $Z$。带不相交，故 $\|Z\|_F^2\ge Ndb_*$。在未裁边的平均权定义域内，最近线行列模方和仍至多 $d$，这是因为每一格是相应 $m$ 个 $a_{i+h,j+h}$ 的几何平均。对同组偏移 $v$，把列换到 $j+v$ 或行换到 $i-v$，该位置在未裁边定义域内。平均对数权变化至多 $A_0 R_0/m$，故该组每行列模方和至多 $d\,e^{A_0 R_0/m}H_v^2$。若一个矩阵每行列模方和至多 $D_1$，每两条不同行至多 $J$ 个共有列，对行 Gram 矩阵的非对角项用 Cauchy 得四次迹至多 $(1+J)ND_1^2$。对一次和二次幂的四个符号、幂次组及偏移用四范数三角不等式，高幂用算子范数，遂得 $\|Z\|_{S_4}\le C_* N^{1/4}$。
+
+最后，由 (4)，缩放不增范数，$Z$ 离秩至多 $r+k$ 的矩阵的 Frobenius 距离至多 $(\tau+\varepsilon+\beta)\sqrt N$。所以后面的奇异值平方和至多 $N(\tau+\varepsilon+\beta)^2$，前 $r+k$ 个的平方和由 Cauchy 至多 $C_*^2\sqrt{N(r+k)}$。与 (7) 矛盾。此证与径向权族的离散化无关，故可单独用于复核终点。
+
+## 4　有限次迭代必到达终点的充分条件
+
+这一节可选。若已找到满足 (7) 的终点，验证当前位时完全不必使用本节。以下保留谱流稿的 $P(B),Q(B),\mathcal C(B)$，其中 $P(B),Q(B)$ 是矩阵，与输入副本数 $P$ 不同。
+
+设 (7) 对 $r/N=\rho$ 的上界成立，取 $0&lt;\lambda&lt;\delta&lt;1$，以及 $1\le R_0\le m&#x27;&lt;m\le N$。记 $Z_0\ge1$ 为全部猜测下的 $\|R\|_{\rm op},\|U\|_F$ 的共同上界。可用每个观测条目的有理模上界加每个底系数矩阵的对应绝对值再乘 $N$，并增大到 $NW$。要求 $e^{1-A_0} Z_0^2&lt;\min(\lambda,\delta)$。全部上界均可向不利方向放大，全部下界向不利方向缩小。
+
+### 4.1　一次平衡的可见量
+
+设猜测尚未通过终点，即 $r&gt;\rho N$。用谱流稿 §3 的 $f_R$ 求加性 1 以内的点，取 $m$ 次同步循环平移平均，并记 $B$ 为相应缩放后的 $R$，$S$ 为同权缩放后的 $U$。定义
+$$
+ \begin{aligned}
+ \Delta&amp;=1+2m\log(1+Z_0^2),&amp;
+       a&amp;=\Delta/(r_0N)+r_0,\qquad 0&lt;r_0&lt;1,\\
+ t_B&amp;=\min\left(\rho\lambda/4-a,\ 
+                   \frac{\rho}{2}\frac{\tau^2}{e^2+\tau^2}\right),\\
+ e_P&amp;=2k/N+2\varepsilon,\qquad
+       e_C=\sqrt{3k/N}+2\varepsilon .
+ \end{aligned}                                                    \tag{8}
+$$
+可取 $r_0$ 接近 $\sqrt{\Delta/N}$。对任意行集 $I$ 和列集 $J&#x27;$ 有
+$$
+ \begin{aligned}
+ \big(p_S(I)+q_S(J&#x27;)\big)/N
+        &amp;\le\lambda(|I|+|J&#x27;|)/N+2(a+e_P),\\
+ \operatorname{tr}P(S)/N&amp;\ge t_B-e_P,\\
+ \|\mathcal C(B)-\mathcal C(S)\|_F/\sqrt N&amp;\le e_C .
+ \end{aligned}                                                    \tag{9}
+$$
+
+理由如下。同步平移 $v$ 步至多改变 $v$ 行和 $v$ 列，秩至多 $2v$。两份矩阵的奇异值平方经 $\log(1+x)$ 作用后，各在 $[0,\log(1+Z_0^2)]$ 中，秩交错给出总和差至多 $2v\log(1+Z_0^2)$。由凸性平滑后离最小值至多 $\Delta$。对固定列权同时改变行权，行 Hessian 元素为 $\mathbf 1_{i=j}P_{ii}-|P_{ij}|^2$，行绝对和至多 2。所有 $P_{ii}&gt;\lambda$ 的行均可向下挪 $r_0$，因为 $u_i\le-A_0+1$ 时 $P_{ii}\le e^{1-A_0} Z_0^2$。反向调整 $u_i\le-1,\ P_{ii}&lt;\lambda$ 的行也可行。故全部超额及这些行的总亏额分别至多 $aN$，列同理。若至少 $\rho N/4$ 行或列的对数权不高于 $-1$，即得第一项迹下界。否则删去这些行列，剩余奇异值中超过 $\tau$ 的仍多于 $\rho N/2$ 个，左右缩放乘子都至少 $e^{-1/2}$，得第二项。
+
+从 $B$ 到 $S$ 先用秩界再用小误差界。Gram 差及 $P,Q$ 的差秩至多 $2k$，后两者均为正收缩的差，部分迹改动至多 $2k$。滤波器的差秩至多 $3k$，算子范数至多 1。小误差用 Hermitian 扩大矩阵及 $(t\pm i)^{-1}$ 的预解式，$P,Q,\mathcal C$ 的 Frobenius 改变量分别至多 $2\varepsilon\sqrt N$，对部分迹再乘 $\sqrt N$。故有 (9)。
+
+### 4.2　二次平衡的有限误差
+
+在 $S$ 上按谱流稿 §5 极小化
+$$
+          \sum_{ij}|S_{ij}|^2 e^{x_i+y_j}
+                      -\delta\left(\sum x_i+\sum y_j\right)
+$$
+得到 $V$，饱和行列集记为 $I_1,J_1$，即 $x_i&lt;0,y_j&lt;0$。对 $x,y$ 同时作 $-m&#x27;,\ldots,m&#x27;$ 的平均，越界补 $-A_0$，得到 $V&#x27;$。取
+$$
+ \begin{aligned}
+ \gamma&amp;=e^{2A_0m&#x27;/m},\qquad
+     \delta&#x27;=\gamma\delta+e^{-A_0}Z_0^2,\\
+ b^2&amp;=2\left((\gamma-1)\delta+
+                    e^{-A_0}Z_0^2/N+2\delta A_0m&#x27;/N\right),\\
+ \chi&amp;=A_0R_0\left(\frac1m+\frac1{2m&#x27;+1}\right),\qquad
+       \theta_*=\frac{m&#x27;-R_0+1}{2m&#x27;+1},\\
+ D_2&amp;=e^\chi(\sqrt{\delta&#x27;}+\beta)^2+e^{-A_0\theta_*} W^2,\\
+ C_f&amp;=2q(1+J)^{1/4}\sqrt{D_2}\,H_\Sigma+B_q+\beta,\qquad q\ge2,\\
+ d_f&amp;=(C_f^2+2b)^2 .
+ \end{aligned}                                                    \tag{10}
+$$
+则
+$$
+ \begin{aligned}
+ \|V&#x27;-V\|_F/\sqrt N&amp;\le b,\qquad \|V&#x27;\|_{S_4}/N^{1/4}\le C_f,\\
+ \|\mathcal C(V)-V\|_F^2/N&amp;\le
+    (\|V\|_F^2-\operatorname{tr}P(V))/N\le d_f . 
+ \end{aligned}                                                    \tag{11}
+$$
+
+**第一行。** 每次移位未越界的平方和项至多原来的 $\gamma$ 倍，因 $U$ 是 Toeplitz，而第一次平均权每步变化至多 $A_0/m$。越界项至多 $e^{-A_0}Z_0^2$。原平方和至多 $N\delta$，线性项至多增加 $2\delta A_0m&#x27;$。两份目标均值与中点目标之差恰为 $\|V&#x27;-V\|_F^2/2$，故第一界成立。逐行逐列在平移平均时用几何平均不超过算术平均，$V&#x27;$ 的每行列模方和不超过 $\delta&#x27;$。
+
+从 $V&#x27;$ 中减去缩放后的带外项，所得全部主带矩阵每行列二范数至多 $\sqrt{\delta&#x27;}+\beta$。固定偏移 $v$，若换列 $j+v$ 在界内，回到最近线时两层对数权的改变量之和至多 $\chi$，故相应行模方和至多 $e^\chi(\sqrt{\delta&#x27;}+\beta)^2 H_v^2$。若换列越界，该列的第二次平均至少有 $m&#x27;-R_0+1$ 份为 $-A_0$，因此再付至多 $e^{-A_0\theta_*} W^2 H_v^2$。列界相同。即便最近线在整个矩阵以外，这一项也已覆盖。应用 §3.3 的共有列估计于 $2q$ 个低幂符号组，加入高次幂和带外项即得 $C_f$。
+
+**第二行的短证。** 对非负奇异值 $t$，置 $j(t)=t^2/\sqrt{1+t^2}$。有
+$$
+     j(t)^2=t^2-\frac{t^2}{1+t^2},\qquad
+     \left(t-\frac{t}{1+t^2}\right)^2\le j(t)^2,\qquad
+                 0\le j&#x27;(t)\le 2 .
+$$
+奇异值向量在 Frobenius 范数下是 1-Lipschitz，这也可直接展开差的模方并用迹的奇异值不等式。故
+$$
+ \left(\|V\|_F^2-\operatorname{tr}P(V)\right)^{1/2}
+      \le \|V&#x27;\|_{S_4}^2+2\|V-V&#x27;\|_F .
+$$
+由此一次得到两项误差。这里完全不需要把 $V$ 自身的四次矩从 $V&#x27;$ 传递回来。
+
+### 4.3　删除代价和步数上限
+
+置 $a_1=(p_S(I_1)+q_S(J_1))/N$。谱流稿 (8) 的常数 16 可沿用。为核对，当删去全部指定行时，记余行 Gram 加单位阵为 $G_0$，全体为 $G$。则 $J_0=I-G_0^{1/2}G^{-1}G_0^{1/2}$ 在 $0,I$ 间，迹为指定行的原杠杆率之和，保留行的滤波差模方和至多 $\operatorname{tr}J_0$，删去行原滤波模方和也不超过此迹。行部分缩放时，未缩放行的杠杆率只增不减，总迹不增，故指定行之和不增。部分缩放与原矩阵分别全删到同一终点，行缩放模方费用至多原指定行杠杆率和的 8 倍。行缩放时列的 $Q$ 按半正定次序不增，再合并列缩放即得 16。总迹损失至多 $Na_1$。
+
+由 (11)，$VV^*-P(V)$ 和 $V^*V-Q(V)$ 各为迹不超过 $Nd_f$ 的正半定矩阵。饱和等式与删除界给
+$$
+ \delta (|I_1|+|J_1|)/N\le a_1+2d_f .
+$$
+与 (9) 合并，定义
+$$
+ \begin{aligned}
+ a_*&amp;=\frac{2(a+e_P)+2(\lambda/\delta)d_f}{1-\lambda/\delta},
+        &amp;a_1&amp;\le a_*,\\
+ v_*&amp;=t_B-e_P-a_*,
+        &amp;\|V\|_F^2/N&amp;\ge v_*,\\
+ u_*&amp;=e_C+4\sqrt{a_*}+\sqrt{d_f},
+        &amp;\|\mathcal C(B)-V\|_F/\sqrt N&amp;\le u_* .
+ \end{aligned}                                                    \tag{12}
+$$
+所有判错底的全部主带并记为 $\Omega$。在其外 $V$ 的归一化 Frobenius 范数至多 $\beta$。于是只需检查
+$$
+ \boxed{\quad v_*&gt;\beta^2,\qquad
+   0&lt; 4\mu &lt;
+    \frac12\left[
+       \left(\sqrt{v_*-\beta^2}-u_*\right)_+^2
+                               -(\beta+u_*)^2\right] .\quad}        \tag{13}
+$$
+这里 $\mu$ 取二幂有理数。右侧就是谱流稿 §6 中 $\langle g,b^*-z\rangle$ 的下界。确实内部的滤波能量至少为第一项，外部至多为第二项，均已除以 $N$。未定的正确标签在最坏情形至多损失半个自身能量，错误标签则至少贡献半个。若 $p$ 个未定标签的方向误差满足 $\|\widetilde g-g\|_2\le\mu/(2\sqrt p)$，仍可用步长 $\mu$，$\|\widetilde g\|_2\le1$。每轮投影后平方距离下降至少 $\mu^2$，所以至多 $1+\lceil p/\mu^2\rceil$ 轮就会通过终点。整个 (8)–(13) 只使用已给参数与可计算上界，$S,V,V&#x27;,\Omega$ 均不需读出。
+
+## 5　早晚交接只需核对两个高度
+
+设已确认 $2\le n\le n_*$ 的全部整数标签，允许 $n_*=1$ 表示尚无标签。若 $n_*&lt;2X$，置
+$$
+ \begin{aligned}
+ h_0&amp;=\log(n_*+1),\qquad h_1=\log(2X),\qquad w_j=h_j/16,\\
+ K&amp;=\max(1,k),\qquad B_0=2^{10K} X^2,\qquad e_0=B_0^{-6},\\
+ \mathcal B_{\rm late}
+    &amp;=J_TJ(w_0)\max_{j=0,1}
+               \exp\left(1152e^{h_j}/T+(1/2-T/256)h_j\right)\\
+    &amp;\quad+2w_1(h_1+w_1)P\exp(2304X/T+h_1+w_1)\eta .
+ \end{aligned}                                                    \tag{14}
+$$
+只要以下两式成立，就可以从 $n_*+1$ 直接用后段，直到 $2X$，
+$$
+ \begin{split}
+        \mathcal B_{\rm late}&amp;&lt;e_0/2,\\
+    \frac{\sqrt{2X}}{\log2}(6B_0^2+2)e_0
+       +\frac3{512}
+       +\frac{2\cdot2^{-31/16}}{(16\log2)^3}
+       +e_{\rm final}&amp;&lt;1/4 . 
+ \end{split}                                                     \tag{15}
+$$
+其中 $e_{\rm final}$ 可取 $1/64$，用于最后一次归一化运算。若用实高度附加承诺，(14) 还要加 §2 末的二阶项，用 $(w_1,h_1,2304X/T)$ 代入即可。默认 $n_*=2^{d_0}$，实际可检验更早交接。保守上界也可将 $J(w_0)$ 保持在最初值，用最初区间的右端与待选左端比较。
+
+### 5.1　校准和预测的量词
+
+用受损谱稿 §5 的核，$h=\log n,\ w=h/16,\ a=T/24$。根号下为 $(ay+8n/a)^2-(8n/a)^2$。单份正弦比等于从 0 至 1 对以下矩阵指数的半迹积分，
+$$
+                   \exp\left(t
+         \begin{pmatrix} i(ay+8n/a)&amp;8n/a\\ 8n/a&amp;-i(ay+8n/a)\end{pmatrix}
+                       \right).
+$$
+这是因为方阵的平方为标量阵。沿对角项展开，每次选非对角项翻转一次，$j$ 次翻转的单纯形体积为 $t^j/j!$，绝对总权至多 $\exp(8n/a)$，频率界为 $a$。取六次幂得到半宽 $T/4$、总权至多 $\exp(1152n/T)$，可以用 (3)。其中 $J(h/16)$ 递减，$1152e^h/T+(1/2-T/256)h$ 是凸函数，整个区间上的上界由端点给出。匹配项直接在右端最大。因此 (14) 包含每个后段核的全部平移误差，无须假定这个指数随 $n$ 单调。
+
+在 $q_t=h/2+th/(8K)$ 处，$0\le t&lt;3K$ 的支撑落在 $[7h/16,15h/16]$ 内，涉及的整数严格小于 $n$。前缀应保存为已经确认的素数整数及其幂次登记，按当前所需精度重新计算权重。不能把早段的低精度 $\log p/\sqrt{p^j}$ 直接传给指数精度的后段。每判一位即可登记该整数的后续幂，不需试除一般倍数。
+
+校准处的受损读数减已知前缀总量，算成复有理数 $R_t$，数值误差合计至多 $e_0/2$。由 (15) 有 $|R_t-S_t|\le e_0$，$S_t=\sum_{\nu\le k&#x27;}c_\nu\lambda_\nu^t$，$k&#x27;\le k$，$|\lambda_\nu|\le R_*=e^{h/(8K)}$。这里 $S_t$ 按当前 $n$ 取一组系数，在本次所有平移中相同。不同 $n$ 不必有相同的底或权。
+
+对任意同底序列 $s$ 都有 $s_{2K+t}=\sum_{j&lt;K}b_j^*s_{t+j}$，真实系数实虚部绝对值总和至多 $B_0$。将 $\sum_{r\ge0}s_{t+r}z^r/R_*^r$ 乘 $\prod_\nu(1-\lambda_\nu z/R_*)$ 即证，所得分子由前 $K$ 项线性给出，系数绝对和至多 $K2^K$。倒数级数至 $2K$ 的系数模至多 $\binom{3K}K$，恢复尺度再付 $R_*^{2K}=n^{1/4}$，连实虚转换也至多 $2K2^K\binom{3K}K n^{1/4}\le B_0$。没有底时取零。
+
+对复系数 $b_j$ 作受损谱稿 §5.2 的有理可行性问题，绝对值总和至多 $B_0$，前 $K$ 个关系的实虚误差分别不超过 $2B_0e_0$。真系数可行。取任一有理解，真实序列 $D_t=S_{2K+t}-\sum_{j&lt;K}b_j S_{j+t}$ 仍同底，前 $K$ 项模至多 $(2\sqrt2B_0+1+B_0)e_0\le5B_0 e_0$。再用一次直接系数界即有
+$$
+      |S_{4K}-\sum_{j&lt;K}b_j R_{2K+j}|\le6B_0^2 e_0 .
+$$
+校准输入最晚只读到 $3K-1$，没有用目标处的未知真实算术读数。预测不需要任何根距下界。
+
+### 5.2　最后一位的分离
+
+目标 $q_{4K}=h$ 处取受损读数，减预测及全部旧前缀，再乘 $\sqrt n/\log n$ 取实部。目标的未匹配项由预测支付，其余谱误差和本次两个数值误差各至多 $e_0/2$。因此 (15) 中的第一项已覆盖这些支出。对未来 $n&lt;l&lt;2n$ 令 $j=l-n$，有 $\log(l/n)\ge j/(2n)$。核的六次幂绝对值至多 $(8j)^{-3}$，归一化权至多 2，所有这些项由 $2(1+1/2)/8^3=3/512$ 控制。剩下的只到 $n^{17/16}$，总量至多 $2 n^{-31/16}(16\log2)^{-3}$。故判决值距 $\Lambda(n)/\log n$ 严格小于 $1/4$。真素数对应 1，素数高次幂至多 $1/2$，其余为零，阈值 $3/4$ 有效。特别是最后几个 $n$ 的窗口越过 $2X$ 时，不需事先知道表外标签。
+
+### 5.3　后段只需一次正定线性求解
+
+有理可行性问题也可以去掉。设 $H_{tj}=R_{t+j}$，$y_t=R_{2K+t}$，$0\le t,j&lt;K$，直接取
+$$
+              b=(H^*H+K e_0^2 I)^{-1} H^*y .                    \tag{15a}
+$$
+在 §5.1 的生成函数估计中其实还留有
+$$
+             \sum_j |b_j^*|\le B_0/\sqrt K .
+$$
+确实 $\binom{3K}K\le2^{3K}$，且 $2K^{3/2}2^{4K}(2X)^{1/4}\le2^{10K}X^2$。把这组真实系数代入 $\|Hb-y\|_2^2+K e_0^2\|b\|_2^2$，总量至多
+$$
+           ((\sqrt K+B_0)^2+B_0^2)e_0^2\le4B_0^2 e_0^2 .
+$$
+故 (15a) 的极小解满足 $\|Hb-y\|_2\le2B_0 e_0$ 和 $\sum_j|b_j|\le\sqrt K\|b\|_2\le2B_0$。回到真序列，前 $K$ 个 $D_t$ 的模至多 $(2B_0+1+2B_0)e_0\le5B_0e_0$。下一步传递费用仍至多 $5B_0^2e_0$，而使用有理样本的误差至多 $2B_0e_0\le B_0^2e_0$。故 (15) 及其中的 $6B_0^2$ 原样保留。这组 $b$ 无须满足原线性规划的实虚绝对值预算。若单作证书，可只验证 $\|Hb-y\|_2^2\le4B_0^2 e_0^2$ 及 $K\|b\|_2^2\le4B_0^2$ 两个有理不等式。
+
+令 $B_{\rm work}=K+\lceil X/T+\log X\rceil$。校准值的模至多 $\exp(O(X/T+\log X))$，由 (1)、核测度总权和 $P\le X^2$ 或 $O(TL)$ 直接得到。将校准模拟与最终舍入一并记入所给 $e_0/2$ 误差，所有 $R_t$ 可在共同二进网格上用 $O(B_{\rm work})$ 位保存。正规方程另含的 $K e_0^2$ 只须统一再付一个 $X^{24}$ 因子和 $O(K)$ 个二进位。清分母后矩阵、右端的整数位长仍是 $O(B_{\rm work})$，各子式位长 $O(K B_{\rm work})$。实化后正定，无分数消元求解只需 $O(K^3)$ 次这一级别的整数运算，可将解以共同的行列式为分母保存。用朴素乘除，每个后段标签的这部分计算至多 $O(K^5 B_{\rm work}^2)$ 位操作，不含采样积分。完全不依赖最小根间距或计算机浮点条件数。
+
+## 6　位操作、证书执行及一组明确起效条件
+
+### 6.1　位操作
+
+1. **数值网格。** 整数位长给出 $d_0$，整数开方和整数十次幂比较给 $m=\lfloor T^{1/2}\rfloor,m&#x27;=\lfloor T^{1/4}\rfloor,R_0=\lfloor T^{1/10}\rfloor$。$M$ 用向下有理近似，$t_\gamma$ 用误差小于 $1/8$ 的有理近似再四舍五入即可。由 (5) 使用了最多 4 格的四角误差，不依赖无理值是否靠近半整数。
+2. **早段。** 固定有理分片截断，(1) 中的实轴核、前三阶导数和各输入谱因子均为 $X^{O(1)}$。无穷 Gamma 尾由 §1.2 控制。零点附近延拓后用固定负幂步长求积，几何项及每个底的线性项都可做至 $X^{-20}$。常数 $\psi(1/4)=-\gamma_{\rm E}-\pi/2-3\log2$ 用调和数减对数及收敛级数至固定负幂精度就够。相位、公因子及中间抵消可以多付多项式位。目标只要求关于 $X$ 的多项式，未要求关于 $\log X$ 的多项式。
+3. **有理线性代数。** 终点计算 $R^*R-\tau^2I$ 的正惯性，阈值恰等于零不计。复数实化时正惯性数除以 2。可以用一阶或二阶主块作有理合同消元，逆阵用有理消元。分母统一后 Schur 补为子式比值，由行列式上界得到多项式位长，适时约分或使用无分数消元。计算 $I+B^*B$ 的逆时最小特征值至少为 1。指数权可先在固定二进网格上取有理近似，$P,Q,\mathcal C$ 的误差由 (9) 的小扰动论证及 $Z_0$ 控制。
+4. **内层迭代。** 令 $D_0,G_0$ 为盒直径和含 1 裕量的梯度范数的整数上界，可取 $D_0=2N\lceil A_0+1\rceil,\ G_0=2N+1$。取平方整数 $J_0$ 使 $D_0G_0/\sqrt{J_0}\le1/8$，步长 $t=D_0/(G_0\sqrt{J_0})$。每次梯度误差至多 $1/(8D_0)$，投影后向盒内再舍入的欧氏误差至多 $r=\min(1,t/(16D_0))$。展开到最优点的距离平方并对前 $J_0$ 步求和，平均目标超额至多
+$$
+     D_0G_0/\sqrt{J_0}+1/8+(2D_0r+r^2)/(2t)&lt;1 .
+$$
+   取最初 $J_0$ 点的算术平均即可，之后再作同步平移平均。只需梯度，不需比较两个实对数行列式是否相等。每轮都重新舍入到固定的 $O(\log X)$ 小数位网格，跨轮分母不会递增到指数位长。
+5. **外层迭代。** 对全部候选底的每个方向量求绝对误差 $\mu/(2p)$ 的二进有理近似即可。权值和滤波器取到充分小的固定负幂，能量平方和只含 $N^2$ 项。取二幂步长 $\mu$，外层各坐标用统一网格精确相加和截回。$p\le Y$，若 $\mu^{-1}\le X^{O(1)}$，每个标签所需次数由 (13) 保证为多项式。
+6. **后段。** $K\le X^{O(1)}$，$\log(1/e_0)=O(k+\log X)$。此时最左非零时间至少 $7\log2/16$，没有消去零点附近奇性的问题。用 $O(X^3)$ 项几何级数代替 $(1-e^{-2t})^{-1}$，其舍去项即使付 $\exp(O(X/T+L))$ 也足够小。对每片的指数、复指数和整个正弦比按阶乘余项界取多项式次数的展开，正弦比通过根号内参数的整数幂计算。所有参数、次数都是 $X^{O(1)}$，逐项绝对值和及一阶导数至多 $\exp(X^{O(1)})$，故多项式位的有理端点和初等常数足够。把每片仿射到 $[0,1]$ 后可精确积分截断多项式，选统一分母避免逐项位长累乘。接缝不要求精确判定，按一阶导数界处理。校准是维度和位长均为多项式的有理线性规划，任意多项式位长的可行顶点都可用。该步骤沿用受损谱稿 §7 的有理线性规划输入。
+
+若只做某张表的事后核验，保存早段每个已确认标签的终点猜测、公共有理矩阵误差和惯性上界，后段保存有理预测系数和样本区间即可。此时无需证书验证人复跑两层迭代。验证人仍须接受给定表满足匹配及截尾高度承诺。
+
+### 6.2　执行顺序
+
+给定 $X,T,k$、表和有理误差预算，用如下有限检查即可。所有严格比较以有理外包作，根号、对数和指数的初等近似有显式余项界。若近似区间无法判定，允许报告本证书未通过，不据此判输入不合法。为保证多项式运行时间，可预设多项式精度上限，不在可能相等的实数上无限加精。
+
+1. 检查 §1 的口径和 (14)–(15)。若 $n_*=1$ 可行，直接用后段。否则可用 $n_*=2^{d_0}$，也可检验更早的交接位置。若所选起点不满足 (15)，这份证书不能保证从该处交接。
+2. 早段检查 (4)–(6)。对每位若已有候选终点，按实际秩数及 (7) 验证。若还须预保搜索步数，按 $\rho$ 的上界使用 (7)，再检查 §§4.1–4.3 的条件及 (13)。不等式均通过就执行迭代。若只有搜索充分条件未通过，仍可在任何给定有限预算内寻找终点，再按 (7) 检验。
+3. 逐位保存已认证整数标签。交接后验证每一份校准的可行性及末次有理判决。若验证失败，输出“本证书不足”，不将其解释为不存在准确标签、不存在可用算法或真实表含错。
+
+下节给出所有充分条件同时成立的一份显式范围。即使在该范围外，也可直接按实测量及上述不等式核验。后段若要给出有理误差包，$e_0/2$ 可再折半分配给积分与前缀。比起实用的位复杂度，以下边界更适合作为对量词的检查。
+
+### 6.3　一组不含“充分大”的常数
+
+取双侧复根表，删除后的 $P\le X^2$，原始输入长度按 §1.1 限定。下面是一组保守选择，
+$$
+ \begin{gathered}
+ x=\lg X\ge2^{20},\qquad 10^6\sqrt{X/L}\le T\le X,\qquad
+             0\le k\le2^{-3000} TL,\\
+ \eta\le\exp[-10^5(L+X/T+k)],\qquad
+ \epsilon_{\rm num}=X^{-18},\qquad e_{\rm final}=1/64,\\
+ \rho=2^{-140},\qquad \tau=2^{-7},\qquad
+ \lambda=2^{-2400},\quad\delta=2^{-1600},\quad
+                 q=6404,\quad\mu=2^{-2600},\\
+ A_0=10^4\lceil x\rceil,\qquad Z_0=X^{10},\quad
+ r_0=2^{-\lfloor x/10\rfloor}.
+ \end{gathered}                                                    \tag{16}
+$$
+取 §6.1 的 $m,m&#x27;,R_0$、$n_*=2^{d_0}$ 及 (6) 的界。特别地，式 (16) 只是一张符号参数表，不建议实际构造这个尺度的矩阵。允许的 $k$ 比例极小，没有给实际噪声率的优化。
+
+**几何与解析。** 对 $x\ge2^{20}$，有 $10^4\lceil x\rceil\le X^{.001}$，$T\ge X^{.49}$，$L/2000\le D\le L/1000$。这些由对数比较直接成立，左端的线性函数被相应指数函数支配。于是
+$$
+ \begin{gathered}
+   TL/500\le N\le TL\le X^2,\qquad k/N\le2^{-2991},\\
+  s_n^{-1}\le X^{.001},\qquad
+           W\le X^{.02},\qquad \beta\le X^{-9}.
+ \end{gathered}
+$$
+例如 $R_0\ge X^{.049}/2$，故 (6) 的第二个尾上界至多 $2^{3000}X^{.02-.049\cdot199}&lt;X^{-9}$。中心间距至少 $T/Y-2&gt;2R_0$，$T/Y^2&gt;4$，$|t_*|\le TD+1\le N/6$。$b_*\ge1/3$，因为 $(2 b_{\rm edge}(1+A_0)+m A_0)/N&lt;1/12$，这也由 $m\le\sqrt T$ 和 $A_0\le X^{.001}$ 直接得出。
+
+早段 $w=D$，后段 $w\ge L/32000$，均有 $w\ge1,\ H,w\le2L$。用 $J_T,J(w)\le X$，(3) 和 (14) 都不超过
+$$
+      X^8\exp(2304X/T)
+                       \big(\eta+\exp(-TL/512000)\big).
+$$
+由 $X/T\le10^{-12}TL$，括号中的尾项连同外因子至多 $X^8\exp(-10^{-6}TL)$，匹配项连外因子至多 $X^{-99992}e^{-10^5 k}$。合计小于 $X^{-40} e^{-60 k}$，已小于 $e_0/2$，含 $k=0,\ K=1$ 的情形。于是 (15) 成立，(4) 中 $\varepsilon\le X^{-16}$。另由 (2)，未匹配总重数至多 $2X^2$，早段每一份未匹配读数经归一化后至多 $2D e^{9D}/s_n$。加上算术条目上界 $W$ 和 (4) 的误差，$Z_0=X^{10}$ 足以同时控制全体猜测。
+
+**终点。** 由 $R_0\le T^{1/10}$，$m\ge\sqrt T/2$，可取 $e^{A_0R_0/(2m)}\le2$。$J=1,\ d=1/64$，故 $C_*&lt;2^{20}$。式 (7) 右侧用 $\rho$ 后至多 $2^{-12}+2^{-29}$，小于 $1/192\le db_*$。
+
+**迭代。** (8) 中 $\Delta/N\le X^{-1/5}$，故 $a\le3X^{-1/10}$，$t_B\ge2^{-2543}$，$e_P\le2^{-2989},\ e_C\le2^{-1493}$。在 (10) 中，
+$$
+ \gamma-1\le X^{-1/10},\quad
+ \chi\le X^{-.07},\quad \theta_*\ge1/3,\quad
+ e^{-A_0/3}Z_0^2\le X^{-100},\quad
+             A_0m&#x27;/N\le X^{-1/10}.
+$$
+例如 $2A_0m&#x27;/m\le4 X^{.001}T^{-1/4}$，$\chi\le3X^{.001}T^{-3/20}$，均有足够余量。故 $b\le X^{-.04}$，$D_2\le4\delta$。由 $2q\cdot2^{1/4}\cdot2\cdot6440&lt;2^{28}$ 及 (6)，有 $C_f\le2^{-770},\ d_f\le2^{-3078}$。代入 (12)，得
+$$
+             a_*\le2^{-2986},\qquad
+             v_*\ge2^{-2544},\qquad u_*\le2^{-1490}.
+$$
+这使 (13) 的右边大于 $2^{-2548}$，足以容纳 $4\mu$。上述检验只比较实数上界，所需根表的实际值并未输入本次核算。
+
+**与原定理的关系。** 该显式版本把 $X$ 的起效条件和常数分开给出。若表总副本只称 $O(TL)$，而隐常数完全未指定，不能从这一口径单独给出对任意隐常数统一的最小 $X$。用可直接读取的 $P\le X^2$ 即可消除此处的歧义。原定理的渐近结论不受影响。所给位复杂度依然只相对于 $X$，并不验证高表存在于本机、不保证实际运行可承受，也不导出每个偶数均有表示。
+
+### 6.4　首段优化所用的矩阵运算量
+
+若需按矩阵规模单独估价，在 §6.1 第 4 项中可改用
+$$
+  D_0=\lceil\sqrt{2N}\rceil\lceil A_0+1\rceil,\qquad
+  G_0=\lceil\sqrt{2N}\rceil+1,\qquad
+                 J_0=(8 D_0G_0)^2 .
+$$
+于是每次对数行列式优化需要 $O(N^2(1+A_0)^2)$ 次梯度。只需一份 $I+B^*B$ 的逆即可同时计算行列梯度及滤波器，因 $P(B)=B(I+B^*B)^{-1}B^*$。对所有条目用共同二进分母，$A_0=O(\log X)$ 及 (16) 下，舍入后每个条目只需 $O(\log X)$ 位。无分数消元在共同分母下求逆，子式及伴随矩阵元素位长 $O(N\log X)$，$O(N^3)$ 次整数运算，朴素位费用 $O(N^5\log^2 X)$。指数权逐次取有理近似只需 $O(\log X)$ 阶上下的级数及多项式对数位长，在 (16) 的矩阵规模下可吸收。对每个终点的正惯性也可以按首项非零的合同主块逐次消元，正负计数无须分离近零特征值。
+
+因此在 (16) 的范围内，按每个早段标签至多 $1+\lceil p/\mu^2\rceil$ 轮，内层梯度和滤波器的矩阵求逆及乘积合计有上界
+$$
+       O\left( 2^{d_0}(1+Y/\mu^2)\, N^7(1+A_0)^2\log^2 X\right)
+$$
+位操作。此式只估上述矩阵部分，未把生成有理观测、贪心支撑、每轮构造残差及求积列在其中。它和 §5.3 给出的后段线性求解上界一样，都是朴素实现的充分成本，没有把它当成解码的必要代价。</p>
+<h2>Limitations</h2><p class="plain">内部位复杂度复核及新增充分证书。证书不自证输入坐标与真实零点的匹配承诺，未用高表跑算。明确常数为可判定性而设，未声称实用起效规模。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1702.04099" class="">https://arxiv.org/pdf/1702.04099 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-quasipolynomial-zeta-error-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-quasipolynomial-zeta-error-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-radial-scaling-family-spectral-error-separation/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-radial-scaling-family-spectral-error-separation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:10:40Z">2026-12-28T09:10:40Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>110439256b1d1536f8ca053c2e9df389d7dabe4352f152545cd21b4dfe042eaf</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

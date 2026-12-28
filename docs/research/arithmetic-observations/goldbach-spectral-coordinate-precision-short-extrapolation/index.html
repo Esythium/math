@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short Extrapolation and Improved Zeta Coordinate Precision · Esythium</title>
+<meta name="description" content="Current 用长校准区间和短外推距离降低正比例谱恢复所需坐标精度负对数至 O(log X+X/T+k²/(T log X))，在原最短高度及坏支撑比例范围内延续确定性多项式位复杂度。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectral-coordinate-precision-short-extrapolation/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Short Extrapolation and Improved Zeta Coordinate Precision</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:10:40Z">2026-12-28T09:10:40Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">用长校准区间和短外推距离降低正比例谱恢复所需坐标精度负对数至 O(log X+X/T+k²/(T log X))，在原最短高度及坏支撑比例范围内延续确定性多项式位复杂度。</p>
+<h2>Assumptions</h2><p class="plain">L=log X、C0√(X/L)≤T≤X、0≤k≤cTL、Q=L+X/T+k²/(TL)，η≤exp(−C1Q)，同一完整计重部分匹配复表；仅实高度另需先前的离线偏移支撑和二次误差条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 长区间校准缩短外推距离。正比例坏根的精度费用
+
+## 1　结论和适用范围
+
+令 $L=\log X$，取充分大的整数 $X$，沿用真实谱表纠错稿的模型。真表是所有高度 $|\Im\rho|\le T$ 的 $\zeta$ 非平凡零点，按重数记为 $z_\rho=(\rho-1/2)/i$。观测复表可先裁到 $|\Re z|\le T+1,\ |\Im z|\le1$，总重数 $O(TL)$。允许任意部分匹配，匹配坐标误差至多 $\eta$。未配真点和未配观测点分别合并完全相同的坐标后，两个支撑的大小之和至多 $k$。算法不知道匹配关系或坏点位置，只知道上界。
+
+**定理。** 有绝对常数 $C_0,C_1,c&gt;0$，使得
+$$
+ \begin{gathered}
+ C_0\sqrt{X/L}\le T\le X,\qquad 0\le k\le cTL,\\
+ Q=L+X/T+k^2/(TL),\qquad \eta\le e^{-C_1Q}
+ \end{gathered}                                                     \tag{1}
+$$
+时，可由同一张表确定性恢复所有 $2\le n\le2X$ 的准确素数指示。采用正比例坏根的多项式解码作首段，整数标尺、有理坐标按所需位数给出时，全算法有关于 $X$ 的多项式位操作实现。坐标位数包含存储舍入。
+
+该结论用真复坐标，无需临界线假设。若只有实高度表，可沿用纠错稿 §6的充分条件，把其中精度要求改成 $\eta_{\rm h}+\Delta^2\le e^{-C_1Q}$，仍须把偏离超过 $\Delta$ 的不同真根及其不同高度计入 $k$。
+
+每坐标 $O(Q)$ 位足够。特别地，在
+$$
+                   k=O\big(\sqrt{XL+TL^2}\big)
+$$
+范围，足够的位数仍为 $O(L+X/T)$，总谱输入 $O(XL+TL^2)$ 位。一般 $k$ 时总谱输入 $O(XL+TL^2+k^2)$ 位。若 $k=o(TL)$，式 (1) 的新增项是 $o(k)$。在最短高度和固定正比例错误的交界，这一修改只涉及常数。这里没有证明必要位数或最优容错率。
+
+## 2　有限格点上的复指数和短距外推
+
+实频连续区间的端点尺度可参见 Ruizhe Zhang，Optimal Extrapolation Bounds for Sparse Fourier Sums，v2，Theorem 1.1 及 §1.2.4。其证明采用加权半轴与 Takenaka–Malmquist 基。下面直接在离散半轴上使用相应的有理函数正交基，同时允许频率有虚部。我们只拿到有限格点的读数，因此单独证明尾部能量受控。以下推导不需要连续区间的范数估计，也不由连续定理直接套得。
+
+**格点引理。** 设 $K\ge1$ 为整数，$h\ge1$，$M\ge256(K+h)$ 为整数，$0\le m\le M$ 为整数。固定至多 $K$ 个非零复底 $\xi_\nu$，满足
+$$
+                    |\log|\xi_\nu||\le h/M .
+$$
+对所有以这些底生成的双向序列 $S_j=\sum_\nu c_\nu \xi_\nu^j$，有
+$$
+ |S_{M+m}|\le B_*\max_{0\le j\le M}|S_j|,\qquad
+ B_*=C(K+h)\exp\!\left[C\left(h+\frac{K^2}{M}
+                                      +K\sqrt{\frac mM}\right)\right].
+                                                                   \tag{2}
+$$
+
+因此有一组只依赖这些底和格点参数的复系数 $b_0^*,\ldots,b_M^*$，满足
+$$
+ \sum_{j=0}^M|b_j^*|\le B_*,
+ \qquad S_{M+m+t}=\sum_{j=0}^M b_j^* S_{j+t}\quad(t\in\mathbb Z).   \tag{3}
+$$
+底可以任意接近，完全相同的底先合并即可。更一般地，允许 $c_\nu$ 是关于 $j$ 的多项式，按次数加一合计不超过 $K$。
+
+### 2.1　反向加权和正交基
+
+记 $a=32(K+h)/M\le1/8$，$r=e^{-a}$，$p_\nu=r/\xi_\nu$。有
+$$
+             q=e^{-a-h/M}\le |p_\nu|\le e^{-3a/4}&lt;1.
+$$
+令 $f_j=r^j S_{M-j}$，$F(z)=\sum_{j\ge0} f_j z^j$。则 $F$ 属于以 $\prod_{\nu=1}^d(1-p_\nu z)$ 为分母、分子次数小于 $d$ 的有理函数空间，这里 $d\le K$，多项式系数按相应重数列底。空和情形平凡。
+
+以单位圆上归一化弧长为测度，取基
+$$
+        Q_\ell(z)=
+        \frac{\sqrt{1-|p_\ell|^2}}{1-p_\ell z}
+        \prod_{i&lt;\ell}\frac{z-\overline{p_i}}{1-p_i z},
+         \qquad 1\le\ell\le d .
+$$
+每个乘积因子在单位圆上模为 1，故各基元的平方范数为 1。两基元作内积，约掉共有因子，较早的核 $(1-p_i z)^{-1}$ 取出另一项在 $\overline{p_i}$ 处的值，恰为零。由维数知正交完备。
+
+### 2.2　仅保留有限过去
+
+令 $R=e^{a/4}$，则 $|p_i|R\le e^{-a/2}$。当 $|z|=R$，
+$$
+ \left|\frac{z-\bar p_i}{1-p_i z}\right|^2
+    =1+\frac{(R^2-1)(1-|p_i|^2)}{|1-p_i z|^2}
+    \le 49,
+$$
+因为 $R^2-1\le a,\ 1-|p_i|^2\le3a,\ 1-|p_i|R\ge a/4$。首个归一化核在半径 $R$ 上的平方范数至多
+$(1-|p_i|^2)/(1-|p_i|^2R^2)\le6$。写 $F=\sum d_\ell Q_\ell$，由 Cauchy 和 Parseval 不等式
+$$
+ \begin{aligned}
+ \sum_{j&gt;M}|f_j|^2
+    &amp;\le R^{-2M}\int_0^{2\pi}|F(Re^{it})|^2\frac{dt}{2\pi}\\
+    &amp;\le 6K\,49^{K-1}e^{-16(K+h)}\sum_{\ell}|d_\ell|^2
+     \le \tfrac12\sum_{j\ge0}|f_j|^2 .
+ \end{aligned}
+$$
+因此
+$$
+       \sum_\ell |d_\ell|^2\le 2(M+1)\max_{0\le j\le M}|S_j|^2 .
+                                                                   \tag{4}
+$$
+
+### 2.3　用无穷远的展开读取未来
+
+设 $m\ge1$。$F$ 在无穷远的 Laurent 展开中，$z^{-m}$ 项的系数为 $-f_{-m}$。确实，单个 $(1-pz)^{-1}$ 在零处系数是 $p^j$，在无穷远则是 $-p^{-m}$。多项式系数的情形可逐次施加 $z\,d/dz$。$m=0$ 直接用已有读数。
+
+在无穷远处有
+$$
+       \frac{z-\bar p}{1-pz}
+        =-\frac1p\left(1+(1-|p|^2)\sum_{s\ge1}p^{-s}z^{-s}\right).
+$$
+因此 $Q_\ell$ 的相应系数绝对值不超过
+$$
+  \sqrt{3a}\ q^{-m-\ell+1}
+       \sum_{s=0}^{\ell-1}\binom{\ell-1}{s}
+                       \binom{m-1}{s}(3a)^s
+       \le\sqrt{3a}\ q^{-m-K}\exp(2\sqrt{3aKm}).                  \tag{5}
+$$
+此处 $s$ 是乘积中选择非常数项的因子数。连同首个核的正次数，共将 $m$ 分成 $s+1$ 个正整数，分法数为 $\binom{m-1}{s}$。最后用 $\sum u^s/(s!)^2\le e^{2\sqrt u}$。
+
+将 (4)、(5) 代入 $|S_{M+m}|=r^m|f_{-m}|$，系数上界为
+$$
+  \sqrt{6K(M+1)a}\ \exp\!\left(
+       mh/M+K(a+h/M)+2\sqrt{3aKm}\right).
+$$
+由于 $m\le M$，$Kh/M\le h$，且 $\sqrt{K(K+h)}\le K+h$，这给出 (2)。观察向量 $(S_0,\ldots,S_M)$ 所成的复线性子空间上，目标值是范数至多 $B_*$ 的线性泛函。延拓到整个 $\ell^\infty$ 空间得到 $\ell^1$ 范数不超过 $B_*$ 的系数。每次平移仍属于同一类序列，于是同一组系数适用于所有平移，得到 (3)。算法不必构造此组系数。
+
+## 3　校准支撑与格点
+
+按多项式首段求出 $2\le n\le 2^{\lfloor(\log_2 X)/1000\rfloor}$ 的准确标签。该段只要求归一化以后的谱误差为 $X^{-4}$ 量级，直接用纠错稿 §2式 (3) 中 $A=0,\ w\asymp L$ 即足够，故把精度改成 (1) 不影响该段。以下依次判定其余各 $n\le2X$，每步都假设前缀已准确登记。
+
+取
+$$
+ \ell=\lceil\log_2 X\rceil,\quad K=\max(1,k),\quad M=T\ell,\qquad
+ Q_0=\left\lceil\ell+X/T+K^2/M\right\rceil\asymp Q .
+$$
+固定一个充分大的正整数 $D_0$，取
+$$
+ h=\log n,\qquad m=D_0 Q_0,\qquad
+ \Delta=\frac{h}{4M},\qquad w=\frac{m\Delta}{2}.
+$$
+这里 $\Delta$ 是取样步长。由于 $h\asymp\ell$，取 (1) 的 $C_0$ 充分大、$c$ 充分小，就有
+$$
+          M\ge256(K+h),\qquad m\le M/8,\quad
+          w\le h/64,\qquad T w=\frac{m h}{8\ell}\asymp D_0Q_0.      \tag{6}
+$$
+确实，$Q_0/M\le O(1/T)+X/(T^2\ell)+(K/M)^2$。因此这些常数可在确定 $D_0$ 以后选定。
+
+用纠错稿 §5的单侧核，只改变宽度
+$$
+  G_n(y)=\theta(y/w)e^{-Ty^2/w}
+       \left(
+       \frac{\sin\sqrt{(T/24)^2y^2+16ny}}{\sqrt{(T/24)^2y^2+16ny}}
+       \right)^6 .
+$$
+$0\le\theta\le1$，支撑在 $[-1,1]$，中心恒为 1，正弦比按整个偶级数理解。令 $r_0=M+m$，$q_j=h-(2r_0-j)\Delta$。以 $G_n(t-q_j)$ 为测试。目标为 $j=2r_0$，中心 $h$。只在以下校准点读取前缀残差
+$$
+                    0\le j\le 2M+m .
+$$
+第一中心 $h/2-2m\Delta\ge7h/16$，最后中心 $h-m\Delta=h-2w$。所有校准窗严格落在 $(0,h)$ 内，故只用到已经登记的标签和幂，未判的 $n$ 不会混入。最后校准点到目标差 $m$ 个格点。
+
+## 4　短窗的真实谱误差
+
+对 $F_u(t)=G_n(t-u)$，记
+$$
+            B(F_u)=\sum_{l\ge2}\frac{\Lambda(l)}{\sqrt l}F_u(\log l)
+$$
+及 $\widetilde B(F_u)$ 为用观测复表替代完整真表所得的显式公式读数。所有测试在正时间，故没有负时间的算术项。由纠错稿 §2
+$$
+    \widetilde B(F_{q_j})-B(F_{q_j})=S_j+e_j,\qquad
+             S_j=\sum_{\nu=1}^{k&#x27;} b_\nu \xi_\nu^j,\quad
+             \xi_\nu=e^{iz_\nu\Delta},\quad k&#x27;\le k .
+$$
+
+$z_\nu$ 是未配的真点或观测点，$|\Im z_\nu|\le1$，故 $|\log|\xi_\nu||\le\Delta$，满足 §2 的模长条件。系数已吸收重数差、起始相位及核变换。无需知道它们。即使某些指数在格点上重合，也适用 (2)、(3)。
+
+这里 $w$ 可以趋于零，故把谱尾另核一遍。按逐整数稿 §3.1，正弦比六次幂为支撑于 $[-T/4,T/4]$ 的测度的 Fourier 积分，测度全变差至多 $e^{1152n/T}$。其余部分的完整高斯变换是
+$\sqrt{\pi w/T}\,e^{-w z^2/(4T)}$。对实频绝对值大于 $T$、虚部绝对值至多 1 的根，移入任一支撑频率后，实频仍至少是原来的 $3/4$。按单位带计重零点数 $O(\log(2+|\Re z|))$ 求和，得 $X^C e^{-c_2 Tw}$。截去的高斯部分在 $|y|\ge w/2$，其零至二阶导数乘 $e^{|y|}$ 的积分也至多 $X^C e^{-c_2 Tw}$。这是因为 $Ty^2/w\ge Tw/4$，$Tw\to\infty$，$T,w,w^{-1}$ 都只具多项式大小。两次分部积分后多出可求和的平方衰减。匹配段小位移由变换的一阶导数积分估计，乘上坐标数仍只有多项式前因子。综上，对全部校准点和目标点一致有
+$$
+             |e_j|\le X^C e^{2304X/T}
+                         \big(\eta+e^{-c_2 Tw}\big).                \tag{7}
+$$
+
+对于 (2) 中的外推费用，
+$$
+   K\sqrt{m/M}=\sqrt{D_0Q_0\cdot K^2/M}\le\sqrt{D_0}\,Q_0 .
+$$
+于是可取充分大的固定正整数 $C_3$，令
+$$
+                 B_0=2^{C_3\lceil\sqrt{D_0}\rceil Q_0},
+            \qquad \varepsilon=B_0^{-6}.
+$$
+对所有 $n$ 均有 $B_0\ge\max(X^2,2B_*)$。先定 $C_3$，再取 $D_0$ 充分大，使 (6) 中的 $c_2 Tw$ 容纳 $6\log B_0+2304X/T+C L+O(1)$。这可以做到，因为左侧至少是 $D_0Q_0$ 的固定正倍数，所需费用至多是 $\sqrt{D_0}Q_0$ 的固定倍数。再按 (6) 选 $C_0,c$，最后按 (1) 取 $C_1$ 充分大，便有 $|e_j|\le\varepsilon/2$。特别地，这里没有要求在单位步的巨大倍数上反复支付同一份外推误差。
+
+## 5　只用有理观测求预测量
+
+将校准处的 $\widetilde B(F_{q_j})-B(F_{q_j})$ 算成有理复数 $R_j$，数值绝对误差至多 $\varepsilon/2$。由 (7) 有 $|R_j-S_j|\le\varepsilon$。求任一满足下式的有理复系数 $b_0&#x27;,\ldots,b_M&#x27;$
+$$
+ \begin{aligned}
+    &amp;\sum_{j=0}^M(|\Re b_j&#x27;|+|\Im b_j&#x27;|)\le B_0,\\
+    &amp;R_{r_0+t}-\sum_{j=0}^M b_j&#x27; R_{j+t}
+                  \ \in [-2B_0\varepsilon,2B_0\varepsilon]
+                                   +i[-2B_0\varepsilon,2B_0\varepsilon],
+                 \qquad 0\le t\le M .
+ \end{aligned}
+$$
+
+这是有理线性可行性问题。由 (3) 的真系数和 $B_0\ge2B_*$，必有实虚部可行解，故有有理解。所用最大指标恰为 $r_0+M=2M+m$。
+
+对任一可行解，真实误差序列
+$$
+           D_t=S_{r_0+t}-\sum_{j=0}^M b_j&#x27; S_{j+t}
+$$
+仍由原来的同批底生成。在 $0\le t\le M$ 上有 $|D_t|\le5B_0\varepsilon$，故 (2) 给出 $|D_{r_0}|\le5B_0^2\varepsilon$。这就得到坏点在目标处的预测值及误差
+$$
+         \widehat S=\sum_{j=0}^M b_j&#x27;R_{r_0+j},\qquad
+         |\widehat S-S_{2r_0}|\le6B_0^2\varepsilon .
+$$
+所有指标仍在校准清单内。两次使用引理都只向前延伸 $m$ 个格点。
+
+在目标中心 $h=\log n$，从 $\widetilde B(F_h)$ 扣除 $\widehat S$ 和已登记的真前缀
+$$
+                     \sum_{2\le l&lt;n}
+                    \frac{\Lambda_{\rm dec}(l)}{\sqrt l} G_n(\log(l/n)).
+$$
+两项读数与前缀计算均按绝对误差 $O(\varepsilon)$ 执行，预测和可直接作有理计算。取实部乘 $\sqrt n/\log n$ 后，与准确扣除前缀的真读数相差 $O(\sqrt n B_0^2\varepsilon)=o(1)$。缩小支撑不改变中心，并保留纠错稿 §5.3的未来项界。对 $n&lt;l&lt;2n$ 核模至多 $(8(l-n))^{-3}$，较远未来项仅可能延至 $n^{1+1/64}$，核模至多 $(16n\log 2)^{-3}$。总贡献小于 $1/128+o(1)$。
+
+中心 $\Lambda(n)/\log n$ 在 $n$ 为素数时等于 1，否则至多 $1/2$，所以取阈值 $3/4$ 可准确判下一位。由归纳完成恢复。
+
+所用格点数、线性规划维数和系数位数均为 $X^{O(1)}$。校准与目标窗的左端至少是 $h$ 的固定正倍数，$w^{-1}=X^{O(1)}$。因此纠错稿 §7的分片积分和有理线性规划费用证明仍适用。精度结论指输入表的坐标位数，不要求所有中间量也只用 $O(Q)$ 位。
+
+## 6　界限的解释
+
+式 (2) 中的近端尺度并非要求频率分离的产物。允许任意复振幅时，令不同实频相互靠近，$K$ 个基函数的线性组合可在任意固定有限格点集上逼近次数小于 $K$ 的多项式。具体地把多项式中的 $j$ 换成 $(e^{i\epsilon j}-1)/(i\epsilon)$，再展开，再取 $\epsilon\to0$ 即可。取多项式 $T_{K-1}(2j/M-1)$，其中 $T_d$ 为 Chebyshev 多项式，在校准格点模至多 1，在 $M+m$ 处为
+$$
+             \cosh\big((K-1)\operatorname{arcosh}(1+2m/M)\big).
+$$
+这解释了一般外推引理中的 $K\sqrt{m/M}$ 项。上述碰撞例子的振幅可以很大，也没有真实零点和测试核的系数约束。它不给出真实谱恢复的精度下界。</p>
+<h2>Limitations</h2><p class="plain">内部阶段推导。采用离散复底的有限外推定理，连续实频文献只作先例。一般短距外推碰撞例不构成真实 ζ 表恢复的精度下界。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/2607.10501v2" class="">https://arxiv.org/pdf/2607.10501v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:10:40Z">2026-12-28T09:10:40Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>6198b04effe71d1ee984ab06e7763ab27c384d1d215f9206959b7183774f798e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
