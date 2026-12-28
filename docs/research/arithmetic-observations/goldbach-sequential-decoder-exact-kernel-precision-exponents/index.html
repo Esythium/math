@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explicit precision exponents for the original sequential-decoding kernel · Esythium</title>
+<meta name="description" content="Current 针对原逐整数行核本身，将最坏位移精度中的 Θ(X/T) 提升为明确峰值指数、余差 O(log(X/T)) 位；在 T≳X^{3/5} 时进一步精确至 O(1) 位。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sequential-decoder-exact-kernel-precision-exponents/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Explicit precision exponents for the original sequential-decoding kernel</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">针对原逐整数行核本身，将最坏位移精度中的 Θ(X/T) 提升为明确峰值指数、余差 O(log(X/T)) 位；在 T≳X^{3/5} 时进一步精确至 O(1) 位。</p>
+<h2>Assumptions</h2><p class="plain">原核、原逐行判决、所说明的零点输入和统一位移认证条件；不替换核。</p>
+<h2>Basis and argument</h2><p class="plain">## 7　逐整数稿 §8 的独立核查
+
+以下专取逐整数稿 §4、§8的原核，假设 $\zeta$ 临界线输入，按重数匹配实位移，允许负根反向同步。$X$ 是整块参数，$L=\log X$，$C_0\sqrt{X/L}\le T=o(X)$，$H=X/T\to\infty$。恢复目标为 $2\le n\le2X$ 的整个素数指示向量。
+
+1. 原稿 §4 的核
+$$
+ F_n(t)=g_n(t-h),\qquad
+ g_n(y)=\theta(y/h)e^{-(T/h)y^2}
+                    \left(\frac{\sin\sqrt{(Ty/24)^2+16ny}}
+                                     {\sqrt{(Ty/24)^2+16ny}}\right)^6
+$$
+   非负，支撑于 $[h/2,3h/2]$。置 $m=384n/T,\ r=4608n/T^2$，则 $r/m=12/T$，$\delta=Tr^2/(hm)=12r/h$。在 $X\le n\le2X$ 时 $\delta$ 通过取 $C_0$ 足大而一致足够小。$s=y/r\in[-2,0]$ 内 $\theta$ 恒一。原稿的相位
+$$
+           P_\delta(s)=3\sqrt{1-(1+s)^2}-\delta s^2
+$$
+   满足 $P_\delta&#x27;&#x27;\le-3$，驻点 $s_\delta=-1+O(\delta)$，且对 $\delta$ 的任意固定阶导数有界。中心区间内的六次双曲正弦给 $m^{-6}$，峰宽为 $r/\sqrt m$。其余区域或者省固定指数，或者振荡区的绝对积分 $O(r)$。故原 (12) 的双边估计和任意小固定比例以外的集中性均成立。
+2. 记 $W=T/\sqrt H$，则 $r/\sqrt m\asymp1/W$，且 $W\gtrsim X^{1/4}L^{-3/4}$，$\log W\asymp L$。在集中区间，$\gamma\in[c_3 W,2c_3W]$ 时相位变化至多 $O(c_3 C_2)$，允许位移 $1/(100L)$ 另付 $O(1/100)$。先固定充分大的集中宽度倍数 $C_2$，再取 $c_3$ 足小，配合非负性和 $t\asymp h$，原稿 (13) 的导数模长与恒定符号成立。
+3. $n=xX$ 时 $t_n=h+r s_\delta$ 的导数为 $1/x-B+O(B\delta)$，$B=4608X/T^2$。$B\le3/4$ 于 $[1,1.08]$ 有固定正下界，$B&gt;3/4$ 于 $[1.92,2]$ 有固定负上界，两段所用模长均 $\asymp1+B$。相邻整数的最大相位差 $O(H^{-3/2}+1/(T\sqrt H))=o(1)$。因此逐根固定正比例的整数、再交换求和取单一 $n$，该量词成立。所用真根数可直接用 Riemann–von Mangoldt 在 $[c_3 W,2c_3 W]$ 作差，计重 $\asymp W\log W$。原稿给的短支测试推导也成立。
+4. 实核有 $\Re\widehat F_n(-\gamma)=\Re\widehat F_n(\gamma)$，反向同步的两个实位移对实读数贡献同号。重复高度可统一移动。选出一行后，若更小标签已经错误，全向量目标已经失败。若更小标签都对，目标行的扣前缀量不变，向真实标签的反方向推过阈值即够。这个论证只攻击整块中的某个标签。它没有证明能让每个指定标签误判，亦没有把一枚错误升级为指定一个偶数的表示数出错。
+5. 原 (8) 中位移项在 $\sigma=0$、$\eta\le c X^{-1/2}L^{-1} e^{-CH}$ 时可由 $C$ 足大、$c$ 足小压至所需常数。实际位移必要量按上述实同向扰动，$\gg m^{-6}e^{m(3-\delta)}$ 的指数增益足以支持原第 2 条，因 $m\asymp H\to\infty$。所以原稿声称的 $\frac12\log_2 X+\log_2 L+\Theta(H)$ 正确。
+
+## 8　原核所需位数的具体指数
+
+### 8.1　陈述
+
+仍用 §7 的符号。允许 $2X$ 为实数，峰值参数按连续端点取。记
+$$
+ \begin{aligned}
+   p(\delta)&amp;=P_\delta(s_\delta),\qquad
+   \delta_*=\frac{110592 X}{T^2\log(2X)},\\
+   E_*&amp;=768H\,p(\delta_*),\qquad
+   A_*=H^{-6}e^{E_*},\qquad
+   K_X=\sqrt X\,L A_* .
+ \end{aligned}
+$$
+设 $\eta_{\rm safe}$ 是真实表上确保该解码器整向量正确的最大对抗性实位移预算的上确界。则
+$$
+ \boxed{\displaystyle
+    \frac c{K_X}\le\eta_{\rm safe}
+           \le\frac{C H^{3/2}}{K_X}.}                              \tag{H15}
+$$
+若 $T\ge c_0 X^{3/5}$，$c_0&gt;0$ 固定，上界中可删 $H^{3/2}$，常数允许依赖 $c_0$。按绝对位移 $2^{-p}$ 计，最小可靠位数满足
+$$
+  p_{\min}=\frac12\log_2 X+\log_2 L+
+       \frac{768H}{\log 2}p(\delta_*)-6\log_2 H
+             +\begin{cases}
+                O(1),&amp;T\ge c_0 X^{3/5},\\
+                O(\log H),&amp;\text{一般情形}.
+              \end{cases}                                         \tag{H16}
+$$
+一般情形最后的误差具体在 $-\frac32\log_2 H-O(1)$ 与 $O(1)$ 之间。特别当 $T/\sqrt{X/L}\to\infty$，有 $p(\delta_*)=3+o(1)$，主指数为 $(2304+o(1))H$。在固定比例的最低高度，保留 $p(\delta_*)$，不把 $\delta_*$ 直接置零。
+
+### 8.2　严格控制峰形和 Fourier 质量
+
+写 $x=n/X\in[1,2]$，把这些量平滑延拓于该段。记
+$$
+ E(x)=m p(\delta),\quad A(x)=m^{-6}e^{E(x)},\quad
+ w=r/\sqrt m,\quad t_x=h+r s_\delta .
+$$
+$E&#x27;(x)=(m/x)\{p(\delta)-(1-1/h)\delta s_\delta^2\}$，因为 $p&#x27;(\delta)=-s_\delta^2$。故 $E&#x27;(x)\asymp H$，$A(x)\ll A_*$，在 $2-1/H\le x\le2$ 还满足 $A(x)\asymp A_*$。
+
+以下需要两类统一估计。对 $a=0,1,2$ 定义
+$$
+    U_a(z,x)=\left(\frac{t_x+w z}{h}\right)^a
+                         \frac{g_n(r s_\delta+w z)}{A(x)} .
+$$
+固定 $z$ 对 $x$ 求导，则
+$$
+ \sup_{1\le x\le2}\sum_{i+j\le2}
+    \int_{\mathbb R}(1+|z|^2)|\partial_x^i\partial_z^j U_a(z,x)|\,dz
+         \ll1,\qquad
+                     \int_{\mathbb R} U_a(z,x)dz\asymp1 .           \tag{H17}
+$$
+
+**证明细节。** 令 $s=s_\delta+z/\sqrt m$，$v(s)=\sqrt{1-(1+s)^2}$。在 $|s+1|\le1/2$，$U_a$ 精确为
+$$
+      (1+rs/h)^a\,v(s)^{-6}
+              (1-e^{-m v(s)})^6
+              \exp\big(m(P_\delta(s)-p(\delta))\big).
+$$
+由驻点处的一阶项消失，最后指数可写成
+$$
+       z^2\int_0^1(1-t)P_\delta&#x27;&#x27;
+                         (s_\delta+t z/\sqrt m)\,dt .
+$$
+它至多 $-3z^2/2$。$m&#x27;/m=1/x$，$r&#x27;/r=1/x$，$\delta$ 及其前两阶导数一致有界。固定 $z$ 在该区求导，指数和前因子的各项至多付 $z$ 的固定多项式，故积分有界。$|z|\le1$ 还给统一正下界。
+
+在其余 $|s|\le4$ 内，删去中心带后，双曲区指数严格低于 $m p(\delta)-c m$，振荡区没有正指数。过 $s=0,-2$ 时可以按 $m^2 |s(s+2)|\le1$ 与其外部分开，在内段用偶级数，在外段用链式法则。至二阶导数均只多付 $m$ 的固定幂，连同 $z^2$ 权及区间长仍可由指数余量吸收。
+
+在 $|s|&gt;4$，六次正弦比本身为 $O(m^{-6}|s|^{-6})$，固定 $z$ 的一次 $x$ 导数至多多付 $O(m(1+|s|))$，二次至多付其平方。$z$ 导数也在此界内。高斯 $e^{-m\delta s^2}$ 求导出现的因子由 $v^k e^{-v}$ 有界吸收，此处 $v=m\delta s^2$，用到 $\delta&#x27;/\delta=O(1)$ 和 $|\partial_x s|\ll |s|$。截断和 $t/h$ 的导数在其支撑上有界。连同 $1+|z|^2\ll m(1+s^2)$、$dz=\sqrt m\,ds$，最差只余 $O(|s|^{-2})$ 的可积尾，其他多项式乘 $e^{-m p(\delta)}$ 一致有界。这证明 (H17)，不要求 $H$ 至少是 $L$ 的某个正幂。
+
+将 $a=1,2$ 的 (H17) 用于两次分部积分，
+$$
+     |\widehat F_n^{(a)}(\xi)|
+             \ll h^a w A(x)(1+w|\xi|)^{-2}\qquad(\xi\in\mathbb R).
+                                                                    \tag{H18}
+$$
+用单位带计重根数和 $w\asymp W^{-1}$，直接得到
+$$
+   \frac{\sqrt n}h
+       \sum_{|\gamma|\le T}
+       \sup_{|v|\le1}|\widehat F_n^{(a)}(\gamma+v)|
+                  \ll \sqrt X L\,h^{a-1} A(x),\qquad a=1,2 .       \tag{H19}
+$$
+对于 $n&lt;X$ 用原稿 (6)–(8) 的平移高斯界，保留 $e^{1152 n/T}$，二次导数同理只另付 $O(1+h)$，由 $A_*\gg H^{-6}e^{2000 H}$ 吸收。真截断尾按原稿 §4 一致为 $o(1)$。用 (H19) 的 $a=1$ 即得 (H15) 的充分性。
+
+### 8.3　在最末 $O(T)$ 个整数中找攻击标签
+
+令
+$$
+      J(x,\gamma)=\int U_1(z,x)e^{i\gamma w z}\,dz ,
+                  \quad c_3 W\le\gamma\le2c_3W .
+$$
+因 $w\asymp W^{-1}$ 且前两阶 $x$ 导数亦是 $O(W^{-1})$，(H17) 给 $\Re J\gg1$ 及 $J$ 至二阶导数均为 $O(1)$，这里只需先取 $c_3&gt;0$ 固定充分小。故 $\psi(x,\gamma)=\arg J(x,\gamma)$ 的前两阶 $x$ 导数也为 $O(1)$。保留真实相位修正 $\psi$，有精确等式
+$$
+  |\Re \widehat F_n&#x27;(\gamma)|
+      =h w A(x)|J(x,\gamma)|\,|\sin \Phi_\gamma(x)|,\qquad
+        \Phi_\gamma(x)=\gamma t_x+\psi(x,\gamma).                   \tag{H20}
+$$
+若只把 $\psi$ 放成 $o(1)$，不足以控制下文的短相位跨度。
+
+在 $I=[2-1/H,2]$，仍写 $B=4608X/T^2$。逐根有以下两种情况。
+
+* 当 $B\ge2$，有 $|\Phi_\gamma&#x27;|\asymp WB$ 且定号。取整个 $I$，置 $D=WB$，则 $D/H=4608/\sqrt H$。
+* 当 $B&lt;2$，有 $t_x&#x27;=1/x-B+O(B^2/L)$ 和 $t_x&#x27;&#x27;=-1/x^2+O(B^2/L)$，故 $-\Phi_\gamma&#x27;&#x27;\asymp W$。在 $I$ 内可取长 $\asymp1/H$ 的子段，使 $|\Phi_\gamma&#x27;|\asymp D$ 且定号，这里 $D=\max\{|\Phi_\gamma&#x27;(2)|,W/H\}$。确实，若端点斜率远大于总变化就保留整段，否则两端必有一端斜率模长 $\gg W/H$，取该端附近足够小的固定比例。此时 $D/H\ge W/H^2\gg H^{-3/2}$，因为 $B&lt;2$ 迫使 $T\gg H$。若另有 $T\ge c_0 X^{3/5}$，则 $B=o(1)$，$D\asymp W$，且 $W/H=T^{5/2}/X^{3/2}\gtrsim_{c_0}1$。
+
+在所得子段上，相位走过长度 $\asymp D/H$ 的区间。任意长 $v&gt;0$ 的相位区间内，$|\sin t|\ge c\min(1,v)$ 占固定正比例长度。可直接删去距 $\pi\mathbb Z$ 小于 $c&#x27;\min(1,v)$ 的邻域验证。由导数两面界，其原像总长 $\gg1/H$，且分为 $O(1+D/H)$ 段。换成整数标签 $x=n/X$ 的取整损失至多 $O(1+D/H)=o(X/H)$，因为 $T=X/H\to\infty$，$D/X\ll W(1+B)/X=o(1)$。因此对每根都有 $\gg X/H$ 个标签满足
+$$
+       |\Re \widehat F_n&#x27;(\gamma)|
+                    \gg h w A_* H^{-3/2} ,
+$$
+并在 $T\ge c_0 X^{3/5}$ 时可删去 $H^{-3/2}$。频段内有 $\gg W L$ 个正根，且该段包含在读窗内。交换计数得到同一枚末段标签满足
+$$
+   \mathcal D_X:=
+   \max_{2\le n\le2X}\frac{2\sqrt n}{\log n}
+                   \sum_{0&lt;\gamma\le T}|\Re\widehat F_n&#x27;(\gamma)|
+                          \gg K_X H^{-3/2}.                         \tag{H21}
+$$
+在后一个范围同样省去 $H^{-3/2}$。由 (H19)，$\mathcal D_X\ll K_X$。这里 $\mathcal D_X$ 包含实际根上实部导数的全部相消效果。
+
+### 8.4　从导数到一次真实误判
+
+事实上还有
+$$
+                        \eta_{\rm safe}\asymp1/\mathcal D_X .       \tag{H22}
+$$
+对每一行，实位移一阶增量的实部绝对值至多 $\eta\mathcal D_X$。不附加负根同步时，这个上界也成立，因为负根的实部导数恰好反号。由 (H19) 全体二阶余项至多 $C\eta^2 L K_X$。当 $\eta=O(1/\mathcal D_X)$，(H21) 给 $\eta^2 L K_X\ll L H^3/K_X=o(1)$。于是取足够小的固定前因子，原始归纳判决余量就保证整向量正确。
+
+反过来选 (H21) 中达到最大值的那一行。取 $\eta&#x27;=3/\mathcal D_X$，按各实部导数符号选同向的一阶真实增量，重复根同移，负根反向同步。总一阶变化绝对值为 3，余项 $o(1)$。根据真实标签是素数还是非素数选择向下或向上。如果先前某一行已错误则已有结论，若先前均正确，则选定行的扣前缀不变，本行必错误。这证明 (H22)、(H15) 及 (H16)。
+
+上述位数只针对逐整数稿的原核和原判决，计的是每坐标统一绝对误差上界。没有把最坏位移和特定舍入相同看待，也没有由这些式子推出一般解码器、任一指定偶数或特定素数对的必要位数。</p>
+<h2>Limitations</h2><p class="plain">这精化特定核的位数下界；不能据此约束所有判决算法。无真实根表大规模计算。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-actual-zero-tail-counterexamples-by-divisor-sums/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-actual-zero-tail-counterexamples-by-divisor-sums/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-discrete-row-height-and-sparse-exponential-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-discrete-row-height-and-sparse-exponential-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9afd883b35cd7061213152d13f59e2dc713e04e15652f1918d378fb272c96784</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

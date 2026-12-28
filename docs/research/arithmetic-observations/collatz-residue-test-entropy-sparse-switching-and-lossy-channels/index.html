@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparse switching and lossy binary channels for residue-event entropy · Esythium</title>
+<meta name="description" content="Current 构造零密度换表，使所有固定层、自然重置和共同经验极限上的单比特信息统一下界成立；推广有限群事件熵极值到二元无记忆信道，并给出仅漏报且不标记漏报时的最佳有限律线性系数。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-residue-test-entropy-sparse-switching-and-lossy-channels/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sparse switching and lossy binary channels for residue-event entropy</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">构造零密度换表，使所有固定层、自然重置和共同经验极限上的单比特信息统一下界成立；推广有限群事件熵极值到二元无记忆信道，并给出仅漏报且不标记漏报时的最佳有限律线性系数。</p>
+<h2>Assumptions</h2><p class="plain">固定假设的正整数逃逸轨及奇日平稳经验极限；m=3^d，d 固定，测试集合须见到新层。信道模型的独立性与对抗误差分别见正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 事件熵独审　固定模板的量词、稀疏换模和有损读数
+
+复核 前件研究记录 §§1–5，连同 前件研究记录 §§2–4、§8 中所需接口。固定一条假定存在的正整数逃逸轨，按奇输入日取平稳前缀经验极限。记 $m=3^d,\ L=2\cdot3^{d-1},\ d\ge1$，$h_d=h(g\bmod L)$，$r_s$ 为前置或后置固定自然重置 $s$ 的奇日读数模 $m$，测试集合 $S$ 不能按模 $m/3$ 决定。$H_b$ 是二元熵，所有未特别标注的熵以位计。
+
+**审读结论。** 原稿有限群部分、实际读数的接合、常数与已写出的先后量词成立。§8 的均一门槛不能直接移到原稿的全部固定事件。前者限于模 9、三个模 3 类均被切开、并另收取低层熵的有限窗估计。§2 给出一个只针对证明输入的反例，说明不能用弱收敛自动交换量词。不是整数逃逸反例。
+
+**补充一。** §3 给出一条确定性换模表 $b_i$，在前 $N$ 个奇日最多改变 $O(\sqrt N)$ 次，能在所有正整数种子、所有固定层及自然重置、全部经验极限上同时工作。观察
+$$
+    Z_{s,i}=\mathbf 1_{\{(r_{s,i}+b_i)\bmod m\in S\}}.
+$$
+不另传模板编号，仍有
+$$
+   h(Z_s)\ \ge\ \frac{L H_b(1/L)}{m\lg L}\,h_d.
+\tag{A}
+$$
+不必要求重置充分晚。这个修改使**每次只读一位**且把换表次数压到零密度。它改变了逐日测试规则，不能作为固定一个 $S$ 永不换表的统一门槛。
+
+**补充二。** §§4–6 把群极值推广到二元非对称随机误差，并求出有漏读且不标记漏读时的最佳有限律线性系数。这里比较互信息，噪声自身的随机性不算成真轨信息。若本应为 1 的事件每次独立地以 $\lambda$ 概率保留为 1，其余一律读到 0，$0&lt;\lambda&lt;1$，则在所有可见新层的测试中，条件互信息的最小值由**单点的补集**达到。每奇日的互信息率至少为
+$$
+ \frac{c_L(\lambda)}{m}h_d,\qquad
+ c_L(\lambda)=\min\left\{\lambda,\
+ \frac{L H_b(\lambda(1-1/L))-(L-1)H_b(\lambda)}{\lg L}\right\}.
+\tag{B}
+$$
+固定模板先取经验极限、再令重置日趋于无穷时，对下极限成立。采用 §3 换模表时，对每个固定重置和所有经验极限成立。
+
+## 1　原稿核查
+
+### 1.1　有限群最小熵
+
+Kneser 加法定理的 DeVos 证明中明确给出 $|A+B|\ge |A+K|+|B+K|-|K|$，$K$ 是和集稳定子，对非空有限集合适用。群阶 1 时原结论直接成立。群阶大于 1 时，平凡稳定子保证 $S,S^c$ 均非空。取 $A=S,S^c$，$B=-D$，各自的 $K$ 不一定相同。两个和式相加减 $m$，用 $|S+H|+|S^c+J|=m+|(S+H)\cap(S^c+J)|$，正是原式 (4)。
+
+若至少一个稳定子非平凡，交集空会使两个扩张都未增加点，从而那个非平凡稳定子成为 $S$ 本身的周期。取交集内 $x$，若 $S^c+J$ 未盖满 $x+H+J$，整枚所漏的 $J$ 陪集都在 $S$ 内，加 $H$ 后盖满 $x+H+J$。故交集含 $x+J$。若已盖满，则含 $x+H$。结合 $|D+H|\ge\max(k,|H|)$ 及同样的 $J$ 式，得到混合平移数 $M_S(D)\ge k$。平凡和平凡时下界 $2k-2$ 也足够。未用子群的线性排列。
+
+对 $0\le u\le1$，以 $-(1-u)\ln(1-u)=u-\sum_{j\ge2}u^j/(j(j-1))$ 及对称式相加，得到原稿二元熵展开，端点亦成立。独立副本只从同一份单点概率分布抽样。去重后 $D_j$ 的混合平移数正是该阶贡献。$j=2$ 的系数为 $1/(2\ln2)$，对有序 $x\ne y$ 求和不再乘 2。任意支撑子集以正概率出现，因此原稿 (5) 后的取等判据没有遗漏。若支撑差集为全群，非零平移的对称差全为 2，求和给 $|S|(m-|S|)=m-1$，只可能是单点或其补集。有限律的普遍系数由均匀 $L$ 点律和单点测试取等，不能推出实际真轨必取等。
+
+### 1.2　实际接合及低层条件
+
+保留奇日 $t_i$ 的 $u_i=2^{t_i}\bmod m$、时钟 $\beta_i=i\lg3\bmod L$ 和全部固定重置。写 $V_i=\sum_{j&lt;d}3^ju_{i-j}$，则 $u_i=V_i-3V_{i-1}$。真轨递推乘开给 $u_i X_i=V_{i-1}$，其中 $X_i$ 为奇日真值。商位项 $A_{s,i}=2^{t_i}M_{s,i}Q_{s,i}\bmod m$ 使
+$$
+  r_{s,i}=\frac{V_{i-1}-A_{s,i}}{V_i-3V_{i-1}},\qquad
+  r_{s,0}=T_{A_{s,0}/V_0}(X_0),\quad T_z(x)=x-(1+3x)z .
+$$
+分母均为单位，不能去掉商位项。固定重置下，$A_{s,i}$ 是时钟的有限切点函数，两类自然窗的缩放分别含 $4$ 与 $4\cdot3$，后者还用 $2x_{t_i+1}=3X_i+1$ 产生的消失项。这里沿用上游倒数尾估计推出 $B_s\to\infty$ 的输入。
+
+给定 $\mathcal F=\sigma(\beta_0,V_j:j\ge0)$，严格未来的全部 $r_s$ 均已知。当日 $r_{s,0},X_0\bmod m,V_{-1}$ 在此条件下分别互定。$h(V)=h_d$，因为 $V,u$ 有限窗互解，$u$ 和 $g\bmod L$ 只差一个起始单位。时钟零熵，故 $H(V_{-1}\mid\mathcal F)=h_d$，可用逆序条件块链式法则验证。于是 $H(r_{s,0}\mid\mathcal F)=h_d$。另一方面 $h(r_s)\le h_d$，且 $h(r_s)=H(r_{s,0}\mid r_{s,&gt;0})\ge h_d$，故所有不等式取等。两条件律相同可由熵差为所对应的平均相对熵推出。$X$ 同理。特别地，给定读数严格未来的当日条件律 $p_s$ 是固定条件律 $p=\mathcal L(X_0\bmod m\mid\mathcal F)$ 的一个已知于 $\mathcal F$ 的置换，支撑不超过 $L$，$\mathbb E H(p_s)=h_d$。
+
+运算 $x\oplus y=x+y+3xy$ 下 $T_z(x)=x\oplus(-z)$，这里 $-z$ 仅是普通加法下的负数，不要求它是 $z$ 在新群中的逆。主单位同构 $x\mapsto1+3x\bmod 3^{d+1}$ 给循环群，$v_3(4^{3^k}-1)=k+1$ 保证满阶。其三阶子群的作用与普通加法的模 $m/3$ 陪集完全相同。因此平移稳定子判定适用。对每个固定的共同经验律，用 奇日窗独审 §2 式 (4) 的弱收敛，取 $p,V_0$ 的固定有界函数作为测试，正得原稿式 (6)。每一层集合数有限，给定经验律后可以同时处理该层全部测试。
+
+在低层 $e&lt;d$ 上，$H(X_0\bmod3^e\mid\mathcal F_d)\le h_e$，因为高层条件包含低层所需的严格未来。再给出此低层当日值后，平均类内熵至少为 $h_d-h_e$。对每个输入陪集，各 $z$ 穷尽全部输出陪集各自的 $3^{d-e}$ 种内部平移。新层可见的那些限制均无周期，原稿 (7) 的 $b_e(S)$、分母 $m$ 和系数无误。$h_e=0$ 时 $p$ 支撑在一个低层陪集内，亦可直接用较小的支撑上界。
+
+另核了原稿所用的支撑比较式。以自然对数计，令 $g(t)=-t\ln t$，$c=(L-1)\ln(L/(L-1))/\ln L$。要证 $\sum_i[g(1-p_i)-c g(p_i)]\ge0$。$L=2$ 直接相等。单项二阶导数 $c/t-1/(1-t)$ 仅由正变负一次，零坐标处右导数为负无穷，故除顶点、均匀分布外的极小值只能有一大项，其余 $r=L-1$ 项均为 $t$。沿这条线的二阶导数为 $r t^{-1}(c/(1-rt)-1/(1-t))$，至多由负转正一次。两端值均为零且右端切线水平，按末段凸、前段凹即可，证明不需额外极值假设。
+
+### 1.3　常数、计算及上游依赖
+
+对 $L=6,m=9$ 复算得 $6H_b(1/6)/(9\lg6)=0.16764199905337\ldots$，$L=3,m=9$ 为 $0.19312672142856\ldots$。预测树输入取二次峰高得 $(5\lg3-4.6566)/8=0.40852656295072\ldots$。两项取未截断值的乘积为 $0.06848620967946\ldots$，即便用 $.16764\cdot.40852=.0684842928$ 仍高于 $.06848$。这些常数可按原稿 §5 的正项对数展开复核，$\lg6,\lg(6/5),\lg3$ 分别由 $\ln2,\ln(3/2),\ln(6/5)$ 线性组合后除以 $\ln2$ 得出。
+
+已实际运行 rt-ent-min.py 和 rowa-uniform.py。前者模 9 的 504 个事件、253008 对、18 个满差集取等事件均通过，另七种群也全部通过。后者的网格极值位置为 $-133$，$M=4096$ 得总费用 $0.77732001949663\ldots$，全奇间隔情形 $0.77297422338293\ldots$。此处对预测树稿的 $10\lg3/\nu\le8h_2+4.6566$ 仅核算代入与方向，未重证它的子空间定理和全部计算证书。
+
+
+## 2　§8 的均一量词和弱收敛的局限
+
+奇日窗独审 §8 的式 (16) 在给定剩余低位 $\rho$ 时要求上位 $y$ 至多两种。三枚低位类都被切开才保证每一步可排除一个模 3 值。单点事件只有一类被切开，另外两类完全看不见 $y$。故那个矩阵族不适用于所有 504 个测试。
+
+该节的实际均一性来自另一事实。固定 $5M$ 后，外生字 $w_i=(-1)^i A_{s,i+1}\bmod3$ 只依赖于时钟的 Haar 边际及重置常数。分段变元及末日倒读的三角双射使它在晚重置时趋于均匀，分布在每个既定 $s$ 下已不依赖其他经验标记。对所有真实符号路径先取最大，因而无须假设符号与外生字独立。给定 $B,\rho,Z$ 和边界常数后，原式 (16) 的线性禁值成立，五步矩阵乘积的代价不重复付端点。程序的 norm8 对 $G=W^{\mathsf T}W$ 求 $G^2$ 的逐项平方和，即 $\operatorname{tr}(G^4)$，矩阵整数公分母确为 $973^5$。log2 把真数归约到 $[1,2)$，在 $\operatorname{arctanh}$ 的奇数阶级数截至 39 阶后，以从 41 阶开始的几何级数上包余项，方向正确。终点两得分的差至多 $c_0$，二次势函数的网格误差至多 $c_0/4096$。固定 $M=4096$ 再取晚重置，严格余量允许在全部经验极限上取同一门槛。它给出的是
+$$
+ h(Z)\ge h(g)-h_1-.77734 ,
+$$
+并在三类都切开且低层零熵、二次峰高时给出 $h(Z)&gt;.01514$。这与原稿 (1) 的乘法系数、所给条件以及量词都不同。
+
+反之，原稿式 (6) 用的是对**固定**权函数 $F(\beta,p,V_0)$ 的积分收敛。即使每一份允许的经验律都具有相同的时钟边际，也不能只靠这一点把误差改成对所有条件律一致。原先 §6.2 的坏档数上界并未限制最后一个坏档的位置。
+
+### 2.1　一个只用于检验量词的平稳模型
+
+甚至保留模 9 的代数递推、全部外生时钟、间隔均值上界和 $h_1=0$，也能随指定重置改变联合律使一个固定测试熵为零。下面不要求来源是真实整数轨道，故这不是命题 (1) 的反例。它说明若要把原命题改成对经验律一致，须使用其他真实输入。
+
+固定模 9 测试 $S$ 和某个较大的重置 $s$。取 Haar 时钟 $\beta$，使用原来的外生函数 $A_{s,i}(\beta)$，并独立取均匀时钟 $a\in\mathbb Z/12$，随日加 1。在 $i+a\not\equiv0\bmod12$ 时取 $u_i=2^{i+a}\bmod9$，每逢 $i+a\equiv0\bmod12$ 时允许 $u_i=2^{2J_i}$，$J_i\in\{0,1,2\}$。对这一天前后的两枚间隔指定
+$$
+ g_{i-1}=1+2J_i,\qquad g_i=1+6-2J_i .
+$$
+其余间隔为 1。于是 $u_{i+1}=2^{g_i}u_i$，$h_1=0$，$\mathbb E g=3/2&lt;\lg3$。定义 $V_i=u_i+3u_{i-1}$，$X_i=V_{i-1}/u_i$，$r_{s,i}=(V_{i-1}-A_{s,i})/u_i$，均模 9。真值的模递推 $2^{g_i}X_{i+1}=1+3X_i$ 自动成立。
+
+可动日只影响 $r_{s,i},r_{s,i+1}$，因为 $3u_i$ 不随选择而变。若 $A_{s,i}\equiv u_{i-1}\bmod3$，则 $V_{i-1}-A_{s,i}$ 是 3 的倍数，$r_{s,i}$ 对三个选择相同。下一日的二元事件在三种选择中至少有两次结果相同，按固定顺序选出这样一对，再用独立公平币二选一。其余可动日令 $J_i=0$。这些规则平移等变，给出平稳联合律。两日输出都由外生时钟与 12 时钟决定，所以 $h(C_s)=0$。反之，在掷币日，$g_{i-1}\bmod6$ 读回该枚公平币。条件于两只时钟，间隔模 6 的熵率至少是掷币频率，即
+$$
+ \frac1{12}\Pr(A_{s,0}\equiv 2\bmod3)\longrightarrow1/36.
+$$
+这里 $u_{i-1}\equiv2\bmod3$ 在可动日成立。各 $s$ 的权函数正是跟随该 $s$ 的时钟细部而变，所用单日边际却完全相同。该模型没有假装满足整数逃逸或二次前缀峰高的全部必要条件。
+
+## 3　零密度换表，保持对全部经验极限一致
+
+给定任意正整数种子、固定 $s,d$ 和一种自然窗，记 $r$ 为其模 $m$ 奇日序列。只用 $r$ 的所有有限圆柱事件构造确定性表即可，其余无限标记不必参加构造。下面把全部正整数种子、重置日、模数、窗种和各自的有限字事件合并成可数枚 $(f_i^{(a)},m_a)$，$a=1,2,\ldots$，其中 $f_i^{(a)}\in\{0,1\}$ 判断以 $i$ 为首的某段读数是否等于相应有限字，$m_a$ 为该事件配套的模数。每条正整数轨有无穷多个奇日，任何有限读数都可以用有限步算出。重置以前等无关有限项统一填零。可按参数长度和字典序给出确定枚举。
+
+令第 $j$ 块为 $j^2\le i&lt;(j+1)^2$，$j\ge1$。第 0 日任取。整块用同一个非负整数平移 $b^{(j)}$。只激活编号 $a\le j$ 的项目。记
+$$
+ w_{j,a}=\sum_{i=j^2}^{(j+1)^2-1} f_i^{(a)},\qquad
+ D_{j,a,c}=\sum_{h=a}^j w_{h,a}
+      \left(\mathbf1_{\{b^{(h)}\equiv c\bmod m_a\}}-\frac1{m_a}\right).
+$$
+每个新项目从零开始，第 $j$ 块在模 $\max_{a\le j}m_a$ 的全部整数中取最小化
+$$
+       \sum_{a\le j}2^{-a}\sum_{c\bmod m_a} D_{j,a,c}^2
+$$
+的首个选择。所有模数都是 3 的幂，故若本次均匀取值，每个项目的新项均值都为零，中心化指示向量的平方范数为 $1-1/m_a\le1$。于是最小值至多为上次值加 $(2j+1)^2$。累加后每个固定 $a,c$ 的偏差为 $O_a(j^{3/2})$，相对于已过的 $j^2$ 个位置趋零。不完整的末块只需另付 $O(j)$。这是一条由公共枚举预定、无需知道逃逸是否存在的确定性序列，不主张构造省时。
+
+因此对每一实际读数、每条前缀经验极限，加入 $b_i\bmod m$ 的联合过程恰好是在原 $r$ 过程之外独立取一个均匀 $b\bmod m$，并在全过程保持此 $b$ 不变。确实上述偏差保证任一原圆柱事件与本日 $b$ 独立，而任一固定长窗内遇到换表的起点只有 $O(\sqrt N)$ 个。给定这条常值标记只付至多 $\lg m$ 个块信息位，故
+$$
+ h(Z_s)=\frac1m\sum_{b\bmod m}h(\mathbf1_{\{r_s+b\in S\}}).
+\tag{C}
+$$
+每一项用严格未来的全部 $r_s$ 作条件，给出逐条件律 $p_s$ 的平移平均。这里用的是普通循环加法群，题设下 $S$ 在此群也无非平凡周期。原稿 (2) 及支撑比较给出 (A)。由于 $p_s$ 只是 $p$ 的置换，这个固定重置下的**平均条件熵**的最小值仍是 $\mathbb E\sum_x H_b(p_x)/m$，且单点同时取等。若 $h_e=0$，可用 $L&#x27;=3^{d-e}$ 替代 $L$。也可在普通加法下重作原稿 §4 的类内加总。
+
+若只需存在性，另一种实现是在每个平方块独立均匀抽取平移，使用各自模数的一致 3 进数。对每个固定项目与平移，平方偏差期望为 $O(j^3)$，在 $j=k^2$ 上用 Chebyshev 和可求和性，再在相邻平方下标间补 $O(k^3)$ 项即可几乎处处得到同一极限。可数交保证对所有实际读数同时成立。仅按 $i\bmod m$ 周期轮换不具备上述独立性保证。
+
+
+## 4　通过任意二元无记忆信道后的群极值
+
+在原稿有限阿贝尔群 $G$ 上用加法。对二元事件结果 $C$ 附加读数 $Y$，满足
+$$
+ \Pr(Y=1\mid C=0)=a,\qquad \Pr(Y=1\mid C=1)=b.
+$$
+先设 $0\le a&lt;b\le1$，若相反可对输出翻号，若相等则无信息。写
+$$
+ F(u)=H_b(a+(b-a)u)-(1-u)H_b(a)-uH_b(b).
+$$
+它是输入确率 $u$ 时的互信息。设 $p_x=\Pr(X=x),\ u_z=\Pr(X+z\in S)$。若 $S$ 无非平凡平移稳定子，则
+$$
+ \boxed{\quad
+  \sum_z F(u_z)\ \ge\
+     \begin{cases}
+       \sum_x F(1-p_x),&amp;a+b\le1,\\
+       \sum_x F(p_x),&amp;a+b\ge1 .
+     \end{cases}
+ \quad}
+\tag{D}
+$$
+两行适用处分别是单点补集和单点的精确值，$a+b=1$ 时二者相同。$a=0,b=1$ 正好是原稿结论。
+
+**证明。** 置 $\Delta=b-a$。对两种输出概率分别展开 $-x\ln x$ 的非线性部分，减去端点连线后得
+$$
+ (\ln2)F(u)=
+ \sum_{j\ge2}\frac{\Delta^j}{j(j-1)}
+ \left[
+   \frac{u-u^j}{(1-a)^{j-1}}+
+   \frac{(1-u)-(1-u)^j}{b^{j-1}}
+ \right].
+\tag{E}
+$$
+所有项非负，端点和无误差情形也成立。像原稿那样取 $j$ 个独立副本，去重得到 $D$，$k=|D|$。在对 $z$ 求和后，方括号中两个分子分别对应下列数量的期望
+$$
+    A_D=|S^c-D|-|S^c|,\qquad B_D=|S-D|-|S|.
+$$
+例如第一项是 $|S|$ 减同时接受全部样本的平移数。若 $k=1$ 二者为零。若 $k\ge2$，无周期使 $A_D,B_D$ 分别至少为 1，又由原稿 §2.1 有 $A_D+B_D\ge k$。当 $a+b\le1$ 时，$B_D$ 的权重不小于 $A_D$ 的权重，故加权和不小于取 $A_D=k-1,B_D=1$ 时的值。单点补集同时实现每个样本集的这对值。另一种方向同理。取期望和级数和即得 (D)。
+
+### 4.1　送回过程，剔除噪声熵
+
+对固定模板，令 $C_i$ 为无噪声的事件位，$Y_i$ 为经上述独立信道后的位。每奇日信息率按 $I(C_{[0,n)};Y_{[0,n)})/n$ 的极限计，等于
+$$
+ \mathcal I=h(Y)-(1-\Pr(C_0=1))H_b(a)-\Pr(C_0=1)H_b(b).
+$$
+给定完整读数严格未来，未来的信道随机数对本日没有额外信息。因此
+$$
+ \mathcal I\ge \mathbb E F\big(\Pr(C_0=1\mid r_{s,&gt;0})\big).
+\tag{F}
+$$
+原稿的 (6) 把 $H_b$ 换成 $F$ 原样成立，因为仅需固定的有界连续函数。于是晚重置的右端极限等于 (D) 左边的平移平均再取条件律期望。比较的是此式右端的精确极值，未断言各信道输出过程的互信息率本身必按相同顺序排列。
+
+采用 §3 的确定性换表时，给严格未来 $r_s$ 及整条平移标记作条件，在**每个重置**得到同样下界，这时平移群取普通循环加法。由于标记过程只是一枚随机常数，给出其值不改变熵率，(C) 的平均也适用于有噪声的互信息率。若在实际单字上另加独立的逐日信道随机数，则对每个固定有限字的经验频率，按间隔至少字长的起点分组，独立有界中心化和除以样本数趋零。可用方差界在平方子列上求和再插值。因此几乎处处所有共同经验极限中，噪声均按所述独立无记忆信道接入。这里要求噪声独立于原轨及换表规则。
+
+## 5　只漏报、不标记漏报的最佳有限律常数
+
+取 $a=0,\ b=\lambda\in(0,1)$，用
+$$
+   F(u)=H_b(\lambda u)-uH_b(\lambda).
+$$
+在至多 $L\ge2$ 点的任何有限律上，有
+$$
+ \sum_{i=1}^L F(1-p_i)\ \ge\ c_L(\lambda) H(p),
+\tag{G}
+$$
+其中 $c_L(\lambda)$ 如 (B)。在所有有限律上系数不能提高。一方面均匀分布给出 (B) 的第二项。另一方面取 $(1-\delta,\delta,0,\ldots,0)$ 令 $\delta\downarrow0$，$F(\delta)=-\lambda\delta\lg\delta+O_\lambda(\delta)$，$F(1-\delta)=O_\lambda(\delta)$，故比值趋于 $\lambda$。这里的最佳性未要求有真轨达到这些分布。
+
+**证明下界。** 令 $c=c_L(\lambda),\ q=1-\lambda$，
+$$
+   f(t)=F(1-t)+ct\lg t,\qquad
+   (\ln2) f&#x27;&#x27;(t)=\frac c t-\frac{\lambda}{(1-t)(q+\lambda t)} .
+$$
+要证 $\sum f(p_i)\ge0$。顶点取等。除顶点外的极小点不会有零坐标，因为 $f&#x27;(0+)=-\infty$，可从某个内部坐标向零坐标转移极少质量。$f&#x27;&#x27;$ 变号一次，由正变负。这可由 $c(1-t)(q+\lambda t)-\lambda t$ 在 0 处正、在 1 处负且严格凹看出。因此内部极小点至多有两种坐标值，且若有两种，较大者在严格凹区，最多只能出现一次。全部相等时由 $c$ 定义成立。余下只需考虑 $r=L-1$ 和
+$$
+ T(t)=r f(t)+f(1-rt),\qquad 0\le t\le1/L .
+$$
+有 $T(0)=0$，$T(1/L)\ge0$，$T&#x27;(1/L)=0$。只须证明 $T&#x27;&#x27;$ 至多由负变正一次，也允许全程一号。
+
+置 $x=t/(1-rt),\ d_0=c/\lambda\le1$。直接求导给
+$$
+ \frac{t\ln 2}{r} T&#x27;&#x27;(t)
+ =\frac{c}{1-rt}
+  -\lambda\left(\frac1{1-\lambda rt}
+          +\frac{t}{(1-t)(q+\lambda t)}\right).
+$$
+改用 $x$ 之后，其符号与
+$$
+ P(x)=(d_0-1+d_0 q r x)(1+(r-1)x)(q+(qr+\lambda)x)-x(1+qr x)
+$$
+一致。令 $y=q(r-1)$，$A=1+2y,\ B=(r-1)(1+y)$，于是中间两因子的积是 $q+Ax+Bx^2$。常数项不正，三次项非负，一次和二次项依次为
+$$
+ P_1=(d_0-1)A+d_0 q^2 r-1,\qquad
+ P_2=(d_0-1)B+d_0 qr A-qr .
+$$
+若 $P_1&gt;0$，则
+$$
+ d_0&gt;\frac{A+1}{A+q^2r}\ge \frac{A+1}{A+1+y},
+$$
+因为 $q^2r=qy+q^2\le1+y$。又
+$$
+ (A+1)(A^2-qB)-A(A+1+y)=y+6y^2+6y^3\ge0.
+$$
+故 $d_0(A^2-qB)\ge A$。代入得
+$$
+ A P_2=B P_1+B+qr\big(d_0(A^2-qB)-A\big)\ge0 .
+$$
+所以从低次到高次，忽略零系数后至多由负转正一次。由此多项式在正轴也至多由负转正一次，例如除以首个正项的幂后观察单调性。$T&#x27;&#x27;$ 的符号断言得证。末段若凸则由末端水平切线知 $T\ge0$，前段若凹则用两端已非负。全程仅一号时相同。这完成 (G)。
+
+现在 (D)、(F)、(G) 给出 (B)。$h_e=0$ 时同样可以把 $L$ 改成 $3^{d-e}$。例如模 9 每次真阳性只有一半能记录，$c_6(1/2)=0.3401258392\ldots$。有二次峰高并接受预测树输入时，每奇日保留的互信息率严格超过 $.01543$ 位。这里漏读本身没有标记，且不把重复输出零算成已知的漏读位置。$\lambda=1$ 是无漏报端点，此时要用原稿的最佳系数，不应把含 $\min(\lambda,\ldots)$ 的尖锐常数直接延拓到该点。
+
+
+## 6　误翻、标明缺失和对抗性误差
+
+### 6.1　独立对称误翻
+
+设每位以概率 $\epsilon\in[0,1/2)$ 独立翻转。取 $H_b^{-1}$ 在 $[0,1/2]$ 上的反函数，定义
+$$
+ M_\epsilon(u)= H_b\big(\epsilon+(1-2\epsilon)H_b^{-1}(u)\big)-H_b(\epsilon).
+$$
+则每奇日的互信息率满足
+$$
+ \mathcal I\ \ge\
+ \frac Lm M_\epsilon\left(\frac{H_b(1/L)}{\lg L}h_d\right).
+\tag{H}
+$$
+固定模板时仍指晚重置下极限。对称误翻满足 $a+b=1$，所以 (D) 仍由任一单点或其补集同时取等。对条件律补零至 $L$ 项，逐项 $F(p_i)=M_\epsilon(H_b(p_i))$。由 $M_\epsilon$ 单调且凸，先对坐标、后对条件律使用 Jensen，再用原稿的支撑比较便得 (H)。
+
+为核实凸性，令 $\gamma=1-2\epsilon$，$u=H_b((1-x)/2)$。求导得
+$$
+ M_\epsilon&#x27;(u)=\gamma\frac{\operatorname{arctanh}(\gamma x)}
+                                      {\operatorname{arctanh}x}.
+$$
+当 $0&lt;x&lt;1$，此比值随 $x$ 不增，因为两幂级数对应系数比 $\gamma^{2j+1}$ 不增。可交叉相乘后配对 $j&lt;k$ 直接验证。$u$ 随 $x$ 递减，故导数随 $u$ 不减，端点由连续性处理。
+
+任意 $a&lt;b$ 也可先将输出再随机化为对称信道。令 $\tau=1/\max(a+b,2-a-b)$，当读到 $y$ 时输出 1 的概率取 $(1-\tau(a+b))/2+\tau y$，两端均在 $[0,1]$。新信道等效于 $\epsilon=(1-\tau(b-a))/2$。由数据处理，(H) 仍给出原信道的信息下界，当 $h_d&gt;0$ 时严格为正。不过若 $0&lt;a&lt;b&lt;1$，不能期待统一的正线性系数对任意有限律成立，因为稀少输入下互信息仅 $O(\delta)$ 而输入熵为 $\delta\lg(1/\delta)+O(\delta)$。
+
+### 6.2　标明缺失和错误位置未知
+
+若每个位置独立以概率 $\lambda$ 保留，否则输出专用的缺失标记，条件互信息贡献确为 $\lambda H_b(u_z)$。因此原稿系数直接乘 $\lambda$，不须使用 (B)。此处保留了原时间坐标，没有处理删掉时间戳后的无对齐序列。
+
+对任意联合平稳的错误机制，若标明的缺失比例至多 $\delta$，其余二元读数中按全部日期计出错比例至多 $\eta\le1/2$，则
+$$
+       \mathcal I\ge h(C)-\delta-H_b(\eta).
+$$
+确实，已知输出块后，补齐缺失位置每个至多一位，非缺失位置另给错误指示，按坐标熵和及凹性至多每位 $H_b(\eta)$。因此只要累计误差代价小于 (A) 或固定模板晚重置的对应界，就仍能读出正信息。对实际错误日期沿相同前缀的上密度界，任一共同平稳极限仍有上述比例界，不要求错误独立或只看过去。
+
+## 7　适用范围
+
+所有新增论证保留“每奇输入日”的单位，$d$ 为固定层。§3 的确定性表可在同一个方案中覆盖各个固定 $d$，没有声称 $d$ 随前缀长度增长时仍有该极限。§2 的构造仅核查证明逻辑，不给出任何真实逃逸。§§4–6 的最佳常数针对有限条件律，未证明真实轨道能达到。此次核查和增量都是纸面证明加有限算术检验，未作形式化证明。</p>
+<h2>Limitations</h2><p class="plain">换表改变逐日测试规则；固定模板的晚重置顺序不能随意交换。最佳系数针对有限条件律，未证明实际轨道达到。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · residue-tests</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1303.3539" class="">https://arxiv.org/abs/1303.3539 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-minimal-residue-test-entropy-and-finite-ternary-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-minimal-residue-test-entropy-and-finite-ternary-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod9-single-bit-information-and-uniform-late-reset/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-shared-prediction-tree-mod6-entropy-above-point40852/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-shared-prediction-tree-mod6-entropy-above-point40852/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>a34f5fc9b52dc54e405b86135dde6bec1df10c1f0af5a3330af83cd7858b9a0c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

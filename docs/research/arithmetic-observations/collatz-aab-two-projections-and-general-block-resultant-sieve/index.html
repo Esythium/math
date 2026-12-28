@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two projections and resultant sieves for general AAB block lengths · Esythium</title>
+<meta name="description" content="Current 核查二幂与三倍二幂块长证书，给出正负两投影扩展及一般块长的精确结式筛选，保留独立有限复算代码。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-projections-and-general-block-resultant-sieve/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Two projections and resultant sieves for general AAB block lengths</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">核查二幂与三倍二幂块长证书，给出正负两投影扩展及一般块长的精确结式筛选，保留独立有限复算代码。</p>
+<h2>Assumptions</h2><p class="plain">AAB 中 A≠B，为相同长度 M、相同正奇重 w 的二元块，3^w&lt;2^M；沿用两相位及第三相位分母定义。各推广采用所述整除和块长范围。</p>
+<h2>Basis and argument</h2><p class="plain"># 二幂与三倍二幂的证书复核及一般块长的结式筛选
+
+审查对象是第三相位稿 §§1–9 与四份正文程序。沿用三块稿 的 $AAB$、$Q_1,Q_+,q,B_3$ 及 $S=2A+B,\ \varepsilon=B-A$。记 $M$ 为块长、$w&gt;0$ 为两块的共同重量，$3^w&lt;2^M$，$\alpha=\lg3$。没有发现原稿结论的实质性缺口。以下 §§2–4 另给两种推广，独立复算代码在文末。所有新结论均只涉及不同块组成的 $AAB$。
+
+## 1　独审记录
+
+### 1.1　投影与局部行列式
+
+* 等式 (12) 的第二相位确为 $W=2a+b$。$X^M=\eta^2$ 时 $1+\eta X^M=2$，$\eta^2X^{2M}=1$。两式中的乘子都为 $\varepsilon(X^{-1})$ 至单位。原稿用的 $\tau=-\eta^2,\sigma=-\eta$ 满足 $\tau/\sigma=\eta$。最早异位 $t$ 若恰是 $n-1$，$h_0=0$ 给 $a_n=b_n$，与 $a_M=b_M$ 合用，分别在两半的最后一步逆推，故确实排除。对每个整素幂，至少一个投影在剩余域含非零系数，伴随矩阵论证足以取回整素幂。此处不需要分离模素数后的重根。
+* §3 的 $l&lt;2b$，在 $l,l+1$ 两个位置至少一个起点使相应指数差为奇数。末项以前各差都有额外因子 2，乘上 $2^{l-j}$ 后被 4 整除。消元所得 $u^2+uv+v^2$ 非零。前缀高度中 $|\delta_i|+|\delta_{n+i}|\le b+2$，因此 $2(2l+2+b+2)\le 10b+4$，连同常数 108 所费位数小于 $10\alpha b+14$。
+* §7 中的两个向量分量由位置 $t,t+1$ 的式子分别清 $2^l,2^{l+1}$ 得到。每个列向量仍共用同一未知权。取两式的差及加权和后，系数恒等式为
+$$
+  (2\eta^2+\eta)(\eta^2+2\eta)=3,\qquad
+                             (\eta^2-\eta)^2=-3.
+$$
+故行列式除以 3 正是 (22)。由于所有列的第一分量为奇数，第二分量模 4 的比例由末位决定。两处异位同向时两项的 2 进赋值为至少 4 与恰 3，反向时则为恰 2 与至少 5。每个二阶行列式绝对值小于 $6K^2 3^{2(l+1)}$，从而得到原稿 (21)。涉及的未知权在模 $q$ 下均为单位。
+
+### 1.2　分层、重量及有限覆盖
+
+* §8 特殊的 $96b$ 用五个正层，另余长度 $3b$。$C_{16}$ 的次数是整个块长，不能整除非零 $\varepsilon$。每个正层的三因子都是不同的分圆多项式，模 3 分别给 $\bar A_t$ 的 $1,2,6$ 次幂。直接计次得 $g\ge b(k-6+\rho)+1$，故在 $g\le(\lambda+1)b$ 下有 $k\le6+\lambda-\rho$。这一整数取整没有少枚举最后一层。
+* 折叠三元组时，模 $Y^{3t}+1$ 的余式在同一列三个位置恰为 $(x_0-y_1,y_0-x_2,x_1-y_2)$。再按 $Y^t=-1$ 及 $Y^{2t}=Y^t-1$ 检查就是两条约束。传给下层的和是在 $Y^{3t}=1$ 下求得。配对来自不交位置，拼接相容。每层只要求指定的零频率，未强制出现的频率也允许消失，因而核验的是必要条件。对非零列改变符号对应 $z\mapsto3-z$，满足高层消失约束。固定长度的完整枚举若换全局符号，也可交换 $A,B$ 而保重量。两种符号约定均不删去真实候选。
+* 各列用同一个 $R$ 整除，拼回 $R(X^b)$ 后最高项系数仍为 $\pm1$。两个投影的根阶恰为 $288b$，因为 $48b$ 仅含 2、3 素因子且投影值阶为 6。$R(X^b)$ 的所有根阶均为其真因子，$\ell\mid q$ 不整除 $288b$，故两处可约。$s\le47b-1\le48b-2$ 允许使用下一位置。$l+1\le8b$ 和 $K\le2$ 给 $\lg q&lt;11+\alpha M/3$。
+* §9 的 $9w(M-w)-2Mv$ 正是非直流普通频率能量，扭曲频率能量为 $2Mv$。合并用一次算术几何平均有效。上界 $s\le 11M/6+2g-2$ 来自顶层至少一个普通轨道及直流，另一上界 $s\le2M+g-1$ 不依赖此点。$3w$ 的 2 幂约束只计缺失的普通二幂层。特殊层的 $\Phi_3$ 消失当且仅当三个余类和相同。递降到 $M=6$ 时，先用 $X^3=Y$ 的范数，再用 $Y^2=Y-1$，二次范数是 $u^2+uv+v^2$。
+* 对 $M=1536,768,384$，分别取 $b=16,8,4$，由 $13\le16,\ 12\le16,\ 11\le12$ 正好可用 $\lambda=0,1,2$。前两套非平凡例外名单为 1 组和 4 组。$M=3072$ 时 (18) 右端小于 31，因而 $g&lt;29&lt;32$，此后线性门槛增量更大。
+
+### 1.3　实际复算
+
+在 Python 3.11 下依次用普通模式执行四个程序，增加选项 $-B$ 仅关闭字节码文件写入，保留断言。退出码均为 0。
+
+|程序|核对结果|
+|---|---|
+|fptr-aab-ident.py|矩阵、整数、望远镜、反字分别为 32256、5376、135、45。是恒等式检查，不计作失察样本。|
+|fptr-aab-powers.py|小二幂各层重量组合为 0、2、7、17、32、54、51、0、0，共 163，均被排除。|
+|fptr-aab-triple.py|三行商列数 6179、16150、52967，折叠后 825、1533、3345，例外数 0、1、4，四个例外与原表逐个相同。|
+|fptr-aab-triple-small.py|$M=12,24,48,96,192$ 的重量组合为 2、9、65、409、7754，共 8239。384 和 768 的例外分别检查 29066 和 16400 个商，无一通过总和及扭曲整除。|
+
+还查看并运行了 fptr-aab-strip.py 的五层试验。其负码和允许分支与正式程序不同，本文不依赖该探索脚本。
+
+## 2　用正负两种投影扩展到含大素因子的块长
+
+**定理。** 若
+$$
+        M=2\cdot3^u p^a,\qquad u\ge0,\quad a\ge1,\quad
+           p\text{ 为素数},\quad p\ge\max(11,4\cdot3^u+1),
+                                                                  \tag{A}
+$$
+则 $Q_1&gt;1$。这一族包括每个 $p\ge11$ 的全部二倍奇素数幂。$M&lt;128$ 用 §4 的连续检查，其余直接证明。
+
+反设 $Q_1=1$，则 $q=Q_+&gt;2^{M/\alpha}$。由三块稿 §4，$S$ 没有真周期。先记录对任意 $M\ge128$ 都有效的估计
+$$
+                         g&lt;1.70\lg M-1 .                            \tag{B}
+$$
+事实上第三相位稿 (18) 先给 $g&lt;2.38\lg M+0.52&lt;0.14M$。对该稿 (25)，可直接用 $s\le 2M+g-1&lt;2.14M$，无需三倍二幂的特殊顶层下界。由 $9w(M-w)\le 9M^2/4$ 及 $(9M^2/(4s))^s$ 在这段上递增，
+$$
+ 1.26(g+2)&lt; 2\lg(2M)/M +2.14\big(\lg M+\lg(9/8.56)\big).
+$$
+用 $2\lg(2M)/M\le1/8$、$\lg(9/8.56)&lt;0.073$ 即得 (B)。
+
+令 $n=M/2$，$b=n/p$。记 $P=1+X^M+X^{2M}$，$E=(\varepsilon,P)$。两个顶层因子分别为
+$$
+       \frac{1-\xi X^n+X^{2n}}{1-\xi X^b+X^{2b}},
+             \qquad \xi=\pm1.                                      \tag{C}
+$$
+这是因为 $1+X^n+X^{2n}$ 与 $1-X^n+X^{2n}$ 各自的根阶为 $3^{u+1}p^d$ 与 $2\cdot3^{u+1}p^d$，$0\le d\le a$，分母恰去掉 $d&lt;a$。若这两者都不整除 $\varepsilon$，有 $j\le 2b$。无真周期迫使 $S$ 至少有一个频率的阶含 $p^a$，故
+$$
+                g\ge(p-1-2\cdot3^u)p^{a-1}\ge(p-1)p^{a-1}/2 .
+$$
+这与 (B) 不相容。当 $p\ge37$，用 $M\le(p-1)p^a/2$，在 $p=37,a=1$ 已矛盾，且左边的线性及幂次增长均快于右边对数增长。当 $11\le p&lt;37$ 且 $a\ge2$，$a=2$ 时左边至少 55 而 $M\le31^3/2$，以后同理。余下 $a=1$ 时 $M\ge128$ 迫使 $u=1,\ p\ge23$，用 $p-1-2\cdot3^u\ge16$ 和 $M\le186$ 即可。
+
+所以 (C) 中至少一个因子整除 $\varepsilon$。写
+$$
+     \varepsilon(X)=\frac{1-\xi X^n+X^{2n}}{1-\xi X^b+X^{2b}}F(X),
+               \qquad l=\deg F&lt;2b.
+$$
+$F$ 最高系数为 $\pm1$。设 $e_i$ 为 $F/(1-\xi X^b+X^{2b})$ 的级数系数。它满足
+$$
+ e_{i+2b}=\xi e_{i+b}-e_i,\qquad e_{i+3b}=-\xi e_i,\qquad
+ \varepsilon_i=e_i,\quad \varepsilon_{n+i}=e_{n+i}-\xi e_i
+                   \quad(0\le i&lt;n).
+$$
+首 $3b$ 项在 $0,\pm1$ 中，故全列如此。$F_i=e_i,\ F_{b+i}=\xi e_{2b+i}$ 对 $0\le i&lt;b$ 成立，所以可用 $K=1$。取非零的模 $b$ 子列。相邻三项中正好一个零，另外两项均非零，这是由二阶式和取值范围直接给出的。因 $p\equiv\pm1\bmod6$，$\varepsilon_{n+i}$ 分别为 $\xi e_{i+2b}$ 或 $-e_{i+b}$。于是 $2b\le i&lt;5b$ 内必有同一子列的一处使 $\varepsilon_i\varepsilon_{i+n}\ne0$。此处 $l\le i\le n-2$。
+
+把两处投影改为 $X^n=\xi\eta^2,\xi\eta$。这仍分别满足 $X^M=\eta,\eta^2$。在两个投影中 $1-\xi X^{-n}+X^{-2n}=-2\xi X^{-n}$ 均为单位。故 $F(X^{-1})$ 杀掉两个投影。与第三相位稿 §7 比较，两个向量方程右端都多乘同一个 $-\xi$，不改变 (22) 的消去，故原稿 (21) 给出
+$$
+        \lg q\le \lg108+8\alpha b
+            = \lg108+(4\alpha/p)M &lt; M/\alpha .
+$$
+最后的不等式在 $p=11,M=128$ 已成立。矛盾，证毕。
+
+## 3　一般块长的精确结式筛选
+
+令 $L_\varepsilon$ 为首末异位下标之差，$v=\sum_i|\varepsilon_i|$，$P=1+X^M+X^{2M}$，$E=(P,\varepsilon)$。普通色的频率集合按根阶记作 $R\subseteq\{d:d\mid M\}$，即 $\Phi_d\nmid S$ 时 $d\in R$。记
+$$
+  r=\sum_{d\in R}\varphi(d),\quad j=\deg E/2,\quad g=r-j,\quad
+  b_0=g+M-L_\varepsilon+1,\quad
+  T=2^{M-w}3^w,\quad B=B_3 .
+$$
+若 $Q_1=1$，则 $q&gt;B/T$，$1\in R$ 且 $\operatorname{lcm}R=M$，故 $r&gt;1$。令
+$$
+    C_\varepsilon=|\operatorname{Res}(P/E,\varepsilon)|,\qquad
+    D=\gcd(B^{b_0},C_\varepsilon),\qquad
+    U=9w(M-w)-2Mv.
+$$
+由三块稿 (5)，$q^{b_0}\mid C_S C_\varepsilon$，而 $q\mid B$。故对每个素数按赋值比较，$q^{b_0}\mid C_S D$。只对未知的 $C_S$ 用非直流频率能量 $U$ 和算术几何平均，得
+$$
+       \boxed{\quad
+           B^{2b_0}(r-1)^{r-1}
+              &lt;T^{2b_0}D^2(3w)^2 U^{r-1}.
+              \quad}                                                \tag{D}
+$$
+这一步保留了扭曲结式中所有相关素数的准确重数。它只需要 $\varepsilon$、$r$ 和重量，无须逐点复原 $S$。若 $C_\varepsilon=0$，说明候选的 $E$ 少了实际出现的因子，该候选在相应组直接淘汰。
+
+**穷举对象。** 设 $u=3^{v_3(M)}$，$m=M/u$，则 $E=\prod_{d\in I}\Phi_{3ud}$，$I\subseteq\{d:d\mid m\}$，$j=u\sum_{d\in I}\varphi(d)$。枚举 $R,I$ 时要求 $2j&lt;M$ 及 $g&gt;0$。记
+$$
+   a_d=\sum_{t\mid u,\ dt\in R}\varphi(dt),\qquad
+   h=\prod_{d\mid M,\ d\notin R}\Phi_d(1).
+$$
+由 $S(1)=3w$，$w$ 是 $h/\gcd(h,3)$ 的倍数。又 $S\equiv\varepsilon\bmod3$，$\varepsilon(1)=0$。以模 3 下互素的 $\Phi_d$ 为基元，$\bar\varepsilon$ 至少被下式整除
+$$
+   \bar P_0=\prod_{d\mid m}\bar\Phi_d^{e_d},\qquad
+   e_d=\begin{cases}
+       2u&amp;d\in I,\\
+       \max(u-a_d/\varphi(d),[d=1])&amp;d\notin I.
+       \end{cases}
+$$
+确实 $\Phi_{dt}$ 在模 3 下退成 $\bar\Phi_d^{\varphi(t)}$。因此商列长度至多
+$$
+       k=M-\deg P_0=g-\sum_{d\in I}a_d-[1\notin I,\ a_1=u] .
+$$
+非零商只须枚举首个非零系数为 1 的一半。变号不影响 $E$、$v$、$L_\varepsilon$、结式绝对值及 (D)。这里不要求变号后仍由同一个普通支撑的实际字对实现，考虑原候选的这些必要条件即可。恢复到 $0,\pm1$ 是唯一的。
+
+**预筛。** 先按原稿 (18) 用 $g\le3\operatorname{bitlength}(M)+4$。再把 (25) 的 $s=r-1+2(M-j)$ 先上界为 $2M+g-1$，再用真实的 $s$。在两次比较中用 $9w(M-w)\le9M^2/4,\ 3w&lt;2M$ 作整数必要条件
+$$
+  2^{\lfloor1.26M(g+2)\rfloor}(4s)^s &lt; (2M)^2(9M^2)^s .
+$$
+真实的 $g\le M$ 保证 $s\le3M$，在 $M\ge5$ 时可用前述单调性。随后对重量按 (25) 精确比较。程序还按 $v\le2\min(w,M-w)$ 和 $U\ge0$ 预筛。
+
+**整数实现。** 以两个非负整数的比特分别表示每个模 3 系数为 $1$ 或 $-1$。对正负掩码 $(x,y)$ 及 $(p,n)$，相加后的正位来自正加零、零加正、负加负，负位同理。故程序中的逐位运算等价于模 3 卷积。先按 $\varepsilon(1)=0$ 和 $E(2)\mid\varepsilon(2)$ 筛去一批，再检查 $E\mid\varepsilon$。两项筛选都只给必要条件。
+
+结式先按 $d\mid3M,\ d\nmid M$ 中未选入 $E$ 的 $\Phi_d$ 分开。对一对次数 $n\ge m&gt;0$ 的多项式 $A,B$，记 $b$ 为 $B$ 的首高系数。伪余式 $b^{n-m+1} A\bmod B$ 若非零，写成 $gR$，其中 $g$ 为系数正公因数，$k=\deg R$。在 $B$ 的各根处代入即得
+$$
+  |\operatorname{Res}(A,B)|
+      =g^m|\operatorname{Res}(B,R)|/
+                        |b|^{m(n-m+1)+k-n}.
+$$
+程序维护分子分母，常数项结尾时断言整除。此式允许 $B$ 有重根。整个枚举未使用浮点数。
+
+## 4　连续区间和复核方式
+
+**有限结论。** $2\le M\le151$ 的全部块长，以及 $3\le M\le1023$ 的全部奇数块长，均有 $Q_1&gt;1$。其中二幂和三倍二幂由被审稿的结论覆盖，其他长度用 §3 的新筛选。结合 §2，可用于所有 (A) 中的参数。
+
+下列为运行中的部分分组统计。$f$ 为试过的非零商列数，$e$ 为通过零和及所选 $E$ 整除的数目，$E$ 列还要求恰好是该最大公因式，$w$ 列为进入最后能量及 (D) 比较的组合数。$M=945$ 用先验差列筛，不提前枚举重量。同一组差列在不同支撑上可计多次。
+
+|$M$|组数|$f$|$e$|$E$|$w$|未排除|
+|---:|---:|---:|---:|---:|---:|---:|
+|60|967|38062|1117|1112|3851|0|
+|84|588|43593|1037|1033|5916|0|
+|120|15977|1822298|12627|12545|68543|0|
+|126|101|10967|1409|1409|5844|0|
+|132|507|66990|1913|1906|12927|0|
+|140|22504|2101510|5304|4323|14612|0|
+|144|789|230586|2867|2867|11983|0|
+|150|298|33745|1947|1947|11411|0|
+|945|107|2353202|0|0|0|0|
+|1015|16|5848|0|0|0|0|
+|1023|1|4|0|0|0|0|
+
+全部计算按长度分批执行。奇数 $M\le1013$ 也用过比普通预筛宽松的顺序，直接先查所有模 3 商，再查重量，无一通过差列条件。在 $M=1015$ 时该顺序会为一组无合格重量的候选计算大结式，故在这两个最后奇数长度改为先查重量并完成复算。下列合并程序保留该切换。缓存、分批运行和先后淘汰的顺序不影响覆盖。此有限结论依赖程序的穷尽性，未形式化证明，也没有对其余块长作插值。
+
+以下使用 Python 3.11 标准库，需保留断言。可直接复制代码块运行。与第三相位稿的四个程序相互独立。
+
+```python
+from functools import lru_cache as cached
+from itertools import product
+from math import gcd, lcm
+from collections import Counter
+@cached(None)
+def divisors(n):
+    return tuple(i for i in range(1,n+1) if n%i==0)
+def conv(u,v):
+    a=[0]*(len(u)+len(v)-1)
+    for i,x in enumerate(u):
+        if x:
+            for j,y in enumerate(v):
+                if y:a[i+j]+=x*y
+    return tuple(a)
+def div(a,b):
+    assert b[-1]==1
+    a=list(a); q=[0]*(len(a)+1-len(b))
+    for i in reversed(range(len(q))):
+        x=q[i]=a[i+len(b)-1]
+        if x:
+            for j,y in enumerate(b):
+                if y:a[i+j]-=x*y
+    return None if any(a) else tuple(q)
+@cached(None)
+def phi(d):
+    q=(-1,)+(0,)*(d-1)+(1,)
+    for t in divisors(d)[:-1]:q=div(q,phi(t))
+    return q
+def deg(d):return len(phi(d))-1
+def subsets(ds):
+    for b in product((0,1),repeat=len(ds)):
+        yield tuple(t for t,v in zip(ds,b) if v)
+@cached(None)
+def data(M,w):
+    U=2**M;V=3**w
+    return (U*U+U*V+V*V,2**(M-w)*V)
+@cached(None)
+def wt(M,r,j,h):
+    s=r-1+2*(M-j)
+    out=[]
+    for w in range(h,M,h):
+        if 3**w&gt;=2**M:break
+        if weigh(M,r-j,w,s):
+            out.append(w)
+    return tuple(out)
+@cached(None)
+def weigh(M,g,w,s):
+    B,T=data(M,w)
+    return B**(2*(g+2))*s**s&lt;T**(2*(g+2))*(3*w)**2*(9*w*(M-w))**s
+def groups(M):
+    u=1
+    while not M%(3*u):u*=3
+    D=divisors(M//u)
+    J=[(j,ds) for ds in subsets(D) if 2*(j:=u*sum(map(deg,ds)))&lt;M]
+    # s &lt;= 2*M + g - 1
+    candidates=[g for g in range(1,3*M.bit_length()+5) if gate(M,g,0)]
+    assert M&gt;=5
+    cut=max(candidates,default=0)
+    for R0 in subsets(divisors(M)[1:]):
+        if lcm(*R0)!=M:continue
+        R=(1,)+R0
+        r=sum(map(deg,R))
+        h=1
+        for d in divisors(M):
+            if d not in R:h*=sum(phi(d))
+        h//=gcd(3,h)
+        a={d:sum(deg(d*t) for t in divisors(u) if d*t in R) for d in D}
+        for j,I in J:
+            g=r-j
+            if g&lt;1 or g&gt;cut:continue
+            k=g-sum(a[d] for d in I)-int(1 not in I and a[1]==u)
+            if k&lt;=0:continue
+            if not gate(M,r,j):continue
+            yield r,j,h,k,tuple((d,2*u if d in I else max(u-a[d]//deg(d),int(d==1))) for d in D),tuple(3*u*d for d in I)
+@cached(None)
+def gate(M,r,j):
+    s=r-1+2*(M-j)
+    return 2**(126*M*(r-j+2)//100)*(4*s)**s&lt;(2*M)**2*(9*M*M)**s
+def value(p):
+    return sum(x&lt;&lt;i for i,x in enumerate(p))
+def plus(x,y,p,n):
+    z=~(x|y);b=~(p|n)
+    return (x&amp;b)|(z&amp;p)|(y&amp;n),(y&amp;b)|(z&amp;n)|(x&amp;p)
+def variants(x,y,k,p,n):
+    if k==0:
+        yield x,y
+        return
+    for i,j in ((x,y),plus(x,y,p,n),plus(x,y,n,p)):
+        yield from variants(i,j,k-1,p&lt;&lt;1,n&lt;&lt;1)
+def enum(pairs,k,I,M):
+    P=(1,);E=(1,)
+    for d,h in pairs:
+        for _ in range(h):P=conv(P,phi(d))
+    for t in I:E=conv(E,phi(t))
+    assert len(P)+k==M+1
+    p=sum(1&lt;&lt;i for i,x in enumerate(P) if x%3==1)
+    n=sum(1&lt;&lt;i for i,x in enumerate(P) if x%3==2)
+    mod=value(E)
+    for j in range(k):
+        for x,y in variants(p&lt;&lt;j,n&lt;&lt;j,k-j-1,p&lt;&lt;(j+1),n&lt;&lt;(j+1)):
+            if x.bit_count()!=y.bit_count() or (x-y)%mod:continue
+            e=tuple(((x&gt;&gt;i)&amp;1)-((y&gt;&gt;i)&amp;1) for i in range(M))
+            if div(e,E) is not None:yield e
+def clean(a):
+    while a and a[-1]==0:a.pop()
+    return a
+def resultant(A,B):
+    A=clean(list(A));B=clean(list(B))
+    if not B:return 0
+    if len(A)&lt;len(B):A,B=B,A
+    num=den=1
+    while len(B)&gt;1:
+        b=B[-1]; n=len(A)-1; m=len(B)-1
+        for i in reversed(range(n-m+1)):
+            u=A[-1]
+            A=[b*x for x in A]
+            if u:
+                for j,t in enumerate(B):A[i+j]-=u*t
+            assert A[-1]==0
+            A.pop()
+        clean(A)
+        if not A:return 0
+        g=gcd(*A); k=len(A)-1
+        A,B=B,[x//g for x in A]
+        num*=g**m; den*=abs(b)**(m*(n-m+1)+k-n)
+        d=gcd(num,den);num//=d;den//=d
+    num*=abs(B[0])**(len(A)-1)
+    assert num%den==0
+    return num//den
+@cached(20000)
+def cost(e,I):
+    p=1;M=len(e)
+    for d in reversed(divisors(3*M)):
+        if M%d and d not in I:
+            p*=resultant(phi(d),e)
+            if not p:break
+    return p
+def test(r,j,h,k,pairs,I,M):
+    t=Counter()
+    if (M%2==0 or M&gt;=1015) and not wt(M,r,j,h):return t,[]
+    t[&#x27;groups&#x27;]=1
+    t[&#x27;f&#x27;]=(3**k-1)//2
+    out=[]
+    for e in enum(pairs,k,I,M):
+        t[&#x27;e&#x27;]+=1
+        v=sum(map(abs,e))
+        p=cost(e,I)
+        if not p:continue
+        t[&#x27;E&#x27;]+=1
+        for w in wt(M,r,j,h):
+            if v&gt;2*min(w,M-w):continue
+            t[&#x27;w&#x27;]+=1
+            B,T=data(M,w)
+            power=r-j+1+M-max(i for i,x in enumerate(e) if x)+next(i for i,x in enumerate(e) if x)
+            U=9*w*(M-w)-2*M*v
+            if U&lt;0:continue
+            d=gcd(B**power,p)
+            if B**(2*power)*(r-1)**(r-1) &lt; T**(2*power)*d*d*(3*w)**2*U**(r-1):
+                out.append((r,j,w,e))
+    return t,out
+def full(M):
+    weigh.cache_clear();cost.cache_clear()
+    out=[]; stats=Counter()
+    for par in set(groups(M)):
+        c,o=test(*par,M)
+        stats.update(c);out+=o
+    print(M,dict(stats),len(out),flush=True)
+    assert not out
+    return stats
+if __name__==&quot;__main__&quot;:
+    assert 3**63&lt;2**100
+    for M in range(5,1024):
+        if M&gt;151 and M%2==0:continue
+        if M&amp;(M-1)==0:continue
+        if M%3==0 and (M//3)&amp;(M//3-1)==0:continue
+        full(M)
+```</p>
+<h2>Limitations</h2><p class="plain">仅此类等长等重 AAB，有限精确程序不可外推到未枚举范围。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cycle · cyclotomic</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-all-dyadic-and-three-times-dyadic-lengths/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-all-dyadic-and-three-times-dyadic-lengths/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-complete-coarse-block-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-complete-coarse-block-lifting/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-third-cyclotomic-sublinear-missing-bits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-third-cyclotomic-sublinear-missing-bits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f19489576531c4324c027810d4a3e458b023332e41315009f3447383f92594f9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

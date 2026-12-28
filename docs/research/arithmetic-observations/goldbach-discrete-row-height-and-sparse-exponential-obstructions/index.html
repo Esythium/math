@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discrete row-height and sparse exponential-term obstructions · Esythium</title>
+<meta name="description" content="Current 将全轴一致逼近改为整数对数格条件，考虑例外、均方和非对称预算；按有限指数和的项数给出改进下界及匹配构造。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-discrete-row-height-and-sparse-exponential-obstructions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Discrete row-height and sparse exponential-term obstructions</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">将全轴一致逼近改为整数对数格条件，考虑例外、均方和非对称预算；按有限指数和的项数给出改进下界及匹配构造。</p>
+<h2>Assumptions</h2><p class="plain">归一化单行、未来绝对泄漏和相应离散两侧预算；谐波范围及重复指数项数须满足正文要求。</p>
+<h2>Basis and argument</h2><p class="plain"># 逐整数高度的复核。离散条件、稀选频率和真零点反例
+
+复核高度稿及逐整数稿 §8。原两类高度下界与该特定读数的最坏位移主阶通过本次纸面反审。以下给出进一步结论。新证明未外审，未做真实根表的大规模数值实验。
+
+* 高度稿 (1) 可改成只在整数对数格上控制，允许例外点、均方误差和非对称的两侧预算。负时间侧仍要有某种约束，§2 给出明确的只看正侧会失败的反例。
+* 对有限指数和，当去掉公共载频后的最大频率至多 $(\pi-\varepsilon)/\log(1+q/n)$，分母可由 $(d+Th)^2/h$ 改成 $d^2/h+\sum|\Re\lambda_j|$。因此在次线性高度，直接用稀选真零点指数构成单行测试时，也要 $\gg\sqrt{n\log n}$ 项。任意高度、一般复指数还可用 $d^2/h+dT$，有匹配的重指数构造。见 §§3–4。
+* **若只按真零点处的带外绝对和计费，则不存在这样的必要高度。** §5 构造 $C^\infty$ 的实核，支撑就在 $[h/2,3h/2]$ 内，未来整数费用连同对数权小于 $1/5$，全体真实非平凡零点上的绝对和却为 $O(e^{-c\sqrt n})$，无需临界线假设。§6 还有未来费用恰零和全核非负的两个变体。§9 同时得到非负、原支撑、未来费用小于 $0.74$ 和全真根绝对和指数小。这些构造在核内放入了全整数倍求和，实质上使用了除数恒等式，必须和禁止这种辅助运算的模型分开。
+* 对逐整数稿 §8 的**原核本身**，§§7–8 将位数中的 $\Theta(X/T)$ 提升到峰值所给出的具体指数，余差 $O(\log(X/T))$ 位。$T\gtrsim X^{3/5}$ 时再精确到 $O(1)$ 位。
+
+## 1　逐项核对
+
+写 $h=\log n$，$n$ 为充分大的整数，$q\ge1$ 为整数。令
+$$
+       \mathcal L_{n,q}(F;b)=\sum_{\substack{n&lt;j\le b\\ j\equiv n\bmod q}}
+                        \sqrt{n/j}\,|F(\log j)| .
+$$
+省略 $b$ 表示取无穷，省略 $q$ 表示 $q=1$。各行 $F(h)=1$。这里未来取绝对值，前缀可准确扣除。
+
+高度稿 (4) 从对数小段转到整数时，若从 $h$ 起算，先排除 $n$ 恰好可用取整损失一枚。单项下界 $e^{(h-u-\delta)/2}$ 乘格数的主项至少给 $e^{-1/2}n\delta/q$。乘取整误差的权至多 1。多项式 Markov 估计对复多项式可逐点旋相再取实部，(5) 给的一侧长度留在区间中，因 $m\ge1$。最大模在区间内部时取较长的一侧。
+
+对有限谱测度的变换 $f$，设 $M=\|f\|_{\mathbb R,\infty}$、谱支撑 $[-T,T]$。高度稿 (6) 中指数型的界可用上半平面 $f(z)e^{iTz}/(1-i\delta z)$ 和下半平面的对应函数，先令半径趋无穷，再令 $\delta\downarrow0$。因而
+$$
+         |f(x+iy)|\le M e^{T|y|},\qquad
+                        \|f&#x27;\|_{\mathbb R,\infty}\le eTM .         \tag{H1}
+$$
+高度稿 (7) 的常数有余量，$m\ge1000Th$ 时 $e^{256Th}(6e/128)^m$ 指数小。区间 $[h,2h]$ 的 $m+1$ 枚等距节点外推出 $[-h,2h]$，每个分子的距离至多 $3h$，分母的阶乘使总放大不超过 $(6e)^m$。这一步只用实际振幅 $M$。高度稿 (11) 中的 $H=\log(2+M)/T$ 可以小于一，Markov 切出长度仍为常数乘 $1/(T\log(2+M))$。
+
+有限指数和的原证同样成立。$R=\lceil8(d+Th)\rceil$ 时所有 $\exp(h\lambda_j/R)$ 距 1 小于 $1/6$。在半径 $1/2$ 的圆上作差商积分，分母每因子模至少 $1/3$，Newton 乘积系数一范数至多 $3^k$。求和给所需 $\exp(O(d+Th))$ 界。多个重指数时，插值误差在相应节点有相应阶的零，代入指数映射再对参数求导，插值系数保持不动即可。上界核的高斯压尾先固定平移再积分，得到带外一范数 $\ll\exp(1152n/T-cTh)$，只要 $T\ge C_0\sqrt{n/h}$ 且 $C_0$ 充分大就满足高度稿 (1)。这一带外连续积分与真根计重和是两项不同的证明。
+
+## 2　把全轴条件换成离散条件
+
+设 $f$ 如 (H1)，$|f(h)-1|\le1/16$。可直接给定 $f$ 为偶函数，或取 $F$ 的负侧格值为零，或给定 $|F(-\log j)|\le |F(\log j)|$。对于后一类，定义
+$$
+  E_\pm=\sum_{\substack{j&gt;n\\ j\equiv n\bmod q}}\sqrt{n/j}\,
+          \mathbf1_{\{|F(\pm\log j)-f(\pm\log j)|&gt;1/16\}} .
+$$
+$f$ 偶时只定义 $E_+$，令 $E_-=0$，完全不问 $F$ 的负半轴。则
+$$
+ \boxed{\displaystyle
+          \mathcal L_{n,q}(F)+ E_+ +\frac{E_-}{Th}
+                   \ \ge\ c\frac n{qT^2h}-C .}                     \tag{H2}
+$$
+特别地，只要两侧未来整数格点逼近到 $1/16$ 便够。完全不约束 $F$ 在格点之间或前缀的形状。若给出任意 $p&gt;0$ 的加权 $p$ 次误差和，可乘 $16^p$ 代替相应 $E_\pm$。
+
+**证明。** 若某点 $|t|\ge h$ 满足 $|f(t)|\ge M/2$，就从该点朝远离零的方向取长度 $1/(8eT)$ 的段。由 (H1) 其上 $|f|\ge3M/8$，$M\ge15/16$。命中的每枚整数格点，要么付相应的例外费用，要么 $|F(\log j)|&gt;1/4$。$f$ 偶时直接用正侧。由高度稿 (4)，对应未乘折扣的费用 $\gg n/(qT)-O(1)$，即使整个下界都乘 $1/(Th)$ 仍给 (H2)。若无此点，则 $M$ 在 $[-h,h]$ 取得。按 §1 的外推论证，$f$ 在 $[h,2h]$ 有次数 $O(Th)$ 的多项式逼近，误差至多该段最大模的 $1/16$。Markov 所得小段上每一枚格点或有 $|F(\log j)|&gt;1/2$，或需付 $E_+$，即得 (H2)。
+
+还可以只在 $n&lt;j\le n^2$ 计误差，只要另知 $|f(t)|&lt;M/2$ 于 $t&gt;2h$，以及左侧峰已被排除。一般情形中不能凭有限格信息控制未知的大峰。高度稿 (11) 的振幅下界本身只需 $h$ 和 $[h,h+\log(2+M)/T]$ 内的正格点逼近，证明中相应将 $E_+$ 加到费用即可。
+
+**没有反侧控制的障碍。** 在只要求 $j\ge n$ 正侧格点逼近、$f$ 不要求偶时，给任意 $T\ge1$，取
+$$
+ f(t)=\left(\frac{\sin\sqrt{a^2(t-h)^2+16n(t-h)}}
+                       {\sqrt{a^2(t-h)^2+16n(t-h)}}\right)^6 ,
+                       \qquad a=T/24 .
+$$
+由逐整数稿 (6) 它有半宽 $T/4$ 的有限谱测度，$f(h)=1$，对 $j&gt;n$ 有 $|f(\log j)|\le8^{-3}$。而 $F$ 可直接取支撑在离 $h$ 足够近的正时间小段、在 $h$ 为一的光滑函数，使所有未来格点为零。此时 $E_+=0$，高度可固定。问题正是 $f$ 在负侧与 $F$ 无关。若只知道 $f$ 接近两侧折叠系数，则对折叠的偶逼近使用 (H2) 即可。
+
+## 3　有限指数和按项数直接给下界
+
+写
+$$
+ F(t)=\sum_{\lambda} p_\lambda(t)e^{\lambda t},\qquad
+ d=\sum_\lambda(1+\deg p_\lambda).
+$$
+以下求和的 $\lambda_j$ 按 $1+\deg p_\lambda$ 重复计。定义
+$$
+ B=\frac{d^2}{h}+\sum_{j=1}^d|\Re\lambda_j|,\qquad
+ \Omega=\frac12(\max_j\Im\lambda_j-\min_j\Im\lambda_j),
+                    \qquad \Delta=\log(1+q/n).
+$$
+若 $0&lt;\varepsilon&lt;\pi$ 固定，$\Omega\Delta\le\pi-\varepsilon$，则
+$$
+ \boxed{\displaystyle
+             \mathcal L_{n,q}(F;n^2)
+                  \ge c_\varepsilon\frac n{qB}-C_\varepsilon .}   \tag{H3}
+$$
+公共载频任意大都允许。一个不附加频宽条件的版本是当 $|\lambda_j|\le T$ 时
+$$
+ \boxed{\displaystyle
+           \mathcal L_{n,q}(F;n^2)
+                \ge c\,\frac n{q(d^2/h+dT)}-C .}                   \tag{H4}
+$$
+对纯虚指数，(H3) 分母只有 $d^2/h$。对由真非平凡零点 $\rho$ 形成的 $\lambda_j=\rho-1/2$ 或其负数，即使不假定临界线，也有 $B\le d^2/h+d/2$。取 $q=1$、高度 $T=o(n)$，有界费用迫使
+$$
+                            d\gg\sqrt{n\log n}.                    \tag{H5}
+$$
+这给稀选频率的直接项数下界。若每枚真根只用固定个指数项，就至少需要同阶坐标。允许任意高阶多项式因子的情况下，$d$ 计的是含阶数的维数，不能把 (H5) 直接换成不同根的数目。联立解码、只在未知真素数上控制误差，也不自动落入这一设定。
+
+### 3.1　端点评价的二范数界
+
+先证任意长 $H&gt;0$ 的区间都有
+$$
+ |F(0)|^2\le C\left(\frac{d^2}{H}+
+             \sum_j(-\Re\lambda_j)_+\right)\int_0^H |F(x)|^2\,dx .
+                                                                    \tag{H6}
+$$
+右端点的对应估计把负部换成正部。以下构造也适用于重指数和任意频率合并。
+
+给定整数 $N\ge2$，存在次数 $\le N-1$ 的多项式 $Q_N$，满足
+$$
+          Q_N(0)=1,\qquad Q_N(1)=0,\qquad
+                    \max_{|z|\le1}|Q_N(z)|\le e^{C/N}.             \tag{H7}
+$$
+考虑非负三角多项式
+$$
+ D_N(\theta)=1-
+    \left|\frac{1+e^{i\theta}+\cdots+e^{i(N-1)\theta}}N\right|^2 .
+$$
+由谱因子分解，可写作 $|R_N(e^{i\theta})|^2$，$R_N$ 次数 $\le N-1$ 且开圆盘内无零点。此处也可直接把 Laurent 多项式乘以 $z^{N-1}$，离开单位圆的根按共轭倒数成对，圆上的根取偶重数的一半，选圆外半组，再按正的比例因子归一。$D_N(0)=0$，故 $R_N(1)=0$。
+
+在 $|\theta|\le4/N$，由
+$$
+ D_N(\theta)=N^{-2}\sum_{a,b=0}^{N-1}(1-\cos((a-b)\theta))
+$$
+及 $1-\cos t\gg t^2$ 于 $|t|\le4$，得 $D_N\gg N^2\theta^2$。在 $4/N\le|\theta|\le\pi$，有 $1-D_N\le\pi^2/(N^2\theta^2)\le\pi^2/16&lt;1$。分段积分给 $\int_{-\pi}^\pi-\log D_N(\theta)d\theta\ll1/N$。由根分解的对数均值公式，$\log |R_N(0)|=(4\pi)^{-1}\int\log D_N\ge-C/N$。取 $Q_N=R_N/R_N(0)$ 得 (H7)。
+
+取 $s=H/(Nd)$，$\zeta_j=e^{s\lambda_j}$。对每个非零复数 $\zeta$ 置
+$$
+ Q_{N,\zeta}(z)=
+ \begin{cases}
+     Q_N(z/\zeta),&amp;|\zeta|\ge1,\\
+     Q_N(\bar\zeta z)\dfrac{1-z/\zeta}{1-\bar\zeta z},&amp;|\zeta|&lt;1 .
+ \end{cases}
+$$
+第二行由 $Q_N(1)=0$ 仍是多项式。两者常数项为 1，在 $\zeta$ 处为零，圆周最大模不超过 $e^{C/N}\max(1,|\zeta|^{-1})$。把全部因子相乘，写成 $1+\sum_{k=1}^{Nd}c_k z^k$，由 Parseval
+$$
+         \sum_{k=1}^{Nd}|c_k|^2
+         \le \exp\!\left(2Cd/N+2s\sum_j(-\Re\lambda_j)_+\right)-1 .
+$$
+以平移 $x\mapsto x+s$ 代入该多项式即可消去 $F$，每个 $e^{\lambda x}p_\lambda(x)$ 受相应重数的因子消去。于是
+$$
+             |F(0)|^2\le\sum_k|c_k|^2\sum_{k=1}^{Nd}|F(ks)|^2 .
+$$
+令 $N\to\infty$，用 $d/N=sd^2/H$ 及 Riemann 和得 (H6)。整个过程不需要任何两枚频率的距离下界。
+
+### 3.2　微分矩阵与对数格
+
+将 $I=[h,2h]$ 平移到 $[0,h]$，再乘模长为一的公共指数去掉频率区间中心，所得函数记为 $U$。全段最大点向较长一侧应用 (H6) 给
+$$
+                    \|U\|_\infty^2\ll B\|U\|_2^2 .                 \tag{H8}
+$$
+这里二范数按 $dx$ 积分。还有
+$$
+                    \|U&#x27;\|_2\le(\Omega+C B)\|U\|_2 .               \tag{H9}
+$$
+为证 (H9)，在相应的 $d$ 维指数多项式空间上将微分算子 $D$ 按 $L^2[0,h]$ 内积酉三角化。对角元即去载频后的各指数，模长至多 $\Omega+\sum_j|\Re\lambda_j|$。分部积分使 $D+D^*$ 等于两端点评价向量的秩一矩阵之差。每个向量的平方范数由 (H6) 至多 $CB$，故 $D+D^*$ 的 Hilbert–Schmidt 范数至多 $CB$。上三角 $D$ 的严格上三角部分与 $D+D^*$ 的相应部分一致，算子范数也至多 $CB$，得证。
+
+若 $qB/n$ 不小于足够小的固定量，(H3) 可由常数项保证。否则 $\Delta B$ 足够小，特别 $\Delta&lt;h/2$，因为 $B\ge1/h$。用网格 $x_j=\log(j/n)$，$n&lt;j\le n^2$ 且 $j\equiv n\bmod q$，首格距和任意后续格距至多 $\Delta$。在首末网格点间作最近点分段常值逼近 $V$，两端剩余部分令 $V=0$。每个半格的一端与 $U$ 一致，长至多 $\Delta/2$，单端为零的 Poincaré 不等式给
+$$
+ \|U-V\|_2\le\frac{\Delta}{\pi}\|U&#x27;\|_2
+                      +\sqrt{2\Delta}\,\|U\|_\infty .
+$$
+单端常数可由在另一端反射后对两端为零的函数用通常常数得到。由 (H8)、(H9) 及 $\Omega\Delta\le\pi-\varepsilon$，先取 $\Delta B$ 足够小，得 $\|V\|_2\gg_\varepsilon\|U\|_2$。
+
+还须按位置核对每个网格点承担的长度。若 $\Delta B$ 很小但 $q&gt;n$，首个格距可以大于一。此时只要将首末余段和首枚内部格距分别处理即可。对第一枚 $j=n+q$，其内部长度至多 $q/j$。其余 $j\ge n+2q$ 均有 $\log(j/(j-q))\le2q/j$。所以
+$$
+ \|U\|_2^2\ll_\varepsilon
+       \sum_{j}\frac qj |F(\log j)|^2
+       \le\frac qn\|U\|_\infty\,\mathcal L_{n,q}(F;n^2) .
+$$
+结合 (H8) 与 $\|U\|_\infty\ge1$ 得 (H3)。这里 $qT\le(\pi-\varepsilon)n$ 是方便的充分条件。若 $qT&gt;n$，(H4) 的右侧主项已被常数控制。否则用 (H3) 和 $B\le d^2/h+dT$，即得 (H4)。
+
+## 4　有限指数和的匹配构造及频率范围
+
+### 4.1　一般复指数的阶
+
+有 $|\lambda_j|\le T,\ T\ge1$ 时，(H4) 的阶对允许重指数的模型已达到。置
+$$
+        R_m(y)=\left(\frac{\sin(m\theta/2)}
+                    {m\sin(\theta/2)}\right)^4,\qquad
+                   \cos\theta=1-2y .
+$$
+这是次数 $2(m-1)$ 的实多项式，$R_m(0)=1$，且 $0\le y\le1$ 时
+$$
+                 0\le R_m(y)\le\min\{1,(m^2y)^{-2}\}.
+$$
+对 $y&gt;1$ 另有 $|R_m(y)|\le(4y)^{2(m-1)}$。例如先把正弦比平方写成非负系数和为 1 的余弦多项式，再用 $|\cos(k\theta)|\le(4y)^k$。
+
+取 $m=\lfloor(d+1)/2\rfloor$，$H=\min(h,16d/T)$，定义
+$$
+                    F(h+x)=e^{-T x}R_m(x/H).
+$$
+此核至多使用 $d$ 重的指数 $-T$。若 $H&lt;h$，则 $x&gt;H$ 时
+$$
+        e^{-Tx}(4x/H)^{2(m-1)}\le e^{-3Tx/4},
+$$
+因 $\log(4v)\le4v$ 于 $v\ge1$。实际只有 $0\le x\le h$ 的标签，主段以单调包络积分比较，
+$$
+   \frac nq\int_0^H e^{-(T-1/2)x}
+              \min\{1,(m^2x/H)^{-2}\}\,dx\ll \frac{nH}{q d^2}.
+$$
+若还有 $H&lt;x\le h$，单调包络换成 $e^{-3Tx/4}$，其费用至多 $O(1+n e^{-TH/4}/(qT))$。因而
+$$
+              \mathcal L_{n,q}(F;n^2)
+                   \ll 1+\frac n{q(d^2/h+dT)} .
+$$
+若 $d\ge4(h+1)$，取 $m=\lfloor d/4\rfloor$ 和
+$$
+                  F(h+x)=(1-x/h)^{\lceil h\rceil}R_m(x/h)
+$$
+即为少于 $d$ 次的纯多项式，同法给 $O(nh/(qd^2))$，匹配纯虚指数的 (H3)。如只许互异指数，在固定的有限区间上用 $(e^{i\delta x}-1)/(i\delta)$ 的幂逼近多项式的各幂，令 $\delta$ 充分小即可。一般复指数情形可先把 $-T$ 改成 $-7T/8$，留下同样的微小纯虚偏移余量。这里没有限制系数上界，也未声称能把这些频率指定成真零点。
+
+### 4.2　为何不能完全去掉频率范围
+
+纯虚指数若允许频率任意大，确有 $d=O(h)$ 的反例。取 $n$ 为素数，给每个 $p\le n^2$ 指定模长一的值 $z_p$，其中 $p\ne n$ 时全取同一个无穷阶相位 $a$，$p=n$ 时取 $b$，$a,b$ 乘法独立。对整数作完全乘性延拓。$j=n$ 时值为 $b$，而 $n&lt;j\le n^2$ 所有 $z_j$ 只在
+$$
+    \{a^r:1\le r\le 2h/\log2\}
+       \ \cup\ \{ba^r:1\le r\le h/\log2\}
+       \ \cup\ \{b^2\}
+$$
+内，均不等于 $b$。用多项式 $Q$ 在这些值上为零且 $Q(b)=1$，次数 $O(h)$。有限组 $\log p$ 有理线性独立，故可用实 $\tau$ 使所有 $p^{i\tau}$ 同时任意接近 $z_p$。这一步也可在相位环面上对每个小盒中非负连续凸起作三角多项式一致逼近，非零 Fourier 项沿此直线的长时平均为零，故能进入每个小盒。于是
+$$
+                     F(t)=Q(e^{i\tau t})/Q(n^{i\tau})
+$$
+可使 $\mathcal L_n(F;n^2)$ 任意小。这只是说明无条件频率独立的项数下界不成立，并未证明 (H3) 中的 $\pi$ 是最优常数。</p>
+<h2>Limitations</h2><p class="plain">稀选真实零点指数的项数障碍依赖本行模型；新证明为内部追加推导，未外审。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:13:26Z">2026-12-28T05:13:26Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1e792485dffc0892eeb38232f1a28f6d280d76b26fafaf4857eef528015682ed</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
