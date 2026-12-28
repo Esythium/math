@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>End-to-End Bit Complexity for Zeta-Spectrum Decoding · Esythium</title>
+<meta name="description" content="Current 从空前缀至2X全部素数标签的总确定性位成本为O(N³q³)，采用快速整数乘法和除法则O(N³q²log²(2q))，存储均O(N²q)。前段矩阵问题用对数位长，包含谱读数准备及对局部污染时间格的允许纠错。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoding-bit-complexity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>End-to-End Bit Complexity for Zeta-Spectrum Decoding</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:28:30Z">2026-12-28T10:28:30Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">从空前缀至2X全部素数标签的总确定性位成本为O(N³q³)，采用快速整数乘法和除法则O(N³q²log²(2q))，存储均O(N²q)。前段矩阵问题用对数位长，包含谱读数准备及对局部污染时间格的允许纠错。</p>
+<h2>Assumptions</h2><p class="plain">X充分大，L=log X，ℓ=ceil(log₂X)，q=ℓ+ceil(X/T)，N=Tℓ；C0√(X/L)≤T≤X，k≤cTL，η≤exp[−C1(L+X/T)]，共同有符号计重受损复表及输入位数承诺。局部时间格污染另用前件模型。</p>
+<h2>Basis and argument</h2><p class="plain"># 受损 ζ 表从 2 起解码的总位操作量
+
+## 1　输入和结论
+
+取 整批稿 的谱表模型、记号及全部解析输入。整数 $X,T$ 充分大，$L=\log X,\ \ell=\lceil\lg X\rceil,\ q=\ell+\lceil X/T\rceil,\ N=T\ell$。未知真表是所有非平凡零点 $|\Im\rho|\le T$ 的复坐标 $(\rho-1/2)/i$，含正负高度，按重数计算。给出的观测表有 $O(TL)$ 项，有理坐标每项 $O(q)$ 位。两表存在部分匹配，匹配位移至多 $\eta$。未匹配的两侧各合并完全相同的坐标，再加两侧支撑数，合计至多 $k$。设
+$$
+      C_0\sqrt{X/L}\le T\le X,\qquad k\le c TL,\qquad
+      \eta\le e^{-C_1(L+X/T)} .
+$$
+$C_0,C_1$ 取足够大的固定常数，$c&gt;0$ 取足够小的固定常数。仍不要求知道匹配，仍只用同一张观测表。以下算法复杂度沿用整批稿的口径，按位计加减乘除、读写和产生地址的成本。不含证明原始表满足输入承诺的成本。
+
+**结论。** 从空的素数前缀开始，直到给出 $[2,2X]$ 的全部素数标签，可取
+$$
+ \boxed{\quad O(N^3q^3)\text{ 位操作},\quad O(N^2q)\text{ 位存储}.\quad}       \tag{1}
+$$
+这里用普通整数乘除。若允许快速整数乘法，可在同一存储阶下取
+$$
+ \boxed{\quad O(N^3q^2\log^2(2q))\text{ 位操作}.\quad}                         \tag{2}
+$$
+两者均含首段的全部判决。只用整数乘法等式、已判标签和谱数据，不取现成素数表，也不对候选数试除。若在整批稿之前给出的是局部污染稿 (19) 的统一时间格，两式仍成立。
+
+整批稿把首段算法的成本另列。此处将它收进同一上界。首段占用的位长只须 $O(L)$，用短时刻积分和少量迭代得到比 $N^3$ 更小的次数。关键是正定逆的精度和外层二值猜测的次数必须同时控制。结论没有给可用的常数。即使在最低高度 (1) 给出近似三次的理论位复杂度，也无意取代常规的素数筛。
+
+## 2　首段需解多少个矩阵问题
+
+以下使用首段直接验总分法 §§3.1、6，其中的矩阵边长记为 $n_0\asymp N$，以免和整批稿的 $N$ 混淆。置
+$$
+     D=\lfloor(\lg X)/1000\rfloor\log 2,\quad U=e^D,\quad Y=U^9 .
+$$
+有 $U\le X^{.001}$，$Y\le X^{.009}$。在 $[2,Y]$ 依次贪心构造乘法 Sidon 集合，另禁不同底的幂在界内相等。这包含真素数。首段稿在这里只需把其余保留者也暂当二元候选。即使每次重新遍历四元组和各幂次对，构造时间也只有 $O(Y^5 L^{O(1)})$。候选表及界内幂标记仅需 $O(YL^{O(1)})$ 位。无需保留冲突四元组。
+
+对 $n\le U$ 逐个判定，每次令 $p\le Y$ 为未判底数，允许多次二元猜测。直接验总分法采用固定小常数的二进有理步长，每次未通过就使候选到真标签的欧氏距离平方至少下降一个固定正数，初值至多 $p$。故包括通过的一次，总计
+$$
+               O(U(1+Y))=O(X^{.010})
+$$
+次猜测。此处采用总分判据的固定裕量，不用早期证明中的高精度目标最优值和可变步长。误改方向所需绝对误差至多固定小常数除以 $p$，取固定足够高的 $X$ 负幂足够。坐标每次舍入至同一网格，加步长后截回单位盒，网格与步长可同为二幂，精度 $O(L)$。
+
+每次猜测调用同一稿 §3.1 的平滑投影梯度法。其 §6 只需以 $O(\lambda^2 n_0)$ 为杠杆率预算误差，$\lambda$ 为固定充分小的正数。投影后若位移太小即停，否则同步循环平滑后目标至少降低常数乘 $n_0$，初值 $O(n_0L)$。每次猜测只有 $O(L)$ 轮，每轮只需固定个
+$$
+       (I+B^*B)^{-1},\qquad B(I+B^*B)^{-1}
+$$
+或对调行列的同型运算，$B$ 的尺寸 $n_0$，元素为 $X^{O(1)}$ 量级或更小。平滑权向量在 $[-O(L),0]$ 内，更新时只保留固定精度二进网格，作精确循环平均，下一轮重新量化。以前一轮为起点做下一轮的下降比较，舍入只需控制单轮误差。理论估计中对未知真差另取的第二轮权并不需要计算。
+
+读出各候选分数时即使对每个底、每个幂次各走一次全矩阵，也只用 $O(YN^2L^{O(1)})$ 位操作。前提是始终把每条对角线的核值、位移编号按同一个近似有理值处理。位置取累计误差小于 $1/8$ 的近似后就近取整，原稿允许有限格偏差。所有用于分析的有效间距均为幂次级大于固定格数，故无需决定无理数是否靠近半整数。
+
+
+## 3　正定逆只用对数位长
+
+以下给一项显式实现，避免将所有逆矩阵写成精确子式。固定 $A=I+B^*B$，$B$ 已舍入为共同二进分母的矩阵。目标为固定负幂 $X^{-h}$ 的算子范数误差，$h$ 可预先任取。$I\preceq A\preceq aI$，取 $a\ge2$ 为满足右侧的一个二幂、$a=X^{O(1)}$，如用 $1+\|B\|_F^2$ 的二幂上界。令
+$$
+        Z_0=a^{-1}I,\qquad
+        Z_{j+1}=\operatorname{round}\big(Z_j(2I-AZ_j)\big) .
+$$
+每次矩阵乘积内先精确算，最后把实虚部各舍入到共同网格 $2^{-b}$。令 $r_j=\|I-AZ_j\|_{\rm op}$，有
+$$
+        r_0\le1-1/a,\qquad
+        r_{j+1}\le r_j^2+\delta,\qquad
+        \delta=2an_0\,2^{-b}\le \min(1/(8a),X^{-h}/10).
+$$
+$1/2\le r_j\le 1-1/a$ 时，$1-r_{j+1}\ge(11/8)(1-r_j)$。若仍在此区间，缺口至少按固定因子放大，故 $O(\log a)$ 次内进入 $r_j&lt;1/2$。在 $r_j\le1/2$ 时用 $r_{j+1}\le r_j/2+\delta$，再用 $O_h(L)$ 步即可使 $r_j\le X^{-h}$。可按已知的轮数上界执行，无需计算算子范数。由 $\|A^{-1}\|\le1$，得到所需绝对误差。同时 $\|Z_j\|\le2$，所有中间量为 $X^{O(1)}$。只要 $b=O_h(L)$。若输入 $B$ 还有更早的舍入，$I+B^*B$ 的逆在两端均为收缩，用逆之差公式付一个 $X^{O(1)}$ 因子即可。
+
+对共用二进网格先提出分母，使用 Strassen 七乘法 逐层乘整数矩阵。补到二幂阶，令 $\omega_0=\lg7&lt;2.808$。每层固定个块加减，单个整数中间值至多放大固定倍数，深度 $O(\log N)$。递归下行时加减，叶上只乘一次，回程再作加减，故全程每个整数 $O(L)$ 位。深度优先逐个形成子积并累入相应输出块，临时存储沿一条路径求等比和只需 $O(N^2L)$ 位。每个矩阵乘积花 $O(N^{\omega_0}L^2)$ 位操作。复矩阵只用固定次实矩阵乘法。连同 §§2、3，除一次性制表，首段的成本上界为
+$$
+  O\!\left((Y^5+X^{.010}N^{\omega_0}+X^{.019}N^2)L^{O(1)}\right).
+                                                                    \tag{3}
+$$
+因为 $N\gg\sqrt X$，(3) 甚至是 $O(N^{2.84})$。沿用固定负幂的精度误差时，先取所需外层分数的误差，再依次给有界层数的滤波、矩阵乘积、权重和核制表分配负幂，所需位长仍为 $O(L)$。失败轮数可以大于 $L$，但每次从二元猜测重算，累积的进度由准确的距离下降保证。
+
+## 4　首段积分和同一时间格
+
+还须核查 (3) 中没有漏掉过密的求积网格。只需对 $O(N)$ 个平移 $u=(i-j)/T,\ |u|\le8D$ 计算双侧显式公式 (1)，每个平移的绝对误差须小于 $X^{-h}$，$h$ 为预定充分大的常数。写
+$$
+ F(t)=G(t-u),\qquad
+ G(y)=\theta(y/D)e^{-Ty^2/D}\operatorname{sinc}^{200}(Ty/1600),
+ \qquad \operatorname{sinc}(x)=\sin(x)/x .
+$$
+首段的实际相位符号按共同时间格稿，一切在 $i-j$ 相同时共用结果。
+
+**谱端。** 共同时间格稿 §4 的 Poisson 求积已证明读 $|j|\le3N/2$ 的时间格足够。格点 $j/T$ 仅用一次共同序列。非零移频总误差 $X^{O(1)}e^{-c&#x27;TD}$，可小于任何固定负幂。指数和自身若仅有 $2^{-Cq}$ 的绝对精度，取充分大的固定 $C$ 也够。对每个平移直接求和，共 $O(N^2L^{O(1)})$ 位操作，先把序列向首段所需精度舍入。读入较高精度序列的费用只收一次。平移核在 $|y|\ge D/2$ 的真值可直接以零计，因 Gaussian 给 $e^{-TD/4}$，无须精确比较边缘无理数的大小。整数侧的每个预选底及其幂在各条平移上的权，也可逐一用这些核计算，存储 $O(NYL^{O(1)})$ 位。实际只存每格 $O(L)$ 位和每个底 $O(L)$ 个幂。
+
+**几何端。** 须计算
+$$
+ \begin{aligned}
+ M(F)={}&amp;\int_{\mathbb R}F(t)(e^{t/2}+e^{-t/2})\,dt
+      +(\psi(1/4)-\log\pi)F(0)\\
+     &amp;+\int_0^\infty\frac{e^{-t/2}}{1-e^{-2t}}
+                      (2F(0)-F(t)-F(-t))\,dt .
+ \end{aligned}
+$$
+取整数 $B_0=\lceil C_h\ell\rceil&gt;10D$ 足够大。对紧支核，第一项的积分限取 $\pm B_0$，末项在 $B_0$ 外只有 $2F(0)$ 的贡献，尾为 $O(e^{-B_0/2})$。在保留区间内将 $\theta$ 换成 1，函数、前两阶实导数和 $F(0)$ 的差至多 $X^{O_h(1)}e^{-TD/4}$。在 $[0,1]$ 上利用二阶中心差，所以分母在 0 的奇性没有放大误差。可在没有截断接缝的整函数上作下述积分。
+
+把实区间分成长度至多 $1/(64T)$ 的段，共 $O_h(N)$ 段。在每段中点 $t_0$ 的复圆盘 $|t-t_0|\le1/(8T)$ 上，两种被积函数都解析且上界为 $X^{O_h(1)}$。Gaussian 模至多 $e^{1/(64TD)}$，sinc 因 $\int_0^1\cos(zs)\,ds$ 表示而有界。第二个被积函数在 0 的奇性可去。对 $|t|\le 1/T$ 用中心差二阶导数估计，对更远处用 $|1-e^{-2t}|^{-1}=O(T)$，其他极点与积分区间相距至少 $\pi$。因此用局部变量 $w=64T(t-t_0)$ 的 $O_h(L)$ 阶 Taylor 多项式，逐段积分后总误差可小于任意指定的 $X^{-h-2}$。
+
+下面详述这些低阶多项式的可计算性，特别是接近零的分母。
+
+
+* 让每小段长度恰为 $1/(64T)$，端点含 0，因 $B_0,T$ 均为整数所以可行。中点到 $0,u,-u$ 的距离都至少 $1/(128T)$。计算末项的形式除法只在正中点进行，两个类型的非恒定分母在展开点的绝对值均有固定负幂下界。$F(0)$ 另算，若 $u=0$ 取 $\operatorname{sinc}(0)=1$。
+* 展开点的指数常数若实部小于 $-L^A$，可在 $L^A$ 远大于下述内部位长要求时直接取 0。其余常数用对数幂次位长下的初等函数算法。三角函数先归约相位，给 $\pi$ 多加 $O(L)$ 位即可。$D$ 和每个 $u$ 可算至所需精度，函数对这些输入的变化至多放大 $X^{O(1)}$。在中点拆出常数后，指数和三角函数的级数由一、二次多项式代入，取 $O_h(L)$ 阶。各系数及形式除法的每个中间量以 $2^{O_h(L^2)}$ 为粗界即足够。具体地，系数递推深度 $O_h(L)$，每步至多求和 $O_h(L)$ 项，乘已知函数的系数，除以绝对值至少 $X^{-O(1)}$ 的常数项。即使各项已带 $2^{O_h(L^2)}$ 因子，取 $L^5$ 位、$A=7$ 也能吸收这类递推与固定次多项式乘法造成的误差。小段上逐项积分全是有理操作。每段花 $L^{O(1)}$ 位操作并且可顺次释放。
+* $\psi(1/4)$ 只需算一次。沿递推移到 $T+1/4$ 并扣除 $\sum_{j=0}^{T-1}(j+1/4)^{-1}$。在正实点 $T+1/4$ 用 DLMF 5.11.2 与 §5.11(ii) 的渐近式，余项至多首个省去项。$T\gg\sqrt{X/L}$，故只需依 $h$ 固定的项数，花 $O_h(TL^{O(1)})$ 位操作。
+
+以上共 $O(N^2L^{O(1)})$ 位操作。每个最终核值和 $M(F)$ 各留 $O(L)$ 位即可。制表时只对一个小段用对数幂次的临时精度，所以峰值存储仍为 $O(N^2L)$ 位。也可逐一计算核值后就用于当前平移，不保留候选底的整张权表。
+
+## 5　总位长与推论
+
+首段在共同序列已经备妥后，新增位操作由 (3) 和 §4 控制，总计 $O(N^{2.84})$，峰值存储 $O(N^2L)$。整批稿 §5 包含形成这份序列的成本，后段及其准备共用 $O(N^3q)$ 次 $O(q)$ 位标量算术，另存 $O(N^2q)$ 位。若从局部污染时间格开始，纠错稿 §5 另需 $O(Nq^2)$ 次同等位长算术，因 $q=O(N)$ 也被吸收。乘除按普通二次成本计即得 (1)。算术中用到补足位、舍入、公分母对齐和寻址，$q\ge\ell$，每次的这些额外开销为 $O(q)$ 位操作。
+
+为得 (2)，可用 Harvey–van der Hoeven 整数乘法，$b$ 位乘法 $O(b\log(2b))$ 位操作。除法简述如下。除数取绝对值后按二的幂归到 $1/2\le a&lt;1$，以 $z=1$ 开始做 $z\gets z(2-az)$，每步截为 $4b+20$ 个小数位。余量 $|1-az|$ 初始至多 $1/2$，更新的上界为平方加 $\varepsilon=2^{-4b-20}$。一次更新后小于 $.26$，以后至多 $2^{-2^j}+4\varepsilon$（从 $j=1$ 起按平方归纳）。故 $O(\log(2b))$ 步后误差足够将一个 $b$ 位被除数的商确定到相差不超过 1，再精确回乘比较即可。更一般的二进网格商先把位移计入 $b$。总位成本 $O(b\log^2(2b))$，所需单次临时存储即使按时间估计也被 $O(N^2q)$ 吸收。由此后段的算术开销可降为 (2)。
+
+**尺度和边界。** 如 $T$ 取允许区间最低高度的固定倍数，则 (1) 为 $O(X^3L^3)$，(2) 为 $O(X^{5/2}L^{9/2})$，存储为 $O((XL)^{3/2})$ 位。原始谱输入仍只有 $O(XL)$ 位。对所有 $T$ 按 (1)–(2) 本式估算，不把最低高度的次数外推到全过程的任意 $T$。这是一条受给定误差承诺约束的上界。得到标签后可查表数每个中心的有序表示，直接枚举至多 $O(X^2L^{O(1)})$ 位操作，也被上述两式吸收。没有推得指定中心的表示数为正。</p>
+<h2>Limitations</h2><p class="plain">阶段推导，待独立复核。总时间计读写、寻址、生成读数及前后段，不含验证原谱匹配承诺；最短高度的尺度仅用于该高度参数，未声称实际运行可承受或推出指定中心存在分拆。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://annals.math.princeton.edu/2021/193-2/p04" class="">https://annals.math.princeton.edu/2021/193-2/p04 ↗</a><a href="https://dlmf.nist.gov/5.11" class="">https://dlmf.nist.gov/5.11 ↗</a><a href="https://doi.org/10.1007/BF02165411" class="">https://doi.org/10.1007/BF02165411 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:28:30Z">2026-12-28T10:28:30Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2a00c173d75619e232914f114d102dc0bc11e6994a1ce08145cf088aed2b6638</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

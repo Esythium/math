@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [End&#45;to&#45;End Bit Complexity for Zeta&#45;Spectrum Decoding](https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoding-bit-complexity/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
+- [Arbitrarily Short Remainder Readings and Rank&#45;Based Date Recovery](https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-short-remainder-readings-and-rank-recovery/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
+- [Actual Remainder Prediction and Delayed Interval History](https://esythium.github.io/math/research/arithmetic-observations/collatz-actual-remainder-prediction-and-delayed-history/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
 - [Quadratic Shift Fourth Moments and Nearby Prime Parameters](https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-shifts-fourth-moment-and-prime-parameters/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
 - [Batch Decoder Audit and Local Time&#45;Sample Outliers](https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Four&#45;Segment Pairing for Low&#45;Modulus Entropy Refinement](https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-four-segment-low-modulus-entropy-refinement/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Matching Lower Bounds and Weighted Controls for Thin&#45;Center Certificates](https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-lower-bounds-and-weighted-controls/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
 - [Batch Spectral Decoding with Shared Calibration and Multipliers](https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Uniform Mod&#45;81 Gain for Moving Ternary Information](https://esythium.github.io/math/research/arithmetic-observations/collatz-uniform-mod81-moving-ternary-information/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
-- [Specified Readings&#44; Short Relations and Long&#45;Axis Visibility](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-specified-readings-audit-and-short-relations/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
-- [Prime&#45;Power Axes&#44; Rank Conditions and Layer Reduction](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-axes-rank-and-layer-reduction/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
-- [Date Recovery from Two Actual Remainders and Scattered Digits](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-actual-remainders-and-date-recovery/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
 
 <!-- research:end -->
 
