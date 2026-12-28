@@ -70,6 +70,11 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [First&#45;descent path avoidance from sparse exception sets](https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
+- [Exact sign&#45;autocorrelation denominators and single&#45;lag tests](https://esythium.github.io/math/research/arithmetic-observations/collatz-sign-autocorrelation-denominators-and-single-lag-tests/) · Research draft · Current · v1 · autocorrelation &#183; collatz &#183; cycle
+- [Refined global even&#45;gap frequency and 9091&#45;fold drawdowns](https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-global-even-gap-frequency-and-9091-drawdowns/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
+- [Refined drawdown frequencies and local endpoint windows](https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-drawdown-frequency-and-local-endpoint-windows/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
+- [Four&#45;word pairing audit and unequal four&#45;segment entropy bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-four-word-pairing-audit-and-unequal-four-segment-entropy/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
 - [Uniform central short&#45;interval Goldbach asymptotics via mixed major&#45;arc errors](https://esythium.github.io/math/research/arithmetic-observations/goldbach-uniform-central-short-interval-main-arc-mixed-errors/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [Uniform central Goldbach subinterval asymptotics and input audit](https://esythium.github.io/math/research/arithmetic-observations/goldbach-central-goldbach-uniform-subintervals-and-input-audit/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [Asymmetric Collatz balls and uniform Goldbach main terms](https://esythium.github.io/math/research/arithmetic-observations/goldbach-asymmetric-collatz-ball-and-uniform-goldbach-main-terms/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
@@ -77,11 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Paired four&#45;word energy and conditional gap&#45;entropy bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-four-word-energy-and-gap-entropy-bounds/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
 - [Fixed&#45;layer date information and all&#45;row weighted multiplicity](https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-layer-date-information-and-weighted-multiplicity/) · Research draft · Current · v1 · collatz &#183; entropy &#183; inverse&#45;problem
 - [Anticomplementary sign autocorrelation and convexity tests](https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-autocorrelation-convexity/) · Research draft · Current · v1 · autocorrelation &#183; collatz &#183; cycle
-- [Collatz ball radius 1&#46;5209 via parity&#45;word convolution](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ball-radius-15209-via-parity-word-convolution/) · Research draft · Corrected · v2 · collatz &#183; exception&#45;sets &#183; goldbach
-- [Central Goldbach richness and the undirected&#45;ball input](https://esythium.github.io/math/research/arithmetic-observations/goldbach-central-goldbach-richness-and-undirected-ball-input/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
-- [Two&#45;read refinements and a polynomial&#45;radius local binary window](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-read-refinements-and-polynomial-local-binary-window/) · Research draft · Current · v1 · collatz &#183; entropy &#183; inverse&#45;problem
-- [Collatz 轨道与哥德巴赫例外集 用稀疏素数匹配制造孤立的分拆空缺](https://esythium.github.io/math/research/collatz/goldbach-prime-matching-isolation/) · Research draft · Current · v2 · Collatz &#183; Goldbach &#183; inverse orbits
-- [Independent separation certificate for the zeta&#45;window cone](https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-window-cone-independent-separation-certificate/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 
 <!-- research:end -->
 

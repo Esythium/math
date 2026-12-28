@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refined drawdown frequencies and local endpoint windows · Esythium</title>
+<meta name="description" content="Current 复核进位独审的非遍历接口、有限带内核与真实余数；利用局部费用线性上界、有限相位求和和平均切口费用，改进回撤频率并给无先验峰值的真实末日短窗必要条件。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-drawdown-frequency-and-local-endpoint-windows/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Refined drawdown frequencies and local endpoint windows</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:12:32Z">2026-12-28T06:12:32Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核进位独审的非遍历接口、有限带内核与真实余数；利用局部费用线性上界、有限相位求和和平均切口费用，改进回撤频率并给无先验峰值的真实末日短窗必要条件。</p>
+<h2>Assumptions</h2><p class="plain">同一假设逃逸的正整数快捷轨道和实际前缀子列；各频率及局部末日窗口按其二次峰值或 H₁=0 条件。共用四段间距的有理 S 进子空间定理及整数能量证书。</p>
+<h2>Basis and argument</h2><p class="plain"># 进位稿独审的复核、回撤频率与真实余数对的加强
+
+复核对象为 进位独审稿，下文简称被审稿。固定一条假想的正整数快捷 Collatz 逃逸，$2x_{t+1}=3^{w_t}x_t+w_t$，$w_t=x_t\bmod2$，令 $y_t=\lg x_t,\ H=\lg N,\ \alpha=\lg3,\ p=1/\alpha,\ g=\lg(3/2),\ \ell=\lg(7/5)$。$N$ 计快捷日。沿一条实际前缀子列，奇输入日间隔为偶的指示序列 $B$ 的经验律收敛到平稳律 $\mu$，其熵率和 1 的比例分别记 $H_1,\pi$。$J_R(I)$ 计 $I$ 中两两不交的闭区间 $[i,j]$ 的最大数目，要求 $i&lt;j,\ x_i&gt;R x_j$。二次上界指沿该子列 $\max_{t\le N}x_t\le N^{2+o(1)}$。
+
+**结论。** 在被审稿的外部子空间定理及所列整数证书下，未发现影响主结论的错误。开格证书与边界相位、计重前的去权条件在第 2 节补明。另有以下加强，无须遍历。
+
+* 二次上界和 $H_1=0$ 给 $\pi&lt;.045189$，见第 10 节。若 $\pi\ge.04$，任一对数高度极限的绝对连续质量大于 $.516825$，而每一批给定的固定重置真实读数，须有超过 $.000543\,N\lg N$ 个奇日对在 $\lg N$ 快捷日内同时下降 $N^{.004}$ 倍。
+* 二次上界下，$J_{8192}([0,N])/N$ 的下极限在 $H_1\le.001023$ 时严格超过 $3.5\cdot10^{-12}$，$H_1=0$ 时严格超过 $2.5\cdot10^{-8}$。在 $R=9091$ 下，$H_1\le.00025$ 时下极限严格超过 $7\cdot10^{-13}$，$H_1=0$ 时严格超过 $2\cdot10^{-11}$。第 5、6、9 节复用原有日志，第 11 节新增一次 $m=14,D=6$ 计算。
+* $H_1=0$ 时，不需要峰值上界。第 7 节给出两种较短的局部窗，凡末值至多 $N^2$ 或 $N^{2.00345}$，除 $o(N)$ 个末日外，窗内分别须有大于 $10^{-4}\lg N$ 或 $3\cdot10^{-8}\lg N$ 个不交的严格 8192 倍回撤。
+
+上述频率和窗长系数显式，首次适用长度无效。尚未由这些必要条件推出逃逸矛盾或二次上界下必有正熵。
+
+## 1　原有投影、非遍历估计与逐窗结论
+
+### 1.1　投影和熵
+
+前次独审 已复核上游 进位稿 四组大核、四段投影和熵接口。这里的共同相位间距仍用 Evertse 讲义定理 1.1 的二维情形，无穷处取第一坐标与差，2、3 处各取两坐标。约去公因子 $d$ 后三处乘积乘以 $(d|d|_2|d|_3)^{-2}\le1$。有穷条有理直线无法容纳比值不等于 1 而收敛于 1 的点列。逐份均匀的 $o(n)$ 由先取任意固定 $\delta&gt;0$，再送 $\delta$ 趋零得到。下文按真实投影放宽为直积，先施加非负 Fejér 核，再取绝对值及 Hölder。
+
+令 $\max_{t\le N}x_t\le 2^{3n}$，$n=(a/3+o(1))H$，$a\ge1$ 有限。对均匀快捷日起点 $T$ 的 $4n$ 步窗口，$K$ 为总奇重，$Z$ 为实际消耗的 $B$ 表字，$h$ 为其 1 数。不追低有
+$$
+ \mathbb E K=4pn+o(n),\quad
+ \mathbb E h=4p\pi n+o(n),\quad
+ H(Z)\le4pH_1n+o(n).
+ \tag{A}
+$$
+这是因为除前后 $O(n)$ 格外，每个真实奇日被 $4n$ 份窗口计入，且全前缀有 $pN+O(\lg N)$ 个奇日。给定 $K$ 用循环短字覆盖熵，按长度给各窗加权后短字极限正是 $\mu$ 的对应边际。给定 $K$ 本身和整数切点资料只需 $O(\lg n)$ 位。每个长度 $l$ 的子段奇重满足 $k=p(l+\Delta y)+O(\lg(1+l))$，因互异正整数的局部倒数和至多为调和和。$[T,T+4n]$ 中的最大总下降 $D^\circ=y_T-\min y$ 给前三个投影开四次根后的合计额外费用至多 $3D^\circ/4+o(n)$。截距长度 $n+y_{\rm 末}-\min_{\rm 段}y+O(\lg n)$ 同时受总频率指数与累计奇重加 $D^\circ$ 控制，本身还至多 $\alpha n+O(\lg n)$，小于前三项最小模数指数 $2n$。
+
+用更细的四段下降、回升幅 $D_i,U_i$ 时，第一段付 $D_1$，第 2、3 段付 $U_i$ 加 $(y_T-\min_{\rm 段}y-(i-1)n)_+$。由 $y_T-\min_{\rm 段}y\le\sum_{j\le i}D_j$，将阈值 $(i-1)n$ 平分，正部次可加即为被审稿 (3)。前三项总和仍需除 4。被审稿 (13) 的逐窗论证成立，因为若正比例起点均违反固定正余量，则在此条件下起值熵仍至少 $\lg N-O(1)$，而低熵表 $H(Z)=o(n)$ 除以该正比例后仍为 $o(n)$。$K\ge pn-O(\lg n)$ 使 (15) 的分母在极限中有正下界。极限底部的断言用有理时刻、平移不变性和连续性即可，不须把极限下端本身当成正质量原子。式 (14) 的 $.00573,.00284$ 及窗口比例 $.00261$ 均经有理计算。
+
+### 1.2　联合极限
+
+被审稿 (5) 的第一式只损一个跨界区间，第二式可贪心在第一次严格回撤的最早右端截断，首次越过至多跌 1 位，次日再跌至多 1 位。故每次付 $w+2$，余段付 $w=\lg R$。过程 $Q_t=J_R([0,t])$ 每步至多增长 1。在 $n$ 尺度上，$y$、累计偶间隔格数和 $Q$ 线性插值的极限都是 1-Lipschitz。平移时后两者归零，非整数日的舍入误差为 $O(1/n)$。联合极限平移不变，故 Fubini 给出时刻 0 几乎必然同时可微。记导数 $u,b,d$。则
+$$
+  \mathbb E u=0,\qquad \mathbb E b=p\pi,\qquad
+  \mathbb E d=\lim J_R([0,N])/N,\qquad (-u)_+\le(w+2)d
+$$
+沿固定聚点成立。极限路径上的分段最低、高度增量为连续泛函。被审稿先取路径极限再用总变差估计下降、回升，故不必交换原路径的总变差和极限。平移性给各单位段的上、下变差均值均为 $\mathbb E|u|/2$。对两个正部再用 Jensen，得被审稿的
+$$
+ L(u)=3|u|/8+(-u-1/2)_+/2+3(-u-2/3)_+/4 .
+$$
+
+固定小段个数 $q$，低位确定后，高位的单位系数和进位在有限循环群的 Fourier 展开中只作频率排列及单位相位。各自的自能量能逐段相乘。先取前缀极限再送 $q\to\infty$，连续有界的局部费用函数可按极限导数积分。对只在 $u=d=0$ 或 $u=b=d=0$ 时可用的特殊界，应把小段最低高度是否达标、局部斜率及 $Q$ 差列入分类。直接取对角反证即可把任意固定精度变成邻域内的一致上界，包括额外编码费。低于 $c n$ 位的日期至多 $2^{cn}$ 个，取 $c&lt;3/a$ 后，所有触及它们的 $O(n)$ 窗也仅有 $o(N)$ 个。这样被审稿 (7) 对特殊斜率的用法无量词缺口。
+
+若 $\nu$ 是 $y_t/H$ 的任一极限，$m_{\rm ac}$ 是其绝对连续部分质量，则 $\Pr(u\ne0)\le m_{\rm ac}$。被审稿的可数分解有效，因为在非零导数点处存在整数 $j,k&gt;0$，对 $|h|&lt;1/j$ 有 $|Y(t+h)-Y(t)|\ge |h|/k$。固定该对整数并限于长度小于 $1/j$ 的区间，在所得集合上反函数为 Lipschitz。任一固定零测集的原像在这些点中测度为 0，再用平移性即可。故 (11) 的质量方向无误。大下降另计字数时，已知表和入态，每个 1 前自由等待的 00 对数确定全部 1 位置，字尾可忽略至多一个未兑现的强制日。三个模余类决定第四个，故能量上界为字数立方。$v=1/2,2/3,1$ 三处的六个数值以及 $B&gt;4\ell$ 均通过。这里 $B$ 暂指被审稿 §3 的常数 $-\tfrac32\lg(.4)$。
+
+在此基础上原有 $\pi&lt;.047659$、$\pi\ge.04$ 时 $m_{\rm ac}&gt;.50909$ 和 $\liminf J_{4096}/N&gt;.000926$ 成立。最后一个结论只要求 $H_1=0$ 时，触及低于 $1.8H$ 位的日期的对数长窗口只有 $o(N)$ 个，可由前次独审式 (C) 直接代入。此时 $D_i/n\le.3+o(1)$ 使两个正部消失，再用 $\mathbb E|u|=2\mathbb E(-u)_+$ 即得。
+
+
+## 2　原有带内核和显式频率
+
+### 2.1　有限相位证书
+
+一般、带权、全奇三个程序分别见 band、weight、odd。检查了表格最快前进的掩码数、入态和出态顺序、末相位移动方向、逆三幂余类、卷积对角线与非对角线的倍数、整数四次根和归一化顺序。非零表格位置只有读 1 时才消费，带权核的 h 计数恰好只取已消费的掩码。权的上整是在每个 $V_i\lambda^h$ 上逐项进行，交叉乘积在有号 128 位内。一般版的大数直方图每一项平方和用 checked，若发生溢出会明确中止。预剪枝用 $\|f*f\|_2^2\le\|f\|_1^2\|f\|_2^2$，在所有核中先升到 128 位再做乘积。递推初始化、四次根向下取整、按当前层最大值归一到 1150 只产生候选势，逐项上界单用最后一层的**原齐次算子**。这避免把上整误差当作可自由缩放的等式。
+
+对相位 $\theta$ 的一块转移，下一相位为 $\{\theta-mp\}$，前层切点的原像包含在下一层切点中。程序存的是整数刻度 $10^{14}$ 的近似切点，切点误差小于 $(jm+17)/10^{14}$，中点归类和转移所需最小裕量远大于此。末层分母用原相位下的 $V_{D-1}^4$，分子用移动后相位下的 $V_{D-1}$，两者方向正确。积分乘格长时，负对数上界须用格长下界，正的用格长上界，原有理脚本 已这样做。
+
+**建议补明两处。** 第一，带权能量转无权时应固定片重 $k$，因固定表使 $h$ 也固定，或直接在给定 $h$ 的子集上去权。若同一集合的 $h$ 可变化，不能用任一成员的 $h$ 统一去权。本文所审的实际应用都已固定相应信息。
+
+第二，程序是开格证书。实际使用可取网点避开可数个旋转边界。若要把 (19) 逐字理解为对每个初相位成立，也有简短补证。对任一有限长片，若全部合法字的某个前缀恰触下端，另一个合法字的某个前缀不可能恰触上端。否则 $Y_b$ 属于 $\mathbb Z+p\mathbb Z$，与 $Y_b=wp+10^{-4}$、所列 $w$ 有理及 $p$ 无理矛盾。故可把初始实际带坐标朝内微移，保持全部原合法字仍合法，并避开一切边界。即便整数层变化也无妨，因为最终上界对所有初层一致。对这种微移后的字族成立的上界也控制原族。下文另用 $Y_b=13p+.001899$，同一补证适用。
+
+### 2.2　式 (19)–(24)
+
+给定互质逼近 $a_m/q_m$，任一连续 $q_m$ 份相位与一份等距格逐项相差小于 $1/q_m$。任一区间计数误差至多 6，故被审稿的每日期误差 $310\cdot6\cdot90/(m q_m)&lt;6\cdot10^{-8}$ 成立。余段按 $3+4\lg\lambda_b&lt;5$ 位每天计，首尾势比付 $4\lg1150$ 位。这里 $\lg C_D$ 的绝对值上界用正整数分子、分母同时小于 $2^{90}$ 即可。
+
+在真对数不低于 $n$ 的 $4n$ 日窗内，去掉每次首次越线右端的入步、出步以后，无回撤片的后缀最低值单调不减，且与当日对数之差至多 $w$。所有片上它的总上升量至多
+$$
+          y_{\rm 末}-y_{\rm 初}+2J+w(J+1).
+ \tag{B}
+$$
+其中 $J$ 为窗口内的 $J_R$。即使两次摘步后出现空片，该界仍成立。每片按 $5\cdot10^{-5}$ 位分档，每一跨档步增加的片数至多 2，故 (20) 下 $10^6\tau n+O(1)$ 足够，包括全奇版单列的 $h$ 个例外日及大段边界。真对数换底为 3 后有 $p(5\cdot10^{-5})+2\cdot10^{-5}&lt;10^{-4}$，前缀仿射修正总量 $O(n2^{-n})$。向上移到网点即可。总网点不足 $2^{22}$ 个，步长 $2^{-18}$ 足够。
+
+按长度给出切口与片重的位数上界可由组合数和凹性直接得到。每 $n$ 付 $300K_0$ 位已足够，$K_0=10^{-22}$。短片和势端点项至多 $(5\cdot15\cdot10^{12}+200+300)K_0&lt;8\cdot10^{-9}$，此处还没有利用四次根的额外节省。前三项投影额外费至多 $3(w+(w+2)\tau n)/4+o(n)$。因此 (21) 的余量 $2\cdot10^{-7}$ 充分。
+
+固定 $j$ 为 $J_R([0,N])/N$ 聚点，均匀窗口的 $\mathbb E J/n\to4j$，有向对数变化均值为 $o(n)$，负部由 (5) 控制，故坏窗比例上限 $4(w+3)j/\tau$。全程低于 $n$ 位的触及事件概率为 $O(n2^n/N)=o(1)$。全奇版额外的 $h\le\tau n$ 来自 $\pi=0$ 和固定 $\tau$。坏窗直给起值的相对附加费至多 $5n$，因为 $h\le4n$ 且 $\lg\lambda_b&lt;1/2$。于是 $j&lt;10^{-38}$ 时 (21) 与 (22) 冲突，$H_1=0,\lambda_b=1$ 时好窗不能占正比例，从而 $j\ge\tau/(4(w+3))&gt;10^{-30}$。这些数值无舍入逆转。$m=14$ 一行还直接有
+$$
+       1.5-1.497416-4p\cdot.001023&gt;.000002235&gt;5\cdot10^{-7}.
+$$
+
+无峰值上界的局部 (24) 中，要对所有快捷日先估整份长窗表熵。这里无需 $pN+O(\lg N)$ 的奇日数。事实上每个真实奇日除端点外恰被 $W$ 份长窗计入，奇日总数至少 $pN-O(\lg N)$，最多 $N$。按字长加权的短块律仍趋于 $\mu$，故表熵 $o(W)$。即便 $W/n$ 是 $4\cdot10^{30}$，它仍为固定常数。限制到正比例违反者后，表熵仍是 $o(n)$。$10^{30}$ 个长 $4n$ 的段中至少一段净升幅低于阈值，给出其编号的费用为常数。此处只有 $o(N)$ 个例外末日，不对低末日总数做相对频率断言。
+
+## 3　原有真实余数的跨日读数
+
+两种读数核查 的前置、后置模数分别为 $4\cdot2^{\lfloor\lg Y_{t_i}\rfloor}$、$8\cdot2^{\lfloor\lg Y_{t_i+1}\rfloor}$，$Y$ 为固定重置后按真奇偶表推进的比较高度。两者都用于取同一奇输入 $X_i=x_{t_i}$ 的余数。$Y/x$ 从正值开始，在偶步不变、奇步不减，因而 $X_i/M_i$ 一致有界。若某一固定重置读数小于 $X_i/H$，则商为有界正整数，$\lg X_i\bmod1$ 距有限靶集 $O(1/H)$。对固定有限批重置合并靶集即可。固定 $r$ 后，充分晚的连续 $r$ 个奇日相位两两分离，因为增量趋近 $\alpha\bmod1$。每靶点至多损失一格。先令 $N\to\infty$ 后令 $r\to\infty$，失效格数为 $o(N)$，涉及它们且间距不超过 $CH$ 的对共 $o(NH)$ 个。真值对先用 $\delta&#x27;&gt;\delta$，再送 $\delta&#x27;\downarrow\delta$，就能同时传给有限批读数。不能直接把 $\delta&#x27;=\delta$ 代入真值比再忽略 $H$。
+
+对 (28)，一般情形的八项额外费各由 $\mathbb E D(T)+o(n)$ 上界，除以 4 得系数 2。二次上界和零熵下只余三项，系数 $3/4$。两者乘 $n/H\to a/3$ 后分别给 $aG/6$ 和 $8G/9$。这也解释了为何 (27) 不需遍历。上升对在每个小窗内按刷新纪录的奇步分配实高度区间，输入真对数与对应区间内任一点差至多 $g+o(1)$。一次刷新计一段，面积除以 $(g+o(1))^2$。两重凸性及至多 $n+1$ 个大窗起点的重数，给 (25) 的 $3/(2ag^2q)$，日距要求 $C&gt;a/(3q)$ 确有严格余量。
+
+下降对的 $r,s$ 均为正整数。$T$ 前第 $r$ 个奇日和最低日 $v$ 起第 $s$ 个奇日分属不交的两段，后者含 $v$ 本日。取 $1.8H$ 的全密度下限，过渡区内的 $r+s&lt;.35H$，而两侧各 $H$ 天包含至少 $(.4-o(1))H$ 个奇输入。由 $x_{t+1}+1\le(3/2)^{w_t}(x_t+1)$ 及端点各失至多 1 位，被审稿 (29) 充分。对固定 $T$ 选同一 $v$，不同的 $r,s$ 给不同的有序对。对固定有序对，$T$ 到左端距离小于 $H$，故重数至多 $H+1$。两奇日的总距小于 $(2/3+2\cdot.35+.4+o(1))H&lt;2H$。取整及正整数边界只损失 $O(H)$ 个格点。这样得到 (26)。$\pi\ge.04$ 时 $d_0&gt;.0086482$，(25)、(26) 代入 $\delta=.004$ 的两个下界分别超过 $.0000473,.0000315$。
+
+
+## 4　加强一。局部费用的线性上界和更短的下降时限
+
+### 4.1　无须增加进位核的比例界
+
+在被审稿 (7) 中仍取通用中心、下降、上升三行的逐点最小。取 $s_0=.37790,\ E&#x27;=1.558099$。则
+$$
+    F(u,b)+L(u)+4\ell b+4s_0u\le E&#x27;,\qquad
+    F(0,b)+4\ell b\le1.539274.
+ \tag{C}
+$$
+证明只需在不同区间选用固定上界，比较线性函数两端即可。
+
+* $-1/2\le u\le0$ 用 $z=41/30$ 的本行上界 $1.557717$。
+* $0\le u\le.045878$ 用 $z=3/2$ 的 $1.539274$。
+* $u\ge.045878$ 用 $z=37/22$ 的 $1.558385$，加上 $L(u)+4s_0u$ 后斜率为负。
+* $-1\le u&lt;-1/2$ 仍用被审稿 §3 的几何级数计字界，在 $-1,-2/3,-1/2$ 检查三处。
+
+各端点有理比较见复核脚本。取期望，用 $\mathbb E u=0$ 和第 1 节的零测集论证，得
+$$
+  3/a+4p(\ell\pi-H_1)
+       \le 1.539274+.018825\,\Pr(u\ne0)
+       \le 1.539274+.018825\,m_{\rm ac}.
+$$
+故二次上界和零熵下 $\pi&lt;.032059+.015367\,m_{\rm ac}$，直接用未舍入的和则 $\pi&lt;.047425$。若 $\pi\ge.04$ 则 $m_{\rm ac}&gt;.516825$。
+
+### 4.2　真实下降对
+
+记 $P_N^-(C,\delta)$ 如被审稿，即所有给定固定重置的前置、后置读数同时下降超过 $N^\delta$ 倍，且奇日间距小于 $C H$ 的有序对数。设二次上界、$H_1=0,\ \pi\ge.04$。则
+$$
+                \liminf\frac{P_N^-(1,.004)}{NH}&gt;.000543 .
+ \tag{D}
+$$
+以前次独审式 (C) 的全密度高度取 $1.945709$，可舍去 $o(N)$ 个 $T$ 使区间 $[T-2H,T+n+2H]$ 内任意两天真对数差均小于 $B_0H,\ B_0=.0543$。仍采用被审稿 (29) 列出的对，但另限制 $r\le tH$，取 $t=.007$，并先以略大于 $\delta=.004$ 的 $\delta&#x27;$ 取代 $\delta$。有
+$$
+ r+s&lt;(B_0-\delta)H/g&lt;.087H.
+$$
+使用奇重的精确对数关系，$T-t_i=\alpha r+y_{t_i}-y_T+O(\lg H)$，$t_k-v\le\alpha s+B_0H+O(\lg H)$。因此
+$$
+ t_k-t_i\le n+\alpha(r+s)+2B_0H+O(\lg H)&lt;H .
+$$
+再对左端单独使用 (29)，有 $y_{t_i}-y_T\le B_0H-D(T)&lt;(B_0-\delta&#x27;)H-g(r+s)$。从而
+$$
+         T-t_i\le (t+B_0-\delta&#x27;)H+O(\lg H).
+$$
+这个改进直接压低了固定有序对的重数。
+
+每个 $T$ 所给的对数至少是
+$$
+ \sum_{r=1}^{\lfloor tH\rfloor}
+        \left((D(T)-\delta&#x27;H)/g-r\right)-O(H),
+$$
+因为按固定 $r$ 计数时，允许使用去掉正部后的下界。平均后代入被审稿 (28)，除以重数上界，按第 3 节传给真实读数，再送 $\delta&#x27;\downarrow\delta$。所得下极限至少为
+$$
+       \frac{t(d_0-\delta)/g-t^2/2}{t+B_0-\delta}&gt;.000543 ,
+$$
+其中可取 $d_0=(8/9)(4p\ell\cdot.04-.039274)$。该加强同时使用低端高度界和左端重数控制。
+
+## 5　加强二。有限相位求和与同一证书的两种带宽
+
+本节只需被审稿 14 日核最后一层，$m=14,\ D=7,\lambda_b=1$。结果为下表。带宽按以 3 为底的对数计。对任意给表、入态和初相位，长 $l$ 的带内合法字模四次能量记 $\mathcal A_l$。
+
+|带宽 $Y$|每快捷日费用 $E$|对任意有限 $l$ 的统一上界|
+|---|---:|---|
+|$13p+.0001$|1.497416|$\lg\max(1,\mathcal A_l)\le El+80$|
+|$13p+.001899$|1.4974502|$\lg\max(1,\mathcal A_l)\le El+80$|
+
+### 5.1　带宽变化不改变离散递推
+
+写 $Y=13p+\eta$。第 $d$ 层的圆周切点按标签 $(a,b)$ 给出，位置为 $\{a p+bY\}$，$0\le a\le14d,\ b=0,1$。从 $.0001$ 改到 $.001899$ 时，第 7 层的 198 个标签的线性次序不变，首个仍是 $(0,0)$。由 $P=63092975357145,\ A=10^{14}$ 和 $P/A&lt;p&lt;(P+1)/A$ 作整数验证，详见脚本。所有小层是子集，故它们的顺序也不变。两端间各标签线性移动，$b=1$ 的标签全体右移 $.001799$ 而没有绕回，脚本同时查验末层新格隙至少 $10^6/A$。这里也可直接用两端的标签顺序和零点不变来判断无绕回，因为 $b=1$ 的标签中至少有一枚离 1 大于 $.001799$，只要有一枚绕回，其相对次序就会变化。
+
+每个第一层格中取随 $\eta$ 连续移动的内点。该格的前缀合法性不会改变，因为准入边界只在两个标签族上。末层整数坐标只可能在下端标签 $\{14p\}$ 处改变。第 $d$ 层格到前一层格的两个索引，即本身与旋转后 $\{\theta-14p\}$ 所在的格，也不会改变，后者的分界原像已在第 $d$ 层列出。于是所有转移、取整、归一化和逐项比值按层完全一致。新宽度只改变各格长度和旋转轨道经过各格的时序。不必额外生成一套 14 日能量数组。
+
+### 5.2　不用长分母尾块的估计
+
+令 $f(\theta)=\lg C_7(\theta)$，取所在格给出的整数比值计算。每格先以 $\bar f=10^{-10}\lceil 10^{10}f^{\rm up}\rceil$ 向上包住，$f^{\rm up}$ 由有理对数级数给出。对两个带宽都逐项验证
+$$
+      \sup_\theta\left[\sum_{j=0}^{q-1}\bar f(\{\theta-14jp\})
+                         -14q E\right]&lt;c_q,
+ \tag{E}
+$$
+这里先在避开全部切点的相位上求上确界。下表用同一组 $q,c_q$。
+
+|$q$|$c_q$|
+|---|---:|
+|$1,5,6,24,521,527,3156,3683$|.55|
+|$96$|1.1|
+|$384$|1.6|
+|$21571$|0|
+
+**复核方法。** 令 $\Delta_{a,b}$ 为格函数 $10^{10}\bar f$ 在标签 $(a,b)$ 处的右值减左值，$a$ 超出 $0,\ldots,98$ 时视为 0。长度 $q$ 的相位和只会在
+$$
+ \{kp+bY\},\quad 0\le k\le98+14(q-1),\quad b=0,1
+$$
+处跳跃，跳量为 $\sum_{j&lt;q}\Delta_{k-14j,b}$。按 $k\bmod14$ 用滚动和相加。所有事件用 $P/A$ 排序。当 $q=21571$ 时恰有 604158 个不同位置。对每个 $q$ 检查最小循环间隙大于 $2(99+14(q-1)+17)/A$，以保证真排序相同。初始取 $0+$ 的和，直接查各项的右侧格。对 $j&gt;0$，$\{-14jp\}$ 与初始格切点的先后由上面的事件与 0 的先后决定，误差余量相同。扫过全部跳量后，检查绕回的值和最大和。最大 $q$ 时，两个带宽在 (E) 的左边分别小于 $-.07285,-.02487$。全程的定点上整方向与判号均用整数。
+
+任意非负块数先取尽 $21571$ 的倍数，再对余数从大到小贪心取表中各块。每档至多取 $\lfloor(q_{\rm next}-1)/q\rfloor$ 份，余项合计至多 $351/20$ 位。由于 (E) 对每次起相位都成立，块间无需重启势。仅在整片首尾付 $4\lg1150$，终端不足 14 天按每天 3 位的能量付费。因此
+$$
+   \lg\max(1,\mathcal A_l)
+       \le El+351/20+4\lg1150+13(3-E)&lt;El+80 .
+ \tag{F}
+$$
+这给出一个与片长无关的小常数。第 2 节的相位微移说明该式也覆盖原始边界相位。
+
+
+## 6　加强三。直接平均切口费用，得到严格回撤频率
+
+取 $R\ge8192,\ w=\lg R$。第 5 节选 $(\eta,E)$ 一行，再取 $\Delta&gt;0$ 满足
+$$
+             p(w-13+\Delta)+5\cdot10^{-6}&lt;\eta .
+ \tag{G}
+$$
+对二次峰值上界，取 $n=(2/3+o(1))H$ 使前缀峰值至多 $2^{3n}$。均匀选取 $4n$ 步窗口，若触及 $y&lt;n$ 则直接给出起值，此类概率为 $o(1)$，费用为 $o(n)$。对其余窗口，按第 2 节贪心摘去初次越线日的入、出两步。对每个剩余片的后缀最低对数按 $\Delta$ 位分档，跨档步也摘去。全部摘去的步构成一个位掩码，记其 1 数为 $r$。由 (B)
+$$
+     r\le 3J+1+\frac{y_{\rm 末}-y_{\rm 初}+2J+w(J+1)}{\Delta}.
+ \tag{H}
+$$
+这里 $J=J_R([T,T+4n])$。摘步后每个连续片的最高与最低对数相差至多 $w+\Delta$。再在原四段边界切开，非空余片总数至多 $r+4$。把每片真实对数减去本片最小值再乘 $p$，初始坐标向上移 $[.5\cdot10^{-6},5\cdot10^{-6}]$ 内的量至步长 $2^{-18}$ 的网点。网点可避开全部边界，编号至多 22 位。真实正修正总量 $O(n2^{-n})$，由 (G) 可用 (F)。
+
+**编码。** 给整个窗口的耗表字 $Z$，四段入态、各段总奇重、整数高度档及 $D^\circ$ 整数档，加上摘步掩码和非空余片的初始网点。无需逐片给出奇重。为此在每个大段内部，以各已固定的低位余数为条件，奇偶前缀、已耗表数、下一片入态和剩余表即已确定。不同低位给出不同表尾时，仍可由高端的仿射约束和 Hölder 用四份自能量控制。式 (F) 对所有余表和入态一致，故每次可用一个固定的数值上界。每个单列步用对数能量 3，所有余片按 (F)。最后用统一大段重换回整数截距。这样处理依赖 $\lambda_b=1$ 和未固定片重时的带内自能量上界。相位网点虽可能依赖真值，固定编码后只需其在该片上的带内条件，允许把实际投影扩大成全体满足此条件的子字。
+
+每个剩余片先记相位网点，用 22 位。每个摘步的能量费至多 3 位，每个余片的附加费至多 80 位，两者开四次根。所以除掩码本身、$Z$ 和 $o(n)$ 资料外，总费用至多
+$$
+ En+(22+83/4)r+\tfrac34[w+(w+2)J]+o(n).
+ \tag{I}
+$$
+$4$ 个额外余片的固定费用并入 $o(n)$。该式不要求 $J$ 小、净升幅小或片数为次线性。
+
+令 $j$ 为 $J_R([0,N])/N$ 的任一聚点，沿相应细子列有 $\mathbb E J/n\to4j$。有向净升幅均值为 $o(n)$。在坏窗上令掩码为全零，(H) 右侧在所有窗口也非负，故
+$$
+       \limsup\mathbb E r/n\le d,\qquad
+       d=4\big(3+(w+2)/\Delta\big)j .
+$$
+若 $d&lt;2$，以每位熵之和及熵凹性估计整张掩码，
+$$
+ \limsup H(\text{掩码})/n\le4h_2(d/4)
+                     \le d\lg(11/d).
+$$
+其中 $h_2$ 是二元熵，$d=0$ 取连续延拓。最后一步用了 $4e&lt;11$。在不固定 $Z$ 长度的概率空间中可用链式法则，(A) 给出整份表的上界，掩码可按无条件熵上界，网点在给定掩码后按定长编号。由真实日期熵和 (I)
+$$
+       \boxed{\displaystyle
+       1.5\le E+4pH_1+3(w+2)j+
+                     d(22+83/4+\lg(11/d)).}
+ \tag{J}
+$$
+按 $j=0$ 连续延拓。右侧在 $d&lt;2$ 内递增。在下表中分别代入上限 $H_1$ 和假设的 $j$ 上限，(G) 成立，且 (J) 的右边都严格小于 1.5，故实际下极限**严格大于**该 $j$ 上限。
+
+|$R$|$\eta$|$\Delta$|$H_1$ 上限|被排除的 $j$ 上限|(J) 右边上界|
+|---:|---:|---:|---:|---:|---:|
+|8192|.0001|.00015|.001023|$7.5\cdot10^{-14}$|1.499999901|
+|8192|.001899|.003|0|$2\cdot10^{-9}$|1.499885|
+|8209|.001899|.00001|.00101|$1.5\cdot10^{-15}$|1.499999813|
+|8209|.001899|.00001|0|$6\cdot10^{-12}$|1.499646|
+
+## 7　加强四。无先验峰值的末日窗口
+
+只假设 $H_1=0$。下表每行取 $n=\lceil cH\rceil,\ c=(\beta+\zeta)/3,\ W=4Ln$。除 $o(N)$ 个末日外，若 $W\le i\le N$ 且 $x_i\le N^\beta$，则 $J_{8192}([i-W,i])&gt;\xi H$。
+
+|$\beta$|$\zeta$|$L$|$\xi$|$\eta$|$\Delta$|
+|---:|---:|---:|---:|---:|---:|
+|2.00345|$5\cdot10^{-7}$|$10^{11}$|$3\cdot10^{-8}$|.0001|.00015|
+|2|.002|$2\cdot10^6$|.0001|.001899|.003|
+
+若正比例违反，先用前次独审式 (C) 舍去 $o(N)$ 个触及 $y\le1.945709H$ 的长窗。因 $W/H$ 有固定上界，此举合法。由被审稿 (5)，余下违反窗全程 $y\le\beta H+13+15\xi H\le3n$，用到 $15\xi&lt;\zeta$。在整个 $W$ 上只作一次第 6 节的摘步分档，然后将此掩码截到 $L$ 个相接 $4n$ 份中。按 (H)，全部摘步至多
+$$
+        \left(3\xi+\frac{\beta-1.945709+15\xi}{\Delta}\right)H+O(1).
+$$
+这里必须先在长窗上分档，避免在每份上重复支付 $w/\Delta$。在违反末日中均匀抽一日，再均匀选一个 $4n$ 份。所得起点每个至多有 $L$ 个原像，熵为 $\lg N-O(1)$。由第 2 节，耗表字熵仍为 $o(n)$。每份的摘步数期望除以 $n$ 的上极限至多
+$$
+       d=\frac{3\xi+(\beta-1.945709+15\xi)/\Delta}{cL}.
+$$
+各份的 $J$ 之和至多长窗的两倍，可按奇偶份分别合并。即使掩码由整个长窗决定，每份的余片依然在对应带内，(I) 最后一项可以直接用本份的 $J$。故由同样的计费有
+$$
+   1/c\ \le E+\frac{45\xi}{2cL}
+                 +d(22+83/4+\lg(11/d)).
+$$
+表中两行右侧分别小于 $1.497416425,\ 1.498319$，左侧分别大于 $1.497416582,\ 1.498501$，矛盾。</p>
+<h2>Limitations</h2><p class="plain">明确的频率及窗长系数没有有效的首次适用长度；第 8–12 节进一步加强，见关联记录。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · energy · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-global-even-gap-frequency-and-9091-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-global-even-gap-frequency-and-9091-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-wide-drawdown-density-and-remainder-fluctuations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-wide-drawdown-density-and-remainder-fluctuations/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:12:32Z">2026-12-28T06:12:32Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8ed5c22d71ee95aedc2785c5c8e17ccbd73538452f71f161e69c59c81b50ccf1</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

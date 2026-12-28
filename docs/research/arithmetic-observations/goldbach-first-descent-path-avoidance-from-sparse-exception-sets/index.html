@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First-descent path avoidance from sparse exception sets · Esythium</title>
+<meta name="description" content="Current 在首次进入分布比较输入下，把任意逐二倍块坏点基数界提升到至首次降过门槛之前的整段路径回避，给次指数、幂次及对数密度的例外率与两项最优性。应用到先前无向球和仿射变换的素数表示区间估计，允许门槛任意慢发散。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>First-descent path avoidance from sparse exception sets</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:12:32Z">2026-12-28T06:12:32Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在首次进入分布比较输入下，把任意逐二倍块坏点基数界提升到至首次降过门槛之前的整段路径回避，给次指数、幂次及对数密度的例外率与两项最优性。应用到先前无向球和仿射变换的素数表示区间估计，允许门槛任意慢发散。</p>
+<h2>Assumptions</h2><p class="plain">均匀整数入口 1≤x≤X，对任意 X 一致；逐二倍区间坏点密度及首次进入分布比较采用 §3、§6 的输入。频率衰减使用 Tao 与 Younso 所述证明接口；Goldbach 应用另需验证相应真实坏点统计及上游解析假设。</p>
+<h2>Basis and argument</h2><p class="plain"># 从逐块稀少到首次降过任意门槛之前的全程回避
+
+设 $T(x)=x/2$（偶）或 $(3x+1)/2$（奇）。对正整数 $R$ 定义 $\tau_R(x)=\inf\{t\ge0:T^t x\le R\}$，空集时为无穷。$x$ 在 $1,\ldots,X$ 中均匀选取。以下概率估计都对**任意**正整数 $X$ 一致。写 $\lg=\log_2$，$\log=\ln$，令
+$$
+  \alpha=\lg3,\quad p=1/\alpha,\quad
+  b_0=1-H_{\rm bin}(p)=.05004447\ldots,\qquad
+  f(U)=\sqrt{\lg U\,\lg\lg U}.
+$$
+$H_{\rm bin}$ 是二元熵。本文只讨论充分大门槛。每个 $\epsilon$、指数和隐常数先固定。
+
+## 1　从单点性质到整段轨道
+
+给任意坏点集 $E\subset\mathbb N_{&gt;0}$。记
+$$
+ \mathcal A_R=\{\tau_R=\infty\}\ \cup\
+     \{\exists\,0\le t&lt;\tau_R : \ T^t x\in E\}.
+$$
+下述三种充分条件依次给出从一个集合到整段轨道的代价。集合本身可以由另一个数学问题定义，证明只看其基数。
+
+**定理一。** 采用第 3 节的首次进入分布比较。在 $U\ge R/2$ 的每个二倍区间 $(U,2U]$ 上，设坏点数为 $O(U d(U))$。
+
+1. 若 $d(U)=2^{-a f(U)}$，$a&gt;0$，则对每个 $c&lt;a/2$ 有
+$$
+                  \sup_{X\ge1}\Pr_X(\mathcal A_R)
+                        \ll_c 2^{-c f(R)} .                       \tag{1}
+$$
+仅使用基数时，$a/2$ **不可增大**。第 5 节给一个固定集合和一列 $X,R$ 证明这点。
+2. 若 $d(U)=U^{-a}$，$0&lt;a&lt;1$，则对每个
+$$
+               c&lt;\min\{b_0,a/(2-a)\}
+       \quad\text{有}\quad \sup_{X\ge1}\Pr_X(\mathcal A_R)
+                     \ll_c R^{-c}.                                \tag{2}
+$$
+当 $a/(2-a)\le b_0$ 时，仅凭基数也不能超过这个指数。第一项 $b_0$ 来自单个二进周期的计数，未证明它是必须的。
+3. 若 $d(U)=(\log U)^{-a}$，$a&gt;2$，则对每个 $c&lt;a/2-1$，有 $\sup_X\Pr_X(\mathcal A_R)\ll_c(\log R)^{-c}$。本项不主张最佳。
+
+这里及下文的节省指数取正值。若只研究 $x$ 在 $(Y,2Y]$ 取样，取 $X=2Y$ 后付常数即可。因下界与上界均为分布陈述，这个转移不提供指定一条真逃逸的结论。
+
+**推论。** 在反向投影与全区间估计 §4 的解析假设下，固定 $0&lt;\beta&lt;1/2$，令 $u=1/\lg(1+1/\sqrt3)=1.52090546\ldots$。存在常数 $\gamma,\eta,\delta&gt;0$，使除概率 $O(2^{-\delta f(R)})$ 外，$\tau_R$ 有限，且以下各项**同时**成立。
+
+- 任意 $t&lt;\tau_R$，记 $y=T^t x$。每个到达 $y$ 的正整数 $z$，只要有 $T^j z=y$ 且 $0\le j\le u\lg y+\gamma f(y)$，都在结论内。
+- 任取整数 $1\le A\le 2^{\eta f(y)}$、$|B|\le 2^{\eta f(y)}$，令 $N=2(Az+B)$。两窗均通过。对任意实区间 $J$，$N$ 的有序素数表示中第一项在 $J$ 的个数满足
+$$
+ R_J(N)=\mathfrak S(N)\int_{J\cap[2,N-2]}
+                  \frac{ds}{\log s\,\log(N-s)}
+      +O_\beta\!\left(\frac{N}{\log^2N}\exp(-(\log N)^\beta)\right).
+                                                                   \tag{3}
+$$
+这里 $\mathfrak S(N)$ 为通常的完整偶数奇异级数。对极短区间，误差可能比主项大。若把 $j$ 的上界换为 $(u-\epsilon)\lg y$，上游 §5 给出某个 $\kappa&gt;0$，使 $A,|B|$ 的上界可取 $y^\kappa$，误差为 $O(N^{1-\kappa})$，整条路径的例外概率为 $O(R^{-\kappa})$，三处可取同一较小常数。
+
+只需把违反所需同步性质的 $y$ 作为 $E$，在上游取 $i=0$，分别用 (1)、(2)。同样可在每个 $y$ 套用整个无向球命题或更大的已证邻域。没有把正向日期数另付一次并集费用。取 $R=R(Y)\to\infty$ 可以慢于任意预定发散函数，取 $R=Y^\theta$ 则幂次节省保留为 $Y$ 的固定负幂。中央区间稿 只需要较弱的 $7/8$ 输入，可单独把其中的中央区间结论沿全程传递，不能因此同时取得两窗或 (3)。
+
+
+## 2　只在每个新低层上重新计数
+
+先说明从输入区间中均匀选出的 $r\in(U/2,U]$ 到下一层的代价。奇偶字的前 $L$ 位与起值模 $2^L$ 双射，归纳时每个旧类的两个提升在下一位奇偶恰好相反。因此 $L\le\lfloor\lg U\rfloor$ 时，任何字事件的起值数至多为 $C U$ 乘公平字概率。设前 $t$ 步奇重为 $k_t$。沿真实分支有
+$$
+ T^t r=r\,M_t\,\prod_{\substack{s&lt;t\\ T^s r\ {\rm odd}}}
+           \left(1+\frac1{3T^s r}\right),\qquad
+                     M_t=3^{k_t}/2^t.                             \tag{4}
+$$
+只要前 $t$ 个出发点都大于 $U/2$，乘积在 $[1,\exp(2t/(3U))]$。于是有三条估计。
+
+* 若 $\tau_{U/2}&gt;L$，则 $\alpha k_L\ge L-O(1)$。公平字的二项 Chernoff 界给至多 $O(U2^{-b_0 L})$ 个 $r$。这里的 $O(1)$ 只把概率放大常数。
+* 若在 $0\le t\le L$ 且 $t&lt;\tau_{U/2}$ 到达大于 $W\ge U$ 的数，则 $\max_{t\le L}M_t&gt;W/(2U)$。在公平字上 $M_t$ 是均值 1 的非负鞅，因为一步乘数是 $1/2,3/2$。在首次超过处截停给出至多 $O(U^2/W)$ 个 $r$。
+* 对固定的 $t$ 和所达整数 $v$，按 $t&lt;\tau_{U/2}$ 计，只有 $O(t+1)$ 个 $r$。由 (4) 同一 $v$ 只能有一种 $k_t$，因为 $2\exp(2t/(3U))&lt;3$。于是 $r$ 被限制在以 $v/M_t$ 为右端、长 $O(t)$ 的区间。所有 $t\le L$ 只用 $O((L+1)^2)$ 个 $r$。这一步对非纪录点也成立。
+
+记 $S_U$ 为 $(U/2,U]$ 中，或未在 $L$ 步内降到 $U/2$，或在首次降到 $U/2$ 前碰到 $E$ 的起值。则
+$$
+    |S_U|/U\ll 2^{-b_0L}+U/W+
+          \frac{(L+1)^2}{U}\#\{v\in E:U/2&lt;v\le W\}.             \tag{5}
+$$
+这一估计把向上大偏离单独支付。直接把每个坏点按 $2^L$ 个可能原像放大，会失去后面的指数。
+
+- 对 (1) 取 $L=\lfloor\lg U\rfloor$，$W=U2^{af(U)/2}$。最后一项的坏点数 $\ll W2^{-a f(U/2)}$，且 $f(U/2)=f(U)+o(1)$，故 $|S_U|/U\le 2^{-(a/2-o(1))f(U)}$。
+- 对 (2) 仍取此 $L$，$W=U^{1+s}$，$s=a/(2-a)$。用 $W^{1-a}/U=U^{-s}$，得到 $|S_U|/U\le U^{-\min(s,b_0)+o(1)}$。
+- 对定理一第 3 项，取 $L=\lceil (a/b_0)\lg\log U\rceil$，$W=U(\log U)^{a/2}$，得 $|S_U|/U\le(\log U)^{-a/2+o(1)}$。
+
+
+## 3　任意高的来源和一小批低层入口
+
+本节的外部输入单独列出。对 $S\subset(U/2,U]$，记 $q_U(X,S)$ 为在 $\tau_U$ 当日落到 $S$ 的概率，未到达者不计。采用以下比较式，在任意实数 $B\ge 2U$、$X&gt;B$、每个固定的 $A&gt;1$ 下
+$$
+ q_U(X,S)\ \le\ \sup_{B/2&lt;Y\le B} q_U(Y,S)
+                  +O_A((1+\log(B/U))^{1-A}+1/B).               \tag{6}
+$$
+实数上限指在正整数至其整数部均匀选取。此式正是 A. Younso，2026，式 (10) 忽略两时钟并用落点指标作检验的一侧。原文是 AI 参与的预印本，不能将核对条文算作核过完整证明。第 6 节再给只用 Tao 引理的推导，说明不必把全部首次到达时间的结论作为前提。
+
+**入口估计。** 对任意 $0&lt;\epsilon&lt;1$，
+$$
+ \boxed{\quad \sup_{X\ge1} q_U(X,S)
+          \ll_\epsilon (|S|/U+U^{-b_0})^{1-\epsilon}.\quad}      \tag{7}
+$$
+特别地，门槛两边的分布没有被当成独立或均匀。证明的关键是让截点 $B$ 随 $S$ 的密度变化。
+
+置 $\sigma=\max\{|S|/U,U^{-b_0}\}$，只看 $\sigma&lt;1/4$。取
+$$
+ H=\lceil\sigma^{-\epsilon/6}\rceil,\qquad B=U e^H,\qquad
+ L_*=\left\lfloor b_0^{-1}\lg(1/\sigma)\right\rfloor.
+$$
+$L_*\le\lfloor\lg U\rfloor$。先看 $X\le B$，令 $U_j=2^j U$，$m=\lceil H/\log2\rceil$，故 $U_m\ge B$。从上往下计数，以 $D=(m+1)(L_*+1)$ 作统一时限。充分大的 $U$ 下 $D&lt;U/4$，且 $D\ll H\log(1/\sigma)$。
+
+对于任意 $V=U_j$ 和 $G\subset(V/2,V]$，有
+$$
+      \Pr_X(\tau_V\le D,\ T^{\tau_V}x\in G)
+                           \ll (D+1)^2 |G|/V .                   \tag{8}
+$$
+为看清计数，按 $Y/2&lt;x\le Y$ 分来源，$Y=X, X/2,\ldots$。固定首次落点 $v\in G$ 和时刻 $t\le D$，(4) 的连乘不超过 $e^{D/(3V)}$。因 $2e^{D/(3V)}&lt;3$，奇重唯一。相应 $x$ 在长 $O(tY/V)$ 的区间内，非空时 $Y&gt;V/2$，所以每类至多 $O((t+1)Y/V)$ 个。求和即得 (8)。同一奇重的想法也见上述预印本式 (11)。
+
+每层 $V=U_j$、$j\ge1$ 中取 $G$ 为从 $(V/2,V]$ 出发 $L_*$ 步内未降到 $V/2$ 的集合。由第 2 节，$|G|/V\ll2^{-b_0 L_*}\ll\sigma$。若前面的层都没有延迟，$\tau_V\le D$。若首次进入 $V$ 时已经在 $V/2$ 以下，该层不付任何时间。由 (8) 对首次延迟做并集，再对底层 $S$ 用一次 (8)，得
+$$
+ \sup_{X\le B}q_U(X,S)\ll (m+1)(D+1)^2\sigma
+       \ll_\epsilon \sigma^{1-\epsilon/2}(1+\log(1/\sigma))^2
+       \ll_\epsilon \sigma^{1-\epsilon}.
+$$
+最后取 $A&gt;1+6/\epsilon$ 用 (6) 即得 (7)。本节在有限高度内未要求先知道一条联合时间尾界。
+
+## 4　层间拼接
+
+对 $U=2^jR,\ j\ge1$ 令 $S=S_U$ 为 (5) 中的集合。任意 $x&gt;R$，从覆盖 $x$ 的一层向下走，每次首次到达时如不在该层坏集，必有限步进入下一层，并且中途没有坏点。若恰好跳过一层也无妨。归纳到 $R$ 即止。于是
+$$
+          \Pr_X(\mathcal A_R)\le
+           \sum_{j\ge1} q_{2^jR}(X,S_{2^jR}).                   \tag{9}
+$$
+这是按首次进入计数，对重复经过同一高度的轨迹也没有漏项。由 (5)、(7)，在前两项取足够小的固定 $\epsilon$ 即得 (1)、(2)。具体地，第一项先在每个二倍块上取得一个严格大于 $c$ 的指数 $c&#x27;$，再提出 $2^{-c f(R)}$，余下按 $2^{-(c&#x27;-c) f(2^jR)}$ 求和有界。对最后一项，取 $(1-\epsilon)a/2&gt;1+c$，对 $(\log R+j\log2)^{-(1-\epsilon)a/2+o(1)}$ 求和。定理一证毕。
+
+
+## 5　为什么只按坏点数时要损失一半
+
+这一步完全初等，构造抽象整数集合，未宣称有这样的真实素数例外。令
+$$
+          d=\tfrac34\lg3-1=1-H_{\rm bin}(3/4)&gt;0.
+$$
+取 $U=2^h$，$4\mid n,\ n\le h-1$，$X=U,\ R=U/2$。取所有长 $n$、奇重 $3n/4$ 的二元字，保留每个前缀奇重均至少为该前缀长度的 $3/4$ 者。每个旋转类至少保留一个字，因为从累计偏差的一处最低点后开始即可。故保留的比例（对所有 $2^n$ 个字）在
+$$
+     n^{-1}2^{-n}\binom n{3n/4}\quad\text{与}\quad
+              2^{-n}\binom n{3n/4}
+$$
+之间，即 $2^{-dn+O(\log n)}$。在 $(U/2,U]$ 中每字有同样多的实现起点。对这些真整数，每个前缀的线性乘子至少 $2^{dt}$，故直到第 $n$ 步均大于 $R$。令 $E_h$ 为它们的第 $n$ 步末值的集合。所有末值均在 $(W/2,2W]$，$W=U2^{dn}$。因上端的连乘至多 $e^{2n/(3U)}$，每一末值只有 $O(n+1)$ 个来源。于是
+$$
+  |E_h|=U\,2^{-dn+O(\log n)},\qquad
+  |E_h|/W=2^{-2dn+O(\log n)},\qquad
+  \Pr_U(\exists t&lt;\tau_{U/2}:T^t x\in E_h)
+                          \ \ge\ 2^{-dn-O(\log n)}.             \tag{10}
+$$
+
+对 (1) 取 $n$ 为不小于 $a(f(U)+h^{1/3})/(2d)$ 的最小四倍数。由均值定理，$f(4W)-f(U)=O_a(\log h)$，故 $2dn\ge a f(4W)+C\log n$ 对任意固定 $C$ 最终成立。选 $h$ 沿一列趋向无穷，使相邻 $W$ 比值大于 16。令 $E=\bigcup_h E_h$。任意二倍块最多碰到一份，碰到时其尺度在 $W/4$ 与 $2W$ 之间，故满足 (1) 的基数前提。沿被选出的 $R$ 则下界为 $2^{-(a/2+o(1))f(R)}$。
+
+对 (2) 取 $s=a/(2-a)\le b_0&lt;d$，$n$ 为不小于 $s h/d$ 的最小四倍数。由保留比例的直接上界 $\le 2^{-dn}$，
+$$
+       |E_h|\le U2^{-dn}\le W^{1-a}.
+$$
+同取稀疏并集，其失败概率沿一列至少为 $R^{-s-o(1)}$。构造说明真正造成损失的是许多起点能够在降过门槛之前先向上走。整段判定的成本不能一概等同于入口已经坏的概率。
+
+
+## 6　比较式的输入与核对
+
+这里把 Younso §§4–5 中只涉及一个落点集合的论证写开，便于判断本稿实际借用了什么。频率引理用 Tao，Almost all orbits of the Collatz map attain almost bounded values，Lemma 7.2、Proposition 7.3。本节不重证 Tao 的白点估计。
+
+**额外一位的消去。** 取独立 $\Pr(e_i=k)=2^{-k},\ k\ge1$，写 $S_j=e_1+\cdots+e_j$，
+$$
+ F_j=\sum_{i=1}^j3^{i-1}2^{-S_i}.
+$$
+对模 $3^{l+1}$ 的本原加性角色 $\chi$，任意 $|h|\le1$，有
+$$
+             |\mathbb E\,\chi(F_l)h(S_l)|\ll_A l^{-A}.          \tag{11}
+$$
+这里把二幂分母视为三进单位。按相邻两枚指数的和及未配对的末枚作条件化，$h$ 已固定。每对贡献的相位来自 $3^{2j-2}2^{-S_{2j}}(2^{e_{2j}}+3)$。给定和后各对拆法独立，故可按 Tao 的引理逐对取模。补一枚独立指数，把白点计数用于深度 $l+1$，原来已经配好的一对的和、累计值和颜色都不变，至多少受一次有界惩罚。用该文 (7.10) 得 (11)。
+
+令 $N=3^{n+1}$，$D$ 在 $\{0,1,2\}$ 上独立均匀，$|b|\le1,\ \sum_{v=0}^2 b(v)=0$。定义模 $N$ 的带号质量
+$$
+ \sigma_s(v)=\mathbb E\left[b(D)\mathbf1_{S_n=s}
+                   \mathbf1_{F_n+3^n2^{-s}D\equiv v\bmod N}\right].
+$$
+则 $\sum_{s\le3n}\|\sigma_s\|_1\ll_A n^{-A}$。为证此式，取 $C&gt;A+6$，$L&gt;3C$，在 $S_j$ 首次达到 $\lg N-L\lg n$ 时切段。把没有切点、$j$ 不在 $[.7n,.9n]$、超越量大于 $C\lg n$、或 $F_j&gt;n^C$ 的部分去掉。总概率 $O(n^{-A-1})$，由几何律集中、最大单步尾和 $\mathbb EF_n=n/3$ 即得。对固定 $(j,S_j)$ 的保留部分，$2^{S_j}F_j&lt;N$ 为整数，且唯一编码这一前缀。逐次减去最后的 $3^{j-1}$，由剩数的二进赋值读出末枚，最后一枚由总和确定。因此保留的前缀子概率在模 $N$ 每点至多 $2^{-S_j}\le n^L/N$，其非归一 Fourier 系数平方和至多 $n^L$。
+
+给定切点及累计和，后缀独立。频率是 3 的倍数时，$D$ 的平均直接为零。否则后缀因子是 (11) 中 $l=n-j$、模 $3^{l+1}$ 的本原角色，$D$ 的平均和总和约束只给一个有界乘数。故该片由 Cauchy 和 Parseval 得 $\ell^1$ 范数 $\ll_B n^{L/2-B}$。选 $B&gt;A+L/2+5$ 并对 $s,j,S_j$ 求和，得到所称带号估计。
+
+
+**转回正整数。** 对任意 $Y\gg U$，令 $n=\lfloor.05\lg(Y/U)\rfloor$。对 $x\le Y$ 的奇数求和，以 $b(x\bmod3)$ 作权，测试从 $x$ 首次进 $[1,U]$ 是否落到 $S$。可以舍去 $x\le U2^{3n}$，以及前 $n$ 次加速奇步共耗时超过 $3n$ 的起点，除以 $Y$ 后费用为 $O_A((1+\log(Y/U))^{-A})$。后一项只需对前 $3n+1$ 位作二项估计，末尾不完整模周期额外占比 $O(2^{3n+1}/Y)$。剩余的检验只看第 $n$ 个后继奇值 $y$。将 $n$ 枚间隔从新到旧排列，恰有 $y=3^n2^{-s}x+F_n$，其中 $s\le3n$。
+
+固定一字，其奇数输出占模 $2\cdot3^n$ 的一个类。把输出区间改为 $(0,3^n2^{-s}Y]$，因 $0\le F_n\le(3/2)^n$，每字只付 $O(1)$ 个点，合计 $O(2^{3n})$ 个点。恢复先前舍去的小起点时，以同一只看 $y$ 的函数作比较，费用仍计在前项中。现在按 $s$ 汇合，各奇值 $y$ 的带号系数为 $3\cdot 2^s\sigma_s(y\bmod N)$，因为三种提升恰读三种源剩余类。输出区间含至多 $1+3^n2^{-s}Y/N$ 个完整或部分周期，乘 $2^s$ 后为 $O(Y)$。调用上面的 $\ell^1$ 界，得全部带号和 $\ll_A Y(1+\log(Y/U))^{-A}$。对全体正整数的带号和，进一步写 $x=2^k x&#x27;$，$x&#x27;$ 奇。舍去 $2^k&gt;\sqrt{Y/U}$ 及 $x&#x27;\le U$ 的各项，费用占比 $O((U/Y)^{1/2}+(U/Y)(1+\log(Y/U)))$。其余各层应用奇数结论，权换成 $b(2^k x&#x27;\bmod3)$，仍为零均值。
+
+最后按偶、奇起点各走一步。偶支为连续整数，奇支遍历模 3 的 2 类，用刚证的带号界去掉类限制。对已经在层内者、端点取整共付 $O(U/Y)$，从而对 $Y\ge2U$
+$$
+ q_U(Y,S)=\tfrac12q_U(Y/2,S)+\tfrac12q_U(3Y/2,S)
+                     +O_A((1+\log(Y/U))^{-A}).
+$$
+取两步比例各半概率，从 $X$ 迭代到首次不超过 $B$。对数增量有负均值，所以几乎必停，落在 $(B/2,B]$。任一宽 1 的对数带，期望访问次数绝对有界，因为首次进入后相隔 $j$ 步重返要求这 $j$ 步对数增量之和至少为 $-1$，其概率有指数尾。累加误差后正是 (6)。这一论证只需知道是否在给定集合落地，不需要求得联合时钟的概率律。
+
+**范围。** 定理一使用了上述文献的频率衰减。证明中的公平字只用于完整的有限二进周期及比较式中的随机乘数，没有以随机过程替代给定整数的无限轨道。式 (1) 与 (2) 是关于坏集大小的推论。把它们用于真实素数还须分别验证相应的坏点计数。</p>
+<h2>Limitations</h2><p class="plain">有限公平字与随机乘数只出现在计数及首入比较；不是对指定无限轨道的随机建模或真实逃逸反例。新横向推导仍待独立核查。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · exception-sets · goldbach</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1909.03562" class="">https://arxiv.org/abs/1909.03562 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-asymmetric-collatz-ball-and-uniform-goldbach-main-terms/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-asymmetric-collatz-ball-and-uniform-goldbach-main-terms/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-central-goldbach-uniform-subintervals-and-input-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-central-goldbach-uniform-subintervals-and-input-audit/ ↗</a><a href="https://hexagonmath.org/pdf/2612.01860v1" class="">https://hexagonmath.org/pdf/2612.01860v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:12:32Z">2026-12-28T06:12:32Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f4ad5be53993aa28380747b6940db3ed46323d5c62789e7804aa0a7b169193eb</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

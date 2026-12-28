@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-word pairing audit and unequal four-segment entropy bounds · Esythium</title>
+<meta name="description" content="Current 复核配对矩阵、真实过去和去权递推；两端稍长、中间稍短的四固定段消除中段投影费用，得到 h(g)&gt;.85646+.14077π−9.80H₁、H₂&gt;.52349+1.404π−17.38H₁，及 H₂≤.5 强迫 H₁&gt;.00135。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-word-pairing-audit-and-unequal-four-segment-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Four-word pairing audit and unequal four-segment entropy bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:12:32Z">2026-12-28T06:12:32Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核配对矩阵、真实过去和去权递推；两端稍长、中间稍短的四固定段消除中段投影费用，得到 h(g)&gt;.85646+.14077π−9.80H₁、H₂&gt;.52349+1.404π−17.38H₁，及 H₂≤.5 强迫 H₁&gt;.00135。</p>
+<h2>Assumptions</h2><p class="plain">同一真实正整数快捷逃逸前缀子列上的二次峰值条件及共同平稳奇日经验极限，不要求遍历；沿用原配对及普通核的整数证书、真实投影间距的 S 进子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 四字配对的独审及两端长、中间短的四段投影
+
+本文复核真实过去与中部投影。沿一条假设逃逸的正整数快捷轨道，$N$ 计快捷日，沿所取前缀子列假设 $\max_{t\le N}x_t\le N^{2+o(1)}$。记 $y_t=\lg x_t,\ \alpha=\lg3,\ p=1/\alpha$。在同一条子列的平稳奇日经验极限中，$g$ 为相邻奇输入日的间隔，$B=\mathbf1_{2\mid g}$，$\pi=\mathbb E B$，$H_1=h(B)$，$H_2=h(g\bmod6)$。熵和对数均以 2 为底。不要求遍历。$h(w)$ 则以快捷日为单位，取共同经验极限。
+
+原稿两条主要不等式及奇异高度的特例通过复核。使用同样的整数证书，可以进一步得到
+$$
+ \boxed{\begin{aligned}
+ h(g)&amp;&gt;.85646+.14077\pi-9.80H_1,\\
+ H_2&amp;&gt;.52349+1.404\pi-17.38H_1 .
+ \end{aligned}}                                                        \tag{A}
+$$
+因此 $H_2\le.5$ 时 $H_1&gt;.00135$。若 $H_1=0$，还有 $h(w)&gt;.54036$。这些结果仍允许 $H_1=0$ 且 $H_2$ 较大，没有证明逃逸不可能。
+
+主要变化有两处。前三段因累计三幂不足而多付的位数，可按所覆盖的下降区间求和，总额不超过一次最大下降。再取两端稍长、中间稍短的四个固定段，保留第一段的下降费用，同时把中间两段在截断带内的投影费用完全消去。以下先核验原稿的通用步骤，再证明 (A)。本稿引用变长切口稿的普通能量证书和进位独审稿 §1.2的间距方法。后者依赖所引的有理子空间定理，未提供有效的首次适用长度。
+
+## 1　过去项、配对和加权递推
+
+### 1.1　真实过去的系数
+
+把 $x_n$ 对 $3^{k_1}$ 和 $2^{3n}$ 的两个同余用中国剩余合并，除以 $3^{k_1}2^{3n}$ 后第一项为 $2^{-4n}A_1/3^{k_1}$，其中逆元先在模 $3^{k_1}$ 下取。后面三项的额外单位 $3^{-k_1}$ 补上第一段的奇重，故三幂指数应取累计重 $K_j$。对互素的 $a,b$ 有 $a(a^{-1}\bmod b)+b(b^{-1}\bmod a)\equiv1\bmod ab$，给出原稿的互反式。$x_n/(3^{k_1}2^{3n})$ 与 $x_0/2^{4n}$ 之差为 $A_1/(3^{k_1}2^{4n})$，相位差在指定采样内的绝对值至多 $2^{-m_1+O(\lg n)}$。此处宜把“量级”读作上界，例如 $A_1=0$ 时差就是零。实际频率指数并不会因多写过去同余而另得 $\alpha k_1$ 位。
+
+### 1.2　任意权的四字配对
+
+在 $x+y=r+t$ 的有序碰撞上，第一组交换两对时，差 $x-r$ 变号，$x-t$ 保持或变号，权值不变。第二组交换两对时 $x-r$ 变为 $y-t=r-x$，$x-t$ 变为 $y-r=t-x$。差权是偶函数，故三个矩阵均对称。第三组由第二组对四元组重编 $r\leftrightarrow t$ 得到，矩阵求和时可把第二组乘 2。即使几枚字相同也保留全部有序重数。
+
+令 $J_{xy}=a_xa_y$ 表示对角元。三个未取整分子之和正好是 $B_0(sd+se+de)$，分别向上取整后总和不低于 $B_0$。因此对 $b_{xy}=v_xv_y$，
+$$
+  B_0\mathcal A_m(av)\le b^{\mathsf T}JLJb.
+$$
+若 $J^2LV\le B_0 C V$，则 $D=J^{-1}V&gt;0$ 满足 $(JLJ)D\le B_0 C D$。逐项用
+$2b_i b_j\le b_i^2D_j/D_i+b_j^2D_i/D_j$，利用对称性即得右端至多 $B_0 C\sum b_i^2$。这里 $\sum b_i^2=(\sum v_x^2)^2$，没有额外支撑大小因子。
+
+低端的每一个固定字对应一个初值余类。给定低端字后，高端的初值余类与原始高位相差一个单位仿射变换。四份高端之间即使有不同斜率和指定进位，也可作 Fourier 展开及 Hölder，以四份自能量四次根之积控制。每个低端 $x$ 的输入变成其高端切片的二范数，切片范数的平方和恰为整段平方范数。给定低端后续用的表可以随该低端字改变，递推只需对所有表统一成立。强制态剥去一个 0 要求 $1\le\rho(d&#x27;)^4$，从自由态切下 12 位要求 $C(d&#x27;/d)^4\le\rho^{12}$。最小可行 $d&#x27;$ 为 $\max(d,\rho^{-1/4})$，从而原稿的两支最大值公式正确。再按固定切口的奇重和耗表数去权，可逐片相加指数费用。这里不存在给高端输入再乘一次四个边际概率的问题。
+
+### 1.3　整数证书
+
+本次重新编译原稿的 rtpast.cs，单进程重新运行 $m=12$ 的三组正式参数。每组均为 377 份表、698245718 条有向边。核验值如下。
+
+|$z$|$d$|最大表号|$2^{24}C$|调边界势后 $R$ 的上界|
+|---|---|---:|---:|---:|
+|$27/25$|.89|0|4270461605|.386268|
+|$11/10$|.89|0|7362266249|.384439|
+|$28/25$|.87|1032|14193264463|.397750|
+
+程序以少耗表的路径延长同一前缀，最早读到下一格的时间恰由 $1+\eta_i$ 给出，故递归列出的表已覆盖全部可能输入。差分桶用相反差选列，正是第二组的 $x+y=r+t$ 约束。整数 $A_x=\lceil 2^{16}a_x^2\rceil$ 对角元朝安全方向放大，最后分母是 $2^{22}V$，再除 $2^{24}$ 正好抵消 $2^{32}B_0$。只有最后一步的逐坐标界需要成立。运行未遇到有符号溢出。首行程序的浮点显示为 $.3922792010$，它未调边界势，代入调势后的精确公式给 $.38626785128584\ldots$，两者用途不同。
+
+## 2　条件概率如何去权
+
+令 $n=(2/3+o(1))\lg N$ 使 $y_t\le3n$，可先由实际峰值和 $N^2$ 中较大者取上整。用一个固定总长 $Ln+O(1)$ 的四段窗口，均匀取合法快捷始日 $T$。第 $j$ 段长度 $l_j$ 均为固定正比例的 $n$ 加 $O(1)$。给出整窗的 $B$ 表、各段入态、奇重、最低日位置、切开后的两片奇重与入态、各切点对数高度的整数档。记全部资料为 $C$。除表外只花 $O(\lg n)$ 位。耗去的 1 格数记为 $h$。
+
+**条件熵。** 前缀中奇日数为 $pN+O(\lg N)$，由对数望远镜和整数互异给出。$k_j$ 个段内奇日对应 $k_j$ 格表，即使最后一个间隔跨段，它的起始奇日仍在段内。给出首个奇日相对位置、奇日数和相应的间隔字，就能还原快捷字 $W_j$。$C$ 已知各段耗表的分界，因而
+$$
+ \begin{aligned}
+ H(C)&amp;\le pLnH_1+o(n),&amp;\mathbb E h&amp;=pLn\pi+o(n),\\
+ H(W_j\mid C)&amp;\le p l_j\big(h(g)-H_1\big)+o(n).                 \tag{B}
+ \end{aligned}
+$$
+最后一项的依据是对长度 $k$ 的间隔字条件于该长度及自己的 $B$ 字，固定 $b\le k$ 时用所有循环 $b$ 子块覆盖。按原格次序作链式分解，给较短子块的条件比给全字的条件少，每格出现 $b$ 次，故得到条件熵上界。依长度加权作混合，用条件熵凹性。跨循环接缝的子块和 $k&lt;b$ 的字至多涉及固定数目的格，每个前缀内起始的间隔都至多 $O(n)$，多付 $O_b(\lg n)$ 位。其余每个内部奇日都恰被 $l_j$ 个始日覆盖。固定块极限可对无界符号取熵，因为平均间隔有统一上界。具体地，截断到 $g\le R$ 后以尾标记代替其余值，对尾值条件用概率正比 $2^{-\epsilon g}$ 的几何律，额外费用至多 $\epsilon\mathbb E[g\mathbf1_{g&gt;R}]+O_\epsilon(\Pr(g&gt;R))$，先送 $R$ 再送 $\epsilon$ 即可。最后送 $b\to\infty$，联合过程 $(g,B)$ 与 $g$ 同熵率，故差值为 $h(g)-H_1$。不需要极限保留全部间隔均值。若只用快捷字，则另有 $H(W_j\mid C)\le l_jh(w)+o(n)$。
+
+**真实样本的几何平均。** 给定一类 $C=c$，真实起点共 $M_c$ 个，在类中等权。取 $v_j(w)=\sqrt{\Pr(W_j=w\mid C=c)}$。则
+$$
+ \lg\sum_{T:C=c}\prod_j v_j(W_j(T))
+ \ \ge\ \lg M_c-\tfrac12\sum_j H(W_j\mid C=c).                    \tag{C}
+$$
+这是将每个真实起点的乘积先取对数再平均，未使用边际独立。权重在实际支撑上严格正，各投影 $\sum v_j^2=1$。四段字确定初值模 $2^{\sum l_j}$，总长超过 $3n$ 时，每个真实四字至多出现一次。以初始高度档固定采样长，正的 Fejér 核允许先放宽到四个边际支撑的直积，再展开、取绝对值和 Hölder。间距估计中的多项式次数取决于截距上界，带权积分正是带权整数能量。固定奇重后截距是初值余类乘同一单位，整数能量不超过对应模能量。由此 (C) 的右侧可和原稿的投影上界比较。
+
+按类平均，$\mathbb E\lg M_C=\lg N-H(C)+o(1)$。代入 (B)，(C) 的平均右侧至少为
+$$
+         \lg N-\tfrac12 pLn\big(h(g)+H_1\big)+o(n).               \tag{D}
+$$
+特别地，给整表先付 $pLnH_1$，条件化四段再收回一半。这就是 $H_1$ 前的系数。$H_1=0$ 时也可换为 $\lg N-Ln h(w)/2+o(n)$。
+
+## 3　扩大窗口的费用及一次下降的上界
+
+设 $F=1.541854,\ f=F/3,\ h_0=3-1.5/f&lt;.081436$。给定固定 $L&gt;0$ 和 $r&gt;(1+\alpha/3)(3-h_0)$，记
+$$
+ Z_j=3-\frac1n\min_{T\le t\le T+\lfloor(L+rj)n\rfloor} y_t,\qquad
+ e_j=\mathbb E(Z_j-h_0)_+ .
+$$
+这里 $r$ 表示每次向后多看的归一化日长。下文给出
+$$
+ \limsup e_0\le
+ p\left(\frac{L+r}{f}+\frac{r c}{f^2}\right)H_1,\qquad c=.575 .      \tag{E}
+$$
+
+### 3.1　累计三幂不足只需付一次
+
+在 $A_j=\{Z_j&gt;h_0\}$ 上取原窗口的最低日作新起点，将其记为局部第 0 日。照变长切口稿 §3，取 $s=\max(\lceil\sqrt n\rceil,\lceil y_0\rceil)$，前三段总长 $s$，各段日长 $a_i$ 加本段回升量 $U_i$ 均等于第四段长度 $a_4$ 至 $O(1)$。总回升量记为 $U$，总日长为 $4s/3+U/3+O(1)$。$U\le(\alpha-1)s+O(\lg n)$ 由真值互异给出。故总长严格小于 $rn$，整个新窗口相对新起点的下降都不超过 $\Delta=(Z_{j+1}-Z_j)n$。若需要，把两个最低高度的整数档也纳入分类，代价 $O(\lg n)$。
+
+用 $b_i=a_1+\dots+a_i,\ b_0=0$，记第 $i$ 段最低对数为 $m_i$，到该段末的累计奇重为 $K_i$。前三段截距长度至多 $a_i+y_{b_i}-m_i+O(\lg n)$。采样长的对数至少 $a_4-O(1)$，各段的二幂周期也足够。累计三幂长为 $b_i+y_{b_i}-y_0+O(\lg n)$。因此第 $i$ 个投影在开四次根前多付的位数至多
+$$
+ (y_0-m_i-b_{i-1})_++o(n)
+   \ \le\ \min(\Delta,b_i)-\min(\Delta,b_{i-1})+o(n).              \tag{F}
+$$
+关键是逐日下降至多 1 位，所以 $y_0-m_i\le\min(\Delta,b_i)$。右边非负，恰等于 $(\min(\Delta,b_i)-b_{i-1})_+$。对前三段相加后，只剩不超过 $\Delta$ 的一次费用。即使最低点落在第四段，这个上界仍成立。对数高度档的误差由 $o(n)$ 吸收，小的频率指数可按上游证明先付 $2\delta n$ 再送 $\delta\downarrow0$。这些估计对变长段成立，未要求每段长都与 $n$ 等阶。
+
+其余沿用普通能量的 $z_-=10/7,\ z_+=28/17$。给出表和分类后，新起点候选数的对数至多
+$$
+ \begin{aligned}
+ f(3-Z_j)n
+ &amp;+\left(F/12-p\lg(z_+/z_-)\right)U\\
+ &amp;+\left(1/4+p\lg z_-\right)\Delta+o(n).
+ \end{aligned}
+$$
+其中末端下降项 $p\lg z_-\,\Delta$ 仍保留。$U$ 的系数为负，$1/4+p\lg z_-&lt;.575$，故可取 (E) 的 $c$。原稿若不用 (F)，逐段付 $\Delta$ 也是安全的，给出原来的 $c=1.075$。
+
+### 3.2　条件事件的熵与迭代
+
+令 $a_j=\Pr(A_j)$。在事件内按原始日期均匀取样，日期熵是 $\lg N+\lg a_j+o(1)$。若 $a_j=0$ 则直接省略此项。新起点至多有 $O_j(n)$ 个原像，所需耗表是扩展表中的连续子字，给出子字边界及分类只多 $O_j(\lg n)$ 位。对扩展表 $\mathcal T$，
+$$
+    a_j H(\mathcal T\mid A_j=1)
+    \le H(\mathcal T\mid\mathbf1_{A_j})\le H(\mathcal T)
+    \le p(L+r(j+1))nH_1+o(n).
+$$
+这里 $A_j=1$ 表示事件成立。此步不要求 $a_j$ 有正下界，$a_j\lg a_j$ 一致有界。注意须先把候选计数条件化，再把事件概率乘回去。利用 $f(3-h_0)=1.5$，并在共同合法起点上比较 $Z_{j+1}$ 与 $Z_j$，有
+$$
+ f e_j\le c(e_{j+1}-e_j)+p(L+r(j+1))H_1+o(1).
+$$
+因为 $\mathbf1_{A_j}(Z_{j+1}-Z_j)\le(Z_{j+1}-h_0)_+-(Z_j-h_0)_+$，改变端点范围只损失 $o(1)$。先固定迭代深度再令前缀增长，最后送深度趋无穷。尾项由 $e_j\le3$ 及比例 $c/(c+f)&lt;1$ 消去。几何级数及一次加权和给 (E)。
+
+原稿参数 $L=4,\ r=4.5,\ c=1.075$ 的系数小于 22。下文用 $L=4.0543,\ r=4.461,\ c=.575$，因 $(1+\alpha/3)(3-h_0)=4.46050258\ldots&lt;4.461$，得到
+$$
+                         \limsup e_0\le16.581H_1 .               \tag{G}
+$$
+
+## 4　两端长、中间短的固定四段
+
+令
+$$
+ t=.0543,\qquad m=1+t,\qquad s=1-t/2,\qquad L=2m+2s=4+t.
+$$
+四段依次取 $mn,sn,sn,mn$ 天，各段向下取整，所有整数舍入只影响 $O(1)$。于是
+$$
+                     L-3=m,\qquad m-s=.08145&gt;h_0.                \tag{H}
+$$
+从任一合法起点取 $L$ 倍窗口。第 $j$ 段的实际长度为 $l_j$，累计长度 $b_j$。记各段最低对数为 $m_j$，下降和回升分别为 $D_j=y_{T+b_{j-1}}-m_j,\ U_j=y_{T+b_j}-m_j$。
+
+### 4.1　投影费用
+
+采样长的对数为 $Ln-y_T+O(1)\ge mn-O(1)$，足够覆盖整段第四投影的周期至常数因子。前三段每段自有的二幂周期对数至少 $(m+s)n+O(1)$，而截距对数至多 $\alpha l_j+O(\lg n)$，由 $\alpha m&lt;m+s$ 不受此项限制。按原稿的间距估计，前 $j$ 项中的第 $j$ 个投影开四次根前多付
+$$
+ c_j=\max(0,\ l_j+U_j-(Ln-y_T),\ y_T-m_j-b_{j-1})                \tag{I}
+$$
+至 $o(n)$。具体取间距指数为采样长对数、自有二幂模长和累计三幂长的最小值。以上截距长度控制来自各段最低高度，不把四个截距当作独立抽样。
+
+第一项有 $c_1=D_1+O(1)$，因为 $l_1=mn+O(1)$ 且首段末高不超过 $3n$。对 $j=2,3$，记 $q_T=(Z_0-h_0)_+$，有
+$$
+ \begin{aligned}
+    l_j+U_j-(Ln-y_T)&amp;\le n(Z_0-(m-s))+O(1)\le n q_T+O(1),\\
+    y_T-m_j-b_{j-1}&amp;\le n(Z_0-m)+O(1)\le n q_T+O(1).
+ \end{aligned}
+$$
+因此在整个窗口没有超出截断带时，中间两项都没有线性损失。总共只需 $D_1/4+nq_T/2+o(n)$。这一步只改固定切口，故 (B) 的均匀覆盖仍完全适用。
+
+### 4.2　回升折扣和均值
+
+用原稿配对证书，下降片取 $z_-=27/25$，回升片取 $z_+=(11/10)^{7/8}(28/25)^{1/8}$，两者都可用 $R_*=.386268$，并置
+$$
+                    b=4p\lg(z_+/z_-)&gt;.075008 .
+$$
+相同能量的两种上界可直接按对数凸组合。四个投影开根去权后的右侧对数为至多
+$$
+ \frac{L n R_*}4 -p\lg z_-(y_{T+b_4}-y_T)
+     -\frac b4\sum_{j=1}^4U_j-(\lg\lambda)h
+     +\frac{D_1}4+\frac{nq_T}2+o(n),\quad \lambda=21/20.             \tag{J}
+$$
+两端的真实高度差在均匀平移下平均为 $o(n)$。为了在不同段长下仍利用全部回升折扣，令 $\phi(v)$ 为长度 $\lfloor vn\rfloor$ 的段的平均下降除以 $n$。平均回升与它相差 $o(1)$。有
+$$
+                  \phi(s)\ge(s/m)\phi(m)-o(1).
+$$
+证明可将高度数组首尾相接，仅改变 $O(n)$ 个起点，归一化影响 $o(1)$。令 $z_i=3-y_i/n$。当离散长度从 $k-1$ 增至 $k$，平均最大值的增量按平移恰为 $\mathbb E(z_0-\max_{-k\le i&lt;0}z_i)_+$，随 $k$ 递减。故平均最大值减去单点均值是从零开始的凹函数。取整误差可在未环接的原窗上用 1-Lipschitz 性控制。
+
+由此，(J) 中全部高度费用之和除以 $n$ 后，期望上界为
+$$
+ \left(\frac14-\frac b2(1+s/m)\right)\phi(m)+\frac12e_0+o(1).
+$$
+括号内为正且小于 $.178$。令 $\widetilde\phi$ 对应 $z_i$ 截到 $[0,h_0]$ 后的平均下降，则 $\phi(m)\le\widetilde\phi(m)+e_0+o(1)$。对 $u=1-p$，原稿积分上界在长度 $m$ 下为
+$$
+             \limsup \widetilde\phi(m)
+             \le mu(1-e^{-h_0/(mu)})&lt;.07349 .                     \tag{K}
+$$
+这里 $mu$ 表示 $m$ 与 $u$ 的乘积。为核对该式，把缩放路径取局部极限，截断后上升速度至多 1，下降速度至多 $\alpha-1$。对 $0\le v\le w\le h_0$，将超水平集 $\{\widetilde z\ge w\}$ 向两侧按两种速度扩大，总宽 $(w-v)/u$，仍包含于 $\{\widetilde z\ge v\}$。平移平均下扩大后覆盖长度仅依赖总宽，且关于总宽为凹函数。可在长有限区间内按各空隙被填的长度取较小值证明，再忽略两端。故有
+$$
+ \Pr(\widetilde z(0)\ge v)
+  \ \ge\ \frac{w-v}{mu}\Pr\!\left(\max_{0\le x\le m}\widetilde z(x)\ge w\right).
+$$
+取 $w=v+mu(1-e^{-(h_0-v)/(mu)})$，有 $dw/dv=(w-v)/(mu)$。积分并扣掉单点均值，得到 (K)。局部路径极限可沿任意实现上极限的细子列抽取，均匀起点保证平移不变，离散和连续最大值相差 $O(1/n)$。用 (G)，全部高度费用率因此至多
+$$
+                     .178\cdot .07349+.678\cdot16.581 H_1 .       \tag{L}
+$$
+
+### 4.3　数值界
+
+由 (D)、(J)、(L)，取
+$$
+ w_*=\frac{2}{4.0543}(1.5-.178\cdot.07349)-\frac{.386268}{2},
+ \qquad k_*=1+\frac{2\alpha}{4.0543}\cdot.678\cdot16.581.
+$$
+则
+$$
+ h(g)\ge\alpha w_*+2\lg(21/20)\pi-k_*H_1,\qquad
+              w_* &gt; .54036,\quad\alpha w_* &gt; .85646,\quad k_*&lt;9.80 .
+$$
+$H_1=0$ 时用快捷字版本的 (D)，便有 $h(w)\ge w_*+2p\lg(21/20)\pi$。
+
+最后，$g=1+B+2J+6K$，$0\le J\le2,\ K\ge0$，在此 $J,K$ 只表示单个间隔的分解。令 $x=.1,\ y=.058,\ b&#x27;=-\lg y,\ \xi=b&#x27;/(-3\lg x)$。交叉熵给出
+$$
+ (1-\xi)H_2\ge h(g)-\xi H_1-\xi\lg(1+x+x^2)+\lg(1-y)
+                               -b&#x27;(\alpha-1-\pi)/6 .
+$$
+这是分别控制 $H_2-H_1$ 和 $h(g)-H_2$，用 $\mathbb E g\le\alpha$，不要求均值等号。用上述未舍入表达式，常数项大于 $.52349$，$\pi$ 系数大于 $1.404$，$H_1$ 扣减系数小于 $17.38$，得到 (A)。
+
+## 5　原界及计算范围
+
+原稿等长四段下也可原样使用 (D)。此时 $c_1=D_1$，另两项按原文至多各为截断回升加 $nq_T$。四份截断回升和下降等长，平均相等至 $o(n)$，故用原系数 $.674992$、长度 1 的 (K) 上界 $.073078$ 与原来的 $22H_1$，得到未舍入的下界常数至少 $.8435209534$，从而 $H_2$ 常数至少 $.5014814524$。原稿 $.84352$ 和 $.50147$ 均有余量。若高度律奇异，局部极限的 Lipschitz 路径几乎处处落在同一零测集，故导数几乎处处为零，路径常数。各段归一化下降和回升均趋零。只用中心行即得其奇异特例，亦通过有理比较。
+
+有理脚本 以三组正式运行的整数值为输入，同时核对两组普通能量的已报整数比值、原文全部关键舍入以及 (A)。对数用 $2\operatorname{arctanh}((x-1)/(x+1))$ 在 $[1,2]$ 上的正项级数和尾界，指数在 (K) 取交错级数到奇数次，所得是 $e^{-x}$ 的下界。命令为 `py -3.11 -I -B rtpasc-verify.py`。本次重新运行了配对矩阵三组大核，普通能量沿用变长切口稿中两次运行的整数结果，并未重新计算相应的大矩阵。本文全部数值核算都不替代上游的渐近间距定理。
+
+### rtpasc-verify.py
+
+```python
+&quot;&quot;&quot;Rational post-checks for rt-past-check.md, Python 3.11 standard library.&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import factorial
+assert __debug__
+one=F(1)
+def logchi(t):
+    assert 1&lt;=t&lt;=2
+    z=(t-1)/(t+1)
+    s=sum(2*z**(2*j+1)/(2*j+1) for j in range(21))
+    return s,s+2*z**43/(43*(1-z*z))
+L,H=logchi(F(2))
+def lg(t):
+    t=F(t)
+    j=t.numerator.bit_length()-t.denominator.bit_length()
+    while 2**F(j)&gt;t:j-=1
+    a,b=logchi(t/F(2)**j)
+    # Bound denominators before subsequent operations.
+    d=10**21
+    return j+F((d*a)//H,d),j+F(-((-d*b)//L),d)
+def lo(t):return lg(t)[0]
+def hi(t):return lg(t)[1]
+a,A=lg(3)
+p,P=1/A,1/a
+R=F(&#x27;.386268&#x27;)
+for z,d,n,bound in [
+  (&#x27;1.08&#x27;,&#x27;.89&#x27;,4270461605,&#x27;.386268&#x27;),
+  (&#x27;1.1&#x27;,&#x27;.89&#x27;,7362266249,&#x27;.384439&#x27;),
+  (&#x27;1.12&#x27;,&#x27;.87&#x27;,14193264463,&#x27;.397750&#x27;)]:
+    v=hi(F(n,2**24))
+    val=max(v/12,(v-4*lo(d))/13)-4*p*lo(z)
+    print(&#x27;paired&#x27;,z,float(val))
+    assert val&lt;F(bound)
+assert (7*F(&#x27;.384439&#x27;)+F(&#x27;.397750&#x27;))/8&lt;R
+bmin=4*p*(lo(F(55,54))+lo(F(56,55))/8)
+assert bmin&gt;F(&#x27;.075008&#x27;)
+assert 4*P*hi(F(28,27))&lt;F(&#x27;.25&#x27;)
+F0=F(&#x27;1.541854&#x27;)
+f=F0/3
+s0=3-F(&#x27;1.5&#x27;)/f
+assert s0&lt;F(&#x27;.081436&#x27;)
+for z,t,U,b in [(F(10,7),14069146733774090,2401,818092805454),
+                (F(28,17),15405355857047240,83521,18043200731)]:
+    r=hi(F(t,U*b))-4*p*lo(z)
+    print(&#x27;ordinary&#x27;,str(z),float(r))
+    assert r&lt;F0
+assert p*lo(F(28*7,17*10))&gt;F0/12
+assert (1+A/3)*(3-s0)&lt;F(&#x27;4.461&#x27;)
+assert F(&#x27;.25&#x27;)+P*hi(F(10,7))&lt;F(&#x27;.575&#x27;)
+def D(m):
+    c=m*(1-p)
+    x=s0/c
+    assert 0&lt;x&lt;1
+    return c*(1-sum((-x)**j/factorial(j) for j in range(14)))
+def exposure(L,r,c):
+    return P*((L+r)/f+r*c/f**2)
+def H2(G,k,j,k2):
+    x=F(&#x27;.1&#x27;)
+    y=F(&#x27;.058&#x27;)
+    b,B=-hi(y),-lo(y)
+    z,Z=b/(-3*lo(x)),B/(-3*hi(x))
+    U=hi(1+x+x*x)
+    V=-lo(1-y)
+    intercept=(G-Z*U-V-B*(A-1)/6)/(1-z)
+    slope=(k+Z)/(1-Z)
+    coeff=(2*lo(F(21,20))+b/6)/(1-z)
+    print(&#x27;H2&#x27;,float(intercept),float(slope),float(coeff))
+    assert intercept&gt;F(j) and coeff&gt;F(&#x27;1.404&#x27;)
+    if k2:assert slope&lt;F(k2)
+assert 2*lo(F(21,20))&gt;F(&#x27;.14077&#x27;)
+assert exposure(4,F(&#x27;4.5&#x27;),F(&#x27;1.075&#x27;))&lt;22
+assert D(1)&lt;F(&#x27;.073078&#x27;)
+w=(F(&#x27;1.5&#x27;)-R-F(&#x27;.674992&#x27;)*F(&#x27;.073078&#x27;))/2
+k=1+F(3,8)*22*A
+print(&#x27;baseline&#x27;,float(w),float(w*a),float(k))
+assert w&gt;F(&#x27;.53220&#x27;) and w*a&gt;F(&#x27;.84352&#x27;) and k&lt;F(&#x27;14.08&#x27;)
+H2(w*a,k,&#x27;.50147&#x27;,&#x27;24.65&#x27;)
+H2((F(&#x27;1.5&#x27;)-F(&#x27;.384439&#x27;))*a/2,1,&#x27;.57044&#x27;,None)
+t=F(&#x27;.0543&#x27;)
+m=1+t; s=1-t/2; L0=2*(s+m)
+assert m-s&gt;s0
+q=F(&#x27;.178&#x27;)
+assert F(&#x27;.25&#x27;)-bmin*(1+s/m)/2&lt;q
+r=F(&#x27;4.461&#x27;)
+E=exposure(L0,r,F(&#x27;.575&#x27;))
+print(&#x27;revised upper&#x27;,float(D(m)),float(E))
+assert D(m)&lt;F(&#x27;.07349&#x27;) and E&lt;F(&#x27;16.581&#x27;)
+w=(F(&#x27;1.5&#x27;)-q*F(&#x27;.07349&#x27;))*2/L0-R/2
+k=1+(q+F(&#x27;.5&#x27;))*F(&#x27;16.581&#x27;)*2*A/L0
+print(&#x27;revised lower&#x27;,float(w),float(w*a),float(k))
+assert w&gt;F(&#x27;.54036&#x27;) and w*a&gt;F(&#x27;.85646&#x27;) and k&lt;F(&#x27;9.80&#x27;)
+H2(w*a,k,&#x27;.52349&#x27;,&#x27;17.38&#x27;)
+assert F(&#x27;.52349&#x27;)-F(&#x27;17.38&#x27;)*F(&#x27;.00135&#x27;)&gt;F(&#x27;.5&#x27;)
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">原配对矩阵三组大核已由该稿重跑，普通能量输入沿前件记录。仍容许 H₁=0 且 H₂ 较大；不证明逃逸不可能。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · energy · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-even-gap-frequency-and-absolutely-continuous-height-mass/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-four-word-energy-and-gap-entropy-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-four-word-energy-and-gap-entropy-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-wide-drawdown-density-and-remainder-fluctuations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-wide-drawdown-density-and-remainder-fluctuations/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:12:32Z">2026-12-28T06:12:32Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>fed7395f345d6b4d9f369577ea899a61ed762d4977543e5fd30cafa46d80cac5</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
