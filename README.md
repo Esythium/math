@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Robust peak strings with many separated low odd days and simultaneous reset&#45;remainder drawdowns](https://esythium.github.io/math/research/arithmetic-observations/collatz-peak-strings-with-separated-low-odd-days/) · Research draft · Current · v1 · Collatz &#183; drawdown &#183; entropy &#183; remainder collisions
+- [Odd&#45;gap predictability constraints and robust all&#45;peak logarithmic windows](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-gap-predictability-and-robust-full-peak-windows/) · Research draft · Current · v1 · Collatz &#183; drawdown &#183; entropy &#183; remainder collisions
 - [Lifted visible&#45;word moments and linear deep&#45;drawdown frequencies in local windows](https://esythium.github.io/math/research/arithmetic-observations/collatz-visible-residue-lifted-moment-drawdown-frequencies/) · Research draft · Current · v1 · Collatz &#183; drawdown &#183; entropy
 - [Entropy constraints on residue representatives and actual gap frequencies](https://esythium.github.io/math/research/arithmetic-observations/collatz-residue-representative-entropy-and-gap-frequencies/) · Research draft · Current · v1 · Collatz &#183; drawdown &#183; entropy
 - [Reciprocal&#45;average dichotomy&#44; weighted remainder collisions and polynomial two&#45;sided drawdowns](https://esythium.github.io/math/research/arithmetic-observations/collatz-reciprocal-average-two-sided-drawdowns/) · Research draft · Current · v1 · Collatz &#183; drawdown &#183; entropy &#183; weighted collisions
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Integral total sums with prescribed missing first&#45;layer factors](https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-with-prescribed-missing-first-layer/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
 - [Independent local calibration for integral totals and prescribed missed factors](https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-recovery-by-local-calibration/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
 - [Integral sums with arbitrary single&#45;prime recovery degree and shared&#45;support correction](https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-arbitrary-single-prime-recovery-degree/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
-- [First&#45;layer denominator obstructions and polylogarithmic compression of prescribed recovery families](https://esythium.github.io/math/research/arithmetic-observations/collatz-first-layer-denominator-obstructions-and-compression/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
-- [Subexponential total denominators with prescribed multilevel prime&#45;power recovery](https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-weight-segments-small-total-denominator/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
 
 <!-- research:end -->
 

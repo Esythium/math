@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robust peak strings with many separated low odd days and simultaneous reset-remainder drawdowns · Esythium</title>
+<meta name="description" content="Current 给定前缀和 $H_g\le.825$，串末日占奇输入日比例下极限大于 .00012928。每串（最近 floor(.001 lg N)+1 个奇日及期间全部快捷日）在两侧分别有超过 $N^{.021}$ 个同侧互距&gt;N^{.831} 的低奇日，距串中每个峰均&lt;N^{.853}；原落差指数 .147，独立补证提高至 .1…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-peak-strings-with-separated-low-odd-days/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Robust peak strings with many separated low odd days and simultaneous reset-remainder drawdowns</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:28:10Z">2026-12-28T02:28:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">给定前缀和 $H_g\le.825$，串末日占奇输入日比例下极限大于 .00012928。每串（最近 floor(.001 lg N)+1 个奇日及期间全部快捷日）在两侧分别有超过 $N^{.021}$ 个同侧互距&gt;N^{.831} 的低奇日，距串中每个峰均&lt;N^{.853}；原落差指数 .147，独立补证提高至 .1523 而保持峰高度及全部末日比例，改在容许更多局部删集后检查真实倒数和。任意窗长 $L\in[\lceil N^{.832}\rceil,\lceil N^{.853}\rceil]$，每侧可选超过 $2LN^{-.832}$ 个低奇日，距整串所有峰介于 $L/(5(\log N)^4)$ 与 L，形成多个不重叠距离层；或依指定更深落差，取得中间高度的数量下界。舍去 o(N) 末日后，可同时针对许多有效真实重置得到整串所有奇日的余数落差；另推出真实高度指数上下极限之差≥.1523、下极限≤1.8477。</p>
+<h2>Assumptions</h2><p class="plain">假设指定正整数快捷 Collatz 轨道逃逸且 $x_t\le t^{2+o(1)}$；T(x)=x/2（偶）或(3x+1)/2（奇），t_j 奇输入日，X_j=x_{t_j}、g_j=t_{j+1}−t_j，α=lg3、p=1/α、lg=log₂，w_t=x_t mod2。N 为快捷日前缀长。所有熵按每奇日位数，应用时取同一实际轨道的匹配前缀经验极限。 q 为 p 的收敛分母。分别选 $N=\lfloor q^{1/\gamma}\rfloor$，γ=.832 或 .853 无额外无理性度，γ=1 需相邻分母 $Q^+\le Q^{2+o(1)}$，可采用所列 Jha 输入。ρ=5761/3000、c=.001、W₀=ceil N^{.832}、W=ceil N^{.853}；原 T=N^{.147}(log N)^8，补证 T_+=N^{.1523}(log N)^8 且容许删去至多4|I|N^{-.832}个整数区间、总长度≤|I|/(log N)^4。峰定义及全部倒数检验按 (P2)。余数固定或许多重置的点态关系限于读数有效日期。</p>
+<h2>Basis and argument</h2><p class="plain"># 在双侧短窗中计数低奇日，并复核连续峰串
+
+本文只考虑一条假想的正整数快捷 Collatz 逃逸，且有 $x_t\le t^{2+o(1)}$。主结果是第 2 节。在对应前缀的奇日间隔熵率不超过 $.825$ 时，正比例的奇输入日结束一串连续峰。每串两侧各有超过 $N^{.021}$ 个低奇日，同侧可使它们两两相距超过 $N^{.831}$ 快捷日，每个低日相对每个峰都有 $N^{.147}$ 倍以上的落差。若特别低的日子不足以分散到这么多位置，稍浅一层的低奇日数就有更大的幂次下界。第 4.1 节把落差传给固定重置的真实余数，第 5 节单列模 3 熵低且偶间隔稀少时的必要条件。
+
+## 1　符号和复核
+
+用 $x_{t+1}=x_t/2$（偶）或 $(3x_t+1)/2$（奇），$w_t=x_t\bmod2$。令 $t_j$ 为第 $j$ 个奇输入日，$X_j=x_{t_j}$，$g_j=t_{j+1}-t_j$，则 $2^{g_j}X_{j+1}=3X_j+1$。取 $\lg=\log_2,\ \alpha=\lg3,\ p=1/\alpha$，$q$ 为 $p$ 的收敛分母。$N$ 计快捷日，$n$ 是 $[0,N)$ 内奇输入日数。因逃逸使整数互异，$\sum_{t&lt;N}1/x_t=O(\log N)$。相邻高度比的对数望远镜式给 $n=N/\alpha+O(\log N)$，且 $O(\log N)$ 个连续奇日间隔的总长也为 $O(\log N)$。后一条对末端越界一个间隔仍成立，因为 $2^{g_j}\le 3X_j+1$。
+
+以下熵均为同一列实际前缀上的平稳经验极限，以每奇日的位数计。可先在给定前缀族里取一条共同收敛的子列。沿该子列记
+$$
+ H_g=h(g),\qquad H_k=h(R\bmod3^k)=h(g\bmod(2\cdot3^{k-1})),\qquad
+ \pi=\Pr(g\text{ 为偶数}).
+$$
+余数限于固定真实重置的自然窗，见逃逸增长与固定重置读数研究、固定重置前置读数研究。不以随前缀移动的重置替代。$\mathbb E g\le\alpha$，前缀平均收敛不排除极限均值流失。真整数互异且二次有界给 $H_g\ge\alpha/2$，例如用 $m=\lceil(2+\epsilon)\lg N/\alpha\rceil$ 个过去间隔决定末值模 $3^m$，再取固定短块、最后令 $\epsilon\downarrow0$，详见共同奇日长度预算研究。本文所有相关比例和幂次均沿选定子列，未断言逃逸或某份极限律存在。
+
+### 1.1　对原有双侧 CRT、数值和窗口的核对
+
+连续峰串与共同双侧低谷研究 §§3–4 的 (VR3)–(VR4) 成立。选一个不合格见证，同字的过去部分确定见证模 $3^{m-r}$，未来部分确定见证模 $2^s$，两模乘起来至少为 $3^m X_i/X_j$。见证可按 $(r,s)$ 固定后单射归回前缀。必须先删去过去字触及全局删点集的末日，删点集可与模数无关。(V6) 原证明实际删去 $O(N/\log^3 N)$，足够。第 4 节将这一步扩展到间隔内部的任意快捷日。
+
+复算该稿六组数值如下，$\rho=133/75+d$，右栏为 $1-(\rho+c(\alpha-1))H_g/\alpha$ 的严格下界。
+
+| $H_g$ 上限 | $d$ | $c$ | $\rho$ | 串末日比例下界 |
+|---:|---:|---:|---:|---:|
+|.85|.05|.02|$547/300$|.0158898|
+|.825|.05|.10|$547/300$|.0204756|
+|.825|.125|.02|$1139/600$|.0057954|
+|.825|.145|.003|$1151/600$|.0005613|
+|.825|.147|.001|$5761/3000$|.00012928|
+|.815|$1/6$|.005|$97/50$|.0009330|
+
+第一行的短块比例下界大于 $.12560$，偶间隔比例至少 $.13$ 的长块中，串末日不足 $.005$ 的单位熵差大于 $.01049$。所以在 $H_1\le.001$ 或 $.00014$ 时，这两种条件同时成立的块所占总长度上比例分别小于 $.096$ 或 $.01335$。其中 $\Gamma(v)=(1+v)\lg(1+v)-v\lg v$ 满足 $\Gamma((\alpha-1-.13)/2)&lt;.848909$。表中 $.85$ 这一档仍可由 $H_1\le.001,\ \pi\ge.13$ 触发。该稿另一例 $H_2\le.375$ 可直接用倒数均值与双侧回撤研究 §5.2 更新后的更强判断 $H_2\le.395\Rightarrow H_g&lt;.825$。
+
+**为什么从对侧取窗。** 峰串首尾快捷日为 $a_*,b_*$，跨度小于窗口长度 $W$。要使找到的低日距每一个峰都小于 $W$，左窗须控制到最右峰的距离，右窗须控制到最左峰的距离。最简取法为
+$$
+ I_-=[b_*-W+1,b_*],\qquad I_+=[a_*,a_*+W-1].                     \tag{P1}
+$$
+两个窗都含最小峰。串内若每个奇日均是峰，低于最小峰的奇日必落在串外。若左窗只以 $a_*$ 为右端，其左端距 $b_*$ 可能超过 $W-1$，例如 $a_*=10,b_*=13,W=8$ 时左端为 3。这个例子只说明区间几何，未把指定的数列当作真轨。前后边界各舍去 $O(W+\log N)$ 个快捷日，$W=o(N)$ 时不影响极限比例。
+
+## 2　可以删去很多局部低点后再测倒数和
+
+定
+$$
+ d=.147,\quad W_0=\lceil N^{.832}\rceil,\quad W=\lceil N^{.853}\rceil,\quad T=N^d(\log N)^8,\quad
+ \rho=133/75+d=5761/3000,\quad c=.001,\quad
+ \sigma=c(\alpha-1),\quad\rho&#x27;=\rho+\sigma.
+$$
+下面的每一行都可单独使用，不同前缀的假设不能移用。
+
+| 前缀 $N=\lfloor q^{1/\gamma}\rfloor$ | 额外输入 |
+|---:|---|
+| $\gamma=.853$ | 无 |
+| $\gamma=.832$ | 无 |
+| $\gamma=1$ | 相邻收敛分母 $Q^+\le Q^{2+o(1)}$ |
+
+最后一行可引 Jha 的论证及 Lean 源码和固定版本的定理陈述。对最接近 $Qp$ 的整数 $j$，$\alpha\|Qp\|=|\alpha j-Q|\ge Q^{-2-o(1)}$，与 $\|Qp\|&lt;1/Q^+$ 合用即可。这里仅用已核对的定理陈述，没有重编其形式工程。第 3.3 节说明具体依赖。
+
+对连续快捷日区间 $I\subset[0,N)$，容许删去 $E\subset I$，要求 $E$ 能由至多 $|I|N^{-.832}$ 个整数区间拼成，且总长度 $|E|\le|I|/(\log N)^4$。允许删掉被考察日。称快捷日 $i$ 通过检验，若 $x_i&gt;N^\rho$ 且对每个 $i\in I,\ |I|\ge W_0$ 及每种容许的 $E$，都有
+$$
+ x_i\sum_{t\in I\setminus E}\frac{w_t}{x_t}&gt;2T|I| .                       \tag{P2}
+$$
+这里还允许 $i$ 本身为偶输入。令 $\mathcal A_N$ 为前缀内所有不通过检验的日子。
+
+**定理。** 对每行指定前缀，若沿所取共同子列 $H_g\le.825$，则满足下列各条的奇日末端 $j$ 占全部奇输入日的比例下极限大于 $.00012928$。
+
+1. $X_j&gt;N^{\rho&#x27;}$。置 $b_*=t_j,\ a_*=t_{j-\lfloor c\lg N\rfloor}$。整个 $[a_*,b_*]$ 的每一个快捷日都通过 (P2)。
+2. 置 $P_*=\min_{a_*\le i\le b_*}x_i$，它在奇日取到。两侧各自的窗 (P1) 中，都有超过 $N^{.021}$ 个奇日，彼此同侧距离大于 $N^{.831}$，其值均小于 $P_*N^{-.147}\le N^{1.853+o(1)}$。左边均在 $a_*$ 以前，右边均在 $b_*$ 以后。每个低奇日距串内每个峰都小于 $W$。
+3. 对每个固定 $\lambda&gt;.147$，在每一侧或有超过 $N^{.021}$ 个同样分离、低于 $P_*N^{-\lambda}$ 的奇日，或有超过 $N^{1-\lambda}$ 个奇日处于
+$$
+                 [P_*N^{-\lambda},P_*N^{-.147}).
+$$
+例如 $\lambda=1/2$ 时，若超低日无法如此分散，这一侧就有超过 $\sqrt N$ 个中间高度的奇输入。
+
+这些串还同时满足较短窗口的结论。将 (P1) 的 $W$ 换成任意整数 $W_0\le L\le W$，每侧均有超过 $L N^{-.832}$ 个同样分离的奇日，其值低于 $P_*/T$。特别地，距离小于 $W_0$ 时也各有至少两枚。以 $W$ 计可取 $\gg N^{.147}$ 串，其两侧合并区间两两不交。只计左侧一边便有 $\gg N^{.168}$ 个互相距离超过 $N^{.831}$ 的不同低奇日。以 $W_0$ 计可取 $\gg N^{.168}$ 组互不相交的短窗。假设 $H_g\le.825$ 时也允许用共同奇日长度预算研究的充分条件，例如 $H_2\le.395$。第 5 节给出不需预设 $\pi$ 下界的其他情形。
+
+
+## 3　删掉许多区间后的碰撞估计
+
+**引理。** 在第 2 节任一行的前缀上，存在与模数无关的删点集 $D_N$，其大小为 $O(N/\log^3 N)$。对 $S_N=\mathcal A_N\setminus D_N$，整数模数一致满足
+$$
+ \#\{i,j\in S_N:x_i\equiv x_j\pmod M\}\le N^{1+o(1)}
+ \qquad (M\ge N^{\rho-o(1)}).                                       \tag{P3}
+$$
+这一步不需要熵条件。其与倒数均值与双侧回撤研究的区别是低倒数和只需在去掉很多小区间之后成立，且小区间可以掌握几乎全部倒数质量。为此需要重算弧长计数和两处低频损失。
+
+### 3.1　选覆盖和重建相位
+
+$x_i\le N^\rho$ 的日期按互异性，每个剩余类至多出现 $N^{o(1)}$ 次。其余分成 $O(\log N)$ 个二倍箱 $x_i\in[H,2H)$，令
+$$
+ h=\log_N H,\quad a=h-\rho,\quad z=h-d=133/75+a,\quad
+ -o(1)\le a\le239/3000+o(1).
+$$
+不同箱的同余频数最后用 Cauchy 合并。固定一箱，每个失败日取一组 $I,E$，有 $\sum_{t\in I\setminus E}w_t/x_t\le 2|I|T/H$。取这些完整 $I$ 之并的不可约子覆盖。按左端排序，相邻之外的区间不重叠，否则可删去中间者。因此总长至多 $2N$，区间数至多 $2N/W_0$。在每个保留的 $I$ 上用自己的 $E$。全部 $I\setminus E$ 的连续分段总数至多
+$$
+ 2N/W_0+2N^{.168}=O(N^{.168}).
+$$
+这些 $E$ 的累计长度为 $O(N/\log^4 N)$。
+
+在每个分段内标出所有属于某个连续子区间 $J$ 的点，其中
+$$
+ \sum_{t\in J}w_t/x_t&gt;2(\log N)^4 |J|T/H .
+$$
+再用不可约覆盖，按每个 $I$ 汇总其所有分段，标出点数至多 $2|I|/(\log N)^4$。这里用整个 $I\setminus E$ 的质量上界，没有对每个分段的平均另加假设。所有箱的 $E$ 和标出点的并可作为 $D_N$。每个本箱的 $S_N$ 日至少还有一个覆盖副本可用。此后只在 $E$ 处分段，**不**在刚标出的位置再切段。
+
+令 $y_i=\log_3(x_i/H)$，$\Psi_i=y_i+ip-\sum_{t&lt;i}w_t$。由真轨，
+$$
+ \Psi_{i+1}-\Psi_i=w_i\log_3(1+1/(3x_i)).
+$$
+每一分段内未标出的两点 $i&lt;j$，用 $[i,j)$ 的倒数和可得 $0\le\Psi_j-\Psi_i\le(j-i)N^{-z+o(1)}$。在这些点间线性插值，首末端延常数，全无保留点的分段略掉。再向两端各补 $B=\lceil N^{.832}\rceil$ 个位置，仍延常数。令所得序列为 $\widetilde\Psi_i$，$\widetilde y_i=\widetilde\Psi_i-ip$。各原分段内部权 $a_i=1$，补段权线性降至零。延长后总长 $O(N)$，且
+$$
+ 0\le\widetilde y_{i+1}-\widetilde y_i+p\le J_0=N^{-z+o(1)},\qquad
+ |a_{i+1}-a_i|\le B^{-1}.
+$$
+在所需真点上 $\widetilde y_i\equiv y_i\bmod1$。下面按所有加权副本同时求和，填补点无需满足真轨递推。
+
+### 3.2　平方和与光滑合并
+
+写 $e(x)=\exp(2\pi\mathrm i x)$，$F_k=N^{-1}\sum_i a_i e(k\widetilde y_i)$。由倒数均值与双侧回撤研究的差分恒等式，$k\ne0$ 时
+$$
+ |F_k|\ll\min\{1,(N^{-.832}+|k|J_0)/\|kp\|\}.                          \tag{P4}
+$$
+若 $q/16\le U\le N^{10}$，令
+$$
+ A=B^{-1}+q^{-1}+U J_0,\quad \omega_k=(1+\|kp\|/A)^{-1},\quad
+ \kappa=\min(.832,z-\gamma),\quad K=N^\kappa .
+$$
+则
+$$
+ \sum_{|k|\le4U}|F_k/\omega_k|^2\ll N^{o(1)}U/K.                       \tag{P5}
+$$
+确实，只为弧长计数将各段切成长不超过 $q$ 的块。块数 $O(N^{.168}+N/q)=O(N^{.168})$，每块内转动间距至少 $1/(2q)$，偏移量至多块长乘 $J_0$。合计长 $\Delta$ 的圆弧内点数至多
+$$
+ O(N^{.168}(1+q\Delta)+NqJ_0).
+$$
+取 $\Delta=1/U$，正是 $N^{1-\kappa+o(1)}$。由几何和展开、按 $1/U$ 的邻弧累加，这给出任意模长有界的日权的无频率权平方和 $\ll N^{o(1)}U/K$。为带入 $\omega_k^{-1}$，将 $(1-e(-kp))F_k$ 作一次差分，权差除以 $A$ 后有界。对漂移项，若 $UJ_0\le1$，将指数差展开成级数，每一次幂的日权含 $(\widetilde y_{i+1}-\widetilde y_i+p)^l/J_0^l\le1$，频率系数上界 $(8\pi)^l/l!$ 可和。若 $UJ_0&gt;1$ 则 $\omega_k^{-1}$ 本身有界。这样即得 (P5)。特别是 $\gamma=1$ 的最高箱只能在本计算中用 $\kappa=.832$，不能照搬 $z-1=.853$。
+
+正差按 $x_j-x_i=Ml,\ L\le l&lt;2L$ 分二倍组。只计可能非空者，令
+$$
+ L=N^v,\qquad D=ML/H,\qquad
+ 0\le v\le a+o(1),\qquad N^{v-a-o(1)}\le D\le2,\qquad P=N^{1+t}.
+$$
+按前缀取下表的 $t$，三行都满足 $t\ge a-o(1)$。
+$$
+ \begin{array}{c|c}
+ \gamma &amp; t\\ \hline
+ 1       &amp;a+1/375\\
+ .853    &amp;a/2+.042\\
+ .832    &amp;a
+ \end{array}                                                         \tag{P6}
+$$
+取光滑、非负、紧支撑的 $\chi,\psi,\phi$，使 $\chi$ 支撑在 $(1/2,3)$ 内、在 $[1,2]$ 上至少 1，$\psi$ 在 $[-2,2]$ 上至少 1，$\phi(0)\ge1$。置
+$$
+ G(y)=\log_3(3^y+D),\quad I(m,n&#x27;)=\int\psi(y)e(-my-n&#x27;G(y))\,dy,\quad
+ Z(k)=L^{-1}\sum_{l&gt;0}\chi(l/L)e(-k\log_3(l/L)).
+$$
+此处 $n&#x27;$ 只作频率变量。由倒数均值与双侧回撤研究和短段加权矩研究，本组计数除以 $N^2$ 后至多为
+$$
+ \frac LP\sum_{m,n&#x27;\in\mathbb Z}
+ |\widehat\phi(-n&#x27;/P)F_m F_{n&#x27;}I(m,n&#x27;)Z(m+n&#x27;)| .                          \tag{P7}
+$$
+具体地，令 $\tau_l=\log_3(l/L)$，对 $\psi(y-\tau_l)\phi(P(\log_3(3^y+Ml/H)-y&#x27;))$ 在两个变量上周期化。每对所需真端点有一项至少为 1，加入其他副本和额外 $l$ 不会降低总和。同时平移 $y,y&#x27;$ 各 $\tau_l$ 后作傅里叶展开，先合并 $l$ 再取模。不能把不同分段的相位各自算完碰撞再直接相加。
+
+### 3.3　低频的两个补偿
+
+$|m|&gt;2|n&#x27;|$ 由分部积分得 $I\ll(1+|m|)^{-3}$，代价连同原点为 $O(L/P)\le N^{-1+o(1)}$。余下取 $|m|\le2|n&#x27;|,\ 0&lt;|n&#x27;|&lt;q/8,\ |n&#x27;|\asymp U$。$G&#x27;&#x27;\asymp D$ 给 $I\ll(1+UD)^{-1/2}$。由 (P4) 的漂移项和 $q$ 的间距，$|k|\le\min(4U,q/2)$ 上 $|F_k|$ 的这部分和至多 $N^{o(1)}qU N^{-z}$。平方后乘 $(L/P)/\sqrt{1+UD}$，超出 $L/P$ 的指数至多
+$$
+ (7/2)\gamma-2z+(a-v)/2\le7/2-2(133/75)-3a/2+o(1)&lt;0 .
+$$
+交叉项用平方和吸收。还需估计 (P4) 分子中 $N^{-.832}$ 的贡献。
+
+* **$\gamma=1$。** 由连续峰串与共同双侧低谷研究，以 $N^{-5/6}$ 代替 $N^{-.832}$ 时，这部分和至多 $N^{o(1)}U^{1/4}$。简证如下。取不超过 $4U$ 的最大收敛分母 $Q$。当 $Q\ge U^{3/4}$，每 $Q$ 个指标为一组，将距整数最近者单列，其余由间距求和，得 $N^{o(1)}(1+U/Q)(1+QN^{-5/6})\ll N^{o(1)}U^{1/4}$。当 $Q&lt;U^{3/4}$，用 $4U&lt;Q^+\le\min(N,U^{3/2+o(1)})$ 的间距，得 $N^{o(1)}(1+Q^+N^{-5/6})$，再用 $\min(N,U^{3/2})\le N^{5/6}U^{1/4}$。这正是需要额外分母输入的地方。回到 $N^{-.832}=N^{-5/6+1/750}$，平方并乘积分因子后指数至多
+$$
+ -1+v-t+1/375+(a-v)/2+o(1)\le-1+o(1).
+$$
+
+* **$\gamma=.832$。** 用 $q$ 的间距直接得 $N^{o(1)}(1+qN^{-.832})=N^{o(1)}$，$t=a$ 已够。
+
+* **$\gamma=.853$。** 同一间距给 $N^{.021+o(1)}$。若 $|n&#x27;|\gg L$，平方并乘积分因子后，上指数为
+$$
+ -1+v-t+.042-(2v-a)_+/2+o(1)\le -1+o(1).
+$$
+这是因为 $v-(2v-a)_+/2\le a/2$。若 $|n&#x27;|\le c_0 L$，$c_0$ 充分小，$|k|=|m+n&#x27;|\le3c_0 L$ 时 $Z(k)\ll_j(1+|k|)^{-j}$。确实，用 Poisson 展开后非零整频的相位导数绝对值 $\gg|\ell|L$，零频直接按 $k$ 分部积分。又 $1-G&#x27;\asymp D$，在 $|k|\le c_1 |n&#x27;|D$、$c_1$ 足够小时无驻相，$I\ll(1+|n&#x27;|D)^{-2}$。其外用 $Z$ 的可和尾，故一行的 $\sum |IZ|\ll(1+|n&#x27;|D)^{-2}$。由 $|F|\ll1$，代价至多 $O((L/P)(1+1/D))\le N^{-1+o(1)}$。这是本行选取光滑乘数权的原因。
+
+### 3.4　高频端点
+
+取 $|n&#x27;|\asymp U\ge q/16$，可用 $\widehat\phi$ 的快速衰减舍去 $|n&#x27;|&gt;N^{10}$。令 $Y=1+UD,\ V=Y+q$。在 $|m+n&#x27;|\le C Y$ 上有 $|I|\ll Y^{-1/2}$，外侧有 $(1+|m+n&#x27;|)^{-3}$ 上界。对固定一轴，另一轴的旋转平方权在长 $O(V)$ 区间内之和 $\ll VA$，并可用带权旋转矩研究给出
+$$
+ \sum\omega^2|Z|^{16}\ll N^{o(1)}
+ \left(1+\frac{VA^{3/4}+V^{3/4}A^{1/4}}{L^8}\right).
+$$
+这里 $V\ge q,\ A\ge1/q$，平移任意，光滑乘数权只把八因子积范围改为 $[2^{-8}L^8,3^8 L^8]$，每积的归一化系数仍为 $O(N^{o(1)}/L^8)$。令 $\tau=1/16$，用 Hölder，再用
+$$
+ 2|F_mF_{n&#x27;}|\le |F_m/\omega_m|^2\omega_{n&#x27;}^2+
+                 |F_{n&#x27;}/\omega_{n&#x27;}|^2\omega_m^2
+$$
+及 (P5)，如倒数均值与双侧回撤研究，得每带上界
+$$
+ N^{o(1)}\frac LK\frac UP (1+U/P)^{-6}
+ \frac{(VA)^{1-\tau}}{\sqrt Y}
+ \left(1+\frac{VA^{3/4}+V^{3/4}A^{1/4}}{L^8}\right)^\tau .
+$$
+区间外按 $|m+n&#x27;|$ 分倍数段并用三次衰减，已包含在上界中。$U/\sqrt Y$ 单调，其他非衰减因子的总增速不足以抵消六次衰减，故可取 $U=P$。此时 $Y\ge N^{1+v-o(1)}$，$V\le N^{o(1)}Y$，合并后 $Y$ 的指数非负，可用 $Y\ll P$。写 $b=\min(.832,z-1-t)$，则 $A(P)=N^{-b+o(1)}$，总指数上界为
+$$
+ E=v-\kappa-(1-\tau)b+(\tfrac12-\tau)(1+t)
+  +\tau\max\{0,\ 1+t-\tfrac34b-8v,\ \tfrac34(1+t)-\tfrac14 b-8v\}.
+$$
+每支对 $v$ 的斜率至少为 $1/2$，故可取 $v=a$。各行 $t$ 仿射，$-\kappa,-b$ 为凸函数，故 $E$ 关于 $a$ 凸，只须核两端。以下为向上放宽的有理数。
+
+| $\gamma$ | $a=0$ | $a=239/3000$ |
+|---:|---:|---:|
+| $1$ | $-1.02220$ | $-1.00131$ |
+| $.853$ | $-1.02433$ | $-1.00200$ |
+| $.832$ | $-1.08470$ | $-1.00497$ |
+
+每个二倍带至多 $N^{-1+o(1)}$。乘回 $N^2$，合并正负差、对角、所有箱和二倍组，即得 (P3)。
+
+
+## 4　可在任意快捷日切开间隔字
+
+置 $m=\lceil\rho&#x27;\lg N/\alpha\rceil$。考虑满足下式的末日 $j\ge m$，在不越过前缀的奇日里计。
+$$
+ X_j&gt;N^{\rho&#x27;},\qquad
+ X_j&gt;2N^\sigma x_i
+ \quad\text{对所有 }i\in\mathcal A_N\cap[t_{j-m},t_j].                  \tag{P8}
+$$
+它们占奇日总数的比例下极限至少为 $1-\rho&#x27; H_g/\alpha$。
+
+**证明。** 先舍去最初 $m$ 个末日和那些 $[t_{j-m},t_j]$ 触及 $D_N$ 的末日。每个被删日期最多影响 $m+1$ 个末日，故舍去 $o(n)$。对剩下不满足 (P8) 的末日，分两种。
+
+* 若 $X_j\le N^{\rho&#x27;}$，同一过去 $m$ 间隔字给相同的 $X_j\bmod3^m$。由 $3^m\ge N^{\rho&#x27;}$ 和互异性，重数至多一。
+* 否则取一个见证 $i$，满足 $X_j\le 2N^\sigma x_i$ 且 $i\in S_N$。令 $s=t_j-i$，$r=\sum_{i\le l&lt;t_j}w_l$，按 $(r,s)$ 分组。这里 $i$ 可在一个间隔内部。相同的过去 $m$ 个间隔决定从 $t_{j-m}$ 到 $t_j$ 前一日的整段奇偶字。按末端向前切 $s$ 日，前段有 $m-r$ 个奇步，后段有 $r$ 个。对同组同字的另一见证 $i&#x27;$，把快捷迭代在两段分别相减，有
+$$
+ 3^{m-r}\mid x_i-x_{i&#x27;},\qquad
+ 2^s(X_j-X_{j&#x27;})=3^r(x_i-x_{i&#x27;}).
+$$
+由互素性，$3^{m-r}2^s\mid x_i-x_{i&#x27;}$。正截距给 $2^s X_j\ge3^r x_i$，因此
+$$
+ 3^{m-r}2^s\ge3^m x_i/X_j\ge N^\rho/2 .
+$$
+固定 $s$ 时末日到见证日单射，故每组同字配对数由 (P3) 控制。$r,s=O(\log N)$，组间逐字用 Cauchy，计入前一类仍是 $N^{1+o(1)}$ 上界。
+
+若这些不合格末日沿一子列占比有正下界，均匀抽其中一日，过去字的碰撞熵至少为 $(1-o(1))\lg N$。若占比趋零则结论已成立。全前缀长字的熵由条件熵下界，并由循环固定长 $l$ 个间隔的块熵乘 $\lceil m/l\rceil$ 上界。固定长的经验熵收敛可由平均间隔有界及几何尾相对熵比较得到，见共同奇日长度预算研究。先令 $N\to\infty$ 再令 $l\to\infty$，不合格比例上极限至多为 $\rho&#x27;H_g/\alpha$。这是对任意达到上极限的子列作论证，故下界对原来给定的共同收敛子列成立。
+
+对 (P8) 的末日，最近 $r\le\lfloor c\lg N\rfloor$ 个间隔内有
+$$
+ X_j\le(3/2)^r(X_{j-r}+1)\le2N^\sigma X_{j-r}.
+$$
+故这些奇日都不能是失败见证。串中的每个偶日高度至少等于其后第一个奇日，故它也不能失败。串的最小值 $P_*$ 必在奇日取得。去掉前后边界后，(P1) 两窗都能对这一天使用 (P2)。对各窗 $I$ 及其任意容许删集 $E$，
+$$
+ \sum_{\substack{t\in I\setminus E,\ w_t=1\\ x_t&lt;P_*/T}}\frac1{x_t}
+ &gt;WT/P_* .                                                            \tag{P9}
+$$
+因为其余项合起来至多 $WT/P_*$。
+
+在每个窗中选低于 $P_*/T$ 的奇日的一个极大分离子集，要求距离大于 $N^{.831}$。若基数不超过 $W N^{-.832}$，则以所选日为中心、半径 $\lfloor N^{.831}\rfloor$ 的整数区间在窗内的并覆盖所有这些奇日，且长度至多 $O(WN^{-.001})\le W/(\log N)^4$。这是容许删集，与 (P9) 矛盾。故基数大于 $W N^{-.832}\ge N^{.021}$。将同样选择先用在低于 $P_*N^{-\lambda}$ 的奇日上，若不够多，删掉这些区间，(P9) 的每一剩项至多 $N^\lambda/P_*$，个数必须大于 $WT N^{-\lambda}\ge N^{1-\lambda}$。这也证明第 2 节的分层结论。
+
+最后按串末日贪心保留间距至少 $3W$ 的末日，保留 $\gg N/W$ 个。每组两窗都在距其末日小于 $W$ 处，故组间余隙大于 $N^{.831}$。由于 (P2) 的长度门槛只取到 $W_0$，上述 (P9) 及分离子集的证明对每个 $W_0\le L\le W$ 用 $L$ 代 $W$ 同时有效，且无需再舍去末日。取 $L=W_0$ 时贪心间距改成 $3W_0$。定理得证。此处的删点覆盖用的是假想真轨上的倒数质量，没有用平均种子的概率分布。
+
+### 4.1　实际读数与实际高度的落差
+
+对任意固定真实重置和前置或后置自然窗，记奇日余数 $R_j=X_j\bmod M_j$。此次额外留出的 $(\log N)^8$ 可把上述落差传给余数。每一条选中峰串中，除去串内 $o(\log N)$ 个奇日，其余奇日都同时对全部选中的两侧低奇日 $t_l$ 满足
+$$
+                        R_j&gt;N^{.147}R_l .                              \tag{P9a}
+$$
+还可舍去全前缀 $o(N)$ 个末日，使串末日本身也满足此式。若另用第 2 节所列分母估计，舍去全前缀 $o(N)$ 个末日后可令整串**每个奇日**都满足 (P9a)。这些表述限于读数有效的日期，只需再去掉固定重置以前和其后有限个初期日期，以及与它们相距 $W$ 以内的末日。也可对固定有限个重置同时取交集。
+
+**证明。** $M_j$ 是二次幂，商 $\lfloor X_j/M_j\rfloor$ 只有依赖重置的有界多种取值，见倒数均值与双侧回撤研究。若 $R_j&lt;X_j/(\log N)^8$，该商为某个正整数 $b$，故
+$$
+                  \|\lg X_j-\lg b\|\ll(\log N)^{-8}.
+$$
+而 $\lg X_{j+1}-\lg X_j=\alpha-g_j+\lg(1+1/(3X_j))$。每条串中所有值大于 $N^\rho$，故串内 $\lg X_j\bmod1$ 离公差 $\alpha$ 的圆周转动至多 $O((\log N)N^{-\rho})$。转动对固定小弧的频率一致趋于弧长，先取固定弧再缩小，即知串内异常日为 $o(\log N)$，对所有选中的串一致。全前缀可按固定大长度分块，真逃逸使各块的扰动随块起点趋零，再取块长趋无穷，得到异常日总数 $o(N)$。在其余峰日 $R_j\ge X_j/(\log N)^8$，而低日 $R_l\le X_l&lt;P_*/T$，故 (P9a) 成立。
+
+若另有 $Q^+\le Q^{2+o(1)}$，则 $\|r\alpha\|\gg r^{-3}$ 对全部正整数 $r$ 成立。这可先由收敛分母最佳逼近得 $\|lp\|\gg l^{-3}$，再取 $l$ 为 $r\alpha$ 的最近整数。把全前缀奇日分成长度 $\lceil(\log N)^2\rceil$ 的块。含 $X_j&lt;(\log N)^{12}$ 的块由互异性共至多 $O((\log N)^{12})$ 个。其余块内若同一商 $b$ 有两个异常日，相距 $r$ 个奇步，则 $\|r\alpha\|\ll(\log N)^{-8}+O((\log N)^{-10})$，与下界 $\gg(\log N)^{-6}$ 矛盾。故异常日总数 $O(N/(\log N)^2+(\log N)^{14})$。每一异常日落入至多 $O(\log N)$ 个候选峰串，舍去这些末日只损失 $o(N)$。这一加强同样适用于第 5.3 节各个固定长度系数的峰串。
+
+
+# 连续峰串、分离低奇日及真实余数的复核
+
+复核对象为《分离低奇日研究》。原稿在所列前提下成立。以下保持原稿的三个前缀选择及各自的附加输入。本文第 2 至 4 节把落差指数从 $.147$ 提到 $.1523$，保留原串长、窗口尺度和串末日比例。还可以在同一批串上同时比较很多真实重置，所有选定低奇日共用整串峰。后两条结论不需要额外的重置独立性。
+
+## 1　原证及量词
+
+设存在一条正整数快捷 Collatz 逃逸，且 $x_t\le t^{2+o(1)}$。记 $\alpha=\lg 3,\ p=1/\alpha$，$q$ 为 $p$ 的收敛分母。前缀 $N=\lfloor q^{1/\gamma}\rfloor$ 计快捷日。$\gamma=.832,.853$ 两行只用收敛分母的基本间距。$\gamma=1$ 行按原稿另假设相邻分母 $Q^+\le Q^{2+o(1)}$，这里未重编原稿所引用的外部证明。所有经验极限沿同一条选定子列。熵和末日比例均按奇输入日计，固定重置的模 $3^k$ 熵恒等式限于先固定重置的经验律。下文许多重置的结论只用真实余数的点态大小。
+
+1. **倒数和见证。** 不可约子覆盖只在同一高度箱内选。先用完整区间覆盖所有本箱失败日，再用每个被选区间自己的删集。即使一枚失败日所有副本都恰被删去，它也已在全局删点集里。每段的局部高密度子区间用不可约覆盖后，总损失按整个见证区间的剩余质量计，不能要求每片残段本身都有同样的小平均。插值穿过标记点，权只在原删集处切开。副本在所需真日期上保留模 1 相位，周期化后用非负主函数计数，不要求同一日期的各副本互异。
+2. **低频与高频。** 原稿 (P4) 至 (P7) 适用于上述残段，(P5) 中必须保留 $\min(.832,z-\gamma)$。当 $\gamma=1$，小分母分支中 $\min(N,U^{3/2})\le N^{5/6}U^{1/4}$，两段在 $U=N^{2/3}$ 相交。大分母分支的 $U/Q$ 与 $UN^{-5/6}$ 也都至多为 $O(U^{1/4})$。$\gamma=.853$ 时光滑权的小频率论证需要 $|n&#x27;|\le c_0 L$，而其余带直接用 $|n&#x27;|\gg L$，交界可用固定常数处理。高频对 $v$ 的斜率为 $1$ 或 $1/2$，对 $a$ 分段凸。取端点足够。
+3. **双侧同余。** 若见证日处于末个间隔内部，切点前后奇步数分别是 $m-r,r$，这里 $r$ 按半开区间 $[i,t_j)$ 计。相同的 $m$ 间隔字给相同的二进奇偶字。切点前相减得到 $3^{m-r}\mid x_i-x_{i&#x27;}$，切点后相减得到 $2^s\mid x_i-x_{i&#x27;}$。正截距给 $2^s X_j\ge3^r x_i$，方向正确。固定 $s$ 时 $t_j\mapsto i$ 是单射。见证选择不同引起的跨组重数只需对 $(r,s)$ 用一次 Cauchy，模数一致、删点集不依赖模数这两项缺一不可。每个被删日期至多碰到 $m+1$ 个过去字，损失 $o(N)$。
+4. **峰串与低日。** 最近 $r$ 个间隔有 $X_j+1\le(3/2)^r(X_{j-r}+1)$。偶日到下一奇日之间只作除二，故串中偶日高度不低于该奇日。由此 (P8) 确保串内每一天通过检验。两侧共用最小峰 $P_*$，左窗用最右峰作右端、右窗用最左峰作左端，这样低奇日才能同时靠近串内全部日期。分离性先在同一侧的一组低日内成立，不能由一个窗的结论直接推到不同串。原稿最后按末日间距 $3W$ 贪心选取，确实解决了跨组间距问题。分层二择及 (P9a) 同时使用时，应明确选择的是低于 $P_*/T$ 的那批日子，不能把较宽分层区间内的任意奇日都代入 (P9a)。
+5. **熵与预测。** (P10) 中 $-\lg y=-3\theta\lg z$ 使两层平均值代价相消。(P11) 中 $F_0=1$ 只在 $B_0=0$ 时可能发生，$B_0=1$ 的整项权和为 $C_z$，所以 $\pi$ 系数及符号均正确。$H(F_0\mid\mathcal I)\le h(F)$ 来自 $F_{&lt;0}$ 由 $g_{&lt;0}$ 确定。$H(Y_0\mid Y_{&lt;0},X_{\mathbb Z})=H_2-H_1$ 要求此处 $X=Y\bmod3$ 为同一重置的因子，原稿有此限定。给全表的误判率是平稳极限中的条件预测误判率。
+6. **几乎全窗。** 第 5.3 节第一组取失败日之后第一个奇日，见证日至该奇日之间无奇步，故双侧模数至少 $3^m$。其余两组的下降选择用新日期在整段内取最小值，故新增倒数质量乘新值后至多是新增长度。原见证删集的两项许可上限对窗口长度均单调，仍可用。所抽区间只改变受支配的平稳律，只有已假设遍历的边际必保持原分布。若两档为同一重置且同一截断方式，模 9 边际遍历已经蕴含模 3 边际遍历。第 5.3 节任意长快捷日窗的最小值可能在末日偶输入处取到。(P2) 对偶输入也适用，不需要在这里另假定窗尾为奇日。
+
+已复跑 `附录有理与组合复算程序`，有理常数、52,575 个切分、32,760 个掩码与半径组合及随机残段核验均通过。有限样本不是逃逸存在性或极限估计的证明。
+
+## 2　提高落差，同时保留末日比例
+
+保持原稿
+$$
+ \rho=\frac{5761}{3000},\quad c=.001,\quad
+ \rho&#x27;=\rho+c(\alpha-1),\quad
+ W_0=\lceil N^{.832}\rceil,\quad W=\lceil N^{.853}\rceil .
+$$
+仅将 (P2) 中的 $T$ 提高为
+$$
+ d_+=.1523,\qquad T_+=N^{d_+}(\log N)^8 .
+$$
+同时容许删集由至多 $4|I|N^{-.832}$ 个整数区间构成，总长度仍不超过 $|I|/(\log N)^4$。令 $\mathcal A_N^+$ 为此更强检验的失败集。下文证明 (P3) 对 $\mathcal A_N^+$ 仍成立。重点是模数指数 $\rho$ 不增加，故 $H_g\le.825$ 时原稿全部末日比例论证原样有效，比例下极限仍严格大于 $.00012928$。第 5.3 节的三个充分条件也逐项保留，因其下降选择只需删集许可随窗长单调，且所用模数门槛和 $\rho$ 未变。
+
+回到原稿第 3 节的频率记号。放宽删集的分量数只改变常数。高箱 $H=N^h$ 有
+$$
+ a=h-\rho,\qquad z=h-d_+,\qquad 0\le a\le A_*:=239/3000 .
+$$
+端点中的 $o(1)$ 由次幂损失吸收。(P4)、(P5) 及周期化公式不变，带参数 $P=N^{1+t}$ 改用
+$$
+ t=\begin{cases}
+ \text{原稿 (P6) 的值},&amp;0\le a&lt;.070,\\
+ a,&amp;.070\le a\le A_* .
+ \end{cases}                                                       \tag{R1}
+$$
+在小 $a$ 段，原稿的低频估计照用。对大 $a$ 段，$\gamma=.832$ 没有改动。下面分别补另两行的低频估计。
+
+对带 $0&lt;|n&#x27;|\asymp U&lt;q/8$、$|m|\le2|n&#x27;|$，写
+$$
+ Y=1+UD,\quad
+ f_k=(1+N^{.832}\|kp\|)^{-1},\qquad
+ S=\sum_{|k|\le\min(4U,q/2)} f_k .
+$$
+由 (P4)，$|F_k|\ll f_k+g_k$，可取 $g_0=0$、其余 $g_k=\min(1, |k|N^{-z+o(1)}/\|kp\|)$，于是 $\sum g_k\ll N^{o(1)}qUN^{-z}$。只看两个 $g$ 的项，乘入 $L/P$ 与 $Y^{-1/2}$ 后相对 $N^{-1}$ 的上指数至多
+$$
+ v-t+\tfrac72\gamma-2z+(a-v)/2
+ \le\tfrac72-2(\rho-d_+)&lt;-.036 .
+$$
+一个 $f$ 与一个 $g$ 的交叉项，用 $|Z|\ll1$ 和 $|I|\ll Y^{-1/2}$ 后由两个相应粗界的几何平均控制。$\gamma=.853$ 时 $qU N^{-z}\ll N^{1.706-(\rho-d_+)+o(1)}$ 且 $S\ll N^{.021+o(1)}$，交叉项直接够。$\gamma=1$ 时原稿对 $f,f$ 的粗界最多多付 $N^{1/375+o(1)}$，也由上式的严格余量吸收。故以下可专估 $f,f$。
+
+### 2.1　$\gamma=1$ 时把带权矩也用于低频
+
+按原稿分母输入，$S\ll N^{1/750+o(1)}U^{1/4}$。若 $U\le N^{1/5}$，取第一个超过 $4U$ 的收敛分母，它至多为 $N^{2/5+o(1)}$，间距直接给 $S\ll N^{o(1)}$，此时 $t=a$ 已够。
+
+设 $U=N^u&gt;N^{1/5}$。对固定 $n&#x27;$ 在 $m$ 上使用《rt-dirichlet-more》(D5) 的十六阶矩，取 $V\asymp q=N$，$A=N^{-.832}$，平移 $\beta=n&#x27;p$。此处需要一次权 $f_m$。同一引理的限弧证明在宽 $2^jA$ 后只增长至多 $2^{3j/4}$ 倍，故配 $O(2^{-j})$ 仍可求和，给出
+$$
+ \sum_m f_m |Z(m+n&#x27;)|^{16}
+ \ll N^{o(1)}(1+N^{.542}/L^8).
+$$
+和号限于本带的指标，光滑 $\chi$ 的八因子积常数与原稿第 3.4 节相同。先对 $m$ 用带权 Hölder，再和 $n&#x27;$ 求和，原 $S^2$ 可换成 $S^{31/16}(1+N^{.542}/L^8)^{1/16}$。乘入 $L/P$ 与 $Y^{-1/2}$ 后，相对 $N^{-1}$ 的上指数至多
+$$
+ -\frac{a-v}{2}+\frac{31}{16\cdot750}
+ -\frac u{64}+\frac{(.542-8v)_+}{16}.
+$$
+若正部为零，$u&gt;1/5$ 已够。否则第一项与最后一项合成 $-a/2+.542/16&lt;0$，仍够。
+
+### 2.2　$\gamma=.853$ 时合用平滑和的二阶矩与逐点界
+
+$S\ll N^{\lambda_0+o(1)}$，其中 $\lambda_0=.021$。$|n&#x27;|\le c_0L$ 的部分仍用原稿 Poisson 处理，得到 $O((L/P)(1+1/D))\le N^{-1+o(1)}$。以下设 $U\gg L$。对任意 $V\ge1$，
+$$
+ \sum_{|k|\le V}|Z(k)|^2\ll N^{o(1)}(1+V/L),\qquad
+ |Z(k)|\ll (1+|k|)^{-1/2}+\sqrt{1+|k|}/L .                      \tag{R2}
+$$
+第一式将 $\log_3(l/L)$ 的固定范围分成半单位小段，每段内圆周间距至少为常数乘 $|l-l&#x27;|/L$，展开平方并求几何和即可。第二式用 Poisson，所得积分相位为 $-k\log_3 x-\ell Lx$。当 $k\ne0$ 时，$O(1+|k|/L)$ 个近频各由二阶导数估为 $O(|k|^{-1/2})$，其余频率用两次分部积分求和。$k=0$ 直接取常数上界。
+
+令 $k=m+n&#x27;$。由 $1-G&#x27;\asymp D$，在 $|k|\le c_1|n&#x27;|D$ 时 $|I|\ll 1/Y$。在其余中央带 $|k|\ll Y$ 使用 $|I|\ll Y^{-1/2}$ 和 (R2) 第二式。中央带外积分三次衰减。总之
+$$
+ |IZ|\ll Y^{-1}+L^{-1}.
+$$
+若 $Y\le L$，由 (R2) 第一式及 Cauchy 还有 $\sum_m |IZ|\ll N^{o(1)}$，因为中央带有 $O(Y)$ 项，带外绝对可和。故在 $Y&gt;L$ 时双重和至多 $N^{2\lambda_0+o(1)}/L$，乘以 $L/P$ 足够。在 $Y\le L$ 时，$f_m\le1$，故双重和至多
+$$
+ N^{o(1)}\min\{N^{\lambda_0},N^{2\lambda_0}/Y\}.
+$$
+因 $U\gg L$，有 $Y\ge N^{(2v-a)_+-o(1)}$。相对 $N^{-1}$ 的上指数至多
+$$
+ v-a+\min\{\lambda_0,2\lambda_0-(2v-a)_+\}
+ \le(3\lambda_0-a)/2&lt;0 ,
+$$
+最后一步可按 $v=(a+\lambda_0)/2$ 分开验证。这就补齐了 (R1) 的三行低频。
+
+### 2.3　高频端点
+
+原稿第 3.4 节的表达式取 $z=\rho+a-d_+$，其他不动。由于 (R1) 分两段仿射，两段分别核两端，分界处的两种 $t$ 都要查。每行最大的指数均在 $a=239/3000,\ t=a$，取值 $-96001/96000&lt;-1$。因此新的失败集仍有 (P3)。证明至此只用原稿的分母假设，没有给真轨附加任何分布条件。
+
+## 3　同一串两侧的低奇日可按距离分层选取
+
+取 (P1) 中的任意整数窗长 $W_0\le L\le W$，记
+$$
+ R_*=\left\lfloor \frac{N^{.832}}{16(\log N)^4}\right\rfloor .
+$$
+每一侧都能选出超过 $2L N^{-.832}$ 个奇日，且满足以下三条。
+
+* 均低于 $P_*/T_+$，因而亦低于 $N^{1.8477+o(1)}$。
+* 同侧相互距离大于 $R_*$，充分大时 $R_*&gt;N^{.831}$。
+* 距串内**每个**峰均介于 $L/(5(\log N)^4)$ 与 $L$ 之间。
+
+事实上，先在该侧窗口删去最靠峰串的 $\lfloor L/(4(\log N)^4)\rfloor$ 个位置。串长 $O(\log N)$，故剩余位置满足所列距离要求。对剩余低奇日取极大分离集。若至多 $2L N^{-.832}$ 个，在每个中心周围再删去半径 $R_*$ 的整数区间。连同初删段，区间数至多 $1+2LN^{-.832}\le4LN^{-.832}$，总长至多 $L/(\log N)^4$。这与提高 $T$ 后的 (P9) 矛盾。最小峰日被初删段删去不影响检验，它本来就允许删除被检验日。
+
+同理，对任意 $\lambda&gt;.147$，先把目标上限改成 $P_*\min(N^{-\lambda},1/T_+)$。若不满足前述分离数，删掉这些邻域后，剩余低奇日均在 $[P_*N^{-\lambda},P_*/T_+)$，数目超过
+$$
+ L T_+N^{-\lambda}.
+$$
+例如 $L=W,\lambda=1/2$ 时，或者所考察的一侧有超过 $2N^{.021}$ 个分离的超低日，或者这一侧有超过 $N^{.5053}(\log N)^8$ 个中间低日。二择按侧单独判断。允许选任意固定 $\lambda$，两个分支用到的日子都低于 $P_*/T_+$。
+
+这给出一个同时选取的推论。由 $W_0$ 起逐次将长度乘 $\lceil10(\log N)^4\rceil$，直到超过 $W$ 前停止。每串两侧各有 $\gg\log N/\log\log N$ 个互不重叠的距离范围，各自内均有以上数目的低奇日。相邻距离范围间仍留有超过 $R_*$ 的间距。若要跨串也分离，沿用原稿按串末间距 $3W$ 贪心选取，可保留 $\gg N^{.147}$ 串。这里峰串指满足共同检验的高日期段，不声称其中每一天是局部极大值。
+
+## 4　真实余数可同时覆盖许多重置，整串不留异常奇日
+
+可从原有末日中再删去 $o(N)$ 个，使得在剩下的每串中，对每一个峰奇日 $j$、第 3 节任一侧选出的任一低奇日 $l$，以及**在两侧窗口开始前或当天已经重置**的每个 $s$ 满足 $x_s\le N^{.146}$，都有
+$$
+ R^{(s)}_j&gt;\frac{N^{.1523}(\log N)^4}{x_s}\,R_l .                 \tag{R3}
+$$
+峰端可任取前置或后置自然窗，低端 $R_l$ 可任取一枚当天有效的自然余数，甚至只需 $0\le R_l\le X_l$。所以可选同一重置，也可以交叉比较。特别有以下应用。
+
+* 对 $x_s\le(\log N)^4$ 的全部这些重置，包括任何先固定的有限族，整串每个峰奇日都有严格超过 $N^{.1523}$ 的余数落差。
+* 对 $x_s\le N^{.0053}(\log N)^4$ 的全部这些重置，仍有严格超过 $N^{.147}$ 的余数落差。由二次高度上界，舍去最初 $O(W+N^{.0026})$ 个末日后，这已覆盖最前 $\lfloor N^{.0026}\rfloor$ 日的所有真实重置。
+* 原稿的两条 $\gamma&lt;1$ 前缀不需另加无理性度条件，就能在舍去 $o(N)$ 个末日后使整串每个奇日都满足原来的 (P9a)。这条也可以仅用原稿的 $T$，见证明末尾。
+
+**证明。** 令 $\eta=.146$。首先舍去其双窗内有某日 $x_t\le N^\eta$ 的串末日。正整数互异，损失至多 $O(WN^\eta)=O(N^{.999})$。在其余窗口中 $Y_t^{(s)}/x_t\ge1/x_s$，故有资格的每枚重置都可读。前置自然模数 $4\cdot2^{\lfloor\lg Y_{t_j}^{(s)}\rfloor}&gt;2X_j/x_s$，后置自然模数也大于 $X_j/x_s$。因此若峰日余数小于 $X_j/(x_s(\log N)^4)$，正整数商 $b$ 满足
+$$
+ 1\le b\le x_s\le N^\eta,\qquad
+ \|\lg X_j-\lg b\|\le C/(b(\log N)^4).
+$$
+这覆盖了所有合格重置和两种截断的异常情况。上述候选弧的总长仅 $O((\log N)^{-3})$，因为按 $1/b$ 求和。
+
+写 $\lg X_j\equiv j\alpha+\beta_j\bmod1$。$\beta_j$ 单调，前缀总变差为 $O(\log N)$。按 $\beta_j$ 落入宽 $N^{-\eta}(\log N)^{-4}$ 的区间分段，至多 $O(N^\eta(\log N)^5)$ 段。每段以首个 $\beta$ 代替，候选弧各向两侧多扩一个分格宽，总长仍为 $O((\log N)^{-3})$。
+
+若 $\gamma=.832,.853$，取 $Q=q$。若 $\gamma=1$，取 $p$ 不超过 $N^{1/2}$ 的最大收敛分母 $Q$，由本行的分母输入有 $Q\ge N^{1/4-o(1)}$。在三种情形中 $\alpha$ 都有收敛分母 $Q&#x27;\asymp Q$，即 $p$ 相应收敛分数的分子。每段再按长度不超过 $Q&#x27;$ 切块，每块内转动角间距至少 $1/(2Q&#x27;)$。所以全前缀的异常奇日数至多
+$$
+ O\left(\big(N/Q+N^\eta(\log N)^5\big)
+          \big(N^\eta+Q/(\log N)^3\big)\right)
+ =O(N/(\log N)^3).
+$$
+关键在于 $Q$ 比 $N^\eta$ 大一个固定幂，且 $N^\eta Q\le N^{.999}$。每个异常奇日只影响 $O(\log N)$ 个串末日，故可一次删去所有受影响的末日。峰串余数余下均至少为 $X_j/(x_s(\log N)^4)$，而第 3 节所选低日 $X_l&lt;P_*/T_+$，推出 (R3)。原稿若只取 $T=N^{.147}(\log N)^8$，同样证明只把 (R3) 中 $.1523$ 换成 $.147$，对每个先固定重置已经足够。
+
+若改为原稿第 5.3 节的几乎全窗结论，取任一固定 $C&gt;0$，每个异常奇日同样只影响 $O_C(\log N)$ 个长 $\lceil C\lg N\rceil$ 窗起点。第 3、4 节的结论因而也适用于舍去 $o(N)$ 个起点后的这些全峰窗。没有将固定重置的平稳熵恒等式用于随 $N$ 移动的重置。
+
+## 5　对真高度的直接限制
+
+若按第 2 节取 $H_g\le.825$，日历上可将所有峰串末日进一步限于 $[10^{-5}N,N)$，仍剩 $\gg N$ 个。因为最初 $10^{-5}N$ 天最多去掉 $10^{-5}N$ 个末日，原来至少有 $(.00012928/\alpha-o(1))N$ 个。取最短窗 $L=W_0$，在剩下的末日中贪心按 $3W_0$ 分隔，可得 $\gg N^{.168}$ 个互不相交的双窗，每组有一整个峰串和两侧低奇日。日期都与 $N$ 同阶，峰与低日的时间差为 $o(N)$。特别地
+$$
+ \limsup_{t\to\infty}\frac{\lg x_t}{\lg t}
+ -
+ \liminf_{t\to\infty}\frac{\lg x_t}{\lg t}\ \ge\ .1523,
+ \qquad
+ \liminf_{t\to\infty}\frac{\lg x_t}{\lg t}\le1.8477 .
+$$
+第一式只需在一组中比较峰与低日，利用 $\lg t=\lg N+O(1)$ 及二次上界即可。第二式还可在每个指定前缀的上述末段选出 $\gg N^{.168}$ 个不同的低奇日为证。若对所有长 $W_0$ 的连续窗都有 $\max x_t/\min x_t\le N^{.1523}$，则整条前缀的每天都不通过提高后的检验。沿有此性质的指定前缀子列，直接对删点后保留的奇末日用 (P3) 和 $m=\lceil\rho\lg N/\alpha\rceil$ 个过去间隔得 $H_g\ge\alpha/\rho$。后一推论只控制窗口内的比值，不要求全轨回撤有界。
+
+## 6　附加常数复算
+
+下段可在 Python 3.11 直接运行，检查提高 $T$ 后低频的标量余量及高频两个仿射区间的全部端点。解析部分由上文证明，程序只比较有理数。
+
+```python
+from fractions import Fraction as Q
+d=Q(&#x27;.1523&#x27;)
+rho=Q(5761,3000)
+u=Q(&#x27;.832&#x27;)
+A=2-rho
+cut=Q(&#x27;.070&#x27;)
+tau=Q(1,16)
+assert Q(7,2)-2*(rho-d)&lt;-Q(&#x27;.036&#x27;)
+assert 3*Q(&#x27;.021&#x27;)&lt;cut and 2*Q(&#x27;.021&#x27;)&lt;cut
+assert (Q(3,4)-u/4)/8&lt;cut
+assert Q(31,16*750)&lt;Q(1,5)/64
+for g in [Q(1),Q(&#x27;.853&#x27;),u]:
+    for a in [Q(0),cut,A]:
+        old= a+Q(1,375) if g==1 else a/2+Q(&#x27;.042&#x27;) if g==Q(&#x27;.853&#x27;) else a
+        for t in (([old] if a&lt;=cut else [])+([a] if a&gt;=cut else [])):
+            z=rho+a-d
+            k=min(u,z-g)
+            b=min(u,z-1-t)
+            e=a-k-(1-tau)*b+(Q(1,2)-tau)*(1+t)+tau*max(
+                0,1+t-3*b/4-8*a,3*(1+t)/4-b/4-8*a)
+            assert e&lt;=-1-Q(1,96000)
+            print(g,a,t,e)
+```
+
+
+## 原有限数值与组合复算程序
+
+Python 3.11 标准库，保留断言，数值部分使用有理数；对数窗残段、同余切分、区间覆盖只作有限核验。提高落差后的附加常数程序已在前一节列出。
+
+```python
+&quot;&quot;&quot;Finite rational and combinatorial checks for separated low odd days.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from collections import defaultdict
+from itertools import product
+from random import Random
+
+def natural(x):
+    assert 1 &lt;= x &lt;= 2
+    t = (x - 1) / (x + 1)
+    s = 2 * sum(t**(2*j+1)/(2*j+1) for j in range(22))
+    return s, s + 2*t**45/(45*(1-t*t))
+
+l2, u2 = natural(Q(2))
+def lg(x):
+    x = Q(x)
+    assert x &gt; 0
+    k = 0
+    while x &gt;= 2:
+        x /= 2
+        k += 1
+    while x &lt; 1:
+        x *= 2
+        k -= 1
+    a, b = natural(x)
+    return k + a/u2, k + b/l2
+
+def lo(x): return lg(x)[0]
+def hi(x): return lg(x)[1]
+def gamma(x): return (1+x)*hi(1+x)-x*lo(x)
+def hb(x): return -x*lo(x)-(1-x)*lo(1-x)
+def hb_lower(x): return -x*hi(x)-(1-x)*hi(1-x)
+al, au = lg(3)
+assert Q(&quot;1.584962500721156181&quot;) &lt; al &lt; au &lt; Q(&quot;1.584962500721156182&quot;)
+base = Q(133,75)
+for h, d, c, rho, f in [
+    (&quot;.85&quot;,&quot;.05&quot;,&quot;.02&quot;,&quot;547/300&quot;,&quot;.0158898&quot;),
+    (&quot;.825&quot;,&quot;.05&quot;,&quot;.10&quot;,&quot;547/300&quot;,&quot;.0204756&quot;),
+    (&quot;.825&quot;,&quot;.125&quot;,&quot;.02&quot;,&quot;1139/600&quot;,&quot;.0057954&quot;),
+    (&quot;.825&quot;,&quot;.145&quot;,&quot;.003&quot;,&quot;1151/600&quot;,&quot;.0005613&quot;),
+    (&quot;.825&quot;,&quot;.147&quot;,&quot;.001&quot;,&quot;5761/3000&quot;,&quot;.00012928&quot;),
+    (&quot;.815&quot;,&quot;1/6&quot;,&quot;.005&quot;,&quot;97/50&quot;,&quot;.0009330&quot;),
+]:
+    h, d, c, rho, f = map(Q,(h,d,c,rho,f))
+    assert rho == base + d
+    lp, up = rho + c*(al-1), rho + c*(au-1)
+    mass = 1-up*h/al
+    assert mass &gt; f and up &lt; 2 and c &lt; lp/au
+    print(&quot;F lower&quot;,float(h),float(d),float(c),rho,float(mass))
+    if h == Q(&quot;.85&quot;):
+        eta = Q(&quot;.005&quot;)
+        short = (mass-eta-up/(1000*al))/(1-lp/2-eta)
+        g = gamma((au-1-Q(&quot;.13&quot;))/2)
+        gap = (1-eta)*al/up-g
+        assert short &gt; Q(&quot;.12560&quot;) and g &lt; Q(&quot;.848909&quot;)
+        assert gap &gt; Q(&quot;.01049&quot;)
+        assert Q(&quot;.001&quot;)/gap &lt; Q(&quot;.096&quot;)
+        assert Q(&quot;.00014&quot;)/gap &lt; Q(&quot;.01335&quot;)
+        print(&quot;short, gamma, gap&quot;,float(short),float(g),float(gap))
+
+a1 = 2-base-Q(&quot;.147&quot;)
+assert a1 == Q(239,3000)
+assert Q(5,6)-Q(&quot;.832&quot;) == Q(1,750)
+assert Q(&quot;.853&quot;)-Q(&quot;.832&quot;) == Q(&quot;.021&quot;)
+tau = Q(1,16)
+for gam,left,right in [
+    (&quot;1&quot;,&quot;-1.02220&quot;,&quot;-1.00131&quot;),
+    (&quot;.853&quot;,&quot;-1.02433&quot;,&quot;-1.00200&quot;),
+    (&quot;.832&quot;,&quot;-1.08470&quot;,&quot;-1.00497&quot;)
+]:
+    gam = Q(gam)
+    for a, cap in [(Q(0),Q(left)),(a1,Q(right))]:
+        z = base + a
+        t = a + Q(1,375) if gam==1 else a/2+Q(&quot;.042&quot;) if gam==Q(&quot;.853&quot;) else a
+        b = min(Q(&quot;.832&quot;),z-1-t)
+        kappa = min(Q(&quot;.832&quot;),z-gam)
+        assert gam &gt;= Q(&quot;.832&quot;) and t &gt;= a
+        assert Q(7,2)*gam-2*z+a/2 &lt; 0
+        for i in range(41):
+            v = a*i/40
+            if gam == 1:
+                low = v-t+Q(1,375)+(a-v)/2
+            elif gam == Q(&quot;.853&quot;):
+                low = v-t+Q(&quot;.042&quot;)-max(0,2*v-a)/2
+            else:
+                low = v-t
+            assert low &lt;= 0
+        E = a-kappa-(1-tau)*b+(Q(1,2)-tau)*(1+t)+tau*max(
+            0,1+t-3*b/4-8*a,3*(1+t)/4-b/4-8*a)
+        assert E &lt;= cap &lt; -1
+        print(&quot;high&quot;,gam,a,&quot;kappa&quot;,kappa,&quot;b&quot;,b,&quot;exponent&quot;,E,float(E))
+
+for s,k,u,H2,cap in [
+    (12,13,&quot;.81&quot;,&quot;.418&quot;,&quot;.792125&quot;),
+    (8,9,&quot;.735&quot;,&quot;.454&quot;,&quot;.814964&quot;),
+    (13,15,&quot;.83&quot;,&quot;.470&quot;,&quot;.824883&quot;),
+    (4,5,&quot;.565&quot;,&quot;.511&quot;,&quot;.849541&quot;),
+    (6,8,&quot;.695&quot;,&quot;.555&quot;,&quot;.874685&quot;),
+    (7,10,&quot;.74&quot;,&quot;.590&quot;,&quot;.893656&quot;)
+]:
+    u,H2,cap = map(Q,(u,H2,cap))
+    th,z,y = Q(k,3*s),u**s,u**k
+    assert 0 &lt; th &lt; 1
+    # log(z)=s log(u), log(y)=k log(u); no binary rounding in proof.
+    H = (1-th)*H2 + th*(Q(&quot;.001&quot;)+hi(1+z+z*z)-(au-1)/2*s*lo(u))-lo(1-y)
+    c = -th*s*hi(u)/(2*(1-th))
+    assert H &lt; cap
+    if s == 13:
+        assert c &gt; Q(&quot;1.092&quot;)
+    print(&quot;P10&quot;,s,k,u,H2,&quot;upper&quot;,float(H),&quot;slope lower&quot;,float(c))
+assert hb(Q(&quot;.066&quot;))+Q(&quot;.066&quot;) &lt; Q(&quot;.417&quot;)
+assert hb(Q(&quot;.077&quot;))+Q(&quot;.077&quot;) &lt; Q(&quot;.469&quot;)
+for tail,z,b,cap in [
+    (False,&quot;.30&quot;,&quot;.021&quot;,&quot;.790406&quot;),
+    (False,&quot;.30&quot;,&quot;.031&quot;,&quot;.823655&quot;),
+    (False,&quot;.286&quot;,&quot;.059&quot;,&quot;.893352&quot;),
+    (True,&quot;.41&quot;,&quot;.0025&quot;,&quot;.892360&quot;)
+]:
+    z,b,cap = map(Q,(z,b,cap))
+    C = 1/(1-z)
+    A,D = (1+z,z*z*C) if tail else (C-z,z)
+    assert (C/A)**2 * z &lt; 1 and D &lt; A and b &lt; D/(A+D)
+    H = Q(&quot;.001&quot;)+hb(b)+(1-b)*hi(A)+b*hi(D)-(au-1)/2*lo(z)
+    assert H &lt; cap
+    print(&quot;P11&quot;,(&quot;odd&gt;=5&quot; if tail else &quot;g=3&quot;),z,b,&quot;upper&quot;,float(H))
+assert al/2 &gt; Q(&quot;.792125&quot;)
+assert al/base &gt; Q(&quot;.893775&quot;) &gt; Q(&quot;.893656&quot;)
+assert Q(&quot;.001&quot;)+gamma((au-1-Q(&quot;.094&quot;))/2) &lt; al/base
+rho = Q(5761,3000)
+assert al/rho &gt; Q(&quot;.82535&quot;)
+assert -15*hi(Q(&quot;.83&quot;))/6 &gt; 1/rho
+assert -hi(Q(&quot;.30&quot;))/2 &gt; 1/rho
+assert Q(&quot;.200&quot;)-hb_lower(Q(&quot;.031&quot;)) &lt; Q(&quot;.000618&quot;)
+assert Q(&quot;.149&quot;)-hb_lower(Q(&quot;.021&quot;)) &lt; Q(&quot;.001981&quot;)
+assert Q(&quot;.790406&quot;)+Q(&quot;.001981&quot;) &lt; al/2
+print(&quot;P11 entropy caps, ergodic selection slopes and strict margins passed&quot;)
+
+# Local arithmetic tests on actual finite shortcut trajectories, cut inside gaps.
+def tr(x):
+    return (3*x+1)//2 if x%2 else x//2
+seen = defaultdict(dict)
+ncut = nrepeated = neven = ninside = 0
+for start in range(1,3001,2):
+    seq = [start]
+    gaps = []
+    for m in range(1,6):
+        before = len(seq)
+        seq.append(tr(seq[-1]))
+        while seq[-1] % 2 == 0:
+            seq.append(tr(seq[-1]))
+        gaps.append(len(seq)-before)
+        end = seq[-1]
+        r = 0
+        for s, val in enumerate(reversed(seq)):
+            if s: r += val % 2
+            assert end*2**s &gt;= val*3**r
+            M = 2**s*3**(m-r)
+            assert M*end &gt;= val*3**m
+            key = (tuple(gaps),r,s)
+            old = seen[m].get(key)
+            ncut += 1
+            if val%2 == 0: neven += 1
+            if old is not None:
+                prev, res = old
+                assert (prev-val)%M == 0
+                assert 2**s*(res-end)==3**r*(prev-val)
+                if prev != val:
+                    nrepeated += 1
+                    if val%2 == 0: ninside += 1
+            else:
+                seen[m][key] = (val,end)
+assert ninside &gt; 2000
+print(&quot;true word cuts / even cuts / distinct pairs / distinct even pairs&quot;,
+      ncut,neven,nrepeated,ninside)
+
+# Maximal separated subsets of low dates cover all lows after radius-thickening.
+# Exhaustive small coordinate masks. The cover need not have disjoint balls.
+nb = 0
+for n in range(1,13):
+    for bits in product((0,1),repeat=n):
+        lows = [i for i,bit in enumerate(bits) if bit]
+        for radius in range(4):
+            greedy = []
+            for i in lows:
+                if not greedy or i-greedy[-1]&gt;radius: greedy.append(i)
+            holes = {i for j in greedy for i in range(max(0,j-radius),min(n,j+radius+1))}
+            assert set(lows).issubset(holes)
+            assert len(holes) &lt;= len(greedy)*(2*radius+1)
+            assert sum(i-1 not in holes for i in holes) &lt;= len(greedy)
+            nb += 1
+print(&quot;integer interval cover masks and radii&quot;,nb)
+
+# For selected full windows erase a union of short intervals; test the new
+# maximal bad-set bound using a short-window denominator 5 instead of log^4 N.
+rng = Random(674299)
+nf = nbad = 0
+for i in range(400):
+    x = rng.randrange(1,10**7)
+    data = []
+    for j in range(rng.randrange(12,35)):
+        data.append(Q(x%2,x))
+        x = tr(x)
+    n = len(data)
+    cuts = set()
+    count = rng.randrange(1,5)
+    for _ in range(count):
+        a = rng.randrange(n)
+        b = min(n,a+rng.randrange(1,4))
+        cuts.update(range(a,b))
+    chunks = []
+    for j in range(n):
+        if j in cuts: continue
+        if j==0 or j-1 in cuts: chunks.append([])
+        chunks[-1].append(j)
+    assert len(chunks) &lt;= count+1
+    nf += len(chunks)
+    mass = sum((data[j] for j in range(n) if j not in cuts),Q(0))
+    bad = set()
+    for chunk in chunks:
+        for a in chunk:
+            subtotal = Q(0)
+            for b in range(a,chunk[-1]+1):
+                subtotal += data[b]
+                if subtotal*n&gt;5*mass*(b-a+1):
+                    bad.update(range(a,b+1))
+    assert 5*len(bad) &lt;= 2*n
+    nbad += len(bad)
+    for chunk in chunks:
+        keep = [j for j in chunk if j not in bad]
+        for a,b in zip(keep,keep[1:]):
+            assert sum(data[a:b])*n &lt;= 5*mass*(b-a)
+print(&quot;kept cover fragments / local bad sites&quot;,nf,nbad)
+print(&quot;All finite checks passed; the limiting statements are not computed.&quot;)
+```</p>
+<h2>Limitations</h2><p class="plain">双侧低奇日同侧分离；跨串分离须按文中贪心间距另选。共同余数落差仅限低于最小峰/阈值的那批低日与实际有效重置，不将固定重置熵率传给随N移动的重置。三种前缀需各自验证输入，不能跨子列使用。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · drawdown · entropy · remainder collisions</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-almost-all-logarithmic-windows-full-peaks/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-almost-all-logarithmic-windows-full-peaks/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-consecutive-odd-peaks-common-two-sided-valleys/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-consecutive-odd-peaks-common-two-sided-valleys/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reciprocal-average-two-sided-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reciprocal-average-two-sided-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-residue-representative-entropy-and-gap-frequencies/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-residue-representative-entropy-and-gap-frequencies/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-segment-weighted-collisions-deep-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-segment-weighted-collisions-deep-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-rotation-short-sum-moments/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-rotation-short-sum-moments/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean ↗</a><a href="https://github.com/rohitkrjha/log23-measure" class="">https://github.com/rohitkrjha/log23-measure ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:28:10Z">2026-12-28T02:28:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f55d3f0a179524ff18d16964495f1db1d54b382102df76e7ae13f9e5339202d9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
