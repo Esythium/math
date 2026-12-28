@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variable-length binary rows, growing word frequencies and a row-sampled Brownian limit · Esythium</title>
+<meta name="description" content="Current 对 $H$ 个互异真实奇输入行，记 $L=\lg H$，$B_j=1+\lfloor\lg X_j\rfloor$，$\theta=H_2(1/\lg3)$，$a_*=1/\theta$。初等访问界 $\#\{j:X_j&lt;2^m\}\ll2^{\theta m}$。任取固定 $0&lt;a&lt;a_*$，即使弧最低高度很低，也可…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Variable-length binary rows, growing word frequencies and a row-sampled Brownian limit</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:18:55Z">2026-12-28T00:18:55Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对 $H$ 个互异真实奇输入行，记 $L=\lg H$，$B_j=1+\lfloor\lg X_j\rfloor$，$\theta=H_2(1/\lg3)$，$a_*=1/\theta$。初等访问界 $\#\{j:X_j&lt;2^m\}\ll2^{\theta m}$。任取固定 $0&lt;a&lt;a_*$，即使弧最低高度很低，也可在前 $\lfloor aL\rfloor$ 位取得所有长子区间的固定词正态性、$1\le r\le (1-\delta_0)\lg L$ 的增长词长相对频率、均匀抽一行后的行内公平符号部分和布朗极限。局部最低位长 $D_j(\lambda)$ 给出每行可读深度，覆盖整行的充分条件为局部位长稳定条件 (D4)；失败时须出现次幂尺度密集深落和回升。若 $HL/\sum B_j\to\rho$，则整表按位数加权的任何极限串律至少包含权重 $a_*\rho$ 的公平独立位分量。文献 28 v3 的更强终点计数若成立，可将 $a_*$ 提升为 $1/(\theta-\gamma)$。</p>
+<h2>Assumptions</h2><p class="plain">使用配套公开研究的高频旋转引理。一般共同前导区仅需低行比例条件 (D2)，在行值互异时由初等访问界提供。局部覆盖及其逆向障碍另假设 $X_j\le H^{P+o(1)}$。可选增强依赖 rStation 28 v3，基本阈值不依赖它。布朗极限按行均匀取样并对行内位序参数化。</p>
+<h2>Basis and argument</h2><p class="plain">这里取真实正整数快捷 Collatz 轨道的 $H$ 个连续奇输入 $X_j$。标准二进展开的长度记为 $B_j=1+\lfloor\lg X_j\rfloor$，去掉首位 1 后，以 $b_{j,k}$ 表示由高到低的第 $k$ 位，末尾补零。设 $L=\lg H$。本稿分别处理按行均匀抽样和按全表的位数加权抽样。引用研究稿的结论均按其明示条件使用，未作外部审稿或完整优先权判断。
+
+**结果提要。** 对行值互异的弧，不要求整弧最小高度大，也不要求最大高度有多项式上界。对任意固定
+$$
+0&lt;a&lt;a_*=\frac1{H_2(1/\lg3)}=1.0526\ldots,
+$$
+取前 $\lfloor aL\rfloor$ 位，可以得到逐行长区间正态性、随 $H$ 增长的词长以及跨行抽样的函数型中心极限定理。下文还给出随行变化的可读深度和未覆盖部分必须有的结构。单独由 $X_j\le H^P$ 及互异性，未证明对任意 $P$ 都覆盖各行的 $1-o(1)$ 比例。若不要求互异或没有任何控制重复低行的假设，反例是反复访问 1 的奇日列。
+
+## 1　文献对照
+
+以下按 2026 年 12 月 27 日可读的 rStation 版本。前三项核对了相关定理或正文段落。其余用于比对条件，未独立检验全文证明。
+
+* rStation 170，v1，2026-11-18 的定理 1 对奇迭代与外加深度 $1\le d\le D$ 的平均窗给出倍增、三倍映射下的近似不变性。定理 2 对平稳二进输入的极限律给出 Lebesgue 分量和零熵余项。该文也说明，即便空间位完全公平，时间奇率仍可能有偏。这里的观察量是有限正整数的有效位，要求多数单行上的所有长子区间都通过检验。
+* rStation 203，v1，2026-11-22 的定理 D 及 §7.2 已包含一个重要近邻。给定二幂基数、固定词和容许漏读比例，存在固定高度、时间长度及前导长度，使相邻高奇日中漏掉该词的行仅占指定小比例。此处的增量是研究深度随样本量增长时的频率、位置一致性与涨落。仅声称某个固定词在多数高行的前导部分出现会重复已有结论。
+* rStation 292，v1，2026-12-04 的 “Distinct rows force a fair-bit component” 一节最接近。令 $A=\sum B_j$，对互异行且 $B_1=o(A)$，在整表 $A$ 个位置均匀抽一位，若 $HL/A\to\rho$，则极限串律至少含权重 $\rho$ 的公平独立分量。证明用互异行的熵和倍增、三倍不变测度刚性。该文的 $7/10$ 是相距三位的不同数字比率上界。它没有把整表下界变成多数单行各自的词频结论。第 5 节给出 $3x+1$ 下更大的整表下界。
+* rStation 284，v2，2026-12-04 研究游程、数字分歧及其上界。rStation 393，v1，2026-12-18 对正熵遍历二进输入证明几乎处处的二进位与奇偶序列联合正态。其输入条件和沿一个有限正整数弧均匀选一行不同。413，v1，2026-12-20 的长数字块指形式逆分支的等待字及其线性滤波，也没有直接给出上述单行结论。
+* rStation 28，v3，2026-10-26 的主结果给出任意长 $m$ 整数区间在 $\lceil\lg m\rceil^2$ 步后的带奇数计数标签的不同终点数为 $O(m^{\theta-\gamma})$，其中 $\theta=H_2(1/\lg3)$、某个固定 $\gamma&gt;0$。这是改善下文 $a_*$ 的可替代输入。本文的 $1/\theta$ 版本不需要这条外部结论。
+
+文献对照限于上述可公开核验的相关陈述和量词。
+
+## 2　去掉全弧最低高度条件
+
+**初等访问界。** 对行值互异的这条弧，
+$$
+\#\{j:X_j&lt;2^m\}\ll 2^{\theta m},\qquad \theta=H_2(1/\lg3).
+\tag{D1}
+$$
+把相邻奇日之间的偶日也放回，从首奇日数到末奇日。这一整段的值全互异。若有两次同值，第一次之后的奇日会在第二次之后重复，且不晚于末奇日。令 $F(m)$ 为整段内低于 $2^m$ 的日数。去掉末 $m$ 日，对其余每个低点往后走 $m$ 步。若奇步数 $k\le(m-2)/\lg3$，末值严格小于 $2\cdot3^k\le2^{m-1}$，由仿射展开即得。各末值互异，所以这一类至多 $F(m-1)$ 个。否则，低点各自的长 $m$ 奇偶字互异，二项尾给出的总数为 $O(2^{\theta m})$，因为门槛只比 $m/\lg3$ 少常数。递推
+$$
+F(m)\le F(m-1)+m+O(2^{\theta m})
+$$
+即得 (D1)。这里利用同一段内部的终点，不需要其后永不回圈。若采用文献 28 v3 的所述定理 的主定理，把尾端删去 $m^2$ 个快捷日，便可直接把 (D1) 中的 $\theta$ 换成 $\theta-\gamma$。
+
+更一般，给定 $0&lt;a&lt;A$，只要求
+$$
+\#\{j:X_j&lt;H^A\}=O(H^{1-\delta}),\qquad \delta&gt;0. \tag{D2}
+$$
+切成长度 $h=\lfloor H^\lambda\rfloor$ 的块，$0&lt;\lambda&lt;\min(1,\delta,A-a)/4$。删掉含低点的块及余块，只损失 $O(H^{1-\delta+\lambda}+h)$ 行。余下每块的最小高度为 $H^A$。当 $a&lt;a_*$ 时可取 $a&lt;A&lt;a_*$，由 (D1) 得 (D2)。因此**即使最低点极小也有一个无条件的共同前导区**。被删块如有短行，任意填位都不影响后面的弱收敛。
+
+## 3　高频引理给出比固定词频更强的结论
+
+以下以《一条真实轨道上同时移动的窗口》§3 的高频转动引理为输入。写 $Y_j=2^{\{\lg X_j\}}-1\in[0,1)$，则 $b_{j,k}$ 是 $Y_j$ 的第 $k$ 个小数位。任一保留块上以首相位为起点，$\lg X_j\bmod1$ 与步长 $\lg3$ 的转动的圆周误差为 $O(hH^{-A})$，因为每奇日的补项为 $\lg(1+1/(3X_j))$。折返点的邻域用该引理的不带指数区间估计。将引理的大参数换成 $h^2$，指数上界取足够大的固定幂。对整数 $F\ne0$，$|F|\le H^{a+\lambda}$，有
+$$
+\left|\frac1H\sum_{j=1}^H e(FY_j)\right|
+\ll H^{-\eta}+|F|^{-\eta}, \qquad \eta&gt;0. \tag{D3}
+$$
+这里 $e(x)=\exp(2\pi ix)$，常数可依赖 $a,A,\delta,\lambda$。具体地，原引理按 $k$ 次差分后的坏位移比例是 $O_k(U^{-1/(2k)})$，末层积分为 $O_k(U^{-1/2})$，其中 $U=|F|^{1/(k+1)}$。其余误差对 $H$ 有幂次节省，最后开 $2^k$ 次方，得到 (D3)。转动用长度 2 的圆时只需在两半分别使用引理。相位误差乘 $F$ 至多为 $O(H^{a+2\lambda-A})$。也可直接利用整数 $F$ 下折返两侧的指数值相同。
+
+**连续短块的总变差。** 固定 $\alpha&gt;0$。存在 $\kappa,\eta_1&gt;0$，使起点至少为 $\alpha L$、末端至多 $aL$、长度至多 $\kappa L$ 的任何一个连续二进块，在均匀抽取行号时的分布与同长独立公平位的总变差为 $O(H^{-\eta_1})$。事实上对起点 $k$，只看 $\{2^{k-1}Y_j\}$。对 $1\le|m|\le H^{\lambda/2}$，(D3) 的频率 $2^{k-1}m$ 给出统一幂次节省。将区间用 Fejér 核作上下逼近得到一致幂次差异度，再对至多 $2^{\kappa L}$ 个二进小格求和。先选截断频率的小幂，再取更小的 $\kappa$，即可使误差还小于 $2^{-\kappa L}$ 的固定幂次倍。这里比较的是单个选定块的跨行分布，无需假设同一行各大段独立。
+
+**逐行结论。** 固定 $\beta,\delta_0&gt;0$。对前 $\lfloor aL\rfloor$ 位的每个长度至少 $\beta L$ 的子区间，指定词的频率一律计重叠出现。
+
+1. 对每个固定长度的全部词，要求绝对误差至多 $\delta_0$，则所有子区间同时达到要求的行数为 $H-O(H^{1-\eta_2})$，某个 $\eta_2&gt;0$。先略去最前 $\alpha L$ 位，取 $\alpha$ 充分小，再把任一区间余下部分分成有界个长度介于 $\kappa&#x27; L/2$ 和 $\kappa&#x27; L$ 的段，其中 $\kappa&#x27;$ 足够小。段内按词长模类分成互不重叠的试验，比较独立公平位时用二项尾，再加上述总变差。跨段词损失为常数，最后对 $O(L^2)$ 个区间取并。
+2. 还可同时允许词长 $1\le r\le(1-\delta_0)\lg L$，要求每个词相对于 $2^{-r}$ 的相对误差趋零。此时最前段不能再删固定比例。令 $d=\lceil L^{\delta_0/3}\rceil$，先删 $d$ 位。下面的固定阶矩法可以直接处理剩余的全部起点。
+
+**增长词长的直接证明。** 对 $d$ 之后、任意选定的至多 $s$ 个长 $r$ 词事件的交，固定 $s$，实际概率与独立公平位下的概率之差为 $O_s(2^{-c_s d})$。每项是 $\{2^{k-1}Y_j\}$ 属于某个区间，按《同时移动的窗口》§3 的乘积 Fejér 逼近，截到 $2^{c d}$ 阶，$c&gt;0$ 足够小。合并频率后，零频恰好与均匀实数下的积分相同，包括词重叠的情形。非零整数频率必为 $2^{d-1}$ 的倍数，且其绝对值不超过 $s\,2^{aL+c d}$，故可用 (D3)。乘积展开的项数至多 $(2^{cd+1}+1)^s$，取小 $c$ 即得所述误差。相应下界可用区间缩进卷积的乘积减去核的尾界，毋须对带负值的下逼近直接相乘。
+
+对每一子区间的有效起点按模 $r$ 分组，每组在独立模型下的词次数均值 $m\gg L^{\delta_0}/\lg L$，固定 $2s$ 阶中心矩 $O_s(m^s)$。后者由独立中心变量展开，单次出现的指标期望为零，每个重复指标贡献 $O(2^{-r})$。上述交概率比较给实际矩的额外误差至多 $O_s(L^{2s}2^{-c_{2s}d})$。取相对容差 $L^{-\delta_0/5}$，再取 $s$ 足够大，可把失败比例压到任意指定的负对数幂，足以对全部区间、模类、词及词长取并。最前 $d$ 个起点的最坏影响为 $O(d/L^{\delta_0})$，也趋零。这里假设 $0&lt;\delta_0&lt;1$。此量词不能任意超过 $\lg L$，因为长度 $O(L)$ 的一行根本容不下远多于 $L$ 个不同词。
+
+## 4　按行抽样的布朗极限
+
+仍取固定 $0&lt;a&lt;A$ 和 (D2)。令 $n=\lfloor aL\rfloor$，在 $H$ 个奇日中等权抽一行 $J$，在 $0\le t\le1$ 定义
+$$
+S_H(t)=\frac1{\sqrt n}\sum_{1\le k\le\lfloor nt\rfloor}(2b_{J,k}-1).
+$$
+沿网格线性插值后，$S_H$ 在一致拓扑下弱收敛到标准布朗运动。这是**固定轨道上随机抽取行号**所得的分布结论，横坐标是该行内的位序。不能改成沿奇日推进的时间过程。
+
+证明先把前 $d=\lceil n^{1/4}\rceil$ 项置为零，最大确定性改动为 $o(1)$。第 3 节的交概率比较用于单个位，说明每个固定阶的联合矩与独立公平符号模型相差 $O_s(2^{-c_s d})$，重复坐标也适用。任意固定有限时间线性组合的各次矩误差为 $O_s(n^{s/2}2^{-c_s d})$，故有限维分布收敛到高斯过程的对应分布。在相距 $m\ge1$ 格的两个网格点之间，四阶增量矩为
+$$
+O\left((m/n)^2+m^4 2^{-c_4 d}/n^2\right)=O((m/n)^2).
+$$
+同一格内部用线性插值，跨格分成两端和中段，仍得 $O(|t-u|^2)$。这证明紧性。上述取矩也适用于有限个指定词的中心化计数，以相应独立公平位重叠计数的长期协方差替代单位方差即可。
+
+## 5　高度剧震时的覆盖率
+
+设行值互异且 $X_j\le H^{P+o(1)}$，$P$ 固定。对 $\lambda&gt;0$ 定义每行的局部最低位长
+$$
+D_j(\lambda)=\min\{B_i:1\le i\le H,\ |i-j|\le H^\lambda\}.
+$$
+对任意固定 $\lambda\in(0,1)$、$\varepsilon,\beta&gt;0$，除 $o(H)$ 行外，在每一行的前 $D_j(\lambda)-\varepsilon L$ 位之内，所有长度至少 $\beta L$ 的子区间均具备第 3 节的固定词正态性。对任意固定 $0&lt;\delta_0&lt;1$，甚至可把 $1\le r\le(1-\delta_0)\lg L$ 的增长词长结论一并保留。将整弧分成长度 $\lfloor H^\lambda\rfloor$ 的块，在每块按 $\min B_i/L$ 向下取固定小网格。每个网格值都可在该块内部重用第 3 节的证明，只需把大参数替换为块长，将各个幂指数除以 $\lambda$，并给端点和首位留出 $\varepsilon L$ 的余量。每个块的最小位长至少为其中任一行的 $D_j(\lambda)$。网格值只有有限个，故误差一致。联合第 2 节，也可使用
+$$
+\max\{a_*L,D_j(\lambda)\}-\varepsilon L
+$$
+作为每行保证覆盖的前段长度，舍去的行仍为 $o(H)$。
+
+由此得到三个推论。
+
+* 设 $A_H=\sum_j B_j$。若 $HL/A_H\to\rho$，则按实际位长加权的整表极限串律至少含 $a_*\rho$ 的公平独立分量。事实上每个固定 $a&lt;a_*$ 的前导区本身贡献 $a\rho$ 的公平律。剩余位只给非负的柱集质量，令 $a\uparrow a_*$ 即可。由 (D1)，$a_*\rho\le1$。这条整表下界本身不需任何行高上界。在 $3x+1$、行值互异且 $B_1=o(A_H)$ 的重叠范围内，若 $\rho&gt;0$，这提高了 292 的 $\rho$ 系数。这里不需要使用测度刚性。若另用文献 28 v3 ，可进一步将 $a_*$ 提至 $1/(\theta-\gamma)$。
+* 若对每个 $\eta&gt;0$，
+$$
+\lim_{\lambda\downarrow0}\limsup_{H\to\infty}
+\frac1H\#\{j:B_j-D_j(\lambda)&gt;\eta L\}=0, \tag{D4}
+$$
+则多数行的**整个**有效数字上，所有长度至少固定正比例的子区间，对每个固定词都渐近公平。由 (D1) 多数行长至少为某个正比例的 $L$。选择局部尺度后，至多损失末尾 $O(\eta L)$ 个起点，再令 $\eta\downarrow0$。此处不把任意慢消失的末尾损失用于增长词长相对误差或布朗极限。允许各个长平台之间有任意大的幂次落差。一个可检验的充分条件是，对每对固定有理数 $0&lt;u&lt;v&lt;P$，含高度 $\ge H^v$ 日的极大连续 $X_i\ge H^u$ 区间数为 $O_{u,v}(H^{1-\delta(u,v)})$，某个 $\delta(u,v)&gt;0$。用有限网格选出夹在低点与高点之间的 $u,v$。受影响的高点只能在这些区间两端 $O(H^\lambda)$ 范围内。
+* 反过来，若全行固定词正态性在正比例行上失败，则沿子列存在固定 $u&lt;v$ 和 $\epsilon_0&gt;0$，使至少 $\epsilon_0 H$ 个高度 $\ge H^v$ 的奇日，在距它不超过 $H^{o(1)}$ 处有一个高度 $&lt;H^u$ 的奇日。这里先对 $\lambda=1/m$ 取对角子列，再从固定有限网格上固定同一对阈值。相应的高区间数至少 $H^{1-o(1)}$。由 (D1) 还必须 $u\ge a_*$。因此仅有少数极低点、少数多项式尺度的巨大振荡，或多数高度均为 $H^{a_*+o(1)}$，均不足以造成这种失效。尚未排除的是在高于访问界的高度层上，以次幂间隔反复深落又回升。
+
+这些推论没有证明一般的多项式上界会自动推出 (D4)。相位法在深度 $k$ 上须将角度误差乘 $2^k$。仅靠相邻奇日的上升不超过固定倍数，通常只能保证一次深落后的回升需要对数多天，不能直接取得高频引理所需的幂次长块。
+
+# AI 交叉核验与量词补充
+
+## 五　变行长、增长词长及函数型中心极限定理
+
+以下 $L=\lg H$，$B_j=1+\lfloor\lg X_j\rfloor$。本节沿用《奇日整数的二进数字》式 (D1) 至 (D4)。
+
+### 5.1　低位长日期数及高频误差
+
+行值互异时，从首个奇日到末个奇日的整个快捷段也没有重复。若两个相同端点均为偶数，分别向后走到首个奇数所需的步数相同，且两次遇到的奇数都在该段内，仍与假设矛盾。这解释了为何在 (D1) 中可对快捷日的终点计数。固定 $m$，从低于 $2^m$ 的起点走 $m$ 步，字内有 $k$ 个奇位。乘法主项小于 $3^k$，所有加项之和小于 $3^k\sum_{j=1}^m2^{-j}+3^k2^{-m}=3^k$，因为每项的后缀乘数至多含 $k$ 个 3。若 $k\le(m-2)/\lg3$，终点小于 $2^{m-1}$。其余字满足 $k\ge pm-O(1)$，$p=1/\lg3&gt;1/2$，每字在奇率 $p$ 下的概率至少为常数乘 $2^{-mH_2(p)}$，故上界没有多余的 $m$ 因子。不同的低起点有不同的长 $m$ 字。删尾 $m$ 日后递推 $F(m)\le F(m-1)+m+O(2^{\theta m})$，累加即得 (D1)。
+
+由 (D2) 删低块和尾块的比例为 $O(H^{-\delta+\lambda}+H^{\lambda-1})$。这里须有 $\lambda&lt;1$。一般 (D2) 下显式取 $0&lt;\lambda&lt;\min(1,\delta,A-a)/4$，或先把 $\delta$ 缩到至多 1。由于只需存在这样的 $\lambda$，这不改变 (D2) 的应用结论。若保留 (D3) 原有的全部频率上限，也可单独把分块指数换为 $\lambda^{\prime}=\min(1/2,\lambda)$，使反映误差的幂次改为 $a+\lambda+\lambda^{\prime}-A&lt;0$。对 (D1) 导出的 $\delta=1-\theta A$ 自动没有该问题。
+
+保留块内把误差乘上最大频率给 $H^{a+2\lambda-A}$，为负幂。高频引理在块长 $h$ 上使用大参数 $h^2$ 后，允许把 $|F|\le H^{a+\lambda}$ 放入某一固定幂范围。原差分证明在 $U=|F|^{1/(k+1)}$ 时给出
+$$
+ \left|M^{-1}\sum z_j\right|^{2^k}
+ \ll_k D^{-1}+U^{-1/(2k)}+(1+U)/M+U^{-1/2}.
+$$
+取足够大但固定的 $k$，由 $U/M$ 的幂次节省及其余项的显式 $|F|$ 幂次即可得到 (D3)。小的有界 $|F|$ 用平凡界吸收。这里没有先求出一个不定速 $o(1)$ 再擅自改作幂次。
+
+### 5.2　增长词长
+
+删去前 $d=\lceil L^{\delta_0/3}\rceil$ 位，取固定 $s$ 个或更少的词窗口。用同一个均匀实数为比较模型。任意非零合频必是 $2^{d-1}$ 的倍数，最大值至多 $s2^{aL+cd}$。因 $d=o(L)$，它落在 (D3) 范围内。取次数 $2^{cd}$，先让 $c$ 足够小，使 $s c$ 小于 (D3) 给出的有效正指数，再计核尾，得任意这种交概率的误差 $O_s(2^{-c_s d})$。零合频在两模型中完全相同。比较模型中重叠词本来就可能相关，不应把它们按概率乘积替换。
+
+组内按模 $r$ 选不重叠起点后才用独立性。每组均值 $m\gg L^{\delta_0}/\lg L$，固定 $2s$ 阶中心矩的主要上界为 $O_s(m^s)$，实际额外损失 $O_s(L^{2s}2^{-c_{2s}d})$。取相对偏差 $L^{-\delta_0/5}$，失效率主项至多
+$$
+ O_s\left((\lg L)^s L^{-3s\delta_0/5}\right).
+$$
+另外一项比任意负对数幂都小。区间至多 $O(L^2)$ 个，词数总计 $O(L^{1-\delta_0})$，每个词模类数至多 $\lg L$。取充分大的固定 $s$ 后并界成立。首段在整个区间期望词次数中的相对影响至多 $O(L^{-2\delta_0/3})$。因此允许的范围确为 $1\le r\le(1-\delta_0)\lg L$，$0&lt;\delta_0&lt;1$ 固定，不能简写成对任意 $r&lt;\lg L$ 的一致相对误差。
+
+### 5.3　函数型极限
+
+令 $n=\lfloor aL\rfloor$，把前 $d=\lceil n^{1/4}\rceil$ 个符号置零，整个过程的确定性改动至多 $d/\sqrt n=o(1)$。对于任何固定 $s$，截去后任意 $s$ 个符号的乘积（包括重复坐标）可用有限个交事件表示，误差为 $O_s(2^{-c_s d})$。任一固定时间线性组合的 $s$ 阶矩展开，项数至多 $O_s(n^s)$，归一化后误差至多 $O_s(n^{s/2}2^{-c_s d})$。独立有界模型的矩趋于相应高斯矩，高斯律由矩确定，用各线性组合即可得到有限维收敛。
+
+先对截去后的过程作紧性。长度 $m\ge1$ 的网格增量四阶矩至多
+$$
+ C\left(m^2/n^2+m^4 2^{-c_4d}/n^2\right)\le C&#x27;(m/n)^2,
+$$
+因 $m\le n$。同一格内 $|t-u|\le1/n$ 时，线性插值的确定性增量至多 $\sqrt n|t-u|$，四次方不超过 $|t-u|^2$。跨格时拆成两端与中段并用 $|x+y+z|^4\le27(|x|^4+|y|^4+|z|^4)$。据此在一致拓扑下紧。原过程通过上述 $o(1)$ 一致改动继承收敛，未要求删去的最初若干位本身具有独立性。
+
+固定有限个词的计数版本也成立。建议写明按可用起点数乘 $2^{-r}$ 中心化、按 $\sqrt n$ 归一化。独立公平位模型的词指示量为固定范围依赖，任意固定线性组合的四阶中心矩为 $O(m^2)$，因为中心化展开中含孤立独立单项的配置贡献为零。长期协方差由所有非零重叠位移的协方差连同零位移项求和，可能退化。有限维极限可用固定范围依赖的分块中心极限定理和有界矩展开，或用同样的矩法。首尾不完整词仅有有界多个。这里的布朗参数是被抽中的同一行内的位置，不涉及奇日时间的布朗运动。
+
+### 5.4　局部最低位长与整表
+
+取 $h=\lfloor H^\lambda\rfloor$，每个完整块的最小位长不低于块内任一行的 $D_j(\lambda)$，因为整块包含于该行的局部邻域。先按步长小于 $\varepsilon/4$ 的有限网格把块最小位长除 $L$ 后向下取整，再预留另外一段固定正余量，以消化 $B_j=1+\lfloor\lg X_j\rfloor$ 的差一和 $\lg h=\lambda L+o(1)$ 的误差。对确有足够长区间需要检验的块，这样可固定严格分离的最低高度指数与被读深度指数。块内应用共同前导结论，按块长加权求平均，有限网格上的误差一致。若要求增长词长，把块内的相对余量改为 $\delta_0/2$ 即可，因为 $\lg(\lg h)=\lg L+\lg\lambda+o(1)$。切勿把相对误差结论延伸到自然临界长度本身。
+
+整表的固定词柱集下界只用任意固定 $a&lt;a_*$ 的共同前导区，所有异常行合计至多损失 $o(HL)$ 个前导位置。没有用异常行的完整位长去估计损失，所以不需要全表高度上界。由 (D1) 对每个这样的 $a$ 都有 $A_H\ge(a-o(1))HL$。令 $a\uparrow a_*$，得 $a_*\rho\le1$ 及相应柱集下界。逐行起止处至多损失 $O_r(H)=o(A_H)$。若极限中各柱集的概率均不小于 $a_*\rho$ 倍公平概率，则扣除后的柱集质量非负且相容，归一化后即给出剩余分量。
+
+由 (D4) 推广到整行固定词频时，先用 (D1) 保证多数行长 $\gg L$，故删 $O(\eta L)$ 个起点对固定比例区间只造成 $O(\eta)$ 级误差，再令 $\eta$ 小于所需容差。逆向若有固定失败比例，则 (D4) 在某个固定 $\eta$ 失效。取 $\lambda\downarrow0$ 的对角子列，利用 $B_j\le(P+o(1))L$ 在相隔至少 $\eta L$ 的两行高度之间选固定有限个有理阈值对，吸收指数取整的 $O(1)$ 误差。抽出同一对 $u&lt;v$ 后，每个相应的高区间只能在两端各提供 $H^{o(1)}$ 个受影响点。故这样的高区间至少 $H^{1-o(1)}$ 个，低点也至少有此量级。由 (D1)，若 $u&lt;a_*$ 则低点数至多 $O(H^{\theta u})$，矛盾。该论证不推出所有多项式高度弧都满足 (D4)。</p>
+<h2>Limitations</h2><p class="plain">增长词长保留固定相对余量，不能扩展至临界词长本身。一般多项式高度上界尚未推出 (D4)，且全行覆盖条件只保证固定词频，未自动给出整行增长词长或布朗极限。近邻论文已按列明版本和条件对照，AI 数学自检。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Brownian limit · Collatz · binary digits · entropy · normality · variable lengths</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean ↗</a><a href="https://github.com/rohitkrjha/log23-measure" class="">https://github.com/rohitkrjha/log23-measure ↗</a><a href="https://rstation.ai/problems/collatz/papers/170" class="">https://rstation.ai/problems/collatz/papers/170 ↗</a><a href="https://rstation.ai/problems/collatz/papers/203" class="">https://rstation.ai/problems/collatz/papers/203 ↗</a><a href="https://rstation.ai/problems/collatz/papers/28" class="">https://rstation.ai/problems/collatz/papers/28 ↗</a><a href="https://rstation.ai/problems/collatz/papers/284/v2" class="">https://rstation.ai/problems/collatz/papers/284/v2 ↗</a><a href="https://rstation.ai/problems/collatz/papers/292" class="">https://rstation.ai/problems/collatz/papers/292 ↗</a><a href="https://rstation.ai/problems/collatz/papers/393" class="">https://rstation.ai/problems/collatz/papers/393 ↗</a><a href="https://rstation.ai/problems/collatz/papers/413" class="">https://rstation.ai/problems/collatz/papers/413 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:18:55Z">2026-12-28T00:18:55Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>fad5dc87b2ba6534e538bfd0b6dd029dc9d3b6af2b9d47625510172c52405e56</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

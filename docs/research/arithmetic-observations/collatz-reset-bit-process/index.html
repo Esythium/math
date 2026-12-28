@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary data from moving Collatz remainders and the stationary ternary-branch model · Esythium</title>
+<meta name="description" content="Current 在同一指定真轨的固定 $b$ 枚重置中，若商尺度满足配套的分离与多项式上界条件，固定每行的小数二进位号，在相邻奇日读到的 $bl$ 位经验联合律趋于公平独立位；有幂次分离时允许 $l$ 和位号同时为至多足够小常数乘 $\lg H$，总变差 $O(H^{-c})$。实际余数满足 $2^{D_j}U_{j+1}\equiv…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Binary data from moving Collatz remainders and the stationary ternary-branch model</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:18:55Z">2026-12-28T00:18:55Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在同一指定真轨的固定 $b$ 枚重置中，若商尺度满足配套的分离与多项式上界条件，固定每行的小数二进位号，在相邻奇日读到的 $bl$ 位经验联合律趋于公平独立位；有幂次分离时允许 $l$ 和位号同时为至多足够小常数乘 $\lg H$，总变差 $O(H^{-c})$。实际余数满足 $2^{D_j}U_{j+1}\equiv3U_j+1/M_{s,j}\pmod1$。固定窗的平稳极限式 (4) 是由均匀相位决定步长 $d_h$、均匀二幂提升驱动的过程 $U_{h+1}=(\{3U_h\}+J_h)/2^{d_h}$；逆向三支等概率。三等分观测独立均匀且与相位独立，亦有多行增长词长版。最高一位熵率为 1，最高两位和三等分观测以及全状态过程的熵率均为 $\lg3$。</p>
+<h2>Assumptions</h2><p class="plain">真实模数为移动重置后的实参照确定的二幂，按正文定义。配套高频旋转和冻结估计为输入。固定窗的实余数分布使用弱收敛；符号分布可量化为总变差。平稳极限的生成律与熵率为演绎推导。</p>
+<h2>Basis and argument</h2><p class="plain">## 移动重置与高频旋转输入
+
+快速递推为 $T(x)=x/2$（偶）或 $(3x+1)/2$（奇）。任一日 $s$ 令实参照 $Y_s^{(s)}=1$，再沿真轨的奇偶分支用同一仿射式更新实参照。$H$ 个相邻奇输入日为 $t_j$，原值 $X_j=x_{t_j}$。定义
+$$
+ C_{s,t}=Y_t^{(s)}/x_t,\quad B_{s,j}=1/C_{s,t_j+1},\quad M_{s,j}=8\cdot 2^{\lfloor\lg Y_{t_j+1}^{(s)}\rfloor},\quad X_j=M_{s,j}Q_{s,j}+R_{s,j},\quad 0\le R_{s,j}&lt;M_{s,j}.
+$$
+$Q_{s,j}$ 为下取整的商。模数不足 2 时可以任意填位，坏日由冻结界控制。配套公开研究《一条真实轨道上同时移动的窗口》定义了以下条件：固定 $b$ 个均不晚于弧首的重置日，弧与重置可随 $H\to\infty$ 变化。对所读奇日一致有
+$$
+ B_{s_1,j}&lt;\cdots&lt;B_{s_b,j}\le H^P,\quad
+ W_H=\min_j\min\left(B_{s_1,j},\min_{1\le i&lt;b} B_{s_{i+1},j}/B_{s_i,j}\right)\to\infty .
+$$
+$P&gt;0$ 固定；$b=1$ 省去比值。定量版本另有固定 $\eta&gt;0$ 且 $W_H\ge H^\eta$。使用同一公开研究的冻结与高频旋转估计（含首越及限定带内逐窗重置的扩展版本）。在块上取 $b_j=t_j+\lg X_j$ 的等差替代 $b_j^0=b_{j_0}+(j-j_0)\alpha$，$c_i=C_{s_i,t_{j_0}},\lambda_i=1/c_i$。保留块上 $\lambda_i\asymp B_{s_i,j}$，且 $\max_i\lambda_i|b_j-b_j^0|+\max_i|\lg(C_{s_i,t_j+1}/c_i)|\ll H^{-1/5}$；写 $u_j=b_j^0\bmod2\in[0,2)$，冻结实商为 $Z_i(j)=2^{u_j-2-\lfloor u_j+\alpha+\lg c_i\rfloor}$，其中 $\psi_i(j)=b_j^0+\alpha+\lg c_i$。只在冻结相位切点及小误差集合之外替换实际实商，常数、盒估计和坏块控制沿用该公开输入。
+
+## 2　每次重置保持不动的时间取样
+
+写 $m_{s,j}=t_j+\lg M_{s,j}$，将 $R_{s,j}/M_{s,j}$ 的二进展开用末尾补零的约定。只读它在小数点后第 $d$ 位，记为
+$$
+ V_{s,j}^{(d)}=\lfloor 2^d R_{s,j}/M_{s,j}\rfloor\bmod2 .
+$$
+此时位号数自实际截断的位置起。取配套公开研究定理 1 的同一弧、同样的 $b$ 枚重置，并假定尺度有幂次间隔。允许 $d$ 对各行不同。固定 $d\ge1$ 时无须额外假设；当 $d$ 随弧变化时要求 $d\le\kappa\lg H$。
+
+**定理 B。** 单行中固定这个位号，连续读 $l\le\kappa\lg H$ 个奇日。在 $b$ 行中共读 $bl$ 位，其联合经验分布与公平独立位之差为 $O(H^{-c})$ 总变差，适当缩小 $\kappa$ 时每一串出现次数一致为 $(1+o(1))H2^{-bl}$。对固定 $d,l$，仅有配套公开研究定理 1 的定性假设就得总变差趋零。配套公开研究第 6 节的首越重置和限定带内逐窗滑动重置版本均适用。此处不要求观察者知道原始种子的实际高度。
+
+**证明。** 取配套公开研究的保留块，冻结实商 $Z_i(j)$，下标 $i$ 对应第 $i$ 行。将起窗日相位按后续 $l$ 日每个取整切开，各片内
+$$
+ Z_i(j+h)=3^h2^{-D_{i,h}}Z_i(j),\quad
+ D_{i,h}=m_{s_i,j+h}^{0}-m_{s_i,j}^{0},\qquad 0\le h&lt;l .
+$$
+各行的 $D_{i,h}$ 从零开始，每步加一或二。令 $E_i=D_{i,l-1}$。由于
+$$
+ V_{s_i,j+h}^{(d_i)}
+   =\left\lfloor 2^{d_i}X_{j+h}/M_{s_i,j+h}\right\rfloor\bmod2,
+$$
+所需初变量是 $\{2^{d_i-E_i-1} Z_i(j)\}$。它们与相位的各盒联合频率有幂次节省。直接按配套公开研究第 3 节，非零低频向量的最大非零指标仍支配频率，只损失因子 $2^{O(\kappa\lg H)}$，故选 $\kappa$ 小于各幂次间隔指数的充分小倍数即可。定性版本只用固定的常数因子。
+
+现在把 $2^{d_i}Z_i(j)\bmod 2^{E_i+1}$ 换成均匀实数，按定理 A 的同一三角双射，每行的 $l$ 位均匀。换回真轨时，每行的实商误差先乘 $2^{d_i}$，仍可保留幂次节省。用归一化变量作区间划分，每行、每片至多 $O(l2^{E_i})$ 个区间，取整误差邻域的理想测度为 $O(l2^{d_i}H^{-c_4})$，$c_4&gt;0$ 为配套公开研究的实商近似指数。盒数总计 $O_b((l+1)^{b+1}2^{2bl})$。取小的 $\kappa$ 即证。即使某天模数太小以致读到补的零，该式也按同一公式计算，在当日的近整数坏集中处理。$\square$
+
+**多个二进位不能每天全部独立。** 设 $U_j=R_{s,j}/M_{s,j}$，$D_j=m_{s,j+1}-m_{s,j}$。固定重置时总有
+$$
+ 2^{D_j} U_{j+1}\equiv 3U_j+1/M_{s,j}\pmod1 .                                  \tag{3}
+$$
+因此即使每一列单看都像抛硬币，同一行的不同位号也受严格的跨日关系约束。用 $Q_j=\lfloor X_j/M_{s,j}\rfloor$ 写原式，右边还要加 $3Q_j-2^{D_j}Q_{j+1}$ 才是实等式。(3) 来自两奇日间的整数仿射公式，只在该处模数均为正整数时使用。
+
+## 3　符号联合律的一种直接生成法
+
+在定理 B 的定性条件下固定 $l$，考虑单枚重置。以下用有限联合律的弱收敛，不以连续分布在总变差上逼近有限样本。令起窗相位 $\psi\in[0,1)$ 均匀，定义
+$$
+ D_h=\lfloor\psi+h\alpha\rfloor,\qquad d_h=D_{h+1}-D_h .
+$$
+起始 $U_0$ 独立均匀于 $[0,1)$。给定相位，各步独立地在 $0,\ldots,2^{d_h}-1$ 上等概率选 $J_h$，置
+$$
+ U_{h+1}=\frac{\{3U_h\}+J_h}{2^{d_h}}.                                       \tag{4}
+$$
+则弧上滑动观察 $U_0,\ldots,U_{l-1}$ 和 $D_h$（实际相对端点位置）的经验分布趋于 (4) 所给的律。逆向给定相位及末端 $U$，每一步改为在三种 $U_h=(\{2^{d_h}U_{h+1}\}+I_h)/3$ 中均匀独立选择。
+
+**证明。** 起窗角取 $\psi=\{u_j+\alpha+\lg c_i\}$，每个保留块内均匀极限与初始位移无关。按相位分片，$E=D_{l-1}$，起点实商模 $2^E$ 等权，即其整数部分模 $2^E$ 和小数部分独立均匀。依次从 $h$ 到 $h+1$，令冻结商为 $q_h+U_h$，则
+$$
+ 2^{d_h}q_{h+1}+J_h=3q_h+\lfloor3U_h\rfloor .
+$$
+在模 $2^{E-D_h}$ 下，给定 $U_h$ 后，右侧仍是均匀整数，因为 3 为奇数。把低 $d_h$ 位取作 $J_h$，余下的 $q_{h+1}$ 仍独立均匀。归纳得 (4)。每一步均保持 $U_h$ 的均匀分布，反向公式由均匀测度下的三个等长逆分支得出。边界均为有限切点，配套公开研究的盒逼近足够。$\square$
+
+**一枚最简单的三元读数。** 因而
+$$
+ I_h=\lfloor3U_h\rfloor=\left\lfloor\frac{3R_{s,j+h}}{M_{s,j+h}}\right\rfloor
+$$
+在极限中为独立公平的三元串，且与整个相位独立。它记录 $R$ 落在模数的哪一段三等分区间，与 $R\bmod3$ 是不同的问题。这个结论也有定理 B 中同样的多行和增长词长版本。直接从末端 $U_{l-1}$ 加末端商的三进位向后解，或用同一定理中的 $2^E$ 分割，将每一个 $U_h$ 处的二进切分换成三等分。相位片内所增加的分割点仍只有 $O(l2^E)$ 个，归一误差邻域仅增常数倍。由 (4) 的反向取样给出理想测度，取小的 $\kappa$ 使误差为 $o(3^{-bl})$ 即可。
+
+同理，在同一行、同一枚中间日，把它以前的全部 $I$ 与它以后的新 $J$ 拼接，给定相位后两组独立，并且都独立于该中间日的 $U$。这里「以前」不包含该日，「以后」从该日发往下一日的边开始。若仅取每个 $J$ 的最高位，得到正向独立公平的二元串。相邻日同时看到的跳变仍须按 (3) 约束。
+
+## 4　为何只取最高两位就保留全部熵率
+
+将 (4) 视为有平稳初始分布的无限过程。以下熵率均以位计，实变过程的熵率取有限可测划分所得熵率的上确界。有
+$$
+ \boxed{\quad
+ h(\lfloor2U\rfloor)=1,\qquad
+ h(\lfloor4U\rfloor)=h(\lfloor3U\rfloor)=h(U,\psi)=\lg3 .
+ \quad}                                                                        \tag{5}
+$$
+第三个值由逆向三元独立直接给出。对第二个，只需注意在给定 $d_h$ 的情况下，最高两位完全告诉我们 $J_h=\lfloor2^{d_h}U_{h+1}\rfloor$。给定相位，前 $l$ 个 $J$ 独立，熵为 $\lfloor\psi+l\alpha\rfloor$，平均恰为 $l\alpha$。因而最高两位的熵率至少为 $\alpha$。最高一位总是新 $J_h$ 的最高位，独立公平。
+
+为看上界，对相位和归一实余数分别作任意固定数目的等分。相位在长度 $l$ 上分成 $O(l)$ 段便可固定所有相位格与 $d_h$。每段内用 $z\in[0,2^{D_{l-1}})$ 表示初始实商，后续
+$$
+ U_h=\{3^h2^{-D_h}z\},\qquad 3^h2^{-D_h}\in[1/2,2] .
+$$
+每个时刻的格只需 $O(3^l)$ 个分割点，故全长至多 $O(l^2 3^l)$ 个字。常数可依等分数。熵率至多 $\lg3$。逐次二等分生成整个相位及余数的 Borel 信息，取所有时移后生成路径信息。任一有限可测划分可被有限格柱集在测度上任意好地逼近，相应条件熵可任意小，故同样的上界适用于全系统。即得 (5)。
+
+# AI 交叉核验
+
+## 三　定理 B 及式 (3)、(4)
+
+冻结 $m_{s_i,j}^0$ 后，每日增量为 1 或 2，因为每行取整内部每奇日增加 $\alpha$。在固定相位片上
+$$
+ Z_i(j+h)=3^h2^{-D_{i,h}}Z_i(j),\quad
+ D_{i,h}=\lfloor\psi_i+h\alpha\rfloor,\quad E_i=D_{i,l-1}.
+$$
+这里 $\psi_i$ 为该行起始冻结相位。各 $E_i$ 都在 $[0,2l]$，事实上行与行至多差 1。若配套公开研究的相邻尺度与首尺度都至少 $H^\eta$，取低频向量坐标不超过 $H^\delta$。在各片上合频的第 $i$ 项系数与 $2^{d_i-E_i-1}\lambda_i$ 同阶。用较宽松的界，上一个非零项与最大编号项的比例至多 $O_b(H^{\delta+3\kappa-\eta})$。取 $\delta+3\kappa&lt;\eta/2$，下界指数可固定为 $\eta/2$，上界取 $P+2$ 即可。再固定更小的 $\delta$ 使 $b$ 维盒的频率求和仍有节省。定性情形各 $d_i,l$ 均固定，非零最高指标支配只需要行间尺度比趋于无穷。
+
+取 $x_i=2^{d_i}Z_i(j)\bmod2^{E_i+1}$。在每片内，三角双射与上一节相同。由于实际 $2^{d_i}X_{j+h}/M_{s_i,j+h}$ 与冻结值相差 $O(2^{d_i}H^{-c_4})$，每行每片的归一化坏区间长度至多 $O(l2^{d_i}H^{-c_4})$。若 $d_i$ 超过实际模数指数，真值一定是整数，故已在该坏集内，无需假设所有模数都比观测位置深。所有行和片合计有 $O_b((l+1)^{b+1}2^{2bl})$ 个盒。若盒误差指数为 $c_5$，二元字的相对误差可取 $3b\kappa&lt;c_5$，三元字的相对误差可取 $(2+\lg3)b\kappa&lt;c_5$，同时还要把各坏集、跨界损失乘目标字数后的误差压小。所有这些条件都只是对 $\kappa$ 的严格正上限。逐窗滑动重置时按配套公开研究第 6 节改用其新的冻结误差指数与盒误差指数。
+
+**式 (3)。** 写 $\Delta=t_{j+1}-t_j$，则 $2^{D_j}=2^\Delta M_{s,j+1}/M_{s,j}$。代入 $2^\Delta X_{j+1}=3X_j+1$，得
+$$
+ 2^{D_j}U_{j+1}=3U_j+1/M_{s,j}+3Q_j-2^{D_j}Q_{j+1}.
+$$
+固定重置有 $Y_{t_{j+1}+1}^{(s)}&gt;3Y_{t_j+1}^{(s)}/2^\Delta$，故 $D_j\ge1$，所减项是整数。不要把冻结的 $D_j\in\{1,2\}$ 未经说明直接用于所有真实日期。正文的同余式成立。
+
+**式 (4)。** 在固定片内初始实商模 $2^E$ 均匀，整数部分为均匀的 $E$ 位二进数且独立于小数部分。给定初始小数和已取出的全部提升后，剩余整数模 $2^{E-D_h}$ 仍均匀。乘 3 加上已知的 $\lfloor3U_h\rfloor$ 是置换，分出低 $d_h$ 位和高位商即得下一次提升与新的剩余整数，二者独立。由此可逐次证明整列提升的条件独立，不能仅由单日均匀推出。取逆时，给定 $U_{h+1}$ 后前一日的三支各长相同，逆向转移为 $U_h=(\{2^{d_h}U_{h+1}\}+I_h)/3$，$I_h$ 均匀于三值且与后一日独立。故整段三等分词条件于相位仍均匀独立，且可借同一切分法得到多行和增长长度版本。上述弱收敛只需在固定长度时控制有限个取整切点，并未以总变差逼近连续的 $U$。
+
+## 四　式 (5) 的熵率
+
+在平稳极限模型中，给定相位后，$\lfloor4U_{h+1}\rfloor$ 确定 $J_h$。若 $d_h=2$，它就是 $J_h$；若 $d_h=1$，它的高位就是 $J_h$。长度 $l$ 的四元输出 $V_1,\ldots,V_l$ 因而满足
+$$
+ H(V_1,\ldots,V_l)\ge H(V_1,\ldots,V_l\mid\psi_0)
+ \ge\int_0^1\lfloor\psi+l\alpha\rfloor\,d\psi=l\alpha.
+$$
+这里第一项为离散熵，给定连续变量时用条件离散熵的平均，没有取连续相位的离散熵。最高一位则总是新 $J$ 的最高位，给定相位也独立公平。三等分用上一节的逆向证明得到熵率 $\lg3$。
+
+上界按有限等分先算。相位格和全部 $d_h$ 由 $O(l)$ 个相位片确定。在每个片内共用 $z\in[0,2^{D_{l-1}})$，长度 $O(3^l)$，每个 $U_h=\{3^h2^{-D_h}z\}$ 的实斜率在 $[1/2,2]$ 内。因此有限格长度 $l$ 的字数至多 $O(l^2 3^l)$，熵率至多 $\lg3$。逐次二等分及其全部时移生成路径的 Borel 信息，给定任意有限可测划分可先用有限格柱集逼近，使条件熵任意小。固定多个时移只多出固定长的首尾，熵率上界不变。式 (5) 因而成立。单靠熵率相等不能推出观测生成全部可测信息。</p>
+<h2>Limitations</h2><p class="plain">真实日期的截断位置增量未必恒为 1 或 2，冻结时才有此结论。多位跨日仍受同余关系约束。熵率相同本身不推出可测恢复；固定窗弱收敛不能提供增长窗长的隐状态恢复率。AI 交叉自检。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · binary bits · entropy · moving resets · stationary process</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean ↗</a><a href="https://github.com/rohitkrjha/log23-measure" class="">https://github.com/rohitkrjha/log23-measure ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:18:55Z">2026-12-28T00:18:55Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>09b4a3ec5de6a9dd8439ad7897e1194f0d86be22eda27003096fc3c946f9d73d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
