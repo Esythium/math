@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear-Error Diagonal Recovery and Cross-Matrix Audit · Esythium</title>
+<meta name="description" content="Current 复核交叉子式补对角，并给新的长方形交叉块局部交换算法：至多2r例外、误差≤(2r+3)ε。增加 O(√r) 例外可达 O(√r ε)；非多项式算法可达3ε，并给新算法线性损失反例。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-diagonal-recovery-linear-error-audit/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Linear-Error Diagonal Recovery and Cross-Matrix Audit</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:27:35Z">2026-12-28T09:27:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核交叉子式补对角，并给新的长方形交叉块局部交换算法：至多2r例外、误差≤(2r+3)ε。增加 O(√r) 例外可达 O(√r ε)；非多项式算法可达3ε，并给新算法线性损失反例。</p>
+<h2>Assumptions</h2><p class="plain">同一一般低秩矩阵模型及算子范数误差；实、复矩阵均可，r为真实秩上界且算法不需读入。</p>
+<h2>Basis and argument</h2><p class="plain"># 未观测对角线的稳定补值，附交叉子矩阵算法复核
+
+核查对象为对角补全稿。在其算子范数误差模型下，原证成立。下面给出另一种多项式算法。令 $r\ge\operatorname{rank}E$，算法不需要知道 $r$。至多 $2r$ 个坐标以外，
+$$
+                 |d_i-E_{ii}|\le (2r+3)\varepsilon .              \tag{A}
+$$
+它把原稿的 $O((r+1)^{3/2})$ 降到线性，且允许任意复矩阵。它不预先圈出一组可能出错的主元。若放宽为 $2r+O(\sqrt r)$ 个例外，可得 $O(\sqrt r\,\varepsilon)$。在正好 $2r$ 个例外下，新算法有线性误差的反例，故需别的手段才能普遍改善。若不要求多项式位复杂度，则仅 $3\varepsilon$ 已够，见 §5。
+
+## 1　原稿复核
+
+1. 行列索引不交，任何选中子式都只用给出的坐标。删除一行一列的目标值比为 $4t\varepsilon$ 乘相应逆元的模，替换的比为相应插值系数的模，扩大的比为非对角 Schur 余项的模除以 $4(t+1)\varepsilon$。因此终止时原稿 (3) 正确。迭代中间的 $t$ 无须始终不超过 $r$，该限制只在终止点用逆范数推出。初始值 1，Hadamard 上界宜统一写成 $\log v\le O(N\log(2+NH/\varepsilon))$，避免极大噪声下的负对数。
+2. 由 $B_*=B-F_{I,J}$ 和 $\|B^{-1}F_{I,J}\|_{\rm op}\le1/2$，可知 $\|B_*^{-1}\|_{\rm op}\le1/\varepsilon$。把 $E_{K,J}=LB_*+U,\ E_{I,K}=B_*R+V$ 展开，与 $D=LBR$ 比较，差值首项为 $-LF_{I,J}R$。各项依次按行列欧氏范数控制，合计上界恰为 $(4\sqrt t+1)^2\varepsilon$。分块消元所用的是行 $(I,K)$、列 $(J,K)$ 的方阵，毋需主子矩阵。$t=0$ 时约定空逆与零乘积，$s=0$ 时无需除以 $s$。
+3. 对超门槛的 $m$ 个对角元构成的主块，按行除以其复对角元后，迹为 $m$。利用奇异值的 Cauchy 不等式即可，不需要特征值实数或矩阵正规。逐格版原稿 §5 的一处措辞应当收窄。“每个误差子块”的算子范数至多 $t\varepsilon_0$，只对 $t\times t$ 主交叉块及当前使用的一行或一列成立。整个 $F_{K,J}$ 可有范数 $\sqrt{|K|t}\,\varepsilon_0$。原证实际只用一行或一列，结论和常数不变。
+4. 精确算法只须找一个不能继续扩大的不交非奇异子式，此时剩余真 Schur 补为对角矩阵，故额外至多 $r-t$ 项非零。原下界的二阶正半定块中，第二个对角元的最小间距恰为 $1/6$，严格小于 $1/12$ 的通过条件确实能迫使每块两项同时失败。该下界是对确定性逐坐标保证而言。
+
+## 2　交换单个索引，允许交叉块为长方形
+
+假设 $\varepsilon&gt;0$ 为给定有理上界，$A_{ij}=E_{ij}+F_{ij}$ 对 $i\ne j$ 成立，$\|F\|_{\rm op}\le\varepsilon$，不需要读 $F_{ii}$。将全部索引分割为 $I\sqcup J$，允许任一侧为空。取
+$$
+ B=A_{I,J},\qquad
+ \Psi(I,J)=\det(I_{|I|}+BB^*/\varepsilon^2)
+          =\det(I_{|J|}+B^*B/\varepsilon^2).
+$$
+空块行列式取 1。下文 $I_s$ 为 $s$ 阶单位阵，简写单位阵为 $1$。取固定的有理比较因子
+$$
+                  c=1+\frac1{4N}.
+$$
+从 $I=\varnothing$ 开始，按索引递增顺序检查将一个索引移到另一侧的操作，首次遇到使 $\Psi$ 严格超过原来 $c$ 倍者即移动，再从头检查。若无则终止。算法并不要求求出全局最大分割。
+
+**输出。** 对终止分割，定义
+$$
+ H=(1+BB^*/\varepsilon^2)^{-1}.
+$$
+对于 $i\in I$，把 $A_{I,i}$ 的未知第 $i$ 元补成 $z$，得 $y_i(z)$。取
+$$
+ d_i=\arg\min_{z\in\mathbb C} y_i(z)^*H y_i(z)
+     =-\frac{e_i^*H y_i(0)}{H_{ii}} .                              \tag{B}
+$$
+此处 $e_i$ 是以 $I$ 为坐标的单位向量。对于 $j\in J$，对共轭转置观测 $A^*$ 交换 $I,J$ 后用同一规则，结果再取共轭。只给非对角元的输入完全够用。
+
+**位复杂度。** 每个 $\Psi$ 均为正有理数，且
+$$
+       1\le\Psi\le (1+N^2 H_0^2/\varepsilon^2)^N,\qquad
+       H_0=\max(1,\max_{i\ne j}|A_{ij}|).
+$$
+故成功移动次数为 $O(N^2\log(2+NH_0/\varepsilon))$。每轮最多 $N$ 个目标值比较。所有矩阵都可由输入重新构造，清分母后用有理消元，子式控制中间量位长，(B) 也只涉及有理运算。总费用为输入位长的多项式。若只求常数倍改进，也可直接用 $c=2$，相应调整误差常数。
+
+## 3　从局部交换推出真实投影界
+
+### 3.1　移动比与一个带惩罚最小二乘
+
+对 $i\in I$，写 $h_i=H_{ii}&gt;0$。令 $B_-$ 为删去该行后的块，$b_i=A_{I\setminus\{i\},i}$。行列式的主余子式比给出
+$$
+ \frac{\det(1+B_-B_-^*/\varepsilon^2)}
+      {\det(1+BB^*/\varepsilon^2)}=h_i.
+$$
+在 $B_-$ 后追加列 $b_i$，矩阵行列式引理再给因子
+$1+b_i^*(1+B_-B_-^*/\varepsilon^2)^{-1}b_i/\varepsilon^2$。由分块求逆，该二次项的分子正是 (B) 的极小值。等价地，先在下式中对 $z$ 极小化亦即删行，
+$$
+ \min_{z,x}\left(\|y_i(z)-Bx\|_2^2+\varepsilon^2\|x\|_2^2\right)
+    =y_i(d_i)^*H y_i(d_i).
+$$
+取这个最小二乘的最优向量 $x$，写 $v=y_i(d_i)-Bx$。由移动的终止条件，
+$$
+             h_i\left(1+\|x\|^2+\|v\|^2/\varepsilon^2\right)
+                       \le c.                                    \tag{C}
+$$
+这是整套算法中用到的唯一局部最优性条件。特别要在删行后加列，两项若各自与原块比较就不再有这个恒等式。
+
+### 3.2　真列空间及例外计数
+
+令 $\Pi$ 为 $E_{I,:}$ 列空间在 $\mathbb C^I$ 上的正交投影，记 $u_i=\|(1-\Pi)e_i\|^2$。它只在论证中使用。因为 $(1-\Pi)B=(1-\Pi)F_{I,J}$，有
+$$
+     \|(1-\Pi)H^{-1/2}\|_{\rm op}^2\le2,\qquad
+                              u_i\le 2h_i.                         \tag{D}
+$$
+另一方面
+$$
+ (1-\Pi)e_i(d_i-E_{ii}-F_{ii})
+      =(1-\Pi)\left(v+F_{I,J}x-F_{I,i}\right).
+$$
+右侧最后两个误差项用的是不相交的列，合起来的二范数至多 $\varepsilon\sqrt{1+\|x\|^2}$。因此由 (C)、(D)，对 $u_i&gt;0$ 有
+$$
+ \boxed{\quad
+ |d_i-E_{ii}-F_{ii}|
+ \le \frac{\sqrt{2c}\,\varepsilon}{\sqrt{u_i h_i}}
+ \le \frac{2\sqrt c\,\varepsilon}{u_i}.\quad}                     \tag{E}
+$$
+若只有非对角输入，最后与 $E_{ii}$ 比较必须再加 $\varepsilon$。有整张 $Z=\operatorname{diag}(P)+E+F$ 时，直接用 $Z_{ii}-d_i$ 估计 $P_i$ 就是 (E) 的误差，无须再加。
+
+由于 $\sum_{i\in I}(1-u_i)=\operatorname{rank}E_{I,:}\le r$，至多 $r$ 个 $i\in I$ 满足 $u_i&lt;1/(r+1)$。同理，$J$ 一侧改用 $(E^*)_{J,:}$ 的列空间，至多再有 $r$ 个例外。故 $2r$ 个例外外，
+$$
+       |d_i-E_{ii}|\le (1+2\sqrt c(r+1))\varepsilon .
+$$
+此处常数可再收紧至 (A)。事实上最小二乘给出 $e_i^*v=0$，故
+$$
+ |\langle(1-\Pi)e_i,v\rangle|\le\sqrt{u_i-u_i^2}\|v\|.
+$$
+在 (E) 的推导中先对 $(1-\Pi)e_i$ 取内积，可把 $\sqrt{2c}$ 换成 $\sqrt{(2-u_i)c}$，并把第二个上界中的 $\sqrt c$ 换成 $\sqrt{(1-u_i/2)c}$。非平凡情形 $r&lt;N$，于是上述非例外坐标上 $u_i\ge1/N$，该因子不超过 1，证明 (A)。整张 $Z$ 的算术量用同一推导得到 $(2r+2)\varepsilon$。
+
+### 3.3　附加保证与校准尺度
+
+* **例外数与误差的交换。** 对 $0&lt;\delta&lt;1$，在少于或等于 $2r/(1-\delta)$ 个点之外，逐点误差至多 $(1+2\sqrt c/\delta)\varepsilon$。取 $\delta=(r+1)^{-1/2}$，$r\ge1$ 时得 $2r+O(\sqrt r)$ 个例外与 $O(\sqrt{r+1}\,\varepsilon)$ 误差。固定 $\delta$ 则与秩无关。两边的 $r$ 也可分别换成 $\operatorname{rank}E_{I,:}$、$\operatorname{rank}E_{:,J}$。
+* **可观测的平方根情形。** 若两边实际算出的所有 $h_i$ 都至少是常数 $h_0&gt;0$，则 (E) 在正好至多 $2r$ 个例外以外给出 $(1+\sqrt{2c(r+1)/h_0})\varepsilon$。此处 $J$ 上用 $(1+B^*B/\varepsilon^2)^{-1}$ 的对角元。这一条件可直接核查，但不是无条件结论。
+* **随尺度缩小精度损失。** 对原稿 §4 的 $Q=\log X+X/T,\ r\le N\asymp T\log X$，(A) 只损失 $\log(r+1)+O(1)$ 个自然对数位。若只要求最后绝对误差 $\le e^{-D Q}$，取原始算子误差 $\le e^{-C&#x27;Q}$，任何固定 $C&#x27;&gt;D+1$ 对充分大 $X$ 已足够，常数倍的向上取整及额外噪声仍可吸收。这不放宽生成非对角矩阵本身时所需的其他精度条件。
+
+## 4　这套交换算法的线性损失确实能发生
+
+取 $m=2^l\ge4,\ r=m-1,\ N=2m-1$。令 $B$ 为首列全 1 的 $m$ 阶 Sylvester 矩阵删掉首列的结果。于是 $B^*B=m I_{m-1}$，$BB^*=m I_m-\mathbf1\mathbf1^*$。令 $a=1/2$，按顺序排前 $m$ 个、后 $r$ 个索引，取
+$$
+ E=\begin{pmatrix}
+       a BB^* &amp; B\\
+       a r B^* &amp; r I_r
+    \end{pmatrix}
+   =\binom{B}{r I_r}\begin{pmatrix}aB^*&amp; I_r\end{pmatrix}.
+$$
+它是秩 $r$ 的实矩阵。给精确非对角输入，算法使用合法上界 $\varepsilon=1$。
+
+当 $I$ 恰为前 $j$ 个索引，$0\le j\le m$，计算交叉块得到
+$$
+ \Psi_j=(m+1)^{j-1}
+         [m+1+j((m-j)a^2-1)]
+       =(m+1)^{j-1}[1+(m-j)(1+j/4)] .
+$$
+对 $1\le j&lt;m$，令 $D_j=1+(m-j)(1+j/4)$，则 $D_{j-1}&lt;2D_j$，所以 $\Psi_j/\Psi_{j-1}&gt;(m+1)/2$。最后一步比为 $(m+1)/(2+(m-1)/4)&gt;c$。已移入的每一行移回去都只会降低目标，因为前 $m$ 行的子集给出的行列式只看大小。故规定的扫描顺序恰会依次移入前 $m$ 个索引。此后把后组任一列移入前组，新增行在后组其余坐标上为 0，删除该列使目标乘以 $1/(m+1)$，所以算法已停。
+
+左侧 $H=(I_m+\mathbf1\mathbf1^*)/(m+1)$。每列的其余非对角数都是 $-a$，故 (B) 输出 $ar/2$，真实对角为 $ar$。右侧输出 0，真实对角为 $r$。全部 $2r+1$ 个误差均至少 $r/4$。这同时表明只要求此局部目标无单点改进，不能保证平方根级误差。该例依赖一般非对称输入与此选取规则，不是对所有多项式算法的下界。也不影响已知 $\varepsilon=0$ 时可使用原稿的精确算法。
+
+## 5　不限制计算量时的误差量级
+
+仅作为比较，选一个与给定非对角数据相容、噪声算子范数至多 $\varepsilon$ 的最小秩解释 $(E&#x27;,F&#x27;)$。它存在，因为可行秩是非空整数集合。按秩逐次询问实闭域存在性也可作有限算法，实虚部分开，秩限制由子式表示，噪声约束为 $\varepsilon^2 I-F&#x27;^*F&#x27;\succeq0$。这一步没有多项式位操作保证。
+
+输出 $d_i&#x27;=(E&#x27;+F&#x27;)_{ii}$。因为非对角元一致，
+$$
+   \operatorname{diag}(d_i&#x27;-E_{ii})=
+      E&#x27;-E+F&#x27;-F+\operatorname{diag}(F_{ii}).
+$$
+首项秩至多 $2r$，后两项的和的算子范数至多 $3\varepsilon$。故至多 $2r$ 个误差严格超过 $3\varepsilon$。若用来从整张 $Z$ 估计 $P$，直接得到 $2\varepsilon$。实代数数输出若需有理化，可加任意小的绝对裕量。
+
+反向取 $\varepsilon&gt;0$、$r\ge1$ 和非对角全零数据。在 $r$ 个互不相交的三阶块上，取
+$$
+ E_{\rm block}=\frac{\varepsilon}{3}
+        \begin{pmatrix}\sigma_1\\ \sigma_2\\ \sigma_3\end{pmatrix}
+         \begin{pmatrix}1&amp;1&amp;1\end{pmatrix},
+       \qquad \sigma_j\in\{-1,1\},\qquad F=-E .
+$$
+每块秩一且算子范数为 $\varepsilon$。根据固定输出逐项选择符号，可使全部 $3r$ 个位置误差至少为 $\varepsilon/3$。故在一般复矩阵、只失 $2r$ 个位置的模型中，不限制计算量时正确的最坏误差量级是 $\Theta(\varepsilon)$。这并不回答如何在多项式时间内实现该量级。
+
+## 6　文献核对与边界
+
+本次对照涉及因子分析、主对角缺失的低秩近似和局部体积算法。以下资料均可公开读取，未在这些资料中找到同一组条件和结论的定理。这个范围内的检索不足以断定首创。
+
+1. Anderson 与 Rubin，Statistical Inference in Factor Analysis，1956，§§4–5，尤其定理 5.1 用删去任意一行后还能选到两组不交满秩行的条件，保证实因子分析模型中的唯一性。利用两组不交行交叉确定第三个坐标的思路有明确先例。该结论在其假设下恢复全部坐标，这里允许没有这些子块，目标是控制最坏例外数及噪声。
+2. Saunderson、Chandrasekaran、Parrilo 与 Willsky，Diagonal and Low-Rank Matrix Decompositions, Correlation Matrices, and Ellipsoid Fitting，定理 4.2 给出子空间相干度小于 $1/2$ 时的可实现性充分条件，并联系最小迹因子分析。这是对低秩正半定部分的结构性恢复条件。本文的 $u_i$ 也与投影对角元有关，但未假设全空间相干度受控。
+3. Massei，Some algorithms for maximum volume and cross approximation of symmetric semidefinite matrices 研究局部交换、最大体积和交叉近似。这类局部行列式比较已有方法来源。原稿带秩自适应分母及不交约束，本稿改为对整个分割的正则化长方形交叉块作单点移侧。
+4. Musco、Musco 与 Woodruff，Simple Heuristics Yield Provable Algorithms for Masked Low-Rank Approximation，ITCS 2021，推论 15 明确研究仅遮掉对角线的掩膜，但所控制的目标是掩膜保留位置的近似损失，允许扩大输出秩。该损失不直接约束被遮住的对角预测。
+
+**结算。** 原稿的有噪声与精确版本都可保留。本稿把普遍算子误差降到 $O((r+1)\varepsilon)$，另给无需多项式限制时的常数量级及本算法的线性反例。尚未取得一般矩阵、确定性多项式时间、只失 $2r$ 个位置并同时达到 $O(\sqrt r\,\varepsilon)$ 或 $O(\varepsilon)$ 的证明。</p>
+<h2>Limitations</h2><p class="plain">内部独立复核。一般矩阵中同时只失2r位置、误差O(√r ε)或O(ε)的确定性多项式算法仍未给出；已知因子分析和掩膜近似结果与本模型分别按其原假设。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://digicoll.lib.berkeley.edu/record/112877/files/math_s3_v5_article-08.pdf" class="">https://digicoll.lib.berkeley.edu/record/112877/files/math_s3_v5_article-08.pdf ↗</a><a href="https://doi.org/10.1007/s10543-021-00872-1" class="">https://doi.org/10.1007/s10543-021-00872-1 ↗</a><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol185-itcs2021/LIPIcs.ITCS.2021.6/LIPIcs.ITCS.2021.6.pdf" class="">https://drops.dagstuhl.de/storage/00lipics/lipics-vol185-itcs2021/LIPIcs.ITCS.2021.6/LIPIcs.ITCS.2021.6.pdf ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-off-diagonal-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-off-diagonal-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/ ↗</a><a href="https://users.cms.caltech.edu/~venkatc/scpw_dlr_simax12.pdf" class="">https://users.cms.caltech.edu/~venkatc/scpw_dlr_simax12.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:27:35Z">2026-12-28T09:27:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>fe7c1269905dcc93e5b08a3847d41088fb0a59a730089323dda95e708449eb1b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

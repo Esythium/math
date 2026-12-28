@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stable Low-Rank Matrix Diagonal Recovery from Off-Diagonal Entries · Esythium</title>
+<meta name="description" content="Current 仅给带误差的非对角复矩阵元，不知真实秩时，以不交交叉子式的多项式位算法，在至多2r个例外外将对角误差控制为100(r+1)^{3/2}ε；给精确情形、逐格噪声变体及2r个例外的一般最坏下界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-off-diagonal-recovery/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Stable Low-Rank Matrix Diagonal Recovery from Off-Diagonal Entries</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:27:35Z">2026-12-28T09:27:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">仅给带误差的非对角复矩阵元，不知真实秩时，以不交交叉子式的多项式位算法，在至多2r个例外外将对角误差控制为100(r+1)^{3/2}ε；给精确情形、逐格噪声变体及2r个例外的一般最坏下界。</p>
+<h2>Assumptions</h2><p class="plain">rank E≤r，非对角观测来自 E+F，算子范数误差≤ε，ε为已知有理上界；输入有理，不要求 E 为 Hermitian 或知道 r。</p>
+<h2>Basis and argument</h2><p class="plain"># 从非对角元恢复低秩矩阵的对角线
+
+## 1　结论
+
+**定理。** 设 $E\in\mathbb C^{N\times N}$，$\operatorname{rank}E\le r$。只给有理复数 $A_{ij}$，$i\ne j$，并保证
+$$
+                  A_{ij}=E_{ij}+F_{ij}\quad(i\ne j),
+             \qquad \|F\|_{\rm op}\le\varepsilon .                 \tag{1}
+$$
+这里 $\varepsilon&gt;0$ 为给定有理上界，不要求知道 $F$ 的对角元，也不要求知道 $r$。存在确定性多项式位操作算法输出 $N$ 个数 $d_i$，满足
+$$
+ \left|\left\{i\in\{1,\ldots,N\}:
+       |d_i-E_{ii}|&gt;100(r+1)^{3/2}\varepsilon
+       \right\}\right|\le 2r .                                    \tag{2}
+$$
+算法不需要识别所有失败位置。它会指出一个大小为 $2t$ 的可疑集合，$t\le r$，集合外最多还有 $2(r-t)$ 个失败。零噪声另有完全精确的同型算法。对实矩阵、非对称矩阵或者 Hermitian 矩阵均可用同一办法。
+
+当只有逐元素误差上界 $\max_{i\ne j}|F_{ij}|\le\varepsilon_0$ 时，先令对角误差为零，取 $\varepsilon=N\varepsilon_0$ 即可。§5 给出不依赖 $N$ 的逐元素版本。§6 证明在这里的一般低秩模型里，$2r$ 个失败的最坏上界不可减小，即使数据精确且 $E$ 为半正定。
+
+若实际给出整张表
+$$
+                        Z=\operatorname{diag}(P)+E+F,
+$$
+可将 $Z_{ii}-d_i$ 直接作为 $P_i$ 的估计。(2) 的误差界只需增加 $\varepsilon$，失败数仍为 $2r$。只输入非对角元即可先算出 $d_i$。
+
+## 2　只在互不相交的行列集上交换
+
+取等长且互不相交的有序索引集 $I,J$，$|I|=|J|=t$。写
+$$
+    B=A_{I,J},\qquad K=\{1,\ldots,N\}\setminus(I\cup J),\qquad
+                 v(I,J)=\frac{|\det B|}{(4\varepsilon)^t t!}.
+$$
+从空集开始，约定空行列式和初始目标值均为 1。允许下列三种操作。
+
+1. 删去 $I$ 的任一行和 $J$ 的任一列。
+2. 将 $I$ 中一行换成 $K$ 中任一行，或将 $J$ 中一列换成 $K$ 中任一列。
+3. 取 $i,j\in K$ 且 $i\ne j$，把 $i$ 加到 $I$、$j$ 加到 $J$。
+
+按固定顺序检查，找到使 $v$ 严格超过原值两倍的操作便执行并重新检查。没有时终止。只比较平方即可精确判定。每一步所有用到的子矩阵都与主对角线不交。非空时 $B$ 始终可逆。
+
+终止后设
+$$
+               L=A_{K,J}B^{-1},\qquad R=B^{-1}A_{I,K},
+                   \qquad D=A_{K,J}B^{-1}A_{I,K}.
+$$
+对 $i\in K$，输出 $d_i=D_{ii}$，在 $I\cup J$ 上可输出零。若 $t=0$，约定 $D=0$。三类操作不再改进两倍，分别给出
+$$
+ \begin{aligned}
+        |(B^{-1})_{ab}|&amp;\le 1/(2t\varepsilon) &amp;&amp;(t&gt;0),\\
+             |L_{ia}|,\ |R_{aj}|&amp;\le2,\\
+                   |A_{ij}-D_{ij}|&amp;\le8(t+1)\varepsilon
+                                        &amp;&amp;(i,j\in K,\ i\ne j).
+ \end{aligned}                                                     \tag{3}
+$$
+
+第一行用余子式公式，删一行一列会使目标分母缩小 $4t\varepsilon$ 倍。第二行由替换行或列后的行列式比值给出。第三行用加一行一列的分块行列式公式。这里只需一步交换的局部条件，不必求全局最大子式。
+
+## 3　真实主块与 Schur 补
+
+先设 $t&gt;0$。写
+$$
+         B_*=E_{I,J},\qquad U=E_{K,J}-LB_*,
+                         \qquad V=E_{I,K}-B_*R .
+$$
+由 (3) 有 $\|B^{-1}\|_{\rm op}\le1/(2\varepsilon)$，而 $\|B-B_*\|_{\rm op}\le\varepsilon$。故 $B_*$ 可逆，$\|B_*^{-1}\|_{\rm op}\le1/\varepsilon$，并且 $t\le r$。对 $i,j\in K$，$L$ 每行和 $R$ 每列的欧氏范数至多 $2\sqrt t$。因为
+$$
+               U=LF_{I,J}-F_{K,J},\qquad V=F_{I,J}R-F_{I,K},
+$$
+所以 $U$ 每行和 $V$ 每列的欧氏范数至多 $(2\sqrt t+1)\varepsilon$。
+
+令 $D_*=E_{K,J}B_*^{-1}E_{I,K}$，展开得
+$$
+               D_*-D=-L F_{I,J} R+L V+U R+U B_*^{-1}V .
+$$
+因此
+$$
+ \max_{i,j\in K}|(D_*-D)_{ij}|
+          \le (4\sqrt t+1)^2\varepsilon
+          \le25(t+1)\varepsilon .                                \tag{4}
+$$
+这个估计用到行、列替换界。它避免了在估算乘法误差时引入 $\|E\|_{\rm op}$。$t=0$ 时取 $D_*=0$，(4) 同样成立。
+
+考虑只在证明中出现的真矩阵
+$$
+                     S=E_{K,K}-D_* .
+$$
+对行指标 $(I,K)$、列指标 $(J,K)$ 的子矩阵作分块消元，得到
+$$
+     \operatorname{rank} S\le r-t=:s,\qquad
+     \max_{i\ne j}|S_{ij}|\le34(t+1)\varepsilon=:\tau.             \tag{5}
+$$
+第二式由 (1)、(3)、(4) 得出。
+
+若 $s=0$，则 $S=0$。若 $s\ge1$，至多 $2s$ 个对角元的模能超过 $\sqrt{2s}\,\tau$。否则取其中 $m=2s+1$ 个指标的主子矩阵，每行除以其对角元，得到 $G$。它有
+$$
+         \operatorname{tr}G=m,\qquad
+      \|G\|_F^2 &lt; m+\frac{m(m-1)}{2s}=2m .
+$$
+于是 $|\operatorname{tr}G|\le\sqrt{\operatorname{rank}G}\,\|G\|_F$ 迫使秩大于 $m/2&gt;s$，矛盾。这里不要求 Hermitian 性。
+
+合并 (4)、(5)，在 $K$ 中至多 $2s$ 个点以外，
+$$
+               |d_i-E_{ii}|
+                   \le (25+34\sqrt{2s})(t+1)\varepsilon .
+$$
+再加上 $2t$ 个初始索引，即得 (2)。若希望缩小未标明的失败数，可改用 $s+1$ 阶严格行对角占优子矩阵。代价是把界中的 $\sqrt{2s}$ 换成 $s$，此时 $K$ 内最多 $s$ 个失败。更一般地，对整数 $m&gt;s$，用 $m$ 阶归一化矩阵可把阈值因子改为 $\sqrt{s(m-1)/(m-s)}$，保证 $K$ 内最多 $m-1$ 个失败。
+
+## 4　位复杂度和精度预算
+
+令 $H=\max(1,\max_{i\ne j}|A_{ij}|)$。目标的对数始终至多 $O(N\log(2+NH/\varepsilon))$，由各行欧氏范数界即可。每个成功操作都使目标至少翻倍。每轮至多检查 $O(N^2)$ 个邻居，全部行列式可从输入重新计算。清分母后子式的位数在 $N$ 和输入总位长的多项式内，因此操作次数和位费用都是多项式。
+
+特别地，令 $L=\log X$，$N\asymp T L$，$T\le X$，$Q=L+X/T$。若 $\|E\|_{\rm op}\le e^{C Q}$，$\|F\|_{\rm op}\le e^{-C&#x27;Q}$，则取 $C&#x27;&gt;D+3$ 已足够把 (2) 的绝对误差压到 $e^{-DQ}$。可用上取至相邻二幂的有理误差预算。若非对角读数也需先行舍入，给每项预留 $\varepsilon/N$ 的绝对误差，总算子范数损失至多 $\varepsilon$，相应扩大算法使用的预算即可。所需每格输入位数 $O_{C,C&#x27;}(Q)$。
+
+## 5　两个变体
+
+若逐格误差至多 $\varepsilon_0&gt;0$，把目标分母改成 $(4\varepsilon_0)^t(t!)^2$。当终止时 $t&gt;0$，有 $|(B^{-1})_{ab}|\le1/(2t^2\varepsilon_0)$。交叉块 $F_{I,J}$ 的算子范数至多 $t\varepsilon_0$，故 $B_*^{-1}$ 的算子范数至多 $1/(t\varepsilon_0)$。估计式 (4) 的第 $(i,j)$ 项时，另两个误差量只用到一行 $F_{i,J}$ 和一列 $F_{I,j}$，二者的欧氏范数均至多 $\sqrt t\,\varepsilon_0$。因此可在这项估计中以 $t\varepsilon_0$ 代替 $\varepsilon$。当 $t=0$ 时仍有 $D_*=D=0$。新增行列给的界改成 $8(t+1)^2\varepsilon_0$。原证随即给出 $2r$ 个失败以外误差至多 $100(r+1)^{5/2}\varepsilon_0$。
+
+在精确有理输入、零噪声时，只需从空集开始，尽可能追加保持非奇异的一行一列，仍要求行列集合不交。停止时 (5) 的所有非对角项精确为零，故 $K$ 内至多 $s$ 个失败。这个版本不需要求任何最大体积。
+
+## 6　一般模型中最优的失败数
+
+设 $2r\le N$。取 $r$ 个二阶块作直和，其余补零，每块为
+$$
+                  \begin{pmatrix}a&amp;1\\ 1&amp;1/a\end{pmatrix},
+                \qquad a\in\{1,3/2,2\}.
+$$
+所有选择的非对角数据相同，整矩阵半正定、秩为 $r$、算子范数至多 $5/2$。对任何只读非对角元的固定算法，其两项预测在每块上都已确定。要求绝对误差严格小于 $1/12$ 时，第一项至多对一个 $a$ 成功，第二项亦至多对一个 $a$ 成功。每块独立选一个使两项均失败的 $a$，共得 $2r$ 个失败。
+
+这里的下界只针对一般矩阵。它没有要求这些块来自某一真实谱表，也不提供具有额外结构时的必要精度或容错下界。</p>
+<h2>Limitations</h2><p class="plain">内部理论推导，已另有复核。下界只针对一般低秩补矩阵，非真实 ζ 表的必要代价。网格恢复的谱应用仍有独立采样、误差和支撑条件。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:27:35Z">2026-12-28T09:27:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>13fd981ebdad18c8a00107861587b60672081a27ac18e459b33c2c9184b54de4</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
