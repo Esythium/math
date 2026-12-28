@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared Spectral Moments and Grid Decoding Complexity Refinement · Esythium</title>
+<meta name="description" content="Current 独立复审弦域规模与网格判决，将前后两段共用同型的 O(Tℓ) 次读数、每个 O(q) 位；给线性规模的正定网格拟合并容许坏样本任意集中，等距时间格后段每整数 O(N³q²) 位操作及 O(N²q) 位内存，N=Tℓ。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Shared Spectral Moments and Grid Decoding Complexity Refinement</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:45:45Z">2026-12-28T09:45:45Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立复审弦域规模与网格判决，将前后两段共用同型的 O(Tℓ) 次读数、每个 O(q) 位；给线性规模的正定网格拟合并容许坏样本任意集中，等距时间格后段每整数 O(N³q²) 位操作及 O(N²q) 位内存，N=Tℓ。</p>
+<h2>Assumptions</h2><p class="plain">沿用原圆弦稿受损复谱模型，L=log X，ℓ=ceil(log₂X)，q=ℓ+ceil(X/T)，同一有符号计重复表，未配支撑合计≤cTL，η≤exp[−C1(L+X/T)]，C0√(X/L)≤T≤X。对网格伪值的独立模型另按§3约束。</p>
+<h2>Basis and argument</h2><p class="plain"># 共同读数与网格判决的复审及加强
+
+复核 规模稿、网格稿 以及 圆弦稿。以下只作数学与算法复核，§1.4 的小算例在本地核对，未用高表试译。
+
+**判断。** 两稿的核心结论通过。需保留三项不同的承诺。第一，坐标损伤附着在同一张表上，不能在每次平移时另换一组坏根。第二，规模稿 (15) 的中心本身只服务后段。第三，网格稿 (3) 允许个别点值完全伪造，这比每个点均有给定的绝对精度多一层假设变化，须有单独的坏点转移证明。
+
+本文另得以下加强。参数 $X,T,L,\ell,q,w$ 沿用规模稿，记 $N=T\ell$，取整数标尺，均在 $X$ 充分大、固定常数按序选取的范围。位复杂度用普通整数乘除计。
+
+* §2 将 (15) 的中心延至负时间和零附近，**首段和后段可共用一份同型谱矩表**，共 $O(N)$ 个读数，各 $O(q)$ 位。若允许直接读取有限观测表的指数和，§4 的等距时间格更简便。
+* §3 用 $O(N)$ 个未知量的一次正定求解替换网格稿的多项式线性规划。保留任意位置的正比例伪值，兼容带阻尼及窄带两种承诺，可去掉输入网格的最小间距。使用每个坏点各自的圆盘因子，交叉检验只需真实比较乘子一边。
+* §§4–5 给出一套较低成本的后段算法。只在 $j/T$ 取一次 $O(N)$ 个有限表读数，前缀每个新原子只更新 $O(q)$ 个格点。以后每个整数可在 $O(N^3q^2)$ 位操作及 $O(N^2q)$ 位存储内完成，含平移、校准、拟合。消元也只需 $O(q)$ 工作位。首段判决本身沿用既有多项式界，未归入这个较小的成本估计。
+
+§§2、4 的共同输入承诺均为圆弦稿 (1)。双侧真表到高度 $T$，观测副本总数 $O(TL)$，未配真、观测支撑数之和 $\le cTL$，匹配误差 $\eta\le e^{-C_1(L+X/T)}$，$C_0\sqrt{X/L}\le T\le X$。允许增大固定的 $C_0,C_1$ 和缩小 $c$。两种读数均只对同一份已裁剪的观测表生成一次。所用真表解析事实与首段定理沿用上游，新增论证不依赖网格稿引用的通用 LP 复杂度定理。
+
+## 1　原稿独审
+
+### 1.1　规模稿的比较解、字典及公共校准
+
+以 $h=\log n,\ H=32Tq$。因首段交接，$h\ge L/2000$，$w\le h/16$。相位是 $e^{it(s-u)}$，故计算稀疏干扰时要投影到 $-\Re z$。正时间的几何密度确为
+$$
+      g(s)=e^{s/2}+e^{-s/2}-e^{-s/2}/(1-e^{-2s})
+$$
+见 位复杂度复核 (1)。以 $g(s)ds-D_{\rm obs}(s)ds$ 扣旧原子，训练端只剩观测残差，目标端仍有真信号。支撑越过未来标签的原始矩本身没有被当作算术真值。
+
+规模稿 (2)–(3) 的加权后设计行在 $A$ 块是 $-u_x(1+l)e^{ilx/H}$，在 $B$ 块是 $(1+l)(1+j-n)e^{i(l/H+\nu_j)x}$。中心约束行只作用在 $A$ 块。故中心读数对 $d_\star$ 的系数为零，$G_{\star,x}$ 应含 $-\overline{u_x}$，$B(iH)$ 所乘核的自变量是 $iH-x$。原式均相符。双下标分解省去未知数的显式形成，仍有求和与组装成本。
+
+规模稿 (4)–(13) 中低频阈值 $u/H$ 先给 $F$ 的系数总模 $O((1+u)^2)$，与 $A_0$ 相乘时用非负频率性，故乘积是 $O((1+u)^3)$。二倍分带可用指数 4 作权。网格 $H\omega=32q^2$，第一块的标签计数为 $O(1+D\sqrt u)$，其他整块合计 $O(Du/q)$，重复标签计入。$K_s$ 的低频平顶和次数分别由 $13s-12(s-1)&gt;s$ 及 $13s+12(s-1)&lt;25s$ 得到，$64s$ 点无混叠。实轴误差按实参数积分余项估计。中心值另用 $\sqrt{H\xi}$ 坐标下的加权 Lipschitz 估计，不要求实轴误差外推至 $iH$。在共同归一化后，$A_0$ 的模及坏段抑制仍有余量。加权平方和给 $9/2$ 次增长，乘 $F$ 多 2 次，七次弧因子足够。§8 的数值选择也闭合。例如
+$$
+  2\left(2^{-8}+\int_1^\infty(1+\sqrt x)^{-8}dx\right)&lt;0.0138,
+ \qquad 78\log2-65536/(256\pi)&lt;-27 .
+$$
+故首个不等式所用的 $1/64$ 和最后的 $1/100$ 均有余量。
+
+一段的扩段预先固定，未配点在整段有公共底。把所有底同除 $e^{h/(8q)}$ 后，它们处在闭单位盘内。生成函数分子由前 $q$ 项决定，行绝对和至多 $2^q$，逆分母系数至 $2q$ 项至多 $\binom{3q}q$。恢复尺度只乘至多 $n^{1/4}$。故公共 $b^*$ 的 $\ell^1$ 界为 $e^{10q}$，即使某些底重合或某些系数为零也成立。对拟合后的整段残差再应用同一个递推一次，得到 (14) 之后的 $e^{27q}\epsilon$。各段总未知量 $O(N)$ 由 $b_0q=O(N)$ 得出。每段训练的内部行数仍可能为 $O(q^2)$。
+
+### 1.2　共同读数、积分及有理精度
+
+(15)–(16) 用的是周期 $2w$ 的 Fourier 系数。积分权里的正号抵消读数里的负号，$1/(2w)$ 仅出现一次。两边的拼接权在实际用到的支撑上相加为 1，交叠时 $W(s-c)$ 无零。对任意有限复测度，应先展开积分权，再与窗乘测度配对。该 Fourier 级数由 (17) 绝对一致收敛。分片延拓用半径 $w/8$，两窗比的单次幂模至多 $145/15&lt;10$，拼接因子模至多 $4\cdot20^m$。所以 $8192$ 足够。$|j|&gt;Tw/4$ 时频差至少 $(\pi-2)|j|/w$。缩弦两种选择的最小差也超过 $|j|/w$。只需在积分权上分部积分，完全不必控制观测谱自身的 Fourier 尾。
+
+选用 §5.3 的端部拼接时，总权未达到 1 的地方对每个训练窗都有 $|s-u|\ge w/2$，故损失至多 $X^{O(1)}(3/4)^m$。这一版本的原型测试依赖 $n$，不能用于断言全体 $n$ 都只访问同一套原型测试。反过来，§5.1 的共同中心并不必是某个指定 $n$ 的原型平移。
+
+在 §6.2 的分段积分中，$4^m(3/4)^{100m}$ 是逆分母尾界，与其余指数 Taylor 所取的 $e^{-100m}$ 属于不同的界。前者约为 $e^{-27.38m}$，因 $M$ 可以在 $D_1$ 后取大而足够。先按实支撑上的窗和拼接权模不超过 1 估计这次替换，再作多项式展开即可。§7.1 可按原文增大截断倍数。$R_{a,I}$ 采纳已经量化的一套矩，误差要对整函数值估一次，再对该套有限数据做 Taylor 展开。若误把输入精度 $2^{-10m}$ 逐系数放大 $e^{16m}$，将得不到所需误差。
+
+§7.2 积分平均下的递推只用线性和三角不等式。截断 $\|b\|_2&gt;2^{20q}$ 不伤好段。坏段允许 $e^{Dq}$ 的 $U_I$，比较乘子已压到 $e^{-13Dq}$，罚项可吸收。§7.3 的平均模方可以直接用弦上调和测度密度 $\le1/(\pi H)$ 和 Jensen。短弦时 $T/(\pi H\omega_g)\le (1/8-\delta)^{-1}&lt;9$，因此原文的 $\log 3$ 正确。积分矩阵宜按有理多项式的精确内积形成，任意逐项扰动 Gram 矩阵须另证正定。§6–7 给出的宽松位操作界可用，分母 $O(q\log(2q))$ 位及各片单独舍入均已计及。输入为任意长有理串时另计读取与统一舍入。
+
+### 1.3　网格稿
+
+圆弧参数 $z=d(1+i(d/H)s)/(1-(2+i d/H)s)$ 从 $d$ 沿大圆弧到 $-d$。其 Möbius 比值为 $(1+i d/H)s/(1-s)$，故弧对应 $\arctan(d/H)$，中心对应两倍该角。弦的调和测度恰为 (14)。公共分母参数化后，其根未落入指定细网的危险邻域。特别是 $Q_0$ 的最小模至少 $(d/H)/3$，另外每项最小模至少 $2r(d/H)/3$，斜率至多 $6T$。网格稿 §4 的分母比与分子模型比较可同时使用。
+
+(9) 的逐因子估计在 $\Im z\ge-r$ 成立，归一代价取决于坏点数，和坏点聚集无关。$|z|\le8H$ 上的指数增长以 $8HB\ell$ 控制，$J_0$ 中的 32 乘 $\log 2$ 有充分余量。真多项式可行点的系数无须已知。交叉检验在每个样本消去 $y_i$，所以原 LP 无需限制伪值大小。插值的首个右邻距离也受 $D/\ell$ 控制，$r/16$ 的缓冲足以容纳全部 $m$ 个点，余项的 $1/7$ 正确。中心的 LP 分离对一般标签大于 $1/2$，对素数与非素数两类至少 $2/5$，均够用。§7 的 (15) 用支撑数而非副本数，单个投影至多覆盖 $1+2R_0\ell$ 个点，且投影中心为 $-\Re z$。此处必须先确定误差指数，再定窗的幂次，再选最小高度与容许比例。
+
+两套复杂度结论都以标尺 $X$ 计。单凭匹配承诺不能控制输入有理数串的长度。LP 的数值输入若任意长，应同时计入总位长。后文另给不依赖通用 LP 算法的实现。
+
+### 1.4　局部数值复算
+
+独立按列作复内积，用直接指数和检验再现式。规模稿 §9.1 的 Gram 与中心误差分别为 $1.37\cdot10^{-12}$ 和 $2.19\cdot10^{-14}$ 以内，§9.2 三个阶数的最大误差分别小于 $5.4,11.8,23.6$ 乘 $10^{-15}$。再取 $\Phi(t)=\sum_{k=9}^{17}\binom{17}k t^k(1-t)^{17-k}$，逐频显式相乘，不化为 Dirichlet 核。用步长 $2^{-13}$，§9.3 四个截断误差为 $0.01907823,0.0001081886,1.84347\cdot10^{-7},1.88413\cdot10^{-10}$。§9.4 的最大逐点误差 $1.81649\cdot10^{-10}$ 以内，两个平均模方分别为 $0.0682345247844571$ 与 $0.0682345248566127$。这些实验仅检查小例代数。
+
+## 2　同一套窗矩覆盖两段
+
+允许扩充规模稿 (15) 的中心集合，令
+$$
+        c=bw/2,\qquad -4\cdot10^6\le b\le 4\cdot10^6+1 ,
+       \qquad |j|\le\lfloor Tw/4\rfloor .
+$$
+仍取同一个 $m,w$ 和相同的 $2^{-10m}$ 绝对精度。对所有中心只读有限观测表的窗矩，不把这些中心作为算术真值测试。后段可完全沿用原法。以下说明首段也不再需要原表。负中心与零附近的中心不能在无对称承诺时直接删去。
+
+取 首段稿 §1 的 $D_0\asymp L/1000$，$|u|\le8D_0$，核为
+$$
+       \theta(y/D_0)\,G_0(y),\qquad
+       G_0(y)=e^{-Ty^2/D_0}\operatorname{sinc}^{200}(Ty/1600).
+$$
+对 $|c|\le\ell$ 取规模稿 §5.1 的双边拼接权 $\chi_c$。总权至多 1，在 $|s|\le\ell/2$ 等于 1。以 $\sum_c\chi_c(s)G_0(s-u)$ 代替真平移核，配对 $D_{\rm obs}(s)ds$ 只付 $X^{O(1)}e^{-TD_0/4}$，因为两式有差处 $|s-u|\ge D_0/2$，且两者的支撑均在 $[-2\ell,2\ell]$ 内。此步避开首段截断 $\theta$ 只有有限阶光滑的问题。
+
+$G_0(y)$ 是一个概率分布的特征函数。均匀项的和支撑在 $[-T/8,T/8]$，正态项方差 $2T/D_0$，故去掉总频率模超过 $T/4$ 的部分，另付 $X^{O(1)}e^{-cTD_0}$。对留下的每个单频 $e^{ix(s-u)}$，用规模稿 (16) 并把积分权换为 $\chi_c(s)/W(s-c)$。这只从 (17) 去掉一个窗分子，分片导数、频差与量化界仍然成立。对概率分布积分后得到同样误差。算法实际可直接把已知 $G_0(s-u)$ 放入有限积分，忽略频率截断。两者之差计入读数和逆窗因子后不超过
+$$
+      X^{O(1)}(16/7)^m e^{-cTD_0}.
+$$
+因 $m=O(q)$，选 $C_0$ 足够大使 $m/(TD_0)$ 足够小即可。已知的有限积分由规模稿 §6.2 的幂级数和分片法作多项式位运算，Gaussian 与 sinc 均整，参数在所用支撑上为 $O(T\ell)$，可在零点直接用级数。Gamma 项仍用完整双侧公式独立计算。
+
+因此这份扩充表对于每个首段矩阵元素均有任意预定固定负幂精度，足以套用 首段判决 (6)。它给出一套单一类型的共同读数。若不要求同型，也可直接把仅依赖 $i-j$ 的首段 $O(N)$ 个 Toeplitz 读数附在原 (15) 上。两者的原始样本数同阶。
+
+## 3　稠密网格可用线性规模的正定系统
+
+这里给网格稿另一版判决，后面也用于成本估计。设定沿用网格稿 §§1–2，最大间距写作 $D_g/\ell$，点数仍至多 $C_g T\ell$。**无须最小间距**。取 $A\ge10^4B_1$ 固定整数，$H=ATq$，$d=T/64$。以下参数只依赖固定常数。结论对 $a_0\in\{0,1,-1\}$ 及 $a_0=1$ 与 $a_0\in[0,1/2]$ 的区分均适用。
+
+### 3.1　先固定总带宽
+
+令 $\tau=1/(128D_g)$，$R$ 为充分大的固定整数，$\beta=100R/\tau$，$r_g=\beta q/\ell$。下文先取有理的固定间距上界。记 $P_0$ 为 $P$ 留下 $\xi_j\le \tau\ell$ 的部分。有阻尼时增大 $C_b$，使
+$$
+               \sup_{\mathbb R}|P-P_0|\le e^{-50Rq}
+$$
+由 $B_1X^B e^{-b\tau\ell}$ 即得。窄带时两者相同。把输入中模超过 $X^{B+1}$ 的 $y_i$ 置零。这不会损伤好样本。增大读数精度常数使好样本对 $P_0$ 的误差小于 $e^{-40Rq}$。记坏样本数至多 $\epsilon_0 C_g N$。
+
+写 $Z=e^{iz/H},\ \rho=e^{-r_g/H}$，构造仅用于证明的函数
+$$
+ U_*(Z)=\prod_{i\ {\rm bad}}
+       \frac{\rho(1-e^{-it_i/H}Z)}
+            {1-\rho^2e^{-it_i/H}Z}.
+$$
+因 $|1-\rho^2 W|^2-\rho^2|1-W|^2=(1-\rho^2)(1-\rho^2|W|^2)$，在 $|Z|\le e^{r_g/H}$ 每项模至多 1。在 $Z=e^{-1}$，分母模至多 $|1-W|(1+2r_g/(H(e-1)))$，故每项模至少 $e^{-3r_g/H}$。取 $3\beta\epsilon_0 C_g/A\le\log2$，乘积的中心模至少 $1/2$。按 $Z$ 截到
+$$
+                         J=\lceil40RqH/r_g\rceil
+$$
+后，单位圆盘上的尾至多 $e^{-40Rq}/(1-e^{-r_g/H})\le e^{-39Rq}$。除以截断在 $e^{-1}$ 的值，记所得指数多项式为 $U_0(z)$。其中心值为 1，闭上半平面模至多 3，坏点处模至多 $e^{-38Rq}$，每个系数模至多 3。最高频率 $\le40Rq/r_g+1/H\le\tau\ell$。因此比较对 $U_0,V_0=U_0P_0$ 的频率都在 $[0,2\tau\ell]$。
+
+### 3.2　字典与有理最小二乘
+
+用规模稿 §3 的分块方法，宽 $\omega=q/T$。增大 $C_0$ 使 $\omega\le\tau\ell$，于是补满后最高频率 $\le3\tau\ell$。记 $p=B+3$。对比较对的任一分量，低频 $\xi\le u/H$ 的系数总模至多 $C(1+u)^{B+1}$。这是因为 $P_0$ 在 $u\le H$ 时项数不超过 $1+2nu/H$，在 $u&gt;H$ 时不超过 $1+X^B$，而 $U_0$ 至多 $1+u$ 项。因此
+$$
+                   \sum_\xi |c_\xi|(1+H\xi)^{-p}\le C .
+$$
+以下 $C$ 可以依赖 $A,B,B_1,D_g,C_g$，但与 $R$ 无关。
+
+为明确字典与符号，取 $s=100Rq,\ h_0=p+2$。每块用 $8(h_0+1)s$ 个等角点和规模稿 (5) 的 $\sin^2$ 频率。再现核改为
+$$
+ \left(\sum_{|k|\le(h_0+1)s}e^{ikv}\right)
+   \left|s^{-1}\sum_{j=0}^{s-1}e^{ijv}\right|^{2h_0}.
+$$
+次数 $\le(2h_0+1)s$，在 $|k|\le s$ 上系数为 1。其归一化节点权 $w_v$ 满足
+$\sum_v|w_v|(1+s d_v)^{2p+1}\le C$，因 $2h_0-(2p+1)=3$。实弦 $|x|\le T$ 上每个单频的再现误差至多 $C(eq/s)^s$。若 $t=\sqrt{H\xi}$，则 $|t-t_v|\le\sqrt A qd_v/2$。与规模稿 (9)–(10) 相同，运用
+$$
+   1+t\le (1+t_v)(1+|t-t_v|),\qquad
+          |(e^{-t^2})&#x27;|\le C(1+t)^{-2p}
+$$
+得替换后的加权绝对和至多 $C$，中心改变量至多 $C/R$。选 $R$ 充分大，压缩后的两份比较解同除第一份的中心值。这样中心精确归一，在全部样本处的交叉残差仍至多 $e^{-30Rq}$。此处用到伪值已裁剪，且全体实轴系数总模仅为 $X$ 的固定次幂。
+
+记字典为 $\xi_k&#x27;$，设 $U,V$ 分别有系数 $(1+H\xi&#x27;_k)^p a_k,(1+H\xi&#x27;_k)^p b_k$。最小化
+$$
+  \|a\|_2^2+\|b\|_2^2+
+       2^{24Rq}\left(|U(iH)-1|^2+
+                    \sum_i|V(t_i)-y_iU(t_i)|^2\right).             \tag{A}
+$$
+总列数 $O_R(N+q)=O_R(N)$。由比较对，有界目标值总可达到，界与 $R$ 无关。实际可把行舍入至 $2^{-C_R q}$ 后求一个目标值离最优值至多 1 的解。记解所定义的精确频率函数仍为 $U,V$。由于正则项先控制了解范数，代回原行只损失 $o(1)$ 的目标值，所有样本残差以及中心归一误差均至多 $e^{-8Rq}$。
+
+### 3.3　所有点同时插值
+
+考虑
+$$
+                    F=U_0(V-UP_0).
+$$
+在好点用观测精度，在坏点用 $U_0$ 的小量，均得 $|F(t_i)|\le e^{-7Rq}$。这里用 $U_0$ 而非仅看 $V-UP_0$ 至关重要。所得 $F$ 最高频率至多 $5\tau\ell$，系数总模至多 $X^{C&#x27;}$，其中幂次 $C&#x27;$ 可取与 $R$ 无关。确实字典项数和 $(1+H\xi&#x27;_k)^p$ 都有这样的界。
+
+从首点起，每次选右侧首个相距至少 $D_g/\ell$ 的点，直到不能再选。所得间距在 $[D_g/\ell,2D_g/\ell]$，末端损失小于 $D_g/\ell$。任意 $x\in[-d,d]$，向右取 $m_1=Rq$ 个邻点。增大 $C_0$ 使 $2D_g m_1/\ell\le T/128$，则这些点全部存在，距离不超过 $2D_g m_1/\ell$。Lagrange 权绝对和至多 $(4e)^{m_1}$，由相邻间距下界和阶乘估计即得。余项用实变量插值公式，对复误差旋转后取实部，得
+$$
+   |F(x)|\le (4e)^{m_1}e^{-7Rq}
+                  +X^{C&#x27;}(10e/128)^{m_1}
+                 \le e^{-Rq}.
+$$
+最后一步取 $R$ 足够大。稀疏化只在此处证明用，未要求原始输入的坏点比例在稀疏化后不变。
+
+字典在 $H\xi_k&#x27;\le u$ 的标签数至多 $C R(1+u)$，由首块二次加密和后续整块计数得出。故在 $y&gt;0$，
+$$
+   |U|+|V|\le C\sqrt R(1+H/y)^{p+1/2},\qquad
+             |P_0|\le C(1+H/y)^B .
+$$
+前者用正则项与 Cauchy，后者用低频计数。用网格稿的弧与中心调和测度 (14)，给 $F$ 乘 $((z^2-d^2)/H^2)^{p+B+1}$，弧上至多 $C\sqrt R$。故
+$$
+                |F(iH)|\le C\sqrt R\, e^{-R/(512A)} .
+$$
+取固定 $R$ 大到右边低于 $1/100$，就有 $V(iH)$ 距真首项小于 $1/20$，因为 $U_0(iH)=1$，$U(iH)$ 接近 1，$|P_0(iH)-a_0|\le B_1 n/(H-1)$。这给出与网格稿同阶的判决。全过程先按固定 $A,B,B_1,D_g,C_g$ 取 $R$，再选 $\beta$、容错比例、读数与阻尼常数及 $C_0$。若固定间距上界不是有理数，也可只在证法中把 $\tau$ 略放宽到 $1/(120D_g)$ 并取稍大的有理间距上界，插值余项仍有指数余量。
+
+## 4　等距时间格同时处理两段，旧原子逐个入格
+
+下面改用另一种读数。它来自同一有限观测表，并不假定只在原文测试列表内取值。取
+$$
+       s_j=j/T,\qquad |j|\le 2N,\qquad
+                    d_j=D_{\rm obs}(s_j)
+                       =\sum_{\tilde z}e^{i\tilde z s_j}.          \tag{B}
+$$
+先按圆弦稿裁去过界观测副本。所有 $d_j$ 模均为 $X^{O(1)}$。每个只取 $O(q)$ 位，任意舍入误差只需小于 $2^{-Cq}$，$C$ 为适当固定常数。这些数本身不用作完整显式公式的测试，尤其不能把未截断无限零点和代入 (B)。
+
+### 4.1　等距求积
+
+对紧支 $C^2$ 函数 $f$，有
+$$
+       \frac1T\sum_{j\in\mathbb Z}f(j/T)-\int_{\mathbb R}f
+             =\sum_{b\ne0}\widehat f(2\pi bT).                    \tag{C}
+$$
+把 $f$ 按 $1/T$ 周期相加后在零点展开 Fourier 级数即可，两次分部积分保证绝对收敛。
+
+首段只对 $f(s)=G(s-u)D_{\rm obs}(s)$ 作 (C)，$G$ 是 §2 的真截断核。对整数 $b\ne0$，每个副本的移频满足 $|\Re(2\pi bT+\tilde z)|\ge4|b|T$，$|\Im\tilde z|\le1$。用 §2 的 sinc 概率测度，完整 Gaussian 变换在这些点的模至多 $X^{O(1)}e^{-c b^2TD_0}$。核截断余项及其二阶导数乘 $e^{|y|}$ 的积分至多 $X^{O(1)}e^{-cTD_0}$，因为其支撑有 $|y|\ge D_0/2$，Gaussian 吸收该权及微分出现的多项式。对该余项两次分部积分，得到额外 $O((bT)^{-2})$。平移因子的模与观测表长度至多再乘 $X^{O(1)}$。故首段的求积总误差为 $X^{O(1)}e^{-cTD_0}$，量化另加 $X^{O(1)}2^{-Cq}$。首段 $O(N)$ 个对角值都由 (B) 确定，足够用于已有首段判决。完整 Gamma 项继续独立计算，不对其在原点的奇异表示直接用 (C)。
+
+对后段设
+$$
+      f_{u,t}(s)=W(s-u)e^{it(s-u)},\qquad |t|\le T/2 .
+$$
+在窗内，Leibniz 公式给
+$$
+ \big|W^{(k)}(y)\big|\le (4m/w)^k,\qquad
+ \big|f_{u,t}^{(k)}(s)\big|\le (|t|+4m/w)^k,\qquad 0\le k\le m.
+$$
+确实，对两个幂分别微分 $a,k-a$ 次后，剩余因子可提取 $(1-y^2/w^2)^{m-k}$，再余下 $k$ 个模至多 2 的因子。对 $k=m$ 理解为分片导数。取 $4m/w\le T/8$。在目标和训练支撑上 $s\ge3w$，故几何密度 $g$ 在半径 $w$ 的圆盘内解析且模至多 $X^{O(1)}$，至 $m$ 阶导数模至多 $X^{O(1)}(m/w)^k$。观测指数和的对应导数至多 $X^{O(1)}(T+2)^k$。因此 $f_{u,t}(g-D_{\rm obs})$ 的 $m$ 阶导数的积分模界可取 $X^{O(1)}(2T)^m$，支撑外置零。用 (C) 并分部积分 $m$ 次，得
+$$
+ \left|\int f_{u,t}(s)(g(s)-D_{\rm obs}(s))\,ds
+         -\frac1T\sum_{s_j\ge w} f_{u,t}(s_j)(g(s_j)-d_j)\right|
+                          \le X^{O(1)}\pi^{-m} .                   \tag{D}
+$$
+所有非零项均在 (B) 的范围内。注意几何项只用于 $s_j\ge w$。
+
+### 4.2　前缀原子
+
+对实数 $x=\log a$，$2\le a\le2X$，令 $b=\lfloor Tx\rfloor,\ \theta=Tx-b$。取 $p_1=\lfloor(m-1)/2\rfloor$，在相对节点 $i=-p_1+1,\ldots,p_1$ 上作 Lagrange 插值，记权为 $L_i(\theta)$。则 $|L_i(\theta)|\le1$。确实
+$$
+ L_0(\theta)=(1-\theta/p_1)\prod_{v=1}^{p_1-1}(1-\theta^2/v^2),
+ \qquad
+ \left|\frac{L_{-a&#x27;}(\theta)}{L_0(\theta)}\right|
+ =\frac{\theta}{\theta+a&#x27;}\frac{(p_1-1)!\,p_1!}
+                   {(p_1-1-a&#x27;)!\,(p_1+a&#x27;)!}\le1
+$$
+对 $1\le a&#x27;&lt;p_1$ 成立，端点取连续值，正半边由反射得到。$2p_1\le m-1$，所以即便节点跨过窗边缘，仍可用实变量插值余项。距离乘积至多 $(p_1!)^2/T^{2p_1}$，从而
+$$
+ \left| f_{u,t}(x)-\sum_i L_i(\theta)f_{u,t}(s_{b+i})\right|
+               \le (5/8)^{2p_1}/\binom{2p_1}{p_1}.                \tag{E}
+$$
+复误差同样先旋转取实部。实际以二进近似 $\hat x$ 代替 $x$，求 $\lfloor T\hat x\rfloor$ 即可，不需要确定超越数所在的精确格子。先按 $\hat x$ 用 (E)，再用 $5T|\hat x-x|/8$ 估计位移。增大 $C_0$ 使 $p_1/T\le\ell/8$，所有更新落在 $|j|\le2N$ 内。
+
+初始格权为 $T^{-1}(g(s_j)-d_j)$ 在 $s_j\ge w$ 上的值，其余为零。每知一个新原子 $a$，把 $\Lambda(a)L_i(\theta)/\sqrt a$ 从第 $b+i$ 项扣去。已知素底按幂登记，非素数幂无操作。令当前格权为 $c_j^{(n)}$，含全部 $a&lt;n$ 的扣除。则 (D)–(E) 同时证明
+$$
+      R_a(t)=\sum_{|j|\le2N}c_j^{(n)}
+                  W(s_j-u_a)e^{it(s_j-u_a)}                       \tag{F}
+$$
+以 $X^{O(1)}(\pi^{-m}+(5/8)^{m-2}+2^{-Cq})$ 精度给出训练残差及目标未校准读数。这里重新以 $a$ 表示平移编号，使用 $m=\lceil Mq\rceil$。对任一给定的局部误差指数，先增大 $M,C$，再增大 $C_0$ 即可。格权量化误差按实际更新次数累加，最多 $2X$ 次，不会因逐标签判决而指数增长。推理使用归纳已判标签完全正确，上一轮实值估计没有再作为新原子振幅。
+
+这一方案把算术原子分配到邻近格点，只在测试后保证误差。既未要求离散测度逼近原子测度的总变差，也未将 (C) 直接用于原子。
+
+### 4.3　确定性衔接
+
+对网格稿 §7 的 $t_s=s/\ell$，$|s|\le\lfloor N/20\rfloor$，用 (F) 后照常校准即可。逐点独立求解已足以保持多项式工作量。为了同时保留后段 $O(N)$ 个未知量，可以先按圆弦稿的 $[-T/2,T/2]$ 分段，将样本交给其所在段，边界点单归一侧，空段不解。各非空段的拟合 (14) 用该段实际样本数作分母。每段至多 $1+r\ell=O(q)$ 个样本。坏样本总数至多
+$$
+          \frac{4k}{q}(1+r\ell)=O_M(k),
+$$
+缩小 $k/(TL)$ 即可达到 §3 的预算。所有好段的误差估计沿用 §1.1。因 §3 的网格判决只需要每个好点的精度，不需在好段上另证一致插值。取 $B=B_1=2$，$\tau=1/128$，$w=\ell/10^6$，满足无阻尼窄带要求。先定 §3 全部常数，再定局部精度和 $M$，最后定高度、原始位数及比例，常数选择没有环路。
+
+## 5　有理消元的工作位可与输入位同阶
+
+### 5.1　带显式正则项的消元引理
+
+设 $v\le X^{O(1)}$，复 Hermitian 矩阵 $A\ge I$，$\|A\|+\|b\|\le 2^{Cq}$，各项可按 $O(q)$ 位给出。对于固定 $C&#x27;&gt;0$，可在 $O(v^3 q^2)$ 位操作和 $O(v^2 q)$ 位存储内求 $A x=b$ 的误差至多 $2^{-C&#x27; q}$ 的解。此处 $q\ge\lg X$。下面给出实际舍入方法，不依赖高维系统的精确有理最小点。
+
+取网距 $\Delta=2^{-C&#x27;&#x27;q}$，将初值一并舍入到此网格。每步按当前首元对剩余矩阵和右端作精确 Schur 更新，各个元素再舍入到格上，保持 Hermitian。一个元素的计算只需常数次乘法、减法与除以实主元，乘除中临时使用常数倍位长。每次更新误差可看作对原始矩阵和右端**尚未消去的尾块**分别加上同样的误差。因为先前消去的块、交叉块、先前的右端都未改变，尾块加法与先前的 Schur 更新交换。归纳可得，所有保存的主元行及右端行恰是某一对
+$$
+                  A&#x27;=A+E,\qquad b&#x27;=b+f,\qquad
+                    \|E\|+\|f\|\le 8v^2\Delta
+$$
+的精确消元结果。每一中途前缀也成立，故每步可用 $A&#x27;\ge I/2$，所有主元至少 $1/2$。全部 Schur 补上界不超过 $\|A&#x27;\|$，右端用
+$b&#x27;_{\rm tail}-A&#x27;_{21}(A&#x27;_{11})^{-1}b&#x27;_{\rm head}$ 界为 $(1+2\|A&#x27;\|)\|b&#x27;\|$。故保存行及消元乘子均只有 $O(q)$ 整数位。
+
+回代时对已舍入分量作精确点积，再将本次商舍入至格上。设第二次舍入后的向量为 $\hat x$，写 $A&#x27;=LU$，$L$ 为单位下三角。所得上三角方程第 $i$ 行残差模至多 $2|U_{ii}|\Delta$。于是
+$$
+           \|A&#x27;\hat x-b&#x27;\|\le 2\|L\|\sqrt v \,\|A&#x27;\|\Delta,
+             \qquad \|L\|\le 1+2v\|A&#x27;\|.
+$$
+同一论证对任一已回代尾段成立，把该尾段视作相应的 Schur 系统，故中途的每个分量也至多 $2^{O(q)}$，精确点积的积累只多 $O(\log v)$ 位。最后由 $\|(A&#x27;)^{-1}\|\le2$、$x=A^{-1}b$ 比较原解与近似解，选足够大 $C&#x27;&#x27;$ 即得所需误差。普通整数运算给出所列成本。
+
+应用时，局部正则式先整体乘 $\epsilon^{-2}$，全局用 (A) 本身。两式的正则项均为单位阵，行按所需精度先取二进数。每个有理系统可从二进行精确形成，段内平均最多保留一个样本数分母，乘以段内样本数后正下界仍成立。坏样本已限幅，未校准量由 (F) 统一控制，系统和右端的范数均 $\le2^{O(q)}$。局部解误差只乘已知读数的多项式因子，故可取小于训练噪声。全局可用目标差
+$$
+          \mathcal J(\hat x)-\mathcal J(x)
+                         =(\hat x-x)^* A(\hat x-x)
+$$
+压到 1 以内。该证明给近似有理解的精度，不声称原系统精确解的有理分母只有 $O(q)$ 位。
+
+### 5.2　操作量
+
+以下“算术”均用 $O(q)$ 位，单次按 $O(q^2)$ 位操作计。输入为已按统一精度给出的表。若初始有理数另有较长的分子分母，先计读取和统一舍入，不能把长输入的代价隐去。
+
+* (B) 由每根分别计算 $e^{\pm i\tilde z/T}$ 再连续乘幂，用 $O(N^2+Nq)$ 次算术。每根至 $2N$ 次的精确幂至多 $e^{2\ell}$，逐步误差只付多项式因子。若 (B) 已作为输入，直接省去。已知几何项 $O(Nq)$ 次可制表。
+* 每个原子更新 $O(q)$ 个位置。用 Lagrange 乘积直接算每个权，共 $O(q^2)$ 次算术。任意部分乘积均有 $2^{O(q)}$ 界，因为每侧的距离分母依次至少为 $1,2,\ldots$，每个因子模至多 $1+2p_1/|i-j|$，单侧全乘不超过 $\binom{4p_1}{2p_1}$。故部分乘积和舍入传播不需要 $q\log q$ 位。分母都为非零整数，不除以 $\theta-i$。
+* 对每个 $u_a,s_j$，先形成窗值并算一步相位 $e^{i(s_j-u_a)/\ell}$，沿正负 $s$ 分别连续递推，得到 (F)。全体平移与样本共 $O(Nq(q+N))=O(N^2q)$ 次算术。窗幂用直接连乘也在此预算。窗边界可把 $1-(s_j-u_a)^2/w^2$ 截在 $[0,1]$ 后再乘幂，位移放大至多多项式。每个校准采样行按 $q$ 项，样本总数 $O(N)$，滑动和组装按规模稿 §6.1，共 $O(Nq^2)$ 次。段数 $O(N/q)$，局部消元同阶。
+* 字典指数矩阵有 $O(N^2)$ 个元素，直接制表 $O(N^2q)$ 次算术。其相位可先按 $2\pi$ 约化到有界区间，允许取近邻商，无须精确判断最接近的整数。中心实指数若 $H\xi$ 大于所需精度常数倍 $q$ 便置零，临界处留一倍缓冲，否则用 $O(q)$ 项级数。其余有界参数的指数、三角函数、平方根和缩放到 $[1,2]$ 的对数也只需 $O(q)$ 次算术，例如对数用 $(x-1)/(x+1)$ 的奇次级数，$\pi$ 可用反正切加法公式和收敛级数。以递推生成 Taylor 项并每步舍入，传播因子至多 $e^{O(q)}$，额外固定倍工作位足够。乘权与罚项也只付 $2^{O(q)}$。
+* (A) 的稠密组装和消元共 $O(N^3)$ 次算术。所有局部量可按段或按整数释放。因 $q\ll N$，总计每个整数 $O(N^3q^2)$ 位操作，保留 $O(N^2q)$ 位。全部后段含等距谱预处理和首段原子入格，可取 $O(XN^3q^2)$ 位操作。首段自身的矩阵判决另计。这个粗界允许精度常数很大，未宣称达到了可现实运行的规模。
+
+**可选的平移加速。** 对 §4.3 的等距调制，(F) 先提出 $e^{-isu_a/\ell}$，剩余相位
+$$
+             e^{isj/N}=e^{is^2/(2N)}e^{ij^2/(2N)}
+                                      e^{-i(s-j)^2/(2N)}
+$$
+把每个平移化为一次长度 $O(N)$ 的卷积。补零至足够的二幂，二分 Fourier 蝶形共 $O(N\log N)$ 次算术。预存二次相位可用相邻比值的等比递推，单位根也可由一个角递推。误差仅付多项式因子，因为每层的最大行绝对和至多 3，只有 $O(\log N)$ 层，逐点乘积的两个输入均为 $X^{O(1)}$。窗幂用平方连乘至多 $O(\log q)$ 步，每个平移的提出因子从单个相位起递推。故已有格权时，全部 (F) 的成本可单独降至 $O(Nq\log N)$ 次算术，精度阶不变。此改动不减少全局稠密求解的上界。
+
+## 6　模型边界
+
+(15) 的扩充版与 (B) 是两种不同的输入接口，各自足够，不要求同时输入。二者都允许在独立读数上发生足够小的绝对误差，但错误谱项仍来自同一张表，算法也不验证这种承诺。若直接向 (B) 任意篡改正比例的时间样本，(C) 的加权和一般会在所有调制频率上受影响，不能把 §3 的坏网格结论直接移到这一层。§3 的伪值许可只适用于已形成的调制样本。全部结论针对受损复谱下的算术标签解码，未引入实高度无条件替代，也没有推出偶数表示的存在性。</p>
+<h2>Limitations</h2><p class="plain">内部独立复核及复杂度加强。首段判决只沿用原多项式界，不计入较小后段成本。正比例伪值许可只针对已形成的调制网格，不直接适用于有限表时间样本。未运行高表或证明一般 Goldbach。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-size-spectrum-chord-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-size-spectrum-chord-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-radial-scaling-family-spectral-error-separation/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-radial-scaling-family-spectral-error-separation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:45:45Z">2026-12-28T09:45:45Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>044483e5bf1344df873e5156ad8c0d64d2758f1fd939e288069dc74b35ef3ad7</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
