@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Height&#45;only zero perturbations and an auxiliary real readout](https://esythium.github.io/math/research/arithmetic-observations/goldbach-height-only-zero-perturbations-and-auxiliary-readout/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
+- [Three&#45;segment and longer&#45;window bounds for finite Collatz ascents](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ascent-three-segment-and-longer-window-bounds/) · Research draft · Current · v1 · collatz &#183; energy &#183; exception&#45;sets
+- [All&#45;interval Goldbach asymptotics from joint endpoint zero estimates](https://esythium.github.io/math/research/arithmetic-observations/goldbach-all-interval-goldbach-joint-endpoint-zero-estimates/) · Research draft · Current · v1 · analytic&#45;number&#45;theory &#183; exception&#45;sets &#183; goldbach
 - [Finite&#45;window Collatz ascents and full&#45;path exception avoidance](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-finite-ascent-and-full-path-exception-avoidance/) · Research draft · Current · v1 · collatz &#183; energy &#183; exception&#45;sets
 - [All&#45;interval Goldbach asymptotics via zero&#45;density stratification](https://esythium.github.io/math/research/arithmetic-observations/goldbach-all-interval-asymptotics-and-density-stratification/) · Research draft · Current · v1 · analytic&#45;number&#45;theory &#183; exception&#45;sets &#183; goldbach
 - [AAB odd&#45;block gap via finite&#45;field Hankel rank certificates](https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-odd-block-gap-finite-field-hankel-rank-certificate/) · Research draft · Current · v1 · collatz &#183; cycle &#183; cyclotomic
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Full forward clock and reverse Goldbach neighbourhoods](https://esythium.github.io/math/research/arithmetic-observations/goldbach-full-forward-clock-and-reverse-goldbach-neighbourhoods/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [First&#45;entrance comparison and sharp sparse&#45;scale obstructions](https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-entrance-and-sharp-sparse-scale-obstructions/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [First&#45;descent path avoidance from sparse exception sets](https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
-- [Exact sign&#45;autocorrelation denominators and single&#45;lag tests](https://esythium.github.io/math/research/arithmetic-observations/collatz-sign-autocorrelation-denominators-and-single-lag-tests/) · Research draft · Current · v1 · autocorrelation &#183; collatz &#183; cycle
-- [Refined global even&#45;gap frequency and 9091&#45;fold drawdowns](https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-global-even-gap-frequency-and-9091-drawdowns/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
-- [Refined drawdown frequencies and local endpoint windows](https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-drawdown-frequency-and-local-endpoint-windows/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
 
 <!-- research:end -->
 
