@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odd-Block Frequency Audit and Boolean Variable Bounds · Esythium</title>
+<meta name="description" content="Current 复核奇数分块的低次布尔函数和频率解码，给变量数 O(2^d) 及决策树加强，推出 lg q 的次线性节省项可取 g lg n·2^{-κ(lg g)^{1/5}(lg lg g)^{4/5}}；另复查三块局部结构 §§6–9。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-frequency-and-boolean-variable-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Odd-Block Frequency Audit and Boolean Variable Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:02:10Z">2026-12-28T08:02:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核奇数分块的低次布尔函数和频率解码，给变量数 O(2^d) 及决策树加强，推出 lg q 的次线性节省项可取 g lg n·2^{-κ(lg g)^{1/5}(lg lg g)^{4/5}}；另复查三块局部结构 §§6–9。</p>
+<h2>Assumptions</h2><p class="plain">奇数分块 n=tM、g=(n,K)、e为相应分圆缺失次数；使用前件的纯代数接合及所列布尔立方体支撑。</p>
+<h2>Basis and argument</h2><p class="plain"># 奇数分块的频率核查及布尔变量数的指数界
+
+对象为布尔立方体稿 §§2–5 和三块稿 §§6–9。沿用 $n=tM,\ t\ge3$ 奇，$g=(n,K),\ h=n/g,\ e=\deg(S,C_t),\ q=Q/Q_1$，$\lg=\log_2$。
+
+**主要结论。** 未发现两稿所审部分的实质缺口。本稿 §4 的最强加强是在 $g\to\infty$ 时，对某个绝对常数 $\kappa&gt;0$ 一致有
+$$
+ \lg q\ll e+\sqrt{n\lg n}
+         +g\lg n\,2^{-\kappa(\lg g)^{1/5}(\lg\lg g)^{4/5}}.
+$$
+主要证明只需 §§1.1–1.2 的少量坐标固定、§3 的支撑与解码、§4 的决策树及完整素幂分配。§§5–6 核对三块稿的局部结论。
+
+**中间加强。** 设 $L=\lg\lg g$。对每个固定 $0&lt;c&lt;1$，当 $g\to\infty$，有一致上界
+$$
+ \boxed{\lg q\ll_c e+\sqrt{n\lg n}+g\lg n\,2^{-cL^2}.} \tag{1}
+$$
+证明沿用三块稿 §5 的纯代数接合、布尔立方体稿 §§2、4 的网格解码及共同素因子计数。新步骤是把该稿 §3 关于两个带符号 3 幂之和的变量数界改成 $O(2^d)$。以下给出自足证明，再逐段报告原稿复核。
+
+## 1　布尔立方体上的变量数
+
+设 $\mathcal A_s$ 是至多 $s$ 个带符号整指数 3 幂的和，含 0，允许负指数。以下所有多项式在布尔立方体上取实值，用唯一的多重线性代表。变量相关即翻转它可以改变某一顶点的值。
+
+**命题。** 次数至多 $d$ 且值落在 $\mathcal A_2$ 的函数 $f$ 所依赖的变量数至多 $C_*2^d$，可取
+$$
+ C_*=2\cdot48^2\sum_{j\ge1}j^4 2^{-j}=2\cdot48^2\cdot150.
+$$
+证明分三步。
+
+### 1.1　网格上的陡变
+
+若实多项式 $P$ 次数至多 $d\ge1$，在 $0,1,\ldots,r$ 处绝对值均不超过 $A&gt;0$，且两相邻点差至少 $A/6$（取绝对值），则
+$$
+                             r\le48d^2 . \tag{2}
+$$
+先证区间端点的导数估计。在 $[-1,1]$ 用节点 $x_j=\cos(j\pi/d)$，$0\le j\le d$，记 Lagrange 基函数为 $\ell_j$。对 $j\ge1$，由乘积式在 1 处求导，$\ell&#x27;_j(1)$ 符号为 $(-1)^j$，而 $\ell&#x27;_0(1)&gt;0$。故
+$$
+ \sum_j|\ell&#x27;_j(1)|=\left.\frac {d}{dx}
+       \sum_j(-1)^j\ell_j(x)\right|_{x=1}
+       = T_d&#x27;(1)=d^2 ,
+$$
+因为 $T_d(\cos\theta)=\cos(d\theta)$ 是上述插值多项式。于是右端点导数绝对值至多 $d^2$ 倍区间上确界，左端同理。对 $[0,r]$ 内任一点，取该点为端点的较长一侧区间，线性缩放得到 $\|P&#x27;\|_\infty\le(4d^2/r)\|P\|_\infty$。若 $r&gt;4d^2$，用距最大模处不超过 $1/2$ 的网格点，得 $\|P\|_\infty\le2A$。在相邻点间用导数上界即得 (2)。
+
+以后用到下述对称化。任意选 $r$ 个两两不交的非空变量组，从同一个顶点出发，每组由一枚布尔变量控制是否整组翻转。代入后次数不增，在恰翻转 $j$ 组时取均值，所得是 $j$ 的次数至多 $d$ 的多项式。对含 $l$ 个变量的单项式，均值就是 $\binom jl/\binom rl$。
+
+### 1.2　固定少量坐标使函数恒定
+
+对 $s=1,2$ 及非零的 $f$，先按需要反号，使某顶点 $x$ 取得 $A=\max |f|&gt;0$。若 $s=2$，则每个正值都可写成 $3^a+\epsilon 3^b$，$b&lt;a$，$\epsilon=0,\pm1$。两相等正幂之和也可如此写，因为 $2\cdot3^b=3^{b+1}-3^b$。于是首项 $3^a$ 对应的值域位于
+$$
+                   [\,\tfrac23 3^a,\ \tfrac43 3^a\,].
+$$
+各区间不交。以 $A$ 所在区间为好，其余为坏。好值均至少为 $(2/3)3^a$，坏值均至多为 $(4/9)3^a$，因为没有绝对值大于 $A$ 的值。两者间距至少为 $A/6$。好值全体减 $3^a$ 后属于 $\mathcal A_1$。若 $s=1$，直接以等于 $A$ 为好，坏值至多为 $A/3$，好值减 $A$ 后为零。
+
+一个坐标子集若从 $x$ 翻转后给出坏值，称为坏集。每个按包含关系极小的坏集大小至多 $48d^2$。确实，对该集中的单个坐标作 §1.1 的对称化，末层为坏，倒数第二层全好，适用 (2)。两两不交的坏集数也至多 $48d^2$。这次把每个坏集视为一组，初层为好，第一层全坏，再用 (2)。
+
+取极小坏集的任一极大不交族，固定其并集的坐标为 $x$ 的相应位，至多固定 $48^2d^4$ 个。所得子立方体上只有好值，否则还可取一个不交的极小坏集。减去前述常数再做一次，故 $\mathcal A_2$ 值函数总能通过固定至多 $2\cdot48^2d^4$ 个坐标成为常数。若中途已是常数则直接停止。两次处理可以使用不同的最大模顶点，第二次只在第一次留下的子立方体上操作。
+
+### 1.3　按单项式次数计权
+
+设 $d_i(f)$ 是含相关变量 $i$ 的最高单项式次数，置
+$$
+           W(f)=\sum_{i\ {\rm 相关}} 2^{-d_i(f)}.
+$$
+固定一个与 $i$ 不同的坐标为均匀随机位后，$i$ 的期望权重不减（不相关时权为零）。若有一个最高次的含 $i$ 项不含该坐标，它的系数不变，因为再多乘该坐标的项次数过高。否则所有这些最高次项都含所固定的坐标。任选一项，去掉该坐标后对应的系数在两种固定下相差原非零系数，故至少一种固定仍相关，且只要仍相关就至少权重翻倍。这证明断言。
+
+现在令 $d$ 为实际次数。§1.2 找到的固定集必相交于每个 $d$ 次项的支撑，否则该项不受固定影响，函数不可能变成常数。只保留固定集中属于某个 $d$ 次项的坐标，记为 $J$。对 $J$ 的**任何**赋值都使次数不超过 $d-1$，且每个删除变量原有权重恰为 $2^{-d}$。逐个随机固定这些坐标，对其余变量用期望不减，得到
+$$
+ W(f)\le |J|2^{-d}+\mathbb E\,W(f|_J).
+$$
+
+从常数函数 $W=0$ 作次数归纳，就有 $W(f)\le2\cdot48^2\sum_{j=1}^d j^4 2^{-j}$。每个相关变量至少贡献 $2^{-d}$，命题得证。本节采用 Chiarelli、Hatami、Saks 的最高单项式次数权重。该文处理布尔值域。这里对无限值域使用 §1.2 的两次固定，未套用其布尔函数定理。
+
+## 2　由变量数到式 (1)
+
+取三块稿 §5 的 $k,b,T$，反设 $\lg q&gt;1000T$。不需要 $k$ 的分圆限制即可得到 (7)。记 $\mathcal R$ 为布尔立方体稿 §2 的映像阶集。该稿 §§2、4 的推导给出
+$$
+ \sum_{r\in\mathcal R}\varphi(r)\le2k/h,\qquad
+ p^\nu\parallel g\Longrightarrow p^\nu\le4k/h .
+$$
+令 $u=\lfloor\omega(g)/2\rfloor$，$\omega$ 为不同素数因子数。对 $d\ge2$，由 §1 的命题可改取
+$$
+          B_d=4 C_* 2^{d-1}+1,\qquad
+          2\exp(1)\,k/h\ge(u^2/B_d)^d\quad(u\ge2B_d). \tag{3}
+$$
+这里 $B_d\ge d$，且 $\lg B_d=d+O(1)$。具体计数复核见下节。
+
+令 $L=\lg\lg g$ 趋于无穷。若 $\lg(k/h)\ge L^2$ 已足够。其余情形
+$$
+      \omega(g)\ge\frac{2^L}{\lg(4k/h)}\ge\frac{2^L}{2+L^2},
+      \qquad \lg u\ge L-2\lg L-O(1).
+$$
+取 $d=\lfloor L-3\lg L\rfloor$，则 $u\ge2B_d$，由 (3)
+$$
+       \lg(k/h)\ge d(2\lg u-\lg B_d)-O(1)
+                       \ge L^2-4L\lg L-O(L) .\tag{4}
+$$
+
+取 $k=\lfloor\min(\sqrt{n\lg n}, h\,2^{cL^2}/2)\rfloor$，式 (4) 矛盾，故 $\lg q\le1000T$。由 $b\le1+n\lg n/(k+1)$ 得 (1)。若 $g$ 有界，$2k/h\ge1$ 已足以给平方根界。由 $g\le\sqrt n$ 与 $g&gt;\sqrt n$ 分段并略减 $c$，还可写成
+$$
+       \lg q\ll_c e+n\,2^{-c(\lg\lg n)^2}\qquad(0&lt;c&lt;1).
+$$
+该式仍不能把任意奇数分块的误差项降到平方根级。
+
+## 3　布尔立方体稿 §§2–5 的独立核查
+
+**§2。** $u_0=2\lambda\zeta$ 满足 $u_0^h=3^{K/g}\zeta^h$，故 $\mathbb Q(\zeta^h)\subseteq\mathbb Q(u_0)$。因 $(K/g,h)=1$，在 $\mathbb Q(\zeta_n)$ 上加入 $u_0$ 等价于加入 $3^{1/h}$。底域扩大只会降低相对次数，三块稿 §4.3 的交域论证给
+$$
+ [\mathbb Q(u_0):\mathbb Q(\zeta^h)]
+ \ \ge\ [\mathbb Q(\zeta_n,u_0):\mathbb Q(\zeta_n)]\ \ge h/2 .
+$$
+同阶只取一个代表，不同阶根不共轭，故 (1) 收费正确。任一网格位移 $\delta$ 都是 $h$ 的倍数。$Z=z$ 时，以 $3^{Ki/n}$ 归一后，值是 $3^{H_{i+\delta}-\delta K/n}$。用 $i+1$ 为新起点的归一值除以此值，就得 $3^{s_{i+\delta}}$，另两次移位亦然。
+$Z=D$ 时 $t\mid K$，归一值是两个 3 整数幂的有向差。非零时符号、3 进赋值及绝对值确定两指数，零时仍知道差为 0，其一阶差正是日字差 $b&#x27;$。 因此四个函数足够，且不存在用网格坐标暗中补充信息的问题。日标越过周期时用双向 $H$ 即可。
+
+**§3。** 原来的递推也正确。平衡三进位逐次满足 $|b|+|r|\le|3b+r|$（$r=0,\pm1$），最小指数若负则不可能得到整数。第一个引理分组后只保证 $\lfloor(m-1)/3\rfloor\le L_{s-1}$，足以推出 $m\le3L_{s-1}+3$。第二引理中偏差对另一变量非恒定恰等价于有含两变量的多重线性项。取独立集后，各个偏差函数只看独立集外的位。任取最高次项，固定外部位不改变其系数，故随机固定保留该偏差非零的概率至少 $2^{1-d}$。只需期望可加，不要求各偏差独立。
+
+**§4。** 若 $p^\nu\parallel g$ 在所有 $r$ 中缺最高次幂，则 $(\zeta^h)^{g/p}=1$，相应四个局部函数均不变，进而 $b&#x27;$ 以 $n/p$ 为周期，矛盾。反向使用时只需较弱的 $p\nmid r$ 就能判定该坐标无影响。设 $I$ 中每个 $r$ 至多含 $d-1$ 个素数，则在 $j_p=0,1$ 组成的布尔网格上，单个 Fourier 项是
+$$
+ \zeta^i\prod_{p\in I}(1+j_p(\zeta^{n/p}-1)),
+$$
+最高次数至多 $d-1$。
+四列的共同无关变量可随起点变化，混合差分却在每个起点为零。每个因子的核中恰有 $n/p$ 个频率，取并集最多 $n/2$，与严格大于 $n/2$ 的支撑矛盾。对最大的 $u$ 个素因子取 $B_d$ 元子集，分母 $p\ge u+1$ 保证倒数和小于 $1/2$。每个合格 $d$ 元子集被 $\binom{u-d}{B_d-d}$ 组覆盖，故合格数至少 $(u/B_d)^d$。同一阶覆盖的子集总权至多 $\prod_{p\mid r,\ p\in V}p\le \exp(1)\varphi(r)$，因为 $\sum_{p\in V}1/(p-1)\le1$。于是本稿 (3) 与原稿 (4) 都成立。
+
+**§5。** 用原变量数界时，$d=\lfloor\lg L-2\lg\lg L\rfloor$ 使 $\lg B_d=O(L/(\lg L)^2)=o(L)$，而 $\lg u\ge L-O(\lg L)$。故原稿的任意 $c&lt;2$ 合法。$k$ 是先按已知的 $n,g$ 选定，再从 $\lg q&gt;1000T$ 导出矛盾，无倒置量词。$g$ 有界时用 $2k\ge h$ 即可。一切估计只用 $q\le2^n$ 及前述纯代数论证，未发现反例。
+
+## 4　用决策树深度代替变量总数
+
+这是本核查的最强估计。下面用 §1.2，连同 §1.3 的最高次项覆盖，替代 (3) 的变量总数比较。存在绝对常数 $\kappa&gt;0$，当 $g\to\infty$ 时
+$$
+ \boxed{\lg q\ll e+\sqrt{n\lg n}+
+  g\lg n\; 2^{-\kappa(\lg g)^{1/5}(\lg\lg g)^{4/5}}.} \tag{5}
+$$
+
+**布尔查询。** 对实际次数 $1\le d\le D$ 的 $\mathcal A_2$ 值实多项式，§1.2 的常值固定集与每个最高次项相交。先读取该集合内所有位，**无论得到哪些答案**，其余函数的实际次数都至少下降 1。按得到的答案递归，故存在确定性决策树，最长路径至多需要
+$$
+            2\cdot48^2\sum_{j=1}^D j^4\le 2\cdot48^2 D^5
+$$
+次查询。常数函数不需查询。集合随此前答案改变是允许的。此处不需要 §1.3 的期望计权。
+
+选任意非空的 $I\subseteq\{p:p\mid g\}$，满足 $\sum_{p\in I}1/p\le1/2$。置
+$$
+    D_I=\max_{r\in\mathcal R}\#\{p\in I:p^{v_p(g)}\mid r\}.
+$$
+这次只数**完整素幂**。理由是 $r\mid g$，故 $(\zeta^h)^{g/p}\ne1$ 当且仅当 $\zeta^h$ 的阶 $r$ 含完整 $p$ 部分。于是对每个起点，四个归一化局部函数的布尔次数至多 $D_I$。逐个查询这四个函数，在叶上恢复 $b&#x27;$，得到深度至多 $C D_I^5$ 的决策树，其中 $C=8\cdot48^2$。
+
+每个叶的指示是路径上各 $x_i$ 或 $1-x_i$ 的乘积，故最终函数的多重线性次数不超过树深，即使恢复规则完全非线性。若 $|I|&gt;CD_I^5$，则 $b&#x27;$ 在每个起点的全阶混合差分为零。按 §3 的频率计数这不可能。所以
+$$
+             D_I\ge (|I|/C)^{1/5}. \tag{6}
+$$
+
+**保留素幂大小。** 令 $v=\omega(g)$，把 $p\mid g$ 按
+$w_p=\lg\varphi(p^{v_p(g)})$ 递减排列为 $w_1,\ldots,w_v$。写 $R=\lg(2k/h)\ge0$。每个 $r$ 所含完整素幂的权和至多 $\lg\varphi(r)\le R$。从前 $m$ 枚素数中按素数本身大小取最大的 $\lfloor m/2\rfloor$ 枚，$m\ge2$。设 $a=\lfloor m/2\rfloor$。在这 $m$ 枚素数按大小的排序中，第 $j\ge2$ 枚至少为 $2j-1$（除 2 外皆为奇数），所以所取 $a$ 枚均至少为 $2(m-a)+1\ge2a+1$，倒数之和小于 $1/2$。由 (6)，一枚阶至少包含其中 $(m/(3C))^{1/5}$ 个完整素幂，故
+$$
+                 w_m\le (3C/m)^{1/5} R .
+$$
+对 $m=1$ 也成立，因为单素数的倒数至多 $1/2$。于是
+$$
+               \lg g\le v+\sum_{m=1}^v w_m
+               \le v+\tfrac54 (3C)^{1/5}Rv^{4/5}. \tag{7}
+$$
+因 $g\ge (v+1)!$，有 $v\ll(\lg g)/\lg\lg g$。具体地，$v&lt;\sqrt{\lg g}$ 时已足够，否则由最后一半阶乘因子得 $\lg g\ge(v/2)\lg(v/2)\gg v\lg\lg g$。代入 (7) 得
+$$
+          \lg(2k/h)\gg(\lg g)^{1/5}(\lg\lg g)^{4/5}.
+$$
+
+将 §2 中 $k$ 的指数 $cL^2$ 换成 $\kappa(\lg g)^{1/5}(\lg\lg g)^{4/5}$，取 $\kappa$ 小于上一下界的绝对常数，便得 (5)。若 $g$ 有界用 $2k\ge h$。将 $g\le\sqrt n$ 与 $g&gt;\sqrt n$ 分开，后者可用 $\lg g\ge(\lg n)/2$，稍减常数后还有统一式
+$$
+     \lg q\ll e+n\,2^{-\kappa&#x27;(\lg n)^{1/5}(\lg\lg n)^{4/5}}
+                  \quad(\kappa&#x27;&gt;0,\ n\to\infty).
+$$
+这段的关键在于每条查询路径受控。每个起点的查询树都可以不同。若只是逐个顶点能找到一枚无关坐标，而没有整个立方体上的次数界或固定差分方向，则不能作这一推断。
+
+## 5　三块稿 §§6–7 的复核
+
+**§6 和 §6.1。** $\mathcal F$ 各阶的最小公倍数为 $n$，取 $h$ 次幂后为 $g$。同阶不重收，由 §3 的域次数比较即得 (16)，且 $|\Omega|\le\sum_{r\in\mathcal R}\varphi(r)$。$G\ne0$ 时 $t\mid K$，所以 $h\mid M$，同余类最小值在比较 $z_i,z_{i+M}$ 时确实通用。$G=0$ 时无需这一点，各剩余类可单独插值。正差至多 $b_0(b_0+1)/2$ 个，奇插值时对 $R(x^2)$ 插值的数据应为 $(u-v)/x$，$x=3^u-3^v&gt;0$。零点自动恢复，次数至多 $b_0(b_0+1)-1$。各类的乘积频率用同一个集合上界，提升后至多乘 $h$，并没有再乘一次剩余类数。由二项式上界得 $k\gg_{b_0} h g^{1/d}$，小 $g$ 可用 $2k\ge h$。故 (15)–(18) 通过。
+
+**§7.1。** $Y_{j+1}-Y_j$ 的分子三项系数依次是 $U+V,-V,-U$，乘以截距极差再除以 $B_3$ 给绝对值上界。因为 $U(U+V)&lt;B_3$，严格小于 $(3/2)^w$。奇分母日值由分子奇偶唯一恢复日位，因此块首不同。公共前缀给 $2^{p_j}\mid d_j$，后缀给 $3^{s_j^*}\mid d_{j+1}$，合在同一个 $d_j$ 时要用前一对的后缀，原稿下标正确。
+在模 $B_3$ 中 $U/V$ 满足三次根关系，公共前后段消去后余 $d+(U/V)f$ 乘一单位。乘其代数共轭得到 $d^2-df+f^2$，等于三对平方差和的一半。三点排成 $0\le x\le R$ 后该量为 $R^2-x(R-x)$，故 (20) 的方向无误。
+
+**§7.2。** 乘积最低项来自 $p+1,z$，最高项来自 $z,p$，权列末端系数为 $-2^{1-z}3^{H_{D_0}(z+1)-1}$ 乘位投影。两端为单位，合数模与自由二次环均可用，宽度 $2L-3&lt;M$ 时无碰撞。$M\ge5$ 用 $L\le M/2+1$ 和 $2\cdot3^{M/2}&lt;2^M$。$M=4$ 必 $L=3$，$v=1,2$ 对应极差 3、5。$M\le3$ 不能在该宽度内有三个同重异块。故 $Q_1=Q&gt;1$。
+
+**§7.3 的两个近端系数。** 比较 $W$ 首两项、末两项，分别得原稿的 $\phi(3^{A+B})/(4\phi(A))$ 与 $-\phi(3^{2-C-D})/(3\phi(D))$，从而 (21) 的符号及 4、3 正确。$M=3$ 时 $B,C$ 是同一行，先当成独立变量只会扩大候选。极端两项相撞，$q_+$ 支路的两个投影同向，位投影乘积正好约去，得到 $q_+\mid 2^{L-2}U-3^{v-1}V$。
+
+**独立整数复算。** 采用长度 3 的循环卷积，先在 $X^3=1$ 中算两式，再用 $(a,b,c)\mapsto(a-c,b-c)$ 投到 Eisenstein 整数。反向时将第二因子的三元向量倒序，等于共轭后乘同一单位，不改变两式的系数公因数。两次各 2304 个顶点组合的结果如下。
+
+|去掉 2、3 后的公因数|1|7|19|其余|
+|---|---:|---:|---:|---:|
+|同向两范数|2160|126|18|0|
+|反向四系数|2304|0|0|0|
+
+在 $M=3,5,\ldots,25$ 下共有 524 个 $(M,v,w)$ 满足重量与时钟限制。各配 $q_+=7,19$ 即 1048 次比较。同时满足两个整除条件者分别 28、1 组，均有 $q_+[(2^{L-v}-1)(3^v-2^v)]^2&lt;B_3$，$q_+=1$ 时 524 组也全部通过。若只验 $q_+\mid B_3$，则 $(M,v,w,q_+)=(5,2,2,7),(9,3,3,19)$ 两组无法通过此极差比较。二者都被端点整除排除。因此原稿所引小证书确实闭合。$M\ge27$ 的首个整数比较 $2^{54}&gt;19\cdot3^{30}$ 成立，以后比值严格增大。这一节给出的是 $Q_1&gt;1$，未把 $Q_1=Q$ 外推到碰撞情形。
+
+## 6　补核三块稿新增 §§8–9
+
+**§8 两端提升。** $A*B$ 的最高项下标为 $2L-3=M+c$，倒序后要除掉 $-2^{2-L}3^{v-1}$。故 (22) 的回绕系数是正号 $\omega 2^{2-L}3^{v-1}$。$R\le L-2$ 确保 $R&lt;M$。$2^r C_r$ 中第 $j$ 项清掉 $2^{j+1}$ 分母时，由三个奇数投影可再去一个 2。两端系数清分母后的模长可分别用 $\sum_{j=0}^r 2^{r-j-1}3^{j+1}$ 和 $\sum_{j=0}^r 2^{j-1}3^{r+1}$ 控制，均小于原稿上界。乘积等式须先模 $q_+$ 消掉 $\beta$，然后清 $2^c3^c$，两项模长各至多 $18^{c+2}$，差的范数小于 $J$，可以提升。
+
+由 $\nu(A_j)\ge-j$，前 $c+1$ 项的赋值皆至少 $-c$，$B_0$ 为单位故向后保持。$A_R$ 若非零，其投影的分子至少有赋值 $R+1-c$，超过由两项指数差得到的 $2+\lg M$。由 $A_j=0$ 倒推，若 $A_{j-1}\ne0$，其三份累计重差恰为 1，赋值必为 $-(j-1)$。这迫使 $A_{c+1}$ 至 $A_R$ 全零。令 $d,b$ 如原稿。$\nu(C_d)=-d$，$C_c$ 的最低可能赋值为 $-d$，由 (23) 取 $i=d$ 确实达到，且只能由 $A_d B_b$ 达到。因此 $B_b$ 是单位。
+
+由 $\widehat C_R=0$ 用 $P_{d+1}$ 解 $\widehat A_{R-d-1}$，右边下标至少为 $R-d$。继续降到 $r=c+1$，得 $\nu(\widehat A_b)\ge R-d$。若该项非零则 $\nu\le b+1+\lg M$，矛盾。于是 $b\ge1$，$\nu(\widehat C_c)=\nu(\widehat A_{b-1})=b-1$，(23) 取 $i=0$ 即有 $b=d+1$。故两端同长、$M$ 偶的推论成立。$L\le0.52M$ 时充分大即有 $R\le L-2$，$\lg J\le0.08M\lg18+O(\lg M)$，原稿的正系数约为 $0.01804$。
+
+**§9 的半块平移。** 下标移 $m$ 后可有一对块相同，但不可能三块全部相同。故 (20) 中模范数对应的两差不同时为零，足够给出 (25)。两处跨度均为 $m+l$，选取较轻半块开头，就有变化区间重量至多 $(w-\delta)/2+l$。$q_+\le10^4m^2 3^{2l}$ 时直接得到 $\lg Q_1\ge 2m/\alpha-4\alpha l-O(\lg m)$。余下分支下，(26) 的两类乘积支撑互不重合。消元时 $A$ 最低项系数可逆，所以可消去，$R_0/P_0$ 是带符号三次根，而模每个非平凡 $q_+$ 不同三次根的差是单位，故得到一个统一的 $\epsilon$。常数项消去及一次项比较给 (27)。$\delta&gt;0$ 时直接有 $q_+\mid3^\delta-1$，$\delta\le m$ 足够。
+
+**§§9.3–9.4。** 正号分支对每列的投影提升到特征零后，三次根乘法对应一次轮换。若三坐标不全相同，一对非零有向差就恢复了对应两个 3 幂，继而恢复第三项。若全相同，取倒数后投影仍为零。逐位差给 (28)。在 $B&#x27;$ 上 $\xi=v/u$ 且 $U/V=\xi^{-2}=\xi$，因此两项确实相加，得到 $2v3^{W-a}F_H(\xi)$。$B&#x27;$ 与 $B&#x27;&#x27;$ 互素，$q_+\mid B&#x27;&#x27;$，故 $B&#x27;$ 在 $Q$ 中留下的部分也全部留在 $Q_1$。
+
+负号分支在 $X^{2m}=\omega^2$ 上有 $\omega X^{-m}=\omega^2 X^m$ 且 $(\omega^2 X^m)^2=1$，故可按原稿合并。移位后的指数范围为 $[m+1-l,2m-1]$，不贡献幂次 1。末行之前两列的非平凡投影比较给 $3^{b-1}R_{l-1}=-\omega^2 3^{a-1}P_{l-1}$，此处已在特征零，故 $a=b$。乘 $2^l$ 后最后一项的 2 进赋值是 1，前面各项至少为 2，非零性成立。范数上界 $36l^2 3^{2l}$ 严格小于当前模数，矛盾。(24) 的系数约为 $0.10336$。
+
+以上均为独立手工核查及有限小表复算，未作形式化验证。没有排除一般小分母完全失察。</p>
+<h2>Limitations</h2><p class="plain">内部交叉核验及新代数证明；中间的变量数界用到 Chiarelli–Hatami–Saks 的思路，决策树加强另有独立证明。未排除一般小分母完全失察。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cyclotomic-projections · denominator-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1801.08564" class="">https://arxiv.org/abs/1801.08564 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-denominator-loss-algebraic-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-denominator-loss-algebraic-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-denominator-loss-logarithmic-savings/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-denominator-loss-logarithmic-savings/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-and-odd-block-denominator-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-and-odd-block-denominator-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-localized-difference-52-percent/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-localized-difference-52-percent/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:02:10Z">2026-12-28T08:02:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>902c0681a298230f9b182fa2dc092e76c7d42078408550b2da155ada9e9f6592</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -70,6 +70,10 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Sparse&#45;Exception Spectral Gap Audit and a Finite&#45;Window Test](https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-exception-audit-and-finite-window-test/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
+- [Localized Differences in Three Distinct Blocks up to 52 Percent](https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-localized-difference-52-percent/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
+- [Odd&#45;Block Frequency Audit and Boolean Variable Bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-frequency-and-boolean-variable-bounds/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
+- [Clipped&#45;Window Occupancy and Joint Entropy Tail Rigidity](https://esythium.github.io/math/research/arithmetic-observations/collatz-clipped-window-occupancy-and-entropy-tail-rigidity/) · Research draft · Current · v1 · collatz &#183; entropy &#183; transition&#45;probabilities
 - [Quadratic&#45;Gap Rigidity with Uniformly Sparse Exceptional Support](https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-gap-rigidity-with-uniformly-sparse-exceptions/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
 - [Two&#45;Observation Tangent Costs and Unified Height Bounds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-day-tangent-cost-refinement/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
 - [Refined Three&#45;Halves Convexity and the Noncharacter Cubic&#45;Moment Gap](https://esythium.github.io/math/research/arithmetic-observations/collatz-three-halves-convexity-and-noncharacter-moment-gap/) · Research draft · Current · v1 · collatz &#183; first&#45;descent &#183; fourier&#45;moments
@@ -78,10 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Independent Eight&#45;Zero Unfiltered Decoding at 3253 Fractional Bits](https://esythium.github.io/math/research/arithmetic-observations/goldbach-eight-zero-independent-decoding-with-variable-3253-bits/) · Research draft · Current · v1 · finite&#45;certificates &#183; goldbach &#183; zeta&#45;zeros
 - [Two Observation Days and Peak Criteria for Sparse Bad Sets](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-observation-cost-and-sparse-peak-criterion/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
 - [Bounded&#45;Error Quadratic Integer Supports with an Open Spectral Gap](https://esythium.github.io/math/research/arithmetic-observations/goldbach-bounded-error-quadratic-integer-support-rigidity/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
-- [Variable&#45;Length Gap Sampling and Real Even&#45;Gap Frequency](https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-gap-sampling-and-even-gap-frequency/) · Research draft · Current · v1 · collatz &#183; entropy &#183; height&#45;drawdown
-- [Three Distinct Blocks and Denominator Loss for Odd Block Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-and-odd-block-denominator-loss/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
-- [Sixteen&#45;Bit Cubic Moment with an Odd&#45;Count Direction Tangent](https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-tangent-in-odd-count-direction/) · Research draft · Current · v1 · collatz &#183; first&#45;descent &#183; fourier&#45;moments
-- [Odd&#45;Block Denominator Loss with Arbitrarily Large Logarithmic Savings](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-denominator-loss-logarithmic-savings/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
 
 <!-- research:end -->
 

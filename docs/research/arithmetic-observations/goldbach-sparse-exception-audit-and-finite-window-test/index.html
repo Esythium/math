@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparse-Exception Spectral Gap Audit and a Finite-Window Test · Esythium</title>
+<meta name="description" content="Current 复核一致零密度例外版本及实位置两个推论，给出短证与统一团矩估计；新增有限窗检验定理，只需预先指定的有限个尾部平移窗约束，固定每窗点数时只需一种足够大的窗长，仍得例外有限及完整分类。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-exception-audit-and-finite-window-test/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sparse-Exception Spectral Gap Audit and a Finite-Window Test</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:02:10Z">2026-12-28T08:02:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核一致零密度例外版本及实位置两个推论，给出短证与统一团矩估计；新增有限窗检验定理，只需预先指定的有限个尾部平移窗约束，固定每窗点数时只需一种足够大的窗长，仍得例外有限及完整分类。</p>
+<h2>Assumptions</h2><p class="plain">固定谱隙、有限字母、原二次式族和宽度等背景数据。有限窗族的 L_j→∞、B_j/L_j→0；需要所选窗长的全部充分远平移窗，尾阈可随解变化。</p>
+<h2>Basis and argument</h2><p class="plain"># 一致零密度例外下的谱隙分类复核
+
+复核 例外稿 §§1–7，初核 SHA256 前缀 C5AD3AD10E2F6C5D。所用前件为 非共格稿、实参数及有界误差稿 与 解析延拓复核稿。沿用角频率 $\widehat f(\xi)=\int f(x)e^{-ix\xi}\,dx$、双线性配对、$\tau_t\delta_x=\delta_{x+t}$，记 $U=\{0&lt;|\xi|&lt;W\}$。
+
+**结论。** 例外稿两个整数位置步骤和两条实位置推论在给定条件下均成立。关键有三处。第一，必须先在远离例外集的极限中得到共用周期，再对原分布作差分。第二，低阶的稀疏误差须完整保留到下一阶，不能将无穷多例外提前删去。第三，实位置没有平方间距下界，最后需要用局部解析性，不能直接照抄整数情形的多项式插值下界。§3.2 给出 (4) 的一个较短证明。§§7–9 进一步给出只检验一种充分大窗长的版本。
+
+## 1　平移类、共振与二次差分
+
+**类内平移。** 选共同大格距，把每根原格按下标剩余类拆成有限个平移，必要时补上反射平移。这样每种被记录的原多项式见证在整个对应平移上都有整数下标。类内的格胞用一个向量字母。若过去的向量字母相同，则差的支撑有下界，半轴唯一性及有限记忆照常成立。相位微分时同类所有平移一起移动。谱隙只对每一整类成立。例如整数格交错权的首个正频率为 $\pi$，拆成模 3 的三个平移后，单条子列的首个正频率为 $\pi/3$。
+
+**共振。** 设周期为 $L$，坐标为 $L(j+\eta)$，$0\le\eta&lt;1$。在 $L\xi=2\pi\ell+w$，负指数支带 $e^{-2\pi i\ell\eta}$。差
+$$
+  H_q(w)=\sum_{j\ge J_0}\left((j+\eta)^{-q}e^{-iw(j+\eta)}
+                                      -j^{-q}e^{-iwj}\right)
+$$
+从 $\Im w&lt;0$ 出发，$H_0=(e^{-i\eta w}-1)e^{-iJ_0 w}/(1-e^{-iw})$ 在 0 的奇点可去，且 $H_q&#x27;=-iH_{q-1}$。取小盘内下半平面一点 $w_0$，$H_q(w_0)=O(J_0^{-q})$。沿长度至多 $d$ 的盘内线段反复积分，得一致界
+$$
+       C J_0^{-q}\sum_{j&lt;q}(J_0d)^j/j!+\sup|H_0|\,d^q/q!
+                               \ll_{J_0,d}J_0^{-q}.
+$$
+与平方根展开的 $O(\rho_*^{-q})$ 相乘，取 $J_0\rho_*&gt;2$ 即可正规求和。因此每种平移换成公共的 $D_q$ 只差一个解析函数。正指数支用 $-w$ 同理。系数分别是 $L\gamma(\ell)$ 和 $L\gamma(-\ell)$，碰到两个系数均零的候选频点，奇异项在取边值以前就已消去，包含潜在的 Dirac 项。奇权仅需取首个正活跃频率，无须把它压缩到某个有限频率表。半轴截断改到对称截断只差有限整函数。均值为 $\gamma(0)$，正负基点加总后 $x=0$ 仍只对应一个格点。
+
+**二次差分。** $f(x)=\{x^2\}$，$x=a_i(j+n_i+\theta)$。在 $Q_i$ 为整数时
+$$
+    f(j)-2f(j-Q_i)+f(j-2Q_i)
+            \in(2a_i^2Q_i^2+\mathbb Z)\cap[-2,2].
+$$
+右端有限闭，与 $n_i$ 无关，故逐位极限仍服从该约束，哪怕个别极限等于 1。在无理列上，若低于 $r$ 阶的 $u_h$ 为零，真实位移的 $r+1$ 阶矩是
+$$
+                     u_{r+1}-(r+1)f u_r .
+$$
+当 $u_r$ 换成其 $Q_i$ 周期极限时，二次差分给有限字母。这里只对位移参数作 Taylor 展开，不存在对 $x\mapsto\{x^2\}$ 求导的问题。
+
+**剥离差分。** 同时作 $D=\prod_i(1-\tau_{Q_i a_i})^m$ 时，所有平移都要加入每一类的模类表，包括最终系数抵消的平移。这样 $DR$ 的每个支撑点仍有跨类碰撞见证。分离后得到 $(1-\tau_{T_i a_i})DA_i$ 有限支撑。对 $l\ne i$，因 $Q_l a_l/a_i$ 无理，有限个模 $a_i$ 类与它们平移 $hQ_l a_l$ 后的类在某个正整数 $h$ 上不交。若 $(1-\tau_{Q_l a_l})H$ 有限支撑，望远镜求和给 $(1-\tau_{hQ_l a_l})H$ 有限支撑，故 $H$ 本身有限支撑。对每个异类因子逐次应用。最后用
+$$
+       (1-X^{T_i})(1-X^{Q_i})^m
+             \mid (1-X^{\operatorname{lcm}(T_i,Q_i)})^{m+1}
+$$
+得到每个下标类的两尾分别为有界多项式，故分别恒定。这里取 $m=2$ 已足够。
+
+## 2　空间极限、稀疏唯一性和归一化
+
+设 $N_E(L)=\sup_t\#(E\cap[t,t+L])=o(L)$。则每个固定长度窗内点数有统一上界。在固定半径 $R$ 内取邻域后，若与固定有限族平移格相交，长 $L$ 窗内点数上界为 $C_R N_E(L+2R)$。这一步须先同格相交，邻域本身并非离散点集。
+
+用 $d_j(x)=\min(1,\operatorname{dist}(x,E-t_j))$ 作局部一致抽取，极限的零集记为 $E&#x27;$。每个零点都能沿本子列由原点逼近，反之每个有界聚点必为零点。任取 $[s,s+L]$ 中有限多个不同零点，取两两不交的小邻域并同时逼近，得
+$$
+                     N_{E&#x27;}(L)\le N_E(L+2).
+$$
+这既容许极限为空，也容许若干原点合流。点质量合流可能产生导数时由团矩另行处理。
+
+在一个有界开隙 $I$ 上，若温和分布点导数阶数 $\le m$，取 $D$ 充分大使 $D|I|\ge256 b(m+1)$，$b=\max(1,N_E(D))$。将有序点按序号模 $b$ 染色，双向无穷时任选一枚原点作为序号 0 即可。同色的两点若距 $\le D$，闭区间内至少 $b+1$ 点，矛盾。故可用实参数稿 §1 的 $b$ 个乘子，带宽 $\sigma=|I|/(4b(m+1))$，$\sigma D\ge64$。这给稀疏唯一性。有限阶数是对整份分布的统一阶数，温和性已足够。
+
+若每单位窗至多有 $b_0$ 点，取连团间隙 $r&lt;1/b_0$，每团至多 $b_0$ 点。对点导数至多 $m$ 阶的分布，设 $M=b_0(m+1)$，$x_C=\min C$，$H_C$ 为相对 $x_C$ 的前 $M$ 个矩的最大绝对值，含零阶。由 Hermite 插值，
+$$
+       |\langle S_C,\phi\rangle|
+            \ll H_C\max_{j&lt;M}\sup_{\operatorname{conv} C}
+                                          |\phi^{(j)}| .         \tag{1}
+$$
+以某个大矩团中心 $t$ 为参考，选 $H_C/(1+|x_C-t|)^K$ 最大的团，$K$ 大于矩增长次数。改以所选团为原点并除以该团矩范数，其他团矩在距离 $u$ 处至多 $(1+|u|)^K$。故整列分布在同一 Schwartz 半范数下有界，可对可数稠密测试对角抽取，得到对所有测试同时成立的弱极限。以截断单项式隔离中心团，极限非零。若原来远尾的带内平移配对逐测试有界，则归一化后极限有开谱隙。由于假设作用于**平移后支撑点的聚点**，归一化并不改变它，极限支撑一致稀疏。唯一性给矛盾。因此原始团矩有界。这个论证不需要在所有带内测试上预先给同一个常数。
+
+## 3　带补偿分布的极限系统
+
+### 3.1　先看没有补偿的远窗
+
+考虑例外稿 (3) 的完整双向配置。$Z=E&#x27;\cup\{\text{跨类精确碰撞}\}$ 仍一致稀疏，故有任意长的无点区间。选 $\operatorname{dist}(t_j,Z)\to\infty$，则 $\tau_{-t_j}R\to0$。紧支测试最终无贡献，窗外用单位窗上的统一导数界及 Schwartz 尾求和。故沿子列有无补偿的有限字母极限。即使原先没有精确碰撞，极限格仍可有新碰撞，所以只能先在极限非碰撞处断言各类字母等于共同 $Q$ 周期组。整体分布与周期组的差仅剩有限支撑且有开谱隙，故总和严格相同。$Q$ 来自固定平移格的有限字母向量序列的共同记忆长度，只依赖格、字母集和 $U$。它不依赖 $E&#x27;$、补偿阶数或所选中心序列。
+
+记 $D_i=1-\tau_{Qa_i}$。固定 $\rho&gt;0$。若有 $D_i A_i$ 非零位置 $x$ 同时满足 $\operatorname{dist}(x,Z)\to\infty$，且 $x$ 和 $x-Qa_i$ 距所有别类均 $&gt;\rho$，就用 $x$ 作中心。极限中 0 和 $-Qa_i$ 处均是非碰撞格点，故字母相同。取值有限保持非零失配，矛盾。于是存在例外稿的 $M_\rho&lt;\infty$。对任意大 $D$，先调小 $\rho$ 使每对异类平移的近碰撞点间距至少 $D$，再令 $L\to\infty$。有
+$$
+  N_{\operatorname{supp}D_iA_i}(L)
+      \le C_{M_\rho}N_Z(L+2M_\rho)+C_*(L/D+1),
+$$
+其中 $C_*$ 与 $D$ 无关。最后才令 $D\to\infty$。这证明一致稀疏，不用控制 $M_\rho$ 的增长率。
+
+### 3.2　整份配置的恢复及一个短证
+
+$H=\prod_iD_i$。$HF$ 的支撑在有限个 $Z$ 与各 $\operatorname{supp}D_iA_i$ 的平移并中，且有谱隙，故 $HF=0$。在 Fourier 侧
+$$
+                   \operatorname{supp}\widehat F
+                      \subset\bigcup_i\frac{2\pi}{Qa_i}\mathbb Z .
+                                                               \tag{2}
+$$
+这只能先推得谱支撑，不要把公共零点 0 的高重数直接当成单根。
+
+取一次 §3.1 的平移极限，令各格重编号的整数平移固定模 $Q$，把极限周期组反移到各类原编号，记为 $P_i$。$G=F-\partial^k\sum_iP_i$ 仍满足 (2)，且 $\tau_{-t_j}G\to0$。例外稿用卷积证明 $G=0$ 成立。也可直接处理导数项。若 (2) 中某个孤立谱点 $\lambda$ 有非零贡献，在隔离其余点的开窗内写
+$$
+             \widehat G=\sum_{l=0}^m b_l\delta_\lambda^{(l)},
+                               \qquad b_m\ne0 .
+$$
+取 $\chi$ 在 $\lambda$ 邻域为 1 且紧支在该窗内，测试为 $(\xi-\lambda)^m\chi(\xi)$。对 $\widehat{\tau_{-t_j}G}=e^{it_j\xi}\widehat G$ 的配对精确等于 $(-1)^m m!b_m e^{it_j\lambda}$，模不趋零，矛盾。这给出全局分布等式，也处理了 0 处的任何有限阶导数。这里平移有界性只在得到补偿消失的远窗极限时需要。
+
+### 3.3　正尾右极限的粘合
+
+对正半轴序列应用上一结论，须先固定 $Q$，再取 $\rho_0$ 足够小。每个平移的每个下标模 $Q$ 类在长度 $L$ 内有 $L/(Qa_i)+O(1)$ 个代表。其余格的 $\rho_0$ 邻域遮住至多 $L/(3Qa_i)+O(1)$ 个，$E$ 的 $\rho_0$ 邻域再遮住 $o(L)$ 个。取统一大 $L$，在每个长 $L$ 的窗内都有全部剩余类的安全代表。
+
+固定 $0&lt;\epsilon\le\rho_0$。若远处有任意多个长 $4L$ 的反例窗，就同时取格相位、有限字母、$E$ 的局部极限。有限窗内需检验的编号只可能有有限种，沿子列固定需检验的那些。它们在极限中到 $E&#x27;$ 和其他格距离均至少 $\epsilon$，故均能由同一周期组表示，反移到原编号即矛盾。重叠窗有长 $L$ 段时，所有周期代表均在，故两套周期组相同。用 $\rho_0$ 的代表比较不同 $\epsilon$，组也一致。因而失配点满足例外稿 (6)。其支撑一致稀疏的证明与 §3.1 的计数次序相同。
+
+这一过程的逻辑依赖是先在每个**双向**极限中用 §3.2 去掉跨稀疏窗可能发生的周期切换，再在**正尾**用安全代表粘合。仅用孤立好窗内的有限记忆无法代替第一步。
+
+## 4　含例外集的位移矩归纳
+
+### 4.1　低阶分布及极限
+
+每个非例外整数 $n$ 在正轴远尾只取一份允许的表示，以基点 $x$ 和有限整数 $b=n-\lfloor x^2\rfloor$ 编码。$u_r=\sum_b b^r c_b$ 为有限字母，$v_r=\sum_b(b-f)^r c_b$ 为真实位移矩。在有理平移列上 $w_r=v_r$，其余 $w_r=u_r$。$v_r$ 在所有列有界，$w_r$ 在所有列取有限值。对 $\mathcal L=(2x)^{-1}\partial_x$ 写
+$$
+ T_h(v)(\psi)=\frac1{h!}\sum_x v(x)\mathcal L^h\psi(x),\qquad
+ S_r=x^r\left(\mu_E+\sum_{h&lt;r}T_h(v_h-p_h)\right).
+$$
+$\mu_E$ 只取正侧例外尾，故 $S_0=\mu_E$。在 $x^r\phi(x-t)$ 上，将位移参数展开到 $r$ 阶，逐点余项为
+$$
+     O_{r,N,\phi}\left(x^{-1}(1+|x-t|)^{-N}\right)
+$$
+并且最高阶项由 $2^{-r}\phi^{(r)}(x-t)$ 加同样界的误差组成。中央窗逐格求和 $O(t^{-1})$，外侧快速衰减。负轴与有限初段也快速衰减，原因是原测度每个单位窗的总变差一致有界。周期项按整类叠加，中央窗用 $x$ 的整数幂围绕 $t$ 的高阶多项式，延至整格后配对恰为零。负幂在求和原式上只取 $x\ge1$，延伸的是多项式。故
+$$
+      \langle S_r,\phi(\cdot-t)\rangle+
+        \frac{1}{2^r r!}\sum_xv_r(x)\phi^{(r)}(x-t)=o(1)
+                                                               \tag{3}
+$$
+对每个带内测试成立。
+
+有界的 $v_r$ 已足以使 §2 的归一化适用。$S_r$ 支撑的所有右聚点只能在 $E&#x27;$ 与精确碰撞处，因低阶失配满足例外稿 (6)，乘 $x^r$ 和微分都不扩大支撑。团矩一致有界后才能对指定的 $w_r$ 右极限，同时抽取 $S_r$、$E$ 和 $v_r-w_r$ 的极限。最后一项在有理列为零，其余由低阶 $u_h$ 的失配条件得同一支撑性质。若对应极限是 $S^*,E&#x27;,V^*$，则对 (3) 取极限给
+$$
+               R=(-1)^r2^r r! S^*+\partial^r V^* .
+$$
+符号及阶乘均正确。$R$ 平移有界，支撑可在无穷多个 $E&#x27;$ 点，此时只能用 §3 的稀疏补偿结论。由此得到统一的 $p_r$ 及 $w_r-p_r,v_r-p_r$ 的失配条件。
+
+### 4.2　无理格的排除只需一个选好的极限
+
+求 $p_r$ 时使用全部右极限。检验 $p_r$ 在无理平移上的消失则只需一次使 $E&#x27;$ 为空的右极限。取 $t_j\to+\infty$ 且 $\operatorname{dist}(t_j,E)\to\infty$，这由一致稀疏性保证。$h\le r$ 的真实误差已经满足支撑条件，所以可以先在 (3) 中取 $r+1$，无须对 $v_{r+1}-w_{r+1}$ 作任何假定。同步极限里的例外只剩有限个精确碰撞，$v_{r+1}^*$ 在无理平移上可改成
+$$
+                     u_{r+1}^*-(r+1) f^*p_r^*
+$$
+并将改动的有限个导数并入补偿分布。使用 §1 的二次差分引理得到该表达式两尾分别周期。
+
+若 $p_r$ 在某根无理平移上非零，取其极限非零周期类与修正表达式正尾周期的共同细分，上式会使 $f^*$ 在无限等差下标尾上仅取有限值。另一方面，同步抽取二次式的低次系数模 1，仍有
+$$
+       f^*(j)\equiv a_i^2 j^2+\beta j+\gamma\pmod1,\qquad
+          \beta=\lim 2a_i^2(n_i+\theta)\pmod1 .
+$$
+这里 $j+n_i$ 是原下标，未把平移后的实坐标直接平方。二次式沿等差列的一次差分模 1 取有限值说明二次系数有理，再去掉该二次部分得到 $\beta$ 有理。因 $2a_i^2n_i$ 模 1 在有限有理集中，$\theta$ 也有理，矛盾。这一步只除以确定非零的周期值，复数字母同样可用。
+
+### 4.3　恢复原宽度及消掉整数位置余项
+
+无理平移上以 $b$ 作 Vandermonde，非零字母只能在例外稿 (6) 允许的位置。有理平移上全部 $b-f(x)$ 组成共同有限有理集，以它作整类 Vandermonde，得到周期模型。每个按分母细分的剩余类在远处仍有安全代表，故每个周期值都是真实值，非整数位置逐项为零。
+
+若允许原多项式为 $A_\ell j^2+B_\ell j+C_\ell$，在某个平移上得到固定偏移 $B$，原多项式的常数偏移为 $C_\ell-B_\ell^2/(4A_\ell)$。对一个安全代表成立的
+$$
+                 |B-C_\ell+B_\ell^2/(4A_\ell)|\le C
+$$
+对整条平移仍成立，因原下标已按共同大格距逐类记录。这里保持了原宽度 $C$。反射平移只把原基点取负，不把整数下标限制成正数。
+
+正侧真尾减周期尾的残差 $S$ 合并同点后支撑一致稀疏。对 $x^e S$ 逐一用 (3) 的求和方法，取展开阶 $e$，因模型所有矩都是周期列的线性组合，得到带内平移配对 $o(1)$。由 §2 团矩一致有界。设团大小上限为 $b_0$，取 $e=b_0$。若团内有非零点 $y$，其系数模至少为 1，同团其他点 $z$ 与它距离 $\gg1/y$，因为 $y^2,z^2$ 为不同整数。以 $\prod_{z\ne y}(x-z)$ 测此团，左端模至少 $\gg y^{b_0-|C|+1}$，而多项式在团左端展开的系数一致有界，与 (1) 的前 $b_0$ 个矩有界矛盾。故残差只能有限支撑。所有模型点都符合原始宽度，因此原始 $E$ 也有限。
+
+## 5　一致稀疏支撑的局部解析延拓
+
+### 5.1　同时插值为零和导数为零
+
+例外稿 (9) 中
+$$
+        K(w)=\left(\frac{\sin(w/2)}{w/2}\right)^2
+          =1-w^2/12+O(w^4)
+$$
+给 $K&#x27;&#x27;(0)=-1/6$。在间距 $\ge A$ 的集上，方程 $G(y)=G&#x27;(y)=0$ 对应的对角块确为 $\operatorname{diag}(1,-1/6)$。所有固定阶导数为 $O_j((1+|w|)^{-2})$，故非对角块行和 $O(A^{-2})$。Neumann 级数给实解 $c_y=1+O(A^{-2}),d_y=O(A^{-2})$。取足够小的 $u_0$，在 $|w-y|\le u_0$ 上，
+$$
+             G&#x27;&#x27;(w)=-c_yK&#x27;&#x27;(w-y)-d_yK&#x27;&#x27;&#x27;(w-y)+O(A^{-2})\ge c&gt;0 .
+$$
+结合两个零值条件得到二次下界。在所有节点的 $u_0$ 邻域外，选最近点 $y$，每个其余节点距 $w$ 至少 $A/2$，和为 $O(A^{-2})$。$K$ 只在 0 等于 1 且在无穷远趋零，故 $\sup_{|w|\ge u_0}K(w)&lt;1$。两种情形合并给
+$$
+         G(w)\ge c\min(1,\operatorname{dist}(w,Y)^2).
+$$
+各固定阶导数的全轴上界一致。截断和谱在 $[-1,1]$，实轴上一致有界且逐点收敛，极限保有谱支撑。
+
+### 5.2　团的间距与频带参数无需循环选择
+
+先用单位窗点数界 $b_0$ 取连团间隙 $r&lt;1/b_0$。固定 $0&lt;\tau&lt;\tau&#x27;&lt;R$，再取 $\eta$ 足够小。令 $b=N_E(D)$，先选 $D$ 足够大满足 $\eta D/[b(m+1)]\ge A$，这是 $b=o(D)$ 的直接用途。把目标团从每一颜色中删去，取 $\sigma=\eta/[b(m+1)]$，按 $\sigma$ 缩放构造 §5.1 的因子，升至 $m+1$ 次后相乘。目标凸包上每个因子模至少为 $c\min(1,\sigma^2r^2)$，所有固定阶导数有统一上界。即使乘积的下界很小，它对已固定的参数仍是**与团无关的正数**，足以进行逆乘。无需再令 $D$ 大于 $b^2$ 的倍数。若支撑为空直接处理。
+
+### 5.3　局部复变量配对
+
+令所得乘子为 $G_C$，谱在 $[-\eta,\eta]$，$G_CS=G_CS_C$。局部解析代表记作 $F$，在 $|z-\xi_0|&lt;R$ 全纯。对 $\chi\in C_c^\infty((-2\eta,2\eta))$ 在 $[-\eta,\eta]$ 附近为 1，恒等式
+$$
+  \langle G_C S_C,e^{-izx}\rangle
+      =\frac1{2\pi}\langle\widehat G_C(u),\chi(u)F(z-u)\rangle
+                                                               \tag{4}
+$$
+先在实轴 $|z-\xi_0|&lt;\eta$ 成立，由紧谱一方的乘积公式得到。右端在 $|z-\xi_0|&lt;\tau&#x27;+\eta$ 全纯，因为 $\tau&#x27;+3\eta&lt;R$，左端整，故 (4) 在该圆盘成立。对支撑在固定频窗的测试 $\psi$，$\|\widehat\psi\|_1\ll_\eta\max_{j\le2}\|\psi^{(j)}\|_\infty$ 由两次分部积分即得。于是 (4) 的右端及各固定阶导数在较小闭盘上一致有界，未把 $\widehat G_C$ 假设成函数。
+
+取 $z_C=\xi_0+i\tau&#x27;\operatorname{sgn}x_C$，对 (4) 求前 $M=b_0(m+1)$ 个导数，组合成 $x-x_C$ 的幂，乘 $e^{iz_C x_C}$，得到
+$$
+ \left|\langle S_C,G_C(x)e^{-iz_C(x-x_C)}(x-x_C)^l\rangle\right|
+       \ll (1+|x_C|)^l e^{-\tau&#x27;|x_C|},\qquad 0\le l&lt;M .
+$$
+乘子逆在凸包上的导数由 §5.2 和团直径上界控制。用 (1) 于加权团分布，再以逆乘子乘各单项式作测试，得原团矩 $O_\tau(e^{-\tau |x_C|})$。对 $e^{-izx}$ 再用 (1)，团和在 $|\Im z|&lt;\tau$ 内正规收敛，在实轴上至多多项式增长。其在实轴确实等于原 Fourier 分布，因为这些矩界允许在 Schwartz 测试上逐团绝对求和，且与原分布在所有紧支光滑测试上一致。令 $\tau\uparrow R$，不同条带的延拓由同一实轴值相容。没有从团矩指数衰减推出单个原子的质量衰减。
+
+## 6　实位置的两个应用
+
+**精确实二次列。** 例外稿 §7 的第一条推论中，只需令 $w_r=v_r$，不对无理类做差分排除。固定偏移反演后，孤立代表保留所有允许的平移和偏移。真实偶测度减周期模型的对称尾，所得残差支撑一致稀疏。模型尾的 Fourier 变换在 $U$ 实解析，由 §1 的类内抵消和实参数稿 §9.1 得到。故残差 Fourier 变换在 $U$ 等于该解析函数的负值。§5 给出整条实轴解析性及多项式增长。于是按实参数稿 §§10–11 用高斯的半整数幂消去分组平均，剔除偶部后，非零奇部在首个正共振左侧的极点或对数发散与解析性矛盾。只剩有限个初段余弦和双曲余弦。实轴多项式增长逐项消去负位置的合计系数，故恢复全式，原例外集也只能有限。此处即使例外点和模型点有超指数级的近碰撞，论证仍成立。
+
+**有限个实剩余类及有界误差。** 换 $n$ 为 $n/h$，实轴缩小 $\sqrt h$ 倍，角频率带宽放大 $\sqrt h$ 倍。有限剩余类使 $b=n-\lfloor x^2\rfloor$ 仍取固定有限实数集，$f=\{x^2\}$ 的二次差分不变，(3) 和无理类排除仍成立。恢复模型时，按 $x^2\bmod1$ 的周期细分，核验每个活跃偏移对应的 $x^2+B$ 是否属于原来的有限剩余类。再按 §4.3 保留原宽度。最后的真残差可含不在这些剩余类上的任意实例外，故用 §5 的解析延拓取代整数间距估计。原稿的量词容许这些位置真正任意。若允许非例外位置在宽度内也是任意实数，则 $b$ 的有限字母输入消失，本证明不覆盖。
+
+## 7　补充定理。有限个窗长的检验
+
+固定例外稿开头或 §7 任一条推论的全部背景数据，包括 $W$、有限字母集、原实二次式族、适用时的 $C,h,\mathcal R$。另给任意预先指定的窗长和整数上界
+$$
+    L_j\longrightarrow\infty,\qquad B_j\ge0,\qquad
+                             B_j/L_j\longrightarrow0 .
+$$
+则存在只依赖这些固定数据的有限 $J$，使得只要对每个 $1\le j\le J$ 都有
+$$
+   \#(E\cap[t,t+L_j])\le B_j
+                         \quad\text{对所有充分大的 }t,           \tag{5}
+$$
+就有 $E$ 有限及相应的完整分类。各尾部阈值可以因解而异。尤其固定 $B$ 后，取 $L_j=j,\ B_j=B$，只检验某**一种**足够大的窗长、每窗至多 $B$ 点就够。证明不给该窗长的有效数值。
+
+这个有限窗结论允许仅就 (5) 本身而言有正一致上密度的例外排列，例如 $B\ge1$ 时的等间距 $2J$ 点列。谱隙和其余结构将它们排除。它并不直接给出仅凭 $\limsup_{L\to\infty}N_E(L)/L$ 足够小、而不限制任何固定窗的结论。给单个一致稀疏集选择 $B_j=N_E(L_j)$ 可覆盖旧假设。
+
+### 7.1　反证序列和远处的统一含义
+
+若不然，对每个 $\nu$ 取满足前 $\nu$ 个窗界的反例 $\mu_\nu$。由已证的零密度版，$E_\nu$ 必为无穷集。推论二可先按 §6 归一化，所有 $L_j$ 同比缩放。取 $T_\nu\ge\nu$ 足够大，使 $t\ge T_\nu$ 后这 $\nu$ 个界都成立，所有非例外位置可以如 §4 编码，且
+$$
+                   |\mu_\nu|([-2T_\nu,2T_\nu])\le T_\nu^2 .
+$$
+后者可达，因为对每个 $\nu$ 只有有限初段，远尾的每单位窗点数由第一种窗界和固定曲线统一控制。编码在取整和反射后仍用同一有限字母表，单位窗内含标签的个数也统一有界。若第一窗界为零，则立刻矛盾。无原格时取 $\mu_\nu$ 在任一非空正尾例外点附近的极限可能发生原子合流，故此情形直接用 §9.2 的乘子论证，模型取空。
+
+下称沿任意子列 $\nu\to\infty$、$t_\nu/T_\nu\to\infty$ 为远窗。每个远窗的例外集平移极限 $E&#x27;$ 均一致稀疏。确实对每个固定 $j$，长 $L_j/2$ 的任一闭窗内有限多个不同极限点可由稍放宽后同一长 $L_j$ 窗内的原点同时逼近，故至多 $B_j$ 个。任意长窗以这种窗覆盖，得
+$$
+        \limsup_{L\to\infty} N_{E&#x27;}(L)/L\le 2 B_j/L_j
+$$
+对每个 $j$ 成立。这里先固定 $j$ 再令 $\nu$ 增大。
+
+对带标签的格失配，记条件
+$$
+ \text{沿每个远窗失配基点 }x_\nu\in\Lambda_i,\quad
+   \operatorname{dist}\left(x_\nu,E_\nu\cup
+                    \bigcup_{l\ne i}\Lambda_l\right)\to0 .       \tag{6}
+$$
+等价地，对任意 $\epsilon&gt;0$，存在 $M_\epsilon,\nu_\epsilon$，使对 $\nu\ge\nu_\epsilon$，所有 $x\ge M_\epsilon T_\nu$ 的失配点均距上述集合 $&lt;\epsilon$。否则令两个下界共同递增即可选出反例子列。下文只对充分大的 $\nu$ 定义周期模型，舍去有限项不影响此约定。
+
+### 7.2　团矩估计的统一版本
+
+考虑支撑在 $[T_\nu,\infty)$ 的分布 $S_\nu$，每单位窗点数、点导数阶数一致有界，团矩满足 $H_C\ll (1+x_C)^d$ 且常数一致。假定每个远窗上支撑点的聚点包含在某个一致稀疏集中，并且每个固定带内测试在每个远窗的平移配对有界。有关聚点的假设只需在任一远窗再抽取格、字母、例外集等同步收敛的子列后成立。则存在固定 $M,\nu_0$，使 $\nu\ge\nu_0,\ x_C\ge M T_\nu$ 时 $H_C$ 一致有界。
+
+若不然，可取远窗 $t_\nu$ 为越来越大的团矩所在的团中心。按 §2 以 $H_C/(1+|x_C-t_\nu|)^K$ 最大者重定中心，$K&gt;d$。在 $[t_\nu/2,2t_\nu]$ 外该比为 $O(t_\nu^{d-K})$，故新中心仍是远窗，团矩仍趋无穷。归一化后极限非零而有谱隙，支撑一致稀疏，矛盾。未归一化的任意远窗也有弱收敛子列。中央区的团矩已统一有界，外区相对新原点 $t_\nu$ 的团矩至多 $O((1+|x_C-t_\nu|)^d)$，故可用 (1) 控制紧集外的 Schwartz 尾。每个固定窗进入中央区后都服从同一个导数界，极限平移有界。
+
+## 8　有限窗族的周期恢复
+
+### 8.1　统一的安全代表和周期
+
+若某有限字母配置在每个远窗取极限后都满足例外稿 (3)，其中补偿分布的支撑只在 $E&#x27;$ 与精确碰撞处，则 §3.2 给所有这些极限同一个整数周期上界，取其公倍数 $Q$。我们断言存在每份原配置的 $Q$ 周期组 $p_\nu$，逐类避开 $U$，且字母与该周期组的失配满足 (6)。
+
+先选 $\rho_0&gt;0$ 充分小，使任何长度 $H$ 窗内，其他类格的 $\rho_0$ 邻域在每个模 $Q$ 类上至多遮住 $H/(3Qa_i)+O(1)$ 个位置。再选固定的充分大 $j$，取 $H=L_j/2$，使 $L_j\ge H+2\rho_0$ 且每个平移格被 $B_j$ 个半径 $\rho_0$ 的邻域遮住的位置数少于 $H/(3Qa_i)$。因此 $\nu\ge j$ 时每个长 $H$ 且左端至少 $T_\nu+2\rho_0$ 的窗都有每个模类的安全代表。此处 $j$ 在选好 $Q,\rho_0$ 后选一次即可。
+
+固定 $0&lt;\epsilon\le\rho_0$。对所有充分大的 $\nu$，每个左端至少 $M_\epsilon T_\nu$ 的长 $4H$ 窗都存在一组避开 $U$ 的 $Q$ 周期字母，与全部距别类及 $E_\nu$ 至少 $\epsilon$ 的原字母相等。否则取左端为远窗中心，按 §3.3 的有限编号及同步极限即矛盾。由长 $H$ 重叠粘合得到每份尾部的单一周期组。先用 $\rho_0$ 定义 $p_\nu$，再对每个较小 $\epsilon$ 在两份尾部交集用 $\rho_0$ 的安全代表比较，组相同。因此 (6) 成立，且无须取所有 $\epsilon$ 的共同尾部。
+
+### 8.2　各阶位移矩的统一归纳
+
+对 $\mu_\nu$ 用 §4 的记号。截取 $x\ge T_\nu$ 的正基点与同阈值的正轴例外，定义
+$$
+   S_{r,\nu}=x^r\left(\mu_{E_\nu}+
+             \sum_{h&lt;r}T_h(v_{h,\nu}-p_{h,\nu})\right).
+$$
+真实位置与基点相差 $O(1/x)$，阈值附近受影响的项均可并入初段。沿每个远窗，(3) 仍成立。原测度被略去的初段对 $x^r\phi(x-t_\nu)$ 的贡献为 $O_N(T_\nu^{r+2} t_\nu^{-N})$，其余负轴尾由单位窗上界控制。周期扣除项只用固定格距、统一有界周期字母及固定阶展开，故 §4.1 的估计对远窗一致。低阶失配满足 (6) 时，$S_{r,\nu}$ 满足 §7.2 的全部前提。聚点支撑条件来自 (6)，带内有界来自 (3) 和 $v_{r,\nu}$ 一致有界。
+
+在任意远窗抽取字母 $w_{r,\nu}$、格相位、例外集、$S_{r,\nu}$ 和真实矩差的同步极限，补偿仍是 §4.1 的 $R$，仅在 $E&#x27;$ 与碰撞处。由 §8.1 得 $p_{r,\nu}$，$w_{r,\nu}-p_{r,\nu}$ 和 $v_{r,\nu}-p_{r,\nu}$ 满足 (6)。当前阶 $r$ 的周期和字母值域均与 $\nu$ 无关。精确实位置版无需下一段。
+
+排除无理平移时先将 (3) 用至 $r+1$，如 §4.2。若无限多 $\nu$ 的 $p_{r,\nu}$ 在无理平移上非零，取此子列，固定一根这样的平移。每份原例外集在 $[\nu T_\nu,\nu T_\nu+L_\nu]$ 上至多有 $B_\nu$ 点，因此有长至少 $L_\nu/(B_\nu+1)$ 的开段不含例外。取中点作远窗，$E&#x27;$ 为空。非零周期字母的取值和下标模周期均可抽取固定，故极限仍存在非零周期类。按 §4.2 的二次差分模 1 矛盾，必有充分大 $\nu$ 的 $p_{r,\nu}$ 在所有无理平移上恒零。这一论证只用远窗上的 (6)，没有假设某个固定 $\nu$ 的 $E_\nu$ 在无穷远有任意长空段。
+
+### 8.3　模型的有限性及剩余支撑的计数
+
+所需 Vandermonde 阶数只由固定偏移集决定，故只用有限次 §8.2。按 §4.3 和 §6 反演，得模型 $P_\nu$。全部可能的周期字母、总周期及允许偏移有限，模型按不计有限初段的意义只有有限多个。为每个模型的细分剩余类再取一次 §8.1 的安全代表，使用 (6) 的统一尾部形式，知对充分大的 $\nu$ 每个非零模型字母都来自真实字母，满足原见证条件，适用时亦满足取整或剩余类条件。
+
+合并同点后的真尾减模型尾之支撑，仅有例外点及满足 (6) 的失配标签的 $O(1/x)$ 位移。其正尾记为 $Z_\nu$。有固定常数 $C_1$，使每个充分大的固定 $j$，在 $\nu$ 充分大且 $t$ 充分大时，
+$$
+        \#(Z_\nu\cap[t,t+L_j/2])\le C_1(B_j+1) .                \tag{7}
+$$
+下界阈值可依赖 $j$。确实，对每对跨类平移，取 $\epsilon_j&lt;1$ 足够小，使近碰撞基点间距大于 $L_j+4$。由 (6)，失配一定靠近其他类或 $E_\nu$。扩大窗两端各 2 容纳基点及其靠近的例外，长仍不超过 $L_j$。每对格贡献至多一个近碰撞基点，每个例外贡献至多固定个邻近格标签，每个标签又只有固定个偏移。计入例外本身即得 (7)。这一步直接数原点数，从而避免用极限支撑的基数来误控合流原子的重数。
+
+## 9　固定一次窗长完成检验
+
+### 9.1　整数位置的直接证明
+
+在正尾取真测度减模型，截取实际坐标 $\ge T_\nu$，得 $S_\nu$。全部模型可从同一较大固定阈值起定义，故单位窗点数有真正统一的上界 $b_0$。令 $e=b_0$。由 §4.3 的周期展开及 §8.2 的初段估计，$x^e S_\nu$ 的测试配对在远窗为 $o(1)$。由 (6) 及位移趋零，远窗的支撑点极限仍只在 $E&#x27;$ 和精确碰撞处，§7.2 给远窗团矩一致有界。若 $E_\nu$ 无穷，任选 $y_\nu\in E_\nu$ 且 $y_\nu\ge\nu T_\nu$，模型不可能在此处贡献，故 $S_\nu$ 在此有非零整数质量。§4.3 的插值下界随 $y_\nu$ 发散，矛盾。
+
+### 9.2　实位置的证明，也覆盖整数位置
+
+对称地取模型的正负两尾，令 $\widetilde S_\nu$ 为原偶测度减这份模型尾，初段暂保留。取 $\xi_0\in(0,W)$。由类内抵消，模型尾的 Fourier 变换在 $\xi_0$ 附近全纯。模型除去有限初段只有有限多种，改变截断仅增加整函数，故可选共同 $R&gt;0$，使所有 $\widehat{\widetilde S_\nu}$ 在 $\xi_0$ 的同一实邻域有延拓到 $|z-\xi_0|&lt;R$ 的解析代表。这里利用原测度的开谱隙，无需统一控制代表函数的大小。
+
+先选定 $0&lt;\tau&lt;\tau&#x27;&lt;R$ 及 §5.2 所需的 $\eta&gt;0$，使 $[\xi_0-3\eta,\xi_0+3\eta]$ 在上述共同实邻域内。再选一个固定大 $j$ 使
+$$
+         D=L_j/2,\qquad b=\lceil C_1(B_j+1)\rceil,\qquad
+                                \eta D/b\ge A ,
+$$
+其中 $A$ 是 §5.1 的间距常数，$m=0$。对充分大的 $\nu$，由 (7) 及反射，删去有限初段后每个长 $D$ 的窗都至多有 $b$ 个支撑点，必要时将两尾再拉开 $D$。删去有限初段在 Fourier 侧只减整函数。§§5.2–5.3 在固定的 $\tau,\tau&#x27;,R,\eta$ 下只用这**一个**窗界，故给每份 $\widehat{\widetilde S_\nu}$ 延拓到 $|\Im z|&lt;\tau$ 且在实轴至多多项式增长。无需再逼近 $R$，也不要求全纯函数估计对 $\nu$ 一致。
+
+现在对每一份充分靠后的 $\nu$ 独立应用 §6 最后的热核、奇部共振和初段恢复论证，即得 $\widetilde S_\nu$ 有限支撑。若模型为空，原残差的 Fourier 变换解析且在开隙上为零，亦得全零。每个模型尾点都满足非例外条件，所以 $E_\nu$ 必有限，与反例序列矛盾。由此 §7 的有限窗检验成立。
+
+**适用边界。** 有限个窗长的存在依赖预先给定的数据，未得到只由谱隙决定的绝对窗长。即使给定这些数据，结论仍要求相应窗界在每份解的全部充分远平移窗上成立。仅据原点出发的自然密度尚不足以调用本证明。本稿没有证明 Goldbach 的实际差列服从该结构或窗界。</p>
+<h2>Limitations</h2><p class="plain">内部复核；有限窗长存在依背景数据，无有效具体数值。仅原点自然密度不足调用结论，未证明实际 Goldbach 差列有给定结构。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · quadratic-support · spectral-gaps</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-bounded-error-quadratic-integer-support-rigidity/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-bounded-error-quadratic-integer-support-rigidity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-gap-rigidity-with-uniformly-sparse-exceptions/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-gap-rigidity-with-uniformly-sparse-exceptions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-support-noncommensurate-union-decomposition/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-support-noncommensurate-union-decomposition/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-union-real-spacing-and-shifted-lattices/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-union-real-spacing-and-shifted-lattices/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-quadratic-union-audit-and-exponential-moments/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-quadratic-union-audit-and-exponential-moments/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:02:10Z">2026-12-28T08:02:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c5c926e1ab453bee066cef6d02afb18c98744465fc6b57ebe444ae7ab7e9619c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
