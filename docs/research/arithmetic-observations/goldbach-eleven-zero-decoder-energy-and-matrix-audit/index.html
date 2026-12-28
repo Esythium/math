@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy Identity and Matrix-Decoding Audit for Eleven Zeta Zeros · Esythium</title>
+<meta name="description" content="Current 核对导数能量、带外界、前向真路径保持及矩阵判决；独立核实 11 个根、最终标签、状态统计和偶数表示数。另给更小未知根尾的选用估计。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Energy Identity and Matrix-Decoding Audit for Eleven Zeta Zeros</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">核对导数能量、带外界、前向真路径保持及矩阵判决；独立核实 11 个根、最终标签、状态统计和偶数表示数。另给更小未知根尾的选用估计。</p>
+<h2>Assumptions</h2><p class="plain">采用前件程序、显式公式及核验过的真根括区；独立低规模试验及完整输出的检查范围按正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 前向候选列表、导数能量及真根带外界核查
+
+对象为 zfuture.py（SHA256 前缀 `6C2CE5998FFB727B`）与其调用的 zatom.py（`10396E8FD8B5A855`）。显式公式和真根表输入见单原子稿 §§1–4。本稿中 $u=t/R,\ Y=1-u^2$；所有导数默认对 $u$ 求。只在 $[-1,1]$ 内求多项式导数。
+
+**结论。** 导数能量恒等式、带外系数、分支删除和回扣次序均通过本次检查。其含义是代码在全部断言和区间计算通过且正常返回时，返回值有正确性保证。它没有先验的列表长度上界。首次默认运行在 $n=9516$、未定前缀长度 $113$ 时产生 $107512$ 个候选，超过程序上限，见该次运行的 `num/有限复算表`。这里的未完成只指该次标量运行。**后续双向二阶矩阵法已在同样的 11 根上完成一万以内的判决。** 第 8 节独审矩阵版本并核实根、输出和状态统计。本文没有重复一万行全程。
+
+另得一个不增加根输入的带外估计，见 §§4–6。按默认参数，在 $n=10000$ 单独代入核参数，上下行带外误差界各降到原界的 $9.209\cdot10^{-7}$、$2.117\cdot10^{-7}$ 以下。只需预合并四个多项式。该数值与表内读数、列表长度均无关。
+
+## 1　一次分部积分给出的递推
+
+对任意非负整数 $m,i,j$，记
+$$
+ D_m(i,j)=\int_{-1}^1 (Y^{m+i})^{(m)}(Y^{m+j})^{(m)}\,du,
+ \qquad C_m=\frac{2(2^m m!)^2}{2m+1}.
+$$
+则
+$$
+ \boxed{D_m(i,j)=C_m\binom{m+i}{m}\binom{m+j}{m}
+               \frac{(i+j)!}{(m+3/2)_{i+j}}}.                    \tag{1}
+$$
+这里 $(a)_k$ 为升阶乘。以下避免求和变换。
+
+$m=0$ 直接作 $u^2$ 换元，或递推 $\int Y^l=2l\int Y^{l-1}/(2l+1)$。对任意 $m$，$i=j=0$ 时移去一侧全部导数，因 $Y^m$ 在两端消失至 $m$ 阶，得
+$$
+ D_m(0,0)=(2m)!\int_{-1}^1 Y^m\,du=C_m .
+$$
+其余情形利用对称性取 $i\ge1$。设 $b=m+i$。把右边一个导数移到左边，边界项包含 $(Y^{m+j})^{(m-1)}(\pm1)=0$。由
+$$
+ -(Y^b)&#x27;&#x27;=2b(2b-1)Y^{b-1}-4b(b-1)Y^{b-2}
+$$
+得
+$$
+ D_m(i,j)=2b(2b-1)D_{m-1}(i,j+1)
+              -4b(b-1)D_{m-1}(i-1,j+1).
+$$
+按归纳假设，后一个 $D_{m-1}$ 与前一个之比为
+$$
+ \frac{i}{b-1}\frac{m+1/2+i+j}{i+j+1}.
+$$
+代回得 $D_m(i,j)/D_{m-1}(i,j+1)=2b(2m-1)(j+1)/(i+j+1)$，恰为 (1) 的相应比值。证毕。
+
+另一种可用形式是令 $W$ 在 $[0,1]$ 上有概率密度 $(m+1/2)(1-w)^{m-1/2}$。任意两个实多项式系数向量 $b_i,c_j$ 有
+$$
+ C_m^{-1}\!\int_{-1}^1
+      \left(\sum_i b_iY^{m+i}\right)^{(m)}
+      \left(\sum_j c_jY^{m+j}\right)^{(m)}du
+    =\mathbb E\!\left[
+       \left(\sum_i b_i\binom{m+i}{m}W^i\right)
+       \left(\sum_j c_j\binom{m+j}{m}W^j\right)\right].               \tag{2}
+$$
+因为 $\mathbb E W^k=k!/(m+3/2)_k$。这显示能量是正定二次型，也解释为何一个整数卷积可以一次给出全部 $z$ 的系数。
+
+## 2　原脚本的标度和尾项
+
+在第 $n$ 步置 $h=\log n,\ y=1-(h/R)^2,\ z=1/y$，$s=1-(\log(n+1)/R)^2$，$\delta=1-zs$。把各自 Jacobi 平方写成 $C(x)=\sum_i c_i x^i$，系数是代码的整数 `square` 除以 `den`。注意 `kernels` 返回的该分母已经是未平方归一化分母的平方。定义
+$$
+  H_v=Y^{m+v} C(zY),\qquad
+  H_+=H_0-H_1,\qquad
+  H_-=(1-1/\delta)(H_0-H_1)+(z/\delta)(H_1-H_2).
+$$
+上下行分别用其自己的 $C$。令 $A_n=\sqrt n R^2 z^m/h^3$。显式公式中测试的全轴多项式含 $A_n H_\pm(u)$，因为 $1-Y=u^2$。代码中的 `fac` 正是 $A_n$。所以在回扣后的矩向量上，上行为 `fac*un(z)`，下行为 `fac*(vn(z)+(z*vp(z)-vn(z))/delta)`。$M=m+\max(2d,2e+1)$ 恰覆盖最高矩次。
+
+由 (1)，$q_v=\|H_v^{(m)}\|_2/\sqrt{C_m}$ 满足
+$$
+ q_v^2=\sum_{i,j} c_i c_j z^{i+j}
+        \binom{m+v+i}{m}\binom{m+v+j}{m}
+        \frac{(2v+i+j)!}{(m+3/2)_{2v+i+j}} .
+$$
+`energy` 先形成整数卷积，再让 $g_{k+1}/g_k=(2k+2)/(2m+3+2k)$。在 $k=2v$ 才开始输出，输出次数从零起，正好对应 $z^{i+j}$，没有额外 $z^{2v}$。初值再除一次 `den**2` 是能量平方所需。三角不等式给两行的 `fee`
+$$
+  q_0+q_1,\qquad (1/\delta-1)(q_0+q_1)+(z/\delta)(q_1+q_2).
+$$
+
+记 $\lambda=\rho-1/2$，$S$ 为单原子稿 (6) 的双侧真根平方倒数尾界。对任一 $H=H_\pm$，前 $m-1$ 阶及零阶导数在端点消失，故逐根有
+$$
+ \left|R\int_{-1}^1 H(u)e^{R\lambda u}du\right|
+ \le R(R|\gamma|)^{-m}\|H^{(m)}\|_2\sqrt2 e^{R/2}.
+$$
+由显式公式的 $1/2$ 和 $\sum_{|\gamma|&gt;T}|\gamma|^{-m}\le T^{2-m} S$ 得总带外误差界
+$$
+ A_n\,\frac{R T^2 S\,e^{R/2}2^m m!}{(RT)^m\sqrt{2m+1}}\,
+          \frac{\|H^{(m)}\|_2}{\sqrt{C_m}}.                        \tag{3}
+$$
+中间系数即 `amp`。在读入的正根高度上，余弦误差和非负平方先合并再取模，得单原子稿 (9) 的两个 `noise`，与脚本一致。根表认证、Hurwitz 补尾、方向递推和前向有限差分复用旧稿。调用 `decode` 本身不重新证明传入实高度表的完整性，必须保留主入口的认证或同等输入承诺。
+
+## 3　前向分支的真路径不变量
+
+进入第 $n$ 步前，$f$ 表示 `front`，`pending` 含 $f,\ldots,n-1$ 及其 $h_j=\log j,y_j=1-(h_j/R)^2$；位掩码以最低位表示 $f$。有一枚掩码正是这些位置的真实素数指示。所有小于 $f$ 的标签已真正确认，矩中扣除了这些素数的一次项及已到达的高次幂。
+
+1. 代码要求 $n&lt;f^2$。于是所有 $j\le n$ 的高次素数幂底数均 $&lt;f$。若第 $n$ 位本身是高次幂，字典在扩展前先扣掉它。未决区内已经走过的幂不需重复处理。即使某条假路径把已扣的幂假设为素数，也只会多保留不必要的候选。
+2. 设 $j&lt;n$ 的一位为素数。它在当前归一化行的真实贡献为
+$$
+   \left(\frac{h_j}{h}\right)^3\sqrt{n/j}\,(zy_j)^m C(zy_j),
+$$
+下行再乘 $1+(zy_j-1)/\delta$。这是 `term` 的两个量，三次幂来自 $t^2$ 和素数的对数权。$zy_j&gt;1$，故在 $1+v$ 处用正系数平移多项式计算。平移由整数多项式直接核验。切到 192 位只是以较宽区间作扣除，各位均用区间算，没有强制取中点。
+3. 设正在检查的掩码是真前缀。经上述扣除后，两行真实值 $U,L$ 必满足 $L\le b_n\le U$。中心值准确为 $b_n$，严格未来仍有非负质量且 $zY\le1-\delta$，故不等式包括将来所有高次幂。区间比较 `u&lt;bit` 或 `l&gt;bit` 仅在整个区间严格分离时成立，因此真路径延伸不会被删。若两区间彼此重叠，继续保留可能位是安全的。
+4. 剩余掩码的最低位一致时，这一位必真。去掉该位并右移仍保有真路径。若该位 $j$ 为素数，立即扣去一次项，新增高次幂必满足 $j^2\ge f^2&gt;n$，且不同素数不会写到同一幂位置。连续弹出若干位后只需统一重算三组多项式，下一步前不再使用旧值。若没有弹出正位，旧多项式仍适用。
+5. $f&gt;N$ 即得到所需全部真值；可能额外确认的未来素数在返回时过滤。若任何断言失败、列表超过软件限额、或者前看结束仍未决，只能报告未完成。日志中 `hi.upper()` 和 `lo.lower()` 是扣去待判掩码之前的原行数值，可能远离 $[0,1]$，甚至二者次序颠倒。只有同一候选分别扣完两种贡献后，才应用夹逼。日志里的普通浮点数不参与分支。
+
+## 4　更小的未知根尾，仍只用相同的 $S$
+
+以下改进只改变误差证明，不改变测试函数、表内积分和判决。设 $m\ge26,\ T\ge28$。将 (3) 的 amp 保留，换掉 fee。
+
+### 4.1　利用奇偶性与导数的交叉项
+
+$H$ 实偶，$H^{(m)}$ 与 $m$ 同奇偶。故 Cauchy 第二因子可将 $e^{R\lambda u}$ 投影到相应奇偶子空间。记 $\sigma=\Re\lambda$。投影范数平方为
+$$
+ \frac{\sinh(2R\sigma)}{2R\sigma}
+    +(-1)^m\frac{\sin(2R\gamma)}{2R\gamma}
+    \le L_*^2:=\frac{\sinh R}R+\frac1{2RT}
+$$
+其中零分母取极限。单这一步就使原界缩小为 $L_*/\sqrt{2e^R}$ 倍。再用 (2) 保留 $H_0,H_1,H_2$ 的交叉项，无须三角不等式。
+
+### 4.2　用导数的线性组合消去大部分能量
+
+定义整数多项式
+$$
+ q(x)=\prod_{b\in\mathcal B}(1000x-b)=\sum_{j=0}^{12}q_jx^j,
+\qquad
+ \mathcal B=\{4,33,94,198,380,1316,1434,1506,1550,1580,1616,1665\}.
+$$
+这只是选定的辅助多项式，不需要证明它最优。对 $H$ 置
+$$
+  \mathcal D_q H=\sum_{j=0}^{12}
+                 (-1)^j q_j \frac{H^{(m-2j)}}{(RT)^{m-2j}} .
+$$
+分部积分不产生边界项，严格恒等式为
+$$
+ \int_{-1}^1 \mathcal D_q H\,e^{R\lambda u}du
+  =(-\lambda/T)^m q(-T^2/\lambda^2)
+           \int_{-1}^1 H(u)e^{R\lambda u}du.                         \tag{4}
+$$
+$\mathcal D_q H$ 仍具同样的奇偶性。令
+$$
+     M_j(H)=\frac{\|H^{(m-j)}\|_2^2}{(RT)^{2(m-j)}},\qquad
+     d_j=[x^j]q(x)^2 .
+$$
+则
+$$
+               \|\mathcal D_q H\|_2^2=\sum_{j=0}^{24}d_j M_j(H).      \tag{5}
+$$
+证明是将任意一对导数 $m-2i,m-2k$ 的较高者向较低者移动 $|i-k|$ 次，符号 $(-1)^{|i-k|}$ 与乘积中的 $(-1)^{i+k}$ 抵消，得到 $m-i-k$ 阶的平方。中间边界项均含低于 $m$ 阶的导数。交叉项必须带符号合并。
+
+### 4.3　不能在整个带外直接除以 $q$
+
+令 $x=-T^2/\lambda^2$。当 $T&lt;|\gamma|\le (51/50)T$ 时，
+$$
+ |x|\le1,\qquad
+ \Re x=\frac{T^2}{\gamma^2}
+              \frac{1-(\sigma/\gamma)^2}{(1+(\sigma/\gamma)^2)^2}
+       \ge (50/51)^2(1-3/56^2)&gt;0.96.
+$$
+所以
+$$
+     |q(x)|\ge Q_*=
+       \prod_{b&lt;960}(960-b)\prod_{b&gt;1000}(b-1000)
+$$
+其中均取自 $\mathcal B$。这一段用 (4)、(5)。更高的根处 $x$ 可能接近小实根，改回普通 $m$ 阶导数。此段每项 $|\gamma|^{-m}$ 比 $T^{2-m}|\gamma|^{-2}$ 至少再省 $(50/51)^{m-2}$。两段共用 $S$，取两个系数的最大值，再以上平方和的平方根控制。于是新 fee 的平方可取
+$$
+ \boxed{\displaystyle
+ \frac{L_*^2}{2e^R}\,
+ \frac{(RT)^{2m}}{C_m}
+ \left\{\frac{\sum_{j=0}^{24}d_jM_j(H)}{Q_*^2}
+              +(50/51)^{2m-4}M_0(H)\right\}.}                      \tag{6}
+$$
+(6) 对带外真实部位于任意位置的非平凡零点都有效。仅使用同一个双侧尾界 $S$，没有调用第一个未读根的高度，也不要求带外根在临界线上。
+
+## 5　预合并及单行复算
+
+对每个 $j=0,\ldots,24$，置 $p=m-j$。要算 $M_j(H)$ 的双线性项，只需在 (1) 中使用
+$$
+                 D_{p}(j+v+i,j+w+k).
+$$
+第一个组合数是 $\binom{m+v+i}{p}$。Beta 矩起点为 $2j+v+w$，输出幂仍只取 $z^{i+k}$。乘上公共标度 $(RT)^{2j}C_p/C_m$ 后为
+$$
+    \frac{2m+1}{2p+1}
+    \left(\frac{(RT/2)^j}{(p+1)(p+2)\cdots m}\right)^2 .
+$$
+$A=H_0-H_1,\ B=H_1-H_2$。按 (6) 的二次型预合并 $U=\langle A,A\rangle$、$V=\langle A,B\rangle$、$W=\langle B,B\rangle$。上行只需自己的 $U$，下行只需自己的 $U,V,W$，故逐标签共四次多项式求值。相比原方法，代价集中在预处理。多项式系数有严重相消，区间过宽时应提高工作精度或回退到原界。
+
+以下代码保持原 amp。每套测试调用一次 tighter(m, integer, den, a, R, T)，其中 integer、den 是 kernels 返回的前两项。其返回函数 fee(z,delta) 替代原带外 fee，使用前应要求严格正的有限实球，否则回退原界。代码末段只验若干指定位置的误差界比例，**不运行解码**。实际程序可以在新旧有效上界中选较小者。
+
+```python
+from zfuture import A,Z,P,ctx,kernels,energy,point
+from math import comb,prod
+def tighter(m,integer,den,a,R,T):
+    assert m&gt;=26 and T&gt;=28 and a in (1,2)
+    roots=[4,33,94,198,380,1316,1434,1506,1550,1580,1616,1665]
+    q=Z([1])
+    for c in roots:
+        q*=Z([-c,1000])
+    minimum=prod(960-c if c&lt;960 else c-1000 for c in roots)
+    w=[A(v)/minimum**2 for v in (q*q).coeffs()]
+    w[0]+=(A(50)/51)**(2*m-4)
+    R=A(R)
+    w0=(R.sinh()/R+1/(2*R*T))/(2*R.exp())
+    E={(t,s):P([0]) for t in range(a+1) for s in range(t,a+1)}
+    for j,cj in enumerate(w):
+        p=m-j
+        F=[Z([v*comb(m+t+i,p) for i,v in enumerate(integer)])
+           for t in range(a+1)]
+        g=w0*cj*((R*T/2)**j/prod(range(p+1,m+1)))**2
+        g=g*(2*m+1)/(2*p+1)/den**2
+        u=[g]
+        for k in range(2*(len(integer)-1+j+a)):
+            u.append(u[-1]*(2*k+2)/(2*p+3+2*k))
+        for t,s in E:
+            E[t,s]+=P([v*u[2*j+t+s+k] for k,v in enumerate((F[t]*F[s]).coeffs())])
+    U=E[0,0]-2*E[0,1]+E[1,1]
+    if a==1: return lambda z,delta: U(z).sqrt()
+    V=E[0,1]-E[0,2]-E[1,1]+E[1,2]
+    W=E[1,1]-2*E[1,2]+E[2,2]
+    def fee(z,delta):
+        b=delta-1
+        return (b*b*U(z)+2*b*z*V(z)+z*z*W(z)).sqrt()/delta
+    return fee
+ctx.prec=3700
+m=960;R=A(32);T=56
+for a,d in ((1,124),(2,123)):
+ c,den,*_=kernels(d,m,a)
+ fresh=tighter(m,c,den,a,R,T)
+ G=[energy(m,c,den,t) for t in range(a+1)]
+ for n in (2,5000,9516,10000):
+  z=1/point(n,R)[2]; delta=1-point(n+1,R)[2]*z
+  Q=[g(z).sqrt() for g in G]
+  old=Q[0]+Q[1] if a==1 else (1/delta-1)*(Q[0]+Q[1])+z/delta*(Q[1]+Q[2])
+  v=fresh(z,delta)
+  assert 0&lt;v&lt;old
+  print(a,n,(v/old).str(15))
+```
+
+默认参数在本机 Python 3.11、python-flint 0.9.0 的单行试验，新旧带外费之比为
+
+|位置|上行|下行|
+|---:|---:|---:|
+|2|$3.50464\cdot10^{-4}$|$3.11796\cdot10^{-4}$|
+|5000|$3.23844\cdot10^{-4}$|$1.00452\cdot10^{-4}$|
+|9516|$1.28428\cdot10^{-6}$|$2.93918\cdot10^{-7}$|
+|10000|$9.20880\cdot10^{-7}$|$2.11697\cdot10^{-7}$|
+
+表中为向上保留的数值。只证明这些位置的带外半径可以缩小，不表示候选数按相同倍数减少。
+
+## 6　下行表内高度误差也可精确拆开
+
+用 $s=Y(\log(n+1)/R)$，将下行原来的 $W_2 I_2$ 换成
+$$
+ \frac z\delta\sum_i c_i z^i
+           \{K_{m+i}(1)-2K_{m+i}(s)\},
+\quad
+ K_l(x)=-\frac{x^{l+3}}{l+3}+(1+s)\frac{x^{l+2}}{l+2}
+                       -s\frac{x^{l+1}}{l+1}.
+$$
+这是因为线性因子的绝对值为 $z|Y-s|/\delta$，而 $K_l&#x27;(Y)=(1-Y)Y^l(Y-s)$。换元后在 $s$ 处分成两段即可。标度 $A_n\epsilon J R^2$ 不变。默认参数在 $n=10000$ 单点用球算术计算得新旧该项比例约 $0.0428274355818$。
+
+## 7　独立小规模核验入口
+
+下段第一部分不调用能量公式的程序实现，把导数直接展开为单项式，用有理积分精确核对 $810$ 个 (1) 中的条目。第二部分对两套 Jacobi 核及各个 $v$，再检查 $45$ 个不同的能量球值与直接有理积分重叠。两部分本地均通过。这些有限核验用于查错，恒等式的证明见 §1。
+
+```python
+from math import factorial as f, comb as C, prod
+from fractions import Fraction as F
+def direct(m,i):
+  return {2*k-m:(-1)**k*C(m+i,k)*f(2*k)//f(2*k-m)
+          for k in range((m+1)//2,m+i+1)}
+def dot(a,b):
+  return sum((F(2*x*y,i+j+1) for i,x in a.items() for j,y in b.items()),F(0))
+def formula(m,i,j):
+  h=i+j
+  return F(2*(2**m*f(m))**2*C(m+i,m)*C(m+j,m)*2**h*f(h),
+           (2*m+1)*prod(2*m+3+2*a for a in range(h)))
+for m in range(10):
+  for i in range(9):
+    for j in range(9):
+      assert dot(direct(m,i),direct(m,j))==formula(m,i,j)
+print(&#x27;exact entries&#x27;,10*9*9)
+from zfuture import A,ctx,kernels,energy
+ctx.prec=800
+count=0
+for m in (3,6,10):
+  for a,d in ((1,3),(2,5)):
+    co,den,_,_=kernels(d,m,a)
+    for t in range(a+1):
+      g=energy(m,co,den,t)
+      for z in (1,2,3):
+        w={}
+        for i,c in enumerate(co):
+          for k,b in direct(m,t+i).items():
+            w[k]=w.get(k,0)+b*c*z**i
+        e=dot(w,w)/(den**2*formula(m,0,0))
+        assert g(A(z)).overlaps(A(e.numerator)/e.denominator)
+        count+=1
+print(&#x27;interval checks&#x27;,count)
+```
+
+## 8　后续的二阶半正定判决与 11 根运行
+
+本节核对 zmatrix.py（SHA256 前缀 `9A00DCA90C92164F`）和 matrix11.json（`5449F5BD8E1884D9`）。本次成功运行的参数顺序为 $(N,R,T,m,d,e,P,b,W)$，具体是 $(10000,32,56,960,125,124,3700,680,512)$。**复算须显式传入这组数。** 所审版本主入口的默认次数是 $124,123$，与本次导出不同。本次成功运行采用 §2 的原始带外估计，不依赖 §§4–6 的改进。
+
+### 8.1　三次平方恢复完整二阶矩阵
+
+设 $p,q$ 是两个归一化多项式，都在 $1$ 取值一。对任意实二次型 $J$，置
+$$
+ a=J(p),\qquad c=J(q),\qquad d=J((p+q)/2).
+$$
+则其矩阵为
+$$
+ \begin{pmatrix}a&amp;b\\ b&amp;c\end{pmatrix},\qquad
+                  b=2d-(a+c)/2 .
+$$
+上行取同次数 $d_{\rm deg}=125$、第一参数为 $1,2$ 的两个核，下行取同次数 $e=124$、第一参数为 $2,3$ 的两个核，各自的第二参数均为 $m=960$。若未归一化者记为 $f,g$，则
+$$
+          \frac{f\,g(1)+g\,f(1)}{2f(1)g(1)}
+             =\tfrac12\left(\frac f{f(1)}+\frac g{g(1)}\right).
+$$
+这正是 blended 中先合并再归一化的做法。平方后的系数仍符合 §2 的能量、表内误差和带外估计。此处的三个测试是三次平方读数，第三项也必须独立包含它自身的根尾误差。
+
+对真候选，当前位和所有未决过去位均扣清之后，上行的余量作为 $p,q$ 的二次型是
+$$
+       \sum_{j&gt;n} w_j\,
+       \begin{pmatrix}p(x_j)\\ q(x_j)\end{pmatrix}
+       \begin{pmatrix}p(x_j)&amp;q(x_j)\end{pmatrix},
+       \quad x_j=zY(\log j/R),\quad w_j\ge0,
+$$
+其中只含支撑内尚有质量的严格未来。下行取相反数，权多乘 $-(1+(x_j-1)/\delta)\ge0$。因此两边均半正定。不要求三个测试使用不同的根表，也不要求误差相互独立。
+
+实现中对上行各读数先减中心位，再减假设为一的过去位。对下行使用中心位减原读数，再**加**过去位的正贡献。这两组恰好是上述二次型的三个评价。中心对所有三组评价都贡献 $b_n$，因为三个多项式均归一。对过去位，第三个贡献由两个多项式的值取算术平均再平方，等价于直接求 blended。$a,c,d$ 必非负，且 $ac-b^2\ge0$。程序只在区间严格证明其中之一为负时删除该候选。用球算术的 $b\cdot b$ 可能比平方的最小包含区间更宽，但仍包住真实值。无负证据表示暂时保留，不能把它解释为已证明区间内必有一致的半正定实现。
+
+### 8.2　控制流和缓存
+
+* 新候选只含一枚时省略矩阵检查是安全的，因为 §3 已证真候选在内。超过一枚才构造额外两组读数。索引 $0,1,2$ 分别对应第一多项式、第二多项式、平均多项式。
+* 所有测试共用 $M=960+\max(250,249)=1210$。未改变矩向量时可跨标签复用行多项式，只需换 $z,\delta,A_n$。当前已知幂扣除后以及弹出任何新确认的素数后，都重置缓存，仅保留重新生成的第一组行。下次再有歧义时补齐其它两组。未改变矩向量时保留旧缓存不会引入上一标签的归一化。
+* 扩展掩码的第 $r$ 位是当前位。调用矩阵检查前，用低 $r$ 位取过去位置，故不会把当前位再扣一遍。标量阶段和矩阵阶段共用原矩及当前已判幂的状态。下行过去项权严格为正。真路径经过两阶段仍至少保留一枚，后续弹出步骤与 §3 完全相同。
+* 行日志的两个原始读数和四项费用仅对应第一组平方测试，日志末尾的 max fees 是这些列的最大值。辅助四行的误差在判决时也已包含，日志没有逐行导出它们的最大值。open days 统计的是弹出共同前缀后仍有多于一枚候选的步数，不能直接当作调用矩阵检查的总次数。
+
+另以成功运行的次数 $125,124$ 检验 §5 的可选改进。只在 $n=10000$ 代入对应的六组整数多项式，上行的第一、第二、平均多项式所得带外费之比依次小于 $9.064,7.214,9.022$ 乘 $10^{-7}$，下行依次小于 $2.066,1.646,2.052$ 乘 $10^{-7}$。只需按 AU、AV 的顺序将每组的前两项整数系数和分母传给 tighter，行号上行一律取 1，下行一律取 2。该估计尚未用于完整解码。
+
+### 8.3　独立检查的覆盖范围
+
+下面代码取原文件导出的根高中点分子，并不调用原求根函数或计数器。计数用单原子独审稿的辐角法。$\Re\zeta(2+it)&gt;0$ 由绝对收敛直接得。在 $1/2\le\sigma\le2,\ t=56$ 的 192 个区间上，复球算术证得 $\Re\zeta(\sigma+56i)&gt;0$。故辐角沿右边和上边延拓无绕转，末端取主值，Riemann–von Mangoldt 辐角公式给 $11$ 个正根，按重数计。再在 $11$ 个互不相交的 $2^{-680}$ 半径括区的端点检验 $\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 的实部异号，该函数在临界线上为实。由连续性和总数，所有括区各含一枚真根且没有漏根。
+
+对导出记录逐行检查前沿、下一行前沿、一致时的唯一掩码、列表大小增长、未决位容量和平方门槛。再在**输出核查阶段**用独立的整数试除比对全部 1229 枚正标签，且将指示向量按每格 16 位编码成整数后平方，以卷积重算每个偶数的有序表示数。各系数至多 1229，不会进位。这些整数信息没有传给解码器。
+
+实际得到 9999 步，最大滞后 163 位，最后达到此值的步号为 9928。最大列表 439 枚，最后达到此值的步号为 9490。2649 步结束时仍有歧义。最后一行 $n=10000$ 已推进到 $10001$。4999 个偶数的有序表示数之和为 850833，最小值为 1，逐项同导出一致。这些是有限范围的全表示计数，不保证每一表示满足另加的中央比例条件。
+
+另用相同 11 根括区试走小规模 $N=100,\ R=12,\ m=125,\ P=1200,\ W=25$ 的两组程序。次数 $4,3$ 时调用半正定检查 83 次，其中 4 次排除；次数 $5,4$ 时调用 8 次，其中 1 次排除。两次均正常返回正确的 25 枚素数。该小试用于检查分支实际运行。导出 JSON 没有保存逐候选的球区间和删除见证，单靠该文件不能独立重建每次矩阵删枝。这里给出的证据是源代码与归纳证明的审读、输入根的独立认证、导出状态及最终真值的逐项核对，未重复全程计算或作形式化验证。
+
+以下代码在含有 num 子目录的复算目录运行。先按前件的正式完整命令导出 num/matrix11.json；根分子及参数也单独附在前件。仅靠汇总表不可恢复各次矩阵删支。
+
+```python
+from pathlib import Path
+import json, hashlib
+from math import isqrt
+from flint import arb as A, acb as C, ctx
+D=json.loads(Path(&#x27;num/matrix11.json&#x27;).read_text())
+N,R,T,m,d,e,P,b,W=D[&#x27;params&#x27;]; nums=list(map(int,D[&#x27;numerators&#x27;]))
+assert D[&#x27;params&#x27;]==[10000,32,56,960,125,124,3700,680,512]
+ctx.prec=150
+slabs=[C(A(A(129+2*j)/256,A(1)/256),T).zeta() for j in range(192)]
+print(&#x27;minRe&#x27;,min(x.real.lower() for x in slabs))
+assert all(x.real&gt;0 for x in slabs)
+s=C(A(1)/2,T); pi=A.pi()
+count=1+((s/2).lgamma().imag-A(T)/2*有限复算表()+s.zeta().arg())/pi
+assert count.unique_fmpz()==len(nums)==11
+ctx.prec=860
+def side(u):
+    s=C(A(1)/2,A(u)/2**b)
+    L=(-A.pi().log()*s/2).exp()*(s/2).gamma()*s.zeta()
+    assert L.imag.contains(0)
+    return L.real
+last=0
+for u in nums:
+    assert last&lt;u-1&lt;u+1&lt;T*2**b and side(u-1)*side(u+1)&lt;0
+    last=u+1
+print(count.str(15),hashlib.sha256(&#x27;,&#x27;.join(map(str,nums)).encode()).hexdigest())
+rows=D[&#x27;rows&#x27;]
+front=2; q=1
+for day,row in enumerate(rows,2):
+    n,f,g,w=row[:4]
+    assert n==day and f==front and f&lt;=g&lt;=n+1 and n&lt;f*f
+    assert 1&lt;=w&lt;=2*q and (w==1)==(g==n+1)
+    assert w&lt;=2**(n+1-g) and g&lt;=N+1
+    if f==n:
+        assert row[4]&gt;=int(n in D[&#x27;primes&#x27;])&gt;=row[5]
+    front=g; q=w
+assert front&gt;N and rows[-1][0]==N
+print(len(rows),max((r[0]+1-r[2],r[0]) for r in rows),max((r[3],r[0]) for r in rows),sum(r[3]&gt;1 for r in rows))
+# Check output only, without using these labels to make any decoding decision.
+p=[i for i in range(2,N+1) if all(i%j for j in range(2,isqrt(i)+1))]
+assert D[&#x27;primes&#x27;]==p
+z=sum(1&lt;&lt;(16*i) for i in p)**2
+c=[(z&gt;&gt;(16*i))&amp;65535 for i in range(4,N+1,2)]
+assert c==D[&#x27;counts&#x27;]
+print(len(p),len(c),sum(c),min(c),hashlib.sha256(&#x27;,&#x27;.join(map(str,p)).encode()).hexdigest())
+```</p>
+<h2>Limitations</h2><p class="plain">内部核验不重演一万行完整解码；未独立重建每次球算术删支或形式化验证。较小带外误差在固定参数与指定点验证，未用于完整解码。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">finite-certificates · goldbach · zeta-zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-thirty-eight-zero-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-thirty-eight-zero-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-twelve-zero-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-twelve-zero-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>071490978d0b256f47f42bcae9ed73608b031a865054a09c5f0f0c11756e3086</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

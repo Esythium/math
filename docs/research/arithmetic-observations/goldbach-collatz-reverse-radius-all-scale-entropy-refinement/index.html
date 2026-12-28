@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All-Scale Reverse Radius and Refined Entropy Bounds · Esythium</title>
+<meta name="description" content="Current 复核反向半径构造，改进临界次项至 O((lg y)^{17/22})，并核验全尺度单位覆盖、逆树重数和最小增长率。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-reverse-radius-all-scale-entropy-refinement/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>All-Scale Reverse Radius and Refined Entropy Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核反向半径构造，改进临界次项至 O((lg y)^{17/22})，并核验全尺度单位覆盖、逆树重数和最小增长率。</p>
+<h2>Assumptions</h2><p class="plain">同一逐列坏点信息，原稿的各构造和审查新增参数分别采用。</p>
+<h2>Basis and argument</h2><p class="plain"># 反向半径尖锐性的独审与统一尺度构造
+
+**版本说明。** 最新复核见 §§7–8，包含新版熵证明、重数、增长率及临界次项 $O((\lg y)^{17/22})$ 的加强。以下前六节记载早期独立路线。
+
+核对 半径稿 §§1–7（SHA256 前缀 F986C2C31183E71A）及其所引的一维坏点信息。沿用该稿的 $T,p,a,\gamma,u$，$\lg=\log_2$。原定理、抽稀、全矩阶与 §7 的覆盖比例均未见阻断性缺口。§6 另核对新版新增的截面结论。这里的最优性限于推导中抽出的逐列坏点界。它不能证明真实 Goldbach 异常的反向半径有同样的上限。
+
+**加强。** 可以取单一集合 $E$，逐列同时满足原稿 (1)、(2) 及回避稿 (A) 的全部长度范围，使每个充分大的 $Y$ 都有
+$$
+ \#\{Y\le y&lt;2Y : \ 3\nmid y,\ \nexists z\in E,\ j\in\mathbb N,\
+ T^jz=y,\quad 0&lt;j\le u\lg y+2(\lg y)^{99/100}\}=o(Y).              \tag{I}
+$$
+这里 $\nexists$ 的作用域包括整组路径条件。可以要求 $z\in[y^{2.02},y^{2.2}]$，并排除 $y\in E$，仍只多丢 $o(Y)$ 个。对于每个固定正整数 $b$、$3\nmid b$，当目标限为 $y=b\ell$、$\ell$ 素数时，例外为 $o_b(Y/\log Y)$。因 $3\mid y$ 的反向路径只有全偶一条，满足这些逐列条件时，覆盖比例上限恰为 $2/3$，此处对所有大尺度达到极限。§§3–5 给出证明。
+
+(I) 的集合不再要求原定理额外给出的固定 $\epsilon$ 长列幂节省和固定短列常数。若先固定 $c&gt;u$，用原参数也能把该稿结论改成对所有大尺度成立，并保留那两项更强性质。两个版本的量词需分开。
+
+## 1　逐列假设究竟比较哪些信息
+
+1. 反向稿 §5 对每个 $z\asymp W$ 的二倍段，在整段上使用固定精度坏点任意子集的 (C1)，在模 $2^j$ 整列上用 回避稿 (A)。各向异性稿 §§2、4.3 同一位置允许 $N=2(az+b)$。末项变精度时用 (C8)，其允许的 $d^{-Cq}$ 损失只会增大右侧。任意权稿 (R3) 有 $B(N)=N/\varphi(N)$，右侧为 $C^{2r}\sqrt H L^{2r+1}\|z^{*r}\|_2^2$。半径稿按 $x=N/2$ 写的 (2) 比它强。若改回下标，$x=a_0+d_0 i$，$d_0\ne0$，整数等和与下标等和等价。换到另一列算的是该列**落入同一个 $E$** 的那些点，不能把 $E$ 的任意仿射像说成原集合。列跨二倍块时按上游逐块处理。
+2. 一旦有 (1)，任意子集 $S&#x27;\subset S$ 仍有 $|rS&#x27;|\le|rS|$。任意非负权的 $r$ 阶卷积总质量为 $(\sum z)^r$，故 Cauchy 和 $B(2x)\ll\log L$ 给 (2)，因为 $L^r(C\log L)^{2r}\le L^{2r}$ 对所有 $r\ge1$ 同时成立。式 (2) 蕴含 (R3)、(C1) 和 (C8) 所需的一维不等式。回避稿的任意子列即使越界，先截回母列也不增其长度。原构造的固定常数短列界与长列幂节省合用，已给 (A) 的全部适用长度，包含 $\log H\ge(1+\log L)^{2+\epsilon&#x27;}$ 而 $H=X^{o(1)}$ 的部分。
+3. (B5)–(B8) 是对映射和整数碰撞的普遍不等式。(B9)、(C2)、(C3) 和 全程稿 §3.1 的 (S) 是由逐列输入先推出的界。(S) 的集合 $D$ 在终点 $y$ 坐标，$E$ 在原像 $z$ 坐标，两者不同。把反向半径加大后，不能再把新半径的 (S) 当成已知假设。$i=0,a=1,b=0$ 足以否定仅凭原逐列信息作这一加强。它不否定全程稿中对任何已满足 (S) 的集合所证的轨道避让引理。
+4. 故这里是**满足全部必要的一维输入**，没有证明这些不等式彼此等价。没有复制全列带符号误差、相异标签之间的一致性、二维检验、真实零点或真实分拆。原稿中的上确界是对符合那些一维条件的整类集合的保证，不能理解为每个具体集合的反向半径。
+
+## 2　原证明中的关键核查
+
+**熵和字组。** 三元卷积的非平凡 Fourier 模平方相乘。固定最小概率后，熵亏关于 $s$ 凸，分母为正仿射，故比值上界可取两端。负轴的单调性来自 $D_0(t)/t^2=\int_0^1(1-v)D_0&#x27;&#x27;(vt)\,dv$。正轴检查 $tD_0&#x27;(t)-2D_0(t)$ 的转折与 $t=1/2$ 的零点即可。边界和细网格另见 §3。给定两个低位串后进位已知，所以一位卷积不等式的条件化方向正确。已知 $S_k$ 的合格字，由 $B\bmod3^N$ 和 $0&lt;B&lt;3^N$ 唯一恢复 $B$。当 $k\ge2$，$B-3^{k-1}$ 的二进赋值等于 $G_k$，逐位剥离至最后一项由 $S_k$ 确定。$k=1$ 直接用总和。坏字贡献由 $\mathbb E S_k^2=O(N^2)$ 和 Cauchy 控制为 $o(N)$，所以 (9) 有效。
+
+**真实逆像。** 间距从尾向首读，首步为奇，最后一个奇步在前段尾端往前 $G_1$ 处，几何分布允许该步之后仍有偶步。整数截距是 (11) 中的 $B$。由模 $2^j$ 逐位提升唯一性，合成后 $2^jy=3^{nk}z+B_{\rm all}$ 的正整数解已经满足每一步。$B_{\le b}=3^kB_{\le b-1}+2^{J_{b-1}}B_b$，且 $3^k/2^{J_-+d}=o(1)$，给出 (15)。对同一个 $y$ 先固定所有块长，字组到原像模 $2^j$ 类为单射。不同 $y$ 不要求共用长度，也不要求所选原像族彼此不交。
+
+**随机仿射和抽稀。** 对同一 $y$ 的两枚不同原像，写 $b=\nu_2(z-z&#x27;)&lt;j_+$。给定 $vz&#x27;+w$ 的整份模 $PM$ 值后，$v$ 在奇剩余类中仍均匀。差值在赋值为 $b$ 的层上均匀。平移该层后，每个长 $P$ 的块内都有 $P/2^{b+1}$ 项。故两高位独立均匀。再抽稀只对每个不同整数投一次独立币，保留同一 $y$ 内两两独立性。不同终点间只对丢失数取期望即可。短列时先固定仿射表，独立币的并集估计为 $\binom HD2^{-\theta hD}$。$(PM)^3$ 在此计的是不同有限列；单项列公差虽无界，作为点集只计一次。
+
+**所有阶。** (17) 中第 $b$ 个完整块的低位已知后，$B$ 的低 $(b-1)(J_-+d)$ 位已知，且 $3^{bk}$ 可逆。高位用同一张表，$r$ 个被筛后的数相加，进入每块的进位在 $0,\ldots,r-1$，故每块只多付 $O(\lg(2r))$。固定 $x=r a_0+d_0 s$ 的最低 $\nu_2(d_0)$ 位，再给 $\lceil\lg(rH)\rceil$ 位就唯一确定 $0\le s&lt;rH$。截到两个不整块时付原位数，中央空带和越出总字长部分另付。(18) 的计数是对抽稀后的确定集合逐位进行，不对 $r$ 作概率并集。$r&gt;h$ 时 $r\sqrt H\le L^r$ 对充分大 $h$ 一致，因为 $\sqrt H\le2^{1.1h}$，且 $r/L^r$ 从 $h$ 起递减。原定理的全部阶数量词成立。
+
+**几乎所有单位。** §7.1 的相对熵恒等式适用，包括共同零密度的柱集。$f(v)\ge(1-p)f(2v)$ 与测度不变性先给 $\{f&gt;0\}$ 模零集不变，再由单位群上逐层单轮换得满测度。§7.2 将 $G_k$ 增加 $2i$ 后，$v&#x27;_W$ 变为 $4^iv&#x27;_W+(4^i-1)/3$，三者模 3 不同。每个变换单射，三种像联合重数至多 3，给 (21)。对固定低位相容字，剩余均匀高位经单位斜率映射仍均匀，故 Markov 的次序成立。§7.3 的筛权满足 $\sum_{r\mid d}\lambda_d/d=y_r$（和遍历允许的 $d$），来自约数反演。合数平方及 3 倍数删去的上密度至多 $1/3+\sum_{j\ge2}j^{-2}&lt;1$，足以给 $G\gg\log D$。对每个固定 $b&gt;0$ 且 $3\nmid b$，每个坏剩余类只需 $O_b(Y/(Q\log Y))$ 的素数上界。这里直接得到的是绝对例外数 $o_b(Y/\log Y)$，若限定一个不既约的固定剩余类，不应解读成该类内部相对渐近。
+
+## 3　独立熵证书与跨块条件熵
+
+以下仍记 $D(P),d(P),R(P),d_0(m),c(m),b(m),G(s)$ 为半径稿 §2 的量。将该稿 (4) 加强到
+$$
+          d(P*Q)\le C_0 d(P)d(Q),\qquad C_0=163/100 .             \tag{II}
+$$
+独立脚本 及运行记录 使用有理数，未调用原脚本。对 $1\le x\le2$，令 $z=1-1/x$，用 $\sum_{i=1}^{51}z^i/i$ 逐项向下舍入到 $2^{-64}$ 网格，上误差不超过 $51\cdot2^{-64}+2/(52\cdot2^{52})$，其他正数先取倒数或二幂缩放。原稿 (5) 边界 $m=0$ 的余量下界为 $\ln(3/2)-(\ln2)/3-3(\ln2-1/2)^2&gt;0$。
+
+当输出最小坐标至少 $1/10$，直接验证 $(\ln3)U(1/10)&lt;C_0(0.924)^2$。余下 500 段 $[v,w]$ 各宽 $1/5000$。取 $B$ 为 $(\ln3)d_0(v)/(C_0 c(v))$ 的有理上界的平方根上方的 $10^{-7}$ 网格点。把原稿 (6) 的 $b_v$ 改成 $B$、截断项数改成 50，在 $j/1024$ 处作切线。直接检查切线两端值，最小余量超过 $1/1000$。因为输入最小坐标不超过输出最小坐标，而 $U$ 不增，用任何较早一段的证书也足以满足当前所需的平方根下界。结合 $R$ 的乘法性得 (II)。同一程序验证
+$$
+ t=1021/1000,\qquad C_0\gamma(1+t)&lt;(1-a)^{1+t}                 \tag{III}
+$$
+且 $\gamma&lt;.05243,\ a&lt;.5802$。最后一项比较用有理上、下界取第 1000 次幂。
+
+**条件化后仍有单调性。** 以下沿用原稿 §3 的 $\delta_i(X),R_k,S_k,Z$ 以及
+$$
+ A_i(k)=\mathbb E_s\,\delta_i(R_k\mid S_k=s).
+$$
+对每个整数 $r\ge0$，记 $b_k(r)=A_{k+r}(k)$，$k\ge1$。这里 $r$ 是位移，不是矩阶。则
+$$
+ b_{k+1}(r)\le b_k(r),\qquad
+ b_k(r)\le C_0 A_{k+r}(l)b_{k-l}(r)\quad(1\le l&lt;k).             \tag{IV}
+$$
+第一式在已知 $S_{k+1}$ 时再给定 $G_1$，只会增大平均熵亏。余下 $k$ 个间距独立于 $G_1$，其和已知，由 $R_{k+1}=2^{-G_1}(1+3R&#x27;_k)$ 得式。第二式再给定 $S_l$，即同时知道首段和 $S_l$ 与余段和 $S_k-S_l$。两段在这两个条件下独立，故
+$$
+ R_k=R_l+3^l2^{-S_l}R&#x27;_{k-l}
+$$
+可在位 $k+r$ 用 (II) 的条件熵版本。第二项的三进单位乘数不改变各位平均熵亏。两个段和在平均时彼此独立，所以乘积拆成 (IV) 右端。
+
+**统一位移界。** 有一绝对常数 $C$，对所有 $k\ge1,r\ge0$，
+$$
+                 b_k(r)\le C\left(\frac{1+r}{k}\right)^t .       \tag{V}
+$$
+固定 $r$ 对 $N$ 归纳。令 $l=\lfloor aN-N^{2/3}\rfloor$。半径稿 (9) 与每位亏量不超过 1 给
+$$
+       \sum_{i=l+1}^{N} A_{i+r}(l)
+                    \le(\gamma+o(1))N+r ,
+$$
+其中 $o(1)$ 与 $r$ 无关。由 (IV) 和归纳假设，
+$$
+ b_N(r)\sum_{i=l+1}^N(i-l)^t
+      \le C_0 C(1+r)^t\big((\gamma+o(1))N+r\big).
+$$
+左边的和为 $((1-a)^{1+t}/(1+t)+o(1))N^{1+t}$。由 (III) 选固定小 $\varepsilon&gt;0$，当 $r\le\varepsilon N$ 且 $N$ 充分大时闭合归纳。其余情形用 $b_N(r)\le1$，以同一个 $C$ 吸收。取 $r=0$，因条件化增大平均熵亏，得
+$$
+                 \delta_i(Z)\le A_i(i)\ll i^{-t}.
+$$
+这也给半径稿 §7.1 的密度结论。
+
+## 4　边界亏量可加，块数可增长
+
+令 $U_n$ 为半径稿 §4.2 的 $n$ 个未截断块生成的终点同余，先不要求 (13)。每块有 $k$ 个奇步、尾随 $d$ 个偶步。$U_n\bmod3^k$ 的分布等于 $2^{-d}Z\bmod3^k$。对 $1\le r\le(n-1)k$，分别条件于末块的总和及整个末块字，得到
+$$
+ \delta_{k+r}(U_n)
+  \le \min\{1,C_0 A_{k+r}(k)\}\,\delta_r(U_{n-1}).              \tag{VI}
+$$
+第一种条件下，独立的余块经已知的单位乘数和 $3^k$ 平移位数，再与 $2^{-d}R_k$ 相加，可用 (II)。第二种条件下，末块自己的贡献是定值。故设 $D_n=\sum_{i=k+1}^{nk}\delta_i(U_n)$，有
+$$
+ D_n\le D_{n-1}+C_0\sum_{r=1}^k A_{k+r}(k)\delta_r(Z)
+       \le D_{n-1}+O(k^{1-t}),\qquad D_1=0.
+$$
+这里用 (V)，每项 $O(k^{-t})$。故 $D_n\ll n k^{1-t}$，常数与 $n,d,k$ 无关。
+
+令 $f_{n,k}$ 为 $U_n$ 相对于三进均匀测度 $\mu$ 的有限层密度。其最低 $k$ 位条件均值为 $f_k(2^dv)$，于是
+$$
+  \int f_{n,k}(v)\ln\frac{f_{n,k}(v)}{f_k(2^dv)}\,d\mu(v)
+                = D_n\ln3 .
+$$
+这只计算超过首块以后的亏量。当 $n k^{1-t}=o(1)$，两密度在 $L^1$ 下相差 $o(1)$。半径稿 §7.1 的 (19) 因而直接转移到 $f_{n,k}$，无须把 §7.2 中依赖固定 $n$ 的迭代常数当成一致常数。
+
+## 5　同一集合及所有大尺度
+
+**变化参数。** 取大整数 $h$。每一阶段覆盖
+$$
+    2^h\le y&lt;2^{h+w},\qquad w=\lceil h^{.85}\rceil .
+$$
+下一阶段从 $h+w$ 开始。取
+$$
+ \tau=h^{-1/100},\quad c&#x27;=u+\tau,\quad
+ \lambda=1/2-\tau/100,\quad \theta=\tau/100,\quad \xi=\tau/500,
+ \qquad n=\lceil10^7\tau^{-2}\rceil .
+$$
+按原稿 §4.1 取 $A,k,d,J_\pm$。有 $k\asymp h^{.98}$，
+$$
+ n k^{1-t}\ll h^{.02-.98\cdot.021}=h^{-29/50000}=o(1).
+$$
+而 $g$ 仍有下界
+$$
+ g=(u+\tau)\lambda(H_2(p)-\lambda a)-(1-\lambda)
+   \ge \tau(\lambda/u-.02)&gt;.30\tau .
+$$
+最后一个严格不等式对充分大 $h$ 成立。所有舍入造成的总位数误差均计入下文。
+
+**兼容字数。** 分块的截断 (13) 总失败概率至多 $O(n e^{-c h^{1/3}}+nh^{-10})$。几何间距的 $k$ 项和的均值与目标长度 $A$ 相差 $O(1)$。中心化单项的对数矩母函数在零附近为 $O(t_0^2)$，取 $t_0$ 为充分小的常数乘 $h^{2/3}/k$ 即得首项。故条件化使密度的一范数只变 $o(1)$。由 §4 和原稿 (19)，除模 $Q=3^{nk}$ 的 $o(Q)$ 个单位类外，每个单位类有截断后条件概率至少 $1/(hQ)$。单字组的负二进对数为
+$$
+        c&#x27;\lambda H_2(p) h+O(nh^{2/3}),
+$$
+按长度元组抽屉另费 $O(n\lg h)$，$\lg Q=c&#x27;\lambda a h+O(n)$。故每个合格 $y$ 有至少
+$$
+  2^{\,c&#x27;\lambda(H_2(p)-a)h-O(nh^{2/3}+n\lg h)}
+$$
+个同长度组的原像，实际长度 $j=c&#x27;h+O(nh^{2/3})$。半径稿 (15) 仍有相同的常数 2，因为 $3^k/2^{J_-+d}$ 一致趋零，截距的反复代入受几何级数控制。
+
+**随机选择。** 仍令 $P=2^{j_+}$，但改取 $J=\lceil h+w-\lg Q\rceil+10,\ M=2^J$，高位分成 $n$ 个块。由 $\mathcal Z\subset[1,PM/4]$ 可沿用原仿射试验。每个合格 $y$ 的保留数期望至少为
+$$
+  2^{(g-\theta)h-O(w+nh^{2/3}+n\lg h)}
+     \ \ge\ 2^{.25\tau h} .
+$$
+方差不超过均值。对阶段内 $w$ 个整二倍目标段分别取 Markov 界，以至少 $1-w\,2^{-.125\tau h}$ 的概率，每段中合格却被丢失的终点比例都不超过 $2^{-.125\tau h}$。每个二倍段来自不合格单位类的终点比例也是一致的 $o(1)$，因为 $Q\le 2^{.45h}$。对固定 $b$ 的素数目标，原稿 §7.3 在每段上同样适用。这里同一份合格类表和同一份丢失全体个数的界，已经同时足以处理每个固定 $b$。
+
+**一维稀疏界。** 短列阈值仍为 $2^{\xi h}$。取 $D=\lceil9/(\theta-\xi)\rceil=O(h^{.01})$，因 $(PM)^3\le2^{7h}$，全部短列的失败概率至多 $2^{-2h}$。可与终点条件同时固定一个实现。对长列及 $1\le r\le h$，将原稿 (18) 的误差展开，有
+$$
+ \lg|r(E_h\cap I)|\le
+    \lambda\lg H+4h/n+O(n^2 h^{2/3}+n\lg h).                    \tag{VII}
+$$
+具体地，(17) 每个完整低块在 $\lambda(J_-+d)$ 以外多付 $O((b+1)h^{2/3}+\lg(rh))$，$1\le b\le n$。中间空带 $j_+-j_-=O(nh^{2/3})$，高块共多付 $O(n\lg(2r))$。两个端块各至多 $2h/n$ 位，新增的 $w$ 位也放在高块中按同一比例筛选。待定段越过总位长的费用 $O(\lg(2r))$。故 (VII) 的常数不依赖 $n$。因
+$$
+ \frac{4h}n\le4\cdot10^{-7}\tau^2 h,\qquad
+ n^2 h^{2/3}+n\lg h=o(\tau^2 h),\qquad
+ \frac{\tau}{200}\lg H\ge10^{-5}\tau^2 h ,
+$$
+得到 $|r(E_h\cap I)|\le H^{1/2-\tau/200}$。短列用 $|r(E_h\cap I)|\le D^r$，大阶 $r&gt;h$ 同 §2。
+
+**合并、恢复真实尺度。** 令
+$$
+ F(h)=h(1+c&#x27;-c&#x27;\lambda a).
+$$
+由 $2^j y=Qz+B_{\rm all}$ 和 (15)，全部选出的原像满足
+$$
+   F(h)-O(nh^{2/3})\le\lg z\le F(h)+w+O(nh^{2/3}).
+$$
+$F&#x27;(h)\to1+u-u a/2&gt;2$，$nh^{2/3}=o(w)$，故相邻阶段的原像支撑间隔超过二倍。取并集 $E$，任意 $[X,2X]$ 最多碰到一个阶段，此时 $2X\le PM,\ L\asymp h$。由 $D&lt;L$ 得原稿 (1)，进而得 (2)。对于回避稿 (A) 所需长度，短列的 $D$ 可由 $\sqrt H\exp(-c\sqrt{\log H\log\log H})$ 吸收。长列中 $\tau\sqrt{\log H/\log\log H}\to\infty$ 一致成立，所以 (A) 也成立。
+
+任意 $[Y,2Y)$ 至多由两个整二倍目标段截取得到，因此覆盖结论及素数终点例外仍成立。又 $\lg z/\lg y\to1+u-u a/2\in(2.02,2.2)$ 一致成立，$j\le u\lg y+2(\lg y)^{.99}$。由 (1) 的 $r=1$ 情形，$y\in E$ 的数目至多 $O(\sqrt Y\log Y)$。对 $3\mid y$，各个 $j$ 只需在 $2^j y$ 的一条列上计数，求和后至多 $O(\sqrt Y\log^2 Y)$。这证明 (I) 和最优覆盖比例。若只要求固定 $c&gt;u$，可将 $\tau$ 固定为充分小正数，使 $u+\tau&lt;c$，仍取 $w=\lceil h^{.85}\rceil$。此时 $n,D$ 固定，长列节省为固定正幂，短列常数也不随尺度变化。
+
+最后，(I) 的次项 $2(\lg y)^{.99}$ 仍远大于反向稿能保证的正次项 $c_1\sqrt{\lg y\,\lg\lg y}$。本文只收窄这一区间，没有判定最优次项。
+## 6　补审新增的任意截面版
+
+另核对半径稿 SHA256 前缀 B9DB9D172AA7E593 的 §8。这一节是**固定 $c&gt;u$** 的另一套块结构。下面的审查不把它与 (I) 的变化参数混合。
+
+1. 正向复算程序 从位置 0 必为奇的所有有限字直接生成模 $3^{k+1}$ 的终点。若总长 $s$，正向奇位 $0=b_1&lt;\cdots&lt;b_k&lt;s$，则枚举 $x=1,2$，记录 $(3^kx+\sum_i3^{k-i}2^{b_i})2^{-s}\bmod3^{k+1}$。$x$ 只代表原像模 3 的值。七层覆盖全部单位所需最大最短总长为 $4,7,10,12,14,17,19$。限定 $16\le s\le19$ 后，4374 个模 $3^8$ 的单位类仍全部覆盖，而且对每个选中字都提升到正整数逐步验过，见运行记录。$3^7/2^{16}&lt;1$ 给实值几何收敛，$19/7&lt;1/p$ 留出长度余量。
+2. §8.2 的补偶使仿射截距的分子由 $2^{S_k}R_k$ 变为 $2^A R_k$，反向商相应多乘 $2^{A-S_k}$。调用 (23) 时取该引理的输入为 $2^dv$。相容由低 $k$ 位决定，反向为单位还需一位。修改最末间距只在未补偶的表示中做三种提升，再补偶不会改变单位性。由于不同字首个奇步的位置给出补偶长度，合成字不因补偶而重合。单块取 $O(A^{2/3})$ 宽的窗口有概率趋 1，故 (24) 保持。
+3. §8.3 的条件分布可从有限乘积空间核查。每步读低 $k+1$ 位，在相容字上独立掷币，未读高位到新单位首位以上的变换斜率为 $2^K$，是模相应三次幂的双射。下一步最低位虽已确定，坏块比例至多增加两倍。对随机初始类和掷币联合计坏块数，再按初始类取 Markov，得除 $o(Q)$ 类外，每类有至少一半路径概率只花 $o(n)$ 个坏块。因而可由单路径最大概率反推字数，不要求所有路径的块指标独立。此处初始类的模数须取 $3Q$，原稿已列明。
+4. §8.4 在每整块支付 $\lambda K+O(\lg r+\lg K)$ 位，$r\le h$ 及 $K\ge(32/\Delta)\lg h$ 给严格余量。固定截线后只需其低位已定以外的 $\lceil\lg T_0\rceil$ 位，末端放开的小块与首尾不整块至多 $3K$ 位。总位长以上的部分只多 $\lceil\lg(r+1)\rceil$ 位。$C_0=32C_1/\Delta$ 足够覆盖这些支出。
+5. 对 凸体稿 §2.1，固定 $b$ 的 $v$ 有至多 $rT$ 个候选，若 $T\ge L^{C_0},r\le h$，支持数上界改善成 $(rT)^{1/2-\epsilon_0}$。先逐个 $b$ 用 Cauchy，再对概率质量求和，得到半径稿 (25) 所需的 $W^2$ 下界。$T\le L^{3r}$ 用 $r\sqrt T B_*^{2r}\le L(C_\tau L)^{2r}$，因 $B_*\ll\log L$ 且 $r\le2^r$，可用同一起算点。$r\ge C_0$ 时长度若不够 $L^{C_0}$，必属于前一种短列情形。$r&gt;h$ 则平凡界已经足够。$r=1$ 可把每条截线与母列相交后用 (1)。因而 §8.5 对剩余有限阶和中间长度的保留准确，本文也不声称解决该剩余范围。
+
+**这一固定 $c$ 版本同样可覆盖所有大尺度。** 在 §5 合并法中改用 $w=\lceil h/(\lg h)^{1/4}\rceil$，每阶段仍用 §8 的共同 $K,n,k$，将高位总长扩大 $w$。此时 $\lg Q=c&#x27;\lambda a h+O(h/K^{1/3}+K)$，其误差为 $o(w)$，而 $w=o(h)$。阶段的原像支撑仍在斜率 $1+c&#x27;-c&#x27;\lambda a&gt;2$ 的中心线以上宽 $w+o(w)$、以下宽 $o(w)$ 的带内。每个二倍区间仍至多碰到一阶段，按目标段联用 Markov 的费用至多 $O(h)$，不影响固定正幂的抽稀余量。高位只是增加若干同宽块，(22) 的任意截面界照用。
+## 7　新版反审与临界次项的进一步缩短
+
+以下改按 半径稿 的 SHA256 前缀 **4E05D5CAE9BAB85B** 核对，公式编号用该版。新版 §§2–3 已用三进条件分布的平方 Fourier 系数及对数平均替换旧论证，§§9–12 的构造比本文 (I) 强，前六节保留为早先版本的独立路线。此次反审未见影响新版结论的实质性缺口。还能在同一套输入下取
+$$
+ \boxed{\qquad j&lt;u\lg y+C(\lg y)^{17/22} .\qquad}                \tag{VIII}
+$$
+这份 $E$ 满足逐列 (1)、(2)、(A)，并保留所有大尺度的单位覆盖。可选成在每个 $[Y,2Y)$ 中，除 $O(Y\exp(-c h^{5/22}))$ 个例外外，每个单位终点有至少 $2^{c h^{17/22}}$ 个不同原像，$h=\lg Y$。若改成每个合格目标只留一枚原像，则可同时实现 §12 在 $\beta=p$ 的最小增长率。此时不再声称前述重数。两种情形都不索取 §8 固定参数下额外的二维截面界。
+
+### 7.1　熵证明与参数
+
+* 记 $\rho_i$ 为给定低位后的非平凡 Fourier 模平方均值。它是概率三元组的凸函数取条件平均，在给定两串低位后，进位只引入相位，故卷积把两因子直接相乘。在 (8) 中只把首段因子用 $R\le1.19d$ 换成熵亏，余段仍为 $\rho_{i-k}$。最终由 $D\le2R$ 换回 $\delta$。这里没有在每次递归多付第二个常数。
+* 取实 $N$、$k=\lfloor aN-N^{2/3}\rfloor$，$i=\lfloor xN\rfloor$。对 $a\le x\le1$ 及大 $N$ 有 $i&gt;k$、$\lfloor(x-a)N\rfloor\le i-k$。由于 $\rho$ 不增，左端的分母更大。每个 $i$ 的积分长度至多 $1/N$，所以原稿的比值积分方向正确。(9) 的界只依赖间距的均值、方差、实值 $R_k$ 一阶矩及条件失败质量。在闭参数区间 $0&lt;\beta_0\le p&#x27;\le p+\epsilon_1&lt;1/2$ 内，所有误差一致，换成 $\lfloor N\rfloor$ 只增有界误差。
+* $\rho(M)=0$ 时无需取对数。否则在 $s\le M$ 上 $q(s)=-\ln\rho(s)$ 有界且非负。对每个 $a&lt;x\le1$ 作 $dN/N$ 的积分换元，缩放后的两段相减确实只剩原稿两端积分之差，无须两段重叠。Jensen 作用于指数函数，假如 $q(M)\le t\ln(M/N_0)$，原比值的平均下界为 $(1-a/x)^t$，与 (6) 的严格积分不等式冲突。$x=a$ 的点不入证明。
+* 独立精确核算 和输出 用归一至 $[1,2]$ 的对数正项级数与整数幂比较，复核原稿 $t=7/5$ 和各项端点，还验证
+$$
+ a&lt;.58014,\quad\gamma&lt;.05243,\qquad
+ \int_{.58014}^1(1-.58014/x)^{17/12}dx&gt;.06242&gt;.0623917
+                 =1.19\cdot.05243 .
+$$
+对左端积分取 2000 个等长矩形，第 $j$ 个左端函数值取 $10^{-8}$ 网格下界，以整数十二次幂核查。积分随 $a$ 下降而增大，所以新版 (7) 的指数可取 $17/12$，并保留 $p$ 的某个固定右邻域。以下令 $\sigma=5/12$。同一推导也适用于原稿的 $\sigma=2/5$ 及 §12 的更小正指数。
+
+### 7.2　首次成功的试验去除对数损失
+
+把原稿 §9.1 中的密度下尾界改为
+$$
+ \Pr\{f_k(v)&lt;2^{-C_2 M}\}\ll M^{-\sigma},
+                      \qquad 2\le M\le k/2 .                   \tag{IX}
+$$
+初始 $v$ 在任一指定单位最低位上均匀。先保留原稿中 $D(v)$ 的定义。模 9 的单位由 2 生成，因此 $g\in\{1,\ldots,6\}$ 唯一，$D(v)$ 为单位，且 $f_i(v)\ge2^{-C_3}f_{i-1}(D(v))$。取任意给定单位最低位，$f_1$ 有一致正下界，各 $f_m$ 的条件均值就是 $f_1$。由 $\int f_m\ln f_m=O(1)$ 和 $x\ln x\ge-1/e$，在大固定高度截去的条件一阶矩可使小于该均值一半。因此某个固定 $b&gt;0$ 满足 $\Pr(f_m\ge b)\ge b$。又有
+$$
+  \Pr(f_m\ge b,\ f_i&lt;b/4)\ll m^{-\sigma},\qquad i\ge m .
+$$
+这是因为根号差的平方在事件上至少 $b/4$，全积分至多 $(\ln3)\sum_{s=m+1}^i\delta_s$。指定最低位最多再乘 3。
+
+令 $J=\lfloor M^{1/3}\rfloor$、$m_j=\lfloor M/(2j^2)\rfloor$，$T_j=\sum_{i\le j}m_i$、$T_0=0$。充分大 $M$ 时均有 $m_j\gg M/j^2$，$T_J\le M$。第 $j$ 次试验在 $v_j=D^{T_{j-1}}(v)$ 上看 $f_{m_j}(v_j)\ge b$。给定初始低 $T_{j-1}+1$ 位时，此前成败全已确定，$v_j$ 的最低位已知，未读位仍均匀。理由是每一步只多读一位，随后高位经三进单位斜率作双射。因此此前全败的概率至多 $(1-b)^{j-1}$。**在给定这份过去之后**，上式的根号差事件仍有同一概率上界，取 $i=k-T_{j-1}\ge m_j$ 即可。
+
+若 $f_k(v)&lt;2^{-C_2 M}$，取 $C_2$ 充分大，则所有这些 $f_{k-T_{j-1}}(v_j)&lt;b/4$。按首次成功时刻分解，尾概率至多
+$$
+ (1-b)^J+C\sum_{j=1}^J(1-b)^{j-1}m_j^{-\sigma}\ll M^{-\sigma}.
+$$
+剩余有限个 $M$ 并入常数。这就证明 (IX)。此处只条件化此前的有限位试验，不能额外条件化此前的完整密度是否过低。
+
+### 7.3　变参数字重和总损失
+
+§9.2 的每个 $M$ 只改变证明计数下界所用的概率，不改变允许字的定义。对新的 $k=pA+O(1)$，$p_M=k/(A-D_1\sqrt{KM})$ 仍在所需右邻域，先定大 $D_1,D_2$ 后缩小 $c_0$ 即可。截掉 (30) 的密度平均不超过 $2^{-(C_2+3)M}$，按阈值 $2^{-C_2M-1}$ 取 Markov 只付 $O(2^{-3M})$，包括指定最低位时的有界倍数。第一间距增 $b_M$ 使全部 $R_k$ 同除以 $2^{b_M}$，补偿 $\widetilde v=2^{d+b_M}v$。再改最末间距仅减小最后一项的实值，且仍有 $S_k\le A$。由三次提升和至多三重重合，字数结论保持。总概率的 $2^{-C_2M-1}$ 至多损失 $O(\sqrt{KM})$ 位，因为 $M\le c_0K$。
+
+因此 (31) 右侧可取 $O(M^{-\sigma})$。当 $0&lt;\sigma&lt;1/2$，二倍分层总费
+$$
+  O\left(\sqrt K+\sqrt K\sum_{M\le c_0 K,\ M=2^j}
+      M^{1/2-\sigma}+K^{1-\sigma}\right)=O(K^{1-\sigma}).
+$$
+最后一项用 $d(v)\le K$ 和最大可用 $M$ 的尾界。于是 §9.3 可取
+$$
+       w_h=h^{-\sigma/(1+2\sigma)},\qquad
+       K_* =h w_h^2,\qquad n\asymp w_h^{-2}.
+$$
+此时 $K_*^{-\sigma}=w_h$。每个归一化损失在 $[0,1]$，条件均值 $O(w_h)$，所以按 $e^x\le1+(e-1)x$ 作条件矩估计，除 $O(e^{-c n w_h})$ 的概率外，总位数损失为 $O(hw_h)$。长度有出入时先对 $d_i/K_i$ 求和，再乘最大 $K_i\asymp K_*$ 即可。对初始类保留至少半数路径概率，只再付 Markov 常数 2。取充分大 $C_7$，期望保留数至少 $2^{h w_h}$，其余参数如原稿。
+
+取 $\sigma=5/12$，即 $w_h=h^{-5/22}$，$K_*=h^{6/11}$，$nw_h\asymp h^{5/22}$，从而得到 (VIII) 和所列例外数。为再次检查逐列的量词，注意 $w_h K_*=h^{7/22}\gg\lg h$，故大阶以前的整块损失仍可吸收。截面端块损失 $3K_*+o(K_*)$ 在长列的 $w_h\lg H\ge20K_*$ 内。短列常数为 $O(1/w_h)=o(L)$，大阶 $r&gt;h$ 仍取平凡界。回避稿 (A) 对长列所需的比较由 $h w_h^3/\lg h\to\infty$ 给出，对短列按原稿的起始长度即可。只采用原 $7/5$ 熵幂而使用 (IX)，也能把次项先降到 $O(h^{7/9})$。
+## 8　新版 §§10–12 的尺度、重数与最小增长
+
+### 8.1　跨所有尺度的对齐
+
+(32) 的有界调整成立。$7\lg3$ 无理，否则 2 与 3 的正整数幂相等。其模 1 整数倍有固定有限网，可先从最近的 7 倍数改动有界步，再把 $j_h$ 调成整数。所需误差只约束二者的组合，故并未要求两者各自的舍入误差都小于 $.01$。$n=\lfloor c&#x27;h/K_*\rfloor$ 时，$K_i=K_*+O(1+K_*^2/h)$。在 §8 为 $K_*+O(1)$，§9 及本文 §7.3 为 $(1+o(1))K_*$。各奇重按 7 的倍数取整后，总差 $O(n)$，可逐块以 $O(1)$ 的调整匀掉。§8 中出现的 $A_i^{2/3}$ 项因为 $K_i=K_*+O(1)$ 也符合这一结论。
+
+前缀递推的旧截距除以新项尺度 $2^{J_{i-1}+A_i}$ 后，额外系数为 $3^{k_i}2^{A_{i-1}-K_{i-1}-A_i}=o(1)$，相邻 $K_i$ 相差至多 1。因此各块 $O(1)$ 的奇重调整不会累积为截距的指数损失。低位的公共模数、乘数都只看预定块参数，逐位计数仍然可用。$\lg z$ 所在带的宽度至多 $1.04$，相邻带起点差大于 $2.06$，二倍块的对数长度 1 严格容得下间隙。每个 $[X,2X]$ 最多遇一阶段。§11.3、§12.3 只需导数下界仍大于 $2.04$，上界随参数变化并无妨碍。
+
+无向球中，若 $3\mid m$，$s=\nu_2(m)$，则 $T^{s+1}m=(3m/2^s+1)/2$ 是单位，固定 $s$ 后单射。$s\le h/2$ 各组的目标尺度 $\asymp Y2^{-s}$，按 $2^{-s}$ 求和可保留指数型错误界。$s+1$ 的成本由 $u\lg y=u\lg m-us+O(1)$ 和 $u&gt;1$ 吸收。余下 $O(\sqrt Y)$ 项也小于所列例外。固定素数倍入口时，若 $3\mid b$，代入仿射式后一个禁类至多拉回 $\gcd(3b/2^{\nu_2(b)},3Q)$ 个类，常数不依赖尺度。事实上 (34) 及其加强已直接是 $o_b(Y/\log Y)$。
+
+### 8.2　最大重数
+
+§11.1 在出现大量原像时改要求保留至少一半期望，只须单终点方差界 $\operatorname{Var}Z\le\mathbb E Z$。不合格类贡献是 $O(e^{-c n w_h}(Y+3Q))$，因每个类最多 $1+Y/(3Q)$ 项，$3Q&lt;Y$ 即够。固定参数的 (24) 坏步无需每步独立，条件均值 $o(1)$ 配合负担固定正比例的坏步阈值即可得到指数尾。
+
+对 (36)、(36a) 重新消元。令 $s=1/v&gt;1$ 固定，$q=2\lceil(\lg h)^2\rceil$，$t=(2^v-1)^{s/q}$。原二点估计可逐字照用，归一化后的第一项上界为 $(1+t^{q/s})^s=2$，小 $x$ 的指数估计只要求 $s$ 固定。整数提升至多花 $(\max d)^{s-1}$，是因为 $q-1&gt;q-s&gt;0$。由 $W=2Y2^j/3^l$，双倍块内每个模 $2^j$ 类可放到长 $O(1+Y/3^l)$ 的列上。结合 (35)，消元后为
+$$
+ s\lg |S|\le (h+j-\alpha l)/2
+      -sl\lg(2^v-1)+(s-1)\lg\max d+o(h).
+$$
+当 $\alpha l\le h$ 取 $\lg\max d\le(h-\alpha l)/2+o(h)$，反之取 $O(1)$。这正给新版两式。对数和矩阶费用为 $O((\lg h)^3)=o(h)$，只需有限个固定 $v$ 时可以统一。小块若未达 (35) 的起算点，因只有有界个整数直接忽略即可。
+
+(36) 取 $v=1/u$ 及 (36a) 取 $v_*$ 后，$l$ 的系数分别为零。$v_*(h+j)\le h+j/u+O(1)$ 的边界正是 $c_*=(1-v_*)/(v_*-1/u)$。独立脚本 以指数级数和有理余项验证 $3.2948&lt;c_*&lt;3.2949$、$c_*a/2&lt;.96$，并检查支撑上端小于 $3.35h+o(h)$。故 (38) 成立。将一个 $z$ 在不同时刻重复计入只会增大上界。用趋零但足以吸收 $o(h)$ 的指数余量作 Markov 即得逐终点上界。
+
+下界中 $c$ 固定，$j_h$ 和 $t(h)$ 减去同一常数，保持相邻带的位置差及 (32) 的组合误差，足以使 $j_h\le ch$。此时 $Q/Y\to0$，短列并集按 $2^{11h}$ 的上界计费即可。期望指数主项为 $c/(2u)-1/2$，同一枚终点的所有原像有相同步数且彼此不同，故指数取等。这里达到的是满足 (1)、(2)、(A) 的集合，不需要该集合再有固定正幂的长列节省。$c_*$ 只给本证明覆盖的范围。
+
+### 8.3　最小增长率与扩展范围
+
+(39) 中命中步数的 $o(\lg y)$ 取逐尺度统一的误差上界。取 $\beta&lt;p$、$v=-\lg(1-\beta)$，则
+$$
+ v+\beta\big(-\alpha/2-\lg(2^v-1)\big)=H_2(\beta)-\alpha\beta/2 .
+$$
+这给低奇重分支的严格指数余量。若该分支非空，只需取 $0&lt;\delta&lt;\beta/2$，故乘 $j$ 的系数仍为正，可代入步数上限。临界点用略小的 $\beta&#x27;$ 排除低奇重。上奇重分支中的导数 $j/2-l/p$ 确实严格为负且有比例余量，先排除 $j$ 远离 $uh$ 再用固定小增量即可。$\alpha l&gt;h$ 时的计数上界 $2^{j/2+o(h)}$ 在这个范围足以排除。固定 $z$ 只有 $O(h)$ 次候选命中，故覆盖正比例至少需要 $\gg Y/h$ 个不同 $z$。上增长指数按 $Y\to\infty$ 再令 $\delta\downarrow0$ 得到。
+
+**参数可延至 $\beta\in[.23,p]$。** 记 $A=\alpha\beta$。在指数 1 处的余量
+$$
+ F(\beta)=1-A+A\ln A-1.19(1-H_2(\beta))
+$$
+二阶导数为 $(\ln3-1.19/(1-\beta))/(\beta\ln2)&lt;0$，所以最小值在端点。核算记录 给出 $.23$、$1/4$、$p$ 处下界分别超过 $.0034,.0123,.0415$。指数从 1 加到 $1+\sigma$，积分至多减少 $\sigma/e$。原区间可以保持 $\sigma=.01$，若用扩展区间则取 $\sigma=1/200$，邻域内仍有严格余量。取 $w_h=h^{-\sigma/(1+2\sigma)}$，§7.2 的去对数论证及 §7.3 的块损失照用。由 $c(.23)&lt;1.68$，有 $\kappa(\beta)&lt;2.4$、$c(\beta)\alpha\beta/2&lt;.49$，仍可用 $PM&lt;2^{2.4h}$、$Q&lt;Y^{.49}$。最小支撑斜率在 $p$ 处且大于 2.07。回退字所需 $19/7&lt;1/\beta$ 一致成立。
+
+对每个固定 $\beta&lt;p$，$H_2&#x27;(\beta)-\alpha/2&gt;0$，故增大 $C_{10}$ 可以支付取 $c&#x27;=c(\beta)-w_h$ 与其他所有 $O(w_h)$ 开销。先按紧参数区间控制误差，再固定 $C_{10}$，最后取足够大的 $h$ 使 $\beta+C_{10}w_h&lt;p$。临界 $\beta=p$ 用 (VIII)。每阶段每个被覆盖的单位终点只保留一个原像。该阶段步数固定，两个终点不能保留同一个整数。删减对所有和集上界、(A) 和由和集推出的任意权估计均无害。第 $h$ 阶段留下 $2^{h+O(1)}$ 点，位置为 $2^{(\kappa(\beta)+o(1))h}$。对任意固定小 $\epsilon&gt;0$，累加到 $\lg X/(\kappa(\beta)+\epsilon)$ 的阶段给下界，累加到 $\lg X/(\kappa(\beta)-\epsilon)$ 给上界。故计数指数确有极限且等于 $1/\kappa(\beta)$，不要求正比例假设对所有尺度成立才可用必要性。
+
+### gsrar-entropy.py
+
+```python
+&quot;&quot;&quot;Exact verification of an entropy contraction and the renewal exponent.&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import isqrt
+from functools import lru_cache
+@lru_cache(None)
+def ln(x):
+    # On [1,2], z=1-1/x satisfies 0&lt;=z&lt;=1/2.
+    if x&lt;1:
+        a,b=ln(1/x)
+        return -b,-a
+    if x&gt;2:
+        a,b=ln(x/2)
+        c,d=ln(F(2))
+        return a+c,b+d
+    z=1-1/x
+    # Quantize the partial sum down term by term.
+    Q=1&lt;&lt;64
+    a=F(sum(int(Q*z**i/i) for i in range(1,52)),Q)
+    return a, a+F(51,Q)+F(2,52*2**52)
+
+@lru_cache(None)
+def coeff(m):
+    a,b=ln(3*(1-m)/2)
+    c,d=ln(3*m) if m else (F(0),F(0))
+    return ((1-m)*a+m*c,(1-m)*b+m*d,(1-3*m)**2/4,3*(1-m)**2/4)
+
+@lru_cache(None)
+def tangent(j):
+    x=F(j,1024)
+    c=sum(x**n/(2*n*(2*n-1)) for n in range(1,51))
+    d=sum(x**(n-1)/(2*(2*n-1)) for n in range(1,51))
+    return c-x*d,d
+C=F(163,100)
+h2,H2=ln(F(2))
+h3,H3=ln(F(3))
+assert h2*4/3&gt;F(924,1000)
+a,b,c,d=coeff(F(1,10))
+assert a/c&gt;H3 and H3*b/c&lt;C*F(924,1000)**2
+# Boundary m=0: minimum of constant+linear*s+s^2/12 is positive.
+assert ln(F(3,2))[0]-H2/3-3*(H2-F(1,2))**2&gt;0
+grid=5000
+margin=1
+for i in range(grid//10):
+    v,w=F(i,grid),F(i+1,grid)
+    _,hi,c,b=coeff(v)
+    lo=coeff(w)[0]
+    goal=H3*hi/(c*C)
+    B=F(1+isqrt(int(goal*10**14)),10**7)
+    assert C*B*B*c&gt;H3*hi
+    # Bisection on the discrete mesh for the crossing of the tangent slope.
+    a,z=0,1024
+    while z&gt;a+1:
+        m=(z+a)//2
+        if (1-w)*tangent(m)[1]&gt;=B*b:
+            z=m
+        else:
+            a=m
+    def gap(j):
+        base,slope=tangent(j)
+        return lo+(1-w)*base-B*c+min(F(0),(1-w)*slope-B*b)
+    value=max(gap(a),gap(z))
+    assert value&gt;F(1,1000),(i,float(value))
+    margin=min(margin,value)
+print(&#x27;entropy coefficient&#x27;,C,&#x27;bins&#x27;,grid//10,&#x27;min gap&#x27;,float(margin))
+pl,pu=F(3660254,10**7),F(3660255,10**7)
+assert 3*pl**2 &lt; (1-pl)**2 and 3*pu**2 &gt; (1-pu)**2
+gamma=1+(pl*ln(pl)[1]+(1-pl)*ln(1-pl)[1])/H2
+al=pu*H3/h2
+assert gamma&lt;F(5243,10**5) and al&lt;F(5802,10**4)
+t=F(1021,1000)
+assert (C*F(5243,10**5)*(1+t))**1000 &lt; F(4198,10**4)**2021
+assert (t-1)/(2*t)&gt;F(1,100)
+v=F(1,100)
+assert 2*v-(1-2*v)*(t-1) &lt; 0
+assert 4*v+F(2,3)&lt;1-2*v and 2*v+F(2,3)&lt;F(85,100)&lt;1-v
+assert F(10,10**7)&lt;F(1,100)*F(1,500)/4
+assert F(49,100)/F(153,100)-F(2,100)&gt;F(3,10)
+ul=h2/ln(1/(1-pu))[1]
+uu=H2/ln(1/(1-pl))[0]
+assert F(152,100)&lt;ul&lt;uu&lt;F(153,100)
+assert F(202,100)&lt;1+ul*(1-al/2)
+assert 1+F(153,100)*(1-F(49,100)*pl*h3/H2)&lt;F(22,10)
+print(&#x27;u range&#x27;,float(ul),float(uu),&#x27;boundary power&#x27;,2*v-(1-2*v)*(t-1))
+print(&#x27;gamma upper&#x27;,float(gamma),&#x27;alpha upper&#x27;,float(al),&#x27;exponent&#x27;,t)
+
+```
+
+### gsrar-forward.py
+
+```python
+&quot;&quot;&quot;Forward generation of admissible terminal residues; no reverse search.&quot;&quot;&quot;
+from itertools import combinations
+q=3**7
+seen={}
+record=[]
+for k in range(1,8):
+    units=set()
+    m=3**(k+1)
+    for length in range(k,20):
+        inv=pow(2,-length,m)
+        for core in combinations(range(1,length),k-1):
+            # Odd forward positions include the first, and A=S_k.
+            odds=(0,)+core
+            B=sum(3**(k-1-i)*2**pos for i,pos in enumerate(odds))
+            for x in [1,2]:
+                y=((3**k*x+B)*inv)%m
+                assert y%3!=0
+                units.add(y)
+                if k==7 and length&gt;=16:
+                    seen.setdefault(y,(length,B,odds))
+        if len(units)==2*m//3:
+            record.append(length)
+            if k&lt;7 or len(seen)==2*m//3: break
+print(&#x27;minimal lengths&#x27;,record)
+assert len(seen)==2*q
+for y,(length,B,odds) in seen.items():
+    z=(y+3*q*B)*2**length-B
+    assert z%q==0 and z%(3*q)
+    x=z//q
+    for i in range(length):
+        assert (x%2)==(i in odds)
+        x=(3*x+1)//2 if x%2 else x//2
+    assert x==y+3*q*B
+print(&#x27;all&#x27;,len(seen),&#x27;unit residues replayed&#x27;)
+
+```
+
+### gsrar-new.py
+
+```python
+&quot;&quot;&quot;Rigorous small rational tests for the updated ternary estimates.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from math import isqrt
+
+def ln(x):
+    # Normalize into [1, 2] then use a positive power series.
+    if x&lt;1:
+        a,b=ln(1/x)
+        return -b,-a
+    if x&gt;2:
+        a,b=ln(x/2)
+        c,d=ln(Q(2))
+        return a+c,b+d
+    y=1-1/x
+    s=sum(y**i/i for i in range(1,60))
+    return s,s+Q(2,60*2**60)
+def H(b):
+    return (-b*ln(b)[1]-(1-b)*ln(1-b)[1])/U2
+def rect(a,ex,den,J):
+    base=10**8
+    tot=0
+    for i in range(J):
+        z=1-a/(a+(1-a)*i/J)
+        upper=(base**den*z.numerator**ex)//(z.denominator**ex)
+        lo,hi=0,base
+        while lo+1&lt;hi:
+            mid=(lo+hi)//2
+            if mid**den&lt;=upper:lo=mid
+            else:hi=mid
+        assert lo**den&lt;=upper
+        tot+=lo
+    return Q(tot,J*base)*(1-a)
+L2,U2=ln(Q(2))
+L3,U3=ln(Q(3))
+alpha=U3/L2
+p0=Q(3660254,10**7)
+p1=p0+Q(1,10**7)
+assert 3*p0**2&lt;(1-p0)**2 and 3*p1**2&gt;(1-p1)**2
+a=Q(58014,10**5)
+g=Q(5243,10**5)
+assert p1*alpha&lt;a and 1-H(p0)&lt;g
+C=Q(119,100)
+assert alpha*3/4&lt;C
+old=rect(Q(5802,10**4),7,5,200)
+assert old&gt;Q(63,1000)&gt;C*g
+r=rect(a,17,12,2000)
+assert r&gt;Q(6242,10**5)&gt;C*g
+print(&#x27;old, new lower sums and RHS upper bound&#x27;,float(old),float(r),float(C*g))
+for b in [Q(23,100),Q(1,4),p0]:
+    A=alpha*(p1 if b==p0 else b)
+    margin=1-A+A*ln(A)[0]-C*(1-H(b))
+    print(&#x27;beta&#x27;,float(b),&#x27;concavity endpoint gap&#x27;,float(margin))
+    assert margin&gt;Q(34,10000)
+    if b&gt;=Q(1,4):assert margin&gt;Q(123,10000)
+    if b==p0:assert margin&gt;Q(415,10000)
+assert Q(1,2)+Q(1,6)&lt;L2
+assert L3-U2+Q(1,2)+Q(1,12)&gt;4*U2/3
+assert Q(1,200)*Q(1,2)&lt;Q(3,1000)
+assert 1/(H(Q(23,100))-alpha*Q(23,200))&lt;Q(168,100)
+assert 1+Q(168,100)*(1-L3/U2*Q(23,200))&lt;Q(24,10)
+assert Q(168,100)*a/2&lt;Q(49,100)
+
+def sign(v):
+    # 2^v-1-3^(-v/2): test by raising both sides through logarithmic bounds.
+    # Use an exponential series through degree 17 on [0, 1].
+    def e(t):
+        y=x=Q(1)
+        for j in range(1,18):
+            x*=t/j
+            y+=x
+        return y,y+2*x*t/18
+    return e(L2*v)[0]-1-1/e(L3*v/2)[0],e(U2*v)[1]-1-1/e(U3*v/2)[1]
+v0=Q(737248417,10**9)
+v1=v0+Q(1,10**9)
+assert sign(v0)[1]&lt;0&lt;sign(v1)[0]
+r0=ln(1/(1-p0))[0]/U2
+r1=ln(1/(1-p1))[1]/L2
+cl,cu=(1-v1)/(v1-r0),(1-v0)/(v0-r1)
+assert Q(32948,10000)&lt;cl&lt;cu&lt;Q(32949,10000)
+assert cu*a/2&lt;Q(96,100) and 1+cu*(1-p0*L3/(2*U2))&lt;Q(335,100)
+print(&#x27;critical c bracket&#x27;,float(cl),float(cu))
+
+```</p>
+<h2>Limitations</h2><p class="plain">独立内部复核及有限程序。最优性限逐列抽象信息；临界次项版不要求原稿 §8 固定参数的二维截面界，重数与只留一枚的最小总量分别陈述。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · goldbach · sparse-exceptions</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-asymmetric-collatz-ball-and-uniform-goldbach-main-terms/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-asymmetric-collatz-ball-and-uniform-goldbach-main-terms/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ball-radius-15209-via-parity-word-convolution/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ball-radius-15209-via-parity-word-convolution/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-reverse-radius-sharpness-and-preimage-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-reverse-radius-sharpness-and-preimage-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-convex-lattice-projection-weighted-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-convex-lattice-projection-weighted-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-full-forward-clock-and-reverse-goldbach-neighbourhoods/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-full-forward-clock-and-reverse-goldbach-neighbourhoods/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-exception-count-logarithmic-rank-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-exception-count-logarithmic-rank-lifting/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>0b4cfad9a5eb8dbc913c758174e1cfffce73de8f4dc48ca391cc165a823595bd</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent Eleven-Zero Decoding and Integer Witness Replay at 624 Bits · Esythium</title>
+<meta name="description" content="Current 独立盲判 2 至 10000 的全部素性标签，680 位根输入与原 9999 行可比较整数状态一致；每根缩至 624 个二进小数位（共 6864 位）仍完整认证。分别对 60433 和 69563 次删支提供可重放整数负证据。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-independent-blind-decoding-and-624-bits/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Independent Eleven-Zero Decoding and Integer Witness Replay at 624 Bits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立盲判 2 至 10000 的全部素性标签，680 位根输入与原 9999 行可比较整数状态一致；每根缩至 624 个二进小数位（共 6864 位）仍完整认证。分别对 60433 和 69563 次删支提供可重放整数负证据。</p>
+<h2>Assumptions</h2><p class="plain">采用明确的根计数和区间、显式公式及本记录独立实现，参数 N,R,T,m,d,e 明列。</p>
+<h2>Basis and argument</h2><p class="plain"># 11 个正高度至 10000 的独立盲判、整数重放与缩位
+
+复核对象为 zmatrix.py 的 原导出，其 SHA256 为
+`5449f5bd8e1884d92b50e291101478b706017a57194064503cc63ef24af72de4`。取 $(N,R,T,m,d,e)=(10000,32,56,960,125,124)$。上下两套多项式的次数务必取 $125,124$。本次为本机独立全程运行，没有调用原解码器、原矩、原分支历史、任何素性预筛或原计算的辅助程序。
+
+**结果。** 680 位版的 9999 个整数标签、4999 个有序表示数和全部 9999 行的 $(n,\text{入行前沿},\text{出行前沿},\text{候选数})$ 一致。独立实现的 60433 个删除均有严格的整数不等式证据。只改根输入精度及下行位移误差估计后，每个正高度 **624 个二进小数位** 也足够。共 $11\times624=6864$ 个小数位，另计整数位、个数、上限和精度说明。两次都在第 10000 步确认完毕，无须标签超过 10000 的前看。
+
+|每根小数位|与原导出状态不同的行数|开放日数|最长待定段及位置|最多候选及位置|启用矩阵的日数|矩阵候选数|删除数|其中仅以行列式作证|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|680|0|2649|163 @ 9928|439 @ 9490|3135|73085|60433|7079|
+|640|1|2649|163 @ 9928|439 @ 9490|3135|73086|60434|7079|
+|636|14|2649|163 @ 9928|439 @ 9490|3135|73114|60451|7085|
+|632|121|2649|164 @ 9929|440 @ 9490|3135|73499|60712|7123|
+|624|428|2655|166 @ 9931|520 @ 9861|3141|85999|69563|8269|
+
+开放日按弹出共同前缀后是否还剩多个候选定义。若峰值并列，位置取最后一次。最后一列表示所记录理由是行列式严格为负，可能还有其他删除理由。原导出没有逐分支掩码和区间，故这里比较的是全部可比较的整数状态与结论，不能从原文件断言两实现逐候选中间量完全相同。624 位没有做最小性主张。
+
+## 1　隔离输入与根表认证
+
+提取器按字节读至第二个数组结束，先输出 680 位根输入。用纯整数最近舍入产生 624 位根输入 以及三个中间精度文件。后者都只含精度和 11 个分子。降位后用新的端点独立证根，计算时不调用较高精度的根中点。每个 $b$ 都取误差 $2^{-b}$，没有再借用细位来缩窄误差。各分子化十进制、英文逗号相连、无尾逗号的 SHA256 为
+
+|位数|SHA256|
+|---:|---|
+|680|`a5cb692ff08b17a033d1e9cd3f44a431133986a0705e196f799b95944829621c`|
+|624|`e01a1be3253efba89acf3bde876d5be7eccda4476c7658ae24cb53c4c8802797`|
+
+谱矩程序以步长 $1/256$ 将 $\sigma\in[1/2,2]$ 分为 384 个闭区间，逐个验证 $\Re\zeta(\sigma+56i)&gt;0$。$\Re s=2$ 一边由绝对收敛和 $\sum_{n\ge2}n^{-2}&lt;1$ 即可。对 $s=1/2+56i$，辐角计数
+$$
+  1+\{\Im\log\Gamma(s/2)-28\log\pi+\arg\zeta(s)\}/\pi
+$$
+所含唯一整数为 11。横边和右边保持右半平面确保此处可用主辐角。逐一以 $\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 的临界线实值包围检查各个中点 $g$ 的 $g\pm2^{-b}$ 两端严格异号，区间互不相交且全在 $(0,56)$ 内。故计重恰好穷尽这些区间，每个区间有一个单根。不对其余高度假定临界线位置。
+
+## 2　不用高次差分构造初始矩
+
+用单原子稿 (1) 的显式公式。令 $u=t/R,\ Y=1-u^2$，对 $l=m,\ldots,M=1210$ 同时取 $u^2Y^l$。有限表中点的各个共轭对用
+$$
+ C_l(v)=\int_0^1Y^l\cos(vu)\,du
+       =\frac{\sqrt\pi\,l!}{2}(2/v)^{l+1/2}J_{l+1/2}(v).
+$$
+最后一式也可把余弦项逐项作 Beta 积分验证。用贝塞尔函数直接算 $l=m,m+1$ 两个初值，再向高阶推
+$$
+             v^2 C_{l+1}=2(l+1)((2l+1)C_l-2l C_{l-1}).
+$$
+每对读入根在第 $l$ 项贡献 $-2R(C_l(Rg)-C_{l+1}(Rg))$。向上递推可能放大舍入误差，最终以球半径检验，不靠数值稳定性猜测。
+
+无穷处与极点合并后的密度为 $e^{t/2}-\sum_{j\ge0} e^{-(2j+5/2)t}$。对正项及前 38 个负项，记 $I_l(z)=\int_0^1Y^l e^{zu}\,du$，从 $l=M,M+1$ 向低阶推
+$$
+ 4l(l+1)I_{l-1}=z^2 I_{l+1}+2(l+1)(2l+1)I_l+z.
+$$
+两条递推均由 $(Y^{l+1})&#x27;&#x27;$ 分部积分两次得到，余弦在原点的导数为零。初值采用 49 根核验稿 §4 的偶奇 Beta 级数
+$$
+ I_l(z)=\frac{4^l(l!)^2}{(2l+1)!}{}_0F_1(;l+3/2;z^2/4)
+     +\frac z{2l+2}{}_1F_2(1;3/2,l+2;z^2/4).
+$$
+衰减尾设 $a=38+5/4,\ z_0=2Ra&gt;2M+2$，将积分延至无穷。单项式 $u^j$ 的总值为 $R\, j!\,\zeta(j+1,a)/(2R)^{j+1}$，按 $u^2Y^l$ 的整二项式系数合成。在 $u\ge1$ 上 $|u^2Y^l|\le u^{2M+2}$，所以多积部分全部由
+$$
+         R e^{-z_0}/((z_0-2M-2)(1-e^{-2R}))
+$$
+包围。程序对实指数项、Hurwitz 尾和余弦项分别使用 6500、2700、3950 位。对每个输出矩先断言绝对半径小于 $2^{-1850}$，再单独验证其落在以整数为中心、半径 1、单位 $2^{-1820}$ 的网格箱。这个箱只包围**中点谱加无穷处的有限读数**，真零点位移和表外尾在组合成核之后另算。
+
+## 3　核、能量与表内误差
+
+独立盲判程序直接从归一化位置 $1$ 的正系数展开构造多项式
+$$
+   p(1+w)=\binom{d+a}{d}^{-1}
+         \sum_{i=0}^d\binom{d+a}{d-i}\binom{d+m+a+i}{i}w^i.
+$$
+下行换成相应的次数。将单原子稿 §6 的幂展开平移至 1，用二项式卷积即得此式。每行用两个相邻参数 $a,a+1$ 及二者归一化平均的平方。上行取 $a=1$，下行 $a=2$。当前已确认的一个质量 $\log p/\sqrt j$ 对第 $l$ 阶矩的回扣是
+$$
+  \frac{\log p}{\sqrt j}\left(\frac{\log j}{R}\right)^2
+              Y(\log j/R)^l.
+$$
+每坐标都核实回扣值落在半径一格的箱内，所以已扣 $k$ 份时，矩的整数中心作精确减法，统一半径 $1+k$ 格始终足够。读数用 1910 位求值，归一化同单原子稿 (5)。
+
+表外误差沿用导数能量稿 §§1–2，每个平方都收取自己的费用。设 $p(x)^2=\sum_i c_i x^i$，$v=0,1$ 或 $2$。卷积 $c_i\binom{m+v+i}{m}$ 后，第 $k$ 项乘
+$$
+             \frac{(2v+k)!}{(m+3/2)_{2v+k}}.
+$$
+程序先取所有奇数分母之积，整除更新并断言余数为零，得到能量平方的整数分子多项式。再用整数平移 $z=1+w$ 消除大数相消，直接断言这些平移后系数非负，才转 256 位球计算。表外双侧平方倒数尾取单原子稿 (6)，给出的 $S$ 约为 $0.01841415712$。本次各版均用原三角不等式带外界，没有调用导数合并的额外收益。
+
+**缩位用的下行改进。** 记 $z=1/Y(\log n/R)&gt;1,\ \delta=1-zY(\log(n+1)/R)$，其中 $Y(u)=1-u^2$。原上行位移费用是 $A_n 11\,2^{-b} R^2 I$，其中
+$$
+ I=\int_0^1(1-y)y^m p(zy)^2\,dy
+     =\sum_i \frac{c_i z^i}{(m+i+1)(m+i+2)} .
+$$
+原下行用对应的 $I$ 再乘 $1+(1+z)/\delta$。624 位版改用
+$$
+   \left|1+(zy-1)/\delta\right|
+       \le 1+\frac{z-1+z(1-y)}{\delta},
+$$
+故仅需将下行的 $I$ 替换为
+$$
+ \boxed{\quad I+\frac{(z-1)I+zJ}{\delta},\quad
+ J=\sum_i\frac{2c_i z^i}{(m+i+1)(m+i+2)(m+i+3)} .\quad}
+$$
+$J$ 对应再多一个 $1-y$ 的积分。两个多项式均预合并分母并作整平移，所用下行均通过平移后系数非负的断言。这个界无需在符号变化点计算截断积分。其他四组实跑仍取原下行界。误差允许所有根的偏移量同时取最不利方向。
+
+## 4　逐分支负证据
+
+当前第 $n$ 行，待决起点 $f$，低位表示最早的未决位。程序始终核实 $n&lt;f^2$，故当前所有已到达高次幂的底数都已确认。此前确认素数时登记今后高次幂，幂到达时先扣，一次项仅在共同前缀弹出时扣。分支中只计待决过去位假定为素数的贡献。设 $j&lt;n$ 为该位，$x=zY(\log j/R)&gt;1$，则上行贡献是
+$$
+ \left(\frac{\log j}{\log n}\right)^3\sqrt{\frac nj}\,x^m p(x)^2 ,
+$$
+下行再乘 $1+(x-1)/\delta$。下行未来符号翻转，故以“中心位减下行余量”作半正定检查，上行以“上行余量减中心位”作检查。第一次只看两行的第一种平方，幸存者多于 1 才计算其余四项。以后若所有幸存掩码最早未决位相同，弹出并按此位更新真前缀，循环至分歧或没有未决位。全程没有将“未被排除”当成“已证存在半正定实现”。
+
+**整数证据格式。** 680 位证据 与 624 位证据 为 gzip 压缩的逐行 JSON。每行依次为 $n,f$、未扣候选的基准行区间、需要的过去各位贡献区间、所有被删子掩码及理由码。每条区间以 $2^{-80}$ 为单位向外取整，全部以十进制整数写入，无浮点数。每行从基准行减去掩码命中的过去位区间，再扣中心位并处理下行符号。若单独一个数据只用于第一次检查，可以只存一组上下两项。每条证明可用该行独立求出严格余量。
+
+两行各有三次归一化平方。以 $I_1=[a,b],I_2=[c,d],I_3=[e,f&#x27;]$ 记某一行翻转处理后的三项，以 $(p+q)/2$ 的平方为第三项。若某一项上端为负，直接排除。其余情况下，二阶矩阵的两倍非对角元落在 $[4e-b-d,\,4f&#x27;-a-c]$ 中，记这个区间到 0 的距离为 $D_0$。真分支的两对角元非负，故
+$$
+                           D_0^2&gt;4bd
+$$
+即可严格删除。代码中的理由码依次为第一种上、下测试为负，第二种上、下测试为负，平均平方上、下测试为负，上、下行列式为负。若有多个理由，仅记录所用的一个。
+
+|理由码|0|1|2|3|4|5|6|7|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|680 位|37962|2955|3568|7088|369|1412|2004|5075|
+|624 位|43000|3269|4321|8735|446|1523|2076|6193|
+
+纯整数重放器从空前缀出发，重新生成每个父掩码的两个延伸。对行列式另以四个角点的最大乘积作上界，即便对角区间有负端点也能核验。程序逐个验证记录的删除理由，检查没有漏删或多删，重建全部共同前缀。未读完证据前不读取任何真值或原导出。680 位版中，用单个平方作证的最小严格余量大于 $1.3589\cdot10^{-5}$，出现在 $n=8683$。用行列式作证的最小严格余量大于 $1.6271\cdot10^{-6}$，出现在 $n=8240$。两个量分别以 $2^{80}$ 和 $4\cdot 2^{160}$ 为分母。680 位报告 和 624 位报告 保留达到处的精确整数分子、掩码及理由。
+
+在这个有限结论里，真标签必不被删除由显式公式、各误差界和半正定必要条件保证。整数重放器单独使用时只验证所给整数箱支持每一次删除和最终唯一性。要连同这些整数箱的来源一起验证，需要从根输入重建，不能仅靠重放器。
+
+## 5　最终整数与复现
+
+独立解码器结束后以升序表累加三角形内的有序对，重放器另用整数试除和逐中心逐素数检查。均有 1229 个素数、4999 个偶数中心、850833 个有序表示，最少 1 个。两张整数表与原导出逐项一致。报告只比较原导出的整数列，不要求印出的浮点显示值一致。
+
+按十进制数英文逗号连接、末尾不加逗号或换行，各表的 SHA256 为
+
+~~~text
+素数 d145bdb8e41ae6842f0d7e771cff9ca339c5faaf79285e553a5cf96685541850
+有序数 7c1e8c0f647c9caf5fc774e4f9a9a7e1b6fb17e2500957517b583a0e6da2d09d
+~~~
+
+运行使用 Python 3.11、python-flint 0.9.0，保持断言开启。在附件目录中按下列顺序执行。若已有只含高度的输入，第一行可以略去。使用已安装 python-flint 的 Python 环境。
+
+~~~powershell
+py -3.11 -I -B gvzma-extract.py
+py -3.11 -B gvzma-spectrum.py 680 624
+py -3.11 -B gvzma-decode.py 680
+py -3.11 -B gvzma-decode.py 624
+py -3.11 -I -B gvzma-replay.py 680 624
+~~~
+
+也可以只给谱矩程序 624 这个参数，只需 624 位根输入。实际已这样独立从缩位文件重建矩并与首次所得矩逐字节比对。最后一步需要原导出以作事后核对。其余各位数用同样的三个程序，分别改成对应的整数即可。数值库相同，不能据此排除共同的底层库错误或把结果当作形式化证明。
+
+对解压后的逐行证据作 SHA256，写出的行尾统一为 LF。680 位另以定稿程序复跑过一次，所得证据摘要仍相同。gzip 封装含有生成时间，不用封装本身作确定性比较。
+
+~~~text
+680 90fe5c95acc00da2c891400a31a4b0ad05c0cadf7fd3517007242f91a0ee18df
+624 03c20c3e36d61a71dff1fc310fc8a9f1b8854e9e274b794b29d6554ca633035f
+~~~
+
+所得判决限于给定高度、给定测试和有限范围。
+
+
+复算资料范围：下附两版原始根数据和报告、全部四个源程序。谱矩、逐分支证据和标签大文件由程序生成。重放器最后对原导出的字节哈希及整张状态表作事后比较；该原文件须另行取得。独立解码与根认证不需要其历史状态。
+
+### gvzma-extract.py
+
+```python
+&quot;&quot;&quot;Create stand-alone root-only files; never parse the prior labels or branch history.&quot;&quot;&quot;
+from pathlib import Path
+import json
+D=Path(__file__).resolve().parent
+def emit(name,obj):
+    (D/name).write_text(json.dumps(obj,separators=(&#x27;,&#x27;,&#x27;:&#x27;))+&#x27;\n&#x27;,encoding=&#x27;ascii&#x27;)
+with (D/&#x27;num/matrix11.json&#x27;).open(&quot;rb&quot;,buffering=0) as f:
+    # Stop immediately after the second array (parameters, then numerators).
+    raw=bytearray()
+    for _ in range(2):
+        while True:
+            v=f.read(1)
+            if not v or len(raw)&gt;4096:raise ValueError(&#x27;Unexpected input layout&#x27;)
+            raw+=v
+            if v==b&#x27;]&#x27;:break
+    obj=json.loads(raw+b&#x27;}&#x27;)
+assert set(obj)=={&#x27;params&#x27;,&#x27;numerators&#x27;} and obj[&#x27;params&#x27;]==[10000,32,56,960,125,124,3700,680,512]
+assert len(obj[&#x27;numerators&#x27;])==11
+emit(&#x27;gvzma-input.json&#x27;,obj)
+for b in (624,632,636,640):
+    nums=[str((int(x)*2**b+2**679)//2**680) for x in obj[&#x27;numerators&#x27;]]
+    emit(f&#x27;gvzma-input-{b}.json&#x27;,{&#x27;b&#x27;:b,&#x27;numerators&#x27;:nums})
+
+```
+
+### gvzma-spectrum.py
+
+```python
+&quot;&quot;&quot;Generate independent moment boxes for the 11-height test. Python 3.11, python-flint 0.9.0.&quot;&quot;&quot;
+from flint import arb as A,acb as C,ctx
+from pathlib import Path
+import json, math, sys,time
+from math import factorial as fac, comb
+if not __debug__: raise RuntimeError(&quot;Assertions required&quot;)
+D=Path(__file__).resolve().parent
+R,T,m,M=32,56,960,1210
+start=time.perf_counter()
+def log(*a):print(round(time.perf_counter()-start,2),*a,flush=True)
+def count():
+    ctx.prec=160
+    # Sigma in [1/2,2], by consecutive dyadic intervals of length 1/256.
+    assert all(C(A(A(j*2+1)/512,A(1)/512),T).zeta().real&gt;0 for j in range(128,512))
+    s=C(A(1)/2,T)
+    pi=A.pi()
+    z=1+((s/2).lgamma().imag-A(T)/2*pi.log()+s.zeta().arg())/pi
+    assert z.unique_fmpz()==11
+    log(&quot;argument principle&quot;,z.str(12))
+def verify(nums,b):
+    ctx.prec=b+140
+    assert len(nums)==11
+    def completed(u):
+        s=C(A(1)/2,A(u)/2**b)
+        z=(s/2).gamma()*s.zeta()*(-s*A.pi().log()/2).exp()
+        assert z.imag.contains(0)
+        return z.real
+    last=0
+    for u in nums:
+        assert last&lt;u-1&lt;u+1&lt;T*2**b
+        assert completed(u-1)*completed(u+1)&lt;0
+        last=u+1
+    log(&quot;disjoint sign changes&quot;,b,len(nums))
+def trig(t):
+    # integral of (1-x^2)^l cos(t*x) on [0,1], upward from m,m+1.
+    def seed(l):
+        nu=A(l)+A(1)/2
+        return A.pi().sqrt()*fac(l)*(2/t)**nu*t.bessel_j(nu)/2
+    u,v=seed(m),seed(m+1)
+    yield R*(u-v)
+    for l in range(m+1,M+1):
+        u,v=v,2*(l+1)*((2*l+1)*v-2*l*u)/(t*t)
+        yield R*(u-v)
+def real(z):
+    # Beta coefficients of exp(z*x), backward in l. No singular endpoint.
+    def seed(l):
+        X=z*z/4
+        a=4**l*fac(l)**2
+        return A(a)*X.hypgeom_0f1(A(l)+A(3)/2)/fac(2*l+1)+z*X.hypgeom([1],[A(3)/2,l+2])/(2*l+2)
+    u,v=seed(M+1),seed(M)
+    a=[R*(v-u)]
+    for l in range(M,m,-1):
+        u,v=v,(z+z*z*u+2*(l+1)*(2*l+1)*v)/(4*l*(l+1))
+        a.append(R*(v-u))
+    return a[::-1]
+def smooth():
+    ctx.prec=6500
+    x=real(A(R)/2)
+    cut=38
+    for j in range(cut):
+        for i,s in enumerate(real(-A(R)*(4*j+5)/2)):x[i]-=s
+        if j%10==9: log(&quot;decay&quot;,j+1)
+    # Integrate remaining exponentials over [0,infinity) and bound the excess.
+    ctx.prec=2700
+    a=A(cut)+A(5)/4
+    z=2*R*a
+    assert z&gt;2*M+2
+    eps=R*(-z).exp()/(z-2*M-2)/(1-A(-2*R).exp())
+    assert eps&lt;2*A(2)**-3500
+    tail=[]
+    for k in range(M+1):
+        deg=2*k+2
+        tail.append(A(R*fac(deg))*A(deg+1).zeta(a)/(2*R)**(deg+1))
+        if k%400==0:log(&quot;hurwitz&quot;,k)
+    for l in range(m,M+1):
+        c=1
+        v=A(0)
+        for k in range(l+1):
+            v+=tail[k]*c
+            c=-(l-k)*c//(k+1)
+        x[l-m]-=v+A(0,eps)
+    return x
+def run(bset):
+    count()
+    x=smooth()
+    log(&quot;smooth maximum radius&quot;,max(t.rad() for t in x).str(6))
+    assert all(t.rad()&lt;A(2)**-1850 for t in x)
+    for b in bset:
+        assert 0&lt;b&lt;=680
+        if b==680:
+            inp=json.loads((D/&quot;gvzma-input.json&quot;).read_text())
+            assert set(inp)=={&quot;params&quot;,&quot;numerators&quot;}
+            assert inp[&quot;params&quot;]==[10000,32,56,960,125,124,3700,680,512]
+        else:
+            inp=json.loads((D/f&quot;gvzma-input-{b}.json&quot;).read_text())
+            assert set(inp)=={&quot;b&quot;,&quot;numerators&quot;} and inp[&quot;b&quot;]==b
+        nums=list(map(int,inp[&quot;numerators&quot;]))
+        verify(nums,b)
+        ctx.prec=3950
+        y=x[:]
+        for w in nums:
+            for i,t in enumerate(trig(A(w*R)/2**b)):y[i]-=2*t
+        log(&quot;total maximum radius&quot;,max(t.rad() for t in y).str(6))
+        assert all(t.rad()&lt;A(2)**-1850 for t in y)
+        grid=1820
+        # Exact signed cell centers plus/minus 1 grid unit.
+        centers=[int((t.mid()*2**grid+A(1)/2).floor().unique_fmpz()) for t in y]
+        assert all(abs(t*2**grid-c)&lt;1 for t,c in zip(y,centers))
+        data={&quot;b&quot;:b,&quot;nums&quot;:nums,&quot;grid&quot;:grid,&quot;moments&quot;:centers}
+        (D/f&quot;gvzma-moments-{b}.json&quot;).write_text(json.dumps(data,separators=(&#x27;,&#x27;,&#x27;:&#x27;))+&quot;\n&quot;)
+        log(&quot;completed&quot;,b)
+if __name__==&quot;__main__&quot;:run(list(map(int,sys.argv[1:])) or [680,624])
+
+```
+
+### gvzma-decode.py
+
+```python
+&quot;&quot;&quot;Blind branch certificate. Reads a moment/height file only. Python 3.11, python-flint 0.9.0.&quot;&quot;&quot;
+from flint import arb as A, fmpz_poly as ZZ, arb_poly as AP,ctx
+from math import comb, factorial, prod,lcm
+from pathlib import Path
+from functools import lru_cache
+import json,sys,time,gzip,hashlib
+if not __debug__:raise RuntimeError(&quot;Assertions required&quot;)
+D=Path(__file__).resolve().parent
+N,m,R,T=10000,960,32,56
+grid=1820
+one=2**grid
+unit=2**80
+start=time.perf_counter()
+def say(*a):print(round(time.perf_counter()-start,3),*a,flush=True)
+def dense(data):return json.dumps(data,separators=(&#x27;,&#x27;,&#x27;:&#x27;))
+def box(x):
+    y=x*unit
+    a=int(y.lower().floor().unique_fmpz())
+    b=int(y.upper().ceil().unique_fmpz())
+    assert a&lt;=b
+    return a,b
+def shiftpoly(c,den):
+    # Translate exactly to 1+v; convert to Arb only after the cancellations.
+    u=ZZ(c)(ZZ([1,1])).coeffs()
+    assert all(v&gt;=0 for v in u)
+    return AP([A(v)/den for v in u])
+def pack(p,lower):
+    # p is the positive expansion at the normalization point 1.
+    den=int(p[0])
+    right=AP([A(i)/den for i in p.coeffs()])
+    sq=p(ZZ([-1,1]))**2
+    assert sq(1)==den**2
+    c=sq.coeffs()
+    h=[(m+i+1)*(m+i+2) for i in range(len(c))]
+    L=lcm(*h)
+    noise=shiftpoly([u*(L//d) for u,d in zip(c,h)],den**2*L)
+    extra=None
+    if lower:
+        v=[q*(m+i+3) for i,q in enumerate(h)]
+        k=lcm(*v)
+        extra=shiftpoly([u*(2*k//d) for u,d in zip(c,v)],den**2*k)
+    norms=[]
+    for j in range(2+lower):
+        b=ZZ([v*comb(m+j+i,j+i) for i,v in enumerate(c)])**2
+        stop=len(b)-1+2*j
+        s=prod(2*m+3+2*i for i in range(stop))
+        z=s
+        a=[]
+        for i in range(stop+1):
+            if i&gt;=2*j:a.append(b[i-2*j]*z)
+            if i&lt;stop:
+                z,r=divmod(z*(2*i+2),2*m+3+2*i)
+                assert r==0
+        norms.append(shiftpoly(a,s*den**4))
+    return c,den**2,right,noise,norms,extra
+def bank(low):
+    d=125-low
+    def jac(a):
+        return ZZ([comb(d+a,d-j)*comb(d+m+a+j,j) for j in range(d+1)])
+    f=jac(1+low);p=jac(2+low)
+    return [pack(z,low) for z in (f,p,f*p[0]+p*f[0])]
+def fail(v):
+    # v is the signed (p,p), (q,q), (mid,mid) quadratic data, in 2^-80 units.
+    for j,(a,b) in enumerate(v):
+        if b&lt;0:return j
+    (a,b),(c,d),(e,f)=v
+    gap=max(0,4*e-b-d,a+c-4*f)
+    return 3 if 4*b*d&lt;gap*gap else None
+def run(b):
+    data=json.loads((D/f&quot;gvzma-moments-{b}.json&quot;).read_bytes())
+    assert set(data)=={&quot;b&quot;,&quot;nums&quot;,&quot;grid&quot;,&quot;moments&quot;} and data[&#x27;b&#x27;]==b and data[&#x27;grid&#x27;]==grid
+    moments=data[&quot;moments&quot;]
+    assert len(moments)==251 and len(data[&quot;nums&quot;])==11
+    ctx.prec=256
+    aux=[bank(0),bank(1)]
+    # Use (u+1)/2^b for the upper endpoint in the reciprocal-square tail.
+    S=(1+A(1)/(T*T))*(2+A.const_euler()-(4*A.pi()).log()-
+                       sum(A(8)/(1+4*(A(u+1)/2**b)**2) for u in data[&quot;nums&quot;]))
+    assert S&gt;0
+    amp=A(R*T*T*2**m*factorial(m))*(A(R)/2).exp()*S/((R*T)**m*A(2*m+1).sqrt())
+    noise_scale=A(11*R*R)/2**b
+    say(&quot;coefficients&quot;,b,&quot;S&quot;,S.str(10))
+    ctx.prec=1910
+    @lru_cache(None)
+    def point(i):
+        h=A(i).log(); y=1-(h/R)**2
+        return h,y,A(i).sqrt()
+    powers={}
+    radius=1
+    polys={}
+    def charge(j,base):
+        nonlocal radius
+        h,y,s=point(j)
+        # A single exact grid charge per vector coordinate.
+        v=one*(h/R)**2*point(base)[0]/s*y**m
+        for i in range(len(moments)):
+            q=int((v.mid()+A(1)/2).floor().unique_fmpz())
+            assert abs(v-q)&lt;1
+            moments[i]-=q
+            v*=y
+        radius+=1
+        polys.clear()
+    def read(side,k):
+        c,den,_,I,norms,J=aux[side][k]
+        def dot(offset):
+            key=(side,k,offset)
+            if key not in polys:
+                # The same exact grid radius bounds every residual moment.
+                polys[key]=AP([A(v*moments[i+offset],abs(v)*radius)
+                                for i,v in enumerate(c)])
+            return (polys[key])(z)/(one*den)
+        raw=dot(0)
+        if side:raw+= (z*dot(1)-raw)/delta
+        raw*=factor
+        with ctx.workprec(256):
+            arg=z-1
+            norm=[g(arg).sqrt() for g in norms]
+            tail=norm[0]+norm[1]
+            noise=noise_scale*I(arg)
+            if side:
+                tail=((1-delta)*tail+(norm[1]+norm[2])*z)/delta
+                if b&lt;=628:
+                    noise+=((z-1)*noise+z*noise_scale*J(arg))/delta
+                else:
+                    noise*=(1+(1+z)/delta)
+            toll=factor*(amp*tail+noise)
+            assert toll&gt;0
+            return box(raw+A(0,toll))
+    pending=[0];head=2;labels=[];states=[]
+    checks=0
+    evidence=D/f&quot;gvzma-witness-{b}.jsonl.gz&quot;
+    with gzip.open(evidence,&quot;wt&quot;,compresslevel=2,encoding=&#x27;ascii&#x27;,newline=&#x27;\n&#x27;) as f:
+        for n in range(2,N+513):
+            assert n&lt;head**2
+            if n in powers:charge(n,powers.pop(n))
+            h,y,sqrt=point(n)
+            z=1/y;delta=(y-point(n+1)[1])*z
+            assert 0&lt;delta&lt;1
+            factor=R**2*sqrt*z**m/h**3
+            base=[read(0,0),read(1,0)]
+            terms={}
+            def adjust(mask,matrix):
+                a=[list(q) for q in base]
+                while mask:
+                    i=mask.bit_length()-1
+                    mask^=1&lt;&lt;i
+                    if i not in terms or len(terms[i])!=len(base):
+                        j=head+i
+                        u,v,t=point(j)
+                        x=z*v
+                        assert x&gt;1 and j&lt;n
+                        w=(u/h)**3*sqrt/t*x**m
+                        values=[]
+                        for side in (0,1):
+                            p=(aux[side][0][2])(x-1)
+                            if matrix:
+                                q=(aux[side][1][2])(x-1)
+                                values.append((p,q,(p+q)/2))
+                            else:values.append((p,))
+                        terms[i]=[box(w*values[b][k]**2*(1+(x-1)/delta if b else 1))
+                                  for k in range(len(values[0])) for b in (0,1)]
+                    for j,(lo,hi) in enumerate(terms[i]):
+                        a[j][0]-=hi
+                        a[j][1]-=lo
+                return a
+            d=n-head
+            passed=[];deleted=[]
+            with ctx.workprec(256):
+                for parent in pending:
+                    u,l=adjust(parent,False)
+                    for bit in (0,1):
+                        word=parent+(bit&lt;&lt;d)
+                        if u[1]&lt;bit*unit:deleted.append((word,0))
+                        elif l[0]&gt;bit*unit:deleted.append((word,1))
+                        else:passed.append(word)
+            if len(passed)&gt;1:
+                base.extend(read(side,k) for k in (1,2) for side in (0,1))
+                keep=[]
+                with ctx.workprec(256):
+                    for w in passed:
+                        checks+=1
+                        target=(w&gt;&gt;d)*unit
+                        adj=adjust(w% (1&lt;&lt;d),True)
+                        up=[(a-target,b-target) for a,b in adj[::2]]
+                        low=[(target-b,target-a) for a,b in adj[1::2]]
+                        U=fail(up);V=fail(low)
+                        if U is not None:deleted.append((w,2*U))
+                        elif V is not None:deleted.append((w,2*V+1))
+                        else:keep.append(w)
+                passed=keep
+            assert 0&lt;len(passed)&lt;=100000 and len(passed)+len(deleted)==2*len(pending)
+            # The full matrix recomputation need not touch terms on scalar-only rejects.
+            f.write(dense([n,head,base,sorted(terms.items()),deleted])+&#x27;\n&#x27;)
+            before=head
+            while head&lt;=n and all((w^passed[0])&amp;1==0 for w in passed):
+                if passed[0]&amp;1:
+                    labels.append(head)
+                    charge(head,head)
+                    k=head*head
+                    while k&lt;=N+512:
+                        assert n&lt;k and k not in powers
+                        powers[k]=head
+                        k*=head
+                head+=1
+                passed=[w//2 for w in passed]
+            pending=passed
+            states.append([n,before,head,len(pending)])
+            if n%1000==0 or n==2:say(&quot;day&quot;,n,&quot;heads&quot;,before,head,&quot;branches&quot;,len(pending))
+            if head&gt;N:break
+    assert head&gt;N
+    labels=[j for j in labels if j&lt;=N]
+    # Ordered pair counts via a triangle of indices, after labels have been fixed.
+    out=[0]*(N+1)
+    for j,a in enumerate(labels):
+        for c in labels[:j+1]:
+            if a+c&gt;N:break
+            out[a+c]+=2-int(a==c)
+    result={&quot;b&quot;:b,&quot;primes&quot;:labels,&quot;counts&quot;:out[4::2],&quot;states&quot;:states,&quot;checks&quot;:checks}
+    (D/f&quot;gvzma-labels-{b}.json&quot;).write_text(dense(result)+&#x27;\n&#x27;,encoding=&quot;ascii&quot;)
+    say(&quot;complete&quot;,b,len(labels),sum(out[4::2]),min(out[4::2]),checks)
+if __name__==&quot;__main__&quot;:run(int(sys.argv[1]))
+
+```
+
+### gvzma-replay.py
+
+```python
+&quot;&quot;&quot;Pure integer replay of every signed inequality. No spectrum or primality table on input.&quot;&quot;&quot;
+from pathlib import Path
+import gzip,sys,json,hashlib
+from math import isqrt
+from collections import Counter
+if not __debug__:raise RuntimeError(&quot;Do not disable assertions&quot;)
+D=Path(__file__).resolve().parent
+Q=2**80
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+def replay(bits):
+    size=10000
+    candidates={0}
+    head=2; positives=[];state=[]
+    certs=Counter()
+    smallest=[None,None]
+    matrixdays=0;matrixtries=0
+    peak=0
+    with gzip.open(D/f&#x27;gvzma-witness-{bits}.jsonl.gz&#x27;,&#x27;rt&#x27;,encoding=&#x27;ascii&#x27;) as f:
+        for day,line in enumerate(f,2):
+            n,left,intervals,pairs,records=json.loads(line)
+            assert n==day and left==head&lt;=n&lt;head*head
+            assert len(intervals) in (2,6)
+            for l,r in intervals:assert l&lt;=r
+            delta=n-head
+            weights=dict(pairs)
+            assert len(weights)==len(pairs)
+            for i,q in pairs:
+                assert 0&lt;=i&lt;delta and len(q) in (2,6)
+                assert all(0&lt;=l&lt;=r for l,r in q)
+            deleted=dict(records)
+            assert len(deleted)==len(records)
+            found={}
+            nextgen=set()
+            tests=0
+            for old in sorted(candidates):
+                used=[weights[i] for i in range(delta) if (old&gt;&gt;i)&amp;1]
+                def balance(bit,count):
+                    out=[]
+                    for j,(l,r) in enumerate(intervals[:count]):
+                        a=l-bit*Q-sum(w[j][1] for w in used)
+                        b=r-bit*Q-sum(w[j][0] for w in used)
+                        out.append((-b,-a) if j%2 else (a,b))
+                    return out
+                for bit in range(2):
+                    child=bit*(2**delta)+old
+                    small=balance(bit,2)
+                    violations={k:-hi for k,(_,hi) in enumerate(small) if hi&lt;0}
+                    if not violations:
+                        tests+=1
+                        if len(intervals)==6:
+                            full=balance(bit,6)
+                            for k,(_,hi) in enumerate(full):
+                                if hi&lt;0:violations[k]=-hi
+                            for side in range(2):
+                                (a,b),(c,d),(e,g)=full[side::2]
+                                left_off=4*e-b-d
+                                right_off=4*g-a-c
+                                least=(min(left_off**2,right_off**2)
+                                       if left_off*right_off&gt;0 else 0)
+                                # Maximum of four corner products is exact even with a negative interval.
+                                gap=least-4*max(a*c,a*d,b*c,b*d)
+                                if gap&gt;0:violations[6+side]=gap
+                    if violations:
+                        reason=deleted.get(child)
+                        assert reason in violations,(n,child,reason,violations)
+                        found[child]=reason
+                        certs[reason]+=1
+                        kind=int(reason&gt;=6)
+                        margin=(violations[reason],n,child,reason)
+                        if smallest[kind] is None or margin&lt;smallest[kind]:
+                            smallest[kind]=margin
+                    else:
+                        assert child not in deleted
+                        nextgen.add(child)
+            assert found==deleted
+            assert len(nextgen)+len(found)==2*len(candidates)
+            assert len(nextgen)&gt;0
+            assert (tests&gt;1)==(len(intervals)==6)
+            if tests&gt;1:matrixdays+=1;matrixtries+=tests
+            candidates=nextgen
+            while head&lt;=n:
+                parity={w%2 for w in candidates}
+                if len(parity)==2:break
+                if parity=={1}:positives.append(head)
+                candidates={w//2 for w in candidates}
+                head+=1
+            state.append([n,left,head,len(candidates)])
+    assert head&gt;size and n==size and candidates=={0}
+    # No original file or truth labels were read before this point.
+    decoded=json.loads((D/f&#x27;gvzma-labels-{bits}.json&#x27;).read_bytes())
+    assert decoded[&#x27;primes&#x27;]==positives and decoded[&#x27;states&#x27;]==state and matrixtries==decoded[&#x27;checks&#x27;]
+    gold=[n for n in range(2,size+1) if all(n%j for j in range(2,isqrt(n)+1))]
+    assert positives==gold
+    goldset=set(gold)
+    sums=[sum((n-p in goldset) for p in gold if p&lt;n) for n in range(4,size+1,2)]
+    assert sums==decoded[&#x27;counts&#x27;]
+    reference=(D/&#x27;num/matrix11.json&#x27;).read_bytes()
+    assert sha(reference)==&#x27;5449f5bd8e1884d92b50e291101478b706017a57194064503cc63ef24af72de4&#x27;
+    prior=json.loads(reference)
+    assert prior[&#x27;counts&#x27;]==sums and prior[&#x27;primes&#x27;]==gold
+    assert {k:prior[k] for k in (&#x27;params&#x27;,&#x27;numerators&#x27;)}==json.loads((D/&#x27;gvzma-input.json&#x27;).read_text())
+    diffs=[a[0] for a,r in zip(state,prior[&#x27;rows&#x27;],strict=True) if a!=r[:4]]
+    if bits==680:assert not diffs,diffs[:5]
+    result={&#x27;b&#x27;:bits,&#x27;differences&#x27;:diffs,&#x27;open_days&#x27;:sum(q&gt;1 for _,_,_,q in state),
+           &#x27;max_lag&#x27;:max((n+1-h,n) for n,l,h,q in state),
+           &#x27;max_list&#x27;:max((q,n) for n,l,h,q in state),
+           &#x27;matrix_days&#x27;:matrixdays,&#x27;matrix_checks&#x27;:matrixtries,
+           &#x27;deletions&#x27;:sum(certs.values()),&#x27;reasons&#x27;:dict(sorted(certs.items())),
+           &#x27;min_gaps&#x27;:smallest,&#x27;primes&#x27;:len(gold),&#x27;even_centers&#x27;:len(sums),&#x27;sum&#x27;:sum(sums),
+           &#x27;min&#x27;:min(sums),&#x27;primes_sha&#x27;:sha(&#x27;,&#x27;.join(map(str,gold)).encode()),
+           &#x27;witness_sha&#x27;:sha(gzip.decompress((D/f&#x27;gvzma-witness-{bits}.jsonl.gz&#x27;).read_bytes()))}
+    print(result,flush=True)
+    (D/f&#x27;gvzma-report-{bits}.json&#x27;).write_text(json.dumps(result,indent=2)+&#x27;\n&#x27;)
+if __name__==&quot;__main__&quot;:
+    for v in sys.argv[1:]:replay(int(v))
+
+```
+
+### gvzma-input.json
+
+```json
+{&quot;params&quot;:[10000,32,56,960,125,124,3700,680,512],&quot;numerators&quot;:[&quot;70906233955914578460966505258974105892363109602815102200474600306997362011016908098251205715401472532433769193768539936669261296527711846949330355503739400956688113709280326313258166282494000918016781681647&quot;,&quot;105456147601771600304024816055777565624041136074253533340213649214164622516435598022088747191556114783987351513893264889012661591430445520830722839626021416779293046641303910894006029805265239060968477620121&quot;,&quot;125465879331433881725389994330668497073834169259518301035756230826741002353333184050622775322098910497108080511255070246205797703766954751426798243823229133967990185442639594397695126149561581796108404686174&quot;,&quot;152625067910953155468421571341250891615617922469183407498961091522221036916989930663000280083053499867375903912340877504788016785272771921315767289482245169548972997206040585061760381608829984469651379249803&quot;,&quot;165217304112790764189308887237858237544760817086689379610669077277519803994395660474635098052043778257995551785681097335800316438147332722650186722196398366694677406462053158818239474531992521493109958497170&quot;,&quot;188549428115112550469641578751698965644409542520522854522448324512073509132834488685850737981656403795576649906688470240038489871157345668676843916885381923843613655189534044851940620594759219659544986279198&quot;,&quot;205266974373976741789777283671701617955046777577567824804410410304639001397450620247128033406522934231973756162186817875935575327912972535067370405282012270583703111439128236658643368535960277036649018614034&quot;,&quot;217348378824194208369676630404905376936855674539117173334265691895678671676482152277286184523801702818165164177392903440725037092788361942156686993492092479131825917122308482721243273445343270688861665452017&quot;,&quot;240815751656793512937059521764482701524431476362411135125258635928893261800673044748255226877524979108724454472525273719964337157726750509596824060100145324530806428967008202979092388252944128903825562524264&quot;,&quot;249688265965898998932864915548086778377555178480469346374782457407675858076890210899222754400956563664564397058821679516495680493444991954343955519528613545576665258638063982527162222710195413245314309856029&quot;,&quot;265723314019665457562969010469009547418033186551794784315058618985681715712216032994895777555601153971553496751806818206875712213227115282172832351240015285308242823478159527495518644224703310309288226762239&quot;]}
+
+```
+
+### gvzma-input-624.json
+
+```json
+{&quot;b&quot;:624,&quot;numerators&quot;:[&quot;984021669091430773737096200079106726626475409908310940105749535608511441450953317864480753221510419165765209872483719975428691169701431825507930643888990243038474205323766862325259950384976&quot;,&quot;1463498039446947678099764323597331084126376367003007546721738546732291854030544281690794749966557025455495704062320662233907275654321643599136177344239037833851971951455771410372048016508079&quot;,&quot;1741188850482492968615860694662607303565468170596351752340505842180665185177828924870429773726061985177183684559630159147194906951269171449897508239013492941760083219141502708339418555715827&quot;,&quot;2118098306621479180295330604095345333965054769170591290868858762616880843612647981374922935324987825314256627456123115227193631566648567306429086352679363591102926173221362785872306811041782&quot;,&quot;2292850688656460969434959341032551593319588582690757011676567185231021050928419131512624146885301033266185030480303859931616678432366350818413607312534740571767186235491902663006228903663682&quot;,&quot;2616648954666297300775701078374965236678217108131123326864702134831784779045927967292699794799820719953484941903816138886719326205850611864423603770765407503568112590329936618271109158223020&quot;,&quot;2848651514314136959229690810753455015234086555552914588113211512352393481282289703459099003503603639741639188573224776234387935590533121530778670822431523504177129805225002721328400164479415&quot;,&quot;3016314681694640236898583429760242426665657257943658671937382674483866691290708698620723134439815288606672796475795298453207408839576469136110711731392393085857488403998933927958093679307695&quot;,&quot;3341989902272323078273035281755591628999761349450169577519323903648424703436884474597945811035273598731460610207839502793840907281613252088848021460756117569518375678514046686327815086816397&quot;,&quot;3465120773175886500117938653743415422203088794856758824908005942151354690185102876132421856349937800753141473858754955057688291928455370160321806765177565034750446196749384710311145711833450&quot;,&quot;3687651767554165593329243567469321421731692591691670117735305220253462728411065110685426415232395696724342026182147633124260191667497178510571225629744097703036670769490828029828469794902714&quot;]}
+
+```
+
+### gvzma-report-680.json
+
+```json
+{
+  &quot;b&quot;: 680,
+  &quot;differences&quot;: [],
+  &quot;open_days&quot;: 2649,
+  &quot;max_lag&quot;: [
+    163,
+    9928
+  ],
+  &quot;max_list&quot;: [
+    439,
+    9490
+  ],
+  &quot;matrix_days&quot;: 3135,
+  &quot;matrix_checks&quot;: 73085,
+  &quot;deletions&quot;: 60433,
+  &quot;reasons&quot;: {
+    &quot;0&quot;: 37962,
+    &quot;1&quot;: 2955,
+    &quot;2&quot;: 3568,
+    &quot;3&quot;: 7088,
+    &quot;4&quot;: 369,
+    &quot;5&quot;: 1412,
+    &quot;6&quot;: 2004,
+    &quot;7&quot;: 5075
+  },
+  &quot;min_gaps&quot;: [
+    [
+      16428741952713824217,
+      8683,
+      2260733347790858,
+      5
+    ],
+    [
+      9512355919651460013345750231506785234157472,
+      8240,
+      33345,
+      6
+    ]
+  ],
+  &quot;primes&quot;: 1229,
+  &quot;even_centers&quot;: 4999,
+  &quot;sum&quot;: 850833,
+  &quot;min&quot;: 1,
+  &quot;primes_sha&quot;: &quot;d145bdb8e41ae6842f0d7e771cff9ca339c5faaf79285e553a5cf96685541850&quot;,
+  &quot;witness_sha&quot;: &quot;90fe5c95acc00da2c891400a31a4b0ad05c0cadf7fd3517007242f91a0ee18df&quot;
+}
+
+```
+
+### gvzma-report-624.json
+
+```json
+{
+  &quot;b&quot;: 624,
+  &quot;differences&quot;: [
+    8240,
+    8852,
+    8866,
+    9066,
+    9138,
+    9152,
+    9293,
+    9294,
+    9328,
+    9333,
+    9338,
+    9343,
+    9344,
+    9345,
+    9346,
+    9348,
+    9405,
+    9406,
+    9412,
+    9413,
+    9414,
+    9415,
+    9416,
+    9421,
+    9424,
+    9426,
+    9427,
+    9428,
+    9429,
+    9431,
+    9432,
+    9433,
+    9435,
+    9436,
+    9437,
+    9438,
+    9440,
+    9441,
+    9442,
+    9443,
+    9444,
+    9445,
+    9446,
+    9447,
+    9448,
+    9449,
+    9450,
+    9451,
+    9452,
+    9453,
+    9454,
+    9455,
+    9456,
+    9457,
+    9459,
+    9460,
+    9461,
+    9462,
+    9463,
+    9464,
+    9465,
+    9466,
+    9467,
+    9468,
+    9469,
+    9470,
+    9471,
+    9472,
+    9473,
+    9474,
+    9475,
+    9476,
+    9477,
+    9478,
+    9479,
+    9480,
+    9481,
+    9482,
+    9483,
+    9484,
+    9485,
+    9486,
+    9487,
+    9488,
+    9489,
+    9490,
+    9491,
+    9492,
+    9493,
+    9494,
+    9495,
+    9496,
+    9497,
+    9498,
+    9499,
+    9500,
+    9501,
+    9502,
+    9503,
+    9504,
+    9505,
+    9506,
+    9507,
+    9508,
+    9509,
+    9510,
+    9511,
+    9512,
+    9513,
+    9514,
+    9515,
+    9516,
+    9517,
+    9518,
+    9519,
+    9520,
+    9521,
+    9522,
+    9523,
+    9524,
+    9525,
+    9526,
+    9527,
+    9528,
+    9529,
+    9540,
+    9542,
+    9543,
+    9544,
+    9545,
+    9546,
+    9547,
+    9549,
+    9550,
+    9551,
+    9619,
+    9620,
+    9622,
+    9624,
+    9625,
+    9626,
+    9627,
+    9628,
+    9629,
+    9630,
+    9631,
+    9632,
+    9633,
+    9634,
+    9635,
+    9636,
+    9637,
+    9638,
+    9639,
+    9640,
+    9641,
+    9642,
+    9643,
+    9644,
+    9645,
+    9646,
+    9647,
+    9648,
+    9649,
+    9650,
+    9651,
+    9652,
+    9654,
+    9655,
+    9656,
+    9657,
+    9659,
+    9660,
+    9661,
+    9662,
+    9663,
+    9664,
+    9665,
+    9666,
+    9667,
+    9668,
+    9669,
+    9670,
+    9671,
+    9677,
+    9682,
+    9683,
+    9684,
+    9685,
+    9686,
+    9687,
+    9688,
+    9689,
+    9726,
+    9727,
+    9728,
+    9729,
+    9730,
+    9731,
+    9732,
+    9733,
+    9734,
+    9735,
+    9736,
+    9737,
+    9738,
+    9739,
+    9740,
+    9741,
+    9742,
+    9743,
+    9744,
+    9745,
+    9746,
+    9747,
+    9748,
+    9749,
+    9750,
+    9751,
+    9752,
+    9753,
+    9754,
+    9755,
+    9756,
+    9757,
+    9758,
+    9759,
+    9760,
+    9761,
+    9762,
+    9763,
+    9764,
+    9765,
+    9766,
+    9767,
+    9768,
+    9769,
+    9770,
+    9771,
+    9772,
+    9773,
+    9774,
+    9775,
+    9776,
+    9777,
+    9778,
+    9779,
+    9780,
+    9781,
+    9782,
+    9783,
+    9784,
+    9785,
+    9786,
+    9787,
+    9788,
+    9789,
+    9790,
+    9791,
+    9792,
+    9793,
+    9794,
+    9795,
+    9796,
+    9797,
+    9798,
+    9799,
+    9800,
+    9801,
+    9802,
+    9803,
+    9804,
+    9805,
+    9806,
+    9807,
+    9808,
+    9809,
+    9810,
+    9811,
+    9812,
+    9813,
+    9814,
+    9815,
+    9816,
+    9817,
+    9818,
+    9819,
+    9820,
+    9821,
+    9822,
+    9823,
+    9824,
+    9825,
+    9826,
+    9827,
+    9828,
+    9829,
+    9830,
+    9831,
+    9832,
+    9833,
+    9834,
+    9835,
+    9836,
+    9837,
+    9838,
+    9839,
+    9840,
+    9841,
+    9842,
+    9843,
+    9844,
+    9845,
+    9846,
+    9847,
+    9848,
+    9849,
+    9850,
+    9851,
+    9852,
+    9853,
+    9854,
+    9855,
+    9856,
+    9857,
+    9858,
+    9859,
+    9860,
+    9861,
+    9862,
+    9863,
+    9864,
+    9865,
+    9866,
+    9867,
+    9868,
+    9869,
+    9870,
+    9871,
+    9872,
+    9873,
+    9874,
+    9875,
+    9876,
+    9877,
+    9878,
+    9879,
+    9880,
+    9881,
+    9882,
+    9883,
+    9884,
+    9885,
+    9886,
+    9887,
+    9888,
+    9889,
+    9890,
+    9891,
+    9892,
+    9893,
+    9894,
+    9895,
+    9896,
+    9897,
+    9898,
+    9899,
+    9900,
+    9901,
+    9902,
+    9903,
+    9904,
+    9905,
+    9906,
+    9907,
+    9908,
+    9909,
+    9910,
+    9911,
+    9912,
+    9913,
+    9914,
+    9915,
+    9916,
+    9917,
+    9918,
+    9919,
+    9920,
+    9921,
+    9922,
+    9923,
+    9924,
+    9925,
+    9926,
+    9927,
+    9928,
+    9929,
+    9930,
+    9931,
+    9932,
+    9933,
+    9934,
+    9935,
+    9936,
+    9937,
+    9938,
+    9939,
+    9940,
+    9941,
+    9942,
+    9943,
+    9944,
+    9945,
+    9946,
+    9947,
+    9948,
+    9949,
+    9950,
+    9951,
+    9952,
+    9953,
+    9954,
+    9955,
+    9956,
+    9957,
+    9958,
+    9978,
+    9979
+  ],
+  &quot;open_days&quot;: 2655,
+  &quot;max_lag&quot;: [
+    166,
+    9931
+  ],
+  &quot;max_list&quot;: [
+    520,
+    9861
+  ],
+  &quot;matrix_days&quot;: 3141,
+  &quot;matrix_checks&quot;: 85999,
+  &quot;deletions&quot;: 69563,
+  &quot;reasons&quot;: {
+    &quot;0&quot;: 43000,
+    &quot;1&quot;: 3269,
+    &quot;2&quot;: 4321,
+    &quot;3&quot;: 8735,
+    &quot;4&quot;: 446,
+    &quot;5&quot;: 1523,
+    &quot;6&quot;: 2076,
+    &quot;7&quot;: 6193
+  },
+  &quot;min_gaps&quot;: [
+    [
+      56694830283157017345,
+      8702,
+      33061215355636310638602,
+      3
+    ],
+    [
+      17268108299519857712851198094366518410849721,
+      9453,
+      1159641334337,
+      6
+    ]
+  ],
+  &quot;primes&quot;: 1229,
+  &quot;even_centers&quot;: 4999,
+  &quot;sum&quot;: 850833,
+  &quot;min&quot;: 1,
+  &quot;primes_sha&quot;: &quot;d145bdb8e41ae6842f0d7e771cff9ca339c5faaf79285e553a5cf96685541850&quot;,
+  &quot;witness_sha&quot;: &quot;03c20c3e36d61a71dff1fc310fc8a9f1b8854e9e274b794b29d6554ca633035f&quot;
+}
+
+```</p>
+<h2>Limitations</h2><p class="plain">独立全程计算与纯整数证据重放；两次实现仍使用同一底层 FLINT 球算术库，非形式化验证。未证明最小位数。巨大生成数据不随附，可按程序复算；原历史导出需另取以复核此前状态和哈希。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">finite-certificates · goldbach · zeta-zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-thirty-eight-zero-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-thirty-eight-zero-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c668ba99818afa736ea44f5b462b8df62e540f1797209ce0e7721c77d33bdf30</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four Zeta Zeros and a Modulo-210 Wheel for Prime Labels · Esythium</title>
+<meta name="description" content="Current 高度 32.93 以下四根按 367、302、240、85 个二进小数位输入，辅以模210筛与已知素数幂，认证 10000 以内全部素性标签。共 994 个二进小数位，另外需要整数部分与参数。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-four-zero-prime-label-decoding-with-wheel210/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Four Zeta Zeros and a Modulo-210 Wheel for Prime Labels</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">高度 32.93 以下四根按 367、302、240、85 个二进小数位输入，辅以模210筛与已知素数幂，认证 10000 以内全部素性标签。共 994 个二进小数位，另外需要整数部分与参数。</p>
+<h2>Assumptions</h2><p class="plain">本有限认证采用 FLINT 球算术、已验证根表、双侧显式公式与模210筛；仅从谱判出 2、3、5、7 后使用其倍数。</p>
+<h2>Basis and argument</h2><p class="plain"># 4 个 ζ 正高度零点与模 210 筛认证 10000 以内的素数标签
+
+## 1　范围与输入
+
+在 原子稿 (1) 的归一化下，从同一张低零点表解出 $2,\ldots,10000$ 的全部素数标签。先在 $2,\ldots,7$ 上逐位做谱判决。得到 $2,3,5,7$ 后，跳过它们的倍数。此后每认定一个素数 $p$，扣除 $p$ 和它在工作范围内的幂，不利用 $p&gt;7$ 的其余倍数。程序不调用素性测试，不以素数位置、间隙或试算中的判决名单为输入。明确使用的非谱信息包括 von Mangoldt 函数的定义、模 210 筛和已知素数的幂。
+
+一项区间计算的参数为
+$$
+ T=32.93,\qquad R=45,\qquad m=789,\qquad d=120,\qquad
+ P=2800,\qquad (b_1,b_2,b_3,b_4)=(367,302,240,85).
+$$
+正高度只存 4 个，二进制小数总计 **994 位**。另计高度整数位和参数。不把内部工作精度 $P$、生成表格或验证根表的代价计入小数位。行内允许多解，历史分支全部保留到严格排除为止。程序循环终止时标签为 10421，判清了 10000 以内的全部位。下面给出计算规则和边界。
+
+## 2　分支和矩阵
+
+令 $C$ 为工作范围上端，$\log C&lt;R$。在 $2,\ldots,7$ 时取 $q=n+1$，此后取 $q$ 为下一枚与 210 互素的整数。令
+$$
+ u=t/R,\quad Y=1-u^2,\quad y_n=Y(\log n),\quad
+ w_n=(\log n/R)^2\log(n)/\sqrt n,\quad z=1/y_n,
+$$
+$$
+ f=z^m/w_n,\quad \delta=1-zy_q,\quad c=\delta^{-1}-1,\quad
+ h=z/\delta,\quad \ell(Y)=hY-c.
+$$
+在 $|t|\le R$ 上用两组测试函数，支撑外补零。设 $\mathbf p(v)=(p_i(v))_{1\le i\le k}$ 为列向量，$p_i(1)=1$。测试为
+$$
+  F=f u^2Y^m\mathbf p(zY)\mathbf p(zY)^{\mathsf T},\qquad
+  \ell(Y)F .
+$$
+对这两张矩阵逐元取显式公式读数，并扣掉已知质量及当前假设的过去质量，记为 $G,H$。令 $J$ 为全 1 矩阵。当前位置真实标签 $a\in\{0,1\}$ 必须满足
+$$
+       G-aJ\succeq0,\qquad aJ-H\succeq0.                         \tag{1}
+$$
+这是因为 $\ell(y_n)=1$，而在 $j\ge q$ 的支撑内有 $\ell(y_j)\le0$。在猜测的过去某一位 $j$ 取 1 时，额外扣除的矩阵为
+$$
+ (w_j/w_n)(z y_j)^m\mathbf p(z y_j)\mathbf p(z y_j)^{\mathsf T}
+$$
+和它乘 $\ell(y_j)$ 的结果。取 0 时不扣。
+
+每行保留全部未被排除的前缀，若最前面若干位已经一致，就确认这些位，更新基础矩并删去相应的公共前缀。已确认素数的幂一直扣到 $C$，允许提前扣掉未来位置的已知质量。若最早尚未确认的位置为 $j_0$，程序逐行核实 $q&lt;j_0^2$。因此未决素数的高次幂既不影响已猜测各位，又不可能落在 $[n,q)$。在 $n$ 之前没有残留真质量。在 $(n,q)$ 的被跳过位置，如果有真质量，它只能是 2、3、5、7 的幂，已经扣完。故对真实历史，(1) 的证明在每行都成立，包括 $n$ 本身是已经扣除的幂时。伪历史可能被多保留，程序只要求真实历史始终存在。任何超过分支或搜索跨度上限、无解或结束时仍有目标位未决的情形都必须报错。超出 10000 的行只用于延长分支，不把其标签作为外来数据。
+
+本算例取 $k=3$，$s=m-24$，令
+$$
+ p_i(v)=\binom{d+i}{d}^{-1}\sum_{j=0}^d(-1)^{d-j}
+                \binom{d+s}{d-j}\binom{d+s+i+j}{j}v^j .
+$$
+分子等于 $[d!v^s(v-1)^i]^{-1}(d/dv)^d[v^{s+d}(v-1)^{d+i}]$。事实上 Leibniz 展开给出
+$\sum_{r=0}^d\binom{d+s}{d-r}\binom{d+i}r v^r(v-1)^{d-r}$，
+再按 $v^j$ 合并，用 Vandermonde 卷积即得。于是 $p_i(1)=1$，分部积分 $d$ 次可知它和所有低次多项式对 $v^s(1-v)^i\,dv$ 在 $[0,1]$ 上正交。若内部变号点不足 $d$ 个，乘上这些点构成的首一多项式后符号固定，矛盾。后续只需全部零点都在 $(0,1)$。
+
+## 3　区间与整数判决
+
+对每个 $i,j$ 写 $p_i(v)p_j(v)=\sum_r a_rv^r$，基础矩为 $u^2Y^l$ 在原子稿 (1) 中的读数 $M_l$。使用 zatom.py 的 zeta_moments，以本次的截短根表重新算矩，取 $l=m,\ldots,m+2d+1$。扣掉已认定的质量后，两组读数分别为
+$$
+ fQ_0(z),\qquad f[hQ_1(z)-cQ_0(z)],\qquad
+ Q_j(z)=\sum_r a_r z^r M_{m+r+j}.
+$$
+表内高度误差和未读根的贡献在 §4、§5 处理。数值积分和多项式运算另外保留 Arb 球半径。显示用的浮点近似不进入分支判决。
+
+基础读数及每项扣除分别乘 $2^{48}$，对下端向下取整、上端向上取整。对负矩阵交换两端再取负。组合前缀只做整数加减。若检查到有对角元上端小于零，或某个二阶主子式中两对角元上端乘积小于非对角区间离零距离的平方，则排除。另有一种足以排除的高阶检验。对每个非对角区间 $[L_{ij},U_{ij}]$，取对称矩阵
+$$
+ B_{ii}=2U_{ii}+\sum_{j\ne i}(U_{ij}-L_{ij}),\qquad
+ B_{ij}=L_{ij}+U_{ij}\quad(i\ne j).
+$$
+对任意区间中实对称矩阵 $A$，$B-2A$ 对角占优且对角非负，故 $B\succeq2A$。因此 $\det B&lt;0$ 也能排除。程序只在违反这些**必要**条件时删枝。
+
+## 4　不同高度的独立位数
+
+正高度根用 $g$ 表示其二进中心，误差 $\epsilon=2^{-b}$。重新用 Arb 在本次 $T$ 核实正高度零点总数，按重数计。每个 $[g-\epsilon,g+\epsilon]$ 严格落在 $(0,T)$ 内，互不相交。对 $s=1/2+it$，由函数方程，$\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 为实数，区间两端异号。因此每个区间内恰有一枚单根，且表内没有漏根。这里只用有限高度的核查。
+
+测高误差须保留同一个根对不同阶次的共同作用。对单个中心，令
+$$
+ W_l=\int_0^R Y^l\cos(gt)\,dt,\quad
+ V_l=\frac{gR^2}{2(l+1)}W_{l+1}
+     =\int_0^R tY^l\sin(gt)\,dt,\qquad \Delta W_l=W_l-W_{l+1}.
+$$
+后一个等号由分部积分得到。将原子稿 (1) 的该对共轭根贡献按 $g$ 做四阶 Taylor 展开。忽略各阶全体 $l$ 共用的一个符号，对于 $j=1,2,3,4$，$a=\lfloor j/2\rfloor$，系数为
+$$
+ D_{l,j}=\frac{2R^{2a}}{j!}\Delta^{a+1}
+       \begin{cases}W_l&amp;j\text{ 偶},\\ V_l&amp;j\text{ 奇}.\end{cases}
+$$
+用 zatom.py 的 power_integrals 及有限差分求 $W_l$，其中 $W_0=\sin(gR)/g$。对矩阵的当前一项，将 §3 的 $M_l$ 换成 $D_{l,j}$ 得 $Q_{0,j},Q_{1,j}$。令 $z_*=1/y_C$，在整个 $[1,z_*]$ 用同一上界。若多项式 $Q((1+z_*)/2+x)=\sum c_i x^i$，置
+$$
+ \mathcal U(Q)=\sum_i |c_i|\,((z_*-1)/2)^i .
+$$
+先合并带符号的各阶矩，再取绝对值。累加每个根的
+$\sum_{j=1}^4\epsilon^j(\mathcal U(Q_{0,j})+\mathcal U(Q_{1,j}))$
+界住未归一化的上测试误差，下测试再乘 $1+(1+z)/\delta$ 即足。
+
+余项取 $D=\sum_g\epsilon(\epsilon R)^4/5!$。在对角元上有
+$$
+  2D\int_0^R t u^2Y^mp_i(zY)^2\,dt
+     =D R^2\sum_r\frac{a_r z^r}{(m+r+1)(m+r+2)} .
+$$
+这界住余项是因为 $t^5\le R^4t$。非对角项用相应两对角界的几何平均，下测试仍可乘上述放宽因子。最后乘 $f$。这里 $Q_{0,j}$ 与 $Q_{1,j}$ 的共用误差步长已保守拆开，不需要假设不同矩、不同标签或不同根之间随机独立。
+
+## 5　直接沿复折线估计所有未读根
+
+用原子稿的 Hadamard 恒等式和根的对称性，双符号、含重数的剩余根满足
+$$
+ \sum_{|\gamma|&gt;T}\frac{1}{\gamma^2}\le
+ S=(1+T^{-2})\left(2+\gamma_E-\log(4\pi)
+          -2\sum_g\frac1{(g+\epsilon)^2+1/4}\right).
+$$
+具体地，按 $\rho\leftrightarrow1-\overline\rho$ 平均 $\Re(1/\rho)$，其值至少为 $1/[2(1+\gamma^2)]$。已读根使用确切的实部 $1/2$。
+
+为估计 $\gamma&gt;T$ 的积分，在 $u$ 平面把 $[-1,1]$ 推到上半面折线，负半轴一侧关于虚轴对称。被积表达式在区间上是整函数的限制，变形时用这个整函数。$\gamma&lt;-T$ 作共轭折线。只记右半折线，乘 2 正好抵显式公式中的 $1/2$。4 根算例的节点为下列坐标除以 100，再接 $(1,0)$。
+
+    (0,80), (40,63), (50,54), (60,46), (70,39), (85,36), (100,29), (100,20)
+
+末段以外，每一段按两个整数坐标差的绝对值的最大值乘 20 等分。小段中点 $u_0$、长度 $2r$，记
+$$
+ Y_0=1-u_0^2,\quad D=r(2|u_0|+r),\quad H=|Y_0|+D.
+$$
+区间核实 $H&lt;3$，$|Y_0|&gt;D$ 且 $(|Y_0|-D)^2&gt;\Re Y_0+D$。于是当 $1\le z\le z_*$，对 $p_i$ 每一个根 $\alpha\in(0,1)$，$|zY-\alpha|$ 随 $z$ 递增。故
+$$
+ |p_i(zY)|\le |p_i(z_*Y_0)|
+        \left(1+\frac{z_*D}{\operatorname{dist}(z_*Y_0,[0,1])}\right)^{\deg p_i}.
+$$
+分母可改用虚部绝对值这一正下界，实部超过 1 时用到 1 的距离。程序把右边记作 $U_i$。再核实 $v=\Im u_0-r&gt;0$ 及 $RTv&gt;2$，由 $\gamma^2e^{-R\gamma v}$ 递减，已乘 $\gamma^2$ 的每小段积分模在未乘 $f$ 时至多
+$$
+  2r R (|u_0|+r)^2 H^m U_iU_j T^2
+          \exp(R((\Re u_0+r)/2-Tv)).
+$$
+这里允许 $\beta$ 偏离 $1/2$ 最多 $1/2$。
+
+末段令 $u=1+iv$，$0\le v\le b=0.2$，$|Y|\le2.1v$，改用 $p_i$ 的绝对系数多项式在 $2.1b z_*$ 取值作 $U_i$。对 $0&lt;v\le b$，
+$\gamma^2 e^{-R\gamma v}\le(T+1/(Rv))^2e^{-RTv}$，由 $x e^{-x/2}\le2/e$ 即得。又已核实 $m-2&gt;RTb$，故 $v^{m-2}e^{-RTv}$ 递增，末段可用
+$$
+ Rb(1+b^2)(2.1b)^m U_iU_j (T+1/(Rb))^2 e^{R/2-RTb}
+$$
+作界。各段相加乘 $fS$ 就是上测试的根表外误差，下测试还须乘 $c+3h$。该步骤只用剩余根的总预算与实部所在条带，不需要逐个读取表外根。
+
+## 6　4 根版复算
+
+使用 Python 3.11 和 python-flint 0.9.0，保留断言。将 程序、短表、共用矩程序 放在同一目录后执行
+
+    python gvsfin-psd.py 32.93 367,302,240,85 45 789 120 120 2800 --look 800 --limit 25000 --source gvsfin-four.json
+
+参数依次为 $T$、各根小数位、$R,m,d_1,d_{i\ge2},P$。搜索跨度上限为 800，程序取 $C=10000+800+12$。分支上限 25000。矩阶 $789,\ldots,1030$ 共 242 阶，短表从原先 38 根版的 960 位中心就近舍入得到。上述复算只读短表，再次核实计数、变号与全部判决。生成短表及只读短表的两次运行均通过，属于同程序回放。
+
+程序每步在排除后至多保留 4578 个前缀。有 1095 行不能立即把各位全定下。模 210 阶段共考察了 161446 个待扩展前缀，各试两位，当前标签与当行判决前最早未决位之差最大为 524。输出 1229 个素数，按原子稿 §6.3 的编码，SHA256 为
+
+    d145bdb8e41ae6842f0d7e771cff9ca339c5faaf79285e553a5cf96685541850
+
+对 $4,6,\ldots,10000$ 的每一个偶数，程序在已解出的列表中逐对相加。无序含对角表示共 425751 对，全部 4999 个偶数有表示。按有序计为 850833 对。摘要和配对只做最终对照。
+
+该有限结果依赖 FLINT 区间库及相应的 ζ 计数实现。没有独立库复算或证明助手验证，也没有证明所需高度和位数最小。与原子稿的 38 根例相比，此处附加了模 210 筛，读数形式、分支代价与实际测试半径均改变。就有限范围的 Goldbach 验证本身，不作纪录性主张。
+
+### gvsfin-psd.py
+
+```python
+&quot;&quot;&quot;Certified finite zeta decoding with the 210 wheel and finite lookahead.
+Usage: Python 3.11 with python-flint 0.9.0, no -O.
+&quot;&quot;&quot;
+from pathlib import Path
+from time import perf_counter
+import argparse,json,sys,hashlib
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here/&quot;num&quot;/&quot;dep&quot;))
+import flint
+from flint import arb as A, acb as C, ctx, arb_poly as AP
+from zatom import zeta_moments
+from math import comb
+from flint import fmpz_poly
+if not __debug__:raise RuntimeError(&quot;assertions required&quot;)
+def digest(ns):
+    return hashlib.sha256(&quot;,&quot;.join(map(str,ns)).encode()).hexdigest()
+def prepare(T,b,source):
+    raw=json.loads((here/source).read_text(encoding=&#x27;utf8&#x27;))
+    bits=raw[&quot;bits&quot;]
+    if isinstance(bits,int): bits=[bits]*len(raw[&quot;numerators&quot;])
+    assert len(bits)&gt;=len(b) and all(bb&gt;=bi&gt;0 for bb,bi in zip(bits,b))
+    ctx.prec=100
+    N=A(T).zeta_nzeros().unique_fmpz()
+    assert N is not None and int(N)&gt;0
+    k=int(N); assert len(raw[&quot;numerators&quot;])&gt;=k
+    assert len(b)==k
+    nums=[]
+    for src,bi,bb in zip(raw[&quot;numerators&quot;],b,bits):
+        f=1&lt;&lt;(bb-bi)
+        nums.append((int(src)+f//2)//f)
+    ctx.prec=max(b)+160
+    def completed(t):
+        z=C(A(1)/2,t)
+        v=(-A.pi().log()*z/2).exp()*(z/2).gamma()*z.zeta()
+        assert v.imag.contains(0)
+        return v.real
+    prev=0
+    for q,bi in zip(nums,b):
+        eps=A(2)**-bi
+        g=A(q)*eps
+        assert prev&lt;g-eps&lt;g+eps&lt;A(T)
+        assert completed(g-eps)*completed(g+eps)&lt;0
+        prev=g+eps
+    print(&quot;count&quot;,k,&quot;dyadic bits&quot;,b,&quot;input fractional bits&quot;,sum(b),&quot;hash&quot;,digest(nums),flush=True)
+    return nums
+def run(T,b,R,m,d,e,P,nums,look,limit,N=10000):
+    ctx.prec=P
+    r=A(R); T=A(T)
+    roots=[A(n)/2**bi for n,bi in zip(nums,b)]
+    epslist=[A(2)**-bi for bi in b]
+    assert P&gt;max(b)+32 and A(N+look+20).log()&lt;r
+    M=m+2*max(d,e)+1
+    B=zeta_moments(r,M,roots)[m:]
+    print(&quot;moments&quot;,m,M,B[0].str(10),B[-1].str(10),&quot;worst radius&quot;,max(x.rad() for x in B).str(6),&quot;sec&quot;,round(perf_counter()-start,2),flush=True)
+    tail=(1+A(1)/T**2)*(2+A.const_euler()-(4*A.pi()).log()-2*sum(1/((x+eps)**2+A(1)/4) for x,eps in zip(roots,epslist)))
+    assert tail&gt;0
+
+    assert m&gt;=24 and d&gt;=1 and e&gt;=1 and P-M&gt;900
+    ctx.prec=P-M+32
+    def jac(s,a):
+        m0=m-24
+        c=fmpz_poly([(-1)**(s-i)*comb(s+m0,s-i)*comb(s+a+m0+i,i) for i in range(s+1)])
+        assert c(1)==comb(s+a,s)
+        return c,int(c(1))
+    def poly(p):
+        return AP([A(x)/p[1] for x in p[0].coeffs()])
+    pq=[jac(d,1),jac(e,2),jac(e,3)]
+    psizes=[poly(g) for g in pq]
+    pairs=[(0,0),(0,1),(1,1),(0,2),(1,2),(2,2)]
+    def cross(i,j):
+        return [A(x)/(pq[i][1]*pq[j][1]) for x in (pq[i][0]*pq[j][0]).coeffs()]
+    co=[cross(i,j) for i,j in pairs]
+    def dot(c,vals):
+        return AP([x*y for x,y in zip(c,vals)])
+    G0=[dot(c,B) for c in co]
+    G1=[dot(c,B[1:]) for c in co]
+    # For |gamma|&gt;=T estimate the test directly along a complex polyline.
+    def contour(T,parts):
+        with ctx.workprec(900):
+            esc=1/(1-(A(N+look+12).log()/r)**2)
+            acc=[A(0)]*6
+            def charge(H,p,factor):
+                # H bounds |1-u^2|. factor includes u^2 and gamma^2.
+                g=H**m*factor
+                for i,(j,k) in enumerate(pairs):
+                    acc[i]+=g*p[j]*p[k]
+            path=[(0,80),(40,63),(50,54),(60,46),(70,39),(85,36),(100,29),(100,20)]
+            from flint import acb_poly
+            polys=[acb_poly(q.coeffs()) for q in psizes]
+            for (a,b0),(c,h) in zip(path,path[1:]):
+                count=max(c-a,abs(h-b0))*parts
+                step=C(A(c-a),A(h-b0))/(100*count)
+                length=abs(step)
+                for j in range(count):
+                    u=C(A(a)/100,A(b0)/100)+(A(j)+A(1)/2)*step
+                    Y=1-u*u
+                    rad=(length/2)*(2*abs(u)+length/2)
+                    H=abs(Y)+rad
+                    assert H&lt;3
+                    assert (abs(Y)-rad)**2&gt;Y.real+rad and abs(Y)&gt;rad
+                    q=esc*Y
+                    dist=abs(q.imag)
+                    if q.real&gt;1:dist=abs(q-1)
+                    assert dist&gt;0
+                    fac=1+esc*rad/dist
+                    p=[abs(poly(q))*fac**deg for poly,deg in zip(polys,(d,e,e))]
+                    v=u.imag-length/2
+                    assert v&gt;0 and T*r*v&gt;2
+                    expo=r*((u.real+length/2)/2-T*v)
+                    charge(H,p,r*length*(abs(u)+length/2)**2*T*T*expo.exp())
+            # Vertical end at x=1: discard the phases of the polynomial.
+            v=A(20)/100; C1=A(21)/10
+            assert m-2&gt;T*r*v
+            p=[AP([abs(x) for x in poly.coeffs()])(esc*C1*v) for poly in psizes]
+            charge(C1*v,p,r*v*(1+v*v)*(T+1/(r*v))**2*(r/2-T*r*v).exp())
+            # positive half of path above; multiplier 2 cancels 1/2 in explicit formula
+            print(&quot;contour&quot;,*[x.str(8) for x in acc],flush=True)
+            return acc
+    cut=contour(T,20)
+    # Shifted derivative polynomials uniformly bounded on 1&lt;=z&lt;=1/y(cap).
+    from zatom import power_integrals
+    from math import factorial
+    cap=N+look+12
+    hcap=A(cap).log()
+    zcap=1/(1-(hcap/r)**2)
+    cent=(1+zcap)/2; wid=(zcap-1)/2
+    def major(poly):
+        pol=poly(AP([cent,1]))
+        return sum(abs(c)*wid**i for i,c in enumerate(pol.coeffs()))
+    def drow(x):
+        with ctx.workprec(P):
+            vv=power_integrals(C(0,x),r,2*(M+kt+3))
+            D=[(r*x).sin()/x]+[w.real for w in vv]
+            W=[]
+            for _ in range(M+kt+2):
+                W.append(D[0])
+                D=[x-y for x,y in zip(D,D[1:])]
+            for j in range(1,kt+1):
+                if j%2==0:
+                    base=W
+                else:
+                    base=[v*x*r*r/(2*(i+1)) for i,v in enumerate(W[1:])]
+                for _ in range(j//2+1):
+                    base=[a-b for a,b in zip(base,base[1:])]
+                yield [2*v*r**(2*(j//2))/factorial(j) for v in base[m:]]
+    kt=4
+    acc=[A(0)]*6
+    ff=zcap**m/(hcap/A(cap).sqrt()*(hcap/r)**2)
+    for x,ep in zip(roots,epslist):
+        dels=[A(0)]*6
+        for j,base in enumerate(drow(x),1):
+            for ii,c in enumerate(co):
+                M0=major(dot(c,base))
+                M1=major(dot(c,base[1:]))
+                dels[ii]+=(M0+M1)*ep**j
+            if j==1:
+                print(&#x27;derivative log2&#x27;,round(float(x),2),[(ff*f/ep).log().mid().__float__()/0.693147 for f in dels])
+        acc=[x+y for x,y in zip(acc,dels)]
+    rest=sum(ep*(ep*r)**kt/factorial(kt+1) for ep in epslist)
+    def noise(c):
+        return AP([x*rest*r*r/((m+i+1)*(m+i+2)) for i,x in enumerate(c)])
+    J=[noise(co[j]) for j in [0,2,5]]
+    from functools import lru_cache
+    @lru_cache(maxsize=1024)
+    def point(n):
+        g=A(n).log()
+        y=1-(g/r)**2
+        mass=g/A(n).sqrt()*(g/r)**2
+        assert y&gt;0 and mass&gt;0
+        return y,mass
+    def remove(n,base):
+        y,w=point(n)
+        if n!=base: w*=A(base).log()/A(n).log()
+        t=w*y**m
+        vect=[]
+        for _ in range(M-m+1):
+            vect.append(t); t*=y
+        for i,c0 in enumerate(co):
+            G0[i]-=dot(c0,vect)
+            G1[i]-=dot(c0,vect[1:])
+    def row(n,after):
+        y,w=point(n)
+        z=1/y
+        delta=1-point(after)[0]*z
+        assert delta&gt;0 and delta&lt;1
+        f=z**m/w
+        c=1/delta-1; t=z/delta
+        j,k,l=(poly(z) for poly in J)
+        assert j&gt;0 and k&gt;0 and l&gt;0
+        P0=[];P1=[];errors=[]
+        for i,ns in enumerate((j,(j*k).sqrt(),k,(j*l).sqrt(),(k*l).sqrt(),l)):
+            a=(G0[i])(z)
+            e0=tail*cut[i]
+            e1=(c+3*t)*e0
+            lns=(1+(1+z)/delta)*(ns+acc[i])
+            ns+=acc[i]
+            assert e0&gt;0 and e1&gt;0
+            P0.append(f*(a+A(0,(e0+ns).upper())))
+            P1.append(f*(t*(G1[i])(z)-c*a+A(0,(e1+lns).upper())))
+            if i in (0,2):errors.extend(float(f*x) for x in (e0,e1,ns,lns))
+        def coeff(j):
+            yj,wj=point(j)
+            vj=yj*z
+            common=wj/w*vj**m
+            a,b,c0=(q(vj) for q in psizes)
+            assert a&gt;0 and b&gt;0
+            U=(common*a*a,common*a*b,common*b*b,common*a*c0,common*b*c0,common*c0*c0)
+            return U+tuple(v*(1+(vj-1)/delta) for v in U)
+        return P0+P1,coeff,errors
+    # Lower and upper endpoint predicates only, kept as fixed point integers.
+    sc=1&lt;&lt;48
+    def pack(v,sg):
+        a=[]
+        for x in v:
+            t=sg*x*sc
+            a.extend([int(t.lower().floor().unique_fmpz()),int(t.upper().ceil().unique_fmpz())])
+        return tuple(a)
+    def possible(v,bit):
+        t=bit*sc
+        def psd(a,b,c,d,e,f,g,h,i,j,k,l):
+            if b&lt;0 or f&lt;0 or l&lt;0:return False
+            if b*f&lt;max(0,c,-d)**2 or b*l&lt;max(0,g,-h)**2 or f*l&lt;max(0,i,-j)**2:return False
+            # Round interval matrix up by diagonal surplus.
+            A=2*b+d-c+h-g
+            D=2*f+d-c+j-i
+            F=2*l+h-g+j-i
+            B=c+d; C=g+h; E=i+j
+            return A*(D*F-E*E)+2*B*C*E-B*B*F-C*C*D&gt;=0
+        if not psd(*(x-t for x in v[:12])):return False
+        return psd(*(t-v[i^1] for i in range(12,24)))
+    ps=[]
+    cap=N+look+12
+    def commit(n,bit):
+        if bit:
+            ps.append(n)
+            j=n
+            while j&lt;=cap:
+                remove(j,n)
+                j*=n
+    for n in range(2,8):
+        v0,_,_=row(n,n+1)
+        print(&quot;warmup&quot;,n,&quot;G11&quot;,v0[0].str(5),&quot;H11&quot;,v0[6].str(5),flush=True)
+        v0=pack(v0,1)
+        assert possible(v0,0)!=possible(v0,1)
+        commit(n,possible(v0,1))
+    assert ps==[2,3,5,7]
+    wheel=[n for n in range(8,cap+1) if all(n%p for p in ps)]
+    assert wheel[-2]&gt;N
+    # The true prefix remains among the live histories.
+    live=[0]
+    old=[]
+    maxwidth=0; maxlook=0; total=0; ambiguous=0
+    maxerr=[0.]*8
+    for n,after in zip(wheel,wheel[1:]):
+        if n&gt;N and not old: break
+        if old:
+            assert after&lt;old[0]**2
+            assert n-old[0]&lt;=look
+        v0,coeff,errors=row(n,after)
+        maxerr=list(map(max,maxerr,errors))
+        cs=[pack(coeff(j),-1) for j in old]
+        L=len(old)
+        viable=[]
+        from operator import add
+        seen={0:pack(v0,1)}
+        def lookup(mask):
+            if mask not in seen:
+                j=mask.bit_length()-1
+                seen[mask]=tuple(map(add,lookup(mask^(1&lt;&lt;j)),cs[j]))
+            return seen[mask]
+        for mask in live:
+            g=lookup(mask)
+            if possible(g,0): viable.append(mask)
+            if possible(g,1): viable.append(mask+(1&lt;&lt;L))
+        total+=len(live)
+        assert viable,(n,v0)
+        old.append(n)
+        maxwidth=max(maxwidth,len(viable))
+        maxlook=max(maxlook,n-old[0])
+        live=viable
+        while old and not any((x^live[0])&amp;1 for x in live):
+            cur=old.pop(0)
+            commit(cur,live[0]&amp;1)
+            live=[x&gt;&gt;1 for x in live]
+        if old:ambiguous+=1
+        if n in (11,9973) or (n%1000&lt;7 and n&gt;1000):
+            print(&quot;step&quot;,n,&quot;length&quot;,len(old),&quot;live&quot;,len(live),&quot;peak&quot;,maxwidth,&quot;errors&quot;,errors,&quot;sec&quot;,round(perf_counter()-start,2),flush=True)
+        if len(live)&gt;limit or (old and n-old[0]&gt;=look-12):
+            raise ArithmeticError((&quot;too many hypotheses&quot;,n,len(live),old[0],errors))
+        if n&gt;=N-5 and old and old[0]&gt;N: break
+    assert not old or old[0]&gt;N
+    ps=[n for n in ps if n&lt;=N]
+    assert ps==sorted(set(ps))
+    gold=[0]*(N+1)
+    for i,p in enumerate(ps):
+        for q in ps[i:]:
+            if p+q&gt;N:break
+            if (p+q)%2==0:gold[p+q]+=1
+    assert min(gold[4::2])&gt;0
+    print(&quot;Goldbach pairs&quot;,sum(gold),&quot;final label examined&quot;,n)
+    print(&quot;done&quot;,N,&quot;primes&quot;,len(ps),&quot;sha&quot;,digest(ps),&quot;maxlive&quot;,maxwidth,&quot;maxlag&quot;,maxlook,&quot;nonsingle&quot;,ambiguous,&quot;steps&quot;,total,&quot;maxerrorsG11H11G22H22&quot;,maxerr,&quot;sec&quot;,round(perf_counter()-start,2),flush=True)
+    return ps
+
+if __name__==&quot;__main__&quot;:
+    a=argparse.ArgumentParser()
+    a.add_argument(&quot;T&quot;)
+    a.add_argument(&quot;digits&quot;)
+    a.add_argument(&quot;rest&quot;,nargs=5,type=int)
+    a.add_argument(&quot;--source&quot;,default=&quot;gva-120-roots.json&quot;)
+    a.add_argument(&quot;--export&quot;)
+    a.add_argument(&quot;--look&quot;,type=int,default=400)
+    a.add_argument(&quot;--limit&quot;,type=int,default=1000)
+    args=a.parse_args()
+    start=perf_counter()
+    T=args.T
+    b=list(map(int,args.digits.split(&quot;,&quot;)))
+    R,m,d,e,P=args.rest
+    print(flint.__version__,T,b,R,m,d,e,P,flush=True)
+    nums=prepare(T,b,args.source)
+    ps=run(T,b,R,m,d,e,P,nums,args.look,args.limit)
+    if args.export:
+        (here/args.export).write_text(json.dumps(dict(T=T,bits=b,numerators=list(map(str,nums)),params=args.rest),indent=2),encoding=&#x27;utf8&#x27;)
+
+```
+
+### gvsfin-four.json
+
+```json
+{
+  &quot;T&quot;: &quot;32.93&quot;,
+  &quot;bits&quot;: [
+    367,
+    302,
+    240,
+    85
+  ],
+  &quot;numerators&quot;: [
+    &quot;4249088498069482713008511457580831286886502104669483255720517902904245230923026787192849220408392466203489307110&quot;,
+    &quot;171290604160429126918397819660668741870380699014936897196313566862046630817924186961434042213&quot;,
+    &quot;44190360303070614493367114207652333235521128531908587674765841169018138776&quot;,
+    &quot;1177005385828104818895753598&quot;
+  ],
+  &quot;params&quot;: [
+    45,
+    789,
+    120,
+    120,
+    2800
+  ]
+}
+```</p>
+<h2>Limitations</h2><p class="plain">同程序短表回放，无独立库复算或形式化验证。不声称输入位数最优。三根试算及额外补测度矩阵见配套记录。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">finite-certificates · goldbach · zeta-zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-three-zero-wheel210-partial-decoding-and-majorants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-three-zero-wheel210-partial-decoding-and-majorants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-thirty-eight-zero-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-thirty-eight-zero-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:20:06Z">2026-12-28T07:20:06Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>06c6cce80ef7841a3b687f1fc58a4880878f8d9e8d0516caf9efbf59b2acdbd3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
