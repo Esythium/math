@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive digit rules for real-centre avoidance with residue energy · Esythium</title>
+<meta name="description" content="Current 对 H=p^m，固定素数 p≥3，半径 H^ρ，容许填写者自选至多 floor(κm) 后续违禁，ρ+κ&lt;1/2，充分长的偶数等差列上存在从低位到高位、每次至多禁一数字的规则，使最低 floor((1−2ρ−2κ−ε)m) 位完全自由且仍保护所有圆周原像；可与原自由位界取优。p=5、H≥L^100、ρ=1/4、κ=1/…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-digit-rules-and-residue-energy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Adaptive digit rules for real-centre avoidance with residue energy</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:54:43Z">2026-12-28T01:54:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对 H=p^m，固定素数 p≥3，半径 H^ρ，容许填写者自选至多 floor(κm) 后续违禁，ρ+κ&lt;1/2，充分长的偶数等差列上存在从低位到高位、每次至多禁一数字的规则，使最低 floor((1−2ρ−2κ−ε)m) 位完全自由且仍保护所有圆周原像；可与原自由位界取优。p=5、H≥L^100、ρ=1/4、κ=1/20 的原显式例成立，随机二选一种子例外比例 O(H^{-1/250})。二维剩余类能量给出单一最优规则保护全部满足判据的自适应后缀，多旋转版本保留各自覆盖数。</p>
+<h2>Assumptions</h2><p class="plain">固定真实素数名单，两窗 G28、G48 的真实统计量均大于 0.07 称通过。沿用前期单素数临界线、显式公式、上筛、固定窗及固定高度条件。取充分大 X，L=log(3X)，N_j=a+hj∈[X,2X] 为任意 H 项彼此不同的偶数等差列、h&gt;0，所有距离按下标单位。D 为未通过下标集，亦可取固定精度的两窗偏差集合 D_τ，B_* 为公因子校正如正文。 H=p^m，从最低位填写，单一规则允许参照整份坏叶名单制定。原自由数位段预先声明，无须预先指定其余保护切换时刻；自适应后缀须各自满足全部坏叶覆盖条件。</p>
+<h2>Basis and argument</h2><p class="plain">本篇沿用多尺度排除研究式 (5) 的各阶算术输入及式 (12) 的旋转像能量转移，完整公式见该篇。以下保留数字规则、二维估计与反证树。
+
+## 8　显式短列例子，允许低位控制高位
+
+此节仅用 (5)，不使用外部逆定理。取 $H=5^m$，在下标上从低到高抽取数位
+$$
+               x=1+\sum_{i=0}^{m-1}5^i d_i .
+$$
+第 $i$ 步在 $\{0,1,2,3,4\}$ 中任选两个不同数字，等概率二选一。所选的数字对允许是所有已抽低位的任意确定函数，整套规则也可在看过名单后指定。得到 $2^m=H^{\log_5 2}$ 个等权种子，$\log_5 2&lt;1/2$。低位决定高位使得它们无须在通常的实线距离上正则。
+
+**定理 3。** 取任意 $\alpha,\beta$，令 $M=H$，按 §5 定义 $k(j)$。对 $1\le R\le H$，记 $p_R$ 为至少有一个异常下标 $j$ 满足 $\|x-k(j)\|_{\mathbb Z/H\mathbb Z}\le R$ 的种子比例。对任一固定正整数 $r$，令
+$$
+ q_r=\frac15\sum_{u=0}^4|\cos(\pi u/5)|^{2r},
+ \qquad s_r=-\log_5 q_r .
+$$
+则
+$$
+ \boxed{\displaystyle
+ p_R\ll_{\tau,r} B_*^{-1}L^{1+1/(2r)} H^{1/(4r)}
+                                (R/H)^{s_r/(2r)}.}                \tag{15}
+$$
+特别地，在 $H\ge L^{100}$、$R=H^{1/4}$ 时，任意上述规则的例外比例均 $\ll_\tau H^{-1/250}$。这包括 $k(j)=j$ 的情形，此时几乎全部种子周围同时有一整段通过，并可绕回列首。更一般地，$s_r\to1$，对每个 $\epsilon&gt;0$ 可从 (15) 直接选取有限 $r$ 和有限的对数幂次，使 $R=H^{1/2-\epsilon}$ 时得到固定负幂。
+
+**证明。** 先把异常像平移 $0,H,-H$ 分三组处理。每一组在实线上距离不超过 $R$ 的种子比例记为 $p$。若 $p&gt;0$，每个这样的种子选择一个距离合格的异常像，取条件概率的推前 $\sigma$。由 (5)、(12)，对独立同分布的 $2r$ 个原种子有
+$$
+\frac{p^{2r} B_*^{2r}}{(2r+3)(2r+1)\sqrt H\,L(C_\tau L)^{2r}}
+\le p^{2r}\|\sigma^{*r}\|_2^2
+\le\Pr\left(\left|\sum_{i=1}^r x_i-\sum_{i=1}^r x&#x27;_i\right|\le2rR\right).
+$$
+右端已经去掉选中条件。令 $t=\lceil\log_5(2rR+1)\rceil$。若 $t\ge m$ 则 $(R/H)^{s_r}\gg_r1$，概率上界显然。否则给定全部 $2r$ 个种子的最低 $t$ 位。上述事件要求去掉低位后的高位整数有符号和绝对值至多 $2r+1$，只有 $4r+3$ 个可能值。
+
+对每个指定值，逐位处理进位。给定所有更低位后，该位有符号和被指定模 $5$ 的剩余类，$2r$ 个当前数位的条件分布相互独立。设各数位两个候选数字的差为 $e_i\not\equiv0\pmod5$。由五点傅里叶反演及 Hölder，此条件命中概率至多
+$$
+ \frac15\sum_{u=0}^4\prod_{i=1}^{2r}|\cos(\pi u e_i/5)|
+ \le\prod_{i=1}^{2r}
+      \left(\frac15\sum_{u=0}^4|\cos(\pi u e_i/5)|^{2r}\right)^{1/(2r)}
+ =q_r.
+$$
+逐层相乘再对指定值求和得到 $(4r+3)q_r^{m-t}\ll_r(R/H)^{s_r}$。代回并合并三组即得 (15)。
+
+取 $r=6$，二项展开并筛出模 $5$ 零频，
+$$
+ q_6=2^{-12}\left(\binom{12}{1}+\binom{12}{6}+\binom{12}{11}\right)
+      =237/1024,\qquad s_6&gt;0.909
+$$
+（等价的整数比较为 $1024^{1000}&gt;237^{1000}5^{909}$）。因此 $(3s_6/4-1/2)/12-13/1200&gt;1/250$，给出所述比例。这里明确的是长度和例外比例的指数，起算 $X$ 未数值化。
+
+### 8.1　逐位至多禁一个数字，还能容忍自选的违禁位置
+
+上述例子有一个确定性结论。设 $H=5^m\ge L^{100}$，$R=H^{1/4}$，保留任意指定的旋转和任意偶数等差列。存在下述从低位到高位的规则。
+
+* 最低的 $\lfloor m/4\rfloor$ 位任意填写。
+* 此后每步只据已填的低位，至多禁止一个数字，其余四个可任意填写。
+* 即使填写者自行选择至多 $\lfloor m/20\rfloor$ 个后续位置违禁，最后所得 $x$ 也保证在圆周半径 $R$ 内的每一个原像中心都通过。
+
+特别地，对 $k(j)=j$，这一棵树中的每条合规或容许违禁的路径末端，都在真实通过名单中，并且整段邻居都在其中。可将「通过」换成避开 $D_\tau$。这是允许参考整份名单的存在性断言，没有声称可以免查名单计算禁选数字。
+
+**证明。** 称结局坏，若某个异常像与它的圆周距离至多 $R$。令 $r=6,\ t=\lceil\log_5(2rR+1)\rceil,\ k_0=\lfloor m/20\rfloor$。实际证明可以放开最低的 $t$ 位。若不存在这样的规则，则有一个最低 $t$ 位前缀使剩余任务在允许 $k_0$ 次违禁下必败。由有限树倒推，可以在此前缀之上长出一棵结局全坏的树，每个节点恰有两个或一个子节点，每条路径上只有一个子节点的步数不超过 $k_0$。确实，若某个节点允许余下 $k$ 次违禁而必败，且 $k&gt;0$ 时有一个子节点在允许 $k-1$ 次下已必败，则独选它，余量降为 $k-1$。在其余情形下必有至少两个子节点在允许 $k$ 次下必败。否则禁止唯一这样的子节点（没有则不禁），所有可能的后续都能保证好结局，矛盾。此推理中 $k$ 由先前禁选及已填前缀决定，没有偷看未来数位。
+
+在这棵树的两分支节点等概率选择，在单分支节点取唯一数字。所得概率记为 $\lambda_0$。已知每个叶子坏，故可从每个叶子选择一个相距至多 $R$ 的异常像，允许给像分别加上 $0,H,-H$。这三类混合提升时，(12) 仍成立，只把 $u$ 的范围改成 $|u|\le3r+1$。因此与 (15) 的证明相同，从 $\lambda_0$ 独立抽取 $2r$ 个种子时，
+$$
+ \Pr\left(\left|\sum_{i=1}^r x_i-\sum_{i=1}^r x&#x27;_i\right|\le2rR\right)
+                                    \gg_{\tau,r} H^{-1/2}L^{-2r-1}.
+$$
+对一个指定的高位和差目标，设第 $i$ 层上这 $2r$ 条路径共有 $b_i$ 条当前为二分支，$b_i$ 由此前所有数位确定。傅里叶反演的 Hölder 估计中每个单分支因子只取 1，故这一层条件命中概率至多 $q_r^{b_i/(2r)}$。若 $E_i$ 表示前 $i$ 层都命中，则逐次取条件期望得
+$$
+        \mathbb E\left[\mathbf1_{E_i} q_r^{-\sum_{a=1}^i b_a/(2r)}\right]\le1.
+$$
+每条路径的单分支次数至多 $k_0$，故 $\sum_{i=1}^{m-t} b_i\ge 2r(m-t-k_0)$。对至多 $4r+3$ 个高位目标求和，得到
+$$
+             1\ll_{\tau,r} H^{1/2}L^{2r+1} q_r^{m-t-k_0}
+                 \ll H^{1/2+13/100-(7/10)s_6}=o(1),
+$$
+这是矛盾。树的构造和概率上界都允许单分支的位置随此前路径变化。
+
+同理，任取 $\rho,\kappa\ge0$ 且 $\rho+\kappa&lt;1/2$，可以把半径取成 $H^\rho$，最初 $\lfloor\rho m\rfloor$ 位自由，其后还允许 $\lfloor\kappa m\rfloor$ 次违禁，只须 $H\ge L^{C(\rho,\kappa)}$。先取 $r$ 使 $(1-\rho-\kappa)s_r&gt;1/2$，再取 $C$ 使右端超过 $1/2+(2r+1)/C$ 即可。还可把 5 换成任意固定素数 $p\ge3$，每步放行至少 $p-1$ 个数字。将 $q_r$ 的五点平均换成 $p$ 点平均后，候选之差模 $p$ 可逆，仍有 $-\log_p q_r\to1$。
+
+## 9　适用边界
+
+结论控制的是中心名单与指定稀疏种子及其全邻域的交集。它没有进一步降低整份名单的全局计数指数。特别地，单个指定种子的点质量没有任何增长尺度，(1) 不会排除单个指定中心。§7 的推论也需要在整个候选支撑上有伴随点。若将来能从某一真实中心失败推出具有 (14) 的同步失败族，或推出这类支撑的每个点在半径 $R$ 内都伴有一次失败，就会与 §7 矛盾。此处未证明这种传播。
+
+# 异常中心多尺度排除的复核、剩余类能量与自适应后缀
+
+范围为 多尺度排除与平移稳定性研究 §§1–9，含 §8.1。沿用 前期等差中心卷积研究 和 前期等差中心卷积补证 的单素数临界线、显式公式、上筛和固定窗输入，未重跑上游形式工程。记 $D$ 为原稿未通过集或固定精度的 $D_\tau$，$L=\log(3X)$。以下 A 节为独审，B–E 节为新增推导。
+
+**结论。** 原稿的确定性、概率性两种量词均成立。新的剩余类能量估计使模单位旋转有如下加强。设 $H=p^m$，$p\ge3$ 为固定素数，$R=H^\rho$。对 $\rho,\kappa\ge0$、$\rho+\kappa&lt;1/2$ 及任意固定正余量 $\epsilon$，取 $H\ge L^{C(p,\rho,\kappa,\epsilon)}$。逐位至多禁一数字时，可令最低
+$$
+             \lfloor(1-2\rho-2\kappa-\epsilon)m\rfloor
+$$
+位完全自由，之后仍允许填写者自选 $\lfloor\kappa m\rfloor$ 次违禁，条件是上式非负。还可以保留原稿给出的自由位数，二者取优。同一个最优策略同时保护所有符合 C 节判据的后缀，允许填完后再选后缀，无需承诺切换时刻。D 节给出一个策略同时应付多项旋转的改进。E 节给出单用原式 (5) 的临界反例，未把它当成真实素数反例。
+
+## A　逐项复核
+
+1. **算术下界。** 在 前期等差中心卷积补证 中取概率，$B(N_j)\ge B_*$，就是 (5)。对于 $D_\tau$，先把 前期等差中心卷积研究 的固定物理截断、主项截断、有限网格以及两种窗的 $o(1)$ 总预算取小于 $\tau/2$。本点所选标签的未归一化误差绝对值之和至少为 $\tau B(N_j)/2$，再扩大为所有标签。此后才用 R1，不要求位置或标签的偏差同号。$P$ 尾的一致性来自 $F_\ell^*(N)\ll b(\ell)$ 和绝对可和性。
+2. **逆定理原文。** 已核 Shmerkin 定理 2.1，页 20 的 (B-i)、(B-iii)、(B-iv)、(v)、(vi)，以及 Rossi–Shmerkin 定理 2.2、注 2.3，页 5–6。后者明确给出实轴平移，$B+k_B\subset[0,1)$。范数为原子质量的离散范数，$q=q&#x27;=2$ 时层长上界正是 $\log_2\|\mu\|_2^{-2}+\delta m$。所用的内缩只到倒数第二级父节点，不包含最末叶。固定 $\delta,b_0$ 后得 $b,\xi$，再定 $J$、$C$ 和起算点。$J$ 次和不回绕，若连续下降则末次范数小于 $2^{-m}$，与 (7) 矛盾。删块递推每次对剩余集合重新取均匀概率合法。
+3. **质量乘积。** 把 $R$ 向上圆整为 $R_0$ 后尚有 $2^s\ge8R_0$。首个被删除的转移满足 $2^{p-b}&lt;16R_0$，从这里向下最多丢 $b+2$ 个候选尺度。保留层的子区间仍是下一层的父区间，可用内缩。对种子与目标相距至多 $R_0$，(9) 确保内球覆盖子区间、外球包含在父区间中。模 $n$ 同类的质量商相乘可望远镜约去，缺失的中间增长不使上界变差。只在含正质量种子的路径上作除法。所有无分支层的损失沿每路径相乘，而分支层的父子条件质量之和至多 1，故求和不会额外支付路径数。平移后的原概率即使溢出根区间，根质量也至多 1。
+4. **旋转与稳定。** 原下标两组和相等时，未取整的相位和之差为零，小数部分和差是绝对值至多 $r$ 的整数，再取整只付 $O(r)$ 误差。每个固定差值的碰撞率由 Cauchy 控制，给出 (12)。若每个见证分别加 $0,\pm M$，系数范围增至 $3r+1$ 足够。多对一无需纤维数。逆定理中 $m\asymp_A\log H$，尺度损失按 $m$ 计而目标增长按 $\log H$ 计，原稿已留出这项余量。每个旋转可看完名单再选，有自身例外集。若允许对每个种子单独选任意截距，有一个坏点时即可分别对齐，不能推出原结论。式 (13) 需保留小素数模式匹配限制。$\tau\downarrow0$ 可按离散序列增大起算点，固定 $C,c$ 时应在各次幂次估计中预留严格余量。
+5. **支撑构树。** 第 $i$ 步以后的总漂移至多 $D_i/(4(64K-1))$，足使不同子树相离 $D_i/(8K)$。更早的兄弟子树距离只会更大，内球不碰其他子树。选 $i$ 时有 $16K2^s\le D_i&lt;1024K^2 2^s$，所以外球覆盖同一父节点下所有叶子。这里得到至少一个好点，不能逐点套用。
+6. **数字概率与自适应。** 条件于全部 $2r$ 条路径的已填数位后，当前数位相互独立，候选集合可以完全不同。Hölder 指数始终用 $2r$，单分支的局部因子为 1。层上二分支数在下一位抽出前已知，故可把累计补偿因子放入条件期望，没有把随机分支位置误当成常量。独立复算 $q_6=948/4096$、$1024^{1000}&gt;237^{1000}5^{909}$。式 (15) 的净节省指数约 $0.0043293&gt;1/250$，§8.1 的矛盾指数余量约 $0.0064881$。禁法只需在已填前缀上定义，历史违禁数由此前的确定性规则恢复。若先证明放开 $t$ 位，比声明多放开的几位直接不禁即可。C 节给出等价的最优倒推，避免逐个剩余预算选择不一致的疑虑。
+
+## B　剩余类支持的能量下界
+
+给定任意整数 $1\le P\le H$，写
+$$
+ j-1=Pv+d,\qquad 0\le v&lt;V=\lceil H/P\rceil,\qquad 0\le d&lt;P .
+$$
+设概率 $\nu$ 支撑在 $D$，且其所有 $d$ 属于 $Z\subset[0,P-1]\cap\mathbb Z$。令 $K_r=|rZ|$，这里取普通整数 $r$ 重和集。令 $\widetilde\nu$ 为 $(v,d)$ 上的相应概率。则
+$$
+ \boxed{\quad
+ \|\nu^{*r}\|_2^2\ \ge\ \|\widetilde\nu^{*r}\|_{\ell^2(\mathbb Z^2)}^2
+ \ \ge\ \frac{B_*^{2r}}{\sqrt V\,K_r\, L(C_\tau L)^{2r}} .
+ \quad} \tag{B1}
+$$
+第一步是二维等和蕴含原下标等和。关键在第二步中 $K_r$ 仅出现一次。$P=1$ 即原式 (5)。取 $P$ 时可依赖概率。若计模 $P$ 和集，普通和集至多大 $r$ 倍。
+
+**证明。** 对固定层 $\ell$、固定标签的未归一化卷积误差 $T_j$ 沿用 R1 记号。对支撑在上述 $(v,d)$ 上的非负权 $z_{v,d}$，写 $E=\|z^{*r}\|_{\ell^2(\mathbb Z^2)}^2$，$a_r=1/(2r)$，$Y=(\sqrt V K_r E)^{a_r}$。证明
+$$
+            \sum z_{v,d}|T_j|\ll_{w,w&#x27;} L^{1+a_r}Y .       \tag{B2}
+$$
+$V&lt;4$ 时由上筛 $|T_j|\ll_{w,w&#x27;}\log(3L)$ 及 $(\sum z)^{2r}\le (1+rV)K_r E$ 即得。否则按 前期等差中心卷积研究 在 $m_0\theta$ 分圆，$m_0=\ell hP$，$Q=\lfloor\sqrt V\rfloor$。仍有 $m_0 V\le 2\ell hH\le4\ell X\le M$，其中 $M$ 为原 §5 物理尺度。故按公共内弧定义的误差 $U$ 在 $m_0\theta$ 落入任一 $1/V$ 弧时平方积分 $\ll ML^2/\sqrt V$，与系数标签 $d$ 无关。模型主项的恢复针对单个整数 $k=\ell N_j$，公共弧合并也无须 $k$ 在模 $m_0$ 的同一个类。
+
+对偶选择相位后，把原一变量多项式换为
+$$
+ F(x,y)=\sum_{v,d}\lambda_{v,d}e(vx+dy),\qquad
+ |\lambda_{v,d}|\le z_{v,d},\qquad (x,y)=(m_0\theta,\ell h\theta).
+$$
+公共相位来自 $\ell(a+h)$，可丢弃。写 $F^r=\sum_{b\in rZ}A_b(x)e(by)$，每个 $A_b$ 次数至多 $rV$。在 $x$ 上分成 $V$ 个等弧 $J$，有
+$$
+ \sum_J\sup_{x\in J,\,y\in\mathbb T}|F(x,y)|^{2r}
+ \le K_r\sum_b\sum_J\sup_J |A_b|^2
+ \ll K_r rV \sum_b\int|A_b|^2
+ \le C K_r rV E.
+$$
+中间一步对各 $A_b$ 用 $\sum_J\sup_J |A_b|^2\le V\|A_b\|_2^2+2\|A_b\|_2\|A&#x27;_b\|_2$。末步由二维 Parseval 后逐系数取绝对值得出。因而 $\int |U|^2|F|^{2r}\ll r M L^2\sqrt V K_r E$。其余 Cauchy 与 Hölder 步骤照原稿，给出 (B2) 的非模型部分，$r^{a_r}$ 有界。
+
+对模型尾项 前期等差中心卷积补证，每个 $s\le Q^2$、$(s,m_0)=1$，若 $r$ 个 $k$ 均被 $s$ 整除，则对每个给定的低位和 $\sum d$，高位和 $\sum v$ 被限制在模 $s$ 的一类。故
+$$
+ \sum_{j : \ s\mid\ell N_j} z_{v,d}
+ \le \big[K_r(1+rV/s)E\big]^{a_r}
+ \ll (Q/s)^{a_r}Y,                                            \tag{B3}
+$$
+其中左侧固定 $s$ 对满足条件的 $j$ 求和。$s=1$ 包括总质量。$Q\le L$ 时直接用原卷积稿 (8) 的绝对级数界 $O(B(k))$ 和总质量即可。$Q&gt;L$ 时 R2 首项贡献至多 $O(\log(3L)L Q^{a_r-1}Y)$。余项在 $s\le U_0=\exp(A L^{3/4})$ 用 (B3) 及 $\min(1,s/Q)\le(s/Q)^{a_r}$，总计 $O(\log(3L)L^{3/4}Y)$。更大的 $s$ 逐点按 R1 之证以
+$$
+ Q^{-a_r} U_0^{-1/4}
+ \prod_{p\mid k}\left(1+\frac{p^{3/4}}{p-1}\right)\ll Q^{-a_r}
+$$
+控制，再乘总质量及 $B(k)\ll\log(3L)$ 即可。故 (B2) 完成。最后按 A.1 合并有限层和标签，再取 $2r$ 次方得到 (B1)。
+
+## C　一个按前缀制定的策略，同时保护每个合格后缀
+
+设 $H=p^m$，$p\ge3$ 固定素数，$x-1$ 仍从最低位开始填写。坏叶指某个 $j\in D$ 满足 $\|x-k(j)\|_{\mathbb Z/H\mathbb Z}\le R$。可先把整份坏叶名单给制定策略的一方。
+
+**最优规则。** 在每个前缀 $w$，定义 $V_w$ 为从这里开始、保证到达任意坏叶至少要付出的最大违禁数下界。坏叶取 0，好叶取 $+\infty$。把 $p$ 个子值从小到大排列成 $v_1\le\cdots\le v_p$，则
+$$
+            V_w=\min(v_1+1,v_2).
+$$
+禁止最小子值的一个数字即可，平局任择。因为最小子值至多加 1，最小两个中又必有一个不被禁止，这同时给出上界。该规则在所有前缀同时最优。若 $V_w\le k$，则从这里存在一棵全坏子树，每个节点或单分支消耗一次、或二分支不消耗，每条路径单分支总数至多 $k$。确实，可用 $v_1+1\le k$ 时保留第一子节点并减去一次预算，否则 $v_2\le k$ 时保留前两个。这里的子树用来反证，无须使其路径在实际最优策略下真的只违禁 $k$ 次。
+
+**后缀判据。** 固定任一已有 $t$ 位的前缀 $w$，记 $P=p^t\ge R$，$n=m-t$，$V=p^n$。设 $Z$ 包含所有能见证该前缀下任一坏叶的 $(j-1)\bmod P$，取 $0,\ldots,P-1$ 中的代表。若无见证则结论显然。令
+$$
+ q_{p,r}=\frac1p\sum_{a=0}^{p-1}|\cos(\pi a/p)|^{2r},\qquad
+ s_{p,r}=-\log_p q_{p,r}.
+$$
+存在只依赖 $p,r,\tau$ 的有限常数 $C_0$，使
+$$
+ \boxed{\quad
+ (n-k)s_{p,r}&gt;
+   \min\{m/2,\ n/2+\log_p |rZ|\}
+    +(2r+1)\log_p L-2r\log_p B_*+C_0
+       \quad\Longrightarrow\quad V_w&gt;k .
+ \quad}                                                       \tag{C1}
+$$
+$k$ 为非负整数。故在上述最优规则下，一条最终路径只要有**某一个**后缀满足 (C1)，其中 $k$ 为该后缀内实际违禁次数，就保证安全。此前的违禁次数任意。$R$ 与旋转固定，后缀长度、违禁次数和所用的固定阶 $r$ 都无需预先告诉规则制定者。
+
+**证明。** 若 $V_w\le k$，从其全坏子树按二分支各半、单分支唯一取叶。各叶选择一个异常见证，得到下标概率 $\nu$。独立抽取 $2r$ 条路径，若两组见证的下标和相等，则由旋转公式，两组叶子和差模 $H$ 距零至多 $2rR+r$。写 $x-1=w_0+P y$，其中 $w_0$ 为该前缀的数值。公共低位完全消去，故 $\sum y_i-\sum y&#x27;_i\bmod V$ 落在至多 $6r+1$ 个指定值中。对每个给定值逐层按模 $p$ 检验，进位由已填前缀确定。若某层当前有 $b_i$ 条路径二分支，条件命中概率至多 $q_{p,r}^{b_i/(2r)}$。记 $E_i$ 为前 $i$ 层均命中，则
+$$
+ \mathbb E\!\left[\mathbf1_{E_i}
+       q_{p,r}^{-\sum_{a\le i} b_a/(2r)}\right]\le1
+$$
+由逐层条件期望归纳。末层累计 $\sum b_a\ge 2r(n-k)$，因而
+$$
+ \frac{B_*^{2r}}{L(C_\tau L)^{2r}\min(\sqrt H,\sqrt V|rZ|)}
+ \le\|\nu^{*r}\|_2^2\le(6r+1)q_{p,r}^{n-k}.
+$$
+第一步分别用原式 (5) 和 (B1)。这与 (C1) 矛盾。
+
+**模单位旋转。** 若 $k(j)-1\equiv u(j-1)+c\bmod H$，$(u,p)=1$，$c$ 任意，则
+$$
+ Z\subset u^{-1}(w_0-c+[-R,R])\pmod P
+$$
+可取为右侧剩余类的全体代表。于是 $|rZ|\le r(2r\lfloor R\rfloor+1)$，与 $u$ 的大小无关。故 (C1) 的第一个对数项可用
+$$
+           \min(m/2,\ n/2+\log_p R)+O_r(1)
+$$
+代替。若实频率满足 $|\alpha-u/H|\le R/H^2$，直接扩大到半径 $2R+1\le3R$ 的单位旋转处理。用 $P\ge R$ 仍只产生 $O_r(1)$ 个高位候选值。对一般非单位，设 $g=(u,P)$。忽略不相容的低位误差，其余误差只在模 $g$ 的一类。把 (B1) 的模数改用 $P/g$，高位长度为 $gV$，可用 $|rZ&#x27;|\ll_r 1+R/g$，因为相容误差除去公共余数再除以 $g$ 后只差一个长度 $2R/g$ 的区间，$u/g$ 模 $P/g$ 可逆。原树的高位和检验仍在模 $V$ 上，因而相应代价为 $\sqrt{gV}(1+R/g)$。$P/g=1$ 直接用原式 (5)。
+
+取 $R=H^\rho$，$k=\lfloor\kappa m\rfloor$，令 $n=m-\lfloor(1-2\rho-2\kappa-\epsilon)m\rfloor$。若 $p^{m-n}&lt;R$，先自由填写 $\lceil\rho m\rceil$ 位，用原式 (5) 及 $\rho+\kappa&lt;1/2$ 即可。否则当 $s_{p,r}$ 趋于 1，$(n-k)s_{p,r}-(n/2+\rho m)$ 的主项至少有 $\epsilon m/2$ 的极限余量。先固定充分大 $r$，再固定充分大 $C$ 以吸收 $(2r+1)\log_p L$，得开头的结论。若只想放开这一个长度的低位，直接不禁前 $m-n$ 位，其后使用最优规则即可。若想让每条路径事后自由选择后缀，应从第一位起均使用最优规则，只在末尾核算被选后缀的违禁次数。
+
+例如 $p=5,\ H\ge L^{100},\ R=H^{1/20}$，保留最低 $\lfloor2m/5\rfloor$ 位全自由，再容许 $\lfloor m/20\rfloor$ 次违禁。取 $r=6$，左端至少 $0.55s_6 m&gt;0.49995m$，右端至多 $(0.3+0.05+0.13)m+O_\tau(1)$。当 $H\asymp L^{100}$ 且 $B_*$ 有界时，单用原式 (5) 的右端为 $0.63m+O_\tau(1)$，无法由同一步得到。更重要的是若 $R=O(1)$，则对任意 $\epsilon&gt;0$，只要有一个长度 $n\ge C_\epsilon\log_p L$ 的后缀违禁不超过 $(1/2-\epsilon)n$，同一策略便保证安全。若该后缀起点不满足 $p^t\ge R$，将起点右移 $O_R(1)$ 位再用略小余量即可。此处常数还可依赖固定 $p,R,\tau$。
+
+## D　同时应付多种旋转及同斜率的多项平移
+
+仍令 $P=p^t\ge R$，$n=m-t$。取有限组斜率 $\alpha_i$，每组允许一族实截距，令 $A_i\subset\mathbb R/H\mathbb Z$ 收集所有 $H\beta$。给出整族后选择一个禁法，若任一测试有距离不超过 $R$ 的异常见证，便算作坏叶。记 $N_i$ 为圆周上以长度至多 $R$ 的弧覆盖 $rA_i$ 所需的最少条数，删去空组。则 (C1) 中的最小值可换成
+$$
+         m/2+(2r-1)\log_p\!\left(\sum_i N_i^{1/(2r-1)}\right) .   \tag{D1}
+$$
+若每组所有见证的低位支持可得 (B1) 中的 $Z_i$，还可将 (D1) 换成
+$$
+ (2r-1)\log_p\!\left(\sum_i
+   [N_i\min(\sqrt H,\sqrt V|rZ_i|)]^{1/(2r-1)}\right).
+$$
+
+**证明。** 在反证的全坏子树中，为每个叶子指定一组见证 $(i,j,\beta)$。设标签 $i$ 的概率为 $a_i$。固定 $a_i&gt;0$ 的 $i$，条件于各叶均来自该组。对一组 $r$ 个抽样同时记录下标和 $s$ 及截距和 $H\sum\beta$ 所在的覆盖弧编号 $b$，平局任意打破。若联合概率为 $u_{s,b}$，则两组记录均相同的概率为
+$$
+ \sum_{s,b}u_{s,b}^2\ge N_i^{-1}\sum_s\Big(\sum_b u_{s,b}\Big)^2
+ \ge \frac{B_*^{2r}}{N_i L(C_\tau L)^{2r}\min(\sqrt H,\sqrt V |rZ_i|)} .
+$$
+同下标和消去斜率，同弧使截距和差模 $H$ 至多 $R$，连同取整、见证位移，总计至多 $(2r+1)R+r$。因此高位和的模 $V$ 候选目标仍只需同一份 $O_r(1)$ 个值，与组数无关。不同组的上述事件互斥，乘上 $a_i^{2r}$ 后相加。写 $D_i=N_i\min(\sqrt H,\sqrt V|rZ_i|)$，由 Hölder 有
+$$
+   \sum_i a_i^{2r}/D_i\ge\left(\sum_i D_i^{1/(2r-1)}\right)^{1-2r}.
+$$
+最后用**未作标签条件化**的原树计算高位命中上界，和 C 节一样得到结论。
+
+例如每组的截距平移落在至多 $U$ 项圆周等差列，则 $N_i\le rU$，无需按 $U$ 的 $2r$ 次幂付代价。若斜率数 $\le H^\sigma$ 且 $U\le H^\lambda$，充分条件为
+$$
+ (1-\rho-\kappa)s_{p,r}&gt;
+       1/2+(2r+1)/C+(2r-1)\sigma+\lambda
+$$
+并取 $H\ge L^C,\ t=\lceil\rho m\rceil$。原稿 §8.1 的具体参数仍有超过 $0.0063$ 的余量，所以可例如同时取 $H^{1/4000}$ 组斜率，每组 $H^{1/400}$ 项等差截距，取整数部分。测试族可以参考整份名单，但须在产出该禁法之前固定。选择最终要检查的测试允许依赖整条路径。
+
+## E　只用全列能量时的极值边界
+
+下面的构造限定了从原式 (5) **单独**推出的结论。设 $R=H^\rho$、$U=\max(1,\lfloor H^\lambda\rfloor)$、$k=\lfloor\kappa m\rfloor$，$0\le\kappa\le1$。只取恒等斜率及 $U$ 个等差整数平移。若
+$$
+                     \rho+\kappa+\lambda\ge1/2 ,
+$$
+则存在抽象坏集合满足原式 (5) 对所有阶数和所有概率的下界，但任何禁法均有一条至多违禁 $k$ 次的坏路径。
+
+令 $a=2\lfloor R\rfloor+1,\ T=H/p^k$，取
+$$
+      D_0=\{1+Ua b: b=0,\ldots,\lceil T/(Ua)\rceil-1\},\qquad
+      z_i=\lfloor R\rfloor+ia\quad(0\le i&lt;U).
+$$
+每个点加上这些平移再取半径 $R$ 的整邻域，合起来覆盖 $[1,T]$。填写者先在最低 $m-k$ 位始终选任一未禁数字，最后 $k$ 位全部填零，无论禁法如何结果都在 $[1,T]$。另一方面 $D_0$ 是大小 $\ll\sqrt H$ 的等差列，故在它上任意概率都有
+$$
+           \|\nu^{*r}\|_2^2\ge |rD_0|^{-1}\ge (r|D_0|)^{-1}.
+$$
+因 $B_*\ll\log(3L)$，这足以同时保证原式 (5) 的全部阶数。取 $\lambda=0$ 时把唯一的共同平移吸收进坏集合也可按模 $H$ 处理，整代表的 $r$ 重和集至多额外多 $r$ 倍。或者保留一个固定截距。若要求恒等映射且不用模回绕，可把每个等差点右移 $\lfloor R\rfloor$ 后，超过 $H$ 的最后一个中心改成 $H$，覆盖仍成立，$r$ 重和集至多扩大 $r+1$ 倍。由此 $\rho+\kappa&lt;1/2$ 在只用全列 (5)、允许任意大固定对数幂的意义下已是准确门槛。同斜率的等差平移代价 $\lambda$ 的系数也达到该意义下的边界。
+
+这一构造通常包含长等差子列，不能同时满足把真实算术估计重新用到每条子列所得的约束，也未要求它满足 (B1)。所以这里没有证明真实名单的障碍，更没有给出单个真实失败中心。
+
+## 1　原二维估计和事后选择的独审
+
+这一部分取 $L=\log(3X)$。下标 $1\le j\le H$ 对应 $[X,2X]$ 内的偶数 $N_j=a+h j$，$B_*=\gcd(a,h)/\varphi(\gcd(a,h))$。异常名单为两窗未通过集或固定精度 $D_\tau$。
+
+1. 写 $j-1=Pv+d$，$V=\lceil H/P\rceil$。只在 $V\ge4$ 时用分圆，故 $H\ge2$ 且 $\ell h PV\le 2\ell hH\le4\ell X$。对每个物理层用模 $\ell hP$，公共内弧误差的局部平方积分与 $d$ 无关。恢复主项只看单个整数 $\ell N_j$，无需所有整数先同属一个剩余类。对 $F^r$ 分离低位和，先对至多 $|rZ|$ 个系数作一次 Cauchy，再在高位作次数 $rV$ 的采样，确实只损失一次 $|rZ|$。二维等和蕴含原下标等和，非负权下不等号方向正确。
+2. 在主项尾中 $s\le\lfloor\sqrt V\rfloor^2$ 且 $(s,\ell hP)=1$。固定低位和后，高位和取模 $s$ 的类唯一。受限能量小于等于总能量，所以原 (B3) 成立。大除数截断中 $1/(2r)+1/4\le3/4$，乘积对数被 $O(L^{3/4})$ 吸收，常数可不依赖 $r$。$V&lt;4$ 只需上筛和总支撑数。真实窗误差取绝对值时先把有限个预设层和样本标签全加入，再按各自误差预算求和。固定 $\tau$ 即可。
+3. 叶子为坏时给值 0，为好时给 $+\infty$。前缀 $w$ 的值记为 $V_w$，将子值升序排列为 $v_1,v_2,\ldots$。禁止一个最小子值同时实现 $V_w=\min(v_1+1,v_2)$，对每个前缀都如此。由 $V_w\le k$ 构造的全坏反证树允许单分支消耗预算、二分支不消耗。这棵树只服务于反证。最后的正向结论只用每个子局的最优性，故可以看完路径再选后缀、违禁次数和证明阶数。若某段窗口要求实质上完全不设禁令，应预先指定该段，不能在事后把此前已发出的禁令说成没有发出。
+4. $P=p^t\ge R$ 时相同前缀相消，高位和差的候选剩余类数为 $O_r(1)$。给定低位后各次独立抽样的高一位仍条件独立。累计补偿因子用已知分支数逐层处理，没有将随机分支位置当常数。非单位旋转中 $g=(u,P)$ 时，在 $P/g$ 上作低位分类、在 $p^{m-t}$ 上作路径进位，可以同时使用。$g=P$ 时全列界足够。
+5. 原 D 节只对同一斜率条件化，合并时用的高位命中上界来自整棵未条件化的树。组别事件互斥，因而斜率数按 $2r-1$ 次幂进入，截距和的覆盖数只付一次。E 节的 $a=2\lfloor R\rfloor+1$ 给连续的整数覆盖，原构造的异常等差列长度 $\ll1+\sqrt H$。任意概率在其 $r$ 重和集上的碰撞率 $\ge 1/(r|D_0|)$ 足以满足全部全列下界。该例没有满足每条子列的算术约束，不能拿来断言二维版或真实版最优。
+
+下文给出另一种推导，整数阶的特例足以恢复前稿的后缀结论。它控制一族傅里叶多项式的最大模，不声称反过来推出前稿更具体的二维碰撞下界。</p>
+<h2>Limitations</h2><p class="plain">存在性规则依赖真名单，未给出不查询名单的禁选算法。事后选后缀不表示可以事后撤回先前已发出禁令。全列能量极值对照不满足每条子列的真实算术约束。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Goldbach · additive energy · spectral statistics</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1609.07802" class="">https://arxiv.org/abs/1609.07802 ↗</a><a href="https://arxiv.org/abs/1812.05660" class="">https://arxiv.org/abs/1812.05660 ↗</a><a href="https://doi.org/10.5281/zenodo.24701241" class="">https://doi.org/10.5281/zenodo.24701241 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-kernel-exceptional-centres/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-kernel-exceptional-centres/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-progression-scale-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-progression-scale-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-centre-multiscale-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-centre-multiscale-avoidance/ ↗</a><a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean" class="">https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean ↗</a><a href="https://github.com/openai/math/blob/main/lean/docs/384.md" class="">https://github.com/openai/math/blob/main/lean/docs/384.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:54:43Z">2026-12-28T01:54:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bc7ef44682c7a44054eecd501e58952c89d68d22a3dd7821a4ec12d86c894173</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
