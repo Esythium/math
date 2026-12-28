@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refined Binary Template Frequency Bounds and Small-Block Exclusions · Esythium</title>
+<meta name="description" content="Current 主定理复核通过并将 M≥10lg N 降至 (25/18)lg N；奇模板广频谱时可更低。完整覆盖 4≤N≤16 的任意 M；有理秩及本原频率充分条件、两不同大奇素数任意混合幂的所有模板和块长排除。保留 M=2 熵/同素数损失处理、整数证书。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-binary-template-refined-frequency-and-small-block-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Refined Binary Template Frequency Bounds and Small-Block Exclusions</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:56:36Z">2026-12-28T04:56:36Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">主定理复核通过并将 M≥10lg N 降至 (25/18)lg N；奇模板广频谱时可更低。完整覆盖 4≤N≤16 的任意 M；有理秩及本原频率充分条件、两不同大奇素数任意混合幂的所有模板和块长排除。保留 M=2 熵/同素数损失处理、整数证书。</p>
+<h2>Assumptions</h2><p class="plain">两个不同等长等重二元块 X,Y，正时钟 U&gt;V，指定本原二元模板 h∈{±1}^N，偶数 N 排除反半圈模板。Q1 为周期解的空标签与全单标签合并分母，不要求最终整字另外本原。</p>
+<h2>Basis and argument</h2><p class="plain"># 二元模板的审读、三个不同频率与小块长
+
+## 1　结论和边界
+
+沿用模板稿。两个不同的二元块 $X,Y$ 长 $M$、重 $w&gt;0$，$U=2^M&gt;V=3^w$，本原模板 $h\in\{\pm1\}^N$，$h_i=1$ 时填 $X$，否则填 $Y$，$Q_1$ 为有理周期解的空标签和全部单标签读数的分母最小公倍数。记 $\alpha=\lg3$，$P(Z)=\sum_{h_i=1}Z^i$，$H(Z)=\sum h_iZ^i$。
+
+**审读意见。** 模板稿式 (1)–(11) 的相位方向、整素幂、固定奇数长度的加强与 $N=3$ 退化均未见关键错误。后文另给以下改进。
+
+1. **把 $10\lg N$ 降到 $(25/18)\lg N$。** 对每个本原且无反半圈的 $N\ge4$，
+$$
+ M\ge(25/18)\lg N\quad\Longrightarrow\quad
+                \lg Q_1&gt;(1/\alpha-0.6)M .                          \tag{A}
+$$
+   当 $N$ 为奇数趋于无穷，任意固定 $\epsilon&gt;0$，$M\ge(1+\epsilon)\lg N$ 即可得到 $\lg Q_1\gg_\epsilon R M$，其中 $R$ 为下文三个不同频率的并的大小。若 $R\ge N^{1-o(1)}$，只需 $M\ge(1/2+\epsilon)\lg N$。
+2. **完整覆盖 $4\le N\le16$。** 本原、非反半模板在这一范围对任意 $M$ 均有 $Q_1&gt;1$。结论用少量精确整数计算，见 §4。
+3. **一组可直接用频谱检验的全块长条件。** 满足 §6 的 (H) 即对任意 $M$ 有 $Q_1&gt;1$。特例包括有理平移秩至少 $2N/3$，以及奇数 $N$ 的全部本原 $N$ 次频率出现且 $\prod_{p\mid N}(p-2)/(p-1)\ge1/2$。后一条件例如包括所有素因子均不小于 5 且不同素因子不超过 4 个的 $N$，仍须有本原 $N$ 次频率。
+4. **两个不同大奇素数的任意混合幂。** 当 $N=p^a r^b$、$p&gt;r\ge5$ 为素数、$a,b\ge1$，所有本原模板和所有块长均有 $Q_1&gt;1$，无须本原 $N$ 次频率出现。见 §§7–9。$M=2$ 的情形用熵控制真分母，另处理一处可能的同素数损失。
+
+这些改进没有覆盖所有 $N,M$，例如涉及因子 3 的低秩混合幂仍有缺口。固定 $N=3$ 的线性结论依赖三块加强稿 (collatz-aab-third-cyclotomic-sublinear-missing-bits)，不由模板稿的两次扭曲独自推出。本文没有重审该稿所引用的全部渐近输入。
+
+## 2　原证明的几个核查点
+
+* $X,Y$ 的前缀幂之差首非零项确实在首异位 $u$ 的下一位。等重排除了 $u=M-1$，故普通多项式 $A(x)B(x)$ 的最高系数是带号的 2、3 幂之积。任意真周期单元的有理重复也满足原式 (5)，不另需日字本原。
+* 令 $\rho=U/V$。日权多项式取逆字变量，故 $x^M=\rho^{-a}$ 后第二个模板因子使用 $(\rho x^M)^{-1}=\rho^{-(1-a)}$。交换 $a,b$ 时两个模板值只交换次序。两个商环消去回绕以后才提取最高系数，无须约去任一模板值。
+* 对 $\ell\mid d$ 且 $\ell\mid L_d$，有 $\ell\nmid6$。模 $\ell$ 的分圆多项式约化给 $\rho$ 的阶恰为 $d/\ell^{v_\ell(d)}$。因而 $\ell$ 是 $d$ 的最大素因子。模板稿中提幂的幂次为 $\ell$，只损失一个 $\ell$。$L&#x27;_d$ 按阶两两互素，截距差只需扣一次。
+* 在模板稿原式 (3) 中，$R_{\rm old}\ge2$ 时取 $R_{\rm old}=2$ 代入 $M\ge10\lg N$，损失为 $0.6M$。奇数 $N\ge5$ 时 $\varphi(d)\ge4$，取 $R_{\rm old}=4$ 代入 $M\ge5\lg N$，净斜率是 $2+1/\alpha-12/5=1/\alpha-0.4$。固定奇数长度的加强保留 $2+1/\alpha$，常数可依赖 $N$。$N=3$ 时非零且和为 1 的一对只能是 $2,2$，不能借交换消掉回绕。
+* 直接求和给 $\sum y_i=2\sum y_i s_i+\sum s_i$。后文使用空标签时，仍只要求题设的一阶读数。
+
+## 3　让同一个整批范数只出现一次
+
+在 $N$ 次单位根中，称 $\zeta\ne1$ 活跃，当且仅当 $P(\zeta)\ne0$。令 $\Gamma$ 为所有满足
+$$
+                 \xi\eta\theta=1
+$$
+的**三个两两不同、都活跃的根**之并。此处三个根的阶可以相互不整除。记 $R=|\Gamma|$，$\mathcal D_*$ 为这些根的阶数集合。$\Gamma$ 对有理共轭封闭。设 $R&gt;0$，则 $R\ge5$，奇数 $N$ 时 $R\ge6$。事实上，逆元封闭的三元集只能是 $-1$ 和一对逆元，乘积为 $-1$。四元集必是两对逆元，其中三项乘积等于第四项的逆元，也不等于 1。
+
+**整除。** 记 $C=F_X-F_Y$，$L_d=V^{\varphi(d)}\Phi_d(U/V)$，$L&#x27;_d$ 去掉所有支于 $d$ 的素幂，$K=\left|\prod_{\xi\in\Gamma}P(\xi)\right|$。则
+$$
+                        \prod_{d\in\mathcal D_*} L&#x27;_d\mid Q_1 C K. \tag{B}
+$$
+证明逐个固定 $\ell^\beta\parallel L&#x27;_d$。将 $\rho$ 提升到 $\ell$ 进中的精确 $d$ 次根 $\xi$，模 $\ell^\beta$ 仍是 $\rho$。在分裂域中挑选参与该根的三元组 $\xi,\eta,\theta$，按有理共轭封闭性总能做到。模板稿 (5) 对 $x^M=\eta$ 及 $x^M=\theta$ 都可用。即使 $\ell\mid N$，求和时所用的三个非平凡单位根均可先在特征零中取几何和，精确为 0，再约化模整素幂。这一步不在剩余环中除以 $1-\eta$ 等量。
+
+以 $W_0+x^MW_1$ 表示
+$$
+               Q_1 C P(\xi)P(\eta)P(\theta) B(x)A(x)
+$$
+的两段。两次代入给 $(\eta-\theta)W_i=0\bmod\ell^\beta$，故由最高系数，
+$$
+ v_\ell\!\left(Q_1 C P(\xi)P(\eta)P(\theta)\right)
+                       \ge\beta-v_\ell(\eta-\theta)&gt;\beta-1 .
+$$
+赋值归一为 $v_\ell(\ell)=1$。最后一个严格不等式成立，因为非平凡单位根与 1 的差若有正赋值，阶必为 $\ell^u$，此时赋值为 $1/\varphi(\ell^u)$，由 $\Phi_{\ell^u}(1)=\ell$ 得到。三个根互异，三项的积都计在 $K$ 中，剩余项是代数整数。$Q_1CK$ 是普通整数，赋值于是至少为 $\beta$。各阶 $L&#x27;_d$ 互素，故得 (B)。这一处理特别允许见证的两个根在剩余域中相撞。
+
+由 §2 的最大素因子估计，$L_d/L&#x27;_d\le5^{\varphi(d)/4}$。确实可能损失的素数 $\ell\ge5$ 满足 $\varphi(d)\ge\ell-1$，而 $\lg \ell/(\ell-1)$ 递减。另一方面 $K\le(N/(2\sqrt R))^R$，由模板稿的 Parseval 计算得到。用 $L_d\ge2^{(M-1)\varphi(d)}$ 和 $\lg|C|&lt;(2-1/\alpha)M$，
+$$
+ \boxed{\quad \lg Q_1&gt;(R-2+1/\alpha)M
+       -R\big(\lg(N/\sqrt R)+\tfrac14\lg5\big).\quad}               \tag{C}
+$$
+$R\ge5$ 时括号小于 $\lg N$，所以 $M\ge(25/18)\lg N$ 就给出 (A)。固定 $N$ 且有三元组时净斜率至少 $3+1/\alpha$，固定奇数且有三元组时至少 $4+1/\alpha$。
+
+### 哪些周期可能根本没有三元组
+
+对本原且不反半的 $N\ge4$，**只有 $4,5,6,9$ 可能没有三元组**。以下给出证明。
+
+任一奇数活跃阶 $d\ge5$，取 $a,1-a$ 都为模 $d$ 单位的选择数为 $\prod_{p^u\parallel d}p^{u-1}(p-2)$。禁止 $a=1-a,\ a=-1,\ 1-a=-1$ 最多删三个。除 $d=5,9$ 外选择数大于 3，故用指数 $1,-a,a-1$ 即可。若 3 和 9 都活跃，用模 9 的指数 $1,3,5$。没有三元组时奇数阶只能来自 $1,3,5,9$。$N$ 为奇数时 $h$ 因而是模 9 的函数与模 5 的函数之和，其中无对应频率时相应函数取常数。两者不能都非常数，因为独立取值的两个非恒定实函数之和有至少三个值。于是本原奇数 $N\ge4$ 只余 $5,9$。更一般地，所有奇数活跃阶在 $3,5,9$ 外都已收入 $\Gamma$，故本原奇数 $N$ 趋于无穷时 $R\to\infty$。这也证明 §1 中两条奇数渐近结论。
+
+现在令 $N=2^s m$ 且 $m$ 奇，仍用模板稿 §2 的半和 $E$、半差 $O$ 与投影 $\Pi_d$。称活跃的 $D=2^s d$ 配有低阶，当 $\Pi_d E$ 非常数。模板稿的模 2 投影论证保证至少有一个这样的 $D$。
+
+若 $D$ 配有低阶 $e$，按模板稿 §2.3 取 $b$ 阶为 $e$，$a=1-b$ 为单位。$D$ 偶，$a,b$ 不同，$b$ 不是 $-1$。唯一额外禁止值 $a=-1$ 使 $b=2$，从而 $e=D/2$。此时可用的 $b=2u$ 正好由模 $e$ 的单位 $u$ 且 $1-2u$ 与 $e$ 互素给出，个数是
+$$
+       \varphi(2^{v_2(e)})\prod_{p^v\parallel e,\ p\ {\rm odd}}p^{v-1}(p-2).
+$$
+该数为 1 只可能 $e=2,3,6$，对应 $D=4,6,12$。故没有三元组时，所有配有低阶的 $D$ 都在这三者内，且只能配 $D/2$。
+
+下面反设无三元组。$s\ge3$ 已不可能。若 $s=2$ 且阶 2 活跃，所有最高层 $D$ 均配有 2，故 $O$ 的周期整除 4。由 $O_{z+2}=-O_z$ 及 $E,O$ 的支撑互补，恰好一个奇偶类上 $E$ 非零，另一类上 $O$ 非零。$E$ 的频率因此在乘 $-1$ 下成对出现。若有任一奇数部分 $t&gt;1$，则阶 $t,2t$ 都活跃。当 $t\ge5$ 时前段构造适用于 $2t,t$ 这一对，当 $t=3$ 时阶 $2,3,6$ 用模 6 指数 $3,2,1$ 即可。均矛盾，故 $N=4$。
+
+其余两种情况都满足 $3\mid m$。写 $m=3^u m&#x27;$，$3\nmid m&#x27;$。若 $s=1$ 则阶 $6,3$ 必活跃，若 $s=2$ 且阶 2 不活跃则阶 $12,6$ 必活跃。最高层所有 $3\mid d$ 的 $D$ 都配有同一个低阶，所以必有 $d=3$。其余最高层均满足 $\Pi_d E=\mu$，$\mu$ 为总均值。因此
+$$
+          O=O_3+O&#x27;,\qquad O&#x27;=\Pi_{m&#x27;}O,
+$$
+其中 $O_3$ 仅含阶 $3\cdot2^s$，$O&#x27;$ 在模 2 下为常数。最后一点在 $O&#x27;=0$ 时显然，否则对 $O&#x27;$ 的各活跃阶 $2^s d$ 有 $\Pi_d O&#x27;=1-\mu\bmod2$，用模板稿 §2.2 的 $\prod(I-\Pi_d)$ 即得。固定模 $2^s$ 的一类后，$O_3$、$O&#x27;$ 分别只依赖模 3、模 $m&#x27;$ 的独立坐标。$O&#x27;$ 的任意两个取值之差都是偶整数，因为固定模 3 坐标后就是 $O$ 的两个取值之差。故 $O&#x27;$ 若在这一类内变化，则须跨越 2，迫使本类上 $O_3$ 恒定且 $O$ 处处非零。
+
+* $s=1$ 时 $O_3$ 在每个奇偶类内均非常数，因为阶 6 出现，且这两个类的值只相差符号。故 $O$ 周期整除 6。$E$ 只含奇数阶，且阶 3 出现，故阶 9 不出现。$E$ 在至少一个模 3 类上全零，排除了独立的模 5 非常数部分。于是 $N=6$。
+* $s=2$ 且阶 2 不活跃时，阶 3 也不活跃，否则配 $12,3$ 即可。阶 4 不活跃，否则阶 $4,12,6$ 可用模 12 指数 $3,7,2$。故 $\Pi_1 h$ 是常数 $\mu$，每一类平均奇数个 $\pm1$，所以 $\mu\ne0$。又 $\Pi_1O=0$，故 $\Pi_1 E=\mu$，每个模 4 类都必须有 $E$ 非零。上段遂给 $O$ 周期整除 12。现在按模 3 的位置 $x$，记 $E$ 在两个奇偶类的平均为 $u_x,v_x$。因 $E$ 周期整除 $2m$，而 $O$ 在相距 6 的位置反号，固定奇偶性和 $x$ 后，$E$ 要么全零，要么处处为 $\pm1$。故每个平均为 0 或奇数比奇数。阶 3 不活跃给 $u_x+v_x=2\mu$，右侧非零且模 2 为零。因此两个平均都非零，迫使 $O=0$，矛盾。
+
+上述分类没有假定一般 $N$ 的 $R$ 必然趋于无穷。
+
+## 4　小模板的精确计算
+
+小模板脚本 逐个枚举旋转及整体换号下的代表，用整系数长除判断活跃阶。对有三元组的代表只查 $2^{18M}&lt;N^{25}$，其余查 $2^M&lt;N^{10}$。对每个实际可取的重量，汇总模板稿 (7) 的所有同阶见证，置
+$$
+ J_d=\gcd\big(L&#x27;_d,\ \{P(\rho)P(\rho^{-a})P(\rho^{-b}):a,b
+                    \text{ 是该阶见证}\}\big).
+$$
+若 $Q_1=1$，则 $\prod_d L&#x27;_d/J_d$ 必整除 $C$。而
+$$
+                 |C|\le C_{\max}=(2^{M-w}-1)(3^w-2^w)
+$$
+由把所有 1 分别放在最前及最后得到。程序以整数逐项比较，没有一项满足 $\prod_d L&#x27;_d/J_d\le C_{\max}$。旋转只把非平凡根的模板值乘单位，取补只取负号，故所用条件在等价类内不变。
+
+|$N$|非反半有起点模板|代表|无三元组代表|核验的模板与时钟组合|
+|---:|---:|---:|---:|---:|
+|4|8|1|1|110|
+|5|30|3|3|486|
+|6|48|4|1|198|
+|7|126|9|0|18|
+|8|224|14|0|56|
+|9|504|28|3|991|
+|10|960|48|0|192|
+|11|2046|93|0|372|
+|12|3960|165|0|660|
+|13|8190|315|0|2205|
+|14|16128|576|0|4032|
+|15|32730|1091|0|7637|
+|16|65024|2032|0|14224|
+
+由此得全部 $4\le N\le16$ 的结论。也补齐了 (A) 的例外，因为当 $R=0$ 且 $M&lt;10\lg N$ 时 $N\le9$，故 $M\le31$，而 $\lg Q_1\ge1&gt;(1/\alpha-0.6)M$。
+
+## 5　用二值性消去最后一个坐标损失
+
+以下各节不再需要大块长。令
+$$
+ d=U-V,\quad D=U^N-V^N,\quad N_0=D/d,\quad \rho=U/V,\quad \eta=V/U,
+ \qquad C^*=F_{X^*}-F_{Y^*}.
+$$
+星号表示反字。取唯一有理周期解 $Ux_{i+1}=Vx_i-h_i$，其公分母为 $Q_x$。则
+$$
+ Dx_0=-V^{N-1} H(\rho),\quad
+ q_0=\frac{N_0}{(N_0,Dx_0)},\quad
+ q=\frac{q_0}{(q_0,CC^* Q_1)},\qquad G=(N_0,CC^*).
+$$
+设 $t=\lfloor\lg(N-1)\rfloor$。拼接稿 §6 的前缀论证可改成
+$$
+                       G Q_1 q\ge q_0&gt;U^t .                         \tag{D}
+$$
+因为 $|x_i|&lt;1/d$，$Q_x\le d q_0$。若两位置的 $x$ 相同，模 $U$ 的方程先确定 $h_i$，随后无限延拓，违反本原性。找两个前 $t$ 位相同的起点，$Q_x(x_i-x_j)$ 是 $U^t$ 的非零倍数。事实上它还是 $2U^t$ 的倍数，因为 $Q_x$ 是奇数，所有 $Q_x x_k$ 为奇整数，而 $V^t(x_i-x_j)=U^t(x_{i+t}-x_{j+t})$。比较大小即得 (D)。
+
+**精确恒等式。** 在 $(\mathbb Z/q)[Z]/(Z^N-1)$ 上，
+$$
+                         H(Z)H(\eta/Z)=0 .                          \tag{E}
+$$
+为使证明自足，令 $s$ 表整日字，注意
+$$
+                  2F_s=(F_X+F_Y)N_0-C D x_0.
+$$
+模 $N_0$，全部日标签式 $D\mid Q_1 F_s\sum_i 2^{-i}3^{H_s(i)}s_{i+j}$ 可先消去 $Dx_0$，再扣 $C Q_1$。空标签同理。逐日相位求和或反字公式给
+$$
+  \sum_i 2^{-i}3^{H_s(i)}
+    \equiv 2^{2-MN}F_{s^*}\pmod{N_0},
+ \qquad 2F_{s^*}\equiv C^* U^{N-1}H(\eta)\pmod{N_0}.
+$$
+第一式因为 $2c_{i+1}=(1+2s_i)c_i$ 且两端相位模 $N_0$ 相同。故 $H(\eta)=0\bmod q$。这也给出模板稿 (5) 的块内乘积在去掉前因子后模 $q$ 仍为零。
+
+在后一个乘积中令 $Z=x^M$，写 $J(Z)=\sum_{i&lt;N}Z^i$。两种块贡献各按和与差分成 $J,H$ 两项。因 $J(\eta)=0$、$H(\eta)=0$，含 $J$ 的三项都消失，例如 $J(Z)H(\eta/Z)=J(Z)H(\eta)$。乘 $4(2x)^{M-1}$ 后得
+$$
+                 H(Z)H(\eta/Z)B(x)A(x)=0\bmod(x^M-Z).
+$$
+此处 $A(x),B(x)$ 与模板稿 (6) 一致。在最高项模 $M$ 对应的坐标上，$B(x)A(x)$ 提供一个 $u+vZ$，或者 $v$ 为单位，或者 $v=0$ 且 $u$ 为单位。乘积 $H(Z)H(\eta/Z)$ 的常数项是 $\sum_i h_i^2\eta^i=J(\eta)=0$。故即使 $v$ 为单位也能从零坐标沿相邻系数递推得到整列为零。这去掉了拼接稿 (29) 中指数的 $-1$。
+
+## 6　只需一部分频率足够密
+
+取 $A$ 为 $N$ 的奇数素因子中任意若干个的乘积，允许 $A=1$。令 $\mathcal S_A$ 为全体 $N$ 次根 $\zeta=\exp(2\pi i j/N)$ 中 $(j,A)=1$ 的那些。记
+$$
+ f=N\prod_{p\mid A}(1-1/p),\quad
+ c=\prod_{p\mid A}\frac{p-2}{p-1},\quad
+ r=\#\{\zeta\in\mathcal S_A:H(\zeta)\ne0\},\quad
+ \kappa=fc-2(f-r).
+$$
+
+**频率估计。** 若 $\kappa&gt;0$，则
+$$
+ q^\kappa\mid
+  \left|\prod_{\zeta\in\mathcal S_A,\ H(\zeta)\ne0} H(\zeta)\right|^2 .
+                                                                    \tag{F}
+$$
+右侧是普通整数。证明同时处理 $\ell\mid N$ 的素幂。固定 $\ell^\beta\parallel q$，写 $N=Lm$，$L$ 是 $\ell$ 的幂，$\ell\nmid m$。在分裂全部 $m$ 次根的无分歧整数扩张环 $\mathcal O$ 中工作，模 $\ell^\beta$。每个 $m$ 次根 $\chi$ 给一个分量 $Z=\chi T$，$T^L=1$，秩为 $L$。这些分量由 $Z^L-\chi^L$ 的中国剩余分解给出。$\eta$ 的剩余值提升到 $m$ 次根 $\eta_0$，则 $(\eta/\eta_0)^L=1\bmod\ell^\beta$，因为剩余为 1 的单位群是 $\ell$ 群。对换 $Z\mapsto\eta/Z$ 将 $\chi$ 分量与 $\eta_0/\chi$ 分量同构。
+
+只保留 $\chi$ 与 $\eta_0/\chi$ 两个指数在 $p\mid A,\ p\ne\ell$ 处都不为 0 的分量。其个数至少是
+$$
+                         m\prod_{p\mid A,\ p\ne\ell}(1-2/p).
+$$
+在一个这样的分量中，特征零下取 $T$ 的全部 $L$ 次根，若 $\ell\mid A$ 则只取本原 $L$ 次根，再只留 $H(\chi T)\ne0$ 的那些。设所留个数为 $r_\chi$，相应非零值之积的赋值为 $b_\chi$。所留根的首一多项式系数在 $\mathcal O$，因选择对该域上的共轭封闭且根是代数整数。由整除得到向此多项式商环的满射。在该商环上乘 $H(\chi T)$ 的行列式正是这些值之积。故模整素幂时原分量上乘 $H$ 的像长度至少 $\beta r_\chi-b_\chi$，这里长度按剩余域大小取对数。此估计直接由 Smith 形得到，不要求 $T^L-1$ 在剩余域中可分。
+
+由 (E) 及对换，两次像长度之和至多 $\beta L$。在保留的全部分量相加。未扣 $H$ 的零点时，每个分量提供 $L$ 或 $2\varphi(L)-L=L(1-2/\ell)$ 的净秩，后一情形只在 $\ell\mid A$ 出现。总贡献至少 $N\prod_{p\mid A}(1-2/p)=fc$，再扣去至多 $2(f-r)$ 即得 $\beta\kappa\le2\sum_\chi b_\chi$。这就证明了 (F)。证明只需在所用 $\ell$ 处有整系数，故下节对分母与该素数互素的投影同样可用。
+
+由 Parseval，$A&gt;1$ 时所有保留根非平凡，$H(\zeta)=2P(\zeta)$。$q$ 为奇数，故
+$$
+          q^\kappa\le(N^2/(4r))^r .                                \tag{G}
+$$
+$A=1$ 时常数根可少一个 2，故右侧至多再乘 4。
+
+**全块长判据。** 非反半本原模板，$N\ge4$。若存在上述 $A$ 满足
+$$
+                   c\ge\tfrac12,\qquad r\ge f(4-2c)/3,              \tag{H}
+$$
+则 $Q_1&gt;1$。设 $N\ge17$，否则已由 §4 排除。若 $Q_1=1$，(D) 给 $q&gt;N^2/4$。确实 $N\le2^{t+1},\ t\ge4$，且 $G\le2^{(M-2)t}$。$M=2,3$ 时 $C,C^*$ 的质因子均限于 2、3。$M=4,\dots,7$ 时 $C_{\max}$ 的最大值分别为 $15,57,133,455$，平方后符合要求。$M\ge8$ 时 $C_{\max}&lt;2^{11M/8}$ 即已足够。
+
+令 $\lambda=\kappa/r\ge1/2$。有 $r/N\ge\lambda$，因为 $f/N\ge c$，置 $z=r/f\le1$ 后用
+$$
+                 c z^2-2z+2-c=(1-z)(2-c-cz)\ge0.
+$$
+又 $4^{\lambda-1}\le\lambda$ 对 $1/2\le\lambda\le1$ 成立，故
+$$
+       \frac{(N^2/4)^\lambda}{N^2/(4r)}
+              =N^{2\lambda-1}4^{1-\lambda}r/N\ge1,
+$$
+与 (G) 矛盾。$A=1$ 时 $r/N\ge2/3$，右端至少 $4/3$，大于 $4^{1/r}$，覆盖了可能的附加因子。判据得证。取 $A$ 为奇数 $N$ 的全部不同素因子之积，即得 §1 的本原频率例子，因为 $3/4\cdot5/6\cdot9/10\cdot11/12&gt;1/2$。
+
+### 6.1　最高阶出现时只需双对数块长
+
+若 $A&gt;1$ 且 $\mathcal S_A$ 中所有频率都出现，写 $\vartheta=f/N$。由 (D)、(G)、$G&lt;2^{11M/4}$ 直接得
+$$
+          \lg Q_1&gt;(M-1/c)\lg N-\frac{15}4M+\frac1c\lg(4\vartheta).
+$$
+特别地，对奇数 $N$ 有 $\Phi_N\nmid H$ 时可取 $A$ 为所有不同素因子的积。此时 $M\gg\log\log N$ 且隐常数足够大即有 $\lg Q_1\gg M\lg N$。更准确地，任意固定 $\epsilon&gt;0$，$M\ge(1+\epsilon)/c$，$N$ 充分大时就有 $\lg Q_1\gg_\epsilon M\lg N$。
+
+给出初等估计以说明量级。以下用自然对数。因
+$$
+ \frac1c\le
+ \prod_{j\ge3}\left(1+\frac1{j(j-2)}\right)
+              \prod_{p\mid A}(1-1/p)^{-1},
+$$
+只需估后一个积。取 $x=\log N$ 充分大，$p&gt;x$ 部分对数至多 $2\log N/(x\log x)$。对 $p\le x$，令 $\delta=1/\log x$，与 $\prod_{p\le x}(1-p^{-1-\delta})^{-1}\le1+1/\delta$ 比较，对数差至多 $\delta\sum_{p\le x}(\log p)/(p-1)=O(1)$。最后一个估计只需对二幂区间 $(2^{j-1},2^j]$ 的素数之积用 $\binom{2^j}{2^{j-1}}\le2^{2^j}$ 上界，每个区间贡献 $O(1)$。所以 $1/c=O(\log\log N)$。再用 $\vartheta\ge c$，即得所述渐近结论。
+
+## 7　两个不同素数的混合幂，分离两组最高频率
+
+以下令 $N=p^a r^b$，$p&gt;r\ge5$ 是素数，$a,b\ge1$。若 $\Phi_N\nmid H$，已由 (H) 排除，故设 $\Phi_N\mid H$。把指标看成模 $p^a$ 与模 $r^b$ 的中国剩余坐标。
+
+对 $s=p$ 或 $s=r$，取 $1\le j&lt;s$，令
+$$
+     u_i=(h_i-h_{i+jN/s})/2\in\{0,\pm1\}.
+$$
+它的频谱恰保留原频谱中阶数的 $s$ 部分最大的那些频率。这些阶按整除成链，故 $u$ 的周期 $e=e_s$ 就是其中最大阶，且本原 $e$ 次频率都出现。特别
+$$
+          e_p=p^a r^k,\quad 0\le k&lt;b,\qquad
+          e_r=r^b p^i,\quad 0\le i&lt;a.
+$$
+周期与 $j$ 无关。$e_p\ge35$。若 $k&gt;0$ 显然。若 $k=0$ 且 $a=1$，原频率只来自阶整除 $p$ 或 $r^b$ 的两组，所以 $h$ 是两个独立实函数之和，与二值及本原性冲突。因此 $k=0$ 时 $e_p\ge p^2$。
+
+令 $Q_u$ 为 $Uy_{i+1}=Vy_i-u_i$ 周期解的真分母。此处 $y$ 仅指该辅助解。由 $y_i=(x_i-x_{i+jN/s})/2$，
+$$
+            Q_u\mid q_0,\qquad Q_u\mid \frac{U^e-V^e}{U^{e/s}-V^{e/s}} .
+                                                                    \tag{I}
+$$
+第一条因为 $D x_{i+jN/s}\equiv \eta^{jN/s}Dx_i\bmod D$，$1-\eta^{jN/s}$ 含因子 $d$，故 $D y_i$ 被 $d\,(N_0,Dx_0)$ 整除。第二条因为 $u$ 的 $e$ 项多项式被 $Z^{e/s}-1$ 整除，代入 $U/V$ 后约分即可。于是 $Q_u$ 的每个素因子 $\ell$ 或者是 $s$，或者模 $\ell$ 的 $U/V$ 阶数中 $s$ 部分恰为 $s^{v_s(N)}$。后者要求 $\ell&gt;s$。
+
+令 $Q&#x27;$ 为 $Q_u$ 剥掉所有整除 $N/e$ 的素因子后的部分。取
+$$
+ c_e=\prod_{v\mid e,\ v\ {\rm prime}}\frac{v-2}{v-1},\qquad
+ \theta_e=\varphi(e)/e .
+$$
+则
+$$
+      \boxed{\quad
+      \frac{Q&#x27;}{(Q&#x27;,CC^*Q_1)}
+         \le\left(\frac{e}{4\theta_e}\right)^{1/c_e} .\quad}       \tag{J}
+$$
+这里没有损失来自平均的 $N/e$ 倍。证明如下。记 $L=N/e$，令 $\bar h$ 为按模 $e$ 同余类平均的模板。因 $(L,Q&#x27;)=1$，在 (E) 中改为 $Z^e=1$ 后可消去 $L^2$，故 $\bar h$ 在 (J) 左侧的模数上仍满足 (E)。这里 $\eta^e=1$ 由 (I) 保证。用 (F) 的局部证明，只取本原 $e$ 次频率，$f=r_{\rm freq}=\varphi(e)$。需核验计费所用的积
+$$
+          \prod_{\zeta\ {\rm primitive}\ e}\frac{H(\zeta)}{2L}
+            =\prod_{\zeta\ {\rm primitive}\ e}\frac{P(\zeta)}L
+$$
+确为普通整数。对 $v^j\mid L$ 的每个素数幂，$e v^j$ 不活跃，故 $\Phi_{ev^j}\mid P$。这些不同因子可以同时取出。每个因子在本原 $e$ 次根上的范数恰为 $v^{\varphi(e)}$。例如先写 $e=v^l e_0$，由
+$$
+      \Phi_{e v^j}(X)
+         =\Phi_{e_0}(X^{v^{l+j}})/\Phi_{e_0}(X^{v^{l+j-1}})
+$$
+在 $\zeta$ 处用导数取商，两个导数参数都遍历本原 $e_0$ 次根且次数相同，乘积绝对值相消。故全部 $L$ 都可消掉。最后 $|\bar h|\le1$，用 Parseval 即得 (J)。
+
+## 8　$M\ge3$ 的闭合
+
+只用 $s=p$。由 (I)，$Q&#x27;=Q_u$。令 $t=\lfloor\log_3(e-1)\rfloor\ge3$。$|y_i|&lt;1/d$，且 $e$ 个值两两不同，因模 $U$ 足以确定 $u_i$ 的三个可能值。两个相同的长度 $t$ 前缀给
+$$
+              Q_u&gt;d U^t/2 .
+$$
+另一方面 $c_e\ge5/8,\ \theta_e\ge24/35$。若 $Q_1=1$，取 $G_u=(Q_u,CC^*)$，(J) 给出
+$$
+    \frac{d U^t}{2G_u}
+      &lt;\left(\frac{35e}{96}\right)^{8/5}
+      \le\left(\frac{35\cdot3^{t+1}}{96}\right)^{8/5}.
+$$
+$U\ge8&gt;3^{8/5}$，故只须验证 $d U^3/(2G_u)&gt;226&gt;(35\cdot81/96)^{8/5}$。
+
+$M\ge36$ 时，用 $d\ge1,\ G_u\le C_{\max}^2&lt;2^{11M/4}$，左端大于 $2^{M/4-1}\ge256$。$3\le M\le35$ 逐重作整数比较，直接用 $C_{\max}^2$ 作上界只剩四组。$Q_u$ 的素因子至少为 $p\ge7$ 且 $U/V$ 在该素数的阶为奇数。枚举四组中的不同等重块对，把 $CC^*$ 中其余素因子全去掉，所得最大可能上界为
+
+|$(M,w)$|$(3,1)$|$(4,2)$|$(5,3)$|$(8,5)$|
+|---|---:|---:|---:|---:|
+|$G_u$ 上界|1|49|361|273493|
+
+全部满足所需不等式，见局部复验程序。这覆盖 $M\ge3$。
+
+## 9　$M=2$ 的熵估计与异素数损失
+
+此时 $U=4,V=3,d=1,\ |CC^*|=1$。反设 $Q_1=1$，则 (J) 左边直接为 $Q&#x27;$。
+
+### 9.1　一次投影的排除条件
+
+设 $\delta$ 是 $u$ 的非零比例，$h_2(x)=-x\lg x-(1-x)\lg(1-x)$，端点按连续值定义。记 $H_*=h_2(\delta)+\delta$。若
+$$
+               Q&#x27;=Q_u,\quad \delta\le c_e,\quad H_*\le2c_e,       \tag{K}
+$$
+则矛盾。证明时令起点在 $e$ 个位置均匀分布。长度 $t$ 的前缀熵至多 $tH_*$，因为单个位置的熵至多 $H_*$，联合熵不超过边际熵之和。令
+$$
+ t=\lfloor \log_4(2Q_u)\rfloor,\qquad z=2Q_u/4^t\in[1,4).
+$$
+整数 $Q_u y_i$ 处在 $(-Q_u,Q_u)$。前缀相同的两点的整数之差被 $4^t$ 整除，故 $t+1$ 前缀一定单射。若 $z\ge2$，则 $\lg e\le(t+1)2c_e$，从而 $Q_u\ge e^{1/c_e}/4$。
+
+若 $1\le z&lt;2$，每个 $t$ 前缀至多对应两点，二点类的条件熵恰为一位。每一对消耗至少 $4^t$ 的整数绝对值和。又由递推及三角不等式 $\sum_i|y_i|\le\delta e$，故落在二点类的概率至多 $2Q_u\delta/4^t=z\delta$。得到
+$$
+ \lg e\le 2c_e t+z\delta,\qquad
+ Q_u\ge \frac z2\,2^{-z\delta/c_e}\,e^{1/c_e}\ge \frac14 e^{1/c_e}.
+$$
+最后一步用 $z\,2^{-z}\ge1/2$ 在 $[1,2]$ 上成立。另一方面 $\theta_e\ge c_e\ge5/8$，且 $\theta_e&gt;4^{c_e-1}$，故这个下界严格超过 (J) 的上界。于是 (K) 确为排除条件。
+
+### 9.2　两个方向中的一个必稀疏
+
+把模板按模 $N/(pr)$ 拆成 $p\times r$ 的小表。由于没有本原 $N$ 次频率，每张表都只有行函数与列函数之和。确实沿两个最高坐标的混合差在所有频率上均为零。二值性迫使每张表至多依赖一个方向。记 $\lambda_p,\lambda_r$ 为分别在该方向上非常数的表的比例，则 $\lambda_p+\lambda_r\le1$。每个方向都可以选一个步数 $j$，使
+$$
+            \delta_s\le\frac{s+1}{2s}\lambda_s \qquad(s=p,r).       \tag{L}
+$$
+因为在一个有 $k$ 个正号的 $s$ 元圈上，对所有非零位移取平均，不同位比例为 $2k(s-k)/(s(s-1))\le(s+1)/(2s)$。
+
+若 $\lambda_s\le1/2$，则 $\delta_s\le3/10$。此时 $H_*\le h_2(3/10)+3/10&lt;5/4\le2c_e$。故只要这一方向不损失素数就已排除。$s=p$ 总不损失。剩余唯一可能为 $s=r$ 比例小、$p\mid Q_{u_r}$。于是
+$$
+               \operatorname{ord}_p(4/3)=r^b,\qquad p\ge2r^b+1 .
+$$
+若 $b=1$，则 $e_p=p^a$，$c_{e_p}\ge5/6$，用 $H_*\le\lg3$ 即满足 (K)。若 $b\ge2$ 且 $r\ge7$，则 $p\ge99$，$2c_{e_p}\ge(5/3)(97/98)&gt;\lg3$，同样排除。故只剩 $r=5,\ b\ge2$，此时 $p\equiv1\bmod50$ 为素数，故 $p\ge101$。
+
+### 9.3　损失的 $p$ 次幂也不够大
+
+在 $p$ 方向若 (K) 失败，因 $\delta_p\le(p+1)/(2p)&lt;c_{e_p}$，必须有
+$$
+ 1+\frac{p+1}{2p}\lambda_p
+ \ \ge\ H_*
+ \ &gt;\ 2c_{e_p}
+ \ \ge\ \frac32\,\frac{p-2}{p-1}.
+$$
+所以 $\lambda_5&lt;(4p-1)/(p^2-1)&lt;4/p$，进而 $\delta_5&lt;12/(5p)$。令 $x=5^b,\ e=e_5=x p^i$。必有 $i\ge1$。若 $i=0$，非零的 $u$ 以 $x$ 为周期，且在每个五元圈上和为 0，故至少有两个非零位，给 $\delta_5\ge2/x&gt;12/(5p)$。
+
+此时使用较粗的单射熵界就够了。$h_2(v)+v\le v\lg(2\exp(1)/v)$，右边在所用区间内递增，故
+$$
+ H_*&lt;\frac{12}{5p}\lg(2.3p),\qquad
+ \lg Q_u&gt;\frac{5p}{6\lg(2.3p)}\lg e-3
+           &gt;\frac{0.7p}{\lg p}\lg e-3 .                           \tag{M}
+$$
+第一步由 $\lg e\le(t+1)H_*$，最后一步用 $\lg p&gt;6.5,\ \lg 2.3&lt;1.21$。
+
+唯一可损失的素数是 $p$。因 $Q_u\mid 4^{xp^i}-3^{xp^i}$，奇素数提幂给
+$$
+ v_p(Q_u)\lg p\le v_p(4^x-3^x)\lg p+i\lg p&lt;2x+i\lg p .
+$$
+又 $1/c_e&lt;1.4$，故由 (J)
+$$
+                    \lg Q_u&lt;2x+i\lg p+1.4\lg e.
+$$
+与 (M) 相比只须核验
+$$
+ \left(\frac{0.7p}{\lg p}-1.4\right)(i\lg p+\lg x)
+                 &gt;2x+i\lg p+3 .
+$$
+两侧之差随 $i\ge1$ 递增，对 $25\le x\le p/2$ 为凹函数。故取 $i=1$ 查两端。$x=25$ 时只需 $0.7p&gt;2.4\lg p+53$。$x=p/2$ 时用 $0.7(2-1/\lg p)&gt;1.29$，只需 $0.29p&gt;3.8\lg p+3$。二者在 $p=101$ 用 $\lg101&lt;6.7$ 即成立，其后差值严格递增。这就处理了可能丢失整个 $p$ 素幂的情形，完成 §1 第 4 条。
+
+## 10　复验范围
+
+从工作区起运行 `py -3.11 fptr-template-short.py` 与 `py -3.11 fptr-template-local.py`。前者是 §4 有限证书。后者的整数常数部分用于 §8，另有 440 个独立固定种子样本及 7 个专取的反半样本作恒等式复查。后 7 个例子的 $q&gt;1$，因而 (E) 的核验并非全部在模 1 上进行。它们只检验代数恒等式，没有拿反半样本证明非反半模板的结构条件。本文没有宣称完成一般 FC6，也没有把这几组计算视为形式化证明。
+
+### fptr-template-short.py
+
+```python
+&quot;&quot;&quot;Independent exact checks of two-block template exclusions; CPython stdlib.&quot;&quot;&quot;
+from functools import lru_cache
+from itertools import product,combinations
+from math import gcd
+
+@lru_cache(None)
+def divisors(n):
+    return tuple(i for i in range(1,n+1) if n%i==0)
+def divmodic(f,g):
+    h=list(f)
+    q=[0]*max(0,len(h)+1-len(g))
+    for i in reversed(range(len(q))):
+        a=q[i]=h[i+len(g)-1]
+        for j,b in enumerate(g):
+            h[i+j]-=a*b
+    return tuple(q),h[:len(g)-1]
+@lru_cache(None)
+def phi(d):
+    f=(-1,)+(0,)*(d-1)+(1,)
+    for u in divisors(d)[:-1]:
+        f,h=divmodic(f,phi(u))
+        assert not any(h)
+    return f
+
+@lru_cache(None)
+def witnesses(n,active):
+    ords=lambda i:n//gcd(n,i)
+    W={}
+    G=set()
+    for d in active:
+        for a in range(1,d):
+            b=(1-a)%d
+            if a==b or b==0:continue
+            if d//gcd(d,a) in active and d//gcd(d,b) in active:
+                W.setdefault(d,[]).append((a,b))
+    S={i for i in range(1,n) if ords(i) in active}
+    for i,j in combinations(S,2):
+        k=(-i-j)%n
+        if k in S and k!=i and k!=j:G.update((i,j,k))
+    return W,len(G)
+
+@lru_cache(None)
+def modulus(d,m,w):
+    U=1&lt;&lt;m;V=3**w
+    f=phi(d)
+    L=sum(v*U**i*V**(len(f)-1-i) for i,v in enumerate(f))
+    l=L
+    while gcd(l,d)&gt;1:
+        l//=gcd(l,d)
+    assert d%(L//l)==0 and (U**d-V**d)%L==0
+    rho=U*pow(V,-1,l)%l
+    return l,tuple(pow(rho,i,l) for i in range(d))
+
+def obstruction(P,W,m,w):
+    # If Q1=1 the common forward difference must be divisible by this.
+    product=1
+    for d,choices in W.items():
+        l,R=modulus(d,m,w)
+        if l==1:continue
+        a=[sum(R[i*j%d] for j,x in enumerate(P) if x)%l for i in range(d)]
+        g=l
+        for i,j in choices:
+            g=gcd(g,a[1]*a[-i]*a[-j])
+        assert gcd(l,product)==1
+        product*=l//g
+    return product
+
+def check(n):
+    stats=[0]*6
+    for bits in range(1,1&lt;&lt;(n-1)):
+        mask=(1&lt;&lt;n)-1
+        arr=[(bits&lt;&lt;i | bits&gt;&gt;(n-i))&amp;mask for i in range(n)]
+        if len(set(arr))!=n or min(arr)!=bits:continue
+        if not n%2 and arr[n//2]==bits^mask:
+            stats[0]+=n;continue
+        if (max(arr)^mask)&lt;bits:continue
+        P=tuple((bits&gt;&gt;i)&amp;1 for i in range(n))
+        active=tuple(d for d in divisors(n)[1:] if any(divmodic(P,phi(d))[1]))
+        W,R=witnesses(n,active)
+        assert sum(len(phi(d))-1 for d in W)&gt;=(4 if n%2 else 2)
+        assert R&gt;=5 or n in (4,5,6,9)
+        stats[1]+=2*n;stats[2]+=1
+        if not R:stats[3]+=1
+        # The strong threshold for R&gt;0 is M &gt;= 25/18 log2 n.
+        m=2
+        while (2**(18*m)&lt;n**25 if R else 2**m&lt;n**10):
+            for w in range(1,m):
+                if 3**w&gt;=2**m:break
+                B=obstruction(P,W,m,w)
+                stats[4]+=1
+                cap=(2**(m-w)-1)*(3**w-2**w)
+                if B&lt;=cap:
+                    print(&#x27;exception&#x27;,n,m,w,bits,B,cap,flush=True)
+                    stats[5]+=1
+            m+=1
+    print(n,*stats,flush=True)
+    assert stats[-1]==0
+
+if __name__==&#x27;__main__&#x27;:
+    print(&#x27;N anti labelled classes no_distinct tests exceptional&#x27;)
+    for n in range(4,17):check(n)
+
+
+```
+
+### fptr-template-local.py
+
+```python
+&quot;&quot;&quot;Numerical side inequalities and independent exact identities for
+fc-aab-templates-check.md. Python 3.11, standard library only.&quot;&quot;&quot;
+from math import gcd
+from itertools import combinations
+from random import Random
+from functools import lru_cache
+
+def F(a):
+    v=0
+    for i,x in enumerate(a):
+        if x:v=3*v+(1&lt;&lt;i)
+    return v
+
+def cap(m,w):
+    return (2**(m-w)-1)*(3**w-2**w)
+
+def constants():
+    assert (81*35)**8 &lt; 96**8*226**5
+    assert 3**5&lt;2**8 and 3**8&lt;8**5
+    assert 23**100 &lt; (10**100)*(2**121)
+    assert 101**2&gt;2**13 and 101**10&lt;2**67
+    for m in range(4,8):
+        assert max(cap(m,w) for w in range(1,m) if 3**w&lt;2**m)**2 &lt; 2**((m-2)*4)
+    exceptions=[]
+    for m in range(3,36):
+        for w in range(1,m):
+            U=2**m;V=3**w
+            if U&lt;=V:break
+            if (U-V)*U**3 &lt;= 2*226*cap(m,w)**2:
+                exceptions.append((m,w))
+    print(&#x27;exceptional clocks:&#x27;,exceptions)
+    assert exceptions==[(3,1),(4,2),(5,3),(8,5)]
+    for m,w in exceptions:
+        U=2**m;V=3**w
+        vals=[]
+        for I in combinations(range(m),w):
+            a=tuple(int(j in I) for j in range(m))
+            vals.append((F(a),F(a[::-1])))
+        @lru_cache(None)
+        def retained(u):
+            prod=1
+            for p in range(2,u+1):
+                if u%p:continue
+                v=p-1
+                while v%2==0:v//=2
+                okay=p&gt;=7 and pow(U,v,p)==pow(V,v,p)
+                while u%p==0:
+                    if okay:prod*=p
+                    u//=p
+                if u==1:break
+            return prod
+        G=max(retained(abs(x-z))*retained(abs(y-t)) for (x,y),(z,t) in combinations(vals,2))
+        print(&#x27;max retained product:&#x27;,m,w,G)
+        assert (U-V)*U**3&gt;2*226*G
+
+def sample():
+    # Exact denominator, the reciprocal template product and phase direction.
+    rng=Random(2367)
+    rows=0;charged=0
+    extra={12:4,16:20,18:54,20:4,26:594,28:4,30:46}
+    for n in range(4,31):
+        times=20 if n&lt;=25 else 0
+        for ix in range(times+int(n in extra)):
+            m=rng.randrange(2,10)
+            w=rng.choice([v for v in range(1,m) if 3**v&lt;2**m])
+            I,J=rng.sample(list(combinations(range(m),w)),2)
+            A=tuple(int(i in I) for i in range(m))
+            B=tuple(int(i in J) for i in range(m))
+            h=[rng.choice((-1,1)) for _ in range(n)]
+            if ix==times:
+                m=2;w=1;A=(1,0);B=(0,1)
+                h=[1 if (extra[n]&gt;&gt;j)&amp;1 else -1 for j in range(n//2)]
+                h=h+[-v for v in h]
+            s=sum((A if z==1 else B for z in h),())
+            U=2**m;V=3**w;D=U**n-V**n;L=D//(U-V)
+            y=F(s);a=[]
+            for x in s:
+                a.append(y)
+                tmp=(3**x)*y+D*x
+                assert tmp%2==0
+                y=tmp//2
+            assert y==a[0]
+            Q1=D//gcd(D,*(sum(z*s[(i+j)%len(s)] for i,z in enumerate(a)) for j in range(len(s))))
+            assert sum(a)*Q1%D==0
+            DX=-sum(U**j*V**(n-j-1)*h[j] for j in range(n))
+            q0=L//gcd(L,DX)
+            C=F(A)-F(B);Cstar=F(A[::-1])-F(B[::-1])
+            q=q0//gcd(q0,C*Cstar*Q1)
+            if ix==times:assert q&gt;1
+            assert 2*F(s)==(F(A)+F(B))*L-C*DX
+            rows+=1
+            if q==1:continue
+            charged+=1
+            eta=V*pow(U,-1,q)%q
+            assert sum(h[i]*pow(eta,i,q) for i in range(n))%q==0
+            for k in range(n):
+                assert sum(h[(j+k)%n]*h[j]*pow(eta,j,q) for j in range(n))%q==0
+    print(&#x27;identity checks:&#x27;,rows,&#x27;nontrivial residual:&#x27;,charged)
+
+if __name__==&#x27;__main__&#x27;:
+    constants()
+    sample()
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">本阶段只对明确非反半二元模板及列出的长宽或频谱条件；固定三块线性界依赖 RE 的非有效输入。不得外推一般 FC6。仍未覆盖涉及因子3的所有低秩混合幂；新增主证明待后续独立复核。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cyclotomic-factors · label-denominators</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-arbitrary-length-one-hundredth-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-arbitrary-length-one-hundredth-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-complete-coarse-block-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-complete-coarse-block-lifting/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-dyadic-length-two-half-periodicity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-dyadic-length-two-half-periodicity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-explicit-elementary-effective-denominator-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-explicit-elementary-effective-denominator-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-slope-shorter-prefix-and-integral-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-slope-shorter-prefix-and-integral-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-third-cyclotomic-sublinear-missing-bits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-third-cyclotomic-sublinear-missing-bits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-half-final-proof/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-half-final-proof/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-binary-template-double-phase-cyclotomic-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-binary-template-double-phase-cyclotomic-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:56:36Z">2026-12-28T04:56:36Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3ce59b693e61c315e3819dc1c0bbe31df3bcacc51ba3215e16709915512b562e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
