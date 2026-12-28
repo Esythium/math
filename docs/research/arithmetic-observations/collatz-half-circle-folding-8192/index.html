@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Half-circle folding and a large-denominator exclusion through length 8192 · Esythium</title>
+<meta name="description" content="Current 对二幂字长 $n=2m$，若遗漏分母 $q\ge2^m$，则至少存在一枚 $p\mid q$ 的半圈射影周期满足 $128\le d_p\le m/64$。故所有二幂字长 $n\le8192$ 都有 $q&lt;2^{n/2}$。证明将短射影周期转化为等重块的起伏翻转结构，用两个真实方向的日差分母、反周期相关和有限素数证书限…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Half-circle folding and a large-denominator exclusion through length 8192</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:29:57Z">2026-12-28T01:29:57Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对二幂字长 $n=2m$，若遗漏分母 $q\ge2^m$，则至少存在一枚 $p\mid q$ 的半圈射影周期满足 $128\le d_p\le m/64$。故所有二幂字长 $n\le8192$ 都有 $q&lt;2^{n/2}$。证明将短射影周期转化为等重块的起伏翻转结构，用两个真实方向的日差分母、反周期相关和有限素数证书限制遗漏因子。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日字 $s$，总日数 $n=2m$ 为二幂，重 $K&gt;0$，$D=2^n-3^K&gt;0$。正有理周期解满足 $2y_{i+1}=3^{s_i}y_i+s_i$。$Q$ 是每日共同最简分母，$Q_0$ 是总和分母，$Q_1$ 是总和与所有单标签和分母的最小公倍数，$q=Q/Q_1$。反向字加星号。对每枚 $p\mid q$，$d_p$ 为半圈相位差的最短射影周期。此前短射影周期研究的整批输入为 $d_p\mid m,d_p\ge2$，且若 $q\ge2^m$，则至少有一枚 $d_p\le m/64$。使用此前正反向截距及总和分母公式。 第 1 节从射影周期进入折叠使用 (2) 的小指数限制；第 2–4 节也可独立应用于已给定的折叠结构。第 5 节的素性与因子完整性由附录严格验证。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　从射影周期到整数折叠
+
+当 $m=1$ 时唯一可能是 $10$ 的旋转，$Q=1$。以下设 $m\ge2$。取 $c_0=1,\ 2c_{i+1}=3^{s_i}c_i\bmod D$。令 $u_i=c_i-c_{i+m}$，$e_i=s_i-s_{i+m}$。二者均以 $m$ 为反周期。$p\mid q$ 时，$d_p$ 是使 $u_{i+d_p}=\lambda u_i\bmod p$ 对一切 $i$ 成立的最小正整数，其中 $\lambda\ne0$。由短射影周期研究，$d_p\mid m$，$d_p\ge2$，且 $q\ge2^m$ 时至少有一枚 $d_p\le m/64$。
+
+取 $d=d_p&lt;m,\ t=m/d$，暂设
+$$
+ p\nmid 3^j\pm1\qquad(1\le j\le d). \tag{2}
+$$
+由短射影周期研究，可以把原点定在一处错位 $e_0\ne0$，使全部块起点 $\beta_{jd}=c_{jd}/c_{jd+m}$ 相同且等于 $\pm1$。正号会迫使 $p\mid 3^a+1$，$0\le a\le d$，故为负号。于是 $u_{jd}=2c_{jd}$，$3^{w_j}=2^d\lambda\bmod p$，其中 $w_j$ 为第 $j$ 块的重量。由 (2)，各块等重，记为 $w$。置
+$$
+ U=2^d,\qquad V=3^w,\qquad B=U-V&gt;0,\qquad D_\pm=U^t\pm V^t .
+$$
+这里 $K=2tw,\ D=D_+D_-$，$p\mid D_+$，且 $\lambda$ 模 $p$ 的阶恰好为 $2t$。
+
+将第 $j$ 块和第 $j+t$ 块并列。$a_{j,r},b_{j,r}$ 分别为两列的前 $r$ 位重量。错位位置与 $j$ 无关。在错位 $r$，同稿 §3 的保持或倒置关系给出
+$$
+ \beta_{jd+r}=-3^{a_{j,r}-b_{j,r}},\qquad
+ \beta_{(j+1)d+r}=\beta_{jd+r}^{e_{(j+1)d+r}/e_{jd+r}}.
+$$
+两边指数逐项绝对值不超过 $d$，(2) 保证 $\operatorname{ord}_p3&gt;2d$ 或为大于 $d$ 的奇数。后一种情形仍须注意差的范围。两个前缀差同奇偶，因为经历的错位数相同。故两指数之差为偶数，绝对值至多 $2d$，仍只能为零。因此前缀差作为整数，旋转一块时按相应符号保持或取负。
+
+在两错位之间，前缀差不变。每个同位日 $u_i\ne0$，因为其消失会给出 $3^{a-b}=-1$，与 (2) 矛盾。因此同位日的共同字位由 $u_{i+1}/u_i$ 唯一决定，逐块相同。每当差离开零至首次回零，两列相对原块的次序只能整体保持或整体交换，因为相邻错位之间的非零差同时决定了前后两步所用的符号。
+
+得到如下**折叠结构**。有一对固定长 $d$、重 $w$ 的块 $X,Y$，使两列前缀重量差从零出发，非负并最终回零。每个离零再首次回零的区段称为一次起伏，共有 $L\ge1$ 次。取 $X$ 为每次起伏中先上行的一列。第 $j$ 对块在第 $\ell$ 次起伏上按符号 $h_{\ell,j}=\pm1$ 选择是否交换两列，$h_{\ell,j+t}=-h_{\ell,j}$。在零高度的同位日两列都取固定字位。这里 $2L\le d$。下文只要有这种折叠结构就可以应用，无须先从射影周期得到它。
+
+## 2　半圈日差的真实分母
+
+对长度 $b$、重 $k$ 的一段 $Z$，写 $F_Z$ 为仿射截距，即 $2^b y_{\rm end}=3^k y_{\rm start}+F_Z$。明确地
+$$
+ F_Z=\sum_{j=0}^{k-1}2^{i_j}3^{k-1-j}
+$$
+其中 $i_j$ 按顺序记各 1 的位置，从零编号。两个同长同重字若在第 $a$ 位首次不同，截距之差恰含 $2^a$。这是因为更早各项相同，首个差异贡献为 $2^a$ 乘奇数，更晚项均含 $2^{a+1}$。
+
+记第 $j$ 块为 $Z_j$，$Y_j=y_{jd}$，$x_j=Y_j-Y_{j+t}$，$H=F_X+F_Y$。每个区段等长等重，故截距拼接式逐段给出
+$$
+ F_{Z_j}+F_{Z_{j+t}}=H,\qquad
+ F_{Z_j}-F_{Z_{j+t}}=\sum_{\ell=1}^{L} C_\ell h_{\ell,j}=:f_j. \tag{3}
+$$
+$C_\ell$ 是第 $\ell$ 段两截距之差乘上前段的 2 幂及后段的 3 幂，非零。于是
+$$
+ Y_j+Y_{j+t}=H/B,\qquad
+ Ux_{j+1}=Vx_j+f_j,\quad x_{j+t}=-x_j.
+$$
+第一式用两列和满足的收缩仿射递推及周期性。第二式给
+$$
+ -D_+x_0=\sum_{j=0}^{t-1}U^j V^{t-1-j} f_j .
+ \tag{4}
+$$
+设 $N$ 是 $x_0$ 的最简分母，$C=B/(B,H)$。因为 $N\mid D_+$，$C\mid B\mid D_-$，两者互素且均为奇数，又 $Q$ 为奇数，故
+$$
+ Q=CN,\qquad Q^*=C^*N^* .
+$$
+这里反向在块边界切开，$(C^*,N^*)$ 是在反向字上同样定义的两个分母。
+
+由两块结构与定向搜索研究的 $Q_0=D/(D,F_s F_{s^*})$，逐素数比较赋值得
+$$
+ q\mid Q/Q_0\mid (Q,F_{s^*}),\qquad
+ q_+:=(q,D_+)\mid D_+/N^*,\quad q_-:=(q,D_-)\mid B . \tag{5}
+$$
+特别地 $Q_0=1$ 时 $NN^*\mid D_+$。由此可见反向日差分母的下界为何能控制正向遗漏。
+
+## 3　两种后继的整数间距
+
+**命题。** 对任一上述折叠字，$t\ge2$ 时，
+$$
+ \boxed{\qquad \frac UV\le
+ \left(1+\frac{N}{3(t-1)}\right)^L,\qquad
+ \frac UV\le\left(1+\frac{N^*}{3(t-1)}\right)^L .\qquad}\tag{6}
+$$
+此外，若 $N&gt;1$ 或 $N^*&gt;1$，其每个素因子都满足
+$$
+ p\equiv1\bmod 2t\gcd(d,w).
+ \tag{7}
+$$
+
+**证明。** 把一个块切为 $L$ 段，每段含一次完整起伏和若干相邻的零高度同位日，且两列各段的长度 $b$、重量 $k$ 相同。两种次序给出一对不同的子字 $P,R$，置
+$$
+ A=2^b,\qquad W=3^k,\qquad \delta=|F_P-F_R|&gt;0 .
+$$
+段始两日之差记为 $x$，段末差记为 $x&#x27;$，则 $Ax&#x27;=Wx\pm\delta$。各段边界上的日差分母都是 $N$。这是因为分母本来就整除 $Q$、与 6 互素，而该递推在两个方向都不改变 2、3 以外的分母。
+
+在同一段始考察 $2t$ 个相隔 $d$ 日的位置，$Nx$ 为整数，且模 $A$ 只可能在两类中，因为 $W$ 可逆。它们两两不同。事实上该段始的两日之和由固定的仿射和递推求得，与块号无关。两个差若相同，就有两个不同日期的日值相同。因 $y_i\equiv s_i\bmod2$，相同日值决定相同的所有后续字位，与本原性矛盾。按折叠构造，非空起伏和反号延拓已排除 $m$ 为周期，$2m$ 是 2 的幂，故任意这样生成的字都本原。
+
+记这些位置中 $|Nx|$ 的最大值为 $M$，下一边界相应最大值为 $M&#x27;$。至少一类有 $t$ 个不同整数，故
+$$
+ 2M\ge(t-1)A,\qquad
+ \frac{AM&#x27;}{WM}\le1+\frac{N\delta}{WM}
+ \le1+\frac{2N\delta}{(t-1)AW}.
+$$
+同长同重时截距最大和最小分别在 1 全部靠后、全部靠前时取得，故
+$$
+ \delta\le(2^{b-k}-1)(3^k-2^k),\qquad
+ \frac{2\delta}{AW}&lt;2(2^{-k}-3^{-k})\le1/3 .
+$$
+最后一步对 $k=1,2$ 直接核对，对 $k\ge3$ 用 $2^{1-k}\le1/4$。沿 $L$ 段相乘，各 $M$ 抵消，得第一式。反向把各段倒过来仍是两种次序，沿反向重复即得第二式。最后 $p\mid D_+$ 时 $(V/U)^t=-1\bmod p$，因 $t$ 为二幂，$V/U$ 的阶为 $2t$。它是 $3^{w/g}/2^{d/g}$ 的 $g=\gcd(d,w)$ 次幂，$g$ 也是二幂，故后者的阶恰为 $2tg$。证毕。
+
+该命题还有一个直接的字面版本。若已知 $N^*\le J$，在每段始仅有两种模 $A$ 的选择，故反向差的实数范围和 $J$ 同时限制了同一段的可用状态数。式 (6) 将不同段长的这些限制相乘，不要求任何一段本身是收缩映射。
+
+## 4　排除负号分母的大部分素因子
+
+**命题。** $t\ge2$ 时，折叠字中每个 $p\mid q_-$ 必须满足
+$$
+ p\equiv1\bmod4t\qquad\text{或}\qquad p\equiv-1\bmod2t.
+ \tag{8}
+$$
+
+**证明。** 在 $\mathbb F_p$ 上，$p\mid B$，故 $c_{jd}=1$ 对所有 $j$ 成立。写
+$$
+ E(X)=\sum_{i&lt;m} e_i X^i,\qquad G(X)=\sum_{i&lt;m} u_i X^i,\qquad
+ H_\ell(Z)=\sum_{j&lt;t}h_{\ell,j}Z^j .
+$$
+按块内余位 $0\le r&lt;d$ 将 $E$ 写为 $\sum_r X^r E_r(X^d)$，$G$ 同理。在第 $\ell$ 次起伏中的错位，$E_r$ 为 $\pm H_\ell$。在该起伏开始的第一个错位之后一日，$G_{r+1}$ 为 $H_\ell$ 乘非零常数，因为此前两列前缀重量相同，该日才首次相差 1。这个余位仍在块内。实际所有同位日对 $E_r$ 都给零，$G_r$ 则也可能在起伏内部的同位日非零。
+
+单标签的两个相隔 $m$ 的偏移相减，用 $Qy_i\equiv Qy_0 c_i\bmod Q$ 且 $Qy_0$ 为单位，给出
+$$
+ \sum_{i&lt;m} u_i e_{i+j}=0\bmod p\quad(\forall j).
+$$
+即在任意 $\theta^m=-1$ 上
+$$
+ E(\theta)G(\theta^{-1})=0.\tag{9}
+$$
+记 $\xi=\theta^d$。若
+$$
+ [\mathbb F_p(\theta):\mathbb F_p(\xi)]=d,\tag{10}
+$$
+则 $1,\theta,\ldots,\theta^{d-1}$ 在小域上线性无关，取逆元也一样。于是 $E(\theta)=0$ 会使所有 $H_\ell(\xi)=0$，$G(\theta^{-1})=0$ 会使所有 $H_\ell(\xi^{-1})=0$。因 $\theta$ 的阶恒为 $2m$，$\xi$ 的阶恒为 $2t$，(10) 若在一点成立就处处成立。此时 (9) 迫使
+$$
+ H_\ell(Z)H_\ell(Z^{-1})=0\bmod (Z^t+1)
+$$
+对任取的一次起伏成立，因为所有 $t$ 个根都能取到且互异。但左边在该商环的常数项是 $\sum_j h_{\ell,j}^2=t\ne0\bmod p$，矛盾。
+
+最后，(10) 左边为 $\operatorname{ord}_{2m}(p)/\operatorname{ord}_{2t}(p)$。设 $2t=2^a$。$p\equiv1\bmod4$ 时，若 $v_2(p-1)\le a$，模数从 $2^a$ 每次翻倍都使阶翻倍。$p\equiv-1\bmod4$ 时，若 $v_2(p+1)&lt;a$，同样成立。这两点直接由 $v_2(p^{2^i}-1)=v_2(p-1)+v_2(p+1)+i-1$（$i\ge1$）得出。因此不满足 (8) 必使 (10) 成立。证毕。
+
+## 5　核验 $d\le64,\ t\ge64$ 并证明 (1)
+
+先核对从射影周期转入折叠所需的 (2)。即使还不知道 (2)，短射影周期研究也给出某个 $0\le w\le d$ 使 $\lambda=\pm3^w/2^d\bmod p$。在正号切口情形用该处后一位，负号切口直接在切口取值。因为 $\lambda^t=-1$ 且 $t$ 偶，必有 $(3^w/2^d)^t=-1$，$p\equiv1\bmod 2t$。若 (2) 不成立，令 $A$ 为相应 $3^j\pm1$ 的奇数部分，则 $2t&lt;p\le A$。下表对 $1\le j\le d$、两个符号、$0\le w\le d$ 和所有满足 $64\le t&lt;A/2$ 的二幂检查
+$$
+ \gcd(A,1+(3^w/2^d)^t)=1 .
+$$
+模 $A$ 取值，所有最大公因数确为 1。故进入第 1 节的折叠结构。
+
+|$d$|最大公因数次数|$w_{\max}=\max\{w:3^w&lt;2^d\}$|$p\mid B$ 且 $p\equiv1\bmod256$ 或 $p\equiv-1\bmod128$ 的 $(w,p)$|
+|---:|---:|---:|---|
+|2|0|1|无|
+|4|0|2|无|
+|8|135|5|无|
+|16|3349|10|无|
+|32|38511|20|无|
+|64|360295|40|$(40,769)$，仅一次|
+
+对各行分别用整数幂核对
+$$
+ 2^d\cdot189^{d/2}&gt;3^{w_{\max}}\cdot190^{d/2}.
+$$
+因此 $U/V&gt;(1+1/(3(t-1)))^L$，(6) 给 $N^*&gt;1$。按 (8) 及表末列，除 $d=64,\ w=40,\ t=64$ 外，$q_-=1$。于是 (5)、(7) 给
+$$
+ q\le\frac{D_+}{2t+1}&lt;2^m.
+$$
+例外行 $q_-\mid769$，当 $t\ge128$ 时 (8) 已排除 769。$t=64$ 时，(7) 要求 $N^*$ 的素因子为 $1\bmod1024$。首个大于 1 的该类整数 $1025=5\cdot205$ 合成，故 $N^*\ge2049$。于是 $q\le769D_+/2049&lt;2^m$，仍然矛盾。
+
+因此任一 $d_p\le m/64$ 若 $d_p\le64$ 就给出 $q&lt;2^m$。合并第 1 节引用的整批结论即得 (1)。特别地，对于 $n\le8192$，有 $m/64\le64$，不存在 (1) 右端的周期。
+
+**复算入口。** 整数证书验证程序与证书数据均见本篇附录。用 Python 3.11 执行，无第三方包。证书中保存每个 $B$ 的素因数表和递归素性证据。按递增次序，对候选 $p$ 先确认 $p-1$ 的各因子已证素数，乘积确为 $p-1$，再验证一个单位模 $p$ 的阶恰等于 $p-1$。这使模 $p$ 的所有非零类均为单位，足证素性。全部 280 个所需素数含初始值 2 均经核验。核验仅依赖证书数据和整数比较。
+
+
+## 1　从相位到整块
+
+给定 $p\mid q$，在 $\mathbb F_p$ 中记 $c_0=1$，$2c_{i+1}=3^{s_i}c_i$，$u_i=c_i-c_{i+m}$，$e_i=s_i-s_{i+m}$，$\beta_i=c_i/c_{i+m}$。$u$ 不恒零，否则相邻比还原字位，字以 $m$ 为周期。在真射影周期 $d=d_p&lt;m$ 上有 $u_{i+d}=\lambda u_i$，$\lambda^t=-1$，$t=m/d$ 为偶二幂。
+
+**切口。** 若 $e_i=0$，则 $u_{i+1}$ 是 $u_i/2$ 或 $3u_i/2$。反过来若 $e_i\ne0$，$u_{i+1}$ 与这两个候选的差各为带符号的非零相位。因而 $|e_i|$ 以 $d$ 为周期。错位时由 $u_i,u_{i+1}$ 分离出使用两种倍率的有符号相位，旋转 $d$ 日后各乘 $\lambda$。记 $\epsilon_i=e_{i+d}/e_i$，则 $\beta_{i+d}=\beta_i^{\epsilon_i}$。在当前错位之后直到下一错位开始，$\beta_{i+1}=3^{e_i}\beta_i$ 保持该关系。若所有错位的 $\epsilon_i$ 同号，移 $td=m$ 日后 $e_i$ 不变，违背反号。故可在符号变化后的首个错位切开，此处 $\beta_i=\pm1$，以后每个块起点都是同一符号。
+
+**正号及负号。** 若切口为正号，$u_{jd+1}=e_{jd}c_{jd}$，由此 $2^d\lambda=\epsilon_{jd}3^{w_j}$，其中 $w_j$ 是该块重量。沿前 $t$ 项乘积 $\prod_{j&lt;t}\epsilon_{jd}=-1$，因为 $t$ 偶，两个符号均有出现。取相反符号的一对，得到 $3^{|w_j-w_k|}=-1$，差为零也不可能。负号则有 $u_{jd}=2c_{jd}$，给出 $2^d\lambda=3^{w_j}$。原稿 (2) 于是排除正号并保证所有块等重 $w$。全字正时钟给 $U=2^d&gt;3^w=V$。$\lambda=V/U$ 的阶为 $2t$，故 $p\mid D_+=U^t+V^t$。
+
+**把模数结论提升回字。** 在错位列，两个块的前缀重量差同奇偶，来自已过错位次数的奇偶性。把符号翻转也算在内，两指数差是绝对值至多 $2d$ 的偶数。若为非零的 $\pm2j$，由 $3^{2j}=1$ 立即得 $3^j=\pm1$，$1\le j\le d$，同 (2) 矛盾。故保持或取负的关系在整数上成立。在同位列，$u_i=0$ 会给出 $3^{a-b}=-1$，亦不可能。从 $u_{i+1}/u_i$ 唯一恢复同位字位。离开零高度至再次回零之间，每个非零前缀差都同时约束相邻两次错位采用的方向，所以一次完整起伏内的两列只能整体交换。这就给出独立的起伏符号表。每次起伏有至少两个错位，故 $2L\le d$。
+
+## 2　和、差及两个方向的分母
+
+$F_{PR}=3^{|R|_1}F_P+2^{|P|}F_R$。交换同长同重的两段不会改变其他段截距的系数，故 (3) 成立，且改变一个符号改变该块截距的量为 $\pm C_\ell$。相同长度和重量的不同字在首个错位 $a$ 处的截距差恰有 2 进赋值 $a$。此前权数相同，首差项只含这一份 2 幂，往后每项都多含至少一次 2。故 $C_\ell\ne0$。
+
+在块边界，$Y_j+Y_{j+t}$ 是递推 $U z&#x27;=Vz+H$ 的唯一周期解 $H/B$，$B=U-V$。差 $x_j$ 满足 $Ux_{j+1}=Vx_j+f_j$，$x_{j+t}=-x_j$。迭代给 $-D_+x_0=\sum_{j&lt;t}U^jV^{t-1-j}f_j$，(4) 的负号正确。$(D_+,D_-)=1$，两者均奇。若和的分母为 $C\mid B$，差的分母为 $N\mid D_+$，则 $C,N\mid Q$，而 $2Y_0$ 的分母整除 $CN$。$Q$ 奇，故正好 $Q=CN$。反向从块边界读取也有同样分解。
+
+为检查 (5)，任取 $p\mid D$，记 $a=v_p(D)$、$b=v_p(F_s)$、$c=v_p(F_{s^*})$。则
+$$
+ v_p(Q)=(a-b)_+,\qquad
+ v_p(Q_0)=(a-b-c)_+,\qquad
+ v_p(Q/Q_0)=\min\{(a-b)_+,c\}.
+$$
+即 $Q/Q_0=(Q,F_{s^*})$。在 $D_+$ 上，$a-v_p(N^*)=\min(a,c)$，故 $q_+\mid D_+/N^*$。在 $D_-$ 上，$q_-\mid C\mid B$。本式也给 $NN^*\mid D_+Q_0$，是第 6、7 节的共同输入。
+
+## 3　两种后继的间距
+
+任一段边界的差 $x$ 满足 $Ax&#x27;=Wx\pm\delta$，$A=2^b,\ W=3^k$，$\delta&gt;0$。所有边界上差的分母互相相同，因为它们都与 6 互素且递推双向保持其余素数上的分母。虽然日值之和随段内位置改变，在每个固定段始它仍与块号无关。因此 $2t$ 个 $Nx$ 互异。若重复，则同一列的两个日值相同，奇偶性决定所有后继，违背本原性。折叠结构中原字不可能有周期 $m$，二幂总长也就保证了本原性。
+
+模 $A$ 有 $WNx\equiv\pm N\delta$，故至多两类。至少一类有 $t$ 个值，即使两类相同也不影响结论。这给 $2M\ge(t-1)A$。再由 $AM&#x27;\le WM+N\delta$ 和
+$$
+ \frac{2\delta}{AW}\le 2(1-2^{k-b})(2^{-k}-3^{-k})&lt;1/3
+$$
+得到 (6)。严格号来自每段 $1\le k&lt;b$，$k=1$ 时最后因子达到边界而第一因子仍严格小于 1。循环相乘使 $M$ 抵消。反向须倒转段的次序及段内字位，仍属同一二选一递推。对任意 $p\mid D_+$，$V/U$ 的阶为 $2t$。令 $g=\gcd(d,w)$，它为二幂，$3^{w/g}/2^{d/g}$ 的阶除以其与 $g$ 的公因子等于 $2t$，所以阶恰为 $2tg$，从而 (7) 成立。
+
+## 4　负号部分的剩余类限制
+
+$p\mid q_-$ 时 $p\mid B$，每块起点 $c_{jd}=1$。错位 $r$ 对应 $E_r=\pm H_\ell$。在第 $\ell$ 次起伏的第一个错位之后一日，先前前缀等重，两列相位之差是一个非零常数乘 $h_{\ell,j}$，因此 $G_{r+1}$ 也读到同一行。该处仍在块内，因为还须有另一个错位回到零。这里不需要假定起伏内所有字位都错位。
+
+两个标签的偏移相差 $m$，相减得 $\sum_{i&lt;m}u_i e_{i+j}=0\bmod p$。在 $X^m=-1$ 的商环中 $E(X)G(X^{-1})$ 的 $X^j$ 系数恰为这个和，越界项的符号由反周期给出。因而有 (9)。若扩域相对次数为 $d$，两个方向分别以 $\theta$、$\theta^{-1}$ 为生成元拆成 $d$ 项。于是每个 $\xi$ 都会迫使全体 $H_\ell(\xi)$ 为零或全体 $H_\ell(\xi^{-1})$ 为零。$X^m+1$ 与 $Z^t+1$ 在奇特征下均无重根，映射 $\theta\mapsto\theta^d$ 遍历后者全部根。这会使 $H_\ell(Z)H_\ell(Z^{-1})$ 在 $Z^t=-1$ 的商环中为零，但其常数项 $t$ 在奇特征下非零。
+
+检验次数比时写 $2t=2^a$，$a\ge2$。若 $p=1\bmod4$，由 $v_2(p^{2^i}-1)=v_2(p-1)+i$ 可知，$v_2(p-1)\le a$ 时从 $2^a$ 起阶逐层翻倍。若 $p=-1\bmod4$，对 $i\ge1$ 用 $v_2(p^{2^i}-1)=v_2(p+1)+i$，此时要 $v_2(p+1)&lt;a$ 才能保证从这一层起翻倍。两处端点差一是必要的。次数字段取反正是 (8)，不漏 $t=2$。
+
+## 5　原稿有限证书和门槛
+
+CPython 3.11 下开启断言的整数核验已通过。前者读取 素性与分解证书。按已验证素数的递增链，分解 $p-1$ 并证明某个单位的阶为 $p-1$，即能推出 $p$ 为素数。初值 2 单列。使用前必须检查分解乘积、因数均已证明，以及对每个不同素因子的降阶检验。脚本三项俱全，连同 2 共验证 280 个素数。素性检查只依赖所列完整分解及阶证书。
+
+对 (2) 的独立复算见下文第 9 节的代码。改为先算 $2^{-64d}$ 和 $3^{64}$，按 $w$ 递推得到各列，再按 $t$ 翻倍平方。$A$ 为 $3^j\pm1$ 的奇数部分。$2t&lt;p\le A$，故 $2t=A$ 不必检查，$A=1$ 的空列也无需单独模逆。对 $d=2,4,8,16,32,64$ 得到原表的 $0,0,135,3349,38511,360295$ 次，均无例外。$w_{\max}$ 取值 $1,2,5,10,20,40$，以 $L\le d/2$ 代入 $(190/189)^L$ 的严格比较也成立。于是 $N^*&gt;1$，每个素因子至少 $2t+1$。
+
+$B$ 中符合 (8) 的素因子只能有 $d=64,w=40$ 的一次 769。$t\ge128$ 时 $769$ 不再满足 (8)。$t=64$ 时由 (7) 得 $N^*$ 的素因子为 $1\bmod1024$，排除 $1025=5\cdot205$ 后至少为 2049。由 $2\cdot769&lt;2049$ 即得结论。这一证明结合前稿的整批界给出原稿 (1)，第 9 节还将 $128$ 提高到 $256$。
+
+可复算附录（Python 3.11 标准库，开启断言）。素性和 B 分解的证书直接作为整数数据嵌入，不需要外部文件。
+
+```python
+&quot;&quot;&quot;Verify the finite arithmetic in fc-wide.md. Run with Python 3.11 without -O.&quot;&quot;&quot;
+import math, json
+if not __debug__:
+    raise RuntimeError(&quot;Run without -O&quot;)
+cert = json.loads(&#x27;{&quot;blocks&quot;:{&quot;1&quot;:[],&quot;7&quot;:[7],&quot;13&quot;:[13],&quot;175&quot;:[5,5,7],&quot;229&quot;:[229],&quot;247&quot;:[13,19],&quot;253&quot;:[11,23],&quot;6487&quot;:[13,499],&quot;45853&quot;:[45853],&quot;58975&quot;:[5,5,7,337],&quot;63349&quot;:[11,13,443],&quot;64807&quot;:[229,283],&quot;65293&quot;:[65293],&quot;65455&quot;:[5,13,19,53],&quot;65509&quot;:[109,601],&quot;65527&quot;:[7,11,23,37],&quot;65533&quot;:[13,71,71],&quot;808182895&quot;:[5,13,499,24917],&quot;3132705829&quot;:[11,431,660769],&quot;3907546807&quot;:[31,2749,45853],&quot;4165827133&quot;:[13,12479,25679],&quot;4251920575&quot;:[5,5,7,17,337,4241],&quot;4280618389&quot;:[23,47,3959869],&quot;4290184327&quot;:[11,13,443,67723],&quot;4293372973&quot;:[4293372973],&quot;4294435855&quot;:[5,29,229,283,457],&quot;4294790149&quot;:[13,16007,20639],&quot;4294908247&quot;:[7,9397,65293],&quot;4294947613&quot;:[11,390449783],&quot;4294960735&quot;:[5,13,19,53,65617],&quot;4294965109&quot;:[181,23729089],&quot;4294966567&quot;:[109,601,65563],&quot;4294967053&quot;:[13,83,107,37201],&quot;4294967215&quot;:[5,7,11,23,37,13109],&quot;4294967269&quot;:[277,433,35809],&quot;4294967287&quot;:[13,71,71,65539],&quot;4294967293&quot;:[9241,464773],&quot;6289078614652622815&quot;:[5,13,499,769,24917,10119313],&quot;14394188920690575349&quot;:[71,109,1859954635054991],&quot;17095892356036559527&quot;:[7,11,431,11131,70039,660769],&quot;17996460167818554253&quot;:[13,13,131,812884961733527],&quot;18296649438412552495&quot;:[5,31,2749,45853,936477557],&quot;18396712528610551909&quot;:[18396712528610551909],&quot;18430066892009885047&quot;:[13,19,907,12479,25679,256723],&quot;18441185013142996093&quot;:[11,433,1278817,3027609383],&quot;18444891053520699775&quot;:[5,5,7,17,337,4241,4338014017],&quot;18446126400313267669&quot;:[13,829,19962073,85743589],&quot;18446538182577456967&quot;:[23,47,32713,131731,3959869],&quot;18446675443332186733&quot;:[167,313,39107,9024077089],&quot;18446721196917096655&quot;:[5,11,13,443,67723,859950053],&quot;18446736448112066629&quot;:[1909490411,9660554639],&quot;18446741531843723287&quot;:[7,7,37,2369863,4293372973],&quot;18446743226420942173&quot;:[13,19763,2225747,32258761],&quot;18446743791280015135&quot;:[5,29,229,283,457,4295498737],&quot;18446743979566372789&quot;:[11,1676976725415124799],&quot;18446744042328492007&quot;:[13,79,16007,20639,54368917],&quot;18446744063249198413&quot;:[59,191,1636945963550377],&quot;18446744070222767215&quot;:[5,7,3221,9397,65293,266689],&quot;18446744072547290149&quot;:[13,23,61694796229255151],&quot;18446744073322131127&quot;:[11,397,1801,6007,390449783],&quot;18446744073580411453&quot;:[12037,17989,85191142021],&quot;18446744073666504895&quot;:[5,13,17,19,53,97,65617,2604593],&quot;18446744073695202709&quot;:[3251,27817,99181,2056667],&quot;18446744073704768647&quot;:[7,181,1447,424027,23729089],&quot;18446744073707957293&quot;:[11,13,128998210305650051],&quot;18446744073709020175&quot;:[5,5,109,601,65563,171798721],&quot;18446744073709374469&quot;:[541,34097493666745609],&quot;18446744073709492567&quot;:[13,83,107,37201,4294967539],&quot;18446744073709531933&quot;:[419,733,60062267640779],&quot;18446744073709545055&quot;:[5,7,11,23,37,13109,4294967377],&quot;18446744073709549429&quot;:[13,47,149603,201807921613],&quot;18446744073709550887&quot;:[31,43,277,433,35809,3222031],&quot;18446744073709551373&quot;:[8004911,2304428378243],&quot;18446744073709551535&quot;:[5,13,71,71,9629,65539,89209],&quot;18446744073709551589&quot;:[11,13177,127265442359687],&quot;18446744073709551607&quot;:[7,9241,464773,613566757],&quot;18446744073709551613&quot;:[13,3889,364870227143809]},&quot;proofs&quot;:{&quot;3&quot;:[2,[2]],&quot;5&quot;:[2,[2,2]],&quot;7&quot;:[3,[2,3]],&quot;11&quot;:[2,[2,5]],&quot;13&quot;:[2,[2,2,3]],&quot;17&quot;:[3,[2,2,2,2]],&quot;19&quot;:[2,[2,3,3]],&quot;23&quot;:[5,[2,11]],&quot;29&quot;:[2,[2,2,7]],&quot;31&quot;:[3,[2,3,5]],&quot;37&quot;:[2,[2,2,3,3]],&quot;41&quot;:[6,[2,2,2,5]],&quot;43&quot;:[3,[2,3,7]],&quot;47&quot;:[5,[2,23]],&quot;53&quot;:[2,[2,2,13]],&quot;59&quot;:[2,[2,29]],&quot;61&quot;:[2,[2,2,3,5]],&quot;67&quot;:[2,[2,3,11]],&quot;71&quot;:[7,[2,5,7]],&quot;73&quot;:[5,[2,2,2,3,3]],&quot;79&quot;:[3,[2,3,13]],&quot;83&quot;:[2,[2,41]],&quot;89&quot;:[3,[2,2,2,11]],&quot;97&quot;:[5,[2,2,2,2,2,3]],&quot;101&quot;:[2,[2,2,5,5]],&quot;103&quot;:[5,[2,3,17]],&quot;107&quot;:[2,[2,53]],&quot;109&quot;:[6,[2,2,3,3,3]],&quot;113&quot;:[3,[2,2,2,2,7]],&quot;127&quot;:[3,[2,3,3,7]],&quot;131&quot;:[2,[2,5,13]],&quot;137&quot;:[3,[2,2,2,17]],&quot;149&quot;:[2,[2,2,37]],&quot;151&quot;:[6,[2,3,5,5]],&quot;157&quot;:[5,[2,2,3,13]],&quot;167&quot;:[5,[2,83]],&quot;173&quot;:[2,[2,2,43]],&quot;179&quot;:[2,[2,89]],&quot;181&quot;:[2,[2,2,3,3,5]],&quot;191&quot;:[19,[2,5,19]],&quot;193&quot;:[5,[2,2,2,2,2,2,3]],&quot;211&quot;:[2,[2,3,5,7]],&quot;223&quot;:[3,[2,3,37]],&quot;229&quot;:[6,[2,2,3,19]],&quot;233&quot;:[3,[2,2,2,29]],&quot;239&quot;:[7,[2,7,17]],&quot;241&quot;:[7,[2,2,2,2,3,5]],&quot;251&quot;:[6,[2,5,5,5]],&quot;257&quot;:[3,[2,2,2,2,2,2,2,2]],&quot;277&quot;:[5,[2,2,3,23]],&quot;281&quot;:[3,[2,2,2,5,7]],&quot;283&quot;:[3,[2,3,47]],&quot;293&quot;:[2,[2,2,73]],&quot;311&quot;:[17,[2,5,31]],&quot;313&quot;:[10,[2,2,2,3,13]],&quot;331&quot;:[3,[2,3,5,11]],&quot;337&quot;:[10,[2,2,2,2,3,7]],&quot;347&quot;:[2,[2,173]],&quot;367&quot;:[6,[2,3,61]],&quot;373&quot;:[2,[2,2,3,31]],&quot;389&quot;:[2,[2,2,97]],&quot;397&quot;:[5,[2,2,3,3,11]],&quot;401&quot;:[3,[2,2,2,2,5,5]],&quot;419&quot;:[2,[2,11,19]],&quot;421&quot;:[2,[2,2,3,5,7]],&quot;431&quot;:[7,[2,5,43]],&quot;433&quot;:[5,[2,2,2,2,3,3,3]],&quot;439&quot;:[15,[2,3,73]],&quot;443&quot;:[2,[2,13,17]],&quot;457&quot;:[13,[2,2,2,3,19]],&quot;463&quot;:[3,[2,3,7,11]],&quot;499&quot;:[7,[2,3,83]],&quot;503&quot;:[5,[2,251]],&quot;521&quot;:[3,[2,2,2,5,13]],&quot;523&quot;:[2,[2,3,3,29]],&quot;541&quot;:[2,[2,2,3,3,3,5]],&quot;571&quot;:[3,[2,3,5,19]],&quot;599&quot;:[7,[2,13,23]],&quot;601&quot;:[7,[2,2,2,3,5,5]],&quot;607&quot;:[3,[2,3,101]],&quot;619&quot;:[2,[2,3,103]],&quot;641&quot;:[3,[2,2,2,2,2,2,2,5]],&quot;683&quot;:[5,[2,11,31]],&quot;691&quot;:[3,[2,3,5,23]],&quot;701&quot;:[2,[2,2,5,5,7]],&quot;733&quot;:[6,[2,2,3,61]],&quot;743&quot;:[5,[2,7,53]],&quot;769&quot;:[11,[2,2,2,2,2,2,2,2,3]],&quot;809&quot;:[3,[2,2,2,101]],&quot;829&quot;:[2,[2,2,3,3,23]],&quot;907&quot;:[2,[2,3,151]],&quot;971&quot;:[6,[2,5,97]],&quot;1033&quot;:[5,[2,2,2,3,43]],&quot;1091&quot;:[2,[2,5,109]],&quot;1237&quot;:[2,[2,2,3,103]],&quot;1249&quot;:[7,[2,2,2,2,2,3,13]],&quot;1297&quot;:[10,[2,2,2,2,3,3,3,3]],&quot;1367&quot;:[5,[2,683]],&quot;1429&quot;:[6,[2,2,3,7,17]],&quot;1433&quot;:[3,[2,2,2,179]],&quot;1447&quot;:[3,[2,3,241]],&quot;1499&quot;:[2,[2,7,107]],&quot;1693&quot;:[2,[2,2,3,3,47]],&quot;1699&quot;:[3,[2,3,283]],&quot;1777&quot;:[5,[2,2,2,2,3,37]],&quot;1801&quot;:[11,[2,2,2,3,3,5,5]],&quot;1901&quot;:[2,[2,2,5,5,19]],&quot;2003&quot;:[5,[2,7,11,13]],&quot;2087&quot;:[5,[2,7,149]],&quot;2377&quot;:[5,[2,2,2,3,3,3,11]],&quot;2543&quot;:[5,[2,31,41]],&quot;2671&quot;:[7,[2,3,5,89]],&quot;2749&quot;:[6,[2,2,3,229]],&quot;2791&quot;:[6,[2,3,3,5,31]],&quot;3221&quot;:[10,[2,2,5,7,23]],&quot;3251&quot;:[6,[2,5,5,5,13]],&quot;3733&quot;:[2,[2,2,3,311]],&quot;3769&quot;:[7,[2,2,2,3,157]],&quot;3803&quot;:[2,[2,1901]],&quot;3821&quot;:[3,[2,2,5,191]],&quot;3847&quot;:[5,[2,3,641]],&quot;3889&quot;:[11,[2,2,2,2,3,3,3,3,3]],&quot;4241&quot;:[3,[2,2,2,2,5,53]],&quot;4391&quot;:[14,[2,5,439]],&quot;4889&quot;:[3,[2,2,2,13,47]],&quot;5167&quot;:[6,[2,3,3,7,41]],&quot;5441&quot;:[3,[2,2,2,2,2,2,5,17]],&quot;5827&quot;:[2,[2,3,971]],&quot;5843&quot;:[2,[2,23,127]],&quot;6007&quot;:[3,[2,3,7,11,13]],&quot;6229&quot;:[2,[2,2,3,3,173]],&quot;6883&quot;:[2,[2,3,31,37]],&quot;7043&quot;:[2,[2,7,503]],&quot;7109&quot;:[2,[2,2,1777]],&quot;7219&quot;:[2,[2,3,3,401]],&quot;7459&quot;:[2,[2,3,11,113]],&quot;8293&quot;:[2,[2,2,3,691]],&quot;9241&quot;:[13,[2,2,2,3,5,7,11]],&quot;9397&quot;:[2,[2,2,3,3,3,3,29]],&quot;9629&quot;:[2,[2,2,29,83]],&quot;9787&quot;:[3,[2,3,7,233]],&quot;10039&quot;:[3,[2,3,7,239]],&quot;11131&quot;:[2,[2,3,5,7,53]],&quot;11287&quot;:[3,[2,3,3,3,11,19]],&quot;11617&quot;:[10,[2,2,2,2,2,3,11,11]],&quot;11969&quot;:[3,[2,2,2,2,2,2,11,17]],&quot;12037&quot;:[5,[2,2,3,17,59]],&quot;12479&quot;:[23,[2,17,367]],&quot;13109&quot;:[2,[2,2,29,113]],&quot;13177&quot;:[5,[2,2,2,3,3,3,61]],&quot;13553&quot;:[3,[2,2,2,2,7,11,11]],&quot;14087&quot;:[5,[2,7043]],&quot;16007&quot;:[5,[2,53,151]],&quot;17989&quot;:[2,[2,2,3,1499]],&quot;18313&quot;:[10,[2,2,2,3,7,109]],&quot;19553&quot;:[3,[2,2,2,2,2,13,47]],&quot;19763&quot;:[2,[2,41,241]],&quot;20639&quot;:[11,[2,17,607]],&quot;20879&quot;:[11,[2,11,13,73]],&quot;23557&quot;:[5,[2,2,3,13,151]],&quot;24793&quot;:[5,[2,2,2,3,1033]],&quot;24917&quot;:[2,[2,2,6229]],&quot;25679&quot;:[11,[2,37,347]],&quot;27107&quot;:[2,[2,13553]],&quot;27361&quot;:[7,[2,2,2,2,2,3,3,5,19]],&quot;27817&quot;:[5,[2,2,2,3,19,61]],&quot;29837&quot;:[2,[2,2,7459]],&quot;32713&quot;:[5,[2,2,2,3,29,47]],&quot;35809&quot;:[13,[2,2,2,2,2,3,373]],&quot;37201&quot;:[7,[2,2,2,2,3,5,5,31]],&quot;39107&quot;:[2,[2,19553]],&quot;39971&quot;:[2,[2,5,7,571]],&quot;42787&quot;:[5,[2,3,3,2377]],&quot;43331&quot;:[2,[2,5,7,619]],&quot;44201&quot;:[6,[2,2,2,5,5,13,17]],&quot;45853&quot;:[5,[2,2,3,3821]],&quot;48371&quot;:[2,[2,5,7,691]],&quot;49811&quot;:[6,[2,5,17,293]],&quot;54497&quot;:[3,[2,2,2,2,2,13,131]],&quot;55661&quot;:[2,[2,2,5,11,11,23]],&quot;65293&quot;:[2,[2,2,3,5441]],&quot;65539&quot;:[2,[2,3,3,11,331]],&quot;65563&quot;:[3,[2,3,7,7,223]],&quot;65617&quot;:[13,[2,2,2,2,3,1367]],&quot;67723&quot;:[5,[2,3,11287]],&quot;70039&quot;:[3,[2,3,3,3,1297]],&quot;89209&quot;:[22,[2,2,2,3,3,3,7,59]],&quot;97871&quot;:[7,[2,5,9787]],&quot;99181&quot;:[7,[2,2,3,3,5,19,29]],&quot;99623&quot;:[5,[2,49811]],&quot;104119&quot;:[6,[2,3,7,37,67]],&quot;111323&quot;:[2,[2,55661]],&quot;123701&quot;:[2,[2,2,5,5,1237]],&quot;131731&quot;:[10,[2,3,5,4391]],&quot;149603&quot;:[2,[2,131,571]],&quot;162787&quot;:[3,[2,3,13,2087]],&quot;199247&quot;:[5,[2,99623]],&quot;213383&quot;:[5,[2,13,29,283]],&quot;256723&quot;:[2,[2,3,42787]],&quot;265207&quot;:[5,[2,3,44201]],&quot;266689&quot;:[7,[2,2,2,2,2,2,3,3,463]],&quot;268823&quot;:[5,[2,257,523]],&quot;277883&quot;:[2,[2,11,17,743]],&quot;414179&quot;:[2,[2,29,37,193]],&quot;420499&quot;:[2,[2,3,3,3,13,599]],&quot;424027&quot;:[2,[2,3,3,23557]],&quot;464773&quot;:[2,[2,2,3,7,11,503]],&quot;517087&quot;:[3,[2,3,3,23,1249]],&quot;554453&quot;:[2,[2,2,97,1429]],&quot;555767&quot;:[5,[2,277883]],&quot;587189&quot;:[3,[2,2,7,67,313]],&quot;660769&quot;:[11,[2,2,2,2,2,3,6883]],&quot;704783&quot;:[7,[2,13,27107]],&quot;836351&quot;:[19,[2,5,5,43,389]],&quot;1012733&quot;:[2,[2,2,7,7,5167]],&quot;1020757&quot;:[5,[2,2,3,11,11,19,37]],&quot;1028333&quot;:[2,[2,2,31,8293]],&quot;1278817&quot;:[5,[2,2,2,2,2,3,7,11,173]],&quot;1650823&quot;:[3,[2,3,73,3769]],&quot;2025467&quot;:[2,[2,1012733]],&quot;2056667&quot;:[2,[2,1028333]],&quot;2225747&quot;:[2,[2,79,14087]],&quot;2369863&quot;:[11,[2,3,3,11,11969]],&quot;2455657&quot;:[5,[2,2,2,3,7,47,311]],&quot;2604593&quot;:[3,[2,2,2,2,162787]],&quot;2954989&quot;:[2,[2,2,3,3,3,27361]],&quot;3222031&quot;:[7,[2,3,5,7,67,229]],&quot;3959869&quot;:[6,[2,2,3,11,131,229]],&quot;4267661&quot;:[2,[2,2,5,213383]],&quot;5480777&quot;:[3,[2,2,2,7,97871]],&quot;8004911&quot;:[37,[2,5,137,5843]],&quot;10119313&quot;:[5,[2,2,2,2,3,3,7,10039]],&quot;19962073&quot;:[10,[2,2,2,3,3,3,13,7109]],&quot;23729089&quot;:[7,[2,2,2,2,2,2,3,73,1693]],&quot;32258761&quot;:[7,[2,2,2,3,5,268823]],&quot;45519949&quot;:[6,[2,2,3,3,3,17,24793]],&quot;54368917&quot;:[2,[2,2,3,7,31,20879]],&quot;55584649&quot;:[11,[2,2,2,3,3,7,29,3803]],&quot;76817899&quot;:[2,[2,3,3,4267661]],&quot;85743589&quot;:[10,[2,2,3,7,1020757]],&quot;123015083&quot;:[2,[2,19,19,67,2543]],&quot;152884789&quot;:[6,[2,2,3,7,61,29837]],&quot;171798721&quot;:[21,[2,2,2,2,2,2,3,5,67,2671]],&quot;190949041&quot;:[11,[2,2,2,2,3,3,5,265207]],&quot;390449783&quot;:[5,[2,277,704783]],&quot;426618583&quot;:[3,[2,3,13,23,397,599]],&quot;508803791&quot;:[11,[2,5,11,11,420499]],&quot;613566757&quot;:[2,[2,2,3,3,11,31,151,331]],&quot;859950053&quot;:[2,[2,2,13,83,199247]],&quot;936477557&quot;:[2,[2,2,7,41,113,7219]],&quot;1528847891&quot;:[2,[2,5,152884789]],&quot;1706474333&quot;:[2,[2,2,426618583]],&quot;1909490411&quot;:[2,[2,5,190949041]],&quot;3027609383&quot;:[5,[2,7,131,1650823]],&quot;3412948667&quot;:[2,[2,1706474333]],&quot;4293372973&quot;:[2,[2,2,3,7,2791,18313]],&quot;4294967377&quot;:[15,[2,2,2,2,3,7,23,555767]],&quot;4294967539&quot;:[7,[2,3,43,1433,11617]],&quot;4295498737&quot;:[7,[2,2,2,2,3,107,836351]],&quot;4338014017&quot;:[5,[2,2,2,2,2,2,3,7,31,104119]],&quot;9024077089&quot;:[7,[2,2,2,2,2,3,3,13,17,29,4889]],&quot;9660554639&quot;:[13,[2,7,281,2455657]],&quot;85191142021&quot;:[2,[2,2,3,5,701,2025467]],&quot;201807921613&quot;:[23,[2,2,3,11,1528847891]],&quot;406944290183&quot;:[5,[2,173,2003,587189]],&quot;2304428378243&quot;:[2,[2,19,1091,55584649]],&quot;60062267640779&quot;:[2,[2,13,521,809,5480777]],&quot;63632721179843&quot;:[2,[2,414179,76817899]],&quot;127265442359687&quot;:[5,[2,63632721179843]],&quot;364870227143809&quot;:[11,[2,2,2,2,2,2,2,3,3,23,111323,123701]],&quot;812884961733527&quot;:[5,[2,11,211,3847,45519949]],&quot;1636945963550377&quot;:[15,[2,2,2,3,554453,123015083]],&quot;1859954635054991&quot;:[13,[2,5,54497,3412948667]],&quot;17112007402195151&quot;:[17,[2,5,5,29,29,406944290183]],&quot;34097493666745609&quot;:[29,[2,2,2,3,11,421,1699,3733,48371]],&quot;61694796229255151&quot;:[14,[2,5,5,13,19,53,167,191,2954989]],&quot;128998210305650051&quot;:[2,[2,5,5,83,131,137,39971,43331]],&quot;1676976725415124799&quot;:[7,[2,7,7,17112007402195151]],&quot;18396712528610551909&quot;:[2,[2,2,3,5827,517087,508803791]]}}&#x27;)
+primes = {2}
+for p in sorted(map(int, cert[&quot;proofs&quot;])):
+    a, factors = cert[&quot;proofs&quot;][str(p)]
+    assert p &gt; 2 and math.prod(factors) == p-1 and set(factors) &lt;= primes
+    assert pow(a, p-1, p) == 1
+    assert all(pow(a, (p-1)//r, p) != 1 for r in set(factors))
+    primes.add(p)
+print(&quot;verified primes&quot;, len(primes))
+exceptions = []
+for d in [2, 4, 8, 16, 32, 64]:
+    nchecks = 0
+    for j in range(1, d+1):
+        for sign in [-1, 1]:
+            A = 3**j + sign
+            A //= A &amp; -A
+            for w in range(d+1):
+                u = pow(3, w, A)*pow(2, -d, A) % A
+                z = pow(u, 64, A)
+                t = 64
+                while 2*t &lt; A:
+                    assert math.gcd(A,z+1) == 1
+                    nchecks += 1
+                    t *= 2
+                    z = z*z % A
+    wmax = 0
+    for w in range(1, d+1):
+        B = 2**d - 3**w
+        if B &lt;= 0:
+            break
+        wmax = w
+        factors = cert[&quot;blocks&quot;][str(B)]
+        assert set(factors) &lt;= primes and math.prod(factors) == B
+        for p in factors:
+            if p % 256 == 1 or p % 128 == 127:
+                exceptions.append((d,w,p))
+    assert 2**d*189**(d//2) &gt; 3**wmax*190**(d//2)
+    print(&quot;d&quot;, d, &quot;gcd checks&quot;, nchecks, &quot;wmax&quot;, wmax)
+assert exceptions == [(64,40,769)]
+assert 769 % 512 != 1 and 769 % 256 != 255
+assert 2*64*math.gcd(64,40) == 1024 and 1025 == 5*205
+print(&quot;exception&quot;, exceptions)
+print(&quot;OK&quot;)
+```</p>
+<h2>Limitations</h2><p class="plain">仅排除达到 $2^{n/2}$ 的遗漏因子，不排除所有小分母的 FC6 反例。引用此前大射影周期的整批上界，并未在本篇重新证明其秩分类。有限计算不枚举整字。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominators · projective period · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-width-three-denominator-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-width-three-denominator-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:29:57Z">2026-12-28T01:29:57Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>582b32e65e3876495e2026ef2f2ee20e549ac143fa27d1a79df95bc2c13752af</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

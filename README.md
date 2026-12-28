@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Projective&#45;period exclusion through length 16384 and growing&#45;period bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-projective-period-16384/) · Research draft · Current · v1 · Collatz &#183; denominators &#183; projective period &#183; rational cycles
+- [Half&#45;circle folding and a large&#45;denominator exclusion through length 8192](https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/) · Research draft · Current · v1 · Collatz &#183; denominators &#183; projective period &#183; rational cycles
+- [Folded&#45;table counts&#44; repeated windows and three&#45;term denominator bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/) · Research draft · Current · v1 · Collatz &#183; denominators &#183; projective period &#183; rational cycles
 - [Weighted phase square sums and stronger drawdown bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-phase-square-sum-drawdown/) · Research draft · Current · v1 · Collatz &#183; entropy &#183; remainder collisions &#183; return bounds
 - [Determinant descent and complete denominator recovery for variable&#45;length substitutions](https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; rational cycles
 - [Two&#45;gap integral sums&#44; transition energy and maximal&#45;run obstructions](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-gap-integral-cycle-transition-bounds/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; rational cycles
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Refined first Fourier mode certificate on 10656 cells](https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-finer-first-mode-certificate/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations &#183; entropy
 - [Eight&#45;day prediction and joint sliding&#45;window entropy under moving resets](https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entropy-multi-reset-constraints/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations &#183; entropy
 - [Logarithmic short windows forced by low fixed&#45;reset entropy](https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-windows/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations &#183; entropy
-- [Quantitative drawdowns forced by low fixed&#45;reset entropy](https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations &#183; entropy
-- [Three&#45;axis binary&#45;join intersections recover the four&#45;term cohomology quotient](https://esythium.github.io/math/research/arithmetic-observations/sac-three-axis-binary-join-cohomology/) · Research draft · Current · v1 · SAC &#183; binary joins &#183; cohomology quotient &#183; rectangle lattice &#183; sharp wire
-- [A 55&#45;test three&#45;colored graph for the four&#45;term sum kernel](https://esythium.github.io/math/research/arithmetic-observations/sac-small-tricolored-graph-55-tests/) · Research draft · Current · v1 · 55 tests &#183; SAC &#183; finite certificate &#183; rectangle lattice &#183; sharp wire &#183; three&#45;colored graphs
 
 <!-- research:end -->
 

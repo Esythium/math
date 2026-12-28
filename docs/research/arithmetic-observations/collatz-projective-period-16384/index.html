@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projective-period exclusion through length 16384 and growing-period bounds · Esythium</title>
+<meta name="description" content="Current 二幂字长本原正有理圈若 $q\ge2^m$，至少一枚最短射影周期满足 $256\le d_p\le m/64$。因此 $n\le16384$ 的所有二幂字长均有 $q&lt;2^{n/2}$。对每个真射影周期 $d_p&lt;m$，还必有 $3^{d_p}&gt;16md_p$。当实际存在 $d_p\ge256$ 且 $3^{d_p}\…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-projective-period-16384/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Projective-period exclusion through length 16384 and growing-period bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:29:57Z">2026-12-28T01:29:57Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">二幂字长本原正有理圈若 $q\ge2^m$，至少一枚最短射影周期满足 $256\le d_p\le m/64$。因此 $n\le16384$ 的所有二幂字长均有 $q&lt;2^{n/2}$。对每个真射影周期 $d_p&lt;m$，还必有 $3^{d_p}&gt;16md_p$。当实际存在 $d_p\ge256$ 且 $3^{d_p}\le16md_p$ 的素因子时，即使不预设 $q\ge2^m$，仍有显式较低遗漏分母界。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日字 $s$，总日数 $n=2m$ 为二幂，重 $K&gt;0$，$D=2^n-3^K&gt;0$。正有理周期解满足 $2y_{i+1}=3^{s_i}y_i+s_i$。$Q$ 是每日共同最简分母，$Q_0$ 是总和分母，$Q_1$ 是总和与所有单标签和分母的最小公倍数，$q=Q/Q_1$。反向字加星号。对每枚 $p\mid q$，$d_p$ 为半圈相位差的最短射影周期。此前短射影周期研究的整批输入为 $d_p\mid m,d_p\ge2$，且若 $q\ge2^m$，则至少有一枚 $d_p\le m/64$。使用此前正反向截距及总和分母公式。 补充检验 $d=128,t\ge64$。小指数限制失败的 96 个最大公因数例外全是素数 257，正文单独处理正负切口。</p>
+<h2>Basis and argument</h2><p class="plain">## 9　补证二：把最短待查射影周期提高至 256
+
+**命题。** 在原稿的二幂字长和本原性等假设下，
+$$
+ \boxed{\qquad q\ge2^m\quad\Longrightarrow\quad
+ \exists\,p\mid q,\qquad 256\le d_p\le m/64,\qquad m&lt;d_p\,3^{d_p}.\qquad}
+ \tag{C}
+$$
+因此二幂字长 $n\le16384$ 时均有 $q&lt;2^{n/2}$。这里已经覆盖任意密度和任意前缀重量偏差，未证明这些长度上 $Q$ 较小的 FC6 反例也不可能。
+
+由原稿 (1) 和 (B)，只需排除 $d=128,\ t\ge64$。先按原稿第 5 节的最大公因数检验，$3,100,257$ 次中有 96 次最大公因数不是 1，全是
+$$
+ j=128,\quad 3^j+1,\quad p=257 .
+$$
+其中 $w$ 奇时 $t=128$，$w=2\bmod4$ 时 $t=64$。这是原稿 (2) 在新一档确实会失败的地方。
+
+**处理 257。** $2^{128}=1\bmod257$，$3^{128}=-1\bmod257$，后者给 $\operatorname{ord}_{257}3=256$。若为正号切口，第 1 节的两个反号块必须有重量差 128，因此重量为 0、128，使 $\lambda=\pm1$，与阶 $2t$ 矛盾。若为负号，重量范围 $[0,128]$ 中 3 幂互异，各块仍等重。所有用来确认同位倍率和错位方向的前缀长度都严格小于 128，整块末端重量差已经为零。于是前缀差绝对值小于 128，两次比较的差绝对值小于 256，模 257 的条件足以恢复整块折叠。其余素数直接满足原稿 (2)。
+
+**分母。** 最大重量 $w_{\max}=80$，且
+$$
+ 2^{128}189^{64}&gt;3^{80}190^{64}.
+$$
+如原稿第 5 节，由 (6) 得 $N^*&gt;1$。$B=2^{128}-3^w$ 中满足 $p\equiv1\bmod256$ 或 $p\equiv-1\bmod128$ 的素因子，含重数列出的 $(w,p)$ 仅为
+$$
+ (9,383),\quad(18,127),\quad(32,769),\quad(80,769).
+$$
+$t\ge128$ 时全不满足 (8)。若 $t=64$，逐行处理如下。
+
+* $w=18$ 时 $N^*\ge257&gt;2\cdot127$。$w=32,80$ 时 $N^*$ 分别至少为 4097、2049，均大于 $2\cdot769$。
+* $w=9$ 时素因子为 $1\bmod128$。$129,385,513$ 都是合数，$257\nmid 2^{8192}+3^{576}$，故 $N^*\ge641$。又 $V/U&lt;1/2$，所以 $383D_+/641&lt;383\cdot3\cdot2^m/(2\cdot641)&lt;2^m$。
+
+四行之外 $q_-=1$，按 $N^*\ge2t+1$ 即可。各情形都得 $q&lt;2^m$，证毕。
+
+
+### 9.2　射影周期还须超过随字长增长的界
+
+把第 8 节的 (B) 与切口恢复的真实乘子一起使用，还可以将 (C) 最后一个条件加强为
+$$
+ \boxed{\qquad q\ge2^m,\quad d=d_p&lt;m,\quad p\mid q
+ \quad\Longrightarrow\quad d\ge256,\qquad 3^d&gt;16md .\qquad}
+ \tag{D}
+$$
+事实上 (C) 使 $m\ge16384$。任何 $d\le128$ 都有 $t=m/d\ge128$，已由第 5、9 节逐档排除。以下只需讨论 $d\ge256$。
+
+若 $3^d\le16md$，则 $t\ge3^d/(16d^2)&gt;d$，且 $t^3&gt;6\cdot4^d$。两项数值比较可在 $d=256$ 核对，再用 $3^d/d^3$、$(27/4)^d/d^6$ 在此后递增。因此一旦原稿 (2) 成立就由 (A) 得到 $q&lt;2^m$。下面直接排除 (2) 的所有例外。
+
+若有例外，取满足 $3^j=\pm1\bmod p$ 的最小正整数 $j\le d$。记 $j=2^a k$，$k$ 奇。模 $p$ 时 3 的阶为 $2j$ 或奇数 $j$，故其二幂部分至多 $2d&lt;2t$。由第 1 节无条件得到的 $\lambda=\pm3^w/2^d$ 以及 $\lambda$ 的阶是 $2t$，知 $2^d$ 的阶的二幂部分恰为 $2t$。这里用的是交换群中两个元素的阶具有不同 2 进赋值时，乘积的阶具有较大者的 2 进赋值。因 $d$ 为二幂，2 的阶的二幂部分就是 $2td=2m$。于是 $p\equiv1\bmod8$，模 $p$ 有阶为 8 的元素 $u$，从而 $(u+u^{-1})^2=2$。2 的阶整除 $(p-1)/2$，得到
+$$
+ 4mk\mid p-1 .
+$$
+
+若 $j&lt;d$，令 $b=d-j\ge1$。$2^a\mid b$，所以 $d=j+b\le b(k+1)\le2bk$。当 $b\ge2$ 时 $3^b\ge4b$，故 $3^bk\ge2d$。当 $b=1$ 时 $k=d-1$ 也满足该式。又 $2p\le3^j+1$ 且 $p\ge4mk+1$，得到 $3^d&gt;8m\,3^b k\ge16md$，矛盾。
+
+若 $j=d$，最小性及 $d$ 为偶二幂说明 $p\mid3^d+1$。令 $R=(3^d+1)/2$，每个素因子下 3 的阶均为 $2d$，因而所有素因子都至少为 $2d+1$。又
+$$
+ v_2(R-1)=v_2(3^d-1)-1=1+v_2(d),
+$$
+由连续平方即可证明。$R$ 不能等于 $p$，因为 $4m\mid p-1$。故 $R\ge(2d+1)p$，同样给出 $3^d&gt;16md$。这就证明了 (D)。
+
+上述证明还给出一个更低的分母门槛。对任一实际真射影周期 $d\ge256$，只要 $3^d\le16md$，无须先假设 $q\ge2^m$，上述排除例外已直接使其满足折叠结构。于是
+$$
+ \frac{q}{2^m}&lt;
+ \frac{6\,2^{(2-1/\lg3)d}}{(m/d)^3}.
+$$
+这是针对已有这样一枚素因子的字的界，不能无条件把右端当作全部字的统一比例。
+
+独立有限证书。CPython 3.11 标准库，先筛小素数，再按已证因子完整分解候选 p-1 并检查精确阶。候选整数表只用于分解；全部素性依靠代码验证。对 d=128 共 3,100,257 次最大公因数检验，96 次非 1；四个允许的 B 素因子按重数检查。
+
+```python
+from math import gcd,isqrt
+from itertools import count
+# All numbers in this list will be certified before use.
+P=list(map(int,&quot;&quot;&quot;
+1012733 1020757 1028333 1029827 1037471 1056739
+1056911 1085351 1099079 1101929 1153249 1161113
+1192099 1240021 1278817 1333457 1337293 1355741
+1482023 1560203 1650823 1823047 1910179 1927139
+1999979 2025467 2056667 2080531 2095409 2110921
+2198159 2225747 2322227 2369863 2385139 2455657
+2530799 2588869 2604593 2679559 2744263 2765927
+2772247 2954989 3080969 3121457 3222031 3223709
+3280897 3306529 3686723 3955979 3959869 4069237
+4154797 4258607 4267661 4593709 4729567 4854079
+4938599 4948291 5061599 5480777 5865971 6269047
+6296663 7007309 7598531 7685593 8004911 8175967
+8191291 8299769 8364379 9321503 9361619 9488419
+9696391 10037971 10119313 10845929 11711009 12092239
+12461749 15844159 16619189 18113047 18577817 18641789
+18643007 18878933 19962073 23729089 23985061 28432739
+32200997 32258761 33514399 34574611 36400201 37283579
+37662347 42023939 42649093 42945697 43266031 44539811
+45131927 45519949 46152719 52047311 52098097 54368917
+55584649 56186227 57243337 59227043 61038253 63217073
+71789381 75176921 76817899 77035333 77907281 78651043
+85743589 92686651 97915547 106083413 123015083 129899443
+140532109 141340103 142838221 143434633 149395843 152884789
+168787181 171798721 173310883 175726753 177135313 190949041
+211570369 234748589 264170987 302692289 348903449 359827283
+390449783 399397513 413757103 426514639 426618583 435897053
+435995423 450813959 458067173 467443687 508803791 527037629
+613566757 765480481 859950053 871794107 883139293 887805241
+916134347 936477557 948991709 1433211079 1528847891 1582674481
+1603433197 1706474333 1714058653 1909490411 1961858279 2039034653
+2300515153 2336318359 2438543533 2506876819 2605295701 2816983069
+3027609383 3412948667 3575374241 3793024381 4293372973 4294967377
+4294967539 4295498737 4338014017 4368915581 4826252729 5610333871
+5693290333 5861361409 6830816609 7548718091 8515195201 9024077089
+9660554639 10574362943 13638161893 14877040093 15313783931 18634090129
+20439527137 21744738101 25367955073 26713429241 29262522397 39463029637
+41327628607 41921060161 60389744729 85191142021 87411560333 101846822309
+106339149767 112701534199 121024258057 122929900609 159017662367 175768473481
+180495130969 201807921613 234539090281 250108387297 343881177797 406944290183
+418461171361 427792536851 432734045267 506794207397 524341163609 575226712849
+590116744121 949434988511 1048682327219 1102845431071 1180233488243 1380251590021
+1433469278119 1482963472849 1922055660241 2087018094449 2304428378243 3135114518321
+3186790159261 3205611508921 4174036188899 4831755794137 5086674416051 5364548581507
+5416188828121 6884246278477 7789849093553 8389458617753 8647161175927 10118633295637
+10173348832103 10325914569703 16873773454177 24796577164201 30093103463867 36701669311033
+37045225390619 42475819736881 49521460684807 54913608397873 60062267640779 63632721179843
+77756775157099 83950404781799 89324885804281 121918862838649 127265442359687 143369906039231
+149728618941763 239089059461953 259414835277811 364870227143809 366702116386873 444542704687429
+451081242954689 488616664132603 534509287830599 643730221323517 680991773633251 704714523891253
+812884961733527 818509299559387 902162485909379 1245248742973967 1404324381479609 1541364950613953
+1636945963550377 1859954635054991 2815437144055667 4952146068480701 5506589329585283 6148914691236517
+6210000636358621 8272615084077647 10004387210079473 12380376717104989 17112007402195151 34097493666745609
+35799247268337919 36893488147419103 49836302538894623 50662273403754823 61694796229255151 66180920672621177
+73201365745447343 76542506544383137 118138292801126177 128998210305650051 133676534399317649 145249953336295837
+147573952589676413 970881267037344937 1676976725415124799 1686219993125160817 2251683286569982721 2635249166836104349
+2635258957726702357 2844342835246681421 2898438281060762147 3471829732768143433 3689348814742866917 3689349323115075989
+3692684251081843637 9024941631310253513 9951745148417448599 10000760475015765029 10153059339889148731 18396712528610551909
+18446744073709551697 18447361747105835563 33309712305438040987 38554238918502101761 57089868014610617993 57886252840297276883
+81060598316519377957 114350868364029594611 159483087540162651721 181546815057217066889 1134261947632548209819 2273833573633238109853
+4228289169988764454127 4996456845815706148051 39627718175563101185467 96684952751622129594229 311797971217316829560999 796399912576852939982089
+889004546235196620419633 2273329218146472111584059 2493533091883360409661539 3687820428203963417503867 10627707283318615363030217 213692946505768378488901547
+417463490950109287356789289 846084974646172719098398391 3306297272165375187460906801 6900975068165805088461627781 51785370840324956276023098443 284125906843682430016458883379
+313165396242391345128884612473 8370076386154838386391321752019 8750988491064835216929004509227 541379350980815219010471146042807 647211344418608363521055158314059 1753533130230833563025032907409959
+2124122915379861693664595954641571 4451685225093714772084598273548427 18106867818918664580608450350223693 55492884364145215828991292658917091 372707959248373481530915659243028381 789518252716794578801320297845015443
+2013505129709695050078843644299817821 26175566686224544632131302108605493441 291012757116156489024680204029640445589 339674100133225105754254923439149350149 340281532535770132382840835574439516173 340282366920938460509061900880934512813
+340282366920938463463374606584479602013 340282366920938463463374607431768209269
+&quot;&quot;&quot;.split()))
+bound=10**6
+sieve=bytearray([1])*bound
+for a in range(2,isqrt(bound)+1):
+    if sieve[a]:
+        for b in range(a*a,bound,a):
+            sieve[b]=0
+small=[a for a in range(2,bound) if sieve[a]]
+
+def split(n,L):
+    ans=[]
+    for a in L:
+        if n&lt;=1 or a&gt;n:
+            break
+        while n%a==0:
+            ans.append(a)
+            n//=a
+    assert n==1
+    return ans
+
+assert P==sorted(set(P)) and min(P)&gt;=bound
+known=small[:]
+for p in P:
+    factors=set(split(p-1,known))
+    a=next(a for a in range(2,10000) if pow(a,p-1,p)==1 and
+           all(pow(a,(p-1)//r,p)!=1 for r in factors))
+    known.append(p)
+print(&quot;certified large primes&quot;,len(P))
+
+pairs=[]
+d=128
+for w in range(1,81):
+    for p in split(2**d-3**w,known):
+        if p%256==1 or p%128==127:
+            pairs.append((w,p))
+assert pairs==[(9,383),(18,127),(32,769),(80,769)]
+assert all(p%512!=1 and p%256!=255 for w,p in pairs)
+assert 3**80 &lt; 2**128 &lt; 3**81
+assert 2**128*189**64&gt;3**80*190**64
+assert (pow(2,8192,257)+pow(3,9*64,257))%257
+assert (129%3,385%5,513%3)==(0,0,0)
+print(pairs)
+
+for d in [2,4,8,16,32,64,128]:
+    total=bad=0
+    for j in range(1,d+1):
+        for sign in [-1,1]:
+            A=3**j+sign
+            A//=A&amp;-A
+            u=pow(pow(2,-1,A),d*64,A)
+            v=pow(3,64,A)
+            for w in range(d+1):
+                x,t=u,64
+                while 2*t&lt;A:
+                    r=gcd(A,1+x)
+                    if r&gt;1:
+                        assert (d,j,sign,r)==(128,128,1,257)
+                        assert (w%2==1 and t==128) or (w%4==2 and t==64)
+                        bad+=1
+                    x=x*x%A
+                    t*=2
+                    total+=1
+                u=u*v%A
+    print(d,total,bad)
+assert bad==96 and total==3100257
+assert pow(2,128,257)==1 and pow(3,128,257)==256
+```</p>
+<h2>Limitations</h2><p class="plain">前件为半圈折叠与三项和界两篇公开记录及此前大射影周期整批界。仅排除上述长度和分母门槛内的情况；没有穷举至 16384 的本原圈。较低遗漏分母界必须已经有指定的实际真射影周期。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominators · projective period · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-width-three-denominator-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-width-three-denominator-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:29:57Z">2026-12-28T01:29:57Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1fe6c56fe24794ebb7a629ba5c765939fd0ded602ff2f40035884cf5b2f12839</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
