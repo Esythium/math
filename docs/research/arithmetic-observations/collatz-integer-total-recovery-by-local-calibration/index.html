@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent local calibration for integral totals and prescribed missed factors · Esythium</title>
+<meta name="description" content="Current 前期整和下多素数高阶构造有另一种段内校准证明。任给 (B,G)=(BG,6)=1、B&gt;1，对每个 $p_i^{b_i}\parallel B$ 选大于全部底素数的奇素数 N_i，可重复，则无穷多本原正有理圈使 $Q_0=1,v_p(Q)=v_p(BG)$（p|BG），$Q/Q_d=\prod_{i:d&lt;N_i-1}p_…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-recovery-by-local-calibration/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Independent local calibration for integral totals and prescribed missed factors</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:19:53Z">2026-12-28T02:19:53Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">前期整和下多素数高阶构造有另一种段内校准证明。任给 (B,G)=(BG,6)=1、B&gt;1，对每个 $p_i^{b_i}\parallel B$ 选大于全部底素数的奇素数 N_i，可重复，则无穷多本原正有理圈使 $Q_0=1,v_p(Q)=v_p(BG)$（p|BG），$Q/Q_d=\prod_{i:d&lt;N_i-1}p_i^{b_i}$（d≥1）。单素数幂且 G=1 时可用任意奇整数 N≥3。该替代证明允许主周期含3，并直接校准 ρ≡±1 时的共素数。另给 23 日块在 N=5 的互素检验失败时保留同一日块的修补，无穷多四阶首次恢复例。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日字 s，长 A、重 K&gt;0，D=2^A−3^K&gt;0，正有理周期解 $2y_{a+1}=3^{s_a}y_a+s_a$。Q 是每共同最简日分母；Q_d 是所有至多 d 个任意偏移标签的读数 $\sum_a y_a\prod_{b\in I}s_{a+b}$ 最简分母的最小公倍数，含空标签 Q_0。分母与6互素。 保留前期整和方案的射影主支撑、八日块及辅助坐标，先选 B,G 及 h,n₀，再校准共素数层数，所有具体参数与段内位置见正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 总和为整数时仍可在任意多阶全偏移标签下漏掉指定因子
+
+问题是读完一个本原正有理 Collatz 圈的总和，再读所有至多 $d$ 个标签的相关，能否保证恢复每天的最简分母。本稿改进前期整和与指定漏因子研究。关键是把主支撑周期内的素数从辅助周期中拿走，单独在块内校准截距。这样不再要求该稿 (5) 的偶然互素，次数不再止于一个很大的有限例子。
+
+## 1　结论
+
+日字 $s$ 长 $A$、重 $K&gt;0$、无真周期，$2^A&gt;3^K$。按日期循环，$2y_{a+1}=3^{s_a}y_a+s_a$ 有唯一正有理周期解，$Q$ 是其每日共同最简分母，$Q_d$ 是
+$$
+                \sum_{a&lt;A} y_a\prod_{b\in I}s_{a+b},\qquad |I|\le d
+$$
+全部读数最简分母的最小公倍数。允许空集和任意远的偏移。分母均与 6 互素。本文的圈使用正有理数，不称之为正整数 Collatz 反例。
+
+**定理。** 任给 $B&gt;1,G\ge1$，$(B,G)=(BG,6)=1$。写 $B=\prod_i p_i^{b_i}$。对各 $p_i$ 各选一个大于所有 $p_i$ 的奇素数 $N_i$，允许重复。存在无穷多个本原圈满足
+$$
+ \boxed{\begin{gathered}
+     Q_0=1,\qquad v_p(Q)=v_p(BG)\quad(p\mid BG),\\
+     Q/Q_d=\prod_{i : \ d&lt;N_i-1}p_i^{b_i}\qquad(d\ge1).
+ \end{gathered}}                                                        \tag{1}
+$$
+若 $B=p^b$ 只有一枚底素数、$G=1$，则可以任选奇整数 $N\ge3$ 作 $N_1$。换言之，任意正偶数都能精确指定为这个素数幂第一次恢复的次数。
+
+
+特别地，任给有限 $d_0$，可使总和为整数而所有 $1\le d\le d_0$ 的全偏移读数均漏掉恰好 $B$。同一恢复级可取所有 $N_i$ 相同。以下构造中 $Q_1=Q/B\to\infty$，所以并未回答是否可能 $Q_1=1&lt;Q$。
+
+## 2　主支撑与素数预算
+
+先固定 $B,G$，写 $b_p=v_p(BG)$，取
+$$
+ L=\mathop{\rm lcm}_{p\mid BG}(p-1),\quad a_p^0=v_p(2^L-1),\quad
+ a_p=\max(a_p^0,b_p),\quad
+ M_0=L\prod_{p\mid BG}p^{a_p-a_p^0}.
+$$
+则 $v_p(2^{M_0}-1)=a_p$，使用奇素数的二项提升公式。
+
+对多素数情形及一般 $G$，取 $e_i=N_i^{c_i}\ge a_{p_i}+1$ 充分大，置
+$$
+ z_i=p_i^{e_i},\qquad h_i=(z_i^{N_i}-1)/(z_i-1),\qquad
+ h=\prod h_i,\quad n_0=Bh .
+$$
+每个 $h_i$ 是奇数。其素因子 $\ell$ 使 $p_i$ 模 $\ell$ 的阶为 $N_i^{c_i+1}$。确实 $z_i\equiv p_i\not\equiv1\bmod N_i$，而若 $\ell\mid z_i-1$ 又整除 $h_i$，则 $\ell=N_i$。因此可逐个增大 $c_i$ 使这些 $h_i$ 两两互素且均与 $BG$ 互素。单素数幂且 $G=1$ 时只取 $z=p^e$，$e\ge a_p+1$，$h=(z^N-1)/(z-1)$。此时只用 $h$ 为奇数且 $(p,h)=1$，允许 $3\mid h$。
+
+照前期整和与指定漏因子研究选乘法生成元 $\gamma_i\in\mathbb F_{z_i^{N_i}}^\times$、非零 $\mathbb F_{z_i}$ 线性泛函 $\lambda_i$，令
+$$
+ V_i=\{a\bmod h_i : \lambda_i(\gamma_i^a)\ne0\},\qquad V=\prod V_i,
+ \qquad W=\{0\}\times V\subset\mathbb Z/B\times\mathbb Z/h .
+$$
+最后一组用中国剩余定理识别为模 $n_0$。记 $k_i=z_i^{N_i-1}$，$k=\prod k_i$，$w_j=\mathbf1_W(j\bmod n_0)$。
+
+
+每个 $V_i$ 有 $k_i$ 点。任意 $r\ge1$ 个平移交对应 $r$ 个泛函，秩 $l$ 时交数是 $z_i^{N_i-l}$ 的倍数，因为每个全非零像有这么多原像，像按非零标量分组恰好约去射影化的 $z_i-1$。独立时交数是 $(z_i-1)^{l-1}z_i^{N_i-l}$。两个不同平移独立，由乘非零域元可逆可见。连续 $l\le N_i$ 个平移也独立，因为 $\gamma_i$ 的次数是 $N_i$。两点交小于 $k_i$，故各 $V_i$ 及 $W$ 均无真周期。对任意特征不整除 $h_i$ 的域中 $h_i$ 次单位根 $\chi\ne1$，两点交公式还给
+$$
+ \left(\sum_{a\in V_i}\chi^a\right)
+ \left(\sum_{a\in V_i}\chi^{-a}\right)
+ = k_i-(z_i-1)z_i^{N_i-2}=z_i^{N_i-2}.                                \tag{2}
+$$
+平凡根的和为 $k_i$。所以在特征不整除 $B h$ 时这些和均非零。
+
+**单独处理 $h$ 的素因子。** 对 $\ell\mid h,\ \ell&gt;3$，定义
+$$
+    a_\ell=v_\ell(2^{\ell-1}-1)+v_\ell(2n_0M_0).
+$$
+设 $P=\prod_{p\mid BGh,\ p&gt;3} p^{a_p}$，$H=\varphi(P)$，$S=2H$。取 $T$ 为 $\varphi(P\operatorname{rad}P)$ 的充分大倍数，$\delta=(T-1)S+1$，取
+$$
+     M=M_0 s_0&gt;2\delta,\qquad s_0\equiv1\bmod\operatorname{rad}P,\qquad
+     U=2^M,\quad Z=3^T,\quad E=U^{2n_0}-Z^{2n_0},\quad \rho=U/Z .
+$$
+这里 $T$ 可先大到满足第 3 节的位置数要求，再固定 $M$。$U&gt;Z$。
+
+
+对 $p\mid BG$，$v_p(U-1)=v_p(U-Z)=a_p$。对 $\ell\mid h,\ell&gt;3$，不需要 $U\equiv1\bmod\ell$，而有
+$$
+ v_\ell(E)\le v_\ell(U^{2n_0(\ell-1)}-Z^{2n_0(\ell-1)})=a_\ell .          \tag{3}
+$$
+因为 $v_\ell(U^{2n_0(\ell-1)}-1)=a_\ell$，$Z\equiv1\bmod\ell^{a_\ell+1}$。所有预留的精度在选择 $T,M$ 之前已经确定，且增大 $T$ 不必改变 $a_p$。
+
+令下标 $\perp$ 表示删去所有 $BGh$ 的素因子，置
+$$
+ u=(U^2-Z^2)_\perp,\qquad L_*=2\varphi(n_0),\qquad
+ t\equiv0\bmod E_\perp,\quad t\equiv1\bmod 6P,\quad t&gt;2uL_* .
+$$
+由互素可取任意大的 $t$。于是 $(2n_0,t)=1$，即使 $3\mid h$ 也成立。用模 $t$ 指示量
+$$
+ v_j=\mathbf1_{\{0,L_*,\ldots,(u-1)L_*\}}(j\bmod t).
+$$
+总共 $n=2n_0t$ 段，$A=nM$，$K=nT$，$D=U^n-Z^n$。
+
+## 3　分开调段号奇偶与主支撑
+
+每段 $M$ 日恰有 $T$ 个奇位。第 $j$ 段内部奇位依次为 $x_i$，$0\le i&lt;T$，正向和反向系数为
+$$
+ F_j=\sum_i 2^{x_i}3^{T-1-i},\qquad
+ R_j=\sum_i 2^{-x_i}3^i .
+$$
+初始 $x_i=iS$，首尾改为 $1-w_j,(T-1)S+w_j$。编号 $2,3,4$ 的三个点放在 $2S$ 加上下表偏移的位置，$e=j\bmod2$。
+
+
+|$e$|$v_j$|三个偏移|三点独立计算的正截距|三点独立反系数乘 $2^7$|
+|---:|---:|---|---:|---:|
+|0|0|0,3,6|97|194|
+|0|1|1,4,7|194|97|
+|1|0|0,1,7|143|329|
+|1|1|1,2,4|46|232|
+
+余下的内部点可有条件地向右移一格，保持顺序。把可移动点选为三组不相交的编号集合，分别只在 $e=0$、只在 $e=1$、只在 $w_j=1$ 时移动。每组都准备至少 $P$ 个 $i\equiv0\bmod H$ 和至少 $P$ 个 $i\equiv1\bmod H$，再各自选出所需的数目。这只需一开始取 $T&gt; (3P+10)H+20$。因为每个移动不改变其他奇位的编号，恒有精确分解
+$$
+ F_j=A_e+w_j\Delta_F+d_1(-1)^jv_j,\qquad
+ R_j=C_e+w_j\Delta_R+d_2 v_j .                                          \tag{4}
+$$
+$d_1,d_2$ 是上表的两个差按插入位置乘以固定因子。三组修改依次只影响 $(A_0,C_0),(A_1,C_1),(\Delta_F,\Delta_R)$。模 $P$ 下，每组内两类移动各一次的贡献分别是
+$$
+          (1/3,-1/2),\qquad (1/9,-3/2).
+$$
+确实 $2^S=3^H=3^T=1\bmod P$。两列行列式 $-4/9$ 为单位，故可独立指定三对系数模 $P$。主支撑的调整与段号奇偶分开，故 (4) 中没有 $(-1)^jw_j$ 项。
+
+
+规定 $\Delta_F=\Delta_R=0\bmod P$。其余参数按下表在各素数幂 $p^{a_p}$ 上指定，再用中国剩余定理合并。表格对 $e=0,1$ 各使用一次。
+
+|素数|$A_e$|$C_e$|
+|---|---|---|
+|$p\mid B$|$p^{a_p-b_p}$|$0$|
+|$p\mid G$|$p^{a_p-b_p}/n_0$|$-u d_2$|
+|$p\mid h,\ p&gt;3$|$0$|$0$|
+
+$G$ 行的 $n_0$ 可逆。所有输入均在确定移动之前已知。
+
+所有奇位在 $[0,\delta]$ 内，两个端点的出现集合恰为 $W$ 的提升。从 $2\delta&lt;M$ 及两个端点都出现，任何周期间隔必为 $M$ 的倍数。相位 0 迫使段移为 $n_0$ 的倍数。相位 $2S+2$ 只在 $e=v_j=1$ 时出现，模 $2t$ 的支撑为
+$$
+                   \mathcal C=\{t+aL_*:0\le a&lt;u\}.
+$$
+它有唯一最大空隙，故段移也为 $2t$ 的倍数。由 $(n_0,2t)=1$ 得本原性。
+
+## 4　总和整性与日分母
+
+置整字的正、逆截距为
+$$
+ F=Z^{n-1}\sum_{j&lt;n}\rho^j F_j,\qquad
+ F^*=2^{M-1}U^{n-1}\sum_{j&lt;n}\rho^{-j}R_j .
+$$
+$Q=D/(D,F)$，$Q_0=D/(D,FF^*)$，由前期整和与指定漏因子研究或既有正反截距公式。下文局部计算可去掉两个前因子，它们对 $p\mid D$ 均为单位。
+
+
+对 $p\mid D$，写 $a=v_p(D)$。在模 $p^a$ 下，正、反两和中至少一侧的辅助项为零。若 $\rho^t\not\equiv1\bmod p$，反向的 $v_j$ 按 $t$ 周期重复，比例 $\rho^{-t}$ 的几何和为零。否则正向 $(-1)^j v_j$ 项的重复比例为 $-\rho^t$，同样为零，因为 $t$ 奇且重复次数 $2n_0$ 偶。
+
+* $p\nmid E$。两侧其余项的周期均整除 $2n_0$，求几何和均为零。于是 $p^a\mid FF^*$。
+* $p\mid h$。此时 $p&gt;3$，$p\nmid t$。若 $p\mid E$ 则 $a=v_p(E)\le a_p$，由 (3) 及校准表两侧非辅助项均逐项为零，遂有 $p^a\mid FF^*$。此步骤取代原稿的互素检验。
+* $p\mid E_\perp$。写 $b=v_p(E),\ l=v_p(t)\ge b$，则 $a=b+l$。两侧非辅助项重复 $t$ 次，几何和赋值至少 $l$。若 $\rho\not\equiv\pm1\bmod p$，其阶整除 $2n_0$ 且与 $t$ 互素，所以 $\rho^t\not\equiv\pm1\bmod p$，两个辅助项都为零，$2l\ge a$ 即够。若 $\rho\equiv1\bmod p$，因 $p\nmid2n_0$ 实际有 $\rho\equiv1\bmod p^b$。正向辅助项模 $p^a$ 消失，另一侧辅助项模 $p^b$ 为常数乘 $2n_0u$，因 $p^b\mid u$ 也消失。若 $\rho\equiv-1\bmod p$，改用 $-\rho\equiv1\bmod p^b$，两侧作用交换。均有 $p^a\mid FF^*$。
+
+* $p\mid G$。此时 $a=a_p$，$\rho\equiv1\bmod p^a$。正向辅助项消失，$F/Z^{n-1}\equiv2t p^{a_p-b_p}$，反向和为 $-n u d_2+2n_0u d_2=0\bmod p^a$，因为 $t\equiv1\bmod P$。故 $v_p(Q)=b_p$ 且 $p\nmid Q_0$。
+* $p\mid B$。此时 $a=a_p+b_p$，$\rho\equiv1\bmod p^{a_p}$。正向辅助项消失。模 $p^{a_p+1}$ 有 $\sum_{j&lt;n}\rho^j\equiv n$，因为 $p\mid n$ 且 $p$ 为奇素数。$A_e-p^{a_p-b_p}$ 的两种值各被重复 $n/2$ 次且均含 $p^{a_p}$，贡献为零。$\Delta_F$ 也含 $p^{a_p}$，且 $w_j$ 共出现 $2tk$ 次，$p\mid k$，贡献同样为零。故
+$$
+         F/Z^{n-1}\equiv n p^{a_p-b_p}\bmod p^{a_p+1},\qquad
+         v_p(F)=a_p,\quad v_p(Q)=b_p.
+$$
+这一类素数在空标签处的消失由第 6 节保证。
+
+## 5　为何没有指定名单之外的漏因子
+
+令 $c_a=2^{-a}3^{\sum_{\ell&lt;a}s_\ell}\bmod D$。有 $Qy_a\equiv(Qy_0)c_a\bmod Q$，$Qy_0$ 为模 $Q$ 单位。因此若 $p\mid Q/Q_1$，则 $\sum_a c_a s_{a+l}=0\bmod p$ 对所有 $l$ 成立。由 $2s_ac_a=2c_{a+1}-c_a$，有
+$$
+             \sum_{a:s_a=s_{a+l}=1}c_a=0\bmod p\qquad(\forall l).            \tag{5}
+$$
+
+
+(5) 可分别固定起、终段内相位。令 $x(a)=a\bmod M$，在模 $p$ 且 $X^{nM}=1$ 下有
+$$
+ \left(\sum_{s_a=1}X^a Y^{x(a)}\right)
+ \left(\sum_{s_a=1}c_a X^{-a}Y^{-x(a)}\right)=0 ,
+$$
+因为每个日期差只对应一个相位差，使用 $2\delta&lt;M$。对 $X^{nM}-1$ 中每个不可约因子幂 $P_1^j$，两侧的 $Y$ 系数最低 $P_1$ 阶之和至少为 $j$，否则各自提出最小幂次再模 $P_1$ 给域上非零多项式零乘积。故任取两侧各一个 $Y$ 系数，它们的乘积仍为零。可用于 $p\mid nM$。
+
+假设 $p\nmid B$。令 $\xi=\rho^{-1}\bmod p$。若 $\operatorname{ord}\xi$ 既不整除 $n_0$ 也不整除 $2t$，则 (4) 的正向三个分量按各自的周期 $2,n_0,2t$ 求几何和，全被 $p^{v_p(D)}$ 消去，矛盾。相位 $2S+2$ 的权是 $\xi^j$ 乘固定单位，因为该点之前的奇位个数在其出现时固定，且没有任何校准点占据此相位。相位 0 的权为 $\xi^j$。
+
+1. $\operatorname{ord}\xi\mid2t$，$p\nmid n_0$。让相位 $2S+2$ 对自身取段差 $(u-1)L_*$，在模 $2t$ 下恰有一对实现。即使 $u=1$ 也成立。故得到 $n_0$ 个相同单位，违背 (5)。
+2. $\operatorname{ord}\xi\mid2t$，$p\mid n_0$。取源相位 $2S+2$，目标相位为同段的 0。由两段号坐标互素，权和除固定单位后为 $k\sum_{a&lt;u}\xi^{t+aL_*}$。由于 $p-1\mid\varphi(n_0)$，所有项同值。$p\nmid ku$，矛盾。
+
+3. 余下 $\operatorname{ord}\xi\mid n_0$，$\xi\ne1$。故 $p\nmid U^2-Z^2$，从而 $p\nmid u$。若 $p\mid h$，则第 4 节和 (3) 给正向非辅助项全被消去，且阶为奇数保证正向辅助项也被消去，违背 $p\mid Q$。所以 $p\nmid h$。再用第 2 项相同的两个相位，得到 $u\sum_{j\in W}\xi^j=0\bmod p$。但该和在中国剩余坐标中分成 $V_i$ 的角色和之积，每一项均由 (2) 或 $p\nmid k_i$ 保证非零。
+
+这三种排除只用一个相位的标记与主支撑的端点，故新增的校准不损害排除。
+
+## 6　低阶消失与精确恢复
+
+固定 $p_i\mid B$，在模 $p_i^{b_i}$ 下 $\rho=1$。给定源日相位后，权 $c_a$ 只依赖 $j\bmod2t$ 与 $w_j$，对后者是仿射式。每个偏移标签的跨段数已由源相位决定，各自只需一个主支撑平移和辅助坐标。展开任何 $d$ 阶读数，至多有 $d+1$ 个 $W$ 平移的交。若没有主支撑因子，主坐标求和包含 $B$。若有条件，模 $B$ 坐标不一致时交为空，其余情形下只要 $d\le N_i-2$，第 $i$ 个射影坐标的交数必含 $z_i$，故被 $p_i^{b_i}$ 整除。因段号在主、辅助坐标上独立遍历，合成后仍然整除。于是这些读数的分母均无该素数，包括空标签。这就补完 $Q_0=1$。
+
+
+令 $l=N_i-1\ge2$。按中国剩余定理取段移 $a$ 在 $h_i$ 坐标为 1，在所有其他主坐标和模 $2t$ 坐标为 0，使用标签
+$$
+                aM+\delta-1,\quad 2aM-1,\ldots,laM-1 .
+$$
+前两个目标相位的差模 $M$ 是 $\delta$，只能为 $\delta,0$，故源相位为 1，源权为 $(1+2w_j)/2$。这些标签正好测试连续的 $l$ 个 $V_i$ 偏移与其他主坐标的同一条件。使用连续独立交公式，去掉公共单位 $Qy_0$ 后，模 $p_i^{b_i}$ 的读数分子为
+$$
+ t(k/k_i)\big[(z_i-1)^{l-1}z_i+2(z_i-1)^l\big]
+       =t(k/k_i)(3z_i-2)(z_i-1)^{l-1}.
+$$
+这是单位。于是 $l$ 阶恢复该素数的全部层数。一阶没有其他漏素数且读数分母按阶取最小公倍数，(1) 成立。
+
+固定以上参数，令 $t$ 经所取同余类趋向无穷。可用段型始终只有有限多种，$U&gt;Z$，所以各段首及内部日值有与 $t$ 无关的上界。各日分子 $Qy_a$ 互异，因为若两值相同，$Q$ 为奇数使分子奇偶唯一决定下一步，向前重复便违反本原性。故 $Q\gg A$，从而 $Q_1=Q/B\to\infty$。$\square$
+
+**意义与范围。** 一般的“整和之后加任意固定阶数就足够”已经有反例。仍未得到全体单标签都为整数的非整数圈。本构造的长度可以极大，存在性由上面逐素数的解析证明给出。不能将巨大的构造解释为最小长度反例。
+
+
+## 共同底层的额外核对及23日块修补
+
+## 2　原稿指定因子与所有其余因子的检查
+
+取 $(B,G)=(BG,6)=1$，$B&gt;1$，$n_0=Bh$，$h$ 奇且 $(h,BG)=1$。在 $\mathbb Z/B\times\mathbb Z/h$ 上取主支撑 $W=\{0\}\times V,\ k=|V|$。对 $p\mid BG$ 记 $b_p=v_p(BG)$。沿用原稿的 $L,a_p^0,a_p,P,M_0$，即
+$$
+ L=\operatorname{lcm}_{p\mid BG}(p-1),\
+ a_p^0=v_p(2^L-1),\
+ a_p=\max(a_p^0,b_p),\
+ P=\prod_{p\mid BG}p^{a_p},\
+ M_0=L\prod_{p\mid BG}p^{a_p-a_p^0}.
+$$
+$M=M_0s_0,\ s_0\equiv1\bmod\operatorname{rad}(BG)$，$T$ 为 $\varphi(P\operatorname{rad}(BG))$ 的倍数。由奇素数的幂次提升得
+$$
+ v_p(U-1)=v_p(U-Z)=a_p,\qquad v_p(Z-1)\ge a_p+1 .
+$$
+置 $H_0=\varphi(P), S=2H_0,\ \delta=(T-1)S+1$，$M&gt;2\delta$。首末奇位在 $1-w_j,(T-1)S+w_j$，第 2、3、4 号奇位由 $2S$ 起的八日块实现，其他奇位在 $iS$ 或 $iS+1$。任选内部可调位置，按 $i=0,1\bmod H_0$ 分类永久移动一位，对 $(\bar A,\bar C)$ 的作用分别为 $(1/3,-1/2),(1/9,-3/2)$ 模 $P$。行列式为 $-4/9$，可逆。因此原稿 (7) 与各 $p\mid B$ 的 $\bar A$ 条件可同时指定。
+
+$p\mid G$ 时 $v_p(D)=a_p$。因为 $\rho=1\bmod p^{a_p}$，正向辅助项两种奇偶相消，反向有 $2n_0u$ 项。$t=1\bmod P$ 及原稿 (7) 恰给 $v_p(F)=a_p-b_p,\ p^{a_p}\mid F^*$。$p\mid B$ 时 $v_p(D)=a_p+b_p$。只须保留至模 $p^{a_p+1}$，此时 $\rho^j=1+j(\rho-1)$。固定辅助坐标 $j\bmod2t$ 后，全部 $n_0$ 个段号的和为 $n_0j_0+t n_0(n_0-1)$，被 $p$ 整除。主支撑只含 $B$ 的倍数，故一次项也消失，常数项重数 $2tk$ 被 $p^{a_p+1}$ 整除。于是
+$$
+ F/Z^{n-1}=2tn_0\bar A\bmod p^{a_p+1},\qquad v_p(F)=a_p .
+$$
+因而 $p\mid BG$ 的日分母赋值均为 $b_p$，没有把截断到 $p^{a_p}$ 的信息误用到 $p^{a_p+1}$。
+
+**本原性。** 全部奇位相位都在 $[0,\delta]$，且 0 与 $\delta$ 都出现。若平移相位非零，则至少一个端点移出该弧，因为 $2\delta&lt;M$。整段平移必须保持主支撑 $W$ 和相位 $2S+2$ 的支撑 $\mathcal C$。后者在 $\mathbb Z/(2t)$ 是单点，或为 $t+aL_*,0\le a&lt;u$，其中 $L_*=2\varphi(n_0)$。$t&gt;2uL_*$ 给唯一最大间隔，所以无真周期。$V$ 无真周期及 $(n_0,2t)=1$ 遂给全字本原。
+
+**为何不能漏其他素数。** 若 $p\mid Q/Q_1$，模 $p$ 的一步递推使每个加权奇位差相关和消失。将第一、第二个相位分别用变量 $Y,Y^{-1}$ 作幂标记，$2\delta&lt;M$ 保证每个日期差只出现一个相位差，故相关多项式乘积在 $\mathbb F_p[X]/(X^{nM}-1)[Y,Y^{-1}]$ 内为零。分解模多项式的任一不可约因子幂 $f^a$，两边各自的最低系数赋值之和至少为 $a$，否则两边除去这些幂后在域上有非零乘积。故任意单独两相位的系数乘积均为零。这一步也覆盖 $p\mid nM$。
+
+记 $\xi=\rho^{-1}\bmod p$。因 $p\mid Q$，其阶必整除 $n_0$ 或 $2t$，否则 (1) 的每个正向分量都被 $p^{v_p(D)}$ 整除。相位 $\mathcal C$ 上的权是一个固定单位乘 $\xi^j$。若 $p\nmid B$，分三种情形。
+
+1. 若阶整除 $2t$ 且 $p\nmid n_0$，取 $\mathcal C$ 到自身的段差 $(u-1)L_*$。只有一对模 $2t$ 的位置实现它，$u=1$ 时也成立。全圈有 $n_0$ 次等权贡献，不能为零。
+2. 若阶整除 $2t$ 且 $p\mid n_0$，则 $p\mid h$。取 $\mathcal C$ 到同段相位 0 的相关，权和除去固定单位为 $k\sum_{a&lt;u}\xi^{t+aL_*}$。因 $p-1\mid \varphi(n_0)$，$\xi^{L_*}=1$。原稿的条件保证 $p\nmid ku$，矛盾。
+3. 若阶整除 $n_0$ 而非 1，则 $p\mid E$ 且 $p\nmid U^2-Z^2$。同一相关除去单位为 $u\sum_{j\in W}\xi^j$。因 $p\nmid u$，只需核对主支撑在该特征下的角色和。
+
+**两种主支撑。** 在原稿第 6.1 节，CRT 给出的 $h$ 同余类与其模数互素，故可取任意大的素数。$J=(h+1)/4$ 是奇数。$E\bmod h$ 为 $2^{2BM_0}-1$，确实非零。对 $\ell\mid(E,J)$ 且 $\ell\nmid B$，$\ell=2,3$ 不可能，其余有 $3^T=1\bmod\ell$，$s_0=1\bmod(\ell-1)$，故 $\operatorname{ord}_\ell2\mid2BM_0h$。由 $\ell&lt;h$ 可删去 $h$，违反 $J$ 的选择。平方支撑 $V$ 按 $2\mathbf1_V=1+\chi+\mathbf1_{\{0\}}$ 展开，不同双交给 $J$。连续三交的三个二次项和为 $-3$，三次项在 $x\mapsto-x$ 下变号，三个零点修正皆因 $\chi(2)=\chi(-1)=-1$ 消失，故为 $(h-3)/8=(J-1)/2$。非平凡角色和乘逆角色和为 $J$，平凡角色和为 $2J$，通过第 3 类检验。
+
+在第 6.2 节，射影支撑 $V_i$ 的不同双交为 $(z_i-1)z_i^{N_i-2}$，故非平凡角色和与逆角色和的积为 $z_i^{N_i-2}$，平凡角色和为 $k_i=z_i^{N_i-1}$。这些数的素因子全在 $B$ 内，故在 $p\nmid B$ 时均为单位。$h_i=(p_i^{N_i^{c_i+1}}-1)/(p_i^{N_i^{c_i}}-1)$ 的任一素因子 $\ell$ 满足 $\operatorname{ord}_\ell p_i=N_i^{c_i+1}$，因为 $p_i^{N_i^{c_i}}=p_i\ne1\bmod N_i$，从而 $\ell\ne N_i$。增大各 $c_i$ 可逐次避开任何已有的有限素数集，给互素性。
+
+**恢复次数。** 固定源相位和辅助坐标后，源权作为二元变量 $w_j$ 的函数是仿射的。每个标签至多增加一个 $w$ 的平移，段号按模 $B$ 的幂次时权为 1。无主支撑约束的交计数含 $B$。原稿第 6.1 节至多两个支撑的交数为 $0,J,2J$，均被 $B$ 整除。二阶读数中，一对目标相位差为 $-\delta$，因此必分别为 $\delta,0$，源相位被迫为 1，权为 $(1+2w_j)/2$。读数除去首日分子的单位后为 $t(2J-1)$ 模 $B$，确为单位。
+
+在射影支撑中，每个 $p_i\mid B$ 上，不超过 $N_i-1$ 个非空约束对应的射影交数含 $z_i$。原理是秩为 $r$ 的线性映射每个像有 $z_i^{N_i-r}$ 个原像，全体非零坐标的像数被 $z_i-1$ 整除，正好消去射影分母。连续 $l=N_i-1$ 个和连续 $l+1=N_i$ 个约束各自独立，因为生成元次数为 $N_i$，非零泛函与乘法构成非退化配对。故指定恢复标签的和为
+$$
+ t(k/k_i)\left[(z_i-1)^{l-1}z_i+2(z_i-1)^l\right]
+ =t(k/k_i)(3z_i-2)(z_i-1)^{l-1}.
+$$
+它在 $p_i$ 处为单位。故所有低阶消失、高阶恢复的断言成立，且空标签消失保证 $B$ 的各素因子不进入 $Q_0$。
+
+
+## 3　原稿 23 日块的复算及一个未过互素检验的修补
+
+在原稿第 7 节，$B=5,\ G=1,\ h=(5^N-1)/4,\ n_0=5h,\ k=5^{N-1}$，$U=2^{23},Z=243$。按实际奇位逐步推进可得
+$$
+ F_j=2350+552 e+1164(-1)^e v_j+(1024-81)w_j .
+$$
+$\bar A=2626$ 为 5 处单位。虽然 $U,Z$ 模 5 都不是 1，仍有 $v_5(\rho-1)=1$。$k$ 被 25 整除，模 25 的计算只需 $5\nmid t$，所以 $v_5(F)=1,v_5(E)=v_5(D)=2$。非空低阶交数只需被 5 整除，$z=5$ 已够。不必要求第 6.2 节用于通用参数的 $e_i\ge a_{p_i}+1$。相位 4 对应上文的 $\mathcal C$，奇位全在 $[0,11]$，满足严格弧长限制。
+
+23日块复算程序 取 $x=\rho^5\bmod h$，由 $y=1$ 重复 $N$ 次 $y\leftarrow y^5 x\bmod h$，最后为 $\rho^{5h}\bmod h$。两项 $\gcd(h,y\mp1)$ 在 $N=2027$ 时均为 1，$h$ 为 4705 位二进制数。因此原稿的 $t=(E/25)(1+30h l)$ 满足所有条件，整和下的一阶至 2025 阶漏 5、2026 阶恢复成立。这里没有穷举巨大日字。另对 $N=3$ 在 $\mathbb F_5[X]/(X^3+X+1)$ 生成射影支撑，用整数卷积逐一核对 $t=1,7$ 的全部一次标签，并直接核对应二次读数。两个短字的全截距分别为 $5,10\bmod25$，二次恢复的权和分别为 $2,4\bmod5$。短字只核所述局部层，不断言其总和已为整数。另独立逐日重建原稿的 6320 日对照例，最简日分母确为 3160 位二进制数，总和 4690。
+
+$N=5$ 时 $\gcd(h,y-1)=1,\ \gcd(h,y+1)=11$。这里仍可保留 23 日块。因 $E\equiv363\bmod 11^3$，取
+$$
+ t=\frac{E}{25\cdot121}(1+30h l),\qquad l=0,1,\ldots .
+$$
+$t$ 与 $2n_0$ 互素，最小的 $t$ 有 179619 位二进制数，满足稀疏辅助支撑的长度条件。模 11 时 $\rho=8$ 的阶为 10，不整除 $n_0$ 或 $2t$，故全截距 $F$ 的每一项周期分量均模 $11^{v_{11}(D)}$ 消失，$11\nmid Q$。其余素数按原稿消去。因 $11\nmid U^2-Z^2$，相位分离检验仍成立。由此 $N=5$ 可得整和下四阶首次恢复。检验 (5) 是方便的充分条件。
+
+## 段内校准替代证明的独立核对
+
+## 1　逐素数核验
+
+### 1.1　预算和选择顺序
+
+先由 $B,G$ 决定 $M_0$，再确定 $h,n_0$，最后用所有已知素数决定 $P$。对 $p\mid BG$，$M_0/L$ 的 $p$ 赋值恰为 $a_p-a_p^0$，所以 $v_p(2^{M_0}-1)=a_p$，即使 $p\mid L$ 也不会再多算一层。对 $q\mid h$、$q&gt;3$，
+$$
+ v_q(2^{2n_0 M(q-1)}-1)
+ =v_q(2^{q-1}-1)+v_q(2n_0M_0)=a_q .
+$$
+这里恰用 $q\nmid s_0$。$T$ 取 $\varphi(P\operatorname{rad}P)$ 的倍数，使 $3^T\equiv1\bmod q^{a_q+1}$。故 $v_q(E)\le a_q$。还可写成
+$$
+ v_q(E)=
+ \begin{cases}
+  a_q,&amp;\rho^{2n_0}\equiv1\bmod q,\\
+  0,&amp;\text{其他}.
+ \end{cases}
+$$
+第一种情形因再取 $q-1$ 次幂不会增加 $q$ 赋值。无须假设 $U\equiv1\bmod q$。$2,3$ 不整除 $D$，所以 $3\mid h$ 时无需给 3 留精度，但须保证 $3\nmid t$。主稿的 $t\equiv1\bmod 6P$ 已处理。这一顺序中，$u$ 要用选好的 $M,T$ 来计算，调整相位不改变 $M,T$，故不构成循环定义。
+
+### 1.2　校准矩阵和段内依赖
+
+令编号 $i$ 的普通点从 $iS$ 右移一日。它在正、反截距中的增量为
+$$
+ (2^{iS}3^{T-1-i},\ -2^{-1-iS}3^i).
+$$
+$H=\varphi(P)$ 且 $S=2H$，故模 $P$ 的两类增量确为 $(1/3,-1/2)$ 与 $(1/9,-3/2)$，行列式为 $-4/9$。若目标增量为 $(f,r)$，所需的两类移动数可取为
+$$
+ x=(27f+2r)/8,\qquad y=9f-3x\pmod P,
+$$
+各取最小非负代表。各组独占自己的编号，不会改变任何其他点在该段中的奇位编号。特别是只在奇段、偶段或主支撑段移动的三组确能分别控制 $A_1,C_1$、$A_0,C_0$ 与 $\Delta_F,\Delta_R$。四种八日块的正向差分别为 $97,-97$，反向系数乘 $2^7$ 后的差均为 $-97$，插入同一编号区间只会分别乘固定因子。这些计算给出主稿原式 (4) 的精确等式，无须把它降为模 $P$ 的近似。
+
+每一相位对应的前缀奇位数只会随段号的辅助坐标和一个主支撑位 $w_j$ 变化。多个校准点可以同受 $w_j$ 控制。即使不使用各移动区间互不重叠这一事实，固定辅助坐标后，任意关于一个二元变量的函数均是它的仿射式。各位置区间不重叠则保证相位 1 的权、端点相位以及八日块中的特殊相位不受额外变化影响。
+
+### 1.3　日分母和总和分母
+
+正、逆整截距各自可先略去一个在全部 $p\mid D$ 上均可逆的因子。对 $a=v_p(D)$，若 $\rho^t\not\equiv1\bmod p$，反向辅助项按 $t$ 周期求和，分母 $1-\rho^{-t}$ 为单位，分子被 $p^a$ 整除。否则正向的分母 $1+\rho^t$ 为单位，重复 $2n_0$ 次后分子同样被 $p^a$ 整除。这里消去的是整份 $p^a$。
+
+* $p\nmid E$ 时其余分量按 $2n_0$ 周期全部消去。$p\mid E$ 且 $p\mid h$ 时，$p\nmid t$ 给 $v_p(D)=v_p(E)\le a_p$。校准使两方向的非辅助部分逐段消失。无论哪一侧的辅助部分消失，均足以推出 $p^a\mid FF^*$。
+* 若 $p\mid E_\perp$，置 $b=v_p(E),l=v_p(t)$，则 $a=b+l$、$l\ge b$。普通分量重复 $t$ 次的几何和赋值为 $l$。若 $\rho\bmod p$ 的阶大于 2，则它与 $t$ 互素，所以 $\rho^t\not\equiv\pm1\bmod p$，两方向的辅助项都消失，$2l\ge a$ 足够。若阶为 1 或 2，因 $p\nmid 2n_0$，$\rho$ 或 $-\rho$ 已等于 $1\bmod p^b$。未被消去的辅助项因 $p^b\mid u$ 至少有 $b$ 层，与另一侧的 $l$ 层合用即可。
+* $p\mid G$ 时 $p\nmid n_0 t$。正向和模 $p^{a_p}$ 是 $2t p^{a_p-b_p}$。反向的常数校准与辅助计数合给 $2n_0u d_2(1-t)$，因 $t\equiv1\bmod P$ 而消失。校准表的 $1/n_0$ 因子与 $u$ 因子均正确。
+* $p\mid B$ 时 $p$ 在 $D$ 中有 $a_p+b_p$ 层。在比校准精度多一层的模数 $p^{a_p+1}$ 下，$\sum_{j&lt;n}\rho^j\equiv n$，一次项的系数 $n(n-1)/2$ 被 $p$ 整除。两个常数校准余项均自带 $p^{a_p}$，各出现 $n/2$ 次。主支撑项也自带 $p^{a_p}$，出现 $2tk$ 次，只需 $p\mid k$。所以 $v_p(F)=a_p$。此处不要求 $p^{a_p+1}\mid k$。
+
+最后一项还可以直接算 $Q_0$，独立于主稿 §6。模 $p^{b_p}$ 时 $\rho=1$、$C_e=\Delta_R=0$，反向辅助项共出现 $2n_0u$ 次，故 $v_p(F^*)\ge b_p$。用 $Q_0=D/(D,FF^*)$ 立即得到 $Q_0=1$。这个观察也适用于下文 $e_i&lt;b_i$ 的情形，届时低阶读数本身不必把 $p_i$ 全部消去。
+
+## 2　其余素数与见证标签
+
+若 $p\mid Q/Q_1$，等整数相位差可分离到每个有序相位对。主稿原式 (5) 的多项式论证只需在特征 $p$ 下使用不可约多项式幂的最低阶，允许 $p\mid nM$。相位 $2S+2$ 只在八日块的一种情形出现。该点前恰有固定个数的奇位，所以其权为固定单位乘 $\xi^j$。这与任何校准点无关。以下检验 $p\nmid B$。
+
+1. $\operatorname{ord}(\xi)\mid2t$ 时，若 $p\nmid n_0$，特殊相位对自身按极端段差配对，恰有 $n_0$ 个相同单位。若 $p\mid n_0$，改为特殊相位到同段相位 0，得到固定单位乘 $ku$，因为 $p-1\mid\varphi(n_0)$ 且 $p\nmid ku$。这两种情形都矛盾。
+2. 对剩下的 $p$，若阶不整除 $n_0$，正向三项分别按 $2,n_0,2t$ 周期消去至全部 $v_p(D)$ 层，矛盾。若阶整除 $n_0$，它是大于 1 的奇数，故 $p\nmid u$。当 $p\mid h$ 时校准消去两个正向非辅助项。又 $-\rho^t\ne1\bmod p$，所以正向辅助项也消失，矛盾。当 $p\nmid h$ 时同段配对给 $u\sum_{j\in W}\xi^j$，由射影集两点交计数它是单位。
+3. 因而新增调整可能改变真实日分母中未指定的素数，却不会让它们成为漏素数。取 $p_i\mid B$，每个偏移最多读一个主支撑平移，源权另加一个。主稿端点见证的源相位为 1，故权是 $(1+2w_j)/2$。在 $h_i$ 坐标上连续的 $N_i-1$ 或 $N_i$ 个独立条件给出差一层的交数，其余射影坐标只取自身，无 $p_i\mid z_j-1$ 的连带损失。实际系数 $t(k/k_i)(3z_i-2)(z_i-1)^{N_i-2}$ 正确。
+
+**两条论证的关系。** 平移法与恢复次数研究 §3 令 $h$ 的各素因子足够大，排除 $\rho\equiv\pm1$，再把每个主位置的两个选择拉开距离 $R$，利用 $2^R-1$ 消去主变化。该法校准奇偶均值即可。主稿允许 $\rho\equiv\pm1$，因此在这些素数上同时校准奇偶两组常数及两向主系数，这使相位只需移动一日。两者共用八日块、射影交计数和等比和消去，故不是对这些基础步骤的两份无关验证。主稿关于原互素条件的消除有独立论证。单独将平移法的均值校准移到主稿会丢失 $\rho\equiv-1$ 时的交错分量。
+
+平移法 §3 的 $d_i r_i&lt;N_i$、$1\le s_i\le r_i$、连续条件交计数、见证偏移 (IV) 和差值唯一性均相容。它覆盖奇数首次恢复次数，主稿原定理没有单独宣称这一点。两法可以结合，且不必采用指数增长的基准位置。下文给出一项扩充。
+
+## 有限复算程序
+
+第一份仅核对段内参数校准；第二份复算23日块、含 N=5 的修补及其他局部样本。Python 3.11 标准库，须启用断言。
+
+```python
+&quot;&quot;&quot;Exact checks for local calibration. Python 3.11, standard library.&quot;&quot;&quot;
+from math import gcd, lcm, prod
+
+def factor(n):
+    out={}
+    j=2
+    while j*j&lt;=n:
+        while n%j==0:
+            n//=j
+            out[j]=out.get(j,0)+1
+        j+=1
+    if n&gt;1: out[n]=1
+    return out
+
+def val(n,p):
+    assert n
+    a=0
+    while n%p==0: n//=p; a+=1
+    return a
+
+def gs(x,n,m):
+    # 1 + x + ... + x**(n-1), without division.
+    z=1; a=0; b=1
+    while n:
+        if n&amp;1:
+            a=(a+z*b)%m
+            z=z*x%m
+        b=b*(1+x)%m
+        x=x*x%m
+        n//=2
+    return a
+
+def crt(d):
+    P=prod(d)
+    return sum((P//m)*pow(P//m,-1,m)*z for m,z in d.items())%P
+
+tab={(0,0):(0,3,6),(0,1):(1,4,7),
+     (1,0):(0,1,7),(1,1):(1,2,4)}
+
+def calibrate(B,G,p,e,N):
+    assert B&gt;1 and set(factor(B))=={p}
+    z=p**e; h=(z**N-1)//(z-1); k=z**(N-1); n0=B*h
+    assert gcd(B*G,h)==1 and gcd(B,G)==1 and gcd(6,B*G)==1
+    b=factor(B*G); L=lcm(*(q-1 for q in b))
+    a0={q:val(2**L-1,q) for q in b}
+    a={q:max(a0[q],b[q]) for q in b}
+    M0=L*prod(q**(a[q]-a0[q]) for q in b)
+    for q in factor(h):
+        if q&gt;3:
+            a[q]=val(2**(q-1)-1,q)+val(2*n0*M0,q)
+    P=prod(q**j for q,j in a.items())
+    rad=prod(a); H=prod(q**(j-1)*(q-1) for q,j in a.items())
+    S=2*H; T=(3*P+30)*H*rad
+    delta=(T-1)*S+1
+    M=M0*(1+rad*(2*delta//(rad*M0)+1))
+    assert M&gt;2*delta and T&gt;(3*P+10)*H+20
+    m=P*rad
+    U=pow(2,M,m); Z=pow(3,T,m); rho=U*pow(Z,-1,m)%m
+    div=1; low=[]
+    for q,j in a.items():
+        E=(pow(U,2*n0,m)-pow(Z,2*n0,m))%m
+        assert (q in b) or E%q**(j+1)
+        if q not in b and E%q==0:
+            low.append((q,val(E,q),rho%q))
+        y=(U*U-Z*Z)%m
+        assert y%q**(j+1)
+        div*=q**val(y,q)
+    # Exact u mod P, no need to expand U or Z.
+    u=((pow(2,2*M,P*div)-pow(3,2*T,P*div))%(P*div))//div
+    assert gcd(P,u)==1
+
+    def block(E,w,v,moves):
+        # Actual sum of geometric populations, not a loop up to T.
+        x=pow(2,S,m)*pow(3,-1,m)%m
+        y=pow(x,-1,m)
+        init=pow(3,T-1,m)
+        f=init*gs(x,T,m)%m
+        r=gs(y,T,m)
+        edits={0:1-w,T-1:(T-1)*S+w}
+        for i,a1 in enumerate(tab[E,v]):
+            edits[2+i]=2*S+a1
+        for i,l in edits.items():
+            f+=(pow(2,l,m)-pow(2,S*i,m))*pow(3,T-1-i,m)
+            r+=(pow(2,-l,m)-pow(2,-S*i,m))*pow(3,i,m)
+        for g in ([E]+([2] if w else [])):
+            for residue,count in enumerate(moves[g]):
+                start=(2+g*P)*H+residue
+                assert start&gt;4 and start+count*H&lt;T-1
+                f+=init*pow(x,start,m)*gs(pow(x,H,m),count,m)
+                r-=pow(2,-1,m)*pow(y,start,m)*gs(pow(y,H,m),count,m)
+        return f%m,r%m
+
+    empty=[(0,0)]*3
+    raw=[block(E,0,0,empty) for E in (0,1)]
+    raw.append(tuple(x-y for x,y in zip(block(0,1,0,empty),raw[0])))
+    d2=(block(0,0,1,empty)[1]-raw[0][1])%m
+    targetF={}; targetR={}
+    for q,j in a.items():
+        w=q**j
+        targetF[w]=0 if h%q==0 else q**(j-b[q])*(pow(n0,-1,w) if G%q==0 else 1)
+        targetR[w]=-u*d2 if G%q==0 else 0
+    goal=[(crt(targetF),crt(targetR))]*2+[(0,0)]
+    moves=[]
+    for (f,r),(f0,r0) in zip(raw,goal):
+        # Solve 3x+y = 9 df, x+3y = -2 dr.
+        x=(27*(f0-f)+2*(r0-r))*pow(8,-1,P)%P
+        y=(9*(f0-f)-3*x)%P
+        moves.append((x,y))
+    values={(E,w,v):block(E,w,v,moves)
+            for E in (0,1) for w in (0,1) for v in (0,1)}
+    d1=(values[0,0,1][0]-values[0,0,0][0])%m
+    for (E,w,v),(f,r) in values.items():
+        assert (f-goal[E][0]-(-1)**E*v*d1)%P==0
+        assert (r-goal[E][1]-v*d2)%P==0
+        assert (f-values[E,w,0][0]-(-1)**E*v*d1)%m==0
+        assert (r-values[E,w,0][1]-v*d2)%m==0
+        for i in range(2):
+            assert (values[E,1,v][i]-values[E,0,v][i]-
+                    values[0,1,0][i]+values[0,0,0][i])%m==0
+
+    # B case: A_0,A_1 weighted exactly. Delta_F term needs only count
+    # since it is zero mod p**a. Can choose t=1 mod P*rad.
+    q=p**(a[p]+1)
+    f0=values[0,0,0][0]; f1=values[1,0,0][0]
+    f=((f0+rho*f1)*gs(rho*rho%q,n0,q)
+       +(values[0,1,0][0]-f0)*2*k)%q
+    assert val(f,p)==a[p]
+    for q in factor(G):
+        m1=q**a[q]
+        r0,r1=values[0,0,0][1],values[1,0,0][1]
+        assert (n0*(r0+r1+2*u*d2))%m1==0
+        assert val(n0*(f0+f1),q)==a[q]-b[q]
+    print(&quot;calibrate&quot;,B,G,e,N,&quot;h&quot;,h,&quot;P&quot;,P,&quot;bad primes&quot;,low,
+          &quot;moves&quot;,moves,&quot;v_p(F)&quot;,val(f,p))
+
+
+if __name__==&quot;__main__&quot;:
+    calibrate(5,1,5,2,3)
+    calibrate(7,1,7,2,3)
+    calibrate(25,7,5,1,5)
+    calibrate(5,1,5,1,5)
+```
+
+```python
+&quot;&quot;&quot;Standalone finite checks for the 23-day block. Python 3.11, standard library.&quot;&quot;&quot;
+from math import gcd
+
+local = ((0,3,6),(1,4,7),(0,1,7),(1,2,4))
+
+def intercept(word):
+    f = 0
+    for j, bit in enumerate(word):
+        f = 3*f + 2**j if bit else f
+    return f
+
+def block(e, v, w=None):
+    a = [int(i in local[2*e + v]) for i in range(8)]
+    return a if w is None else [w,1-w] + a + [1-w,w] + [0]*11
+
+def check_tables():
+    for e in range(2):
+        for v in range(2):
+            b = block(e,v)
+            f,r = intercept(b),intercept(b[::-1])
+            assert (f,r) == ((97,194),(194,97),(143,329),(46,232))[2*e+v]
+            print(&#x27;8-day&#x27;,e,v,f,r)
+    for e in range(2):
+        for v in range(2):
+            for w in range(2):
+                b = block(e,v,w)
+                assert sum(b)==5 and len(b)==23
+                assert intercept(b)==2350+552*e+1164*(-1)**e*v+(1024-81)*w
+                assert b[0]==w==b[11] and b[4]==e*v
+    print(&#x27;23-day table OK&#x27;)
+
+def gcd_cases():
+    U,Z = 2**23,3**5
+    for N in (3,5,7,9,11,25,101,2027):
+        h = (5**N - 1)//4
+        # h is the base-five repunit. Compute x^h by N steps.
+        x = pow(U * pow(Z,-1,h),5,h)
+        y = 1
+        for j in range(N):
+            y = (pow(y,5,h)*x)%h
+        g1,g2 = gcd(h,y-1),gcd(h,y+1)
+        assert g1==1 and g2=={5:11,25:2761}.get(N,1)
+        assert (pow(U,10*h,125)-pow(Z,10*h,125))%125 in (25,50,75,100)
+        print(&#x27;N, h-bits, gcd(-), gcd(+)&#x27;,N,h.bit_length(),g1,g2)
+    h = 781
+    assert (pow(U,10*h,11**3)-pow(Z,10*h,11**3))%(11**3)==363
+    E = U**(10*h)-Z**(10*h)
+    t = E//(25*121)
+    assert gcd(t,2*5*h)==1 and t&gt;2*((U*U-Z*Z)//5)*10*h
+    print(&#x27;N=5 repaired t-bits:&#x27;,t.bit_length())
+
+def projective():
+    # Over F_5[X]/(X^3+X+1) the class of X has order 31 modulo scalars.
+    assert all((x**3+x+1)%5 for x in range(5))
+    x,y,z=1,0,0
+    V=set()
+    for i in range(31):
+        if x: V.add(i)
+        x,y,z=(-z)%5,(x-z)%5,y
+    assert x and not y and not z and len(V)==25
+    assert all(sum((j+i)%31 in V for j in V)==20 for i in range(1,31))
+    assert sum((j+1)%31 in V and (j+2)%31 in V for j in V)==16
+    return V
+
+def check_short(t):
+    V=projective()
+    n=310*t
+    word=[]
+    for j in range(n):
+        w=int(j%5==0 and j%31 in V)
+        word += block(j%2,int(j%t==0),w)
+    A=len(word)
+    c=[];r=1;f=0;b=1
+    for s in word:
+        c.append(r)
+        r=(3*r*(1+2*s))%5
+        f=((1+2*s)*f+b*s)%25
+        b=(b*2)%25
+    assert r==1 and sum(c)%5==0 and f%5==0 and f!=0
+    # All correlations by an integer convolution, no carrying between 24-bit lanes.
+    assert A*4&lt;2**24
+    def pack(arr):
+        return int.from_bytes(b&#x27;&#x27;.join(v.to_bytes(3,&#x27;little&#x27;) for v in arr),&#x27;little&#x27;)
+    prod=(pack(word)*pack(c[::-1])).to_bytes((2*A-1)*3,&#x27;little&#x27;)
+    def lane(i): return int.from_bytes(prod[3*i:3*i+3],&#x27;little&#x27;)
+    assert all((lane(A-1+i)+(lane(i-1) if i else 0))%5==0 for i in range(A))
+    a=10*t*pow(10*t,-1,31)
+    i,j=23*a+10,46*a-1
+    z=sum(v*word[(k+i)%A]*word[(k+j)%A] for k,v in enumerate(c))%5
+    assert z==2*t%5 and z
+    print(&#x27;short t, days, F mod 25, two-tag numerator mod 5&#x27;,t,A,f,z)
+
+def paired_example():
+    # An independent reconstruction of the 6320-day check.
+    word=[]
+    for j in range(790):
+        word+=block(j%2,int(j%395&lt;117))
+    D=2**len(word)-3**sum(word)
+    f=intercept(word)
+    nums=[]
+    for s in word:
+        nums.append(f)
+        u=(1+2*s)*f+s*D
+        assert not u%2
+        f=u//2
+    assert f==nums[0] and len(set(nums))==6320
+    Q=D//gcd(D,f)
+    assert sum(nums)==4690*D and Q.bit_length()==3160
+    print(&#x27;6320-day check: sum=4690, log-len Q=3160&#x27;)
+
+if __name__==&#x27;__main__&#x27;:
+    check_tables()
+    gcd_cases()
+    check_short(1)
+    check_short(7)
+    paired_example()
+```</p>
+<h2>Limitations</h2><p class="plain">本篇是既有结论的独立校准证明及具体修补。两条证明共用八日块及射影交计数。有限样本只验证所列局部层，短字不能用来推出全素数整和。构造中 Q₁趋无穷，没有完全失察反例。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery · periodic words</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-weight-segments-small-total-denominator/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-weight-segments-small-total-denominator/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-arbitrary-single-prime-recovery-degree/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-arbitrary-single-prime-recovery-degree/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-with-prescribed-missing-first-layer/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integer-total-with-prescribed-missing-first-layer/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-logarithmic-tag-recovery-and-prescribed-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-logarithmic-tag-recovery-and-prescribed-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:19:53Z">2026-12-28T02:19:53Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>acf642ee6c8742a5fc09daee9c745dbb6e6f719e6fab77f4a6fd994c653274d5</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

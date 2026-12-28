@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lifted visible-word moments and linear deep-drawdown frequencies in local windows · Esythium</title>
+<meta name="description" content="Current 同一模9可见字的全部隐藏路径以幂和共同控制，表列17档线性频率；仅 h₉≤.51735 时相配长子窗内 $J_{680}/|I|$ 下极限严格大于 $10^{-6}$；另有 h₃≤.00014 时 $J_{16384}/|I|$ 下极限超过 $1/650000$。长、对数长与一般短窗的结论有不同遍历条件。给出局部率传递…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-visible-residue-lifted-moment-drawdown-frequencies/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Lifted visible-word moments and linear deep-drawdown frequencies in local windows</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:19:53Z">2026-12-28T02:19:53Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">同一模9可见字的全部隐藏路径以幂和共同控制，表列17档线性频率；仅 h₉≤.51735 时相配长子窗内 $J_{680}/|I|$ 下极限严格大于 $10^{-6}$；另有 h₃≤.00014 时 $J_{16384}/|I|$ 下极限超过 $1/650000$。长、对数长与一般短窗的结论有不同遍历条件。给出局部率传递的共同子测度、符号反例及字典充分条件。非数值版在临界倍数 $R=(3/2)2^{\operatorname{ord}_{3^k}2}$ 本身也成立，k=2 即96。</p>
+<h2>Assumptions</h2><p class="plain">假设指定的正整数快捷 Collatz 轨道逃逸。T(x)=x/2（偶），(3x+1)/2（奇），t_j 为第 j 个奇输入日，X_j=x_{t_j}，g_j=t_{j+1}−t_j，α=lg3，lg=log₂；除明确放宽高度的分支外 $x_t\le t^{2+o(1)}$。读数采用固定重置，前置或后置的具体版本依正文，统计条件在同一前缀子列的相配平稳经验极限中检验。所有读数熵均为每奇日比特数。 $J_R(I)$ 计 I 内两两不交闭区间满足 a&lt;b、x_a&gt;R x_b 的最大数目。局部子窗 I_N 长度 $L_N=N^{1-o(1)}$，一般多项式长 $N^{\gamma+o(1)}$ 的相应修正见正文。所有低熵假设作用在匹配局部极限上，短窗按各自的边际或完整律遍历条件使用。</p>
+<h2>Basis and argument</h2><p class="plain"># 线性频率的独审、长子窗上的读数与模 9 分支的幂和估计
+
+以下讨论假想的正整数快捷 Collatz 逃逸轨道 $x_t\le t^{2+o(1)}$。沿用《无需低熵的线性回撤频率、对数短窗与两种读数的复核》（下称《日窗》）的记号，$\alpha=\lg3$，$H=\lg N$，$t_j$ 为奇输入日，$X_j=x_{t_j}$，$g_j=t_{j+1}-t_j$。$J_R(I)$ 计在快捷日区间 $I$ 内两两不交、满足 $a&lt;b,\ x_a&gt;R x_b$ 的闭区间的最大数目。$h_3,h_9$ 是每奇日以位计的固定重置读数熵率。以下从未假定这种轨道存在或假定它自动具有低熵。
+
+**独审结论。** 《日窗》所列 D1 至 D11 及共同子测度的论证没有发现破坏结论的错误。原整数程序与另写的独立校验均已通过。一处应补明的极限步骤和一处舍入表述见第 1 节。
+
+**新增结果。** 第 2 节说明长子窗低熵条件如何施加。第 3 至 4 节直接控制同一可见字的全部隐藏路径，甚至允许多种余数各有多个提升。仅有 $h_9\le.51735$ 时可取 $R=680$，在相配长子窗中 $J_R/|I|$ 的下极限严格大于 $10^{-6}$。再有 $h_3\le.00014$ 时可取 $R=16384$，下极限严格大于 $1/650000$。较短的检测窗需要另写遍历量词。第 5 节在门槛 $R=96$ 给出非数值的边界结论。
+
+## 1　独审
+
+### 1.1　真回撤与有限块计数
+
+* 把状态 $z$ 写成最近一次重置以后某个后缀的和，空后缀允许。越界时 $g_0\ge2$，$v=t_j+g_0$，故 $[t_s+1,v]$ 确有两个不同端点。若 $g&gt;g_0$，余下 $g-g_0$ 天在第一个见证右端之后，分成 $D$ 天一组时每组有 $D-1$ 次减半。下一次见证从 $t_{j+1}+1$ 或更晚开始。此处至关重要的是使用奇步后日期作左端。即使连续越界也不共享奇日。
+* 反射缺量 $d=(-u)_+$ 的恒等式中，越界项是 $+\sum u$，仿射项是 $-\sum\delta$。越界时 $u/q\le K/q+Dw$，势差额外付一次对数极差，按 $w\ge1$ 放大后正得到 D5。D4 的逐段停止允许临界值等于门槛，首次严格越线只超出至多 1 位，断开相邻见证再损失至多 1 位。
+* 取 $n=(2/\alpha+o(1))H$ 且 $3^n&gt;\max_{t&lt;N}x_t$，同长字给末值同余，正整数互异即得字互异。对任意长区间内完整字按起点模 $n$ 分组，每个组只消费一遍 $J_R$。平均净升幅的总和只剩两端各 $n$ 项。若 $\lg |I|/H\to\gamma&gt;0$，得到 D6 的 $\gamma\alpha/2$。既不需要平均间隔在弱极限中保持，也不需要各字独立。
+* D7 在前段与后段分开付回撤预算，连接处 $t_v$ 只属前段。$v&gt;a$ 时 $x_{t_a+1}&gt; X_a$ 允许从该日算 D4。各套参数都满足 $C_i\ge\lambda_i(D+1)$。不同段预算可用 $\max_i(d_i C_i)$ 乘总预算。长度 $n_i$ 给定后，整段可见字决定末段可见字，故后者的条件熵至多为整段可见熵。
+* D10 的势递推成立。把 $F_{j-1-k}$ 控成 $(D_0-k)F_{j-D_0}$ 再求和，系数确为 $z\sum_{k=0}^{D_0-1}z^k$。D11 模 9 标记日只要选该次单条见证或在本间隔里每 8 日另取一条，两种选法中较大者可与其他标记共用。$g\le15\max(1,\lfloor g/8\rfloor)$，合计额外费 $22+15+3+\delta&lt;41$ 位每见证。这里要求 $R&lt;128$，第 3 节另用不同证明越过 128。
+
+### 1.2　共同子测度
+
+1. 若未命中快捷日窗占比例 $\pi&gt;0$，各用前 $w=\lfloor\sqrt H\rfloor$ 个奇日作标记，完整间隔段所需的末端余量由 $H^{3/4}$ 提供。每个标记被使用至多 $\alpha w+O_R(\lg(w+1))$ 次。确切地说先由跨度 $B\le \alpha w+O_R(1+\lg(B+1))$ 得 $B=O_R(w)$，再代回。故可得奇日未命中比例 $\chi\ge\pi$，不能只靠首奇日的粗重数界。
+2. 各段内均匀平移。每一固定偏移都是对同一奇日池的单射取样，混合后仍满足 $\chi\nu_i\le\mu$（指相应联合读数边际）。平移平均使极限平稳，段首尾的固定长块可舍去。固定长度的分块次可加性与熵的凹性给出所需的整段熵上界。任意固定非负归一化权混合 $\nu_i$ 后仍被同一 $\mu/\chi$ 支配。有限混合的率为率的加权平均，因透露标签只需常数位。若要用遍历分解，可在双向平稳扩张上比较测度，不变密度才可直接逐分支重加权。
+3. 对任意各自固定的重置，$Y_t/x_t$ 趋于正极限。$\phi_j=t_j+\lg X_j\bmod 6$ 的增量是 $\alpha+o(1)$。任意上述平移平均的相位极限均匀。前置模数满足 $p_j=t_j+\lg M_j=2+\lfloor t_j+\lg X_j+\lg(Y_{t_j}/X_j)\rfloor$，后置时把取整内改作 $t_j+\lg X_j+\alpha+\delta_j+\lg(Y_{t_j+1}/x_{t_j+1})$。商 $Q_j=\lfloor2^{t_j+\lg X_j-p_j}\rfloor$ 与 $p_j\bmod6$ 在极限都是有限切分的旋转编码，边界零测。因此 $a_j=2^{p_j}Q_j$ 的相应剩余过程为零熵。把 $u_j=2^{t_j}$ 和 $r_j=X_j\bmod M_j$ 代入 $(1+3r_j)u_j=r_{j+1}u_{j+1}+a_{j+1}-3a_j$，任一模数 $3^k$ 下左系数可逆。给末端 $u$ 可倒读全部 $u$，相邻比值给 $g\bmod\operatorname{ord}_{3^k}2$。反向给首个 $u,X$ 的剩余即可。于是两种读数熵率分别是 $g\bmod2$ 和 $g\bmod6$ 的率。这也适用于下文长子窗的局部平稳极限。
+4. 完整间隔律的遍历性仅在需要恢复完整律时使用。若 $\Pr(X_j\le N^b)$ 有正上极限，抽样这些末日的过去长字，再平移。每固定坐标的第一矩由原池总和除以正比例样本数控制。以 $e^{-\sqrt j}$ 归一化作尾参考分布可将任意固定块的截断损失压至零。故若完整律遍历，其熵率 $h$ 满足 $1\le bh/\alpha$，由此得到原 W7。没有从单个读数遍历推出完整间隔遍历。
+
+**两处文字说明。** D9 后的 $\theta$ 下界是对每个平稳段极限的下界。D11 的全前缀论证已另行分 $\theta\le\theta_0$ 与 $&gt;\theta_0$ 两种情形，不应把 D9 的下界无条件移植到全前缀。若 D11 中模 9 的 $\Pr(r\ne1)$ 未随两读数边际收敛，须按原文“联合子列”额外提取 $g\bmod6$ 极限，不能从读数边际的熵相等推出单字概率相等。另，D8 的 $E,F$ 和右端各列为近似展示，严格比较应使用原整数上界。例如 $R=5.7542$ 的几何级数粗上界为 $.9999964043186867\ldots$，小于 $.9999965$。
+
+### 1.3　独立复算方法
+
+有限校验使用下附独立程序，需要 NumPy 与 SciPy，保留断言。原参数表已作为数据内联；校验不调用原求解、界定对数、转移校验或消元函数。向量取整后重新枚举状态并核验交叉比较。取权分母 $2^{70}$，自上包围权并逐项上取整；对数以 53 次奇幂及尾界向外舍入至 $10^{-21}$。两项原 E 约 .997622915371239、.999799953808384，末行 R=5.7542 的频率倒数小于 53799331897。原有 D1、D2、W4/W5、W7、D10、D11 的严格比较均通过。
+
+## 2　任意长子窗上的量词
+
+令 $I_N\subset[0,N)$ 连续，$L_N=|I_N|$，$\lg L_N/H\to1$。允许区间依轨道和 $N$ 选择。区间内奇日数为 $M=L_N/\alpha+O(H)$，首尾损失 $O(H)$ 个起点的比例趋零。用其中均匀奇日的**局部经验律**，固定重置日期不随 $I_N$ 变化。
+
+* D1 对所有这样的区间序列无条件成立。D2 的全局例外集合至多 $N^z$，因此每个这样的区间内例外比例至多 $N^{z-1+o(1)}$，只计完全包含的窗。
+* 若相配局部读数经验律收敛到 $\mu$，则 W4/W5 和 D9 的结论逐字适用，$\pi$ 改为本区间内部的未命中比例上极限，$\pi\nu\le\mu$。证明中 $\lg M=H+o(H)$ 即够，所有固定平移的单射都落在本地奇日池。D11 也成立，分母改为 $L_N$，熵上界作用在本地 $\mu$。若只考虑局部极限中某一个低熵律，只能在收敛到它的子列断言。若任意可选区间序列的每个局部极限都满足条件，即可对这些序列一致使用结论。对于 $L_N=N^{\gamma+o(1)}$，D11 与下文线性公式中 $\alpha/2$ 改成 $\gamma\alpha/2$，W4 的 $1-\tau$ 改成 $\gamma-\tau$。窗口仍按 $H=\lg N$ 定标。
+* $L_N/N\to c&gt;0$ 时，从全前缀经验律 $\mu_0$ 得 $c\mu\le\mu_0$。因此局部率最多为相应总体率的 $1/c$ 倍。总体边际遍历时局部边际相同。总体几乎每个遍历分支的率均有共同上界时也无损。若 $c=0$，单凭总体经验律的遍历或零熵，支配论证便不再提供局部率上界。
+* 有一个非定量的中间量词。若总体边际遍历且其率小于等于所用门槛，则沿相配前缀子列存在某个 $\epsilon_N\downarrow0$，可取 $\epsilon_N\ge1/\lg N$，使 **每个** $L\ge\epsilon_N N$ 的子窗都继承该极限。对固定 $k$，若 $L\ge N/k$ 的子窗经验分布不一致趋于该律，抽取反例子列即与上一条的支配矛盾。再按 $k$ 对角化。这个未指定的 $\epsilon_N$ 不给预先指定的 $N/\lg N$ 或所有 $N^{1-o(1)}$ 速率。
+
+**若需从全前缀推出所有指定速率的一个充分条件。** 取 $b_N\to\infty,\ b_N=o(H)$。对某个读数，若全前缀除 $N^{1-\varepsilon}$ 个奇日起点外，实际 $b_N$ 块都落入至多 $2^{(h_*+o(1))b_N}$ 种字中，固定 $\varepsilon&gt;0$，则每个长子窗内长 $n\asymp H$ 的均匀起点字，该读数的熵最多 $(h_*+o(1))n$。逐个偏移的异常概率为 $N^{-\varepsilon+o(1)}$，切成不交 $b_N$ 块后给异常标记，异常块直接逐位给出，最后余段 $o(n)$。这对任意 $N^{1-o(1)}$ 个互异起点亦成立。转为相应间隔剩余字只花 $o(n)$ 位。为见此点，先固定辅助块长 $b$。充分晚的辅助块由一段长 $b$ 的旋转编码决定，除至多常数个近切点位置外。对每个切点，$b$ 个平移位置中至多一个距离小于该批无理转动点最短间距的三分之一，且 $b$ 固定时真位移误差最终比这更小。理想编码仅 $O(b)$ 种，近切点例外花 $O(\lg b)$ 位。故所有充分晚的辅助块合计 $O(\lg b)$ 位每 $b$ 位。先让 $N$ 再让 $b$ 趋向无穷即可。此充分条件直接控制有限块费用，足供 D11 和第 3 节，也能直接排除第 4 节中正比例的未命中集合，不需要遍历假设。这里没有从一般经验熵率上界推出这种字典条件。
+
+**为何总体到任意稀薄子窗的推理需要补充输入。** 在符号层面取 $g_j=1+\lfloor(j+1)(\alpha-1)\rfloor-\lfloor j(\alpha-1)\rfloor$。在互相极远的 $N_k$ 前部插入长度约 $N_k/\lg N_k$ 的改动区，按对齐的 10 字块只置换块内次序。每块有 5 或 6 个 2，至少 $\binom{10}6=210$ 种置换。各次取互不重叠的改动区为 $[N_k-L_k,N_k)$ 并向内对齐，$N_k$ 可取 $2^{2^k}$。全前缀改动密度趋零，总体极限仍是遍历零熵的旋转编码，所有区间的间隔和与 $\alpha$ 倍长度的误差仍有界。各改动区中独立均匀选择块内置换，可使局部极限熵率至少 $\lg(210)/10$。具体地，对每个固定长度的块字，频率与期望的偏差方差为 $O_b(1/L_k)$，由可和性同时收敛。期望由 10 步旋转的等分布决定，得到随机起始偏移、基准旋转、各完整 10 块条件独立的平稳律。条件于偏移及基准，其熵率已有所列下界。模 2 和模 6 在 $\{1,2\}$ 上均无损。这个例子只否定一般符号测度的自动传递，未声称是真实整数轨道。
+
+## 3　新估计。把同一可见字的所有提升一起计算
+
+每行取 $q=306,\ p=485$，$K$ 见表。记 $R_*=(3/2)2^{(K+1)/q}$，$D=2+\lfloor\lg R_*\rfloor$。只需 $R\le R_*$。令 $r$ 是 $g\bmod6$ 的代表 $1,\ldots,6$，$e=g\bmod2$。模式 $\iota=0$ 不先给奇偶，模式 $\iota=1$ 先给整个奇偶串。令
+$$
+ \mathcal H_{t,\iota}=(1-1/t)h_9+(\iota/t)h_3,\qquad t&gt;1 .
+$$
+这里 $t$ 是幂次，与日下标无关。$\iota=1$ 时直接使用两率的加权和，分别给两项上界只是便于列表。
+
+### 3.1　行不等式与长字
+
+从 $z=0$ 开始，令 $u=z+qg-p$。若 $u\le K$，置 $z&#x27;=u_+$，$d=(-u)_+$，权 $\omega(z,g)=2^{-\lambda d/q}$。若 $u&gt;K$，令 $g_0=1+\lfloor(K+p-z)/q\rfloor$，$w=1+\lfloor(g-g_0)/D\rfloor$，$z&#x27;=d=0$，权 $\omega(z,g)=2^{-\kappa w}$。定义
+$$
+ T_r v(z)=\sum_{g\equiv r\bmod 6,\ g\ge1}\omega(z,g)v(z&#x27;).
+$$
+取正向量 $v$。对 $\iota=0$ 令 $S=\{1,\ldots,6\}$，对 $\iota=1$ 分别取奇、偶两个集合。假设对每个 $z,S$ 有
+$$
+ \sum_{r\in S}(T_r v(z))^t\ \le\ 2^{tb}v(z)^t . \tag{A1}
+$$
+给定状态 $z$，长度 $n$ 可见字 $r^n$ 的质量 $F_n(z,r^n)$ 是所有正间隔提升的权积乘末端 $v(z_n)$ 之和。对任意指定的逐位集合序列 $S_1,\ldots,S_n$，
+$$
+ \|F_n(z,\cdot)\|_{\ell^t(S_1\times\cdots\times S_n)}\le2^{bn}v(z). \tag{A2}
+$$
+长度零时为等号。固定首个 $r$，对每个首间隔后的尾字函数作 $\ell^t$ 三角不等式，归纳得到至多 $2^{b(n-1)}T_r v(z)$。再对 $r$ 作 $t$ 次幂求和即得。无穷和可先截断再单调取极限。
+
+任取长 $n$ 的真轨间隔字分布。给定可见字，按 $F_n$ 中各提升归一化分配条件概率。给定奇偶字时，按 $F_n^t$ 归一化分配可见字概率，$\iota=0$ 时不作这个条件。两次相对熵非负性给
+$$
+\begin{aligned}
+ H(g^n\mid r^n)&amp;\le \mathbb E\lg F_n(0,r^n)-\mathbb E\lg v(z_n)
+                        +\mathbb E\sum -\lg\omega,\\
+ H(r^n)-\iota H(e^n)&amp;\le tbn+t\lg v(0)-t\,\mathbb E\lg F_n(0,r^n).
+\end{aligned}
+$$
+第二行在 $\iota=1$ 时用了 $e^n$ 由 $r^n$ 决定。第二行除以 $t$ 再相加，消掉 $\lg F_n$。真轨上的 D3、D5 状态恒等式给 $\sum w\le J_R$ 和
+$$
+ \frac1q\sum d\le K/q+n(p/q-\alpha)+\lg(X_{\rm end}/X_{\rm start})
+                          +(K/q+D)J_R .
+$$
+这里 $J_R$ 用与 D3 相同的闭区间。记
+$$
+ B=b+\lambda(p/q-\alpha),\qquad C=\kappa+\lambda(K/q+D).
+$$
+由此得到有限字不等式
+$$
+ H(g^n)\le (1-1/t)H(r^n)+(\iota/t)H(e^n)+Bn
+       +\lambda\,\mathbb E\lg(X_{\rm end}/X_{\rm start})
+       +C\,\mathbb E J_R+O(1). \tag{A3}
+$$
+常数可取 $\lambda K/q+\lg(\max v/\min v)$。向量极差只在全字的首尾出现一次。越界处的所有实际间隔已纳入同一质量，因此不另花标记字或标记间隔费用。
+
+### 3.2　不交回撤的线性频率
+
+在第 2 节的 $I_N$ 内，按第 1 节取 $M-n$ 个互异完整长字，均匀抽样。最初有限次不满足 $\delta_j&lt;p/q-\alpha$ 的起点都可先舍掉。两个可见熵除以 $n$ 后的上极限，分别不超过同一局部联合极限上的 $h_9,h_3$。这是固定块分解和第 1.2 节的率恒等式。平均净升幅是 $o(1)$，平均回撤预算至多 $nJ_R(I_N)/(M-n)$。于是
+$$
+ \boxed{\displaystyle\liminf_N\frac{J_R(I_N)}{|I_N|}
+       \ \ge\ \frac{\alpha/2-B-\mathcal H_{t,\iota}}{\alpha C}.} \tag{A4}
+$$
+若有多个局部极限，右侧用 $\mathcal H_{t,\iota}$ 的共同上界。这一条没有遍历条件。
+
+### 3.3　整数证书
+
+对每个 $z,r$，给定 $w$ 的越界候选只占连续 $D$ 个整数中的一个剩余类，故越界部分至多
+$$
+       \frac{\lceil D/6\rceil}{2^\kappa-1}\,v(0).
+$$
+脚本的 nonlinear 先用 (A1) 左侧的 $1/t$ 次方迭代寻找正向量，若有两个 $S$ 则取逐坐标最大值。随后用整数向量重作校验，$t$ 均为整数，普通权上包络方法同第 1.3 节。若 $V_z$ 为整数坐标，令 $U=2^{70}$，$J=2^\kappa-1$，$A_d/U\ge2^{-\lambda d/q}$，则脚本逐位计算
+$$
+ L_{z,r}=U\lceil D/6\rceil V_0+
+        J\sum_{\substack{1\le g\equiv r\bmod6\\ z+qg-p\le K}} A_d V_{u_+},
+ \qquad
+ b\ge\frac1t\lg\max_{z,S}\frac{\sum_{r\in S}L_{z,r}^t}{(UJV_z)^t}.
+$$
+正向量的产生允许浮点，最右比较、对数包络、表中严格不等式均只依赖整数和有理数。记 $a_0=1.584962500721156181&lt;\alpha&lt;a_1=a_0+10^{-18}$，$\bar B=b+\lambda(p/q-a_0)$，表中 $H_*$ 表示用两列熵门槛形成的 $\mathcal H_{t,\iota}$ 上界。程序每行核验
+$$
+ a_0/2-\bar B-H_* &gt; a_1 C/A,\qquad
+ a_0/2-\frac{\bar B}{1-(\lambda/(\lambda+\bar B/a_0))^m}&gt;H_* . \tag{A5}
+$$
+第一式给 (A4) 严格大于 $1/A$，第二式在第 4 节使用。若 $h_3$ 一列为空，取 $\iota=0$。同时给了两列则取 $\iota=1$。
+
+|$R$|$h_9$ 至多|$h_3$ 至多|$K$|$t$|$\lambda$|$\kappa$|$A$|$m$|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|70.387|.60|—|1698|7|0|12|6000|1|
+|80.088|.59|—|1755|7|0|12|3600|1|
+|128|.55|—|1963|8|0|12|5100|1|
+|192|.53580|—|2142|8|0|14|15000|1|
+|320|.51735|—|2367|9|0|14|18000|1|
+|1024|.51735|.1|2881|4|0|14|7500|1|
+|80.088|.53580|—|1755|7|0|9|340|1|
+|128|.51735|—|1963|8|0|10|570|1|
+|128|.63|—|1963|12|4|18|16000|104|
+|256|.55|—|2269|8|2|18|16000|45|
+|512|.51735|—|2575|9|3|18|16000|58|
+|640|.51735|—|2673|9|5|21|125000|132|
+|680|.51735|—|2700|9|8|24|1000000|272|
+|4096|.50|.1|3493|4|2|20|60000|47|
+|8192|.51735|.02|3799|3|3|24|57000|58|
+|12288|.51735|.00014|3978|3|3|24|43000|54|
+|16384|.51735|.00014|4105|3|8|28|650000|190|
+
+例如 $680$ 与 $16384$ 两行，$\bar B$ 分别约为 $.332301178230,.446847444586$，(A4) 下界的倒数分别小于 $923391,607378$。表中 $128$ 是严格超过 128 的回撤，算子包含 $g=8$ 分支，不依赖 D10 的 $R&lt;128$ 限制。
+
+## 4　同一证书下短窗的几种量词
+
+取表内的 $m$，用 $W_N=\lceil2mH\rceil$。若在 $I_N$ 内未命中起点占比例上极限 $\pi&gt;0$，存在同一个双读数平稳概率律 $\nu$ 满足
+$$
+ \pi\nu\le\mu,\qquad
+ \mathcal H_{t,\iota}(\nu)\ge
+ a_0/2-\frac{\bar B}{1-(\lambda/(\lambda+\bar B/a_0))^m}&gt;H_* . \tag{A6}
+$$
+这里 $\mu$ 为相配局部读数极限。沿正比例子列按第 1.2 节取得每一段的平移极限 $\nu_i$。每段长度 $T=\lfloor2H/\alpha-H^{3/4}\rfloor$，末端 $J_i=j+(m-i)T$，记 $y_i=\lim\mathbb E\lg X_{J_i}/H$。只取末段 $n_i=\min(T,\lceil\log_3(1+X_{J_i})\rceil)$。字连同长度的重数至多 $N^{o(1)}$，故条件字熵至少 $(1-o(1))H$。给定 $n_i$ 使用 (A3)，两种条件可见熵均至多相应整段熵。因无命中，净升幅在平均后除以 $H$ 至多为 $y_i-y_{i+1}+o(1)$，且 $\limsup\mathbb E n_i/H\le y_i/\alpha$。于是
+$$
+ 1\le (2/a_0)\mathcal H_{t,\iota}(\nu_i)
+     +(\lambda+\bar B/a_0)y_i-\lambda y_{i+1}.
+$$
+按幂比 $\lambda/(\lambda+\bar B/a_0)$ 归一混合，消去中间高度，$y_0\le2,\ y_m\ge0$ 即得 (A6)。$\lambda=0$ 的各行只用 $m=1$。原 W4 所需的模 3 条件若也要保留，可在原网格中把适用同一 $R$ 的 $\lambda=0$ 新模 9 逐段下界与原来的模 3 权混合，仍为同一 $\nu$。
+
+* 单读数行只要该局部读数边际遍历且熵率满足表中上界，未命中比例就趋零。双读数行两个边际各自遍历即可，也可改用几乎每个联合遍历分支的 $\mathcal H_{t,\iota}\le H_*$。若只知总体或局部的平均率低，(A4) 仍有效，(A6) 通常只给比例上界。
+* 如果完整间隔局部经验律 $\mu_g$ 遍历，可以把窗口缩成 $\lceil4\lambda H\rceil$（$\lambda&gt;0$）。若 $\lambda=0$ 或另有 $\beta=\mathbb E_{\mu_g}g=\alpha$，任意发散且为 $o(L_N)$ 的窗即可。确实，正比例未命中时所有固定子弧限制传入 $\mu_g$。无越界，故在平稳律上直接用 $\sum d/q=z_n/q+np/q-\sum g$ 代替真轨升幅，(A3) 给
+$$
+ h_{\mu_g}(g)\le \mathcal H_{t,\iota}+B+\lambda(\alpha-\beta).
+$$
+按原 W7 的高度筛选，对长 $\lceil C_0H\rceil$ 的窗有 $\alpha/h+C_0(\alpha-\beta)/\alpha\le2$，从而 $h\ge\alpha/2+C_0(\alpha-\beta)/4$。令 $C_0=4\lambda$ 即与 (A5) 冲突。对任意发散窗只用 $h\ge\alpha/2$ 即可处理上面的两个特殊情形。
+* 例子。只给模 9 率上界 $.51735$ 且该局部边际遍历，长 $\lceil2H\rceil$ 的窗就以比例 $1-o(1)$ 命中超过 320 倍的回撤。若要求超过 680 倍，表中给 $\lceil544H\rceil$。若改为完整间隔局部律遍历且仍有相同的模 9 熵率约束，后者可缩为 $\lceil32H\rceil$。双读数末行相应的系数为 380 和 32。
+
+## 5　不需数值证书的一处精确边界
+
+设 $k\ge1$ 固定，$M=\operatorname{ord}_{3^k}2$，$R=(3/2)2^M$。对第 2 节的任一相配长子窗序列，若每个固定重置模 $3^k$ 读数局部极限的率严格小于 $\alpha/2$，则
+$$
+                 \liminf_N J_R(I_N)/L_N&gt;0. \tag{A7}
+$$
+这里指事先选定一个固定重置与一种截断，再考察其所有局部极限。$k=2$ 时 $M=6$，$R=96$，门槛本身也包含在内。这一项不给显式频率。
+
+若某子列 $J_R=o(L_N)$，在完整奇日间隔上取局部平稳极限。任意固定长度子弧违背 $\sum(g-\alpha)\le M+\varepsilon$ 时，充分晚便在该弧内给出一条大于 $R$ 的见证，因为奇步后值严格大于 $\tfrac32 X$ 且有限长的仿射误差趋零。按起点对弧长取余类，违例数至多为弧长乘 $J_R$ 加有界项。于是极限中每个有限子弧几乎处处有 $\sum(g-\alpha)\le M$。另有 $\mathbb E g=\alpha$。事实上取 $D=2+\lfloor\lg R\rfloor$，每个 $g\ge D$ 的完整间隔提供 $\lfloor g/D\rfloor$ 条不交见证，故此类间隔总长度至多 $2D J_R=o(L_N)$。首尾至多损失 $O(H)$ 天，均值因此无损传入极限。由互异长字、固定块分解和尾熵控制仍有 $h(g)\ge\alpha/2$。
+
+在双向平稳极限定义
+$$
+ z_j=\max\left(0,\sup_{a&lt;j}\sum_{\ell=a}^{j-1}(g_\ell-\alpha)\right)\in[0,M].
+$$
+递推 $z_{j+1}=(z_j+g_j-\alpha)_+$，由平稳性和均值等号，非负的反射缺量期望为零。故 $z_{j+1}=z_j+g_j-\alpha$ 几乎处处。$z_j\bmod1$ 是无理旋转的不变律，因而均匀，端点 0 和 $M$ 都没有质量。给定 $g\bmod M$ 字，$z_j$ 由 $z_0+\sum_{0\le\ell&lt;j}(g_\ell\bmod M)-j\alpha$ 取模 $M$ 得到。$z_0\in[0,M)$ 的区间上，每个时刻至多新增一个切点，故长 $n$ 的剩余字只有 $O(n)$ 种完整间隔提升具有正概率。每个切分小区间内各次相邻差固定，恰好恢复 $g$。于是 $h(g\bmod M)=h(g)\ge\alpha/2$，与读数率矛盾。这也说明在宽度恰等于模周期时，端点零测是所需补步。
+
+以上为书面复核及有限整数运算。独立校验针对《日窗》已有结论，第 3 至 5 节为本次新增推导，仍待另一人独审。
+
+
+## 独立整数证书程序
+
+Python 3.11、NumPy、SciPy；启用断言。原程序参数表字面量已内联。浮点用于寻找正向量，证明比较使用整数和有理数。
+
+```python
+&quot;&quot;&quot;Independent arithmetic audit. Python 3.11, numpy, scipy. Run with -B and assertions.&quot;&quot;&quot;
+from fractions import Fraction as F
+from functools import lru_cache
+from math import ceil, floor
+import numpy as np
+from scipy.sparse import csc_matrix, eye
+from scipy.sparse.linalg import spsolve
+if not __debug__: raise RuntimeError(&#x27;enable assertions&#x27;)
+# Input copied as data only. All decisions after candidate search use integer arithmetic.
+table={&#x27;OPEN&#x27;: [(994637, 7, 150, 12, 20000, 998500),
+          (982357, 7, 250, 10, 5000, 995000),
+          (992979, 8, 520, 12, 20000, 998500),
+          (994029, 9, 1000, 14, 50000, 997000),
+          (997623, 11, 3200, 16, 250000, 999000),
+          (998951, 14, 23000, 18, 1500000, 999600),
+          (999800, 21, 3000000, 23, 120000000, 999900)],
+ &#x27;PAR&#x27;: [(112675, 792481, 25, 10177, 28171),
+         (39323, 792481, 30, 2576, 19667),
+         (19864, 792481, 40, 2574, 13467),
+         (11944, 792481, 50, 769, 11157),
+         (21635, 548475, 100, 2357, 7937),
+         (8039, 532465, 440, 575, 1864)],
+ &#x27;ROWS&#x27;: [(41, 40, 3000, 9970, 2, [(30, 5943, 1), (0, 8580, 1)]),
+          (41,
+           54,
+           3801,
+           9950,
+           5,
+           [(60, 6274, 1), (50, 6550, 1), (30, 7292, 1), (16, 8037, 1), (0, 9244, 1)]),
+          (41,
+           58,
+           4067,
+           9950,
+           10,
+           [(100, 6571, 3), (80, 6908, 2), (60, 7356, 2), (40, 7975, 2), (0, 10197, 1)]),
+          (41,
+           64,
+           4501,
+           9980,
+           17,
+           [(160, 6899, 2),
+            (120, 7181, 6),
+            (80, 7634, 3),
+            (60, 7982, 2),
+            (40, 8475, 2),
+            (20, 9215, 1),
+            (0, 10389, 1)]),
+          (306,
+           531,
+           5005,
+           9990,
+           40,
+           [(320, 7361, 5),
+            (250, 7499, 9),
+            (200, 7642, 7),
+            (150, 7853, 7),
+            (100, 8197, 6),
+            (60, 8691, 3),
+            (30, 9368, 2),
+            (0, 10720, 1)]),
+          (306,
+           573,
+           5505,
+           9990,
+           141,
+           [(800, 7743, 31),
+            (620, 7800, 27),
+            (500, 7859, 20),
+            (400, 7932, 18),
+            (300, 8048, 14),
+            (220, 8203, 12),
+            (150, 8443, 8),
+            (100, 8758, 6),
+            (50, 9396, 4),
+            (0, 11130, 1)]),
+          (306,
+           590,
+           5721,
+           9998,
+           1710,
+           [(5100, 7904, 583),
+            (4200, 7910, 425),
+            (3000, 7927, 255),
+            (2000, 7957, 203),
+            (1100, 8029, 124),
+            (600, 8154, 67),
+            (300, 8392, 31),
+            (150, 8772, 13),
+            (80, 9249, 6),
+            (40, 9847, 2),
+            (0, 11253, 1)])],
+ &#x27;SCHEDULES&#x27;: [(41,
+                205,
+                48818,
+                1000,
+                8,
+                1176402,
+                [(60, 7631, 1),
+                 (50, 7667, 2),
+                 (40, 7715, 1),
+                 (30, 7778, 1),
+                 (25, 7818, 1),
+                 (12, 7966, 1),
+                 (0, 8208, 1)]),
+               (41,
+                213,
+                55888,
+                300,
+                10,
+                1533656,
+                [(80, 7712, 1),
+                 (60, 7760, 2),
+                 (50, 7793, 2),
+                 (40, 7835, 1),
+                 (30, 7893, 1),
+                 (20, 7973, 1),
+                 (8, 8125, 1),
+                 (0, 8288, 1)]),
+               (41,
+                217,
+                59798,
+                150,
+                12,
+                744095,
+                [(80, 7774, 3),
+                 (60, 7819, 2),
+                 (50, 7850, 2),
+                 (40, 7891, 1),
+                 (35, 7916, 1),
+                 (25, 7980, 1),
+                 (12, 8109, 1),
+                 (0, 8322, 1)]),
+               (306,
+                1652,
+                63422,
+                80,
+                16,
+                977266,
+                [(100, 7813, 4),
+                 (80, 7843, 3),
+                 (65, 7874, 2),
+                 (50, 7917, 2),
+                 (40, 7956, 1),
+                 (30, 8008, 1),
+                 (20, 8082, 1),
+                 (12, 8166, 1),
+                 (0, 8370, 1)]),
+               (306,
+                1698,
+                70387,
+                200,
+                33,
+                1204174,
+                [(180, 7845, 9),
+                 (140, 7866, 7),
+                 (100, 7901, 5),
+                 (80, 7929, 3),
+                 (65, 7958, 2),
+                 (50, 7998, 2),
+                 (40, 8034, 1),
+                 (30, 8083, 1),
+                 (20, 8152, 1),
+                 (12, 8231, 1),
+                 (0, 8425, 1)]),
+               (306,
+                1755,
+                80088,
+                80,
+                195,
+                748899,
+                [(900, 7904, 44),
+                 (620, 7910, 49),
+                 (440, 7918, 37),
+                 (320, 7930, 19),
+                 (240, 7944, 13),
+                 (180, 7962, 9),
+                 (140, 7982, 8),
+                 (100, 8016, 4),
+                 (80, 8042, 3),
+                 (65, 8070, 2),
+                 (50, 8108, 2),
+                 (40, 8143, 1),
+                 (30, 8189, 1),
+                 (20, 8254, 1),
+                 (12, 8329, 1),
+                 (0, 8511, 1)])]}
+def ln_bounds(y):
+    assert 1&lt;=y&lt;=2
+    z=(y-1)/(y+1)
+    v=z
+    s=0
+    for k in range(1,54,2):
+        s+=v/k
+        v*=z*z
+    return 2*s,2*(s+v/55/(1-z*z))
+l2,u2=ln_bounds(F(2))
+@lru_cache(None)
+def lg(y,lower=False):
+    y=F(y)
+    n,d=y.as_integer_ratio()
+    assert n&gt;0 and d&gt;0
+    e=n.bit_length()-d.bit_length()
+    t=y*F(2)**(-e)
+    if t&lt;1:
+        e-=1;t*=2
+    a,b=ln_bounds(t)
+    m=10**21
+    return e+F(floor(m*a/u2) if lower else ceil(m*b/l2),m)
+al=F(&#x27;1.584962500721156181&#x27;); ah=al+F(1,10**18)
+assert al&lt;lg(3,True)&lt;=lg(3)&lt;ah
+def pen(k):
+    return lg(F(2**k,2**k-1))
+def params(q,K,R):
+    p=ceil(q*al)
+    assert p-1&lt;al*q&lt;ah*q&lt;p
+    d=2+floor(al-1+F(K+1,q))
+    assert F(R)**q&lt;=3**q*F(2)**(K+1-q)&lt;2**(q*(d-1))
+    assert 2**(q*(d-2))&lt;=3**q*F(2)**(K+1-q)
+    return p,d
+unit=1&lt;&lt;70
+@lru_cache(None)
+def expup(s):
+    assert s&gt;=0
+    a=min(unit,ceil(float(unit)*2**(-float(s)))+(1&lt;&lt;21))
+    assert lg(F(unit,a))&lt;=s
+    return a
+@lru_cache(None)
+def geo(q,p,s):
+    # positive coefficients for the deficit d, rounded up
+    step=expup(F(s,20*q))
+    v=[unit]
+    for _ in range(p-q):v.append((v[-1]*step+unit-1)//unit)
+    return v
+def vector(q,p,K,s,kinds,fixed,mask=False):
+    # When fixed is set, solve a sparse inhomogeneous system. Otherwise use
+    # simultaneous iteration by contiguous slices (one slice per gap).
+    N=K+1
+    offs=[q*(1+e+j*(6 if mask else kinds))-p for e in range(kinds) for j in range(1+(p+K)//q) if q*(1+e+j*(6 if mask else kinds))&lt;=p+K]
+    d=p-q
+    weight=2.**(-s*np.arange(d,0,-1)/(20*q))
+    if fixed:
+        assert kinds==1
+        rs=[];cs=[];ws=[]
+        for a in offs:
+            r=np.arange(N-max(a,0))
+            c=np.maximum(0,r+a)
+            w=np.ones(len(c))
+            if a&lt;0:w[:d]=weight
+            rs.extend(r);cs.extend(c);ws.extend(w)
+        A=csc_matrix((ws,(rs,cs)),shape=(N,N))
+        v=spsolve((2**float(fixed))*eye(N,format=&#x27;csc&#x27;)-A,np.ones(N))
+        assert np.isfinite(v).all() and v.min()&gt;0
+        yield (v/v.max())[None,:]
+    else:
+        v=np.ones((kinds,N))
+        for i in range(1,10001):
+            w=np.zeros((kinds,kinds,N))
+            for a in offs:
+                e=((a+p)//q-1)%kinds
+                if a&gt;=0: w[e,:,:N-a]+=v[:,a:]
+                else:
+                    w[e,:,d:]+=v[:,:N-d]
+                    w[e,:,:d]+=v[:,:1]*weight
+            v+=np.max(w,axis=1)
+            v/=v.max()
+            if i in (500,1400,3200,5800,8500,10000): yield v
+def bound(q,p,K,s,test,cap,mask=False):
+    k=len(test)
+    a=[[max(1,round(float(x)*(1&lt;&lt;60))) for x in row] for row in test]
+    low=min(map(min,a));high=max(map(max,a))
+    assert 1&lt;=low&lt;=high&lt;=1&lt;&lt;60
+    L=ceil(lg(F(high,low)))
+    weights=geo(q,p,s)
+    num,den=0,1
+    for z in range(K+1):
+        # enumerate separately by each admissible g
+        sums=[[0]*k for _ in range(k)]
+        for g in range(1,1+(p+K-z)//q,6 if mask else 1):
+            u=z+q*g-p
+            for f in range(k):
+                sums[(g-1)%k][f]+=weights[max(-u,0)]*a[f][max(u,0)]
+        for e in range(k):
+            top=max(sums[e])
+            if top*den&gt;num*a[e][z]:
+                num,den=top,a[e][z]
+    upper=lg(F(num,den*unit))
+    if upper&lt;cap: return L,upper
+@lru_cache(None)
+def certify(q,p,K,s,kinds,cap,fixed=False,mask=False):
+    for test in vector(q,p,K,s,kinds,cap if fixed else None,mask):
+        val=bound(q,p,K,s,test,cap,mask)
+        if val: return val
+    raise RuntimeError((q,p,K,s,kinds,cap))
+def price(q,p,s,b):
+    return F(b,10000)+F(s,20)*(F(p,q)-al)
+def cost(K,q,D,w,s,L):
+    return w+D+L+F(s,20)*(D+F(K,q))
+def nine():
+    for D,z,r,target,rows in [
+        (11,&#x27;1.1842764&#x27;,&#x27;.070&#x27;,&#x27;.55141&#x27;,[(&#x27;.548475&#x27;,23000)]),
+        (10,&#x27;1.1974915&#x27;,&#x27;.070&#x27;,&#x27;.53580&#x27;,[(&#x27;.532465&#x27;,20000),(&#x27;.53580&#x27;,7000000)]),
+        (9,&#x27;1.21315&#x27;,&#x27;.066&#x27;,&#x27;.51735&#x27;,[(&#x27;.51735&#x27;,9000000)])]:
+        z,r=F(z),F(r)
+        assert z**D&gt;z**(D-1)+1 and z**(D-1)&lt;8
+        U=z*(z**D-1)/(z-1)
+        d=lg(U/(U-1),True)
+        assert 0&lt;d&lt;1 and U&gt;2
+        H=r*lg(5/r)+(1-r)*lg(1/(1-r))
+        A=al/2-lg(z)
+        loss=ah*3/(2*1997) if D&gt;9 else 0
+        assert A-loss&gt;H and A+r*d&gt;F(target)
+        for h,m in rows:
+            assert A-max(H,F(h)-r*d)-pen(22)&gt;41*ah/m
+    assert 21-9*ah&gt;8-al
+    for K,R,s,cap,h,m in [(1755,&#x27;80.088&#x27;,900,7904,&#x27;.00014&#x27;,660000),(1755,&#x27;80.088&#x27;,900,7904,&#x27;.0008&#x27;,1100000),(1774,&#x27;83.610&#x27;,1800,7918,&#x27;.00014&#x27;,20000000)]:
+        q=306
+        p,D=params(q,K,R)
+        L,v=certify(q,p,K,s,2,F(cap,10000))
+        assert L&lt;=60 and al/2-price(q,p,s,cap)-pen(22)-F(h)&gt;ah*cost(K,q,D,22,s,60)/m
+    print(&#x27;D10 D11 OK&#x27;)
+def schedules():
+    for kinds,name in enumerate((&#x27;ROWS&#x27;,&#x27;SCHEDULES&#x27;),1):
+        for i,(q,K,R,_,m,*tail) in enumerate(table[name]):
+            p,D=params(q,K,F(R,1000))
+            if kinds==1: limit,k,inv,w,small,local=table[&#x27;OPEN&#x27;][i]
+            else: eta,xi,s0,early,mean=table[&#x27;PAR&#x27;][i]
+            # exact geometric sums, no rounding
+            carry=F(1);total=F(0);top=F(0)
+            capmin=F(1);count=0
+            for s,b,t in tail[-1]:
+                L,v=certify(q,p,K,s,kinds,F(b,10000))
+                B=price(q,p,s,b);lam=F(s,20)
+                ratio=lam/(lam+B/al)
+                ds=carry/(lam+B/al)
+                assert ds&gt;0 and 0&lt;=ratio&lt;1
+                total+=ds*(1-ratio**t)/(1-ratio)
+                carry*=ratio**t
+                if kinds==1:
+                    C=cost(K,q,D,w,s,L)
+                    assert C&gt;=lam*(D+1)
+                    top=max(top,ds*C)
+                    if count==0:
+                        cap=price(q,p,s,b)+pen(k)
+                        c=cost(K,q,D,k,s,L)
+                        assert al/2-cap&gt;ah*c/inv and L&lt;=[1,1,2,2,2,2,3][i]
+                        if R==5005: assert al*95/200-cap&gt;ah*c/11000
+                else:
+                    capmin=min(capmin,B)
+                    if s==s0: assert al/2-B&gt;F(early,10**6)
+                count+=t
+            assert count==m and carry==0
+            E=2/total
+            if kinds==1:
+                Z=E+2*pen(w)/al+(2*(D+1)+2*m*top/total)/small
+                assert E&lt;F(limit,10**6) and Z&lt;F(local,10**6)
+                if i in (4,6): assert E&lt;F([997622916,999799954][(i-4)//2],10**9)
+                print(R,&#x27;E&#x27;,float(E),&#x27;Z&#x27;,float(Z))
+            else:
+                assert al/2-capmin&gt;F(mean,10**6) and al*(1-E)/2&gt;F(eta,10**7)
+                if i&lt;4:assert (p+K)//q==6 and al/2&gt;F(xi,10**6)
+                else:
+                    z=F(&#x27;1.1842764&#x27; if i==4 else &#x27;1.1974915&#x27;)
+                    assert (p+K)//q==7 and 1+ceil(F(2*(7*q-p)-K,p-q))==15-i
+                    assert al/2-lg(z)&gt;F(xi,10**6) and 2*F(eta,10**7)/al&lt;F(&#x27;.003&#x27;)
+                print(R,&#x27;eta&#x27;,float(al*(1-E)/2))
+def large():
+    for q,K,s,b,L,k,R,inv,m,w,A,limit in [
+        (1636,3159,6600,&#x27;.789995&#x27;,3,19,&#x27;5.7219&#x27;,1500000,0,0,0,&#x27;0&#x27;),
+        (15601,30244,100000,&#x27;.792150&#x27;,6,28,&#x27;5.7502&#x27;,150000000,100000,14,3000000000,&#x27;.999852&#x27;),
+        (15601,30255,110000,&#x27;.792390&#x27;,5,28,&#x27;5.7530&#x27;,650000000,150000,19,15000000000,&#x27;.999958&#x27;),
+        (79335,153882,600000,&#x27;.792474&#x27;,4,32,&#x27;5.7542&#x27;,54000000000,1000000,24,2000000000000,&#x27;.9999965&#x27;)]:
+        p,D=params(q,K,R)
+        l,v=certify(q,p,K,s,1,F(b),True)
+        assert l&lt;=L
+        lam=F(s,20)
+        beta=(F(b)+lam*(F(p,q)-al))/al
+        C=cost(K,q,D,k,s,L)
+        B=beta*al+pen(k)
+        assert al/2-B&gt;ah*C/inv
+        if not m:
+            assert al*999/2000-B&gt;ah*C/2300000
+        else:
+            assert m*lg(1+beta/lam,True)&gt;=w
+            E=2*beta/(1-F(1,2**w))
+            Z=E+2*pen(k)/al+F(2*(D+1),A)+m*E*C/(A*(lam+beta))
+            assert Z&lt;F(limit)
+        print(R,&#x27;b&#x27;,float(v),&#x27;inv&#x27;,float(ah*C/(al/2-B)))
+    assert v&lt;F(&#x27;.79247336&#x27;) and ah*C/(al/2-B)&lt;53800000000
+
+# New nonlinear norm test. Positive integer vector, all six sums, all states,
+# exponent t integral. Candidate search via floating point, final integer checks.
+def nonlinear(K,R,t,lam,k,h,h3,m,A):
+    q=306
+    p,D=params(q,K,R)
+    assert p==485
+    d=p-q
+    J=(p+K)//q
+    n=K+1
+    # Each residue has at most ceil(D/6) overflow choices per witness count
+    num=(D+5)//6;den=(1&lt;&lt;k)-1
+    f=np.exp2(-lam*np.arange(d,0,-1)/q)
+    v=np.ones(n)
+    for _ in range(1100 if K==2700 else 600):
+        u=[0,0]
+        for r in range(1,7):
+            w=np.full(n,float(num/den)*v[0])
+            for g in range(r,J+1,6):
+                z=q*g-p
+                if z&lt;0:
+                    w[:d]+=f*v[0]
+                    w[d:]+=v[:n-d]
+                else:
+                    w[:n-z]+=v[z:]
+            u[(r-1)%2]+=w**t
+        c=np.maximum(*u) if h3 else u[0]+u[1]
+        v+=c**(1/t)
+        v/=v.max()
+    a=[round(float(x)*(1&lt;&lt;60)) for x in v]
+    assert len(a)==n and min(a)&gt;0
+    weights=geo(q,p,lam*20)
+    top,bot=0,1
+    for z in range(n):
+        vals=[unit*num*a[0]]*6
+        for g in range(1,1+(K+p-z)//q):
+            x=z+q*g-p
+            vals[(g-1)%6]+=den*weights[max(0,-x)]*a[max(0,x)]
+        U=sum(b**t for b in vals[::2])
+        V=sum(b**t for b in vals[1::2])
+        M=max(U,V) if h3 else U+V
+        if M*bot&gt;top*a[z]**t:
+            top,bot=M,a[z]**t
+    b=lg(F(top,bot*(unit*den)**t))/t
+    B=b+lam*(F(p,q)-al)
+    cap=F(h)*(t-1)/t+F(h3 or 0)/t
+    C=k+lam*(F(K,q)+D)
+    gap=al/2-B-cap
+    assert gap&gt;0 and B&gt;0
+    Ehalf=B/(1-(lam/(lam+B/al))**m)
+    lim=al/2-Ehalf-cap
+    inv=ah*C/gap
+    print(&#x27;new&#x27;,R,t,lam,k,h,h3,&#x27;B&#x27;,float(B),&#x27;inv&#x27;,float(inv),&#x27;m&#x27;,m,&#x27;slack&#x27;,float(lim),flush=True)
+    assert lim&gt;0 and inv&lt;A
+def new():
+    rows=[
+    # K,R,t,lambda,kappa,h9,h3 or None,m,A
+    (1698,&#x27;70.387&#x27;,7,0,12,&#x27;.60&#x27;,None,1,6000),
+    (1755,&#x27;80.088&#x27;,7,0,12,&#x27;.59&#x27;,None,1,3600),
+    (1963,&#x27;128&#x27;,8,0,12,&#x27;.55&#x27;,None,1,5100),
+    (2142,&#x27;192&#x27;,8,0,14,&#x27;.53580&#x27;,None,1,15000),
+    (2367,&#x27;320&#x27;,9,0,14,&#x27;.51735&#x27;,None,1,18000),
+    (2881,&#x27;1024&#x27;,4,0,14,&#x27;.51735&#x27;,&#x27;.1&#x27;,1,7500),
+    (1755,&#x27;80.088&#x27;,7,0,9,&#x27;.53580&#x27;,None,1,340),
+    (1963,&#x27;128&#x27;,8,0,10,&#x27;.51735&#x27;,None,1,570),
+    (1963,&#x27;128&#x27;,12,4,18,&#x27;.63&#x27;,None,104,16000),
+    (2269,&#x27;256&#x27;,8,2,18,&#x27;.55&#x27;,None,45,16000),
+    (2575,&#x27;512&#x27;,9,3,18,&#x27;.51735&#x27;,None,58,16000),
+    (2673,&#x27;640&#x27;,9,5,21,&#x27;.51735&#x27;,None,132,125000),
+    (2700,&#x27;680&#x27;,9,8,24,&#x27;.51735&#x27;,None,272,1000000),
+    (3493,&#x27;4096&#x27;,4,2,20,&#x27;.50&#x27;,&#x27;.1&#x27;,47,60000),
+    (3799,&#x27;8192&#x27;,3,3,24,&#x27;.51735&#x27;,&#x27;.02&#x27;,58,57000),
+    (3978,&#x27;12288&#x27;,3,3,24,&#x27;.51735&#x27;,&#x27;.00014&#x27;,54,43000),
+    (4105,&#x27;16384&#x27;,3,8,28,&#x27;.51735&#x27;,&#x27;.00014&#x27;,190,650000),
+    ]
+    for row in rows: nonlinear(*row)
+if __name__==&#x27;__main__&#x27;:
+    nine()
+    schedules()
+    large()
+    new()
+    print(&#x27;All independent and new checks passed.&#x27;)
+```</p>
+<h2>Limitations</h2><p class="plain">全前缀低熵并不自动传给指定稀薄子窗；符号反例未声称是真实轨道。对数窗结论的完整律或边际遍历要求不可混用。新增第3–5节仍待进一步独立核验。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · drawdown · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-drift-special-subsequence-39-over-22/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-drift-special-subsequence-39-over-22/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-segment-weighted-collisions-deep-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-segment-weighted-collisions-deep-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-rotation-short-sum-moments/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-rotation-short-sum-moments/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:19:53Z">2026-12-28T02:19:53Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9ba9f0630a36783c9f0cd40218c596605b2a70a2d8ccce578ebe6e69a530a854</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

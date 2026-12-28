@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transfer of 640-fold drawdowns to every convergent denominator · Esythium</title>
+<meta name="description" content="Current 只在全部收敛分母前缀给固定重置模3率≤.00014 时，562、633 倍下指数分别严格超过 1/71、1/865。选定原特殊子列，640 倍下指数提高至 1/17280。若所有整数前缀（实际仅需构造的适配中间前缀）满足同一低熵条件，则全部收敛分母 Q 上 $\liminf_{Q\to\infty}\log J_Q(6…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-convergent-denominator-640-drawdowns/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Transfer of 640-fold drawdowns to every convergent denominator</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:19:53Z">2026-12-28T02:19:53Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">只在全部收敛分母前缀给固定重置模3率≤.00014 时，562、633 倍下指数分别严格超过 1/71、1/865。选定原特殊子列，640 倍下指数提高至 1/17280。若所有整数前缀（实际仅需构造的适配中间前缀）满足同一低熵条件，则全部收敛分母 Q 上 $\liminf_{Q\to\infty}\log J_Q(640)/\log Q&gt;1/18076$。给出相邻分母局部判据、失效所需跳跃两端及中间前缀选择证明。</p>
+<h2>Assumptions</h2><p class="plain">假设指定的正整数快捷 Collatz 轨道逃逸。T(x)=x/2（偶），(3x+1)/2（奇），t_j 为第 j 个奇输入日，X_j=x_{t_j}，g_j=t_{j+1}−t_j，α=lg3，lg=log₂；除明确放宽高度的分支外 $x_t\le t^{2+o(1)}$。读数采用固定重置，前置或后置的具体版本依正文，统计条件在同一前缀子列的相配平稳经验极限中检验。所有读数熵均为每奇日比特数。 p=log₃2，Q 为 p 的收敛分母；J_N(D) 为前 N 个快捷日内不交闭区间的最大数、左端大于右端 D 倍。低熵指一个固定重置自然读数模3在相关前缀的全部平稳极限中 ≤.00014。全整数前缀条件用于中间前缀选择，不能仅从分母前缀低熵获得。</p>
+<h2>Basis and argument</h2><p class="plain"># 短段模数与回撤的复审，以及怎样把 640 倍结论传给全部收敛分母
+
+核对 短段加权矩研究（下称《权》）、正漂移特殊子列研究（下称《漂》）及其调用的 短指数和研究、带权旋转矩研究。保留原稿的条件，假想一条正整数快捷逃逸轨道，$x_t\le t^{2+o(1)}$，$p=\log_3 2,\ \alpha=\lg3$。$J_N(D)$ 为前 $N$ 个快捷日内、满足 $x_i&gt;D x_j,\ i&lt;j$ 的两两不交闭区间最大数。低熵指某个固定重置、按奇日计的自然读数模 3 的所有相关平稳前缀极限满足 $h(R\bmod3)\le0.00014$。
+
+**核查结论。** 《权》的 562、633 和特殊子列 640 倍，《漂》的 $1/18100$ 均通过。633 倍原本就不需要特殊子列。
+
+**新增结论。** 设 $Q\to\infty$ 走 $p$ 的全部收敛分母。
+
+* 若仅假定全部 $N=Q$ 上低熵，则原 $562,633$ 的下指数分别严格超过 $1/71,1/865$。对 640 倍，§4 给出沿 $Q$ 的局部判据，可能失效的前缀必须有一对特定方向和尺度的相邻分母。
+* 若假定**全部整数前缀**上低熵，则
+$$
+ \boxed{\displaystyle \liminf_{Q\to\infty}
+           \frac{\log J_Q(640)}{\log Q}&gt;\frac1{18076}.}
+ \tag{A}
+$$
+事实上只需在 §5 按 $Q$ 选择的中间前缀上低熵。这些前缀只依赖于 $p,Q$，可能不是收敛分母。与《漂》相比，(A) 将**结论**传给全部收敛分母，同时多用了中间前缀的低熵假设。下文没有从只在分母前缀上的低熵推断中间前缀低熵，也没有证明所有整数 $N$ 的 (A)。
+
+## 1　短段分析复核
+
+### 1.1　命中分数与乘积
+
+《权》§2 的能量证明有效。逐素数把分子重数与分母重数匹配，既约性排除自环。每个有向边变量恰进两个顶点因子，逐变量 Cauchy 后每个顶点留下六元组指标的二范数。互素条件保证行、列积正是既约分子、分母，故其二范数平方至多 $N^{o(1)}|\mathcal A|$，即 (2)。此处的集合可以稀疏。
+
+固定分母层 $R$，两命中分数之积属于 $O(J)$ 组，每组在固定正紧区间上只给常数个长 $O(1/V)$ 的小区间。不同实乘积间距至少 $1/(16R^4)$。乘积集与能量联立给 $\sqrt J(1+R^2/\sqrt V)N^{o(1)}$，再用 $R^2,\ J(1+R^2/V)$ 两界，分别在 $J^{1/4},(JV)^{1/4}$ 切分，确得 (3)、(1)。行列平移只产生单位系数。光滑化改变整数乘积的范围和单个乘积的表示数至多常数及次幂，不影响矩。此处仍只在固定幂次的 $V$ 使用傅里叶带估计。
+
+### 1.2　短段合并、低频和高频
+
+1. 在按最小值二倍箱归组前先保证**各个连续段内全程**比值 $N^{o(1)}$。若仅知段内无超限回撤，按段内未来最小值作二倍切分即可。删短段与端部的总损失至多常数乘 $JB=o(N)$。长为 $\ell\le q_0$ 的旋转小段在宽 $z$ 弧内有 $O(1+q_0z+q_0\ell/H)$ 个点。合计后出现 $Nq_0/H$，没有额外 $N^\delta$。小段只用于弧计数，日权的差分在原支撑上作，所需支撑有界权的平方和同样成立。斜坡外紧邻的差分位置仍在原段内。
+2. 《权》§3.2 的 (9) 由 Poisson 与分部积分得到。在 $k=m+n$ 的中心小区间，$|m+nG&#x27;|=|k-n(1-G&#x27;)|\gg |n|D N^{-o(1)}$，所以两次分部积分足够。区间外对光滑乘法和用至少三阶衰减，和也有相同上界。成本 $(L/P)(1+1/D)$ 的指数至多 $-1+a-t$。其余低频带 $U\gg L$ 才使用 $N^\delta+qU/H$ 的平方。第一项的指数为 $-1+v-t+2\delta-(2v-a)_+/2\le-1$，第二项用 $7\gamma/2-2\rho&lt;0$。原稿将 $n=0$ 与远离驻点的尾部另算正确。
+3. 高频切到 $U=P$ 前保留因子 $U/\sqrt{1+UD}$。若 $U/P\le N^{-1/10}$，它给出至少 $N^{-1/20}$ 的节省，因为相对比至多 $(U/P)^{1/2}$。其余增长因子只会帮助。$Y(P)\ge N^{1+v-o(1)}$ 只用来吸收 $q$，之后剩余 $Y$ 幂非负，才使用 $Y(P)\le PN^{o(1)}$。所得 (10) 各支关于 $v$ 的斜率为 1 或 $1/2$，可取 $v=a$。
+4. 用 $r=16$ 处理 $a\le4\delta$ 的三角形时，三顶点重算为 $-265/256,-1291/1280,-25653/24640$。全部分母用 $r=4,\ b=58/75$ 的两端为 $-2413/2400,-1$。最后 $r=3$ 的 (11) 展开正确。$k=h-1$ 时的斜率确为 $-1/24$，所以只验最高箱不足。$h\le2+o(1)$ 的统一小量可保留到最后。
+5. 《漂》§4 的低频替代也可用。记该文大间隙参数为 $\lambda$，短段指数为 $e$。当 $\lambda\ge e$ 时 $qN^{e-1}\le N^{o(1)}$。另一情形的相邻分母最终满足 $q_i^+\le q_i^2$，故小频率 $U\le N^{1/10}$ 直接求和得到 $O(1)$。较大 $U$ 可节省 $N^{-1/20+(v-a)/2+o(1)}$，足抵 $N^{2e}$。以下改进只调用《权》的光滑低频处理。
+
+### 1.3　熵转移和严格下指数
+
+贪心保留最早右端，删掉所有经过该日的区间，余下区间左端都在该日以后。若 $J_N(D)\le N^{e+o(1)}$，删这些日期和段端对数长度的奇日只损失 $o(N)$。其余奇日取相同的过去 $l=\lceil\rho\lg N/\alpha\rceil$ 个间隔，确实给末值模 $3^l$ 相同。均匀样本大小为 $N/\alpha+o(N)$，碰撞概率至多 $N^{-1+o(1)}$，故长字熵至少 $(1-o(1))\lg N$。长度至多 $l$ 的平移只变动 $o(N)$ 个样本，段内间隔由回撤比一致控制，固定短块的熵连续。分块后得到 $h(g)\ge\alpha/\rho$。
+
+对段内未来最小值的对数，总变动为 $O(N^{e+o(1)}\lg N)$，极限中层坐标满足原稿的旋转递推。注意在末个奇日后还需保留一天，以使用 $x_{t_j+1}&gt;\tfrac32 X_j$；丢弃上述边界已足。于是
+$h(g)\le h(g\bmod2)+b_0=h(R\bmod3)+b_0$，最后一式用于完整前缀。若 $\alpha/\rho-b_0&gt;0.00014$ 则矛盾。下极限若等于 $e$，仍能再抽 $J_N\le N^{e+o(1)}$ 的子列，故确得严格大于。若 $J_N=0$ 无穷次，直接用该子列即可。
+
+## 2　独立数值检查
+
+本轮运行 原短段有限复算 的普通模式，另完整运行 原日历核复算。后一程序的 8.737、辅助长度 48 上界为 $0.8939261837908938\ldots$，小于 $0.89392619$。用 $e=1/18100$ 与较精确的 $\alpha$ 下端点，熵余量严格大于 $2.19\cdot10^{-8}$。程序把每个长向量用同一短向量全坐标控制，再取长向量的最大值；若允许逐坐标另选则推导不成立。相位格中真实切点与近似切点的位移由排序间隙严格覆盖。每格的对数上界与长度上界相乘时，程序已验对数非负。
+
+本次新增计算将 640 倍对应的 $W$ 降至 $8.736966$，仍有 $(3/2)2^W&gt;640$。取 $m=1330$、辅助长度 68、终点全一，调用《漂》的同一整数日历核，重算得上界
+$$
+ \frac{11889208883995024890966730636783081}
+ {13300000000000000000000000000000000}
+ &lt;0.89392548.
+$$
+因此在可用 $\rho_e=39/22+6e/11$ 的前缀上，**$e=1/17280$** 仍有严格熵余量 $&gt;1.06\cdot10^{-8}$。这一步单独就将《漂》的原特殊子列下指数提高至 $&gt;1/17280$。其余核对数值见表，余量均已减去 $0.00014$。
+
+| 倍数 | 段指数 | $b_0$ | 熵余量大于 | 前缀 |
+|---:|---:|---:|---:|---|
+|562|$1/71$|0.890063|$2.04\cdot10^{-5}$|全部分母|
+|633|$1/865$|0.893623|$4.86\cdot10^{-7}$|全部分母|
+|640|$1/18500$|0.8939262|$3.40\cdot10^{-7}$|原特殊子列|
+|640|$1/18100$|0.89392619|$2.19\cdot10^{-8}$|原特殊子列|
+|640|$1/17280$|0.89392548|$1.06\cdot10^{-8}$|原特殊子列及下述适配前缀|
+
+附录加权矩复算 默认用有理数核对顶点、选择参数、回撤倍数和熵余量。加 `--full` 则调用 原日历核复算 的日历核重算新增 640 和原 633 长向量证书。新上界的改进来自宽度和辅助长度的调整，不依赖于宣称原有覆盖法最优。
+
+
+另行重算 633 的 $W=8.722,\ m=1330,\ L=24$ 得
+$2377035964090548151846482803351683/2660000000000000000000000000000000&lt;0.893623$。
+
+## 3　剩余的弧计数目标
+
+以下固定 $e=1/17280,\ \rho=39/22+6e/11,\ b=\rho-1$。$N$ 暂为可选的快捷日前缀长度，要求有一收敛分母 $q\le N$，写 $q=N^{\gamma+o(1)}$，$\gamma\ge.996$。原《权》的时间权支撑、低频和高频加权矩都用这个 $q$。给定短段高度箱 $H=N^h$，令 $a=h-\rho$。指数关系均容许 $o(1)$ 的误差。
+
+* $a\le4e$ 仍用原 $r=16$ 检验。
+* $4e\le a\le49/250$ 用 $r=4,\ t=a$，取 $k=h-1$ 即可。因为普通分块给 $k\ge\min(1-e,\gamma,h-\gamma)\ge h-1$。把 $b$ 下降到 $17/22$ 后，$a=0,\ 49/250$ 两端得 $E_4=-707/704,-2751/2750$，故全过。这也说明以下只须处理 $h&gt;1.968$。
+* $a\ge49/250$ 用 $r=3,\ P=N^{h-b}$。由《权》(11) 只需
+$$
+ k\ge k_*(h)-e,\qquad k_*(h)=1-\frac{23}{24}(2-h).
+ \tag{3.1}
+$$
+对 $q/16\le U&lt;P N^{-1/10}$ 直接取普通分块的 $k\ge.968-o(1)$，从频带提高到 $P$ 时有 $1/20$ 的节省，足够。因此只需对 $U\ge P N^{-1/10}$ 验 (3.1)。
+
+记 $D_h=2-h$，可把 $h=2+o(1)$ 的边界截到 2。追踪具体指数时，若某一系列箱导致固定幂次失败，先抽子列使下文有限个对数指数一起收敛，再在极限指数上讨论，故等号处只窄 $o(1)$ 不影响结论。对高频带，若有任一收敛分母 $q_0=N^{z+o(1)}$ 落在
+$$
+ k_*(h)-e\le z\le h-k_*(h)+e ,
+ \tag{3.2}
+$$
+则《权》(6) 已够。这里甚至可以容许 $q_0&gt;N$ 一点，只要 $U\ge q_0$。将每段切为至多 $q_0$ 的小段，弧计数为 $O(N^{e+o(1)}+N/q_0+Nq_0/H)$。只用 $q_0$ 做弧计数，无须在加权矩中换掉 $q$。
+
+## 4　若分母跳过目标区间，检查跳跃两端的乘积
+
+取跨过 $\sqrt H$ 的一对相邻收敛分母 $u\le\sqrt H&lt;v$，设 $u=N^{x+o(1)}, v=N^{y+o(1)}$。本节只需 $y\le1/.994$，对 §5 的第一种情形另有直接证明，不要求这个限制。若 (3.2) 不适用，则可限于
+$$
+ x&lt;k_*(h)-e,\qquad y&gt;h-k_*(h)+e.
+ \tag{4.1}
+$$
+写 $p=c/u+\varepsilon$，其中 $c/u$ 为相应既约收敛分数，
+$$
+ 1/(u(u+v))&lt;|\varepsilon|&lt;1/(uv).
+$$
+令 $k=k_*(h)-e$。在任一真实连续段里比较相距 $1\le d\le N^k$ 的日期。相位差模 1 为
+$$
+ -dc/u-d\varepsilon+E_{i,d},\qquad 0\le E_{i,d}\ll d/H.
+$$
+当 $d$ 为固定正幂以上时，由全段高低比 $N^{o(1)}$ 以及步进式，奇日数 $=pd+o(d)$，有 $E_{i,d}\ge(d/H)N^{-o(1)}$。
+
+由 (4.1)，$d|\varepsilon|+O(d/H)=o(1/u)$，因为 $k&lt;y,\ k+x&lt;h$。若 $u\nmid d$，圆距离至少 $1/(2u)$。若 $u\mid d$，则分三种情况。
+
+1. $x+y&lt;h$ 时，$|\varepsilon|$ 比 $1/H$ 大固定幂。真实圆距离至少 $d/(4uv)\ge1/(4v)$，此处无需漂移下界。
+2. $x+y&gt;h$ 时，$x&gt;h-y$ 为正且有固定正下界。于是 $d\ge u$ 足够大，正漂移比 $d|\varepsilon|$ 大固定幂。圆距离至少 $(u/H)N^{-o(1)}\ge v^{-1}N^{-o(1)}$。
+3. $x+y=h$ 且 $p&lt;c/u$ 时，两项同向，故仍有 $1/(2v)$ 的下界。
+
+这些下界均大于 $1/U$，因为 $h-b-1/10\ge1.968-b-1/10&gt;1/.994$。因此每个连续段中的宽 $1/U$ 弧占用至多 $O(1+\ell/N^k)$，其中 $\ell$ 是该段长度。加总即可得到所需 (3.1)。
+
+**仅用全部分母低熵时的判据。** 直接取 $N=Q$。若 640 下指数 $\le1/17280$，反设子列必能再抽出一列，出现某对 $u,v$ 满足 (4.1)、$p&gt;c/u$、$x+y=h$。因为 $q=N$ 本身可作普通分块，$D_h\le24e$ 时 $h-1\ge k_*(h)-e$ 足够；故须 $24e&lt;D_h&lt;.032$。特别是
+$$
+ y&gt;1-D_h/24+e,\qquad x=h-y\ge 1-D_h,\qquad y-x&gt;22e .
+$$
+若这些候选跳跃不存在，则仅用相应分母上的低熵即可得到强化结论。这里没有要求 $v=Q$，因为 $v&lt;Q$ 的早一对也可能满足条件。只凭相邻逼近的方向交替无法排除这种可能。
+
+## 5　从每个分母向前选择一次，证明 (A)
+
+将 $Q$ 作为外尺度。对每对相邻收敛分母 $u&lt;v\le Q$，重记
+$r=\log_Q u,\ s=\log_Q v,\ g=s-r$；这些字母只在本节作局部参数。构造 $N=\lfloor Q^\mu\rfloor$ 或直接取指定整数分母，$\mu\ge.956$，并给出可供 §3 使用的 $q$。所有比较都只涉及分母，不看实际轨道。
+
+**情形一。** 有 $r\ge.956,\ g&gt;.0033$。取 $q=u,\ \gamma=.9985,\ \mu=r/\gamma$。因 $r&lt;.9967$，故 $.956\le\mu&lt;1$。而
+$$
+ \log_N(uv)\ge .9985(2+.0033)-o(1)&gt;2 .
+$$
+对 $1.968\le h\le2\gamma$，普通分块已给 $h-\gamma\ge k_*(h)$，因 $D_h/24&lt;.0015$。对 $h&gt;2\gamma$ 用《权》§3.1 的正漂移论证即可。具体地，$d\le c_0 H/u$ 时逼近误差至多 $(d/H)N^{-c_1}$，$c_1&gt;0$。非倍数与倍数的相位距离分别至少 $1/(2u),\ (u/H)N^{-o(1)}$，均比 $1/U$ 大固定幂。取 $c_0$ 足够小保证误差不绕圈。每段弧内位置数为 $O(1+\ell u/H)$。因此可用 $k=\min(1-e,h-\gamma)$，满足 (3.1)。
+
+**情形二。** 前项不发生，却有 $r&lt;.956,\ s\ge.994$。取 $N=q=v$。对每一个 $h\ge1.968$，跨过 $\sqrt H$ 的相邻对就是此 $u,v$，因为 $r/s&lt;.956/.994&lt;.968$，且上端指数为 1。两端指数和 $1+r/s&lt;1.968$，适用 §4 第一项，不需逼近方向条件。
+
+**情形三。** 两项都不发生。选择 $.994\le\mu\le1$。令 $q$ 为不超过 $N=\lfloor Q^\mu\rfloor$ 的最大收敛分母。因越过 $\mu$ 的跳跃宽至多 .0033，故 $\gamma=\log_N q\ge1-.0033/.994-o(1)&gt;.996$。若 $N=Q$ 则 $q=Q$。
+
+只需避开以下有限个闭区间。对 $r\ge .956,\ g\ge .00004$ 的跳跃，将
+$$
+ \left[(r+s)/2,\ s+g/22\right]
+ \tag{5.1}
+$$
+两端各扩大 $10^{-7}$。保留扩大后交 $[.994,1]$ 的全部区间，包括 $s$ 略小于 .994 时可能产生的区间。它们有 $g\le.0033$。各原跳跃 $[r,s]$ 内部不交，且都在
+$$
+ [.994-10^{-7}-(23/22)\cdot.0033,\ 1]
+$$
+中。总宽度 $&lt;.009451$，跳跃数小于 300。扩大区间的总长度至多
+$(6/11)\cdot.009451+600\cdot10^{-7}&lt;.006$。故总可取一点 $\mu$ 避开所有扩大区间，例如剩余最长开段中点。
+
+说明为什么这样足够。若 §3 的 (3.2) 未解决某个 $h\ge1.968$，且 §4 还存在潜在抵消，沿见证子列取极限，有
+$$
+ r+s=h\mu,\qquad s/\mu&gt;h-k_*(h)+e=1-D_h/24+e .
+$$
+因 $s\le1$，可得 $r\ge1.968\cdot.994-1&gt;.956$。若 $g&lt;.00004$，则 $g/\mu&lt;e$，两端中较低者已在 (3.2) 内，矛盾。否则 $h\le2$ 给 $\mu\ge(r+s)/2$，且
+$$
+ 24(\mu-s)&lt;2\mu-r-s,\qquad \mu&lt;s+(s-r)/22 .
+$$
+这正落在 (5.1)，与扩大区间的避让矛盾。边界误差由固定的 $10^{-7}$ 缓冲吸收。这里 $\sqrt H$ 若在 $Q$ 之上仅可能是 $h=2+o(1),\ \mu=1+o(1)$，此时 $q=Q^{1-o(1)}$ 或直接取 $Q$ 做高频弧计数即可。其余情况下 $v\le Q$，符合 §4 的 $y\le1/.994$。
+
+**结算。** 每个构造出的前缀都得到相同的 $\rho_e$ 碰撞界。假定这些前缀上低熵，§§1–2 于是给 $\liminf\log_N J_N(640)&gt;1/17280$。由 $J_Q(640)\ge J_N(640)$，
+$$
+ \liminf \log_Q J_Q(640) &gt;
+ .956/17280 &gt;1/18076&gt;1/18100 .
+$$
+这就得到 (A)。该转移只用 $J$ 随前缀长度单调，不把长前缀的低熵自动传到短前缀。
+
+## 6　两个现有估计的边界
+
+1. 坚持对全部 $N=q$ 只用普通 $k=h-1$、$t=a,\ c=b$，且在 (10) 内仅可改变正整数 $r$ 时，取 $a=v=1/5,\ b=58/75$ 检查即可。第三个矩项大于第二个；$r\le3$ 时第三项为正，指数随 $r$ 增大而降，$r\ge4$ 时取零项，指数随 $r$ 增大而升。$r=3,4$ 恰同为 $-1$。若再降 $b$，对所有 $r$ 指数都严格上升，故此模型不能低于 $133/75$。这也解释了为什么 640 需要额外的结构或更强的熵证书。
+2. 若直接把多段法用于 $N/\lg N$ 个对数长度的片段，(6) 中 $k\le1-\delta$ 及 $A\ge B^{-1}$ 给有效 $c\le1-\delta$。在 (10) 取 $v=a&gt;0$，后两项非负，得 $E_r\ge a-2(1-\delta)$。仅该写法在 $\delta\ge1/2$ 已无法推出 $E_r\le-1$，对数窗对应 $\delta=1-o(1)$ 更不够。这里指出的只是该端点预算与行列和上界的限制，没有排除别的方法。未得到 633 或 640 倍在对数长窗口上的正比例命中。
+
+
+
+
+## 数值复算附录
+
+先将以下第一段保存为公开复算脚本 calendar_kernel.py，第二段保存为同目录独立有理检查程序。Python 3.11 标准库，启用断言。普通运行检查标量；第二段带 --full 运行会调用第一段的日历核重算长向量证书。
+
+```python
+&quot;&quot;&quot;Independent arithmetic audit for weighted rotation moments.
+Run in Python 3.11. No local imports. --quick omits the three layer profiles.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from functools import lru_cache
+from itertools import combinations
+from sys import argv
+
+def logbounds(z,n):
+    z=Q(z)
+    a=2*sum(z**k/k for k in range(1,2*n,2))
+    return a,a+2*z**(2*n+1)/((2*n+1)*(1-z*z))
+
+ln3lo,ln3hi=logbounds(Q(1,2),44)
+ln2lo,ln2hi=logbounds(Q(1,3),44)
+S=10**20
+A=158496250072115618145
+assert Q(A,S)&lt;ln3lo/ln2hi&lt;ln3hi/ln2lo&lt;Q(A+1,S)
+alpha=Q(A,S)
+rho=Q(39,22)
+b=rho-1
+e=Q(1,18100)
+target=Q(14,100000)
+
+def lines(g,p,r):
+    # E_r(v=a) is the maximum of six affine functions on every r-cell.
+    t=Q(1,2*r)
+    B=min(g,p-1)
+    for k0,k1 in ((g,0),(p-g,1)):
+        for u,v in ((0,0),(1-3*B/4,1-r),(Q(3,4)-B/4,Q(3,4)-r)):
+            yield (-k0-(1-t)*B+Q(1,2)-t+t*u,
+                   1-k1+Q(1,2)-t+t*v)
+
+def check_piece(g,p,r,left,right):
+    ll=list(lines(g,p,r))
+    cuts={left,right}
+    for (u,v),(x,y) in combinations(ll,2):
+        if v!=y and left&lt;(x-u)/(v-y)&lt;right:
+            cuts.add((x-u)/(v-y))
+    scores=[max(u+v*a for u,v in ll) for a in sorted(cuts)]
+    assert max(scores)&lt;=-1
+    return scores[0],scores[-1]
+
+def scalars():
+    rows=[
+      (Q(16,19),Q(13,7),Q(93,109),23),
+      (Q(19,20),Q(9,5),Q(&#x27;.8795&#x27;),103),
+      (Q(24,25),Q(987,550),Q(&#x27;.88292&#x27;),29),
+      (Q(39,40),Q(393,220),Q(&#x27;.88682&#x27;),43),
+      (Q(1),Q(133,75),Q(&#x27;.89356&#x27;),21),
+      (Q(1779,1780),Q(789,445),Q(&#x27;.89370&#x27;),22)]
+    for g,p,B,t in rows:
+        assert alpha/p-B&gt;Q(t,10**5) and 7*g/2&lt;2*p
+        cells=[(5,0,2-p)] if g==Q(16,19) else [(4,0,Q(1,5)),(3,Q(1,5),2-p)]
+        for r,l,u in cells:
+            vals=check_piece(g,p,r,l,u)
+            print(&#x27;piece&#x27;,g,p,r,*(str(x) for x in vals))
+    assert alpha/rho&gt;Q(&#x27;.89408&#x27;) and b==Q(17,22)
+    for a in (Q(0),2-rho):
+        h=rho+a
+        k=1-Q(23,24)*(2-h)
+        dominant=Q(3,4)*(1+a)-b/4-3*a
+        assert dominant&gt;max(0,1+a-3*b/4-3*a)
+        assert a-k-5*b/6+(1+a)/3+dominant/6==-1
+        assert k==h/2-Q(11,24)*(2-h)
+    assert 2-rho&lt;Q(&#x27;.24&#x27;) and Q(&#x27;.99&#x27;)-b-Q(&#x27;.1&#x27;)&gt;0
+    assert Q(7,2)-2*rho&lt;0
+    assert e&lt;Q(&#x27;.01&#x27;) and 1-e&gt;b and 5*e&lt;1
+    assert alpha/(rho+6*e/11)-Q(&#x27;.89392619&#x27;)&gt;target
+    assert (1-Q(2,200000))*alpha/rho-Q(&#x27;.89393&#x27;)&gt;target
+    assert alpha*445/789&gt;Q(&#x27;.89392688&#x27;)
+    assert Q(&#x27;.89392688&#x27;)-Q(&#x27;.89378641&#x27;)&gt;target
+    assert 2*e-Q(1,20)&lt;0
+    print(&#x27;drift and gap scalars OK&#x27;,float(alpha/(rho+6*e/11)-Q(&#x27;.89392619&#x27;)-target),flush=True)
+
+# Independent cell schedule. Each lower end is either a wrap or a height cut.
+def cells(w,n,L):
+    H,t=divmod(w.numerator,w.denominator)
+    D=w.denominator*S
+    data=sorted(((t0*S-j*w.denominator*A)%D,j,t0)
+                for t0 in (0,t) for j in range(n+1))
+    assert data[0]==(0,0,0)
+    data.append((D,0,0))
+    assert len(data)==2*n+3
+    # Initial calendar in the open cell just right of 0.
+    raw=[divmod(j*A*w.denominator,D) for j in range(n+1)]
+    floor=[x for x,_ in raw]
+    height=[H+int(y&lt;t*S) for _,y in raw]
+    for k,((x,i,a),(y,j,_)) in enumerate(zip(data,data[1:])):
+        assert y-x&gt;2*n*w.denominator
+        if k:
+            if a==0:
+                floor[i]+=1
+                assert height[i]==H
+                height[i]+=1
+            else:
+                assert height[i]==H+1
+                height[i]-=1
+        width=y-x+max(0,i-j)*w.denominator
+        dates=tuple((floor[u+1]-floor[u],height[u]) for u in range(n))
+        yield width,D,dates,height[n],height[L]
+
+@lru_cache(maxsize=60000)
+def branch(front,d,h):
+    assert d in (1,2)
+    acc=set()
+    for row in front:
+        for p in (0,1):
+            # Direct truncated sums over the admissible terminal layers.
+            acc.add(tuple(sum(row[p:u+d:2]) for u in range(h)))
+    # Ascending lexicographic sweep: a new entry deletes all vectors it covers.
+    pool=[]
+    for z in sorted(acc):
+        pool=[v for v in pool if any(a&gt;b for a,b in zip(v,z))]
+        pool.append(z)
+    return tuple(pool)
+
+def vectors(dates,end):
+    v=((1,)*end,)
+    for d,h in reversed(dates):
+        v=branch(v,d,h)
+    return v
+
+def compare(big,small):
+    # All candidate ratios are nonnegative. Use cross products only.
+    num,den=0,1
+    for v in big:
+        a,b=1,0
+        for w in small:
+            j,k=0,1
+            for x,y in zip(v,w):
+                if x*k&gt;j*y: j,k=x,y
+            if j*b&lt;a*k: a,b=j,k
+        assert b
+        if a*den&gt;num*b: num,den=a,b
+    assert num&gt;=den
+    return num,den
+
+@lru_cache(maxsize=None)
+def scaled_logfraction(y):
+    # y/2^48 is an upper bound on the mantissa. Round log_2 upward.
+    x=Q(y,1&lt;&lt;48)
+    assert 1&lt;=x&lt;=2
+    rest=logbounds((x-1)/(x+1),13)[1]/ln2lo
+    return -((-rest.numerator*10**12)//rest.denominator)
+
+def profile(w,L=24,m=1330):
+    mass=total=0
+    for c,(width,D,dates,end,last) in enumerate(cells(w,m+L,L),1):
+        long=vectors(dates,end)
+        short=vectors(dates[:L],last)
+        u,v=compare(long,short)
+        j=u.bit_length()-v.bit_length()
+        if u&lt;v&lt;&lt;j: j-=1
+        y=-(((-u)&lt;&lt;48)//(v&lt;&lt;j))
+        total+=width*(j*10**12+scaled_logfraction(y))
+        mass+=width
+    assert c==2*(m+L+1) and D&lt;=mass&lt;D+D//10**11
+    branch.cache_clear()
+    return Q(total,D*10**12*m)
+
+if __name__==&#x27;__main__&#x27;:
+    scalars()
+    for W,D,bound,L in [(&#x27;8.73&#x27;,&#x27;636.9&#x27;,&#x27;.89378641&#x27;,24),(&#x27;8.737&#x27;,&#x27;640&#x27;,&#x27;.89392965&#x27;,24),(&#x27;8.737&#x27;,&#x27;640&#x27;,&#x27;.89392619&#x27;,48)]:
+        w=Q(W)
+        assert 3**w.denominator * 2**w.numerator &gt; (2*Q(D))**w.denominator
+        if &#x27;--quick&#x27; not in argv:
+            result=profile(w,L)
+            print(&#x27;profile&#x27;,w,L,result,float(result),flush=True)
+            assert result&lt;Q(bound)
+```
+
+```python
+&quot;&quot;&quot;Rational checks for weighted collisions. Python 3.11, assertions enabled.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from pathlib import Path
+from runpy import run_path
+from sys import argv
+
+assert __debug__
+def ln(z):
+    a=sum(z**i/i for i in range(1,100))
+    return a,a+z**100/(100*(1-z))
+a,b=ln(Q(1,4)); c,d=ln(Q(1,2))
+alpha=2-b/c
+assert Q(&quot;1.58496250072115618145&quot;)&lt;alpha&lt;2-a/d&lt;Q(&quot;1.58496250072115618146&quot;)
+
+def E(a,r,b,k,t):
+    f=Q(1,2*r)
+    x=b+a-t
+    return a-k-(1-f)*x+(Q(1,2)-f)*(1+t)+f*max(0,1+t-3*x/4-r*a,3*(1+t)/4-x/4-r*a)
+
+def corner_tests():
+    for e in [Q(0),Q(1,70)]:
+        b=Q(17,22)+6*e/11
+        for a in [Q(0),4*e]:
+            assert E(a,16,b,b+a,a/2+2*e)&lt;-1
+    for b,top in [(Q(58,75),Q(1,5)),(Q(17,22),Q(49,250))]:
+        for a in [Q(0),top]:
+            score=E(a,4,b,b+a,a)
+            assert score&lt;=-1
+            print(&quot;r=4&quot;,b,a,score)
+    e=Q(1,17280)
+    b=Q(17,22)+6*e/11
+    for a in [Q(49,250),1-b]:
+        h=1+b+a
+        kstar=1-Q(23,24)*(2-h)
+        assert E(a,3,b,kstar-e,a)==-1
+    assert 1+b+Q(49,250)&gt;Q(&quot;1.968&quot;)
+    assert Q(39,22)+Q(6,11*70)+Q(1,5)&lt;2-Q(1,70)
+    assert Q(3,2)*Q(1,70)+Q(1,70)&lt;Q(1,10)
+
+def gap_tests():
+    mu0=Q(&quot;.994&quot;)
+    g=Q(&quot;.0033&quot;)
+    gamma=Q(&quot;.9985&quot;)
+    low=Q(&quot;.956&quot;)
+    eps=Q(&quot;.00004&quot;)
+    assert 1-Q(&quot;.032&quot;)/24&gt;gamma
+    assert gamma*(2+g)&gt;2
+    assert low+1&lt;Q(&quot;1.968&quot;)*mu0
+    assert low/mu0+1&lt;Q(&quot;1.968&quot;)
+    assert 1-g/mu0&gt;Q(&quot;.996&quot;)
+    assert Q(6,11)*(1-mu0+Q(&quot;.0000001&quot;)+Q(23,22)*g)+2*Q(&quot;0.0000001&quot;)*300&lt;1-mu0
+    assert eps/mu0&lt;Q(1,17280)
+    assert (1-mu0+Q(&quot;.0000001&quot;)+Q(23,22)*g)/eps&lt;300
+    b=Q(17,22)+Q(6,11*17280)
+    assert Q(&quot;1.968&quot;)-b-Q(1,10)&gt;1/mu0
+    assert low/Q(17280)&gt;Q(1,18076)&gt;Q(1,18100)
+    print(&quot;selector and arc constants OK&quot;)
+
+def entropy_tests():
+    bound=Q(&quot;0.00014&quot;)
+    for w,d0,h0,e,special in [
+      (&quot;8.55&quot;,562,&quot;.890063&quot;,71,False),
+      (&quot;8.722&quot;,633,&quot;.893623&quot;,865,False),
+      (&quot;8.737&quot;,640,&quot;.8939262&quot;,18500,True),
+      (&quot;8.737&quot;,640,&quot;.89392619&quot;,18100,True),
+      (&quot;8.736966&quot;,640,&quot;.89392548&quot;,17280,True)]:
+        p,q=Q(w).as_integer_ratio()
+        assert 3**q*2**(p-q)&gt;d0**q
+        rho=Q(39,22)+Q(6,11*e)
+        if not special:rho=max(Q(133,75),rho)
+        margin=alpha/rho-Q(h0)-bound
+        assert margin&gt;0
+        if e==18100:assert margin&gt;Q(&quot;0.0000000219&quot;)
+        if e==17280:assert margin&gt;Q(&quot;0.0000000106&quot;)
+        print(&quot;depth, denominator, margin&quot;,d0,e,float(margin))
+    v=Q(11889208883995024890966730636783081,13300000000000000000000000000000000)
+    assert v&lt;Q(&quot;.89392548&quot;)
+    if &quot;--full&quot; in argv:
+        review=run_path(str(Path(__file__).with_name(&quot;calendar_kernel.py&quot;)))
+        profile=review[&quot;profile&quot;]
+        assert profile(Q(&quot;8.736966&quot;),68,1330)==v
+        assert profile(Q(&quot;8.722&quot;),24,1330)&lt;Q(&quot;.893623&quot;)
+
+if __name__==&quot;__main__&quot;:
+    corner_tests()
+    gap_tests()
+    entropy_tests()
+    print(&quot;passed&quot;)
+```</p>
+<h2>Limitations</h2><p class="plain">结论适用于全部收敛分母，并未得到对所有整数前缀的 640 倍下指数或对数长度窗的正比例命中。原特殊前缀低熵与新增中间前缀条件须明确区分。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · drawdown · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-drift-special-subsequence-39-over-22/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-drift-special-subsequence-39-over-22/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-segment-weighted-collisions-deep-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-segment-weighted-collisions-deep-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-rotation-short-sum-moments/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-rotation-short-sum-moments/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:19:53Z">2026-12-28T02:19:53Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>cc29a1d1c7a2d7ccf54d5c58d4d0c0bcf863077baea22fe4e65e7a81b34e3109</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
