@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adjacent Modulo-Nine Information, Layer Prediction and Continuous Ratio Hits · Esythium</title>
+<meta name="description" content="Current 复核预测树 .40852；新增两日模9/27 基频检验及更少层障碍、两日模3/9 命中概率和互信息下界、固定重置逐层预测与零熵条件下相邻晚未来互信息。另在先经验后重置极限识别真实间隔的三进比值原子和连续命中串重读熵率，命中率约3^{-k}。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-mod9-information-and-continuous-ratio-hits/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Adjacent Modulo-Nine Information, Layer Prediction and Continuous Ratio Hits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:48:11Z">2026-12-28T04:48:11Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核预测树 .40852；新增两日模9/27 基频检验及更少层障碍、两日模3/9 命中概率和互信息下界、固定重置逐层预测与零熵条件下相邻晚未来互信息。另在先经验后重置极限识别真实间隔的三进比值原子和连续命中串重读熵率，命中率约3^{-k}。</p>
+<h2>Assumptions</h2><p class="plain">指定真整数快捷逃逸轨道。先固定前缀子列取全部有限标记的共同经验极限，再让同一轨道的重置日送远；高度条件只用于相应条目，不能与随机种子总体混同。前件子空间定理及模6间隔与固定读数对应式。</p>
+<h2>Basis and argument</h2><p class="plain"># 预测树复核、模 9 的相邻依赖与零进位串
+
+全篇假设一条指定的正整数快捷 Collatz 轨道逃逸。固定一列前缀，先取所有有限标记的共同平稳经验极限，随后令同一条实际轨道上的重置日 $s\to\infty$。两重极限的顺序很重要。文内没有把这种极限当成真实种子的随机分布。
+
+## 结论
+
+* 预测树稿的 $10\lg 3/\nu\le 8h_2+4.6566$ 及其树递推通过复核。这里 $\nu$ 控制前缀最大值指数，$h_d$ 是每奇日的 $R\bmod3^d$ 熵率。二次高度下 $h_2&gt;.40852$。
+* **两日频谱检验。** 首日读模 9、次日读模 27，用 (23) 的显式函数即可检出基本频率，无需高度界。在理想核和平均间隔假设下，少读任一端一层都能构造无此谱线的相邻对模型。见第 7 节。
+* **无高度条件的两日检验。** 重置充分晚后，只用本日 $R\bmod3$、次日 $R\bmod9$，事件 $2R&#x27;\equiv1+3R\bmod9$ 的概率大于 $.16875$。再把系数 4 也算作命中，两事件之并概率大于 $.29820$，独立均匀基准只有 $2/9$。两日互信息大于 $.01665$ 比特。见第 3 节。
+* **用两个奇日的有限事件传递熵下界。** 若二次高度下 $h_1=0$，则上述系数 2 单独命中的概率随重置送远的每个聚点都在 $(.183,.273)$ 内。若有聚点至少 $.280$，仅用 $h_2&gt;.40852656$、平均间隔和两日核，就得到 $h_1&gt;.19920$。见第 5.4 节。
+* **固定重置的逐层信息。** 给定较低一层的完整序列和本层的严格未来，每一天新增加的条件信息量在所有固定重置间几乎处处相同。对任一正概率的模 3 定长字作筛选，随重置送远，筛选日仍承担按其密度比例计算的新增信息。二次高度下，若某一类这样的日子上，给定全模 3 和严格未来模 9 的提升预测错率沿某列重置不超过 $.06+o(1)$，则 $h_1&gt;.02107$。见第 4 节。
+* **相邻预测的逆向限制。** 只给模 9 的第 2 日及以后的完整未来，问第 1 日对预测第 0 日还有多少用处。在二次高度下，若 $h_1=0$，这项额外互信息随重置送远的下极限大于 $.01086$ 比特。若它沿某列晚重置趋零，则 $h_1&gt;.01008$。不设高度上界时，若 $h_1=0$ 且此互信息趋零，前缀峰值指数的下极限大于 $3.05965$。第 5 节另给相对条件互信息为零时的精确分解。
+* **从两日到一串。** 在先取经验极限、再取晚重置弱极限后，三进比值 $R&#x27;/(1+3R)$ 的原子恰是 $2^{-g}$，其中 $g$ 是有正频率的真实间隔，总原子质量为 $1/3-(\lg3-1)/12$。在连续 $k$ 次命中原子的条件下，后一串模 3 符号的每字熵趋于原先的 $h_1$，相应的模 6 间隔每字熵趋于 $h_2$。只读 $k+O(\lg k)$ 层也可得到相同极限。这种方法的代价是命中率只有 $\asymp3^{-k}$。见第 6 节。
+
+没有从 $h_2&gt;0$ 单独推出 $h_1&gt;0$。第 8 节给出保留有限剩余递推和平均间隔界的反模型。
+
+## 1　预测树的独立复核
+
+令 $\alpha=\lg3$，$D=\alpha-1$，熵以比特计。对预测树稿沿用其 §1 的 $P,T,H,H_0,R_0,\mathcal C,Y$ 等局部记号。输入是相邻预测稿的恢复引理及其所引子空间定理。该输入未作形式化证明。
+
+**有限样本接口。** 在有前缀峰值 $\le N^{\nu+o(1)}$ 的子列上，$k$ 最小使 $3^{2k}&gt;\max(N^\nu,\max_{j\le N}x_j)$。真值互异和取对数望远镜给出奇日数 $N/\alpha+O(\lg N)$。删边后 $H_0/k\to2\alpha/\nu$。两相邻 $k$ 间隔字唯一确定末值模 $3^{2k}$，继而确定日期。按正间隔码 $g=1+B+6C$，$0\le B&lt;6$，极限只需 $B$ 的熵率。固定字长分块，再令字长发散，即能给出 $H(B^k)\le kh_2+o(k)$。恢复费用由漂移切口付出 $R_0\le\mathbb E\sum_I n_I u_I H_I(B,C)+O(\epsilon k+k\lg M/M)+o_{M,\epsilon}(k)$。同标记的比较中，$W^-$ 给 $3^k\mid\Delta X_i$，$W&#x27;$ 给 $2^{m&#x27;}\mid\Delta X_{i+k}$，外加两处的 $3^k$ 和 $2^m$ 后，三处乘积的首尾因子只余 $3^{-k}$。不能把 $W^-$ 直接当成确定真值。切开的已知段总权重以分数方案 $u_I+\epsilon(1-u_I)$ 保住正余量，最后撤回短段只损失 $O(\epsilon k)$。非零段的二进赋值低于该段总日数，保留的分隔长与 $k$ 同阶，故固定关系的最左项无法相消。
+
+**树的概率方向。** 当前位的 $y$ 是同一输出前缀下按多数重编码的输出位，$d$ 是按下一输入是否奇重编码的隐藏位，$z=d\mathbin{\rm xor}y$。给完整历史时，$p_{d,y}$ 是真实联合律，$q_y$ 仅给输出历史。两者不可互换。前导确定的 $D_0$ 使 $Y_0$ 与 $Z_0$ 互知，故自第 1 位起的树在给定 $\mathcal C,Y_0$ 后有完整根条件。原稿式 (4) 右减左为
+$$
+4\sum_z p(z)\,D_{\rm KL}\big(p(d\mid z)\ \Vert\ t_{a,d,d\mathbin{\rm xor}z}/A_{a,z}\big).
+$$
+正概率分支不遇 $q_y=0$。给定 $\mathcal C,Y_0$ 后，所有 $p_{d,y}$ 的逐步乘积就是重编码路径概率。对数和不等式只须把真实路径扩成所有路径，零概率输出节点的任意补全在右侧增加非负权。重要的是 $y$ 的多数翻转对同一输出前缀下的所有隐藏状态相同。因而同一子树在六个状态上用同一向量，$a=5$ 处两支到同一状态也应相加。$\mathcal C$ 固定每段日数，因此换行发生在同一树深。各行有共同的正内立方体和有界外立方体，按连续段用正齐次性，至多损失 $2M\lg(C_*/c)$。这一步不需要对逐点可能趋零的中间坐标取对数。
+
+将式 (3) 左侧写成 $H(Y\mid\mathcal C)+H(D_{\rm word}\mid Y,\mathcal C)+4T$，后两项之和至少为 $5(H_0-H)-R_0-o(k)$。因此 $5H_0\le8H+R_0+\mathbb E\Psi+o(k)$，系数 8 正确。$8H+R_0$ 除 $8kh_2$ 外，每段的费用是 $(8+u)H(C\mid B)+uH(B)$。逐日等待费用和终止费用相加后，每间隔为 $D_B+\ell C-v(g-1)$。加入 $v_0(g-\alpha)$ 后剩下的斜率为 $v_0-v$。正漂移时 $\mu_I-\alpha=\alpha u/(1-u)$，取凸函数的弦上界后须保留此负校正。$u=1$ 只当极限。
+
+**数值证据。** 已从主稿抽取原附录并重跑。六个单坐标方向和 $5\cdot11$ 个混合方向共 61 个。固定 $x_0$ 后其余坐标的上界取各自下包络，端点与实际下包络交点足够。即便坐标同时向上取整后不再可行，对非负行向量仍是上界。程序核验右端非负和全部 168 个基号，分母用 $Q=2^{51}$。检查了五因子五次根上包围的 $2^{415}$ 缩放、$r^{4(i+y)}$ 与 $(1+r^5)^4$ 的同一 Bernstein 基替换，以及 $w_{a,0}=D_a-a\ell/6$、$w_{a,1}=\ell/6-v$ 的行调整。八行实际包围的最大值出现在 $u=0$，为 $4.6565810567143\ldots&lt;4.6566$。因此
+$$
+ \frac{10\alpha}{\nu}\le 8h_2+4.6566,\qquad
+ \nu=2\ \Longrightarrow\ h_2\ge(5\alpha-4.6566)/8&gt;.40852656 .
+$$
+$h_2\le.4004$、$h_2=0$ 的相应指数门槛 $2.01654$、$3.40369$ 也有严格余量。独立脚本用有理对数再算最后这些严格不等式。此外，另写的独立整数程序只读参数和整数证书，不调用原稿的数值函数。它将五个概率因子合成一次取五次根，按 $r=(b+t)/8$ 直接展开每个单项式的 20 次 Bernstein 系数。具体地，乘 $8^{20}\binom{20}j$ 后，$r^k$ 的第 $j$ 项系数为 $8^{20-k}\sum_{a\le\min(j,k)}\binom ka b^{k-a}\binom{20-a}{j-a}$。在每个约束包络上自左向右寻找下一条更陡直线的交点，按 $2^{-60}$ 网格向上包围投影坐标。矩阵系数以上端 $2^{-80}$ 网格重算。弦斜率直接连接两个端点上包围，减去斜率校正的下包围后解析求最大。独立记录中 $8\cdot168\cdot61=81984$ 条不变性检验全部通过，八个费用上界均复得。
+
+**多层递推。** 对每个 $z$，用 $5H(d\mid z)$ 作 Gibbs 最大化，得到 $\big(\sum_d(2^{-w_{a,d}}q_{d\mathbin{\rm xor}z}^4x_{a(d)}^{d\mathbin{\rm xor}z})^{1/5}\big)^5$。再对 $z$ 用一次单位系数的 Gibbs 最大化，正是主稿 (7) 的对数。逐次放大可实现的真实条件律为任意联合律，只给出上界，不需假设每个局部最优律共享同一输出预测。用 $t/A$ 作权重的 Hölder 逐 $z$ 给出线性矩阵上界。乘 $(1+r^5)^4$ 后各幂次系数为非负加权几何平均之和，逐方向、逐基号作切平面仍是统一上界。分数恢复费用的对偶宜先固定整份标记，$\lambda$ 的最大化不能随意换成全局固定值。以上复核没有计入尚无独立整数表的新增预测增益。
+
+## 2　公共经验空间与两个不同的观察顺序
+
+快捷映射满足 $2x_{t+1}=3^{x_t\bmod2}x_t+(x_t\bmod2)$。设奇输入日为 $t_i$，记 $X_i=x_{t_i}$，$g_i=t_{i+1}-t_i$。有
+$$
+2^{g_i}X_{i+1}=3X_i+1,\quad
+\sum_{i&lt;n}g_i=n\alpha+\lg(X_0/X_n)+\sum_{i&lt;n}\lg(1+1/(3X_i)).
+$$
+末和由互异性为 $O(\lg n)$。奇日平均间隔至多 $\alpha+o(1)$，所以联合经验极限可包含完整正整数 $g$，其均值至多 $\alpha$。不要求均值在取极限时保留。以 $L_d=2\cdot3^{d-1}$，同时保留所有 $t_i\bmod L_d$ 和 $\beta_i=(i+1)\alpha\bmod L_d$。前缀端点误差消失，极限是双向平稳的，$\beta$ 的每个圆周边缘为 Haar 律。
+
+实际日期 $s$ 处重置 $Y_s^{(s)}=1$，参照量沿真实奇偶分支作同一仿射递推。记
+$$
+ M_{s,i}=8\cdot 2^{\lfloor\lg Y_{t_i+1}^{(s)}\rfloor},\quad
+ X_i=M_{s,i}Q_{s,i}+R_{s,i},\quad
+ P_{s,i}=t_i+\lg M_{s,i},\quad A_{s,i}=2^{P_{s,i}}Q_{s,i},\quad
+ r^d_{s,i}=R_{s,i}\bmod 3^d .
+$$
+固定 $s$ 时略掉有限个非法位置。下文省略不易混的 $s$，$P$ 与 $M$ 在极限中分别按对应周期或剩余类理解。由增长稿 §§1–2、6的尾项和旋转论证，有固定实数 $c_s$、$B_s&gt;0$，使 $B_s\to\infty$ 且在同一经验空间中
+$$
+ \theta_i=\{\beta_i+c_s\},\quad P_i=2+\lfloor\beta_i+c_s\rfloor\bmod L_d,\quad
+ d_i^*=\lfloor\theta_i+\alpha\rfloor\in\{1,2\},\quad
+ z_i=B_s2^{\theta_i},\quad Q_i=\lfloor z_i\rfloor,\quad z_{i+1}=3z_i/2^{d_i^*}.                     \tag{1}
+$$
+绝对日期版本取 $c_s=s+\lg S_\infty^{[s]}-J_s\alpha$，$J_s$ 是重置前的奇日数。注意 $d_i^*$ 是时钟增加量，和模数层号 $d$ 无关。$\Pr(d_i^*=2)=D$。
+
+令 $u_i=2^{t_i}$，$\varepsilon_i=(-1)^{t_i}$。按模 $3^d$ 展开真实递推，得
+$$
+ r_i^d u_i+A_i\equiv \sum_{j=1}^d3^{j-1}u_{i-j},\qquad
+ (1+3r_i^d)u_i\equiv r_{i+1}^d u_{i+1}+A_{i+1}-3A_i.                   \tag{2}
+$$
+$A_i$ 的定长字母编码来自有限切点旋转，块数至多线性增长。由 (2) 最后一式，从末端一个 $u$ 可逐次恢复所有 $u$，而 $2$ 的模 $3^d$ 阶为 $L_d$。反向用第一式即可。因此对每个固定重置，
+$$
+ h_d=h(r_s^d)=h(t\bmod L_d)=h(g\bmod L_d),\qquad
+ 0\le H-h_d\le\Gamma(D/L_d),\quad H=h(g),                              \tag{3}
+$$
+其中 $\Gamma(q)=(1+q)\lg(1+q)-q\lg q$，$\Gamma(0)=0$，最后用非负整数几何律的最大熵界。
+
+再作 $s\to\infty$ 有两种用法。
+
+1. **先算固定重置熵率或完整条件熵。** 可使用 (3)。当 $F$ 是公共空间上固定的可积函数，$\mathcal A$ 是任一固定有限位置的模 3 读数事件，记独立均匀三元字下的概率为 $p$，则
+$$
+ \mathbb E[F\mathbf1_{\mathcal A(r_s^1)}]\longrightarrow p\,\mathbb EF .             \tag{4}
+$$
+这是对每个固定测试函数的收敛，未称给定整条真实过程后的条件律趋于均匀。证明时先截为有界函数，再固定块内 $X_i\bmod3,t_i\bmod2$。对相位取条件期望得到固定 $L^1$ 权重。将相位圆切成有限条弧，使块内所有相位折返和时钟标记固定，弧数对 $s$ 一致有界。末日 $z$ 在每弧上为 $c\,2^\beta$，$c\asymp B_s$。对任意固定非零整数频率，用阶梯函数逼近该权重后分部积分，给出 $z$ 模任意固定正整数的加权均匀性，误差在这些弧上一致。由末日倒推 $j$ 步的商为 $\lfloor 2^{D_j^*}z/3^j\rfloor$，$D_j^*$ 为相应 $j$ 步时钟总和。给末日整数商加 $3^j$，前 $j$ 个已读商位模 3 不变，下一位增加单位。这给出逐位三角双射。固定块内乘数后，余数低位和商位之间也是双射，证明 (4)。
+2. **先算晚重置的定长分布，再看长块。** 对每个固定块，首日的 $z$ 同样可取任意固定整数模，故小数 $U=\{z\}$、$Q\bmod2^b$、$Q\bmod3^d$ 在极限中相互独立均匀，且独立于固定基准标记及同块时钟、模数剩余。移动弧的证明与上同，模数取 $2^b3^d$。如果相位平移不收敛，可继续提取 $c_s\bmod L_d$ 的共同收敛子列。下文把这样的定长联合极限称为晚重置极限。它有所有层的相容三进读数 $\mathcal R_i$，每一日单独服从 $\mathbb Z_3$ 的 Haar 律，模 3 时间过程独立均匀。它的熵率一般不同于 (3)。
+
+## 3　两日模 9 的无条件相关
+
+这里只需 $s$ 足够晚，门槛允许依赖已固定的联合经验极限。写 $r=R_i\bmod3$，$r&#x27;=R_{i+1}\bmod9$，定义命中事件
+$$
+ C_a=\{2^a r&#x27;\equiv1+3r\bmod9\},\qquad a=1,2 .
+$$
+在每个晚重置极限中，置 $m=M_i\bmod9$，$d^*=d_i^*$，$g=g_i$。精确同余为
+$$
+ 2^g r&#x27;=1+3r-mE\bmod9,\qquad E=2^{d^*}Q_{i+1}-3Q_i .
+$$
+由 (1) 和第 2 节的均匀性，给定基准后 $E=I-j$，其中 $I=\lfloor 3U\rfloor$，$j=(3Q_i+I)\bmod 2^{d^*}$，二者独立均匀于 $0,\ldots,2$ 和 $0,\ldots,2^{d^*}-1$，且与均匀的 $r$ 独立。这是三日核的一步边缘。因而 $E\bmod3$ 均匀，
+$$
+ w_{d^*}:=\Pr(E=0\mid\text{基准})=
+ \begin{cases}1/3&amp;d^*=1,\\ 1/4&amp;d^*=2.\end{cases}
+$$
+这里保留了低位同余中的常数 1。设 $g$ 与 $a$ 奇偶不同。则
+$$
+ mE=(1-2^{g-a})(1+3r)\bmod9 .
+$$
+右侧随 $r$ 遍历模 3 固定的三格单位。$E\bmod3$ 匹配的概率为 $1/3$，匹配后仅一个 $r$ 可取，故条件命中率恰为 $1/9$。当 $g=a$ 时，命中恰等于 $E=0$。其余情况只用非负性。
+
+写 $\pi=\Pr(g\ {\rm 偶})$，$p_a=\Pr(g=a)$。由 $\mathbb E(g-1)\le D$ 有 $\pi\le D$、$p_1\ge1-(D+\pi)/2$、$p_1+p_2\ge1-D/2$。因此
+$$
+ \Pr(C_1)\ge \pi/9+p_1/4\ge 1/4-5D/36&gt;.16875,
+$$
+$$
+ \Pr(C_1\cup C_2)\ge1/9+(p_1+p_2)/3-D/12
+ \ge4/9-D/4&gt;.29820 .                                                      \tag{5}
+$$
+两事件互斥，因为 $1+3r$ 是单位。独立边缘下并集只有 $2/9$，故二元粗化后用 Pinsker 得
+$$
+ \liminf_{s\to\infty} I(r^1_{s,0};r^2_{s,1})
+ \ \ge\ \frac{2}{\ln2}\left(\frac29-\frac D4\right)^2&gt;.01665 .
+$$
+二元不等式可由散度关于第一概率的二阶导数至少 $4/\ln2$ 直接得到。各量只涉有限分布，每个晚重置极限都满足，故 (5) 的严格十进制下界对充分晚的固定重置也成立。此处没有断言任何两日函数在特定无理频率上的谱原子，和两日反模型不冲突。
+
+## 4　同一三元系数控制每一层
+
+本节和下一节先在每个固定 $s$ 的平稳过程上算条件熵，只在最后用 (4)。给定 $d\ge1$，记
+$$
+ \mathcal G_d=\sigma\big(\beta_0\bmod L_{d+1},\ (t_i\bmod L_d)_{i\in\mathbb Z}\big),\quad
+ K_i=\left\lfloor\frac{t_i\bmod L_{d+1}}{L_d}\right\rfloor\in\mathbb F_3,\quad
+ v_i=2^{t_i\bmod L_d}\bmod3^{d+1}.
+$$
+$\mathcal G_d$ 对平移不变，且不依赖 $s$。由 $4=1+3$ 连续立方，
+$2^{L_d}\equiv1+3^d\bmod3^{d+1}$，故 $u_i\equiv v_i+3^d\varepsilon_i K_i\bmod3^{d+1}$。代入 (2) 得
+$$
+ \varepsilon_{i-1}
+ \frac{r^{d+1}_{s,i}v_i + A_{s,i}-\sum_{j=1}^{d+1}3^{j-1}v_{i-j}}{3^d}
+ \equiv K_{i-1}+\xi_{s,i} K_i\bmod3,\qquad
+ \xi_{s,i}=-\varepsilon_{i-1}\varepsilon_i r^1_{s,i}\bmod3.                  \tag{6}
+$$
+取整数代表再除，因分子模 $3^d$ 为零，结果不依赖所选的模 $3^{d+1}$ 代表。给定 $\mathcal G_d$ 后，本日新三元位和右边互为仿射双射。系数 $\xi_{s,i}$ 在每一层完全相同，且对任一固定公共空间测试在 (4) 意义下渐近独立均匀。
+
+### 4.1　逐点条件信息量
+
+记 $\Delta_d=h_{d+1}-h_d$。相对熵率的链式法则给
+$$
+ H_{\rm Sh}(K_{-1}\mid\mathcal G_d,K_{\ge0})
+ =H_{\rm Sh}(r^{d+1}_{s,0}\mid r^d_{s,\mathbb Z}, r^{d+1}_{s,\ge1})=\Delta_d .       \tag{7}
+$$
+这里 $H_{\rm Sh}$ 是通常的 Shannon 条件熵。说明这个接口。对任意有限字母 $B,C$，$h(B,C)-h(C)$ 等于 $H_{\rm Sh}(B_0\mid B_{\ge1},C_\mathbb Z)$。把 $H_{\rm Sh}(B_{[0,n)}\mid C_{[0,n)})$ 倒序展开，下界直接给全体未来和全 $C$，上界除两端固定长度外只给固定长未来和两侧固定长 $C$，再令此长度趋于无穷。$\beta_0$ 可用各日 $\lfloor\beta_i\bmod L_{d+1}\rfloor$ 生成，因为无理转动把切点平移到稠密集，这个有限编码零熵。应用两次即得 (7)。
+
+更强地，对每个 $k\ge1$ 记
+$$
+ \mathcal C_{s,k}=\sigma(r^d_{s,\mathbb Z}, r^{d+1}_{s,\ge k}),\qquad
+ \mathcal D_k=\mathcal G_d\vee\sigma(K_{\ge k-1}).
+$$
+由 (6)，$\mathcal C_{s,k}\subset\mathcal D_k$。给定 $\mathcal D_k$ 后，$r^{d+1}_{s,[0,k)}$ 与 $K_{[-1,k-1)}$ 倒序逐位互解。两种条件下，这个读数块的条件熵都等于 $k\Delta_d$，分别由 (7) 和平稳性得到。因而两个条件概率向量几乎处处一致，依据是二者的平均相对熵恰为零。特别地
+$$
+ \boxed{\quad
+ -\lg \Pr(r^{d+1}_{s,0}\mid r^d_{s,\mathbb Z},r^{d+1}_{s,\ge1})
+ =-\lg \Pr(K_{-1}\mid\mathcal G_d,K_{\ge0})=:I_d
+ \quad\text{几乎处处}. \quad}                                                 \tag{8}
+$$
+概率在实际取值处评价。右侧不含重置日，且 $\mathbb E I_d=\Delta_d$。这是同一经验空间中的恒等式，所有 $s,d,k$ 可取同一个满测集。左侧只有原始读数，不需要商、时钟或实际日期。若改成按时间正向的条件熵，不能照抄 (6) 的倒序逐位可逆性。
+
+### 4.2　模 3 可见的任意稀疏筛选
+
+取有限位置集合 $J$ 及非空集合 $\mathcal A\subset\mathbb F_3^J$。令
+$$
+ B_{s,i}=\mathbf1_{\{(r^1_{s,i+j})_{j\in J}\in\mathcal A\}},\qquad
+ p=|\mathcal A|/3^{|J|}.
+$$
+由 (4)、(8)，$\mathbb E[B_{s,0}I_d]\to p\Delta_d$。所以只在 $B_{s,0}=1$ 的日子作预测，给定全体低层和严格未来的本层后，平均条件信息量仍趋于 $\Delta_d$。即使 $p$ 非常小也如此，前提是筛选规则固定。若用这些资料预测提升且在筛选日的错误率沿某列重置至多 $\delta+o(1)$，$0\le\delta&lt;2/3$，则
+$$
+ \Delta_d\le H_{\rm bin}(\delta)+\delta .                                    \tag{9}
+$$
+证明只需给错否标志，若错再给余下两个选择。取 $d=1,\delta=.06$，在二次高度下由第 1 节 $h_1&gt;.02107$。
+
+记 $T^d_{s,i}$ 在筛选日等于 $r^d_{s,i}$，否则为擦除符。链式法则逐层分解，再将较低层资料补为完整序列、未来也补齐，得
+$$
+ h(r^1_s,T_s^a)-h_1
+ =\sum_{d&lt;a} \big[h(r^1_s,T_s^{d+1})-h(r^1_s,T_s^d)\big]
+ \ge\sum_{d&lt;a}\mathbb E[B_{s,0} I_d],\qquad a\ge2 .
+$$
+这里的求和从 $d=1$ 开始，筛选由全模 3 序列可见。因此
+$$
+ \liminf_{s\to\infty}\big[h(r^1_s,T_s^a)-h_1\big]\ge p(h_a-h_1).               \tag{10}
+$$
+例如 $h_1=0$、二次高度，仅在 $r^1_{s,i}=0$ 的日期留模 9，就已经保留至少 $.40852/3$ 的渐近熵率。先让 $s\to\infty$ 再令 $a\to\infty$，右边至少是 $\alpha/6&gt;.26416$，用到了 (3) 和下节的真值计数。固定 $s$ 后若给出的 $T^a$ 可辨筛选日期，是否附送全 $r^1$ 的熵率差至多 $h_1$。
+
+## 5　未来中删去紧邻一天所付的熵
+
+对每个固定 $s$，定义
+$$
+ J_{s,d}=I(r^{d+1}_{s,0};r^{d+1}_{s,1}\mid r^d_{s,\mathbb Z},r^{d+1}_{s,\ge2}),\qquad
+ J^{\rm raw}_{s,d}=I(r^{d+1}_{s,0};r^{d+1}_{s,1}\mid r^{d+1}_{s,\ge2}).
+$$
+第一个条件中有全体低层，第二个只需看同一列、同一精度的严格后段。写
+$$
+ U_d=\lfloor (g_{-1}-1)/L_d\rfloor\bmod3\in\{0,1,2\},\qquad e_d=\mathbb E U_d .
+$$
+主界是
+$$
+ \boxed{\quad J_d:=\lim_{s\to\infty} J_{s,d}
+ \ \ge\ \frac{(\Delta_d-\alpha e_d)_+^2}{10\ln2},\qquad
+ \liminf_{s\to\infty} J^{\rm raw}_{s,d}\ \ge\ J_d-h_d .\quad}                  \tag{11}
+$$
+
+### 5.1　精确表示和证明
+
+固定 $d$，以下用 $X=K_{-1},Y=K_0$ 表示两枚三元位。给 $\mathcal D_2=\mathcal G_d\vee\sigma(K_{\ge1})$ 后，$U_d=Y-X+b\bmod3$，其中
+$$
+ b=\left\lfloor\frac{(t_0\bmod L_d)-(t_{-1}\bmod L_d)-1}{L_d}\right\rfloor
+$$
+已经确定。由第 4.1 节的 $k=2$ 条件律相等，$J_{s,d}$ 可在增广条件 $\mathcal D_2$ 下计算。第 1 日的提升在此条件下与 $Y$ 互解，第 0 日的提升与 $X+\xi_{s,0}Y$ 互解。令 $I_\omega$ 表示给定 $\mathcal D_2$ 的逐点条件律上的互信息，则
+$$
+ J_{s,d}=\mathbb E\, I_\omega(X+\xi_{s,0}Y;Y),\qquad
+ J_d=\tfrac13\,\mathbb E\sum_{a\in\mathbb F_3}I_\omega(X+aY;Y).                  \tag{12}
+$$
+后一式对三个固定的条件律函数分别用 (4)。这里只需要本日一个系数的均匀性。
+
+在任一这样的条件律内，设 $p_y=\Pr(Y=y)$、$Q_y=\operatorname{law}(X\mid Y=y)$、$m=1-\max p_y$，$U$ 是三元均匀律。空行权重为零。令 $\bar e=\mathbb E_\omega U_d$。对数底为 2 时，
+$D_{\rm KL}(P\Vert Q)\ge\|P-Q\|_2^2/\ln2$，因为 Pinsker 给 $2\,{\rm TV}^2/\ln2$，而正负部分的平方和至多 $2\,{\rm TV}^2$。对每一斜率应用，再用带权方差恒等式，得到
+$$
+ \sum_{a}I_\omega(X+aY;Y)
+ \ge \frac{3}{\ln2}\sum_y p_y(1-p_y)\|Q_y-U\|_2^2
+ \ge \frac{3m}{2\ln2}(1-\bar e)^2 .                                           \tag{13}
+$$
+具体地，记 $T_j$ 为循环平移，每斜率的方差为 $\tfrac12\sum_{y,z}p_yp_z\|T_{ay}Q_y-T_{az}Q_z\|_2^2$。当 $y\ne z$ 时，三个相对平移各出现一次，中心化向量交叉项相加为零。最后一步用 $U_d-1$ 在固定 $y$ 行只是 $-1,0,1$ 的排列，故 $|1-\mathbb E_\omega(U_d\mid Y=y)|\le\sqrt2\|Q_y-U\|_2$。
+
+又有 $H_\omega(Y)\le H_{\rm bin}(m)+m\le\sqrt{5m}$。后一不等式来自 $H_{\rm bin}(m)\le2\sqrt{m(1-m)}$ 与 Cauchy。为核对二元界，令 $s=|1-2m|$，$1-H_{\rm bin}((1-s)/2)$ 和 $1-\sqrt{1-s^2}$ 的 $s^{2j}$ 系数分别为 $1/(2j(2j-1)\ln2)$、$\binom{2j}j/(4^j(2j-1))$。二者之比递减，首项大于 1，两个级数在 1 的和皆为 1，故前者在 $[0,1]$ 不小于后者。
+
+记 $J(\omega)=\tfrac13\sum_a I_\omega(X+aY;Y)$。若 $\bar e\le1$，则
+$$
+ H_\omega(Y)-\alpha\bar e\le H_\omega(Y)(1-\bar e)\le \sqrt{10\ln2\ J(\omega)} .
+$$
+$\bar e&gt;1$ 时左侧非正。取平均并用 $\mathbb E H_\omega(Y)=\Delta_d$ 得 (11) 第一项。第二项只需
+$$
+ H_{\rm Sh}(r^{d+1}_{s,0}\mid r^{d+1}_{s,\ge2})
+ \ge H_{\rm Sh}(r^{d+1}_{s,0}\mid \mathcal C_{s,2})=\Delta_d+J_{s,d}
+$$
+再减去 $h_{d+1}$。若 $h_d=0$，低层全体由其任一无限未来确定，实际上 $J^{\rm raw}_{s,d}=J_{s,d}$。
+
+**零值的结构。** 若 $J_d=0$，则给定 $\mathcal D_2$ 的条件律几乎处处只有两类。其一是 $(X,Y)$ 同时确定，其二是两枚独立均匀。确实，当 $m&gt;0$，(13) 让每个正权行 $Q_y$ 均匀，故 $H_\omega(X\mid Y)=\alpha\ge H_\omega(Y)$。当 $m=0$ 右边为零。两侧的平均都等于 $\Delta_d$，因此每一类上必须相等。这还表明事件 $A$“第二类发生”平移不变，因为给定 $Y,\mathcal D_2$ 后 $X$ 的条件熵在 $A$ 上为 $\alpha$，其余为 0，与 $Y$ 给定 $\mathcal D_2$ 的情形逐点一致。既然每一天的条件律都可以用完整低层和严格未来来判断 $A$，在 $A$ 上逐步倒读得到 $K$ 给定 $\mathcal G_d$ 和 $A$ 为独立均匀过程。该部分权重为 $\Delta_d/\alpha$，且 $\mathbb E(U_d\mid A)=1$。若 $g\bmod L_{d+1}$ 的经验极限遍历，则其平移不变条件分量仍有原来的 $U_d$ 平均，至多 $D/L_d&lt;1$。这时 $J_d=0$ 已强制 $\Delta_d=0$，无需全系统遍历。
+
+**分散保留的额外增益。** 在 (10) 取 $B_{s,i}=\mathbf1_{\{r^1_{s,i+1}=0\}}$，$p=1/3$。若今天保留、明天擦去，则对剩余未来作条件时可以只补第 2 日起的高层和所有低层，今天的条件熵因此至少为给定 $\mathcal C_{s,2}$ 时的值。逐点按筛选事件分开，除原下界外还多
+$\mathbb E[B_{s,0}(1-B_{s,1}) I_\omega(X+\xi_{s,0}Y;Y)]$。
+因为筛选用第 1、2 日，斜率用第 0 日，(4) 使此项趋于 $p(1-p)J_d$。故 (10) 右侧还可加
+$$
+ p(1-p)\sum_{d&lt;a}J_d .
+$$
+筛选若涉及本日低位，不能未经检验地套用这一系数。
+
+### 5.2　从真实高度到可观测预测
+
+写 $g-1=B+2U_1+6C$，其中 $B$ 是偶间隔标志。这里 $U_1$ 按同一日取值，平移无碍均值。由 $H\le h_2+\Gamma(\mathbb EC)$ 及 $\pi+2e_1+6\mathbb EC\le D$，
+$$
+ \Delta_1-\alpha e_1\ge H-h_1-\tfrac{\alpha}2(D-\pi)-\lg(27/26).
+$$
+用到 $\Gamma(c)-3\alpha c\le\lg(27/26)$，直接与公比 $1/27$ 的几何律比较即可。设
+$$
+ C_*=\alpha D/2+\lg(27/26)&lt;.51802,\qquad
+ F_n(P)=n^{-1}\#\{0\le i&lt;n:X_i\le n^P\}.
+$$
+由低高度访问计数第 1 节，$H\ge M_*=\sup_{P&gt;0}(\alpha/P)\limsup_n F_n(P)$。其理由是长 $\lceil(P+\epsilon)\lg n/\alpha\rceil$ 的过去间隔字确定末值模足够大的三幂，低末值互异，按其正比例给块熵下界，再用固定长度分块。固定长度的熵尾可用均值有界及和正比于 $2^{-\eta\sum g_i}$ 的几何参考律比较，再令 $\eta\downarrow0$。因此
+$$
+ \liminf_s J^{\rm raw}_{s,1}
+ \ge\frac{(M_*-h_1-C_*+\alpha\pi/2)_+^2}{10\ln2}-h_1 .                      \tag{14}
+$$
+二次前缀峰值下 $M_*\ge\alpha/2$。即便舍去 $\pi$ 项，$h_1=0$ 给大于 $.01086$，$h_1\le.00014$ 给大于 $.01071$。若左侧为零，解二次不等式得 $h_1&gt;.01008$。若趋零的是含完整低层的 $J_{s,1}$，则 $h_1\ge\alpha/2-C_*+\alpha\pi/2&gt;.27446+\alpha\pi/2$。
+
+不设峰值上界时，$h_1=0$ 且 $\liminf_s J^{\rm raw}_{s,1}=0$ 迫使 $M_*\le C_*-\alpha\pi/2$。从而每个 $P&gt;0$ 都有 $\limsup F_n(P)\le P(C_*-\alpha\pi/2)/\alpha$，沿所取前缀子列的峰值指数下极限至少 $\alpha/C_*&gt;3.05965$。若所有层都满足 $J_d=0$，由 (11) 和非负三进展开，$H-h_1\le\alpha\sum_d e_d\le\alpha(D-\pi)/2$，还可省去 $\lg(27/26)$。
+
+### 5.3　一个不需高度界的修正三元读数
+
+若允许额外使用商时钟 $A_i\bmod9$ 和三天的日期奇偶，也可给另一条无需熵或增长条件的限制。令 $Y_i=t_i\bmod3$，则 $u_i\equiv\varepsilon_i(1-3Y_i)\bmod9$。因此
+$$
+ L_{s,i}=-\varepsilon_{i-1}
+ \frac{\varepsilon_i r^2_{s,i}+A_{s,i}-\varepsilon_{i-1}-3\varepsilon_{i-2}}3
+ \equiv Y_{i-1}+\xi_{s,i}Y_i\bmod3 .
+$$
+(4) 使两天的 $\xi$ 与固定的 $Y$ 三字渐近独立均匀。只计 $\xi_{s,1}=0$ 的项，用 (13) 于 $X=Y_{-1},Y=Y_0,U=(Y-X-1)\bmod3$，得
+$$
+ \lim_s I(L_{s,0};L_{s,1}\mid\xi_{s,0},\xi_{s,1})
+ \ge \frac{(1-D/2)(1-D)^2}{12\ln2}&gt;.01465 .
+$$
+这里 $\mathbb EU\le D$，且若 $m=1-\max_y\Pr(Y=y)$，则 $1-2m\le\Pr(X=Y)\le D/2$，最后一步因相同模 3 日期至少相隔 3 天。此量可与 (5) 比较，两者的条件资料不同。
+
+### 5.4　只凭两日命中率把模 9 下界传给模 3
+
+还有一个只用有限字的判据。设 $c$ 为第 3 节的 $\Pr(C_1)$ 随固定重置送远的任一聚点。$c$ 可由相邻两日、左模 3 右模 9 的一个指示函数直接得出。若有二次前缀峰值上界，则
+$$
+ \boxed{\begin{array}{c|c}
+ \text{观测条件}&amp;\text{强制的模 3 熵率}\\ \hline
+ c\le.180 &amp; h_1&gt;.06642\\
+ c\le.183 &amp; h_1&gt;.00373\\
+ c\ge.273 &amp; h_1&gt;.00439\\
+ c\ge.275 &amp; h_1&gt;.04118\\
+ c\ge.280 &amp; h_1&gt;.19920
+ \end{array}}                                                                 \tag{15}
+$$
+所以 $h_1=0$ 强制每个聚点严格在 $(.183,.273)$ 内。第 3 节给所有逃逸的普适下限，(15) 对低熵且有高度信息的分支同时给出两侧限制。
+
+证明如下。仍用 $g-1=B+2U_1+6C$，令
+$$
+ L_-=3\mathbf1_{\{B=0,U_1=0\}}+\mathbf1_{\{B=1\}},\qquad
+ L_+=6\mathbf1_{\{B=0,U_1\ne0\}}+5\mathbf1_{\{B=1\}},\qquad w=1/3-D/12 .
+$$
+第 3 节若 $g\equiv1\bmod6$，命中率是 $w_{d^*}$，若 $g$ 偶，命中率为 $1/9$，若 $g$ 奇而 $g\not\equiv1\bmod6$，只能 $E=-3$ 才可能命中，概率至多 $1/12$。最后一种情况因为 $E$ 需为 3 的倍数，而 $E=0$ 会迫使 $2^{g-1}=1\bmod9$。故
+$$
+ \mathbb E L_-\le9(c+D/12)=:b_-,\qquad
+ \mathbb E L_+\le36(w-c)=:b_+ .                                              \tag{16}
+$$
+前式从 $g\equiv1$ 的 $1/3$ 中至多扣 $D/12$。后式逐类比较 $w_{d^*}$ 与实际命中率，偶类差至少 $1/4-1/9=5/36$，另一奇类差至少 $1/4-1/12=6/36$。
+
+给定每个 $B$，对 $g$ 赋权 $z^{g-1}y^{L_\pm}$，$0&lt;z,y&lt;1$。记
+$$
+ \begin{aligned}
+ Z_-&amp;=\max\{y^3+z^2+z^4,\ z y(1+z^2+z^4)\},\\
+ Z_+&amp;=\max\{1+(z^2+z^4)y^6,\ z y^5(1+z^2+z^4)\}.
+ \end{aligned}
+$$
+条件 Gibbs 不等式及熵率链式法则给出
+$$
+ \begin{aligned}
+ H-h_1&amp;\le -D\lg z-b_\pm\lg y+\lg\big(Z_\pm/(1-z^6)\big),\\
+ h_2-h_1&amp;\le -D\lg z-b_\pm\lg y+\lg Z_\pm .
+ \end{aligned}                                                              \tag{17}
+$$
+第一行的实际左右接口为 $H-h_1\le H_{\rm Sh}(g\mid B)$。第二行只编码 $B+2U_1\le g-1$，可以取 $z=1$。因此不需要预设间隔与时钟独立。以下给出 (15) 五行的参数，前四行用 $H\ge\alpha/2$，末行把第 1 节 $h_2&gt;.40852656$ 直接传给 $h_1$。
+
+|行|选择|$z$|$y$|所用费用严格上界|
+|---:|:---:|---:|---:|---:|
+|1|$-$|.055|.20|.726056|
+|2|$-$|.055|.20|.788748|
+|3|$+$|.63|.72|.788090|
+|4|$+$|.64|.69|.751298|
+|5|$+$|1|.49|.209320|
+
+没有高度假设时 (17) 仍有效，用 $M_*$ 替代 $\alpha/2$ 即可。例如只要某个聚点在 $[.275,\infty)$ 或 $(0,.180]$ 内，而 $h_1=0$，则前缀峰值指数下极限大于 $2.1096$。
+
+## 6　由一列相邻比值的原子识别真实间隔
+
+本节只讨论第 2 节第 2 种顺序，固定一个晚重置的共同弱极限。结果也适用于具有同一条件核、时钟和平均间隔界的典型列。与单列恢复第 3 节相比，这里开始只用相邻两日，能无误识别的事件有固定正概率。再用连续命中恢复间隔过程的统计律，完全不读真实时钟或模数位置。
+
+### 6.1　比值律的原子和连续部分
+
+令 $\mathcal R_i\in\mathbb Z_3$ 表示相容的各层余数。置
+$$
+ V_i=\frac{\mathcal R_{i+1}}{1+3\mathcal R_i},\qquad
+ \widehat g_i=
+ \begin{cases}a&amp;V_i=2^{-a},\quad a=1,2,\ldots,\\
+ \bot&amp;\text{其余}.
+ \end{cases}
+$$
+分母恒为单位。这里 $2^{-a}$ 在三进数中两两不同。给定真实基准、时钟及当日 $E_i$，$\mathcal R_i$ 为独立 Haar 变量，理由为首日 $Q_i\bmod3^d$ 对一切固定 $d$ 独立于 $U_i,Q_i\bmod 2^{d_i^*}$。故
+$$
+ V_i=2^{-g_i}\left(1-\frac{M_i E_i}{1+3\mathcal R_i}\right).
+$$
+$E_i=0$ 时 $V_i=2^{-g_i}$。$E_i$ 为单位时，$V_i$ 是某个模 3 剩余类上的 Haar 均匀量。$E_i=-3$ 时则在某个模 9 类上均匀。后两项因为 $1/(1+3\mathcal R_i)$ 在 $1+3\mathbb Z_3$ 上均匀，按有限模看只是单位置换。于是
+$$
+ \boxed{\quad
+ \{\widehat g_i\ne\bot\}=\{E_i=0\}\ {\rm a.s.},\qquad
+ \Pr(\widehat g_i=a)=\mathbb E[w_{d_i^*}\mathbf1_{\{g_i=a\}}].
+ \quad}                                                                      \tag{18}
+$$
+原子总质量 $w=1/3-D/12&gt;.28458$，每个正频率间隔且仅这些间隔贡献原子。连续部分在任一模 $3^h$ 球中的质量至多 $3^{2-h}$，$h\ge2$。例如两日各读 $h$ 层，仅认候选 $1\le a\le T&lt;L_h$，若模 $3^h$ 相等就记作命中，则非零进位导致的假命中概率至多 $T3^{2-h}$，真实间隔大于 $T$ 的概率至多 $\alpha/T$。所以精度增加时可以只看两日、以趋零误判率命中固定正比例的真实间隔。
+
+还有一条量级检查。由 $E_i=0$ 时给定 $g_i,\mathcal R_i$ 就知次日读数，
+$$
+ I(\mathcal R_i\bmod3^h;\mathcal R_{i+1}\bmod3^h)
+ \ge w h\alpha-H_{\rm bin}(w)-w\Gamma(D/(3w)).
+$$
+这里 $\mathbb E[(g_i-1)\mathbf1_{\{E_i=0\}}]\le D/3$，而次日边缘也是 Haar 律。两天的共享信息随精度至少线性增长。未声称此系数最优。
+
+### 6.2　连续命中概率
+
+令 $A_k=\{\widehat g_0,\ldots,\widehat g_{k-1}\ne\bot\}$，$\theta=\theta_0$，$D_j^*=\sum_{i&lt;j,\ i\ge0}d_i^*=\lfloor\theta+j\alpha\rfloor$。给定整个基准后，
+$$
+ \Pr(A_k\mid\text{基准})
+ =2^{-D_k^*}\min_{0\le j\le k}\frac{2^{D_j^*}}{3^j}
+ =3^{-k}W_k(\theta),\quad
+ W_k(\theta)=2^{\{\theta+k\alpha\}-\max_{0\le j\le k}\{\theta+j\alpha\}}\in[1/2,1].
+                                                                                \tag{19}
+$$
+因为所有 $E_i=0$ 当且仅当初始 $Q_0$ 可被 $2^{D_k^*}$ 整除，并且初始小数 $U_0$ 使每个 $3^jU_0/2^{D_j^*}&lt;1$。前者和后者分别使用独立的整数商二进位和连续均匀小数。这个条件核对每个固定 $k$ 取有限精度后得到，和第 2 节的实商演进相容。它不要求给正整数轨道假设任何随机独立性。归一权重 $W_k/\mathbb EW_k$ 在 $[1/2,2]$ 内，故连续命中后的真实基准分布仅被一个有界相位函数重新加权。
+
+无理旋转的任意首角在头 $k+1$ 点的最大空弧长度趋零。因此 $W_k(\theta)-2^{\{\theta+k\alpha\}-1}\to0$ 关于首角一致。再用无理旋转对分段连续函数的一致平均，得
+$$
+ \lim_{K\to\infty}\frac1K\sum_{k=1}^{K} W_k(\theta)
+ =\int_0^1 2^{v-1}\,dv=\frac1{2\ln2}
+$$
+关于首角一致。于是对任意固定 $m$ 和正间隔字 $b$ 长 $m$，
+$$
+ \Pr(g_{[0,m)}=b)
+ =2\ln2 \lim_{K\to\infty}\frac1K\sum_{k=m}^K
+ 3^k\,\Pr(A_k,\ \widehat g_{[0,m)}=b).                                         \tag{20}
+$$
+右边完全由同一列原始读数的联合分布给出。这种恢复用的是极小事件的概率，未给有限样本的稳定反演保证。
+
+### 6.3　用连续命中重读模 3 和模 9 熵率
+
+令 $F$ 是正间隔的任一有限值函数。由 (18)–(19)，有
+$$
+ \lim_{k\to\infty}\frac1k H_{\rm Sh}\big((F(\widehat g_i))_{0\le i&lt;k}\mid A_k\big)
+ =h(F(g)) .                                                                   \tag{21}
+$$
+这里条件是事件已发生，不是给一个命中与否标志后的两支平均。特别地，
+$$
+ \boxed{\quad
+ h_1=\lim_k k^{-1}H_{\rm Sh}\big((\mathcal R_{i+1}\bmod3)_{0\le i&lt;k}\mid A_k\big),\qquad
+ h_2=\lim_k k^{-1}H_{\rm Sh}\big((\widehat g_i\bmod6)_{0\le i&lt;k}\mid A_k\big).
+ \quad}                                                                       \tag{22}
+$$
+第一式用 $E_i=0$ 时 $\mathcal R_{i+1}\bmod3=(-1)^{g_i}$。第二式中，命中时只要知道 $V_i\bmod9$ 就能确定所示类别，较高精度是用来判断命中。
+
+为证 (21)，在未重新加权的平稳基准上，令 $Z_i=F(g_i)$，$p_k$ 是 $Z_{[0,k)}$ 的分布，$J_k=-k^{-1}\lg p_k(Z_{[0,k)})$。有 $J_k\to J_\infty$ 于 $L^1$，其中 $J_\infty$ 平移不变，均值为 $h(Z)$。可直接由逐项链式展开说明。长度 $j$ 过去给出的本日负对数条件概率 $f_j$ 按鞅收敛趋于完整过去的对应量，且 $\Pr(f_j&gt;u)\le|\operatorname{range} F|2^{-u}$，故为 $L^1$ 收敛。$J_k$ 是各 $f_j$ 在相应平移处的平均，用极限函数替换的 $L^1$ 误差趋零。对极限函数取平移平均，截为有界后用均值遍历定理，再放开截断即得。相位是遍历的无理旋转，因此 $\mathbb E[J_\infty\mid\theta]$ 为常数，即使整个经验极限不遍历也成立。
+
+由 (19)，命中后的字概率与 $p_k$ 之比在 $[1/2,2]$ 内。故命中后字熵除以 $k$ 与 $\mathbb E[J_k W_k(\theta)]/\mathbb EW_k$ 相差至多 $1/k$。后者趋于 $\mathbb EJ_\infty$，证毕。取 $F(g)=g$ 也成立，先把大间隔合成一类，未加权单字的尾信息期望趋零。重新加权后用原来的单字尾条件概率作试验码，上界至多放大两倍。由此得到完整 $H$ 的版本。
+
+这给 $h_1=0$ 一个直接可反驳的要求。此时连续命中条件下的模 3 符号字每字熵趋零，虽未作筛选时同样的低位是独立均匀三元字。若声称在连续命中条件下各个正负号近似独立公平，并且这种说法足以保证正的每字熵下界，就已经隐含 $h_1&gt;0$。只有固定长度的经验均匀性不够。
+
+### 6.4　读多少层足以检验 (21)
+
+可以把 $A_k$ 换成单一的有限模检验。对足够大 $k$，取 $T=k^2$、$h=k+\lceil5\log_3 k\rceil$，每个比值模 $3^h$ 只检验 $1,\ldots,T$ 中的候选，因 $T&lt;L_h$ 答案至多一个。用每个位置都有答案来替代 $A_k$。在真的 $A_k$ 内，出现任一 $g_i&gt;T$ 的条件概率至多 $2k\alpha/T$，由 (19) 和并界即得。若假的 $A_k$ 也通过，则至少一处 $E_i\ne0$ 却通过，未归一概率至多 $kT3^{2-h}$。除以 $\Pr(A_k)\ge3^{-k}/2$ 后仍为 $O(k^{-2})$。合计相对事件误差和条件字分布总变差均为 $O(1/k)$。有限字母上用错否标志加错误字本身的熵成本，除以 $k$ 后误差趋零。完整间隔也可以先用有限合并，再按上节的尾码估计。公式 (20) 中的每项同样可以换成相应有限精度，因乘 $3^k$ 后误差仍趋于零。
+
+这里先取真实前缀极限，再取重置日的弱极限，最后令 $k$ 和所读精度一起增长。没有在一条固定长度的真实样本上据此要求观察到某个指数稀少的命中串。
+
+## 7　只看相邻两日的基本频率，最少读到哪两层
+
+本节把第 6 节的比值用于检测实相位。这里的答案在三日稿所用理想条件核和平均间隔界内具有逐端的最小性。全程只算同一行的相邻一对，未把重叠的多对拼回更长字。
+
+### 7.1　首日模 9、次日模 27 的解析检验
+
+置 $c=2-\alpha$，$e(u)=\exp(2\pi i u)$，只读 $R_i\bmod9$ 和 $R_{i+1}\bmod27$，计算
+$$
+ v_i=R_{i+1}(1+3R_i)^{-1}\bmod27,\qquad
+ f_i=\begin{cases}
+ 1-\frac18\lfloor(a-1)/2\rfloor &amp; v_i=2^{-a}\bmod27,\quad 1\le a\le18,\\
+ 0&amp;3\mid v_i .
+ \end{cases}                                                                  \tag{23}
+$$
+单位情形有唯一 $a$。记 $\theta_i$ 为 (1) 中的时钟相位。每个晚重置极限都满足
+$$
+ \boxed{\ \left|\mathbb E[f_0 e(\theta_0)]\right|
+ \ge \frac{5\sin(\pi c)-1}{96\pi}-\frac D{48}&gt;.0004787.\ }                     \tag{24}
+$$
+本节式子中的 $\pi$ 是圆周率。由于 $\theta_i=\{(i+1)\alpha+c_s\}$，换成 $e(i\alpha)$ 只差一个常相位。因而对第 2 节固定的任一共同前缀子列，
+$$
+ \liminf_{s\to\infty}
+ \left|\lim_{n\to\infty}\frac1n\sum_{i=0}^{n-1} f_{s,i}e(i\alpha)\right|&gt;.0004787 .
+$$
+这个结论不要求先验高度上界。任一充分晚的固定重置的相应平稳读数极限都带有特征值 $e(\alpha)$，因为把相位特征函数投影到读数过程上得到非零函数。它没有承诺在所有遍历分量上都得到同一相位原点。
+
+**证明。** 给定基准，设 $a_0$ 为 $g$ 的正模 18 代表，$j=\lfloor(a_0-1)/2\rfloor$，$d^*=d_i^*$，$F=\mathbb E(f_i\mid\text{基准})$。由第 6.1 节的分解，$E$ 为单位的两种模 3 类各占 $1/3$。其中一类让 $v_i$ 是非单位，另一类让 $a$ 在与 $g$ 奇偶相反的九个位置上均匀。每一奇偶类上的 $f$ 均值恰为 $1/2$，所以这部分总贡献是 $1/6$。
+
+$E=0$ 时 $a=a_0$。$E=-3$ 只可能在 $d^*=2$，有条件概率 $1/12$，此时 $v_i\bmod9$ 为 $2^{-g}(1+3M_i)$，即 $a\equiv a_0+2$ 或 $a_0-2\bmod6$ 中某一类，由 $M_i\bmod3$ 决定。给定该类，$a$ 在其三个提升上均匀。这三种类别均值按 $\lfloor(a-1)/2\rfloor\bmod3$ 为 $0,1,2$ 时依次为 $5/8,1/2,3/8$。特别是 $j=0$ 时邻类均值 $b$ 不超过 $1/2$。从而
+$$
+ F=\begin{cases}
+ 1/2-j/24,&amp;d^*=1,\\
+ 1/6+(1-j/8)/4+b/12,&amp;d^*=2 .
+ \end{cases}
+$$
+$d^*=2$ 且 $j\ge1$ 时，即便 $b=5/8$，扣掉的 $j/32$ 也足以使 $F\le11/24$。结合 $j\le(g-1)/2$，得到
+$$
+ \begin{array}{c|cc}
+ &amp;F\text{ 下界}&amp;F\text{ 上界}\\ \hline
+ d^*=1&amp;1/2-(g-1)/48&amp;1/2\\
+ d^*=2&amp;11/24-1/96-(g-1)/48&amp;11/24 .
+ \end{array}                                                                    \tag{25}
+$$
+取 $C(\theta)=\cos(2\pi(\theta-c/2))$。$d^*=1$ 的弧 $[0,c)$ 完全处在正半波，$C$ 在该弧积分为 $\sin(\pi c)/\pi$。在其余弧上正部积分为 $(1-\sin(\pi c))/\pi$。负半波使用 (25) 的上界，正半波使用下界。只对 $g-1$ 项放松 $C_+\le1$，便有
+$$
+ \mathbb E[f_i C(\theta_i)]
+ \ge\frac{\sin(\pi c)}{24\pi}
+       -\frac{1-\sin(\pi c)}{96\pi}
+       -\frac{\mathbb E(g_i-1)}{48}.
+$$
+代入 $\mathbb E(g_i-1)\le D$ 即证 (24)。数值只需 $\pi&lt;22/7$、$D&lt;.585$ 和 $\sin(\pi c)=\cos(\pi(D-1/2))\ge1-(.085\cdot22/7)^2/2$。复算脚本另从实商取整逐个检验了两步长、18 个间隔类、18 个模数指数和 9 个初值共 5832 种核，均符合 (25)。
+
+### 7.2　同窗同时移动的自然重置
+
+在三日稿定理 1 所列的整组自然重置和同一真实长窗中，除有界多行之外，
+$$
+ \left|\frac1H\sum_{i&lt;H}f_i e(i\alpha)\right|&gt;.00047.                         \tag{26}
+$$
+在末次越线后的更晚窗，把 (24) 中 $D$ 换成该窗的真实平均间隔减 1，并保留任意固定正误差。特别地，若某列这样的窗上能找出越来越多行使 (23) 的频率系数一致趋零，则 $\liminf H^{-1}\lg(X_0/X_H)\ge (5\sin(\pi c)-1)/(2\pi)-D&gt;.02297$，由奇间隔望远镜和 (25) 即得。这里使用该稿 §4 的旋转指数和及多行正交输入。具体替换如下。
+
+冻结步骤完全沿用其 §4.1。把共同角坐标改为 $\lambda_i=\beta_i\bmod18$，共同标签改为 $(t_i\bmod18,\ g_i\bmod18,\ X_i\bmod9)$。给定标签和冻结角即知 $n_i=\lg M_i\bmod18$，由首日实商 $z$ 算 $R_i\bmod9$ 和 $E_i=2^{d^*}\lfloor3z/2^{d^*}\rfloor-3\lfloor z\rfloor$，再用 $2^{g_i}R_{i+1}=1+3R_i-2^{n_i}E_i\bmod27$。把 $z$ 增加 36 不改变输出。故冻结函数的第二坐标周期只需 36。乘上 $C(\theta_i)$ 后，在固定数目的角分段和商分段上仍为常系数的一阶三角函数。原证明的单行均匀和两行分离只需把圆长 6 改成 18，商频率的分母 48 改成 36。相距趋于无穷的行仍由较大位号支配，有限无理性度和幂次范围不变。以每个固定标签的条件核均值作中心化，再与实际标签指示作相关检验，由同一 Cauchy 论证，任意固定容差下例外行数有界。这里没有直接假定实际标签和商独立。首端移动不改变时钟弧的积分，真实首日的 $\bar g_H\le\alpha+O(1/H)$，选择总容差小于 $8\cdot10^{-6}$ 得 (26)。
+
+### 7.3　每端少读一层的障碍
+
+在只假设上述晚重置条件核和均值界的模型中，首日只读模 3，则即使次日读到任意高的固定层，也不能保证存在相邻两日函数检出基本频率。若次日只读模 9，即使首日读到任意高的固定层也一样。因此 (23) 是此类条件核下分别对两个坐标都最省层的相邻对检验。这个尖锐性只指模型，未给正整数反例。
+
+**构造。** 延拓两日反例第 6 节。$\theta$ 按 $\alpha$ 在单位圆旋转，$d_i^*=\lfloor\theta_i+\alpha\rfloor$。给定整个相位后各 $g_i$ 独立，在 $1,3,5$ 上取概率 $1-2\lambda_{d_i^*},\lambda_{d_i^*},\lambda_{d_i^*}$，其中
+$$
+ \lambda_2=\frac{D/6-c/8}{1-3c/8},\qquad
+ \lambda_1=1/8+5\lambda_2/8.
+$$
+于是 $0&lt;\lambda_2&lt;\lambda_1&lt;1/3$，$\mathbb Eg=\alpha$。这一模型还有 $h(g\bmod 2)=0$，$h(g\bmod 6)=h(g)&gt;.85817$。后一式只须按相位加权两个三元概率行的熵，因为给定相位后逐日独立，时钟编码本身零熵。因此只附加二次高度给出的两条熵下界仍允许这个模型。$M_0$ 独立 Haar 于三进单位，$M_{i+1}=2^{d_i^*-g_i}M_i$。给定相位，另取独立平稳的均匀小数过程
+$$
+ U_{i+1}=\big(\{3U_i\}+J_i\big)/2^{d_i^*},\quad
+ J_i\text{ 是给定过去后在 }0,\ldots,2^{d_i^*}-1\text{ 上的均匀新选择},\quad E_i=\lfloor3U_i\rfloor-J_i .
+$$
+均匀小数边缘在任一步都保留，故可作双向延拓。三进递推
+$2^{g_i}\mathcal R_{i+1}=1+3\mathcal R_i-M_i E_i$
+自无限过去起有唯一解。给定基准和从第 $i$ 日起全部未来小数，向后每步的 $\lfloor3U_{i-j}\rfloor$ 都是独立均匀三分支，而 $J_{i-j}$ 已由下一小数给定。每个新分支在 $\mathcal R_i$ 的对应新三进位上乘单位，故 $\mathcal R_i$ 条件 Haar，特别与基准和 $E_i$ 独立。该小数核与商的二进提升也相符，因为每一步 $J_i$ 对首日整数商尚未给出的 $d_i^*$ 个二进位作奇系数置换。
+
+给定相位和 $\mathcal R_i$，$M_i\bmod9$ 独立均匀于六个单位。$E_i$ 为单位时使次日模 9 均匀落到六个与中心 $2^{-1}(1+3\mathcal R_i)$ 模 3 不同的格，贡献总质量 $2/3$。其他三个格中，中心质量在两种 $d_i^*$ 下分别为 $(1-2\lambda_1)/3$ 和 $1/4-5\lambda_2/12$，相等。两个侧格均分余量。这是由于 $E_i=-3$ 使中心作两个等概率的 $\pm3$ 平移。整个条件律只依赖 $\mathcal R_i\bmod3$，与相位无关。故首日任意精度、次日模 9 的相邻对条件律都与相位无关。若首日只读模 3，在进一步给定基准和 $E_i$ 后，未读的高位仍 Haar，乘 3 后使次日模 9 以上的提升全部独立均匀。这就给出另一个方向。
+
+为从这种独立得到读数函数没有该频率的谱原子，还需遍历性。固定任意所需层 $h\ge2$，写 $M_i=2^{n_i}\bmod3^h$，按中国剩余把 $n_i$ 拆成模 2 和模 $3^{h-1}$。$y_i=(\theta_i+n_i)\bmod2$ 按 $\alpha-1$ 无理旋转。给定 $y$，模 $3^{h-1}$ 的任一非平凡字符每步条件均值的模都乘一个严格小于 1 的因子，因为 $1,3,5$ 均有正概率，差 2 在此群上可逆。层数固定，只有两个步长和有限多个字符，收缩一致。小数的 $m$ 步核为不少于 $2^m$ 个等距点的均匀平移格，因为新提升在合并后是奇系数置换。格点在任一区间上的误差至多 $2/2^m$。两部分给定 $y$ 后的随机选择独立，故相距趋于无穷的有限柱集在给定 $y$ 后的相关减去条件均值之积趋零。可先用依赖有限步间隔、提升、有限剩余和起始小数区间的柱集，后段仅产生有界个区间的原像，再用 $L^2$ 逼近。对底部无理旋转作 Cesàro 平均，得到有限层联合系统遍历。该系统内特征值 $e(\alpha)$ 的特征函数必是 $e(\theta)$ 的常数倍，因为商为不变量。以上相邻对函数都与它正交，故没有这个谱原子。在高层读数的双向序列中，其他多日函数依然可能检测到该频率。
+
+## 8　尚未得到无条件的模 3 正熵
+
+取 $g_i=1+2W_i$，$W_i$ 独立同分布，$\Pr(W_i=k)=(1-\rho)\rho^k$，$\rho=D/(2+D)$。有 $\mathbb Eg=\alpha$、$h(g)=\Gamma(D/2)&gt;.99$，且 $h(g\bmod2)=0$，$h(g\bmod6)=H_{\rm Sh}(W_0\bmod3)&gt;.9$。给 $t_0$ 在各个 $\mathbb Z/L_d$ 相容逆极限上独立均匀，$t_{i+1}=t_i+g_i$。这给出平稳的模数日历。独立加上相容的均匀圆周相位，每日加 $\alpha$，对任意 $B_s\to\infty,c_s$ 按 (1) 给出实商。两个进制分别定义
+$$
+ X_i^{(3)}=\sum_{j\ge1}3^{j-1}2^{t_{i-j}-t_i}\in\mathbb Z_3,\qquad
+ X_i^{(2)}=-\sum_{j\ge0}3^{-j-1}2^{t_{i+j}-t_i}\in\mathbb Z_2.
+$$
+指数差取实际整数间隔和。两处都满足 $2^{g_i}X_{i+1}=3X_i+1$，二进处 $X_i^{(2)}$ 为奇数，故还满足准确的间隔赋值门槛。在三进处令 $M_i=2^{P_i-t_i}$，$R_i=X_i^{(3)}-M_iQ_i$。则 (2)、(6) 及逐层条件熵均成立。这个构造说明有限剩余递推、平均间隔和前述信息论约束容许低层零熵而下一层正熵。
+
+它并没有给出同一批普通正整数同时实现两种进制和实商。事实上固定一个二进奇数就固定了所有可继续的未来间隔，而上述独立间隔过程的任一无限字概率为零，所以 $X_i^{(2)}$ 几乎必不在可数的普通正整数集合内。此例不是正整数逃逸轨道，也没有给它安上真实高度上界。要在二次高度下完整排掉 $h_1=0$，仍需用普通整数的共同实现再限制 (14)、(15) 或 (22) 中未排除的部分。
+
+## 9　复算范围
+
+新核验脚本和记录用 Python 标准库。对数用 $\ln x=2\sum_{j\ge0}u^{2j+1}/(2j+1)$、$u=(x-1)/(x+1)$，对 $x\ge1$ 用正项和几何尾界，较小参数先取倒数。程序独立核算本稿所用严格数值，并对 23958 组局部输入检查 (6) 与进位方向，对 216 个两日核逐一从首日实商枚举，对 $k\le6$ 的全部 27 个时钟字按实商网格核对 (19)。脚本不检验无限极限、子空间定理或逃逸轨道存在性。
+
+附录程序 rpm-origin.py 是 VD 公开附录的精确独立副本；rpm-check.py 的原对照步骤读取 VD 原稿正文并比较该副本，已省去该文本同一性核对，其他算术原样保留。rpm-hull.py 需要同目录的公开前件 r4ca_bell.py 及本记录提供的 rpm-origin.py。
+
+### rpm-check.py
+
+```python
+&quot;&quot;&quot;Exact checks for rt-predict-more.md. Python 3.11, standard library only.&quot;&quot;&quot;
+from fractions import Fraction as F
+from itertools import product
+from math import comb
+from pathlib import Path
+if not __debug__:
+    raise RuntimeError(&quot;Enable assertions.&quot;)
+
+# Logarithms are enclosed by the positive atanh expansion with a rational remainder.
+def natural(x):
+    x=F(x)
+    if x&lt;1:
+        a,b=natural(1/x)
+        return -b,-a
+    t=(x-1)/(x+1)
+    n=130
+    a=2*sum(t**(2*j+1)/(2*j+1) for j in range(n))
+    return a,a+2*t**(2*n+1)/((2*n+1)*(1-t*t))
+
+l,L=natural(2)
+def lg(x):
+    a,b=natural(x)
+    assert a&gt;=0
+    return a/L,b/l
+
+a,A=lg(3)
+d,D=a-1,A-1
+cost=A*D/2+lg(F(27,26))[1]
+v=a/2-cost
+h=(5*a-F(&#x27;4.6566&#x27;))/8
+assert h&gt;F(&#x27;.40852656&#x27;)
+assert (10*a)/(8*F(&#x27;.4004&#x27;)+F(&#x27;4.6566&#x27;))&gt;F(&#x27;2.01654&#x27;)
+assert (10*a)/F(&#x27;4.6566&#x27;)&gt;F(&#x27;3.40369&#x27;)
+assert v&gt;F(&#x27;.27446&#x27;) and v*v/(10*L)&gt;F(&#x27;.01086&#x27;)
+assert a/cost&gt;F(&#x27;3.05965&#x27;)
+for h1,b in [(&#x27;.01008&#x27;,&#x27;0&#x27;),(&#x27;.00014&#x27;,&#x27;.01071&#x27;)]:
+    assert (v-F(h1))**2/(10*L)-F(h1)&gt;F(b)
+e=F(&#x27;.06&#x27;)
+assert h-e*(1+lg(1/e)[1])-(1-e)*lg(1/(1-e))[1]&gt;F(&#x27;.02107&#x27;)
+pair1=F(1,4)-5*D/36
+both=F(4,9)-D/4
+assert pair1&gt;F(&#x27;.16875&#x27;) and both&gt;F(&#x27;.29820&#x27;)
+assert 2*(both-F(2,9))**2/L&gt;F(&#x27;.01665&#x27;)
+assert F(1,3)-D/12&gt;F(&#x27;.28458&#x27;)
+assert a/6&gt;F(&#x27;.26416&#x27;)
+assert (1-D/2)*(1-D)**2/(12*L)&gt;F(&#x27;.01465&#x27;)
+for name,x in [(&#x27;h9&#x27;,h),(&#x27;C upper&#x27;,cost),(&#x27;v&#x27;,v),(&#x27;J&#x27;,v*v/(10*L)),(&#x27;peak&#x27;,a/cost),(&#x27;c1&#x27;,pair1),(&#x27;both&#x27;,both),(&#x27;MI&#x27;,2*(both-F(2,9))**2/L),(&#x27;atoms&#x27;,F(1,3)-D/12)]:
+    print(name,float(x))
+
+# The independent-run appendix is supplied separately.
+base=Path(__file__).resolve().parent
+
+# Verify the slope identity for d=1..5, varying both quotient and local gap.
+checked=0
+for j in range(1,6):
+    n=3**j
+    L0=2*(3**(j-1))
+    L1=3*L0
+    assert pow(2,L0,3*n)==1+n
+    for t,g,b in product(range(L1),range(1,12),range(3)):
+        times=[t,(t-g)%L1]+[(t-g-r*(r+1)//2)%L1 for r in range(1,j+1)]
+        u=[pow(2,m,3*n) for m in times]
+        w=[pow(2,m%L0,3*n) for m in times]
+        A0=(b+3*t*t+9*g)%(3*n)
+        r=(sum(u[i]*3**(i-1) for i in range(1,j+2))-A0)*pow(u[0],-1,3*n)%(3*n)
+        numer=r*w[0]+A0-sum(w[i]*3**(i-1) for i in range(1,j+2))
+        assert numer%n==0
+        K0,Km=[m//L0 for m in times[:2]]
+        sign0,signm=[(-1)**m for m in times[:2]]
+        slope=-r*sign0*signm%3
+        assert (signm*(numer//n)-(Km+slope*K0))%3==0
+        shift=((times[0]%L0)-(times[1]%L0)-1)//L0
+        assert ((g-1)//L0-(K0-Km+shift))%3==0
+        if j==1:
+            num=sign0*r-signm-3*(-1)**times[2]+A0
+            assert num%3==0
+            assert (-signm*(num//3)-times[1]-slope*times[0])%3==0
+        checked+=1
+print(&#x27;Lift tests&#x27;,checked)
+
+# Enumerate conditional two-date kernel independently from forward quotient.
+# z in [0, 9*2^d) on grid length 1/3 gives E=2^d floor(3z/2^d)-3 floor(z).
+nrows=0
+for step,g,ex,x in product((1,2),range(1,7),range(6),range(3)):
+    v=2**step
+    M=pow(2,ex,9)
+    M1=M*pow(2,step-g,9)%9
+    X1=(1+3*x)*pow(2,-g,9)%9
+    counts=[0,0]
+    tally={}
+    for i in range(3*9*v):
+        q=i//3
+        q1=i//v
+        r=(x-M*q)%3
+        r1=(X1-M1*q1)%9
+        E=v*q1-3*q
+        assert (r1*2**g-(1+3*r-M*E))%9==0
+        tally[E]=tally.get(E,0)+1
+        for j in (1,2):
+            counts[j-1]+=((r1*(2**j)-1-3*r)%9==0)
+    total=3*9*v
+    assert tally[0]*max(3,v)==total
+    for j in (1,2):
+        if (g-j)%2:
+            assert counts[j-1]*9==total
+        elif g==j:
+            assert counts[j-1]==tally[0]
+    nrows+=1
+print(&#x27;Pair kernels&#x27;,nrows)
+
+# Check the no-carry string identity by exact enumeration of q and U0.
+# For k up to 6, all admissible clock words are included by testing every
+# possible intercept in the integer inequality 2^D_j &lt;= 3^j*z &lt; 2^(D_j+1).
+nvec=0
+for k in range(1,7):
+    cuts={F(1),F(2)}
+    for j in range(1,k+1):
+        cuts.add(F(1&lt;&lt;((3**j).bit_length()),3**j))
+    C=sorted(cuts)
+    for a,b in zip(C,C[1:]):
+        z=(a+b)/2
+        Dseq=[(3**j*z).__floor__().bit_length()-1 for j in range(k+1)]
+        limit=min(F(2**d,3**j) for j,d in enumerate(Dseq))
+        grid=3**k
+        assert (grid*limit).denominator==1
+        success=0
+        for i in range(grid*(1&lt;&lt;Dseq[-1])):
+            Q=i//grid
+            if all(((3**j*i)//(grid&lt;&lt;d))*(1&lt;&lt;d)==3**j*Q for j,d in enumerate(Dseq)):
+                success+=1
+        assert success==grid*limit
+        rel=F(grid*limit,1&lt;&lt;Dseq[-1])
+        assert F(1,2)&lt;=rel&lt;=1
+        nvec+=1
+print(&#x27;No-carry clock words&#x27;,nvec)
+
+# Two-sided transfer (15), using binary normalization before taking logs.
+def l2bound(x):
+    k=x.numerator.bit_length()-x.denominator.bit_length()
+    while x&lt;F(2)**k:
+        k-=1
+    t=x/(F(2)**k)
+    assert 1&lt;=t&lt;2
+    v,w=lg(t)
+    return k+v,k+w
+
+for sign,crit,z,y,fee,force in [
+    (-1,&#x27;.18&#x27;,&#x27;.055&#x27;,&#x27;.20&#x27;,&#x27;.726056&#x27;,&#x27;.06642&#x27;),
+    (-1,&#x27;.183&#x27;,&#x27;.055&#x27;,&#x27;.20&#x27;,&#x27;.788748&#x27;,&#x27;.00373&#x27;),
+    (1,&#x27;.273&#x27;,&#x27;.63&#x27;,&#x27;.72&#x27;,&#x27;.788090&#x27;,&#x27;.00439&#x27;),
+    (1,&#x27;.275&#x27;,&#x27;.64&#x27;,&#x27;.69&#x27;,&#x27;.751298&#x27;,&#x27;.04118&#x27;),
+    (1,&#x27;.28&#x27;,&#x27;1&#x27;,&#x27;.49&#x27;,&#x27;.209320&#x27;,&#x27;.19920&#x27;)
+]:
+    c,z,y=F(crit),F(z),F(y)
+    if sign&lt;0:
+        b=9*(c+D/12)
+        Z=max(y**3+z**2+z**4,z*y*(1+z**2+z**4))
+    else:
+        b=36*(F(1,3)-d/12-c)
+        Z=max(1+(z*z+z**4)*y**6,z*y**5*(1+z**2+z**4))
+    if z&lt;1:
+        Z/=1-z**6
+    upper= -D*l2bound(z)[0]-b*l2bound(y)[0]+l2bound(Z)[1]
+    assert upper&lt;F(fee)
+    assert (a/2 if z&lt;1 else h)-F(fee)&gt;F(force)
+    print(&#x27;Transfer&#x27;,crit,float(upper),&#x27;below&#x27;,fee)
+assert a/F(&#x27;.751298&#x27;)&gt;F(&#x27;2.1096&#x27;)
+
+# Example entropy values. Fractions bound rho and all three probabilities.
+def gamma_lower(x):
+    return (1+x)*l2bound(1+x)[0]-x*l2bound(x)[1]
+assert a&gt;F(&#x27;1.5849625007&#x27;) and A&lt;F(&#x27;1.5849625008&#x27;)
+assert gamma_lower(F(&#x27;.5849625007&#x27;)/2)&gt;F(&#x27;.99&#x27;)
+rho0,rho1=F(&#x27;.5849625007&#x27;)/F(&#x27;2.5849625007&#x27;),F(&#x27;.5849625008&#x27;)/F(&#x27;2.5849625008&#x27;)
+s=F(0)
+for j in range(3):
+    lb=rho0**j/(1+rho1+rho1*rho1)
+    ub=rho1**j/(1+rho0+rho0*rho0)
+    s -= lb*l2bound(ub)[1]
+assert s&gt;F(&#x27;.9&#x27;)
+print(&#x27;Geometric model h9&#x27;,float(s))
+
+# Mod 9,27 two-day Fourier test. Enumerate from direct forward quotient,
+# with no zero-carry labels used. F multiplied by 8 for integer arithmetic.
+test={pow(2,-a,27):8-(a-1)//2 for a in range(1,19)}
+assert len(test)==18
+cases=0
+for d0,g,n,x in product((1,2),range(1,19),range(18),range(9)):
+    K=1&lt;&lt;d0
+    Xp=(3*x+1)*pow(2,-g,27)%27
+    M=pow(2,n,27)
+    Mp=M*pow(2,d0-g,27)%27
+    total=0
+    for i in range(27*K):
+        r=(x-M*(i//3))%9
+        rp=(Xp-Mp*(i//K))%27
+        total+=test.get(rp*pow(1+3*r,-1,27)%27,0)
+    avg=F(total,8*27*K)
+    idx=(g-1)//2
+    if d0==1:
+        assert avg==F(1,2)-F(idx,24)
+    else:
+        neigh=12*(avg-F(1,6)-F(8-idx,32))
+        assert neigh in {F(5,8),F(1,2),F(3,8)}
+        assert not (idx==0 and neigh&gt;F(1,2))
+        assert F(11,24)-F(1,96)-F(g-1,48)&lt;=avg&lt;=F(11,24)
+    cases+=1
+p=F(22,7)
+sig=1-(p*F(&#x27;.085&#x27;))**2/2
+margin=(5*sig-1)/(96*p)-F(&#x27;.585&#x27;)/48
+assert D&lt;F(&#x27;.585&#x27;) and margin&gt;F(&#x27;.0004787&#x27;)
+print(&#x27;Two-date spectrum table&#x27;,cases,&#x27;certified margin&#x27;,float(margin))
+
+# The two-date lower-precision countermodel is compatible with the
+# mod-3 zero entropy branch and both quadratic entropy thresholds.
+d0,d1=F(&#x27;.5849625007&#x27;),F(&#x27;.5849625008&#x27;)
+rlo=(d0/6-(1-d0)/8)/(1-3*(1-d1)/8)
+rhi=(d1/6-(1-d1)/8)/(1-3*(1-d0)/8)
+def h3_lower(r):
+    assert 0&lt;r&lt;F(1,3)
+    return -2*r*l2bound(r)[1]-(1-2*r)*l2bound(1-2*r)[1]
+assert 0&lt;rlo&lt;rhi&lt;F(1,3)
+Hmodel=(1-d1)*h3_lower(F(1,8)+5*rlo/8)+d0*h3_lower(rlo)
+assert Hmodel&gt;F(&#x27;.85817&#x27;)
+assert (5*sig-1)/(2*p)-D&gt;F(&#x27;.02297&#x27;)
+print(&#x27;Pair countermodel h9&#x27;,float(Hmodel))
+
+```
+
+### rpm-hull.py
+
+```python
+&quot;&quot;&quot;An independent integer enclosure of rt-predict-check, reading data only.&quot;&quot;&quot;
+from fractions import Fraction as F
+from itertools import product
+from pathlib import Path
+from math import comb, isqrt, ceil
+import ast
+root=Path(__file__).resolve().parent
+def literal(path,name):
+    node=ast.parse((root/path).read_text(encoding=&#x27;utf-8-sig&#x27;))
+    for stmt in node.body:
+        if isinstance(stmt,ast.Assign) and len(stmt.targets)==1 and isinstance(stmt.targets[0],ast.Name) and stmt.targets[0].id==name:
+            return ast.literal_eval(stmt.value)
+    raise KeyError(name)
+if not __debug__:
+    raise RuntimeError(&quot;Enable assertions.&quot;)
+base=literal(&#x27;r4ca_bell.py&#x27;,&#x27;ROWS&#x27;)
+table=literal(&#x27;rpm-origin.py&#x27;,&#x27;CAND&#x27;)
+adj=literal(&#x27;rpm-origin.py&#x27;,&#x27;DR&#x27;)
+# Values copied directly from the appendix override lines.
+mods={
+ 0:(&#x27;-6.47236&#x27;,&#x27;-32.37989&#x27;,&#x27;.95839526 .47359401 .01055403 .0001126984 .0000012695984 .000000012914932&#x27;),
+ 3:(&#x27;-5.96633&#x27;,&#x27;-29.08827&#x27;,&#x27;.94900679 .64493540 .03677305 .00082745 .0000152986 .00000283030&#x27;),
+ 5:(&#x27;-5.83398&#x27;,&#x27;-28.35256&#x27;,&#x27;.94032098 .63801504 .04391292 .00130161 .00003063369 .00000290461&#x27;),
+ 6:(&#x27;-5.62889&#x27;,&#x27;-27.89709&#x27;,&#x27;.92458564 .58602949 .04281987 .00136399 .0000415286 .00000254268&#x27;)
+}
+def parameters(i):
+    v,l,d,p=base[i]
+    v,l,p=mods.get(i,(v,l,p))
+    shift=F(adj[i],100000)
+    return F(v)+shift, F(l), [F(r)-shift for r in d.split()], [F(q) for q in p.split()]
+
+# exp2 upper bound by repeated ceiling square roots, 115 bits.
+M=1&lt;&lt;115
+def up(p,q):return -((-p)//q)
+def sqrt_hi(x):
+    return isqrt(x-1)+1
+two=[2*M]
+for j in range(1,96):
+    two.append(sqrt_hi(two[-1]*M))
+def exp2hi(x):
+    left,right=divmod(ceil(x*(1&lt;&lt;95)),1&lt;&lt;95)
+    a=M
+    for i in range(1,96):
+        if right &amp; (1&lt;&lt;(95-i)):
+            a=up(a*two[i],M)
+    return F(a,M)*F(2)**left
+
+def root_hi(x):
+    assert 0&lt;x&lt;=1
+    n=ceil(x*M**5)
+    l,r=0,M
+    while r-l&gt;1:
+        t=(r+l)//2
+        if t**5&gt;=n:r=t
+        else:l=t
+    return F(r,M)
+
+# Denominator and numerator use the same Bernstein coefficient normalizations.
+# Scale basis B_{i,j}(t) by 8^20 C(20,j) after r=(b+t)/8.
+def mono(b,j,k):
+    return (8**(20-k))*sum(comb(k,r)*b**(k-r)*comb(20-r,j-r) for r in range(min(j,k)+1))
+basis=[]
+for b,j in product(range(8),range(21)):
+    D=sum(comb(4,r)*mono(b,j,5*r) for r in range(5))
+    assert D&gt;0
+    basis.append(([mono(b,j,4*r) for r in range(6)],D))
+G=1&lt;&lt;80
+def coeffs(row):
+    v,l,D,p=row
+    out={}
+    for a,d,y in product(range(6),range(2),range(2)):
+        P=[p[a],1-p[a]]
+        w=(D[a]-a*l/6 if d==0 else l/6-v)
+        R=exp2hi(-w)/P[d]
+        J=d^y
+        poly=[]
+        for k in range(5):
+            # group all five factors under a single fifth root
+            x=root_hi(P[d]*P[J]**(4-k)*P[1-J]**k)
+            poly.append(ceil(G*comb(4,k)*R*x))
+        out[a,d,y]=[up(sum(c*x[k+y] for k,c in enumerate(poly)),B) for x,B in basis]
+    return out
+
+# Exposed polygon supports at exact lower-envelope changes.
+direct=[(0,1,0)]+[(j,0,1) for j in range(1,6)]
+direct += [(j,b,a) for j in range(1,6) for b,a in [(2,1)]+[(1,1&lt;&lt;t) for t in range(10)]]
+W=1&lt;&lt;60
+def exposed(H):
+    assert len(H)==61 and min(H)&gt;0
+    nodes={F(0),F(H[0])}
+    lines=[[] for i in range(6)]
+    for cap,(j,b,a) in zip(H,direct):
+        if j:
+            assert cap&gt;=b*H[0] and a&gt;0
+            lines[j].append((F(cap,a),-F(b,a)))
+    for j in range(1,6):
+        x=F(0)
+        while x&lt;H[0]:
+            val,s=min((r+s*x,s) for r,s in lines[j])
+            cut=min([F(H[0])]+[(r-(val-s*x))/(s-u) for r,u in lines[j] if u&lt;s])
+            assert x&lt;cut
+            nodes.add(cut)
+            x=cut
+    return [[ceil(W*x)]+[ceil(W*min(r+s*x for r,s in lines[j])) for j in range(1,6)] for x in nodes]
+
+def certify(row,H):
+    V=exposed(H)
+    A=coeffs(row)
+    bound=[G*W*h for h in H]
+    worst=(0,1)
+    for t in range(168):
+        Y=[]
+        for y in range(2):
+            mat=[[v[0]*A[j,0,y][t]+v[(j+1)%6]*A[j,1,y][t] for v in V] for j in range(6)]
+            Y.append([max(b*x+a*z for x,z in zip(mat[0],mat[j])) for j,b,a in direct])
+        for u,v,B in zip(*Y,bound):
+            assert u+v&lt;=B
+            if (u+v)*worst[1]&gt;worst[0]*B:worst=(u+v,B)
+    return len(V),F(worst[1]-worst[0],worst[1])
+
+# Positive Taylor series for natural log on [1,2] using integer terms and
+# an upper bound on its geometric tail.
+def ln25(x):
+    assert 1&lt;=x&lt;=2
+    t=(x-1)/(x+1)
+    a,b=t.numerator,t.denominator
+    l,h=0,0
+    for j in range(1,52,2):
+        n,m=2*M*a**j,j*b**j
+        l+=n//m
+        h+=up(n,m)
+    h+=ceil((2*M)*t**53/(53*(1-t*t)))
+    return l,h
+lnlo,lnhi=ln25(F(2))
+def log2bounds(x):
+    e=x.numerator.bit_length()-x.denominator.bit_length()
+    if x&lt;F(2)**e:e-=1
+    a,b=ln25(x/(F(2)**e))
+    return e+F(a,lnhi),e+F(b,lnlo)
+al,ah=log2bounds(F(3))
+def cost(row,s,t):
+    v,l,d,_=row
+    v0=parameters(0)[0]
+    assert v0==F(&#x27;-6.48268&#x27;) and v0&lt;=v&lt;0 and l&lt;0
+    def f(u):
+        peak=max(d)
+        tail=F(0)
+        if u:
+            z=sum(exp2hi((b-peak)/u) for b in d)
+            tail=u*log2bounds(z)[1]
+        geo=-(8+u)*log2bounds(1-exp2hi(l/(8+u)))[0]
+        return -(ah-1)*v+peak+tail+geo
+    if t==0:
+        assert s==0 and v==v0
+        return f(F(0))
+    A=(v-v0)*al
+    assert A&gt;0
+    xs=[(s+i*(t-s)/5) for i in range(6)]
+    vals=list(map(f,xs))
+    B=F(0)
+    for x,y,a,b in zip(xs,xs[1:],vals,vals[1:]):
+        slope=(b-a)/(y-x)
+        if slope*(1-x)**2&lt;=A:
+            z=a-A*x/(1-x)
+        elif slope*(1-y)**2&gt;=A:
+            assert y&lt;1
+            z=b-A*y/(1-y)
+        else:
+            root=F(isqrt((M*M*slope*A).__floor__()),M)
+            z=a+slope*(1-x)+A-2*root
+        B=max(B,z)
+    return B
+
+s=F(0)
+assert len(direct)==61
+for i,upper in [(0,0),(1,29),(2,51),(3,76),(5,109),(6,171),(8,204),(9,1000)]:
+    t=F(upper,1000)
+    row=parameters(i)
+    vertices,margin=certify(row,table[i])
+    k=cost(row,s,t)
+    assert k&lt;F(&#x27;4.6566&#x27;) and (5*al-k)/8&gt;F(&#x27;.40852&#x27;)
+    print(i,&#x27;vertices&#x27;,vertices,&#x27;relative slack&#x27;,float(margin),&#x27;cost&#x27;,float(k),flush=True)
+    s=t
+assert s==1
+print(&#x27;Validated 8 x 168 x 61 inequalities from integer table data.&#x27;)
+
+```
+
+### rpm-origin.py
+
+```python
+from r4ca_bell import ROWS,weights,F,Q,N,J,alpha,account,verify_basis
+# include 2^-1 to 512
+L=[(1,2)]+[(1&lt;&lt;i,1) for i in range(10)]
+U=[(0,1,0)]+[(j,0,1) for j in range(1,6)]+[(j,b,a) for j in range(1,6) for a,b in L]
+def verts(h):
+    # all candidate slopes, round vertex coordinates up on the integer grid
+    H=h[0]
+    x={0,H}
+    lines=[]
+    assert all(z&gt;0 for z in h)
+    for j in range(1,6):
+        B=[(c,b,a) for c,(i,b,a) in zip(h,U) if i==j]
+        assert all(c&gt;=H*b for c,b,a in B)
+        for s,(c,b,a) in enumerate(B):
+            for e,d,t in B[:s]:
+                q=F(c*t-e*a,b*t-d*a)
+                if 0&lt;q&lt;H and all((c-b*q)*z&lt;=a*(u-v*q) for u,v,z in B):x.add(q)
+        lines.append(B)
+    return [(t.__ceil__(),)+tuple(min(-((b*t-c)//a) for c,b,a in B) for B in lines) for t in x]
+def step0(K,h):
+    V=verts(h)
+    out=[0]*len(h)
+    for t in range(N):
+        r=[]
+        for y in range(2):
+            X=[[z[0]*A[y][0][t]+z[(j+1)%6]*A[y][1][t] for z in V] for j,A in enumerate(K)]
+            r.append([max(b*x+a*w for x,w in zip(X[0],X[j])) for j,b,a in U])
+        out=[max(c,u+v) for c,u,v in zip(out,*r)]
+    return out
+def make(row):
+    v,l,D,p=row
+    v,l=F(v),F(l)
+    return [weights(F(r),F(s)-j*l/6,l/6-v) for j,(r,s) in enumerate(zip(p.split(),D.split()))]
+
+CAND={
+0:[1000000000,84402249,50329288,104549035,221895528,471057610,2055213582,1055908928,1115967167,1251885005,1580372048,
+   2254235676,3603041122,6302358148,11704102056,22507589871,44114565502,2031947284,1031950922,1066652643,1142990342,1312264962,
+   1680055255,2462383697,4061641239,7277017826,13716667443,26599849537,2059764749,1062684744,1136130687,1308158840,1697040056,
+   2518645318,4185864694,7529592394,14220054965,27602053948,54366481740,2147283425,1158348022,1352566347,1778122789,2658054634,
+   4431033034,7980779789,15081310901,29282582159,57685193271,114490434792,2389696476,1415741184,1877612005,2816116897,4699408944,
+   8467700786,16004588582,31078422968,61226106983,121521478938,242112226986],
+1:[1000000000,91597762,44327369,92968713,205126401,452907961,2064451157,1065237917,1135060190,1291777134,1655091438,
+   2386713867,3850410824,6781214516,12643471306,24367984886,47817012046,2029655450,1029723070,1061460703,1130795555,1280397892,
+   1600150607,2284315025,3688730012,6517284358,12187728789,23533827970,2051919667,1054376443,1117883712,1264211295,1600220847,
+   2323200203,3802172657,6773583729,12722261924,24621742889,48421497614,2132058647,1142244643,1316704802,1704638034,2514625326,
+   4151903749,7432715767,13996372081,27124351349,53380485524,105892819872,2371200345,1396065871,1837643990,2738090550,4547988605,
+   8170683224,15417050110,29910053989,58896142461,116868360742,232812798688],
+2:[1000000000,94654530,43478123,90672799,201697849,449105374,2068540909,1069363189,1143592201,1310776236,1688476882,
+   2443878174,3955000698,6983537935,13041427842,25157207656,49388767284,2029359918,1029502905,1061170263,1129831023,1276034821,
+   1588790015,2257514489,3633939662,6407549979,11968996944,23097642597,2049447843,1051736520,1112830222,1252589312,1576893291,
+   2278779401,3720016289,6617515790,12418802541,24024306849,47236262095,2126234267,1136783000,1306158472,1685825820,2480467314,
+   4089768110,7315540345,13769392762,26677906603,52495176813,104129804111,2362863723,1389134823,1826346580,2718960774,4513567100,
+   8105818656,15291337701,29662657415,58405380317,115890867146,230861842888],
+3:[1000000000,101009420,46968035,95765699,209173366,457381130,2077099823,1078168834,1163899941,1357829685,1756440520,
+   2555372965,4155404350,7386777021,13851379911,26780585691,52638997250,2030931160,1031304249,1065426631,1136405090,1282524511,
+   1614169514,2337378310,3826212246,6824564599,12831835685,24853443852,2046980027,1049837894,1110756039,1247751793,1583895760,
+   2326351981,3849134133,6909621279,13036717588,25293823557,49809544875,2117469729,1131622325,1301061271,1690765568,2514572143,
+   4183545668,7528889361,14221938032,27608838988,54382969889,107931323480,2351640755,1384913840,1829110479,2737914266,4565549870,
+   8223996568,15541927643,30178070682,59450441557,117995224317,235084790381],
+5:[1000000000,107607819,48172559,96098742,209543934,457763432,2086684948,1088277914,1185200317,1393293301,1815457435,
+   2670910932,4381817925,7805779763,14692077854,28465878680,56013480333,2030979704,1031010026,1064624740,1134395676,1277531556,
+   1615595633,2356841182,3881729597,6956006507,13117707277,25448459640,2042540760,1044484102,1096333316,1224589341,1555674539,
+   2299207594,3826099698,6896928736,13045270632,25344992850,49945838117,2104490299,1116938580,1279726767,1666583821,2490654317,
+   4162051696,7513149428,14217987201,27628574447,54450088570,108093291438,2331572320,1372019264,1815104610,2724174803,4553197275,
+   8214668194,15538704216,30187079740,59483916978,118077633709,235265072367],
+6:[1000000000,116249793,57242621,110481289,229912531,479469935,2099490266,1101194348,1210459322,1430492161,1877263322,
+   2800678127,4660674817,8380668197,15820654957,30700628477,60460575516,2029945369,1030047775,1060540985,1130723710,1283818778,
+   1680622529,2562845765,4377903673,8033481926,15356248544,30008834112,2033401631,1034386160,1074007945,1206781529,1595490531,
+   2455567543,4213939303,7745595265,14814692648,28955463597,57238323754,2083024226,1094568818,1265028561,1690847581,2596772080,
+   4431482469,8108613227,15465283576,30179468419,59608177826,118465726143,2304356328,1363358440,1826004929,2778103166,4693954213,
+   8529098374,16200450703,31543435786,62229489603,123601639253,246345938869],
+8:[1000000000,112733395,42259217,80886331,186415090,431727325,2093815731,1095323883,1198737966,1420137811,1867284393,
+   2764407687,4558654273,8161204902,15376142152,29806016651,58665765648,2030588227,1030631260,1063452075,1130828412,1268761726,
+   1575917591,2228791970,3564543777,6258648082,11665379663,22483186443,2039627513,1040488260,1086849586,1192607378,1459399223,
+   2072195520,3350628993,5932087149,11105819865,21457829203,42164063041,2095585813,1104838319,1245968594,1582324104,2309865108,
+   3794315348,6774542645,12738925714,24669115259,48530085376,96252268815,2311167691,1348586471,1764846452,2621275743,4345855900,
+   7798947158,14706366759,28521578141,56152100989,111413179676,221935374867],
+9:[1000000000,124848694,50393981,94225768,206233905,454054876,2111962104,1114851006,1234680990,1475661728,1964285004,
+   2959895271,4951115803,8933556868,16915097538,32895730406,64856996142,2031596757,1031762791,1064971426,1138508921,1290684543,
+   1647751813,2414985318,4004169456,7215407818,13663027991,26562517435,2029882291,1030517704,1064006017,1165628917,1474011580,
+   2195332012,3688434407,6696995278,12724726556,24784349575,48905455296,2070700237,1079346556,1219830498,1590867299,2397500965,
+   4040425619,7337588456,13936107179,27134670555,53532420253,106328194136,2276478765,1334093269,1769260685,2669301742,4482816059,
+   8114408105,15378973447,29908646401,58968123273,117087135643,233325183789]
+}
+def rows(ii):
+    v,l,d,p=ROWS[ii]
+    if ii==0: 
+        v,l,p=&#x27;-6.47236&#x27;,&#x27;-32.37989&#x27;,&#x27;.95839526 .47359401 .01055403 .0001126984 .0000012695984 .000000012914932&#x27;
+    if ii==6:
+        v,l,p=&#x27;-5.62889&#x27;,&#x27;-27.89709&#x27;,&#x27;.92458564 .58602949 .04281987 .00136399 .0000415286 .00000254268&#x27;
+    if ii==3:
+        v,l,p=&#x27;-5.96633&#x27;,&#x27;-29.08827&#x27;,&#x27;.94900679 .64493540 .03677305 .00082745 .0000152986 .00000283030&#x27;
+    if ii==5:
+        v,l,p=&#x27;-5.83398&#x27;,&#x27;-28.35256&#x27;,&#x27;.94032098 .63801504 .04391292 .00130161 .00003063369 .00000290461&#x27;
+    return v,l,d,p
+def newrow(row,delta):
+    v,l,d,p=row
+    return F(v)+delta,l,&#x27; &#x27;.join(str(F(z)-delta) for z in d.split()),p
+DR=[-1032,1307,1359,-1069,0,-1937,-8142,0,2202,3946]
+def nr(i):
+    return newrow(rows(i),F(DR[i],100000))
+v0=nr(0)[0]
+
+if not __debug__: raise RuntimeError(&#x27;Enable assertions&#x27;)
+verify_basis()
+assert N==168 and len(U)==61
+a=0
+for i,b in [(0,0),(1,29),(2,51),(3,76),(5,109),(6,171),(8,204),(9,1000)]:
+    assert (i==0 and a==b==0) or a&lt;b
+    row=nr(i)
+    assert len(row[2].split())==len(row[3].split())==6
+    assert F(row[1])&lt;0 and all(0&lt;F(p)&lt;1 for p in row[3].split())
+    K=make(row)
+    h=CAND[i]
+    assert len(h)==len(U) and all(type(x) is int and x&gt;0 for x in h)
+    g=step0(K,h)
+    assert all(v&lt;=Q*z for v,z in zip(g,h))
+    m=account(row,v0,F(a,1000),F(b,1000))
+    print(i,a,b,m.check(&#x27;4.61&#x27;,&#x27;4.6566&#x27;),((5*alpha-m)/8).check(&#x27;.40852&#x27;,&#x27;.42&#x27;))
+    a=b
+assert a==1000
+print(((5*alpha-J(&#x27;4.6566&#x27;))/8).check(&#x27;.40852&#x27;,&#x27;.41&#x27;))
+print((10*alpha/(8*J(&#x27;.4004&#x27;)+J(&#x27;4.6566&#x27;))).check(&#x27;2.01654&#x27;,&#x27;2.017&#x27;))
+print((10*alpha/J(&#x27;4.6566&#x27;)).check(&#x27;3.40369&#x27;,&#x27;3.404&#x27;))
+
+```</p>
+<h2>Limitations</h2><p class="plain">预测树原声明范围经自检；新增推导仍处研究阶段。未从 h2&gt;0 单独推出 h1&gt;0，有限剩余和均值反模型不是实际逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · prediction</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-prediction-mod6-entropy-above-point40527/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-prediction-mod6-entropy-above-point40527/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-linear-disjoint-drawdowns-and-low-entropy-days/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod3-parity-conditioned-energy-refined-growth-190827/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod3-parity-conditioned-energy-refined-growth-190827/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point4004-two-end-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point4004-two-end-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-shared-prediction-tree-mod6-entropy-above-point40852/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-shared-prediction-tree-mod6-entropy-above-point40852/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-layer-prediction-mod6-entropy-above-point40754/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-layer-prediction-mod6-entropy-above-point40754/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-zero-entropy-4096-drawdowns-and-short-moment-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-zero-entropy-4096-drawdowns-and-short-moment-barrier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-zero-mod3-entropy-high-density-and-long-odd-gaps/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-zero-mod3-entropy-high-density-and-long-odd-gaps/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:48:11Z">2026-12-28T04:48:11Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2113416d5ce27efe60819766e3c2c72f23ef9eb462184d2804ebdf7b547cc0ce</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

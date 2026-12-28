@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deterministic Modulus Certificates, Shrinking Sieves and Spectral Sieve Scores · Esythium</title>
+<meta name="description" content="Current 原逐模核验与批量代价复核，简化选模；可变筛限 z 的指定算法准确条件 bL=o(log z)、ηL²J_m→0；同窗第二谱权生成筛分数，任意指定复合模可用。保留固定筛限、位移和辅助筛范围的限制。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-deterministic-modulus-sieve-limits-and-spectral-scores/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Deterministic Modulus Certificates, Shrinking Sieves and Spectral Sieve Scores</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:48:11Z">2026-12-28T04:48:11Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">原逐模核验与批量代价复核，简化选模；可变筛限 z 的指定算法准确条件 bL=o(log z)、ηL²J_m→0；同窗第二谱权生成筛分数，任意指定复合模可用。保留固定筛限、位移和辅助筛范围的限制。</p>
+<h2>Assumptions</h2><p class="plain">整块 X≤N≤2X，任意指定整数模或指定范围素模/二幂模、预给有界窗、计重匹配实位移。继承临界线、显式公式和已知筛。额外预计算外区间或低端谱权的输入分别单列。</p>
+<h2>Basis and argument</h2><p class="plain">## 7　原稿 §§7–9 的逐模核验和批量代价
+
+本节切换回整块稿 (1)、(4)、(5)。$b=C_0(u+m)/L,\ \alpha=bm\le1,\ G\le L\alpha$，$P$ 为 $[2X/G,3X/G]$ 内素数，$Y=X^\rho,\ Z=X^\epsilon,\ \rho=240/C_0\ll\epsilon$。此处不加回极点，也不扣除外部素数表。§6 与本节是两种不同的判决。
+
+### 7.1　(14)–(16a) 的符号、阈值和根数
+
+$J_0=\lceil2G\rceil$，故 $j&gt;J_0$ 时 $r+jP&gt;4X$。短移有素数的端可按 (A9)–(A10) 直接计数，低端还应另付 $\le Z$ 的小素数和高次幂。这些项只有 $O((G+1)(Z+\sqrt X L))$ 个可能标签。未标记者的短移在中心化后仅有常数之和 $O(G)$。按 $\#\mathcal U_N\ll M_N$，此项的归一化平方费用为 $O(G^2/L^2)\ll G/L$。由整块稿 (9) 可得原稿 (15)，并可将其 $u^C$ 换为 $u$。$\mathcal D_P$ 的固定大掩码卷积是上界，求和扩大到 $dX\le r,N-r\le2X$ 可用支撑于 $(d/2,3)$ 的非负权覆盖。
+
+对 (16)，$D_N$ 应明确只在 $\mathcal U_N$ 内计入已删、风险或安全距离不足者并取反射闭包，粗筛本身不删除任何中央真素数对。其余端没有来自 $0&lt;|j|\le J_0$ 的非零物理项，负向已穷尽。完整真表若不补极点，实际残差确为
+$$
+ A_r=\frac1{f(y_r)}
+     \left(\frac1{\sqrt X}\sum_{J_0&lt;j\le Y}
+       a_j(r/X,GP/X)\Lambda(r+jP)-\frac{B_0}{P-1}\right).
+$$
+这里 $B_0$ 包含两个指数。错判必支付 $|\Re e_r|\ge t_r/2-|\Re A_r|\ge\lambda_0$，互异单位类才能直接用 Parseval，反射至多再付一倍。故 (16) 的 $D_N+2E_0^2/\lambda_0^2$ 正确。有限数值使用还需把阈值比较、核和 $B_0$ 的区间误差放入风险或 $E_0$。
+
+对 (16a)，在 $2+ih$ 为中心的半径 $15/8$ 上有 $\sigma\ge1/8$。角色部分和界给 $|L(s,\chi)|\le8P(5+|h|)$，分数部分积分公式给 $|(s-1)\zeta(s)|\le9(5+|h|)^2$。中心模长至少 $1/\zeta(2)&gt;1/2$，内圆半径 $13/8$ 大于 $\sqrt{(3/2)^2+(1/2)^2}$。故 Jensen 的计重数界 $\log(100P(5+|h|)^2)/\log(15/13)$ 充分。尾和按正负两侧和 $(|h|-1/2)^{-2}\le4/h^2$，再在 $K\ge5$ 后用递减函数积分，
+$$
+ \sum_{|h|&gt;K}U_h(P)T_h(v)
+   \le\frac{8\|v&#x27;&#x27;\|_1}{K\log(15/13)}
+                     \left(\log(400PK^2)+2\right).
+$$
+截断误差取所有已读非主角色的共同上界，主角色 $f_0$ 谱和及 $P$ 底素幂各只占一个角色，均再除 $\sqrt{P-1}$，与原稿相符。位移部分逐根用实线段的导数上界再取角色均方根，要求匹配无漏根和窗内支撑缓冲。全部谱和上界都须实际向上包围。这是可核验表达式，不是已经执行的数值证书。原稿 (16a) 一带几处多行公式使用单个美元符号单列成行，交付排版宜统一成双美元符号。
+
+### 7.2　(19) 为什么足够以及为什么存在通过者
+
+$t=20\epsilon,\ K=\lfloor X^{1-t}\rfloor,\ Z_1=X^{4t}$，$4t&lt;1/2$。$P$ 为素数时，$p&gt;Z_1$ 必不整除 $h\Delta$，除 $p=P$ 外的局部因子均为 $1-1/(p-1)^2$，$p=P$ 处为 $p/(p-1)$。故截去全积尾的绝对误差 $X^{-4t+o(1)}$，局部积为零时也适用。$\Lambda_*$ 和局部积的规定舍入在阈值 $X^{-3t/2}$ 下均有幂余量。
+
+固定 $j,k,h,s$，支撑在固定紧子区间的 $r/X$ 光滑权只遇 $O(X^t)$ 个完整块。紧含于 $(d/2,3)$ 故充分大时这些块全部满足 (18)。逐块常值化，实际项和积分项的合计误差 $O(X^{-t+o(1)})$，由 (19) 累加的误差 $O(X^{-t/2+o(1)})$。乘回 $Y^2Z^4 X^{o(1)}$ 后仍省固定幂。再接整块稿的局部二次型时，须保持周期均值的定义，只把 $j\le J_0$ 的算术系数置零。这样低段对角控制不增，高段的每个二进格至多再截成一个子区间，分部求和和端点误差均同阶。结合短区间复核 §4的投影支撑保留，得 $\mathcal D_P\ll G/(L\alpha)+u/L$。此处宽度、允许 $G$ 和移位精度仍是整块稿的范围。
+
+设给定区间和既约类满足原稿 (17)，其中该类整数总数为 $H_1\asymp |I|/q\ge X^{1/2-o(1)}$。接短列复核 (A3)或短区间复核 (13)时先对该列中的所有整数做均方，完整局部积也取各整数的真实形式。只在对照有限核验式时才限于素数。把块的两端以 $X^{-2t}$ 宽度光滑化，支撑可放在 $(d/3,4)$ 内固定紧集。六阶范数损失 $X^{12t}$，边缘实际和积分误差 $X^{-2t+o(1)}$。引用的逐 $P$ 上确界允许同时处理所有块的位置，不再付块数并集。每组检验的坏数上界
+$$
+ H_1^{1/2}hY^{O(1)}X^{24t+3t+o(1)}
+$$
+中，$24t$ 来自范数平方，$3t$ 来自阈值倒数平方。含 $s$ 的并集 $\sum_{h\le Z^2} h^2\ll Z^6$。先取 $\epsilon$、再取 $\rho$ 充分小，坏数总计 $\le H_1^{1/2}X^{\delta/2}$。用短区间复核 (14) 的光滑等差素数定理，有 $\gg |I|/(\varphi(q)L)$ 枚素数，故比例 $O_\delta(X^{-1/4+\delta})$ 正确。该证明保证能按预定次序选到一枚通过者，未保证第一枚素数通过。子区间和同余类可任意指定至该长度门槛。
+
+### 7.3　(21) 的计数及改进
+
+原稿长度 $M=\lceil20XY\rceil$ 的外表足够，因为 (18) 及 $k\le Y$ 保证所有实际查询 $4X&lt;n,n+\Delta P&lt;M$。原计数为 $O(YX^t)$ 块、$O(Y^2)$ 对、$O(Z^6)$ 个 $(h,s,a_0)$、每次 $O(M\log M)$ 算术和至多 $O(Z_1)$ 的局部放大。因此 $X^{1+4\rho+6\epsilon+5t+o(1)}$ 成立。分数幂阈值须用可比较的整数端点或有理指数，舍入好的 $\Lambda_*$ 须先清公共二进分母，再做无回绕的整数卷积。真蝶形每层模长至多增一倍，舍入误差至多按三倍加多项式尺度的局部误差传播。总层数 $O(L)$，故固定足够大的 $O(L)$ 位小数可确保整数结果误差小于 $1/4$。候选模数素性的另行判定仍需计费。次线性坐标范围必有 $G\to\infty$，因而所有候选模数本身也在中央区以下。一般 $G$ 时若候选位于中央区，核验逻辑只不使用中央真标签，仍可能为选模检验候选整数的素性。
+
+其实可以按平移差重新组织，得到同一批检验的较小算术上界
+$$
+                   \boxed{X^{1+3\rho+4\epsilon+t+o(1)}} .          \tag{A22}
+$$
+做法如下。
+
+1. 只按 $\Delta=k-j$、块 $\mathcal I_v$、$h$ 和 $w=n\bmod h$ 分类。固定 $P$，原来的 $s$ 遍历模 $h$ 全体时 $w=s+jP$ 也遍历全体。给定 $\Delta,P,v$，只需判断是否存在整数 $j$ 满足
+$$
+       J_0&lt;j\le Y-\Delta,\qquad
+       (v+1)K-3X\le jP\le vK-dX/2 .
+$$
+   这只需一个整数区间非空判定。若存在，则所有合格的 $j$ 要检验的和与阈值都相同。必须保留此存在判定，不能要求不满足 (18) 的空块也通过。
+2. 对素数 $P&gt;Z_1$，若 $(w(w+\Delta P),h)&gt;1$，局部积为零。否则局部积只依赖 $\Delta,h$，等于
+$$
+ \left(\prod_{p\mid h}\frac p{(p-1)^2}\right)
+ \prod_{\substack{p\le Z_1\\ p\nmid h}}
+  \begin{cases}
+   p/(p-1),&amp;p\mid\Delta,\\
+   1-1/(p-1)^2,&amp;p\nmid\Delta .
+  \end{cases}
+$$
+   因而非零分支的量预先每个 $\Delta,h$ 算一次即可。允许值为零的因子照常保留。按固定舍入计算，局部积预处理至多 $Y Z^2Z_1 X^{o(1)}$，逐候选只需最大公约数及查表。
+3. 对每个 $v,h,w$，反转第一数组 $\Lambda_*(n)\mathbf1_{n\in\mathcal I_v}\mathbf1_{n\equiv w\bmod h}$，与整个 $\Lambda_*$ 作一次补零卷积，便有全部 $\Delta P$ 位置的值。无需按 $P\bmod h$ 再开一组，也可共用不同 $\Delta$ 的同一卷积。每组逐个 $\Delta,P$ 扫描至多 $O(XY)$ 个位置。因为 $\sum_{h\le Z^2}h\ll Z^4$，总量实际上还可取
+$$
+                      \boxed{X^{1+2\rho+4\epsilon+t+o(1)}} .       \tag{A23}
+$$
+   (A22) 是每个 $\Delta$ 重作卷积的较松版本。每组只需保留当前卷积与候选通过布尔表。
+
+一般给定 $I$ 的较短版本还可省去一项。若只检验跨度 $H$ 的子区间且 $YH\ll K$，则每个 $\Delta$ 的所需移位跨度 $O(K)$。更直接地，对每个 $v,h,w$ 保留原长卷积，或者按 $\Delta$ 将第二数组截成长度 $O(K)$ 的所需片段并重新编号。后一方法计 $O(YX^t)$ 块、$O(Y)$ 个差、每次 $O(K\log K)$ 和同阶以内的候选扫描，得
+$$
+                       X^{1+2\rho+4\epsilon+o(1)} .                \tag{A24}
+$$
+例如只需在普通区间内选第一枚通过者，可先限于满足 (17) 的最短子区间，$H=O(\sqrt{X/G}L)$，因 $\rho+t&lt;1/2$ 保证 $YH\ll K$。一般给定等差类不能自动假定其最短合格区间也具有这一跨度，仍可用 (A23)。若要返回整个给定区间按顺序的第一枚通过者，应取按同一顺序的首段并含足够长度，或直接作全检。
+
+以上改进只重排原稿 (19) 的有限检查，保留其通过条件及同一误差保证。另以有理算术抽验了 1200 组局部积，并在三组小参数下核对重排前后合格的 6220 个差与块位置组合，均相符。有限抽验只用于检查下标。没有把 $O_\zeta(X^{1+\zeta})$ 次有限算术等同于证明复杂度、根表获取成本或整个输出规模。
+
+## 8　缩小筛限时的匹配边界
+
+本节沿用 §§2–4 的核，不用 §6 的外区间算术量。令
+$$
+       2\le z\le Z=X^\epsilon,\quad S=\log z,\qquad
+                       L^{1/3}\le S\le\epsilon L .
+$$
+$\epsilon$ 仍取固定小正数 $\le1/100$。可以简化掩码，只标出 $[1,2X]$ 中不含 $\le z$ 素因子的粗数。删除非单位、$\pm1$ 及有其他粗数同余的端，其余按半阈值判决。这里连高次幂都不显式标记。置
+$$
+                V=\frac{B_PG+u^{C}}S,\qquad D_\eta=\eta L^2J_m .
+$$
+$C$ 是某个固定绝对常数。对该判决有
+$$
+       \boxed{\displaystyle
+       \mathcal E_{P,N}(\eta)
+       \ll V+V^2+\frac{(L^{-2}+D_\eta)^2}{B_N},
+       \qquad
+       \mathcal E_P(\eta)\to0
+           \ \Longleftrightarrow\
+         B_PG=o(S)\ \text{且}\ D_\eta\to0 .}                        \tag{A25}
+$$
+本节不再把所有误判端都先独立计费。一对假阳性有两个过线端，若两端都是合数，就需同时解释两端的正尾。这一点把充分的筛限压到与同余删除必要性匹配。
+
+### 8.1　不同筛限与局部乘积
+
+将 §3.1 的分组上筛放在 $Z$，各素数实际禁类由当前的筛限决定。对粗数端只筛到 $z$，对证明中已知是真素数、且 $&gt;Z$ 的项可筛至 $Z$。每处至多四禁类，仍有相同取整损失。若有 $a$ 个粗数条件和 $b&#x27;$ 个素数条件，未发生重合时的费用为 $O(1/(S^a L^{b&#x27;}))$。在每处只需再乘 $(1-1/p)^{-1}$ 的重合次数幂。这个上筛只在证明中区分真素数和粗数。
+
+三个式 $r,N-r,r+jP$ 不论取哪种组合，重合次数都不超过 (A9) 的三式全用时的次数。所以可沿用 $B_N B_P D_{P,Z}(j(N+jP))$ 的上界及 (A10)。对于四式
+$$
+                      r,\ N-r,\ r+jP,\ N-r+kP,\qquad j,k&gt;0 ,
+$$
+在 $p\mid P$ 时至多损两份 $B_P$ 和一份 $B_N$ 的对应因子。在 $p\nmid P$ 时，除了 $p\mid N$，发生重合必有
+$$
+                  p\mid F(j,k)=jk(N+jP)(N+kP)(N+(j+k)P).
+$$
+因此局部放大至多 $B_N B_P^2 D_{P,Z}(F(j,k))^3$。此处 $F$ 的五个因子均非零。
+
+对 $J,K\ll L^2$，有
+$$
+      \sum_{1\le j\le J,\ 1\le k\le K}D_{P,Z}(F(j,k))^3
+                        \ll JK+(J+K)u^C .                           \tag{A26}
+$$
+将每个素数的非平凡系数 $(1-1/p)^{-3}-1\ll1/p$ 展开，命中指示按五条直线的并集放大。固定平方自由模 $q$ 的每枚素数所选直线，将仅含 $k$ 者合为 $q_2$，其余合为 $q_1$。$k$ 先受一类模 $q_2$ 的限制，给定 $k$ 后 $j$ 受一类模 $q_1$ 的限制，因 $p\nmid P$。计数至多
+$$
+              (K/q_2+1)(J/q_1+1)\le JK/q+J+K+1 .
+$$
+主密度和有界。其余项只用 $\prod_{j,k}F(j,k)$ 的素因子，该积的对数 $\ll JKL$。在 $JKL$ 处分开并用 Mertens，取整的系数总和 $\ll u^C$，证得 (A26)。以 $(1+j/G)^{-4}(1+k/G)^{-4}$ 加权并双重分部求和，总量 $\ll G^2+G u^C$。
+
+### 8.2　按成对的误判计费
+
+所有物理范围内的真高次幂连同同余标签共 $O((G+1)\sqrt{XL}\,L)$，不论读数振幅多大，作为坏端支付即够。真对失于非单位或特殊类的数量也是 $o(X^{2/3})$。其余因粗数冲突而被删的真对，在三式中前两式均可用 $Z$，第三式只需 $z$，所以由 (A10) 归一化损失 $\ll (B_PG+u)/S$。
+
+对未删标签，先支付任一端有 $|e_s|\ge t_s/4$ 的所有对，费用为 (A25) 最后一项。此后只要一个端的半阈值结论与真值不同，(A12) 中该端加权的素数指示和就须大于某个固定正数。按以下三类计数。
+
+* 真对被判为假。错端需要一份正尾，三式 $r,N-r,r+jP$ 都是真素数，用 $L^{-3}$ 的筛限费用。归一化后至多 $O((B_PG+u)/L)$。
+* 假对被判为真且恰有一端为合数。设合数端为 $r$，则 $r$ 只需粗，另一端及正尾项都是素数。费用 $O(1/(S L^2))$，归一化后至多 $O((B_PG+u)/S)$。
+* 两端都是合数且均判为真。此时把两个正尾上界相乘，两端粗、两份正尾为素数。四式筛限费用 $O(1/(S^2L^2))$。按 (A26) 的加权版，归一化后至多 $O(B_P^2(G^2+G u^C)/S^2)$。
+
+每种求和都只有对数幂个指标，取整和可忽略。用 $B_P\ll u$ 并增大 (A25) 中的 $C$，得到该式的上界。这里没有用独立性假设。
+
+### 8.3　必要性与最小筛限
+
+§4.1 中对 $r$ 仍用素数，粗数 $r+jP$ 的局部积改为 $\gg B_P/S$，因为 $p&gt;z$ 的 $P$ 因子乘积至多 $\exp(O(L/(zS)))=1+o(1)$。按相同的下筛和不同筛限的上筛，对角及非对角费用分别为 $O(B_P B_j X/(L S))$ 与 $O(B_P^2B_j^2B_k^2B_{|j-k|}^2 X/(L S^2))$，可另加 $O(X^{1/3})$。因此
+$$
+         \mathcal E_P(0)\gg \min(1,B_PG/S)\qquad(G\ge32).            \tag{A27}
+$$
+若 $B_PG=o(S)$，§4.2 的复合候选仍可先在两端都粗到 $Z$ 的集合中构造。这样的候选因外来粗数冲突被删，只用 §8.2 的第一种混合筛限 $1/(L^2 S)$，损失 $o(M_N)$。正尾在这些候选上可用 $1/L^3$，另删受高次幂影响者。故仍有 $\gg M_N$ 个准确表可用无序对，(A15) 继续成立。用二幂目标即得 (A25) 的必要性。
+
+特别地，在本文 (A2) 的核下，要求 $n_P=o(X)$ 必有 $B_PG\gg bL$ 且实际 $bL=o(B_PG)$。又 $bL\gg\sqrt{Lu}$。即使原先允许 $S&lt;L^{1/3}$，只要把 (A27) 作用于较大的筛限 $\exp(L^{1/3})$，其中被粗数冲突删除的真对在较小筛限时仍被删除。故这种子列无法同时达到两项目标。对全部 $2\le z\le X^\epsilon$，可选素模或二幂的尺度 $G$ 以达成**次线性和整块误差趋零**，当且仅当
+$$
+               bL=o(\log z),\qquad D_\eta\to0 .                     \tag{A28}
+$$
+充分性例如取 $G=\sqrt{bL\log z}$。这是给定 (A2) 核与上述掩码的结论。在 §3.3 取值下，第一条件等价于
+$$
+             \max\{\sqrt{Lu},Lu/W\}=o(\log z).
+$$
+只需严格超过该尺度任意慢的发散因子。此处匹配了额外筛限的对数阶。
+
+## 9　同窗给出筛分数，任意指定复合模也可
+
+无筛稿 §8 已提出由同表低端读数加卷积实现筛分数。这里接入指定模数的版本，保留 (A25) 的充分必要边界。与其素模版本相比，此处位移预算更强，低端核可简化。仍需处理复合模数的分歧素幂和非恒定导子。
+
+### 9.1　同窗内的第二套谱权
+
+在 (A2) 的同一批非主本原零点上，另取 $T&#x27;=0$ 和
+$$
+ R&#x27;=L/40,\qquad M&#x27;=100u,\qquad
+ f_{\rm low}(t)=e^{-i\omega t} A(t/R&#x27;)
+        \frac{\cosh(M&#x27;\sqrt{1-(t/R&#x27;)^2})}{\cosh M&#x27;} .
+$$
+物理截断取 $f_{\rm low}(t)\theta(t/R&#x27;)$。半宽 $(M&#x27;+1)/R&#x27;=O(u/L)=o(b)$，不需要新的谱坐标。对 $2\le j\le z$ 有 $\log j/R&#x27;\le0.4$，故 $|f_{\rm low}(\log j)|\ge L^{-10}$。用 (A7) 的负号谱和和逆角色公式，令 $T=0$，分母为 $f_{\rm low}(\log j)$，可省略极点积分。对于全部 $(j,P)=1$ 的上述整数，读得
+$$
+ Y_j=\frac{\Lambda(j)}{\sqrt j}+e&#x27;_j,\qquad
+       \|e&#x27;\|_2\ll L^{10}(L^{-75}+\eta L^2).                       \tag{A29}
+$$
+
+核标准化谱质量一，截断和位移在除分母前分别至多 $O(L^{-75})$ 和 $O(\eta L^2)$。完整显式公式可能出现 $\log n$ 和 $-\log n$ 两向素数幂，但 $n\le X^{1/20}$。正向单位项只击中 $j=n$，反向单位项需 $1&lt;jn\equiv1\bmod P$，与 $jn\le X^{1/20+\epsilon}&lt;P$ 矛盾。Gamma 项仅在 $\pm1$。极点省略的全单位二范数至多 $O(L X^{1/40}/\sqrt\Phi)$，主角色谱和同样可忽略。
+
+对 $p^\nu\Vert P$ 的非单位素幂 $n=p^a$，只有模 $p^\nu$ 分量平凡的诱导源可贡献，逆变换支撑在模 $P&#x27;=P/p^\nu$ 的 $j\equiv n$ 或 $jn\equiv1$。若 $P&#x27;&gt; X^{1/20+\epsilon}$，两者均不能击中，因 $j$ 是单位。其余情形每枚分歧幂的逆变换范数至多 $\varphi(p^\nu)^{-1/2}\ll X^{-0.47+o(1)}$。总共 $O(L^2)$ 项。导子用单端稿 §4的恒等式
+$$
+       \log d_\chi=\log P-\sum_{p^a\mid P,\ a\ge1}
+                         \mathbf1_{d_\chi\mid P/p^a}\log p .
+$$
+指示的逆变换支撑于 $j\equiv1\bmod P/p^a$。若击中 $2\le j\le z$，则 $P/p^a\le z$，相应二范数至多 $\sqrt{z/\Phi}$。合计仍省 $X$ 的固定幂。如此得 (A29)。
+
+### 9.2　对掩码一致稳定的实现
+
+令 $c_j=j|Y_j|^2/(\log j)^2$ 于 $(j,P)=1$，其他 $c_j=0$。仅对单位标签 $1\le r\le2X$ 计算
+$$
+                  V_r=\sum_{2\le j\le z,\ j\mid r}c_j .
+$$
+以 $V_r&lt;1/4$ 作为通过条件，然后执行 §8 的单位类冲突删除和判决。可直接向 $j$ 的各倍数累加，操作 $O(X\log z)$，无需判断任何 $j$ 是素数。也可用无筛稿的普通加法卷积。单位标签不可能被 $p\mid P$ 整除，因此零置这些 $c_j$ 没有影响。每个真粗数均有 $V_r=0$，任何新放行的非粗单位数必为某个 $p\le z$、$(p,P)=1$、$c_p&lt;1/4$ 的倍数。对这些漏检素数
+$$
+               \sum_p \frac1p
+                  \le \frac4{(\log2)^2}\|e&#x27;\|_2^2 .
+$$
+这是一条对实际误差的确定性上界，允许两组读数的位移完全相关。
+
+若 $D_\eta$ 有界，$\eta L^2\ll J_m^{-1}=L^{-\omega(1)}$，故 (A29) 给 $\|e&#x27;\|_2\ll L^{-65}$。新放行的整数不超过 $O(XL^{-130})$ 枚，对任何 $N$ 连同同余冲突和反射，掩码至多改变 $O((G+1)XL^{-130})$ 枚有序标签。对称差的额外归一化误差因此 $\ll L^{-120}$。实际数值处理时，$V_r$ 的比较即使允许小于 $1/32$ 的一致绝对误差，上述证明只需将漏检条件换为 $c_p&lt;1/3$。
+
+由此 (A25) 的充分性仍成立。反向，(A27) 的真素数和真粗数都必通过 $V_r$ 条件，故删除下界不变。若 $D_\eta$ 不趋零，在相应子列取 $B_N=2$ 的二幂目标，§4.2 的过线构造只用 $\tau L^2\le\sqrt2/J_m$。于是 (A29) 对实际使用的较小步长 $\tau$ 同样适用，按固定掩码制造出来的正比例误差至多再损 $o(1)$。若原预算很大，不必把它用满。这证明同窗实现保留 (A25) 中的等价关系和 (A28)。
+
+本节去掉的是额外的小素数输入表，仍计算了有筛作用的分数。只在一个指定窗、同一组匹配高度上求两种线性谱权。既不读取别的窗，也不使用 $2X$ 以外的素数幂。除辅助算术外，它与 §6 外区间扣除的方案具有不同的精度要求。
+
+## 10　为什么还要单列辅助筛的范围
+
+作为对照，若完全放开测试因子的上限，计重坐标本身不能衡量问题难度。设只用
+$$
+                  V_r=\sum_{2\le j\le z,\ j\mid r} c_j
+$$
+判 $V_r&lt;1/4$ 的标签为素数，可取非负系数，所有 $N$ 共用。不再使用中央谱读数或同余冲突删除。可另要求模 $P$ 是单位，$P$ 在 (A2) 的范围。对 $2\le z\le\sqrt{2X}$，存在这类判决达到归一化整块误差 $o(1)$，当且仅当
+$$
+                       \frac{\log z}{L}\longrightarrow\frac12 .   \tag{A30}
+$$
+
+充分性只需 $c_j=1$。幸存的合数 $r$ 至少带一个 $p\in(z,\sqrt{2X}]$ 的素因子。给定 $p$，令 $r=pt$，实际输出的另一端也存活。于是 $t(N-pt)$ 不被 $\le X^{1/100}$ 的小素数整除。由两式上筛，在长 $O(X/p)$ 的区间有 $O(B_N X/(pL^2)+X^{1/4})$ 枚，取整损失由 §3.1 的组容斥给出。按 $p$ 求和并反射，归一化损失至多
+$$
+             O\left(\sum_{z&lt;p\le\sqrt{2X}}\frac1p+X^{-1/5}\right)
+                         =o(1).
+$$
+单位条件只另损 $O(1)$ 枚中央真素数标签。
+
+反向若某子列上 $z\le X^{1/2-\delta}$，取小固定 $\delta&gt;0$ 及 §4.1 的中央区间 $I$。对素数 $X^{1/2-3\delta/4}\le p\le X^{1/2-\delta/2}$，再取素数 $q\in I/p$。每对有 $z&lt;p&lt;q$，故 $r=pq$ 的分数恒为零。由素数定理和该段素数倒数和的正下界，得到 $\gg_\delta X/L$ 个不同的合数 $r$。避开 $P$ 的素因子只损低阶量，因这些素因子在相关尺度只有 $O_\delta(1)$ 枚。与 $I$ 内的 $\gg X/L$ 枚真素数配对，全是假阳性。按和分组即由 $\sum_N M_N\ll X^2/L^2$ 得到常数级最坏误差。必要性甚至允许 $c_j$ 根据整份谱表选择。
+
+因此不能靠把 §9 的分数范围直接放大到平方根，声称在原有辅助预算下消除了精度门槛。到这一范围连常系数的纯算术操作都已有同样结论。§§2–5、8–9 的实质限制是小幂或更小的筛限、同一窗的中央读数及指定掩码，§6 则明确另计外部算术。</p>
+<h2>Limitations</h2><p class="plain">原确定性稿主线经自检，新增纸面推导尚待复核；所有结果为指定测量器绝对误差/资源权衡，不给中央表示正下界或任意算法最优。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-bandlimited-half-axis-energy-exact-and-shifted-dual/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-bandlimited-half-axis-energy-exact-and-shifted-dual/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-deterministic-modulus-relaxed-tail-and-sharp-budget/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-deterministic-modulus-relaxed-tail-and-sharp-budget/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-deterministic-whole-block-table-selection-and-bit-cost/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-deterministic-whole-block-table-selection-and-bit-cost/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-half-axis-single-table-sharp-error-bits/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-half-axis-single-table-sharp-error-bits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-one-prime-modulus-table-whole-block-sublinear/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-one-prime-modulus-table-whole-block-sublinear/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-one-prime-table-unsieved-block-and-lighter-sieve/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-one-prime-table-unsieved-block-and-lighter-sieve/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-prime-moduli-short-interval-selection/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-prime-moduli-short-interval-selection/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-short-progressions-and-unsieved-vectors/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-whole-block-short-progressions-and-unsieved-vectors/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:48:11Z">2026-12-28T04:48:11Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>501e6b075fbcc48cb68c8250d4a1ed414d77988d75e85b9212cf29a59ad51760</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
