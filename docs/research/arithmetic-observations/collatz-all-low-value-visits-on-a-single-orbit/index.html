@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Low-Value Visits on a Single Orbit by Reused Observation Prefixes · Esythium</title>
+<meta name="description" content="Current 统一约束任意正整数起点的全前向不同值集，sup_x # O(x)∩[1,X]≪ X^.931475；第6节采用切线权和双日代价输入后指数可取 .931445。另推真实余数、时钟与本原整数圈的必要约束。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-low-value-visits-on-a-single-orbit/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>All Low-Value Visits on a Single Orbit by Reused Observation Prefixes</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:53:46Z">2026-12-28T07:53:46Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">统一约束任意正整数起点的全前向不同值集，sup_x # O(x)∩[1,X]≪ X^.931475；第6节采用切线权和双日代价输入后指数可取 .931445。另推真实余数、时钟与本原整数圈的必要约束。</p>
+<h2>Assumptions</h2><p class="plain">使用两次观察之间的同轨日期平移和此前双日首降、有限矩、子空间定理；第6节另用切线权及双日代价参数。重复值只计一次。</p>
+<h2>Basis and argument</h2><p class="plain"># 一条轨道的全部低值访问，及两次观测之间的再取样
+
+写 $T(n)=n/2$（偶数）或 $(3n+1)/2$（奇数），$\lg=\log_2,\ \alpha=\lg3$。对任意正整数起点 $x$，把所有不同的前向值组成集合 $\mathcal O(x)$。在发生重复时只计前面那一次，包含可能的循环上每个点一次。
+
+**定理。** 在双观测日稿所用有限证书与子空间定理等输入下，对所有 $X\ge2$，
+$$
+                 \sup_{x\ge1}\#(\mathcal O(x)\cap[1,X])
+                                     \ll X^{.931475}.                 \tag{1}
+$$
+起点可以远高于 $X$，计入后任意一天也可以远高于 $X$，对总观察时长没有限制。特别地，假如一条正整数轨道逃逸，则**全轨所有**不超过 $X$ 的天数有此上界，即使只短暂停在低处。对本原正整数圈也可计入任意一次全周期。
+
+较早的循环选组约束很长的连续低窗，借十六位加强可给更小的指数，但有未来一段始终低的附加要求。这里先讲怎样把任何有限时限首降界转给全部低值。然后再次利用同一轨道上日期平移不丢个数的事实，把原来两次观测之间的一小段用作下一轮的前缀，由此得到严格额外节省。后一步不主张对任意不相干的起值都有效。
+
+## 1　把所有低值移到短时不降的起日
+
+沿轨道取任意一段两两不同的正整数状态，可以是有限段或无限段。全前向值集总可以这样实现。称 $2^h\le y&lt;2^{h+1}$ 的某日为合格日，若尚有 $4h$ 步，且这段未来值都至少为 $2^h$。先设每一壳的合格日数至多 $C2^{bh}$，$b&gt;0$。
+
+从状态 $\le X$ 的任一日期出发。若当日不合格且该壳的 $4h$ 步内降到了更低壳，就移到首次这样的日期，重复。每次壳号至少减一，故总共最多前进 $O((1+\lg X)^2)$ 天。否则得到合格日、末尾剩余不足 $4h$ 步的日期或值为 1 的日期。这些目标日共 $O(X^b+\lg X)$ 个，每个最多有 $O((1+\lg X)^2)$ 个原日期。故所有低值日数为 $O(X^b(1+\lg X)^2)$。有严格指数余量时足以吸收对数。
+
+例如直接用定日估计可取任意 $b&gt;.931514909461830$，用双日估计可取任意 $b&gt;.931506294430772$。以下再把合格日的上指数压到严格小于 $.931475$。本节对有限段也成立，因而所得常数自动对整条轨道统一。
+
+
+## 2　第一次分组保留中间高度
+
+取足够大的 $h$，按合格日分组。自该日起记奇输入计数 $K_t$，高度变化 $S_t=\alpha K_t-t$。由于上述 $4h$ 步每天至少 $2^h$，
+$$
+       \lg(T^t y)=\lg y+S_t+O(h2^{-h}),\qquad S_t\ge-2
+                          \quad(0\le t\le4h).                     \tag{2}
+$$
+本稿不需要无限倒数和，也不用任何先验峰值。
+
+完全沿用双日稿 §1的参数。为便于核对，记
+$$
+ G=G(a_1),\quad F=G(c_1),\quad q=19/20,\quad
+ \rho=3A/2,\quad R=R_*,\quad u=G-\lambda F,\quad v=\lambda F .
+$$
+这里 $G(a)=\alpha^{-1}\lg(a/(1-a))$。用到的安全舍入为
+$$
+ \begin{gathered}
+ .39742&lt;G&lt;.398,\qquad .43033&lt;F&lt;.43034,\qquad
+ .31265&lt;\lambda&lt;.31266,\quad u&gt;.2627,\quad v&gt;.1344,\\
+ .93150629&lt;R&lt;.931506295,\qquad R-\rho&gt;.001961 .
+ \end{gathered}                                                     \tag{3}
+$$
+
+按双日稿把前 $h$ 步分成 $J^2$ 块，在块内最低点切开。$J$ 足够大而固定。长度 $l_i$ 的一段有净变化 $\Delta_i$，设 $d_i=\Delta_i/l_i$。记所有 $0&lt;d_i\le .01$ 的段的总长度为 $(1-\nu)h$。短、长日记为 $N_s,N_l$，中日 $N_m$ 是二者平均向下取整。令 $\beta=(N_l-N_s)/h$，有
+$$
+          \beta\ge .11875(1-\nu)-O(1/h),\qquad \beta\le1/8+O(1/h).
+                                                                    \tag{4}
+$$
+保留三日的全部奇重作为分组参数。日期确定后，还可按 §3 的第二次分组细分。任意固定 $J$ 下，组数仍是 $h^{O_J(1)}$。
+
+下面用极限写费用。若合格日数的上指数至少 $.931475$，可取 $J\to\infty$，逐个 $J$ 取充分大的反例 $h$，令 $O_J(\lg h)/h$ 和所有使用的 $o_J(h)/h$ 趋零。在两次分组的最大组上再取子列，使下列各有界参数收敛。记组大小的二进对数除以 $h$ 的极限为 $r$，则 $r\ge.931475$。记
+$$
+    a=\lim S_{N_s}/h,\quad b=\lim S_{N_m}/h,\quad c=\lim S_{N_l}/h .
+$$
+由 (2)，三数均非负。其余参数的极限沿用原名。
+
+
+令 $I_s,I_l$ 为双日稿 §1.3 的截距除以 $h$ 后的极限。中日用短、长两套三次份额的算术平均。中日的末段先使用偏置 $a_1$ 到短日，延长段使用 $c_1$。这给
+$$
+ \begin{aligned}
+ r&amp;\le I_s-Ga,\\
+ r&amp;\le (I_s+I_l)/2+(F-G)a-Fb,\\
+ r&amp;\le I_l+(F-G)a-Fc,\\
+ (1-\lambda)I_s+\lambda I_l&amp;\le R-\kappa\nu,\qquad \kappa=.00015 .
+ \end{aligned}                                                      \tag{5}
+$$
+前三行是原计数中保留有符号末高的形式。中日较平均日可能差一步，只付 $O(1)$ 费用。截距仿射性来自相同的初段、延长段偏置与各段三次矩份额的线性加权。最后一行在 $d_i\le0$ 用 $\rho$，在 $d_i&gt;.01$ 用原式 $Y-.01t=R-t(.01-d_*)$，其中 $t&gt;.115,\ d_*&lt;.008674$。两者均至少余 $\kappa$。这里的 $t$ 是双日稿 §1.2 的正斜率参数。
+
+写 $D=R-r-\kappa\nu$。由第一、三行加权，并以第二行配第一行消去 $I_s,I_l$，得到
+$$
+        ua+vc\le D,\qquad 2vb+(G-2v)a\le D .                     \tag{6}
+$$
+第二式的权是 $1-2\lambda,2\lambda$。于是 $\nu&lt;.21,\ \beta&gt;.09,\ a&lt;.00013$，特别地 $a&lt;\beta/2$。
+
+
+## 3　把两次观测之间的路段放到第二个前缀
+
+在同组中，把每个起日平移 $N_s$ 天。**新起值仍然两两不同。** 这是同一条无重复正整数段的日期平移，且同组的 $N_s$ 相同。对来自任意众多不同轨道的起值并无此保证。
+
+由 (2)，新起值全在 $[1,2^{h&#x27;}]$ 内，可取 $h&#x27;=h+\lceil(S_{N_s})_+\rceil+3$，$h&#x27;/h\to1+a$。其后还可取 $1.5h&#x27;+O(1)$ 步而不出原来的 $4h$ 步。相对于新起日的净高度始终不小于 $-(a+o(1))h$。预分组时对 $h&#x27;$ 过大的组可先不作第二次分组，(5) 已排除它们。
+
+新前缀 $h&#x27;$ 的开头是两块
+$$
+             [N_s,N_m),\qquad [N_m,N_l).
+$$
+每块长 $(\beta/2+o(1))h$，均取三次矩偏置 $a_1$，按留空投影记号取 $e_i=0$。这两块的真实回升 $r_i$ 分别至多 $(b+o(1))h,(c+o(1))h$，因为原来的全段有下界 (2)。即使内部远高于端点也无妨。新前缀余下部分照 §2 细切，仍用双日方案。两大块给短、长两套末段长度的贡献均为两块总长的一半，所以仍可按双日稿的办法拼接。所有需要的分段极值、奇重及切口各只有 $O(h)$ 种取值。
+
+
+**取样核查。** 需要在留空稿 (6) 后以 $2/3$ 为总权的前缀随机投影中，给每个三次大块入选概率 $1/2$。抛一枚公平硬币选两块之一，随后独立用原小块方案。入选大块的长度与两块总长一半相差至多 1，不增加主阶的超长费用 $(s(A)-\ell)_+$。大块的 $e_i=0$，故不增加 $W_A$，小块的最短留空照旧。剩下的只有前缀不足项 $P_A$。
+
+若第一大块入选，则在其终点的不足至多 $((a-b)_++o(1))h$，因为当时 $\alpha K&#x27;_{N_m-N_s}=N_m-N_s+S_{N_m}-S_{N_s}$，撇号表示从新起日计。若只选第二大块，到其终点时已经空出约 $\beta h/2$。小块内的任一入选终点也已经空出这么多，各小段 $w_i s_i\le l_i/2$，所以按留空稿 §2 的极大偏差 $Z$，该处的不足至多
+$$
+          \big((a-\beta/2+o(1))h+Z\big)_+\le Z+o(h).
+$$
+这里 $\mathbb EZ\ll h/\sqrt J+O_J(1)$。因此 $P_A$ 的平均值除以 $h$ 在极限至多 $(a-b)_+/2$，且这笔费用代替而不叠加原先的低奇重修正。即使在小段上单独保留原有的低奇重修正，用原逐段上界也只会放宽。
+
+
+**计费。** 用 $\lambda$ 混合第二次的短、长日。两个末端高度按 (2) 相对新起日均不小于 $-(a+o(1))h$。因此其负系数合计至多付 $Ga$。各小段照 (5) 付 $R$ 乘长度。两大块上，三次矩给 $A l_i-G\Delta_i$，净变化项被末段的 $G S&#x27;_{h&#x27;}$ 逐段抵消。末段长度费另加 $A l_i/2$，故每单位长只付 $\rho$。各大块的回升按权 $1/3$ 付，$P_A$ 按权 $2/3$ 付。除以 $h$，取极限即得
+$$
+ \begin{aligned}
+ r&amp;\le R(1+a-\beta)+\rho\beta+Ga+\frac{b+c+(a-b)_+}{3}\\
+  &amp;=R-(R-\rho)\beta+(R+G)a+\frac{c+\max(a,b)}3 .
+ \end{aligned}                                                       \tag{7}
+$$
+这是只使用一个附加前缀的再估计。
+
+## 4　严格节省
+
+由 (6)，$0\le a\le D/u$。将 $b,c$ 换为 (6) 对给定 $a$ 的最大允许值后，(7) 最后的两项是 $a$ 的凸函数。只需检查两端。$a=0$ 时为 $D/(2v)$，$a=D/u$ 时为 $(R+G+1/3)D/u$，因为此时 $b\le a/2,\ c=0$。由 (3)，两者均至多 $6.34D$。
+
+
+代入 (4)，得到
+$$
+ \begin{aligned}
+ 7.34(R-r)
+ &amp;\ge .001961\cdot.11875(1-\nu)+6.34\cdot.00015\,\nu\\
+ &amp;\ge .001961\cdot.11875 &gt; 7.34\cdot(.931506295-.931475).
+ \end{aligned}
+$$
+这就与 $r\ge .931475$ 矛盾。由 §1 得 (1)。第二次计数对同一批**日期**换了起点，没有交换任意两个正整数的过去。
+
+
+## 5　对真余数、时钟和本原整数圈的应用
+
+设 $b=.931475$，$\delta=1-b=.068525$。对任意 $s&gt;b$，任意 $Z\ge1$，按二幂分层求和得
+$$
+      \sup_x\sum_{y\in\mathcal O(x),\ y\ge Z} y^{-s}\ll_s Z^{b-s}.
+                                                                    \tag{8}
+$$
+这里每个值只计一次。以 $s=1$ 代入任意无重复段，记段内最低值为 $m$，$D_t=3^{K_t}/2^t$，则
+$$
+     0\le\lg\frac{x_t}{x_0D_t}
+         =\sum_{i&lt;t,\ 2\nmid x_i}\lg(1+1/(3x_i))
+                            \ll m^{-\delta}.                       \tag{9}
+$$
+常数与段长、段外最高值、初值大小无关。对本原正整数圈的一次完整周期，设周期 $n$、奇重 $K$，有 $0&lt;n-K\alpha\ll m^{-\delta}$。只要一个循环区间缺少很低的日期，(9) 就在相应区间给出一致的乘法近似。
+
+
+**直接扩大自然重置的尺度。** 对固定起点 $x_0$ 的假想逃逸，取 $Z$ 趋于无穷（尤其 $Z&gt;x_0$ 且下述 $2^k&gt;x_0$），令 $u$ 为最后一次不超过 $Z$ 的翌日。沿用移动窗式 (8)和三日读数的记号，以 $Y_s=1$ 启动，之后用与真轨相同的分支更新。令 $C_{s,t}=Y^{(s)}_t/x_t,\ V(s)=1/C_{s,u}$。每个奇日 $t$ 有
+$$
+        C_{s,t+1}-C_{s,t}=(1-C_{s,t})/(3x_t+1),
+$$
+偶日不变。因 $0&lt;C\le1$，由 (8)，对所有 $s\le u,\ t\ge u$ 同时有
+$$
+      0\le C_{s,t}-V(s)^{-1}\ll Z^{-\delta}.
+$$
+因此 $x_t/Y^{(u)}_t\gg Z^\delta$ 在整个未来成立。固定 $0&lt;a_0&lt;b_0&lt;\delta$，选 $s_k=\min\{s\le u:V(s)\ge2^k\}$，$a_0\lg Z\le k\le b_0\lg Z$。$V(u)=x_u&gt;Z$，$V(0)\le x_0$，相邻 $V$ 比在 $[1/2,2]$ 中，这是重置后第一步取 $1/2$ 或 2、随后共用正斜率非负截距的仿射更新所致。各行都有 $V(s_k)\in[2^k,2^{k+1})$，任意未来日期同时满足
+$$
+     x_t/Y^{(s_k)}_t=V(s_k)(1+O(Z^{b_0-\delta})).
+                                                                    \tag{10}
+$$
+
+
+在任意奇输入日取后置自然窗 $M_t=8\cdot2^{\lfloor\lg Y_{t+1}\rfloor}$。由 (10)，$Y_t\gg Z^{1-b_0}$，于是整窗合法，
+$$
+ \frac{x_t}{M_t}\asymp2^k,\qquad
+         0\le\frac{R_t}{x_t}&lt;\frac{M_t}{x_t}\ll2^{-k}.
+$$
+在三日稿定理 1中只用倒数尾控制相位偏差 $O(Z^{-\delta})$、参照比的漂移和冻结取整后实商的误差 $O(Z^{b_0-\delta})$。故该定理允许的位号带上限由原 $1-H_2(3/5)=.0290494\ldots$ 提高到 $.068525$ 以下的任意固定值。此处 $H_2$ 指二元熵函数。同样的替换适用于双行恢复稿援用上述比例和误差的步骤。仍需保留关于 $H$、行差与精度的条件，不能据此取消两行之间的分隔，也没有让余数逐日等于固定的无进位模型。
+
+已有整轨倒数估计给不重复奇输入的显式总量上限。这里关心高处的衰减幂次，隐常数没有给出有效值。总访问上界仍然允许无限多次逐级上升，不能由 (1) 推出轨道有界。
+
+
+## 6　切线权下的更新
+
+使用切线权与双日代价核验的数值。可把 (1) 及 §5 中的 $b,\delta$ 换为
+$$
+                     b=.931445,\qquad \delta=.068555.
+$$
+这不改取样论证，仅替换两次所用的同一成本表。
+
+具体用上述程序的 $(a_1,b_1,c_1)=(.60791459,.61723298,.61489511)$ 与各自的两项配套参数。取 $q=.952$，把 $.01$ 的分界统一换成 $.012$。$(3+q)\cdot1.012&lt;4$，故允许的投影概率条件保持。在 (4) 中用 $.119$ 代替 $.11875$。双日稿 §1.2 的同一计算给
+$$
+\begin{gathered}
+ .931477681&lt;R&lt;.931477682,\qquad \rho&lt;.929459538,\quad R-\rho&gt;.002018,\\
+ .3991896&lt;G&lt;.399190,\quad .425933&lt;F&lt;.425934,\quad
+ .308098&lt;\lambda&lt;.308099, \\
+ u&gt;.2679,\qquad v&gt;.1312,\qquad
+ t&gt;.11373,\qquad d_*&lt;.008872.
+\end{gathered}
+$$
+取 $\kappa=.00035$，小于 $t(.012-d_*)$。若 $r\ge.931445$，则 $\nu&lt;.094,\ \beta&gt;.107,\ a&lt;.000123$，§3 仍适用。§4 的系数上界换为 $6.22$。矛盾由
+$$
+ 7.22(R-r)\ge .002018\cdot.119(1-\nu)+6.22\cdot.00035\nu
+          \ge .002018\cdot.119&gt;7.22(.931477682-.931445)
+$$
+给出。两版的最终有理数比较见复算。
+
+### rtfv-check.py
+
+```python
+&quot;&quot;&quot;Rational comparisons for rt-first-visits. Upstream intervals are inputs.&quot;&quot;&quot;
+from fractions import Fraction as Q
+def check(s):
+    R,rho,G0,G1,F0,F1,l0,l1,t,d,cut,q,k,b,de,u,v,K,W,B,A = map(Q,s.split())
+    gain=Q(1,10**9)
+    assert 0&lt;q&lt;=1 and (3+q)*(1+cut)&lt;=4
+    assert R-gain-rho&gt;de&gt;k and t*(cut-d)&gt;k
+    assert G0-l1*F1&gt;u and F0*l0&gt;v and G0&gt;2*l1*F1 and l1&lt;Q(1,2)
+    assert (R-b)/k&lt;W and (1-W)*q/8&gt;B&gt;2*A and (R-b)/u&lt;A
+    assert K&gt;max((R+G1+Q(1,3))/u,1/(2*v))
+    assert K*k&gt;=de*q/8&gt;(1+K)*(R-b)
+    print(&#x27;b&#x27;,b,&#x27;slack&#x27;,float(de*q/8-(1+K)*(R-b)), &#x27;pivot&#x27;,float(R-de*q/8/(1+K)))
+assert __debug__
+check(&#x27;.931506295 .929544504 .39742 .398 .43033 .43034 .31265 .31266 .115 .008674 .01 .95 .00015 .931475 .001961 .2627 .1344 6.34 .21 .09 .00013&#x27;)
+check(&#x27;.931477682 .929459538 .3991896 .39919 .425933 .425934 .308098 .308099 .11373 .008872 .012 .952 .00035 .931445 .002018 .2679 .1312 6.22 .094 .107 .000123&#x27;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">阶段稿，附末端比较程序。取样针对同一真实轨道而非任意不相关起点；全低值访问界仍允许逐级逃逸，隐常数及有效起点未给出。第6节依赖双日新参数，末端计算已有第二次内部核验。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · first-descent · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-stability-audit-and-fixed-observation-day/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-stability-audit-and-fixed-observation-day/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-cubic-moment/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-cubic-moment/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-tangent-in-odd-count-direction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-tangent-in-odd-count-direction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-day-tangent-cost-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-day-tangent-cost-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-observation-cost-and-sparse-peak-criterion/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-observation-cost-and-sparse-peak-criterion/ ↗</a><a href="https://hexagonmath.org/pdf/2611.00033v1" class="">https://hexagonmath.org/pdf/2611.00033v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:53:46Z">2026-12-28T07:53:46Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>aab2f47abf12cf353d06f42fc1275f6585c6107c63020ec3dd59e605a44a4a50</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
