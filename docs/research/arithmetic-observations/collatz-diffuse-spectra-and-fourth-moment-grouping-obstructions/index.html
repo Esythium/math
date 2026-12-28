@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diffuse Primitive Spectra and Fourth-Moment Grouping Obstructions · Esythium</title>
+<meta name="description" content="Current 任意长度二、三进最坏复相位矩的指数等于有限行权指数下确界；指定偏置的真本原频谱在任意固定有限阶上不能指数衰减；固定组数的四次 Hölder 降阶有正指数损失。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-diffuse-spectra-and-fourth-moment-grouping-obstructions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Diffuse Primitive Spectra and Fourth-Moment Grouping Obstructions</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:27:25Z">2026-12-28T08:27:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任意长度二、三进最坏复相位矩的指数等于有限行权指数下确界；指定偏置的真本原频谱在任意固定有限阶上不能指数衰减；固定组数的四次 Hölder 降阶有正指数损失。</p>
+<h2>Assumptions</h2><p class="plain">明确二进逆字和三进几何间隔模型；真本原谱下界用相应偏置和漂移范围，分组障碍要求3≤q&lt;4。</p>
+<h2>Basis and argument</h2><p class="plain"># 任意长度的二、三进复相位矩和四次矩分组的障碍
+
+本稿同时处理二进逆字和三进几何间隔。取 $P=2$ 或 $3$。有三组结论。
+
+1. **任意复相位的正向递推。** 对每个 $q\ge2$，全表最坏相位的 $q$ 次和有确切指数，等于各有限长度最优行权指数的下确界。一般矩阵的无权最坏相位常数和最优行权常数之比只需付对数的 $q-1$ 次方。故任一有限长度的无权证书都能控制后续所有层。
+2. **真频谱排序下界。** 二进偏置 $a\le1/\lg3,\ a\ne1/2$，三进偏置 $a\ge1/\lg3$，真本原频谱各个规模都有必须保留的质量。任何固定有限阶的本原矩都不能指数衰减。即使删去任意 $\exp(o(n))$ 个频率，余下的矩仍至少为 $\exp(-o(n))$。包括临界偏置。
+3. **四次转低阶的障碍。** 对 $3\le q&lt;4$，任意固定组数，将本原频率任意分组、各自作四次 Hölder 后相加，所得上界都有严格正的指数。哪怕使用的四次和完全准确，想把这一方法的上界降至多项式量级，至少需对数级组数。对三进 $a=81/128$，若先删若干频率，再把剩余四次和降到 $3^{-n/3+o(n)}$，则配合已有第 25 层四次上界，至少须删去 $3^{(.49444-o(1))n}$ 项。
+
+这些障碍针对具体的频谱估计手段。未断言真实三次和具有正指数，也未否定按相位抵消、递推或几何条件直接控制三次和。本文的二进、三进参数范围分别由一个实数随机级数的漂移决定。
+
+## 1　两个模型
+
+写 $\alpha=\lg3,\ p=1/\alpha,\ \lg=\log_2$，偏置 $0&lt;a&lt;1$，$b=1-a$，$\mathrm e_n(t)=\exp(2\pi\mathrm i t/P^n)$。$Q$ 始终为 $2,3$ 中另一个素数。以 $Z_n$ 表示第 $n$ 层的余数，其分布为 $\mu_n$，单步字母分布为 $\omega$。
+
+**二进。** $P=2$，取独立的 $\Pr(w_i=1)=a$，$\omega=(b,a)$。令
+$$
+ K_n=\sum_{i&lt;n}w_i,\qquad B_n=\sum_{i&lt;n}w_i 2^i 3^{\sum_{i&lt;j&lt;n}w_j},
+       \qquad Z_n=X_n=-3^{-K_n}B_n\bmod 2^n.
+$$
+即前 $n$ 步奇偶字的输入余类。
+
+**三进。** $P=3$，取独立的 $\Pr(g_i=d)=ab^d,\ d=0,1,\ldots$，以此为 $\omega$。令 $G_j=\sum_{i&lt;j}g_i$，
+$$
+    Z_n=Y_n=\sum_{i&lt;n}3^i2^{-i-G_{i+1}}\bmod 3^n .
+$$
+这与首次下降稿 §2从右向左读各个几何间隔的模型相同。
+
+记
+$$
+ \begin{gathered}
+  \phi_n(t)=\mathbb E\,\mathrm e_n(tZ_n),\qquad
+  \mathcal U_n=(\mathbb Z/P^n)^\times,\quad
+  S_{n,q}=\sum_{t\in\mathcal U_n}|\phi_n(t)|^q,\\
+  (T_n X)(t)=\sum_{r\bmod P^n}\mu_n(r) X_r\,\mathrm e_n(tr),
+  \qquad \mathcal P_{n,q}=\sup_{|X_r|\le1}\|T_n X\|_q^q .
+ \end{gathered}
+$$
+未注明概率的范数取总和。真频谱 $\phi_n$ 对应 $X\equiv1$。$S_{n,q}$ 只看本原频率，$\mathcal P_{n,q}$ 看全频率且允许任意相位和删项。两种模型都有 $\phi_n(P^j t)=\phi_{n-j}(t)$。
+
+## 2　从任意复相位的估计得到最优行权的指数
+
+### 2.1　有限矩阵的行权
+
+令 $T : \mathbb C^D\to\mathbb C^M$，$q\ge2$。定义
+$$
+ P(T)=\sup_{\|X\|_\infty\le1}\|TX\|_q^q,\qquad
+ C(T)=\min\{C : \exists\pi\text{ 为概率向量},\
+               \forall X,\ \|TX\|_q^q\le C\sum_i\pi_i |X_i|^q\}.
+$$
+此处的行指测试矩阵中同一输入坐标所在的行。概率单纯形紧，且均匀权给有限上界。
+
+**定理 1。** 令 $m=\lceil(\lg D)/q\rceil$。有
+$$
+      P(T)\le C(T)\le (2^{2q+1}+1)(m+1)^{q-1}P(T).                 \tag{1}
+$$
+
+**证明。** 下界直接。欲证 $C(T)\le R$，只须对任意有限列 $x_j$ 证明
+$$
+          \max_i\sum_j|x_{ij}|^q\le1
+              \ \Longrightarrow\ \sum_j\|Tx_j\|_q^q\le R .         \tag{2}
+$$
+若不存在可用的概率，紧性给出有限列使条件同时无解。向量
+$(R\sum_i\pi_i|x_{ij}|^q-\|Tx_j\|_q^q)_j$ 的取值构成与非负正交锥不交的紧凸集。
+严格分离给一组系数 $\lambda_j\ge0$，使 $\sum_j\lambda_j\|Tx_j\|_q^q&gt;R\max_i\sum_j\lambda_j|x_{ij}|^q$。把列乘以 $\lambda_j^{1/q}$ 并统一缩放，与 (2) 矛盾。
+
+写 $A_j=\|x_j\|_\infty$，忽略零列。按相对振幅将 $x_j$ 分成 $m$ 个向量 $x_j^{(k)}$ 和余项，前者仅保留
+$$
+                 A_j2^{-k-1}&lt;|x_{ij}|\le A_j2^{-k},
+                             \qquad 0\le k&lt;m .
+$$
+余项的输出 $q$ 次和合计至多 $P(T)2^{-mq}\sum_j A_j^q\le P(T)$。
+
+独立抽取每一对 $(j,k)$，概率为 $\tfrac12(A_j2^{-k-1})^q$。对任何输入行 $i$，在该行有非零项的对的抽取概率之和至多 $1/2$。若一对入选，在每个有非零项的行，仅当该行没有其他入选的非零项时保留，并将该项除以
+$$
+   A_j2^{-k}\Pr(\text{该行没有其他入选非零项}\mid (j,k)\text{ 入选}).
+$$
+该条件概率至少 $1/2$。记新向量为 $y_{jk}$，未入选的对给零向量。它们支撑两两不交，模至多 2，条件均值为 $x_j^{(k)}/(A_j2^{-k})$。
+
+再取独立公平符号 $\varepsilon_{jk}$。对任一固定抽样，逐个输出坐标利用 $L^q$ 控制 $L^2$ 及 $\ell^2$ 控制 $\ell^q$，得到
+$$
+     \sum_{j,k}\|Ty_{jk}\|_q^q
+      \le\mathbb E_\varepsilon\|T\sum_{j,k}\varepsilon_{jk} y_{jk}\|_q^q
+      \le 2^q P(T).
+$$
+对抽样取期望，用条件 Jensen 得 $\sum_{j,k}\|Tx_j^{(k)}\|_q^q\le2^{2q+1}P(T)$。最后对每列的 $m+1$ 个分量用 Hölder 合并，得 (1)。
+
+### 2.2　两种模型的指数
+
+**定理 2。** 对两种模型、任何 $0&lt;a&lt;1,\ q\ge2$，有
+$$
+ \begin{aligned}
+ C(T_{n+m})&amp;\le C(T_n)C(T_m),\\
+ \Lambda_q(a)&amp;:=\lim_{n\to\infty}\frac1n\log_P\mathcal P_{n,q}
+          =\inf_{n\ge1}\frac1n\log_P C(T_n)\\
+ &amp;=\inf_{n\ge1}\frac1n\log_P\left[
+  (2^{2q+1}+1)(1+\lceil n\lg(P)/q\rceil)^{q-1}\mathcal P_{n,q}\right].
+ \end{aligned}                                                      \tag{3}
+$$
+这里 $\Lambda_q(a)$ 随底数 $P$ 变化。右侧末式使有限长度上界不必先寻找行权才能转入渐近指数。
+
+**证明。** 固定前 $n$ 个字母，取余数代表元 $r=Z_n\in[0,P^n)$。由递推恒有
+$$
+      Z_{n+m}=r+P^n(B+A Z&#x27;_m)\bmod P^{n+m},
+$$
+其中 $A$ 是单位，$A,B$ 依赖前缀，$Z_m&#x27;$ 独立。二进中 $A=3^{-K_n}$，三进中 $A=2^{-n-G_n}$。三进前缀可有多个对应相同 $r$。
+
+记 $\pi_n,\pi_m$ 为可用的最优行权，均可取在各自模型支撑上。频率写成 $s+P^m i$，$0\le s&lt;P^m$。对输入 $X$ 写 $X^{r,A,B}(z)=X_{r+P^n(B+Az)}$。固定 $s$ 后，关于 $i$ 的输出是 $T_n$ 作用于
+$$
+    \mathrm e_{n+m}(sr)\,
+    \mathbb E\big[\mathrm e_m(sB)(T_m X^{r,A,B})(As)\mid Z_n=r\big].
+$$
+先用 $\pi_n$，对条件均值用 Jensen，再求和于 $s$。给定前缀，$s\mapsto As$ 为置换，再用 $\pi_m$。所得行权正是先按 $\pi_n$ 取 $r$，再按原条件分布取 $A,B$，最后按 $\pi_m$ 取 $z$，输出输入坐标 $r+P^n(B+Az)$ 的概率。由此得到次可乘性。对数的次可加性给出 $C(T_n)$ 的指数，由 (1) 的多项式差再得到另两式。
+
+**与同奇重字表的接口。** 对长 $l$、奇重 $k$ 的任意子集，用 $F(z)=\sum_w \epsilon_w \exp(2\pi\mathrm i z B(w))$，$|\epsilon_w|\le1$。二进取 $n=l$，三进取 $n=k$。记
+$$
+ \Delta=\alpha k-l,\quad H(a)=-p\lg a-(1-p)\lg b,\quad
+ \gamma(a)=p\lg(a/b).
+$$
+对任意实数平移 $\xi$、固定 $\epsilon&gt;0$，有
+$$
+ \left(P^{-n}\sum_{t\bmod P^n}|F(\xi+t/P^n)|^q\right)^{1/q}
+    \ll_{\epsilon,a,q} 2^{H(a)l-\gamma(a)\Delta}
+                      P^{(\Lambda_q(a)-1+\epsilon)n/q}.            \tag{4}
+$$
+二进由 $B(w)\equiv-3^k X_l$ 及单字概率 $a^k b^{l-k}$ 直接得到。三进把字从右向左读，几何间隔为各个 1 右侧直至下一个 1 或字尾之间的零数，$B(w)\equiv2^{l-1}Y_k$。左头剩余零数由总长确定，故不同字给不同间隔列。
+这些列的概率至少为 $a^k b^{l-k}$。即使几列投到相同余数，在该余数的总复系数乘以单字概率后，其模仍至多 $\mu_k$。这证明 (4)。$k=0$ 直接按单字处理。积分于平移即得全圆版本。
+
+## 3　真谱的下界来自实数方向与模方向同时对齐
+
+以下限制偏置为
+$$
+ \begin{array}{c|c}
+          P=2 &amp;0&lt;a\le p,\quad a\ne1/2\\
+          P=3 &amp;p\le a&lt;1 .
+ \end{array}                                                       \tag{5}
+$$
+取 $\gamma_0=1/2$ 若 $a\ne p$，取 $\gamma_0=1$ 若 $a=p$。注意 $\gamma_0$ 与 (4) 的 $\gamma(a)$ 无关。
+
+对 $1\le r\le2$，记 $r&#x27;=r/(r-1)$，$r=1$ 时指无穷。定义
+$$
+  \beta_r=\frac1r+\log_P\|\omega\|_{r&#x27;},\qquad
+  A_{n,r}(K)=\max_{\substack{T\subset\mathcal U_n\\ |T|\le K}}
+                    \left(\sum_{t\in T}|\phi_n(t)|^r\right)^{1/r}.
+$$
+特别地
+$$
+\begin{array}{c|cc}
+ &amp;\beta_1&amp;\beta_2\\ \hline
+ 2&amp;\log_2(2\max(a,b))&amp;\tfrac12\log_2(2(a^2+b^2))\\
+ 3&amp;\log_3(3a)&amp;\tfrac12\log_3(3a/(2-a)).
+\end{array}
+$$
+二进由非均匀性知 $\beta_r&gt;0$，三进因 $\|\omega\|_{r&#x27;}\ge a\ge p&gt;1/\sqrt3$ 亦然。
+
+**定理 3。** 在 (5) 下，$1\le K\le|\mathcal U_n|$ 时
+$$
+ \boxed{\displaystyle
+  A_{n,r}(K)\gg_{a,r}(1+n)^{-\gamma_0/(r\beta_r)} K^{\beta_r}.}       \tag{6}
+$$
+在 $K^{\beta_r}\ge C_{a,r}(1+n)^{\gamma_0}$ 时，还有更强的
+$$
+     A_{n,r}(K)\gg_{a,r}
+       (1+n-\log_P K)^{-\gamma_0}K^{\beta_r}.                      \tag{7}
+$$
+
+### 3.1　两种完全相同的切分恒等式
+
+令 $n=N+m$。前 $N$ 个字母给一个整数 $R_N$ 和一个非负实数 $V_N$。本节 $Y_N$ 的实数提升用其定义中的有理数和。取
+$$
+ \begin{array}{c|cc}
+        &amp;R_N&amp;V_N\\ \hline
+  P=2&amp;K_N&amp;B_N/2^N\\
+  P=3&amp;N+G_N&amp;2^{N+G_N}Y_N/3^N .
+ \end{array}
+$$
+记 $\sigma=-1$ 对二进，$\sigma=1$ 对三进。对独立尾部 $Z&#x27;_m$ 有
+$$
+       \sigma\,\frac{Q^{R_N}Z_n}{P^n}
+         \equiv\frac{\sigma Z&#x27;_m+V_N}{P^m}\pmod1.                 \tag{8}
+$$
+二进由 $2^N X&#x27;_m\equiv3^{K_N}X_n+B_N\bmod2^{N+m}$。三进直接分开 $Y_n=Y_N+3^N2^{-N-G_N}Y&#x27;_m$，其中 $2^{N+G_N}Y_N$ 为整数，因此实数等式可降到上述同余。这里 $R_N$ 的选择只消掉前段的乘法，后段完整保留。
+
+### 3.2　一个实数约束所需的概率
+
+存在常数 $C,c&gt;0$，及长度 $\le C\sqrt N$ 的整数区间 $\mathcal R_N$，使充分大的 $N$ 满足
+$$
+ \Pr(R_N\in\mathcal R_N,\ V_N\le C)\ge c N^{1/2-\gamma_0}.          \tag{9}
+$$
+从而有某个 $h\in\mathcal R_N$ 满足 $\Pr(R_N=h,V_N\le C)\gg N^{-\gamma_0}$。
+
+**证明。** 把前段字母倒序，令 $W_j$ 为前 $j$ 个增量之和，$W_0=0$，增量分别取
+$$
+                  \alpha w_i-1,\qquad 1+g_i-\alpha .
+$$
+二进中 $V_N\le\tfrac12\sum_{j&lt;N}2^{W_j}$，三进中 $V_N=\tfrac23\sum_{j&lt;N}2^{W_j}$。末式可逐项看 $2^{N+G_N-i-G_{i+1}}3^{i-N}$。两种增量的期望分别为 $\alpha a-1$ 和 $1/a-\alpha$。在严格负漂移情形，实数级数几乎处处收敛，取足够大的 $C$ 使 $V_N\le C$ 的概率至少 $3/4$。再对 $R_N$ 用方差界取覆盖概率至少 $3/4$ 的区间即可。
+
+临界 $a=p$ 时增量均值为零，方差有限且正。先取固定 $0&lt;c_1&lt;c_2$，由中心极限定理，$-c_2\sqrt N\le W_N\le-c_1\sqrt N$ 的概率有正常数下界。对一列这样的增量，写 $W_N=-H$，$M=\max_{j\le N}W_j$。向后看所有严格后缀纪录点 $j$，即 $W_j&gt;\max_{i&gt;j}W_i$。它们的区间
+$$
+                     [\max_{i&gt;j}W_i,W_j)
+$$
+两两不交，合起来覆盖 $[W_N,M)$，每段长至多 1，因为两种增量都不小于 $-1$。
+其中至少 $H$ 个区间与 $[M-H,M)$ 相交，在每个这样的 $j$ 后切开，循环重排后的所有部分和均不大于零。先走原来的后段用纪录点条件，绕回原前段则用 $M-H-W_j\le0$。独立同分布在循环重排下不变，故在上述末值区间内且 $\max_{j\le N}W_j\le0$ 的概率至少 $c_3/\sqrt N$。
+
+还需保证实数和可以被固定常数截断。记 $M_j=\max_{i\le j}W_i$。下面给出两条初等界，对反号的增量也适用：
+$$
+ \begin{aligned}
+  \Pr(M_j\le x)&amp;\ll(1+x)/\sqrt{1+j}\quad(x\ge0),\\
+  \Pr(M_j\le0,\ -d-1&lt;W_j\le-d)&amp;\ll(1+d)(1+j)^{-3/2}\quad(d\ge0).
+ \end{aligned}                                                      \tag{10}
+$$
+第一条只需看 $j\ge1$ 且 $x\le L=\sqrt j$。从零出发，首次严格越出 $[-L,x]$ 停止，记时刻为 $\tau$。固定 $L$ 时，一段连续严格正步可强迫退出，故停时均值有限。任意给定越界前的历史和所越端点，越界量的前两阶矩一致有界，因为增量有界或只有一侧为几何尾。由停时的均值等式，越下端的概率至多 $(x+O(1))/L$。再用 $\mathbb E W_\tau^2=\operatorname{Var}(W_1)\mathbb E\tau$，得 $\mathbb E\tau\ll (1+x)L$。两式也可先停在 $\tau\wedge m$，用未越界时的有界性和越界量的二阶矩通过极限。越下端或到 $j$ 未退出的概率之和给出第一条。
+
+第二条把步数近等分成三段。首段要求最大值不超过 0。末段倒序并取反号，要求其最大值不超过 $d+1$，因为各部分和为 $W_{j-u}-W_j$。固定这两段，中段之和须落入一个长 1 的区间。其概率 $\ll(1+j)^{-1/2}$，因二项分布和负二项分布的最大点概率都有此界。也可对两种整数增量的特征函数作反演，单步模长在 $[-\pi,\pi]$ 上至多 $e^{-c t^2}$，只需把二进增量先平移和除以 $\alpha$。三段独立，用第一条即得第二条。
+
+在第 $j$ 日按 $-W_j$ 的整数部分 $d$ 求和，再对其余增量用第一条，
+$$
+ \begin{aligned}
+ \mathbb E\left[{\bf1}_{M_N\le0}\sum_{j&lt;N}2^{W_j}\right]
+ &amp;\ll \sum_{j&lt;N}\sum_{d\ge0}
+ \frac{2^{-d}(1+d)^2}{(1+j)^{3/2}\sqrt{1+N-j}}
+ \ll N^{-1/2}.
+ \end{aligned}
+$$
+末步在 $N/2$ 处分开。取足够大的 $C$，Markov 不等式使 $V_N&gt;C$ 至多耗去前述概率的一半。末值 $W_N$ 分别等于 $\alpha R_N-N$ 和 $R_N-\alpha N$，这就给出 (9)。
+
+### 3.3　反向传回本原层
+
+本节证明一条不依赖漂移的纤维估计。记 $h_\ell(t)=|\phi_\ell(t)|^r$，$t$ 为本原频率。对非负函数令
+$$
+    (D h_\ell)(s)=\sum_{t\equiv s\bmod P^{\ell-1}}h_\ell(t),\qquad
+    (R_i h)(s)=h(Q^{-i}s).
+$$
+$D$ 与所有 $R_i$ 相容。存在两个由 $R_i$ 构成的概率平均 $L,J$ 及 $\lambda&gt;1$，使
+$$
+                  \lambda L h_{\ell-1}\le J D h_\ell,\qquad\ell\ge2.
+                                                                    \tag{11}
+$$
+准确地说，二进需 $a\ne1/2$，三进只需 $3a^2&gt;1+b^2$，(5) 保证这一点。
+
+**二进。** 对 $s$ 的两个提升 $t$ 有
+$$
+   \phi_\ell(t)=b\phi_{\ell-1}(s)
+           +a\mathrm e_\ell(-3^{-1}t)\phi_{\ell-1}(3^{-1}s).
+$$
+两个提升使第二项恰好变号。对这两个值作归一化 Fourier 变换，Hausdorff–Young 给出其 $r$ 次平均的 $r$ 次根至少是右边两个系数的 $\ell^{r&#x27;}$ 范数。这里用的有限群形式直接由 $L^1\to\ell^\infty$ 和 $L^2\to\ell^2$ 插值得到。再用以 $b^{r&#x27;},a^{r&#x27;}$ 为权的 $r&#x27;$ 次均值控制 $r$ 次均值，可取
+$$
+ \lambda=2\|(b,a)\|_{r&#x27;}^r,\quad
+ L=\frac{b^{r&#x27;}R_0+a^{r&#x27;}R_1}{b^{r&#x27;}+a^{r&#x27;}},\qquad J=R_0 .
+$$
+
+**三进。** 由几何分布的无记忆性有
+$$
+   \phi_\ell(t)=a\mathrm e_\ell(t)\phi_{\ell-1}(t/2)+b\phi_\ell(t/2).
+$$
+分母 2 均指模逆。再代入一次，得
+$$
+ \phi_\ell(t)-b^2\phi_\ell(t/4)
+   =a\mathrm e_\ell(t)\phi_{\ell-1}(s/2)
+        +ab\mathrm e_\ell(t/2)\phi_{\ell-1}(s/4),\quad t\equiv s\bmod3^{\ell-1}.
+$$
+右边随三个提升分别乘上不同的非平凡角色。用同样的 Hausdorff–Young 及幂平均，左边用 $|u-b^2v|^r\le(1+b^2)^{r-1}(|u|^r+b^2|v|^r)$，得到
+$$
+ \lambda=3\left(\frac{a\|(1,b)\|_{r&#x27;}}{1+b^2}\right)^r,\qquad
+ L=\frac{R_1+b^{r&#x27;}R_2}{1+b^{r&#x27;}},\qquad
+ J=\frac{R_0+b^2R_2}{1+b^2}.
+$$
+两组表达式在 $r=1$ 按右极限取值。三进中
+$$
+ \lambda^{1/r}\ge (3/2)^{1/r-1/2}\frac{\sqrt3 a}{\sqrt{1+b^2}}&gt;1 .
+$$
+
+**迭代。** 由 (11) 各算子相容且为正，
+$$
+             \lambda^j L^j h_{n-j}\le J^j D^j h_n .
+$$
+给定第 $n-j$ 层的任一本原集合 $T$，把上式求和于
+$\bigcup_{u=\ell_0 j}^{(\ell_0+1)j} Q^u T$，其中二进 $\ell_0=0$，三进 $\ell_0=1$。左边每一种重排都覆盖 $T$。右边每一种重排至多用 $(j+1)P^j|T|$ 个坐标。将这些坐标分成至多 $j+1$ 组，得
+$$
+          \sum_{t\in T}|\phi_{n-j}(t)|^r
+             \le (j+1)\lambda^{-j} A_{n,r}(P^j|T|)^r .             \tag{12}
+$$
+特别地，只要所选 $0&lt;|t|&lt;J_0$ 模 $P^n$ 互异，$2J_0\le|\mathcal U_n|$，$u$ 为任意单位，就有
+$$
+ \sum_{0&lt;|t|&lt;J_0}|\phi_n(ut)|^r\ll_{a,r} A_{n,r}(2J_0)^r .          \tag{13}
+$$
+确实，按 $P$ 赋值 $j$ 分组，每组降到第 $n-j$ 层的本原频率至多用 $2J_0/P^j$ 项，且 $\sum (j+1)\lambda^{-j}&lt;\infty$。这一步避免了从许多相邻层中只取到某一层的结论。
+
+### 3.4　利用全尾分布，而不限于最重的字
+
+令 $L_0=P^m$，$J_0=\lfloor L_0/(8(C+2))\rfloor$，其中 $C$ 来自 (9)。令
+$$
+    K_J(z)=J^{-1}\left|\sum_{0\le d&lt;J}\exp(2\pi\mathrm i dz)\right|^2 .
+$$
+它在 $\|z\|\le1/(4J)$ 上至少为 $c_0J$，Fourier 系数为 $(1-|t|/J)_+$。取 (9) 后选定的 $h$，定义
+$$
+    F(y)=\mathbb E K_{J_0}\left(
+             \frac{\sigma Q^h Z_n}{P^n}-\frac{\sigma y}{P^m}\right),
+                           \qquad y\bmod P^m .
+$$
+由 (8) 和独立性，限制到 $R_N=h,\ V_N\le C,\ Z&#x27;_m=y$ 即得
+$$
+               F(y)\gg N^{-\gamma_0} L_0\mu_m(y)
+$$
+对所有足够大的 $m,N$ 同时成立。因 $2J_0&lt;L_0$，核中不同频率落入不同余类。
+对 $F$ 用 $\ell^r\to L^{r&#x27;}$ 形式的 Hausdorff–Young，再用 (13)，得
+$$
+ \begin{aligned}
+ 1+O_{a,r}(A_{n,r}(2J_0))
+ &amp;\ge \|F\|_{L^{r&#x27;}(\mathbb Z/P^m)}
+ \gg N^{-\gamma_0} L_0^{1/r}\|\mu_m\|_{r&#x27;}\\
+ &amp;\ge N^{-\gamma_0} L_0^{\beta_r}.
+ \end{aligned}                                                       \tag{14}
+$$
+这里最后一个不等式就右端所列表达式而言。因为把单字概率按余数归并只会增大 $\ell^{r&#x27;}$ 范数，有 $\|\mu_m\|_{r&#x27;}\ge\|\omega\|_{r&#x27;}^m$。$r=1$ 时可直接取 $F$ 最大项。
+
+取 $m=\min(\lfloor\log_P K\rfloor,n-N_0)$，其中 $N_0$ 充分大且固定。于是 $P^m\asymp K$，$N\asymp 1+n-\log_P K$，(14) 的右端超过足够大的常数时得 (7)。对于较小 $K$，先在 $K_0\asymp(1+n)^{\gamma_0/\beta_r}$ 处取得 $A_{n,r}(K_0)\gg1$。利用 $A_{n,r}(K)/K^{1/r}$ 单调不增和 $\beta_r&lt;1/r$ 即得 (6)。有限个小 $n$ 可调整常数。首层真谱在本原频率不全为零，二进由 $a\ne1/2$，三进由 $Y_1$ 支撑在单位类。再由 (11) 得任意一层亦然。
+
+## 4　每一层的本原矩有显式多项式下界
+
+**定理 4。** 在 (5) 下，对任何固定 $1&lt;q&lt;\infty$ 实际有
+$$
+      \boxed{\displaystyle S_{n,q}\gg_{a,q}
+                      n^{\,1/2-\gamma_0(q-1)/\beta_1}.}          \tag{15}
+$$
+并且 $\max_{t\in\mathcal U_n}|\phi_n(t)|\gg n^{-\gamma_0/\beta_1}$。与直接从 (6) 取最大项相比，(15) 还保留了约 $\sqrt n$ 个可能的调制指数。
+
+**证明。** 取
+$$
+ m=\left\lceil \frac{\gamma_0}{\beta_1}\log_P n\right\rceil+C_1,
+       \qquad N=n-m,\qquad L_0=P^m,\quad
+       J_0=\lfloor L_0/(8(C+2))\rfloor .
+$$
+$C_1$ 是充分大的固定正整数。令 $y$ 为最重字的末段余数，有 $\mu_m(y)\ge\|\omega\|_\infty^m$。对第 3.4 节中 $F(y)$ 的定义，$h$ 取整个 $\mathcal R_N$ 并求和。(8) 和 (9) 给出
+$$
+    \sum_{h\in\mathcal R_N} F_h(y)
+       \gg N^{1/2-\gamma_0}P^{m\beta_1}.
+$$
+调大 $C_1$，右侧超过 $|\mathcal R_N|+c\sqrt n$。扣掉零频，得到
+$$
+       \sum_{h\in\mathcal R_N}\sum_{0&lt;|t|&lt;J_0}
+                       |\phi_n(Q^h t)|\gg\sqrt n .                 \tag{16}
+$$
+这里区间可取在非负整数中。
+
+写 $t=P^j Q^d u$，$\gcd(u,PQ)=1$，$u$ 可为负。
+固定 $j,d$，$(h,u)\mapsto Q^{h+d}u\bmod P^{n-j}$ 单射。若两对同余，消去较小的 $Q$ 幂后，两边绝对值至多 $Q^{O(\sqrt n)}J_0=P^{o(n)}$，故实际相等。再看 $Q$ 的赋值即得 $h$ 相同，$u$ 也相同。这是使用整个平方根宽区间仍能避免重数的原因。
+
+对所有 $q\ge1$，令 $\zeta=\max(a,b)$（二进）或 $\zeta=a/(1+b)$（三进）。有
+$$
+       \| \phi_{\ell-1}\|_{\ell^q(\mathcal U_{\ell-1})}
+           \le (P^{1/q}\zeta)^{-1}
+                         \| \phi_\ell\|_{\ell^q(\mathcal U_\ell)} . \tag{17}
+$$
+二进把两个提升相加或相减，取较大分支，再对两次的模用 Jensen。三进从
+$a\mathrm e_\ell(t)\phi_{\ell-1}(t/2)=\phi_\ell(t)-b\phi_\ell(t/2)$ 取范数即可。两种情况均有 $P\zeta&gt;1$。
+
+按 $j,d$ 分组用 Hölder、单射和 (17)，(16) 的左边至多
+$$
+ \begin{aligned}
+ &amp;\ll \sum_{j,d\ge0}(\sqrt n J_0 P^{-j}Q^{-d})^{1-1/q}
+              (P^{1/q}\zeta)^{-j} S_{n,q}^{1/q}\\
+ &amp;\ll_{a,q} (\sqrt n J_0)^{1-1/q} S_{n,q}^{1/q}.
+ \end{aligned}
+$$
+$j$ 的级数公比为 $(P\zeta)^{-1}$，$d$ 的公比为 $Q^{-(1-1/q)}$。这给 (15)。最大项已由 (6) 给出。
+
+**例如**，三进 $a=81/128$ 时有 $S_{n,3}\gg n^{-1.214}$ 和 $S_{n,4}\gg n^{-2.071}$。二进 $a=.6162784$ 时有 $S_{n,3}\gg n^{-2.816}$ 和 $S_{n,4}\gg n^{-4.473}$。都是未扭曲真谱、逐层的结论。三进和二进的 $n$ 分别按几何间隔个数和奇偶位数计。
+
+## 5　删去尖峰后再用四次矩
+
+取 $3\le q&lt;4$，令 $u=1/q-1/4&gt;0$。若用四次 Hölder 直接给几乎整个本原层的 $q$ 次和取次指数上界，所需的剩余四次和必须满足
+$$
+              \sum_{t\notin E_n} |\phi_n(t)|^4
+                       \le P^{-4u n+o(n)} .                        \tag{18}
+$$
+这里及以下求和均在本原层上。取 $1\le r\le2$，
+$$
+             d=\tfrac1r-\tfrac14,\qquad \beta=\beta_r .
+$$
+
+**定理 5。** 若 $0&lt;\beta&lt;d-u$，令 $|E_n|\le P^{\delta n+o(n)}$。则 (18) 要求
+$$
+ \delta\ge\frac{ur\beta}{d-\beta}.
+                                                                    \tag{19}
+$$
+若另有全本原层 $S_{n,4}\le P^{\epsilon n+o(n)}$，还要求
+$$
+             \delta\ge
+             \frac{u\beta}{d(d-\beta)}-\frac{\epsilon}{4d}.          \tag{20}
+$$
+
+**证明。** 取 $K=\lfloor P^{xn}\rfloor$，$0&lt;x&lt;u/(d-\beta)&lt;1$。由 (6)，最大的 $K$ 项的 $r$ 范数至少 $P^{\beta xn-O(\log n)}$。其中未删部分由 (18) 控制在 $P^{(dx-u)n+o(n)}$，严格更小。
+因此被删部分的 $r$ 范数也至少 $P^{\beta xn-O(\log n)}$，而按 $|\phi|\le1$ 至多 $P^{\delta n/r+o(n)}$，如知全层四次上界也至多 $P^{(d\delta+\epsilon/4)n+o(n)}$。让 $x$ 从左趋近 $u/(d-\beta)$，即得两式。
+
+**不依赖 $\beta&lt;d-u$ 的删项结论。** 任意给定 $|E_n|=\exp(o(n))$，对每个固定的有限 $q\ge1$，余下的 $q$ 次和至少为 $\exp(-o(n))$。确实，选 $K=\exp(o(n))$，使 $K^{\beta_1}(1+n)^{-\gamma_0/\beta_1}$ 远大于 $|E_n|+1$。(6) 给出余下至少一组至多 $K$ 项的绝对值和超过 1，Hölder 即得。这表明只剥离次指数多本原频率仍不足以得到余谱的指数衰减。
+
+**数值。** 对三进 $a=81/128,\ q=3$，$r=1$ 的 (19) 给 $\delta&gt;.29202$。取三进第 25 层及首次下降稿 (D7)的 $u_T=1.0006823580631$，有 $\epsilon=\log_3 u_T&lt;.000620898$。用 $r=2$ 的 (20) 得
+$$
+                         \boxed{\ \delta&gt;.49444\ }.                \tag{21}
+$$
+本次没有重新生成所引第 25 层大表。(19) 不依赖该表。
+
+## 6　任意固定组数的下界
+
+只删尖峰是一种特殊分组。现在允许组的选择依赖整个谱，甚至允许预先精确知道每组的真四次和。把本原频率分成 $B$ 个非空组 $E_i$，令
+$$
+          U_B=\sum_{i=1}^B |E_i|^{1-q/4}
+                         \left(\sum_{t\in E_i}|\phi_n(t)|^4\right)^{q/4}.
+$$
+
+**定理 6。** 仍令 $0&lt;\beta&lt;d-u$，定义
+$$
+ h=1-q/4,\qquad \lambda=h\beta/d,\qquad
+ \rho=\frac{(d-u)(d-\beta)}{u\beta}&gt;1,\qquad
+ c_B=\left(\frac{\rho^{B-1}}{h}+\frac1\lambda
+                          \sum_{j=0}^{B-2}\rho^j\right)^{-1}.
+$$
+则对任何这种分组，
+$$
+         \boxed{\displaystyle \log_P U_B\ge
+               c_B n-O_{a,q,r}(\log(2+n)+\log(2+B)).}             \tag{22}
+$$
+特别地，若希望 $U_B\le n^{O(1)}$，则必须有
+$$
+               B\ge \frac{\log n-\log\log n}{\log\rho}-O(1).
+$$
+若希望 $U_B\le P^{o(n)}$，则 $B$ 必须趋于无穷。
+
+**证明。** 依组大小升序排列，置 $L_i=|E_i|$。对最多 $K$ 项的任意子集，其在第 $i$ 组内的 $r$ 范数由 Hölder 至多为
+$$
+                   U_B^{1/q}\min(K,L_i)^d L_i^{-u}.
+$$
+因此 (6) 给出
+$$
+            K^\beta\ll (1+n)^{\gamma_0/(r\beta)}
+                  B\, U_B^{1/q}\max_i\min(K,L_i)^d L_i^{-u}.
+                                                                    \tag{23}
+$$
+取 $K=1$，得到 $h\log_P L_1\le V$，其中
+$V=\log_P U_B+C(\log(2+n)+\log(2+B))$，$C$ 取足够大的常数。
+
+对 $2\le j\le B$，取 $K=\lfloor L_{j-1}^{1-u/d}L_j^{u/d}\rfloor$。则 (23) 中 $i&lt;j$ 的部分至多 $L_{j-1}^{d-u}$，$i\ge j$ 的部分至多 $K^dL_j^{-u}\le L_{j-1}^{d-u}$。下取整使左侧至多损失常数。移项得
+$$
+        \log_P L_j\le \rho\log_P L_{j-1}+ V/\lambda.
+$$
+故 $\log_P L_B\le V/c_B$，而 $L_B\ge|\mathcal U_n|/B$。整理即为 (22)。多项式结论只需看 $B\le n$，此时由 $c_B\asymp\rho^{-B}$ 得到。
+
+$0&lt;\beta&lt;d-u$ 的范围包含下面的参数组。若 $\beta&gt;d-u$，直接对全层使用 (6) 及 Hölder 就得到真 $q$ 次和的正指数下界。等号时 (22) 的证明仍可用 $\rho=1$，此时 $c_B^{-1}=1/h+(B-1)/\lambda$。
+
+### 6.1　与当前参数对照
+
+取 $q=3$，有理数复算给出下表中的严格下界。指数按每层的底数 $P$ 计算。
+
+|模型|$r$|$\beta_r$ 下界|$c_2$ 下界|$c_3$ 下界|$c_4$ 下界|$c_5$ 下界|
+|---|---:|---:|---:|---:|---:|---:|
+|二进 $.6162784$|1|$.3016541319$|$.01738934$|$.00144151$|$.00012108$|$.00001018$|
+|三进 $81/128$|1|$.5834917249$|$.07006162$|$.02650695$|$.01095687$|$.00468391$|
+|三进 $81/128$|2|$.1494046047$|$.08278349$|$.04355406$|$.02658759$|$.01743936$|
+
+三进第三行还有 $c_{15}&gt;.00067398$，已大于 $\log_3(1.0006823580631)$。这只是分组 Hölder 代价，不能当作实际三次和的下界。脚本对正数的二进对数作 88 位有向平方取位，对 $\beta_r$ 取下端。因为 $\rho$ 关于 $\beta_r$ 递减，$\lambda$ 递增，此方向给 $c_B$ 下界。
+
+    python -I -B rtfd-dif-price.py
+
+## 7　对原问题的影响
+
+* 第 2 节的正向传递适用于任意相位，包括任意删项和平移。它说明从无权上界到概率行权只损失多项式，因而对渐近指数没有额外障碍。若已知一个短核的优质专用行权，直接用原来的 $C(T_n)$ 上界更好。
+* 第 3–6 节针对未扭曲的真本原谱。二进和三进都出现了同一个实数约束。在占多项式概率的前缀上，频率只须乘一个固定素数幂，就能把整张短尾表保留在一个有界平移内。这个现象同时出现在任意多种尺度，故单纯删去少量频率或有限次重新分组仍不能把真四次上界无损转为三次上界。
+* 由此不能断言同奇重字表的真三次矩有指数增长。也不妨碍把四次矩作为更精细的插值端点，或保留跨组配对、相位及递推。上述必要条件尚未把有限时限首次下降和真轨增长的现有数值进一步提高。
+
+### rtfd-dif-price.py
+
+```python
+&quot;&quot;&quot;Rational checks for the rank and fourth-moment partition obstructions.&quot;&quot;&quot;
+from fractions import Fraction as F
+assert __debug__
+
+def log2(x):
+    x=F(x)
+    assert x&gt;0
+    k=x.numerator.bit_length()-x.denominator.bit_length()
+    if x&lt;F(2)**k:k-=1
+    if x==F(2)**k:return F(k),F(k)
+    d=1&lt;&lt;260
+    y=x*F(2)**(-k)*d
+    a,b=y//1,-((-y)//1)
+    for _ in range(88):
+        k*=2
+        a,b=a*a//d,-((-b*b)//d)
+        if a&gt;=2*d:
+            a,b=a//2,(b+1)//2
+            k+=1
+        else:assert b&lt;2*d
+    return F(k,1&lt;&lt;88),F(k+1,1&lt;&lt;88)
+def logp(P,u):
+    a,b=log2(u)
+    c,d=log2(P)
+    assert a&gt;=0
+    return a/d,b/c
+def show(x,up=False):
+    y=x*10**10
+    t=-((-y)//1) if up else y//1
+    return str(t//10**10)+&#x27;.&#x27;+str(t%10**10).zfill(10)
+def check(P,a,r,u=None):
+    a=F(a)
+    q=F(3)
+    if r==1:
+        low,high=logp(P,P*a)
+    else:
+        assert r==2
+        e=a*a+(1-a)**2 if P==2 else a/(2-a)
+        low,high=(t/2 for t in logp(P,P*e))
+    d=F(1,r)-F(1,4)
+    A=1/q-F(1,4)
+    h=1-q/4
+    assert 0&lt;low&lt;=high&lt;d-A
+    # Lower beta gives the weakest obstruction and the largest rho.
+    beta=low
+    rho=(d-A)*(d-beta)/(A*beta)
+    lam=h*beta/d
+    erase=A*r*beta/(d-beta)
+    print(&#x27;base&#x27;,P,&#x27;bias&#x27;,a,&#x27;r&#x27;,r,&#x27;beta&#x27;,show(low),show(high,1),
+          &#x27;rhoUpper&#x27;,show(rho,1),&#x27;eraseLower&#x27;,show(erase))
+    if u:
+        power=logp(P,F(u))[1]
+        erase2=A*beta/(d*(d-beta))-power/(4*d)
+        print(&#x27;M4 input exponentUpper&#x27;,show(power,1),&#x27;eraseLower&#x27;,show(erase2))
+    rate=h
+    for j in range(1,16):
+        if j in (1,2,3,4,5,8,10,12,15):
+            print(&#x27;    B&#x27;,j,&#x27;lower&#x27;,show(rate))
+        if j==2 and P==3 and r==2:
+            assert rate&gt;F(&#x27;.08278&#x27;) and erase2&gt;F(&#x27;.49444&#x27;)
+        rate=1/(rho/rate+1/lam)
+    if r==1:
+        print(&#x27;polynomial exponents (upper)&#x27;,*[show(F(q0-1,2)/low-F(1,2),1)
+                                                   for q0 in (3,4)])
+    print()
+if __name__==&#x27;__main__&#x27;:
+    assert F(&#x27;.6162784&#x27;)*log2(3)[1]&lt;1&lt;F(81,128)*log2(3)[0]
+    for r in [1,2]:
+        check(2,&#x27;.6162784&#x27;,r)
+        check(3,F(81,128),r,&#x27;1.0006823580631&#x27;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">新阶段稿，只限制指定的四次分组方法，不能当作真实三次和的指数下界；未否定直接三次矩估计。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · fourier-moments · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-collision-sums-independent-delay-verification/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-collision-sums-independent-delay-verification/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:27:25Z">2026-12-28T08:27:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8aa64ce51cc71f682ba5142df1066098c7489bd4244840fcf0d4a7e4a70f916d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

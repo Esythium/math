@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late-Peak Audit and Long-Day Rise Costs · Esythium</title>
+<meta name="description" content="Current 复核任意晚峰 (Q) 与原门槛 .0685801。利用长日单独不等式及切线核加强，在 D≥0 时给8h生存指数 .9313717 与深度系数 .341，任意晚峰的阈值 .0686281 及相应严格计数界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-late-peak-audit-and-long-day-rise-cost/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Late-Peak Audit and Long-Day Rise Costs</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:27:25Z">2026-12-28T08:27:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核任意晚峰 (Q) 与原门槛 .0685801。利用长日单独不等式及切线核加强，在 D≥0 时给8h生存指数 .9313717 与深度系数 .341，任意晚峰的阈值 .0686281 及相应严格计数界。</p>
+<h2>Assumptions</h2><p class="plain">快捷 Collatz 延拓到整数的任意长2^h平移区间，四轮矩和投影、乙组逐坐标方向权与非角色驻点增强为输入；晚峰部分 D≤10^{-7}h。</p>
+<h2>Basis and argument</h2><p class="plain"># 对任意晚峰的复核及长日升幅的利用
+
+核查对象是全轨访问稿的复核 §10。原式 (Q) 连同原门槛 $.0685801$ 通过复核。下文另给一次加强，使用切线核验稿 §3 的乙组及其所需驻点加强。新步骤是在两日混合之后另看长日单独的不等式，给出下一轮大块宽度的下界。全部标量由 rtflc-cost.py 复算。矩表、含有限素处的子空间定理、原稿 §§1、4 的分段矩和投影界作为输入，本稿没有重做大表。
+
+## 1　结论与参数
+
+以 $T$ 为延拓到整数的快捷 Collatz 映射，$K_t$ 为前 $t$ 日的奇步数，$\alpha=\lg 3,\ p=1/\alpha,\ S_t=\alpha K_t-t$。任取整数 $z$ 及正整数 $h$，在 $[z,z+2^h)$ 中数整数起点。令
+$$
+ \mathcal N(D)=\#\{x : \min_{0\le i\le 8h}S_i\ge-D\},\quad
+ \mathcal A(D,q)=\#\{x : \exists n\ge h,\ S_n\ge qh,\
+                  \min_{0\le i\le n}S_i\ge-D\}.
+$$
+以下两行分别成立。
+
+|版本|$b_0$|$\gamma$|$r_1$|$P_{\max}$|
+|---|---:|---:|---:|---:|
+|原稿|.9314197|.335|.9314198|.0685801|
+|本稿加强|.9313717|.341|.9313718|.0686281|
+
+$$
+ \begin{aligned}
+  \mathcal N(D)&amp;\ll 2^{b_0 h+\gamma D} &amp;&amp; (D\ge0),\\
+  \mathcal A(D,.06848)&amp;\ll 2^{r_1h} &amp;&amp; (0\le D\le10^{-7}h),\\
+  \mathcal A(D,P-10^{-6})&amp;\ll 2^{(1-P-5\cdot10^{-8})h}
+       &amp;&amp;(0\le D\le10^{-7}h,\ 0\le P\le P_{\max}).
+ \end{aligned}                                                   \tag{1}
+$$
+各行常数对 $z,h,D,P$ 一致。加强版的第一式在大深度时斜率稍大，可与原式并取最小值。第二、三式的峰日可无上界。隐常数未有效化。
+
+## 2　计数口径与四轮费用
+
+沿原稿 §§4–7 记号，这里重述用到的步骤和易错点。若有反例，取 $h\to\infty$ 的子列，$d=\lim D/h$。第一式只需 $d\le.205$，更大时平凡。峰日 $n\ge8h$ 的并集只花第一式一次。其余峰日可固定一个，花 $O(h)$ 个选择。对可变 $P$ 再取收敛子列，所有下界比较均有统一严格余量。计最大组的 $\lg$ 基数除以 $h$ 的极限为 $r$。
+
+第 $j$ 轮起点为 $T_j$，上轮长日为 $L_j$，初始 $T_0=L_0=0$。记
+$$
+ a_j=\lim(S_{T_j}+D)/h,\quad c_j=\lim(S_{L_j}+D)/h,\quad
+ \beta_j=\lim(L_j-T_j)/h .
+$$
+前缀长 $H_0=h$，以后 $H_j=h+\lceil S_{T_j}\rceil+3$，比例为 $1-d+a_j$。固定日期和奇重后
+$$
+ 2^{-S_t}T^tx-x=\tfrac13\sum_{i&lt;t,\ T^ix\ {\rm odd}}2^{-S_i}.
+$$
+原组在目标日的像宽至多 $2^{S_t}(2^h+t2^D/3)$，单像的原像数至多 $1+t2^D/3$。每次从原组平移，重数费仅一次 $d$，初轮不扣。允许 $S_t&lt;0$。所有切口、最低日及其奇重可分组固定。为控制全段峰值，另记所需子段的一个最高日及奇重。每固定 $J$ 只花 $h^{O_J(1)}$ 组，先取充分大反例再令 $J$ 增大，沿子列让有限多个归一化总量收敛。没有要求各个小段都跨 $J$ 收敛。
+
+大块为 $[T_j,L_j)$，余下前缀均分 $J^2$ 块再各于最低日切开。令 $l_i,\Delta_i$ 为各小段长度及净高，$d_i=\Delta_i/l_i$。中等上升段指 $0&lt;d_i\le.025$，其余小段长度之和除以 $h$ 的极限为 $\nu_j$。短日只对正变化小段用四次矩，长日只对 $d_i&gt;.025$ 用四次矩，其他均用三次矩。对应边际概率分别是 $3/8,1/2$，投影宽度 $l_i+\Delta_i$，两日自前缀末起的长度等于边际加权宽度向下取整。大块的边际为 $1/2$，用原稿 §5.2 的条件概率调节。未终止时大块宽度至多 $(.25+o(1))h$，其余宽度至少 $(.545-o(1))h$，故调节量小于 $3/8$。只要前缀位于受控段，两末段长度即与 $h$ 同阶。两日时长各不超过 $(1+\alpha/2)H_j$，四轮至多 $4(1+\alpha/2)1.01h+O(1)&lt;8h$。
+
+记三次矩偏置 $z_A,z_B,z_C$ 的价格为 $A,B_*,C$，斜率 $G=G(z_A)$、$G(z_B)$、$F=G(z_C)$，其中 $G(x)=p\lg(x/(1-x))$。令 $H(x)=-p\lg x-(1-p)\lg(1-x)$。取三进四次矩输入 $\omega=1.0006823580631$，
+$$
+ T_*=H(81/128)-1/4+p\lg(\omega)/4,\qquad V_*=G(81/128)-p\lg(\omega)/4 .
+$$
+以原稿 §§5.3–5.4 的定义
+$$
+\begin{aligned}
+ \rho&amp;=3A/2,\qquad X=B_*+(3A+C)/8,\quad s=(3A+C)/8+G-G(z_B),\\
+ Y&amp;=T_*+3A/8,\quad t=V_*-G+(1-\rho)/4,\quad d_*=(Y-X)/(s+t),\\
+ R&amp;=Y-td_*,\quad \lambda=t/(s+t),\quad v=\lambda F,\quad u=G-v,\quad L=R-C-A/2 .
+\end{aligned}
+$$
+两版本均取 $\kappa=.0012$。非中等小段在两日的单价都至多 $R-\kappa$，负段用 $C_{\rm old}(.6016)$，下降系数 $G-G(.6016)-(1-\rho)/3&gt;0$。中等小段在短、长日的单价为 $Y-td_i,X+sd_i$，混合后为 $R$。大块下降费至多 $a_j/3$。故定义
+$$
+ \Xi_0=R-r+Gd,\qquad
+ \Xi_j=R-r+(1-R)d-L\beta_j+
+     (R+F+(1-\rho)/3)a_j+(\rho/3+G-F)c_j\quad(j\ge1)
+$$
+后，每完成一轮必有
+$$
+ E_{j+1}=u a_{j+1}+v c_{j+1}+\kappa\nu_j\le\Xi_j.               \tag{2}
+$$
+终点高度的非负性在求上界前应单独确认。对 $\mathcal N$ 始终成立，对 $\mathcal A$ 见 §4。
+
+## 3　保留长日的升幅
+
+原稿采用的粗下界是 $8\beta_{j+1}\ge1-d+a_j-\beta_j-\nu_j$。其实记
+$$
+ m_j=1-d+a_j-\beta_j-\nu_j,\qquad
+ W_j=\lim h^{-1}\sum_{0&lt;d_i\le.025}\Delta_i ,
+$$
+则有精确关系 $8\beta_{j+1}=m_j+W_j$，因为两日长度仅差中等小段宽度的八分之一加 $O(1)$。长日单独使用时，共用末段与延长末段的斜率分别为 $G,F$，故终点费是 $(G-F)a_{j+1}+F c_{j+1}$，前者的系数为负。中等段价格是 $R+s(d_i-d_*)$。于是
+$$
+ (G-F)a_{j+1}+F c_{j+1}+\kappa\nu_j
+    \le\Xi_j+s(W_j-d_*m_j).
+$$
+已完成轮次上 $0\le a_{j+1}\le\Xi_j/u$，$c_{j+1}\ge0$，故
+$$
+ 8\beta_{j+1}\ \ge\
+  (1+d_*)m_j-\frac{1+(F-G)/u}{s}\Xi_j.                           \tag{3}
+$$
+不要求每段都上升到斜率 $d_*$，也没有单独丢弃 $(G-F)a_{j+1}$。
+
+加强版取乙组
+$$
+ (z_A,z_B,z_C)=(.60928,.61817541,.6162678),\qquad
+ (A,B_*,C)=(.619505813804561,.619183398244289,.619149880695098).
+$$
+直接把已证的价格上端点作为可用价格，以下恒等式均对这组有理数定义。计算得
+$$
+ \begin{gathered}
+ .931434579&lt;R&lt;.931434580,\quad G&lt;.404408,\quad
+ u&gt;.282529,\quad v&gt;.121878,\quad \lambda&gt;.282,\\
+ .009227&lt;d_*&lt;.009228,\quad L&gt;.00253179,\quad
+ K_0=4.9065&gt;\max\left(\frac{R+F+(1-\rho)/3}{u},\frac{\rho/3+G-F}{v}\right),\\
+ K=4.908&gt;K_0+\frac{L}{8s}\left(1+\frac{F-G}{u}\right),\qquad
+ 8K_0\kappa&gt;L(1+d_*)&gt;L_1=.00255515 .
+ \end{gathered}
+$$
+按定义和 (2)，
+$$
+ \Xi_{j+1}\le R-r+(1-R)d+K_0(\Xi_j-\kappa\nu_j)-L\beta_{j+1}.
+$$
+代入 (3)，$\nu_j$ 的系数非正。用 $1-d+a_0-\beta_0=1$、其后 $1-d+a_j-\beta_j\ge.87-d$，得到
+$$
+ \Xi_{j+1}\le R-r+(1-R)d+K\Xi_j-\tfrac{L_1}8
+   \begin{cases}1&amp;j=0,\\ .87-d&amp;j=1,2.\end{cases}                   \tag{4}
+$$
+只有在本轮已完成、$\Xi_j\ge0$ 时才向上舍入 $K$。若 $r\ge b_0+\gamma d$，逐轮上界 $\Xi_j\le e_j+f_jd$ 如下。
+
+|$j$|$e_j$|$f_j$|
+|---|---:|---:|
+|0|.00006288|.063408|
+|1|.00005210129|.038771885|
+|2|.00004072056882|−.08182277367|
+|3|−.00001513601073144|−.67370135842236|
+
+前三行在 $0\le d\le.205$ 均给 $c_{j+1}&lt;.11,\ a_{j+1}&lt;d+.001$。又 $8\beta_{j+1}\le1.025(1-d+a_j-\beta_j)$，故 $\beta_{j+1}&lt;.13$。这排除了各次终止。第四轮与 (2) 矛盾，证明加强版第一式。原版按粗下界即得原稿 §7.2 之表，脚本也复算了该表。两表给出的是 **$\Xi_j$ 本身** 的上界，算第 $j$ 行时只用已经完成的 $j$ 轮，这是下一步避免循环的关键。
+
+## 4　越过峰日和轮内最高点
+
+先设 $S_n\ge.06848h,\ h\le n&lt;8h,\ r\ge r_1$。此时 $r_1&gt;b_0+\gamma d$。若 $n-T_j\ge1.499h$，本轮前缀完整位于峰前。写 $U_j$ 为全部正变化小段的总升幅除以 $h$ 的极限，包含 $d_i&gt;.025$ 的段。取下列常数。
+
+|版本|$a_j&lt;A_0$|$c_j&lt;C_0$|$\Xi_j&lt;M$|$B_0$|$t_0$|$U&#x27;$|$U&#x27;&#x27;$|$q_0$|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|原稿|.00022|.00049|.000059|.00107|1.5006|.022|.00942|.0113|
+|加强|.00023|.00052|.000063|.001066|1.5007|.025|.00983|.0123|
+
+前三列由此前轮次给出。短日单独用时，所有正小段用四次矩，故
+$$
+ tU_j+Ga_{j+1}\le\Xi_j+(Y-R)(1-d+a_j-\beta_j)&lt;B_0.
+$$
+此处 $a_{j+1}$ 可以为负。短日相对用半个日历长度的超出量，正小段至多
+$$
+ \tfrac38(l_i+\Delta_i)-l_i/2
+ \le \left(\tfrac38-\frac1{8(\alpha-1)}\right)\Delta_i&lt;.162\Delta_i .
+$$
+大块给 $(c_j-a_j)/2$，负小段没有正贡献。故相对本轮起点的两日时长满足
+$$
+ N_s/h\le t_0+.162U_j+o(1),\qquad N_l/h\le t_0+U_j/2+o(1).
+$$
+若短日在峰前则 $a_{j+1}\ge0$，否则由每日最多下降 1 及峰高超过 $t_0-1.499$，仍有 $a_{j+1}\ge-.162U_j$。由此
+$$
+ U_j\le B_0/(t-.162G)&lt;U&#x27;.
+$$
+长日最多比峰晚 $(t_0+U&#x27;/2-1.499+o(1))h$，两版本分别小于 $.013h,.015h$。因此从前缀至长日整段都仍满足 $S_i\ge-D$。两端非负后 $U_j&lt;B_0/t&lt;U&#x27;&#x27;$，且可用 (2)。这一步对峰高超过 $.015h$ 也成立。
+
+对已完成的轮次，以下所称高度为 $(S_i+D)/h$ 的极限。小段区域高度至多 $C_0+U&#x27;&#x27;$，因为任一小段长 $O(h/J^2)+O(1)$。前置大块已由上轮覆盖。共用末段任意内日 $t&#x27;$，把末段自前缀末至 $t&#x27;$ 的偏置改成 $z$，价格 $C_z\le A$。从该点以后保留原偏置。两日各自都能作这项更改，按原权混合后内日高度至多
+$$
+ C_0+U&#x27;&#x27;+\frac{M}{G(z)-G}.                                       \tag{5}
+$$
+延长末段只在长日出现。仅在短日至所选内日这段改用 $z&#x27;$，相应上界为
+$$
+ A_0+\frac{M/\lambda+.13(C_{z&#x27;}-C)_+}{G(z&#x27;)-F}.                   \tag{6}
+$$
+这里用的是同一组内日奇重条件。固定后一段频率的低位后，前段扫过平移整网，分段矩照原稿 §1 适用。若某一段长度为零，直接删段。取各区间首次最高日分组后，上述上界就控制全段，不需要对所有日期同时施加不同偏置的矩界。
+
+* 原版取 $z=z&#x27;=.621$，用普通十六位核的严格价格，参数 $.29$、半径 $.1295$。有 $C_z&lt;A$、$C_z-C&lt;.00039$、$G(z)-G&gt;.05028$、$G(z)-F&gt;.02353$、$\lambda&gt;.293$。
+* 加强版在 (5) 取 $z=z_B$，$B_*&lt;A,\ G(z_B)-G&gt;.0341$。在 (6) 只需 $z&#x27;=.635$ 的普通价格 $C_{\rm old}$，有 $C_{z&#x27;}-C&lt;.00312,\ G(z&#x27;)-F&gt;.0728$。
+
+两式在对应版本都小于 $q_0$。若四轮均按此法完成，则 $\Xi_3&lt;0$ 与 (2) 矛盾。
+
+## 5　剩下的两类日期
+
+**末尾一整段。** 若 $n-T_j&lt;h$，则 $0\le n-h&lt;T_j$，即使 $n&lt;T_j$ 也如此。已完成轮次覆盖 $[0,T_j]$，故 $n-h$ 日高度至多 $q_0$。固定该日奇重和平移，补齐到整周期损失至多 $q_0$，原像另损失 $d$。利用任意 $2^h$ 个连续整数的前 $h$ 位奇偶字恰各一次，得到
+$$
+ r\le q_0+d+H_2(\xi),\quad \xi&lt;p(1+.06848-q_0),
+$$
+其中 $H_2$ 为二元熵，原版 $\xi=.6669$、加强版 $\xi=.66635$，右侧依次小于 $.92937,.931$，均矛盾。
+
+**剩余时长在 $[h,1.499h)$。** 从 $T_j$ 平移，固定奇重后补到长 $2^h$ 组，费用至多 $A_0+d$。写 $n-T_j=h+\ell$，从新起点记 $S&#x27;$，令 $z_0=\lim S&#x27;_h/h\ge-A_0$，$z_f=\lim S&#x27;_{h+\ell}/h\ge .06848-A_0$。前 $h$ 位按上文切小段，$V$ 为净变化绝对值之和除以 $h$ 的极限。以下 $D_1,D_2$ 均为块内相对指数 1 的节省。
+
+前 $h$ 位直接按各段二元熵，上界展开于 $p$。二阶项由 $H_2&#x27;&#x27;\le-4/\ln2$ 和加权平方和给出
+$$
+ D_1\ge1-H_2(p)+G(p) z_0+2p^2V^2/\ln2
+       \ge .050+.488z_0+1.148V^2-.0001 .
+$$
+负 $z_0$ 处的舍入损失至多 $.001A_0$。若 $\ell/h\to0$，则 $z_0=z_f$，已足够。
+
+其余情形设 $w&#x27;=2\ell/(h+S&#x27;_h)$，因 $2\cdot.499&lt;1-A_0$，充分大时必在 $[0,1]$。对各小段独立以 $w&#x27;/2$ 入选，期望入选宽为 $\ell$，标准差 $O(h/J)+O_J(1)$。给此族三次矩总权 $2/3$，末段总权 $1/3$，故每个小段受矩控制的幂次恰为 $w&#x27;$。剩余 $1-w&#x27;$ 次方用字数，不可再少算。取 $z_1=5/8,z_2=2/3$，$H_1=H(z_1),\ G_i=G(z_i),\ C_i=C_{\rm old}(z_i)$。在极限中仍用 $w&#x27;$ 表其极限，三部分费用分别为
+$$
+ (1-w&#x27;)(H_1-G_1z_0),\qquad
+ w&#x27;[C_1-G_1z_0+(V-z_0)/6],\qquad
+ C_2 w&#x27;(1+z_0)/2-G_2(z_f-z_0) .
+$$
+其中所有下降的和为 $(V-z_0)/2$。三项相加后从 1 减去，得
+$$
+ D_2\ge1-H_1+G_2z_f+w&#x27;(H_1-C_1-C_2/2)
+       -[G_2-G_1+w&#x27;(C_2/2-1/6)]z_0-w&#x27; V/6 .
+$$
+第一个括号为正，方括号在 $(0,.318)$，故保守地扣 $.318A_0&lt;.0001$ 处理 $z_0&lt;0$，得到
+$$
+ D_2\ge .04993+.63092(.06848-A_0)-.318z_0-V/6-.0001 .
+$$
+若 $.488 z_0+1.148V^2\ge.02023$，则 $D_1\ge.07013$。否则 $q=.318/.488$ 给
+$$
+ D_2\ge.04993+.63092(.06848-A_0)-.0001
+       -.02023q-\frac1{144q\cdot1.148}.
+$$
+原版下界超过 $.07043093$，加强版超过 $.07042462$。上述各分支在扣 $A_0+10^{-7}$ 后都严格超过 $1-r_1$。至此证毕固定峰界。
+
+## 6　可变峰及参数传递
+
+若 $0\le P\le.03$，全程不低于 $-D$ 的必要条件 $S_h\ge-D$ 已给超过 $.049$ 的节省。若 $.03\le P\le.068481$，反例极限 $r\ge1-P-5\cdot10^{-8}$ 保证 $\Xi_0&lt;0$。初轮若 $n\ge1.499h$，峰高仍超过 $.015h$，可以完成该轮，立即矛盾。否则适用中间时长的计算，把 $.06848$ 换成 $P-10^{-6}$ 即可。减去 $P$ 后，各项节省下界在右端最小，那里已由 §5 确认。若 $P\ge.068481$，则固定峰界适用，并且
+$$
+ 1-P_{\max}-5\cdot10^{-8}=r_1+5\cdot10^{-8}.
+$$
+这就证明了 (1) 的全部断言。
+
+原版已经允许入口题取闭端点 $\beta=.068580$。加强版相应可取 $\beta=.068628$，此时 $2\beta/(1+\beta)=34314/267157$。对原稿 §§9、11 的参数接口，保留 $\lambda=5\cdot10^{-8}$ 时有 $b_0+16\gamma\lambda&lt;.931372$。改用 §11 的 $\lambda=10^{-11}$ 时有 $b_0+16\gamma\lambda&lt;.9313718$。另有 $8(\beta+5\cdot10^{-8})&lt;.55$。故对应替换迟到节省为 $.0686282$、最终的 $B$ 上界为 $.06862805$、(Q) 的参数上限为 $.0686281$，原有数值余量仍成立。这里仅核查接口，入口结论仍依赖该稿其余真实轨道及两层求和论证。
+
+复算命令为
+
+    py -3.11 -I -B -X utf8 rtflc-cost.py
+
+脚本使用已有的十六位区间运算及原切线输入，乙组直接读取本文列出的有理上界，无需重新生成变换和证书。
+
+### rtflc-cost.py
+
+```python
+&quot;&quot;&quot;Scalar checks for rt-first-late-check.md. No large transforms or --prove.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from pathlib import Path
+from runpy import run_path
+import sys
+assert __debug__ and len(sys.argv)==1
+f=run_path(str(Path(__file__).with_name(&quot;rtfd-tangent.py&quot;)))
+G,H,p,lg,oldC,I,price=(f[i] for i in &#x27;G H p lg oldC I price&#x27;.split())
+def q(s):return tuple(map(Q,s.split()))
+U=Q(&#x27;1.0006823580631&#x27;)
+assert (U-1)*U**24&gt;Q(&#x27;.000693620893261427&#x27;)
+T=H(Q(81,128))-Q(1,4)+p*lg(U)/4
+V=G(Q(81,128))-p*lg(U)/4
+D,eps,peak=q(&#x27;1e-7 5e-8 .06848&#x27;)
+def entropy(t):return -t*lg(t)-(1-t)*lg(1-t)
+
+def check(new):
+    if new:
+        # Use the already certified UPPER bounds as exact admissible prices.
+        a,b,c,A,B,C=q(&#x27;.60928 .61817541 .6162678 .619505813804561 .619183398244289 .619149880695098&#x27;)
+        A,B,C=map(I,(A,B,C))
+        Rlo,Rhi,Gu,K0,L0,K,L,gamma,b0,r1,Pmax=q(&#x27;.931434579 .931434580 .404408 4.9065 .00253179 4.908 .00255515 .341 .9313717 .9313718 .0686281&#x27;)
+        ha,hc,budget,uu,u0,time,cap,last=q(&#x27;.00023 .00052 .001066 .025 .00983 1.5007 .0123 .66635&#x27;)
+    else:
+        a,A=price(&#x27;.60791459&#x27;,&#x27;.6693428&#x27;,&#x27;.894628&#x27;)
+        b,B=price(&#x27;.61723298&#x27;,&#x27;.3615714&#x27;,&#x27;.363536&#x27;)
+        c,C=price(&#x27;.61489511&#x27;,&#x27;.57033445&#x27;,&#x27;.65606&#x27;)
+        Rlo,Rhi,Gu,K0,L0,K,L,gamma,b0,r1,Pmax=q(&#x27;.931477681 .931477682 .39919 5.04 .002421 5.04 .002421 .335 .9314197 .9314198 .0685801&#x27;)
+        ha,hc,budget,uu,u0,time,cap,last=q(&#x27;.00022 .00049 .00107 .022 .00942 1.5006 .0113 .6669&#x27;)
+    G0=G(a);F=G(c);rho=3*A/2
+    X=B+(3*A+C)/8;Y=T+3*A/8
+    s=(3*A+C)/8+G0-G(b)
+    t=V-G0+(1-rho)/4
+    d=(Y-X)/(s+t)
+    R=Y-t*d
+    w=t/(s+t)
+    v=w*F;u=G0-v
+    Lx=R-C-A/2
+    print(&#x27;new&#x27;,new,&#x27;R&#x27;,R,&#x27;G&#x27;,G0,&#x27;F&#x27;,F,&#x27;s&#x27;,s,&#x27;t&#x27;,t,&#x27;d&#x27;,d,&#x27;u&#x27;,u,&#x27;v&#x27;,v,&#x27;w&#x27;,w,&#x27;L&#x27;,Lx)
+    assert (V-G0).a&gt;0 and (A+G0).a&gt;1 and (F-G0).a&gt;0 and 0&lt;w.a&lt;=w.b&lt;1
+    assert 0&lt;d.a&lt;=d.b&lt;Q(&#x27;.025&#x27;) and s.a&gt;0 and t.a&gt;0 and u.a&gt;0 and v.a&gt;0
+    assert Rlo&lt;R.a&lt;=R.b&lt;Rhi and G0.b&lt;Gu and Lx.a&gt;L0
+    k=Q(&#x27;.0012&#x27;);y=Q(&#x27;.6016&#x27;)
+    assert (R-oldC(y)-A/2).a&gt;k and (G0-G(y)-(1-rho)/3).a&gt;0
+    assert (t*(Q(&#x27;.025&#x27;)-d)).a&gt;k
+    assert ((R+F+(1-rho)/3)/u).b&lt;K0 and ((rho/3+G0-F)/v).b&lt;K0
+    if new:
+        assert Q(&quot;.009227&quot;)&lt;d.a&lt;=d.b&lt;Q(&quot;.009228&quot;) and u.a&gt;Q(&quot;.282529&quot;) and v.a&gt;Q(&quot;.121878&quot;)
+        assert K0+(Lx*(1+(F-G0)/u)/(8*s)).b&lt;K
+        assert (Lx*(1+d)).a&gt;L
+    assert K0*k&gt;(Lx*(1+d)).b/8
+    assert Q(&#x27;1.025&#x27;)*Q(&#x27;1.01&#x27;)/8&lt;Q(&#x27;.13&#x27;)
+    assert Q(&#x27;.25&#x27;)/2&lt;Q(&#x27;.545&#x27;)*Q(&#x27;.375&#x27;)
+    assert 4*(1+lg(3).b/2)*Q(&#x27;1.01&#x27;)&lt;8
+    assert b0+Q(&#x27;.205&#x27;)*gamma&gt;1 and b0+gamma*D&lt;r1&lt;1-Pmax-eps
+    M=Q(&#x27;.000063&#x27; if new else &#x27;.000059&#x27;)
+    E=Rhi-b0;J=Gu-gamma
+    for j in range(4):
+        print(&#x27;Xi&#x27;,j, I(E), I(J))
+        if j==3:
+            assert E&lt;0 and J&lt;0
+            break
+        assert E+max(J,0)*D&lt;M
+        assert E+max(J,0)*Q(&#x27;.205&#x27;)&lt;v.a*Q(&#x27;.11&#x27;)
+        assert E&lt;u.a*Q(&#x27;.001&#x27;) and J&lt;u.a
+        E=Rhi-b0+K*E-L*(1 if j==0 else Q(&#x27;.87&#x27;))/8
+        J=1-Rlo-gamma+K*J+(0 if j==0 else L/8)
+    assert M/u.a&lt;ha and M/v.a&lt;hc
+    assert M+(Y-R).b*(1+ha)&lt;budget
+    assert Q(&#x27;1.5&#x27;)*(1+ha)+hc/2&lt;time
+    assert Q(&#x27;.375&#x27;)-Q(&#x27;.125&#x27;)/(lg(3).b-1)&lt;Q(&#x27;.162&#x27;)
+    assert (time-Q(&#x27;1.499&#x27;))&lt;Q(&#x27;.013&#x27;)
+    assert budget&lt;(t.a-Q(&#x27;.162&#x27;)*G0.b)*uu and budget&lt;t.a*u0
+    assert time+uu/2-Q(&#x27;1.499&#x27;)&lt;(Q(&#x27;.015&#x27;) if new else Q(&#x27;.013&#x27;))
+    if new:
+        assert (G(b)-G0).a&gt;Q(&#x27;.0341&#x27;) and B.b&lt;A.a
+        assert hc+u0+M/Q(&#x27;.0341&#x27;)&lt;cap
+        z=Q(&#x27;.635&#x27;)
+        assert (G(z)-F).a&gt;Q(&#x27;.0728&#x27;) and (oldC(z)-C).b&lt;Q(&#x27;.00312&#x27;) and w.a&gt;Q(&#x27;.282&#x27;)
+        assert ha+(M/Q(&#x27;.282&#x27;)+Q(&#x27;.00312&#x27;)*Q(&#x27;.13&#x27;))/Q(&#x27;.0728&#x27;)&lt;cap
+    else:
+        z=Q(&#x27;.621&#x27;);Cz=(f[&#x27;m&#x27;][&#x27;strict&#x27;])(z,&#x27;.29&#x27;,False,&#x27;.1295&#x27;)
+        assert Cz.b&lt;A.a and (G(z)-G0).a&gt;Q(&#x27;.05028&#x27;)
+        assert (G(z)-F).a&gt;Q(&#x27;.02353&#x27;) and (Cz-C).b&lt;Q(&#x27;.00039&#x27;) and Q(&#x27;.293&#x27;)&lt;w.a&lt;=w.b&lt;Q(&#x27;.294&#x27;)
+        assert hc+u0+M/Q(&#x27;.05028&#x27;)&lt;cap
+        assert ha+(M+Q(&#x27;.294&#x27;)*Q(&#x27;.00039&#x27;)*Q(&#x27;.13&#x27;))/(Q(&#x27;.293&#x27;)*Q(&#x27;.02353&#x27;))&lt;cap
+    assert (p*(1+peak-cap)).a&gt;last
+    fair=cap+D+entropy(last)
+    print(&#x27;last exponent&#x27;,fair)
+    assert fair.b&lt;(Q(&#x27;.931&#x27;) if new else Q(&#x27;.92937&#x27;))&lt;r1
+    z1,z2=Q(5,8),Q(2,3)
+    assert 1-entropy(p).b&gt;Q(&#x27;.050&#x27;) and Q(&#x27;.488&#x27;)&lt;G(p).a&lt;=G(p).b&lt;Q(&#x27;.489&#x27;)
+    ln2up=sum(Q(2,(2*j+1)*3**(2*j+1)) for j in range(15))+Q(3,3**31)
+    assert (2*p*p/ln2up).a&gt;Q(&#x27;1.148&#x27;)
+    assert 2*Q(&#x27;.499&#x27;)&lt;1-ha and Q(&#x27;.001&#x27;)*ha&lt;Q(&#x27;.0001&#x27;)
+    assert (1-H(z1)).a&gt;Q(&#x27;.04993&#x27;) and G(z2).a&gt;Q(&#x27;.63092&#x27;)
+    assert (H(z1)-oldC(z1)-oldC(z2)/2).a&gt;0
+    l=G(z2)-G(z1);m=l+oldC(z2)/2-Q(1,6)
+    assert 0&lt;l.a&lt;=l.b&lt;m.a&lt;=m.b&lt;Q(&#x27;.318&#x27;) and Q(&#x27;.318&#x27;)*ha&lt;Q(&#x27;.0001&#x27;)
+    rat=Q(&#x27;.318&#x27;)/Q(&#x27;.488&#x27;)
+    D1=Q(&#x27;.050&#x27;)+Q(&#x27;.02023&#x27;)-Q(&#x27;.0001&#x27;)
+    D2=Q(&#x27;.04993&#x27;)+Q(&#x27;.63092&#x27;)*(peak-ha)-Q(&#x27;.0001&#x27;)-rat*Q(&#x27;.02023&#x27;)-1/(144*rat*Q(&#x27;1.148&#x27;))
+    print(&#x27;medium saving&#x27;,I(D2))
+    assert D2&gt;Q(&#x27;.07042462&#x27; if new else &#x27;.07043093&#x27;)
+    assert min(D1,D2)-ha-D&gt;1-r1
+    assert Q(&#x27;.050&#x27;)+Q(&#x27;.488&#x27;)*(peak-ha)-Q(&#x27;.0001&#x27;)-ha-D&gt;1-r1
+    assert Q(&#x27;.050&#x27;)-Q(&#x27;.489&#x27;)*D&gt;Q(&#x27;.049&#x27;)
+    assert Rhi+Gu*D&lt;1-Q(&#x27;.068481&#x27;)-eps
+    beta=Pmax-Q(&#x27;.0000001&#x27;)
+    assert 8*(beta+eps)&lt;Q(&#x27;.55&#x27;)
+    assert b0+16*gamma*Q(&#x27;1e-11&#x27;)&lt;r1
+    print(&#x27;beta&#x27;,beta,2*beta/(1+beta))
+for new in (False,True):check(new)
+
+assert Q(&quot;.9313717&quot;)+16*Q(&quot;.341&quot;)*Q(&quot;5e-8&quot;)&lt;Q(&quot;.931372&quot;)
+
+print(&quot;PASS&quot;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">内部复核与新加强；8h 生存估计的大深度斜率稍大，可与原式取最小。晚峰时间无上界，计数常数未有效化。未重跑原始大表。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · first-descent · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-orbit-visit-audit-and-multi-round-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-all-orbit-visit-audit-and-multi-round-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-tangent-audit-and-coordinate-direction-weights/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-tangent-audit-and-coordinate-direction-weights/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-late-peaks-sparse-endpoints-and-label-compression/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-late-peaks-sparse-endpoints-and-label-compression/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-tangent-in-odd-count-direction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-tangent-in-odd-count-direction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-halves-convexity-and-noncharacter-moment-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-halves-convexity-and-noncharacter-moment-gap/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:27:25Z">2026-12-28T08:27:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1cfaead2758c3961471e4acaaf689972b5b99651c745b9826a0d3909e8e9a384</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
