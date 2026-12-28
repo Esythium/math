@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flexible-moment single-day observation and first-hitting times · Esythium</title>
+<meta name="description" content="Current 核查第 22 层 R*&lt;.932934891004899，证明任意整数平移区间由前缀指定某一天的单日计数 F1，允许锥亏且无先前高度限制；结合首次进入比较得到双侧计时及同一例外集上的全部中间门槛和下降前轨道控制 F9。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-flexible-moment-single-day-and-first-hitting-time/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Flexible-moment single-day observation and first-hitting times</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:54:52Z">2026-12-28T06:54:52Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">核查第 22 层 R*&lt;.932934891004899，证明任意整数平移区间由前缀指定某一天的单日计数 F1，允许锥亏且无先前高度限制；结合首次进入比较得到双侧计时及同一例外集上的全部中间门槛和下降前轨道控制 F9。</p>
+<h2>Assumptions</h2><p class="plain">本稿数值为第 22 层参数；任意平移、单日观测与允许负起点的整数计数适用各自条件。真实正整数到达时刻与坏点并集需另用首次进入比较及上冲范围。</p>
+<h2>Basis and argument</h2><p class="plain"># 任意升降投影的独立核验、单日观测与首次到达时刻
+
+核验按升降选取矩阶与投影长度式 (1)–(15)。沿用该稿 $\alpha=\lg3,\ p=1/\alpha,\ q=13/4$，$K_j$ 为前 $j$ 步奇重，$S_j=\alpha K_j-j$。本文的 $a,b,\rho,C,\gamma,C_T,\gamma_T,R_*$ 取该稿第 22 层参数。
+
+主要核验结论为 (14) 的严格上界
+$$
+                       R_*&lt;.932934891004899 .
+$$
+第 1–3 节同时给一个加强版。取任意 $R_1&gt;R_*$，可预先固定充分大的分段数 $B$。令 $h$ 为正整数，按被核稿的分组和选阶规则，由前 $h$ 位奇偶字确定一天
+$$
+   N(x)=h+\left\lfloor\sum_i\frac{l_i}{(1-1/q)q_i}\right\rfloor,
+    \qquad h+\lfloor13h/36\rfloor\le N(x)\le h+\lfloor4h/9\rfloor.
+$$
+对任意整数平移 $z$ 和实数 $D\ge0$，有
+$$
+ \boxed{\displaystyle
+ \#\{z\le x&lt;z+2^h : \ S_{N(x)}(x)\ge-D\}
+           \ll_{R_1}2^{R_1 h+\gamma(a)D}.}                       \tag{F1}
+$$
+这里允许整数 $x$ 为负，$N(x)$ 只看前缀。没有任何之前的高度限制。第 4 节给出真实迭代的解释，第 5–6 节在首次进入比较式的条件下把 (15) 中的迟到改成对实际到达时刻的双侧控制。
+
+## 1　加强的联合间距
+
+沿用被核稿的局部区间、频率 $\theta_{I_i}$ 和 $v_i=l_i+r_i$。对任意所选非空子集 $A$ 记
+$$
+ L_A(t)=\sum_{i\in A,\ b_i\le t}l_i,\qquad
+ P_A=\max\left(0,\max_{j\in A}\{L_A(b_j)-\alpha K_{b_j}\}\right).
+$$
+无需 $S_t$ 下界，被核稿 (5) 可以改为
+$$
+ 0&lt;|t|\le 2^{l(A)-P_A-\epsilon h}\ \Longrightarrow\
+       \max_{i\in A}2^{v_i}\|t\theta_{I_i}\|\ge1 .                 \tag{F2}
+$$
+若保留 $S_t\ge-O(1)$，则 $L_A(b_j)\le b_j$ 使 $P_A=O(1)$，这就涵盖原引理。
+
+**三处基。** 假设有任意大 $h$ 的反例。先保留选择段数与顺序固定的一列。写 $U_i=3^{K_{b_i}}u_i,\ V_i=U_i-t$，其中 $u_i$ 为最短代表。由于 $V_i$ 整除关系为 $2^{N-a_i}\mid V_i$，并且 $|U_i|\le2^{N+S_{b_i}-r_i}$，各坐标均为整数且大小至多 $2^{O(h)}$。允许个别 $U_i,V_i$ 为零。取包含无穷多反例的最小维有理子空间 $W$，维数为 $d$。此处按 $h$ 计数，无须假定向量两两不同。
+
+在 $W^*$ 上从右向左选 $U_i$ 的贪心基 $A_3$，从左向右选 $V_i$ 的贪心基 $A_2$。各自缺秩时仅缺一维，补 $t$ 即可。无穷处选 $t$ 和 $A_3$ 中的 $d-1$ 项。若 $|A_3|=d-1$ 全选。若 $|A_3|=d$，把 $t$ 展为该基的线性组合，删去系数非零的**最早**一项 $U_j$，仍为基。$t$ 是非零型，因为每个反例均有 $t\ne0$。三组基只涉及指标顺序及固定的 $W$。
+
+**秩的积分。** 对 $0&lt;y&lt;N$，令 $R_3(y)$ 为 $b_i&gt;y$ 的 $U_i$ 的秩，$R_2(y)$ 为 $a_i&lt;y$ 的 $V_i$ 的秩。忽略端点。模掉 $\mathbb Qt$，两批合起来张成商空间，因为每一指标至少出现一次。故秩之和至少 $d-1$。在所选区间内部，同一指标的两个型之差为 $t$，下界提高到 $d$。若删去了 $U_j$，则 **所有** $y&lt;b_j$ 也有这一提高，因为展开 $t$ 的全部非零项仍在 $b_i&gt;y$ 的这一批里。贪心保证各批的秩等于其内所取基元数。积分得
+$$
+ \sum_{i\in A_3} b_i+\sum_{i\in A_2}(N-a_i)
+ \ge N(d-1)+l(A)+
+ \begin{cases}b_j-L_A(b_j),&amp;\text{有删项},\\ 0,&amp;\text{无删项}.\end{cases}
+$$
+间隙部分只计一次。二处、三处线性型的对数贡献分别至多 $-\sum_{A_2}(N-a_i)$ 和 $-\sum_{A_3}(b_i+S_{b_i})$，补入的 $t$ 为整数，贡献非正。无穷处基中的每个 $U_i$ 又抵回 $N+S_{b_i}-r_i$。除 $\lg|t|-l(A)$ 与非正的 $-\sum_{A_\infty} r_i$ 外，剩余至多
+$$
+  -S_{b_j}-b_j+L_A(b_j)=L_A(b_j)-\alpha K_{b_j}\le P_A
+$$
+或无删项时的零。三处绝对值乘积因此至多 $2^{-\epsilon h}$。
+
+无穷处参数仍为整数。约去公因子 $g$ 时乘积除以 $(g|g|_2|g|_3)^d\ge1$。坐标变换在 $W$ 内是固定有理同构，所有三处选出的型在相应域内均满秩。若 $d=1$，约分后向量为 $\pm1$，非零型乘积不可能趋零。否则对无界高度用有限素处子空间定理，有界高度则直接按有限个方向分。两种情形都只剩有限个真子空间，违反最小维选择。这也处理了个别坐标在反例中反复为零时的降维。
+
+## 2　所有前缀同时舍入
+
+在被核稿 §4 的概率舍入中，每次只移动**最左的两个**分数坐标，沿 $l_i w_i+l_j w_j$ 不变的方向取两个端点，用保持当前位置为均值的概率选取。最后一个分数坐标独立按均值舍入。每步至少消去一个分数坐标，整数坐标永不改变。故边际概率仍为 $w_i$。任意给定前缀，当其中尚有两个分数坐标时该前缀总长度保持不变。此后它只可能再改变其中最后一个分数坐标，前缀误差始终至多 $m$。所以每个所得集合都满足
+$$
+ \left|L_A(b_j)-\sum_{i\le j}w_i l_i\right|\le m,\qquad
+ l(A)\le\ell+m+1,\qquad
+ P_A\le m+\sum_i l_i(-5/9-d_i)_+ .                             \tag{F3}
+$$
+最后一步用 $w_i\le4/9,\ 1+d_i=\alpha(K_{b_i}-K_{a_i})/l_i$。
+
+取样时按 (F2) 将总频率窗分成长度不大于 $2^{l(A)-P_A-\epsilon h}$ 的小窗，长度不足一时取单点。由次数界 $\deg F_i\le l_i2^{v_i}$，以各点为左端的盒内积分给 (9) 的损失至多
+$$
+ 2^{\sum_{i\in A}v_i+O_B(\lg h)}
+        \left(2^{-\ell}+2^{-l(A)+P_A+\epsilon h}\right).
+$$
+确实，因子 $G_i=|F_i|^{q_i}$ 一阶可微，Bernstein 加 Hölder 得
+$\int|G_i&#x27;|\le 2\pi q_i\deg(F_i)\int G_i$。各坐标点值上界相乘正是矩形盒上 $\prod_i(2^{v_i}G_i+|G_i&#x27;|)$ 的积分。同一小窗内的盒内部不交。没有对不同坐标的样本频率作独立性假设。由 (F3)，在 (12) 的 $m+o_B(h)$ 外至多多付
+$$
+                 (1-1/q)\sum_i l_i(-5/9-d_i)_+ .                 \tag{F4}
+$$
+这里对数中的 $m$ 可保留一份，因为两种窗长损失是取大值，非相加。空集因子为 1。
+
+## 3　极低奇重的小段足以补偿 (F4)
+
+对 $d&lt;-5/9$ 的段取 $q_i=q$，保留原权重与动态末段。此时 $r_i=0$。设 $x=p(1+d)\le4p/9$。由字总数，$\lg\|F_i\|_q\le l_i H_2(x)$。与原代价相比有
+$$
+ C(a)-\gamma(a)d-H_2(p(1+d))-
+             (1-1/q)(-5/9-d)&gt;.02 .                              \tag{F5}
+$$
+证明只需检查 $d=-5/9$。在 $0&lt;x\le4p/9$，$H_2&#x27;(x)=\lg((1-x)/x)&gt;1$，线性部分对 $x$ 的斜率 $\alpha(1-1/q-\gamma(a))&lt;1$。右端点的余量为 $.0225205\ldots$，$x=0$ 连续延拓。这便吸收了 (F4)。
+
+其余各段仍用被核稿的两条界。分组保存各小段真实出现的字，拼接时的非负核只在取绝对值之前放宽。起始区间平移只需把核的参数加 $z/2^N$，模 $2^N$ 的单射性仍成立。投影的分数次矩来自模 $128$ 的全向量界。更换偏置只改变 $D(a)$ 和概率，不改变核的有限不等式。固定奇重后统一置换频率，子表的指示与平移相位都可同时放进模不超过 1 的系数。三进四次矩则由非负碰撞计数控制，参见分层核验 §§1–3。
+
+先按前缀的奇重和最低点分组，下降段 $r_i=0$，上升段 $r_i=\Delta_i$。根据 $d_i$ 选各自的矩阶，才确定 $\ell$、末日和末段奇重。这一顺序没有使用未知末段表成本。最后一段只看模 $2^\ell$ 的完整周期，实际取 $2^{\ell-4}-1$ 个频率只损常数。广义 Hölder 中
+$(1-1/q)\Pr(i\in A)q_i=1$，所以对每段的单位成本可以分别取小。末段给
+$$
+ C(a)\ell-\gamma(a)(S_N-S_h)
+ \le \sum_i\rho l_i/q_i + \gamma(a)\sum_i\Delta_i+\gamma(a)D .
+$$
+其余各项即被核稿 (13) 两直线及下降段的常数 $\rho$，连同 (F5) 后总开销至多 $R_*h+\gamma(a)D+m+o_B(h)$。选择固定 $B$ 满足 $1/B&lt;R_1-R_*$，分组数仍为 $h^{O_B(1)}$。这证明 (F1)。不同 $R_1$ 可有不同的确定观测日规则，不主张同一条任意给定的规则均有效。
+## 4　数值与真实单日观测
+
+独立核验程序从七位核的 128 个整数出发。它按二进逆递推列出全部字的首余数并核验双射，直接按余数计 $D(a)$。先将正有理数移位到 $[1,2)$，对二进分母 $2^{400}$ 的包围区间反复平方，94 次二进取位都要求上下端给出同一位。其余运算用有理不等式。运行命令为
+
+    py -3.11 -I -B rtffc-verify.py
+
+第 22 层取 $u=1.001249$，上界输入 $.001281751984545$，所得
+$$
+ \begin{aligned}
+ .931880143757530&amp;&lt;\rho&lt;.931880143757531,\\
+ .003806172753055&amp;&lt;d_*&lt;.003806172753056,\\
+ .932934891004898&amp;&lt;R_*&lt;.932934891004899 .
+ \end{aligned}
+$$
+特别是 $0&lt;d_*&lt;\alpha-1$，交点落在允许斜率内。$R_*&gt;\rho$。脚本也核验 (F5) 和下文所用的常数不等式。没有再运行三进本原和的大计算或七位有限核的全部枚举。
+
+从 (F1) 转回真实迭代时，对任意 $x$，
+$$
+ T^N x=2^{S_N}x+E_N,\qquad 0\le E_N\le(3/2)^N-1 .
+$$
+上界由每步误差至多乘 $3/2$ 再加 $1/2$ 得出。$N\le13h/9$，故 $E_N\le2^{.845 h}$。当 $h=\lfloor\lg U\rfloor$，在 $U/2&lt;x\le U$ 只要 $T^{N(x)}x\ge U/2$ 即有 $S_{N(x)}\ge-2$。本区间长度不超过 $2^h$，(F1) 直接给出被核稿 (1)，也给出只检查这一个自适应日期的较强命题。它不等价于对任意预先指定的一天都有相同计数。
+
+## 5　首次进入和双侧时限
+
+以下部分另用首次进入稿 (6)的比较输入。该稿第 6 节列明所引用的 Tao 频率衰减。本文复核接入后的推演，不在这里重证外部频率引理。仅用第 1–4 节的结论无须这项输入。
+
+写
+$$
+ b_*&#x27;=.0670651089951,\quad R_1=.9329348910048992,\quad
+ \mu=1-\tfrac12\lg3,\quad A=\lg X,\quad L=\lfloor\lg R\rfloor .
+$$
+令 $\tau_R$ 为第一次不超过 $R$ 的步数。若 $\tau_R=\infty$，下列任一偏差条件均视为发生。对全部 $X\ge2,\ 1\le R\le X$，有
+$$
+ \boxed{\displaystyle
+ \Pr_{1\le x\le X}\left(
+ \tau_R&gt;479A\quad\text{或}\quad
+ \left|\tau_R-\frac{\lg(X/R)}{\mu}\right|&gt;
+                  1600\sqrt{A(1+\lg R)}
+ \right)\ll R^{-b_*&#x27;}.}                                        \tag{F6}
+$$
+概率对整数 $1,\ldots,\lfloor X\rfloor$ 均匀。证明分四步。
+
+**入口概率。** 对任意 $0&lt;b&#x27;&lt;1-R_*$ 及 $0&lt;\epsilon&lt;1$，若 $G\subset(U/2,U]$，则
+$$
+ \sup_X \Pr_{1\le x\le X}(\tau_U&lt;\infty,\ T^{\tau_U}x\in G)
+       \ll_{\epsilon,b&#x27;} (|G|/U+U^{-b&#x27;})^{1-\epsilon}.           \tag{F7}
+$$
+这就是上冲稿 (10)的推演，把该稿 (9) 换成此处 (F1) 给出的迟到界。为排除时限依赖，写出具体步骤。令 $\sigma=\max(|G|/U,U^{-b&#x27;})$，只考虑 $\sigma&lt;1/4$。若 $\sigma\ge U^{-(1-H_2(p))}$，直接用首次进入稿 (7)。否则取 $H=\lceil\sigma^{-\epsilon/12}\rceil$。在 $X&gt;U e^H$ 用其 (6) 降到 $X\le U e^H$，误差 $O_j(H^{1-j}+U^{-1})$，取 $j&gt;1+12/\epsilon$。此后至多 $O(H)$ 个二倍层，每层的时限取 $\lfloor1.5\lfloor\lg V\rfloor\rfloor=O_\epsilon(H)$，它覆盖所需全部动态观测日。总时限 $O_\epsilon(H^2)&lt;U/4$。逐层对首次延迟和底层目标用其 (8)，每层付至多 $O_\epsilon(H^4\sigma)$。总额 $O_\epsilon(H^5\sigma)\ll_\epsilon\sigma^{1-\epsilon}$。这就得 (F7)。取 $b&#x27;=1-R_1$ 可用。
+
+**壳的选择。** 仅需考虑充分大的 $L$。从 $(2^M,2^{M+1}]$ 出发。起点所在壳若 $M&lt;A-L$，全部占比 $O(2^{-L})$，可先略去。若 $x\le R$（包括 $M&lt;L$），则 $\tau_R=0$，在 $M\ge A-L$ 时 $\lg(X/R)\le L+1$，也符合 (F6)。其余 $M$ 至多 $L+2$ 种。对每种 $M$ 固定如下下降序列。
+$$
+ \delta=10^{-15},\quad\beta=.1,\qquad
+ d_r=\min(r-L+1,\ 1+\lfloor\delta r+\beta(r-L)\rfloor),
+       \quad t_r=\lfloor13r/9\rfloor.
+$$
+从壳 $r$ 的入口 $v$ 起，首次落到 $2^{r+1-d_r}$ 或以下时，必在壳 $r-d_r$，因为一步至多减半。未在 $t_r$ 步内达到该门槛的 $v$ 构成坏集合 $G_r$。只要 $v\in G_r$，在 (F1) 的动态终点就有 $T^{N(v)}v&gt;2^{r+1-d_r}$。由 $d_r\le1+(\beta+\delta)r$ 和第 4 节的加性误差，有 $S_{N(v)}\ge-d_r-1$。所以
+$$
+ |G_r|2^{-r}\ll 2^{-(1-R_1)r+.421(d_r+1)}
+       \ll 2^{-b_*&#x27; L-3\cdot10^{-16}r-.02(r-L)}.                \tag{F8}
+$$
+给定 $M$，后一壳的到达是整条轨道第一次进入该壳顶或以下。此前既没有错过该层，也没有从更低处返回。对 $M$ 以下任一所需壳，应用 (F7) 都不必知道此前时钟。初始壳中的起点也满足 $\tau_{2^{M+1}}=0$。取 $b&#x27;=1-R_1$ 和充分小的固定 $\epsilon$，使 $(1-\epsilon)(b_*&#x27;+3\cdot10^{-16})&gt;b_*&#x27;$。由 (F8) 对各壳求和，再乘以 $L+2$，仍为 $O(2^{-b_*&#x27; L})$。全部常数允许很大。
+
+未见坏集合时，按分壳计时第 6 节的推导，$r-L+\delta L/\beta$ 在最后一壳之前按至多 $1-\beta$ 的比率收缩。故 $\sum (r-L)\le(M-L)/\beta$，壳数至多 $1+(\ln(\beta/\delta)+\ln(M/L))/\beta$。因 $\ln(10^{14})&lt;33$，所有壳指数之和至多 $331M$，检查总步数至多 $(13/9)\cdot331M&lt;479M$。进入壳 $L-1$ 就已到达 $R$ 或以下。
+
+**高壳时钟。** 对序列中的 $r\ge4L$，在该整壳标出额外集合
+$$
+ D_r=\left\{v : \max_{j\le r}|K_j(v)-j/2|&gt;
+            \tfrac12\sqrt{r Z_r}\right\},\qquad Z_r=L+2\lg(A/r).
+$$
+长 $2^r$ 的壳内前 $r$ 位恰好各出现一次。对中心化公平位使用 $\cosh(t/2)\le e^{t^2/8}$，在首次超过阈值处截停指数超鞅，对两侧各取最优 $t$，得
+$$
+ |D_r|2^{-r}\le 2\exp(-Z_r/2)=2e^{-L/2}(r/A)^{1/\ln2}.
+$$
+此估计没有按 $j$ 另乘 $r$。高壳有 $r-d_r\le .925r$。因此每一序列内 $(r/A)^{(1-\epsilon)/\ln2}$ 之和有界。再用 (F7)，按各壳和至多 $L+2$ 个起始壳求和，遇到额外集合的概率仍为 $O(2^{-b_*&#x27; L})$。此处不要求实际入口在壳内均匀。
+
+**双侧偏差。** 在两种集合之外，设 $j_r$ 为高壳 $r$ 到指定下一壳的实际步数。若 $j_r\le r$，由起末值所属壳与乘法修正知 $|S_{j_r}+d_r|\le2$，从而
+$$
+ |j_r-d_r/\mu|\le(2+(\alpha/2)\sqrt{rZ_r})/\mu
+                                  \le 5\sqrt{rZ_r}.
+$$
+若 $j_r&gt;r$，则 $S_r\ge-d_r-1$，与未标出的字偏差合用给
+$(\mu-\beta-\delta)r\le2+(\alpha/2)\sqrt{rZ_r}$。又 $d_r/\mu&lt;r$，故
+$|j_r-d_r/\mu|\le13r/9\le12\sqrt{rZ_r}$。充分大 $L$ 时
+$Z_r\le L\sqrt{A/r}$，可由 $\ln x\le2(\sqrt x-1)$ 看出。于是
+$$
+ \sum_{r\ge4L\ {\rm 经历}}\sqrt{rZ_r}
+ \le\sqrt{AL}\sum_{r\ge4L\ {\rm 经历}}(r/A)^{1/4}
+ \le52\sqrt{AL}
+$$
+因为 $.925&lt;(51/52)^4$。
+
+所有高壳的下一壳顶部都严格高于 $R$，下一壳底部也高于 $R$，故 $\tau_R$ 在高壳全部走完之后。记进入的首个低壳为 $r&#x27;$，无高壳时取 $r&#x27;=M$。则 $L\le r&#x27;&lt;4L$。实际高壳总时长与 $(M-r&#x27;)/\mu$ 相差至多 $624\sqrt{AL}$。余下时长在 0 与 $479\min(A,4L)\le958\sqrt{AL}$ 之间。又
+$$
+ (A-\lg R)-4L\le M-r&#x27;\le(A-\lg R)+1.
+$$
+所以上侧偏差至多 $(624+958)\sqrt{AL}+1/\mu$，下侧至多 $624\sqrt{AL}+4L/\mu$。两者均符合 (F6)。全证用的是首次落点的比较式，不需要对落点和时钟的联合法则作额外假设。
+
+## 6　与坏点集合的并集
+
+给定 $a_0$ 和被核稿 (15) 中的 $E$，固定 $c&lt;\min(b_*&#x27;,a_0/(2-a_0))$ 且 $c&gt;0$。在 $c$ 与该上限之间另取 $s$。用三段上冲核验覆盖 $1.5\lfloor\lg U\rfloor$ 步，$s&lt;b_*&#x27;&lt;.070$。在 $(U/2,U]$ 的局部轨道下降前，迟到、冲过 $U^{1+s}$ 两项分别占比 $O(U^{-s})$。低于此峰值的坏点数 $O(U^{(1+s)(1-a_0)})$。给定时刻与落点，乘法修正控制给 $O(1+\lg U)$ 个可能起点，再对时刻求和得占比
+$$
+ O\big((1+\lg U)^2 U^{-a_0+s(1-a_0)}\big)=O(U^{-s}),
+$$
+因 $s&lt;a_0/(2-a_0)$。把这批局部坏入口按 $U=2^j R$ 用 (F7) 拉回，取充分小的 $\epsilon$ 使 $(1-\epsilon)s&gt;c$，对 $j\ge1$ 求和给 $O_c(R^{-c})$。这证明被核稿 (15) 所用接口。与 (F6) 直接取并集，便可在 (15) 用 (F6) 的任一计时失败事件替换 $\tau_R=\infty$。这部分依赖入口比较及所引的上冲估计。
+
+若不调用首次进入比较式，(F1) 与 (F8) 仍可按原像数方法第 6–7 节处理。给定到达壳 $r$ 的时刻和落点，原像数 $\ll(r+1)2^{M-r}$，高壳偏差集直接用壳内的整数计数，时刻再求和。最直接的结论是 $\tau_R&gt;479\lg X$ 者占比 $\ll (1+\lg X) R^{-b_*&#x27;}$。它没有 (F6) 的来源高度一致性。
+## 7　同一例外集同时控制整条下降前轨道和所有中间门槛
+
+第 5 节的证明还没有用完各壳提供的信息。取相同的例外集，仍有概率损失 $O(R^{-b_*&#x27;})$。在其余起点上，令 $W=\sqrt{A(1+\lg R)}$，则同时有
+$$
+ \boxed{\begin{aligned}
+ \sup_{R\le Y\le X}
+ \left|\tau_Y-\lg(X/Y)/\mu\right| &amp;\le1600 W,\\
+ \max_{0\le t\le\tau_R}
+ \left|\lg T^t x-(\lg X-\mu t)\right| &amp;\le950 W .
+ \end{aligned}}                                                   \tag{F9}
+$$
+尤其是所有中间门槛使用的都是最小门槛 $R$ 的误差尺度，不需要为每个中间门槛另作一次概率估计。
+
+**门槛。** 若 $x\le Y$，则 $\tau_Y=0$ 且 $\lg(X/Y)\le A-M\le L$。若在高壳 $r$ 的阶段内首次到达 $Y$ 或以下，入口值大于 $Y$ 且落点大于 $2^{r-d_r}$，即使在本阶段末步恰好越过两条阈值也如此。记 $d=r+1-\lg Y$，有 $0\le d\le d_r+1$。首次过 $Y$ 用时 $j\le j_r$，落点在 $(Y/2,Y]$，故 $|S_j+d|\le2$。若 $j\le r$，字偏差给 $|j-d/\mu|\le 5\sqrt{r Z_r}$。若 $j&gt;r$，前 $r$ 步仍未完成本阶段，并有 $d/\mu&lt;r$，同第 5 节得 $|j-d/\mu|\le12\sqrt{r Z_r}$。此前完整高壳与这一部分高壳合起来仍至多损失 $624W$，所计下降总高度为 $M+1-\lg Y$，与 $\lg(X/Y)$ 只差至多 $L+1$。若在低壳阶段才到达 $Y$，则高壳阶段走完后的目标差额 $\lg(X/Y)-(M-r&#x27;)$ 介于 $-1$ 与 $4L$ 之间，直接重复第 5 节的两侧估计。
+
+**轨道。** 每一完整或部分高壳阶段，从入口 $v$ 到不超过该阶段结束的任一天 $j$，若 $j\le r$，则
+$$
+ \left|\lg(T^j v/v)+\mu j\right|\le(\alpha/2)\sqrt{rZ_r}+1.
+$$
+其中 1 吸收了乘法修正。若 $j&gt;r$，则已证 $j\le13r/9\le12\sqrt{rZ_r}$。在未进 $[1,R]$ 前每步的中心化对数增量绝对值至多 $.8$，因为 $\alpha/2&lt;.8$，且奇步的修正为 $O(1/R)$。对已经走完的每个高壳，用两端所属壳和第 5 节的计时界得
+$$
+ \left|\lg(T^{j_r}v/v)+\mu j_r\right|
+        \le 1+12\mu\sqrt{rZ_r}\le 2.6\sqrt{rZ_r}
+$$
+（$L$ 充分大）。若当前时刻处于某个未走完的高壳中，以上两种情况均只需另付至多 $9.6\sqrt{rZ_r}\le9.6W$。于是高壳段内任意时刻的累计偏差至多 $(2.6\cdot52+9.6)W$。低壳用至多 $958W$ 步，偏差至多 $.8\cdot958W$。加上 $|\lg x-\lg X|\le L\le W$ 得 (F9)。这也是对实际轨道的控制，包含非纪录时刻。
+
+例如取任意 $1\le u\le\sqrt{\lg R}$，用更低的门槛 $2^{u^2}$ 代替 $R$，即知 (F9) 的两项若各把 $W$ 换成 $\sqrt{2A}\,u$，则任一失败的概率至多 $O(2^{-b_*&#x27;u^2})$。理由是降低门槛同时延长受控轨段并扩大门槛范围。
+
+### rtffc-verify.py
+
+```python
+&quot;&quot;&quot;Independent checks for rt-first-flex-check.md using exact rationals.&quot;&quot;&quot;
+from fractions import Fraction as F
+from pathlib import Path
+from math import factorial
+import ast
+assert __debug__
+w=next(ast.literal_eval(s[2:]) for s in Path(__file__).with_name(&quot;rgmy-check.py&quot;).read_text(encoding=&quot;utf-8-sig&quot;).splitlines() if s.startswith(&quot;A=[&quot;))
+assert len(w)==128 and min(w)&gt;0
+freq={}
+for word in range(128):
+    r=k=0
+    for i in reversed(range(7)):
+        j=word&gt;&gt;i&amp;1
+        r=((2*r-j)*pow(3,-j,128))%128
+        k+=j
+    assert r not in freq
+    freq[r]=k
+def lg(x):
+    x=F(x); assert x&gt;0
+    k=x.numerator.bit_length()-x.denominator.bit_length()
+    if x&lt;F(2)**k:k-=1
+    scale=2**400
+    y=x*scale/F(2)**k
+    a,b=y//1,-(-y//1)
+    for _ in range(94):
+        a,b=a*a//scale,-(-b*b//scale)
+        k*=2
+        if a&gt;=2*scale:
+            k+=1
+            a,b=a//2,(b+1)//2
+        else:assert b&lt;2*scale
+    return F(k,2**94),F(k+1,2**94)
+def low(x):return lg(x)[0]
+def high(x):return lg(x)[1]
+p,P=1/high(3),1/low(3)
+q=F(13,4)
+a,b,z=map(F,[&#x27;.613375&#x27;,&#x27;.617745&#x27;,F(81,128)])
+def costs(c):
+    m=c/(1-c)
+    g=p*low(m),P*high(m)
+    h=-high(1-c)-g[1],-low(1-c)-g[0]
+    d=sum(F(sum(w),w[i])*(c**j*(1-c)**(7-j))**2 for i,j in freq.items())
+    u=F(&#x27;1.014665&#x27;)*d
+    return [h[0]-1/q+low(u)/14,h[1]-1/q+high(u)/14],g,h
+def test(a,b,u,main=False):
+    A,ga,_=costs(a);B,gb,_=costs(b);_,gz,hz=costs(z)
+    r,R=[x/(1-1/q) for x in A]
+    t,T=hz[0]+(p*low(u)-1)/4,hz[1]+(P*high(u)-1)/4
+    v,V=gz[0]-P*high(u)/4,gz[1]-p*low(u)/4
+    assert 0&lt;ga[0]&lt;=ga[1]&lt;gb[0]&lt;=gb[1]&lt;v
+    assert ga[1]&lt;F(&#x27;.421&#x27;)
+    d=(t-B[1]+R*(F(1,4)-1/q))/(1/q+V-gb[0])
+    D=(T-B[0]+r*(F(1,4)-1/q))/(1/q+v-gb[1])
+    assert 0&lt;d&lt;=D&lt;low(3)-1
+    assert 1/q+ga[0]-gb[1]&gt;0
+    l=t+r/4-(V-ga[0])*D
+    h=T+R/4-(v-ga[1])*d
+    assert l&gt;R
+    if main:
+        assert F(&#x27;.931880143757530&#x27;)&lt;r&lt;=R&lt;F(&#x27;.931880143757531&#x27;)
+        assert F(&#x27;.003806172753055&#x27;)&lt;d&lt;=D&lt;F(&#x27;.003806172753056&#x27;)
+        assert F(&#x27;.932934891004898&#x27;)&lt;l&lt;=h&lt;F(&#x27;.932934891004899&#x27;)
+    # Entropy pays for the cumulative deficit.
+    x=4*P/9
+    assert x&lt;F(&#x27;.281&#x27;) and low(3)*(1-1/q-ga[0])&lt;1&lt;low((1-x)/x)
+    entropy=-x*low(x)-(1-x)*low(1-x)
+    excess=A[0]+ga[0]*5/9-entropy
+    assert excess&gt;F(&#x27;.02&#x27;)
+    print(&quot;rho, d, rate, margin&quot;, *map(float,(R,D,h,excess)))
+    return h
+u=F(&#x27;1.001249&#x27;)
+assert (u-1)*u**21&gt;F(&#x27;.001281751984545&#x27;)
+test(a,b,u,True)
+mu=1-high(3)/2
+b0=F(&#x27;.0670651089951&#x27;)
+R=F(&#x27;.9329348910048992&#x27;)
+delta,beta=F(&#x27;1e-15&#x27;),F(&#x27;.1&#x27;)
+assert 1-R-b0-F(&#x27;.421&#x27;)*delta&gt;F(&#x27;3e-16&#x27;)
+assert b0-F(&#x27;.421&#x27;)*beta&gt;F(&#x27;.02&#x27;)
+assert (high(3)-1)*13/9&lt;1-beta-delta
+assert 10**14&lt;sum(F(33**j,factorial(j)) for j in range(70))
+assert (1+33/beta)*F(13,9)&lt;479
+assert mu&gt;F(&#x27;.207&#x27;)
+assert (high(3)/2+F(&#x27;.02&#x27;))/(mu-beta-delta)*F(13,9)&lt;12
+assert 1-beta*F(3,4)&lt;F(51,52)**4
+assert 52*12+479*2+2/mu&lt;1600
+
+assert (high(3)-1)*13/9&lt;F(&quot;.845&quot;)
+assert 12*(1-low(3)/2)&lt;F(&quot;2.6&quot;)
+assert F(&quot;2.6&quot;)*52+F(&quot;9.6&quot;)+F(&quot;.8&quot;)*958+1&lt;950
+
+```</p>
+<h2>Limitations</h2><p class="plain">高维间距的首次适用长度仍无效；固定模型的第一层数值不同于已改进的第 25 层。全程控制只在共同好入口及所述下降前范围内。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · energy · exception-sets</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1909.03562" class="">https://arxiv.org/pdf/1909.03562 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-cone-deficit-and-logarithmic-time-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-cone-deficit-and-logarithmic-time-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ascent-three-segment-and-longer-window-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ascent-three-segment-and-longer-window-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:54:52Z">2026-12-28T06:54:52Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>6f96ed01acbe1aa99c7d43418666d346f0d9fa66cb8f6949dc4427a8611c45b6</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flexible first-descent moments and a twenty-fifth-layer refinement · Esythium</title>
+<meta name="description" content="Current 不预设中段峰值，用高维子空间定理统一选择投影、按升降选混合矩阶，得到持续高于 U/2 至 ⌊(13/9)lg U⌋ 的入口计数 O(U^.932935)，第 25 层输入改进至 O(U^.932832)，保留第 6 节与全程回避接口。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Flexible first-descent moments and a twenty-fifth-layer refinement</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:54:52Z">2026-12-28T06:54:52Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">不预设中段峰值，用高维子空间定理统一选择投影、按升降选混合矩阶，得到持续高于 U/2 至 ⌊(13/9)lg U⌋ 的入口计数 O(U^.932935)，第 25 层输入改进至 O(U^.932832)，保留第 6 节与全程回避接口。</p>
+<h2>Assumptions</h2><p class="plain">充分大 U，允许循环、任意中段峰值；高维有理 S 进子空间定理、七位二进核与三进本原频率和输入。第 25 层改进需单独的计算证书。</p>
+<h2>Basis and argument</h2><p class="plain"># 按升降选取矩阶与投影长度，不预设轨道峰值
+
+写 $T(x)=x/2$（偶数）或 $(3x+1)/2$（奇数），$\tau_R(x)=\inf\{t\ge0:T^t x\le R\}$，空集时为无穷。用 $\lg=\log_2,\ \alpha=\lg 3,\ p=1/\alpha$。
+
+**定理。** 对充分大的实数 $U$，有
+$$
+ \boxed{\ \#\{U/2&lt;x\le U : \tau_{U/2}(x)&gt;\lfloor(13/9)\lg U\rfloor\}
+                         \ll U^{.932935}.\ }                      \tag{1}
+$$
+这版常数用三进第 22 层的有限和。全篇允许假想逃逸、循环及任意高度的中段。常数来自非定量子空间定理，没有有效的起始长度。该结论只计数，不决定任一指定的轨道。
+
+先前的不等长配对利用末段完整二进周期，在前段用四次矩，按最低点混合二进、三进两种输入。这里的变化有三点。
+
+* 带有任意峰值的各个区间可同时取样。把无穷处的坐标基从 3 处的基中选出，即可支付各段最低点相对于起点的高度。这里要用高维子空间定理。
+* 把前缀切到每段的最低点在两端之一。落到低点的段直接用 $13/4$ 次矩。从低点出发的段既可用该矩，也可全部用三进四次矩。实际采用较小的一项。
+* 允许末段长短由前面各段的选择共同决定。用一个只依赖已固定分组的末段长度，免去逐天对窗口作并集。对不同段使用的矩阶不同，实际频率变量始终是同一个。
+
+本文不需要原始论文的二进第 20 层证书。三进原型见 Fable–Song，命题 8.4。最终使用的三进输入和二进输入分别见分层复算和七位核。
+
+## 1　分组和观测核
+
+令 $h=\lfloor\lg U\rfloor$，$K_t$ 为前 $t$ 步的奇输入数，$S_t=\alpha K_t-t$。若 (1) 的条件成立，则在考察时段内
+$$
+ T^t x=x\,2^{S_t}\prod_{j&lt;t,\ T^j x\ {\rm odd}}\left(1+\frac1{3T^j x}\right),
+                     \qquad S_t\ge-1-O(h/U).                    \tag{2}
+$$
+取任意固定的大整数 $B$。先把 $[0,h]$ 尽量等分为 $B$ 个日期区间，然后各在一处最低 $S_t$ 切开，最低点可取最早的一个，两端都允许。丢去空段。按各切点的位置、每个小段奇重分组。最多 $2B$ 个小段，每段长至多 $m=\lceil h/B\rceil$，组数 $h^{O_B(1)}$。记小段为 $I_i=[a_i,b_i)$，长度 $l_i$，优化高度时连同右端点。令
+$$
+ \Delta_i=S_{b_i}-S_{a_i},\qquad
+ r_i=S_{b_i}-\min_{a_i\le t\le b_i}S_t=\max(0,\Delta_i),\qquad
+ v_i=l_i+r_i .
+$$
+稍后选 $\ell$，$\lfloor13h/36\rfloor\le\ell\le\lfloor4h/9\rfloor$。它只看这一分组。补上末段 $I_f=[h,N)$，$N=h+\ell$，再按这一段奇重分组。$N\le\lfloor(13/9)\lg U\rfloor$。所有端点的 $K_t$、$S_t$ 均确定。
+
+对每段 $I=[a,b)$，长度 $l$，取本组内实际出现的奇偶字表 $\mathcal W_I$。置
+$$
+ B(w)=\sum_{j&lt;l}w_j 2^j3^{\sum_{j&lt;u&lt;l}w_u},\quad
+ F_I(z)=\sum_{w\in\mathcal W_I}\mathrm e(z B(w)),\quad
+ \theta_I=\frac{3^{-K_b}\bmod 2^{N-a}}{2^{N-a}},
+ \qquad \mathrm e(z)=\exp(2\pi\mathrm i z).
+$$
+$B(w)$ 表示截距，与分段数 $B$ 分开使用。第 $j$ 位非零项的二进对数为 $l-1+S_b-S_{a+j+1}$，所以
+$$
+                   \deg F_{I_i}\le l_i\,2^{v_i}.                  \tag{3}
+$$
+下文 $i$ 总指前缀小段。处在高度很高处的字不需要把这个高度本身算进 (3)。
+
+全字同余给出 $x/2^N+\sum_{I}\theta_I B(w_I)\equiv0\bmod1$。起值被整字模 $2^N$ 唯一确定且小于 $2^N$。取 $J=2^{\ell-5}$，对真字用短弧上至少为 $1/2$ 的非负核 $J^{-2}|\sum_{j&lt;J,\ j\ge0}\mathrm e(jz)|^2$，放宽成各段独立选字，再展开取绝对值。令 $t$ 均匀遍历 $|t|&lt;J$ 的整数，记 $Z_I(t)=|F_I(t\theta_I)|$，即得
+$$
+                   \#\text{本组起值}\ \le\ 4\,\mathbb E_t
+                             Z_{I_f}(t)\prod_i Z_{I_i}(t).       \tag{4}
+$$
+
+## 2　任意不相交小段的联合间距
+
+**引理。** 任取前缀小段的非空子集 $A$，写 $l(A)=\sum_{i\in A} l_i$。对任意固定 $\epsilon&gt;0$，充分大 $h$ 时，有
+$$
+ 0&lt;|t|\le 2^{l(A)-\epsilon h}\quad\Longrightarrow\quad
+                  \exists\,i\in A : \ \|t\theta_{I_i}\|\ge 2^{-v_i}.
+                                                                    \tag{5}
+$$
+左侧 $t$ 为整数，$\|\cdot\|$ 是到最近整数的距离。这个间距命题允许 $r_i$ 为段长的固定比例。它推广了多段投影中各段首尾高度之差为 $o(h)$ 的条件。
+
+**证明。** 若有任意大反例，取子列固定所选区间数量及先后顺序。下文只保留选中的指标。取整数
+$$
+ U_i=3^{K_{b_i}}u_i,\qquad V_i=U_i-t=2^{N-a_i}z_i,\qquad
+ |u_i|&lt;2^{N-a_i-v_i}.
+$$
+这里 $u_i$ 是 $t3^{-K_{b_i}}$ 的最短代表，由取样距离得到上述界，允许零。于是
+$$
+          |U_i|\le2^{N+S_{b_i}-r_i}.                              \tag{6}
+$$
+在包含无穷多个反例向量 $(t,(U_i))$ 的有理子空间中，取维数最小的一个 $W$。记 $d=\dim W$，将 $t,U_i,V_i$ 看成受限到 $W$ 上的固定线性型。下文只看落在其中的反例。这里的无穷多个按参数 $h$ 计。
+
+在 3 处，从右向左贪心选独立的 $U_i$，指标集为 $A_3$。在 2 处，从左向右贪心取独立的 $V_i$，指标集 $A_2$。若未满秩就补 $t$。它与任一整批均张成 $W^*$，故各得一组基。设 $z$ 从 0 到 $N$，忽略有限个端点。取 $b_i&gt;z$ 的全部 $U_i$ 及 $a_i&lt;z$ 的全部 $V_i$，两批的秩之和至少 $d-1$，因为模去 $\mathbb Q t$ 后合起来已经满秩。若 $z$ 位于一个选中段内，此时两批还含同一指标的 $U_i,V_i$，两者之差为 $t$，故秩之和至少 $d$。按贪心性质积分得
+$$
+        \sum_{i\in A_3} b_i+\sum_{i\in A_2}(N-a_i)
+                                  \ge N(d-1)+l(A).                 \tag{7}
+$$
+
+关键是无穷处只选 $t$ 和 $A_3$ 中的 $d-1$ 项，记后者的指标集为 $A_\infty$。这样取基可行，因为 $t$ 非零且与 $A_3$ 一起满秩。由 (6) 与 (7) 三个地方的线性型绝对值乘积至多
+$$
+  2^{-\epsilon h+\sum_{i\in A_\infty}(S_{b_i}-r_i)
+                         -\sum_{i\in A_3} S_{b_i}}
+                        \le 2^{-\epsilon h+O_B(1)}.              \tag{8}
+$$
+最后用 $A_\infty\subseteq A_3$、$r_i\ge0$ 和 (2)。即使多个切点比起值高很多，也没有遗留正的高度损失。
+
+用无穷处坐标作有理参数，反例坐标均为整数，全部型固定有理，高度至多 $2^{O(h)}$。约公因子 $g$ 后乘积除以 $(g|g|_2|g|_3)^d\ge1$，高度不增。有界的本原向量只能给有限条直线。若 $d=1$，本原向量为 $\pm1$，非零型乘积有固定正下界，矛盾。若 $d\ge2$，由含有限素处的子空间定理，(8) 使反例落在有限个真有理子空间内，与 $W$ 的最小性矛盾。证毕。
+
+**推论。** 对任何 $q_i\in\{13/4,4\}$，若 $l(A)\le\ell+m+1$，则
+$$
+   \mathbb E_t \prod_{i\in A} Z_{I_i}^{q_i}
+    \le 2^{m+o_B(h)+\sum_{i\in A}r_i}
+             \prod_{i\in A}\int_0^1|F_{I_i}(z)|^{q_i}\,dz .        \tag{9}
+$$
+给定 $\epsilon$，将频率区间分成长不超过 $2^{l(A)-\epsilon h}$ 的连续段，不足 1 时用单点。各段内以每点为左端的长方盒各边 $2^{-v_i}$，由 (5) 内部互不交。对 $G=|F_{I_i}|^{q_i}$，端点值至多为对应弧上的平均加上该弧内 $\int|G&#x27;|$。对各维相乘即为盒内 $\prod_i (2^{v_i}G_i+|G_i&#x27;|)$ 的积分。由 (3)、Bernstein 及 Hölder，有 $\int|G_i&#x27;|\ll h\,2^{v_i}\int G_i$。加总后除以总频率数，损失至多
+$$
+ 2^{\sum v_i+O_B(\lg h)}
+              \big(2^{-\ell}+2^{-l(A)+\epsilon h}\big).
+$$
+让 $\epsilon$ 任意小即得 (9)。空集时同样成立。
+
+## 3　只用两种短段界
+
+记
+$$
+ q=13/4,\quad H(a)=-p\lg a-(1-p)\lg(1-a),\qquad
+ \gamma(a)=p\lg(a/(1-a)).
+$$
+复用七位证书中模 128 的正权 $c_r$ 和 $\Lambda=1.014665$。设 $k_7(r)$ 是从 $r$ 出发前七步奇重，令
+$$
+ D(a)=\sum_{r=0}^{127}\frac{a^{2k_7(r)}(1-a)^{14-2k_7(r)}}{c_r},\qquad
+             C(a)=H(a)-1/q+\lg(\Lambda D(a))/14 .
+$$
+对长 $l$、奇重 $k$、$\Delta=\alpha k-l$ 的任意局部字表的多项式 $F$，有
+$$
+ \begin{split}
+ \left(\int_0^1 |F|^q\right)^{1/q},\
+ \left(2^{-l}\sum_{j\bmod2^l}|F(j/2^l)|^q\right)^{1/q}
+                        &amp;\ll_a 2^{C(a) l-\gamma(a)\Delta}.        \tag{10}
+ \end{split}
+$$
+七位核 §3 式 (10) 的全向量上界只含 $c_r,\Lambda$。改偏置只影响 Cauchy 中的 $D(a)$ 及其后的概率权。故沿用该稿式 (11)–(12)，可以取任意固定 $0&lt;a&lt;1$。每个长 $l$ 字有唯一初值类 $r\bmod2^l$，$B(w)\equiv-3^kr\bmod2^l$。去掉相同的单字权并重排频率即得第二个界。平移格子时将位相放入每个 $r$ 的允许复系数，再对平移积分即得第一个。
+
+第二种用不等长配对 §2 的三进模型。取 $z=81/128$，若某一层 $j$ 的本原四次和 $S_j^*\le(u-1)u^{j-1}$，则
+$$
+ C_T=H(z)-1/4+(p/4)\lg u,\quad
+ \gamma_T=\gamma(z)-(p/4)\lg u,\qquad
+ \left(\int_0^1 |F|^4\right)^{1/4}
+             \ll 2^{C_Tl-(\gamma_T+1/4)\Delta}.                 \tag{11}
+$$
+简述如下。固定重量，奇位从右数的零间隔给出三进变量 $Y_k$。每个字的 $z$ 权至多为该间隔向量的概率，且截距模 $3^k$ 为 $Y_k$ 乘一个公共单位。将四次矩放宽到全体向量，按本原角色分层用 $M_n\le M_{n-1}+S_j^* M_{n-j}$ 即得 $M_k\ll u^k$。碰撞概率 $\ll3^{-k}u^k$。取四次根、去单字权即付出 $-(\alpha k)/4+(k/4)\lg u+H(z)l-\gamma(z)\Delta$。固定相位平移只会减小模格四次矩上界，故可积分。$k=0$ 的表直接成立。第 22 层可取 $u=1.001249$。
+
+这两种输入有实质分工。上升段 $r_i=\Delta_i&gt;0$，所以 (11) 的 $-\Delta_i/4$ 正好消掉 (9) 在该小段的 $r_i/4$。落到局部最低点的段已经有 $r_i=0$，无需再作三进估计。
+
+## 4　给不同长度分配包含概率
+
+先给每个小段指定 $q_i\in\{q,4\}$，选择将只看前缀分组。设
+$$
+        a=.613375,\qquad b=.617745,\qquad
+        \rho=\frac{C(a)}{1-1/q},\qquad
+        w_i=\frac{1/q_i}{1-1/q},\qquad
+        \ell=\left\lfloor\sum_i w_i l_i\right\rfloor .
+$$
+$w_i$ 的两种值是 $4/9,13/36$，所以 $\ell$ 的范围符合 §1。
+
+存在前缀小段子集 $A$ 上的有限概率律 $\nu$，使 $\Pr_\nu(i\in A)=w_i$，且所有入选集合均满足 $l(A)\le\ell+m+1$。确实，在 $[0,1]$ 的积中固定加权和 $\sum l_i w_i$。当有两个分数坐标时，沿使该和不变的直线移动到两端，原点位是两端的凸组合，每个端点至少少一个分数坐标。迭代至至多一个分数坐标，再将它按本身取值作为概率舍入为 0 或 1。最后一步至多向上偏 $m$。
+
+在 (4) 中对单个 $Z_{I_f}^q$ 用权 $1/q$，对每个 $\prod_{i\in A}Z_{I_i}^{q_i}$ 用权 $(1-1/q)\nu(A)$，恰将各因子覆盖一次，且权重和为 1。用加权 Hölder，末段有完整的 $2^\ell$ 周期，因 $2J-1\asymp2^\ell$，以常数倍代价用 (10) 的第二式。其余各项用 (9)，得本组计数的二进对数至多
+$$
+ \begin{aligned}
+ m+o_B(h)+C(a)\ell-\gamma(a)(S_N-S_h)
+           +\sum_i\bigg[\frac{r_i}{q_i}
+                           +\lg\|F_{I_i}\|_{L^{q_i}}\bigg].
+ \end{aligned}                                                    \tag{12}
+$$
+
+将 $C(a)\ell$ 按定义分配，至多为 $\sum_i \rho l_i/q_i$。由 (2)，$-\gamma(a)S_N\le O(1)$。$S_h=\sum_i\Delta_i$。令 $d_i=\Delta_i/l_i$。现在每段按一日计的成本都可单独优化。
+
+* $d_i\le0$ 选 $q_i=q$，用 (10) 的偏置 $a$。高度项恰好抵消，单位成本为 $\rho$。
+* $d_i&gt;0$ 有两种选择，取下面两条直线中较低的一条。第一种用 $q_i=q$ 和 (10) 的偏置 $b$，第二种用 $q_i=4$ 和 (11)。写
+$$
+ \begin{aligned}
+ L_1(d)&amp;=C(b)+\rho/q+[1/q+\gamma(a)-\gamma(b)]d,\\
+ L_2(d)&amp;=C_T+\rho/4-[\gamma_T-\gamma(a)]d .
+ \end{aligned}                                                      \tag{13}
+$$
+这些选择只看 $d_i$，已在末段分组前确定。若 $L_1(0)&lt;L_2(0)$ 且括号中两个系数都为正，最大成本为
+$$
+ \begin{aligned}
+ d_*&amp;=\frac{C_T+\rho/4-C(b)-\rho/q}{1/q+\gamma_T-\gamma(b)},\\
+ R_*&amp;=\max\{\rho,L_1(d_*)\}.
+ \end{aligned}                                                     \tag{14}
+$$
+若 $L_2(0)\le L_1(0)$ 且 $L_2$ 递减，直接用 $\max(\rho,L_2(0))$ 即可。
+
+对各组求和，只添 $O_B(\lg h)$ 位。故总对数至多 $h(R_*+1/B)+o_B(h)$。$B$ 是任意大的固定数，先令 $h\to\infty$ 再令 $B\to\infty$，得到上极限不超过 $R_*$。不需要对维数趋无穷的子空间定理作一致估计。
+
+## 5　有效的数值比较与全程含义
+
+有理区间程序从七位证书的源码中读取定义 $c_r$ 的 128 个整数。用
+$$
+ \log x=2\sum_{k=0}^{55}\frac{v^{2k+1}}{2k+1}+\epsilon,
+ \quad v=(x-1)/(x+1),\quad 1\le x\le2,\quad
+           0\le\epsilon\le3\cdot3^{-113}
+$$
+作定向舍入，取 $u=1.001249$ 检验得
+$$
+ \begin{gathered}
+  .931880143757530&lt;\rho&lt;.931880143757531,\qquad
+  .003806172753055&lt;d_*&lt;.003806172753056,\\
+  .932934891004898&lt;R_*&lt;.932934891004899 .
+ \end{gathered}
+$$
+正性及两直线先后次序也在程序中检查。由严格余量得 (1)。程序单独运行命令为
+
+    python -I -B rtff-bound.py
+
+这个检查不代做全向量有限引理或三进原始求和。七位引理中的常数与任意复相位有关，三进四次和只需对非负概率表估计，二者不能互换。
+
+**推论。** 给定任意固定 $a_0\in(0,1)$ 与正整数集合 $E$，在每个二倍层 $(V,2V]$ 中至多有 $O(V^{1-a_0})$ 个坏点。取首次进入比较式的输入，即首次进入稿 §6所用 Tao 频率衰减。对任一
+$$
+          0&lt;c&lt;\min\{a_0/(2-a_0),.0670651089951\}
+$$
+有
+$$
+ \sup_{X\ge1}\Pr_{1\le x\le X}
+      \big(\tau_R=\infty\ \lor\ \exists\,t&lt;\tau_R:T^t x\in E\big)
+                                                    \ll_c R^{-c}.   \tag{15}
+$$
+
+证明用上冲稿 §4 的拼接，(9) 的迟到输入改用本稿 (14) 的上极限，时限统一取 $\lfloor1.5\lfloor\lg U\rfloor\rfloor$。由三段上冲，这一时限内的过冲估计允许 $s\le.070$，足以支付 (15) 的每个指数。特别地，(15) 不调用 Fable–Song 的有限窗口上界，只用了本文复证的三进层间不等式及经核验的有限和。若取 $E$ 为空集，就得到任意高来源对固定增长门槛的避免概率估计。
+
+## 6　固定二进核时的第 25 层改进
+
+若只更换三进证书 §5和两项偏置，固定
+$$
+       u=1.0006823580631,\qquad a=.61366,\qquad b=.61763,
+$$
+同一程序从整数和出发得到
+$$
+ \begin{aligned}
+ .931864956033355&amp;&lt;\rho&lt;.931864956033356,\\
+ .003455537381418&amp;&lt;d_*&lt;.003455537381419,\\
+ .932831929715218&amp;&lt;R_*&lt;.932831929715219.
+ \end{aligned}
+$$
+因此式 (1) 的指数可取 $.932832$，式 (15) 的第二个门槛可取 $.067168070284781$。取 $d=-5/9$ 的熵比较仍有超过 $.022$ 的余量，故任意平移初段与确定观测日的 (F1) 也可相应更新 $a,b,\rho,R_*$。这一步保持原来的 $13/9$ 时限不变。
+
+    python -I -B rtff-bound.py s3-25_0_144.out
+
+### rtff-bound.py
+
+```python
+&quot;&quot;&quot;Certified cost for rt-first-flex.md. Reads only the positive c-weights
+from rgmy-check.py. The seven-bit uniform norm certificate is a separate proof.
+Supply extra s3 output files to evaluate the corresponding ternary inputs.&quot;&quot;&quot;
+from pathlib import Path
+from fractions import Fraction as Q
+from functools import lru_cache
+import ast,sys,runpy
+assert __debug__
+root=Path(__file__).resolve().parent
+weights=next(ast.literal_eval(x.value) for x in ast.parse((root/&quot;rgmy-check.py&quot;).read_text(&quot;utf-8-sig&quot;)).body
+             if isinstance(x,ast.Assign) and isinstance(x.targets[0],ast.Name) and x.targets[0].id==&quot;A&quot;)
+assert len(weights)==128 and min(weights)&gt;0
+W=[Q(0)]*8
+for r,x in enumerate(weights):
+    k=0
+    for _ in range(7):
+        k+=r&amp;1
+        r=(3*r+1)//2 if r&amp;1 else r//2
+    W[k]+=Q(sum(weights),x)
+
+S=2**148
+def low(x):return Q((x*S)//1,S)
+def high(x):return -low(-x)
+class J:
+    def __init__(self,x,y=None):
+        if isinstance(x,J):
+            self.l,self.u=x.l,x.u
+        else:
+            self.l,self.u=low(Q(x)),high(Q(x if y is None else y))
+        assert self.l&lt;=self.u
+    def __add__(self,x):
+        y=J(x)
+        return J(self.l+y.l,self.u+y.u)
+    __radd__=__add__
+    def __neg__(self):return J(-self.u,-self.l)
+    def __sub__(self,x):return self+(-J(x))
+    def __rsub__(self,x):return J(x)+(-self)
+    def __mul__(self,x):
+        y=J(x)
+        a,b=self.l,self.u
+        v=(a*y.l,a*y.u,b*y.l,b*y.u)
+        return J(min(v),max(v))
+    __rmul__=__mul__
+    def __truediv__(self,x):
+        y=J(x)
+        assert y.l&gt;0
+        return self*J(1/y.u,1/y.l)
+    def __rtruediv__(self,x):return J(x)/self
+    def __repr__(self):
+        def dec(r):return &#x27;%d.%015d&#x27;%divmod(r,10**15)
+        return &#x27;[%s,%s]&#x27;%(dec((self.l*10**15)//1),dec(-((-self.u*10**15)//1)))
+
+@lru_cache(None)
+def ln12(x):
+    assert 1&lt;=x&lt;=2
+    t=J((x-1)/(x+1))
+    z=t*t
+    y=J(0)
+    for k in reversed(range(56)):
+        y=z*y+Q(1,2*k+1)
+    return 2*t*y+J(0,Q(3,3**113))
+@lru_cache(None)
+def lg(x):
+    x=Q(x)
+    i=x.numerator.bit_length()-x.denominator.bit_length()
+    if Q(2)**i&gt;x:i-=1
+    return i+ln12(x/(Q(2)**i))/ln12(Q(2))
+p=1/lg(3)
+q=Q(13,4)
+def H(a):return -p*lg(a)-(1-p)*lg(1-a)
+def g(a):return p*lg(a/(1-a))
+def C(a):
+    d=sum(x*a**(2*i)*(1-a)**(14-2*i) for i,x in enumerate(W))
+    return H(a)-1/q+lg(Q(&#x27;1.014665&#x27;)*d)/14
+def evaluate(j,s,u,a,b):
+    assert (u-1)*u**(j-1)&gt;=s
+    z=Q(81,128)
+    rho=C(a)/(1-1/q)
+    t=H(z)-Q(1,4)+p*lg(u)/4
+    v=g(z)-p*lg(u)/4
+    x=C(b)+rho/q
+    y=t+rho/4
+    A=1/q+g(a)-g(b)
+    B=v-g(a)
+    assert A.l&gt;0 and B.l&gt;0 and x.u&lt;y.l
+    d=(y-x)/(A+B)
+    result=x+A*d
+    assert rho.u&lt;result.l and d.l&gt;0
+    print(&#x27;level&#x27;,j,&#x27;u&#x27;,u,&#x27;a&#x27;,a,&#x27;b&#x27;,b)
+    print(&#x27;C(a)&#x27;,C(a),&#x27;C(b)&#x27;,C(b),&#x27;rho&#x27;,rho,&#x27;CT&#x27;,t)
+    print(&#x27;gamma a,b,T&#x27;,g(a),g(b),v)
+    print(&#x27;d&#x27;,d,&#x27;R&#x27;,result,&#x27;saving&#x27;,1-result)
+    return result
+
+def get_u(j,s):
+    k=10**13
+    a,b=k,2*k
+    while a+1&lt;b:
+        m=(a+b)//2
+        if (m-k)*m**(j-1)&gt;=s*k**j:b=m
+        else:a=m
+    return Q(b,k)
+if __name__==&#x27;__main__&#x27;:
+    ans=evaluate(22,Q(&#x27;.001281751984545&#x27;),Q(&#x27;1.001249&#x27;),Q(&#x27;.613375&#x27;),Q(&#x27;.617745&#x27;))
+    assert ans.u&lt;Q(&#x27;.932935&#x27;)
+    if sys.argv[1:]:
+        mod=runpy.run_path(str(root/&#x27;s3-check.py&#x27;))
+        for j,v in (mod[&#x27;totals&#x27;])(sys.argv[1:]).items():
+            if j&lt;22:continue
+            s=(mod[&#x27;bounds&#x27;])(v,j)[1]
+            evaluate(j,s,get_u(j,s),Q(&#x27;.61366&#x27;),Q(&#x27;.61763&#x27;))
+
+```
+
+附录的程序读取已公开七位核 rgmy-check.py 的正权数组。第 25 层另以输入上界 S₂₅≤.000693620893261427，并用原稿 u=1.0006823580631 验证递推。可直接从本附录导入 evaluate(25,Q(&#x27;.000693620893261427&#x27;),Q(&#x27;1.0006823580631&#x27;),Q(&#x27;.61366&#x27;),Q(&#x27;.61763&#x27;)) 复算数值比较。该上界来自分层整数证书，原大规模输出及其证明另见对应三进分层稿，尚未作为本批材料收录。</p>
+<h2>Limitations</h2><p class="plain">子空间定理提供非有效起算点；第 25 层本原和沿用独立计算稿的输入，未再次运行大枚举。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · energy · exception-sets</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-cone-deficit-and-logarithmic-time-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-cone-deficit-and-logarithmic-time-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-flexible-moment-single-day-and-first-hitting-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-flexible-moment-single-day-and-first-hitting-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-moment-771367-drawdown-and-771368-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-moment-771367-drawdown-and-771368-barrier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ascent-three-segment-and-longer-window-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ascent-three-segment-and-longer-window-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a><a href="https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf" class="">https://www.alphaxiv.org/abs/2612.mixed-additive-energies-collatz-exceptional-sets.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:54:52Z">2026-12-28T06:54:52Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>68b56f2bd9a744658e54c14343fe3a4320b6778585f8314f1befa1b0a371bf12</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
