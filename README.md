@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Paired Hardy Fourth Moments and the Short&#45;Weight Anomaly](https://esythium.github.io/math/research/arithmetic-observations/goldbach-hardy-paired-fourth-moment-weighted-anomaly/) · Research draft · Current · v1 · critical&#45;line &#183; hardy&#45;function &#183; moments &#183; zeta&#45;function
+- [Frequency&#45;Ratio Moment Selection for Critical&#45;Line Sign Gaps](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-frequency-ratio-moment-selection/) · Research draft · Current · v1 · critical&#45;line &#183; moments &#183; sign&#45;gap &#183; zeta&#45;function
+- [Carry Entropy under Multiple Amplitude Contacts and Joint Windows](https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-carry-amplitude-contacts-and-joint-windows/) · Research draft · Current · v1 · collatz &#183; entropy &#183; odd&#45;brick &#183; ternary
 - [Bidirectional Missing&#45;Weight Bounds and Intercept&#45;Support Reduction](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-missing-weights-and-support-reduction/) · Research draft · Current · v1 · collatz &#183; cyclotomic &#183; fc6 &#183; rank
 - [Entropy Rounding and Uniform Short&#45;Axis Bounds for Two Prime Powers](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-entropy-rounding-and-short-axis-bounds/) · Research draft · Current · v1 · collatz &#183; cyclotomic &#183; entropy &#183; fc6
 - [Ternary Carry Audit and Near&#45;Full Entropy of Remote Windows](https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-carry-audit-and-remote-window-full-entropy/) · Research draft · Current · v1 · collatz &#183; entropy &#183; odd&#45;brick &#183; ternary
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Common Majorants and Prescribed&#45;Class Chen Roughness](https://esythium.github.io/math/research/arithmetic-observations/goldbach-common-main-function-and-prescribed-chen-roughness/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Prescribed&#45;Interval Chen Roughness and Adaptive Deletion Thresholds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-interval-roughness-and-adaptive-deletion-threshold/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Chen Common Addends&#44; Reverse Selection and Adaptive Deletion](https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-common-addends-and-adaptive-deletion/) · Research draft · Corrected · v2 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
-- [Odd Multiplicity and Same&#45;Layer Weights in Two Prime&#45;Power Blocks](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-odd-multiplicity-and-same-layer-weights/) · Research draft · Current · v1 · collatz &#183; cyclotomic &#183; fc6 &#183; rank
-- [First Primitive&#45;Weight Day and Growing Prime Bases in Block Grids](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-power-first-primitive-day-and-growing-primes/) · Research draft · Current · v1 · collatz &#183; cyclotomic &#183; fc6 &#183; rank
-- [Separated Tests and Tenth Moments for Critical&#45;Line Sign&#45;Change Gaps](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-sign-gap-separated-tests-and-tenth-moment/) · Research draft · Current · v1 · critical&#45;line &#183; moments &#183; sign&#45;gap &#183; zeta&#45;function
 
 <!-- research:end -->
 
