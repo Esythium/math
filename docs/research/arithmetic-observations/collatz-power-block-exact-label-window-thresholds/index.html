@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact label-window thresholds and single-reading limits in the power construction · Esythium</title>
+<meta name="description" content="Current 前篇三变量25日块构造，首次恢复近满长主因子 C 的精确最小端点差：至多k标签向过去为50k−23，向未来50k+9，双边半径k=2h为75h+2、k=2h+1为75h+34；标签不限的过去范围和任意含源区间长度为50k−24；源日不计目标跨度、偏移绝对值≤段长时为25(k−1)−8；允许任意平移为25(k−1)−16…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-power-block-exact-label-window-thresholds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Exact label-window thresholds and single-reading limits in the power construction</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T02:44:45Z">2026-12-28T02:44:45Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">前篇三变量25日块构造，首次恢复近满长主因子 C 的精确最小端点差：至多k标签向过去为50k−23，向未来50k+9，双边半径k=2h为75h+2、k=2h+1为75h+34；标签不限的过去范围和任意含源区间长度为50k−24；源日不计目标跨度、偏移绝对值≤段长时为25(k−1)−8；允许任意平移为25(k−1)−16。单条至多j标签读数至多看到一类指定主因子，恢复所有这些因子恰需 binom(k,j) 条。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日字 s，日长 A、重量 K&gt;0，D=2^A−3^K&gt;0，正有理周期解 $2y_{a+1}=3^{s_a}y_a+s_a$。Q 为日值共同最简分母，Q_j 为所有至多 j 个任意偏移标签读数分母最小公倍数，含空标签 Q₀。分母与6互素，lg 表示二进对数。 只针对前篇日程和占据(1−o(1))A位的主因子C。表中长度均为端点差；实际窗口日数加1。读数单位为一个标签乘积，非多个读数任意线性合并；合并分母的特例单独指明。</p>
+<h2>Basis and argument</h2><p class="plain">**本次新增。** 对占据 $(1-o(1))A$ 位的主因子 $C$，以下阈值都精确。表中长度是端点差，窗口日数应再加 1。低于阈值时，每个获准读数的分母均与 $C$ 互素。达到阈值时，除特别说明外，一条读数已可读出整个 $C$。这里的读数是原稿定义的一个单项式，不任意合并多个单项式为一条读数。
+
+|限制|首次读到 $C$ 的最小值|
+|---|---:|
+|至多 $k$ 枚标签，偏移在 $[-L,0]$|$L=50k-23$|
+|至多 $k$ 枚标签，偏移在 $[0,L]$|$L=50k+9$|
+|至多 $k$ 枚标签，偏移在 $[-L,L]$|$L=75h+2$ 若 $k=2h$，$L=75h+34$ 若 $k=2h+1$|
+|标签不限，偏移在 $[-L,0]$|$L=50k-24$，只需 $k+1$ 枚|
+|标签不限，偏移在任意含 0 的区间，合并分母|区间长度 $50k-24$|
+|源日不计入跨度，所有偏移绝对值至多段长 $M$，标签不限|目标跨度 $25(k-1)-8$|
+|源日不计入跨度，允许任意平移，标签不限|目标跨度 $25(k-1)-16$|
+
+因此整和与一致有界的日值可以和**只加一天便从 $o(A)$ 位跳至 $(1-o(1))A$ 位**同时成立。另有逐阶结论。对每个 $j$，一条至多 $j$ 枚标签的读数至多看到一类主因子，全部读出这些因子恰需 $\binom{k}{j}$ 条。§4 还给出可同时实现的最佳多条读数位数。上述结果仍未解决 FC6 的 $Q_1=1&lt;Q$。
+
+
+## 3　每阶精确的单边和双边偏移
+
+固定 $S$，$|S|=j$，只许至多 $j$ 枚标签。在 $C_R$ 上，任何非零贡献必须一组一枚触及 $S$。故标签入中间块不可能贡献。还原交换后所有项都按 $u\bmod T_0$ 重复，加权为零。交换造成的差只可能来自源相位
+$$
+                        i=50k+h,\qquad 1\le h\le7 .
+$$
+记本段中间块的首日 $m_0=50k$。提去 $3^{12k}\prod_\nu f_\nu$，第一张表在前 $h$ 日的源前缀差（还未乘 $2^{-i}$）为下列数乘 $W(u)$。
+
+|$h$|1|2|3|4|5|6|7|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|$\sigma=1$|$-2$|0|0|$-6$|0|0|$-18$|
+|$\sigma=-1$|$-2$|$-6$|0|0|18|18|18|
+
+在下面单边或双边阈值处和更短范围内，所有目标都处于源段。对过去或双边只需检验 $L\le50k-23$，将来则 $L\le50k+9$。在 $u=0,1$ 上，第一表的 $v$ 与组无关，故只有每个块的第 16 至 24 日可能读到组。还有一个更强限制。记 $\delta_2=H_2-J$，则四次更新依次为
+$$
+                 J,\quad \delta_2,\quad 1-\delta_2,\quad 1-J .
+$$
+中间两次都看不见全活跃组，因为
+$$
+      f\delta_2=\tfrac32(f-3^{H_1})
+$$
+次数至多 2。故第 $\nu$ 组只能通过第一轮或第四轮触及，第一轮最晚、第四轮最早的可能日分别为
+$$
+              D_\nu^-=25(\nu-1)+24,\qquad
+              D_\nu^+=75k+25\nu+16.
+$$
+
+### 3.1　过去与将来
+
+令 $a=\min S,\ b=\max S$。每一组要有至少一枚目标，所以
+$$
+ \boxed{\quad L_-(S)=50k-25a+2,\qquad
+              L_+(S)=25k+25b+9 .\quad} \tag{2}
+$$
+以上是必要长度，以下证明均能达到。
+
+* 过去取源相位 $m_0+1$，目标取第一轮，第 $a$ 组的第 24 日，其余选中组的第 16 日。偏移等于目标日减该源相位。当 $h&gt;1$，第一枚进入下个块的第一张表，不再取到 $a$ 组。$h=1$ 时，源系数 $-2$，第 24 日为 $(1+\sigma)/2-\sigma J_a$，其常数部分消失。于是剩余的符号投影为非零常数乘 $S(X)$，开关投影为 $1-\omega_t^{-1}$，主组投影按 §2 表全部为单位。这给出一条同时读回 $C_S$ 的见证，对 $j=1$ 也只有这一个相位。
+* 将来取源相位 $m_0+7$，所有目标取第四轮各自的第 16 日。任何更早的源都使这些目标落在第 10 至 15 日，恒为零。$h=7$ 的源系数为 $-18\sigma$，目标是 $1-J_\nu$，投影仍全为单位。
+
+由此对 $S=\{1,\ldots,k\}$ 得 $L_-=50k-23$、$L_+=50k+9$。
+
+### 3.2　双边
+
+把 $S$ 的一个起始部分 $E$ 放在将来，余下 $H$ 放在过去，允许空集。令
+$$
+    x(h)=50k-25\min H+1+h,\qquad z(h)=25k+25\max E+16-h,
+$$
+对应空集的项省去。最小半径恰为
+$$
+             L_{\pm}(S)=\min_{E,H}\min_{h=1,7}\max(x(h),z(h)). \tag{3}
+$$
+确实，若较小组在过去而较大组在将来，互换二者不会增大最大距离。若两边都非空，
+$$
+ z(h)-x(h)=25(\max E+\min H-k)+15-2h .
+$$
+在 $1\le h\le7$ 始终严格同号，所以只需两个端点。过去较远时取 $h=1$，过去的最小组用第 24 日，其余组均取对应轮的第 16 日。过去最小组随源滑入下一块时失效，仍只有 $h=1$ 贡献。将来较远时取 $h=7$，将来组全用第 16 日，过去组全用第 23 日，因为 $z(7)-x(7)\ge1$。若有过去组，投影中每枚第 23 日都带因子 $(1-\sigma)/2$，相乘仍为该因子，乘上源的 $\sigma$ 后仍给 $S(X)$ 的非零单位倍数。若没有过去组就是将来见证。任何更早相位均有恒零的将来标签。
+
+对于全组，设将来用前 $c$ 组。两距离为 $50k-25c+h-24$ 与 $25k+25c+16-h$。$k=2r$ 时最优为 $c=r-1,h=1$，$k=2r+1$ 时最优为 $c=r,h=7$，即开头的两个数值。
+
+## 4　为何一条读数不能同时看到两类主因子
+
+**命题。** 固定 $j$，任意一条至多 $j$ 枚标签的读数，其分母至多和一个 $C_S$ 有非平凡公因子，其中 $|S|=j$。这对任意长的偏移成立。
+
+在 §3 的源相位 $m_0+1,\ldots,m_0+7$ 上，每个固定偏移的目标至多经过两个相邻的 25 日块。若越过块边界，旧块只可能触到第二张表，新块只可能触到第一张表。交换支撑上源 $u=0,1$，若发生段边界过渡，目标段坐标再增加 1。故所有可能的目标 $u\bmod T_0$ 只在至多三个相邻余数里。
+
+依原分数，第一张表要区分 $\delta$ 必须有
+$$
+ 1+T_0p_0\le u\bmod T_0&lt;1+T_0p_1,\qquad
+ T_0/3&lt;1+T_0p_0&lt;1+T_0p_1&lt;T_0/2 .
+$$
+第二张表要区分 $\delta$ 则必有 $0\le u\bmod T_0&lt;T_0/4$。三项的循环区间无法同时碰到两处。中间块本身又不含组。故即使在所有可能的源相位间比较，每枚偏移最多能读到同一组。要触及全部 $j$ 个全活跃组，目标名单就唯一决定了 $S$。结合 (2)，若依最小公倍数收集全部 $\prod_{|S|=j}C_S$，恰需 $\binom{k}{j}$ 条读数。
+
+**更精确的位数比较。** 按 $B_S$ 从大到小排序，任取 $r$ 条读数，其分母最小公倍数的最大位数记为 $V_j(r)$，$s=\min(r,\binom{k}{j})$。则
+$$
+ V_j(r)=A\sum_{i=1}^s B_{(i)} + O(\epsilon A E_j).                     \tag{4}
+$$
+下界逐个选 §3 见证。上界中未覆盖的类都与所选分母互素，由 (1) 其余非主因子总位数至多 $O(\epsilon A E_j)$。同理，只取一个指定偏移区间内的全部读数时，若区间形式是 (2)、(3) 的三种之一，则把右侧改成所有达标 $S$ 的 $A B_S$ 之和，误差不变。
+
+还可通过取素数使 (4) 成为对全部 $r,j$ 一致的**相对误差**公式。先给一个单条上界，令 $B_j^*=\max_{|S|=j}B_S$，$B_0^*=\prod_\nu b_\nu$。对任一至多 $j$ 枚标签的读数，其分母 $H$ 满足
+$$
+ \lg H\le A B_j^*+jA B_{j-1}^*+\frac{M}{q} A B_j^*+\lg q.             \tag{5}
+$$
+
+1. 若 $\omega_t^{T_0}=1\bmod\ell$，逐个固定 $M$ 种源相位。每相位至多 $j$ 组可能被目标触及，其余组各须至少 $m-2$ 个坐标失活，否则该相位消失。若整条读数在 $\ell$ 上分母非平凡，至少有一个相位未消失。其相应的 $R$ 使阶整除 $N/(qR)$，故计入短幂 $U^{N/(qR)}-V^{N/(qR)}$，另只可能在 $\ell=q$ 多一层。这给末两项。
+2. 其余素数的还原项全消失。对「实际源权乘各标签」减「还原源权乘各还原标签」按因子逐一作差。若差取在源，源在中间块首表的七个可能相位，上一命题的同一论证使全部其余因子合计只依赖固定至多 $j$ 组。若差取在某枚目标，那个目标在其段的中间块第 0 至 7 日，且该段 $u$ 为 0 或 1。以它为原点，其他每枚目标只走不超过八个相邻位置。跨块时旧块仍只触第二表，新块只触第一表，故同一分离论证给出固定至多 $j-1$ 组。此时源可在任意块内，未触及组仍由原 (5) 消去。对各差项未触及组各选 $m-2$ 枚失活坐标，短幂计数分别给前两项。这里每个差项只按其统一的组名单计一次，无需再乘相位数。
+
+现取 $P=\lceil k^3(\ln k)^2\rceil$，在 $[P,2P]$ 等分的 $k^2$ 个子区间中选一个能供应全部 $mk$ 枚主素数的子区间，固定模素数定理和平均值已足够。只将 $q$ 改在 $[3k\ln P,6k\ln P]$ 取素数，其余照旧。则 $M/q=o(1)$，$j B_{j-1}^*/B_j^*\le j\max_\nu b_\nu=o(1)$，且 $B_S/B_j^*=1+o(1)$ 对所有 $S,j$ 一致。由 (1)、(5) 与逐组见证得
+$$
+ \boxed{\displaystyle
+ \frac{V_j(r)}{\lg Q_j}
+   =(1+o(1))\min\left(1,\frac r{\binom{k}{j}}\right)
+ \qquad (1\le j\le k,\ r\ge1).
+ }                                                                  \tag{6}
+$$
+这个变体有 $k=(1/(3m)+o(1))\ln A/\ln\ln A$，对固定 $j$ 仍保留 $m=4$ 时的 $A^{1/2+o(1)}$。在 $j$ 接近 $k/2$ 时，单条读数的分母位数与全部位数之比按 $k$ 指数下降。
+
+作为另一种读法，令 $j$ 固定、$L=\lfloor xk\rfloor$，记 $\psi(x)=\max(0,\min(1,(x-25)/25))$。对这一族，将全部至多 $j$ 枚标签的读数限在过去或将来长度 $L$ 后，分母最小公倍数位数占 $\lg Q_j$ 的比例趋于 $\psi(x)^j$。若限在半径 $L$，则趋于 $\min(1,2\psi(x))^j$。这由 (2)、(3) 可见，可用组在单边占 $\psi(x)+O(1/k)$，在双边是两个端部区间的并。将端点各内缩至多常数个组即可保证同一相位可用，故只有 $O_j(1/k)$ 的组集比例不受该计数控制。最后应用 (4)。
+
+## 5　允许任意多枚标签时的精确窗口
+
+### 5.1　区间包含源日
+
+令 $Q_{\infty,I}$ 合并所有目标偏移都在 $I$ 中、标签数不限的读数。若 $I$ 是含 0 的整数区间，则这个分母只依赖区间长度。证明可在 $\mathbb Z/Q$ 上进行。模 $Q$，
+$$
+           Qy_{i+1}=\tfrac12(1+2s_i)Qy_i,\qquad
+           Qy_i=2(1-\tfrac23s_i)Qy_{i+1}.
+$$
+区间内换源，每一步的乘子都是区间内一枚标签的函数。全体单项式张成区间内所有标签函数，故双向移动所得剩余值生成同一理想，等价于总分母不变。这个论证使用标签数不限。
+
+仍记 $a=\min S,b=\max S$。首次使 $C_S$ 全部整除 $Q_{\infty,I}$ 的区间长度恰为
+$$
+       \boxed{L_*(S)=\min\{50k-25a+1,\ 25k+25b+9\}.}                 \tag{7}
+$$
+更短时 $(Q_{\infty,I},C_S)=1$。
+
+**上界。** 第二项由将来见证。对第一项，取 §3 过去见证的偏移集合 $J_0$，全部偏移加 1 再加源日标签。若 $\mathcal R(J)$ 表示标签集 $J$ 的读数，则
+$$
+ Q\mathcal R((J_0+1)\cup\{0\})
+ \equiv Q\mathcal R(J_0)-\tfrac12Q\mathcal R(J_0+1)\pmod Q .
+$$
+右侧第二项在 $C_S$ 上为零，因为过去预算比 (2) 少一天。第一项为单位。于是 $j+1$ 枚已可同时读回全部 $C_S$。
+
+**下界。** 固定过去区间 $[-L,0]$，$L&lt;L_*(S)\le50k-24$。还原交换的总项消失。出现变化必须有一次交换，来自源前缀或某枚标签。因而源及整窗在同一段，$u\in\{0,1\}$，源相位满足
+$$
+                  50k\le i\le 50k+7+L .
+$$
+其中下界来自最早改变的目标日，上界来自最晚改变的源前缀或目标日。确实，段的中间块首表离两端都超过 $L$，而段末的源前缀不再受交换影响。
+
+* 若 $i&lt;75k+41$，尚未读到第四轮首个输入日。第 $a$ 组第一轮最晚可读日为 $25a-1$，但 $i-L&gt;25a-1$。故除不含组信息的位外，该组所有目标都只依赖 $\delta_2$，无论有多少枚。源权中该组的部分在第二次或第三次更新后，可能为 $f$、$3^{H_3}$ 或二者的线性组合。两者比值为 $3^{1-\delta_2}$，故整个贡献仍为 $f$ 乘 $\delta_2$ 的一个二点函数，投影为零。若已进入第四轮第一张表，其 $v$ 在 $u=0,1$ 时独立于输入，仍用 $3^{H_3}$。
+* 若 $i\ge75k+41$，则 $i-L&gt;25k$，第一轮已全不可读。由 $L&lt;25k+25b+9$ 得 $i&lt;75k+25b+16$，第 $b$ 组第四轮的输入日尚未出现。在该组重复刚才的二点函数论证即可。
+
+这里是对改变前后两个乘积分别在未触及外轮的组上投影，允许任意多个目标落在中间块。不能简单沿用 §3 的「有目标入中间块便消失」，因为现在标签数可能超过 $j$。
+
+全组时 (7) 给 $50k-24$。所以含源区间长度 $50k-25$ 及以下即使取**全部子集**，总分母也只剩 $o(A)$ 位。长度 $50k-24$ 时增至 $(1-o(1))A$ 位。对于过去窗口，单条 $k+1$ 枚的读数即可。对于对称窗口，合并任意多枚标签所需最小半径是 $25k-12$。
+
+### 5.2　只限制目标之间的跨度
+
+以下取 $S$ 为全组，目标在循环日历上能同时提升到一个整数区间，长度记为 $w$，不要求该区间含 0。即使任意多标签，仍有
+$$
+ \boxed{ w_{\min}=25(k-1)-16 . }                                      \tag{8}
+$$
+在此长度，一条 $k$ 枚标签的读数已经足够。
+
+**下界。** 若更短，目标至多横跨两个相邻段。对每个源相位及固定 $e,u$，所有目标使用相同或相邻的两个 $u\bmod T_0$ 余数。由 §4 的开关分离，第一表和第二表至多有一种能依赖组。可能读到组的日子全在每块第 0 至 7 日和第 16 日，或全在第 16 至 24 日。中间块不读组。不同块中所有这种日子的块内相位差至多 16。要触及 $k$ 组至少经过 $k$ 个块，故首末相距至少 $25(k-1)-16$。若漏掉一组，其源投影消去该相位。
+
+**上界。** 取 CRT 段偏移 $L$，使全部主坐标及 $e$ 不动，$u$ 增加 $3+T_0p_0$。这样在源交换的两个 $u$ 上，目标都有 $v=\delta,\ v&#x27;=0$。取源相位 $r=50k+2$。目标全部移 $L$ 段，第一轮第 1 至 $k-1$ 组取第 16 日，第 $k$ 组取第 0 日。偏移为这些段内相位减 $r$ 再加 $LM$。目标跨度正是 (8)。进入中间块的相位先由缺组消去。其余相位还原后消失，只需检查源交换。早一天时有第 15 日的零，晚一至五天时第 1 组滑入第二张表而该表 $v&#x27;=0$，不读组。正相位的目标为 $J_1,\ldots,J_{k-1},1-J_k$，源交换差为 $3(\sigma-1)W$，所有投影皆为单位。
+
+若再要求每个偏移绝对值至多 $M$，精确阈值升至 $25(k-1)-8$。若有源交换，目标的 $u$ 只是 $-1,0,1,2$ 中某个值取模，第一表不能读组。若有目标交换，所有目标在长度小于该阈值的窗内便必须和中间块首表处于同一段，也无法用第一表读组。因此相位差至多 8。还原项总和为零，给出下界。§3 的过去见证达到该长度。
+
+## 6　独立复算及覆盖边界
+
+两个脚本只用 Python 标准库。以下是完整运行方式。
+
+~~~powershell
+py -3.11 -B power_cert.py
+py -3.11 -B geometry_cert.py
+~~~
+
+* 第一份局部复算程序 和有限复算记录从八日原始位串独立求正逆截距，解两个边际方程。取 $k=2$，每个 $u$ 的开关模式按端点和两次交换精确归并。三、四变量分别重算 1024、4096 个带坐标的实际段，对每个源相位及每个三维面重算前缀权，共 57600、921600 条等式。另检查所有相位的目标位均至多依赖一个主组。
+* 小参数取 $p=5$，主素数依次为 $13,29,37,53,61,101$，四变量另加 $109,149$。$T_0$ 保持原值。选 $q=\ell=11,41,367,809$，两张表都出现 $\ell^2\parallel D$ 且正逆截距各仅含一层，前两项 $\omega_d$ 活跃，后两项平凡。这 8 次说明只检查任一侧的整除会漏掉实际情形。
+* 另有 15 组主因子样例，覆盖 $d$ 频率阶 2、5、10 及一阶、二阶。程序逐个用已知 $\ell-1$ 的全部素因子及原根证素性，再直接在精确 $\ell^\lambda$ 下求两侧 CRT 和。以当前和前一段的指示位联合分组，按全部 225 种源相位重算原稿跨段标签差，包含跨回前段、$e+1$、目标受交换、首末组互换等情形。二阶仅相位 102 非零，一阶恰为 101、102，两项的符号和总值都和 §2 一致。
+* 第二份局部窗口复算程序 和有限窗口复算记录对两张表各遍历 $[-77,109]$ 内 17391 对偏移，以实际段的目标位和源前缀做全活跃投影。各有 180 对符号系数非零。过去、将来、双边半径、近目标跨度、远移目标跨度依次为 $77,109,77,17,9$。另按完整窗口字面分桶，同时计算全部子集的线性组合，过去区间长度 75、76 分别有 0、128 个非零的模式系数对，后者再检查指定三标签见证。
+
+这些是压缩后的精确算术核验，保留跨段错位和重根层数。小参数不满足原稿的渐近选素数区间，不能据此断言每个小参数字都本原，也没有按天生成巨大周期。任意 $k$ 和增长族的结论依赖文中证明。两篇审稿的四变量公式相同，不重复计作两项独立的理论改进。
+
+
+## 有限复算附录
+
+第一段保存为 power_cert.py；第二段为 geometry_cert.py，两者置同目录。Python 3.11 标准库，保留断言。程序也比较了另一张四变量局部表，有限共符号检查不在本篇确立四变量渐近定理。
+
+```python
+&quot;&quot;&quot;Independent arithmetic checks for the power construction.
+Run py -3.11 -B power_cert.py. Only exact Python integers and rationals.
+The CRT examples use reduced prime moduli, outside the asymptotic size regime.
+&quot;&quot;&quot;
+from fractions import Fraction as Rat
+from functools import cache
+from itertools import combinations, product
+from math import gcd, isqrt, lcm, prod
+
+
+def fg(w, m):
+    &quot;&quot;&quot;Forward intercepts of the word and of its day reversal.&quot;&quot;&quot;
+    f = g = 0
+    for i in range(m):
+        if w &gt;&gt; i &amp; 1:
+            f = 3 * f + (1 &lt;&lt; i)
+        if w &gt;&gt; (m-1-i) &amp; 1:
+            g = 3 * g + (1 &lt;&lt; i)
+    return f, g
+
+
+eight = {(1, 0): 0b01001001, (1, 1): 0b10010010,
+         (-1, 0): 0b10000011, (-1, 1): 0b00010110}
+assert [fg(w, 8) for w in eight.values()] == [(97, 194), (194, 97), (143, 329), (46, 232)]
+
+
+def block(s, delta, v, vp):
+    return eight[s, v] | delta &lt;&lt; 16 | eight[-s, vp] &lt;&lt; 17
+
+
+def calibrate(delta):
+    # Determine the two marginals from the actual table, without (2).
+    def xy(v, vp):
+        f, g = fg(block(1, delta, v, vp), 25)
+        h, i = fg(block(-1, delta, v, vp), 25)
+        return f-h, g+i
+
+    a, b = xy(0, 0)
+    c, d = xy(1, 0)
+    e, f = xy(0, 1)
+    assert xy(1, 1) == (c+e-a, d+f-b)
+    c -= a
+    d -= b
+    e -= a
+    f -= b
+    target = Rat(5, 3) * ((1 &lt;&lt; 25) - 3**(6+delta)) - b
+    return (-a*f-e*target)/(c*f-e*d), (c*target+a*d)/(c*f-e*d)
+
+
+p0, h0 = calibrate(0)
+p1, h1 = calibrate(1)
+assert (p0, h0, p1, h1) == (Rat(2485262140541, 4999342144683),
+                            Rat(395226261692, 1666447381561),
+                            Rat(498704487649, 999868768359),
+                            Rat(79081320940, 333289589453))
+T0 = lcm(*(x.denominator for x in (p0, h0, p1, h1)))
+assert T0 == 17177615370479150482767
+end0, end1 = 1+int(T0*p0), 1+int(T0*p1)
+endp0, endp1 = 2+int(T0*h0), int(T0*h1)
+assert 3 &lt; min(endp0, endp1) &lt;= max(endp0, endp1) &lt; T0//4
+assert T0//3 &lt; end0 &lt; end1 &lt; T0//2
+cuts = sorted({0, 1, 2, end0, end1, endp0, endp1, T0})
+
+
+def flags(u, swap):
+    x = u % T0
+    return (int(1 &lt;= x &lt; end0), int(2 &lt;= x &lt; endp0),
+            int(1 &lt;= x &lt; end1), int(x &lt; endp1),
+            (int(u == 0)-int(u == 1)) if swap else 0)
+
+
+p = 5
+d = 2*p
+sigma = tuple(1 if e &lt; p-1 or e == p else -1 for e in range(d))
+M, T, r = 225, 58, 102
+U, V = 1 &lt;&lt; M, 3**T
+bitmask = (1 &lt;&lt; M)-1
+
+
+def levels(m, x):
+    if m == 3:
+        J = int(x in (0, 7))
+        H = 1 if x.bit_count() % 2 == 0 else 2*int(x == 7)
+    else:
+        assert m == 4
+        J = int(x &gt;&gt; 1 in (0, 7))
+        H = (2, 1, 0, 1, 2)[x.bit_count()]
+    return 0, J, H, 1+J, 2
+
+
+@cache
+def word(m, x, s, f):
+    w = 0
+    L, H = levels(m, x &amp; ((1 &lt;&lt; m)-1)), levels(m, x &gt;&gt; m)
+    for j, delta in enumerate([L[1], H[1], L[2]-L[1], H[2]-H[1], 0,
+                               L[3]-L[2], H[3]-H[2], 2-L[3], 2-H[3]]):
+        assert delta in (0, 1)
+        w |= block(s, delta, f[2*delta] + (f[-1] if j == 4 else 0),
+                   f[2*delta+1]) &lt;&lt; (25*j)
+    assert w.bit_count() == T
+    return w
+
+
+@cache
+def fgseg(w):
+    return fg(w, M)
+
+
+@cache
+def prefix(w):
+    return tuple(3**((w &amp; ((1 &lt;&lt; i)-1)).bit_count()) for i in range(M))
+
+
+def local(m):
+    counts = {}
+    for u, v in zip(cuts, cuts[1:]):
+        counts[flags(u, False)] = counts.get(flags(u, False), 0) + (v-u)*7
+    for u in (0, 1):
+        counts[flags(u, False)] -= 1
+        counts[flags(u, True)] = 1
+    assert sum(counts.values()) == 7*T0
+    for x in range(1 &lt;&lt; (2*m)):
+        ff = set()
+        gg = set()
+        meanf = meang = 0
+        for flag, count in counts.items():
+            a, b = fgseg(word(m, x, 1, flag))
+            c, y = fgseg(word(m, x, -1, flag))
+            ff.add(a+c)
+            gg.add(b-y)
+            meanf += count*(a-c)
+            meang += count*(b+y)
+        assert len(ff) == len(gg) == 1
+        assert meanf == 0 and 3*meang == 5*(U-V)*7*T0
+    # Fix either group and project all three-dimensional faces of the other.
+    faces = 0
+    for flag, s in product(counts, (1, -1)):
+        words = [word(m, x, s, flag) for x in range(1 &lt;&lt; (2*m))]
+        varies = [0, 0]
+        for x, w in enumerate(words):
+            for j in range(2*m):
+                varies[j//m] |= w ^ words[x ^ (1 &lt;&lt; j)]
+        assert not (varies[0] &amp; varies[1])
+        for g in (0, 1):
+            for ids in combinations(range(g*m, (g+1)*m), 3):
+                a, b, c = (1 &lt;&lt; i for i in ids)
+                for x in range(len(words)):
+                    if x &amp; (a+b+c):
+                        continue
+                    rows = [prefix(words[x+t]) for t in (0, a+b, b+c, a+c, a, b, c, a+b+c)]
+                    assert all(A+B+C+D == E+F+G+H for A,B,C,D,E,F,G,H in zip(*rows))
+                    faces += 1
+    print(&quot;m&quot;, m, &quot;raw segments&quot;, len(counts)*2*len(words),
+          &quot;prefix-face equalities&quot;, faces*M)
+
+
+def geom(x, n, mod):
+    # Division-free geometric series, including wild roots.
+    if not n:
+        return 0
+    return ((1+x)*geom(x*x % mod, n//2, mod) + (pow(x, n-1, mod) if n % 2 else 0)) % mod
+
+
+def uweights(w, q, mod):
+    weights = {}
+    step = geom(pow(w, T0, mod), q, mod)
+    for u, v in zip(cuts, cuts[1:]):
+        f = flags(u, False)
+        weights[f] = (weights.get(f, 0)+step*pow(w, u, mod)*geom(w, v-u, mod)) % mod
+    for u in (0, 1):
+        weights[flags(u, False)] -= pow(w, u, mod)
+        weights[flags(u, True)] = pow(w, u, mod)
+    assert (sum(weights.values()) - geom(w, T0*q, mod)) % mod == 0
+    return weights
+
+
+def crt_intercepts(m, Ps, omega, q, N, mod, rev):
+    w = [pow(v, -1, mod) if rev else v for v in omega]
+    bx = [geom(v, f, mod)-1 for v, f in zip(w, Ps)]
+    bs = {s:sum(pow(w[-2], i, mod) for i in range(d) if sigma[i] == s) for s in (1,-1)}
+    bu = uweights(w[-1], q, mod)
+    result = 0
+    for x in range(1 &lt;&lt; (2*m)):
+        wx = prod(v for j,v in enumerate(bx) if not (x &gt;&gt; j &amp; 1)) % mod
+        for s, f in product(bs, bu):
+            result += wx * bs[s] * bu[f] * fgseg(word(m, x, s, f))[int(rev)]
+    return result * pow(U if rev else V, N-1, mod) % mod
+
+
+def alignment(m, a, paired, x, prev, e, u, swap):
+    # Explicit source word and 225 target products. L adds one to e only.
+    src = word(m, x, sigma[e], flags(u, swap))
+    tags = bitmask
+    for j in range(2):
+        if j != a and not paired:
+            continue
+        inc = int(j == a)
+        b = r-(25*j+(24 if inc else 16))
+        here = word(m, x, sigma[(e+inc) % d], flags(u, swap))
+        last = word(m, prev, sigma[(e-1+inc) % d], flags(u-1, swap))
+        tags &amp;= (here &lt;&lt; b) | (last &gt;&gt; (M-b))
+    return src, tags
+
+
+@cache
+def changed(m, a, paired, x, prev, e, u):
+    src, tags = alignment(m, a, paired, x, prev, e, u, True)
+    base, raw = alignment(m, a, paired, x, prev, e, u, False)
+    if (src,tags) == (base,raw):
+        return ()
+    A, B = prefix(src), prefix(base)
+    return tuple((i, v) for i in range(M)
+                 if (v := (tags &gt;&gt; i &amp; 1)*A[i] - (raw &gt;&gt; i &amp; 1)*B[i]))
+
+
+def raw_witness(m, Ps, omega, mod, a, paired):
+    # The baseline cancels because omega_t^T0 is nontrivial.
+    # For other u neither the source nor any target can change.
+    w = [pow(v, -1, mod) for v in omega]
+    # For x_i=0 the current bit is 1, for x_i=1 the preceding bit is 1.
+    weights = [(1,v,geom(v,f,mod)-1-v) for v,f in zip(w,Ps)]
+    row = [0]*M
+    for z in product(range(3), repeat=2*m):
+        mask = sum(1 &lt;&lt; j for j,v in enumerate(z) if v == 0)
+        last = sum(1 &lt;&lt; j for j,v in enumerate(z) if v == 1)
+        wx = prod(v[i] for v,i in zip(weights,z)) % mod
+        for e,u in product(range(d), range(3)):
+            delta = changed(m,a,paired,mask,last,e,u)
+            if delta:
+                weight = wx * pow(w[-2],e,mod) * pow(w[-1],u,mod) % mod
+                for i,v in delta:
+                    row[i] += v*weight
+    return {i:v*pow(2,-i,mod) % mod for i,v in enumerate(row) if v % mod}
+
+
+def is_prime(q):
+    return q &gt; 1 and not any(q % f == 0 for f in range(2,isqrt(q)+1))
+
+
+def test(m, R, order, q, primitive):
+    Ps = (13,29,37,53,61,101,109,149)[:2*m]
+    n = prod(Ps)
+    assert is_prime(q) and gcd(n*T0*d, q) == gcd(n*d,T0) == 1
+    N = n*d*T0*q
+    if R:
+        ell = (n//R) * (2 if order == 2 else 10) * q + 1
+        factors = [v for v in Ps if R % v]+[2,q]+([5] if order != 2 else [])
+        assert prod(factors) == ell-1 and all(map(is_prime, factors))
+        assert pow(primitive,ell-1,ell) == 1
+        assert all(pow(primitive,(ell-1)//a,ell) != 1 for a in factors)
+    else:
+        ell = q
+    mod = 1
+    while pow(U,N,mod*ell) == pow(V,N,mod*ell):
+        mod *= ell
+    assert mod &gt;= ell
+    rho = U*pow(V,-1,mod) % mod
+    dims = Ps+(d,T0*q)
+    omega = [pow(rho,N//f*pow(N//f,-1,f),mod) for f in dims]
+    assert prod(omega) % mod == rho and all(pow(w,f,mod)==1 for w,f in zip(omega,dims))
+    F,G = (crt_intercepts(m,Ps,omega,q,N,mod,rev) for rev in (False,True))
+    assert F*G % mod == 0
+    if not R:
+        assert mod &gt;= ell**2
+        print(&quot;wild m&quot;,m,&quot;l&quot;,ell,&quot;l^lambda&quot;,mod,&quot;d-active&quot;,int(omega[-2]%ell != 1),
+              &quot;gcd(F)&quot;,gcd(F,mod),&quot;gcd(G)&quot;,gcd(G,mod))
+        return
+    assert [v for v,w in zip(Ps,omega) if w%ell == 1] == [v for v in Ps if R%v == 0]
+    assert next(i for i in range(1,d+1) if pow(omega[-2],i,ell) == 1) == order
+    assert pow(omega[-1],T0,ell) != 1
+    missing = [v for v in Ps if R%v == 0]
+    paired = not missing
+    full = 16 if m==3 else 32
+    if paired:
+        second = full
+    elif m == 3:
+        second = 16-12*R
+    else:
+        second = 4*(R-4*sum(missing)+8)
+    pred = pow(V,N-1,mod)*97*(1&lt;&lt;100)*3**(T-27)*(1-omega[-1])
+    pred *= sum(s*pow(omega[-2],e,mod) for e,s in enumerate(sigma))
+    pred *= full*second*pow(81,-1,mod)
+    assert (F-pred)%mod == 0 and gcd(F,mod)==1
+    X = pow(omega[-2],-1,mod)
+    S = sum(s*pow(X,i,mod) for i,s in enumerate(sigma)) % mod
+    B = sum((s-1)*sigma[(i+1)%d]*pow(X,i,mod) for i,s in enumerate(sigma)) % mod
+    E = (-3*B-2*pow(X,-1,mod)*S)%mod
+    if pow(X,p,mod)==1:
+        assert (B*X+2*(X+3))%mod == 0
+        assert (E*X*X-2*(3*X+1)*(X+2))%mod == 0
+    else:
+        assert (B*X*(1-X)+2*(X*X+1))%mod == 0
+        assert (E*X*X*(1-X)-2*(1+X*X)*(3*X-2))%mod == 0
+    for a in ((0,1) if paired else (int(missing[0] in Ps[:m]),)):
+        row = raw_witness(m,Ps,omega,mod,a,paired)
+        c = pow(2,-r,mod)*3**24*(6 if m==3 else 12)**(1+paired)
+        c *= (1 if paired else 4*R)*(1-pow(omega[-1],-1,mod))
+        expect = {r:-3*B*c % mod}
+        if not paired:
+            expect[r-1] = -2*pow(X,-1,mod)*S*c % mod
+        assert row == expect and gcd(sum(row.values()),mod)==1, (row,expect)
+    print(&quot;selected m&quot;,m,&quot;R&quot;,R,&quot;q&quot;,q,&quot;l&quot;,ell,&quot;d-order&quot;,order,&quot;phases&quot;,sorted(row))
+
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;calibration&quot;,p0,h0,p1,h1,&quot;T0&quot;,T0)
+    for m in (3,4):
+        local(m)
+        for ell in (11,41,367,809):
+            test(m,0,0,ell,0)
+        # Distinct choices for d-order, missing positions, and target wrap.
+        cases = ([(1,10,17,6), (1,5,179,41), (1,2,433,2), (13,10,17,2),
+                  (29,5,31,23), (37,2,181,2), (53,10,193,2), (61,5,23,7),
+                  (101,2,293,2)] if m==3 else
+                 [(1,10,157,6), (1,5,2083,17), (1,2,353,2), (377,10,269,2),
+                  (1537,5,7,14), (9089,2,373,2)])
+        for case in cases:
+            test(m,*case)
+        for f in (changed,word,prefix,fgseg):
+            f.cache_clear()
+    print(&quot;PASS&quot;)
+```
+
+```python
+&quot;&quot;&quot;Exhaustive k=2 checks for the main-prime exposure thresholds.
+Only the Python standard library. No generation of the complete period.
+&quot;&quot;&quot;
+from itertools import combinations, product
+from pathlib import Path
+import runpy
+
+B = runpy.run_path(str(Path(__file__).with_name(&quot;power_cert.py&quot;)))
+word_fn, block_fn = B[&quot;word&quot;], B[&quot;block&quot;]
+flags, levels = B[&quot;flags&quot;], B[&quot;levels&quot;]
+far = B[&quot;end0&quot;]+2
+
+
+def word(m,x,s,mode):
+    base = word_fn(m,x,s,mode)
+    step = block_fn(s,0,mode[0],mode[1])
+    filler = sum(step &lt;&lt; t for t in range(25,span,25))
+    return sum((((base &gt;&gt; (25*i)) &amp; ((1&lt;&lt;25)-1)) | filler) &lt;&lt; (span*i) for i in range(9))
+
+
+def prefix(w):
+    a = [1]
+    for i in range(M-1):
+        a.append(a[-1]*(3 if w &gt;&gt; i &amp; 1 else 1))
+    return a
+
+
+def projection(m, s, u):
+    # All daily target coefficients obtained from the literal segments.
+    out = []
+    for j in (0,1):
+        values = [word(m, x &lt;&lt; (j*m), s, flags(u, False)) for x in range(1 &lt;&lt; m)]
+        weights = [(-1)**(m-x.bit_count())*3**levels(m,x)[2] for x in range(1 &lt;&lt; m)]
+        assert sum(weights) == 0
+        out.append([sum(c*(w &gt;&gt; i &amp; 1) for c,w in zip(weights,values)) for i in range(M)])
+    return out
+
+
+def degree_two(m):
+    scores = {}
+    for shift in (0,far):
+        table = {}
+        for s,u in product((1,-1),(0,1)):
+            a,b = projection(m,s,u+shift)
+            raw = prefix(word(m,0,s,flags(u,False)))
+            act = prefix(word(m,0,s,flags(u,True)))
+            for i in range(M):
+                if act[i] == raw[i]:
+                    continue
+                weight = (act[i]-raw[i])*s*(1 &lt;&lt; (M-1-i))
+                for left,cl in enumerate(a):
+                    if not cl: continue
+                    for right,cr in enumerate(b):
+                        if not cr: continue
+                        case = tuple(sorted((left-i,right-i)))
+                        table.setdefault(case,[0,0])[u] += cl*cr*weight
+        assert all(c+d == 0 for c,d in table.values())
+        scores[shift] = {k:v[0] for k,v in table.items() if v[0]}
+    # All pairs in each stated local range stay in the source segment at
+    # the contributing phases. Targets on the middle block miss a group.
+    domain = list(combinations(range(-4*span+23,4*span+10),2))
+    hit = {ab for ab in domain if ab in scores[0]}
+    past = min(-a for a,b in hit if b &lt;= 0)
+    future = min(b for a,b in hit if a &gt;= 0)
+    radius = min(max(abs(a),abs(b)) for a,b in hit)
+    local_span = min(b-a for a,b in hit)
+    far_span = min(b-a for a,b in scores[far])
+    assert (past,future,radius,local_span,far_span) == (
+        4*span-23,4*span+9,min(4*span-23,3*span+9),span-8,span-16)
+    for shift,ab in [(0,(23-4*span,15-3*span)), (0,(3*span+9,4*span+9)),
+                     (far,(14-4*span,-3*span-2))]:
+        assert scores[shift][ab] != 0
+    print(&quot;m&quot;,m,&quot;B&quot;,span,&quot;pairs&quot;,len(domain),&quot;nonzero&quot;,len(hit),
+          &quot;past/future/radius/local/remote&quot;,past,future,radius,local_span,far_span)
+
+
+def buckets(m, L):
+    # A single histogram represents all monomials on [-L,0] at once.
+    # For the budgets tested any perturbed window lies inside one segment.
+    out = {}
+    mask = (1 &lt;&lt; (L+1))-1
+    for u,s,swap,x in product((0,1),(1,-1),(True,False),range(1 &lt;&lt; (2*m))):
+        w = word(m,x,s,flags(u,swap))
+        p = prefix(w)
+        sign = s*(1 if swap else -1)*(-1)**x.bit_count()
+        for i in range(4*span,4*span+8+L):
+            key = (w &gt;&gt; (i-L)) &amp; mask
+            out.setdefault(key,[0,0])[u] += sign*(p[i] &lt;&lt; (M-1-i))
+    return {k:v for k,v in out.items() if any(v)}
+
+
+if __name__ == &quot;__main__&quot;:
+    for m,span in product((3,4),(25,75)):
+        M = 9*span
+        degree_two(m)
+        L0 = 4*span-24
+        a,b = (buckets(m,L) for L in (L0-1,L0))
+        assert not a and b
+        # Shift prescribed lag pair one day and add the source bit.
+        w = sum(1 &lt;&lt; i for i in (0,span-8,L0))
+        c,d = [sum(v[u] for k,v in b.items() if (k &amp; w) == w) for u in (0,1)]
+        assert c and c == -d
+        print(&quot;m&quot;,m,&quot;window lengths&quot;,L0-1,L0,&quot;nonzero pattern pairs&quot;,len(a),len(b))
+    print(&quot;PASS&quot;)
+```</p>
+<h2>Limitations</h2><p class="plain">阈值是该构造主因子的精确阈值，未覆盖任意本原周期字。有限样本使用缩小模数，不能外推其本原性或完整整圈结果。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery · periodic words</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-descending-divisor-chains/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-descending-divisor-chains/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-prime-specific-recovery-orders/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-arbitrary-prime-specific-recovery-orders/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-linear-auxiliary-periods-and-bit-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-linear-auxiliary-periods-and-bit-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-near-full-jump-and-last-recovery-order/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-near-full-jump-and-last-recovery-order/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-sublinear-label-bit-exponents/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-sublinear-label-bit-exponents/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T02:44:45Z">2026-12-28T02:44:45Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>88ca6b97980aee6db1b09ed89dcdeea8236aa096f9c10b22bd91e2e18291b410</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
