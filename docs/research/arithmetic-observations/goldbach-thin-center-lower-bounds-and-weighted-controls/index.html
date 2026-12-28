@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matching Lower Bounds and Weighted Controls for Thin-Center Certificates · Esythium</title>
+<meta name="description" content="Current 补证指定候选名单检验的匹配下界和稀疏傅里叶插值，同一真素数支撑的非负权对照，以及允许区间比例和相对阈值有幂次损失时的名单规模与限制。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-lower-bounds-and-weighted-controls/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Matching Lower Bounds and Weighted Controls for Thin-Center Certificates</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">补证指定候选名单检验的匹配下界和稀疏傅里叶插值，同一真素数支撑的非负权对照，以及允许区间比例和相对阈值有幂次损失时的名单规模与限制。</p>
+<h2>Assumptions</h2><p class="plain">真素数结论仍以前件对应档输入为前提；非零公差、盒区间留平移余量、名单行、预算和加权条件按各节。</p>
+<h2>Basis and argument</h2><p class="plain"># 稀疏候选串的独审、临界尺度和短随机种子证书
+
+以下将 前件研究记录 简记为 R，沿用其 (1)–(3)、$V_B,\mathcal E_k,P_k,Q,L=\log(3X)$ 等记号，另记 $d=\log L$。R (3) 的预算幂次改写为 $d_0&gt;a$，与此处的 $d$ 区分。以下对真素数的结论均以前述相应档输入为前提，未在此重证其解析上游。一律限非零公差。若两种方向都允许，就对候选串及其反转同时检验，概率上界至多乘 2。
+
+
+此前 §§1–4 已登记，以下为 §§5–7。
+
+## 5　这套检验的匹配下界及稀疏傅里叶插值
+
+设 $H\le(1-c_0)X/2$，$c_0&gt;0$ 固定，从而偶数步长 2 留有正比例的平移余量。其余参数同 §4。任意给出 $B_*$ 行、每行 $T\ge s$ 个位置，若
+$$
+                        B_*\le c_* L^3/u^2,                       \tag{A12}
+$$
+其中 $c_*&gt;0$ 足够小，则存在**同一个**可通过 §4 逐列点数限制的码，使这份名单的每一行都被判为坏。特别在固定 $u$ 下，(A8) 对固定容错比例的 $L^3$ 阶是匹配的。下界只针对上述码全集和判据，对任何其他可能的真素数解法没有此断言。
+
+下面证明一个稍强的插值引理，使后面可以放入真素数表的局部扰动。取奇整数 $P$，$10X&lt;P&lt;11X$，不需要 $P$ 是素数。每行先选固定的 $s$ 个编号，重合者合并，实际选中 $s_i\le s$ 个不同位置。编号的像记为
+$$
+             y_{ia}=a_{ia}+2t_i\in[X,2X],\qquad 1\le a\le s_i .
+$$
+可取 $a_{ia}$ 为编号位置的 2 倍，$t_i$ 是允许的平移参数。各行 $t_i$ 独立，对每个模 $P$ 余类均有概率至多 $C_0/P$。例如从 $\gg X$ 个合法平移中均匀选择即可。每个所选中心预给实系数 $b_{ia}(t_i)$，允许任意依赖该行平移，满足 $|b_{ia}|\le C_1 u$，其中 $u=X^{-o(1)}\le1$。
+
+**插值引理。** 若满足 (A12)，$c_*$ 仅需依赖固定的 $s,C_0,C_1$，则以趋于 1 的概率，各行选中中心互不相同，并存在总变差 $\le2L$ 的圆群非负测度 $\sigma$，使得在整个整数段 $[X,2X]$ 上一致有
+$$
+        \int e(N\alpha)\,d\sigma(\alpha)
+          =\sum_{i,a} b_{ia}(t_i)1_{N=y_{ia}}+O(u^2/L).          \tag{A13}
+$$
+同一组平移可对任意固定多组预给系数同时使用，测度可随组改变。注意所称非负是测度非负，系数可以带号。
+
+**构造。** 记 $\vartheta=u/L$，在 $\mathbb Z/P$ 上令
+$$
+ \begin{aligned}
+ C_i(h)&amp;=\sum_a 2b_{ia}(t_i)u^{-1}\cos(2\pi h y_{ia}/P),\\
+ Z_i(h)&amp;=C_i(h)-\mathbb E C_i(h),\\
+ F(h)&amp;=\prod_{i=1}^{B_*}(1+\vartheta Z_i(h)),\qquad
+ \sigma=\frac L P\sum_{h\bmod P}F(h)\delta_{h/P}.
+ \end{aligned}                                                     \tag{A14}
+$$
+各因子非负，因为 $|Z_i|\le4s C_1$。写 $\widehat F(N)=P^{-1}\sum_h F(h)e(hN/P)$。将乘积按使用的不同行数展开，取 $K_0=41$，先看次数 $&lt;K_0$ 的部分。
+
+若任意两种使用不超过 $K_0$ 行的带号和，其行系数向量不同（各行系数为 $0,\pm1$），相等模 $P$ 时可在某一不同行解出唯一的 $t_i\bmod P$，因 $2,4$ 在模 $P$ 下可逆。对所有这种可能性取并，失败概率 $\ll (1+2sB_*)^{2K_0} C_0/P=o(1)$，含与空和比较。因此在同一余类内，纯 $C_i$ 乘积中只有同一行系数向量能贡献，次数 $j$ 下至多 $s^j$ 种标签。零次只贡献于零，单次恰给所需的 $b_{ia}/L$，负向镜像不在 $[X,2X]$。其余纯乘积对单个频率的贡献为 $O(\vartheta^2)$。含至少一个 $\mathbb EC_i$ 因子的项，固定其余平移后，一个独立平均的平移需满足单个同余式，故每种带号选择的绝对贡献 $\ll_{K_0}1/P$。全部此类低次项也仅 $X^{-1+o(1)}$。同一论证在 $N=0$ 给出低次部分为 $1+O(\vartheta^2)$。
+
+**高次尾的四阶矩。** 令
+$$
+ U(h)=\sum_{|I|\ge K_0}\vartheta^{|I|}\prod_{i\in I}Z_i(h).
+$$
+我们证明
+$$
+        \mathbb E|\widehat U(N)|^4
+       \ll P^{-1}(C B_*\vartheta^4)^{K_0}
+            +P^{-3/2}\exp(C B_*\vartheta^2) .                    \tag{A15}
+$$
+这里 $\widehat U$ 为实数，因 $U$ 实且偶。展开四次方，用 $h_1,\ldots,h_4$ 表示四个频率。固定四组行集 $I_j$ 后，对每一使用行记 $S_i=\{j:i\in I_j\}$。若某行只出现一次，则由中心化和行间独立性整项为零。故各活跃行使用 2、3 或 4 次。
+
+逐行展开 $\mathbb E\prod_{j\in S_i} Z_i(h_j)$。把在同一个期望内的因子作为一块，提出的各个均值分别为单独一块。再展开余弦，每一块的因子除去一个模为 1 的相位外均形如
+$$
+       w(v\cdot h)=\mathbb E\left[g(t_i)e\big(2t_i(v\cdot h)/P\big)\right],
+$$
+其中 $v\in\{0,1,-1\}^4\setminus\{0\}$ 的支撑恰为该块，$g$ 是有界函数，随该项和该块而变。若平移参数未取为标准剩余系，可先按余类条件平均。逐行展开项数与 $g$ 的界只依赖固定参数。每个块都满足
+$$
+              \|w\|_\infty\ll1,\qquad
+              \sum_{\ell\bmod P}|w(\ell)|^2\ll1                  \tag{A16}
+$$
+由 Parseval 及单余类概率 $\le C_0/P$。下文固定一项取绝对值后平均 $h$，故不需要块之间的独立性。
+
+* 若全部块的方向 $v$ 只差一个整体正负号，则方向支撑必须同时含四个坐标，因为 $|I_j|\ge K_0$。每个活跃行都只有一块且恰好用四次。对其中两个块用 (A16) 及 Cauchy，平均贡献 $\ll P^{-1}$，其余逐项用常数。按活跃行数求和即 $\ll P^{-1}\sum_{m\ge K_0}\binom{B_*}m(C\vartheta^4)^m$，给出 (A15) 第一项。
+* 否则，忽略整体符号只有 $(3^4-1)/2=40$ 个方向，块数至少 $K_0$，故有两个方向相同的块和一个与其方向不同的块。这两种线性形式的联合值遍历均匀，因为某个非零二阶子式为 $\pm1$ 或 $\pm2$，在奇模 $P$ 上可逆。重复方向上的两因子用 (A16) 给平均绝对积 $\ll P^{-1}$，另一方向的因子平均绝对值 $\ll P^{-1/2}$。其余因子逐项付常数。逐行允许不出现或出现 2 到 4 次，连同选择数和权重的总费用至多 $(1+C\vartheta^2)^{B_*}$。这给出第二项。
+
+这就证明了 (A15)。对全部 $P$ 个频率，超过 $\vartheta^2$ 的概率至多
+$$
+       O\!\left(\vartheta^{-8}
+          ((C B_*\vartheta^4)^{K_0}
+           +P^{-1/2}\exp(C B_*\vartheta^2))\right)=o(1).
+$$
+第一项用 $B_*\vartheta^4\ll u^2/L$，第二项用 $B_*\vartheta^2\le c_*L$，取 $c_*$ 使 $C c_*&lt;1/4$ 即可。合并低次部分，$\widehat F(0)=1+O(\vartheta^2)$，并得到 (A13)。这一步若只用低阶无关系性截断乘积，会在允许的行数上损失一个 $\log L$，四阶估计消去了该损失。
+
+**应用到判据并匹配 (A8)。** 事实上可将 (A12) 放大为
+$$
+                          B_*\le c_* L^3 J^2/u^2 .                 \tag{A12&#x27;}
+$$
+选取第一个根格去掉首个底格的余段，再接上 4 个完整根格。这一连续段的长为 $5R-h\in[Y/4,Y]$，第一个根格内的极大二进分解在深度 $1,\ldots,J$ 各有一个节点。每行取任意 $s$ 个编号，独立均匀选取合法平移，在 (A13) 中将 $u$ 换为 $u/J$，系数全取 $u/J$。将同一测度放在上述 $J$ 个节点，其他节点全置零，满足每层平方和预算。对该连续段，所有指定中心的节点和为 $u+O(u^2/(JL))$。对任何所检段，在未指定中心的节点和为 $O(u^2/(JL))$。按 §4.2 的编码证明，仍在其预算内将所有这些段同时逼近到 $c_1u/4$，预算常数预先取到也覆盖每层一个总变差 $2L$ 的节点。
+
+这样入集点**恰为**所有指定中心。总点数 $\le sB_*=X^{o(1)}$，而 $HX^{-\lambda}\gg X^{\theta-\lambda}$ 有正幂余量，故通过所有逐列点数限制。每一行在其所选平移上都有 $s$ 个坏编号，连移动都不用。这就证明了 (A12&#x27;) 的下界。若仅需使超过 $\eta D$ 行坏，则任选 $\lfloor\eta D\rfloor+1$ 行应用同一结论。因此所需名单长度在这套检验中确为
+$$
+                 \asymp\eta^{-1}L^3(1+\log(1/\tau))^2/u^2 .
+$$
+这里利用了判据只按每层总预算编码，未强制父节点等于子节点和。对于另加整棵树相容性的更强判据，不据此声称 $J^2$ 必需。固定 $u$ 时下一节另给相容的真支撑改权模型。
+
+## 6　同一张真素数支撑的非负权对照
+
+下面说明上述障碍在多加一些真实性要求后仍有实质内容。所有结论只针对允许改权的对照。固定 $s$，任给 $B_*=X^{o(1)}$ 行，每行 $T\ge s$，同样假定 $H\le(1-c_0)X/2$。可以选每行一条合法列，选中其中任意预定的 $s$ 个编号，合并重复，形成中心集 $\mathcal Y$，大小 $M\le sB_*$。选列时可同时使每个标记中心 $y$ 满足
+$$
+   \mathfrak S(y)+L^2R_{[2,y-2]}(y)/X\ll_{s,c_0}1.                \tag{A17}
+$$
+事实上奇异级数的总和 $\ll X$，由 §4.1 的展开及 $\sum g(h)/h&lt;\infty$ 即得，真计数一项也由 $\pi(2X)^2\ll X^2/L^2$ 得到同样总和界。对每行的 $\gg_{c_0}X$ 个合法平移，用 Markov 再对至多 $s$ 个标签取并，仍可保留 $\gg_{s,c_0}X$ 个平移。这些平移上的均匀选择符合 §5 的单余类上界。
+
+### 6.1　删除所选中心且保留未选中心
+
+有同一张权表 $w_p\in\{0,M+1\}$，只定义在 $p\le2X$ 的真素数上。记
+$$
+     R_I^{(w)}(N)=\sum_{\substack{p+q=N\\ p\in I}} w_p w_q .
+$$
+对于 $N\in\mathcal Y$ 有 $R_I^{(w)}(N)=0$。对于所有未选中心同时有
+$$
+  \sup_{\mathcal I}\left(\sum_{I\in\mathcal I}
+      |R_I^{(w)}(N)-R_I(N)|^2\right)^{1/2}\le X^{1/2+o(1)} .       \tag{A18}
+$$
+这里仍允许全体两两不交区间、任意端点。另可对事先指定的任意 $X^{O(1)}$ 个 $|f_p|\le1$ 的线性测试同时保证
+$$
+                   \left|\sum_p(w_p-1) f_p\right|\le X^{1/2+o(1)}. \tag{A19}
+$$
+这些测试可在确定 $\mathcal Y$ 后、抽权表前给定。
+
+**证明。** 先把满足 $2p\in\mathcal Y$ 的顶点置零并移去。其余素数上连无向边 $p\ne q,\ p+q\in\mathcal Y$，顶点度数 $d_p\le M$。给每个顶点两枚独立均匀 $[0,1]$ 标号，各顶点之间独立。仅当第一枚小于所有邻点的第一枚，且第二枚不超过 $(d_p+1)/(M+1)$ 时取 $w_p=M+1$，其余取零。没有两相邻顶点同时留下，每个未移去顶点有 $\mathbb E w_p=1$。
+
+在 $N\notin\mathcal Y$ 下，剩余的不同配对顶点不相邻。除非有共同邻点，否则两者使用的随机变量互不相交，从而 $\mathbb E w_pw_q=1$。若有共同邻点，则 $p-q=y-y&#x27;$，$y,y&#x27;\in\mathcal Y$，与 $p+q=N$ 联立，至多 $M^2$ 个有序例外。另有对角及移去的至多 $2M+1$ 个例外。故任一不交族上的总绝对期望偏差 $\ll(M+1)^4$。
+
+若区间内有 $\ell=R_I(N)&gt;0$ 个有序真配对，至多 $2(M+1)\ell$ 个独立顶点标号对会影响该计数。改变一对标号至多改变 $M+1$ 个顶点的权值，每个顶点在给定和下至多涉及两项，所以计数变化 $\le 2(M+1)^3$。由独立变量有界差分不等式，偏离期望至多 $C(M+1)^{7/2}\sqrt{\ell L}$，对所有区间和中心同时成立的概率趋于 1。这里仅需对 $O(X^3)$ 个整数切口与中心组合取并，$\ell=0$ 时无需估计。对不交族平方求和用 $\sum\ell\le2X$，再加总偏差，得 (A18)。同理单个线性测试改变一对标号的代价至多 $(M+1)^2$，总系统偏差至多 $M$，实虚分开并取并得 (A19)。
+
+### 6.2　与全族估计及网格证书的相容性
+
+若 $M\ll T_0$，相应的带权变差仍满足 R (2) 的整族测试。若 $M\ll T_7$，同理满足 R (3) 的整族测试。确实，未选中心由 (A18) 和范数的三角不等式，变差最多增加 $X^{-1/2+o(1)}$。任意概率权在任一测试列有 $\mathcal E_k\ge1/(kJ)$，从而两档右端至少 $\gg X^{-1/4}$，足以覆盖这一增量。已选中心仅余主项，归一化全段积分 $\ll1$，由 (A17) 知变差有界，再用 §3 的任意位置下界即可。若 (A17) 下 $0&lt;\tau\le1$，每个选中中心在任意正长度区间上都满足相对失效的不等式。
+
+再固定 $u&gt;0$，并取 $B_*\le c_*L^3$。可以令同一张权表在 §4 有限网格上的误差也具备总变差预算同阶的傅里叶近似。对每一底格 $I$，在 §5 插值引理中用系数
+$$
+                  b_{ia}(t_i)=-L^2 R_I(y_{ia})/X .
+$$
+这些系数由 (A17) 有界，仅依赖本行平移。先从每行保留的合法平移中独立选择，同时实现固定多个底格的插值，再按 §6.1 选权表。在 §4 的真表测度上加相应插值测度，(A13) 和 (A18) 给出的节点误差为 $o(1)$，对全部偶数一致。较大格可由底格相加得到，因底格数固定，每层总变差平方和仍为 $O_{s,c_0,u}(L^2)$。将 §4 编码常数相应放大，仍是同一数量级的有限网格近似。由此可见，允许一张共同的非负权表、真素数支撑、预列的一阶测试、两档全族变差界及固定精度的网格傅里叶信息，仍不能从这些条件单独排除每行都有自己的坏列。
+
+这里明确保留两个差别。该权表把留下的素数统一乘以 $M+1$，没有保持真实的逐点单位权。另一个差别是每行可用不同起点，尽管取得反例所需的公差始终是 2。若改成所有行共用一个起点，便改变了要否定的量词。上述构造不推出任何真实无权素数异常。
+
+## 7　允许区间比例和相对阈值有幂次损失
+
+设 $Y=X^{1-v}$，$\tau=X^{-w}$，$\xi=v+w&gt;0$ 固定，故 $u=X^{-\xi}$。仍取 $K=1$，$T,\eta^{-1}=X^{o(1)}$。把 §4 的 $\gamma$ 改为
+$$
+     \gamma=\begin{cases}
+        \theta/2-\alpha-2\xi &amp;\text{R (2)},\\
+        \theta-8/13-\alpha-2\xi &amp;\text{R (3)}.
+     \end{cases}
+$$
+仍要求 $\gamma&gt;0,\ \Delta=s\gamma-(2-\theta-\alpha)&gt;0$，R (3) 另取 $v\le a,\ w&lt;d_0-a$。则 §4 的名单、检验和 (A8) 照旧成立。只要有 §5 的平移余量，§5 对这套检验的匹配下界也照旧成立，常数可依赖固定的幂次余量。特别 $H\asymp X$ 且有平移余量、$W=1$ 时，覆盖 R (18) 的 $s=3$ 两个例子，临界线档 $\xi&lt;1/12$ 和另一档 $\xi&lt;1/39$ 并满足预算。
+
+**上界的调整。** 因 $\gamma&gt;0$，有 $\xi&lt;1/2$，所以网格边界费用 $L^2X^{-1/2}=o(u)$，且 $\log(X4^{r+J})=O(L)$，原编码代价不变。R (3) 现在用所检网格段长 $\le Y$，故 $B(I)\ll X^{-d_0+a-v}=o(u)$。真码逐列点数上界按新的 $\gamma$ 计算即可。若还要求名单所有位置互异，不能直接用 $D^2T^2/H=o(1)$，但 $DT/H=o(1)$ 仍成立，因为 $2\xi&lt;\theta$。改为在 $[H]$ 中逐个不放回抽取。给定此前全部行后，对本行预先选定的任意 $s$ 个编号，联合落入某个代表组可达位置的概率至多
+$$
+          \left(\frac{C H X^{\alpha-\lambda}}{H-DT}\right)^s .
+$$
+因此每行条件失败概率仍至多 $X^{-\Delta/2}$。对指定 $h$ 行同时失败的概率用条件期望逐行迭代，原并集界继续成立。
+
+**下界的调整。** 由 $\gamma&gt;0$，两档都有 $\xi&lt;1/4$。把插值引理的幅度参数改记为 $u_0=X^{-\xi+o(1)}$，最终取 $u_0=u/J$。取 $B_*\le c_* L^3/u_0^2$，$\vartheta=u_0/L$，改用 $K_0=4$，只要求 (A13) 的误差为 $O(u_0/L)$。单次中心互异的失败概率 $\ll B_*^2/P=o(1)$，但二、三次和无需互异。
+
+对 $j=2,3$，令 $Z_j(n)$ 是使用 $j$ 个不同行的带号标签和等于 $n\bmod P$ 的种数。每行只用一个标签。对任意固定正整数 $q$，
+$$
+      \mathbb E Z_j(n)^q\ll_{q,s,C_0}(1+B_*^j/P)^q .               \tag{A20}
+$$
+展开后按 $q$ 个行系数向量的有理秩 $r_0$ 分。选出基向量及其标签有 $O_{q,s}(B_*^{jr_0})$ 种，其他向量支撑必在基支撑之并中，至多 $jq$ 个坐标，连同标签只有 $O_{q,s}(1)$ 种。对基向量选非零 $r_0$ 阶子式，固定子式以外平移。乘以伴随矩阵后每个坐标的同余式的非零系数绝对值 $\le 2^{r_0}r_0!$，即使模 $P$ 不可逆也仅有 $O_q(1)$ 个余类解。故成功概率 $\ll_{q,C_0}P^{-r_0}$，求和即得 (A20)。
+
+取 $0&lt;\delta&lt;\min(\xi,1-4\xi)$，再取 $q&gt;1/\delta$，则以趋于 1 的概率对所有余类有 $Z_j(n)\le P^\delta(1+B_*^j/P)$。纯二次和三次项的绝对贡献各至多
+$$
+    O(\vartheta^j P^\delta(1+B_*^j/P))
+        \le X^{\delta+o(1)}(X^{-j\xi}+X^{j\xi-1})=o(\vartheta/L).
+$$
+含均值的低次项也只贡献 $O((1+B_*\vartheta)^3/P)=X^{-1+3\xi+o(1)}=o(\vartheta/L)$。这里的误差上界用于乘回 $L$ 之前。
+
+**高次尾的改进。** 沿用 (A15) 中的块展开，块数至少 4。若能选两个不共方向的块，再从其余块中选两个不共方向的块，则每对的乘积由 (A16) 及联合均匀性有归一化二范数 $\ll P^{-1}$。两对之间用 Cauchy，平均费用 $\ll P^{-2}$，无需四个方向联合独立。否则必有某方向占据除至多一块外的所有块。确实，最大重数若至少 2 且其余至少 2，就各取两个配成两对；若最大重数为 1，则任取四个即可。
+
+后一情形的主方向必须支撑全四个坐标，否则某个位置至多用到一行，违反每个 $|I_j|\ge4$。每个主方向块均占满独立的一行，至少有 3 行，可能剩余的唯一块独占另一行。只在两个主方向块上用 (A16) 取平均绝对积，其余付常数。故
+$$
+ \mathbb E|\widehat U(N)|^4\ll
+     P^{-1}(C B_*\vartheta^4)^3(1+C B_*\vartheta^2)
+                    +P^{-2}\exp(C B_*\vartheta^2).
+$$
+这里主方向行数求和从 3 起，$B_*\vartheta^4=o(1)$。对全部频率，尾项超过 $\vartheta/L$ 的概率至多
+$$
+         X^{-2\xi+o(1)}+X^{-1+4\xi+C c_*+o(1)}=o(1)
+$$
+只须取 $Cc_*&lt;1-4\xi$。乘回 $L$ 后即获所需精度。按 (A12&#x27;) 放到 $J$ 个节点，总误差 $O(u/L)$。入集点数至多 $sB_*=X^{2\xi+o(1)}$，而 $\theta-\lambda&gt;2\xi$，故仍通过逐列限制，得到所称下界。§6 关于任意少量中心的共同权表未在这里推广到幂次多个中心。</p>
+<h2>Limitations</h2><p class="plain">内部复核新增。名单下界仅针对特定码与检验规则。真素数支撑上的权重可大于1，所得对照不是真实素数反例。任意少量中心的全区间对照未自动推广到幂多中心。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">additive-combinatorics · goldbach · sparse-exceptions</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-interval-quadratic-variation-and-rare-center-sets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-interval-quadratic-variation-and-rare-center-sets/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-rare-center-audit-and-sharp-convolution-improvement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-rare-center-audit-and-sharp-convolution-improvement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-audit-and-short-random-seed-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-audit-and-short-random-seed-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-sequences-and-digit-cube-thresholds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-sequences-and-digit-cube-thresholds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f0e0ed44e85d86aae879b487a15dc096eaf3087bf76ebcfd8d608052c8117bd0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

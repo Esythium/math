@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dual-Prime Block Visibility Audit and Stronger Denominator Bounds · Esythium</title>
+<meta name="description" content="Current 复核完整双素数余支证明及整数证书，给扩大区间的独立复算；证明余支 M≥80 时 Q1≥2^M，合并全部双素数最小块表得到 Q1≫U/B。§10 推广到两个完整素幂轴全局单轴且截距本原投影非零的情形。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-dual-prime-block-visibility-audit-and-denominator-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Dual-Prime Block Visibility Audit and Stronger Denominator Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核完整双素数余支证明及整数证书，给扩大区间的独立复算；证明余支 M≥80 时 Q1≥2^M，合并全部双素数最小块表得到 Q1≫U/B。§10 推广到两个完整素幂轴全局单轴且截距本原投影非零的情形。</p>
+<h2>Assumptions</h2><p class="plain">双素数 t=pP 是最小块周期，等长M等重w&gt;0、U&gt;V、2L−3&lt;M；余支单轴标签及F本原非零。§10 素幂轴采用全局单轴及充分大M条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 双素数块数余支的独审与分母加强
+
+**最终结算。** 原稿 §§1–6 通过复核。§§7–9 针对原稿后来增加的位数下界，给出显式常数，证明余支在 $M\ge80$ 时 $Q_1\ge2^M$，从而将前文 (B) 加强到 $Q_1\gg U/B$。§10 推广到两个完整素幂轴上标签全局单轴且截距有本原投影的情形，所得 (G&#x27;) 对充分大的 $M$ 一致成立。
+
+## 1　结论
+
+连续消行稿 的主结论及其内嵌整数证书通过本次独立核查，未发现实质缺口。独立脚本 和稿末程序正文逐字符核对相同，忽略文件首尾空白及换行编码。本机用 Python 3.11 启用断言复算，得到 16206 个 $(L,v,r)$ 及 780 次具体数值比较。本文 §6 另给不同区间遍历法的证书。
+
+以下仍取 $t=pP$ 为不同奇素数之积，$p&lt;P$。块表的最小正周期是 $t$。每块长 $M$ 重 $w&gt;0$，$U=2^M&gt;V=3^w$，所有差异日的最小线性区间长 $L$ 重 $v$，且 $2L-3&lt;M$。置
+$$
+ B=(2^{L-v}-1)(3^v-2^v),\qquad X_0=4^{L-1}\le U.
+$$
+$Q,Q_1$ 分别为每日真值的共同最简分母和总和与全部平移单标签的分母最小公倍数。
+
+在该稿剩余分支，即全部标签行至多依赖一条素数轴，差异段截距 $F$ 有本原 $t$ 次投影时，本文加强为
+$$
+                 \boxed{Q_1&gt;\frac{U}{\min(X_0,L^2B)}.}                \tag{A}
+$$
+由 奇素幂复核稿 §§5、7、8 的前两分支，合起来有
+$$
+              Q_1&gt;1,\qquad Q_1\gg\frac{U}{L^2 B}                      \tag{B}
+$$
+对上述全部双素数块表成立。第二式中常数绝对。确实有本原标签时，正 3 幂的四角和唯一性保证存在本原前缀投影，所引 §8 取 $u=2$ 给 $Q_1\gg U/B$。若标签无本原投影且截距亦无，所引 §7 给 $Q_1\ge U/(2B)$。在剩余分支，$B&lt;3^{L-1}$，$L^2B/X_0\to0$ 一致成立，因此 (A) 对大区间比分母 $X_0$ 的原式有指数级改进。此处没有把 $t$ 重复若干次之后的整表也视为块表本原。
+
+## 2　真值、整除及首混合日
+
+**块首真值。** 把公共后缀放到整圈开头再切，保留每日分母和全部读数的共同分母。公共部分贡献一个固定整数 $C$，故块首值满足
+$$
+ UY_{j+1}=VY_j+C+2^{M-L}F_j,\qquad
+ (U^t-V^t)Q Y_0=QV^{t-1}\sum_{j&lt;t}(C+2^{M-L}F_j)(U/V)^j .
+$$
+各每日分母互相整除，因为 $U^t-V^t$ 与 6 互素，且逐日 $2y_{i+1}=3^{s_i}y_i+s_i$，所以都等于 $Q$。有 $Q_1\mid Q\mid U^t-V^t$。若 $q=Q/Q_1,\ \rho=U/V$，则 $QY_{j-i}\equiv QY_j\rho^i\bmod q$。因此 $W(1)=0,\ W(\rho)=0\bmod q$ 给出
+$$
+ z_j=2^{-(M-L)} Q_1\sum_i W_iY_{j-i}\in\mathbb Z,\qquad
+ Uz_{j+1}=Vz_j+Q_1(W*F)_j .
+$$
+这里先得不除 2 幂的整性，再用公共前缀给两两起点差的 2 进整除，结合系数和为零即可。由于 $U^t\ne V^t$，$z$ 非零等价于 $W*F$ 非零。本原根处均非零足以保证这一点。
+
+**首混合日与秩。** 每轴自身的日重量之和恒定，因为另一轴坐标可固定。两轴都实际参与，故各至少一枚 0、一枚 1，$2\le v\le L-2$。令 $u_i$ 为差异段前 $i$ 位重量，$S_i$ 为第 $i$ 位，下标从 0 起。由
+$2S_i3^{v-1-u_i}=3^{v-u_i}-3^{v-u_{i+1}}$，逐项望远镜消去得
+$$
+ 2F=3^v-2^{L-1}+\sum_{i=1}^{L-1}2^{i-1}3^{v-u_i}.
+$$
+若每个 $u_i$ 均不同时依赖两轴则右端为加性和，不会有本原投影。故存在首个同时依赖两轴的 $u_{r+1}$，且 $1\le r\le L-3$，因为 $u_{L-1}=v-S_{L-1}$。每个后缀幂的混合差都含两份奇数之差，故被 4 整除，最早一项的外系数为 $2^r$。上式左端还有一份 2，故
+$$
+                    D_0=2^{r+1}\mid\Delta_x\Delta_y F.
+$$
+这个指数与原稿一致。两轴非常值位数分别为 $a,b$ 时，$x$ 轴后缀幂从首到尾至多有 $a-1$ 种非常值函数，$y$ 轴同理。把 $F(x,y)$ 减去基准行列得到双差矩阵，左右秩均至多 $\min(a-1,b-1)$。故 $F(x,y)-F(0,y)$ 作为 $x$ 向量随 $y$ 变化的仿射维数至多 $\min(d,L-b-1)$，$d=\lfloor L/2\rfloor-1$。这一步数的是向量差的秩，保留的固定平移部分不增加仿射维数。
+
+**整份本原分母。** 置 $m=\min(v,L-v)-1$，$E=(3^{\min(r,m)}-1)/2$，$q_t$ 是 $q$ 中模素数阶为 $t$ 的全部素幂。首次混合时刚起变化的轴重量极差为 1，其他轴至多 $\min(r,m)$，因为另一轴已占一枚 1 和一枚 0。首混合前缀归一分解为 $(1+2A(x))(1+2J(y))$ 后，两列极差之积至多 $E$，均非常值。取任意非常值 $P$ 轴标签 $H$，对每个 $\ell^\nu\parallel q_t$ 写 $\rho^{-1}$ 的提升为 $(\xi,\psi)$。配对 $(1,\lambda),(\xi,\psi/\lambda)$ 得
+$$
+          v_\ell H(\lambda)+v_\ell A(\xi)+v_\ell J(\psi/\lambda)
+                  \ge\nu,\qquad \lambda\ne1,\psi.
+$$
+有 $P-2$ 对两侧各不重复的相位。共同因子按 $\min(v_\ell A(\xi),\nu)$ 从 $q_t$ 扣一次，余部的 $P-2$ 次幂再由两长轴范数负担。因为 $\ell&gt;t$，所有升根和常数因子的处理都在单位条件下成立。Parseval 中极差 $R$ 给出的均方根为至多 $Rn/(2\sqrt{n-1})$。利用 $(P-1)/(P-2)\le p-1$，归一后的极差费用至多 $E^{p-1}$。又 $P^2/(4(P-1))\le P/3$，$(P/3)^{1/(P-2)}\le3/2$，故
+$$
+     q_t\le\left(\frac{Ep}{2\sqrt{p-1}}\right)^{p-1}\frac P2,
+     \qquad (Pq_t)^{1/(p-1)}\le EP .
+$$
+第二式在 $p=3$ 时有因子 $3/4$ 的余量，在 $p\ge5$ 时由 $p/(2\sqrt{p-1})\le\sqrt P$ 及 $(P^2/2)^{1/(p-1)}\le\sqrt P$ 即得。
+
+## 3　第一种计数及一个更强的起点
+
+现在容许任意整数 $2E&lt;X\le U$，先反设 $X Q_1\le U$。原稿 $X=X_0$，本文另用 $X=\min(X_0,L^2B)$。写
+$$
+ S_0=\left\lfloor\frac{2^rX-1}{B}\right\rfloor,\quad
+ s=\lfloor S_0/2\rfloor,\quad f=(p-1)(P-1).
+$$
+原稿第一种计数完全保留
+$$
+ \max\left\{\binom{f+s}s,2^s\binom fs\right\}
+ \le Pq_t\le(EP)^{p-1}.                                              \tag{C}
+$$
+因为两个不同多项式模 $q_t$ 和模 $P$ 在 $\rho$ 处同时重合时，其差 $R$ 的权至多 $2s$，次数小于 $f$。乘以 $(1-Y^p)(1-Y^P)$ 后的 $W$ 非零且在本原根上非零。对模阶为 $p$ 者，因子 $1-Y^p$ 只可能在素数 $P$ 处少一次，由 $R(\rho)$ 的模 $P$ 条件补齐。模阶为 $P$ 者的底素数大于 $P$，无缺失。模阶为 1 者总有一因子带足该素数在 $t$ 中的全部升阶，模阶为 $t$ 者由 $q_t$ 覆盖。由此 $q\mid W(\rho)$。
+
+由 §2，$D_0\mid (W*F)_j$，且 $D_0\mid U,\ (D_0,V)=1$，故 $D_0\mid z_j$。由于 $z$ 总和为零而非零，取 $z_j\le0&lt;z_{j+1}$ 得
+$$
+    D_0U\le Q_1 B\|W\|_1/2\le 4sQ_1B\le2S_0Q_1B&lt;D_0X Q_1\le D_0U .
+$$
+因此两族分别取非负总质量至多 $s$ 以及恰 $s$ 个非零 $\pm1$，都只能满足 (C)。在 $s&gt;f$ 时按第二个计数为零处理即可。
+
+原稿由每组只看一个非零系数得到 $s&lt;2E(p-1)$，也正确。再多看一项可得
+$$
+                            \boxed{s&lt;2^r(p-1).}                       \tag{D}
+$$
+否则在每个长 $P-1$ 的组内独立分配非负系数，和不超过 $2^r$。只看全零及恰有两个非零项，每组已有
+$$
+                 1+\binom{P-1}{2}\binom{2^r}{2}&gt;EP
+$$
+种。这里 $P\ge5$ 给 $\binom{P-1}{2}\ge P$，而 $\binom{2^r}{2}\ge(3^r-1)/2\ge E$，由 $r=1$ 起递推即可。因此 $p-1$ 组乘积已超过 (C)。此改进避免了 $3^r$ 比 $2^r$ 增长快所带来的损失。
+
+## 4　连续常行与范数
+
+继续让 $2E&lt;X\le U$。取 $1\le S\le S_0$，$k$ 为使 $X^{k-1}\ge2EP^2$ 的最小正整数。若 $k&lt;P$，原稿的第二种计数也保留，即
+$$
+\begin{aligned}
+ N(P,S)&amp;=\max\left\{\binom{P+S-1}S,\ \binom PS\binom S{\lfloor S/2\rfloor}\right\}
+                 \le D^k\le X^{dk},\\
+ D&amp;=\max_{2\le b\le L-2}\min\left\{X^{\min(d,L-b-1)},
+   \prod_{i=1}^{b-1}\big(1+S(3^{\min(i,b-i,m)}-1)/2\big)\right\}.
+\end{aligned}                                                        \tag{E}
+$$
+
+**坐标数。** 对两族分别取固定的正、负质量，合计 $S$。设 $Z_y(c)$ 是关于 $x$ 的向量
+$\sum_i c_i(F(x,y-i)-F(0,y-i))$。因为代数和固定，每一坐标在同一剩余类模 $D_0$ 内。两份向量该坐标之差至多 $2SB&lt;D_0X$，故至多 $X$ 个取值。线性组合中系数和已固定，故所有可能向量都位于同一平移子空间内，其维数至多 §2 的双差秩。取一组独立坐标即得第一界。第二界按 $y$ 轴后缀种类计数，每种的 3 幂极差归一为不超过 $(3^{\min(i,b-i,m)}-1)/2$ 的非负整数区间。平移和的最大最小之差至多 $S$ 乘该极差。两界取小后对所有合法 $b$ 取大无误。
+
+**消行。** 若超过 $D^k$，则两向量在最后 $k$ 个 $y$ 坐标同时相同。令 $w&#x27;$ 为其系数差，$G(x,y)=\sum_iw&#x27;_i F(x,y-i)$。最后 $k$ 行均与 $x$ 无关。$w&#x27;$ 和为零且非零，因 $P$ 是素数，它在每个非平凡 $P$ 次根均非零，故 $G$ 的本原投影仍不为零。
+
+**短轴整性与非零性。** 对本原 $p$ 次根 $\xi$，记 $n=P-k-1$，取
+$$
+ g_y=D_0^{-1}\sum_x G(x,y)\xi^x,\qquad
+ T=\sum_{y=0}^n U^yV^{n-y}\xi^{-y} g_y .
+$$
+以 $x=p-1$ 为参考项消去 $\xi^{p-1}$，各余系数的分子都是双差整数组合，故 $g_y\in\mathbb Z[\xi]$。由于 $\|w&#x27;\|_1\le2S$，系数绝对值至多 $2SB/D_0&lt;X\le U$。最后 $k$ 个 $g_y$ 皆为零，前面有非零者，否则本原投影为零。首个非零者由幂基唯一性在模 $U$ 下不为零，乘以 $V^{n-y}\xi^{-y}$ 仍然不为零。把 $T$ 提去对应 $U$ 幂即可见 $T\ne0$。此处只需幂基系数有界，不能用单一复绝对值界取代。
+
+**范数下界。** 取齐次分圆值。其与 $U^f$ 的比值为
+$\sum_{j&lt;p}(V/U)^{Pj}/\sum_{j&lt;p}(V/U)^j\ge1/p$。除素数 $P$ 可能在模阶为 $p$ 时出现一次外，其余素幂都具有模素数阶 $t$，由四项齐次幂差相除及升阶可验。对阶 $t$ 的 $\ell$，置 $e=v_\ell(U^t-V^t)$。令 $\tau=\xi_\ell\eta_\ell$ 是 $\rho\bmod\ell^e$ 的本原提升，按 $p,P$ 两轴分解。由 §2 的块首式，
+$$
+                 Q\sum_{x,y}F(x,y)\xi_\ell^x\eta_\ell^y=0\bmod\ell^e .
+$$
+长轴循环卷积后此式仍然成立，且末尾常数行的短轴投影为零。乘以 $V^n/D_0$，利用 $U/(V\xi_\ell)\equiv\eta_\ell\bmod\ell^e$，得到 $QT(\xi_\ell)=0\bmod\ell^e$。因此
+$$
+                 U^f/p\le\Phi_{pP}(U,V)\mid P Q_1 q_t|\operatorname{Norm}(T)|.
+$$
+每个 $\ell$ 只需要上述一个共轭因子，故只付一份 $Q$，并且该素数在 $Q$ 中的赋值恰与 $Q_1 q_t$ 中相同。
+
+**常数。** 每行 $G$ 的极差至多 $2SB$。对 $p-1$ 个共轭先用平方均值范数的三角不等式，再用 Parseval 与每行方差界，给
+$$
+ |\operatorname{Norm}(T)|^{1/(p-1)}
+ \le U^{P-k-1} P\frac{p}{\sqrt{p-1}}\frac{SB}{D_0}.
+$$
+合并 $q_t$ 的第一界和 $2SB&lt;D_0X$，得
+$$
+ U^k &lt; XQ_1^{1/(p-1)} E P
+       \frac{p^2}{4(p-1)}(pP^2/2)^{1/(p-1)}
+ \le 2UEP^2 .
+$$
+最后两因子除以 $P$，在 $p=3$ 时是 $(9/8)\sqrt{3/2}$，在 $p\ge5$ 时至多 $5^{3/4}\cdot5/16$，两者均小于 2。又 $XQ_1^{1/(p-1)}\le XQ_1\le U$。结果与 $U^{k-1}\ge X^{k-1}\ge2EP^2$ 矛盾，证得 (E)。
+
+## 5　长区间的加强
+
+原证明 $L\ge40$ 时用 $(s+1)/E&gt;\tfrac12(4/3)^{L-1}&gt;8L^2+1$，从原稿 (6) 得 $P&gt;4L^2$，再比较 $N$ 与 $X_0^{dk}$。此法正确，$P=X_0$ 的边界在第二支同样严格。以下改取
+$$
+                     X=\min(X_0,L^2B),\qquad S=L^2.
+$$
+当 $L\ge40$ 时 $X=L^2 B$。确实 $B&lt;3^{L-1}$，且 $(4/3)^{L-1}&gt;L^2$ 从 $L=40$ 起成立。于是 $S_0=2^r S-1$，$s=2^{r-1}S-1$，且 $S\le S_0$。
+
+先证 $P&gt;S$。反之 $p-1\le P-3\le S-3$。若 $P\le7$，则 $s\ge2^r(p-1)$，与 (D) 矛盾。若 $P\ge11$，每个长度 $P-1$ 的组可分配总质量 $2^{r-1}$。当 $r=1$ 时每组含全零共 $P$ 种，$E=1$，并且 §2 的 $(Pq_t)^{1/(p-1)}&lt;EP$ 实为严格，仍然矛盾。当 $r\ge2$ 时每组只看恰有两个非零系数，至少有
+$$
+ \binom{P-1}2\binom{2^{r-1}}2 &gt; EP
+$$
+种。用 $\binom{P-1}2&gt;4P$ 及 $\binom{2^{r-1}}2\ge(3^r-1)/8$，后式由 $r=2$ 起递推。故总数违反 (C)。
+
+以下分三段排除 $P&gt;S$。写 $z=L-v$，$h=\min(z,v)$。由 $2E&lt;3^{h-1}$、$z,v\ge2$ 及
+$$
+ B\ge \frac34\,2^z\cdot\frac59\,3^v
+$$
+可见 $B/(2E)&gt;(5/4)2^z3^{v-h}\ge(5/4)2^{L/2}$。因此 $X/(2E)&gt;64S^2$，只需 $L=40$ 时验证 $(5/4)2^{L/2}&gt;64L^2$ 后递推。还有 $X&gt;S^2$，因 $B\ge 2^{L-2}$。
+
+* $S&lt;P&lt;8S$。此时 $k=2$，由中央二项式界
+$$
+ N(P,S)\ge\binom{2S}S\ge2^{2S}/(2S+1)&gt; 2^{(2L-2)(L-2)}\ge X^{2d}.
+$$
+* $8S\le P&lt;X$。此时 $k\le4$，且
+$$
+ N(P,S)\ge (P/S)^S\frac{2^S}{S+1}\ge16^S/(S+1)&gt;
+          2^{2(2L-2)(L-2)}\ge X^{4d}.
+$$
+这里用了 $\binom PS\ge(P/S)^S$。两段中由 $2S+1&lt;2^{6L-4}$ 即能得到所需严格不等式。
+* $P\ge X$。此时 $k&lt;3+2\log_X P&lt;P$，且 $X^{dk}&lt;(2EP^2X^2)^d\le P^{5d}$，而 $N(P,S)\ge(P/S)^S&gt;P^{S/2}&gt;P^{5d}$。
+
+三段都与 (E) 矛盾。因而长区间满足 (A)。
+
+## 6　有限证书的穷尽性与单独复算
+
+原稿 $4\le L&lt;40$ 的证书逐个遍历 $2\le v\le L-2$，$1\le r\le L-3$，共 $\sum_{j=1}^{36}j^2=16206$ 组。原稿 (6) 给 $P\ge\lfloor s/(2E)\rfloor+2$。令 $S=\min(S_0,4L^2)$。第一个尾部断言用 $\log_2 n&lt;\operatorname{bit\_length}(n)$ 证明在 $P=X_0^4$ 时
+$$
+              P^{S-2d}&gt;S^S(2EX_0^2)^d.
+$$
+随 $P$ 增大左端递增，故 $(P/S)^S&gt;(2EP^2X_0^2)^d$ 在尾区恒成立。那里 $k&lt;P$ 已由 $P\ge X_0$ 保证。其余区间中 $k$ 分段不变，最右端恰为 $\lfloor\sqrt{X_0^{k-1}/(2E)}\rfloor$，整数除法后取平方根不改结果。最后一段 $k=10$ 的上端至少 $X_0^4$，由 $X_0&gt;2E$ 得出。原程序还核了最终下端越过该点。
+
+每个区间单独核 $k&lt;P$。先用下界 $N&gt;2^{\min(P-1,S)}$ 与 $N&gt;(P/S)^S$，在位数检验中等号也可排除，因为这两个界在所用参数下严格。若 $P&lt;S$，程序里出现零的 bit_length，所得负下界不起作用，不会导致误排。固定 $k$ 时 $D$ 与 $P$ 无关，$N(P,S)$ 单调递增，可以在首次超出时跳到下一段。原稿的联合小素数检验也正确，因
+$$
+  a^{-1}\lg\binom{a(P-1)+s}{s}=
+          \sum_{i=1}^s a^{-1}\lg(1+a(P-1)/i)
+$$
+在正 $a$ 递减，故取 $a=P-3$ 的一次失败足以排除所有允许的 $p$。最后的逐对检验对应 $2N (4(p-1))^{(p-1)/2}&gt;(Ep)^{p-1}P^2$，只是 (C) 与 §2 首界的逆向严格比较。
+
+**独立复算。** 以下不固定 $X^4$ 尾点，不按固定的十段上限，也不使用联合小素数比较。由 (D) 给初始 $p$ 下界。在每个实际未处理的最小奇数 $P$ 处重算最小 $k$，直达本段末尾。若当前点的位长下界已保证 $P^{S-2d}&gt;S^S(2EX^2)^d$，则直接跳过全部余尾。注意尾点也要保证 $k&lt;P$。下列代码的所有尾点必有 $P\ge S$，因为位长断言蕴含 $P^{S-2d}&gt;S^S$。在所用 $X$ 下 $X\ge64$，$S\ge8$，故 $k&lt;3+2\log_X P&lt;P$。程序中的断言和计算均用整数。两次分别取 $X_0$ 和 $\min(X_0,L^2 B)$。
+
+```python
+from math import comb,prod,isqrt
+from collections import Counter
+def check(X,B,E,r,L,v,C,cap):
+    d=L//2-1
+    J=(2**r*X-1)//B
+    s=J//2
+    S=min(J,cap*L**2)
+    assert X&gt;2*E and S&gt;2*d and S&gt;=2
+    pmin=max(3,s//(2**r)+2)
+    Pmin=pmin+2
+    P=Pmin+(Pmin%2==0)
+    D=None
+    C[&#x27;row&#x27;]+=1
+    while True:
+        if (P.bit_length()-1)*(S-2*d)&gt;=S*S.bit_length()+d*(2*E*X**2).bit_length():
+            C[&#x27;tail&#x27;]+=1
+            return
+        k=2;T=X
+        while T&lt;2*E*P**2:
+            T*=X
+            k+=1
+        upper=isqrt(T//(2*E))
+        assert k&lt;P
+        C[&#x27;imax&#x27;]=max(C[&#x27;imax&#x27;],k)
+        if min(P-1,S)&gt;=(X.bit_length())*d*k:
+            P=upper+1+(upper%2)
+            continue
+        if D is None:
+            m=min(v,L-v)-1
+            D=max(min(X**min(d,L-1-b),prod(1+S*((3**min(j,b-j,m)-1)//2)
+                    for j in range(1,b))) for b in range(2,L-1))
+        while P&lt;=upper:
+            if max(comb(P+S-1,S),comb(P,S)*comb(S,S//2))&gt;D**k: break
+            C[&#x27;Pcand&#x27;]+=1
+            for p in range(pmin+(pmin%2==0),P,2):
+                f=(p-1)*(P-1)
+                A=max(comb(f+s,s),2**s*comb(f,s))
+                assert 2*A*(4*(p-1))**((p-1)//2)&gt;(E*p)**(p-1)*P**2
+                C[&#x27;pairs&#x27;]+=1
+            P+=2
+        P=upper+1+(upper%2)
+
+for cap in (4,1):
+ C=Counter()
+ for L in range(4,40):
+    for v in range(2,L-1):
+        B=(2**(L-v)-1)*(3**v-2**v)
+        X=4**(L-1)
+        if cap==1:X=min(X,B*L*L)
+        for r in range(1,L-2):
+            E=(3**min(r,v-1,L-v-1)-1)//2
+            check(X,B,E,r,L,v,C,cap)
+ assert C[&#x27;row&#x27;]==C[&#x27;tail&#x27;]==16206 and C[&#x27;pairs&#x27;]==(2647 if cap==4 else 4809)
+ print(cap,C)
+```
+
+本机输出两次各 16206 组全部通过尾部检查。原 $X_0$ 版本有 650 次进入小素数遍历、2647 次实际逐对检查，加强版相应为 1229 次和 4809 次。两版进入逐段处理的最大 $k$ 均为 4。计数与原程序的 780 不同，是由于使用了 (D)、逐个小素数比较和不同尾点。以上完成 (A) 的有限部分。
+
+## 7　原稿新增 (12)–(14) 的复核
+
+这三式在原稿 (2) 的余支内成立，给出的渐近结论比分母下界 (A) 更强。(A) 仍提供一条无未定常数的全长度比较。写 $\lg=\log_2$，令
+$$
+ R=\lg(U/B),\qquad H=S_*=\lfloor(2^rU-1)/B\rfloor,\quad
+ J=\lg\binom{P+H-1}H,\qquad f=(p-1)(P-1).
+$$
+以下三项均不预先假定 $XQ_1\le U$。
+
+**原 (12)。** 对本原 $t$ 次根，投影前可从 $F(x,y)$ 中减去 $F(0,y)+F(x,0)-F(0,0)$，各剩余项被 $D_0$ 整除，故 $F(\zeta)/D_0$ 是非零代数整数。整除证明逐素数同 §4，包含最多一次的例外素数 $P$。对全 $t$ 个根作方差估计时仍然使用原始 $F$ 的极差 $B$，不需要用双差后的极差。$f$ 个本原根的均方根上界为 $Bt/(2D_0\sqrt f)$，因此
+$$
+ \lg Q_1 \ge f\left(R+r+1-\lg\frac{t}{2\sqrt f}\right)-\lg(pPq_t).
+$$
+
+**原 (13)。** 取 $X=U,\ S=H$。由于 $v,z=L-v\ge2$，$B\ge15\cdot2^{L-4}&gt;2^r$，故 $H+1\le U$，非负平移列只记前 $P-1$ 项便给 $J\le(P-1)M$。于是 $k=\lceil J/(dM)\rceil-1$ 满足 $0\le k&lt;P$，且 $J&gt;dkM$，即使商为整数时仍严格。$k=0$ 时原下界为负，$k\ge1$ 时由 §4 的常行抽取和范数夹逼可得
+$$
+             U^k&lt;2UEP^2 Q_1^{1/(p-1)}.
+$$
+最后一步保留 $Q_1^{1/(p-1)}$，不能继续使用 §4 最后的反设。代入 $k\ge J/(dM)-1$，即得
+$$
+         \lg Q_1\ge(p-1)\big(J/d-2M-\lg(2EP^2)\big).
+$$
+
+**原 (14)。** 当 $P\le2^{R/2}$，第一条给出 $\lg Q_1\gg fM$。当 $P&gt;2^{R/2}$，$H\ge2^R$，$d\le M$，$\lg P\le4M$ 时 $J\ge\min(P-1,H)$ 提供指数余量；$\lg P&gt;4M$ 时用 $H\le U$ 得 $J\ge(3/4)H\lg P$。故充分大 $M$ 时第二条给 $\lg Q_1\gg(p-1)J/d$。有界 $M$、$P$ 无界的衔接也成立。实际上
+$$
+ 2^rU/B&gt;2(4/3)^{L-1}&gt;2(L-2)\ge4d,\qquad H\ge4d,
+$$
+中间比较在 $L=4,5$ 直验，以后逐次递推，且 $H$ 为严格小于 $2^rU/B$ 的最大整数。故固定其余长度参数时 $J/d$ 的 $\lg P$ 系数至少为 4，大于扣除的 2。二项式的双边阶数由 $\binom nk$ 的 $(n/k)^k$ 与 $(en/k)^k$ 两界，取 $k=\min(P-1,H)$ 即得。整个 (14) 不涉及筛选某一个特定平移。
+
+## 8　原 (14) 的显式常数与扩大区间
+
+可对全部参数取
+$$
+ \boxed{\begin{aligned}
+ \lg Q_1&amp;\ge f\big(R-\lg P+0.6r+0.1\big),\\
+ \lg Q_1&amp;\ge (p-1)J/(5\,000\,000\,d).
+ \end{aligned}}                                                       \tag{F}
+$$
+第一式当 $P\le2^{R/2}$ 时给 $\lg Q_1\ge fM/10$。第二式在 $P\le2^R$ 时可以加强到 $(p-1)J/6$，在 $M\ge80$ 时可对任意 $P$ 取 $(p-1)J/(12d)$。给出的常数用于核查量词，未求极值。
+
+第一式直接由原 (12) 和 $(Pq_t)^{1/(p-1)}\le EP$ 得。确实 $t/(2\sqrt f)\le P$，并且
+$$
+ \frac{\lg(pPq_t)}f\le
+ \frac{\lg E}{P-1}+\frac{3\lg P}{2(P-1)}
+ \le0.4r+\frac{3\lg5}8&lt;0.4r+0.9 .
+$$
+又 $B&lt;3^{L-1}\le3^{M/2}$，故 $R&gt;M/5$。对 $P\le 2^R$，由标准二项式上界及 $H\le2^{R+r}$ 有
+$$
+ J/(P-1)\le\lg\big(e(1+H/(P-1))\big)\le R-\lg P+r+2.7 .
+$$
+用 $r\ge1$ 与 (F) 第一式比较，即得所称 $J/6$ 界。
+
+以下设 $P&gt;2^R$。记 $K=2M+\lg(2EP^2)&lt;3M+2\lg P$。若 $\lg P\ge4M$，则 $J/d\ge(3/4)(H/d)\lg P\ge3\lg P$，故 $K\le(11/12)J/d$。若 $\lg P&lt;4M,\ M\ge80$，则
+$$
+          J/d\ge\frac{4(2^{M/5}-1)}M&gt;22M&gt;2K .
+$$
+这里用了 $d\le M/4$，中间不等式从 $M=80$ 起递推。均可用原 (13)。
+
+还余 $6\le M&lt;80,\ \lg P&lt;4M$。按 $2^i\le P&lt;2^{i+1}$ 取整段。下列短证书的 $L,d,B,K$ 是上界，$H,P$ 是下界。$B$ 按允许的最大 $L$ 和可取的全部 $v$ 求最大值，因固定 $v$ 时随 $L$ 单调增大。$H$ 用 $r\ge1$，$P$ 还取 $P&gt;2^R$ 的必要下界。$2E\le3^d-1$ 给 $K$ 的位长估计。只要某一下界使 $99J\ge100dK$，原 (13) 就给出 $(p-1)J/(100d)$。否则只需核对 $(p-1)J/d$ 的上界，因为在实际参数不满足 $99J\ge100dK$ 时
+$$
+                  (p-1)J/d &lt; 2^{i+1}100K/99 .
+$$
+而由 (A) 及 $Q_1$ 的整性，$\lg Q_1\ge1$。对未排除的区间取最后上界的最大向上取整值即可。
+
+```python
+from math import comb
+
+cap = 0
+for M in range(6,80):
+    L = M//2+1
+    B = max((2**(L-v)-1)*(3**v-2**v) for v in range(2,L-1))
+    H = (2**(M+1)-1)//B
+    d = L//2-1
+    for i in range(2,4*M):
+        P = max(2**i, 2**M//B+1)
+        if P &gt;= 2**(i+1):
+            continue
+        K = 2*M + (3**d-1).bit_length() + 2*(i+1)
+        low = max(min(P-1,H), H*(i-H.bit_length()))
+        if 99*low &gt;= 100*d*K:
+            continue
+        if 99*(comb(P+H-1,H).bit_length()-1) &gt;= 100*d*K:
+            continue
+        cap = max(cap, (2**(i+1)*K*100+98)//99)
+print(cap)
+assert cap &lt; 5000000
+```
+
+程序本机输出 4302869，证明 (F)。此数只是宽放上界，未宣称存在实际参数或块表达到它。
+
+## 9　合并后的统一下界
+
+在连续消行余支内，(F) 还能给出特别直接的读数界
+$$
+                   \boxed{M\ge80\ \Longrightarrow\ Q_1\ge2^M.}       \tag{G}
+$$
+分四段说明。
+
+* $P\le2^{R/2}$ 且 $f\ge10$ 时用 $\lg Q_1\ge fM/10$。若 $f&lt;10$，只有 $(p,P)=(3,5)$，此时直接用 $8(R-\lg5+0.7)&gt;M$。
+* $2^{R/2}&lt;P\le2^R$ 时，$J\ge\min(P-1,H)&gt;2^{M/10}-1$，故 $\lg Q_1\ge(p-1)J/6&gt;(2^{M/10}-1)/3\ge M$。末式从 $M=80$ 起成立。
+* $P&gt;2^R$ 且 $\lg P&lt;4M$ 时，已有 $J/d&gt;22M$ 且 $K&lt;11M$，用原 (13)。
+* $P&gt;2^R$ 且 $\lg P\ge4M$ 时，$J/d\ge3\lg P$ 且 $K&lt;3M+2\lg P$，故 $J/d-K&gt;\lg P-3M\ge M$。
+
+由 (G) 与有界 $M$ 时 $Q_1\ge1$，连续消行余支内有 $Q_1\gg U$。结合 奇素幂复核稿 §§5、7、8，(B) 遂可强化到对**全部**满足本文 §1 条件的双素数块表
+$$
+                \boxed{\qquad Q_1&gt;1,\qquad Q_1\gg U/B.\qquad}         \tag{H}
+$$
+这里的 $2^M$ 界只对余支作出。一般奇合数或有真重复的原长仍未由此证明。
+
+## 10　两轴均允许为素数幂的延伸
+
+有一项与原稿不同的推广。将双素数改为
+$$
+ t=nN,\qquad n=p^a&lt;N=P^b,\qquad p,P\text{ 为不同奇素数},\quad a,b\ge1 .
+$$
+这里按轴长排序，不要求底素数 $p&lt;P$。仍取最小块周期 $t$、$U&gt;V$ 和 $2L-3&lt;M$。假定每个标签行在完整轴 $\mathbb Z/n\times\mathbb Z/N$ 上只依赖一个坐标，并且 $\Phi_t\nmid F$。这比仅在每个顶层小网格上分别单轴要求强。
+
+置
+$$
+ A=\varphi(n),\quad C=\varphi(N),\quad f=AC,\quad
+ h=\min(v,L-v),\quad m_N=(P-2)N/P,\qquad
+ H=\left\lfloor\frac{U-1}B\right\rfloor,\qquad
+ J_N=\lg\binom{C+H-1}H.
+$$
+则对充分大的 $M$，一致有
+$$
+ \boxed{\quad \lg Q_1\gg
+       \begin{cases}
+          fM,&amp;N\le 2^{R/2},\\
+          A J_N/d,&amp;N&gt;2^{R/2}.
+       \end{cases}\quad}                                              \tag{G&#x27;}
+$$
+第二支中的 $J_N/d$ 至少随 $M$ 指数增长。特别地，这个延伸排除了整族中 $M$ 充分大的完全失察，未断言未知的全部小长度。证明的关键是在长轴先把每条顶层素数纤维中的最后一行减掉，再去除连续若干行。若直接按 $N$ 行求值，范数上界会比所需多出 $N-\varphi(N)$ 个 $U$ 幂。
+
+### 10.1　本原分母的费用
+
+前两轴重量仍各自恒定。每条轴长为奇素幂 $s^j$，其列在本原根上投影为零恰好等价于按 $s^{j-1}$ 步平移不变。这由 $\Phi_{s^j}=\sum_{i&lt;s}Y^{i s^{j-1}}$ 立即可见。特别地，逐点施加单射不会改变这一零与非零的判别。
+
+取长轴上一条在本原 $N$ 次根投影非零的二元标签 $H_0$。它必存在，否则整表的块周期整除 $t/P$。再由 §2 中 $2F$ 的望远镜式，至少有一个后缀幂在本原 $t$ 次根的投影非零。它是两轴后缀幂之积，两个单轴投影必都非零。每一轴的后缀重量是该轴总重减前缀重量，故对应的前缀 3 幂在两轴本原根处也都非零。除去各自的最小 3 幂，记它们为 $A_x,D_y$，极差均至多 $3^h$。
+
+对模素数阶 $t$ 的每个 $\ell^\nu\parallel q_t$，如 §2 配对，用长轴上的本原 $N$ 次根 $\lambda$，使 $\psi/\lambda$ 也为本原 $N$ 次根。这样的根恰有 $m_N$ 个，因为按底素数 $P$ 去掉两个不同的剩余类。$n$ 倍常数为单位，因为 $\ell&gt;t$。按共同短轴因子和其余长轴因子分摊，再用 Parseval，得到
+$$
+ q_t\le
+   \left(\frac{3^h n}{2\sqrt A}\right)^A
+   \left(\frac{3^h N^2}{4C}\right)^{C/m_N}.                           \tag{15}
+$$
+特别地 $\lg q_t\ll A(M+\lg N)$，因为 $C/m_N\le2$。
+
+### 10.2　长轴较短时
+
+令 $D&#x27;=t/(pP)$，则 $\Phi_t(U,V)=\Phi_{pP}(U^{D&#x27;},V^{D&#x27;})\ge U^f/p$。对 $\ell\mid\Phi_t(U,V)$ 且模素数阶 $e&lt;t$ 者，用幂差的升阶及 Möbius 反演可知 $t/e$ 是 $\ell$ 的正幂且赋值恰为 1。确实反演时若 $e\mid j$，则 $v_\ell(U^j-V^j)=v_\ell(U^e-V^e)+v_\ell(j/e)$，其余项为零；常数部分在 $e&lt;t$ 时抵消，剩余部分只在 $t/e$ 为 $\ell$ 的幂时留下 1。因此用 $t$ 吸收所有这类素数即可。
+
+对其余素幂，用原 (12) 的范数下界，这次不必除以 $D_0$，得
+$$
+          \lg Q_1\ge f\left(R-\lg\frac{t}{2\sqrt f}\right)
+                           -\lg(pt q_t).
+$$
+由于 $A\ge2n/3,\ C\ge2N/3$，有 $t/(2\sqrt f)\le N$。由 (15) 即有
+$$
+ \frac{\lg Q_1}{f}\ge
+          R-\lg N-(\lg3)h\left(\frac1C+\frac1{A m_N}\right)-O(1).
+$$
+这里被吸收的项至多为常数倍 $\lg N/N$。若 $N\ge30$，则括号不超过 $3/N\le1/10$；用 $h\le M/4+1/2$、$\lg N\le R/2$ 和 $R&gt;M/5$，右端至少为 $0.06M-O(1)$。若 $N&lt;30$，用 $\lg N=O(1)$，以及 $C\ge4,\ A\ge2,\ m_N\ge3$，括号至多 $5/12$，右端仍至少为 $0.03M-O(1)$。这证明第一支。
+
+### 10.3　长轴先按分圆基约化
+
+写 $b_0=N/P$，$a_0=n/p$。对任意长轴列 $W$，模 $\Phi_N$ 约成次数小于 $C$ 后的系数是
+$$
+ W_y-W_{\bar y},\qquad
+              \bar y=C+(y\bmod b_0),\quad 0\le y&lt;C.
+$$
+因为每个模 $b_0$ 类上的 $P$ 枚幂和为零。同样在短轴上用 $\bar x=A+(x\bmod a_0)$。
+
+任意矩形双差 $\Delta_x\Delta_y F$ 均被 4 整除，因 §2 的首混合指标 $r\ge1$。取支撑于 $0,\dots,C-1$、非负系数和为 $H$ 的平移列 $c$，共 $2^{J_N}$ 个，扩充至长度 $N$ 后在长轴循环卷积得 $G_c(x,y)=\sum_i c_i F(x,y-i)$。对每个 $0\le y&lt;C$ 考察关于 $0\le x&lt;A$ 的整向量
+$$
+ B_{x,y}(c)=
+ \frac{G_c(x,y)-G_c(\bar x,y)-G_c(x,\bar y)+G_c(\bar x,\bar y)}4 .
+$$
+这些向量所占的线性空间维数至多 $d$。确实每个向量都是原始双差矩阵的列经同一短轴线性变换后所作的线性组合，原矩阵由 §2 的证明秩至多 $d$。单个坐标的绝对值不超过 $HB/2$，因为 $G_c$ 的极差不超过 $HB$。于是坐标极差至多 $HB\le U-1$，每个 $y$ 的整向量至多 $U^d$ 种。
+
+取 $k=\lceil J_N/(dM)\rceil-1$，则 $0\le k&lt;C$，因 $H+1\le U$，只需记录前 $C-1$ 枚系数。若 $k\ge1$，在 $C-k,\ldots,C-1$ 这些 $y$ 上同时碰撞，取两系数列的差 $c&#x27;$。它非零、次数小于 $C$，所以 $\Phi_N\nmid c&#x27;$。因此 $G_{c&#x27;}$ 的本原 $t$ 次投影仍非零。令
+$$
+       g_y(\xi)=\sum_{x&lt;A} B_{x,y}(c&#x27;)\xi^x,\qquad
+       T(\xi)=\sum_{y=0}^{C-k-1}
+          U^yV^{C-k-1-y}\xi^{-y}g_y(\xi)
+$$
+其中 $\xi$ 为本原 $n$ 次根。双向分圆约化保证 $G_{c&#x27;}$ 在根 $(\xi,\eta)$ 上的值为 $4\sum_{y&lt;C}g_y(\xi)\eta^y$。故 $g_y$ 不会全零，最后 $k$ 项已为零。每个短轴幂基系数绝对值至多 $HB&lt;U$，首个非零系数向量不能被 $U$ 整除。按 §4 提出对应的 $U$ 幂即得 $T(\xi)\ne0$。
+
+### 10.4　长轴较长时的范数
+
+对模阶为 $t$ 的每个分圆素因子，取 $\rho$ 的本原提升 $\xi_\ell\eta_\ell$。两轴的分圆约化与在该根上求值交换，故 §4 的块首递推仍给出
+$$
+       U^f/p\le\Phi_t(U,V)\mid t Q_1 q_t
+                   |\operatorname{Norm}_{\mathbb Q(\xi)/\mathbb Q}(T)|.
+$$
+每个 $g_y$ 的共轭绝对值不超过 $A U$，故 $T$ 的每个共轭绝对值至多 $CA U^{C-k}$。合并 (15) 得
+$$
+          \lg Q_1\ge A\big(kM-O(M+\lg N)\big)
+                    \ge A\big(J_N/d-O(M+\lg N)\big).
+$$
+$k=0$ 时最后一个下界放宽常数后平凡。若 $N&gt;2^{R/2}$ 且 $\lg N\le4M$，则 $C\ge2N/3$，$H\ge 2^R-1$，所以 $J_N\ge\min(C-1,H)$ 随 $M$ 至少指数增长。若 $\lg N&gt;4M$，则 $J_N\ge H\lg(C/H)\ge H(\lg N)/2$。两者都给 $J_N/d\gg M+\lg N$，且比值趋于无穷。故有第二支，证毕。
+
+这里利用了两个素幂轴给出的特殊分圆基。不能把任意复合轴的最后若干系数直接按同一公式去掉。若 $t=p^aP^b$ 的每个顶层小网格各自单轴，却在不同小网格选了不同轴，本节没有得到所需的全局低秩。</p>
+<h2>Limitations</h2><p class="plain">内部独立纸面复核及显式新加强。内附不同遍历法的完整证书和扩大区间核验；未要求重算。素幂结果不覆盖每个局部小网格单轴但全局各选不同轴的情形。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cyclotomic-projections · denominator-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mixed-odd-blocks-primitive-phase-condition-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mixed-odd-blocks-primitive-phase-condition-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-dual-prime-and-late-phase-visibility/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-dual-prime-and-late-phase-visibility/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-phase-support-and-cyclotomic-rank-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-phase-support-and-cyclotomic-rank-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-short-difference-and-phase-rigidity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-short-difference-and-phase-rigidity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-block-counts-and-complete-visibility/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-block-counts-and-complete-visibility/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>31a7f0c1440b772406a7bd3f62b743f3a2db67587056b8cf1207f4d17935470a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

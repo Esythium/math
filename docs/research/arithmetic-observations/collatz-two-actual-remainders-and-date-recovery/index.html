@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Date Recovery from Two Actual Remainders and Scattered Digits · Esythium</title>
+<meta name="description" content="Current 在同一真轨高度带内，两枚隐藏商的实际余数（还允许分散抽取三进位）满足长度与间距判据时，每对输出仅有O((lg N)^3)个候选，给截断位号及快捷日长后O(1)。假想零熵、二次密度应用给三格条件互信息和隐藏状态障碍。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-actual-remainders-and-date-recovery/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Date Recovery from Two Actual Remainders and Scattered Digits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在同一真轨高度带内，两枚隐藏商的实际余数（还允许分散抽取三进位）满足长度与间距判据时，每对输出仅有O((lg N)^3)个候选，给截断位号及快捷日长后O(1)。假想零熵、二次密度应用给三格条件互信息和隐藏状态障碍。</p>
+<h2>Assumptions</h2><p class="plain">同一假想逃逸快捷整数轨和指定前缀，高度带范围、隐藏商尺度、奇日间距及散位指标按 §§1–4；主应用另用 H1=0、D2 及上游低窗估计。</p>
+<h2>Basis and argument</h2><p class="plain"># 看不见商时，两枚真实余数的哪些三进位能确定日期
+
+## 1　先给读法
+
+考虑同一条假想逃逸的正整数快捷轨道，
+$$
+ 2x_{t+1}=3^{w_t}x_t+w_t,\quad w_t=x_t\bmod 2,\quad
+ X_i=x_{t_i},\quad g_i=t_{i+1}-t_i,\quad \alpha=\lg 3,\quad p=1/\alpha ,
+$$
+$t_i$ 是奇输入日。$\lg$ 以 2 为底。$N$ 是快捷日前缀长度，$H=\lg N$。沿同一前缀子列，主应用使用两个前件。
+
+* $\mathcal D_2$ 表示对任意 $\epsilon&gt;0$，超过 $N^{2+\epsilon}$ 的日期有 $o(N)$ 个。
+* $H_1=0$ 表示真实间隔的偶性表在所取平稳经验极限中熵率为零。
+
+由低谷与读数分布稿 §14 及之前的低窗估计、复核和长模稿 §2，对任意预定的 $C$，删掉 $o(N)$ 个奇日起点，其余起点周围 $CH$ 个奇日内可同时要求
+$$
+             N^{2-B-o(1)}\le X_i\le N^{2+o(1)},\qquad B=.052228 .      \tag{1}
+$$
+也可留出共同的前史。快捷日与奇日的数量仅差一个渐近常数因子，奇日共有 $(p+o(1))N$ 个。以下从可用的奇日起点均匀抽取日期 $I$。删去的日期不改变归一化熵或总变差结论。
+
+实际读数为
+$$
+        X_i=2^{m_i}q_i+R_i,\quad 0\le R_i&lt;2^{m_i},\qquad
+        Y_i=R_i\bmod 3^{k_i}.                                       \tag{2}
+$$
+观测者只收到 $Y_i$。日值的截断位号 $m_i$、商 $q_i$、两次读数相隔的快捷日数都可以不报告。取同一 $0\le\theta&lt;2-B$，要求
+$$
+                         m_i=\lg X_i-\theta H+O(1) .                  \tag{3}
+$$
+隐常数在所给家族内统一。允许 $\theta=0$，允许 $q_i=0$，也允许不同日期自行挑选合格截断。固定自然重置后使用 $2^{\lfloor\lg(12V_{t_i}+4)\rfloor}$ 的真余数属于 $\theta=0$，常数可依赖该次重置。移动直接截断和有合适前史的自然行见跨层稿，只要商尺度满足 (3) 就可用。下面的主计数不会把这些看不见的商再逐个枚举。
+
+**两次读数。** 令 $\alpha k_i/H\to a_i$，两次之间经历 $bH/\alpha+o(H)$ 个奇间隔，采样的奇日间距已知。若
+$$
+  a_0+a_1&gt;2+B,\quad b\ge a_1&gt;\theta,\quad
+                  0&lt;a_0,a_1&lt;2-B-\theta,                              \tag{4}
+$$
+则同一批保留日期上每个输出对只有 $O(H^3)$ 个候选。给出两个截断位号和实际快捷日长后只剩 $O(1)$ 个候选。这个结论同时适用于任意固定有限组读数中满足 (4) 的所有子对，二者之间还可以跳过其他读数。对 $m_i=\lg X_i-\theta H+o(H)$，把候选数放宽到 $N^{o(1)}$ 即可。结论只涉及给定真轨上的可区分性，未提出从两枚小整数高效搜索全部日期的算法。
+
+|每格读法，$3^k=N^{a+o(1)}$|商的尺度|可以推出什么|
+|---|---|---|
+|全部 $a=1.026115$，相邻相隔 $k$ 个奇间隔|$0\le\theta\le .9$|任两格可用，适用于固定多格中的任意删除|
+|三格 $a=1.502,.5503,1.502$，相邻间距按后一格 $k$ 取|$0\le\theta\le .44$|任两格可用，哪怕只留外面两格|
+|同上两行，$\theta=0$|固定自然重置，或直接截断|任一格单独都无法以非消失概率从短名单中恢复日期，三格的条件互信息分别超过 $.35444H$ 和 $.65379H$，见 §5|
+
+关键问题是 (2) 中日值和余数之间差了一个未知的二幂倍数。证明利用这个未知量本身占用了高位，从而减少了低位剩余的选择。下文先建立一个分散取位的版本，低位连续读取是其特例。
+
+
+## 2　允许分散取位的判据
+
+以下 §2–4 只需要一个确定的高度带。设两读数间每个奇日的真值位于 $[N^{\beta-B-o(1)},N^{\beta+o(1)}]$，$0\le B&lt;\beta$。考察同一逃逸轨道上不同候选日期，其间隔均为固定的 $K= bH/\alpha+o(H)$ 个奇间隔，$b&gt;0$。位号 (3) 先按同一 $\theta$。实际快捷日长记 $s$，端点真值记为 $X_0,X_1$。这里下标 0、1 只指这对读数。
+
+以 $[u,v)$ 表示三进数字的第 $u$ 至第 $v-1$ 位，最低位从 0 起。在 $H$ 的尺度上用 $[\alpha u/H,\alpha v/H)$ 表示。对端点 $i$，允许读出的数位集合为固定个数的区间之并 $A_i$，其缩放极限落在 $[0,\beta-B-\theta)$，可有 $o(1)$ 的端点误差。记
+$$
+             F_i(t)=|A_i\cap[0,t]|,\qquad a_i=F_i(\beta)
+$$
+为缩放极限中的长度。要求两边都有一段完整的低位 $[0,c]$，$c&gt;B$。假定
+$$
+  \begin{aligned}
+    &amp;\min_{c\le t\le\beta}\{F_0(t)+F_1(t)-t\}&gt;B,\\
+    &amp; F_1(b)&gt;\theta,\qquad a_0+b&gt;\beta .                              \tag{5}
+  \end{aligned}
+$$
+则仍有 §1 的候选数界。退回到 $A_i=[0,a_i]$ 时，第一行左侧可取 $\min(c,a_0+a_1-\beta)$，且 $a_i&gt;B$ 自动成立，所以 (4) 蕴含 (5)。端点取整时用实际收录的连续低位，长度为 $c-o(1)$。下证中 $s=O(H)$ 自动成立，因为
+$$
+ \frac{s}{H}=b+z_1-z_0+o(1),\qquad z_i=\beta-\frac{\lg X_i}H .         \tag{6}
+$$
+这是奇日公式 $2^gX_{i+1}=3X_i+1$ 相乘后取对数，修正和为 $O(H N^{B-\beta+o(1)})$。
+
+**例如。** $\beta=2,B=.052228$，取 $\theta=.3,b=1.5$，两端均读取 $[0,.42]\cup[.70,1.31]$。合计每端 $1.03H+o(H)$ 位，跳过内部 $.28H$ 位。第一行在 $c=.4$ 时最低为 $.06$。这种读法不能直接看作收到了整段低位。
+
+下文用到有限素处子空间定理，Evertse 讲义定理 11.1.2。把用法说明如下。若一列整向量高度至多 $N^{O(1)}$，从中取承载无穷多个向量的最小维有理线性子空间。在其上各坐标是固定有理线性型，选择独立的一组坐标作整参数。若在无穷、2、3 三处各能选一组固定基，使型值绝对值总乘积 $\le N^{-\delta}$，$\delta&gt;0$ 固定，则矛盾。维数至少 2 时由定理落入有限多个更小的有理子空间，维数为 1 时由非零整数的乘积公式直接矛盾。所有论证中可取子列将坐标个数和所选基固定。若只用到某些独立坐标，可对其投影使用同一说法，因为投影落在更小真子空间也会拉回原空间的一条新关系。
+
+
+## 3　有同一对输出的两个起点，实际截距必相等
+
+先固定 $s,m_0,m_1$，以及两端的整位长。比较这组内两个候选，用 $\Delta$ 表示前者减后者。端点的 $z_i$ 因而相同至 $O(1/H)$，可沿子列取极限。两个实际仿射字分别有
+$$
+      2^s X_1=3^K X_0+A,\qquad
+      0\le A/3^K\le N^{B-z_0+o(1)}.                                 \tag{7}
+$$
+后一个界可逐个奇日相加。若第 $j$ 个奇日相隔起点 $l$ 步且此前走了 $j$ 个奇间隔，则 $2^l/3^j$ 是起值与该日真值之比乘上 (6) 中累计的微小修正因子。该项对 $A/3^K$ 的贡献再除以 3 即可。
+
+假定读数相同。将 $R_i$ 写成三进制，补零至 $\lceil m_i/\alpha\rceil$ 位。对每个未读区间 $[u,v)$，两次给出的这段数字之差为整数 $c_{i,u}$，其绝对值小于 $3^{v-u}$。如此
+$$
+            \Delta X_i=2^{m_i}\Delta q_i+\sum_{[u,v)}3^u c_{i,u}.
+$$
+把 $3^K\Delta X_0-2^s\Delta X_1$ 展开为固定数量的带号整数坐标 $T_j$ 之和 $E$。每个坐标都是 2、3 的非负次幂乘一个整系数 $d_j$。给它标记两数 $(y_j,l_j)$。
+
+* 若来自第 $i$ 端的空缺区间，取 $y_j=z_i+\alpha v/H,\ l_j=\alpha(v-u)/H$。
+* 若来自高位商差，取 $y_j=\beta,\ l_j=\theta$。
+
+由 (3)、(6) 以及 $0&lt; X_i\le N^{\beta+o(1)}$ 有
+$$
+ |d_j|\le N^{l_j+o(1)},\qquad
+ |T_j|=3^K N^{y_j-z_0-l_j+o(1)}|d_j|,\qquad
+ |T_j|_\infty|T_j|_2|T_j|_3\le |d_j| .                               \tag{8}
+$$
+第二式对高位商差恰好使用 $m_i/H=\beta-z_i-\theta+o(1)$。坐标个数固定，可令所有标记沿子列收敛，以下用同一符号表示极限。
+
+
+对任意出现的 $y$，有 $c\le y\le\beta$，且
+$$
+    \sum_{j:y_j\le y}l_j
+          \le 2y-F_0(y)-F_1(y) &lt; y-B .                               \tag{9}
+$$
+事实上第 $i$ 端的空缺区间即使算到一条截断线以内的部分，合计也至多 $y-z_i-F_i(y-z_i)\le y-F_i(y)$。取 $y=\beta$ 时，在实际三进位上方还要计商的 $\theta$，但实际三进位的总宽仅 $\beta-z_i-\theta$，所以同样足够。最后的不等式有固定正余量。
+
+若 $E\ne0$ 在无穷多例成立，取上述最小维空间。在其上选一组坐标基，写出 $E$ 在该基中的线性表示。只保留表示中系数非零的坐标，记指标集 $J$，取其中 $y_j$ 最大的 $j_*$。2、3 两处仍用这组坐标，实处将 $T_{j_*}$ 换成 $E$，仍然线性无关。由 (7)–(8)，三处总积至多
+$$
+  \left(\prod_{j\in J}|d_j|\right)
+       \frac{|E|}{|T_{j_*}|}
+       \le N^{B-y_{j_*}+\sum_{j\in J}l_j+o(1)} .
+$$
+恒为零的坐标不在基中，取非零子列无碍。由 (9) 得到固定幂次节余，矛盾。
+
+因此 $E=0$，即 $A=\widehat A$。这一步是在普通整数上取得等式。又因 $s,K$ 已固定，
+$$
+          \Delta X_0=2^s u,\qquad \Delta X_1=3^K u,\qquad u\in\mathbb Z.
+                                                                        \tag{10}
+$$
+起点低 $s$ 位一致，两个后继快捷奇偶字也相同。
+
+
+## 4　从同一段仿射字恢复到常数个日期
+
+**第一端的低位相同。** 先证 $\Delta R_0=0$。若 $s\ge m_0$，由 (10) 直接可见。否则 $2^s\mid\Delta R_0$。其各个未读段的纯坐标 $3^u c_{0,u}$ 经三处取积后的费用合计至多
+$$
+             N^{\beta-z_0-\theta-a_0+o(1)} .
+$$
+若 $\Delta R_0\ne0$，在最小维空间上将该和作为 2 处的一个基向量，替换表示中系数非零的任意坐标。换掉的 $3^u$ 在 2 处是单位，故总积至多上述各系数模长上界的积再乘 $2^{-s}$。具体地，用新型的 $2^{-s}$ 直接乘旧坐标的实处、3 处模长，二者之积至多 $|c_{0,u}|$。由 (6) 及 $a_0+b&gt;\beta$，总积有固定幂次节余，矛盾。连续低位情形更简单，$3^{k_0}2^s\mid\Delta R_0$，其大小已超过 $2^{m_0}$。
+
+**第二端的高位商相同。** 取 $b&#x27;&lt;\min(b,\beta-B-\theta)$ 使 $F_1(b&#x27;)&gt;\theta$，由 (5) 和各取位区间的端点限制可行。记 $j=\lfloor b&#x27;H/\alpha\rfloor$。由 (10)，
+$$
+           2^{m_1}\Delta q_1+
+                 \sum_{\text{未读段截在 }[0,j)} 3^u c_{1,u}
+                       \equiv0\pmod{3^j}.                             \tag{11}
+$$
+截开的部分按其保留位重新取两数字之差。若 $\Delta q_1\ne0$，第一个坐标绝对值至少 $2^{m_1}$，超过其他每个坐标一固定幂次。故在最小维空间中，它不属于其他坐标的有理张成空间。选一组含有该坐标的基，在 3 处仅把它换成 (11) 左端。新型非零，$2^{m_1}$ 是 3 处的单位。三处型值积上界为
+$$
+                N^{\theta+b&#x27;-F_1(b&#x27;)-b&#x27;+o(1)},
+$$
+再次矛盾。所以 $\Delta q_1=0$。连续低位情形也只需 $3^{\min(K,k_1)}\mid\Delta q_1$。
+
+于是 $\Delta X_0$ 是 $2^{m_0}$ 的倍数，而 $|\Delta X_1|&lt;2^{m_1}$。由 (10) 有
+$$
+               |\Delta X_0|&lt;2^{m_0}
+                        \frac{2^{s+m_1-m_0}}{3^K}=O(2^{m_0}).
+$$
+最后的常数界用的是 (3) 及 (6) 的精确乘积式。故每个类别内只有 $O(1)$ 种起值，在同一逃逸轨道上每种起值只出现一次。给出 $s,m_0,m_1$ 后，(3) 把两端的整位长限制到各 $O(1)$ 种可能。不给出这三个整数也只有 $O(H^3)$ 个类别。若 (3) 改为 $o(H)$ 误差，给出整位长后上面的间距比至多 $N^{o(1)}$，其余多项式于 $H$ 的因子也可吸收。证毕。
+
+**关于不等层。** 第一端和第二端若分别用尺度 $\theta_0,\theta_1$，将取位端点限制分开，$F_1(b)&gt;\theta_1$，其余同 (5)，仍有 (10)、$\Delta R_0=\Delta q_1=0$。最后的间距比变为 $O(N^{\theta_0-\theta_1})$，同一类别的起值数至多 $1+O(N^{\theta_0-\theta_1})$。特别是在 $\theta_1&gt;\theta_0$ 时，每个类别内只剩一个候选。
+
+
+## 5　两种三格安排
+
+现在回到 §1 的两个轨道前件，先用连续低位。对实际长模读数 $Y$ 令
+$$
+ G(x)=(1+x)\lg(1+x)-x\lg x,\qquad
+ h(a)=pa\,G((\alpha-1)/2),\qquad
+ h_+(a)=pa\,G\left(\frac{\alpha-1+B/(pa)}2\right).
+$$
+其中 $G(0)=0$。均匀抽取实际日期时，熵 $\mathcal H$ 和同一批保留日期上的总取值数分别满足
+$$
+ \begin{aligned}
+ \mathcal H(Y)/H&amp;\le \min\{a,h(a)+\theta\}+o(1),\\
+ \lg|\operatorname{supp}_{\rm good}Y|/H
+                  &amp;\le \min\{a,h_+(a)+\theta\}+o(1).                  \tag{12}
+ \end{aligned}
+$$
+第一式利用平均快捷日长，第二式容许每个窗口都走最慢的可能速度，两者必须分开。
+
+为证 (12)，日值 $X_i\bmod3^k$ 由此前 $k$ 个完整间隔唯一确定。按 $g=1+B_g+2u$ 记录间隔，$B_g$ 是偶间隔指示，$u$ 为非负整数。表字熵为 $o(H)$，由固定段长分块、熵的凹性再送段长趋无穷得到。丢去 $o(N)$ 个起点还可共用一个 $N^{o(1)}$ 大小的表字字典。按所有起点均匀求平均，$k$ 个间隔的平均总日长不超过 $(\alpha+o(1))k$，因为每个快捷日被覆盖至多 $k$ 次。以几何分布的最大熵界估计各 $u$ 再取平均，得到 $h(a)H+o(H)$。对保留集，由 (1) 得 $\sum g\le \alpha k+BH+o(H)$，固定表字后数 $\sum u$ 不超过相应上限的弱组合，得到 $h_+(a)H+o(H)$。最后报告 $m_i$ 和 $q_i$ 还需至多 $\theta H+o(H)$ 位，即能形成 (2)。也可以按输出范围取界 $a$。这一步对低位读取没有要求实际报告这两个辅助量。
+
+取三个有序读数 $Y_0,Y_1,Y_2$，假设相邻两对满足 (4)，记中间读数的指数为 $a$。任意相邻两格给出日期的条件熵为 $o(H)$，因为好日期上至多有对数的多项式个候选，坏日期总比例趋零。由每格都是日期的函数，得到更直接的式子
+$$
+    I(Y_0;Y_2\mid Y_1)
+       = H-\mathcal H(Y_1)+o(H)
+       \ge (1-\min\{a,h(a)+\theta\})H-o(H).                           \tag{13}
+$$
+这里允许先在整个前缀上固定每个日期的读法。若另有独立实测噪声，则须重新计算原像数。
+
+给定中间格，经隐标签分开两侧的模型可写为
+$$
+ Q(y_0,y_1,y_2)=\sum_{l\le D}u(y_1,l)u_0(y_0\mid y_1,l)u_2(y_2\mid y_1,l).
+$$
+允许看完整前缀后再选全部参数。由另一待完成的多格日期恢复研究 §5，当
+$$
+                \limsup\frac{\lg D}{H}&lt;1-\min\{a,h_+(a)+\theta\}        \tag{14}
+$$
+时，它与实测经验律的总变差趋于 1。具体地，丢掉坏日期后，对每个固定的 $(y_1,l)$，沿剩余日期求 $\sqrt{u_0u_2}$ 之和，用 Cauchy 及每侧的原像上限得 $O(H^3)$。再对 $y_1,l$ 用一次 Cauchy，将它乘 $\sqrt{D|\operatorname{supp}_{\rm good}Y_1|/T}$，$T\asymp N$ 为日期数，即控制两分布的重合质量。
+
+
+当 $\theta=0$ 时，数值如下。表中后两列取保守小数，第二列是可用支持数的上指数。每个单格若只给出 $N^{\delta}$ 个日期的名单，成功率至多 $o(1)+N^{\delta+h_+(a)-1+o(1)}$。
+
+|读数的 $a$|$h_+(a)$ 小于|作中格时 (13) 的下极限超过|可令 (14) 中的 $D$ 至多|
+|---|---|---|---|
+|$1.026115$|$.699635$|$.35444$|$N^{.30036}$|
+|$.5503$|$.398791$|$.65379$|$N^{.60120}$|
+|$1.502$|$.9996081$|本例只作外格|本例只作外格|
+
+第一行与下两行的设计都满足 (4)，相邻和分别为 $2.052230$ 与 $2.052300$，严格大于 $2.052228$。三格里任两格的像已经几乎保留日期的全部信息，单独任何一格甚至用 $N^{.00039}$ 的候选名单，成功比例仍趋零。对 $\theta&gt;0$，应按 (12)–(14) 另算。例如第二种安排的中格只用输出范围 $a=.5503$，在 $0\le\theta\le.44$ 上同一模型至多 $N^{.44969}$ 个隐标签时总变差仍趋于 1，此时不再宣称外格的单格名单结论。
+
+这些小数可用 $\ln t=2\sum_{j\ge0} y^{2j+1}/(2j+1)$、$y=(t-1)/(t+1)$ 核验。截断至 $j=200$，尾项绝对值不超过 $2|y|^{403}/(403(1-y^2))$。
+
+## 6　约束落在何处
+
+只要 (1) 的带成立，两点日期恢复本身并不要求间隔奇偶表熵为零。零熵一方面帮助把带宽压到 $.052228$，另一方面在 (12) 限制单格的选择。换成别的已知高度带时，§§2–4 可以照用，须另代单格信息上界。另一个重要区别是每格的三进位数随 $\lg N$ 增长。这里没有从单条固定模 3 或模 9 过程推出同一候选数。
+
+因此，若能从真实递推另外证明这样两端的依赖可用满足 (14) 的少量状态表示，即可排除 $\mathcal D_2$ 与 $H_1=0$ 并存。仅有固定整数轨道和确定性递推还不提供这种上界。有限轨道日期的恢复也没有给一条轨道不存在的证据。</p>
+<h2>Limitations</h2><p class="plain">阶段推导，待独立复核；有限素处子空间定理作输入，起效长度未有效化。§5 另引用仍在完成的多格日期恢复稿的对应条件，不宣称该稿已登记。候选数不等于高效搜索算法，未排除 D2 与 H1=0 并存。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-long-modulus-conditional-dependence-and-markov-barriers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-long-modulus-conditional-dependence-and-markov-barriers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-height-motion-and-multiple-low-window-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-height-motion-and-multiple-low-window-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-modulus-and-residue-entropy-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-modulus-and-residue-entropy-audit/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e89c1969494b42fae6aff5ac9dad7c886a1ab976c427b91f2c29fea60b286c67</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

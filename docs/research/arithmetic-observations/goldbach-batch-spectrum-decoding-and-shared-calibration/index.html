@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch Spectral Decoding with Shared Calibration and Multipliers · Esythium</title>
+<meta name="description" content="Current 共享局部校准、线性映射与秩一在线更新，将正比例受损真复谱后段全部整数的总位操作降到 O(N³q³)=O((XL+TL²)³)，存储O(N²q)，每标量O(q)工作位。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Batch Spectral Decoding with Shared Calibration and Multipliers</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">共享局部校准、线性映射与秩一在线更新，将正比例受损真复谱后段全部整数的总位操作降到 O(N³q³)=O((XL+TL²)³)，存储O(N²q)，每标量O(q)工作位。</p>
+<h2>Assumptions</h2><p class="plain">同一双侧有限复谱表、O(TL)副本、未匹配真与观测不同支撑合计≤cTL，C0√(X/L)≤T≤X，η≤exp[−C1(L+X/T)]，N=Tceil(log₂X)，q=ceil(log₂X)+ceil(X/T)，首段已判。</p>
+<h2>Basis and argument</h2><p class="plain"># 受损复谱的整批解码，一次局部校准和共用乘子
+
+复核 共同长序列稿，沿用 圆弦稿 的输入模型及 规模稿 的固定字典。以下是新的后段算法。首段标签的取得仍调用已有定理，后段没有重新求根、试除或调用判素。
+
+## 1　结果与复核范围
+
+令 $X,T$ 为整数，$L=\log X,\ \ell=\lceil\lg X\rceil,\ q=\ell+\lceil X/T\rceil,\ N=T\ell$。同一张有限双侧观测复表有 $O(TL)$ 个副本，匹配到真表 $|\Im\rho|\le T$，坐标为 $z_\rho=(\rho-1/2)/i$。未配真、观测两侧合并相同坐标后的支撑数之和不超过 $c TL$。对固定常数足够大的 $C_0,C_1$ 和足够小的 $c&gt;0$，要求
+$$
+      C_0\sqrt{X/L}\le T\le X,\qquad
+                   \eta\le e^{-C_1(L+X/T)}
+$$
+且 $X$ 充分大。可先裁去 $|\Re\tilde z|&gt;T+1$ 或 $|\Im\tilde z|&gt;1$ 的观测副本。按统一位长给出有理坐标，长输入另计读取费用。下文允许增大 $C_0,C_1$ 及缩小 $c$。
+
+**定理。** 给出至 $2^{\lfloor(\lg X)/1000\rfloor}$ 的已译前缀，后面所有整数至 $2X$ 可在总计
+$$
+       O(N^3 q^3)=O\big((XL+TL^2)^3\big)
+       \quad\text{位操作},\qquad O(N^2q)\quad\text{位存储}             \tag{1}
+$$
+内译出。使用普通整数乘除，每次标量算术只需 $O(q)$ 位。包含由观测复表初次制成共用时间序列、首段原子加入时间格的成本。首段判决本身另计。对比共同长序列稿的后段 $O(XN^3q^2)$，(1) 的比值为 $O(q/X)=o(1)$。这是理论上界，固定常数很大。
+
+* 全部局部校准共 $O(N/q)$ 个 $q$ 维系统，只在最初解一次。用一批同间距、不同起点的训练序列，先在固定时间格上预测，再转到每个待判时刻。
+* 全局拟合只需对一个 $O(N)$ 维的正定系统作一次多右端消元。每个整数交给同一套矩阵乘法检验。若检验失败，追加一个秩一修正再试。全部后段的修正总数 $O(Nq)$，**不**按整数重复收取这个上界。
+* 同一个错误支撑在全程产生同一批可能失效的频带，是第二点的关键。坏带内的伪值仍可随整数任意变化。不会从某个点的读数估计中恢复零点本身。
+
+### 1.1　对共同长序列稿的独立复核
+
+其 §§2、4、5 的共同读数、前缀更新与消元成本可以使用。§2 把完整 Gaussian 与 sinc 的概率测度卷积后，均匀部分的总支撑是 $[-T/8,T/8]$。刻意只对 $D_{\rm obs}$ 取共同谱矩，才可在跨零窗口排除涉及几何侧奇性的错误替换。§4 首段的 Poisson 求积把完整核和截断余核分开，后者在 $|y|\ge D_0/2$ 的二阶导数有足够的 Gaussian 衰减。对非零移频保留两次幂即可求和。后段的 $W^{(k)}$ 用两幂提取 $(1-y^2/w^2)^{m-k}$，剩余恰有 $k$ 个因子，每个模至多 2。于是乘入 $g-D_{\rm obs}$ 后用 $(2T)^m$ 是安全的，跨边缘的导数按分片取。式 (E) 使用 $2p_1\le m-1$，保证插值节点可以跨边缘。对称节点在 $0\le\theta\le1$ 的距离积不超过 $(p_1!)^2$，权模上界 1 和误差项成立。底层格权允许正负，误差只在实际测试积分上保证。§5.1 的舒尔补每次舍入，相当于原矩阵未消去尾块直接加同一误差。此前已消去的行不再变化。右端亦然，同一分解可供多列右端共用，逐列回代总费用按右端数乘。
+
+§3 的网格判决也可以使用。每个坏点的因子在扩张圆盘内模至多 1，全部坏点的归一化成本是 $O(\#\mathrm{bad}\,r_g/H)$ 的指数。实轴交叉检验用 $U_0(V-UP_0)$，稀疏化之前已在所有点很小，所以无需再控制稀疏化后的坏点比例。$10e/128&lt;e^{-1}$，插值有严格指数余量。§3.2 的核在 $|k|\le s$ 上平顶，权的第 $2p+1$ 阶矩可和。若 $B$ 只给实上界，先取整数上界使核次数和弧因子次数为整数即可。§4.3 逐点或逐段校准的成本结合 §5 得原稿逐整数上界。下文另选原圆弦的 Chebyshev 节点，这样可以直接用规模稿 §8 给的显式常数。时间格求积 (F) 对这套节点同样成立。
+
+## 2　一次训练，覆盖后段的所有目标时刻
+
+以下均取 $D=65536,\ w=\ell/10^6,\ H=32Tq,\ m=Mq$，$M$ 是稍后选定的大整数。窗为 $W(y)=(1-y^2/w^2)^m$ 在 $|y|\le w$ 上的零延拓。取 $R_0=16m/w$，把 $[-T/2,T/2]$ 等分为 $\lfloor T/R_0\rfloor$ 段，段宽 $r\in[R_0,2R_0]$。增大 $C_0$ 使 $m/(Tw)\le2^{-20}$。每段用圆弦稿的
+$$
+       p_0=\left\lceil20\big((100D+10)\ell r+Dq\big)\right\rceil
+$$
+个 Chebyshev 零点。全部节点 $t_i$ 共 $O(N)$ 个，分段数 $O(N/q)$，每段 $p_0=O(q)$ 个。扩段向左右各加 $r$，超过 $q$ 个未配复坐标投影 $-\Re z$ 的为坏段。这里计支撑中复坐标的个数，投影相同的不同复坐标仍分别计。每个支撑点至多重复四次。选足够小的 $c$，可使坏段总长 $\le 10^{-3}T/D$。节点和坏段对所有 $n$ 固定，算法不知道哪段坏。
+
+### 2.1　任意训练平移
+
+沿用共同长序列稿 (B) 的 $4N+1$ 个读数 $d_j=\sum_{\tilde z}e^{i\tilde z j/T}$，$|j|\le2N$。维护 (D)–(F) 的格权，扣掉已译出的素数幂原子。记 $C_j^{[n]}$ 为扣掉 $a&lt;n$ 后的权。对实平移 $u$ 写
+$$
+       R^{[n]}(u,t_i)=
+        \sum_{|j|\le2N} C_j^{[n]} W(j/T-u)e^{it_i(j/T-u)}.           \tag{2}
+$$
+设首个未译整数为 $n_0$。其标签时刻 $\log n_0\ge L/2000\ge250w$，最后时刻 $\log(2X)\le\ell$。对 $8w\le u\le11w$，支撑在 $[7w,12w]$，只需要 $n_0$ 前的准确标签。对 $h=\log n$ 的目标，记
+$$
+ F_n(z)=\sum_{j=n}^{X^2}
+          \frac{\Lambda(j)}{h}\sqrt{\frac nj}
+          W(\log(j/n))e^{iz\log(j/n)} .
+$$
+在好段 $I$，用**同一段**的未配近点写
+$$
+   S_i(u)=\sum_{\nu=1}^{d_I} c_{\nu i} e^{iz_\nu u},
+       \qquad d_I\le q,\quad |\Re z_\nu+t_i|\le2r,\quad
+       |\Im z_\nu|\le1.                                            \tag{3}
+$$
+系数含有符号重数差及窗变换，与 $u,n$ 都无关。由圆弦稿 §2.1 和共同长序列稿 (D)–(F)，可以同时达到
+$$
+ \begin{aligned}
+ |R^{[n_0]}(u,t_i)-S_i(u)|&amp;\le\epsilon\qquad(8w\le u\le11w),\\
+ |R^{[n]}(h,t_i)-(h/\sqrt n)F_n(t_i)-S_i(h)|&amp;\le\epsilon ,
+                           \qquad \epsilon=2^{-Eq}.               \tag{4}
+ \end{aligned}
+$$
+其中 $E$ 可先取任意所需的固定大整数，随后增大 $M,C_0,C_1$ 及工作精度，以计入匹配、远尾、求积和舍入。只在训练区间和当前目标使用 (4)。其他时刻要预测的是 (3) 本身，无须在这些时刻已经知道真标签。由有限表长度、窗支撑和虚部上界，$\sum_\nu |c_{\nu i}|\le X^{O(1)}$。
+
+### 2.2　分组采样及同底递推
+
+取固定整数
+$$
+   K_0=1100000,\qquad E&gt;1000(K_0+D),\qquad M\ge100 E,
+   \qquad J=4096 M,\quad \Delta=w/q .
+$$
+还可按 (4) 增大 $M$，随之更新 $J$。取
+$$
+       u_{a,b}=8w+(a+b/J)\Delta,\qquad 0\le b&lt;J .
+$$
+每组只在 $0\le a&lt;3q$ 取训练值，均在 (4) 的允许范围。预测到 $0\le a\le K_0q$。**组内步长**为 $\Delta$，合并后步长为 $\Delta/J$。允许不同近点在组内同底。组间可有不同起始相位，同一段仍有一组公共底 $\lambda_\nu=e^{iz_\nu\Delta}$，$|\lambda_\nu|\le e^\Delta$。
+
+记 $S_{a,b,i}=S_i(u_{a,b})$，把 (2) 的训练值记为 $R_{a,b,i}$。每一段只解一次
+$$
+ \min_v\ \frac1{Jp_0}\sum_{i\in I}\sum_{b&lt;J}\sum_{a&lt;q}
+    \left|R_{a+2q,b,i}-\sum_{j&lt;q}v_jR_{a+j,b,i}\right|^2
+                  +\epsilon^2\|v\|_2^2 .                           \tag{5}
+$$
+未标下界的格点指标从零开始。对好段，所有这些序列有同一组真系数 $v^*$，使 $S_{a+2q}=\sum_{j&lt;q}v^*_j S_{a+j}$，$\|v^*\|_1\le e^{10q}$。更一般地，对任意用这些底生成的序列 $Q_a$，前 $q$ 项决定到 $K_0q$ 的所有值，
+$$
+      \max_{0\le a\le K_0q}|Q_a|
+             \le e^{(K_0+10)q}\max_{a&lt;q}|Q_a| .                    \tag{6}
+$$
+确实，底先除以 $e^\Delta$，乘生成函数分母后分子次数小于 $q$，分子各系数至多 $2^q$ 倍初始最大模。分母的逆到 $K_0q$ 项各至多 $\binom{(K_0+1)q}q$，还原底再付 $e^{K_0q\Delta}$。用 $\Delta\le10^{-6}$ 和 $\binom{(K_0+1)q}q\le(e(K_0+1))^q$ 即得 (6)。到 $2q$ 项同样推得公共真系数及其行和界。空支撑时可直接取零向量。整个论证无须分离不同底。
+
+用 $v^*$ 比较，(5) 至多 $e^{24q}\epsilon^2$。取局部解到足够的 $O(q)$ 位，由共同长序列稿 §5.1 可让所增加的目标值至多 $\epsilon^2$。好段上所得 $v$ 满足 $\|v\|_1\le e^{13q}$。因为 $Jp_0=O(q)$，每个训练方程的残差至多 $e^{14q}\epsilon$。若 $\|v\|_2&gt;2^{20q}$，则令 $v=0$，这只可能发生在坏段。保持同一 $v$ 用于以下整段的预测。
+
+### 2.3　误差只按固定轮数传播
+
+固定 $b,i$，由前 $2q$ 个 $R$ 初始化 $\widehat S$，其后递推
+$$
+          \widehat S_{a+2q}=\sum_{j&lt;q} v_j\widehat S_{a+j}.
+$$
+每步另允许 $\epsilon$ 量级舍入误差。真差 $Q_a=S_{a+2q}-\sum_{j&lt;q}v_j S_{a+j}$ 在 $a&lt;q$ 至多 $e^{16q}\epsilon$，仍为同底序列。由 (6)，所需范围内 $|Q_a|\le e^{(K_0+26)q}\epsilon$。对任意长 $q$ 的整块，计算其元素只用前两块的项。因而对最大误差只传播至多 $K_0+1$ 轮，每轮至多乘 $e^{13q}$ 再加上述真差和舍入误差。于是
+$$
+    \max_{a\le K_0q}|\widehat S_{a,b,i}-S_{a,b,i}|
+                         \le e^{(20K_0+100)q}\epsilon              \tag{7}
+$$
+在好段成立。坏段也只传播固定轮数，输入 $X^{O(1)}$，系数截断给 $\|v\|_1\le e^{15q}$，数值始终至多 $2^{O(q)}$。若逐项只向前移一步并每步放大 $e^{13q}$，就不能得到这里的位长界。
+
+### 2.4　回到非格点目标
+
+对每个节点预存 $\widehat S_{a,b,i}e^{it_i u_{a,b}}$，交织成间隔 $\Delta/J$ 的等距表。好段的真实函数 $e^{it_i u}S_i(u)$ 的频率是 $z_\nu+t_i$，模至多 $2r+1$。在所用时间区间内，其 $p$ 阶导数模至多 $X^{O(1)}(2r+1)^p$。注意这一步需要调制消去中心频率。
+
+令 $p=100Dq$，从不超过 $h$ 的最近格点起向右取 $p$ 个点。由于 $p\Delta/J\le w$ 且 $8w+K_0 w&gt;\ell+w$，这些点都已预测。以目标相对首点的格距为 $\theta\in[0,1]$，Lagrange 权绝对和至多 $2^{p-1}$，因为第 $j$ 项分子模至多 $(p-1)!$，分母为 $j!(p-1-j)!$。余项至多
+$$
+ X^{O(1)}\big((2r+1)\Delta/J\big)^p\le X^{O(1)}32^{-p},
+$$
+由 $r\le32m/w$ 及 $J=4096M$ 得到。复余项可旋转取实部。用 (7) 再加 $2^p e^{(20K_0+100)q}\epsilon$。插值后乘回 $e^{-it_i h}$ 得到修正值 $\widehat S_i(h)$。以高精度有理 $\hat h$ 代替 $h$ 取格子，再计入真函数一阶导数乘位移即可，不需判定 $\log n$ 恰在某个格子上。
+
+最后把
+$$
+      y_{n,i}=\frac{\sqrt n}{h}
+                  \left(R^{[n]}(h,t_i)-\widehat S_i(h)\right)       \tag{8}
+$$
+取为足够的 $O(q)$ 位有理数，模超 $X^4$ 时置零。前述 $E,p$ 的选择保证同一批好段上**所有** $n$ 都有 $|y_{n,i}-F_n(t_i)|\le e^{-10Dq}$。若只用一种步长而直接在远处对未调制指数插值，组内同底和高频混叠都会破坏这个结论。这里利用了多起点的细格和同一步长的递推两件不同的事。
+
+## 3　一个可复用的线性映射与共同可行向量
+
+### 3.1　字典和判决余量
+
+取规模稿 (5) 频率字典 $\xi_k$，包括重标签。即以 $\omega=q/T$ 将 $[0,20D\ell]$ 补成整块，每块用 $64s$ 个频率 $\omega(b+\sin^2(\pi v/(64s)))$，其中 $s=100Dq$，$0\le v&lt;64s$，$b$ 是从 0 起的块号。总列数记为 $d=O(N)$。置
+$$
+      P_{ik}=(1+H\xi_k)^4 e^{i\xi_k t_i},\qquad
+      u_k=(1+H\xi_k)^4 e^{-H\xi_k},\qquad \lambda=2^{7Dq}.
+$$
+此处 $u$ 是列向量，平移的标量记号在此后不再使用。$\mathcal Y_n=\operatorname{diag}(y_{n,i})$。有两个不同的量词。
+
+**共同可行性。** 存在一个 $a_*$，使 $u^*a_*=1$，$\|a_*\|\le2^{21}$，对每个 $n$ 存在 $b_n^*$ 满足
+$$
+        \|b_n^*\|\le2^{21},\qquad
+        \lambda\|P b_n^*-\mathcal Y_n P a_*\|\le1.                 \tag{9}
+$$
+无下标向量范数为欧氏范数。这一结论需从比较解本身读取。圆弦稿 (6) 的存在性乘子 $A_0$ 只依赖固定的坏段、$r,H,q,D$。规模稿 §3 的字典压缩是固定线性操作，作用于 $A_0$ 后按其中心值归一，这一步也不依赖 $n$。只把另一份 $A_0F_n$ 分别压缩，除以同一个中心值。由该稿 §8 的加权费用，两个向量各有上述范数上界。好点用 (8) 的误差，坏点用乘子衰减和裁剪界，所有交叉残差逐点 $\le e^{-9Dq}$，得 (9)。若坏段随 $n$ 另选，逐次存在可行解一般不能推出 (9)。
+
+**充分判据。** 对给定 $n$，任何一对 $a,b$ 满足
+$$
+ \max\big(\|a\|,\|b\|,\lambda\|Pb-\mathcal Y_n Pa\|,
+                       \lambda|u^*a-1|\big)\le 2^{34}             \tag{10}
+$$
+就可用 $\Re(u^*b)$ 与 $3/4$ 比较判素。确实，按两份字典定义整函数 $A,B$，好节点上的 $B-AF_n$ 仍至多 $e^{-4Dq}$，好段仍至多 $e^{-3Dq}$。增长界与弧估计只按系数范数一次放大，规模稿 §8 上界可从 $2^{70}\sqrt D$ 增到 $2^{83}\sqrt D$。仍有
+$$
+                (83+8)\log 2-D/(64\pi)&lt;\log(1/100).
+$$
+故中心误差和未来项误差各小于 $1/100$，归一化误差趋零。$F_n$ 首项在 1 和 $[0,1/2]$ 之间有固定判决余量。这里也允许将最终中心值另舍入至 $1/100$ 以内。
+
+### 3.2　一次多右端求解
+
+先将 $P,u$ 取成 $O(q)$ 位的二进有理近似 $\widetilde P,\tilde u$。用同一分解求出
+$$
+       R=(I+\lambda^2\widetilde P^*\widetilde P)^{-1}
+                                     \lambda^2\widetilde P^* .
+$$
+共同长序列稿 §5.1 的消元可给出 $O(q)$ 位的二进近似 $\widetilde R$。这是唯一的大型正定求解。定义从 $d$ 维列向量到两块列向量的映射
+$$
+   W_n a =
+   \begin{pmatrix}
+       b\\ \lambda(\widetilde P b-\mathcal Y_n\widetilde P a)
+   \end{pmatrix},
+       \qquad b=\widetilde R \mathcal Y_n\widetilde P a .           \tag{11}
+$$
+$W_n$ 与窗函数 $W$ 的作用不同。每次只用已存矩阵乘向量即可求 $W_n a$ 和 $W_n^*z$。后者按 (11) 逆序把各乘法换为伴随，无须形成 $W_n$ 的逐项矩阵。
+
+下文取 $C=2^{24},\ K=2^{32}$。可一次性选定上述精度，使下列两点同时成立。
+
+1. 存在对所有 $n$ 共用的 $a_\circ$，使 $\tilde u^* a_\circ=1$ 且
+$$
+               \max(\|a_\circ\|,\ \sup_n\|W_n a_\circ\|)\le C .     \tag{12}
+$$
+2. 对一个 $n$，若 $\tilde u^*a=1$ 且 $\max(\|a\|,\|W_n a\|)\le K$，则 (11) 给的 $a,b$ 满足 (10)，用 $\Re(\tilde u^* b)$ 判决有效。
+
+理由如下。用 $a_\circ=a_*/(\tilde u^*a_*)$，比较用的 $b_n^*$ 同除这个接近 1 的数。$\widetilde P$ 代替 $P$ 时 (9) 中的残差仅多 $o(1)$。对于给定 $a_\circ$，用精确 $R$ 的 (11) 正是最小化其两块平方模的结果，故不会比这个比较向量更贵。改成 $\widetilde R$ 后仍只增加 $o(1)$。反向代回 (10) 时用 $\|a\|,\|b\|\le K$ 即可。所有算子范数、$\lambda$、行列数和裁剪后输入模均 $\le 2^{O(q)}$，只要各次预处理误差小于 $2^{-C&#x27; q}$，取足够大的固定 $C&#x27;$ 即可同时覆盖这些比较。特别是 $\|R\|\le\lambda^2\|\widetilde P\|$，不使用未正则化矩阵的秩承诺。
+
+## 4　共用向量的在线选择
+
+这里给一个单独的线性代数引理。它控制不断变化的右端对同一乘子的要求。算法不需要预知未来的 $\mathcal Y_n$。
+
+**引理。** 给定非零向量 $u$ 和依次到达的复线性算子 $W_n$，设 $d$ 为定义域维数，$\|u\|,\|W_n\|\le2^{C_2q}$。假定存在 $\|a_\circ\|\le C$，满足 $u^*a_\circ=1$ 和 $\|W_n a_\circ\|\le C$ 对全部 $n$ 成立。取上述 $C,K$。只要能计算算子及其伴随，就能逐次给出 $u^* a=1,\ \|a\|,\|W_n a\|\le K$ 的当前解。每次成功只用常数次矩阵向量乘，全部失败总计 $O(dq)$ 次，每次失败另用一次秩一更新。若所有算子只通过固定层数、统一二进精度 $O(q)$ 位的矩阵乘法实现，$d$ 及各中间维数至多为 $X$ 的固定幂，则每个步骤仅需 $O(q)$ 位工作精度。
+
+### 4.1　失败产生一个约束
+
+取 Hermitian 正定矩阵 $M=I$，实际只保存 $B=M^{-1}$。对当前输入置
+$$
+                f=u^*B u,\qquad a=B u/f .                         \tag{13}
+$$
+先检验 $\|a\|\le K$，通过后才需检验 $\|W_n a\|\le K$。若都通过，用此解作当前判决，保留 $B$ 进入下一个整数。若失败，令 $W&#x27;$ 是失败的算子，分别取 $I$ 或 $W_n$。写 $z=W&#x27;a$，取二幂数 $\sigma$ 满足 $\|z\|\le\sigma&lt;2\|z\|$，置
+$$
+                v=(W&#x27;)^*z/\sigma .
+$$
+于是
+$$
+   \|v\|\le\max(1,\|W_n\|),\qquad
+   |v^*a_\circ|\le C,\qquad |v^*a|=\|z\|^2/\sigma&gt;K/2 .             \tag{14}
+$$
+注意第三个不等式在算子秩很低、很高或条件数很大时都成立。更新
+$$
+ M^+=\frac{dM+vv^*}{d+1},\qquad
+ B^+=\left(1+\frac1d\right)
+             \left(B-\frac{(Bv)(Bv)^*}{d+v^*Bv}\right).            \tag{15}
+$$
+第二式直接相乘即得。对同一输入重新检验。此处更新的是同一个 $B$，从未按新整数重置。
+
+### 4.2　失败总数的界
+
+先看精确运算。始终 $a_\circ^* M a_\circ\le C^2$，由 Cauchy 得 $f\ge1/C^2$。为给舍入留余量，以下只用 $f\ge1/(2C^2)$。设 $\gamma=v^*Bv$，$r_1=1+\gamma/d$。考虑
+$$
+                    \Psi(M)=\log\det M-d\log f .
+$$
+矩阵行列式公式和 (15) 给
+$$
+ \begin{aligned}
+    \log\det M^+-\log\det M &amp;= -d\log(1+1/d)+\log r_1,\\
+    \frac{f^+}{f}&amp;=(1+1/d)
+               \left(1-\frac{f|v^*a|^2}{d+\gamma}\right).
+ \end{aligned}
+$$
+括号严格为正。用 $-\log(1-t)\ge t$ 及 (14)，得到
+$$
+  \Psi(M^+)-\Psi(M)
+      \ge -2+\log r_1+\frac{K^2}{8C^2r_1}
+      \ge \log\left(\frac{K^2}{8C^2}\right)-1&gt; 4 .               \tag{16}
+$$
+第二步是对 $r&gt;0$ 最小化 $\log r+\alpha/r$。这同时处理了非常大和较小的 $\gamma$，只追踪行列式或只追踪 $f$ 均不能直接给出这一界。
+
+另一方面，$M$ 是 $I$ 及过去 $vv^*$ 的凸组合，故 $\|M\|\le 2^{O(q)}$。由 $f$ 的下界，$\Psi(M)\le O(dq)$，初值 $\Psi(I)=-d\log\|u\|^2\ge-O(dq)$。只有失败时才发生变化，故 (16) 给出全部输入合计 $O(dq)$ 次失败。这也保证当前输入在转入下一项前一定能通过。输入依赖此前已判标签是允许的，只要同一个 (12) 成立。
+
+### 4.3　秩一更新的舍入
+
+不能仅从每步近似逆矩阵正确就断言长期稳定。以下给出全程统一的舍入方法。先固定足够大的 $C_3$，考察至多 $m_0=\lceil C_3dq\rceil$ 次失败。令 $G_0=I$，用算法**实际**产生的 $v$ 递推 $G_{j+1}=(dG_j+vv^*)/(d+1)$，仅用于证明。它即使在迭代取整后仍有
+$$
+      G_j\ge(1+1/d)^{-j}I\ge e^{-C_3 q-1} I,\quad
+      \|G_j\|\le2^{O(q)},\quad a_\circ^*G_j a_\circ\le C^2.         \tag{17}
+$$
+$\|G_j\|$ 上界只来自 (14) 及输入算子范数，不含 $C_3$。
+
+算法保存二进 Hermitian $B_j$，以理想记号 $M_j=B_j^{-1}$。每步从 $B_j$ 精确算 (13)、(14) 及 (15) 右端，再把 $B^+$ 对称舍入到网距 $\delta=2^{-C_4q}$。写舍入为 $B_{j+1}=B^++E_j$，$\|E_j\|\le2d\delta$。可取固定 $C_5$ 足够大，再取 $C_4$ 更大，使
+$$
+        \|M_j-G_j\|\le j\,2^{-C_5 q}
+                 \ll e^{-C_3 q-1}/4 \qquad(j\le m_0).             \tag{18}
+$$
+由归纳，更新未舍入时 $M^+$ 与 $G_{j+1}$ 的差至多 $d/(d+1)$ 倍原差，$\|M^+\|\le2^{O(q)}$。当 $\|M^+\|\|E_j\|&lt;1/2$ 时，舍入后仍正定且
+$$
+       \|(B^++E_j)^{-1}-M^+\|
+                         \le2\|M^+\|^2\|E_j\|\le2^{-C_5q}.
+$$
+这就证明了 (18)。因此实际 $f$ 仍至少 $1/(2C^2)$，$\|B_j\|\le e^{C_3q+2}$，迭代及所有中间量大小均 $\le2^{O(q)}$。
+
+令 $\theta=\|M^+\|\|E_j\|$。按 Hermitian 矩阵序，舍入后 $B_{j+1}$ 在 $(1\pm\theta)B^+$ 之间，故 $\log\det M$ 的变化误差至多 $2d\theta$，$d\log f$ 同样。增大 $C_4$ 令 $4d\theta&lt;1$，则每次失败仍使势增加至少 3。上界 $\|M_j\|\le2^{O(q)}$ 的指数常数可由 (14)、(17) 直接给出，独立于 $C_3$。因此先把 $C_3$ 选到 $3m_0$ 超过势的总可增长量，再确定 $C_5,C_4$ 即可。假如达到第 $m_0$ 次失败就矛盾。这一有限区间归纳同时证明总次数界和位长界，未预设舍入后的算法会提前停。
+
+最后，(13) 中除以同一个 $f$，(14) 中只除以二幂，(15) 中只除以同一个标量和 $d$。每次更新前 $B_j$ 已按统一二进网格存储。其余操作只含固定层数的矩阵向量乘、范数平方和标量除法，公分母位长、整数部分及累加的额外 $O(\log X)$ 位合计仍为 $O(q)$。因而可以在每次 (15) 最终舍入前全部精确完成。求 $\sigma$ 用平方比较即可，$\Psi,G_j,M_j$ 均无需实际计算。
+
+## 5　总操作量与归纳
+
+实际把 §4 的 $u$ 取成 §3 的 $\tilde u$，把算子取为 (11)。从首个未译整数开始，按 (8) 形成 $\mathcal Y_n$，用保存的 $B$ 计算 (13) 并检验。若未通过就按 (15) 更新、对同一个 $\mathcal Y_n$ 重试。通过后取 (11) 的第一块作判决，再用准确标签更新共同时间格。已译素底的幂按乘法登记。不会把估计出的复数幅值作为未来的算术原子。
+
+在任一正确前缀下，(4)、(8) 都对同一批好段成立。(9)、(12) 的共同乘子只依赖这批固定坏段，哪怕算法从未知道这些段的位置。故 §4 保证当前步有限次后通过，§3 保证译出的下一标签准确，归纳得全段正确。也可先把全部真前缀用于定义理想输入流，再归纳实际流逐项相同。两个表述都没有假定未来判决正确才可执行当前步。
+
+以下均按 $O(q)$ 位的标量算术次数计。$q\ll N,\ X\le Nq$。
+
+| 环节 | 次数 |
+|---|---:|
+| 制成共同时间序列并制几何项 | $O(N^2+Nq)$ |
+| 首段至末尾的全部原子入格 | $O(Xq^2)$ |
+| 制节点、字典与时间格相位矩阵 | $O(N^2 q)$ |
+| 形成全部训练读数 | $O(N^2 q)$ |
+| 一次性局部正定求解及所有细格预测 | $O(Nq^2)$ |
+| 预制 (11) 的多右端矩阵 | $O(N^3)$ |
+| 每个整数生成目标和校准、一次成功检验 | $O(N^2)$ |
+| 全部失败检验及更新 | $O(N^3q)$ |
+
+具体地，先制 $E_{ij}=e^{it_i j/T}$。每个平移 $u$ 将格权逐项乘窗，以 $E$ 乘此向量，再逐点乘 $e^{-it_i u}$ 即得 (2)。全段训练只有 $3Jq$ 个平移。一个平移用直接连乘算窗幂及相位共 $O(Nq)$ 次，加矩阵乘向量 $O(N^2)$ 次。相位矩阵和字典均可逐项 $O(q)$ 次制成，不需要对非等距 Chebyshev 点使用快速变换。每一局部正规式的组装，用规模稿 §6.1 中的滑动和，单节点单起点只花 $O(q^2)$ 次。解 (5) 的成本由共同长序列稿 §5.1 给出。预测 $K_0q$ 项和预乘相位也只需每组 $O(q^2)$ 次。目标时刻插值的权与节点 $t_i$ 无关，每个整数一次 $O(q^2)$ 次算完，各点求值共 $O(Nq)$ 次。
+
+相位、窗幂、对数、平方根及格权按共同长序列稿 §5.2 的范围约化、截断级数与定长网格实现。插值权按各非零整数差作分母逐项乘，部分乘积模至多 $2^{O(p)}$，因为每个分母距离 $j$ 在每侧只出现一次，每个因子至多 $1+p/j$，而 $\prod_{j=1}^p(1+p/j)=\binom{2p}p$。故只需 $O(q)$ 位。节点和相位误差允许付 $X^{O(1)}$ 的因子。对预测递推，(7) 已明确把数值放大限制在 $2^{O(q)}$。所有预处理先定误差常数再选择足够多的工作位，不能把共同格权的舍入误差当作逐步被放大的标签误差。
+
+(11) 和 (15) 都是固定层数的稠密矩阵乘向量或外积。即使同一目标失败多次，形成 (8) 的工作只需一次。表中总和为
+$$
+       O(N^3+N^2q+Nq^2+XN^2+N^3 q)=O(N^3 q)
+$$
+次标量算术，乘上普通整数乘除的 $O(q^2)$ 即 (1)。除 $O(N^2)$ 个稠密矩阵元素外，保存 $O(Nq)$ 项训练和预测表、$O(N)$ 项时间格及 $O(X)$ 个已译标签和素数幂记录即可。因 $X\le Nq\ll N^2$，位存储如 (1)。这没有降低已知首段算法本身的次数，也不声称所有谱误差模型都容许共享乘子。
+
+## 6　两项独立小检查
+
+均用本地双精度运算，只检验新增公式的方向和归一化。没有运行高表、整批译码或大型矩阵。
+
+* **组内完全混叠。** 取 $q=3,\Delta=1,\ J=64$，从时间 0 开始，以频率 $\pi/2,5\pi/2,-\pi$、系数 $1-0.2i,-1.3+0.5i,0.8+0.3i$ 作指数和。前两项在整数时间完全混叠，各组仍共用 $S_{a+6}=S_{a+2}$。用前 6 项向右递推至 80，乘 $e^{3.7iu}$，交织后用 12 个点作 §2.4 的前向插值，再除去相位。四个时刻 $18.2537,23.78594,53.0612,66.3521$ 的最大误差小于 $1.6\cdot10^{-11}$。若仅看整数格而把第一和第二个系数在第一频率相加，同样四点最大误差约 $2.49$。
+* **秩一更新。** 在四维实空间取 $u=e_1,\ a_\circ=(1,1/2,-1/3,1/4)$，小例用 $C=2,K=32$。依次给出 $n=0,\ldots,31$ 的单行算子。其坐标按 $j=0,1,2,3$ 编号，$j\ge1$ 时为 $(250+40n)\sin((j+0.3)(n+1))$，第零坐标使该行作用于 $a_\circ$ 等于 $(-1)^n/2$。二幂上取整用 (14)。全程 3 次更新，最小势增量约 $7.87$，同时直接维护 $M$ 和 (15) 的逆矩阵公式，$BM-I$ 最大元素模小于 $5.3\cdot10^{-12}$。该小例不代替 (18) 的长期舍入证明。</p>
+<h2>Limitations</h2><p class="plain">内部理论复核及新阶段算法，首段判决本身另计。局部双精度例仅核归一化和公式，未运行大表或整批译码。同一坏根支撑贯穿全部后段，分别伪造时间样本不符合输入。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-size-spectrum-chord-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-size-spectrum-chord-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-rational-grid-decoder-with-arbitrary-outliers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:11:34Z">2026-12-28T10:11:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>60d4bd8ef01cffbe5e96523fa70ccf52629c3e4fa93ea47d359e92f19b583c78</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
