@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Fixed&#45;fold candidate entropy&#44; finite shape screening and ideal&#45;based denominator removal](https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-fold-candidate-entropy-and-ideal-removal/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
+- [Explicit constants four and six for prime&#45;power first&#45;label losses](https://esythium.github.io/math/research/arithmetic-observations/collatz-explicit-four-six-prime-power-loss/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
+- [Reciprocal allocation and integral&#45;lattice counts for sign templates](https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-lattice-counts/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; periodic words
 - [A signed&#45;coefficient obstruction for short progression moment inputs](https://esythium.github.io/math/research/arithmetic-observations/goldbach-short-progression-signed-coefficient-obstruction/) · Research draft · Current · v1 · Dirichlet characters &#183; Goldbach &#183; spectral recovery
 - [Real&#45;order suffix criteria with joint residue and intercept labels](https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-order-joint-suffix-avoidance/) · Research draft · Current · v1 · Goldbach &#183; additive energy &#183; spectral statistics
 - [Multiscale exceptional&#45;centre avoidance and stability under whole intervals of shifts](https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-centre-multiscale-avoidance/) · Research draft · Current · v1 · Goldbach &#183; additive energy &#183; spectral statistics
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Actual multi&#45;output error balls and minimal common inverse dimension](https://esythium.github.io/math/research/arithmetic-observations/goldbach-multi-output-actual-error-balls/) · Research draft · Current · v1 · Dirichlet characters &#183; Goldbach &#183; spectral recovery
 - [Real projection exceptions on arbitrary progressions and generalized arithmetic grids](https://esythium.github.io/math/research/arithmetic-observations/goldbach-grid-real-projection-exceptions/) · Research draft · Current · v1 · Dirichlet characters &#183; Goldbach &#183; spectral recovery
 - [Adaptive digit rules for real&#45;centre avoidance with residue energy](https://esythium.github.io/math/research/arithmetic-observations/goldbach-digit-rules-and-residue-energy/) · Research draft · Current · v1 · Goldbach &#183; additive energy &#183; spectral statistics
-- [Half&#45;grid inverse conditions for failure of a real spectral projection](https://esythium.github.io/math/research/arithmetic-observations/fixed-window-real-projection-half-grid-inverse/) · Research draft · Current · v1 · Dirichlet characters &#183; Goldbach &#183; spectral recovery
-- [General&#45;clock window rank and cumulative prime&#45;power denominator bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/) · Research draft · Current · v1 · Collatz &#183; denominator recovery &#183; rational cycles &#183; tags
-- [Weighted rotation moments via rational multiplicative energy](https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-rotation-short-sum-moments/) · Research draft · Current · v1 · Collatz &#183; entropy &#183; return bounds &#183; weighted moments
 
 <!-- research:end -->
 
