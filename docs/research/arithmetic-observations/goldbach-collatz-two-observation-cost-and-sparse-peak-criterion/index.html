@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Observation Days and Peak Criteria for Sparse Bad Sets · Esythium</title>
+<meta name="description" content="Current 使用十六位及三进第25层输入，将双时限单日计数指数降到 .93150629443078 以下，幂次密度 a 的最坏全程失败量级 R^{-a/(2−a)} 可至 a/(2−a)≤.068493705。另证明峰值尾界为一般极稀疏坏集成功的必要条件，并在超时尾条件下充分。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-two-observation-cost-and-sparse-peak-criterion/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Two Observation Days and Peak Criteria for Sparse Bad Sets</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:45:22Z">2026-12-28T07:45:22Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">使用十六位及三进第25层输入，将双时限单日计数指数降到 .93150629443078 以下，幂次密度 a 的最坏全程失败量级 R^{-a/(2−a)} 可至 a/(2−a)≤.068493705。另证明峰值尾界为一般极稀疏坏集成功的必要条件，并在超时尾条件下充分。</p>
+<h2>Assumptions</h2><p class="plain">采用快捷 Collatz、前件的入口比较与给定有限核；极稀疏峰值判据针对任意固定坏集，充分性另有超时计数条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 双观测日的末段代价与稀疏坏点的峰值判据
+
+采用快捷 Collatz 映射，记 $\lg=\log_2,\ \alpha=\lg3,\ p=1/\alpha$，$K_t$ 为前 $t$ 次迭代的奇输入数，$S_t=\alpha K_t-t$，$\tau_R=\inf\{t\ge0:T^tx\le R\}$。沿用 端点稿 §1 的权和失败期望 $\mathcal B_R(w)$，特别地不降入门槛时无条件记失败。
+
+本文的两项结论如下。
+
+* 采用 十六位表、严格代价 和三进第 25 层等已有输入，密度 $O(V^{-a})$ 的最坏全程失败量级 $R^{-a/(2-a)}$ 现可保证至
+$$
+  0&lt;\frac a{2-a}\le .068493705,\qquad
+  0&lt;a\le \frac{27397482}{213698741}.
+$$
+这里有严格余量。同表原单日代价为 $.93151896336829\ldots$。先在两个日期间分配末段代价，再按前缀选择其中之一，单日计数指数可降到 $.93150629443078$ 以下。
+* 对 $0&lt;c\le a&lt;1$，若要保证每个固定坏集的失败概率 $O_\epsilon(R^{-c+\epsilon})$，一个必要条件是对所有 $M&gt;(1-c)/(1-a)$，从 $(U/2,U]$ 起步、首次到达 $U/2$ 前冲过 $U^M$ 的起点至多 $O_\epsilon(U^{1-c+\epsilon})$ 个。若还知道每个固定 $\eta&gt;0$ 下超过 $U^\eta$ 步仍未下降的起点满足同一计数界，则该峰值条件也充分。取 $c=a/(2-a)$ 时临界高度是 $U^{1+c}$，当 $a\to1$ 时高度指数趋于 2。后文给出无附加假设的余项公式，未证明大 $c$ 所需的超时及峰值尾界。
+
+## 1　允许两个观测日的平移区间计数
+
+**命题。** 存在只看前 $h$ 位奇偶字的两个日期 $N_s\le N_l$，均介于 $h+\lfloor3h/8\rfloor$ 与 $h+\lfloor h/2\rfloor$ 之间，和固定 $0&lt;\xi&lt;1$，使任意 $z\in\mathbb Z,D\ge0,h\ge1$ 都有
+$$
+ \#\{z\le x&lt;z+2^h:(1-\xi)S_{N_s}(x)+\xi S_{N_l}(x)\ge-D\}
+       \ll_\sigma 2^{\sigma h+.398 D},
+ \qquad \sigma&gt;.931506294430772 .                            \tag{1}
+$$
+同一右端还控制两天高度都不低于 $-D$ 的起点数。进一步，可以只看前 $h$ 位，从这两个日期中预选一个 $N$，使同一上界适用于 $S_N\ge-D$ 的起点数。选择规则与 $D$ 无关，见 §1.3。
+
+### 1.1　对同一批起点作两次估计
+
+使用 留空取样稿 §§1–3 的记号、投影分离及计数步骤。前 $h$ 步先分 $J^2$ 个等长至多差 1 的块，每块在最低点切开成非空小段。对每小段记
+$$
+ l_i=\text{长度},\quad \Delta_i=\text{净高度变化},\quad d_i=\Delta_i/l_i,
+ \quad r_i=(\Delta_i)_+,\quad e_i=l_i\min(.01,(d_i)_+),\quad s_i=l_i+e_i .
+$$
+先按这些前缀数据分组。以 $q=19/20$，分别选短、长两套三次矩份额 $u_{i,j}$，四次矩份额为 $1-u_{i,j}$。
+$$
+\begin{array}{c|cc}
+ &amp;u_{i,s}&amp;u_{i,l}\\ \hline
+ d_i\le0&amp;1&amp;1\\
+ 0&lt;d_i\le.01&amp;0&amp;q\\
+ d_i&gt;.01&amp;0&amp;0
+\end{array}
+\qquad
+ \ell_j=\left\lfloor\sum_i(3/8+u_{i,j}/8)s_i\right\rfloor,
+ \qquad N_j=h+\ell_j .
+$$
+有 $(3/8+q/8)\cdot1.01&lt;1/2$，故两套都满足原 (4)，且 $N_s\le N_l$。日子确定后，再按两日各自的奇重细分。总组数 $h^{O_J(1)}$。对非空的组记其起点数 $n$，$D_s=S_{N_s},D_l=S_{N_l}$ 为有符号高度。
+
+采用 三次矩稿 (C2) 的离散平移及连续版，以 严格代价稿 §§3、8 的办法换成十六位表。记 $G(y)=p\lg(y/(1-y))$，$A,B,C$ 分别为下表各行的单位三次代价 $C_{\rm s}$。偏置符号在本节用 $a_1,b_1,c_1$，与坏集密度参数分开。
+
+|偏置|稳定性半径|$\kappa$|代价上界|
+|---|---|---|---|
+|$a_1=.607452$|$.046017$|$.685619$|$A&lt;.619696335373913$|
+|$b_1=.616969$|$.1295$|$.551855$|$B&lt;.619335434528417$|
+|$c_1=.61604$|$.12775$|$.60177$|$C&lt;.619314075111757$|
+
+短日末段的三次代价用 $a_1$。长日把末段再切成同一短日末段和其后的一段，先用 $a_1$，后用 $c_1$。两种计数上界中，末段分别贡献
+$$
+ \begin{array}{ll}
+ s:&amp; A\ell_s-G(a_1)(D_s-S_h),\\
+ l:&amp; A\ell_s+C(\ell_l-\ell_s)-G(a_1)(D_s-S_h)-G(c_1)(D_l-D_s),
+ \end{array}                                                   \tag{2}
+$$
+另有 $O(1)$。短日计数时可以忘掉长日限制，仍是同一 $n$ 的上界。短字已确定起点模 $2^{N_s}$，起点所在区间长仅 $2^h$，没有重数损失。
+
+**核验 (2) 的拼接。** 在非负短弧核放宽至独立选字时，把两个末段也放宽成两个固定奇重的字表的直积。设表长 $m_1=\ell_s,m_2=\ell_l-\ell_s$，第二段奇重 $k_2$，截距多项式为 $F_1,F_2$。拼接的截距为 $3^{k_2}B(w_1)+2^{m_1}B(w_2)$，故其三次绝对值在整个周期的均值为
+$$
+ \mathbb E_{j\bmod 2^{m_1+m_2}}
+ \left| F_1\left(\frac{3^{k_2}j}{2^{m_1+m_2}}\right)
+        F_2\left(\frac{j}{2^{m_2}}\right)\right|^3 .
+$$
+总频率中可逆的奇乘子已并入 $j$。固定 $j\bmod 2^{m_2}$，第一项扫过平移后的 $2^{m_1}$ 点整网，第二项不动。两次用 (C2)，开三次根即得 (2)。长度为零时对应因子为 1。实际短弧只占完整周期的固定正常数比例，补齐只多常数倍。前缀的投影引理对两日各用一次，无须同时在同一频率点上取等。
+
+### 1.2　先对计数取对数，再消去中间高度
+
+写 $u=1.0006823580631,z_0=81/128$，
+$$
+ T_0=H(z_0)-1/4+(p/4)\lg u,\quad V_0=G(z_0)-(p/4)\lg u,
+ \quad H(y)=-p\lg y-(1-p)\lg(1-y).
+$$
+以 $\lambda\in(0,1)$ 混合两条 $\lg n$ 上界，长日占 $\lambda$。公共误差 $O(h/\sqrt J)+o_J(h)$。式 (2) 的高度项合计为
+$$
+    G(a_1)S_h-\big(G(a_1)-\lambda G(c_1)\big)D_s-\lambda G(c_1)D_l.
+$$
+因此取 $\xi=\lambda G(c_1)/G(a_1)$ 即可。余下的 $G(a_1)S_h$ 逐段分配。长度项去掉取整只有常数误差，混合后为
+$$
+   A\sum_i(3/8+u_{i,s}/8)s_i+
+   \lambda C\sum_i(u_{i,l}-u_{i,s})s_i/8.
+$$
+其余前缀代价照原 (7)，即每段低奇重损失 $\tfrac23 l_i(-1/2-d_i)_+$，和按份额加权的 $\lg\|F_i\|_j+(r_i-e_i)/j$，$j=3,4$。以下按单位长度计费，写 $d=d_i$。
+
+* $d\le0$ 时，两日均用三次偏置 $a_1$，总计 $\rho=3A/2$ 以内。若 $d&lt;-1/2$，用 Parseval 给 $2/3$，由 $A+G(a_1)&gt;1,G(a_1)&lt;2/3$，即使加低奇重损失也不超过 $A-G(a_1)d$。
+* $0&lt;d\le.01$ 时，取三次偏置 $b_1$，四次用 三进第 25 层 的 $T_0-(V_0+1/4)d$。置
+$$
+ \begin{array}{ll}
+ X=B+(3A+C)/8,&amp;s=(3A+C)/8+G(a_1)-G(b_1),\\
+ Y=T_0+3A/8,&amp;t=V_0-G(a_1)+(1-\rho)/4 .
+ \end{array}
+$$
+以 $w=\lambda q$，该段费用为
+$$
+    w(X+sd)+(1-w)(Y-td).
+$$
+这里 $r_i=e_i$，长度项正是 $(3A+w C)(1+d)/8$。令 $w=t/(s+t)$，得到与 $d$ 无关的
+$$
+   R_*=Y-td_*,\qquad d_*=(Y-X)/(s+t).
+$$
+* $d&gt;.01$ 时两日均为四次，费用上界为 $Y-(V_0-G(a_1))d-.01(1-\rho)/4$。它递减，且在 $.01$ 等于 $Y-.01t&lt;R_*$。
+
+有理区间脚本 核对全部符号、$0&lt;\xi&lt;1,0&lt;\lambda&lt;1$ 和
+$$
+ \begin{aligned}
+  .008673201220062&amp;&lt;d_*&lt;.008673201220063,\\
+  .312656328623890&amp;&lt;\lambda&lt;.312656328623891,\\
+  .338549651837738&amp;&lt;\xi&lt;.338549651837739,\\
+  \rho&lt;.929545,\qquad
+  .931506294430771&amp;&lt;R_*&lt;.931506294430772,\quad G(a_1)&lt;.398 .
+ \end{aligned}
+$$
+于是按 (1) 的前件，$\lg n\le R_*h+.398D+O(h/\sqrt J)+o_J(h)$。先固定充分大的 $J$，再令 $h$ 充分大，吸收余量和组数。有限多个小 $h$ 调整隐常数。这证明 (1)。
+
+复算命令为
+
+    py -3.11 -I -B gseea-price.py
+
+程序只核对标量，沿用十六位 $W$ 及稳定性和三进第 25 层的有限证书结论，未另行复跑原始大表。浮点探参脚本 不参与证明。
+
+### 1.3　只看前缀便可选定单日
+
+去掉公共误差，在代入逐段上界后、混合前，两条上界分别写成
+$$
+   I_s-G(a_1)D_s,\qquad
+   I_l+\big(G(c_1)-G(a_1)\big)D_s-G(c_1)D_l.
+$$
+两项 $I_s,I_l$ 只依赖前缀，已知 $(1-\lambda)I_s+\lambda I_l\le R_*h$。具体地，在 $d_i\le0$ 及 $d_i&gt;.01$ 上都用上述共同的单位代价，在其余段短日用 $Y-td_i$，长日用 $(1-q)(Y-td_i)+q(X+sd_i)$。故
+$$
+    I_l-I_s=q(s+t)\sum_{0&lt;d_i\le.01} l_i(d_i-d_*).
+$$
+若右端非负，选短日。此时 $I_s\le R_*h$，要求 $D_s\ge-D$ 即可。若右端负，选长日，此时 $I_l\le R_*h$。要求 $D_l\ge-D$ 后分两类。
+
+* 若 $D_s\ge-D$，由 (1) 计数。
+* 若 $D_s&lt;-D$，利用 $G(c_1)&gt;G(a_1)$，长日式的高度部分至多 $G(a_1)D$。
+
+所以始终有
+$$
+ \#\{z\le x&lt;z+2^h:S_{N(x)}(x)\ge-D\}
+        \ll_\sigma 2^{\sigma h+.398 D},
+       \qquad \sigma&gt;.931506294430772 .                         \tag{1a}
+$$
+这里按另一日的高度拆组只在证明中发生。选日规则已在观察到它之前确定。
+
+## 2　入口应用与严格余量
+
+取 $N_0=h+\lfloor h/2\rfloor$。若 $U/2&lt;x\le U$，$h=\lfloor\lg U\rfloor$，至 $N_0$ 尚未降到 $U/2$，则两个观测日的高度都至少 $-2$。事实上在该段真实乘积与 $2^{S_t}$ 的比为 $1+O(h/U)$。故 (1) 给
+$$
+  \#\{U/2&lt;x\le U : \tau_{U/2}&gt;N_0\}\ll_\sigma U^\sigma .       \tag{3}
+$$
+同理，在 入口端点独审 §2.1 的短样本中，取 $s=\lg U$，$U/2\le Y\le 8U2^{\lfloor\delta s\rfloor}$。若 $\tau_{U^{1-\eta}/2}&gt;N_0$，两日必有 $S_{N_j}\ge-(\eta+\delta)s-O(1)$。把来源补齐到整块，用 (1) 后除以样本量，得
+$$
+  \Pr_Y(\tau_{U^{1-\eta}/2}&gt;N_0)
+  \ll_\sigma U^{-(1-\sigma)+.398(\eta+\delta)} .               \tag{4}
+$$
+只在估计迟到时才使用 (1)，峰值估计仍走原途径。
+
+令 $\beta=.068493705$。沿用 端点稿 §1 对 $\Phi,w,b(s),P$ 的假设，只把 $\Phi=o(s)$ 放宽到
+$$
+     \limsup b(s)/s\le\beta,
+   \quad\text{等价于}\quad
+     \limsup\Phi(s)/s\le 2\beta/(1+\beta).
+$$
+则原上下界及同一个固定集合的结论仍适用。下面给出核对细节。
+
+1. 在 $\beta$ 与 $.068493705569228$ 之间选出原来的五个递增常数，还有余量选 $1-\sigma$ 及足够小的固定 $\delta,\eta$。用 (3) 替换 入口概率 (F7) 的逐层迟到估计，用 (4) 替换短样本 (B1)。得到原 (B2)。其中特别有，对每个 $0&lt;\beta&#x27;&lt;\beta$ 和 $G\subset(V/2,V]$，
+$$
+ \sup_X \Pr_X(\tau_V&lt;\infty,\ T^{\tau_V}x\in G)
+  \ll_{\beta&#x27;}(1+\lg V)^2|G|/V+V^{-\beta&#x27;}.                   \tag{5}
+$$
+该式只用迟到及入口比较。
+2. §2.2 的高峰界 (B3) 照其 §4 的修正，真峰日 $t_*&gt;h$ 时取 $t=\min(t_*,h+\lfloor(1/2-\delta)h\rfloor)$。因 $h-2(t-h)\ge 2\delta h$，前缀投影的左端足够远。由 $T(x)+1\le(3/2)(x+1)$，向前最多 $\delta h+O(1)$ 天的峰高损失不超过 $.585\delta h+O(1)$。原常数预算覆盖 $b(s)/s\le.070$。其余低峰晚到及早到估计不变。
+3. §2.4 的相邻层下界中，令 $B&#x27;=b(s)/s\le .0685$。有 $8 B&#x27;&lt;.55$，故原真实集合的字长上限 $.6\lg y$ 足够。所需的两项余量为
+$$
+  2\cdot1.148(2B&#x27;+2\cdot10^{-6})&lt;.488,\qquad
+  .050+4.592(B&#x27;)^2-4\cdot10^{-6}-B&#x27;&gt;.003.
+$$
+第二式左端在此范围递减。固定集合计数、远层比较及发散子列不需再改。以上均以被引推导中的外部及内部输入成立为前提。
+
+当 $\Phi(s)=as$ 时 $b(s)=as/(2-a)$，得到开头的量级。若 $a$ 更大，可以先放宽到临界允许密度，从而仍有 $O(R^{-\beta})$。未把更大 $a$ 的最坏量级断为此幂次。
+
+## 3　极稀疏情形的局部峰值判据
+
+本节忽略任意小的幂损失。令 $0&lt;c\le a&lt;1$。定义三个命题，所有计数都要求对充分大的实数 $U$ 一致，$\epsilon&gt;0$ 可任取。
+
+* $\mathsf H(a,c)$ 表示每个固定集合 $E$ 满足 $\#(E\cap(V,2V])\ll V^{1-a}$ 时，均有 $\mathcal B_R(\mathbf1_E)\ll_{E,\epsilon}R^{-c+\epsilon}$。
+* $\mathsf P(M,c)$ 表示
+$$
+ P_U(M)=U^{-1}\#\{U/2&lt;x\le U : \exists t&lt;\tau_{U/2},\ T^tx&gt;U^M\}
+   \ll_{M,\epsilon}U^{-c+\epsilon}.
+$$
+* $\mathsf D(c)$ 表示每个固定 $\eta&gt;0$ 皆有
+$$
+ D_U(\eta)=U^{-1}\#\{U/2&lt;x\le U : \tau_{U/2}&gt;U^\eta\}
+   \ll_{\eta,\epsilon}U^{-c+\epsilon}.
+$$
+
+**判据。** 写 $M_0=(1-c)/(1-a)\ge1$，则
+$$
+ \mathsf H(a,c)\ \Longrightarrow\ \mathsf P(M,c)\quad(M&gt;M_0).
+                                                               \tag{6}
+$$
+若另有 $\mathsf D(c)$，则 (6) 对所有 $M&gt;M_0$ 的右端合起来也推出左端，且此方向允许一般权 $0\le w\le1$ 在二倍区间的总质量 $O(V^{1-a})$。因为 $P_U(M)$ 随 $M$ 非增，要求一列 $M\downarrow M_0$ 即可。不能从此直接断言 $M=M_0$ 的必要性。
+
+### 3.1　必要性无需时钟假设
+
+设有一个 $M&gt;M_0$ 使 $\mathsf P(M,c)$ 失效。取
+$$
+ 0&lt;\nu&lt;\min\{c,\ M(1-a)-(1-c)\}
+$$
+充分小，使沿某列 $U_n\to\infty$ 每层至少有 $U_n^{1-c+\nu}$ 个不同的成功起点。再抽稀使 $U_{n+1}^M&gt;8U_n^M$。每层任取 $\lfloor U_n^{1-c+\nu}\rfloor$ 个这样的起点，把各自第一次冲过 $U_n^M$ 的整数放入集合 $E$。因 $M&gt;1$，起点在界下，首次上冲的落点都在 $(U_n^M,2U_n^M]$，重复只会减少集合大小。任意二倍区间至多与一个选中带相交，故 $E$ 是一个固定合格集合。取 $R=U_n/2,X=U_n$，失败概率至少为常数倍 $U_n^{-c+\nu}$，与 $\mathsf H(a,c)$ 矛盾。这里没有要求坏点标签随来源取样后改变，也没有任何单射假设。
+
+### 3.2　一个无附加假设的误差公式
+
+令 $K=\max(15,\lceil(2-a)/a\rceil)$，$U_j=2^jR$，$J=\lceil(K-1)\lg R\rceil$，$V=U_J\in[R^K,2R^K)$。取固定 $0&lt;\eta&lt;1/K$ 及 $M&gt;1$。对每个合格权和充分大的 $R$ 有
+$$
+ \boxed{\displaystyle
+ \mathcal B_R(w)\ll R^{-1}+
+ (1+\lg R)^2 R^{2K\eta}
+ \sum_{j=1}^J\left[D_{U_j}(\eta)+P_{U_j}(M)+U_j^{M(1-a)-1}\right] .}
+                                                               \tag{7}
+$$
+隐常数可依赖 $\eta,M,a$ 及密度常数。若只知道某些二倍带的真实质量，用 $U_j^{-1}\sum_{U_j/2&lt;y\le U_j^M} w(y)$ 代替末项仍成立。两项动力费用还可以合为首次出界的起点集合，峰值只看 $t\le U_j^\eta$。
+
+证明先看任意 $X\le V$。逐层下降，若首次进入 $U_j$ 已在 $U_j/2$ 以下，跳过此层。否则看从该入口至进入 $U_j/2$ 的轨道。第一次出现超时或峰值越界的入口，必在
+$$
+  L=\left\lceil\sum_{j=1}^J U_j^\eta\right\rceil
+    \ll_\eta R^{K\eta}=o(R)
+$$
+之内到达。如果所有层都没有出界，就在 $L$ 步以内进入 $R$。
+
+固定层 $U=U_j$，先前各层正常时，到达该层入口以前所有输入均高于 $U$。同样，本层正常轨道上访问 $y$ 时，此前所有输入都高于 $U/2$。对任一固定 $y$ 和 $0\le t\le L$，在来源带 $(Y/2,Y]$ 内数此类 $T^tx=y$。真实乘积修正落在 $[1,e^{2t/(3U)}]$，不同奇重使主乘子差 3 倍，故奇重至多一种。起点落在长 $O(tY/U)$ 的区间，且带非空必有 $Y&gt;U/2$。所以至多 $O((1+t)Y/U)$ 个。对来源二倍带求和除以 $\lfloor X\rfloor$ 后，再对时刻求和，每个标签所付至多 $O((1+L)^2/U)$。这也直接证明了此处需要的 首次进入稿 (8) 的访问版。
+
+对首次出界层按坏入口计费，对正常轨道按所有访问到的整数逐一计权，重复访问也逐时计入。得到 (7) 中求和一项乘 $O((1+L)^2)$，其中 $\sum_{U/2&lt;y\le U^M}w(y)\ll_a U^{M(1-a)}$。这是从任意 $X\le V$ 起步的估计，累计时钟只付一次平方。
+
+最后 $X&gt;V$ 时，首次进入 $V$ 之前的截断总权及不进入事件由 §2 在门槛 $V$ 的结论给出 $O(V^{-\min(.068,a/(2-a))})=O(R^{-1})$。首次从 $V$ 上方进入必落在 $(V/2,V]$。记落点之后的失败量为 $f(y)\in[0,1]$，在 (5) 中取 $G=\{V/2&lt;y\le V:f(y)&gt;t\}$ 并对 $0&lt;t&lt;1$ 积分，所得不超过
+$$
+  O\left((1+\lg V)^2 V^{-1}\sum_{y\le V} f(y) + V^{-.068}\right).
+$$
+这里的平均正是此前 $X=V$ 的估计对象。原来就在 $[1,V]$ 的起点按均匀样本直接计。因 $K\ge15$，$V^{-.068}=O(R^{-1})$，这就证明 (7)。
+
+### 3.3　反向与接近 1 的极限
+
+若有 $\mathsf D(c)$ 且 $\mathsf P(M,c)$ 对每个 $M&gt;M_0$ 成立，对任意充分小的 $\epsilon&gt;0$，先选 $M&gt;M_0$ 使 $M(1-a)-1&lt;-c+\epsilon/4$，再选 $2K\eta&lt;\epsilon/4$。在两项动力假设中用 $\epsilon/4$，则 (7) 中各项沿 $U_j$ 几何可和，吸收对数后即得 $\mathsf H(a,c)$。
+
+特别地，若有 $\mathsf D(c)$，则存在某个 $a&lt;1$ 使 $\mathsf H(a,c)$ 成立，当且仅当存在一个有限 $M&gt;1$ 使 $\mathsf P(M,c)$ 成立。反向只要 $\max(c,1-(1-c)/M)\le a&lt;1$。对目标 $c=a/(2-a)$，更精确地需要每个 $M&gt;1+c$ 上的峰值控制。本文已经由 (3) 得到 $c\le\beta$ 时的 $\mathsf D(c)$。更高 $c$ 的判据保留了真正的轨道问题。所有必要性论证针对允许任意固定坏集的模型，未把构造集当成素数异常中心。
+
+### gseea-price.py
+
+```python
+&quot;&quot;&quot;Verify two deadlines with a split terminal, conditional on existing certificates.
+py -3.11 -I -B gseea-price.py
+&quot;&quot;&quot;
+from pathlib import Path
+from fractions import Fraction as Q
+from runpy import run_path
+import sys
+assert __debug__ and len(sys.argv)==1
+f=run_path(str(Path(__file__).with_name(&quot;rtfd-sixteen-cost.py&quot;)))
+G,H,p,lg,strict=(f[k] for k in (&quot;G&quot;,&quot;H&quot;,&quot;p&quot;,&quot;lg&quot;,&quot;strict&quot;))
+u=Q(&quot;1.0006823580631&quot;)
+assert (u-1)*u**24&gt;Q(&quot;.000693620893261427&quot;)
+z=Q(81,128)
+T=H(z)-Q(1,4)+p*lg(u)/4
+V=G(z)-p*lg(u)/4
+a,b,c=map(Q,(&quot;.607452&quot;,&quot;.616969&quot;,&quot;.61604&quot;))
+A=strict(a,&quot;.685619&quot;,rad=&quot;.046017&quot;)
+B=strict(b,&quot;.551855&quot;,rad=&quot;.1295&quot;)
+C=strict(c,&quot;.60177&quot;,rad=&quot;.12775&quot;)
+rho=3*A/2
+q=Q(19,20)
+X=B+(3*A+C)/8
+Y=T+3*A/8
+s=(3*A+C)/8+G(a)-G(b)
+t=V-G(a)+(1-rho)/4
+d=(Y-X)/(s+t)
+R=Y-t*d
+w=t/(s+t)
+l=w/q
+print(&quot;rho&quot;,rho,&quot;X&quot;,X,&quot;s&quot;,s,&quot;Y&quot;,Y,&quot;t&quot;,t)
+print(&quot;d&quot;,d,&quot;w&quot;,w,&quot;lambda&quot;,l,&quot;R&quot;,R,&quot;saving&quot;,1-R,&quot;a&quot;,2*(1-R)/(2-R))
+assert (Q(3,8)+q/8)*Q(&quot;1.01&quot;)&lt;Q(1,2)
+assert (A+G(a)).a&gt;1 and G(a).b&lt;Q(&quot;.398&quot;)
+assert C.a&gt;0 and V.a&gt;G(a).b
+assert s.a&gt;0 and t.a&gt;0 and d.a&gt;0 and d.b&lt;Q(&quot;.01&quot;)
+assert 0&lt;l.a&lt;=l.b&lt;1 and (G(a)-l*G(c)).a&gt;0 and G(c).a&gt;0
+assert rho.b&lt;R.a and R.b&lt;Q(&quot;.931506295&quot;)
+assert G(c).a&gt;G(a).b
+print(&quot;xi&quot;,l*G(c)/G(a))
+cap=Q(&quot;.068493705&quot;)
+print(&quot;rounded cap&quot;,cap,&quot;a&quot;,2*cap/(1+cap),float(2*cap/(1+cap)))
+assert cap&lt;(1-R).a
+L=Q(&quot;.0685&quot;)
+assert 8*L&lt;Q(&quot;.55&quot;)
+assert 2*Q(&quot;1.148&quot;)*(2*L+Q(&quot;.000002&quot;))&lt;Q(&quot;.488&quot;)
+assert Q(&quot;.050&quot;)+Q(&quot;4.592&quot;)*L*L-Q(&quot;.000004&quot;)-L&gt;Q(&quot;.003&quot;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">未重算原始表；标量程序只验证已给定参数。未证明较大 c 所需峰值及超时尾界，抽象坏集不声明是真实素数异常点。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · goldbach · sparse-exceptions</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-stability-audit-and-fixed-observation-day/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-stability-audit-and-fixed-observation-day/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-and-weighted-fourth-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-and-weighted-fourth-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-full-path-avoidance-density-critical-rate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-full-path-avoidance-density-critical-rate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-path-avoidance-density-and-endpoint-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-path-avoidance-density-and-endpoint-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-entrance-and-sharp-sparse-scale-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-entrance-and-sharp-sparse-scale-obstructions/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:45:22Z">2026-12-28T07:45:22Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>095279142a9b3a423943988c8c02244c23ebbc91b66aae21504183f0ef2f4e72</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
