@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Three&#45;Block AAB Two&#45;Phase Denominator Bounds and Candidate Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;factors &#183; label&#45;denominators
 - [Colour&#45;Window Place Rigidity and a Central&#45;Spectrum Quotient](https://esythium.github.io/math/research/arithmetic-observations/sac-colour-window-place-rigidity-and-central-spectrum-quotient/) · Research draft · Current · v1 · central&#45;spectrum &#183; rigidity &#183; synthetic&#45;arithmetic&#45;cohomology
 - [Sublinear Root&#45;Coordinate Recovery by Small Random Moduli](https://esythium.github.io/math/research/arithmetic-observations/goldbach-sublinear-root-recovery-by-small-random-moduli/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Single&#45;Modulus Wraparound and Block&#45;Wide Narrow&#45;Band Recovery](https://esythium.github.io/math/research/arithmetic-observations/goldbach-single-modulus-wraparound-and-block-wide-recovery/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [All Dyadic Expansions and Reflected&#45;Sum Root Derivatives](https://esythium.github.io/math/research/arithmetic-observations/goldbach-all-dyadic-expansions-reflected-sum-root-derivative/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Order Ultrapowers and Time Rigidity in Finite&#45;Batch Approximation](https://esythium.github.io/math/research/arithmetic-observations/sac-finite-approximation-order-ultrapowers-time-rigidity/) · Research draft · Current · v1 · rigidity &#183; synthetic&#45;arithmetic&#45;cohomology &#183; ultrapowers
 - [Necessary Conditions for Individually Chosen Progression Phases](https://esythium.github.io/math/research/arithmetic-observations/goldbach-varying-step-phase-necessary-condition/) · Research draft · Current · v1 · goldbach &#183; progressions &#183; spectral&#45;margins
-- [Moment&#45;Preserving True&#45;Support Weight Obstructions for Short Progressions](https://esythium.github.io/math/research/arithmetic-observations/goldbach-true-support-weighted-obstructions-to-short-lists/) · Research draft · Current · v1 · goldbach &#183; progression&#45;obstruction &#183; weighted&#45;primes
 
 <!-- research:end -->
 
