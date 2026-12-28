@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Three Triangular Translates at the Common&#45;Parity Bandwidth Endpoint](https://esythium.github.io/math/research/arithmetic-observations/goldbach-three-triangular-translates-common-gap-endpoint/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
+- [Noncommensurate Quadratic Supports and Open Spectral Gaps](https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-support-noncommensurate-union-decomposition/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
+- [Two&#45;Dimensional First Descent with Observation Length 1&#46;410&#8211;1&#46;427](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-dimensional-first-descent-1427-day-observation/) · Research draft · Current · v1 · collatz &#183; first&#45;descent &#183; fourier&#45;moments
 - [Three&#45;Zero Partial Prime&#45;Label Decoding with Complementary Majorants](https://esythium.github.io/math/research/arithmetic-observations/goldbach-three-zero-wheel210-partial-decoding-and-majorants/) · Research draft · Current · v1 · finite&#45;certificates &#183; goldbach &#183; zeta&#45;zeros
 - [Quadratic&#45;Support Classification of Binary Spectral Gaps](https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-support-spectral-gap-classification/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
 - [Secondary Bandwidth and Shifted Centers in Quadratic&#45;Support Spectral Gaps](https://esythium.github.io/math/research/arithmetic-observations/goldbach-quadratic-support-secondary-bandwidth-and-centers/) · Research draft · Current · v1 · goldbach &#183; quadratic&#45;support &#183; spectral&#45;gaps
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Independent Eleven&#45;Zero Decoding and Integer Witness Replay at 624 Bits](https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-independent-blind-decoding-and-624-bits/) · Research draft · Current · v1 · finite&#45;certificates &#183; goldbach &#183; zeta&#45;zeros
 - [Energy Identity and Matrix&#45;Decoding Audit for Eleven Zeta Zeros](https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/) · Research draft · Current · v1 · finite&#45;certificates &#183; goldbach &#183; zeta&#45;zeros
 - [Sharp Reverse Radius from High&#45;Order Column Convolution Data](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-reverse-radius-sharpness-and-preimage-counts/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
-- [All&#45;Scale Reverse Radius and Refined Entropy Bounds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-reverse-radius-all-scale-entropy-refinement/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
-- [Full&#45;Path Avoidance Audit and Sharper Power&#45;Density Endpoints](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-path-avoidance-density-and-endpoint-audit/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
-- [Full&#45;Path Avoidance and the Critical Density Series](https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-full-path-avoidance-density-critical-rate/) · Research draft · Current · v1 · collatz &#183; goldbach &#183; sparse&#45;exceptions
 
 <!-- research:end -->
 

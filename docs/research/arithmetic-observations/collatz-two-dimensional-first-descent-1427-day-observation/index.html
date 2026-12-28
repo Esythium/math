@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-Dimensional First Descent with Observation Length 1.410–1.427 · Esythium</title>
+<meta name="description" content="Current 采用十五位三次矩、三进第25层及 128 项二进表，前 h 位决定观测日 N，满足 ⌊1.410h⌋≤N≤⌊1.427h⌋，任意整段中 S_N≥−D0 的计数至多常数乘 2^{.931652904510284h+.438D0}。同壳首降时限 1.427lg U 的指数可取 .931652905。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-dimensional-first-descent-1427-day-observation/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Two-Dimensional First Descent with Observation Length 1.410–1.427</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:28:32Z">2026-12-28T07:28:32Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">采用十五位三次矩、三进第25层及 128 项二进表，前 h 位决定观测日 N，满足 ⌊1.410h⌋≤N≤⌊1.427h⌋，任意整段中 S_N≥−D0 的计数至多常数乘 2^{.931652904510284h+.438D0}。同壳首降时限 1.427lg U 的指数可取 .931652905。</p>
+<h2>Assumptions</h2><p class="plain">采用此前二维投影及三进第25层、十五位代价输入，本节重新计算 128 项二进四次矩。奇重计数允许任意整数平移及中途无高度下界。</p>
+<h2>Basis and argument</h2><p class="plain">本记录是前件的增补。快捷正整数 Collatz 的首降结论与单日奇重计数应区分：后者允许任意整数初始段，即 z 可为任意整数。前件第7节已公开，附录仅补充当节的有理代价程序 rtffa-odd.py；以下保存新增第8节完整证明及复算程序。
+
+## 8　把第 25 层的观测日缩到 $1.410h$ 与 $1.427h$ 之间
+
+在空段独审稿 §4的二进四次矩思路上，还可让末段偏置依赖前缀是否触及上时限。用相同十五位输入和第 25 层三进界，另算一份 128 项二进表。令
+$$
+ \beta_-=.410,\qquad \beta_+=.427,\qquad
+                      R_0=.931652904510284 .
+$$
+**定理。** 仍用只看前 $h$ 位的日期，有
+$$
+ \begin{gathered}
+ \lfloor1.410h\rfloor\le N(x)\le\lfloor1.427h\rfloor,\\
+ \#\{z\le x&lt;z+2^h:S_{N(x)}(x)\ge-D_0\}\ll 2^{R_0h+.438D_0}
+                          \qquad(z\in\mathbb Z,\ D_0\ge0).       \tag{A19}
+ \end{gathered}
+$$
+特别是
+$$
+  \#\{U/2&lt;x\le U : \tau_{U/2}(x)&gt;\lfloor1.427\lg U\rfloor\}
+                                      \ll U^{.931652905}.       \tag{A20}
+$$
+时间缩短时，(A19) 中对 $D_0$ 的系数比 §7 第一、二行更大。首降只需 $D_0=O(1)$。投影仍只用二维的子空间定理。
+
+### 8.1　三套费用分别估计
+
+沿用 §7.1–2，$q=3,\ \kappa=2/3$。取
+$$
+ a=.6076726,\quad a&#x27;=.618,\qquad b=.6160283,\qquad
+ \rho=C(a)/\kappa,\qquad \tau=\gamma(a&#x27;)-\gamma(a).
+$$
+每个切分后的小段取一个比例 $\lambda\in[0,1]$，阶数 $Q$ 由
+$$
+ 1/Q=(1-\lambda)/3+\lambda/4=(4-\lambda)/12
+$$
+定义，范数按相同比例作 Hölder 插值。下文保证每个普通区间的阶数剖面不减，最多上跳一次，且 $3\le Q\le4$。§6.2 的凸分离照用，只需把每个区间的 $q$ 在差分和中换成该区间实际初阶。对低端点前缀的内积界仍为 $-3M$，因为初阶至少为 3。剖面若有实数项，固定顺序取最小字典序的权重向量即可，非空紧多面体上有此选择。
+
+用 §7.2 取得 $k,\nu$，仍有 $\mathbb E_\nu|L^\circ-k|=o(h)$。取
+$$
+  \ell=\min(\lfloor\beta_+h\rfloor,\max(\lfloor\beta_-h\rfloor,k)).
+$$
+分三种情形。$k$ 在许可整数区间内时保持 $k$，低于下限时采用下限，两者都用末段偏置 $a$。高于上限时采用上限并改用末段偏置 $a&#x27;$。三种情形只看前缀。
+
+每个小段记 $v=\Delta/l$，$w=(1+v)/Q$。记 $J$ 是将 (A17) 和末段合并、补入 $\gamma(a)Q\Delta$ 后，在保持 $k$ 时按 $Ql$ 除的单位成本。其表达式为
+$$
+ J=\frac{\lg\|F\|_Q}{l}+\gamma(a)v+\frac{(-v)_+}{Q}+\rho w ,
+$$
+取范数的指数上界时略去每段 $O(1)$ 的绝对费用。三种情形需要分别控制的单位成本为
+$$
+ \begin{aligned}
+ J_{\rm 中}&amp;=J,\\
+ J_{\rm 下}&amp;=J+\rho(\kappa\beta_--w),\\
+ J_{\rm 上}&amp;=J+(1-\rho)(w-\kappa\beta_+)
+                 +\tau v+\beta_+(C(a&#x27;)-C(a)).                   \tag{A21}
+ \end{aligned}
+$$
+确实，令 $\ell$ 与 $k$ 相比，(A17) 的正部在中、下两种情形的期望是 $o(h)$，在上限情形是 $\mathbb E L^\circ-\beta_+h+o(h)$。下限情形末段长度直接改为 $\beta_-h+O(1)$。上限情形末段长度改为 $\beta_+h+O(1)$，偏置变化另加 $\beta_+(C(a&#x27;)-C(a))h+\tau S_h$，总端点费改为 $-\gamma(a&#x27;)S_N$。结合 (A3) 和 $\kappa\mathbb E\sum Ql\,w=\kappa\mathbb E L^\circ$ 即得 (A21)。注意其中的差均带符号，选择上限或下限是对完整前缀只作一次，不能逐段取正部后再使用这三式。
+
+### 8.2　偏置表
+
+**下降段。** 写 $d=-v\in[0,1]$，用下表的三次偏置 $c$ 及四次比例 $\lambda$，其中 $d_1=.584/10.6$。
+
+| $d$ | $c$ | $\lambda$ |
+|---|---:|---:|
+| $0\le d\le d_1$ | $.608$ | $.584-10.6d$ |
+| $d_1&lt;d\le.18$ | $.601$ | $0$ |
+| $.18&lt;d\le1$ | $.517$ | $0$ |
+
+四次取二进偏置 $z=.620$。令 $f_j=z^{k_7(j)}(1-z)^{7-k_7(j)}$，$u$ 为 $f$ 在模 128 上的自卷积，则七位本原四次和为
+$$
+     S=64\sum_{0\le j&lt;64}(u_j-u_{j+64})^2,\qquad
+     C_4=H(z)-1/4+\lg(1+S)/4.
+$$
+该式由奇频率 Parseval 得到。由不等长配对稿 (D4)–(D7)，因 $S(1+S)^6\ge S$，四次范数成本可用 $C_4+\gamma(z)d$。故 (A21) 中可取
+$$
+ J=(1-\lambda)\left[C(c)+\rho/3+
+       \left(\gamma(c)-\gamma(a)+\tfrac{1-\rho}3\right)d\right]
+     +\lambda\left[C_4+\rho/4+
+       \left(\gamma(z)-\gamma(a)+\tfrac{1-\rho}4\right)d\right].
+$$
+此时 $w=(1-d)(4-\lambda)/12$。
+
+**上升段。** 写 $d=v\ge0$，设
+$$
+ d_0=.0077443064484105,\qquad d_2=.306/3.3,\qquad
+ \lambda=
+ \begin{cases}
+  .70,&amp;0\le d\le d_0,\\
+  .694+3.3d,&amp;d_0&lt;d\le d_2,\\
+  1,&amp;d_2&lt;d\le .6.
+ \end{cases}
+$$
+这覆盖 $d\le\alpha-1&lt;.6$。用 §7.3 的三次、三进四次两直线，
+$$
+ J=(1-\lambda)(x+A_0d)+\lambda(y-B_0d),\qquad
+                           w=(1+d)(4-\lambda)/12.
+$$
+所有上升段的四次比例都高于下降段，满足 §8.1 的剖面要求。
+
+### 8.3　六个闭段的严格核验
+
+有理程序运行命令如下。
+
+    py -3.11 -I -B rtffa-short.py
+
+所得 $.000182505057997&lt;S&lt;.000182505057998$，$\gamma(a)&lt;\gamma(a&#x27;)&lt;.438$。六段内 (A21) 三项各至多为二次多项式。将每段仿射映到 $[0,1]$，由两端值和中点值按有理区间运算恢复幂基系数。各系数取上端得逐点上界，再比较两端及可能的内部极大点。程序结果按 $10^{16}$ 倍向上取整如下，前 3 行为下降段，后 3 行为上升段。
+
+| 段 | 中 | 下 | 上 |
+|---|---:|---:|---:|
+|1|9316220690328277|9209583482151417|9316074127712945|
+|2|9303108861307112|9300661425966124|9302199480698803|
+|3|9285102169888720|9285102169888720|9205423653453339|
+|4|9316529045102833|9300791599821053|9313906794493958|
+|5|9316529045102833|9296503423860839|9315057418783410|
+|6|9219134281528272|9220542879667985|9247406922742517|
+
+所有项严格小于 $10^{16}R_0$。故所选情形下的上界经 (A3) 求和后，仍有固定正余量吸收 $o(h)$，从而得到 (A19)、(A20)。
+
+### rtffa-odd.py
+
+```python
+&quot;&quot;&quot;Exact costs in Section 7. Requires the separate 15-bit and ternary inputs.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from pathlib import Path
+from runpy import run_path
+if not __debug__:
+    raise RuntimeError(&quot;Assertions required&quot;)
+m = run_path(str(Path(__file__).with_name(&#x27;rtfd-cube-cost.py&#x27;)))
+C, G, H, lg, p = [m[k] for k in (&#x27;C&#x27;,&#x27;G&#x27;,&#x27;H&#x27;,&#x27;lg&#x27;,&#x27;p&#x27;)]
+
+
+def rate(a, ceiling, limit, gamma, n=25):
+    u, s = {22: (Q(&#x27;1.001249&#x27;),Q(&#x27;.001281751984545&#x27;)),
+            25: (Q(&#x27;1.0006823580631&#x27;),Q(&#x27;.000693620893261427&#x27;))}[n]
+    assert (u-1)*u**(n-1) &gt;= s
+    z, b = Q(81,128), Q(&#x27;.6160283&#x27;)
+    t, v = H(z)-Q(1,4)+p*lg(u)/4, G(z)-p*lg(u)/4
+    rho = 3*C(a)/2
+    A, B = rho/3+G(a)-G(b), v-G(a)+(1-rho)/4
+    x, y = C(b)+rho/3, t+rho/4
+    assert G(a).b &lt; gamma and 0 &lt; rho.a &lt;= rho.b &lt; 1
+    assert A.a &gt; B.b and B.a &gt; 0 and G(a).b &lt; v.a and x.b &lt; y.a
+    d = (y-x)/(A+B)
+    R = x+A*d
+    assert 0 &lt; d.a &lt;= d.b &lt; Q(1,100)
+    assert ceiling*Q(2,3)*Q(24,7) &gt; Q(&#x27;1.01&#x27;)
+    assert Q(3,8) &lt;= ceiling &lt;= Q(1,2)
+    near, far = Q(&#x27;.601&#x27;), Q(&#x27;.517&#x27;)
+    low = rho+(1-rho)*(1-2*ceiling)/3
+    mid = C(near)+rho/3
+    hi = C(far)+rho/4
+    assert (G(near)-G(a)+(1-rho)/3).b &lt; 0
+    assert (G(far)-G(a)+Q(1,3)).b &lt; 0
+    assert max(low.b, mid.b, hi.b, R.b) &lt; limit
+    print(&#x27;n&#x27;,n,&#x27;a&#x27;,a,&#x27;ceiling&#x27;,ceiling,&#x27;gamma&#x27;,G(a))
+    print(&#x27;rho&#x27;,rho,&#x27;d&#x27;,d,&#x27;rise&#x27;,R)
+    print(&#x27;fall low,mid,high&#x27;, low,mid,hi)
+    print(&#x27;bound &lt;&#x27;,limit)
+
+
+if __name__==&#x27;__main__&#x27;:
+    for n,upper in [(22,&#x27;.931744844718497&#x27;),(25,&#x27;.931652904510284&#x27;)]:
+        rate(Q(&#x27;.6076726&#x27;),Q(&#x27;.458&#x27;),Q(upper),Q(&#x27;.398266&#x27;),n)
+        rate(Q(&#x27;.61357&#x27;),Q(4,9),Q(&#x27;.931975547806686&#x27;),Q(&#x27;.42085&#x27;),n)
+
+```
+
+### rtffa-short.py
+
+```python
+&quot;&quot;&quot;Costs with a terminal bias selected by the prefix, Section 8.
+Standard library, rational arithmetic only. External inputs as in rtffa-odd.py.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from pathlib import Path
+from runpy import run_path
+
+if not __debug__:
+    raise RuntimeError(&quot;Assertions required&quot;)
+
+m = run_path(str(Path(__file__).with_name(&#x27;rtfd-cube-cost.py&#x27;)))
+C, G, H, lg, p = [m[k] for k in (&#x27;C&#x27;,&#x27;G&#x27;,&#x27;H&#x27;,&#x27;lg&#x27;,&#x27;p&#x27;)]
+a, b, z, a1 = Q(&#x27;.6076726&#x27;),Q(&#x27;.6160283&#x27;),Q(81,128),Q(&#x27;.618&#x27;)
+r = 3*C(a)/2
+rhoL,rhoU=Q(&#x27;.410&#x27;),Q(&#x27;.427&#x27;)
+sig=Q(&#x27;.931652904510284&#x27;)
+u=Q(&#x27;1.0006823580631&#x27;)
+assert (u-1)*u**24&gt;=Q(&#x27;.000693620893261427&#x27;)
+assert G(a).b&lt;G(a1).a and G(a1).b&lt;Q(&#x27;.438&#x27;)
+tt=H(z)-Q(1,4)+p*lg(u)/4
+vv=G(z)-p*lg(u)/4
+tau=G(a1)-G(a)
+x=C(b)+r/3
+y=tt+r/4
+A=r/3+G(a)-G(b)
+B=vv-G(a)+(1-r)/4
+d0=Q(&#x27;.0077443064484105&#x27;)
+
+def binary(v):
+    w=[]
+    for j in range(128):
+        z0=Q(1)
+        for k in range(7):
+            odd=j%2
+            z0*=v if odd else 1-v
+            j=((1+2*odd)*j+odd)//2
+        w.append(z0)
+    assert sum(w)==1
+    h=[sum(w[j]*w[(i-j)%128] for j in range(128)) for i in range(128)]
+    s=64*sum((h[i]-h[i+64])**2 for i in range(64))
+    print(&quot;S7&quot;,lg(2)*s)
+    assert 0&lt;s&lt;1
+    return H(v)-Q(1,4)+lg(1+s)/4
+
+quarter=binary(Q(&#x27;.620&#x27;))
+def three_costs(R,w,d):
+    return (R, R+r*(Q(2,3)*rhoL-w),
+            R+(1-r)*(w-Q(2,3)*rhoU)+tau*d+(C(a1)-C(a))*rhoU)
+
+def rise(d,l):
+    R=(x+A*d)*(1-l)+(y-B*d)*l
+    return three_costs(R,(1+d)*(4-l)/12,d)
+
+def fall(d,l,u):
+    c3=C(u)+r/3+(G(u)-G(a)+(1-r)/3)*d
+    c4=quarter+r/4+(G(Q(&#x27;.620&#x27;))-G(a)+(1-r)/4)*d
+    R=c3*(1-l)+c4*l
+    return three_costs(R,(1-d)*(4-l)/12,-d)
+
+def check(left,right,fun):
+    assert 0 &lt;= left &lt; right &lt;= 1
+    bounds=[]
+    for c,m,b in zip(fun(left),fun((left+right)/2),fun(right)):
+        u=2*(b+c-2*m)
+        v=b-c-u
+        U,V,W=u.b,v.b,c.b
+        upper=max(W,U+V+W)
+        if U&lt;0 and 0 &lt; V &lt; -2*U:
+            upper=max(upper,W-V*V/(4*U))
+        assert upper &lt; sig,(left,right,upper,float(upper))
+        bounds.append(str(-((-upper*10**16)//1)))
+    print(left,right,bounds)
+
+if __name__==&#x27;__main__&#x27;:
+    d1=Q(&#x27;.584&#x27;)/Q(&#x27;10.6&#x27;)
+    d2=Q(&#x27;.306&#x27;)/Q(&#x27;3.3&#x27;)
+    assert 0&lt;d1&lt;Q(&#x27;.18&#x27;) and 0&lt;d0&lt;d2&lt;Q(&#x27;.6&#x27;)
+    check(Q(0),d1,lambda d:fall(d,Q(&#x27;.584&#x27;)-Q(&#x27;10.6&#x27;)*d,Q(&#x27;.608&#x27;)))
+    check(d1,Q(&#x27;.18&#x27;),lambda d:fall(d,Q(0),Q(&#x27;.601&#x27;)))
+    check(Q(&#x27;.18&#x27;),Q(1),lambda d:fall(d,Q(0),Q(&#x27;.517&#x27;)))
+    check(Q(0),d0,lambda d:rise(d,Q(&#x27;.70&#x27;)))
+    check(d0,d2,lambda d:rise(d,Q(&#x27;.694&#x27;)+Q(&#x27;3.3&#x27;)*d))
+    check(d2,Q(&#x27;.6&#x27;),lambda d:rise(d,Q(1)))
+
+```</p>
+<h2>Limitations</h2><p class="plain">该时限将端点代价系数提高至 .438；此前第7节较长时限仍有 .398266 的较小代价。只用二维含有限素处子空间定理，未给有效起点，不改前件公开历史。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · first-descent · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-moment-verification-and-first-descent/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-moment-verification-and-first-descent/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-flexible-moment-single-day-and-first-hitting-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-flexible-moment-single-day-and-first-hitting-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-dimensional-first-descent-and-seven-bit-kernels/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-dimensional-first-descent-and-seven-bit-kernels/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:28:32Z">2026-12-28T07:28:32Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>03dbe00f51143e69359602e47ddb1ad5e62d56c6c4eb957a3d647d669c526a71</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
