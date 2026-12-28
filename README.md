@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Common Complex Shift Calibration in Damaged Zeta Tables](https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-common-complex-shift-calibration/) · Research draft · Current · v1 · calibration &#183; decoding &#183; goldbach &#183; spectrum
+- [Seven&#45;Angle Equalization and Odd&#45;Gap Density at Quadratic Height](https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/) · Research draft · Current · v2 · collatz &#183; difference&#45;energy &#183; odd&#45;brick
 - [Critical Bandwidth and Localized Frequency Damage in Spectrum Decoding](https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-critical-bandwidth-and-frequency-band-damage/) · Research draft · Current · v1 · bandwidth &#183; decoding &#183; goldbach &#183; spectrum
 - [Periodic Approximation&#44; Clock Error and Repeat Complexity on True Orbits](https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-periodic-approximation-and-repeat-complexity/) · Research draft · Current · v1 · collatz &#183; complexity &#183; entropy &#183; periodicity
 - [Six&#45;Word Exact Certificates for Third Difference Moments](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/) · Research draft · Current · v1 · certificate &#183; collatz &#183; difference&#45;energy &#183; odd&#45;brick
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Odd Row Audit and Nonflat Projection Weighting](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-audit-and-nonflat-projection-weights/) · Research draft · Current · v1 · collatz &#183; density &#183; difference&#45;energy &#183; odd&#45;brick
 - [Square&#45;Shift Clusters with Fully Rough Templates and Reverse Sieve](https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-clusters-with-rough-full-templates/) · Research draft · Current · v1 · chen &#183; goldbach &#183; prime&#45;clusters &#183; sieve
 - [Moving Prime Blocks and Real&#45;Spectrum Recovery Thresholds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-moving-blocks-and-recovery-threshold/) · Research draft · Current · v1 · moments &#183; sign&#45;gap &#183; zeta&#45;function
-- [Iterated&#45;Logarithmic Endpoint Bounds for Critical&#45;Line Gaps](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-gap-iterated-logarithmic-bounds/) · Research draft · Current · v1 · moments &#183; sign&#45;gap &#183; zeta&#45;function
-- [Chen Remainders in Prescribed Classes and Intervals with Sieve Limit 41&#47;200](https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-classes-and-interval-sieve-41-200/) · Research draft · Current · v1 · chen &#183; goldbach &#183; sieve
 
 <!-- research:end -->
 
