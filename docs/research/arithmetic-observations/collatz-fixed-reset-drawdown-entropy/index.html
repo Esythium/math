@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantitative drawdowns forced by low fixed-reset entropy · Esythium</title>
+<meta name="description" content="Current 在假设正整数快捷轨道逃逸且 $x_t\le t^{2+o(1)}$ 的条件下，《若固定重置的模 3 读数熵很低，真轨必须怎样回撤》的定理 A、B 均通过。原程序与本文的正向整数程序在 8 种宽度上得到完全相同的精确最大比值。本文还将两个低熵门槛统一为 $0.00014$。若前缀子列上的每个极限都满足 $h(r)\le0…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Quantitative drawdowns forced by low fixed-reset entropy</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:08:08Z">2026-12-28T01:08:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在假设正整数快捷轨道逃逸且 $x_t\le t^{2+o(1)}$ 的条件下，《若固定重置的模 3 读数熵很低，真轨必须怎样回撤》的定理 A、B 均通过。原程序与本文的正向整数程序在 8 种宽度上得到完全相同的精确最大比值。本文还将两个低熵门槛统一为 $0.00014$。若前缀子列上的每个极限都满足 $h(r)\le0.00014$，则在该子列的充分长前缀中，有以下必要条件。
+
+|回撤倍数严格超过|要求的前缀|两两不交的回撤区间数|
+|---:|---|---|
+|$33.65$|任意这类前缀|至少奇日数的 $1/100000$|
+|$(3/2)2^{23/4}=80.7260\ldots$|任意这类前缀|$\gg N/\log N$|
+|$(3/2)2^{143/20}=213.0373\ldots$|$N=\lfloor q^{7/6}\rfloor$，$q$ 为 $\log_3 2$ 的收敛分母|大于 $N^{1/7+1/20000}$|
+
+$N$ 计快捷日，区间取快捷日坐标。表中三项分别断言存在相应的不交区间族，未要求三个族合起来仍不交。第 1 行见第 4 节，第 2、3 行见第 5 节。三个结论均为关于给定低熵前缀的推论，不保证每个滑动短窗内都有相同比例。模型论证和两项加强均为书面证明，未作形式化验证。
+
+本文核对《回撤正向复核》第 4、5 节。原三档均成立。第 2 节在相同前缀和低熵条件下把第三档加强为
+
+$$
+ J_N\big((3/2)2^{143/20}\big)&gt;N^{1/7+1/640},\qquad
+ J_N\big((3/2)2^{719/100}\big)&gt;N^{1/7+1/11000}.
+ \tag{A}
+$$
+
+后一回撤倍数严格超过 219。</p>
+<h2>Assumptions</h2><p class="plain">这是一个关于单一正整数种子的条件定理。全篇假定正整数快捷 Collatz 轨道逃逸，且 $x_t\le t^{2+o(1)}$。这里 $t$ 计全部快捷日，$T(x)=x/2$ 或 $(3x+1)/2$。置
+$$
+ m_t=\min_{v\ge t}x_v,\quad
+ D=\limsup_{t\to\infty}x_t/m_t,\quad
+ \alpha=\lg3,\quad X_j=x_{t_j},\quad g_j=t_{j+1}-t_j .
+$$
+$t_j$ 为奇输入日，$2^{g_j}X_{j+1}=3X_j+1$。固定一次真实重置，在奇日按两位预算读
+$$
+ M_j=8\cdot 2^{\lfloor\lg Y_{t_j+1}\rfloor},\qquad r_j=(X_j\bmod M_j)\bmod3 .
+$$
+$Y$ 从该次重置开始，初值为 1，按真实字仿射更新。这里不把重置日期送到无穷再取短块统计。熵以位为单位，每奇日一步。$h(r)$ 指沿一条前缀子列得到的平稳经验律的熵率，不是描述整个确定性序列的程序长度。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　两种结论
+
+**定理 A。** 若 $D\le(3/2)2^{143/20}$，则沿下文式 (2) 指定的前缀，每个经验极限都满足
+$$
+ \boxed{\quad h(r)\ \ge\ \tfrac7{13}\lg3-0.8533&gt;0.00014 .\quad}                    \tag{1}
+$$
+所以只要有这样一条指定子列上的低熵极限，例如所有前缀极限都是零熵，便有 $D&gt;(3/2)2^{143/20}&gt;213$。沿任意前缀子列，即使不用 (2) 的同差估计，若 $D\le(3/2)2^{23/4}$，也有 $h(r)\ge(\lg3)/2-0.790&gt;0.00248$。
+
+**定理 B。** 不预设 $D$ 有界。在任意奇日前缀子列上，若所有相应的经验极限满足 $h(r)\le 1/20000$，则该子列的充分长前缀中，至少有前缀奇日数的十万分之一组**两两不交**的快捷日区间 $[i,j]$，每组都有 $x_i&gt;33x_j$。把首尾裁去不完整的一组不影响结论。这里没有声称每连续十万个奇日都有一组。若每个前缀极限都满足这个熵条件，结论适用于所有充分长前缀。
+
+两种结论可以同时用。第一种保证深度，第二种保证频次。没有推出真实逃逸的低位读数一定是低熵过程。尤其有无理旋转因子，不妨碍有正熵。
+
+## 2　两个已有输入
+
+1. 由《单条真实轨道的增长、有限剩余读数与旋转谱》式 (5) 和 (7) 的证明，在任意联合前缀极限中
+$$
+ h(r)=h(g\bmod2),\qquad h(g)\ge\alpha/2 .
+$$
+前一个恒等式也可直接看。给定旋转角的有限切分编码，$M_jQ_j2^{t_j}\bmod3$ 具有零熵率。由 $(1+3r_j)2^{t_j}=r_{j+1}2^{t_{j+1}}+M_{j+1}Q_{j+1}2^{t_{j+1}}-3M_jQ_j2^{t_j}$ 在模 3 上从末端倒推，读数加一枚末端符号即可恢复日历的奇偶序列。反过来间隔奇偶串加一枚起端符号和同一零熵资料能复原首日以后的读数，若还要首日读数可另给这一枚。高度上界给出的熵下界来自过去 $b$ 个间隔确定末整数模 $3^b$。在前 $N$ 个快捷日取 $b=\lceil(2+\epsilon)\lg N/\alpha\rceil$，除去首端，末整数互异且小于 $3^b$，故这样的长块互异。
+
+2. 若 $D$ 有界，采用《真轨上的同差重数与超过 6 的回撤》第 7 节。令 $q$ 走 $\log_3 2$ 的连分数收敛分母，取
+$$
+ N=\lfloor q^{7/6}\rfloor,\qquad 0\le t&lt;N .                                     \tag{2}
+$$
+其中的奇日数为 $N/\alpha+O(\log N)$。任意模数至少 $N^{13/7}$ 时，整数值碰撞对数至多 $N^{1+o(1)}$。故改用 $b=\lceil13\lg N/(7\alpha)\rceil$，$b$ 个过去间隔相同的有序对只有 $N^{1+o(1)}$ 个，长块的碰撞熵至少 $(1-o(1))\lg N$，于是
+$$
+ h(g)\ge7\alpha/13 .
+$$
+两处从长块熵到熵率都在循环经验分布上分块，用固定长度 $l$ 块熵的 $\lceil b/l\rceil$ 倍控制长块熵，再令 $l\to\infty$。平均间隔有界使固定长块熵可传至弱极限，细节同第一稿式 (8)。只取了余数边缘极限时可以再提取联合极限，两处下界仍适用。式 (2) 的加成只用于定理 A 的较深一档及下表最右一列。
+
+## 3　整数层还能藏住多少熵
+
+设 $D\le(3/2)2^W$，考虑奇日相对高度
+$$
+ y_j=\lg(X_j/m_{t_j}).
+$$
+由于 $m_t$ 不减，前 $N$ 个快捷日的对数增量总和只有 $O(\log N)$。因此在任意平稳经验极限中 $m_{t_{j+1}}/m_{t_j}=1$ 几乎处处，$m_{t_j+1}/m_{t_j}$ 同样。由 $x_{t_j+1}=(3X_j+1)/2$ 及回撤假设，极限支持在
+$$
+ 0\le y_j\le W,\qquad y_{j+1}=y_j+\alpha-g_j .                                \tag{3}
+$$
+这里等号是极限关系。在原整数轴上，增量另含 $\lg(1+1/(3X_j))$ 和 $-\lg(m_{t_{j+1}}/m_{t_j})$。回撤有界时 $g$ 也有界，取联合极限无紧性困难。
+
+写 $y_j=k_j+\phi_j$，其中 $\phi_j\in[0,1)$，$k_j$ 非负整数。小数部分必为均匀无理旋转，$d_j=\lfloor\phi_j+\alpha\rfloor$。式 (3) 给出
+$$
+ g_j=d_j+k_j-k_{j+1},\qquad
+ 0\le k_j&lt;H_j:=1+\lfloor W-\phi_j\rfloor,\qquad
+ k_{j+1}\le k_j+d_j-1 .                                                       \tag{4}
+$$
+长度 $n$ 的 $d,H$ 表只由 $O(n)$ 个初角区间确定，所有切点都零测。给定这张表和 $g\bmod2$，$k_j\bmod2$ 最多有两种完整序列，只须另给首位，之后各位均由它决定。知道整数层便可读出间隔本身。
+
+于是只需估计一条规定奇偶路径能隐藏多少种整数层。取权
+$$
+ w=(10,23,51,93,159,209,259,309)
+$$
+按允许层数从左端截断。末日权函数为 $w$，由右向左递推，若下一日要求奇偶为 $r$，则把下一日的向量 $v$ 变为
+$$
+ (T_{d,r}v)_i=\sum_{\substack{0\le j&lt;H_{\rm next}\\ j\le i+d-1,\ j\equiv r\bmod2}}v_j,
+ \qquad 0\le i&lt;H_{\rm now}.                                                     \tag{5}
+$$
+这里先不约束首日。固定 $n_0=306$，下列每行的 $b$ 满足一个有限不等式。对每个可能的开相位区间及任意 $306$ 枚奇偶选择，递推向量逐坐标不超过 $2^{306b}w$。分块用 (5) 的正性，可得规定奇偶路径的数量上界 $O(2^{bn})$，常数包入不满块和初末有限层权。因而
+$$
+ h(g)\le h(g\bmod2)+b=h(r)+b.                                                \tag{6}
+$$
+
+表中回撤门槛的精确值都是 $(3/2)2^W$，下列小数只供辨认。熵率列均向下保留，横线表示本法此处不给正数。
+
+| $W$ | 回撤上限约为 | 隐藏熵上界 $b$ | 任意前缀极限 $h(r)$ 下界 | (2) 前缀极限 $h(r)$ 下界 |
+|---:|---:|---:|---:|---:|
+|4|24|0.6280|0.16448|0.22544|
+|5|48|0.7380|0.05448|0.11544|
+|5.75|80.7261|0.7900|0.00248|0.06344|
+|6|96|0.8040|—|0.04944|
+|6.5|135.7645|0.8280|—|0.02544|
+|7|192|0.8480|—|0.00544|
+|7.125|209.3775|0.8525|—|0.00094|
+|7.15|213.0373|0.8533|—|0.00014|
+
+### 3.1　为何有限检验没有遗漏
+
+以末日相位 $\phi$ 为变量，切点为 $\{j\alpha\}$ 及 $\{W+j\alpha\}$，$0\le j\le306$。整数 $W$ 时两族相同。取 $Q=10^{18}$，$A=1584962500721156181$，用有理级数验证 $A/Q&lt;\alpha&lt;(A+1)/Q$。以 $A/Q$ 代替 $\alpha$ 后核对各个切点及首尾间距大于 $4\cdot306/Q$，且除已知重合外均不同。因此每个区间的次序和在中间测试点上的全部 $d,H$ 表均正确。向右切点处是下一日增量的边界，向左倒推时程序对 $x-A$ 做带非负余数的整除，商取负即为前一日的 $d$。
+
+逐步保留逐坐标极大的向量。若某向量已被另一向量逐坐标支配，则二者再经任意共同的 (5) 仍保持此关系。用这样的删减求得的最终最大比值与不删减完全相同。每一层实际保留向量数不超过 6。用整数幂比较验证最大比值严格小于 $2^{306b}$。这里检验的是平稳极限中所有允许路径的上界，零测切点不需要逐点讨论。
+
+## 4　不预设回撤有界时的定量次数
+
+只需 $h(g)\ge\alpha/2$。给间隔去掉其模 2 资料，写
+$$
+ g_j=1+b_j+2a_j,\qquad b_j\in\{0,1\},\qquad a_j\in\mathbb Z_{\ge0}.
+$$
+令状态 $z_j$ 从 0 开始。若 $u=z_j+41a_j-12\le91$，取 $z_{j+1}=\max(0,u)$，称为普通一步。若 $u&gt;91$，记一次越界并将 $z_{j+1}$ 置零。两种操作完全由整条实际间隔串确定。
+
+**每次越界都给一组新的深回撤。** 由取正部的递推，越界时存在自前次重置以后的一段 $[s,j]$，使
+$$
+ 41\sum_{l=s}^j a_l-12(j+1-s)\ge92.
+$$
+因 $1+24/41&gt;\alpha$，有
+$$
+ \sum_{l=s}^j(g_l-\alpha)
+ \ge 184/41+(1+24/41-\alpha)(j+1-s).
+$$
+而 $\lg(X_s/X_{j+1})$ 比左边只少 $\sum_{l=s}^j\lg(1+1/(3X_l))$，其每项在整条逃逸轨道的充分晚处小于 $1+24/41-\alpha$。所以除了有限次越界，
+$$
+ \frac{x_{t_s+1}}{x_{t_{j+1}}}&gt;
+ \tfrac32\,2^{184/41}&gt;33.65 .                                                \tag{8}
+$$
+不同越界对应的实际快捷日闭区间两两不交。对于充分晚的首次有效越界，可以略去跨越上述初段的至多一次越界。
+
+### 4.1　普通一步的转移代价
+
+在 $0,\dots,91$ 上定义矩阵算子
+$$
+ (Tv)(z)=\sum_{\substack{a\ge0\\ z+41a-12\le91}}v(\max(0,z+41a-12)).
+$$
+取整数向量 $v=T^{200}{\bf 1}$。末附程序验证
+$$
+ Tv\le 2^{0.792}v,\qquad \max v&lt;32\min v .                                    \tag{9}
+$$
+逐项取 1000 次方即可使用纯整数。
+
+任取一条奇日前缀子列，再取联合平稳极限，令 $p$ 为越界概率。沿原轨取 $z$ 再取极限，递推在离散拓扑下保持，因而不必假设越界在双向过程里可由过去一致决定。$z$ 是有限状态；给出初态、$b$ 串及逐步编码的 $a$ 即可恢复 $g$。在平稳律上用链式法则即有
+$$
+ h(g)\le h(b)+H(a_0\mid z_0).
+$$
+把越界指示先编码，费用至多 $H_2(p)$。给定 $z_0$ 与不越界时，给每个普通步骤分配质量 $v(z_1)/(2^{0.792}v(z_0))$，由 (9) 总和不超过 1。取负二进对数的期望上界条件熵，普通步的加权贡献不超过
+$$
+ (1-p)0.792+\mathbb E\!\left[1_{\rm 普通}
+ (\lg v(z_0)-\lg v(z_1))\right]\le0.792+5p .
+$$
+最后一步用了无条件的势差均值为零。间隔平均至多 $\alpha$，所以 $\mathbb E a_0\le(\alpha-1)/2&lt;0.293$。给定越界，非负整数的条件熵按相同均值的几何分布上界。故
+$$
+ \frac{\alpha}2\le h(g)\le h(r)+0.792+H_2(p)+5p+
+ p\ \Gamma(0.293/p),\qquad
+ \Gamma(z)=(1+z)\lg(1+z)-z\lg z.                                               \tag{10}
+$$
+$p=0$ 时按连续极限。若 $p\le10^{-5}$，三项总费用 $H_2(p)+5p+p\Gamma(0.293/p)&lt;0.000394$。例如用 $H_2(p)\le p\lg(e/p)$ 与 $\Gamma(z)\le\lg(e(1+z))$，在这个范围两项乘上相应的 $p$ 后随 $p$ 递增。再加 $h(r)\le1/20000$ 仍严格小于 $\alpha/2-0.792$。所以越界率的下极限大于 $10^{-5}$。联用 (8) 得定理 B。
+
+
+## 5　复算程序
+
+只用 Python 3 的标准库，运行时保留断言。矩阵在几个较低门槛上的检验给出了更小的普通步代价，可以在式 (10) 中直接替换。同一程序后半检验定理 A 全表。这里没有计算任何假想逃逸轨道的数据。
+
+```python
+&quot;&quot;&quot;Readout entropy vs. drawdown. Exact arithmetic, Python 3.11.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from itertools import product
+
+def logs(x):
+    r=(Q(x)-1)/(Q(x)+1)
+    s=2*sum(r**j/j for j in range(1,80,2))
+    return s,s+2*r**81/(81*(1-r*r))
+L,l=logs(2)
+M,m=logs(3)
+Q0=10**18
+A=1584962500721156181
+assert A*l&lt;Q0*M and Q0*m&lt;(A+1)*L
+
+def pressure(K,P):
+    # 2^(P/1000) bounds the growth per odd step.
+    def step(v):
+        return [sum(v[max(0,j)] for j in range(k-12,K+1,41))
+                for k in range(K+1)]
+    v=[1]*(K+1)
+    for _ in range(200):
+        v=step(v)
+    assert max(v)&lt;32*min(v)
+    assert max(Q(x,y) for x,y in zip(step(v),v))**1000&lt;2**P
+    print(&#x27;one-sided&#x27;,K,P,&#x27;OK&#x27;)
+
+def prune(zs):
+    ret=[]
+    for z in sorted(set(zs),reverse=True):
+        if all(any(x&lt;y for x,y in zip(old,z)) for old in ret):
+            ret.append(z)
+    return ret
+
+def matstep(vs,d,t):
+    nxt=[]
+    for v,r in product(vs,(0,1)):
+        s=0
+        z=[]
+        for i in range(t+d-1):
+            if i&lt;len(v) and i%2==r:
+                s+=v[i]
+            if i&gt;=d-1:z.append(s)
+        nxt.append(tuple(z))
+    return prune(nxt)
+
+def strip(num,den,bits):
+    # Verify T**10000 &lt; 2**(n*bits) for every phase cell and parity path.
+    n=306
+    w=(10,23,51,93,159,209,259,309)
+    W=(num*Q0)//den
+    assert W*den==num*Q0
+    cuts={0,Q0}
+    for j in range(n+1):
+        cuts.update(((j*A)%Q0,(W+j*A)%Q0))
+    pts=sorted(cuts)
+    assert len(pts)==1+(n+1)*(1+(den!=1))
+    assert min(y-x for x,y in zip(pts,pts[1:]))&gt;4*n
+    def h(x):return 1+(W-x)//Q0
+    peak=0
+    bound=Q(0)
+    for left,right in zip(pts,pts[1:]):
+        x=(left+right)//2
+        vs=[w[:h(x)]]
+        for _ in range(n):
+            j,x=divmod(x-A,Q0)
+            vs=matstep(vs,-j,h(x))
+            peak=max(peak,len(vs))
+        bound=max(bound,max(Q(a,b) for row in vs for a,b in zip(row,w)))
+    assert bound.numerator**10000 &lt; bound.denominator**10000 &lt;&lt; (n*bits)
+    print(&#x27;strip&#x27;,num,den,bits,len(pts)-1,peak,bound,&#x27;OK&#x27;,flush=True)
+if __name__==&#x27;__main__&#x27;:
+    assert 41*(A+1-Q0)&lt;24*Q0 and 3**20*2**123&gt;213**20
+    assert 3**41*2**143&gt;33**41
+    for K,P in [(42,545),(49,600),(61,670),(70,726),(82,767),(91,792)]:pressure(K,P)
+    for x in [(4,1,6280),(5,1,7380),(23,4,7900),(6,1,8040),
+              (13,2,8280),(7,1,8480),(57,8,8525),(143,20,8533)]:
+        strip(*x)
+```
+
+## 1　先核对熵下界的输入
+
+记 $\alpha=\lg3$，奇输入日为 $t_j$，$X_j=x_{t_j}$，$g_j=t_{j+1}-t_j\ge1$，则
+$$
+2^{g_j}X_{j+1}=3X_j+1,\qquad
+\delta_j=\lg(1+1/(3X_j)),\qquad
+\lg X_{j+1}-\lg X_j=\alpha-g_j+\delta_j.
+$$
+逃逸给整数互异。故前 $J$ 个奇日的 $\sum 1/X_j=O(\log J)$。由望远镜，$t_J\le\alpha J+O(\log J)$，再用高度上界得 $t_J=\alpha J+O(\log J)$。因此前 $N$ 个快捷日中有 $J=N/\alpha+O(\log N)$ 个奇日。奇日前缀和快捷日前缀可以在此意义下对齐。任意前缀极限满足 $\mathbb E g\le\alpha$，无须假定第一矩在极限中没有损失。
+
+### 1.1　模 3 与间隔奇偶
+
+固定一次重置，按原稿取 $M_j=8\cdot 2^{\lfloor\lg Y_{t_j+1}\rfloor}$，$Q_j=\lfloor X_j/M_j\rfloor$，$r_j=(X_j-M_jQ_j)\bmod3$。令 $u_j=2^{t_j}\bmod3$、$a_j=M_jQ_j u_j\bmod3$。同余精确化简为
+$$
+u_j=r_{j+1}u_{j+1}+a_{j+1}\pmod3.                                      \tag{1}
+$$
+给定 $a$ 串、$r$ 串和末端 $u$，可逐步恢复所有 $u$。$u_{j+1}/u_j$ 就是间隔奇偶。反向给 $a$ 串、间隔奇偶和首端 $u$，可恢复 $r_1,\dots,r_n$。若要求补出 $r_0$，再给一枚初始读数，熵率不变。
+
+按《单条真实轨道的增长、有限剩余读数与旋转谱》第 1、2 节，对每个先固定的重置，$a$ 在联合经验极限中为一个圆周无理转动的有限切分编码。直接看也可。$Y_t/x_t$ 有正极限，$t_j+\lg X_j=j\alpha+\beta_*+o(1)$ 由该文倒数和估计得到。于是 $t_j+\lg M_j$ 的模 2 与 $Q_j$ 都在长 2 圆周的固定有限切分上确定，有限处取整边界具有零测度。故辅助块只有 $O(n)$ 种，(1) 两向给出
+$$
+h(r)=h(g\bmod2).
+$$
+这里应保留固定重置的量词。让重置日随窗长改变时，所需的切分复杂度未必有统一界。
+
+### 1.2　循环块和碰撞对
+
+取 $b\asymp\lg N$，以过去 $b$ 枚完整间隔为一字。两字相同则两个末日的 $X$ 同余模 $3^b$，因为每推进一步就把首值系数再乘 3，二幂可逆。若前 $N$ 个快捷日的该模数碰撞有序对至多 $N^{1+\xi+o(1)}$，在 $J$ 枚间隔的循环词上计相同块的对数，只需再加 $O(bJ)$，覆盖所有跨界块。故 $b$ 块的熵至少
+$$
+2\lg J-(1+\xi+o(1))\lg N=(1-\xi-o(1))\lg N .
+$$
+另一方面它至多为 $\lceil b/l\rceil H_l$，$H_l$ 为同一循环词的 $l$ 块熵。固定 $l$ 时这个熵可传到弱极限。若坐标和超过 $K$ 的尾部概率为 $s$，则用参考权重 $2^{-\eta\sum g_i}$ 比较，尾熵至多 $s\lg(1/s)+O_{l,\eta}(s)+\eta O(l)$。先令 $K$ 增大再令 $\eta$ 趋零即可。首尾循环处理只影响 $O(l)$ 个固定长窗口。
+
+* 对任意前缀，取 $b=\lceil(2+\epsilon)\lg N/\alpha\rceil$，则整数互异且小于 $3^b$，可取 $\xi=0$。先令 $N\to\infty$，再令 $\epsilon\downarrow0$ 和 $l\to\infty$，得 $h(g)\ge\alpha/2$。
+* 对 $N=\lfloor q^{7/6}\rfloor$，其中 $q$ 是 $p=\log_3 2$ 的收敛分母，取 $b=\lceil13\lg N/(7\alpha)\rceil$。则
+$$
+h(g)\ge (1-\xi)\frac{7\alpha}{13}.                                      \tag{2}
+$$
+有界回撤时《真轨上的同差重数与超过 6 的回撤》第 7 节给出 $\xi=0$。第 5 节还要用到 $\xi&gt;0$，其中会核对该文同差上界在这里所需的全部指数，不借用其第 6 节的无理性度输入。
+
+若只给定奇日读数的经验极限，可再提取其余数据的联合极限，$g$ 的紧性来自平均值有界。各项下界都适用于如此取得的任一联合极限。经验极限的平稳性由两端损失有界得到。
+
+## 2　整数高度层、奇偶和分块
+
+令 $D_W=(3/2)2^W$。假定全轨回撤的上极限不超过 $D_W$。$m_t$ 的对数增量非负，前缀总和 $O(\log N)$，故奇日跨一步的增量和奇输入后一个快捷日的增量都在密度意义下趋于零。设 $y_j=\lg(X_j/m_{t_j})$。有
+$$
+y_{j+1}=y_j+\alpha-g_j+\delta_j-\lg(m_{t_{j+1}}/m_{t_j}),
+\qquad
+\frac{x_{t_j+1}}{m_{t_j+1}}
+=\frac{3+1/X_j}{2}\,2^{y_j}\frac{m_{t_j}}{m_{t_j+1}} .
+$$
+所以任一平稳联合极限都满足 $0\le y_j\le W$ 与 $y_{j+1}=y_j+\alpha-g_j$。上界 $W$ 正是借助奇步后实际值取得的额外因子 $3/2$。即使回撤上极限恰等于 $D_W$，也可先把超过 $D_W+\varepsilon$ 的有限项删去，再缩小 $\varepsilon$。
+
+写 $y_j=k_j+\phi_j$，$k_j$ 为整数，$\phi_j\in[0,1)$。后者按 $\alpha$ 无理旋转，故平稳边缘均匀。定义
+$$
+d_j=\lfloor\phi_j+\alpha\rfloor,\quad H_j=1+\lfloor W-\phi_j\rfloor,
+\qquad
+0\le k_j&lt;H_j,\quad k_{j+1}\le k_j+d_j-1,\quad
+g_j=d_j+k_j-k_{j+1}.                                                       \tag{3}
+$$
+长度 $n$ 的转移和两端在内的全部 $H$ 仅有 $O(n)$ 套日历。给定日历及 $g$ 的奇偶，层奇偶满足 $k_{j+1}\equiv k_j+d_j-g_j\bmod2$。最多两种完整路径，**只须另给首位**。如果两条都可用，它们逐位互补。这个文字区别不影响 1 比特的计费。
+
+对角度每个开格及任意指定的后 $306$ 个层奇偶，令 $M$ 为逐层相乘的非负转移矩阵，$w=(10,23,51,93,159,209,259,309)$ 按首末日高度截断。验证
+$$
+Mw_{\rm 末}\le 2^{306b}w_{\rm 首}                                        \tag{4}
+$$
+即可。切成 306 步整块和不足一块的尾段，矩阵非负使 (4) 可直接连乘。共用端点只需在前块限制该位，后块的初始层没有额外约束。权的正下界、初末层数和尾段的选择数都是固定常数。故给定日历及一种层奇偶串，长 $n$ 的间隔串至多 $C2^{bn}$ 种。由块熵链式法则
+$$
+H(g_0,\ldots,g_{n-1})\le
+H(g_0\bmod2,\ldots,g_{n-1}\bmod2)+bn+O(\lg(n+2)).
+$$
+所以 $h(g)\le h(r)+b$。这里上界用于极限中几乎处处的路径，不要求原轨在每一个短块上已恰好符合 (3)。
+
+## 3　与原程序独立的正向计算
+
+### 3.1　相位不用近似
+
+原程序按末日相位倒推，检查了以 $10^{18}$ 为分母的近似切点的最小间距。每个真实切点移动量小于 $306/10^{18}$。已知重合外的间距超过这个数的 4 倍，包括最后到 1 的间距，故取整中点仍在正确开格。倒推时若 $j=\lfloor\phi-\alpha\rfloor$，前一日小数为 $\phi-\alpha-j$，其步长为 $-j$。代码按 $i=0,\dots,H+d-2$ 累加指定奇偶的后日向量，在 $i\ge d-1$ 时输出，恰好是 (3) 的上限。倒序字典排列使逐坐标支配某向量的严格大向量都已先被考虑，删去受支配者安全。
+
+独立程序从初日角度往后走。若 $W=P/Q$，置 $f=P\bmod Q$。对 $0\le j\le306$，两种初日切点恰为
+$$
+\left\{-j\alpha\right\},\qquad \left\{\frac{f}{Q}-j\alpha\right\}.
+$$
+各点保存成 $u/Q-j\alpha$，$u=t+Q\lceil j\alpha-t/Q\rceil$，$t=0,f$。用整数 $3^{jQ}$ 的二进位数求 $\lfloor jQ\alpha\rfloor$ 即可精确求出 $u$，仅 $j=t=0$ 另算。比较两点若 $i&gt;j$，只须比较整数 $u_i-u_j$ 与 $\lfloor(i-j)Q\alpha\rfloor$。因此无需给无理数取小数近似。异日的切点不可能重合，因为 $\alpha$ 无理。
+
+依这些点的圆周秩遍历全部开格。$\lfloor\phi_0+j\alpha\rfloor$ 在该日回绕点之后加一，$j=0$ 时恒为零。若 $f&gt;0$，$H_j$ 在由回绕点走向同日上边界点的正向弧中为 $\lfloor W\rfloor+1$，其他地方为 $\lfloor W\rfloor$。若 $W$ 为整数，开格内恒为 $W$。在后一情形，精确的 $\phi_j=0$ 会额外允许一层。这是实在的边界效应。初角均匀，所有日期的这些点之并仍为零测集，故 (4) 仅按开格验证满足熵证明的需要。若将有限证书解读为任意实数起相位的逐点断言，则需另处置这种重合端点。
+
+### 3.2　正向压缩
+
+令 $L$ 为 8 个权的最小公倍数。逐个初始层 $i$ 赋初始质量 $L/w_i$，把各自的向量都放入候选集。一个候选表示某个起点及某条层奇偶前缀在当前日各末层的加权路径数，记该行向量为 $v$。只存后缀和 $s_j=\sum_{a\ge j}v_a$。选择下一层奇偶 $r$ 后，新的 $b$ 层质量恰为
+$$
+v&#x27;_b=\mathbf1_{\{b\equiv r\bmod2\}}s_{\max(0,b+1-d)},\qquad
+0\le b&lt;H_{\rm next}.
+$$
+越过向量长度的后缀和按零计。每一步生成两套新后缀和，并按后缀和逐坐标支配关系删除。此法保持所有将来的最大值，因为更新对 $s$ 单调，末端分数
+$$
+L^{-1}\sum_b v_bw_b=L^{-1}\left(s_0w_0+
+\sum_{b&gt;0}s_b(w_b-w_{b-1})\right)
+$$
+对后缀和也单调。各候选始终代表整条既定奇偶前缀，没有把各坐标来自不同前缀的最大值混成同一条路径。最终最大分数正是 (4) 所需的最小公共倍率。
+
+### 3.3　精确结果
+
+|$W$|开格数|正向每步最多候选数|$\lg(\text{最大倍率})/306$ 近似|原证书 $b$|
+|---:|---:|---:|---:|---:|
+|4|307|4|0.627845729|0.6280|
+|5|307|5|0.737629151|0.7380|
+|5.75|614|6|0.789772224|0.7900|
+|6|307|6|0.803613968|0.8040|
+|6.5|614|6|0.827517292|0.8280|
+|7|307|7|0.847975670|0.8480|
+|7.125|614|7|0.852398503|0.8525|
+|7.15|614|7|0.853205728|0.8533|
+
+所有比较都在取对数前用整数次幂完成。正向候选最多为 7，原程序的反向候选最多为 6。两种算法的 8 个最终分数按有理数形式逐一完全相同。其中 $W=143/20$ 的最大分数为
+$$
+\frac{819114112413858089633751165585421934184755277660093443331091446440149984058981757}{209}.
+$$
+记作 $R$。追加的整数比较 $R^{109}&lt;2^{306\cdot93}$ 表明第 2 节的 $b$ 可取 $93/109$。特别是全轨上极限不超过 $D_{143/20}$ 时，指定前缀的任一极限都满足
+$$
+h(r)\ge7\alpha/13-93/109&gt;0.00023.
+$$
+原定理 A 的两个门槛和表中所有向下取整的熵下界也都成立。
+
+## 4　越界计数及统一低熵门槛
+
+### 4.1　从奇日越界到不交的快捷日区间
+
+记 $g_j=1+b_j+2a_j$，其中 $b_j\in\{0,1\}$ 且 $a_j\ge0$ 为整数。$h(b)=h(r)$。在 $z_0=0$ 起步，先算 $u=z_j+41a_j-12$。若 $u\le91$，置 $z_{j+1}=\max(0,u)$，否则置 $z_{j+1}=0$ 并记越界。设在 $j$ 越界。自上次归零以后的累积和表示给出一段 $[s,j]$，满足
+$$
+41\sum_{l=s}^j a_l-12(j+1-s)\ge92 .
+$$
+不同越界的这些间隔索引段不交。逐项有
+$$
+g_l-\alpha=(2/41)(41a_l-12)+b_l+(65/41-\alpha).
+$$
+$65/41-\alpha&gt;0$，且 $\delta_l\to0$。舍去充分早的有限多个越界和至多一个跨过该初段的区间，得
+$$
+\lg(X_s/X_{j+1})&gt;184/41,\qquad
+\frac{x_{t_s+1}}{x_{t_{j+1}}}&gt;\tfrac32\,2^{184/41}&gt;33.65.                    \tag{5}
+$$
+最后一个比较用 $3^{41}2^{143}20^{41}&gt;673^{41}$。若下次最早从 $j+1$ 开始，新快捷日左端最早也为 $t_{j+1}+1$，故闭区间仍不交。右边超出前缀的至多再舍一条。左端取 $t_s+1$ 同时实现了因子 $3/2$ 与端点分离。
+
+### 4.2　从状态图到熵
+
+在前缀中同时记录 $g,b,a,z$ 和越界指示 $I$，再取平稳联合极限。状态有限，间隔均值有界，按离散拓扑取极限保留所有转移。即使在双向极限内 $z_0$ 并非过去的确定函数，仍有
+$$
+H(g_0^{n-1})\le H(b_0^{n-1})+H(z_0)+
+\sum_{j&lt;n}H(a_j\mid z_j).
+$$
+因为给出 $z_0$ 和 $a$ 的前缀后即可逐步得到当前 $z_j$。令 $p=\Pr(I=1)$，以下省略时间下标。普通一步转移矩阵为
+$$
+(Tv)(z)=\sum_{a\ge0,\ z+41a-12\le91}v\big(\max(0,z+41a-12)\big).
+$$
+若正向量 $v$ 满足 $Tv\le 2^P v$、$\max v/\min v\le B$，则
+$$
+h(g)\le h(r)+H_2(p)+(1-p)P+p\lg B+
+p\,\Gamma\left(\frac{\mathbb E[a I]}p\right),                                \tag{6}
+$$
+其中 $\Gamma(u)=(1+u)\lg(1+u)-u\lg u$，在零处取连续值。确实，先给越界指示，普通时按 $v(z&#x27;)/(2^P v(z))$ 分配质量，其和至多 1。普通的势差项平均值等于越界时反号势差的平均值，由平稳性至多 $p\lg B$。越界时删掉对 $z$ 的条件，以给定非负整数平均值的几何分布熵作上界即可。$\mathbb E[a I]\le\mathbb E a\le(\alpha-1)/2&lt;0.293$。
+
+原程序以 $T^{200}\mathbf1$ 验证 $P=0.792,\ B=32$，其他五个状态上限的压力不等式也全部通过。对 $0&lt;p\le10^{-5}$，用
+$$
+H_2(p)\le p\lg(e/p),\qquad
+\Gamma(z)\le\lg(e(1+z)).
+$$
+两项 $p\lg(e/p)$ 及 $p\lg(e(1+c/p))$ 在所需区间递增。代入 $p=10^{-5},c=0.293$ 及 $e&lt;11/4$ 就得
+$$
+H_2(p)+5p+p\Gamma(0.293/p)&lt;0.000394 .
+$$
+这足以证明原定理 B。$p=0$ 时这些费用全为零。
+
+### 4.3　加强至 $h(r)\le0.00014$
+
+用同一状态图，另取 $u=T^{400}\mathbf1$，下取整到小整数
+$$
+v(z)=\left\lfloor\frac{10^6 u(z)}{\min u}\right\rfloor.
+$$
+独立程序逐项验证 $((Tv)(z))^{423}&lt;2^{335}v(z)^{423}$，且 $\max v&lt;19\min v$。因此 (6) 可用 $P=335/423$、$B=19$。
+
+再利用一次普通步必须承载的熵。若 $p\le10^{-5}$ 而 $\mathbb E[a(1-I)]\le0.2$，则直接给出 $b$ 与 $I$，对两类的 $a$ 都用几何熵上界。由 $\Gamma$ 凹且 $\Gamma(0)=0$，得
+$$
+\begin{aligned}
+h(g)
+&amp;\le h(r)+H_2(p)+(1-p)\Gamma(0.2/(1-p))+p\Gamma(0.293/p)\\
+&amp;&lt; 0.00014+\Gamma(0.2)+0.00035&lt;\alpha/2 .
+\end{aligned}
+$$
+这里 $\Gamma(0.2)&lt;0.781$，与第 1 节矛盾。因此 $\mathbb E[a I]&lt;0.093$。再回到 (6)，
+$$
+H_2(p)+p\lg19+p\Gamma(0.093/p)
+\le 10^{-5}\lg\!\left((11/4)^2\cdot10^5\cdot19\cdot9301\right)
+&lt;0.00037.
+$$
+于是 $h(g)\le335/423+0.00014+0.00037&lt;\alpha/2$，又矛盾。故任意这样的极限必须有 $p&gt;10^{-5}$。
+
+若给定前缀子列的所有读数经验极限均满足低熵假设，取达到越界比例下极限的更细子列并提取联合极限，指示变量均值必收敛到这个下极限。已证它严格大于 $10^{-5}$，这正好吸收 (5) 中删去的有限条区间。若仅知有一个低熵极限，则把这个论证限于收敛到它的那条子列。
+
+## 5　超过 80 与超过 213 的回撤也必须反复出现
+
+这一节不假定全轨 $x_t/m_t$ 有界。对固定 $D_*&gt;1$，记 $J_N(D_*)$ 为前 $N$ 个快捷日里，两两不交并满足 $x_i&gt;D_*x_j$ 的闭区间 $[i,j]$ 的最大组数。
+
+### 5.1　有限段的未来最小值
+
+从前缀左端起，遇到第一个能作上述区间右端的日期时，记下该区间，随后从该日的下一天继续。记下的区间不交，故至多 $J_N(D_*)$ 个。将每个选中的右端单独列为一天，余下各连续段内均没有倍数超过 $D_*$ 的回撤。于是前缀被分成至多 $2J_N(D_*)+1$ 段，每个段中用截至该段末日的未来最小值 $\widetilde m_t$，处处有 $x_t\le D_*\widetilde m_t$。
+
+若沿一条子列
+$$
+(1+J_N(D_*))\log N=o(N),                                                  \tag{7}
+$$
+各段内 $\lg\widetilde m_t$ 的增量之和合计为 $o(N)$，因为每段至多 $O(\log N)$。换段处影响的奇日转移和奇步后一个快捷日也合计 $o(N)$。以 $\widetilde m$ 代替第 2 节的 $m$，可在联合极限中逐字得到 (3)，其中 $W=\lg(2D_*/3)$。$g$ 在跨段处可以不受常数控制，紧性直接用第一矩。$y$ 有统一界，平稳性只依赖每条前缀上的滑动计数，允许辅助变量随前缀重算。
+
+因此，若 $D_*=D_{23/4}$，则 (7) 将推出 $h(r)\ge\alpha/2-0.790&gt;0.00248$。对所有读数极限都满足 $h(r)\le0.00014$ 的任一前缀子列，如果 $J_N(D_*)\log N/N$ 的下极限为零，则更细子列满足 (7)，矛盾。故
+$$
+J_N(D_{23/4})\gg N/\log N.
+$$
+
+### 5.2　分散段上的同差上界
+
+现在另取 $N=\lfloor q^{7/6}\rfloor$，$q$ 为 $\log_3 2$ 的收敛分母。令 $D_*=D_{143/20}$。假设沿更细子列
+$$
+J_N(D_*)\le N^{1/7+\varepsilon},\qquad \varepsilon=1/20000.                \tag{8}
+$$
+于是 (7) 成立。在第 5.1 节的每段内，按 $\widetilde m_t$ 的二倍箱 $[H,2H)$ 再切分。每个箱内 $H\le x_t\le2D_*H$，且在原来的每段中该箱的日期连续。分箱仅有 $O(\log N)$ 种。跨箱比较相同剩余的频数平方时，用 Cauchy 只损失此箱数。每一箱内都把各段分别切成至多 $q$ 天的块，端部短块照留。由 (8)，按每段少于一块的舍入开销，任一箱的总块数至多
+$$
+N/q+2J_N(D_*)+1\ll N^{1/7+\varepsilon}.
+$$
+
+取 $M=3^{\lceil13\lg N/(7\alpha)\rceil}\ge N^{13/7}$。箱内没有非零碰撞差时只剩对角，合计至多 $N$。否则 $H\gg M$。正差 $d$ 为 $M$ 的倍数，可能数至多 $2D_* H/M$。固定两个任意块、固定差，令 $P=H/q,\ D&#x27;=d/H$，则该差的有序对数至多
+$$
+N^{o(1)}\left(\frac{q^2}{P}+\sqrt P+\frac{q}{\sqrt{PD&#x27;}}\right).
+                                                                             \tag{9}
+$$
+这是《真轨上的同差重数与超过 6 的回撤》第 3 节式 (7) 的粗界。这里 $q=N^{6/7+o(1)}$，$P\gg N\gg q$，比该界所需的 $P\ge q$ 还宽松。两个块不必相接，同一条轨道就足够。
+
+**对 (9) 的复核。** 在块内由真实乘积式，
+$$
+\log_3(x_{t+i}/H)=c+\{-ip\}+O(1/P),\qquad p=\log_3 2 .
+$$
+$c$ 由块首对数和一个整平移组成，整平移只有 $O_{D_*}(1)$ 种。固定这两个平移，令 $F(z)=\log_3(3^{c_1+z}+D&#x27;)-c_2$，较小值在第一块。同差迫使 $\{-jp\}$ 与 $F(\{-ip\})$ 相距 $O(1/P)$。取在 $[0,1]$ 上至少为 1 的非负光滑紧支撑函数 $\psi$，并取在放大后的全部偏差区间上至少为 1 的非负光滑紧支撑函数 $\chi$。把 $\psi(x)\chi(P(F(x)-y))$ 在两变量上周期化，作上界。在频率 $(m,n)$ 的傅里叶系数绝对值为
+$$
+P^{-1}|\widehat\chi(-n/P)|
+\left|\int\psi(z)e(-mz-nF(z))\,dz\right|,\qquad e(t)=\exp(2\pi i t).
+$$
+两个块上的几何和分别以常数乘 $S(m),S(n)$ 控制，$S(k)=\min(q,1/\|kp\|)$，$S(0)=q$。任意 $q$ 个连续指标的旋转点相距至少 $1/(2q)$，由收敛分母的最佳逼近性得出。故长 $U$ 的整数区间上 $\sum S(k)\ll(U+q)\log(2q)$。这里用的是至多 $q$ 天，末尾短块也满足。
+
+$n=0$ 项至多 $O(q^2/P)$。$n\ne0$ 时置 $Y=1+|n|D&#x27;$。在固定支撑上 $F&#x27;-1=O(D&#x27;)$、$F&#x27;&#x27;\asymp D&#x27;$，更高阶导数为 $O_l(D&#x27;)$。若 $|m+n|\ll Y$，积分为 $O(Y^{-1/2})$，可在 $|n|D&#x27;\ge1$ 时剔除相位一阶导数模不超过 $\sqrt{|n|D&#x27;}$ 的短段，再对两侧分部积分得到。若 $|m+n|$ 超过足够大的常数乘 $Y$，反复分部积分给 $O((1+|m+n|)^{-3})$。故对 $m$ 加权求和后上界为
+$$
+O\left(\log(2q)(\sqrt Y+q/\sqrt Y)\right).
+$$
+再按 $|n|\asymp U$ 分组，每组花费至多
+$$
+\frac{O(\log^2(2q))}{P}(1+U/P)^{-3}(U+q)
+\left(\sqrt{1+UD&#x27;}+\frac q{\sqrt{1+UD&#x27;}}\right).
+$$
+对 $U&lt;q$，两项分别至多按 $\sqrt P$、$q^2/P$ 计。对 $U\ge q$，利用 $D&#x27;\ll1$ 及 $\sqrt{1+UD&#x27;}\ge\sqrt{UD&#x27;}$，两项在 $U\asymp P$ 附近合计上界为常数乘 $\sqrt P+q/\sqrt{PD&#x27;}$，其余二倍区间按几何衰减求和。计入对数因子即 (9)。
+
+### 5.3　指数核算与对低熵的矛盾
+
+把 (9) 对所有正差相加，使用 $D&#x27;\ge M/H$、$H\le N^{2+o(1)}$，每个块对的贡献至多
+$$
+N^{o(1)}
+\left(
+\frac{q^3}{M}
++\frac{H^{3/2}}{Mq^{1/2}}
++\frac{Hq^{3/2}}{M^{3/2}}
+\right)
+\le N^{5/7+o(1)} .                                                          \tag{10}
+$$
+三个上指数分别是 $5/7,5/7,1/2$。乘以块对数，负差作对称处理，跨箱合并并补回对角，得到
+$$
+\#\{0\le i,j&lt;N:x_i\equiv x_j\bmod M\}\le N^{1+2\varepsilon+o(1)}.
+$$
+本论证在全轨有界回撤时直接给出 $\varepsilon=0$ 的原始碰撞界。对 (8)，结合第 1 节式 (2)、第 3 节的 $93/109$ 比较，得
+$$
+h(r)\ge(1-2\varepsilon)\frac{7\alpha}{13}-\frac{93}{109}&gt;0.00014 .
+$$
+相反，若指定前缀子列上的所有极限均满足 $h(r)\le0.00014$，则 (8) 不能无限次成立。故在该子列所有充分长的前缀中
+$$
+\boxed{J_N(D_{143/20})&gt;N^{1/7+1/20000}.}
+$$
+这里不要求在两次较大回撤之间维持全局的回撤上界。分段是按假设中的实际前缀重做的。证明用到了 $q$ 对应的整组快捷日前缀，不能无条件换成任意长度。
+
+
+## 1　区间分割与指数复核
+
+设正整数快捷轨道逃逸，$x_t\le t^{2+o(1)}$，$\alpha=\lg3$。$J_N(D)$ 是前 $N$ 个快捷日内满足 $x_i&gt;D x_j$ 的两两不交闭区间 $[i,j]$ 的最大数。沿给定前缀子列，某一固定重置的模 3 读数每个平稳极限都满足 $h(r)\le\tau=0.00014$。若只给出一个低熵极限，就限于收敛到它的子列。第三档及 (A) 另限 $N=\lfloor q^{7/6}\rfloor$，$q$ 是 $\log_3 2$ 的收敛分母。
+
+* **第一档。** 单边状态图从最后一次归零到越界日 $j$ 的累积量至少 92，前一次越界后下一段的起点至少是此前越界的下一奇日编号。未来一段起点 $s$ 转换为快捷日 $t_s+1$，前一段终点为 $t_{j+1}$。即使 $s=j+1$，这两个日期也严格分开。越界段内必有 $g_l&gt;1$，故左端严格早于本段右端。舍去至多一条跨初段及一条跨末端的段即可。普通步势差的期望由平稳性在全部步上抵消，越界步的对数权差最多为 $\lg 19$。小均值分支和大均值分支的代价比较均成立，尤其 $335/423+0.00014+0.00037&lt;\alpha/2$。越界率的下极限严格大于 $10^{-5}$，足以补偿有限端点损失。闭区间数按奇日数计，倍数严格超过 33.65。
+* **第二档。** 在当前起点后取最早可用右端 $v$，重启于 $v+1$。当前起点到 $v-1$ 没有超限对，否则右端更早。把 $v$ 单列，重复即可得到至多 $2J_N+1$ 个无超限对的连续段。无须证明贪心法最优。若 $J_N\log N=o(N)$，段内未来最小值的对数增量总计 $O((J_N+1)\log N)=o(N)$。一个分界至多影响一个相邻奇日转移和一个奇日后的快捷日。故在滑动联合极限中仍有 $0\le y\le W$，$y&#x27;=y+\alpha-g$，其中 $D=(3/2)2^W$。跨段大间隔只需事件概率趋零，未使用其总长度可忽略。$W=23/4$ 的熵矛盾给出 $J_N\gg N/\log N$。
+* **第三档。** 每段的未来最小值单调，故对每个二倍箱 $[H,2H)$ 只有一次连续访问。箱内实际值属于 $[H,2DH]$。逐段切为长度至多 $q$ 的块，按每箱计不超过 $N/q+2J_N+1$ 块，短首尾也适用几何和上界。对每个剩余类先在箱指标上用 Cauchy，再求和，跨箱只损失 $O(\log N)$。若有非零碰撞则 $H\gg M$。取 $M\ge N^{13/7}$、$P=H/q$ 时有 $P\gg N\gg q$，这正是曲线求和可用的范围。小频段 $U&lt;q$ 中，$(U+q)\sqrt{1+UD&#x27;}/P\ll\sqrt P$，另一项 $\ll q^2/P$。大频段的两项在 $U\asymp P$ 处受 $\sqrt P+q/\sqrt{PD&#x27;}$ 控制。几何和的间距只用相差小于 $q$ 的两整数，允许同块和异块。故《回撤正向复核》(9) 适用。
+
+对正差求和后的三项为
+$$
+ N^{o(1)}
+ \left(\frac{q^3}{M}+
+ \frac{H^{3/2}}{Mq^{1/2}}+
+ \frac{Hq^{3/2}}{M^{3/2}}\right).
+ \tag{B}
+$$
+以 $H\le N^{2+o(1)}$ 核算，三个上指数确为 $5/7,5/7,1/2$。若 $J_N\le N^{1/7+\varepsilon}$，乘以块对数后是 $N^{1+2\varepsilon+o(1)}$。补对角、负差、跨前缀循环字均不增加上指数。过去 $b$ 个间隔确定末值模 $3^b$，于是 $\varepsilon=1/20000$ 时下界
+$$
+ (1-2\varepsilon)7\alpha/13-93/109=0.00014499\ldots&gt;\tau
+$$
+成立。用第一矩控制固定块的熵尾即可传到弱极限，不必假设极限均值等于 $\alpha$。
+
+原稿的正向程序在 Python 3.11 复跑通过，8 个宽度、6 个压力和所有整数比较均通过。原稿所称“第三档”只在指定分母前缀上成立，未推到任意前缀。
+
+## 2　用相位平均和稍大的模数加强第三档
+
+写 $\phi=\{y\}$。其平稳边缘为均匀分布，整数层转移正是《回撤正向复核》(3)。对给定宽度 $W$，把该文正向程序的步数改成 $n=1224$。记 $R_n(\phi)$ 为该开格上，给定后 $n$ 枚层奇偶、指定首层时，所有可行路径的末层权重之和除以首层权重，再对这些指定取最大值。无需在不同开格之间再取最大值。
+
+确实，长 $mn$ 步的间隔串给定逐日层数日历、进位日历及间隔奇偶后，另付 1 比特即可恢复所有层奇偶。权正且有界，前后块用同一端点层相接，故可能的间隔串数至多
+$$
+ C\prod_{j=0}^{m-1}R_n(\phi+jn\alpha).
+$$
+该上界在日历已知时固定，日历数为 $O(mn)$。取条件块熵再平均，利用每个块首角度均匀，得
+$$
+ h(g)-h(r)\le \frac1n\int_0^1\lg R_n(\phi)\,d\phi
+ \le\frac1n\lg\int_0^1R_n(\phi)\,d\phi .
+ \tag{C}
+$$
+无需不同块的角度独立。端点集零测。右端积分是开格长度乘精确分数之和，故为 $\alpha$ 的一次式。用 $1.584962&lt;\alpha&lt;1.584963$ 的两个端点夹住该一次式即可，顺序用真实切点的精确比较预先确定。第 6 节程序给出
+
+|$W$|以一次式端点上界代入 (C) 后约为|严格上界 $b$|$\varepsilon$|
+|---|---:|---:|---:|
+|$143/20$|0.851817374|$23/27$|$1/640$|
+|$719/100$|0.853206690|$93/109$|$1/11000$|
+
+再将 (B) 的模数改取
+$$
+ \rho=13/7+2\varepsilon,\qquad M=3^{\lceil\rho\lg N/\alpha\rceil}.
+$$
+每项的上指数都至少减少 $2\varepsilon$。只在存在非零碰撞的箱中用 (B)，此时 $P\gg N^{1+2\varepsilon}$，其余箱只有对角。若 $J_N\le N^{1/7+\varepsilon}$，同一计算给出 $N^{1+o(1)}$ 个有序碰撞。因而 $h(g)\ge\alpha/\rho$，两行分别有 $\alpha/\rho-b&gt;\tau$。若上述小 $J_N$ 在指定前缀中无限次出现，沿它们再取联合极限便与低熵矛盾，证得 (A)。
+
+
+正向整数复算程序（保存为 rs-strip-check.py，保留断言）
+
+```python
+&quot;&quot;&quot;Readout entropy. Independent forward DP and exact rotation cuts. Python 3.11.&quot;&quot;&quot;
+from functools import lru_cache, cmp_to_key
+from fractions import Fraction
+from math import lcm, log2
+import sys
+
+N = 306
+WEIGHTS = (10,23,51,93,159,209,259,309)
+BASE = lcm(*WEIGHTS)
+TABLE = ((4,1,6280),(5,1,7380),(23,4,7900),(6,1,8040),
+         (13,2,8280),(7,1,8480),(57,8,8525),(143,20,8533))
+
+
+@lru_cache(None)
+def floor_alpha(n):
+    # floor(n log_2 3), exact.
+    assert n&gt;=0
+    return (3**n).bit_length()-1
+
+
+def phase_cells(p,q,n):
+    # Represent a point by a triple (j,t,u) meaning u/q - j log_2 3
+    # with 0&lt;=u/q - j log_2 3 &lt;1, t=0 for the wrap and p%q for the height cut.
+    width,frac = divmod(p,q)
+    entries=[]
+    for j in range(n+1):
+        for t in sorted({0,frac}):
+            k = 0 if j==t==0 else 1+(floor_alpha(j*q)-t)//q
+            entries.append((j,t,t+q*k))
+    def compare(P,R):
+        i,_,u=P
+        j,_,v=R
+        if i==j:
+            return u-v
+        if i&lt;j:
+            return -compare(R,P)
+        return 1 if u-v &gt; floor_alpha((i-j)*q) else -1
+    ordered=sorted(entries,key=cmp_to_key(compare))
+    assert ordered[0]==(0,0,0)
+    rank={(j,t):s for s,(j,t,_) in enumerate(ordered)}
+    size=len(rank)
+    assert size==(n+1)*(1+int(frac!=0))
+    wraps = [rank[j,0] for j in range(n+1)]
+    lengths = [(rank[j,frac]-wraps[j])%size for j in range(n+1)]
+    for c in range(size):  # the open cell immediately following rank c
+        levels=tuple(width+int((c-a)%size&lt;b) for a,b in zip(wraps,lengths))
+        floors=tuple(floor_alpha(j)+int(j&gt;0 and c&gt;=wraps[j]) for j in range(n+1))
+        steps=tuple(v-u for u,v in zip(floors,floors[1:]))
+        assert all(d in (1,2) for d in steps)
+        yield levels,steps
+
+
+def filter_suffix(candidates):
+    # Strictly different vectors only. Test all directed pairs.
+    rows=set(candidates)
+    return tuple(sorted(x for x in rows if not any(
+        x!=y and all(u&lt;=v for u,v in zip(x,y)) for y in rows)))
+
+
+@lru_cache(60000)
+def advance(front,d,size):
+    # front contains suffix sums of endpoint counts already scaled by BASE/w_start.
+    new=[]
+    for s in front:
+        for parity in (0,1):
+            val=0
+            child=[]
+            for b in range(size-1,-1,-1):
+                first=max(0,b+1-d)
+                if b%2==parity and first&lt;len(s):
+                    val+=s[first]
+                child.append(val)
+            new.append(tuple(reversed(child)))
+    return filter_suffix(new)
+
+
+def terminal(s,w):
+    return sum((a-b)*weight for a,b,weight in zip(s,s[1:]+(0,),w))
+
+
+def strip(p,q,bits,n=N):
+    best=-1
+    max_front=0
+    for cell,(heights,steps) in enumerate(phase_cells(p,q,n)):
+        h=heights[0]
+        assert max(heights)&lt;=len(WEIGHTS)
+        state=tuple(tuple((BASE//WEIGHTS[i])*int(j&lt;=i) for j in range(h)) for i in range(h))
+        for d,size in zip(steps,heights[1:]):
+            state=advance(state,d,size)
+            max_front=max(len(state),max_front)
+        score=max(terminal(row,WEIGHTS) for row in state)
+        if score&gt;best:
+            best=score
+            winner=cell
+    ratio=Fraction(best,BASE)
+    if (p,q)==(143,20):
+        assert ratio.numerator**109 &lt; ratio.denominator**109 * 2**(93*n)
+    assert ratio.numerator**10000 &lt; (ratio.denominator**10000)*(1&lt;&lt;(bits*n))
+    print(&quot;strip&quot;,p,q,bits,&quot;cells&quot;,cell+1,&quot;peak&quot;,max_front,&quot;cell&quot;,winner,
+          &quot;ratio&quot;,ratio,&quot;rate&quot;,log2(ratio)/n,flush=True)
+    advance.cache_clear()
+    return ratio
+
+
+def graph(k):
+    # Ordinary actions classified by their possible target, with labels retained.
+    edges=[]
+    for source in range(k+1):
+        targets=[]
+        for digit in range((k+12)//41+1):
+            nxt=max(0,source+41*digit-12)
+            if nxt&lt;=k:
+                targets.append(nxt)
+        edges.append(targets)
+    return edges
+
+
+def pressure(k,bits):
+    edges=graph(k)
+    # Count all ordinary paths from a state by their first action.
+    v=[1]*len(edges)
+    for t in range(1,401):
+        u=[sum(v[a] for a in targets) for targets in edges]
+        if t==201:
+            assert max(v)&lt;32*min(v)
+            g=max(Fraction(a,b) for a,b in zip(u,v))
+            assert g.numerator**1000 &lt; g.denominator**1000 * (2**bits)
+            print(&#x27;K&#x27;,k,&#x27;T^200 original ratio&#x27;,log2(g),&#x27;range&#x27;,max(v)/min(v))
+        v=u
+    if k==91:
+        # Round a later positive vector to a small integer certificate.
+        w=[(x*1000000)//min(v) for x in v]
+        assert max(w)&lt;19*min(w)
+        u=[sum(w[a] for a in targets) for targets in edges]
+        assert all(x**423 &lt; y**423 * 2**335 for x,y in zip(u,w))
+        print(&#x27;K=91 improved rate &lt;=335/423, weight range &lt;19&#x27;)
+        return w
+
+
+def costs():
+    a=Fraction(1584962,10**6)
+    assert floor_alpha(10**6)==1584962
+    assert 3**41 &lt; 2**65
+    assert 3**20*2**123&gt;213**20
+    assert 3**41*2**143*20**41&gt;673**41
+    assert a/2-Fraction(790,1000)&gt;Fraction(248,10**5)
+    assert 7*a/13-Fraction(8533,10**4)&gt;Fraction(14,10**5)
+    # Additional lower bound with dispersed segments in the collision estimate.
+    assert (1-Fraction(1,10000))*7*a/13-Fraction(93,109)&gt;Fraction(14,10**5)
+    # Logarithm bounds for p&lt;=10^-5, using exp(1)&lt;11/4.
+    assert (121*100000*29301*32)**5 &lt; 2**197*16**5
+    assert (6**6)**200 &lt; (5**5)**200 * 2**781
+    assert 121*100000*29301 &lt; 16*2**35
+    assert 121*100000*9301*19 &lt; 16*2**37
+    assert Fraction(335,423)+Fraction(14+37,10**5)&lt;a/2
+    print(&#x27;scalar bounds OK&#x27;)
+
+
+
+if __name__==&quot;__main__&quot;:
+    costs()
+    for k,bits in ((42,545),(49,600),(61,670),(70,726),(82,767),(91,792)):
+        pressure(k,bits)
+    todo=TABLE[-1:] if &#x27;--short&#x27; in sys.argv else TABLE
+    for p,q,b in reversed(todo):
+        strip(p,q,b)
+```
+
+均匀相位平均的补充复算。与上述程序同目录运行，含最终严格比较。
+
+```python
+from runpy import run_path
+globals().update(run_path(&#x27;rs-strip-check.py&#x27;))
+def averaged(p,q,n):
+    f=p%q
+    def cmp(P,R):
+        u,i=P;v,j=R
+        if i==j: return u-v
+        if i&lt;j: return -cmp(R,P)
+        return 1 if u-v&gt;floor_alpha((i-j)*q) else -1
+    cuts=[]
+    for j in range(n+1):
+        for t in {0,f}:
+            k=0 if j==t==0 else 1+(floor_alpha(j*q)-t)//q
+            cuts.append((q*k+t,j))
+    cuts.sort(key=cmp_to_key(cmp)); cuts.append((q,0))
+    U=V=0
+    for c,(hs,ds) in enumerate(phase_cells(p,q,n)):
+        h=hs[0]
+        S=tuple(tuple((BASE//WEIGHTS[i])*int(j&lt;=i)
+                    for j in range(h)) for i in range(h))
+        for d,size in zip(ds,hs[1:]): S=advance(S,d,size)
+        r=max(terminal(x,WEIGHTS) for x in S)
+        u,i=cuts[c];v,j=cuts[c+1]
+        U+=(v-u)*r; V+=(i-j)*r
+    assert c+2==len(cuts)
+    assert floor_alpha(10**6)==1584962
+    T=max(U*10**6+V*q*a for a in (1584962,1584963))
+    L=10**6*q*BASE
+    advance.cache_clear()
+
+    return T,L
+
+for p,q,d,e,k in [(143,20,23,27,640),(719,100,93,109,11000)]:
+    n=1224
+    T,L=averaged(p,q,n)
+    assert T**e &lt; L**e * (1&lt;&lt;(d*n))
+    assert (Fraction(1584962,10**6)/(Fraction(13,7)+Fraction(2,k))
+            -Fraction(d,e)&gt;Fraction(14,10**5))
+    assert 3**q * 2**(p-q) &gt; (213 if q==20 else 219)**q
+    print(p,q,&#x27;OK&#x27;,flush=True)
+s=Fraction(63,64)
+a=Fraction(100010053,100000000)
+assert (a-1)*(1+s*sum((a/3)**k for k in range(1,8))) &lt; s/6561
+assert a.numerator**200000 &gt; 2**29*a.denominator**200000
+print(&#x27;prediction OK&#x27;)
+```</p>
+<h2>Limitations</h2><p class="plain">熵假设不由该研究推出。三档回撤区间各自取不交族，不能合并；指定收敛分母前缀是大回撤结论的必要限定。有限检验控制辅助状态图，并非计算真轨。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · arithmetic observations · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-subpower-drawdown-remainder-collisions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-subpower-drawdown-remainder-collisions/ ↗</a><a href="https://www.sciencedirect.com/science/article/pii/S0022314X14001218" class="">https://www.sciencedirect.com/science/article/pii/S0022314X14001218 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:08:08Z">2026-12-28T01:08:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>debcfa3d24016cc05ff72ab26e5cc2cad4a8c8cf3da39fbbe1caaf7945f83b53</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

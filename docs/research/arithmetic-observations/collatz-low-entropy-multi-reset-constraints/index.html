@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight-day prediction and joint sliding-window entropy under moving resets · Esythium</title>
+<meta name="description" content="Current 固定重置读数的每个平稳极限若满足 $h(r)\le\tau=0.00014$，则可构造同一组真实移动重置。对每个固定有限行族，完整日历奇偶、所有固定重置资料及移动行完整过去作为条件时，最小的 8 日词命中概率的平均严格大于 $1/1200000$；另一方面，原前缀的 $n=\lfloor c\lg H\rfloor$…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entropy-multi-reset-constraints/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Eight-day prediction and joint sliding-window entropy under moving resets</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:08:08Z">2026-12-28T01:08:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定重置读数的每个平稳极限若满足 $h(r)\le\tau=0.00014$，则可构造同一组真实移动重置。对每个固定有限行族，完整日历奇偶、所有固定重置资料及移动行完整过去作为条件时，最小的 8 日词命中概率的平均严格大于 $1/1200000$；另一方面，原前缀的 $n=\lfloor c\lg H\rfloor$ 长滑窗中，满足次幂行数和商位尺度预算的联合读数熵与间隔奇偶熵相差 $o(n)$，归一上极限不超过 $\tau$。两者的取极限顺序不同。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 轨道逃逸，采用前期固定重置和移动重置定义及求和收敛、相位分布、移动行时空联合均匀的输入。给定同一前缀子列，某固定重置模 3 行的每个平稳经验极限 $h(r)\le\tau$。$H$ 计前缀奇日数。具体重置、固定族资料、移动族分离条件与窗口尺度见正文。</p>
+<h2>Basis and argument</h2><p class="plain">## 3　一列真实多重置如何同时满足两类极限
+
+以下三节只需正整数逃逸及所列低熵条件，不用二次高度上界。$H$ 改计前缀奇日数。沿所讨论的这些前缀，设某一固定重置行的每个极限都满足 $h(r)\le\tau$。记 $\sigma_j=(-1)^{t_j}$，$A_{s,j}=(-1)^{t_j+\lg M_{s,j}}Q_{s,j}\bmod3$。精确关系为
+$$
+ A_{s,j}=\sigma_{j-1}-\sigma_jr_{s,j}\pmod3 .
+ \tag{D}
+$$
+
+**固定族。** 由《移动重置研究》第 6 节的 $\sum 1/x_t&lt;\infty$，对每个固定重置 $s$，$C_{s,t}=Y_t^{(s)}/x_t$ 单调增至正数 $c_s$，同时 $t_j+\lg X_j-j\alpha$ 有有限极限。因此所有固定 $s$ 的 $A_s$ 都是同一长度 2 圆周旋转的有限切分编码，边界并仍零测。任意固定有限族的联合熵率为零。用 (D) 从一行 $r_s$ 和 $A_s$ 加末端一位倒推 $\sigma$，再从 $\sigma$ 与各 $A_s$ 正推所有 $r_s$，可知
+$$
+ h(\sigma)=h(g\bmod2)=h(r_s)=h(\sigma,(A_v,r_v)_{v\in F})
+$$
+对任意非空有限固定族 $F$ 成立。故把任意多个固定模 3 行一起加入不会增加熵率。下文用 $\mathcal F$ 记双向整条 $\sigma$ 以及所有固定 $A_v,r_v$ 生成的资料。每个有限子族都满足上述界。
+
+**移动族。** 在同一前缀中略去 $o(H)$ 个初始奇日，其后取 $b$ 条已重置行，$b$ 固定。容许重置日随 $H$ 变化。只要求《移动重置研究》定理 1 的 $B_{s,j}=1/C_{s,t_j+1}$ 一致多项式上界，以及最小 $B$ 和相邻比趋于无穷。于是每个滑动联合经验极限中，移动族 $A$ 的全部时空坐标独立且均匀。**这里不预设与 $\mathcal F$ 的独立性。** 单行时只要 $s_H\to\infty$、$s_H=o(H)$、$x_{s_H}\le H^P$ 即可，由
+$$
+ C_{s,t}\le 1/x_s+\tfrac13\sum_{v\ge s}1/x_v=o_{s\to\infty}(1)
+$$
+及 $B_{s,j}\le x_s$ 得到。
+
+任意逃逸均能给出一列满足这些要求的真实重置，且可让 $B$ 只按次幂以下增长。具体取
+$$
+ u=\lfloor\sqrt H\rfloor,\quad T_u=\sum_{t\ge u}1/x_t,\quad
+ V(s)=1/c_s,\qquad L=\min\{2^{\sqrt{\lg H}},\,V(u),\,T_u^{-1/2}\}.
+$$
+$L\to\infty$。相邻 $V(s)$ 的双向比不大于 2，因为在 $s+1$ 日比较 $Y$ 时的两个值为 1 与 $1/2$ 或 2，以后共同施加正斜率、非负截距的仿射映射。对 $i=1,2,\ldots$，取首次 $V(s_i)\ge L^{1-2^{-i}}$ 的日期 $s_i\le u$，对每个固定 $i$ 有 $s_i\to\infty$。在 $t_j\ge u$ 的共同弧上，
+$$
+ V(s_i)\le B_{s_i,j}\le V(s_i)/(1-V(s_i)T_u/3)
+       =V(s_i)(1+o(1)).
+$$
+首次跨线使 $V(s_i)&lt;2L^{1-2^{-i}}$，故任意固定的前 $b$ 行最终分离。对每个 $H$ 可取首次跨线日期互异的最长初始行组，再截到 $\lfloor\lg H\rfloor$ 行，组长仍趋无穷。此选取用到了轨道尾部，只是存在性构造。它不要求未来最小值相对当前日期有幂次下界。
+
+## 4　移动行的条件限制，8 日词连同完整过去仍不能排除
+
+取上述任一有限移动族的联合平稳极限。记 $R_j=(r_{s_i,j})_{i=1}^b$，此处 $R$ 只记模 3 行向量。令 $\mathcal P=\mathcal F\vee\sigma(R_j:j&lt;0)$，式中后一 $\sigma(\cdot)$ 表示生成的事件族。则
+$$
+ H(R_0\mid\mathcal P)\ \ge\ b\alpha-\tau .
+ \tag{E}
+$$
+事实上，对来自 $\mathcal F$ 的固定有限行过程 $V$ 含日历，任意固定 $k,l$ 有
+$$
+ nb\alpha-H(V_{1-k:n+k})
+ \le H(A_{1:n}\mid V_{1-k:n+k})
+ \le lb\alpha+(n-l)H(A_0\mid A_{-l:-1},V_{-k:k}).
+$$
+左边用移动 $A$ 联合均匀，右边用链式法则。先令 $n\to\infty$，再让 $k,l$ 及有限行族增加至全部，有限字母条件熵对递增条件族连续。给定 $\mathcal F$ 时 (D) 在每个位置都是逐行双射，故得 (E)。若 $\tau=0$，移动族在极限中就与整个 $\mathcal F$ 独立且时空独立均匀，适用于每一条符合条件的移动行。
+
+**可检验的低熵必要条件。** 当 $\tau=0.00014$ 时，
+$$
+ \mathbb E\left[\min_{\substack{1\le i\le b\\ w\in\{0,1,2\}^8}}
+   \Pr(R_{i,0:7}=w\mid\mathcal P)\right]&gt;\frac1{1200000}.
+ \tag{F}
+$$
+故可凭全部固定行、整份日历奇偶以及所有移动行的过去选最难命中的一行和一个 8 日词，仍有正的平均命中下界。每个具体的 8 日词在每行的无条件概率也满足下界。若只问原前缀内的频率，对任意固定 $b$，可沿频率下极限提取联合极限。以下证明给出的严格裕量不依赖极限，故原前缀下频率也有同一下界。条件式仅在平稳极限内使用，任意有限表上允许把日期本身当作条件会破坏该解释。
+
+**证明。** 在每个起日用上述规则平移后选号，平手按确定顺序处理。记 $I_i$ 为从 $i$ 日开始连续 8 日命中所选词的指示，$p=\mathbb E I_i$。令 $P$ 为实际律，$Q$ 保留相同的 $\mathcal P$ 边缘，未来 $0,1,\ldots$ 的全部移动坐标改用独立均匀三元位。重放规则时，只读取同一份 $\mathcal F$ 和当时已揭晓的过去。因 (E) 和平稳性，至第 $n+6$ 日止相对熵以位计至多 $(n+7)\tau$。
+
+在 $Q$ 下对每次命中以概率 $s=63/64$ 独立作标记。令 $p_i$ 为前 $i$ 个起日均无标记的概率，$p_i=1$ 对 $i\le0$，$b_i=p_{i-1}-p_i$。编号第 $i$ 的起日是 $i-1$。对 $i\ge1$，
+$$
+ s3^{-8}p_{i-8}\le b_i+
+ s\sum_{h=1}^{\min(7,i-1)}3^{-h}b_{i-h}.                       \tag{G}
+$$
+左边是前 $i-8$ 个起日未中标且本次中标的概率，早期条件只用本次起日以前的资料。按首次中标分类，若首次早 $h$ 日，揭晓到那次 8 日词的末端已可判断首次中标事件，也已知本次选词。本次还须命中末 $h$ 个新坐标并中标，条件概率至多 $s3^{-h}$。行号可随过去改变，剩下的 $h$ 个日期仍全新。
+
+置 $a=1.00010053$，$B=1+s\sum_{h=1}^7(a/3)^h$。整数比较给出
+$$
+ (a-1)B&lt;s3^{-8},\qquad \lg a&gt;29/200000.
+$$
+将 (G) 乘 $a^i$ 求和至 $n$，左边至少为 $s3^{-8}F_n$，其中 $F_n=\sum_{i=1}^n a^ip_i$。右边至多 $B\sum a^ib_i\le B(a+(a-1)F_n)$。故 $F_n$ 一致有界，得到
+$$
+ \mathbb E_Q 2^{-6\sum_{i=0}^{n-1}I_i}=p_n\ll a^{-n}.
+$$
+相对熵的变分下界直接用上述指数权归一化为概率密度，再用相对熵非负即得
+$$
+ (n+7)\tau\ge -6np+n\lg a-O(1).
+$$
+所以 $p\ge(\lg a-\tau)/6&gt;1/1200000$，证毕。若取可数多行联合极限，可先固定可选的前 $m$ 行，在前 $b\ge m$ 行的全部过去条件下用同一界。先令 $b\to\infty$ 再令 $m\to\infty$，条件概率鞅收敛与有界收敛把左侧的最小值推广到可数下确界，保留同一个严格裕量。
+
+## 5　同一组重置在对数长度滑窗上的联合熵
+
+仍只略去 $o(H)$ 个初始奇日。取同一条共同弧中预先重置的 $b_H\ge1$ 行，设
+$$
+ K=\max(2,b_H,\max_{i,j}B_{s_i,j})=H^{o(1)}.
+$$
+不要求各行相互分离。$n=\lfloor c\lg H\rfloor$，$c&gt;0$ 固定，在所有完整的 $n$ 日窗上等权抽首日，以 $\mathsf H_H$ 记该有限经验样本的熵。令 $e_j=g_{j-1}\bmod2$，首个无前史的位置删去。则
+$$
+ \left|\mathsf H_H(R^{[n]})-\mathsf H_H(e^{[n]})\right|=o(n),
+ \qquad
+ \limsup_H\frac{\mathsf H_H(R^{[n]})}{n}\le\tau .                 \tag{H}
+$$
+这里把全部 $b_H$ 行合成一个窗。第 3 节所构造的逐渐增长的整组行也满足假设。
+
+**证明。** 只需证带符号商位整组的 $\mathsf H_H(A^{[n]})=o(n)$。写 $b_j^*=t_j+\lg X_j=j\alpha+\beta_j$，$\beta_j$ 单调有界。记 $c_{i,j}=C_{s_i,t_j+1}$，则
+$$
+ m_{i,j}=2+\lfloor(j+1)\alpha+\beta_{j+1}+\lg c_{i,j}\rfloor,\quad
+ A_{i,j}=(-1)^{m_{i,j}}\lfloor 2^{j\alpha+\beta_j-m_{i,j}}\rfloor\bmod3 .
+$$
+$\beta_j,\beta_{j+1}$ 及所有 $\lg c_{i,j}$ 逐项非降，合计变差为 $O(1+K\lg K)$。令 $\eta=(K\lg H)^{-4}$。按这些坐标的和所在的宽 $\eta$ 的半开区间分段，段数 $O(1+(1+K\lg K)/\eta)=H^{o(1)}$。每段用首日坐标替代各日坐标，每项误差不超过 $\eta$。
+
+替代后 $A$ 是 $j\alpha\bmod 2$ 的阶梯函数，每行有 $O(K)$ 个切点。具体地，$m$ 的取整在长 2 圆周上只有常数个断点。其余每个开段内，商的实数值至多 $O(K)$，这是因为冻结的 $\beta_j\le\beta_{j+1}$ 且 $c_{i,j}\ge1/K$。每次商取整变化对应 $j\alpha+\beta_j-m=\lg d$，$d$ 为正整数。把各段的公式延到整个长 2 区间列出这些点，并把区间两端也列入，则除距切点 $O(\eta)$ 的位置外实际整组输出完全相同。每段共 $O(K^2)$ 个候选切点。
+
+将每段按 $\lfloor\sqrt H\rfloor$ 天分块，末尾短块总长 $H^{1/2+o(1)}$。整块上用《移动重置研究》第 3 节的无权区间频率界，所有坏日比例至多
+$$
+ O(K^2(\eta+H^{-1/16}))+H^{-1/2+o(1)}=o(1/\lg H).
+$$
+此处只需无理性度的某个有限指数所给的幂次节省。故含有坏日或跨段的 $n$ 窗比例 $o(1)$。其余窗给定段号后只须按首相位的 $O(nK^2)$ 个切点划分，覆盖各日切点的平移，故一共 $H^{o(1)}$ 个字。所有坏窗也至多有 $H$ 个不同起点。先记好坏再算熵得 $\mathsf H_H(A^{[n]})=o(\lg H)$。
+
+由 (D)，给 $A$、$e$ 与一枚初始日历位，可求整个 $R$ 块。给 $R$、$A$ 与一枚末端日历位，可从任意一行恢复 $e$ 块。故熵差至多 $\mathsf H_H(A^{[n]})+1$。最后对任一趋于上极限的子列再取 $e$ 与固定重置的平稳联合极限。对固定 $l$，把 $n$ 窗切成长度 $l$ 的整块及尾块。整块的每个起点分布与全前缀 $l$ 窗的分布总变差为 $o(1)$，因偏移至多 $n=O(\lg H)$ 且共同初段长度 $o(H)$。故上极限至多为该极限过程的 $H(e_{1:l})/l$，再令 $l\to\infty$ 并用第 3 节即得 (H)。
+
+因此零熵时，原前缀中这组移动读数的对数长度字可以用 $H^{o(1)}$ 种覆盖 $1-o(1)$ 的窗。确实，对单字信息量用 Markov 不等式，阈值取 $\sqrt{(1+\mathsf H_H(R^{[n]}))\lg H}$ 即可。与此同时，取第 3 节构造的分离重置组时，每个固定行数和固定字长在联合极限中仍独立均匀。不能由后一条推出固定重置熵为正，也不能把 (F) 直接套在增长的预测记忆长度上。以上给出了低熵候选的必要条件，尚未排除全部候选。
+
+
+八日词的两个标量严格不等式可用下段完全复算。
+
+```python
+from fractions import Fraction
+s=Fraction(63,64)
+a=Fraction(100010053,100000000)
+assert (a-1)*(1+s*sum((a/3)**k for k in range(1,8))) &lt; s/6561
+assert a.numerator**200000 &gt; 2**29*a.denominator**200000
+print(&#x27;prediction OK&#x27;)
+```</p>
+<h2>Limitations</h2><p class="plain">第 3–5 节只需逃逸和所述低熵条件，不用二次高度上界。条件式在平稳极限中使用，固定长度分布的均匀性不能与增长字长的有限样本熵率交换。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · arithmetic observations · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/ ↗</a><a href="https://www.sciencedirect.com/science/article/pii/S0022314X14001218" class="">https://www.sciencedirect.com/science/article/pii/S0022314X14001218 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:08:08Z">2026-12-28T01:08:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b1e4ae911c466be5037dc71ea5b867bc6a48b5ea664e77076f9640a9fce815e9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

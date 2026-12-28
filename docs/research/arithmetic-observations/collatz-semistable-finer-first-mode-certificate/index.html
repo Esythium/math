@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refined first Fourier mode certificate on 10656 cells · Esythium</title>
+<meta name="description" content="Current \[
+                    \boxed{0.001262&lt;|M_1|&lt;0.001378.}                       \tag{F1}
+\]
+本稿给出两层核验。保留原先全部宽预算即有 $0.00118&lt;|M_1|&lt;0.00145$。较窄的 (F1) 使用逐分量日志、实际峰值和投影均…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-finer-first-mode-certificate/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Refined first Fourier mode certificate on 10656 cells</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:08:08Z">2026-12-28T01:08:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">\[
+                    \boxed{0.001262&lt;|M_1|&lt;0.001378.}                       \tag{F1}
+\]
+本稿给出两层核验。保留原先全部宽预算即有 $0.00118&lt;|M_1|&lt;0.00145$。较窄的 (F1) 使用逐分量日志、实际峰值和投影均值的新界。两层都只用第二轮自身的残差。两轮读数的接近程度没有用于控制误差。</p>
+<h2>Assumptions</h2><p class="plain">既有相位子列极限定理、整簇分摊公式 (S1)、固定高度区间 (A1)–(A3)。数值证书假定 IEEE754 binary64 最近舍入、保留次正规数、标准四则与平方根、二幂精确缩放、严格浮点执行、不作快速重排；全程输出阈值满足附录断言。计算机辅助证明依赖这些明确算术条件。 保留同一概率归约、连续残差证明及严格浮点条件。第二轮参数为 4096 6561 -1 560 -54 36 -43 26 48。主程序执行已有，本次数学核验读取其数值结果并以有理数控制误差。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　整数范围与分辨率
+
+源程序沿用前期证书附录。复算附录另核对 UTF-8/LF 归一化后的源程序摘要。
+原网格的两个分母为 $2048,2187$，此次为 $4096,6561$。新网格是后两者各自等分点的并集，有 $10656$ 个格，公分母 $D_0=26873856$。最短、最长格宽分别为 $1/D_0$ 和 $4096/D_0=1/6561$。中央切点分母为 $36D_0=967458816$，右侧输入坐标分母为 $72D_0=1934917632$。程序以 32 位有符号整数存 $D_0$、原网格端点及各索引，均在范围内。中央换元中 $3(z+pD)$ 等量可超过 $2^{31}-1$，代码的 $z,D$ 与相应乘法为 64 位有符号整数，$D=36D_0$。切点、取模前的中间量及宽度分子均小于 $10D&lt;2^{53}$。时钟的整数部另按 $3^{|i|}$ 的位长复核了 $|i|\le562$，两个方向的转置各核对 100942 条内部边。
+
+| 映射参数 $(b,c)$ | 总段数 | 单格最多段数 |
+|---|---:|---:|
+| $(2,3)$ | 27872 | 4 |
+| $(4,3)$ | 25824 | 4 |
+| $(3,2)$ | 16938 | 3 |
+| $(3,4)$ | 29502 | 5 |
+
+脚本核验一般映射每个逆像切点在表中、每段两端的输入格号一致，并核对按输出格及输入格汇总的长度。中央切分为 111464 个区间，分别对两个提升使用这些区间。左侧八支及右侧九支各自的每格分段数均至多 4。给定原格端点分子的差 $\Delta$，对应的每支长度分子和精确等于 $36\Delta$ 或 $72\Delta$。八行日志均为 `max_squared=1 max_pieces=5`，平方峰值按 10 位有效数字打印，故包含平方加法的误差后，存储的原表和转置表元素模均小于 $1.001$。这里无须断言精确峰值等于 1。
+
+将原算术核验的 4234 格换成 10656 格，所有非负平方和到开方的相对误差路径仍可取 12000 步，$\gamma_{12000}&lt;1.34\cdot10^{-12}$，其中 $u=2^{-53}$，$\gamma_n=nu/(1-nu)$。代码的 $1.000001$ 足够。任一正段宽至少 $1/(36D_0)$，结合层号下界 $-54$，涉及小量的正数倒数仍小于 $10^{30}$。原核验的下溢处理不变。层数不变，整个非负误差表仍可用 $\gamma_{10^6}&lt;1.2\cdot10^{-10}$，故最后的 $1.00001$ 放大也足够。下文对程序已计入各行的 $2\cdot10^{-10}$、中央的 $10^{-9}$ 以及各行范数的 $10^{-12}$ 预留都予以保留。
+
+## 2　只收紧原表的均值界
+
+设 $\kappa=1/8-i$，$E(A)=\exp(-\kappa A)$，$\Phi(A)=\int_0^1 E(tA)\,dt$。为核查已打印的对偶修正，需控制的是原表输入按实际存储值固定后，重新算一格条件均值的误差。
+
+**核系数。** 仍按前次的 Horner 误差界。$m=8,22$ 时，指数和积分核的截尾误差上界分别为 $|z|^{m+1}/(m+1)!$ 与 $|z|^m/(m+1)!$，均小于 $4\cdot10^{-22}$。每次更新的局部舍入至多 $25u$，按 $|z|\le1.008$ 回传，总误差小于 $69u$，已含截尾。
+
+整步指数表可用更紧的几何界。设 $a_j$ 为第 $j$ 项对精确 $E(j)$ 的绝对误差。步长模小于 $.883$，步长本身的误差小于 $69u$，每次复乘舍入至多 $4u$ 乘两因子的模。因此
+\[
+ a_0=0,\qquad a_j\le .884 a_{j-1}+75u\,(.884)^{j-1}.
+\]
+事实上可将带舍入的复乘写成上一步存储值乘以一个距精确步长至多 $75u$ 的数，若上一步为零则乘积也为零。此表的非零模远大于下溢阈值。于是 $a_j\le75u\,j(.884)^{j-1}&lt;255u$，脚本逐个整数检验到 320。再乘小数部分的指数核至多新增 $75u$。输入 $A\ge320$ 时直接舍去指数所损失的 $e^{-40}$ 更小。
+
+对 $A\ge1$，由 $(1-E)/(\kappa A)$ 求积分核的额外舍入仍小于 $40u$，指数误差不放大。几何参数相对误差 $12u$ 通过 $|AE&#x27;(A)|,|A\Phi&#x27;(A)|&lt;3$ 至多产生 $37u$ 绝对误差。于是两种核均可取
+\[
+                 (255+75+40+37)u&lt;5\cdot10^{-14}.                           \tag{F2}
+\]
+
+**条件平均。** 沿用程序 `Map::apply` 的记号。在各段上，$\sum_j|\Delta m_j|\le5.1\cdot10^{-14}$，$|\Delta e|,|\Delta id|\le1.01\cdot10^{-13}$。前者含均匀权，后者是两个模不超过 1 的精确核的乘积。$z$ 由至多四项组成，$bv$ 为本表邻层值乘 $1-p$。分别有
+\[
+ |\Delta z|\le 1.001p(5.1\cdot10^{-14}+20u),\qquad
+ |\Delta bv|\le 1.001(1-p)u .
+\]
+精确段平均 $h=z\,e+bv\,id$ 还满足 $|z|+|bv|\le1.001$。代入并加入两次复乘和一次复加，段平均绝对误差小于 $1.60\cdot10^{-13}$。
+
+把第一段的浮点平均当作任意固定参考，精确格平均仍等于参考值加各段偏差的加权平均。偏差的模小于 $2.01$，归一化权重的精确和为 1。每格最多 5 段，连同相对段长的舍入、减参考、乘权及加回参考，合计误差小于
+\[
+ 1.60\cdot10^{-13}+2.01\gamma_{12}+10u&lt;2\cdot10^{-13}.
+\]
+原表步进没有中央外加源。因此，对原表残差 $R$ 可取
+\[
+                  \|\Pi R_{i,h}\|_2\le 2\cdot10^{-13}.                     \tag{F3}
+\]
+该式只用于主稿 (7) 中的 $\langle g,R\rangle$。未据此收紧未投影的 $\|R\|_2$ 或转置源误差。后两项仍由原程序中较大的逐行预留覆盖。
+
+## 3　最终积分和八点读数
+
+中央段平均是三个模至多 1 的核之积再乘精确 $D\le1$。由 (F2)，误差小于 $1.55\cdot10^{-13}$。乘另一侧存储值并汇总为格平均，单支至多 4 段、对 8 支或 9 支平均，权重非负且精确归一。计入再乘左表值的舍入，按格加权求和之前的误差可用 $2\cdot10^{-13}$。精确双线性被积量的模小于 $1.001^2&lt;1.003$。按格累加计 10700 步，跨 $70\cdot48$ 对根层、间隔累加计 3370 步，间隔权和小于 1。每条射线中央积分提取总误差不超过
+\[
+ 70\left(2\cdot10^{-13}+1.003\gamma_{10700}+1.003\gamma_{3370}\right)
+ &lt;1.4\cdot10^{-10}.
+\]
+补偿项分子精确。各角补偿后模小于 86，按 8 个近似单位根加权平均，再算模、打印及从逐角十进制读数重组，额外舍入小于 $10^{-11}$。统一留 $3\cdot10^{-10}$。
+
+对逐角打印值，脚本将 $1/\sqrt2$ 夹在相距 $10^{-36}$ 的两个有理数间。用两个端点分别计算实虚线性式，得到八点和的模
+\[
+ 1.87708044\cdot10^{-5}&lt;|T_{\rm tab}|&lt;1.87708045\cdot10^{-5}.
+\]
+末行直接打印的模也在此区间内。这里的 $T_{\rm tab}$ 是表值提取量，尚未附加连续方程的残差。
+
+## 4　从逐角分量重新合成误差
+
+先保留全部原预算。末行报告的 $1.5465902\cdot10^{-6}$ 已含程序的对偶修正。再留 $4\cdot10^{-8}$ 截断、$7\cdot10^{-8}$ 混叠、$10^{-7}$ 提取及 $10^{-9}$ 显示，配合原首频系数界 $(.0142,.0143)$，即得 $0.00118&lt;|M_1|&lt;0.00145$。
+
+下面直接用日志中单独打印的 $B,P,X$ 与转置表范数和 $G$ 重组误差。逐角平均为
+
+| 分量 | 平均读数 | 打印绝对误差上界 |
+|---|---:|---:|
+| $B$ | $8.68601125\cdot10^{-8}$ | $5\cdot10^{-14}$ |
+| $P$ | $7.0290775\cdot10^{-8}$ | $5\cdot10^{-14}$ |
+| $X$ | $6.00734625\cdot10^{-7}$ | $5\cdot10^{-13}$ |
+| $G$ | $3943.44625$ | $.005$ |
+
+`mid` 已在 $B,P$ 内。第 326 行原先以 $2\cdot10^{-10}G$ 控制投影均值误差，该项只在最后求和时出现。原表、转置表、交叉项、范数都不依赖最后这一次乘法。故可以把 (F3) 用在此位置，保留已算出的 $B,P,X,G$ 及其中的全部局部余量。将表中平均读数记为加横线的量，六位有效数字的最坏打印误差逐项向上加，得到
+\[
+ \begin{aligned}
+ E_{\rm res}
+ &amp;\le1.00001\left(\bar B+\bar P+\bar X+6\cdot10^{-13}
+        +2\cdot10^{-13}(\bar G+.005)\right)\\
+ &amp;=7.586823894980275\cdot10^{-7}.
+ \end{aligned}
+\]
+计算时没有从总误差中减去一个另行打印的近似量。单是交叉项就约占新残差的 79%，进一步精化单步舍入界的收益有限。
+
+解析截断沿用原算术核验第 6 节。参数层号、两侧天数和中央间隔上限均未更改。脚本以 $1.414213&lt;\sqrt2&lt;1.415$、$\alpha_o&lt;.9473$ 复算六项之和，小于 $2.1\cdot10^{-10}$。首频系数模、混叠仍按主稿 (1)，脚本用 Machin 恒等式、反正切与 $\log 2$ 的级数界及指数交错级数给出
+\[
+ .01422097&lt;c_1&lt;.01422098,\qquad c_9&lt;6.423\cdot10^{-8}.
+\]
+相隔 8 阶的正频项比小于 $.000122$，负频从 $-7$ 起首项小于 $10^{-80}$ 且比值更小。故混叠小于 $6.43\cdot10^{-8}$。所有误差相加，含最终积分与显示，
+\[
+ E_{\rm res}+2.1\cdot10^{-10}+6.43\cdot10^{-8}+3\cdot10^{-10}
+ \le8.234923894980275\cdot10^{-7}&lt;8.235\cdot10^{-7}.
+\]
+将 $|T_{\rm tab}|$ 的下端减去这一上界后除以 $.01422098$，上端加上这一上界后除以 $.01422097$，即得 (F1)。
+
+脚本核对输入摘要、整数分段、时钟、转置索引、若干标量不等式和最后提取。结果仍依赖已完成的主程序执行、原总和模型与连续残差证明，以及 IEEE 754 binary64、最近舍入、保留次正规数和严格浮点编译假设。未形式化核验主程序或机器环境。
+
+八角数值表（复算数据，统一十进制打印精度）
+
+| angle | peak squared | pieces | Re WP | Im WP | B | P | X | mid | total | G |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1 | 5 | -1.227109230650642 | 0.6955869266178273 | 8.6821e-08 | 7.01256e-08 | 6.05124e-07 | 4.03097e-08 | 1.56535e-06 | 4016.3 |
+| 1 | 1 | 5 | -1.227111530977083 | 0.6956011569786805 | 8.69395e-08 | 7.01931e-08 | 6.01143e-07 | 4.04404e-08 | 1.55737e-06 | 3995.38 |
+| 2 | 1 | 5 | -1.227123254552009 | 0.6956095625926088 | 8.70075e-08 | 7.03032e-08 | 5.99757e-07 | 4.05238e-08 | 1.55199e-06 | 3974.51 |
+| 3 | 1 | 5 | -1.22713745882027 | 0.6956071823312964 | 8.69932e-08 | 7.03915e-08 | 5.99549e-07 | 4.05136e-08 | 1.54769e-06 | 3953.69 |
+| 4 | 1 | 5 | -1.227145785260426 | 0.6955954832434718 | 8.68829e-08 | 7.04274e-08 | 5.99657e-07 | 4.03848e-08 | 1.54357e-06 | 3932.93 |
+| 5 | 1 | 5 | -1.227143427868674 | 0.6955813590579724 | 8.67475e-08 | 7.03896e-08 | 5.99541e-07 | 4.02132e-08 | 1.53914e-06 | 3912.22 |
+| 6 | 1 | 5 | -1.227131810630604 | 0.6955730099523996 | 8.67128e-08 | 7.02922e-08 | 5.99646e-07 | 4.01447e-08 | 1.53498e-06 | 3891.57 |
+| 7 | 1 | 5 | -1.227117662689048 | 0.6955752844303772 | 8.67765e-08 | 7.02036e-08 | 6.0146e-07 | 4.01942e-08 | 1.53265e-06 | 3870.97 |
+
+复算代码。将公开前期证书的 C++ 源码保存为 transfer.cpp，保留断言。此代码直接采用上表数值，并校验标准化源摘要、离散格、算术尾及最后不等式。
+
+```python
+from bisect import bisect_right
+from decimal import Decimal, getcontext
+from fractions import Fraction as Q
+from hashlib import sha256
+from math import factorial
+from pathlib import Path
+import re
+
+if not __debug__:
+    raise RuntimeError(&quot;Do not disable assertions&quot;)
+base = Path(__file__).resolve().parent
+getcontext().prec = 35
+A, B = 4096, 6561
+D = A * B
+N = A + B - 1
+eps = Q(1, 2**53)
+def decimal(x):
+    return Decimal(x.numerator) / Decimal(x.denominator)
+def gamma(n):
+    return n*eps / (1-n*eps)
+
+def read_input(name, digest):
+    raw = (base/name).read_text(encoding=&quot;utf-8-sig&quot;)
+    actual = sha256(raw.encode()).hexdigest()
+    print(name, &quot;SHA256(UTF8/LF)&quot;, actual)
+    assert actual == digest
+    return raw
+
+def clocks_and_edges(src):
+    roots = re.search(r&quot;roots\[8\]=\{(.*?)\}&quot;, src)[1].split(&quot;,&quot;)
+    assert len(roots)==8
+    for j,h in enumerate(roots):
+        x=Q(float.fromhex(h))
+        assert (x-eps)**8 &lt; 2**j &lt; (x+eps)**8
+    def index(i):
+        v = 1584962501*i+10**12
+        assert 0 &lt;= v &lt; 2**63
+        return v//10**9-1000
+    for i in range(-562,563):
+        n=(3**abs(i)).bit_length()
+        assert index(i)==(n-1 if i&gt;=0 else -n)
+    def edges(sign, step):
+        for i in range(560):
+            idx=i+1 if sign&gt;0 else -i-2
+            if step&lt;0:
+                idx-=sign
+            d=1 if step&lt;0 and i==0 else index(idx+1)-index(idx)
+            assert d in (1,2)
+            ori=sign*step
+            b,c=(1&lt;&lt;d,3) if ori==1 else (3,1&lt;&lt;d)
+            for h in range(-54,37):
+                t=h+ori*(d-1)
+                if -54&lt;=t&lt;=36 and 0&lt;=i+step&lt;560:
+                    power=h+d-1 if ori&gt;0 else h
+                    if step&gt;0:
+                        yield i,h,i+step,t,b,c,power
+                    else:
+                        yield i+step,t,i,h,c,b,power
+                t=h-ori
+                if -54&lt;=t&lt;=36:
+                    if step&gt;0:
+                        yield i,h,i,t,0,0,min(t,h)
+                    else:
+                        yield i,t,i,h,0,0,min(t,h)
+    for sign in (1,-1):
+        e=set(edges(sign,1))
+        assert e==set(edges(sign,-1)) and len(e)==100942
+    print(&quot;8 roots, integer clocks and transposed internal edges OK&quot;)
+
+def grid():
+    assert D==26873856 and N==10656
+    assert 36*D*10 &lt; 2**53 and 2*36*D &lt; 2**31
+    ends=sorted(set(range(0,D+1,B))|set(range(0,D+1,A)))
+    assert len(ends)==N+1
+    lengths=[y-x for x,y in zip(ends,ends[1:])]
+    assert min(lengths)==1 and max(lengths)==4096
+    def idx(t):
+        i=bisect_right(ends,t)-1
+        assert 0&lt;=i&lt;N
+        return i
+    print(&quot;cells&quot;,N,&quot;den&quot;,D,&quot;min/max width numerator&quot;,min(lengths),max(lengths))
+    for b,c in ((2,3),(4,3),(3,2),(3,4)):
+        den=c*D
+        cuts={s*c for s in ends}
+        cuts.update(b*(k*D+s)%den for s in ends for k in range(c))
+        for j in range(b):
+            for k in range(c):
+                for s in ends:
+                    x=b*(k*D+s)-j*den
+                    if 0&lt;=x&lt;=den:
+                        assert x in cuts
+        r=sorted(cuts)
+        count=[0]*N
+        outlen=[0]*N
+        inlen=[0]*N
+        for x,y in zip(r,r[1:]):
+            i=idx(x//c)
+            assert i==idx((y-1)//c)
+            count[i]+=1
+            outlen[i]+=y-x
+            for j in range(b):
+                l=x+j*den
+                h=y-1+j*den
+                assert l//(b*D)==h//(b*D)
+                cell=idx((l%(b*D))//b)
+                assert cell==idx((h%(b*D))//b)
+                inlen[cell]+=y-x
+        assert outlen==[c*w for w in lengths]
+        assert inlen==[b*c*w for w in lengths]
+        assert max(count)&lt;=5
+        print(&quot;map&quot;,b,c,&quot;pieces&quot;,len(r)-1,&quot;max split&quot;,max(count))
+    U=36*D
+    cuts={U*j//6 for j in range(7)}
+    cuts.update(9*(j*D+x) for j in range(4) for x in ends)
+    cuts.update(4*(2*x+j*D)%U for j in range(9) for x in ends)
+    r=sorted(cuts)
+    L,R=[0]*(8*N),[0]*(9*N)
+    CL,CR=L.copy(),R.copy()
+    def locate(z,p):
+        l=4*z
+        v=3*z%U
+        t=3*(v+p*U)
+        i=idx((l%U)//36)*8+2*(l//U)+p
+        j=idx((t%(2*U))//72)*9+3*(3*z//U)+t//(2*U)
+        return i,j,2*z//U,2*v//U,3*z//U
+    for x,y in zip(r,r[1:]):
+        for p in range(2):
+            item=locate(x,p)
+            assert item==locate(y-1,p)
+            i,j=item[:2]
+            L[i]+=4*(y-x)
+            R[j]+=9*(y-x)
+            CL[i]+=1
+            CR[j]+=1
+    assert L==[36*w for w in lengths for _ in range(8)]
+    assert R==[72*w for w in lengths for _ in range(9)]
+    assert max(CL)&lt;=5 and max(CR)&lt;=5
+    print(&quot;central pieces&quot;,len(r)-1,&quot;max splits&quot;,max(CL),max(CR))
+    print(&quot;central denominators&quot;,U,2*U)
+
+def scalar_checks():
+    for m,x in [(8,Q(&quot;.01008&quot;)),(22,Q(&quot;1.008&quot;))]:
+        assert max(x**m,x**(m+1))/factorial(m+1)&lt;Q(&quot;4e-22&quot;)
+    assert max(k*Q(&quot;.884&quot;)**(k-1) for k in range(1,321))&lt;Q(&quot;3.4&quot;)
+    assert (255+75+40+37)*eps &lt; Q(&quot;5e-14&quot;)
+    assert gamma(12000)&lt;Q(&quot;1.34e-12&quot;)
+    assert Q(&quot;1.001&quot;)**2*(1-3*eps)&gt;1+Q(&quot;1e-9&quot;)
+    assert Q(&quot;1.60e-13&quot;)+Q(&quot;2.01&quot;)*gamma(12)+10*eps&lt;Q(&quot;2e-13&quot;)
+    extraction=70*(Q(&quot;2e-13&quot;)+Q(&quot;1.003&quot;)*gamma(10700)+Q(&quot;1.003&quot;)*gamma(3370))
+    assert extraction&lt;Q(&quot;1.4e-10&quot;)
+    assert gamma(10**6)&lt;Q(&quot;1.2e-10&quot;)
+    print(&quot;primal mean allowance 2e-13; terminal extraction allowance 3e-10&quot;)
+    a=Q(&quot;.9473&quot;)
+    r=Q(&quot;1.414213&quot;)
+    assert r*r&lt;2 and Q(&quot;1.415&quot;)**2&gt;2 and (a*(2*r-1))**2&gt;3
+    low=601*Q(1,2**42)+4*a**301/((1-a)*2**21*r*(1-1/r))
+    days=2*Q(&quot;1.415&quot;)*a**561/(1-a)*4/(1-1/r)
+    high=Q(128,3*4**27)
+    inner_low=Q(10*562*90,2**55)
+    inner_high=Q(2*54*8,4**37)
+    extra=Q(70,2**48)
+    tail=low+days+high+inner_low+inner_high+extra
+    assert tail&lt;Q(&quot;2.1e-10&quot;)
+    print(&quot;tail bound&quot;,decimal(tail))
+    # The wider direct tail bound in 连续 Mellin 研究.
+    a=Q(&quot;.948&quot;)
+    wide=2*Q(&quot;1.415&quot;)*a**560/(1-a)*Q(&quot;2.1&quot;)*Q(&quot;8.3&quot;)
+    wide+=Q(1,2**25)+Q(&quot;2.1&quot;)*2244/2**43+Q(54,2**36)
+    wide+=70*Q(&quot;2.1&quot;)*16*562/2**54+extra
+    assert wide&lt;Q(&quot;4e-8&quot;)
+    def atan(x,n):
+        return sum((-1)**j*x**(2*j+1)/(2*j+1) for j in range(n))
+    def pi(n,m):
+        return 16*atan(Q(1,5),n)-4*atan(Q(1,239),m)
+    pi0,pi1=Q(&quot;3.141592653589793238&quot;),Q(&quot;3.141592653589793239&quot;)
+    assert pi0&lt;pi(16,17)&lt;pi(17,16)&lt;pi1
+    l0,l1=Q(&quot;.693147180559945309&quot;),Q(&quot;.693147180559945310&quot;)
+    s=2*sum(Q(1,3)**(2*j+1)/(2*j+1) for j in range(22))
+    assert l0&lt;s&lt;s+2*Q(1,3)**45/45/(1-Q(1,9))&lt;l1
+    a0,a1=atan(Q(1,8),12),atan(Q(1,8),13)
+    w0,w1=2*pi0/l1,2*pi1/l0
+    def negexp(x,n):
+        assert 0&lt;x&lt;16
+        s=sum((-x/16)**j/factorial(j) for j in range(n+1))
+        assert s&gt;0
+        return s**16
+    assert sum(Q(1,factorial(j)) for j in range(8))&gt;Q(&quot;2.718&quot;)
+    assert 2*pi0*w0&gt;56 and Q(&quot;2.718&quot;)**56&gt;10**20
+    def bounds(j):
+        v0,v1=j*w0,j*w1
+        low=2*pi0*negexp(v1*a1,19)**2/(9*l1**2*v1*(1+v1*v1))
+        high=2*pi1*negexp(v0*a0,18)**2/(9*l0**2*v0*(1+v0*v0)*(1-Q(&quot;1e-20&quot;)))
+        return low,high
+    low,high=bounds(1)
+    assert Q(&quot;.01422097&quot;)**2&lt;low&lt;=high&lt;Q(&quot;.01422098&quot;)**2
+    assert bounds(9)[1]&lt;Q(&quot;6.423e-8&quot;)**2
+    assert negexp(8*w0*a0,18)&lt;Q(&quot;.000122&quot;)
+    assert 7*w0*(pi0-a1)&gt;191 and Q(&quot;2.718&quot;)**191&gt;10**80
+    assert (Q(&quot;6.423e-8&quot;)+Q(&quot;1e-80&quot;))/(1-Q(&quot;.000122&quot;))&lt;Q(&quot;6.43e-8&quot;)
+    print(&quot;0.01422097 &lt; c_1 &lt; 0.01422098; alias bound 6.43e-8&quot;)
+
+def output():
+    rows=[]
+    data=[(&#x27;1&#x27;, &#x27;5&#x27;, &#x27;0&#x27;, &#x27;-1.227109230650642&#x27;, &#x27;0.6955869266178273&#x27;, &#x27;8.6821e-08&#x27;, &#x27;7.01256e-08&#x27;, &#x27;6.05124e-07&#x27;, &#x27;4.03097e-08&#x27;, &#x27;1.56535e-06&#x27;, &#x27;4016.3&#x27;), (&#x27;1&#x27;, &#x27;5&#x27;, &#x27;1&#x27;, &#x27;-1.227111530977083&#x27;, &#x27;0.6956011569786805&#x27;, &#x27;8.69395e-08&#x27;, &#x27;7.01931e-08&#x27;, &#x27;6.01143e-07&#x27;, &#x27;4.04404e-08&#x27;, &#x27;1.55737e-06&#x27;, &#x27;3995.38&#x27;), (&#x27;1&#x27;, &#x27;5&#x27;, &#x27;2&#x27;, &#x27;-1.227123254552009&#x27;, &#x27;0.6956095625926088&#x27;, &#x27;8.70075e-08&#x27;, &#x27;7.03032e-08&#x27;, &#x27;5.99757e-07&#x27;, &#x27;4.05238e-08&#x27;, &#x27;1.55199e-06&#x27;, &#x27;3974.51&#x27;), (&#x27;1&#x27;, &#x27;5&#x27;, &#x27;3&#x27;, &#x27;-1.22713745882027&#x27;, &#x27;0.6956071823312964&#x27;, &#x27;8.69932e-08&#x27;, &#x27;7.03915e-08&#x27;, &#x27;5.99549e-07&#x27;, &#x27;4.05136e-08&#x27;, &#x27;1.54769e-06&#x27;, &#x27;3953.69&#x27;), (&#x27;1&#x27;, &#x27;5&#x27;, &#x27;4&#x27;, &#x27;-1.227145785260426&#x27;, &#x27;0.6955954832434718&#x27;, &#x27;8.68829e-08&#x27;, &#x27;7.04274e-08&#x27;, &#x27;5.99657e-07&#x27;, &#x27;4.03848e-08&#x27;, &#x27;1.54357e-06&#x27;, &#x27;3932.93&#x27;), (&#x27;1&#x27;, &#x27;5&#x27;, &#x27;5&#x27;, &#x27;-1.227143427868674&#x27;, &#x27;0.6955813590579724&#x27;, &#x27;8.67475e-08&#x27;, &#x27;7.03896e-08&#x27;, &#x27;5.99541e-07&#x27;, &#x27;4.02132e-08&#x27;, &#x27;1.53914e-06&#x27;, &#x27;3912.22&#x27;), (&#x27;1&#x27;, &#x27;5&#x27;, &#x27;6&#x27;, &#x27;-1.227131810630604&#x27;, &#x27;0.6955730099523996&#x27;, &#x27;8.67128e-08&#x27;, &#x27;7.02922e-08&#x27;, &#x27;5.99646e-07&#x27;, &#x27;4.01447e-08&#x27;, &#x27;1.53498e-06&#x27;, &#x27;3891.57&#x27;), (&#x27;1&#x27;, &#x27;5&#x27;, &#x27;7&#x27;, &#x27;-1.227117662689048&#x27;, &#x27;0.6955752844303772&#x27;, &#x27;8.67765e-08&#x27;, &#x27;7.02036e-08&#x27;, &#x27;6.0146e-07&#x27;, &#x27;4.01942e-08&#x27;, &#x27;1.53265e-06&#x27;, &#x27;3870.97&#x27;)]
+    for i,row in enumerate(data):
+        mag,cnt,idx,x,y,b,p,c,mid,e,g=map(Q,row)
+        assert (mag,cnt,idx)==(1,5,i) and 0&lt;mid&lt;b+p
+        assert 0&lt;b&lt;Q(&quot;9e-8&quot;) and 0&lt;p&lt;Q(&quot;8e-8&quot;) and 0&lt;c&lt;Q(&quot;7e-7&quot;)
+        assert 3800&lt;g&lt;4100 and Q(&quot;1e-6&quot;)&lt;e&lt;Q(&quot;2e-6&quot;)
+        reconstructed=Q(&quot;1.00001&quot;)*(b+p+c+Q(&quot;2e-10&quot;)*g)
+        assert abs(e-reconstructed)&lt;Q(&quot;6.61e-12&quot;)
+        rows.append((x,y,b,p,c,e,g))
+    x0,y0,n0,e0=map(Q,(&#x27;1.82767753743318e-05&#x27;, &#x27;-4.27815150173816e-06&#x27;, &#x27;1.87708044141855e-05&#x27;, &#x27;1.5465902e-06&#x27;))
+    q=Q(&quot;.707106781186547524400844362104849039&quot;)
+    assert q*q&lt;Q(1,2)&lt;(q+Q(&quot;1e-36&quot;))**2
+    nlo=Q(&quot;1.87708044e-5&quot;)
+    nhi=Q(&quot;1.87708045e-5&quot;)
+    X,Y=[],[]
+    for r in (q,q+Q(&quot;1e-36&quot;)):
+        wt=[(1,0),(r,-r),(0,-1),(-r,-r),(-1,0),(-r,r),(0,1),(r,r)]
+        X.append(sum(u*row[0]-v*row[1] for (u,v),row in zip(wt,rows))/8)
+        Y.append(sum(v*row[0]+u*row[1] for (u,v),row in zip(wt,rows))/8)
+    for x in X:
+        for y in Y:
+            assert abs(x-x0)&lt;Q(&quot;1e-14&quot;) and abs(y-y0)&lt;Q(&quot;1e-14&quot;)
+            assert nlo**2&lt;x*x+y*y&lt;nhi**2
+            assert (n0-Q(&quot;2e-14&quot;))**2&lt;x*x+y*y&lt;(n0+Q(&quot;2e-14&quot;))**2
+    assert nlo&lt;n0&lt;nhi
+    avg=lambda i:sum(row[i] for row in rows)/8
+    b,p,c,e,g=map(avg,range(2,7))
+    assert abs(e0-e)&lt;Q(&quot;5.1e-12&quot;)
+    print(&quot;DFT from angle rows&quot;,decimal(X[0]),decimal(Y[0]))
+    print(&quot;modulus from angle rows&quot;,decimal(X[0]**2+Y[0]**2).sqrt())
+    print(&quot;mean B, P, X, total, dual&quot;,*[decimal(t) for t in (b,p,c,e,g)])
+    # Retain the original full residual, and all wider allowances.
+    wide=e0+Q(&quot;4e-8&quot;)+Q(&quot;7e-8&quot;)+Q(&quot;1e-7&quot;)+Q(&quot;1e-9&quot;)
+    lo,hi=(nlo-wide)/Q(&quot;.0143&quot;),(nhi+wide)/Q(&quot;.0142&quot;)
+    print(&quot;unchanged wider assumptions:&quot;,decimal(lo),decimal(hi))
+    assert Q(&quot;.00118&quot;)&lt;lo&lt;hi&lt;Q(&quot;.00145&quot;)
+    # Use components; do not subtract displayed values from the total.
+    components=b+p+c+Q(&quot;6e-13&quot;)
+    dual=g+Q(&quot;.005&quot;)
+    err=Q(&quot;1.00001&quot;)*(components+Q(&quot;2e-13&quot;)*dual)
+    final=err+Q(&quot;6.43e-8&quot;)+Q(&quot;2.1e-10&quot;)+Q(&quot;3e-10&quot;)
+    assert err&lt;Q(&quot;7.587e-7&quot;) and final&lt;Q(&quot;8.235e-7&quot;)
+    lo,hi=(nlo-final)/Q(&quot;.01422098&quot;),(nhi+final)/Q(&quot;.01422097&quot;)
+    print(&quot;reweighted residual upper bound&quot;,decimal(err))
+    print(&quot;including aliases, tails, reporting&quot;,decimal(final))
+    print(&quot;refined bounds&quot;,decimal(lo),decimal(hi))
+    assert Q(&quot;.001262&quot;)&lt;lo&lt;hi&lt;Q(&quot;.001378&quot;)
+    print(&quot;Verified 0.001262 &lt; |M_1| &lt; 0.001378 under the stated arithmetic assumptions.&quot;)
+    print(&quot;Only source, integer controls, scalar bounds and numeric table extraction were checked.&quot;)
+
+if __name__==&quot;__main__&quot;:
+    src=read_input(&quot;transfer.cpp&quot;,&quot;b117fcf4cd71d622267cfb84a95437a29a8d3bc607d7ef2170399f1092b52720&quot;)
+    clocks_and_edges(src)
+    grid()
+    scalar_checks()
+    output()
+```</p>
+<h2>Limitations</h2><p class="plain">本次未重跑主程序。上下界依赖已有主程序执行、原连续模型和残差论证，以及所述机器算术条件。逐步舍入界的精化只用于投影误差，不替代未投影残差和转置源预算。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · arithmetic observations · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-exceedance-cluster-laws/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-exceedance-cluster-laws/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-first-mode-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-first-mode-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-mellin-jump-integral/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-mellin-jump-integral/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-shape-fourier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-shape-fourier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/window-clusters-semistable-sums/" class="">https://esythium.github.io/math/research/arithmetic-observations/window-clusters-semistable-sums/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:08:08Z">2026-12-28T01:08:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3aba3e5dfc3915efad87eb2a7f8e35eac9322976749e38d441ee621ef260315f</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
