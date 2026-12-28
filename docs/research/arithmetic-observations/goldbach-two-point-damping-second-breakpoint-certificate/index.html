@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certified Two-Point Saddle down to the Second Damping Breakpoint · Esythium</title>
+<meta name="description" content="Current 1.5724738&lt;b0&lt;1.5724743；对 b0≤b&lt;√5 概率阻尼博弈唯一原端及频率端鞍点，支撑分别 {0,τ} 和 {b,v}，全轴严格性及分支非退化由完整有理证书验证。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-two-point-damping-second-breakpoint-certificate/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Certified Two-Point Saddle down to the Second Damping Breakpoint</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:18:03Z">2026-12-28T03:18:03Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">1.5724738&lt;b0&lt;1.5724743；对 b0≤b&lt;√5 概率阻尼博弈唯一原端及频率端鞍点，支撑分别 {0,τ} 和 {b,v}，全轴严格性及分支非退化由完整有理证书验证。</p>
+<h2>Assumptions</h2><p class="plain">固定带宽的概率阻尼博弈 R(b)=sup_μ inf_{ξ≥b}∫r(t,ξ)dμ(t)，其中 μ 是 d(t)=1−sech t 加权后的半轴概率。零原子表示高斯极限。b0 由证书给出的参数分支唯一指定。</p>
+<h2>Basis and argument</h2><p class="plain"># 阻尼博弈的第二个断点、全区间证书和断点左侧的振荡项
+
+沿用固定带宽优化 §§2–4 和两点阻尼 §§1–3。本文的 $q=b^{-2}$，后者的 $q$ 在这里记作 $T=\tau^2$。记
+$$
+ d(t)=1-\operatorname{sech}t,\qquad \phi(t)=1-\cos t,\qquad
+ r(t,\xi)=\phi(t\xi)/d(t),\qquad r(0,\xi)=\xi^2 .
+$$
+以下取 $t\ge0$，负半轴由偶性得到。记 $\mu$ 为这个半轴上的概率。所需的博弈表示为
+$$
+ R(b)=\sup_\mu\inf_{\xi\ge b}\int r(t,\xi)\,d\mu(t),\qquad J(b)=1/(R(b)-1). \tag{1}
+$$
+确实，原跳分布按 $d(t)$ 加权归一再取绝对值的推前，给出右边不小于左边。反向对每个 $\mu$ 用固定带宽优化 §4 的 (E) 和非负积分换序即得。该处的近似论证处理了高频尾和 Fourier 变换的绝对值。离散 $\mu$ 的零原子表示高斯项，不能在原始跳分布中直接放一个同样的零原子来替代。
+
+## 1　结果
+
+存在由 §3 唯一规定的 $b_0$，满足
+$$
+ 1.5724738 &lt; b_0 &lt; 1.5724743 .
+$$
+**定理一。** 对全部 $b_0\le b&lt;\sqrt5$，(1) 有唯一原端、频率端概率鞍点。其支撑分别为 $\{0,\tau\}$ 和 $\{b,v\}$。取 §2–3 规定的参数，有
+$$
+ \boxed{\displaystyle
+ R(b)=R_*(b)=\frac{\phi(x)+\lambda x^2}{d(\tau)+\lambda T}
+          =\frac{b^2+k v^2}{1+k}&gt;b^2.} \tag{2}
+$$
+两端不等式在各自支撑外均严格。这个实解析分支一直通到 $\sqrt5$，与两点阻尼的解析展开相接。$b\ge\sqrt5$ 时沿用 $R(b)=b^2$。原要求绝对连续的跳分布只取到上确界的极限。
+
+**定理二。** 令 $h_b=b_0-b\downarrow0$。将 (2) 的 $R_*$ 沿同一分支延拓至断点左侧。此时它仍是所有至多两点的原端概率能达到的最大值，但
+$$
+ R(b)-R_*(b)\sim A h_b^2,\qquad A&gt;0.
+$$
+真实值在 $b_0$ 有一阶导数，不能作跨越断点的二阶 Taylor 展开。更细地，有一个实解析函数 $\overline R$，在断点左侧
+$$
+ \overline R(b)-R(b)\asymp h_b^3.
+$$
+将这个差除以 $h_b^3$ 后无极限。§§6–8 给出其连续周期系数及证明。这里的三次项来自原端小正点在远频率的回返。只在固定紧频段做优化会漏掉它。
+
+前一定理的有限计算见 gb-cert.py，Python 3.11 标准库直接运行，禁止关闭断言。后一定理仅用前一证书给出的严格性和导数非退化。两定理讨论固定带宽的阻尼设计，未对任意恢复器作最优性断言。
+
+## 2　等高解和全频率检验
+
+令 $0&lt;X\le4.595,\ x=\sqrt X,\ q=b^{-2},\ T=qX,\ \tau=\sqrt T$。先令
+$$
+ f(X,z)=\cos\sqrt X-\cos z-\tfrac12\operatorname{sinc}z\,(z^2-X)=0,\qquad
+ 5.66&lt;z&lt;2\pi,\qquad Z=z^2,\quad
+ \lambda=-\tfrac12\operatorname{sinc} z,\quad v=z/\tau ,
+$$
+其中 $\operatorname{sinc}z=\sin(z)/z$。允许 $X=0$ 时取 $z=2\pi$。在 $[5.66,6.30]$ 上
+$$
+ f_z=-\frac{(Z-X)(\cos z-\operatorname{sinc}z)}{2z}&lt;0.
+$$
+$f_X=(\operatorname{sinc}z-\operatorname{sinc}x)/2$ 在 $z\le2\pi$ 严格负。脚本核验 $f(4.595,5.66)&gt;0$，又 $f(X,2\pi)\le0$，故解唯一，随 $X$ 严格下降，且
+$$
+ Z_X=\frac{2Z(\operatorname{sinc}z-\operatorname{sinc}x)}
+              {(Z-X)(\cos z-\operatorname{sinc}z)} .                    \tag{3}
+$$
+原端给零点质量 $p=\lambda T/(d(\tau)+\lambda T)$，余量放在 $\tau$。于是
+$$
+ P(\xi)=p\xi^2+(1-p)r(\tau,\xi)
+       =\frac{\phi(\tau\xi)+\lambda T\xi^2}{d(\tau)+\lambda T}.
+$$
+$\phi(y)+\lambda y^2$ 在 $[x,\pi]$ 严增，在 $[\pi,2\pi]$ 的导数严格凸、两端正，且在 $z$ 处由负变正，因为 $\cos z+2\lambda&gt;0$。在 $[2\pi,\infty)$ 二次项已不小于 $2\pi$ 处全值。由 $f=0$，全体极小点恰为 $x,z$。特别 $P&#x27;(b)&gt;0,\ P&#x27;&#x27;(v)&gt;0$。
+
+频率端在 $v$ 给质量 $e=k/(1+k)$，余量放在 $b$。设
+$$
+ H(s)=(1-e)r(s,b)+e r(s,v),\quad D=b^2+k v^2,\quad u=s^2/T,
+$$
+$$
+ G(u)=\{D d(\sqrt{Tu})-\phi(x\sqrt u)-k\phi(z\sqrt u)\}\cosh(\sqrt{Tu}).
+$$
+则 $G(u)=(1+k)(\cosh(\sqrt{Tu})-1)(H(0)-H(s))$。选 $k,q$ 使 $G(1)=G&#x27;(1)=0$，即 $H(0)=H(\tau),\ H&#x27;(\tau)=0$。对两个概率交换平均即得 (2) 中两表达式相等。等高也给出
+$$
+ k=\frac{\phi(x)-b^2 d(\tau)}{v^2d(\tau)-\phi(z)} .
+$$
+本证书始终有 $1/5\le q\le.405$，故 $v^2d(\tau)\ge Z/(2+T)&gt;2$。一旦 $k&gt;0$，就有 $r(\tau,b)&gt;b^2$ 和 $r(\tau,v)&lt;v^2$，后面会用到这两个严格符号。
+
+## 3　去掉退化因子，认证参数分支
+
+令
+$$
+ C_n(t,w)=\frac{\operatorname{Re}(\sqrt t+i\sqrt w)^{2n}-t^n+w t^{n-1}}{(2n)!},
+ \quad A_n=C_n(q,1),\quad B_n=C_n(T,Z).
+$$
+从 $n=3$ 起写 $a_n=X^{n-3} A_n$，令 $k=h X^3,\ c_n=a_n+h B_n$。直接展开余弦与双曲余弦，得
+$$
+ \frac{G(u)}{X^3 u^2}=\frac{1-5q}{24X}+h B_2+\sum_{n\ge3}c_n u^{n-2}.
+$$
+记 $a_0^*=\sum_{n\ge3}a_n,\ a_1^*=\sum_{n\ge3}(n-2)a_n$，$B_0^*,B_1^*$ 类似，后两和从 $n=2$ 起。故两条等式化为
+$$
+ h=-a_1^*/B_1^*,\qquad
+ E(X,q)=1-5q+24X(a_0^*+h B_0^*)=0.                                   \tag{4}
+$$
+这些量在 $X=0$ 仍有定义。对 (4) 的正 $X$ 解，由 $u=1$ 处二重零点精确提出
+$$
+ G(u)=X^3u^2(u-1)^2 S(u),\quad
+ S(u)=\sum_{n\ge4}c_n\sum_{r=0}^{n-4}(n-3-r)u^r,\quad
+ \mathcal C(X,q)=S(0)=\sum_{n\ge4}(n-3)c_n .                           \tag{5}
+$$
+
+将 $[0,4.595]$ 分成 $919$ 个宽 $1/200$ 的闭格。脚本为每个端点 $X_i$ 先取 $z_i$ 的有理括区，再取 $q_i$ 的有理括区。前者检验 $f$ 左正右负，后者检验 $E$ 左正右负，惟 $q_0=1/5$ 精确给定。相邻 $q$ 括区严格递增、不相交。每格用 $X$ 全格、两端 $q$ 括区的凸包、由 (3) 夹出的 $Z$ 全区间，认证
+$$
+ 1/5\le q\le.405,\quad Z\le40,\quad T+Z\le42,\quad B_1^*&lt;0,\quad 0&lt;h&lt;10^{-3},
+$$
+$$
+ E_q&lt;0,\qquad E_X&gt;0,\qquad \mathcal C_X-\mathcal C_q E_X/E_q&lt;0.        \tag{6}
+$$
+因此每格中任一 $X$ 都在两端的真 $q$ 根之间唯一解出 (4)，各格在相接处取同一根。得到实解析的严格递增 $q(X)$，以及严格递减的 $\mathcal C(X,q(X))$。这是对上述相连矩形内分支的唯一性断言。
+
+最后一格中 $X=4.594474,4.594476$ 处分别将 $\mathcal C$ 夹入 $[1594,2196]\cdot10^{-12}$ 和 $[-2376,-1774]\cdot10^{-12}$。两次的 $q$ 括区也核验在本格之内。以 $X_0$ 表示唯一变号零点，$b_0=q(X_0)^{-1/2}$，得 §1 的括区。对 $b_0\le b&lt;\sqrt5$，唯一取 $X\in(0,X_0]$ 使 $q(X)=b^{-2}$。在 $b_0$ 左侧的小邻域仍以同法取 $X&gt;X_0$，此时 $\mathcal C&lt;0$。
+
+## 4　全实轴上界
+
+**内段 $0\le u\le3$。** 将 (5) 的 $S$ 截至 $n=28$，得到 $24$ 次多项式。用 $t=u/3$ 的 Bernstein 基 $\binom{24}j t^j(1-t)^{24-j}$，第 $j$ 个系数为
+$$
+ \sum_{n=4}^{28}c_n
+ \sum_{r=0}^{\min(n-4,j)}(n-3-r)3^r\binom jr/\binom{24}r .
+$$
+脚本在全部格上认证 $1\le j\le24$ 的每个系数都至少 $10^{-7}$。第零个系数以全和 $\mathcal C$ 替代。设截去的尾为 $U$，由 §5，$\|U\|_\infty,\|U&#x27;\|_\infty&lt;2\cdot10^{-12}$，故替代后仍需加回的 $U(u)-U(0)(1-u/3)^{24}$ 绝对值至多 $18\cdot10^{-12}u$。于是
+$$
+ S(u)\ \ge\ \mathcal C(1-u/3)^{24}
+            +(10^{-7}/3-18\cdot10^{-12})u .
+$$
+当 $X\le X_0$，除 $u=0$ 外严格正。还得到 $S(1)&gt;0$，以及在 $X_0$ 处 $S&#x27;(0)&gt;0$。
+
+**外段 $u\ge3$。** 高频一项 $v^2d(\sqrt{Tu})\ge3Z/(2+3T)&gt;2$。对另一项令 $w=x\sqrt u,\ W=w^2$，则
+$$
+ [b^2 d(\sqrt q\,w)-\phi(w)]\cosh(\sqrt q\,w)=w^4 L_q(W),\qquad
+ L_q(W)=A_2+\sum_{n\ge3} A_n W^{n-2}.
+$$
+在起点 $W=3X$，由 (4)
+$$
+ \frac{L_q(3X)}X=\sum_{n\ge3}(3^{n-2}-1)a_n-h\sum_{n\ge2}B_n .
+$$
+脚本证右端截到 $28$ 至少 $10^{-7}$，同时在 $q\in[.2,.405]$ 的 $205$ 个宽 $.001$ 的格上对 $0\le W\le16$ 认证截断的 $L&#x27;_q(W)&gt;.0003$。两式各自的尾小于 $2\cdot10^{-12}$。这给出 $3X\le W\le16$ 的严格正性。$w\ge4$ 时
+$$
+ (1-2q)\cosh(4\sqrt q)\ge(1-2q)(1+8q+32q^2/3)&gt;1,
+$$
+末步等价于 $6-16q/3-64q^2/3&gt;0$。故 $b^2d(\sqrt q\,w)&gt;2$。外段证毕。
+
+于是 $H(s)\le R_*$，等号恰在 $s=0,\pm\tau$。前面已有 $P(\xi)\ge R_*$，等号恰在 $b,v$。这证明定理一的值。因两端的质量都严格正，任何最优概率都必须集中于相应接触集，且两处约束均取等。由 §2 末尾两条严格符号，两概率的质量各自唯一。特别绝对连续的原跳分布不达最优。
+
+## 5　算术核验细节
+
+脚本以 $10^{46}$ 为统一分母，各次乘除都用 Python 整数向外取整。浮点数只提议括区，括区合法性逐个重验。平方根用整数平方根向外夹。对 $0\le t\le40$，$\cos\sqrt t$ 和 $\operatorname{sinc}\sqrt t$ 取至 $t^{32}$，误差至多 $2\cdot40^{33}/66!&lt;10^{-34}$。$2\pi$ 的括区也以正弦变号核验，配合 $3.14&lt;\pi&lt;3.15$ 即可定位。式 (3) 的区间求值把 $z$ 减去 $2\pi$ 后再计算三角函数。
+
+计算 $C_n$ 时递推 $(\sqrt t+i\sqrt w)^{2n}=a+i\,2\sqrt{tw}\,c$ 的两个实系数。实部对 $t$ 的导数为 $n(a_{\rm prev}-2w c_{\rm prev})$，对 $w$ 的导数可由齐次性 $w\partial_w C_n=n C_n-t\partial_t C_n$ 得到。Bernstein 权乘 $24!$ 后全部是非负整数，分别组合 $a_n,B_n$ 的下端点，再乘公因子 $h$ 时按符号选择其端点。
+
+为核对无穷尾，先有 $|C_n|\le3(t+w)^n/(2n)!$，任一一阶偏导不超过 $3n^2(t+w)^{n-1}/(2n)!$。实部幂的导数界可将奇次幂的实部从 $\sqrt t=0$ 起用中值定理估计，另一变量同理。由 (3)，$|Z_X|&lt;5$，这里可用 $Z\ge32,\ Z-X\ge27,\ \cos z&gt;.80$。于是对 $n\ge29$，$a_n,B_n$ 及其 $q,X$ 偏导乘至多 $n$ 的权，均以
+$$
+ 10n^3\,42^n/(2n)!
+$$
+为上界。它们各自的尾小于 $10^{-24}$。脚本在形成 $h$ 及导数前分别外加此误差。对 $U,U&#x27;$、$L_q(3X)/X$ 右端及 $L&#x27;_q(W)$ 的截断，逐项界可取 $8n^3\,126^n/(2n)!$，其中 $3\cdot42=126$，$16(1+q)&lt;126$。两种级数的后项比都小于 $1/2$，两倍首项即可，后一误差小于 $2\cdot10^{-12}$。
+
+实际运行所得的保守下界如下，数字均应乘 $10^{-10}$。表中三处多项式量在加尾前计算。
+
+|量|下界|
+|---|---:|
+|截断 $L&#x27;_q$|3741202|
+|截断 Bernstein 系数，$j\ge1$|916225|
+|截断 $L_q(3X)/X$ 右端|3087929|
+|$-E_q$|22512958440|
+|$E_X$|947849679|
+|$-d\mathcal C/dX$ 沿解曲线|2039082|
+
+单点 $b=2$ 时，另用 $q=1/4$ 检验 $E$ 在 $X=2.012952803,2.012952805$ 变号，且该 $q$ 确在对应格内。下表两端点均乘 $10^{-11}$。
+
+|量|下端|上端|
+|---|---:|---:|
+|$x$|141878567902|141878567973|
+|$\tau$|70939283951|70939283987|
+|$z$|599390301234|599390301262|
+|$\lambda$|2379621507|2379621581|
+|$k$|116711904|116711907|
+|$v$|844934241724|844934242181|
+|$R$|407856208023|407856208159|
+|$J$|32482697230|32482697245|
+
+### gb-cert.py
+
+```python
+&quot;&quot;&quot;Two-point saddle for the damping game. Python 3, standard library only.
+Binary floating point ONLY proposes decimal brackets, never decides a test.&quot;&quot;&quot;
+from math import comb, factorial, sqrt, sin, cos
+from functools import lru_cache
+from math import isqrt
+if not __debug__:
+    raise RuntimeError(&quot;run without -O&quot;)
+P = 10**46
+def fail(name):
+    raise ArithmeticError(name)
+class I:
+    __slots__=(&quot;l&quot;,&quot;h&quot;)
+    def __init__(self,l,h):
+        self.l,self.h=l,h
+        if l&gt;h: fail(&quot;reversed interval&quot;)
+    def __repr__(self):
+        return &quot;[%.12g,%.12g]&quot;%(self.l/P,self.h/P)
+    def __add__(x,y):
+        if isinstance(y,int):return I(x.l+y*P,x.h+y*P)
+        return I(x.l+y.l,x.h+y.h)
+    __radd__=__add__
+    def __neg__(x):return I(-x.h,-x.l)
+    def __sub__(x,y):return x+(-y)
+    def __rsub__(x,y):return (-x)+y
+    def __mul__(x,y):
+        if isinstance(y,int):
+            return I(x.l*y,x.h*y) if y&gt;=0 else I(x.h*y,x.l*y)
+        a,b,c,d=x.l,x.h,y.l,y.h
+        if c&gt;=0:
+            return I(a*(c if a&gt;=0 else d)//P,-((-b)*(d if b&gt;=0 else c)//P))
+        if a&gt;=0:
+            return I(c*b//P,-((-d)*(b if d&gt;=0 else a)//P))
+        p,q,r,s=a*c,a*d,b*c,b*d
+        return I(min(p,q,r,s)//P,-(-max(p,q,r,s)//P))
+    __rmul__=__mul__
+    def __truediv__(x,y):
+        if isinstance(y,int):
+            if y&lt;=0: fail(&quot;positive scalar required&quot;)
+            return I(x.l//y,-((-x.h)//y))
+        if y.l*y.h&lt;=0: fail(&quot;division&quot;)
+        return x*I(P*P//y.h,-((-P*P)//y.l))
+    def __pow__(x,n):
+        if n==0:return I(P,P)
+        if n==1:return x
+        v=x**(n//2); t=v*v
+        return t if n%2==0 else x*t
+def pt(x):return I(x,x)
+def hull(x,y):return I(min(x.l,y.l),max(x.h,y.h))
+def rat(a,b=1):return I(a*P//b,-((-a*P)//b))
+ONE=pt(P)
+N=28
+DEN=[factorial(2*i) for i in range(N+1)]
+TAIL=I(-P//10**24,P//10**24)
+pi2=I(62831853071795864769252*10**24,62831853071795864769254*10**24)
+def series(x,sgn,odd=0):
+    &quot;&quot;&quot;cos(sqrt(x)) or sin(sqrt(x))/sqrt(x), 0&lt;=x&lt;=40.&quot;&quot;&quot;
+    assert 0&lt;=x.l&lt;=x.h&lt;=40*P
+    v=ONE
+    for n in range(32,0,-1):v=ONE+sgn*x*v/((2*n+odd)*(2*n+odd-1))
+    return v+I(-P//10**34,P//10**34)
+def ztest(X,z):
+    Z=z*z
+    return series(X,-1)-series(Z,-1)-series(Z,-1,1)*(Z-X)/2
+@lru_cache(None)
+def zbox(X):
+    # X is a scaled integer
+    x=sqrt(X/P)
+    lo,hi=5.66,6.3
+    for _ in range(53):
+        z=(lo+hi)*.5
+        if cos(x)-cos(z)-sin(z)*(z*z-x*x)/(2*z)&gt;0:lo=z
+        else:hi=z
+    a=round(z*10**14);l=rat(a-20,10**14);h=rat(a+20,10**14)
+    assert 566*P&lt;100*l.l and 10*h.h&lt;63*P
+    assert ztest(pt(X),l).l&gt;0 and ztest(pt(X),h).h&lt;0
+    return hull(l,h)
+def powers(t):
+    a=[ONE]
+    for j in range(N):a.append(t*a[-1])
+    return a
+def coeff(t,z,der=False):
+    &quot;&quot;&quot;B_n=[Re(sqrt(t)+i sqrt(z))^(2n) - t^n + z*t^(n-1)]/(2n)!.
+    der=True also gives d/dt. Scalar z=1 or interval z.&quot;&quot;&quot;
+    a=[0,0];b=[0,0]
+    A=ONE;B=pt(0)
+    T=powers(t)
+    # Re of even powers and Im/(2 sqrt(tz)).
+    for n in range(1,N+1):
+        old,oldb=A,B
+        A,B=(t-z)*A-4*t*z*B,A+(t-z)*B
+        if n&gt;=2:
+            a.append((A-T[n]+z*T[n-1])/DEN[n])
+            if der:
+                # Re((sqrt(t)+i sqrt(z))^(2n-1))/sqrt(t)
+                b.append((n*(old-2*z*oldb)-n*T[n-1]+(n-1)*z*T[n-2])/DEN[n])
+    return a,b
+def eq(X,q,Z,der=False):
+    A,aq=coeff(q,1,der)
+    B,bq=coeff(q*X,Z,der)
+    aa=[0]*3; ap=[0]*3; ax=[0]*3; px=ONE
+    for n in range(3,N+1):
+        aa.append(px*A[n])
+        if der:
+            ap.append(px*aq[n])
+            ax.append((n-3)*old*A[n] if n&gt;3 else pt(0))
+            old=px
+        px=px*X
+    def sums(a):
+        return sum(a[2:])+TAIL,sum((n-2)*a[n] for n in range(3,N+1))+TAIL
+    a0,a1=sums(aa); b0,b1=sums(B)
+    if b1.h&gt;=0:fail(&quot;b1&quot;)
+    h=-a1/b1
+    E=1-5*q+24*X*(a0+h*b0)
+    if der:
+        # cos z and sinc z via 2*pi-z, small interval variation
+        z=I(isqrt(P*Z.l),isqrt(P*Z.h)+1)
+        diff=pi2-z
+        d2=diff*diff
+        if d2.l&lt;0:d2=I(0,d2.h)
+        cz=series(d2,-1); sz=-diff*series(d2,-1,1)/z
+        zx=2*Z*(sz-series(X,-1,1))/((Z-X)*(cz-sz))
+        bx=[0,0]+[q*bq[n]+zx*(n*B[n]-q*X*bq[n])/Z for n in range(2,N+1)]
+        def pder(u,v,Xvar):
+            au,au1=sums(u);bv,bv1=sums(v)
+            dh=-(au1+h*bv1)/b1
+            dE=24*X*(au+dh*b0+h*bv)+(24*(a0+h*b0) if Xvar else -5)
+            def dot(a):return sum((n-3)*a[n] for n in range(4,N+1))+TAIL
+            return dE,dot(u)+dh*dot(B)+h*dot(v)
+        Eq,Cq=pder(ap,[0,0]+[a*X for a in bq[2:]],False)
+        Ex,Cx=pder(ax,bx,True)
+        return E,h,(Eq,Ex,Cq,Cx),aa,B
+    return E,h,None,aa,B
+def trial(Q,X,z):
+    t=Q*X
+    a0=a1=b0=b1=0.
+    for n in range(2,22):
+        if n&gt;=3:
+            w=(((sqrt(Q)+1j)**(2*n)).real-Q**n+Q**(n-1))*X**(n-3)/DEN[n]
+            a0+=w;a1+=(n-2)*w
+        w=(((sqrt(t)+1j*z)**(2*n)).real-t**n+z*z*t**(n-1))/DEN[n]
+        b0+=w;b1+=(n-2)*w
+    return 1-5*Q+24*X*(a0-a1*b0/b1)
+@lru_cache(None)
+def endpoint(X):
+    z=zbox(X);Z=z*z
+    if X==0:return rat(1,5),Z
+    q=.2+.02*X/P
+    for j in range(7):
+        v=trial(q,X/P,z.l/P)
+        if abs(v)&lt;1e-13:break
+        q-=v*1e-6/(trial(q+1e-6,X/P,z.l/P)-v)
+    a=round(q*10**11);l=rat(a-40,10**11);u=rat(a+40,10**11)
+    el=eq(pt(X),l,Z)[0];eu=eq(pt(X),u,Z)[0]
+    if not (el.l&gt;0 and eu.h&lt;0):fail((&quot;q bracket&quot;,X/P,q,el,eu))
+    return hull(l,u),Z
+def wr(n,j):
+    return sum((n-3-r)*3**r*comb(j,r)*factorial(N-4)//comb(N-4,r)
+               for r in range(min(n-4,j)+1))
+WM=[[wr(n,j) for n in range(4,N+1)] for j in range(N-3)]
+def bern(a,b,h):
+    L=[u.l for u in a[4:]];B=[u.l for u in b[4:]]
+    def lc(w):
+        x=sum(u*v for u,v in zip(L,w))
+        y=sum(u*v for u,v in zip(B,w))
+        return (x+y*(h.l if y&gt;=0 else h.h)//P)//factorial(N-4)
+    return min(map(lc,WM[1:]))
+def cell(i,j,prt=False):
+    qa,Za=endpoint(i); qb,Zb=endpoint(j)
+    if qa.h&gt;=qb.l:fail(&quot;q order&quot;)
+    X=I(i,j);q=I(qa.l,qb.h);Z=I(Zb.l,Za.h)
+    if q.l*5&lt;P or q.h*1000&gt;405*P or Z.h&gt;40*P or (q*X+Z).h&gt;42*P:fail(&quot;range&quot;)
+    e,h,(eqd,exd,cq,cx),aa,B=eq(X,q,Z,True)
+    if not 0&lt;h.l&lt;=h.h&lt;P//1000:fail(&quot;h&quot;)
+    if eqd.h&gt;=0 or exd.l&lt;=0:fail(&quot;E derivative&quot;)
+    dc=cx-cq*exd/eqd
+    if dc.h&gt;=0:fail(&quot;C derivative&quot;)
+    bp=bern(aa,B,h)
+    tail=sum(aa[n]*(3**(n-2)-1)-h*B[n] for n in range(3,N+1))-h*B[2]
+    if prt:print(i/P,j/P,bp/P,tail,h,eqd,exd,dc)
+    if bp&lt;P//10**7:fail(&quot;bern&quot;)
+    if tail.l&lt;P//10**7:fail(&quot;tail&quot;)
+    return bp,tail.l,-eqd.h,exd.l,-dc.h
+def scalar_test():
+    values=[]
+    for i in range(200,405):
+        q=I(i*P//1000,(i+1)*P//1000)
+        A,_=coeff(q,1)
+        W=I(0,16*P)
+        d=sum((n-2)*A[n]*(W**(n-3)) for n in range(3,N+1))
+        values.append(d.l)
+    return min(values)
+def Cval(L):
+    x=pt(L)
+    q,Z=endpoint(L)
+    _,h,_,a,b=eq(x,q,Z)
+    return sum((n-3)*(a[n]+h*b[n]) for n in range(4,N+1))+TAIL+h*TAIL,q
+def floor10(x,n):return x*10**n//P
+def bounds(v,n=11):return (floor10(v.l,n),-floor10(-v.h,n))
+def point_two():
+    i=2012952803*(P//10**9);j=2012952805*(P//10**9)
+    q=rat(1,4)
+    assert endpoint(402*(P//200))[0].h&lt;q.l&lt;=q.h&lt;endpoint(403*(P//200))[0].l
+    assert eq(pt(i),q,zbox(i)**2)[0].h&lt;0
+    assert eq(pt(j),q,zbox(j)**2)[0].l&gt;0
+    X=I(i,j);z=hull(zbox(i),zbox(j))
+    Z=z*z
+    E,h,dd,_,_=eq(X,q,Z,True)
+    assert dd[1].l&gt;0
+    k=h*(X**3)
+    R=(4+k*Z/(q*X))/(1+k)
+    x=I(isqrt(X.l*P),isqrt(X.h*P)+1)
+    lam=-series(Z,-1,1)/2
+    assert R.l&gt;407855*P//10**5 and R.h&lt;407857*P//10**5
+    print(&quot;b=2, integer endpoint pairs /10^11&quot;)
+    for name,v in zip((&quot;x&quot;,&quot;tau&quot;,&quot;z&quot;,&quot;lambda&quot;,&quot;k&quot;,&quot;v&quot;,&quot;R&quot;,&quot;J&quot;),
+                      (x,x/2,z,lam,k,z/(x/2),R,ONE/(R-1))):
+        print(name,bounds(v))
+def main():
+    # Elementary Taylor errors and tail majorants.
+    assert 2*40**33*10**34&lt;factorial(66)
+    assert 2*10*29**3*42**29*10**24&lt;factorial(58)
+    assert 2*8*29**3*126**29*10**12&lt;2*factorial(58)
+    assert series(pt(pi2.l)**2,-1,1).h&lt;0
+    assert series(pt(pi2.h)**2,-1,1).l&gt;0
+    assert ztest(rat(4595,1000),rat(566,100)).l&gt;0
+    val=scalar_test()
+    assert val&gt;3*P//10000
+    print(&quot;one-frequency derivative, lower x10^10&quot;,floor10(val,10))
+    step=P//200
+    rows=[cell(i*step,(i+1)*step) for i in range(919)]
+    print(&quot;919 boxes; lower x10^10: Bernstein, tail, -Eq, EX, -dC/dX&quot;)
+    print([floor10(min(v),10) for v in zip(*rows)])
+    ci,qi=Cval(4594474*(P//10**6))
+    cj,qj=Cval(4594476*(P//10**6))
+    assert endpoint(918*step)[0].h&lt;qi.l&lt;=qi.h&lt;qj.l&lt;=qj.h&lt;endpoint(919*step)[0].l
+    assert ci.l&gt;0 and cj.h&lt;0
+    assert (qj*rat(15724738,10**7)**2).h&lt;P
+    assert (qi*rat(15724743,10**7)**2).l&gt;P
+    print(&quot;C at 4.594474 and 4.594476, endpoints /10^12&quot;)
+    print(bounds(ci,12),bounds(cj,12))
+    print(&quot;1.5724738 &lt; b0 &lt; 1.5724743&quot;)
+    point_two()
+    print(&quot;PASS&quot;)
+if __name__==&quot;__main__&quot;:main()
+
+```</p>
+<h2>Limitations</h2><p class="plain">本阶段自检及精确有理证书；全频率最优性限定于指定阻尼模型。新断点左侧是局部渐近，不给全部更窄带的全局解，也不推出任意恢复器最优。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">damping · goldbach · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-damping-and-narrow-window-optimization/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-damping-and-narrow-window-optimization/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-every-center-complex-lower/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-every-center-complex-lower/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-exact-horizontal-bandwidth/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-exact-horizontal-bandwidth/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-real-first-order-phase-constraints/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-real-first-order-phase-constraints/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-unmodified-prime-moment-equivalence/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-unmodified-prime-moment-equivalence/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/two-interval-root-conditioning/" class="">https://esythium.github.io/math/research/arithmetic-observations/two-interval-root-conditioning/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:18:03Z">2026-12-28T03:18:03Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>86245e59bddaa3e64ba50eed815326d584cbf9c781ce5b212fef4a901dad9951</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

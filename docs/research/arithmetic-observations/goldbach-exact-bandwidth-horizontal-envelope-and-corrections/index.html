@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same-Bandwidth Horizontal Envelope, Leakage and Physical Corrections · Esythium</title>
+<meta name="description" content="Current 新推导：特定高斯加跳核的逐角色绝对窗外误差超任意对数幂衰减；不扩原最小半宽的有序矩阵乘积产生非负概率特征函数，给实际条件数和最坏误差的任意 log-log 幂节省；多项式修正固定精度物理误差并有 Gevrey 定量版。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-exact-bandwidth-horizontal-envelope-and-corrections/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Same-Bandwidth Horizontal Envelope, Leakage and Physical Corrections</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:18:03Z">2026-12-28T03:18:03Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">新推导：特定高斯加跳核的逐角色绝对窗外误差超任意对数幂衰减；不扩原最小半宽的有序矩阵乘积产生非负概率特征函数，给实际条件数和最坏误差的任意 log-log 幂节省；多项式修正固定精度物理误差并有 Gevrey 定量版。</p>
+<h2>Assumptions</h2><p class="plain">固定差频余量 b 先于 N→∞，复合 Poisson 跳分布及 Fourier 约定见正文。实际谱恢复另继承本原 Dirichlet 临界线、固定分离两窗及其镜像、光滑裁切、相同本原根同步误差与既有物理模型。</p>
+<h2>Basis and argument</h2><p class="plain">## 2　高斯实现与复导数
+
+### 2.1　指数归一及峰
+
+按原稿 (10)，以概率特征函数的正号约定写
+$$
+ \Phi_u(z)=\exp(-z^2/2+u\psi(z)),\qquad
+ \psi(z)=\theta\left[-\delta z^2+
+       (1-\delta)\frac{\cos(\tau z)-1}{\cosh\tau-1}\right].
+$$
+当 $b\ge\sqrt5$ 直接取 $\delta=1$，省去跳项。固定参数下 $\delta&gt;0$。它对应方差 $1+2\theta\delta u$ 的高斯及强度 $(1-\delta)\theta u/(\cosh\tau-1)$、两种符号等概率的跳。记
+$$
+ f_u=\Phi_u^\vee,\quad w_u=f_u/f_u(0),\qquad
+ G(c)=\psi(ic)=\theta\left[\delta c^2+
+       (1-\delta)\frac{\cosh(c\tau)-1}{\cosh\tau-1}\right].
+$$
+特别地 $G(1)=\theta$，$G&#x27;&#x27;(c)\ge 2\theta\delta&gt;0$。原稿的实部公式来自
+$$
+ \Re\psi(x+i)=\theta(1-\mathcal R(x)),\qquad
+ \Im\psi(x+i)=-\theta\left[2\delta x+
+       (1-\delta)\coth(\tau/2)\sin(\tau x)\right].
+ \tag{C5}
+$$
+因 $1/a(\tau)=\cosh\tau/(\cosh\tau-1)$，此处不能把 $\operatorname{sech}$ 权漏掉。最坏外带等于 $-\beta$，实现峰指数 $\theta=\beta/(R_0-1)$。反向，任一固定对称紧支复合 Poisson 强度测度 $\rho(dt)$ 和扩散系数 $\sigma^2/2$ 每单位 $u$ 的 $G(1)$ 为 $\sigma^2/2+\int(\cosh t-1)d\rho(t)$。归一后时间概率在零点的权来自 $\sigma^2/2$，其余权为 $(\cosh t-1)d\rho(t)$ 的绝对值推前。只要 $G(1)&gt;0$，这就给原稿 (3) 的上界。$G(1)=0$ 无法提供正的指数预算。固定单位高斯只影响常数。
+
+实轴上 $\Phi_u(x)$ 正且被 $e^{-(1/2+\theta\delta u)x^2}$ 控制，在 $|x|\le u^{-1/2}$ 上有固定正常数下界。由此 $f_u(0)\asymp u^{-1/2},\ 0\le w_u\le1$，并且对每个整数 $j\ge0$
+$$
+ \|w_u^{(j)}\|_\infty\ll_j u^{-j/2},\qquad
+   0\le1-w_u(t)\ll\min(1,t^2/u).
+ \tag{C6}
+$$
+还可视 $w_u$ 为以 $\Phi_u(x)dx/\int\Phi_u$ 作频率概率的特征函数。缩放 $x=z/\sqrt u$，对其二阶矩一阶展开得到
+$$
+             w_u(t)=1-\frac{t^2}{2uG&#x27;&#x27;(0)}
+                       +O\big((t^2+t^4)/u^2\big).
+ \tag{C7}
+$$
+具体地，$\log\Phi_u(z/\sqrt u)$ 与 $-G&#x27;&#x27;(0)z^2/2$ 之差为 $O((z^2+z^4)/u)$，两指数的实部都 $\le-\theta\delta z^2$。故积分求矩误差为 $O(1/u)$，余下用余弦的四次余项即可。这也解释了保持原阻尼不修正时，固定非零 $t$ 处的 $1/u$ 通常不能改小。
+
+以 $e^{-ct}$ 倾斜，归一前质量为 $e^{c^2/2+uG(c)}$。新密度的高斯部分仍有方差 $1+2\theta\delta u$，跳和的方差为 $u(G&#x27;&#x27;(c)-2\theta\delta)$，两者独立，总均值 $-c-uG&#x27;(c)$。对紧集中的 $c$，高斯密度及其 $j$ 阶导数分别有 $O_j(u^{-(j+1)/2})$ 的上界，卷积不增。跳和以固定正概率在自身均值的 $O(\sqrt u)$ 内，给总密度在均值偏差 $\Delta$ 处的下界 $c_1 u^{-1/2}\exp[-c_2(1+\Delta^2/u)]$。这比峰下界所需的 $|\Delta|=o(u)$ 足够。于是对 $t=-ru+O(1)$，$r$ 在任意固定紧集上，令 $G&#x27;(c)=r$ 得
+$$
+ \left|\partial_t^j(e^{-t}w_u(t))\right|
+    \ll_j L^{\theta-I(r)},\qquad
+ I(r)=\theta-r+\sup_{c\in\mathbb R}(cr-G(c)).
+ \tag{C8}
+$$
+对大正、大负 $r$ 分别取 $c=2,-1$ 可改用 $I=1$。这处上界需要所有相应的实 $c$，单列 $0\le c\le1$ 不足以照抄上界稿 (2)，但本证明在每个固定紧集内均匀。求 $L^1$ 导数界时，预留独立单位高斯，又得 $\int e^{-t}|w_u^{(j)}(t)|dt\ll_j\sqrt u L^\theta$，故原物理截断可保持。
+
+### 2.2　窗外逐项误差在 $\beta=2$ 处的加强
+
+记 $B_u(t,a)=A(t,a)K_u(a)$，$K_u$ 可为 1、上界稿 (11) 或下文的新因子。只要求其为频率半宽在给定范围内的概率特征函数，保留差频余量 $b$ 与和频缺口。$q_N(y,z)=e^{-t}w_u(t)B_u(t,a)$，其中 $t=(y+z)/2,\ a=(y-z)/2$。沿用 窄窗稿 §4.1 的复指数分部积分，此处可以无条件核实所需的非驻点性质。
+
+令 $P(x)=\psi(x+i)$。在正外带，$\Re P=-\beta$ 的点只有 $b,v$，宽带纯高斯时只有 $b$。临界左邻域里 $\cos(\tau b),\cos(\tau v)$ 均正，故
+$$
+ \Im P&#x27;(x)=-\theta\big[2\delta+
+                 (1-\delta)\tau\coth(\tau/2)\cos(\tau x)\big]\ne0
+                 \qquad(x=b,v).
+ \tag{C9}
+$$
+纯高斯同样成立。负半轴由对称性得到。固定这些点的小邻域，里面 $P&#x27;$ 有统一非零下界。邻域之外的 $|x|\ge b$ 有 $\Re P\le-\beta-c_0$，因为 $\delta&gt;0$ 保证实部趋于负无穷。
+
+**更一般的非驻点恒等式。** 实际上无需假设两枚余弦均正。对任意固定 $0&lt;\delta&lt;1,\ \tau&gt;0$，直接由 (C5) 有
+$$
+    -\frac{\Im P&#x27;(x)}\theta
+        =2\delta\left(1-\frac{\tanh\tau}{\tau}\right)
+                       +\frac{\tanh\tau}{\tau}\,\mathcal R&#x27;&#x27;(x).
+    \tag{C9a}
+$$
+因为 $\tau\coth(\tau/2)=(\tanh\tau/\tau)\tau^2/a(\tau)$。外带最小点若 $\mathcal R&#x27;(x)\ne0$，则 $\Re P&#x27;(x)\ne0$。若导数为零，则即使在端点，$\mathcal R&#x27;&#x27;(x)\ge0$，(C9a) 使虚部导数严格为负。$\delta&gt;0$ 保证全部外带最小点在固定紧集，实解析性使其数目有限。故对任何一对跳加正扩散的固定参数，实际外带最小值大于 1 时，以下逐项估计在相应真实预算处都成立。特别是若采用 全区间证书 的两点分支，下面的高斯实现和误差分析直接适用其已证区间，无须另验 $\cos(\tau b)&gt;0$。这里没有独立验算该证书的区间覆盖。
+
+在频率变量 $(\gamma,\gamma&#x27;)$ 处，按《任意两段》(4) 把积分变量换成 $x=\gamma-\gamma&#x27;-r$，振幅为
+$$
+       \widehat B_u(\gamma-\gamma&#x27;-x,\gamma+\gamma&#x27;)
+                         \exp(-(x+i)^2/2).
+$$
+其固定次频率导数和 $x$ 导数均一致受控，和频紧支。对于被舍弃部分，振幅在 $|x|&lt;b$ 恒为零，端点也可按连续的零延拓处理。频率微分先在换元后做，落到 $\widehat B_u$，不扩大支撑。于接触点邻域内，用 $e^{uP}=(uP&#x27;)^{-1}\partial_x e^{uP}$ 任意多次，取固定光滑分割，邻域外直接用实部的固定间隔。因此任意固定 $i,j,J$ 均有
+$$
+ |\partial_\gamma^i\partial_{\gamma&#x27;}^j
+        \widehat q_N(\gamma,-\gamma&#x27;)|
+   \ll_{i,j,J} L^{-\beta}u^{-J}
+         e^{-c(\gamma-\gamma&#x27;)^2}
+         \mathbf1_{|\gamma+\gamma&#x27;|\le C_A}
+ \tag{C10}
+$$
+在上述外窗区域成立。归一化的 $\sqrt u$ 已通过多做两次分部积分吸收。此式没有包含外部的 $e^{iT(\gamma-\gamma&#x27;)}$，对它每次求导另付 $O(L)$。真实零点计重、按单位带求和后，窗外**每个角色的绝对值和**为 $O_J(L^{2-\beta}u^{-J})$。这给出比 端点稿 §2 先逐角色合成再取模更直接的估计，适用范围限于 (C9) 或等价非驻点条件成立的核。
+
+光滑恒一窗有正缓冲时，真实坐标作 $O(1/L)$ 小平移后仍可用 (C10)。即使仅有恰好的边界，$b$ 处扩展 $O(1/L)$ 也只多 $e^{O(u/L)}$，可在稍大接触邻域上分部积分。硬窗漏读及进出边界因此仍只有 $O_J(u^{-J})$ 的加性损失。测量导数和 (C1) 则使用固定光滑截断，不能对硬指标求导。
+
+## 3　在原最小半宽上去掉横向包络中的次幂损失
+
+这里的半宽最小性只针对 上界稿 §4.3 的连续包络模型。原来将 $m$ 个双曲余弦分别归一再相乘，估值会出现 $4^m$，而直接将 $\mu$ 细分来控制逼近误差又需要大的 $m$。把整段传播写成一个矩阵乘积，归一只做一次，可以同时令两项损失至多为 $u$ 的固定幂。
+
+### 3.1　需要的实轴包络
+
+沿用上界稿 (5)、(7)–(10)，
+$$
+ p(\ell)=\min(1/2,(\ell-1)_+/2),\qquad
+ h(x)=\max(0,\sup_r\{p(x-r)-I(r)\}).
+$$
+这里 $G&#x27;&#x27;$ 处处正，$G&#x27;$ 从 $\mathbb R$ 到 $\mathbb R$ 严格递增且满射，$I$ 在 $d_*=G&#x27;(1)&gt;0$ 唯一取零。故上界稿 §4.1 的分段求极值及 Abel 积分仍成立。取其正测度 $\mu$，支撑在固定 $[R_*,Q_{\max}]$，$R_*&gt;0$，总质量 $w_*$，有
+$$
+ D(x)=\int\big(B-\sqrt{(B^2-x^2)_+}\big)\,d\mu(B)\ge h(x).
+ \tag{C11}
+$$
+$D$ 全轴一致连续，且在 $x\ge0$ 为 Lipschitz，因为 $D&#x27;$ 在 $x&gt;R_*$ 时几乎处处等于 $\sigma((x,\infty))$，在 $0&lt;x&lt;R_*$ 只会更小，$\sigma$ 总质量 $1/2$，积分表示为绝对连续。若仅求简单充分半宽，也可用上界稿的折线 $\sigma=\tfrac12\delta_{Q_*}$。原稿 (6) 的 $w_{\rm line}\le\log(1+\sqrt2)/\pi&lt;0.281$，此处 $b$ 在 $\sqrt5$ 左邻域或更大，原模板另留的 $b/2$ 足够。若选择精确 $w_*$，还须保留模板本身和实际光滑裁切所需的余量。
+
+### 3.2　有序矩阵乘积
+
+给 $u\ge1$，将 $[R_*,Q_{\max}]$ 依次等分为 $m=\lceil u^2\rceil$ 段，取各段内点 $B_i$，各段质量记为 $w_i$，置 $\lambda_i=w_i/2$。若支撑仅为单点，直接取一段。记
+$$
+ E=\begin{pmatrix}1&amp;0\\ 0&amp;-1\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&amp;1\\ 1&amp;0\end{pmatrix},\qquad
+ M_i(z)=iz E+uB_i J .
+$$
+定义
+$$
+ F_u(z)=
+ \frac{\operatorname{tr}\left(\prod_{i=1}^m\exp(\lambda_i M_i(z))\right)}
+      {2\cosh\left(u\sum_i\lambda_i B_i\right)},\qquad
+                     K_u(z)=F_u(z)^2 .
+ \tag{C12}
+$$
+顺序按 $B_i$ 递增或递减，不能任意重排。$z=0$ 时矩阵可交换，故分母精确。对实 $a$，$M_i(-a)=J M_i(a)J=\overline{M_i(a)}$，所以 $F_u(a)$ 实偶。
+
+对每段按 $uB_iJ$ 的出现次数作 Duhamel 展开。逐条矩阵路径中，对角传播给相位 $e^{\pm i z s}$，非对角跃迁每次给正权 $uB_i$。迹在整条路径结束后要求终点等于起点。每条路径的总时长 $\sum\lambda_i=w_*/2$，故 $F_u$ 是支撑于 $[-w_*/2,w_*/2]$ 的概率特征函数。零跃迁的两条路径在两个端点各给一个正原子。于是 $K_u$ 仍是概率特征函数，**半宽恰为 $w_*$**，实轴上 $0\le K_u\le1$。
+
+记对应的对称频率概率为 $\kappa_u$。$M_i(is)$ 是 Hermitian 矩阵，算子范数控制其指数，故
+$$
+ K_u(is)\le4\exp\!\left(2\sum_i\lambda_i
+         (\sqrt{u^2 B_i^2+s^2}-uB_i)\right)
+         \le4\exp\left(\frac{w_* s^2}{2R_*u}\right).
+$$
+Chernoff 上界给 $\kappa_u(|\omega|\ge x)\le 8e^{-c u x^2}$。特别
+$$
+ \int|\omega|^j d\kappa_u(\omega)\ll_j u^{-j/2},\qquad
+        1-K_u(a)\ll\min(1,a^2/u).
+ \tag{C13}
+$$
+
+### 3.3　增长估计
+
+下面证明对每个固定整数 $j\ge0$ 有
+$$
+         |K_u^{(j)}(a)|\ll_j u^{6+j}\exp(-uD(|a|/u)).
+ \tag{C14}
+$$
+只须估计 $a\ge0$，令 $x=a/u$。用同一个酉矩阵 $(I+iJ)/\sqrt2$ 把 $M_i(a)$ 共轭成
+$$
+         u \begin{pmatrix}0&amp;B_i+x\\ B_i-x&amp;0\end{pmatrix}.
+$$
+记 $\gamma_i=B_i+x,\ \eta_i=B_i-x,\ \zeta_i=\max(|\eta_i|,u^{-2})$，取 $S_i=\operatorname{diag}(d_i,1)$，$d_i=\sqrt{\zeta_i/\gamma_i}$。只考虑 $u$ 足够大。再用 $S_i$ 左乘、$S_i^{-1}$ 右乘，得到
+$$
+              u\begin{pmatrix}
+             0&amp;\sqrt{\gamma_i\zeta_i}\\
+             \eta_i\sqrt{\gamma_i/\zeta_i}&amp;0
+             \end{pmatrix}.
+$$
+$\eta_i\ge u^{-2}$ 时其 Hermitian 部最大特征值恰为 $u\sqrt{B_i^2-x^2}$。$\eta_i\le-u^{-2}$ 时该部为零。$|\eta_i|&lt;u^{-2}$ 时 $\gamma_i\le2Q_{\max}+1$，故该最大特征值为 $O(1)$。所以统一上界为 $u\sqrt{(B_i^2-x^2)_+}+O(1)$。对任意矩阵 $M$，若 Hermitian 部最大特征值为 $s$，则 $\|\exp(\lambda M)\|\le e^{\lambda s}$，可由对 $\|\exp(tM)v\|^2$ 求导积分得到。因而这个 $O(1)$ 在所有段合计只付 $O(\sum_i\lambda_i)=O(1)$。
+
+还要计入段间变换。对一切 $x\ge0$，有 $c/u\le d_i\le1$。确实 $x$ 有界时分母有界且分子至少 $u^{-2}$，$x&gt;2Q_{\max}+1$ 时分子分母可比。作为 $B$ 的函数，$\sqrt{\max(|B-x|,u^{-2})/(B+x)}$ 先不增后不减，可能只有一段单调。因此
+$$
+        \sum_{i&lt;m}|\log d_{i+1}-\log d_i|
+                                   \le2\log(Cu).
+$$
+所有段间的 $\|S_i S_{i+1}^{-1}\|$ 乘积至多 $C u^2$，首尾的 $\|S_1^{-1}\|\|S_m\|$ 至多 $C u$。这就是排序的作用。对复数 $|z-a|\le1/u$，仍使用按 $a$ 选出的这些相同矩阵，额外扰动共轭后的范数至多 $C u|z-a|\le C$。由乘积估计、迹不超过两倍算子范数及 (C12) 的分母，
+$$
+   |K_u(z)|\ll u^6 \exp\left\{
+       -u\sum_i w_i\big(B_i-\sqrt{(B_i^2-x^2)_+}\big)\right\}.
+$$
+括号内函数关于 $B$ 在支撑上是一致 $1/2$-Hölder，因 $|\sqrt{p_+}-\sqrt{q_+}|\le\sqrt{|p-q|}$。故离散和与 $D(x)$ 的差为 $O(m^{-1/2})=O(1/u)$，其指数费用为常数。圆半径 $1/u$ 的 Cauchy 估计即得 (C14)。整个估计没有 $4^m$ 的损失，也没有假定相邻矩阵可交换。
+
+## 4　与实际两端及根表的拼接
+
+### 4.1　逐角色平均的一阶上界
+
+沿用上界稿 §2 的正时间公式、单模单位带计根与二元上筛。准确的一端变量为 $z$，按固定光滑单位格 $z=l+O(1)$ 分割，另一端为 $y$。记
+$$
+ r=-(y+l)/(2u),\quad \ell=l/u,\quad x=|r+\ell|,\qquad
+ t=-ru+O(1),\quad |a|=xu+O(1).
+$$
+物理截断为 $R_{\rm cut}=L^{1/100}$，两端的支撑均为 $O(R_{\rm cut})$。设 $P=kN$，$k$ 属于固定有限清单。讲到平均时分母始终是 $\varphi(P)$，$\mathcal H=\{d_\chi&gt;P/\exp(Cu^2/\log u)\}$，$C&gt;3+\theta$。
+
+(C8)、(C14) 和 $D$ 的 Lipschitz 界给出格上物理核及所需的固定阶导数上界
+$$
+      \ll_B u^{C_0} L^{\theta-I(r)-D(x)}
+                                (1+|y|+|l|)^{-B},
+$$
+其中 $B$ 任意固定，$C_0$ 与 $B$ 无关。对 $|r|$ 足够大用 $I=1$ 的估计。逐角色先用两次分部积分和单位带计数，再独立地对素数部分作角色正交。对角付 $O(L)$，固定非零差 $jP$ 的非对角付 $O(jP/\varphi(jP))$，$1\le j\ll e^l/k$。合计 $O(u e^l)$，真高次幂只付 $O(1)$ 的一阶费用。高导子无主极点，扩充到全体角色的是非负的素数和平方。于是可乘
+$$
+     \min(L,\sqrt{L+u e^l})\ll \sqrt u\, L^{1/2+p(\ell)} .
+$$
+因此格上单端谱和 $V_{\chi,l}(y)$ 的平均二范数满足
+$$
+ \big\langle\mathbf1_{\mathcal H}|V_{\chi,l}(y)|^2\big\rangle^{1/2}
+  \ll_B u^{C_1} L^{1/2+\theta+p(\ell)-I(r)-D(x)}
+                        (1+|y|+|l|)^{-B}
+      +N^{-1/2+o(1)} .
+ \tag{C15}
+$$
+主项指数中的 $p(\ell)-I(r)-D(x)\le0$，因为 $\ell\le x-r$。若 $|y|+|l|\le c u$ 且 $c&gt;0$ 足够小，则 $p(\ell)=0,\ |r|\le c/2&lt;d_*/2$，故 $I(r)$ 有固定正下界。此区域可省 $L$ 的固定幂。在余下区域，用 $B&gt;C_1+J+3$，格上求和及 $y$ 积分后有 $O_J(u^{-J})$ 的节省。加性小项的费用只按 $O(R_{\rm cut}^2)$ 放大。通过 Minkowski，
+$$
+        \int \big\langle\mathbf1_{\mathcal H}|V_{\chi}(y)|^2
+                       \big\rangle^{1/2}\,dy
+                 \ll_J L^{1/2+\theta}u^{-J}.                         \tag{C16}
+$$
+交换两轴同理。单端相位导数和该窗计重根数各付 $O(L)$，(C10) 控制裁切替换，恢复第一条 (C1)。逐本原坐标合并时用三角不等式，跨模归一化的总权由固定 $K$ 控制。
+
+对二阶 Taylor 余项，只需带任意固定次物理矩的 $\|q_N\|_1\ll_J L^\theta u^{-J}$，同样由 $|t|$ 小处的 $I$ 严格正和大处的模板衰减得到。每角色根对数 $O(L^2)$，两次相位导数 $O(L^2)$，得 (C1) 第二条。所有估计均先在准确根表求一阶项，再估测量余项，未要求偏移后的表满足显式公式。
+
+如果选用上界稿原来的横向因子 (11)，允许将各 $w_i$ 乘以一个固定 $1+\alpha&gt;1$ 并保留窗口余量，也能得到 (C1)。在 $x\ge c_0&gt;0$ 处，$\alpha D(c_0)&gt;0$ 足以吸收原来 $L^{o(1)}$ 的损失。在 $x&lt;c_0&lt;1/2$ 处，不用该包络，直接用概率频率矩的常数界。当 $p(\ell)&gt;0$ 时，上界稿 §3 给 $p(\ell)-I(r)\le(x-A_*)/2$ 严格负，$A_*\ge1$。其余位置 $p=0$，仍用上述小 $|y|+|l|$ 和大 $|y|+|l|$ 的分法。若只取精确 $w_*$，这里用的是新因子 (C12)。
+
+### 4.2　下界及其量词
+
+固定 $A\ne0$，取有限 $a_0$ 使 $A(t,a_0)$ 不恒零。非零带限 Schwartz 函数的 $\log^-$ 对 $(1+t^2)^{-1}dt$ 可积，如稳定性原稿 §3.1 用平移频率到半轴、Jensen 及 Fatou 得出。因此对每个固定小 $c&gt;0$，在 $|t+d_*u|\le cu$ 必有点使 $|A(t,a_0)|\ge e^{-o_c(u)}$。若否，该区间长 $\asymp u$，负对数在一列远尾积分上有固定正贡献。由 §2.1 的密度下界及 (C13)，再依次令 $c$ 变小，取到
+$$
+       y_0,z_0=-d_*u+o(u),\qquad
+       |q_N(y_0,z_0)|\ge L^{\theta-o(1)}.
+$$
+梯度上界及截断位置给 $L^{-o(1)}$ 半宽的真实峰区。纯高斯的 $d_*=2\theta&gt;0$，这个证明没有用到三阶累积量。
+
+逐中心下界稿 §3 的高矩测试仍取最大非零 $k$ 的独占角色，$U=(N/2)e^{z_0}=N^{1+o(1)}&lt;P/3$。高矩估计本身与阻尼无关，代入的测试为 $L^{-\theta}q_{\rm cut}(y_0,z_0+\log x)$ 乘 $x^{-1/2}$ 和峰区凸起。任意固定阶导数都是 $L^{o(1)}$。共轭测试用同一改权，所以素数对角仍含 $|q_{\rm cut}|^2$。回绕及主极点只需 $0\le w_u,K_u\le1$ 和固定 Schwartz 包络，回绕的 $L^{1+o(1)}$ 费用被 $L^{1+\theta-o(1)}$ 严格控制。删低导子比例 $L^{-C+o(1)}$ 亦保留。故该稿 (7)、(11) 至任意固定矩阶的插值仍给准确端一阶均值下界 $L^{1/2+\theta-o(1)}$。
+
+反演时，单端导数窗外 $L^1$ 费用及每根换回实际裁切的费用为 $O_J(L^{2-\beta}u^{-J})$，前者由 (C10) 的可积包络，后者再求根和只多 $O(L)$。混合二次差窗外反演费用同样是 $O_J(L^{2-\beta}u^{-J})$，用导数的中心差平均可对任何 $0&lt;h\le1/L$ 保持一致。$\beta=2$ 处这几项都有严格余量。未裁切的物理截尾按任意固定负幂处理。随后沿用二稿 §4 的全格好角色、$L^1$ 取样和独占导子合并，以及二稿 §2 的混合差。四窗分离用于确保内部坐标不被反向同轨干扰，也允许补共轭镜像。因而
+$$
+ \mathcal K\ge L^{5/2+\theta-o(1)},\qquad
+ \mathcal E_N(h)\ge
+       (hL^{5/2+\theta}+h^2L^{4+\theta})L^{-o(1)} .
+ \tag{C17}
+$$
+(C1) 与 (C17) 相容，后者中的 $L^{-o(1)}$ 并没有保证只损失某个固定负 $u$ 幂。两个结论都涉及复输出模长，一阶绝对值和与复算子范数的比较用投影角平均 $2/\pi$。没有给单个指定实方向的逐中心下界。
+
+## 5　固定 Gevrey 模板的定量节省
+
+对任意固定 $s&gt;1$，假设 $\widehat A$ 紧支且满足
+$$
+       \|\partial^\alpha\widehat A\|_\infty
+                     \le C^{1+|\alpha|}(|\alpha|!)^s .
+ \tag{C18}
+$$
+可以按《任意两段》§2 的构造在预定精度下选到这样的模板。狭窄频率凸起可用缩放后的 $\exp(-(1-x^2)^{-1/(s-1)})$，在 $|x|&lt;1$ 定义，外部置零。取以实点为心、半径为至端点距离 $d$ 的足够小固定倍的复圆，Cauchy 给 $j! (c d)^{-j}e^{-c&#x27; d^{-1/(s-1)}}$，对 $d$ 优化得到 (C18)。逆变换后按原稿取偶实函数的三个平移平方和得到严格正的 $W$，再乘有限指数和、固定多项式和另一轴的 $W$，变换端仍满足某个同阶 (C18)。半轴逼近只需 $W$ 严格正及在远处趋零，不要求原目标 $g$ 是 Gevrey 函数。
+
+固定次物理导数满足 $O(\exp[-c(|t|+|a|)^{1/s}])$，可对频率反演分部积分 $n$ 次并在 $n\asymp(|t|+|a|)^{1/s}$ 取小常数实现。于是 (C15) 中大 $|y|+|l|$ 的区域有 $e^{-c u^{1/s}}$ 的节省，小区域仍省 $L$ 的固定幂。故 (C1) 的两处 $u^{-J}$ 都可换为
+$$
+                             e^{-c_1 u^{1/s}}.                    \tag{C19}
+$$
+$c_1&gt;0$ 依赖固定模板及参数。可取根误差 $h\le L^{-5/2-\theta}\exp(c_2 u^{1/s})$，其中 $0&lt;c_2&lt;c_1$，实际测量误差仍趋零。
+
+窗外 (C10) 也有同样的定量版。横向概率卷积保留 (C18)，复分部积分中每步作用 $Tf=(f/P&#x27;)&#x27;$。在各接触点的小闭邻域上，$1/P&#x27;$ 的 $j$ 次导数至多 $C^{1+j}j!$。由 Leibniz 公式归纳得
+$$
+       \|(T^n f)^{(j)}\|_\infty
+                  \le C_0 C_1^n C_2^j ((n+j)!)^s .
+$$
+确实第 $n+1$ 步用 $j+1$ 阶乘积法则，分配 $k$ 阶到 $1/P&#x27;$ 时，
+$\binom{j+1}{k}k!((n+j+1-k)!)^s\le((n+j+1)!)^s$。取 $C_2$ 大于解析导数中的常数，使余下关于 $k$ 的和成为几何级数，再选大 $C_1$。可直接在各小闭区间分部积分，端点放在实部有固定间隔的位置，$b$ 的外侧边界振幅及所有导数为零。或者用固定的同阶 Gevrey 分割，余下积分直接取模。取 $n=\lfloor c u^{1/s}\rfloor$，$c$ 足够小，即得 $u^{-n}C_1^n(n!)^s\le e^{-c&#x27; u^{1/s}}$。固定的 $\sqrt u$ 归一化损失可吸收。$\beta=2$ 时这给出真实谱窗外误差 $O(e^{-c&#x27; u^{1/s}})$。
+
+## 6　固定精度物理误差与不扩带的修正
+
+### 6.1　区分固定基准和目标
+
+固定模板、固定辅助模数上限 $K$，记 $D_N=\varphi(N)$，$r_K(\ell)=\sum_{k\mid \ell,\,k\le K}\mu_{\rm Mob}(k)$。定义没有阻尼的物理基准
+$$
+ \mathcal T_{N,K}(A)=
+ \frac{D_N}N\sum_{\ell\ge1}r_K(\ell)
+    \sum_{p+p&#x27;=\ell N}
+      \frac{N\log p\log p&#x27;}{2pp&#x27;} A(t,a),\qquad
+      t=\log(2\sqrt{pp&#x27;}/N),\quad a=\tfrac12\log(p/p&#x27;).
+ \tag{C20}
+$$
+对每个 $N$ 该式绝对收敛。进一步，若一族 $B(t,a)$ 具有共同的快速衰减上界，则 (C20) 以绝对值和计也一致有界。证明如下。
+
+在 $|t+a|,|t-a|\le 2L^{1/100}$ 内，按《任意两段》(9) 于每个 $a$ 的单位带应用二元上筛。因 $|t|+|a|\ge\log\ell$，可先给带下标留至少二次可和衰减，再按 $(1+\log\ell)^{-m}$ 付层尾。$\sum_{\ell\le X}\tau(\ell)\ll X\log(2X)$ 和 $B(\ell)=\ell/\varphi(\ell)\ll1+\log\ell$ 足以保证取 $m&gt;3$ 时可和。截断盒外，直接把素数放大为所有正整数，利用
+$$
+       \sum_{n=1}^{\ell N-1}
+       \frac{N\log^2(\ell N)}{n(\ell N-n)}
+                      \ll \frac{\log^3(\ell N)}{\ell}.
+$$
+此时 $|t|+|a|\ge L^{1/100}$，任意多的模板衰减可支付 $L^3$ 和层尾，还能额外得到任意负幂的 $L$。所以截断的去留、固定次数的物理矩，乃至带一个共同的额外小因子，均可按上述绝对值控制。本证明只用点态衰减，未要求实际模板在盒外有额外素数输入。
+
+原参数 $\beta=2,\ C&gt;3+\theta$。由 (C10)、低导子尾以及物理截断，光滑或有余量硬窗的准确读数 $\mathcal Z_N$ 满足
+$$
+      \mathcal Z_N=\mathcal T_{N,K}(A w_u K_u)+O_J(u^{-J})
+                         \qquad(\text{任意固定 }J).
+ \tag{C21}
+$$
+主极点的完整 $a$ 积分恰为零，因为横向半宽及模板支撑仍保持和频避零。去截断的误差按固定 Schwartz 半范数估。低导子费用为 $L^{2+\theta-C+o(1)}$，比任意负 $u$ 幂小。非单位修正和真高次幂按原显式公式处理，均为 $N^{-1/2+o(1)}$ 以内。
+
+(C6)、(C13) 立刻给固定基准误差 $O(1/u)$。更精细地，令 $m_{2,u}=\int\omega^2\,d\kappa_u(\omega)$。由 (C7) 及横向四阶矩界，
+$$
+ \mathcal Z_N=\mathcal T_{N,K}(A)
+ -\frac{\mathcal T_{N,K}(t^2 A)}{2uG&#x27;&#x27;(0)}
+ -\frac{m_{2,u}}2\mathcal T_{N,K}(a^2 A)+O(u^{-2}).
+ \tag{C22}
+$$
+未附横向因子时约定 $m_{2,u}=0$。这个式子保持原固定模板和当前权不动，右边的两个一阶系数仍为真实算术和，未把它们预设为常数。
+
+### 6.2　任意固定阶的修正
+
+若允许更换所读权，但希望保持原频带，给 $m\ge1$ 固定整数。对于 $V=w_u$ 或 $K_u$，均有 $V(0)=1$，且在 $|z|\le c\sqrt u$ 上 $|V(z)-1|\le1/4$，$c$ 为小固定常数。$K_u$ 用 (C13) 前的次高斯尾，$w_u$ 的频率概率密度由 (C6) 的证明被 $C\sqrt u\exp(-c_0 u x^2)$ 控制。两者都是对称概率的特征函数，取小 $c$ 后由 $|e^{i z x}-1|\le |zx|e^{|zx|}$ 即得。
+
+在此盘取正实分支的解析平方根，定义偶实多项式
+$$
+     P_{V,m}(x)=\tfrac12+
+     \left(\sum_{j=0}^m [z^{2j}]\sqrt{V(z)^{-1}-1/2}\ x^{2j}\right)^2 .
+ \tag{C23}
+$$
+这里 $[z^{2j}]$ 只取紧随的解析函数系数。$P_{V,m}\ge1/2$ 在整个实轴成立，避免在实际峰区制造新零点。Cauchy 给括号中各系数 $O((C/u)^j)$，故对固定 $m$，
+$$
+       |1-V(x)P_{V,m}(x)|
+           \ll_m u^{-m-1}(1+|x|)^{4m+2}
+                        \qquad(x\in\mathbb R).
+$$
+在 $|x|\le c\sqrt u/2$ 直接用 Taylor 余项，其余用 $|V|\le1$ 和多项式系数估计。现在把原模板换成
+$$
+               A_u(t,a)=A(t,a)P_{w_u,m}(t)P_{K_u,m}(a).
+$$
+这只对原变换作有限次微分，支撑不扩大，全部固定阶 Schwartz 半范数一致有界。按 §6.1 及 (C21)，相应读数满足
+$$
+             \boxed{\mathcal Z_N^{[m]}=\mathcal T_{N,K}(A)+O_m(u^{-m-1}).}
+ \tag{C24}
+$$
+(C1) 的上界只用统一半范数，(C17) 所需的峰因 (C23) 仍保留固定比例，卷绕用 $|A_u|$ 的统一衰减，原来的单模高矩论证不变。$m$ 预先固定，系数由给定阻尼和 $u$ 决定，不读取素数或根来调整。这里改变了谱权，没有声称原来 (10) 的 $w_u$ 自身有任意高阶的点态逼近。
+
+### 6.3　一个固定规则的 Gevrey 版本
+
+若 (C18) 成立，在 (C23) 取 $m=\lfloor c u^{1/(2s)}\rfloor$，其中 $c&gt;0$ 为足够小的固定常数，则仍可保持 (C19) 和 (C17)，且
+$$
+       \mathcal Z_N^{[m]}=\mathcal T_{N,K}(A)
+                    +O(\exp[-c_3 u^{1/(2s)}]).
+ \tag{C25}
+$$
+这是次数随 $u$ 变化的固定规则，区别于 (C24) 的固定次数。
+
+为验证一致性，在 $|\Im z|\le1$，由 (C23) 的系数上界及等比级数，
+$$
+    |P_{V,m}(z)|\le C_0\left[1+
+                 \left(\frac{C_1(1+|\Re z|)^2}{u}\right)^{2m}\right].
+$$
+若等比值不到 $1/2$，直接求和。否则可适当增大 $C_1$ 吸收项数。写 $U=u^{1/(2s)}$，$r=(1+|\Re z|)/\sqrt u$，右侧对数上界为 $O(1)+2c U\log^+(C_1 r^2)$。由于 $\log^+(C_1 r^2)\ll_s r^{1/s}$，取 $c$ 足够小，可使增长仅用原物理衰减的任意小固定部分。复圆上界给全部固定阶实轴导数同类控制。于是新 $A_u$ 的固定阶物理导数仍有 $O(\exp[-c&#x27;(|t|+|a|)^{1/s}])$ 的一致界。由物理矩反推频率导数也有统一的 (C18)，因为 $\int_0^\infty x^j e^{-c&#x27;x^{1/s}}dx\ll C^{j+1}(j!)^s$。所以 §5 的测量及泄漏估计保持。
+
+在 $|t|,|a|\le c_4\sqrt u$ 的小固定比例区间内，(C23) 的相对误差 $O(2^{-m})$，由共同物理衰减乘这个小因子。其余区域由上述保留的衰减，留出任意固定次衰减后仍能省 $e^{-c_5 U}$。按 (C20) 的绝对值估计相加，即得 (C25)。
+
+## 7　界限
+
+本次核对支持临界带局部解析解、高斯加一对跳实现和 $\beta=2$ 的拼接。精确半宽的陈述沿用上界稿的包络问题，固定 $b$ 的最优性沿用原定的生成元及泄漏预算。没有比较所有可能读数器。
+
+对指定 $g$，$\mathcal T_{N,K}(A)-\mathcal P_N(g)$ 仍含第一层中 $A(-\log\cosh a,a)-g(a)$ 的逼近费用，及 $\ell&gt;K$ 层的回绕尾。固定模板和固定 $K$ 可使这两项都在事先选定的精度内，但上述测量及阻尼余项的趋零不会自动使它们趋零。尤其紧支非零 $g$ 不能由带限模板在整条实解析反射曲线上逐点恒等实现，因为该限制是实解析函数。这里也不能由权不恒等反推数值误差必定不趋零。若要求一般目标的总误差趋零，仍可按《任意两段》逐级安排逼近与辅助模数。上述工作没有给出目标素数对和的逐中心正下界。</p>
+<h2>Limitations</h2><p class="plain">局部两点优化只处理临界带宽邻域；固定带宽阻尼模型的最优性不能推广为任意恢复器的最优性。高斯特定核不满足需 G&#x27;&#x27;&#x27;(1)&gt;0 的实投影推导。上游形式证明未重跑。本条是补审的新纸面推导，尚待独立复核；仍有固定目标逼近误差及未消层。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">damping · goldbach · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-damping-and-narrow-window-optimization/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-damping-and-narrow-window-optimization/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-every-center-complex-lower/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-every-center-complex-lower/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-exact-horizontal-bandwidth/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-exact-horizontal-bandwidth/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-real-first-order-phase-constraints/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-real-first-order-phase-constraints/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-unmodified-prime-moment-equivalence/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-unmodified-prime-moment-equivalence/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/two-interval-root-conditioning/" class="">https://esythium.github.io/math/research/arithmetic-observations/two-interval-root-conditioning/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:18:03Z">2026-12-28T03:18:03Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>cb3e46c357eb1afd4869b0c833c1e5e9787511762f909a655a366727a34b10e1</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

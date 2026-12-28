@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparse Mismatch Lifting in Ordinary Cyclic Quotients · Esythium</title>
+<meta name="description" content="Current 普通循环 X^N=1 中，建立错位小差提升、任意圈长子式条件、奇阶单位根门槛、固定两块与任意公因数判据。M,w 互素且最小素因子至少为 s、任意 N 且 s≤3 的指数下界及两端内部等赋值版本均保留。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ordinary-cycle-sparse-mismatch-lifting/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sparse Mismatch Lifting in Ordinary Cyclic Quotients</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:18:03Z">2026-12-28T03:18:03Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">普通循环 X^N=1 中，建立错位小差提升、任意圈长子式条件、奇阶单位根门槛、固定两块与任意公因数判据。M,w 互素且最小素因子至少为 s、任意 N 且 s≤3 的指数下界及两端内部等赋值版本均保留。</p>
+<h2>Assumptions</h2><p class="plain">普通本原正有理圈长 MN，等长等重块 M,w，循环环 X^N=1。错位支撑大小 s，Q0 为整圈日值总和分母。正逆截距差的赋值假设、两块条件及随机均匀支撑的范围见各结论。</p>
+<h2>Basis and argument</h2><p class="plain"># 普通循环的稀疏错位提升、四错位整和族与随机支撑
+
+沿用稀疏错位提升的进位方法，本篇处理 $X^N=1$。这一改动允许零因子。即使 $\gcd(M,w)=1$，而且正逆两端的全部非零系数有**同一个** 2 进赋值，普通本原圈也可能只有四处错位而 $Q_0=1$。下文给出精确的正反边界。
+
+* 块长 $M$、块重 $w$ 互素时，若 $N$ 的最小素因子至少为错位数 $s$，则有指数下界。对任意 $N$，$s\le3$ 也成立。§5 的四错位族说明后一句的常数不能增大。
+* 每端内部的非零系数分别等赋值时，无须块长、块重互素。最小素因子大于 $s$ 已足够，另有按提升解检验的条件。
+* 任意 $N$ 下，局部子式能控制哪些错位会被迫取得相同提升值。对固定两个块的普通圈，另有按素因子个数的界。
+* 均匀随机支撑若 $s\le N^\sigma$、$k\le N^\kappa$、$3\sigma+\kappa&lt;1$，小差方程无解的概率为 $N^{-\Omega(\log N)}$。对更宽的范围 $2\sigma+\kappa&lt;1$，指数下界失败的概率至多 $N^{-\Omega(s)}$。后一界在 $s$ 固定时不能统一改成超多项式小。
+
+## 1　普通圈的求值与提升
+
+令 $M,w$ 是正整数，$U=2^M&gt;V=3^w$，$N\ge2$，$D=U^N-V^N$，$\lambda=U/V$，$\rho=U/V\bmod D$。先取非零整多项式 $A,B$，次数小于 $N$，支撑并集为 $S$，其大小为 $s$，非零系数的 2 进赋值在 $[0,M)$ 内。设 $H_A,H_B$ 是各自最大绝对系数，正整数 $Z$ 满足
+$$
+ D\mid ZA(\rho)B(\rho^{-1}),\qquad R=\frac{ZsH_AH_B}{U-V}.
+ \tag{1}
+$$
+对非负整数 $k$，以 $f_a\ (a\in S)$ 为未知数，列全部方程
+$$
+ f_a-f_b-f_c+f_d=\delta,\qquad
+ a,b,c,d\in S,\quad |\delta|\le k,\quad
+ \delta\equiv a-b-c+d\pmod N.
+ \tag{2}
+$$
+
+下文给出若干条件，在相应条件下可断言
+$$
+ \boxed{\ (2)\text{ 在有理数上有解}\ \Longrightarrow\ R\ge U^k.\ }             \tag{3}
+$$
+此式也适用于 $k=0$。若 (2) 无解，取系数阵秩 $r\le s-1$。非零的 $r+1$ 阶增广子式被 $N$ 整除，因为代入 $f_a=a$ 模 $N$ 有解。每行是两条有向边关联行的和，任意 $r$ 阶系数子式按行展开为 $2^r$ 个绝对值至多 1 的关联阵子式。按右端列展开给
+$$
+ N\le (r+1)2^r k\le s2^{s-1} k .                                       \tag{4}
+$$
+因此只要 (3) 的条件对 $k=\lceil N/(s2^{s-1})\rceil-1$ 成立，就有
+$$
+ Z\ge\frac{U-V}{sH_A H_B}\, U^{\lceil N/(s2^{s-1})\rceil-1}.             \tag{5}
+$$
+
+**真实圈。** 设本原二元循环字由 $N$ 个长 $M$ 重 $w$ 的块 $Z_j$ 组成，按 $2y_{i+1}=3^{s_i}y_i+s_i$ 读取。块正、逆截距为
+$$
+ F_W=\sum_{\ell=0}^{w-1} 2^{i_\ell}3^{w-1-\ell},\qquad
+ G_W=F_{W^*},
+$$
+其中 $i_\ell$ 是从零起递增列出的 1 的下标，$W^*$ 是逆序。对整字也用 $F,F^*$ 记正逆截距。由提升稿 §5的整字公式，
+$$
+ Q_0=D/(D,FF^*),\quad
+ F\equiv V^{N-1}\sum_j F_{Z_j}\rho^j,\quad
+ F^*\equiv U^{N-1}\sum_j G_{Z_j}\rho^{-j}\pmod D .
+$$
+比较两个不同块起点 $u,v$，取
+$$
+ A_j=F_{Z_{j+u}}-F_{Z_{j+v}},\qquad
+ B_j=G_{Z_{j+u}}-G_{Z_{j+v}}.
+$$
+循环移位只将两个求值分别乘单位，故 (1) 可取 $Z=Q_0$。两端支撑同为错位集合，均非空，而且 $\sum A_j=\sum B_j=0$。非零系数的 2 进赋值分别是从正逆两端计的首异位，均小于 $M$。由 $F_W,G_W&lt;U^2$，(5) 给
+$$
+ \boxed{\ Q_0\ge\frac{U-V}{s}\,U^{\lceil N/(s2^{s-1})\rceil-5}.\ }       \tag{6}
+$$
+用一般的 $k$ 时，(3) 给右端幂次 $k-4$。
+
+**分段重组。** 反设 $R&lt;U^k$，且在有理数上有解 $f$。在 $\mathbb Z[X]/(X^N-1)$ 中，代入 $\rho$ 的核为 $(U-VX)$，因为乘 $U-VX$ 的行列式是 $D$。故
+$$
+ ZA(X)B(X^{-1})=(U-VX)L,\qquad
+ c_i=Ul_i-Vl_{i-1},\qquad \max_i |l_i|\le R.
+$$
+这里 $c_i,l_i$ 是左侧与 $L$ 的周期系数。允许 $L=0$。连续 $k$ 个 $c_i=0$ 会使空段前一个 $l$ 被 $U^k$ 整除，从而它与段内诸 $l$ 全为零。$k=0$ 时 $R&lt;1$ 已给全部 $l=0$。
+
+列出 $S-S$ 的周期延拓，间距大于 $k$ 处断开。一定有断口，否则沿全圈相邻差加总 (2) 得 $0=N$。每段 $[u&#x27;,v&#x27;]$ 有 $\sum_{i=u&#x27;}^{v&#x27;}c_i\lambda^i=0$，由两端进位为零即得。段内 $a-b\equiv i\bmod N$ 时 $f_a-f_b=i+\gamma$，其中 $\gamma$ 只依赖于该段。取公共分母 $b_0&gt;0$，任取 $\zeta^N=1$ 和 $\xi^{b_0}=\lambda/\zeta$，分段相加得
+$$
+ P(\zeta,\xi)P&#x27;(\zeta,\xi)=0,\quad
+ P=\sum A_a\zeta^a\xi^{b_0 f_a},\qquad
+ P&#x27;=\sum B_a\zeta^{-a}\xi^{-b_0 f_a}.                                \tag{7}
+$$
+确实每对的权为 $\lambda^i\xi^{b_0\gamma}$。以下各证法只需找到同一对 $(\zeta,\xi)$ 使两因子均非零。
+
+## 2　任意圈长的子式条件
+
+取 (2) 的 $r$ 条独立行及其非零 $r$ 阶列子式，令绝对值为 $\Delta$，秩零取 1。可选取有理解满足
+$$
+          \Delta\le 2^r,\qquad f_a=a+\frac{N}{\Delta}m_a,\quad m_a\in\mathbb Z.     \tag{8}
+$$
+事实上将自由变量固定为位置本身，在独立行中解其余变量。代入全部原位置时误差是 $N$ 的倍数，克拉默法则即得 (8)，而整个系统相容。特别地，若 $f_a=f_c$，则 $a-c$ 在 $\mathbb Z/N$ 中的阶整除 $\Delta$。
+
+更精细地，把系数行中抵消后仍非零的位置连为一条超边。分量之间可独立平移解，避免跨分量的相等。大小为 $h$ 的分量只需 $\Delta\le2^{h-1}$。也可取该分量所有满秩子式的最大公因数 $g_*$。若每个有理解都强迫 $f_a=f_c$，则 $a-c$ 的阶整除每个子式，故整除 $g_*$。反过来，若没有一对被迫相等，则存在各值互异的有理解，因为有限个真仿射超平面不能覆盖有理仿射空间。若还要求公共分母与某整数互素，可从满足此要求的一个解沿整数齐次基作整数平移，避开同样的有限个超平面。
+
+**互异值判据。** 设存在 $f$ 使每一端在自己的支撑上分别取值互异，且满足以下条件之一。
+
+1. $\gcd(M,w,b_0)=1$。
+2. 各端内部的非零系数 2 进赋值分别恒定，正逆两常数可以不同。
+
+则 (3) 成立。取 $\zeta=1,\ \xi=\lambda^{1/b_0}&gt;0$。第一种条件下 $X^{b_0}-\lambda$ 在有理数域不可约。若根次数为 $e$，取范数再看 2 和 3 的赋值得 $b_0\mid eM,\ b_0\mid ew$，故 $b_0\mid e$。按 $b_0f_a\bmod b_0$ 分组，每组中 $f_a$ 两两相差非零整数，故最低 2 进赋值唯一。逆向改用 $-f_a$。第二种条件下，在任一延拓的 2 进赋值中 $\nu_2(\xi)=M/b_0$，所以正向最小 $f_a$ 和逆向最大 $f_a$ 就分别给出唯一最低项。这与 (7) 矛盾。
+
+第一种条件可仅要求存在某个满秩子式与 $(M,w)$ 互素，然后同时避开未被强迫的相等。第二种条件只要求上述两个极值各唯一。更一般地，只要两端的 $\nu_2(A_a)+Mf_a$ 和 $\nu_2(B_a)-Mf_a$ 各有唯一最小值就行。
+
+因此当 $(M,w)=1$ 或各端分别等赋值时，若所有异点差的阶都大于 $2^{s-1}$，则 (5) 成立。特别包括 $N$ 的最小素因子大于 $2^{s-1}$。下节将后一门槛降至 $s$ 附近。
+
+## 3　奇阶单位根把门槛降到错位数
+
+记 $p(n)$ 为 $n&gt;1$ 的最小素因子。
+
+**引理 1。** 设 $d\mid N$ 为奇数，$\zeta$ 是本原 $d$ 次单位根，$\gcd(M,w,b_0)=1$。则 $X^{b_0}-\lambda/\zeta$ 在 $K=\mathbb Q(\zeta)$ 上不可约。
+
+证明。令 $e=[K(\xi):K]$。所有共轭根等于 $\xi$ 乘单位根，故取相对范数可知 $\lambda^{e/b_0}$ 落在某个分圆域。写 $b&#x27;=b_0/(b_0,e)$，由 2 和 3 的范数赋值知此正实数在有理数域的次数为 $b&#x27;$。若 $b&#x27;&gt;2$，它有非实共轭，与实子域为阿贝尔扩张的子域、故为正规扩张矛盾。因此 $b_0$ 的奇部整除 $e$。
+
+写 $2^j\parallel b_0$，$j&gt;0$ 时由于 $d$ 奇，$K(\xi)$ 含 $y=\lambda^{1/2^j}$ 的某个单位根倍数。准确地，$\xi^{b_0/2^j}$ 乘以 $K$ 中 $\zeta$ 的某个 $2^j$ 次根便是 $X^{2^j}-\lambda$ 的根。只需证明这个二项式在 $K$ 上不可约。记 $q=2^j$，$\mathbb Q(y)$ 在有理数域次数为 $q$。若 $z=\sum_{i&lt;q} c_i y^i\ (c_i\in\mathbb Q)$ 又在 $K$ 中，则它的全部共轭都是实数。代入 $y\exp(2\pi i l/q)$ 对所有 $l$ 都实，离散傅里叶逆变换给 $c_i y^i=c_{q-i} y^{q-i}$，$1\le i&lt;q$。由幂基独立性，只有 $i=0,q/2$ 可能保留。因此交域包含于 $\mathbb Q(\sqrt\lambda)$。而 $\sqrt\lambda$ 是 $\sqrt2,\sqrt3,\sqrt6$ 之一的非零有理倍数，落在 $\mathbb Q(\zeta_{24})$ 中。奇数 $d$ 给 $K\cap\mathbb Q(\zeta_{24})\subseteq\mathbb Q(\zeta_3)$，由分圆次数公式即得。后者的实部只有有理数。故交域为 $\mathbb Q$，$K/\mathbb Q$ 正规，因而 $[K(y):K]=q$。遂有 $2^j\mid e$，证明完毕。
+
+**引理 2。** 若次数小于 $n$ 的非零多项式在所有本原 $n$ 次根上为零，系数域特征为零或不整除 $n$，则支撑大小至少为 $p(n)$。
+
+证明。否则取支撑一点 $a$，对每个素幂 $\ell^j\parallel n$ 选 $1\le k_\ell&lt;\ell$，使 $a-k_\ell n/\ell$ 在模 $\ell^j$ 的投影中未被支撑占用。乘上 $\prod_{\ell\mid n,\ \ell\text{ 素}}(1-X^{k_\ell n/\ell})$ 后所有 $n$ 次根都消失，故模 $X^n-1$ 为零，但 $a$ 次项只有原来一项，矛盾。
+
+**定理 1。** 若 $N$ 奇且 $p(N)&gt;s$，则下列任一条件保证 (3)。
+
+* $\gcd(M,w,b_0)=1$。
+* 每端分别等赋值。
+
+第一种条件下，取本原 $N$ 次根 $\zeta$。若 $P=0$，由引理 1，按 $f_a\bmod 1$ 分组后每组都为零。组内写 $f_a=f_0+n_a$，则
+$$
+             \sum A_a\lambda^{n_a}\zeta^{a-n_a}=0.                     \tag{9}
+$$
+按 $a-n_a\bmod N$ 合并后，同一位置的各 $n_a$ 互异，最低赋值唯一。于是得到非零有理多项式，其支撑至多 $s$，在一个本原根上为零就会在全部本原根上为零，与引理 2 矛盾。$P&#x27;$ 同理。
+
+第二种条件下，若 $P=0$，抽去最小 $f_a$ 的公共幂及系数公共 2 幂，再模 2 处的素理想约化。余下
+$$
+             \sum_{a : \ A_a\ne0,\ f_a=\min f}\zeta^a=0\pmod 2 .
+$$
+这里极小值在本端支撑上取。先对原等式作任意伽罗瓦共轭再约化，单位根可走遍全部本原 $N$ 次根，根式的共轭仍具有相同的正 2 进赋值。$N$ 奇保证约化后的这些根仍互异。引理 2 给矛盾。逆向使用最大 $f_a$。此证法仅要求**两个相应极值的重数均小于 $p(N)$**。任意偶 $N$ 也可选奇因子 $d&gt;1$ 改用本原 $d$ 次根，只要各自极值位置模 $d$ 按奇偶折回的支撑非空且大小小于 $p(d)$。
+
+**真实圈的等号及小支撑。** 若 $(M,w)=1$，则真实圈在 $p(N)=s$ 时也有 (3)。$s$ 为奇素数时，在 (9) 中若有某组为零，它必须占满 $s$ 个位置且折回无碰撞。此时需要下面的等号事实。引理 2 中若有理多项式支撑恰为 $p=p(N)$，则它是一个 $p$ 元陪集上系数相等的多项式。确实先按引理 2 的方法禁止所有大于 $p$ 的素数，再乘 $1-X^{kN/p}$，$1\le k&lt;p$，比较 $a$ 次项，只有原始的 $a$ 与 $a-kN/p$ 两项可能贡献。故整陪集系数相同。应用到 (9)，所有 $A_a\lambda^{n_a}$ 必同号，与 $\sum A_a=0$ 矛盾。逆向也一样。
+
+对任意 $N$，真实圈 $s=2,3$ 且 $(M,w)=1$ 时仍有 (3)。若 $f$ 全异，用 §2。若三项中只有两项相等，用 $\zeta=1$，另一个位置的非零系数乘两个不同实幂之差即为各自的和，均非零。若 $f$ 全相等，取本原 $N$ 次根。两项时相反系数不可能相消，三项时正负两组中有一组为单项，由三角不等式的等号条件，若和为零则三点的单位根必须相同，也不可能。单错位因系数和为零而不可能出现。
+
+综上，当 $(M,w)=1$ 时，真实圈只需 $p(N)\ge s$ 或 $s\le3$，即有 (6)。在真实圈各端分别等赋值时，由零和还知 $s$ 必为偶数，故 $p(N)=s$ 只有 $s=2$，同样有效。
+
+## 4　固定两块的奇圈与一般圈
+
+设 $N$ 奇、$\gcd(M,w)=1$，整个字只用两个固定块。记 $\omega(n)$ 为不同素因子个数。则
+$$
+              \min(s,\,2^{\omega(N)})&lt;U
+              \quad\Longrightarrow\quad \text{(3) 成立}.               \tag{10}
+$$
+这覆盖全部奇素幂圈，与 $s$ 的大小无关。还可把 $N$ 换成下面选出的极大阶 $d$。
+
+证明。$A,B$ 是同一列 $C_a\in\{0,1,-1\}$ 的两个非零常数倍。对每个提升值 $v$ 定义层多项式 $C_v(X)=\sum_{f_a=v} C_a X^a$。在所有能使某层于本原 $d$ 次根处非零的 $d\mid N$ 中，选一个按整除关系极大的 $d$。这样的 $d$ 存在，因为全部层不同时为零。令
+$$
+       W(X)=\prod_{\ell\mid d,\ \ell\text{ 素}}
+              (1-X^{N/\ell^{\,\nu_\ell(N)-\nu_\ell(d)+1}}).
+$$
+空乘积为 1。在 $N$ 次单位根上，$W$ 恰在阶为 $d$ 的倍数处非零。因此 $W C_v\bmod (X^N-1)$ 只可能在本原 $d$ 次根处非零，并且至少一层确实非零。每个系数的绝对值不超过 $\min(s,2^{\omega(d)})$，因为乘积展开的移位两两不同。
+
+若 $P=0$，由引理 1 按 $v\bmod1$ 分组，每个组在本原 $d$ 次根都为零。乘上 $W$，由上述频率限制就得到
+$$
+      \sum_{v=v_0+n} \lambda^n X^{-n} W(X) C_v(X)
+                              =0\bmod (X^N-1)
+$$
+为有理多项式恒等式。取有非零层的一组以及某个非零系数位置，按 $n$ 递增排列。每个非零整数系数绝对值小于 $U$，最低项 2 进赋值唯一，不可能相消。若 $P&#x27;=0$，先以 $X^{-1}$ 代替单位根的变量，再把 $\lambda^n$ 换成 $\lambda^{-n}$，取最大 $n$ 同样矛盾。故 (7) 不成立，证得 (10)。
+
+证明还给出适用于任意 $N$ 的一个条件。若上述极大阶中至少有一个奇数 $d$ 且 $\min(s,2^{\omega(d)})&lt;U$，可对这个 $d$ 原样论证。极大阶指对**全部**约数取极大，不能仅对奇约数取极大。
+
+### 4.1　任意圈长、任意公因数的两块判据
+
+仍用两个固定块，撤去 $N$ 奇和 $(M,w)=1$ 两个条件。取上述任一极大阶 $d$，令
+$$
+ h_0=\gcd(b_0,2M,2w),\qquad e_0=b_0/h_0,\qquad u=\lfloor M/h_0\rfloor .
+$$
+则
+$$
+ \boxed{\quad\min(s,2^{\omega(d)})&lt;2^u\quad\Longrightarrow\quad
+                       \text{(3) 成立}.\quad}                          \tag{10a}
+$$
+特别地，少于 $\lfloor M/(2\gcd(M,w))\rfloor$ 个不同素因子的任意 $N$ 都符合此式。这里要求两块，所以不能直接施于 §5 的四块库。
+
+取 $L$ 是含全部 $b_0N$ 次单位根及全部 24 次单位根的分圆域，$\zeta$ 为本原 $d$ 次根。令 $y=\lambda^{1/b_0}&gt;0$，则 $L(\xi)=L(y)$，且
+$$
+                    [L(y):L]=e_0 .
+$$
+上界由 $y^{e_0}=\lambda^{1/h_0}\in L$ 得到。若实际次数为 $e&#x27;$，取相对范数给 $y^{e&#x27;}\in L$，因为共轭乘积只差一个已在 $L$ 的单位根。该正实数的有理次数为 $b_0/\gcd(b_0,e&#x27;M,e&#x27;w)$，由 2 和 3 的范数赋值得到。它生成正规实扩张，故次数至多 2。于是 $b_0\mid 2e&#x27;M,\ b_0\mid 2e&#x27;w$，即 $e_0\mid e&#x27;$。
+
+记 $\theta=\xi^{e_0}$。它是 $\lambda^{1/h_0}$ 乘单位根，因此
+$$
+       \theta\in 2^u \mathbb Z[1/3,\zeta_l],
+       \qquad l=\operatorname{lcm}(b_0N,24),
+$$
+取 $L=\mathbb Q(\zeta_l)$ 即可。这里 $2M/h_0,2w/h_0$ 均为整数，可能用到的 $\sqrt2,\sqrt3$ 均为 24 次单位根的整系数和。
+
+为处理高阶频率，先抽去所有层共有的因子
+$$
+ E(X)=\prod_{\substack{r\mid N,\ d\mid r\\ r&gt;d}}\Phi_r(X),
+ \qquad C_v(X)=E(X)T_v(X),\quad T_v\in\mathbb Z[X].
+$$
+整除性来自 $d$ 的极大性。若 $P=0$，按 $b_0v\bmod e_0$ 分组。取有某个 $C_v(\zeta)\ne0$ 的组，选其中首个非零层 $v_*$。约去 $E(\zeta)$ 和公共幂，得到
+$$
+            T_{v_*}(\zeta)
+             =-\sum_{n\ge1}\theta^n T_{v_*+n/h_0}(\zeta)
+             \in 2^u\mathbb Z[1/3,\zeta_l],
+$$
+无相应层的 $T_v$ 置零。此式左侧属于 $\mathbb Q(\zeta)$，所以存在 $J(X)\in\mathbb Z[1/3][X]$ 满足 $T_{v_*}(\zeta)=2^uJ(\zeta)$。这里仅用
+$$
+        \mathbb Z[1/3,\zeta_l]\cap\mathbb Q(\zeta_d)
+                      =\mathbb Z[1/3,\zeta_d].
+$$
+可逐次把导子从 $m$ 增到 $pm$ 验证。若素数 $p\mid m$，扩环使用 $\zeta_{pm}$ 的前 $p$ 个幂为基，其 $p$ 次幂在原环内。若 $p\nmid m$，用 $\zeta_p$ 的前 $p-1$ 个幂为基。每步的线性无关均由分圆次数给出，故交回原域只能保留常数项。
+
+在全部本原 $d$ 次根处有 $W C_{v_*}=2^u W E J$，其他 $N$ 次根处两边都为零。故模 $X^N-1$ 后，$W C_{v_*}$ 每个整数系数均被 $2^u$ 整除，与其非零且绝对值上界小于 $2^u$ 矛盾。逆向先对 $P&#x27;=0$ 取复共轭，选最大非零层并向下展开，步长因子变成 $\overline{\theta}$，结论相同。这证明了 (10a)。</p>
+<h2>Limitations</h2><p class="plain">本阶段主推导尚在独立复核。四错位族只反驳给定普通循环稀疏错位充分判据的推广，不是 Q1=1&lt;Q 的反例。随机断言仅用于均匀支撑，不能直接套入随机真实字或满足整和条件的子族。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · integer-totals · sparse-lifting</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-cyclotomic-support-and-blank-block-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-cyclotomic-support-and-blank-block-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-five-mismatch-integral-total-folds-and-denominators/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-five-mismatch-integral-total-folds-and-denominators/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-fold-difference-lifting-and-odd-gcd-conditions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-fold-difference-lifting-and-odd-gcd-conditions/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:18:03Z">2026-12-28T03:18:03Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2863a34e052cd4c0dde820743dd1ebae6ebb35ad44ebc42643440ce3784d7931</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
