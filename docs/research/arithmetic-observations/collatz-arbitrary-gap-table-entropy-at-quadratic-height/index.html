@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Positive Parity-of-Gap Entropy at Quadratic Height · Esythium</title>
+<meta name="description" content="Current 假想固定正整数快捷逃逸沿同一前缀满足 $\mathcal D_2$ 时，提出 $H_1&gt;.00082$，$\mathcal D_{2.006}$ 时 $H_1&gt;.0000015$，只用较小证书还得 $\mathcal D_2\Rightarrow H_1&gt;.00023$。不需遍历或逐日峰值控制。给任意预定间隔表的两字三…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Positive Parity-of-Gap Entropy at Quadratic Height</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:20:40Z">2026-12-28T13:20:40Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">假想固定正整数快捷逃逸沿同一前缀满足 $\mathcal D_2$ 时，提出 $H_1&gt;.00082$，$\mathcal D_{2.006}$ 时 $H_1&gt;.0000015$，只用较小证书还得 $\mathcal D_2\Rightarrow H_1&gt;.00023$。不需遍历或逐日峰值控制。给任意预定间隔表的两字三次差数证书、时钟与信息计费、七段间距及显式端点；附程序和补充参数。</p>
+<h2>Assumptions</h2><p class="plain">同一固定初值快捷逃逸、沿同一批前缀的高度条件及任一平稳经验律；采用任意表四字证书、同行与七段间距、两字上界及非有效子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 真实逃逸若在二次高度内，间隔奇偶必须有正熵率
+
+设 $x_0$ 为一个固定正整数，$2x_{t+1}=3^{w_t}x_t+w_t,\ w_t=x_t\bmod2$，假设这条轨道逃逸。记奇输入日为 $t_j$，$B_j=\mathbf1_{\{t_{j+1}-t_j\ {\rm 为偶数}\}}$。以 $N$ 计快捷日，$H=\lg N$，$\alpha=\lg3$，$p=1/\alpha$，$\lg$ 以 2 为底。沿所研究的同一前缀子列，记
+$$
+ \mathcal D_\beta:\quad
+    \#\{t&lt;N:x_t&gt;N^{\beta+\epsilon}\}=o(N)
+                   \quad\text{对每个固定的 }\epsilon&gt;0 .
+$$
+$H_1$ 为 $B$ 的任一平稳经验极限的熵率，单位是位每奇日。经验律按该前缀内的奇输入日取平均，可进一步取细子列。按固定自然重置的等式，在该处适用的同一联合极限上，这也是 $R\bmod3$ 的熵率。
+
+**定理。** 联合七段稿的间距与同行估计、任意表四字证书和本稿的两字证书，得到
+$$
+ \boxed{\qquad\mathcal D_2\ \Longrightarrow\ H_1&gt;.00082,\qquad
+        \mathcal D_{2.006}\ \Longrightarrow\ H_1&gt;.0000015.\qquad} \tag{1}
+$$
+只用较小的两张表，也有 $\mathcal D_2\Rightarrow H_1&gt;.00023$。这里不要求遍历性，不要求所有日期都有统一二次上界，也不要求偶间隔稀少。有限计算只用于验证上界向量，日期规模趋于无穷的部分用子空间定理，初始门槛不有效。两种大小均待独立复核。
+
+特别地，若 $H_1=0$，则在同一子列上存在 $\epsilon,\kappa&gt;0$，所有充分长前缀均有至少 $\kappa N$ 天高于 $N^{2.006+\epsilon}$。否则对角取细子列就满足 $\mathcal D_{2.006}$，经验极限不变。若只知道峰值上指数至多 2，(1) 左式仍适用。正熵率不能排除逃逸。
+
+## 1　给任意间隔表的差数估计
+
+在一段长 $m$ 的日字中，预先给定入态，以及按奇输入日消耗的二元表 $\eta$。入态 $s=0$ 表示自由，$s=1$ 表示只能读 0。读 0 则改成 $1-s$，表不动。读 1 则消耗一格，改成该格的值。若这一格为 1，下一日强制读 0，其后还可再读偶数个 0。这正对应下一奇输入日与本日相距偶数。允许在任何状态结束，不足的表可任意续长。真实日字的首段之前若还有未知的零串，取合适的入态即可。
+
+固定该段共读 $k$ 个 1，消耗的 $k$ 格中有 $h$ 枚 1。取合法日字任意子集，以其起值类 $X\bmod2^m$ 组成 $S$，记
+$$
+ r_S(u)=\#\{(X,Y)\in S^2:X-Y=u\},\qquad D_j(S)=\sum_{u\bmod2^m} r_S(u)^j .
+$$
+日字与起值类一一对应，因为可逐日反解 $X=(2X&#x27;-w)3^{-w}$。亦可用截距
+$A(w)=\sum_{a:w_a=1}2^a3^{\sum_{t&gt;a}w_t}$，因 $A(w)=-3^k X\bmod2^m$ 且 $k$ 固定。
+
+本稿合用两种权重
+$$
+ \lambda_2=32/25,\qquad \lambda_3=18/25,\qquad
+                 \lambda_2^4\lambda_3^3&gt;1 .
+$$
+四字证书给 $j=2$，下节给 $j=3$，同一行中的每一组参数都满足
+$$
+ \lg D_j(S)\le E_j m-2j\lg z_j\,(k-pm)-2j\lg\lambda_j\,h+O(1).
+                                                               \tag{2}
+$$
+上界统一于长度、入态和表。$z_2$ 的两列都可用，$E_2$ 取两者的较大上界。
+
+|表|$M_2$|$z_{2,-}$|$z_{2,+}$|$E_2$|$M_3$|$z_3$|$E_3$|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|小|64|29/20|163/100|1.539360|1024|4/3|1.916915|
+|大|128|16/11|80/49|1.535736|2048|4/3|1.913544|
+
+设
+$$
+ R=E_2+E_3/2,\quad
+ c=p(4\lg z_{2,-}+3\lg z_3),\quad d=4p\lg(z_{2,+}/z_{2,-}),\quad A=2R/5-d .
+$$
+此处的 $R,A$ 是常数，区别于实际余数 $R_t$ 和截距 $A(w)$。令 $\Delta=\alpha k-m$，由 (2) 得到
+$$
+ \lg D_2+\tfrac12\lg D_3
+ \le Rm-c\Delta-d\,\mathbf1_{\{+\}}\Delta+O(1).                       \tag{3}
+$$
+关键在于两列中同一段、同一份表、同一个 $h$。三次差数对偶间隔付出正费用，二次差数对它扣费，合计非正。分别把两项放宽成最坏情况会损失这一点。
+
+## 2　两份外给表，各记到下一枚 1 的距离
+
+本节取 $z=z_3,\lambda=\lambda_3$。给两边独立的表和入态，合法字赋权 $z^k\lambda^h$。除入态外，每边再记未消耗表中第一枚 1 前的 0 数 $r$，截顶 $K=4$。若读 0 则 $r$ 不变。若读 1 且 $r=0$，新入态为 1，新距离在 $0,\ldots,K$ 中选，系数 $z\lambda$。若读 1 且 $r&gt;0$，新入态为 0，新距离为 $r-1$，原 $r=K$ 时还可仍为 $K$，系数 $z$。
+
+令 $R_m(t)$ 为满足 $3^u X-Y=t\bmod2^m$ 的两字权积总和，$u\in\mathbb Z$。给 $M=2^b,\ D=M/2$，考虑 $P_m(a)=(\sum_{t\equiv a\bmod M}R_m(t)^3)^{1/3}$。令 $J$ 记录 $u\bmod D,a\bmod M$ 和两边的小状态。正齐次上界算子为
+$$
+ \begin{aligned}
+ [\Phi V(J)]^3
+ &amp;=\max_{\rm 两边读1的后继选择}
+   \sum_{\epsilon=0}^1\left(
+     \sum_{w,v\ {\rm 合法},\,w-v\equiv a\bmod2}
+         q_X(w)q_Y(v)V(J&#x27;)\right)^3,\\
+ u&#x27;&amp;=u+v-w,\qquad
+ a&#x27;=(3^v(a+\epsilon M)+3^{u&#x27;}w-v)/2\bmod M .
+ \end{aligned}                                                       \tag{4}
+$$
+$q$ 为上述系数，读 0 给 1。固定外给表时，每边假如读 1 所得的后继已定，可在两提升及所有分支共用。读 0 不用这项选择。代入首日反解，真差的新值为 $(3^v t+3^{u&#x27;}w-v)/2$，低位只需 $u&#x27;\bmod D$，因 $3^D\equiv1\bmod2M$。固定提升和分支后，高位变换步长为 $3^v M$，恰为双射。各提升内用三范数三角不等式，再将两提升的立方相加，故 $P_{m-1}\le C V$ 对所有表、入态、完整指数成立可推出 $P_m\le C\Phi V$。
+
+若 $(\Phi V)^3\le\rho V^3$，$V$ 的每个零格沿所有分支至多走 $j_0$ 层即无路，则 $P_{b+j_0}\le C_0 V$。零格为空，其余格有限且值有正下界。归纳后取两表及入态相同、$u=0$，对 $a$ 求立方和，保留指定奇重的词对，得 $D_3(S) z^{6k}\lambda^{6h}\ll \rho^m$。较短长度并入常数。故只需 $E_3\ge\lg\rho-6p\lg z$。
+
+程序用近似迭代选择整数向量。函数 verify 从定义重新枚举。令 $f$ 为 $z,\lambda$ 两分母之积，每个 $fq$ 为不超过 1000 的整数。对每个正格每种选择和每个提升，先算
+$$
+    T_\epsilon=\sum_{w,v} (f q_X(w))(f q_Y(v))V&#x27;,\qquad
+    U_\epsilon=\left\lceil 2^{19}T_\epsilon/(f^2 V)\right\rceil .
+$$
+取 $\rho=\max(U_0^3+U_1^3)/2^{57}$。$V\le2^{39}$，每个提升至多两支，$T_\epsilon&lt;2^{62}$。左移 19 位及除法用无符号 128 位。$U_\epsilon\le3\cdot2^{19}$，故立方和小于 $2^{64}$。每个零格只有当所有分支均已在更早层消除或无合法分支时才准消除。详见独立整数复核。
+
+|$M$|总格数|零格|最深消除层|正格最小值|$\rho$ 分子，分母均为 $2^{57}$|
+|---:|---:|---:|---:|---:|---:|
+|1024|52428800|7356816|10|722330|1617051307675119505|
+|2048|209715200|29475916|11|193348|1613277178863522003|
+
+在 64 位 MSVC 中复算如下，必须保留断言。第 5、6 个数只用于找候选向量，证书用末四个整数。平台改变可能使候选向量末位不同，须检查实际比值。
+
+~~~powershell
+cl /nologo /EHsc /std:c++17 /O2 /arch:AVX2 /fp:strict /openmp rt-odd-h1.cpp
+.\rt-odd-h1.exe 10 4 300 4 1.333333333333 .72 4 3 18 25
+.\rt-odd-h1.exe 11 4 370 4 1.333333333333 .72 4 3 18 25
+~~~
+
+## 3　在真实轨道上同时选择高度与信息费用
+
+以下 $2\le\beta\le2.01$。令 $y_t=\lg x_t$。由每日上升至多一位及 $\mathcal D_\beta$，有 $\max_{t\le N}y_t=o(N)$。真值互异，若 $K_t$ 为前 $t$ 日奇重，由倒数和得
+$$
+ y_t-y_a=\alpha(K_t-K_a)-(t-a)+O(\lg(t-a+1)),\quad t&gt;a.
+$$
+特别地 $K_N=pN+o(N)$。对任意固定 $\epsilon&gt;0$，除 $o(N)$ 个起点外，其后 $6H$ 日所有高度都不超过 $(\beta+\epsilon)H$。越线日之前有 $\gg\epsilon H$ 个高于 $(\beta+\epsilon/2)H$ 的日期，逐窗计重即可。对角取全窗上界 $\beta H+o(H)$，且起点可另要求 $y_0\ge H/2$，后文时间改为各窗局部坐标。
+
+给 $0&lt;\delta&lt;.002$，反设 $7pH_1/c&lt;\delta$。取严格正的有限记忆条件概率表 $P$，以 $I_t$ 表示前 $t$ 日所有奇输入的
+$-\lg P(B_j\mid B_{j-r},\ldots,B_{j-1})$ 之和，开头历史补齐。能取到使 $7I_N/c&lt;(\delta-\epsilon)N$ 对某 $\epsilon&gt;0$ 成立的表。平稳二元过程的有限过去条件熵下降至熵率，先固定足够长的记忆，再轻微平滑，最后用定长块的经验收敛。最后一个奇日的标志可由真轨后续读取，其费用有界。
+
+对 $Z_t=y_t-(7/c)I_t+\delta t$，令 $m_t=\min_{t\le u\le N} Z_u$。有 $m_N-m_0\ge\epsilon N-O(1)$，每次严格上升时 $m_t=Z_t$ 且上升至多 $1+\delta$。故至少正比例的日期向后至末日都满足
+$$
+             y_t-y_0\ge(7/c)I_t-\delta t,                            \tag{5}
+$$
+其中信息也改为从新起点累计，保留起点前的 $r$ 格上下文。删掉坏窗和最后 $O(H)$ 日后，仍有 $\gg N$ 个不同起点。这里未要求每个短窗的平均费用都接近熵率。
+
+## 4　只在第一段保留一点间距损失
+
+照七段稿 §2线性插值，以段长加末日相对段内最低点的回升 $U_i$ 为尺。前六段把 $[0,h]$ 等分，公尺 $r(h)$ 连续且在 $[h/6,h/3]$。这是由于给定右端反解左端严格单调，可以连续向左走五次，再令剩下的首段同尺。现在选
+$$
+                      h-(1-\delta)r(h)=y_0 .
+$$
+在 $[y_0,1.5y_0]$ 有解。切点与 $r(h)$ 舍入到整数，公尺记 $n$，第七段再接整 $n$ 日，约定 $U_7=0$。记各段为 $[a_i,b_i)$，长度 $l_i$，$U=\sum U_i$，$L=b_7$。有
+$$
+ \begin{aligned}
+ l_i+U_i&amp;=n+O(1),\qquad L=y_0+(2-\delta)n+O(1)\le2y_0+O(1),\\
+ (5+\delta)n&amp;=y_0+U+O(1),\\
+ U&amp;\le6(\beta H-y_0)+21\delta n+o(H),\\
+ (5-20\delta)n&amp;\le 6\beta H-5y_0+o(H).
+ \end{aligned}                                                       \tag{6}
+$$
+第三式逐段应用 (5) 的 $y_t\ge y_0-\delta t$，最低点时间至多 $b_i\le in+O(1)$，只需加 $1+\cdots+6$。有 $n\asymp H$。任一段回升至多 $(\alpha-1)l_i+O(\lg H)$，所以 $l_i\ge pn-o(H)$。
+
+各投影为 $\theta_i=(3^{-K_{b_i}}\bmod2^{L-a_i})/2^{L-a_i}$。任意 $i&lt;j,\ j-i\ge2$，都有
+$$
+  0&lt;|v|\le 2^{(2-\delta)n-o(H)}
+    \ \Longrightarrow\ \max(\|v\theta_i\|,\|v\theta_j\|)&gt;8\cdot2^{-n}.      \tag{7}
+$$
+上界可选共同次线性损失。确实，对前六段
+$$
+ \alpha K_{b_i}=a_i+n+\min_{[a_i,b_i]}y-y_0+O(\lg H)
+             \ge a_i+n-\delta b_i-o(H).
+$$
+末段也有最后的不等式，直接用末日代替最低点。第一段至少 $(1-\delta)n-o(H)$，自第二段起至少 $n-o(H)$，自第三段起至少 $2n-o(H)$，后者用 $2p&gt;1+7\delta$。同时 $L-a_i\ge2n-O(1),\ L-a_j\ge n,\ a_j-a_i\ge n-O(1)$。
+
+为核对 (7)，令 $c_i=\alpha K_{b_i}$，$d_i=L-a_i$，对 $j$ 同记。反例给整数型 $X_r=3^{K_{b_r}}u_r$ 及 $Y_r=X_r-v$，$2^{d_r}\mid Y_r$，$|X_r|\le 8\cdot 2^{c_r+d_r-n}$，$r=i,j$。在容纳无穷多例外的最小有理空间上，实处、3 处、2 处各取一组固定独立型，比较乘积相对 $|v|$ 的二进对数节省。具体沿用同行复核 §2，此处仅 $c_i$ 的下限改变。
+
+* 三维取全部节省 $2n-O(1)$。一维若 $X_j\ne0$ 取 $c_j$，否则 $Y_j=-v$，有 $d_j+c_i$ 或 $d_i$。
+* 二维时，若两 $X$ 和两 $Y$ 分别都独立，实处以 $v$ 加任一与它独立的 $X$，另两处取满。若 $X$ 秩一且 $Y$ 秩二，实处用 $v$ 加非零 $X_r$，3 处用它加 $v$，2 处取满，节省 $n+d_{r&#x27;}$。反过来 $X$ 秩二且 $Y$ 秩一时，取非零 $Y_r$，实处用 $v,X_r$，3 处取满，2 处用 $v,Y_r$，节省 $n+c_{r&#x27;}$。$r&#x27;$ 是另一列。
+* 两边均秩一时，$X_i=X_j$，否则减去同一个独立的 $v$ 后不共线。实处和 3 处用 $v,X_j$，2 处用 $v,Y_i$，节省 $n+d_i-d_j$。
+
+故总能节省至少 $(2-\delta)n-o(H)$。若在 (7) 的频率上限指数中先多扣任何固定正比例 $H$，则因高度至多 $2^{O(H)}$，有理子空间定理，11.1.2迫使落入有限个更低维有理空间。向量有界时由两处整除可直接排除，一维也可直接用乘积公式。对角后得 (7)。
+
+## 5　同一行与全部表的费用
+
+以整数切口、前六段各自的最低点、起值整位长、$n$、前置上下文、$\lfloor I_L\rfloor$ 以及下述短片数据分组。每段从最低点切开，第七段不必切，再细分为长至多 $\lceil\sqrt H\rceil$ 的固定小片。记录各片奇重与入态，共 $2^{o(H)}$ 种辅助分组。每组 $k=K_L$ 已知。固定一份长 $k$ 的表，把各小片放宽到全部相应的合法字的直积，恰好按已知的各片奇重分割这份表。无须记录新的表格或字内的实际奇日位置。
+
+在每段用全段截距集 $S_i$。按两字拼接 §4，对固定低位差，低字对只平移高位差，三角不等式使同阶差数矩的上界相乘。用 (3) 在前六段的最低点之前取负号行、之后取正号行，末段全取负号行。净变化 $\alpha k-m$ 直接可加，整批合计才用真轨估计，得
+$$
+      \sum_i(\lg D_2(S_i)+\tfrac12\lg D_3(S_i))
+        \le RL-c(y_L-y_0)-dU+o(H).                                 \tag{8}
+$$
+此处差数在各自模 $2^{l_i}$ 上取。前六段的截距至多 $2^{n+o(H)}$，因为每项的对数为段长加从该奇日到段尾的净变化再减 $\alpha$，放宽后给定日的累计奇重只变化 $O(\sqrt H)$。第七段恰用模 $2^n$ 整格，不需截距上界。
+
+简述七段稿 §§5–6的估计。以 $F_i(\theta)=\sum_{x\in S_i}e^{2\pi i x\theta}$。真实起值满足
+$\sum_i\theta_i A(w_i)=-x_0/2^L\bmod1$。
+取 $Q=2^{(2-\delta)n-o(H)}$ 使 $5Q$ 符合 (7) 且 $Q2^{y_0-L}&lt;1/16$。取非负 Fejér 核后才放宽到直积，实际整字最多对应一个起值。若固定表及组别的起点数 $C$ 非零，或 $C=2^{o(H)}$，或在一批 $|\nu|&lt;Q$ 的整数频率上有
+$$
+      \lg C\le e+\sum_i z_i&#x27;-(2-\delta)n+o(H).
+$$
+$e$ 为该批大小的对数，$z_i&#x27;=\lfloor\lg|F_i(\nu\theta_i)|\rfloor$ 在批内一致。可舍去乘积小于 1 的项，其余仅有多项式种分档。
+
+令 $J_i$ 为 $\lfloor2^n\{\nu\theta_i\}\rfloor$ 的集合。对圆上四次矩和四格交替和为零时的 $2,2,2,4$ 次混合矩，有
+$$
+ \begin{aligned}
+   \lg|J_i|+4z_i&#x27;&amp;\le n+\lg D_2(S_i)+o(H),\\
+   \lg D_2(J_i)+10z_i&#x27;&amp;\le3n+\lg D_2(S_i)+\lg D_3(S_i)+o(H).
+ \end{aligned}
+$$
+左边格号模 $2^n$。第一项是次均值加正交，第二项用同样的小盘，展开得 $\sum r(u)^3(r*r)(u)\le D_3 D_2$，对末段两项都用整格正交。七边形上取 $\{i,i+2,i+4\}$，下标模 7。每组任选次序 $i,j,k$，按第一列同格计有序对，得
+$$
+              2^{2e}\ll |J_i|\sqrt{D_2(J_j)D_2(J_k)} .
+$$
+每个频率差在另外两列各对应至多三种格差，不同频率差在每列的候选集由 (7) 分开。给定另两列的两对格号即确定两枚频率，按频率差作 Cauchy 即得。对所有排列平均，三列的振幅系数为 $4,5,5$。每段平均得到 2，故
+$$
+ \lg C\le\delta n+\frac17\sum_i\left(\lg D_2(S_i)+\tfrac12\lg D_3(S_i)\right)+o(H).
+$$
+
+给定前史和长度，表概率之和为 1，故 $\lfloor I_L\rfloor$ 相同的表数至多 $2^{I_L+1}$。$I_L=O(H)$，分档成本已计在辅助数据里。即使 $C=2^{o(H)}$ 的小项全部相加也只得 $2^{.5H+o(H)}$，由 (5)、$y_0\ge H/2$ 及 $y_L\le\beta H+o(H)$ 可见。对其余项代入 (8)、(5)，有
+$$
+ \begin{aligned}
+ \lg C+ I_L
+ &amp;\le\delta n+\{RL-dU+c\delta L\}/7+o(H)\\
+ &amp;= (R/5)y_0+(A/7)U+\delta(1-R/5)n+c\delta L/7+o(H).
+ \end{aligned}                                                       \tag{9}
+$$
+计表数时可以取贡献最大的一张实际出现的表，(8) 中的 $y_L,U$ 用该表下任一真实代表。负的端点高度项恰好抵掉信息费用。
+
+## 6　最后仅需检查两个端点
+
+令 $x=y_0/H$，以 (6) 上界依次代入 (9)，利用 $A&gt;0$，得
+$$
+ \begin{aligned}
+ \frac{\lg C+I_L}{H}
+ &amp;\le F(x)+o(1),\\
+ F(x)&amp;=\frac{R\beta}5-\left(\frac R5-\frac{6A}7\right)(\beta-x)
+   +\delta\left[
+       \left(1-\frac R5+3A+\frac{(2-\delta)c}{7}\right)
+          \frac{6\beta-5x}{5-20\delta}+\frac{cx}{7}\right].
+ \end{aligned}
+$$
+此函数仿射，只要 $F(0),F(\beta)&lt;1$，所有分组相加仍为 $o(N)$，与 §3 起点数矛盾。因此 $H_1\ge c\delta/(7p)$。有理复算对 (2) 的输入和本节的量逐一比较。
+
+|表|$\beta$|$\delta$|$\max(F(0),F(\beta))$ 严格上界|$c\delta/(7p)$ 严格下界|
+|---|---:|---:|---:|---:|
+|小|2|.00049|.999983|.00023|
+|大|2|.00169|.999978|.00082|
+|大|2.006|.00000315|.9999998|.0000015|
+
+本结论否定的是两项低复杂度条件同时成立。首次选择自然参照后固定到底时，读数仍与真轨有关。逐日新选参照、单行直方图、固定宽度的二进余数或人为独立拼接的奇偶过程均不自动满足这个接口。
+
+## 附　同一程序的其他参数
+
+另一组四字法采用 $\lambda_2=5/4$。供该处搭配的两字整数检验如下。改为 $\lambda_3=3/4$，$z=4/3,M=1024,K=4$。总格、零格和消除层同小表，正格最小值为 750700，$\rho=1617958739209117032/2^{57}$，故 $E_3&lt;1.917724$。此时 $\lambda_2^4\lambda_3^3&gt;1$ 仍成立。另用 $M=512,K=3,\lambda_3=18/25$ 得 $\rho=1627564452936919552/2^{57}$、$E_3&lt;1.926264$。若与正文大表四字配，$R&lt;2.4988681$ 且 $6d&gt;R$，故仅此 8388608 格的三次差数计算也足以排除 $\mathcal D_2,H_1=0$ 的组合。按 §6 令 $\delta$ 充分小即可。
+
+~~~powershell
+.\rt-odd-h1.exe 10 4 325 3 1.333333333333 .75 4 3 3 4
+.\rt-odd-h1.exe 9 3 300 2 1.333333333333 .72 4 3 18 25
+~~~
+
+### rt-odd-h1.cpp
+
+~~~cpp
+// Two different masks. Trial vectors may use approximate arithmetic.
+// The certificate is recomputed over all transitions using unsigned integers.
+#ifdef NDEBUG
+#error This verifier must be compiled with assertions enabled.
+#endif
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;chrono&gt;
+#include &lt;omp.h&gt;
+using namespace std;
+template&lt;class R&gt; R cb(R x){return x*x*x;}
+template&lt;class R&gt; R cube_sum(R x,R y){return cb(x)+cb(y);}
+inline double approxroot(double x){
+ if(!x)return 0.;
+ static_assert(sizeof(double)==sizeof(uint64_t));
+ uint64_t u;memcpy(&amp;u,&amp;x,sizeof u);u=u/3+3069773577108438528ULL;
+ double a;memcpy(&amp;a,&amp;u,sizeof a);double h=cb(a);a*=(h+2*x)/(2*h+x);h=cb(a);a*=(h+2*x)/(2*h+x);return a;
+}
+#if defined(_MSC_VER)
+#include &lt;intrin.h&gt;
+#endif
+using Z=unsigned long long;
+static inline Z raise_ratio(Z w,Z h){
+    // ceil((2^19 w)/h) via unsigned 128 bit integer operations.
+    assert(h&gt;0&amp;&amp;h&lt;(1ull&lt;&lt;61)&amp;&amp;w&lt;(1ull&lt;&lt;62));
+    Z hi=w&gt;&gt;45,lo=w&lt;&lt;19,rem=0;
+    assert(hi&lt;h);
+#if defined(_MSC_VER)
+    Z v=_udiv128(hi,lo,h,&amp;rem);
+#else
+    using Wide=unsigned __int128;
+    Wide wide=(Wide(hi)&lt;&lt;64)+lo;
+    Z v=(Z)(wide/h);
+    rem=(Z)(wide%h);
+#endif
+    if(rem!=0)++v;
+    assert(v&lt;=3ull&lt;&lt;19);
+    return v;
+}
+void verify(const vector&lt;double&gt;&amp; V,int M,int K,int zn,int zd,int ln,int ld){
+ using LL=int64_t;const int D=M/2,G=K+1,B=2*G,F=B*B;
+ assert(zn&gt;=1&amp;&amp;zd&gt;=1&amp;&amp;ln&gt;=1&amp;&amp;ld&gt;=1&amp;&amp;zn&lt;=100&amp;&amp;zd&lt;=100&amp;&amp;ln&lt;=100&amp;&amp;ld&lt;=100);
+ const Z f=zd*ld, q=zn*ld, q1=zn*ln;
+ assert(max(max(f,q),q1)&lt;=1000);
+ vector&lt;Z&gt; X(V.size());Z low=1ull&lt;&lt;38;
+ for(size_t i=0;i&lt;X.size();++i){
+    assert(V[i]&gt;=0&amp;&amp;V[i]&lt;=2);
+    X[i]=(Z)llround(V[i]*(1ull&lt;&lt;38));
+    assert(X[i]&lt;=(1ull&lt;&lt;39));
+    bool dead=(i/F%M%2==1&amp;&amp;i/B%B&gt;=G&amp;&amp;i%B&gt;=G);
+    if(dead){assert(X[i]==0);}else if(X[i]){low=min(low,X[i]);}
+ }
+ vector&lt;Z&gt;pk(D);vector&lt;int&gt;pw(D);pw[0]=1;
+ for(int i=1;i&lt;D;i++)pw[i]=pw[i-1]*3%(2*M);
+ assert(pw.back()*3%(2*M)==1);
+ auto after=[G,K]/* separator */(int s,int w,int k){
+     if(w==0)return (s+G)%(2*G);
+     if(s==0)return G+k;
+     if(s==K)return K-1+k;
+     return s-1;
+ };
+ auto opts=[K]/* separator */(int s){if(s==0)return K+1;return (s==K)?2:1;};
+ vector&lt;unsigned char&gt; dead(X.size());
+ size_t remain=0;
+ for(size_t h=0;h&lt;X.size();h++)if(!X[h])++remain;
+ printf(&quot;zero_count=%llu\n&quot;,(Z)remain);
+ for(int iter=1;remain&gt;0&amp;&amp;iter&lt;=24;iter++){
+   size_t before=remain;
+   for(size_t h=0;h&lt;X.size();h++)if(!X[h]&amp;&amp;!dead[h]){
+     int d=(int)(h/F/M),a=(h/F)%M,s=(h/B)%B,b=h%B;bool clear=true;
+     for(int i=0;i&lt;opts(s);++i)for(int j=0;j&lt;opts(b);++j)
+       for(int e=0;e&lt;2;e++)for(int w=0;w&lt;2-s/G;++w){
+         int v=(a+w)%2;if(b&gt;=G&amp;&amp;v)continue;
+         int g=(d+v-w+D)%D,na=((v?3:1)*(a+M*e)+pw[g]*w-v)/2%M;
+         size_t ix=((size_t)g*M+na)*F+after(s,w,i)*B+after(b,v,j);
+         if(!dead[ix]||dead[ix]&gt;=iter)clear=false;
+       }
+     if(clear){dead[h]=iter;--remain;}
+   }
+   printf(&quot;depth=%d remain=%llu\n&quot;,iter,(Z)remain);fflush(stdout);
+   if(before==remain)break;
+ }
+ assert(remain==0);
+ #pragma omp parallel for schedule(static)
+ for(int d=0;d&lt;D;++d){
+   Z best=0;
+   for(int a=0;a&lt;M;++a)for(int s=0;s&lt;B;++s)for(int b=0;b&lt;B;++b){
+      size_t h=((size_t)d*M+a)*F+s*B+b;
+      if(X[h]==0)continue;
+      for(int i=0;i&lt;opts(s);++i)for(int j=0;j&lt;opts(b);++j){
+         Z val=0;
+         for(int e=0;e&lt;2;e++){
+            Z term=0;
+            for(int w=0;w&lt;2-s/G;++w){
+               int v=(a+w)%2;if(b&gt;=G&amp;&amp;v)continue;
+               int g=(d+v-w+D)%D;
+               int newa=((v?3:1)*(a+M*e)+pw[g]*w-v);
+               assert(newa%2==0&amp;&amp;newa&gt;=0);
+               size_t ix=((size_t)g*M+(newa/2)%M)*F+after(s,w,i)*B+after(b,v,j);
+               Z k1=w?(s?q:q1):f,k2=v?(b?q:q1):f;
+               term+=X[ix]*k1*k2;
+            }
+            val+=cb(raise_ratio(term,X[h]*f*f));
+         }
+         best=max(best,val);
+      }
+   }
+   pk[d]=best;
+ }
+ Z v=*max_element(pk.begin(),pk.end());
+ printf(&quot;certificate M=%d K=%d z=%d/%d l=%d/%d states=%llu min=%llu num=%llu den=%llu exp=%.12f\n&quot;,M,K,zn,zd,ln,ld,(Z)X.size(),low,v,1ull&lt;&lt;57,log2((double)v)-57-6*log(double(zn)/zd)/log(3.));fflush(stdout);
+}
+
+int main(int argc,char**argv){
+ if(argc!=11)return 2;
+ int m=atoi(argv[1]),k=atoi(argv[2]),steps=atoi(argv[3]),th=atoi(argv[4]);
+ double z=atof(argv[5]),l=atof(argv[6]);
+ if(m&lt;3||m&gt;12||k&lt;1||k&gt;10||steps&lt;1||th&lt;1||!(z&gt;0&amp;&amp;z&lt;5&amp;&amp;l&gt;0&amp;&amp;l&lt;5))return 3;
+ int M=1&lt;&lt;m,D=M/2, G=k+1,B=2*G,F=B*B;size_t N=(size_t)M*D*F;
+ omp_set_num_threads(th);
+ vector&lt;double&gt;V(N,1), W(N);
+ vector&lt;int&gt;p(D);p[0]=1;
+ for(int d=1;d&lt;D;d++)p[d]=3*p[d-1]%(2*M);
+ assert(k&gt;0&amp;&amp;m&gt;=3&amp;&amp;p[D-1]*3%(2*M)==1);
+ struct Head{int a,b;double w;int u;};
+ vector&lt;Head&gt;I(G);
+ for(int i=0;i&lt;G;i++)I[i]={(i==0?G:i-1),i==0?2*G:(i==k?G:i),i==0?z*l:z,i};
+ auto clock0=chrono::steady_clock::now();
+ double peak=0,hi=0;
+ for(int it=1;it&lt;=steps;it++){
+   hi=0;peak=0;
+   vector&lt;double&gt;pk(D),ht(D);
+   #pragma omp parallel for schedule(static)
+   for(int d=0;d&lt;D;d++){
+     double &amp;peak=pk[d], &amp;hi=ht[d];
+     const size_t X=d*M,u=(d+D-1)%D,v=(d+1)%D;
+     for(int t=0;t&lt;M;t+=2){
+       size_t i=X+t/2,j=X+(3*t+p[d]-1)/2%M;
+       auto a=&amp;V[i*F],aa=&amp;V[(i^(M/2))*F],b=&amp;V[j*F],bb=&amp;V[(j^(M/2))*F];
+       i=v*M+(3*(t+1)-1)/2%M;j=u*M+(t+1+p[u])/2%M;
+       auto c=&amp;V[i*F],cc=&amp;V[(i^(M/2))*F],e=&amp;V[j*F],ee=&amp;V[(j^(M/2))*F];
+       auto w=&amp;W[(X+t)*F],r=w+F;
+       for(auto h:I)for(auto f:I){
+         int ij=h.u*B+f.u;
+         double w0=0,w1=0,w2=0,w3=0;
+         for(int x=h.a;x&lt;h.b;x++){
+           int ei=x*B+f.u;
+           w2=max(w2,cube_sum(e[ei],ee[ei]));
+           for(int y=f.a;y&lt;f.b;y++){
+             int ci=h.u*B+y,bj=x*B+y;
+             w3=max(w3,cube_sum(c[ci],cc[ci]));
+             w0=max(w0,cube_sum(a[ij+G*B+G]+h.w*f.w*b[bj],aa[ij+G*B+G]+h.w*f.w*bb[bj]));
+             w1=max(w1,cube_sum(f.w*c[ci+G*B]+h.w*e[ei+G],f.w*cc[ci+G*B]+h.w*ee[ei+G]));
+           }
+         }
+         w[ij]=w0;w[ij+G]=cube_sum(a[ij+G*B],aa[ij+G*B]);
+         w[ij+G*B]=cube_sum(a[ij+G],aa[ij+G]);w[ij+G*B+G]=cube_sum(a[ij],aa[ij]);
+         r[ij]=w1;r[ij+G]=cb(h.w)*w2;r[ij+G*B]=cb(f.w)*w3;r[ij+G*B+G]=0;
+       }
+       for(int h=0;h&lt;2*F;h++)peak=max(peak,w[h]);
+       if(it%40==0||it==steps)for(int h=0;h&lt;2*F;h++)if(w[h])hi=max(hi,w[h]/cb(V[(X+t)*F+h]));
+     }
+   }
+   peak=*max_element(pk.begin(),pk.end());hi=*max_element(ht.begin(),ht.end());
+   if(it%40==0||it==steps){
+     double seconds=chrono::duration&lt;double&gt;(chrono::steady_clock::now()-clock0).count();
+     printf(&quot;m=%d k=%d z=%.9g l=%.9g it=%d e=%.10f ap=%.10f sec=%.3f\n&quot;,m,k,z,l,it,log2(hi)-6*log(z)/log(3.),log2(peak)-6*log(z)/log(3.),seconds);fflush(stdout);
+   }
+   V.swap(W); double inv=1/peak;
+   #pragma omp parallel for
+   for(int64_t j=0;j&lt;(int64_t)N;j++)V[j]=approxroot(V[j]*inv);
+ }
+ if(argc&gt;=11){W.clear();W.shrink_to_fit();verify(V,M,k,atoi(argv[7]),atoi(argv[8]),atoi(argv[9]),atoi(argv[10]));}
+}
+
+~~~
+
+
+### rt-odd-h1.py
+
+~~~python
+&quot;&quot;&quot;Exact rational checks. The reported matrix maxima are inputs; see the C++ verifiers.&quot;&quot;&quot;
+from fractions import Fraction as Q
+def ln(x):
+    t=(x-1)/(x+1)
+    s=sum(2*t**i/i for i in range(1,62,2))
+    return s,s+2*t**63/(63*(1-t*t))
+def logs(x):
+    x=Q(x)
+    assert x&gt;0
+    n=0
+    while x&gt;=2:
+        x/=2
+        n+=1
+    while x&lt;1:
+        x*=2
+        n-=1
+    a,b=ln(x)
+    c,d=ln(Q(2))
+    return n+a/d,n+b/c
+def lo(x):return logs(x)[0]
+def hi(x):return logs(x)[1]
+
+two=Q(32,25)
+three=Q(18,25)
+assert two**4*three**3&gt;1
+p0=1/hi(3)
+p1=1/lo(3)
+z=Q(4,3)
+unit=2**25
+
+def test(a,b,e,t,g,cases):
+    zl,zh=a[0],b[0]
+    for zi,top,bot in a,b:
+        assert hi(Q(top,bot*unit))-4*p0*lo(zi)&lt;Q(e)
+    assert hi(Q(t,2**57))-6*p0*lo(z)&lt;Q(g)
+    R=Q(e)+Q(g)/2
+    c=p1*(4*hi(zl)+3*hi(z))
+    d0=4*p0*lo(zh/zl)
+    d1=4*p1*hi(zh/zl)
+    A=2*R/5-d0
+    assert 2*R/5&gt;d1 and R/5&gt;6*A/7 and c&lt;Q(&#x27;2.16&#x27;)
+    for row in cases:
+        beta,delta,lim,h=map(Q,row.split())
+        assert 0&lt;delta&lt;Q(&#x27;.002&#x27;) and 2*p0&gt;1+7*delta
+        assert c*(beta-Q(&#x27;.5&#x27;)+6*delta)/7&lt;Q(&#x27;.5&#x27;)
+        def F(x):
+            return (R*beta/5-(R/5-6*A/7)*(beta-x)
+                    +delta*((1-R/5+3*A+(2-delta)*c/7)
+                        *(6*beta-5*x)/(5-20*delta)+c*x/7))
+        low=(4*lo(zl)+3*lo(z))*delta/7
+        assert max(F(0),F(beta))&lt;lim&lt;1 and low&gt;h
+        print(row,&#x27;OK&#x27;,*(float(u) for u in (F(0),F(beta),low)))
+test((Q(29,20),4546475991833664,18253750),
+     (Q(163,100),5597956137916556,16725703),
+     &#x27;1.539360&#x27;,1617051307675119505,&#x27;1.916915&#x27;,
+     [&#x27;2 .00049 .999983 .00023&#x27;])
+test((Q(16,11),2448718158626816,9777066),
+     (Q(80,49),2297080651143744,6858729),
+     &#x27;1.535736&#x27;,1613277178863522003,&#x27;1.913544&#x27;,
+     [&#x27;2 .00169 .999978 .00082&#x27;,&#x27;2.006 .00000315 .9999998 .0000015&#x27;])
+
+for v,f in [(1617958739209117032,&#x27;1.917724&#x27;),(1627564452936919552,&#x27;1.926264&#x27;)]:
+    assert hi(Q(v,2**57))-6*p0*lo(z)&lt;Q(f)
+assert Q(5,4)**4*Q(3,4)**3&gt;1
+assert Q(&#x27;1.535736&#x27;)+Q(&#x27;1.926264&#x27;)/2&lt;Q(&#x27;2.4988681&#x27;)&lt;24*p0*lo(Q(55,49))
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">新推导待交叉复核。有限程序只核上界向量和常数，不提供有效初始日期，也不证明逃逸不可能。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · difference-energy · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-pair-recurrence-integer-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-pair-recurrence-integer-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:20:40Z">2026-12-28T13:20:40Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8c956e01b24aa44096ebb588a169dcabcca2dffdf3c453efa4717ba63a697769</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

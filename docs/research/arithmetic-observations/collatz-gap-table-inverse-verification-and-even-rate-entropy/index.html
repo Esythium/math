@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inverse Gap-Table Verification and Even-Gap Rate Entropy Bounds · Esythium</title>
+<meta name="description" content="Current 独立逆向整数核验将原同一任意表向量的三次差数指数从 $1.924283$ 降到 $1.923657$。将势函数纳入偶间隔累计数后，提出联合限制 $\mathcal D_2\Rightarrow H_1&gt;.000145+.066\pi$，$\mathcal D_{2.00195}\Rightarrow H_1&gt;1.9\c…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-inverse-verification-and-even-rate-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Inverse Gap-Table Verification and Even-Gap Rate Entropy Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:20:40Z">2026-12-28T13:20:40Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立逆向整数核验将原同一任意表向量的三次差数指数从 $1.924283$ 降到 $1.923657$。将势函数纳入偶间隔累计数后，提出联合限制 $\mathcal D_2\Rightarrow H_1&gt;.000145+.066\pi$，$\mathcal D_{2.00195}\Rightarrow H_1&gt;1.9\cdot10^{-8}+.066\pi$；较小二次证书也给正文的两档下界。 新 §5 复核较小表与六组有向三元组：$b=8,9$ 各自给 $\mathcal D_2$ 下 $.000071,.000353$ 的严格下界及 $\mathcal D_{2.00047},\mathcal D_{2.00236}$ 下正熵；不转用前述 $.066\pi$ 项。</p>
+<h2>Assumptions</h2><p class="plain">同一正整数固定初值快捷逃逸、同一前缀的高度密度、按奇日计的经验熵率和偶间隔比例；采用原七段法、任意表四字和逆向验证后的三次差数证书。</p>
+<h2>Basis and argument</h2><p class="plain"># 固定间隔表的逆向整数复核与保留偶间隔比例的熵率下界
+
+沿用七段独审稿的记号。固定一条正整数初值的快捷 Collatz 逃逸轨道，$2x_{t+1}=3^{w_t}x_t+w_t,\ w_t=x_t\bmod2$。$N$ 计快捷日，$H=\lg N,\ \alpha=\lg3,\ p=1/\alpha$，对数以 2 为底。$\mathcal D_\beta$ 指沿所论前缀子列，对每个固定 $\epsilon&gt;0$ 有 $\#\{t&lt;N:x_t&gt;N^{\beta+\epsilon}\}=o(N)$。按奇输入日记录到下一奇日的日距，偶数标 1，奇数标 0。沿同一批前缀任取该表的平稳经验极限，记其熵率为 $H_1$、1 的比例为 $\pi$，单位均按奇日。允许再取细子列。
+
+**复核结论。** 原 C# 程序的证书与变长七段法的拼接通过本次复核。逆向脚本给出最大比值的精确分数。用同一向量可把三次差数的指数从 $1.924283$ 降到 $1.923657$。另将不等格宽法中的势函数加上偶间隔累计数，得到
+
+$$
+ \boxed{\mathcal D_2\Longrightarrow H_1&gt;.000145+.066\pi,\qquad
+ \mathcal D_{2.00195}\Longrightarrow H_1&gt;1.9\cdot10^{-8}+.066\pi.}
+$$
+
+这里还引用任意表四字证书的 $M_2=128$ 两行。若二次差数只用七段独审稿 §4 的 $M_2=64$ 三行，仍有
+
+$$
+ \mathcal D_2\Longrightarrow H_1&gt;\max(.000046,\ .000012+.002\pi),\qquad
+ \mathcal D_{2.00062}\Longrightarrow H_1&gt;1.4\cdot10^{-7}.
+$$
+
+这些是同一经验极限上的联合限制，未要求遍历性。未证明逃逸可发生或不可能，也未证明其必满足高度前提。本次重算三次差数全部坐标及二次差数所引整比值的标量换算，没有重建四字矩阵。七段间距依赖上游所引有限处子空间定理，未给出有效起始日期。
+
+## 1　从子差逆向复算全部父行
+
+固定左右两份具体表，允许彼此不同。长度 $m$ 的字从入态 $s=0,1$ 出发，读 0 翻转 $s$，读 1 只许从 $s=0$，消费一格且把 $s$ 改为格值，任意末态可停。两个奇日间零数的奇偶恰为左端消费的表格值。固定 $b=9,M=2^b,D=M/2,K=6$。状态 $A=7s+j$ 中 $j$ 是未消费表头的连续 0 数在 6 处封顶。有限表可任意补长。读 0 不移动表。读 1 时，$j=0$ 对应后继 $7,\ldots,13$，$j=1,\ldots,5$ 对应 $j-1$，$j=6$ 对应 5 或 6。脚本直接枚举 $K+1$ 格具体表头并右移，归并得到允许后继。$K+1$ 格足以判断移动一格后的截顶值，含无任何 1 的情形。
+
+取两起值类 $X,Y$，差条件为 $3^d X-Y=t\bmod 2^m$，$d$ 为完整带符号整数，每个奇日权 $4/3$。令 $R_m(t)$ 为相容字对的权重总和，$P_m(a)^3=\sum_{t\equiv a\bmod M} R_m(t)^3$。省略了具体入态、表与斜率。若读 $w,v$，后继斜率与差为 $h,z$，则反解父斜率与差的两提升为
+
+$$
+ d=h+w-v\bmod D,\qquad
+ T=3^{-v}(2z-3^h w+v)\bmod 2M,\qquad T=a+\epsilon M.
+$$
+
+这里 $3^D\equiv1\bmod2M$。对固定 $w,v$，脚本从所有 $D M$ 个子格 $(h,z)$ 出发，回填 $(d,\lfloor T/2\rfloor)$ 并检验满射。因 $T\bmod2=w\mathbin{\rm xor}v$，这给出了同奇偶父行两提升的全部逆表。实际更高位在每个提升和分支内是一一对应的，$t$ 加 $2M$ 时新差加 $3^v M$。这与 C# 直接枚举父差再正推的方向相反。
+
+令 $V$ 为给定向量，$V&#x27;$ 表示相应后继。固定一对假想读 1 后继，在提升 $\epsilon$ 内对相容首日分支求
+
+$$
+ S_\epsilon=\sum_{w,v}3^{2-w-v}4^{w+v}V&#x27;,\qquad
+ q=\frac{S_0^3+S_1^3}{(9V)^3}.
+$$
+
+两具体表在当前父节点已经给定，所以每一侧假想读 1 的后继必须在两提升及所有分支共用。读 0 分支忽略该侧的假想选择。一个提升内先对未存高位用三范数三角不等式，再把两个提升的立方相加，最后才对两侧假想选择取大。子节点按实际表尾用统一归纳界即可。若把多张表并为一份无权字集再用此递推，表头共用就失效。C# 的两层后继循环位于提升循环之外，首日右位由左位和父差奇偶决定，权 $(3+w)(3+v)$ 与上式相等。
+
+### 1.1　准确取最大值
+
+脚本先逐项检查零坐标的两份 $S_\epsilon$ 均为零。正坐标取 $J=2^{19}$，用
+$$
+ U_\epsilon=\left\lceil JS_\epsilon/(9V)\right\rceil,\qquad
+ F=U_0^3+U_1^3,\qquad q\le F/J^3.
+$$
+若已有精确候选 $q_*$，可略过 $F\le\lfloor J^3q_*\rfloor$ 的行。每一批先取最大 $F$ 所在行的精确比值来改进候选，余下仍可能超出的行全部用 Python 整数交叉相乘。即使先取的行没有给出真峰，筛除条件也保持正确。$V\le 2^{30}$ 经逐项核查，$S_\epsilon\le25\cdot2^{30}$，向上取整前所用分子小于 $2^{55}$，核验 $U_\epsilon\le3J$ 后，$F\le54J^3&lt;2^{63}$。这部分的无符号 64 位运算安全。原 C# 的交叉相乘使用带溢出检查的 UInt128，按本次参数直接用 $25\cdot2^{32}$ 估计括号也足够。
+
+本次文件 SHA-256 为
+~~~text
+25129B764D688000684FF13394AD6E73F05D885D229C034A491A2454CEF157B2
+~~~
+共 $25\,690\,112$ 格，零格 $3\,417\,604$，计入共用后继选择后检查 $57\,802\,752$ 行，$V_{\max}=268442980$，所有 $a=0$ 格的最小值为 $2772$。最大比值的一处为 $(A,C,\bar d,a)=(0,10,1,0)$，线性下标 $1311232$，左侧读 1 后继取 7，右侧强制读 0。精确值为
+$$
+ \rho_*=\frac{292256808128549208}{25925137407757125}
+ &lt;\frac{100263}{8894}&lt;\frac{11278}{1000}.
+$$
+以中间的有理数为阈值另跑 C#，失败数为零。C# 的浮点诊断无须承担严格寻峰的任务。其他平台若重新生成候选，不保证同一紧阈值通过，应以实际整数检验为准。
+
+### 1.2　归纳起点与末尾
+
+七段独审稿 §3.2 的延长法成立。长度 $b$ 的字对在差类 $a$ 有贡献时，将两字各接 $b$ 个 0，原低 $b$ 位不变。沿前 $b$ 日选择真提升和真后继后，余下起值类均为 $0\bmod M$。故末格正，沿递推不等式向上倒推父格亦正。末端可任意停止和读 0 始终合法在此均有用处。故 $P_b\le C V$，例如可取 $C=2^{2b}$，因每个左起值类只对应一个右起值类，且 $2^b(4/3)^{2b}&lt;2^{2b}$。无需假定所有零格都在首日无路。
+
+归纳给 $P_m\le C \rho_*^{(m-b)/3}V$。取两表、入态相同及 $d=0$，只保留各字奇重都为 $k$ 的对。两字权再立方产生 $(4/3)^{6k}$，由非负性和对 $a$ 求和可得
+$$
+ \lg D_3(S)\le Gm-6\lg(4/3)(k-pm)+O(1),\quad G=1.923657,
+ \qquad \lg(100263/8894)-6p\lg(4/3)&lt;G.
+$$
+长度小于 $b$ 的情形并入常数。截距模 $2^m$ 等于起值类乘同一个奇单位 $-3^k$，不改变差数矩。
+
+## 2　七段独审稿原结论的接口核查
+
+* 两窗稿的单行指数可由进位复核及四词稿所列整数重得。$10/7,3/2,28/17$ 三行上界分别为 $1.541854,1.534049,1.536889$。中行的表权 $5/4&gt;1$，去掉标记项确实放宽上界。最低日前 $.44,.56$ 凸组合给 $1.5374832$，最低日后用第三行，最后一段只用前一组合。连用原 $G=1.924283$ 后，$R_*=2.4996255$，斜率差 $d&gt;.41868&gt;R_*/6$，独审稿 (12) 的 $1.82$ 足够。
+* 短片先固定奇重，所以每片表起点由此前片重确定。入态另记一位，末态放宽。截距低片被高片奇重决定的奇单位乘，低位差固定后，各低片字对只平移高差函数，故差数矩上界可乘。切在最低日还允许按整批求净位移，误差只付常数次 $O(\lg H)$。首尾残串不需要完整间隔。最后一个奇日的标志可按真轨后续读取。
+* 七段独审稿的三处基按两处秩分类无遗漏。两处秩都为一且总维数二时，两批分别沿 $X$ 与 $Y=X-v$ 方向，因 $v$ 独立，两项 $X$ 必相同。总维数一时至少一批有非零型。同行按实际频率差分组，需要三对角距分别保证两列候选集各自不交及两列联合确定频率。格号差按模群计也适用。前六列先按普通整数差正交再合并，末列长恰为 $n$，角度样本在整格，故末列无次数限制。单个三元组振幅系数为 $4,5,5$，平均后各为 2，所以差数矩的权重恰为 $1/7,1/14$。
+* 从奇日均匀抽取原起点，重启后可在偶日。原奇日往后 $WH+O(1)$ 个快捷日最多消耗同样数目的表位。整份延长表字确定后，再给首尾偏移只需 $O_\tau(\lg H)$ 位。平移每个固定长子块的起始奇日序号至多 $O_\tau(H)$，边际总变差为 $O_\tau(H/N)$。取条件事件为整窗高度合格，条件熵乘以事件概率至多为未条件化熵。于是原稿 (15) 的 $WH_1$ 项成立，且无需遍历。$\tau=.00004$ 时按精确实数取 $W=150015$，代值得 $H_1&gt;5\cdot10^{-10}$，较开头所述更强。$2.00029R_*&lt;5$ 也通过。
+
+## 3　给势函数加上每枚偶间隔的权重
+
+以下推广熵率下界稿 §§2–5的后缀极小点和首段格宽。其作用是把一部分标记收益直接换成熵率下界对 $\pi$ 的斜率。实际消耗标记的个数可以很不均匀。
+
+给日长 $m$、奇重 $k$、耗用标记 1 数 $j$ 的固定表片，假设两份同时可用的估计为
+$$
+ \lg D_2+\tfrac12\lg D_3\le Rm-c_\pm(\alpha k-m)-rj+O(1),
+ \quad c_-=c,\ c_+=c+d .
+ \tag{1}
+$$
+取 $2\le\beta\le2.01,\ 2&lt;R&lt;2.5,\ 2&lt;c&lt;2.2,\ r\ge0$。令
+$$
+ A=2R/5-d&gt;0,\qquad 6d\ge R,\qquad B=2-2R/5,\qquad W=c+B+6A.
+$$
+若 $0&lt;\delta\le.0003,\ 0\le a\le.462$ 满足
+$$
+ \delta+\frac a{2c}&lt;.109,\qquad aW\le rc,\qquad
+             \frac{\beta R}5+\frac{1.72\beta\delta W}7&lt;1,
+ \tag{2}
+$$
+则
+$$
+ \boxed{\qquad H_1\ \ge\ \frac{c\delta}{7p}+\frac a7\pi .\qquad}
+ \tag{3}
+$$
+
+### 3.1　有正密度的起点
+
+取反设。由高度假设和单日上升至多一位，前缀末日位长 $y_N=\lg x_N=o(N)$，且奇日数为 $pN+o(N)$，后式用真值互异及倒数和。取一个固定记忆长度的严格正转移概率表，以 $I_t$ 记前 $t$ 日所有奇日标志的负对数概率和，$J_t$ 记其中 1 数。用极限条件概率略作平滑，再由定长柱经验收敛，可使 $I_N/N$ 任意接近 $pH_1$，同时 $J_N/N\to p\pi$。费用按间隔左端日记，缺失的起始前史可固定补齐，末次格值按真实后续取。
+
+令
+$$
+ Z_t=y_t-7 I_t/c+aJ_t/c+\delta t,\qquad m_t=\min_{t\le u\le N} Z_u .
+$$
+有 $m_N-m_0\ge Z_N-Z_0\gg N$。每次严格增长只在 $Z_t=m_t$ 发生，幅度至多 $1+a/c+\delta$，故有 $\gg N$ 个起点，在局部时间下任意后缀范围内满足
+$$
+ c(y_t-y_0)\ \ge\ 7I_t-aJ_t-c\delta t.
+ \tag{4}
+$$
+删去末尾 $7H+O(1)$ 日，及后续此长窗口高度不在 $[H-o(H),\beta H+o(H)]$ 的日期，仍余 $\gg N$ 个。上界沿用越线前的高日重覆盖估计，下界由互异性排除低于 $N/H^3$ 的日期及碰到这些日期的窗口。
+
+标记 1 的左端至少相隔两日，故 $J_t\le(t+1)/2$。由 (4) 得 $y_t-y_0\ge-.109t-O(1)$。在剩余起点中先固定整位长、预切长 $\lceil\sqrt H\rceil$ 的各片奇重及各片标记 1 数，仅有 $2^{o(H)}$ 组。取最大组，再取细子列，令 $y_0/H\to h\in[1,\beta]$，$(y_{uH}-y_0)/H$ 一致趋于曲线 $s(u)$，$J_{uH}/H$ 一致趋于 $j(u)$，以线性插值解释。紧性来自逐日有界增量，组内统一性来自片重及真段位长误差 $O(\lg H)$。有
+$$
+ -.109u\le s(u)\le\beta-h,\qquad
+ -1\le s&#x27;\le\alpha-1\text{ 几乎处处},\qquad
+ s(u)\ge-\delta u-a j(u)/c.
+ \tag{5}
+$$
+$j(u)$ 非减。此后仍有 $2^{H-o(H)}$ 个起点。
+
+### 3.2　首段用累计奇重，余段仍用回升
+
+下文时长及高度按 $H$ 归一。切口为 $[a_i,b_i]$，$a_1=0,\ b_7=T$，段长 $l_i$，前六段回升 $U_i=s(b_i)-\min_{[a_i,b_i]}s$，约定 $U_7=0$。取
+$$
+ l_1+s(b_1)=\nu,\quad l_i+U_i=\nu\quad(2\le i\le6),\quad
+ l_7=\nu,\quad T=h+2\nu.
+$$
+存在性可将前六个左式各加 $\eta l_i$ 使其随段末严格递增，试切时曲线在窗口外平延。目标 $\nu$ 从 0 到 1，$T-2\nu$ 从 0 到至少 $6/(\alpha+\eta)-1&gt;2.01$，介值后取 $\eta\downarrow0$。首段长至多 $\nu/(1-.109)$，余段长不超过 $\nu$，故 $\nu$ 有统一正下界。各前段长至少 $p\nu$，故 $T\le (6p+1)h/(6p-1)&lt;1.72h$，实际只用真窗内部分。
+
+置 $\rho=-\min_{[0,b_1]}s,\ D=\sum_{i\le6}U_i,\ j=j(T)$。由 (5) 得
+$$
+ 5\nu=h+D-\rho,\qquad
+ \rho\le\delta T+a j/c,\qquad D\le6(\beta-h+\delta T+a j/c).
+ \tag{6}
+$$
+首段格位数取 $(\nu+\rho)H+O(1)$，余六段取 $\nu H+O(1)$，末段日长等于该整数格位数。补记新增切口、各片重及入态，仍只耗 $o(H)$。放宽后前六段截距次数的对数至多为对应格位数加 $o(H)$，因首段 $l_1+U_1=\nu+\rho$。
+
+### 3.3　为什么允许更大的负斜率
+
+不等格宽稿的原参数把允许负斜率限制在 $.01$。此处需核查 $.109$。记 $u_i=b_i+s(b_i),\ v_i=T-a_i$，即累计三幂和剩余二幂的归一位长。$u_1=\nu$。对 $k\ge2$，
+$$
+ u_k\ge (1-.109)(a_k+\nu),\qquad a_k\ge(k-1)p\nu.
+$$
+这由各段最低点的时间至多 $a_k+\nu$ 及 (5) 得出，末段直接看终点。关键为 $(1-.109)(1+2p)&gt;2$。故对 $i+2\le k$ 有
+$$
+ u_i\ge\nu,\quad u_k&gt;2\nu,\quad v_k\ge\nu,\quad
+ v_i-v_k\ge2p\nu&gt;\nu.
+$$
+沿用七段独审稿 §2.2 的三处型，反例频差 $z$ 大小至多 $2^{(2\nu-\epsilon)H}$。记 $X_i,X_k$ 含累计三幂，$Y_i=X_i-z,Y_k=X_k-z$ 含剩余二幂。因 $v_i&gt;2\nu,\ u_k&gt;2\nu$，必有 $X_i,Y_k\ne0$。把两列的归一格位数记为 $g_i,g_k\ge\nu$。三维收益为 $g_i+g_k$。二维在 $(X,Y)$ 两批秩分别为 $(1,2),(2,1),(1,1)$ 时，收益依次至少为 $g_i+v_k,\ g_k+u_i,\ g_k+v_i-v_k$。两秩都为二时从三维基省去一项非负实处费用。一维用 $X_i,Y_k$ 得 $u_i+v_k$。故各情形均保留 $2\nu$ 的归一收益，取固定 $\epsilon$ 后按同一有限处子空间定理排除，再对角化。频率长度可用 $2^{2\nu H-o(H)}$，真点处的 Fejér 核亦满足要求，因为 $T=h+2\nu$。
+
+各列按自己的格位数做弧估计，同行对计数只需各自的候选格号差分离。七组三元组均权消去振幅后，格位费用为 $\sum_i 4g_i/14-2\nu=2\rho/7$。末列仍在整格。对一份给定真表字，套用 (1) 于最低日前后，末段全用 $c$，给出起点数 $C$ 满足
+$$
+ \frac{7\lg C}H\le 2\rho+RT-dD-cs(T)-rj+o(1),
+ \tag{7}
+$$
+或 $C=2^{o(H)}$。所有表字的标记数均为 $jH+o(H)$，这里只对给定表字和固定片重的短片直积用 (1)。
+
+### 3.4　支付实际表字的费用
+
+所用表字长度由奇重固定。按 (4)，其码长至多
+$$
+ [cs(T)+aj+c\delta T]H/7+o(H).
+$$
+每个固定初始前史下，定长所有表字的概率乘积之和为 1，故表字数的对数至多是同一上界加固定前史位数。该费用小于 $.5H$，因为 $s(T)\le\beta-1,\ j\le T/2,\ T&lt;1.72\beta$。所以 (7) 中次指数的组总计不足以覆盖全部起点。将其余组按此上界相加，得到
+$$
+ \begin{aligned}
+ 7&amp;\le 2\rho+RT-dD+c\delta T+(a-r)j\\
+  &amp;=7Rh/5+AD+B\rho+c\delta T+(a-r)j\\
+  &amp;\le7R\beta/5+W\delta T+(aW/c-r)j.
+ \end{aligned}
+$$
+末步用 (6) 和 $6A\le7R/5$。由 (2) 及 $T&lt;1.72\beta$ 矛盾，证得 (3)。标记数所造成的局部下降同时在 $\rho$ 与六次回升中扣除。只在全前缀平均时给出标记收益，忽略它在这两处的费用，无法得到同一结论。
+
+## 4　有理参数及复算
+
+在七段独审稿的原三行记 $q_1=10/7,q_2=3/2,q_3=28/17$。第 I、II 组低行取 $x$ 份第 1 行加 $1-x$ 份第 2 行，高行取 $y$ 份第 2 行加 $1-y$ 份第 3 行。第 III 组用四字证书 §3的 $16/11,80/49$ 两行。三次差数恒用 §1 的 $G$，无额外表权。$E$ 表示二次两行共同上界，$R=E+G/2$，$c$ 取低行 $4\log_3 q$ 的混合加 $3\log_3(4/3)$，$d$ 取高行与低行的斜率差。前两组 $r=4\min(1-x,y)\lg(5/4)$，第 III 组 $r=4\lg(32/25)$。
+
+|组|$x$|$y$|$E$|$R$|$d$ 大于|$a$|
+|---|---:|---:|---:|---:|---:|---:|
+|I|$3/7$|0|1.537394|2.4992225|.416657|0|
+|II|.5|.035|1.537952|2.4997805|.417427|.014|
+|III|—|—|1.535736|2.4975645|.420577|.462|
+
+|组|$\beta$|$\delta$|$H_1$ 严格下界|
+|---|---:|---:|---:|
+|I|2|.000094|.000046|
+|I|2.00062|.00000030|.00000014|
+|II|2|.000026|$.000012+.002\pi$|
+|III|2|.000299|$.000145+.066\pi$|
+|III|2.00195|.00000004|$1.9\cdot10^{-8}+.066\pi$|
+
+有理核验将自然对数按 $2\operatorname{atanh}((x-1)/(x+1))$ 展开至第 59 次幂，并以上界 $2t^{61}/(61(1-t^2))$ 控制余项。整数比值及本稿 (2) 均按有理上下界检验。单线程逆向复算只读取原二进向量，生成方式见七段独审稿 §3。在本目录运行
+
+~~~powershell
+py -3.11 -I -B r7cs-inverse.py
+py -3.11 -I -B r7cs-bounds.py
+Add-Type -Path ./rseven-verify.cs -CompilerOptions &#x27;/optimize+&#x27;
+[RSevenVerify]::Check((Resolve-Path ./rseven-b9-L6.bin).Path,9,6,100263,8894)
+~~~
+
+末行紧阈值适用本次实测向量。若向量末位因生成平台微变，对本稿数值推论只需核准 $\lg\rho-6p\lg(4/3)&lt;1.923657$，原稿较宽阈值只能直接支持原来的常数。
+
+## 5　续核较小表与六组有向三元组
+
+七段独审稿新增的 §§6–7 也通过。运行
+
+~~~powershell
+py -3.11 -I -B r7cs-inverse.py 8 6
+~~~
+
+所得向量散列与其 §6 一致，共 $6\,422\,528$ 格，零格 $851\,856$，每一侧假想后继取遍后共 $14\,450\,688$ 行。所有 $a=0$ 格最小值为 $3839$。在 $(4,11,0,0)$ 处可达
+$$
+ \rho_*=\frac{2360246534627420808}{208671362698899456}
+      &lt;\frac{11312}{1000},\qquad
+ \lg\rho_*-6p\lg(4/3)&lt;1.928477.
+$$
+这里仍是独立逐行求得的精确最大值。
+
+### 5.1　原有向计数
+
+沿用七段独审稿 (17)–(21) 的符号。在六组 $(1;3,5),(1;3,6),(1;3,7),(1;5,7),(6;2,4),(5;3,7)$ 上分别放 $.12,.08,.10,.20,.40,.10$。各列作同行列和混合列的概率依次为
+$$
+ r=(.5,0,0,0,.1,.4,0),\qquad m=(0,.4,.4,.4,.32,.08,.4).
+$$
+故 $4r_i+5m_i=2$，振幅消去。二次和三次差数的费用为 $A_i=r_i/2+m_i/4$ 和 $B_i&#x27;=m_i/4$。第七列两个系数均为 $.1$，终升抵消的斜率为 $c_7$，不再用等权情形的 $c/7$。$q_0=49/32$ 行确为一般表输入。其余三行和 §2 相同。给表时不利用标记计数的收益，因而没有跨列抵消异号权重的问题。
+
+原格宽下 $\alpha K_{b_i}\ge((i-1)p+1-i\delta)n-o(H)$，三处收益在非相邻对上至少 $(2-\delta)n-o(H)$，只损失 $\delta n$。以 (19) 的 $a_i&#x27;,b_i&#x27;$ 计，$U_i\le s_i+i\delta n+O(1)$，且 $a_i&#x27;,a_i&#x27;+b_i&#x27;$ 均为正，故可先消去 $U_i$ 再用 $s_i\le\beta H-y_0+o(H)$。后缀极小点保证表费用不超过 $c_7s_7+7c_7\delta n+O(1)$，这个首项符号正确。脚本从六组三元组重建全部系数，以有理区间验证原两组 $(R&#x27;,\delta)$ 所需各严格不等式。所得 $H_1&gt;.000049,.00024$ 及 $\mathcal D_{2.00041},\mathcal D_{2.00211}$ 分别排除零熵的两组结论均成立。
+
+### 5.2　再用首段加宽
+
+用 §3.2 的归一曲线、首段和末段约定，势函数改成 $y_t-I_t/c_7+\delta t$。若 $H_1&lt;c_7\delta/p$，同法取得 $2^{H-o(H)}$ 个起点，满足 $s(u)\ge-\delta u$，表预算为 $c_7(s(T)+\delta T)H+o(H)$。这里允许 $0&lt;\delta&lt;.001$，仍有 $s(u)\ge-.109u$。§3.3 的间距证明完全适用。不等格宽引入的额外格费用为 $(r_1/2+3m_1/4)\rho=\rho/4$。由 $l_1=\nu+\rho-U_1$，在七段独审稿 (19) 的右端，归一后再多
+$$
+ P\rho,\qquad P=\tfrac14+e_1-R&#x27;/5&gt;0
+$$
+一项，包括刚才的格费用。其余项不变。令 $s_i=s(b_i)$，有
+$$
+ \rho\le\frac{\delta\nu}{1-\delta},\qquad
+ U_i\le s_i+\delta(i\nu+\rho),\quad T\le7\nu+\rho,\qquad
+ (5-21\delta)\nu\le\beta+5(\beta-h).
+$$
+最后一式由 $5\nu=h+\sum U_i-\rho$ 及 $6\delta\le1$ 得到。于是把七段独审稿 (21) 中的 $K_*$ 改成
+$$
+ K^\dagger=\sum_{i=1}^6 i a_i&#x27;+7c_7+
+ \frac{P+\delta(\sum_{i=1}^6 a_i&#x27;+c_7)}{1-\delta}
+$$
+即可，无须另加原有的 1。确实合并表数后先得
+$$
+ 1\le R&#x27;\beta/5-\kappa(\beta-h)+\delta K^\dagger\nu,
+$$
+再以 $\nu$ 上界消去。下表各行取原 §7 的配方，仅调整 $G,\delta$ 与首段。各行均满足
+$\kappa&gt;5\delta K^\dagger/(5-21\delta)$ 及 $2(R&#x27;/5+\delta K^\dagger/(5-21\delta))&lt;1$。
+
+|$b$|$G$|$R&#x27;$|$\delta$|$K^\dagger$ 小于|$\mathcal D_2$ 下 $H_1$ 严格下界|保证正熵的另一 $\beta$|
+|---|---:|---:|---:|---:|---:|---:|
+|8|1.928477|2.49940331625|.000144|4.113|.000071|2.00047|
+|9|1.923657|2.49704737625|.000714|4.109|.000353|2.00236|
+
+末列只需该行 $R&#x27;\beta&lt;5$，另取充分小的正 $\delta$。这两行仅用一般表的四条 $M_2=64$ 二次差数输入与各自一份无标记权重的三次证书。没有把本稿 §3 的 $.066\pi$ 移给有向三元组。使用不同的列权重时，标记收益与势函数的比例都需重新推导。
+
+### r7cs-inverse.py
+
+~~~python
+&quot;&quot;&quot;Local single-thread inverse check for rseven-b9-L6.bin or similar certificates.&quot;&quot;&quot;
+import os
+for var in (&#x27;OMPNUMTHREADS&#x27;,&#x27;OMP_NUM_THREADS&#x27;,&#x27;MKL_NUM_THREADS&#x27;,&#x27;OPENBLAS_NUM_THREADS&#x27;):
+    os.environ[var]=&#x27;1&#x27;
+from pathlib import Path
+import hashlib, sys
+from itertools import product
+from fractions import Fraction as F
+import numpy as np
+
+def verify(b,L):
+    M=1&lt;&lt;b
+    D=M//2
+    G=L+1
+    n=2*G
+    path=Path(__file__).with_name(f&#x27;rseven-b{b}-L{L}.bin&#x27;)
+    V=np.memmap(path,mode=&#x27;r&#x27;,dtype=&#x27;&lt;u4&#x27;)
+    if V.size!=n*n*D*M: raise ValueError(&#x27;size&#x27;)
+    V=V.reshape(n,n,D,M)
+    print(path.name, hashlib.sha256(V).hexdigest(),flush=True)
+    assert V.max() &lt;= 1&lt;&lt;30 and V[:,:,:,0].min()&gt;0 and pow(3,D,2*M)==1
+    print(&#x27;N&#x27;,V.size,&#x27;zeros&#x27;,V.size-np.count_nonzero(V),&#x27;max&#x27;,int(V.max()),&#x27;min_a0&#x27;,int(V[:,:,:,0].min()),flush=True)
+
+    # Scatter all child slope/difference pairs backward to parent lift slots.
+    back={}
+    h=np.arange(D)[:,None]
+    z=np.arange(M)
+    P=np.array([pow(3,i,2*M) for i in range(D)])[:,None]
+    for w,v in product(range(2),repeat=2):
+        t=(2*z-P*w+v)*pow(3**v,-1,2*M)%(2*M)
+        d=(h+w-v)%D
+        assert np.all(t%2==(w^v))
+        index=d*M+t//2
+        inv=np.full(D*M,-1,dtype=np.int64)
+        inv[index]=np.arange(D*M).reshape(D,M)
+        assert inv.min()&gt;=0
+        back[w,v]=inv.reshape(D,2,D).transpose(1,0,2)
+    # Generate all head transitions by literal marker strings, one marker
+    # absent case included. Represent words by least significant digit first.
+    def tail(bits):
+        return L if bits==0 else min(L,(bits&amp;-bits).bit_length()-1)
+    action=[set() for _ in range(n)]
+    for bits in range(1&lt;&lt;(L+1)):
+        a=tail(bits)
+        action[a].add((a+G,G*(bits%2)+tail(bits&gt;&gt;1)))
+        action[a+G].add((a,None))
+    assert all(action)
+    Q=1&lt;&lt;19
+    num,den=0,1
+    peak=None
+    visited=sampled=0
+    for a,c in product(range(n),repeat=2):
+        for p in (0,1):
+            base=V[a,c,:,p::2].astype(np.uint64)*9
+            ghost=base==0
+            divisor=np.maximum(base,1)
+            for s,r in product(sorted(action[a]), sorted(action[c])):
+                A=np.zeros((2,D,D),dtype=np.uint64)
+                for w in (0,1):
+                    v=w^p
+                    if s[w] is None or r[v] is None: continue
+                    val=V[s[w],r[v]].reshape(-1)[back[w,v]].astype(np.uint64)
+                    A+=3**(2-w-v)*4**(w+v)*val
+                visited+=base.size
+                assert np.all(A[:,ghost]==0)
+                # Upper envelope via upward rounding normalized entries.
+                y=(A*Q+(divisor-1))//divisor
+                assert y.max()&lt;=3*Q
+                cap=y[0]**3+y[1]**3
+                m=int(cap.max())
+                if m*den&lt;=num*Q**3: continue
+                # The approximate maximum need not be the true maximum.
+                # Use its exact ratio as lower bound. Recheck ALL contenders.
+                i=np.unravel_index(cap.argmax(),cap.shape)
+                if m:
+                    u=int(A[0][i])**3+int(A[1][i])**3
+                    b0=int(base[i])**3
+                    if u*den&gt;num*b0:
+                        num,den=u,b0
+                        peak=(a,c,int(i[0]),int(2*i[1]+p),s,r)
+                for i,j in zip(*np.nonzero(cap&gt;(num*Q**3)//den)):
+                    sampled+=1
+                    u=int(A[0,i,j])**3+int(A[1,i,j])**3
+                    b0=int(base[i,j])**3
+                    if u*den&gt;num*b0:
+                        num,den=u,b0
+                        peak=(a,c,int(i),int(2*j+p),s,r)
+    print(&#x27;rows with choices&#x27;,visited,&#x27;extra checks&#x27;,sampled,flush=True)
+    print(&#x27;peak&#x27;,peak,&#x27;flat&#x27;,np.ravel_multi_index(peak[:4],V.shape))
+    print(&#x27;ratio&#x27;,num,&#x27;/&#x27;,den,&#x27;approx&#x27;,num/den,flush=True)
+    return F(num,den)
+
+if __name__==&#x27;__main__&#x27;:
+    if not __debug__: raise RuntimeError(&#x27;enable assertions&#x27;)
+    verify(*((int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)==3 else (9,6)))
+
+~~~
+
+
+### r7cs-bounds.py
+
+~~~python
+&quot;&quot;&quot;Check numerical implications in rt-odd-seven-csharp.md with fractions.&quot;&quot;&quot;
+from fractions import Fraction as F
+
+def ln(x):
+    # 1&lt;=x&lt;=3, positive atanh series.
+    assert 1&lt;=x&lt;=3
+    t=(x-1)/F(x+1)
+    l=sum(2*t**j/j for j in range(1,61,2))
+    return l,l+2*t**61/(61*(1-t*t))
+
+def log(x,b):
+    x=F(x)
+    assert x&gt;=1
+    j=0
+    while x&gt;2:
+        x/=2
+        j+=1
+    l,u=ln(x)
+    a,A=ln(2)
+    d,D=ln(b)
+    return (j*a+l)/D,(j*A+u)/d
+
+def slope(z):
+    return tuple(4*v for v in log(z,3))
+
+T=F(292256808128549208,25925137407757125)
+assert T&lt;F(100263,8894)&lt;F(11278,1000)
+G=F(&#x27;1.923657&#x27;)
+for t,g in [(F(100263,8894),G),(F(11278,1000),F(&#x27;1.924283&#x27;))]:
+    assert log(t,2)[1]-6*log(F(4,3),3)[0] &lt; g
+rows=[
+    (F(10,7),14069146733774090,818092805454,2401,&#x27;1.541854&#x27;),
+    (F(3,2),9685124669628416,293457938162,4096,&#x27;1.534049&#x27;),
+    (F(28,17),15405355857047240,18043200731,83521,&#x27;1.536889&#x27;),
+    (F(16,11),2448718158626816,9777066,33554432,&#x27;1.535736&#x27;),
+    (F(80,49),2297080651143744,6858729,33554432,&#x27;1.534393&#x27;)]
+for z,t,b,u,g in rows:
+    assert log(F(t,b*u),2)[1]-slope(z)[0] &lt; F(g)
+
+p,P=log(2,3)
+assert F(&#x27;1.72&#x27;)*(6*p-1)&gt;6*p+1
+assert (1-F(&#x27;.109&#x27;))*(1+2*p)&gt;2
+assert (1-F(&#x27;1.82&#x27;)*F(&#x27;.00004&#x27;)-2*F(&#x27;2.4996255&#x27;)/5)/150015&gt;F(&#x27;5e-10&#x27;)
+def check(name,x,y,E,a,beta,tau,ent):
+    x,y,E,a,beta,tau,ent=map(F,(x,y,E,a,beta,tau,ent))
+    if name==&#x27;III&#x27;:
+        A0,A1=rows[3:]
+        low=slope(A0[0])
+        high=slope(A1[0])
+        assert max(F(A0[-1]),F(A1[-1]))&lt;=E
+        r=4*log(F(32,25),2)[0]
+    else:
+        l,m,h=rows[:3]
+        low=[x*t+(1-x)*u for t,u in zip(slope(l[0]),slope(m[0]))]
+        high=[y*t+(1-y)*u for t,u in zip(slope(m[0]),slope(h[0]))]
+        assert max(x*F(l[-1])+(1-x)*F(m[-1]),y*F(m[-1])+(1-y)*F(h[-1]))&lt;=E
+        r=4*min(1-x,y)*log(F(5,4),2)[0]
+    c,C=[v+3*u for v,u in zip(low,log(F(4,3),3))]
+    d,D=high[0]-low[1],high[1]-low[0]
+    if name==&#x27;audit&#x27;:
+        R=E+F(&#x27;1.924283&#x27;)/2
+        assert R==F(&#x27;2.4996255&#x27;) and R*F(&#x27;2.00029&#x27;)&lt;5
+        assert F(&#x27;.41868&#x27;)&lt;d and R&lt;6*d
+        assert 1+(6*(2*R/5-d)+C)/7&lt;F(&#x27;1.82&#x27;)
+        return
+    R=E+G/2
+    A,B=2*R/5-d,2-2*R/5
+    W=C+6*A+B
+    assert 2&lt;c&lt;C&lt;F(&#x27;2.2&#x27;) and 0&lt;=a&lt;=F(&#x27;.462&#x27;) and 0&lt;tau&lt;=F(&#x27;.0003&#x27;)
+    assert 2*R/5&gt;D and 6*d&gt;R
+    assert tau+a/(2*c)&lt;F(&#x27;.109&#x27;)
+    assert a*W&lt;=r*c
+    assert beta*R/5+F(&#x27;1.72&#x27;)*beta*tau*W/7&lt;1
+    assert tau*c/(7*P)&gt;ent
+    print(name,&#x27;beta&#x27;,float(beta),&#x27;R&#x27;,float(R),&#x27;d&gt;&#x27;,float(d),&#x27;W&lt;&#x27;,float(W),&#x27;pi slope&#x27;,float(a/7),&#x27;constant&gt;&#x27;,float(ent))
+check(&#x27;audit&#x27;,&#x27;.44&#x27;,0,&#x27;1.537484&#x27;,0,2,0,0)
+check(&#x27;I&#x27;,F(3,7),0,&#x27;1.537394&#x27;,0,2,&#x27;.000094&#x27;,&#x27;.000046&#x27;)
+check(&#x27;I&#x27;,F(3,7),0,&#x27;1.537394&#x27;,0,&#x27;2.00062&#x27;,&#x27;.00000030&#x27;,&#x27;.00000014&#x27;)
+check(&#x27;II&#x27;,&#x27;.5&#x27;,&#x27;.035&#x27;,&#x27;1.537952&#x27;,&#x27;.014&#x27;,2,&#x27;.000026&#x27;,&#x27;.000012&#x27;)
+check(&#x27;III&#x27;,0,0,&#x27;1.535736&#x27;,&#x27;.462&#x27;,2,&#x27;.000299&#x27;,&#x27;.000145&#x27;)
+check(&#x27;III&#x27;,0,0,&#x27;1.535736&#x27;,&#x27;.462&#x27;,&#x27;2.00195&#x27;,&#x27;.00000004&#x27;,&#x27;.000000019&#x27;)
+
+# Directed triples. Reconstruct all weights from the actual ordered list.
+def directed(G,aa,beta,delta,goal,improve):
+    G,aa,beta,delta,goal=map(F,(G,aa,beta,delta,goal))
+    A,B=[F(0)]*7,[F(0)]*7
+    for i,j,k,w in [(1,3,5,12),(1,3,6,8),(1,3,7,10),(1,5,7,20),(6,2,4,40),(5,3,7,10)]:
+        assert min(abs(i-j),abs(j-k),abs(k-i))&gt;=2
+        A[i-1]+=F(w,200)
+        for t in [j,k]:
+            A[t-1]+=F(w,400)
+            B[t-1]+=F(w,400)
+    assert all(8*(u-v)+20*v==2 for u,v in zip(A,B))
+    z0=F(49,32)
+    e0=F(&#x27;1.531483&#x27;)
+    assert log(F(9617139542523904,1082478949*1048576),2)[1]-slope(z0)[0]&lt;e0
+    n,m,h=rows[:3]
+    f=F(&#x27;.365&#x27;)
+    low=[f*u+(1-f)*v for u,v in zip(slope(n[0]),slope(m[0]))]
+    high=slope(h[0])
+    base=slope(z0)
+    up=[(1-aa)*u+aa*v for u,v in zip(base,high)]
+    half=[6*x for x in log(F(4,3),3)]
+    es=[(1-aa)*e0+aa*F(h[-1])]+[max(f*F(n[-1])+(1-f)*F(m[-1]),F(h[-1]))]*5+[e0]
+    E=[u*y+v*G for u,v,y in zip(A,B,es)]
+    R=sum(E)
+    def aggregate(s):
+        return [[u*x[i]+v*half[i] for u,v,x in zip(A,B,s)] for i in [0,1]]
+    c,C=aggregate([base]+[low]*5+[base])
+    t,T=aggregate([up]+[high]*5+[base])
+    u=[R/5-E[i]+C[i]-t[i] for i in range(6)]
+    assert min(R/5-E[i]+c[i]-T[i] for i in range(6))&gt;0
+    assert min(R/5-E[i]+c[i+1]-T[i] for i in range(6))&gt;0
+    kappa=R/5-sum(R/5-E[i]+C[i+1]-t[i] for i in range(6))
+    K=sum((i+1)*x for i,x in enumerate(u))+7*C[-1]
+    if improve:
+        P=F(1,4)+E[0]-R/5
+        assert P&gt;0
+        K+=(P+delta*(sum(u)+C[-1]))/(1-delta)
+    else:
+        K+=1
+    assert 0&lt;delta&lt;F(&#x27;.001&#x27;)
+    assert kappa&gt;5*delta*K/(5-21*delta)
+    assert R*beta&lt;5
+    assert 2*(R/5+delta*K/(5-21*delta))&lt;1
+    assert c[-1]*delta/log(2,3)[1]&gt;goal
+    print(&#x27;directed&#x27;,float(G),&#x27;R&#x27;,float(R),&#x27;K upper approx&#x27;,float(K),&#x27;kappa lower approx&#x27;,float(kappa),&#x27;beta&#x27;,float(beta),&#x27;H1&gt;&#x27;,float(goal))
+
+b8=F(2360246534627420808,208671362698899456)
+assert b8&lt;F(11312,1000)
+assert log(b8,2)[1]-6*log(F(4,3),3)[0]&lt;F(&#x27;1.928477&#x27;)
+assert log(F(11312,1000),2)[1]-6*log(F(4,3),3)[0]&lt;F(&#x27;1.928626&#x27;)
+directed(&#x27;1.928626&#x27;,&#x27;.12&#x27;,&#x27;2.00041&#x27;,&#x27;.00010&#x27;,&#x27;.000049&#x27;,False)
+directed(&#x27;1.924283&#x27;,&#x27;.16&#x27;,&#x27;2.00211&#x27;,&#x27;.00050&#x27;,&#x27;.00024&#x27;,False)
+directed(&#x27;1.928477&#x27;,&#x27;.12&#x27;,&#x27;2.00047&#x27;,&#x27;.000144&#x27;,&#x27;.000071&#x27;,True)
+directed(&#x27;1.923657&#x27;,&#x27;.16&#x27;,&#x27;2.00236&#x27;,&#x27;.000714&#x27;,&#x27;.000353&#x27;,True)
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">内部复核及新联合下界待进一步交叉复核。不附原二进向量，见前件生成方式。紧阈值适用于实测整数向量，生成平台改变时须用实际整数阈值。未证明逃逸不存在。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · difference-energy · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-segment-table-unweighted-entropy-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-segment-table-unweighted-entropy-audit/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:20:40Z">2026-12-28T13:20:40Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>830afb2b2d57baa4af314be645faadd4c8d9826dce19dd876fb3ca3703e4c0c6</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

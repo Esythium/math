@@ -70,6 +70,11 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Joint Affine Shift and Scale Calibration of Damaged Zeta Tables](https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-affine-shift-scale-calibration/) · Research draft · Current · v1 · calibration &#183; decoding &#183; goldbach &#183; spectrum
+- [Inverse Gap&#45;Table Verification and Even&#45;Gap Rate Entropy Bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-inverse-verification-and-even-rate-entropy/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
+- [Integer Audit of Pair Recurrences for Arbitrary Gap Tables](https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-pair-recurrence-integer-audit/) · Research draft · Current · v1 · certificate &#183; collatz &#183; difference&#45;energy
+- [Positive Parity&#45;of&#45;Gap Entropy at Quadratic Height](https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
+- [Arbitrary Gap&#45;Table Energy and High&#45;Readout Density](https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-energy-and-high-readout-density/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
 - [Common Complex Shift Calibration in Damaged Zeta Tables](https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-common-complex-shift-calibration/) · Research draft · Current · v1 · calibration &#183; decoding &#183; goldbach &#183; spectrum
 - [Seven&#45;Angle Equalization and Odd&#45;Gap Density at Quadratic Height](https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/) · Research draft · Current · v2 · collatz &#183; difference&#45;energy &#183; odd&#45;brick
 - [Critical Bandwidth and Localized Frequency Damage in Spectrum Decoding](https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-critical-bandwidth-and-frequency-band-damage/) · Research draft · Current · v1 · bandwidth &#183; decoding &#183; goldbach &#183; spectrum
@@ -77,11 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Six&#45;Word Exact Certificates for Third Difference Moments](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/) · Research draft · Current · v1 · certificate &#183; collatz &#183; difference&#45;energy &#183; odd&#45;brick
 - [Seven&#45;Segment Audit and Positive Even&#45;Gap Rates](https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-segment-audit-and-positive-even-gap-rates/) · Research draft · Current · v1 · collatz &#183; density &#183; difference&#45;energy &#183; odd&#45;brick
 - [Positive Information Contacts and Removal of Shift Loss](https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-information-contacts-and-shift-removal/) · Research draft · Current · v1 · collatz &#183; entropy &#183; odd&#45;brick &#183; pressure
-- [Square&#45;Root Flatness and Explicit Pressure Gap for Orbit Rectangles](https://esythium.github.io/math/research/arithmetic-observations/collatz-orbit-rectangle-square-root-flatness-and-pressure-gap/) · Research draft · Current · v1 · collatz &#183; entropy &#183; pressure
-- [Variable&#45;Length Odd Rows and Ergodic Gap Limits](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-variable-length-and-ergodic-gap-limits/) · Research draft · Current · v1 · collatz &#183; density &#183; ergodicity &#183; odd&#45;brick
-- [Odd Row Audit and Nonflat Projection Weighting](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-audit-and-nonflat-projection-weights/) · Research draft · Current · v1 · collatz &#183; density &#183; difference&#45;energy &#183; odd&#45;brick
-- [Square&#45;Shift Clusters with Fully Rough Templates and Reverse Sieve](https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-clusters-with-rough-full-templates/) · Research draft · Current · v1 · chen &#183; goldbach &#183; prime&#45;clusters &#183; sieve
-- [Moving Prime Blocks and Real&#45;Spectrum Recovery Thresholds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-moving-blocks-and-recovery-threshold/) · Research draft · Current · v1 · moments &#183; sign&#45;gap &#183; zeta&#45;function
 
 <!-- research:end -->
 
