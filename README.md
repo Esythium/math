@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Common Typical&#45;Centre Root Precision and Long Prime Variance Obstructions](https://esythium.github.io/math/research/arithmetic-observations/goldbach-uniform-typical-centre-root-precision-and-prime-anomaly/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
+- [Typical&#45;Centre Precision for All Real Projection Angles](https://esythium.github.io/math/research/arithmetic-observations/goldbach-typically-uniform-real-projection-root-precision/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
 - [Certified Two&#45;Point Saddle down to the Second Damping Breakpoint](https://esythium.github.io/math/research/arithmetic-observations/goldbach-two-point-damping-second-breakpoint-certificate/) · Research draft · Current · v1 · damping &#183; goldbach &#183; spectral&#45;margins
 - [Local Fourth Moments of True Prime Sums and Short Common Step Lists](https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-local-fourth-moment-short-step-lists/) · Research draft · Current · v1 · fourth&#45;moments &#183; goldbach &#183; prime&#45;sums &#183; progressions
 - [Phase&#45;Sensitive Square&#45;Sieve Weights and Short Step Lists](https://esythium.github.io/math/research/arithmetic-observations/goldbach-phase-sensitive-square-sieve-and-short-step-lists/) · Research draft · Current · v1 · fourth&#45;moments &#183; goldbach &#183; prime&#45;sums &#183; progressions
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Single&#45;Label Cyclotomic Retention for Coprime Odd Coordinates](https://esythium.github.io/math/research/arithmetic-observations/collatz-single-label-coprime-odd-coordinate-cyclotomic-retention/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;factors &#183; label&#45;denominators
 - [Refined Low&#45;Height Frequency and a Quadratic Entropy Gap over 49](https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-low-height-frequency-and-entropy-gap-over49/) · Research draft · Current · v1 · collatz &#183; entropy &#183; integer&#45;compatibility
 - [Sparse Mismatch Lifting in Ordinary Cyclic Quotients](https://esythium.github.io/math/research/arithmetic-observations/collatz-ordinary-cycle-sparse-mismatch-lifting/) · Research draft · Current · v1 · collatz &#183; integer&#45;totals &#183; sparse&#45;lifting
-- [Refined Weighted Counts and the 8&#46;013&#45;Fold Drawdown Entropy Gap](https://esythium.github.io/math/research/arithmetic-observations/collatz-low-frequency-8013-drawdown-residue-entropy-gap/) · Research draft · Current · v1 · additive&#45;energy &#183; collatz &#183; drawdowns
-- [Four&#45;Mismatch Integral&#45;Totals and Uniform Random Support Bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-four-mismatch-integral-total-and-random-supports/) · Research draft · Current · v1 · collatz &#183; integer&#45;totals &#183; sparse&#45;lifting
 
 <!-- research:end -->
 
