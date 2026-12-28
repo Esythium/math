@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Rounded Polynomial Centers and Common Prime Parameters](https://esythium.github.io/math/research/arithmetic-observations/goldbach-rounded-polynomial-centers-and-common-prime-parameters/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
+- [Two Specified Single&#45;Label Readings in Mixed Dual&#45;Prime Blocks](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-specified-labels-in-mixed-dual-prime-blocks/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
 - [Complete First&#45;Order Visibility for Two Distinct Odd Prime Block Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-prime-block-counts-and-complete-visibility/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
 - [Thin&#45;Center Audit&#44; Threshold Constants and Short Random Seed Certificates](https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-audit-and-short-random-seed-certificates/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
 - [Shared Spectral Moments and Grid Decoding Complexity Refinement](https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Thin Goldbach Center Sequences and Digit&#45;Cube Thresholds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-thin-center-sequences-and-digit-cube-thresholds/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
 - [Stable Low&#45;Rank Matrix Diagonal Recovery from Off&#45;Diagonal Entries](https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-off-diagonal-recovery/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Linear&#45;Error Diagonal Recovery and Cross&#45;Matrix Audit](https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-rank-diagonal-recovery-linear-error-audit/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
-- [Linear&#45;Size Local Spectral Calibration and Upper&#45;Half&#45;Plane Fitting](https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-size-spectrum-chord-calibration/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
-- [Twofold Refinement of Odd Prime&#45;Power Block Visibility](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-prime-power-blocks-twofold-visibility-bound/) · Research draft · Current · v1 · collatz &#183; cyclotomic&#45;projections &#183; denominator&#45;bounds
 
 <!-- research:end -->
 
