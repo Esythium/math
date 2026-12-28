@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common-modulus compression for mixed clocks and twice-odd-prime-power counts · Esythium</title>
+<meta name="description" content="Current 对两倍奇素数长 $n=2P$，有 $\lg q\ll(n\lg n)^{2/3}$，不要求 $Q_1$ 小亦不调用 S 单位定理。对 $n=2P^k$ 且 $\lg B=o(n)$，标记候选计数指数至多 $n\max\{1/P,1/8+1/(4P)\}+o(n)$；在 $k=1$ 时可换成 $o(n)$。对一般偶长且奇…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mixed-clock-denominator-and-candidate-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Common-modulus compression for mixed clocks and twice-odd-prime-power counts</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对两倍奇素数长 $n=2P$，有 $\lg q\ll(n\lg n)^{2/3}$，不要求 $Q_1$ 小亦不调用 S 单位定理。对 $n=2P^k$ 且 $\lg B=o(n)$，标记候选计数指数至多 $n\max\{1/P,1/8+1/(4P)\}+o(n)$；在 $k=1$ 时可换成 $o(n)$。对一般偶长且奇重量，令 $e_2$ 计非半周期消失根次数、$L_n$ 为最大素幂，若 $(e_2+\lg n)^2=o(n)$ 且 $e_2+\lg n=o(L_n)$，则次指数遗漏分母。提出对任意多种移位仅一次 Smith 截断的共同模数压缩。</p>
+<h2>Assumptions</h2><p class="plain">本原且有标记起点的二元字 $s$，总日数 $n$（有些命题记为 $A$）、奇位重 $K&gt;0$、$D=2^n-3^K&gt;0$。正有理周期 $2y_{i+1}=3^{s_i}y_i+s_i$。共同日分母 $Q$、空标签及所有单标签最简分母的最小公倍数 $Q_1$，遗漏分母 $q=Q/Q_1$，$H=\lg q$，$\lg=\log_2$。$S(X)=\sum_{i&lt;n}s_iX^i$，$U=(X^n-1)/(X-1)$，$R=\gcd(S,U)$ 取首一。所有候选计数包含整数周期；对完全失察是必要条件。 Corvaja–Zannier Corollary 1 及式 (1.3) 用于固定 2、3 单位群中的乘法独立对，详见前期八分之一次幂计数。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　对奇素数幂稿的核验
+
+**分圆域和短列。** 原 §7 的关键不可约性成立，包括 $P=3$。令 $E=\mathbb Q(\zeta_n),\ t=3^{1/n}$。$E(t)$ 已经含 $X^n-3$ 的所有根，自同构在 $t$ 上给出到 $\mu_n$ 的单射群同态。若其阶 $l&lt;n=P^k$，则 $l\mid n/P$，$t^l$ 被固定，从而 $3^{1/P}\in E$。阿贝尔扩张的子域在 $\mathbb Q$ 上正规，而 $X^P-3$ 的正实根只生成实域，不含该不可约多项式的非实根，矛盾。由两塔相除得 $[E(t):\mathbb Q(t)]=\varphi(n)$。
+
+归一化列 $a_i&#x27;=3^{w_i}t^{-Ki}$ 周期为 $n$。若其不含本原频率，则全部频率阶数整除 $n/P$，相邻比恢复的原字也会有这个周期。本原频率出现一枚就出现所有共轭，故秩至少 $\varphi(n)$。只要 $L$ 不超过此秩，前 $L$ 个连续移位独立，否则首个依赖给出较短的首一递推。原稿的 $Z$ 确实只差非零行列缩放。模 $q$ 时应使用 $\operatorname{diag}(c)Z$，其第 $j$ 列为 $2^j3^{-\min_i w(i,j)}\sigma^j c$。左乘对角阵在各模素幂处均可逆。设 $d=\deg R$，Smith 基下有 $n-d$ 行分别含 $l^{(a-\mu_i)_+}$，任意 $L$ 阶子式至少含 $a(L-d)-\sum_i\mu_i$ 份 $l$。变回原基的子式由整数局部组合给出。于是任一有理非零短列子式均给
+$$
+ q^{L-d}\le n^{n/2}L^{L/2}3^{L(L-1)/2}. \tag{3}
+$$
+这一步只需要相应列数的独立性，故也可用于混合字长。原稿取 $L=\max(2d,\lceil\sqrt{n\lg n}\rceil)$ 时，$2d\le2n/P-2\le\varphi(n)$，$P=3$ 也无端点损失。交点 $P=n^{1/4}/\sqrt{\lg n}$ 给原稿的四分之三次幂界。
+
+**其余环节。** §2 所用的 $R(\sigma)$ 像确实饱和，因对应商为自由整模 $\mathbb Z[X]/R$。在像的整基下作 Smith 分解时，须先取模 $l^j$ 的像 $W$ 再取 $W/lW$。§3 的 $P\mid K$ 分支不需两因子互素，两个最大公因数之积必被 $b$ 整除。若 $P\nmid K$，幂指数与 $P$ 互素可用域范数直接证二项式不可约。模根处的扰动展开给每个 $j$ 次项至少 $N-T-j$ 份模数，负数时按零计。各共轭根上的赋值截在 $a$ 以后，和仍至少 $a$，所以重剩余根也无缺口。§4 的连续子式恒等式移位正确，局部下降时两端各损失至多 $N$ 日。§5 的实数比例因子必须是唯一实 $P$ 次根，故不能照搬到偶数次。§6 用二次齐次式延拓两倍率列时，只把模差提升到整条后继序列。真实列本身不必延拓。由错位指示推出奇数次翻转矛盾时所需的是 $\gcd(n,h)\mid n/P$，条件 $P^\nu\nmid h$ 足够。
+
+## 2　同时压缩任意多种移位
+
+记 $S=\sum_{i&lt;n}s_iX^i,\ U=(X^n-1)/(X-1),\ R=\gcd_{\mathbb Q[X]}(S,U)$，取首一。取某个整数 $T\ge1$，$c_i=3^{w_i}2^{-i}\bmod q$。如奇素数幂稿 §2，只对**同一个** $R(\sigma)c$ 做一次 Smith 截断。所得 $b\mid q$ 及首一 $F\in(\mathbb Z/b)[X]$ 满足
+$$
+ \lg(q/b)\le\frac{n\lg n}{2T},\qquad
+ \deg F\le T,\qquad F(\sigma)R(\sigma)c=0\bmod b. \tag{4}
+$$
+对任意整多项式 $J$，令 $E_J=R/\gcd(R,J)$，则
+$$
+             F(\sigma)E_J(\sigma)J(\sigma)c=0\bmod b .
+$$
+所以每个 $m$ 对应的 $J=1-X^m$ 可共用 $b,F$。更一般地，若有若干 $J$，在已知所有 $E_J$ 时，$\operatorname{lcm}_J E_J$ 乘 $F$ 同时消去所有输出。代价只按消失频率的并集算，不必按所选移位数重复删素幂。特别地，若某 $d\mid n$ 满足 $\Phi_d\nmid S$，则任何在其他 $n$ 次单位根上都为零的整多项式 $J$ 都被 $R$ 整除，可直接用 $F$。
+
+计数时取 $T=\lceil(\lg n)^2\rceil$。若 $J$ 只含有界个单项式且 $R\mid J$，不用写出 $F$，给出各单项式对应起点的前缀重量及其后 $2T$ 位，就给出 $J(\sigma)c$ 的前 $2T$ 项。任意两候选的递推多项式相乘就能判定整列相同。固定 $K$ 时 $b,Q\mid D$，各自选择数 $2^{o(n)}$。整个记录只用 $o(n)$ 位。任何旋转都可重新记录，原标记只另花 $O(\lg n)$ 位。
+
+## 3　两倍奇素数的分母界
+
+令 $n=2P$。必有 $\Phi_{2P}\nmid S$。否则半字差 $s_i-s_{i+P}$ 在前 $P$ 日是 $\Phi_{2P}=1-X+\cdots+X^{P-1}$ 的常数倍。零倍给周期 $P$，非零倍迫使两半互补且全字交替，给周期 2。若 $\Phi_P\nmid S$，则 $d\le1$。有理列 $a_i=3^{w_i}$ 的最小比例平移步数为 $2P$，因为相邻比恢复原字。按奇素数幂稿 §4 的根比值论证，其秩至少 $\sqrt{P-1}$。取 $L=\lfloor\sqrt{P-1}\rfloor$ 代入 (3)，得 $H\ll\sqrt n\lg n$，已够。
+
+余下 $\Phi_P\mid S$，各 $s_i+s_{i+P}$ 相同。由本原性必为 1，故 $K=P$ 为奇数。反设沿一列字 $H/(n\lg n)^{2/3}\to\infty$。取 $T=1+\lceil2n\lg n/H\rceil,\ N=2T$。对 (4) 用截断阶 $T-1$，因 $R$ 落在 $X^P-1$ 外的次数至多 1，得到
+$$
+ u_i=c_i-c_{i+P}\bmod b,\qquad \lg b\ge3H/4,
+$$
+且 $u$ 有阶至多 $T$ 的首一递推。此时 $N^2=o(H)$，也有 $N^2=o(P)$。
+
+在奇素数幂稿 §§3–6 的局部论证中将列数换成 2、位移换成 $P$，偏差为 $E_i=2w(i,P)-P$。这里每个 $E_i$ 都是奇数，故 $X^2-3^{|E_i|}$ 一律不可约。原式 (3)–(5) 的结式估计仍适用，取 $b&#x27;=b$。若全部 $|E_i|\le H/20$，则 $a_i-3^{-P/2}a_{i+P}$ 的所有连续 $N$ 阶 Hankel 子式为零，取另一共轭消去第二列，得到 $a$ 的秩小于 $2N$，与 $\sqrt{P-1}$ 的下界矛盾。
+
+若有大偏差，经过 $H/40$ 到 $H/20$ 的区间长度远大于 $N^2$。用原稿 §6 的纯倍率列延拓，在某一起点 $i_0$ 得到有理列 $A_j,B_j$，相邻倍率各为 1 或 3，首项均为 1，秩各小于 $N$。其倍率串周期的最小公倍数 $h$ 不被 $P$ 整除，否则某列秩至少 $\sqrt{P-1}$。记
+$$
+ X_j=A_j,\quad Y_j=-\frac{c_{i_0+P}}{c_{i_0}}B_j,\quad
+ Z_j=X_j+Y_j=\frac{2^j}{c_{i_0}}u_{i_0+j}\pmod b .
+$$
+最后的等式先在共同内段成立，再由两个首一递推之积延拓至所有 $j\ge0$。递推首尾可逆时也可双向使用，以下只需正向。两列在每步使用不同倍率，因为真实半字互补，$Z_{j+1}-Z_j$ 和 $3Z_j-Z_{j+1}$ 均是单位。因而
+$$
+ Z_{j+P}=-2^P Z_j,\qquad X_jY_j=3^j X_0Y_0,\qquad
+ \{X_j,Y_j\}=\{(Z_{j+1}-Z_j)/2,(3Z_j-Z_{j+1})/2\}.
+ \tag{5}
+$$
+
+**比较同一延拓列相距 $P$ 日的次序。** 比较 $X$ 在 $j$ 和 $j+P$ 用的倍率，记相同为保持，不同为交换。由 (5)，从 $j$ 到 $j+P$ 的有序对就是按此选择保持或交换，再乘 $-2^P$。每一步推进到下一日仍给出同样的排列。因此排列在 $j$ 改变时，必有 $X_j=Y_j$。排列以 $h$ 为周期，若有一次改变，则 $j+h$ 也改变。记两串长 $h$ 的重量为 $w_A,w_B$，两次相等给 $3^{w_A}=3^{w_B}\bmod b$。于是 $Z$ 平移 $h$ 步也成为自身的一个单位倍。因 $\gcd(h,P)=1$，结合 (5) 得 $Z_{j+1}=\mu Z_j$，其中 $\mu$ 为单位。这里只需选正整数 $a$ 使 $ah=1+cP$ 再消去两侧单位。
+
+由 (5) 的乘积和无序对公式立刻有 $\mu^2=3\bmod b$。若某日 $X_j=Y_j$，则 $Z_j$ 为单位且 $\mu=2$，矛盾。故排列恒定。若恒交换，两串都以 $2P$ 为周期，且 $P\nmid h$，所以它们交替，$h=2$。此时 $w_A=w_B=1$，同理不可能有任何 $X_j=Y_j$。
+
+**与真实列比较。** 在每个日期，真实的带符号两列 $2^j c_{i_0+j}/c_{i_0},-2^j c_{i_0+P+j}/c_{i_0}$ 也满足 (5) 的无序对公式。同样按使用倍率比较，只有在 $X_j=Y_j$ 时才能换序。故上面的恒交换分支迫使真实字也交替，与本原性矛盾。
+
+余下排列恒保持，则 $h\mid P$，只能 $h=1$。一列倍率恒为 1，另一列恒为 3。与 $P$ 日后的有序对比较给 $1=-2^P=3^P\bmod b$。因为 $b&gt;1$ 且奇，3 模 $b$ 的阶恰为 $P$。故 $X_j=Y_j$ 在每 $P$ 日中至多一次。真实两列必须每隔 $P$ 日互换倍率，故每 $P$ 日恰有一次换序，原字是 $0^P1^P$ 的旋转。相邻单标签相减给每个 $c_i=c_{i+P}\bmod b$，由相邻单位之比得两个半字相同，矛盾。证得 (1)。
+
+## 4　两倍奇素数幂的分解
+
+以下设 $n=2M,\ M=P^k,\ t=M/P$，并证明 (2)。对固定 $K,Q$ 按 $\lg Q$ 分支。若 $\lg Q\le\max\{2t,M/4+t/2\}$，前稿的最低日值计数 $n^{O(1)}Q$ 足够。以下只需处理
+$$
+             \lg Q&gt;\max\{2t,M/4+t/2\}. \tag{6}
+$$
+由 $Q_1\le B$ 及 (4) 计数版，$\lg(Q/b)=o(n)$，故 $\lg b\gg n$。如下仅使用一条额外输入，详见八分之一次幂计数研究第 2 节或 Corvaja–Zannier 推论 1 式 (1.3)。对乘法独立的 $2^{2M}3^{-K}$ 与 $3^{2|a|}$，若 $0&lt;|a|\le 2n$，其全局对数公因数是 $o(n)$。从而
+$$
+ 3^a\equiv\pm1\bmod b,\quad |a|\le2n
+ \quad\Longrightarrow\quad a=0,\quad\text{且符号为正}. \tag{7}
+$$
+相位比 $c_{i+M}/c_i=\pm1$ 时，平方给出 $w(i,M)=K/2$，特别 $K$ 为偶数。
+
+$\Phi_M$ 和 $\Phi_{2M}$ 不可能同时整除 $S$，否则 $S$ 在所有不属于 $2t$ 周期的频率上消失，给出周期 $2t$。两者都不整除时，奇素数幂稿中的 $P$ 列参数 $e=0$。若 $P$ 有界，用原稿 (2) 得 $H=o(n)$，与 (6) 矛盾。对 $P$ 无界的子列取 $P\to\infty$ 时，成排行差研究的奇数列界直接给 $th+o(n)$，其中 $h=H_2(K/n)$，同样足够。实际上此处不必分子列，奇数列计数始终给 $t+o(n)$。
+
+令 $u_i^-=c_i-c_{i+M},\ u_i^+=c_i+c_{i+M}$，$v_i^\pm=u_i^\pm-u_{i+2t}^\pm$。算子 $(1-X^{2t})(1-X^M)$ 在 $n$ 次单位根中只可能保留阶 $2M$，$(1-X^{2t})(1+X^M)$ 只可能保留阶 $M$。故 $\Phi_{2M}\nmid S$ 时用 (4) 记录 $v^-$，$\Phi_M\nmid S$ 时记录 $v^+$。这一步不把半圈内的未知频率都计入递推阶数。
+
+## 5　只保留最高阶 $2M$ 的情形
+
+设 $\Phi_M\mid S,\ \Phi_{2M}\nmid S$。各 $p_i=s_i+s_{i+M}$ 以 $t$ 为周期，故 $P\mid K$。置 $\lambda=3^{K/P}2^{-2t}\bmod b$。若 $\lambda=1$，则 $b\mid 2^{2t}-3^{K/P}$，后者严格正且小于 $2^{2t}$，所以 $\lg Q\le2t+o(n)$，小分母计数足够。
+
+设 $\lambda\ne1$。只用已给出的 $v^-$ 就能认出每个日期是否错位。事实上记
+$$
+ D_i=u^-_{i+1}-u^-_i/2=s_i c_i-s_{i+M}c_{i+M},\qquad
+ E_i=3u^-_i/2-u^-_{i+1}=(1-s_i)c_i-(1-s_{i+M})c_{i+M}.
+$$
+已知 $D_i-D_{i+2t}$ 和 $E_i-E_{i+2t}$。沿 $i+2jt$ 的 $P$ 个位置，若为同位，则两列中至少一列恒零。若为错位，$D$ 若为常数，则在长度为奇数的环上有相邻两个位置选了同一侧的带符号相位。因此某处 $c_{l+2t}=c_l$，取 $P$ 次幂得 $3^{P w(l,2t)-K}=1\bmod b$。由 (7) 得 $w(l,2t)=K/P$，违反 $\lambda\ne1$。对 $E$ 同理。故两列中至少一列沿此环恒定恰好等价于同位。
+
+先给前 $t$ 对，每对既知是否错位，只需一位。这些位给出 $p_i$ 的整个周期，并确定前 $t$ 项 $u^-$，首相位用补记的 $w_M$ 给出。由反周期 $u^-_{i+M}=-u^-_i$ 与已知 $v^-$ 即恢复全部 $u^-$，因为 $\gcd(2t,M)=t$。同位已由 $p_i$ 确定。错位时按时间重建，只有 $c_{i+M}=-c_i$ 才有两种选择。这样的错位不相邻，因为相位比改变一份 3 或 $1/3$。于是从头给出长 $J\ge t$ 的前缀只需
+$$
+                        t+\lceil(J-t)/2\rceil
+$$
+位，另加共同的 $o(n)$ 记录。
+
+若 $\lg Q\le M/2$，取最低点为起点，给出 $J=\lceil M/2+C\lg n\rceil$ 位，$C$ 取充分大。由真实递推，前缀给出分子 $x_0=Qy_0\bmod 2^J$，而 $x_0\le Qn^{O(1)}&lt;2^J$，故得到全字。若 $\lg Q&gt;M/2$，依八分之一次幂稿第 3 节的最高点窗口，取 $L=\min(\lfloor M/2\rfloor,\lfloor\lg b\rfloor-\lceil2\lg n\rceil)=M/2-o(n)$。从 $(\lg3) w_i-i$ 的最高处开始长 $L$ 的窗口，把它放在首半圈末端。给出前 $J=M-L$ 对后，$2\sum_{i&lt;M}c_i=\sum_{i&lt;M}u_i^-\bmod b$ 由空标签成立。归一化末窗的正整数和 $\sum_{j&lt;L}2^{L-1-j}3^{w(i,j)}$ 至多 $L2^{L-1}&lt;b$，故其真值已知，连同剩余重量按逆序截距唯一性恢复末窗。已知错位表即可恢复后半。两种情况都至多花 $M/4+t/2+o(n)$ 位。
+
+## 6　只保留最高阶 $M$ 的情形
+
+设 $\Phi_{2M}\mid S,\ \Phi_M\nmid S$。则 $\epsilon_i=s_i-s_{i+M}$ 以 $t$ 为反周期，因为其可能的频率阶数均为 $2P^j,\ 0\le j&lt;k$。给出前 $t$ 对的完整字位共 $2t$ 位，补记 $w_M$。已知 $\epsilon$ 全列以及 $u^+$ 的前 $t$ 项。由 $v^+$ 与 $u^+$ 的周期 $M$ 恢复 $u^+$ 全列。
+
+错位处已有字位，同位且 $u^+_i\ne0$ 时由 $2u^+_{i+1}=3^{s_i}u_i^+$ 直接恢复。若没有其余位置即可结束。否则某处 $c_{i+M}=-c_i$，由 (7) 有 $K$ 偶且 $b\mid 2^M+3^{K/2}$。置
+$$
+ d_i=w(i,M)-K/2,\qquad d_i^+=\max(d_i,0),\quad d_i^-=\max(-d_i,0).
+$$
+$d_{i+1}-d_i=-\epsilon_i$，所以 $d_i+d_{i+t}$ 为常数，由均值为零知这个常数为零。特别 $|d_i|\le t/2$，且所有 $d_i$ 都已知。令
+$$
+ C_i=3^{d_i^+}x_i+3^{d_i^-}x_{i+M},\qquad x_i=Qy_i .
+$$
+则 $b\mid C_i$。与八分之一次幂稿第 5 节同样有
+$$
+ 2C_{i+1}=3^{a_i} C_i+Q h_i,\quad
+ a_i=s_i+d_{i+1}^+-d_i^+=s_{i+M}+d_{i+1}^--d_i^-,
+ \quad h_i=3^{d_{i+1}^+}s_i+3^{d_{i+1}^-}s_{i+M}.
+$$
+这里 $a_i\in\{0,1\}$，全圈和 $K$，且 $0\le h_i\le2\cdot3^{t/2}$。乘起递推并用前稿最低日值所用的对数线性形式下界，得
+$$
+              C_{\min}\le Qn^{O(1)}3^{t/2}.
+$$
+
+把 $C_{\min}$ 旋至 0，再按本节起点记录前 $t$ 对，无须另付一份字位。前 $t$ 对确定这 $t$ 步的 $a_i,h_i$，所以 $2^t C_t$ 的递推给出 $C_0\bmod 2^t$，也就给出 $C_0/b\bmod 2^t$。而
+$$
+           \lg(C_0/b)\le (t/2)\lg3+o(n).
+$$
+因 $\lg3&lt;2$，补全高位只需 $o(n)$ 位，这句话也适用于 $t=o(n)$。
+
+最后逐日恢复。当某处同位且 $u^+_i=0$，由 (7) 有 $d_i=d_{i+1}=0$。于是 $C_i$ 偶，且
+$$
+ C_{i+1}=3^{s_i} C_i/2+Qs_i,\qquad
+ C_{i+1}\equiv s_{i+1}+s_{i+1+M}\equiv\epsilon_{i+1}\pmod2 .
+$$
+第二式由 $x_j\equiv s_j\bmod2$ 及系数为奇数得到，即使下一日错位也适用。因为 $Q$ 为奇数，两式确定 $s_i$。其他日期字位已知，$C_i$ 可以一直推进。此支总费用至多 $2t+o(n)$。
+
+合并各分支，标记量、重量和分母约数的选择均已计入 $o(n)$，得到 (2)。$\square$
+
+## 7　混合时钟的奇重量准则
+
+下面另给一个不要求奇素数幂支撑的分母结论。在一般偶字长 $n=2M$ 上置
+$$
+ e_2=\deg\big(R/\gcd(R,X^M-1)\big),\qquad
+ L_n=\max_{p^\nu\parallel n}p^\nu.
+$$
+若 $K$ 为奇数，并且
+$$
+                (e_2+\lg n)^2=o(n),\qquad e_2+\lg n=o(L_n),
+ \tag{8}
+$$
+则 $H=o(n)$。例如 $n=2^a3^b$ 时 $L_n\ge\sqrt n$，只需 $e_2=o(\sqrt n)$。此处
+$$
+ e_2=\sum_{\substack{0\le j\le b\\ \Phi_{2^a3^j}\mid S}}
+          \varphi(2^a3^j)
+$$
+且 $j=0$ 不会出现，因为 $\Phi_{2^a}(1)=2$。若 $n=2^a3^b$、$a$ 有界，且所有消失的含满二幂阶的频率都满足 $j\le(1/2-\delta)b$，其中 $\delta&gt;0$ 固定，则 (8) 自动满足。
+
+反设某子列有 $H\gg n$。取 $T=e_2+\lceil2n\lg n/H\rceil,\ N=2T$，按 (4) 得模数 $b_0$，$\lg b_0\ge3H/4$，半圈差满足阶至多 $T$ 的首一递推。此时 $N^2=o(H)$。对 $a_i=3^{w_i}$ 有 $\operatorname{rank}(a)\ge\varphi(L_n)/2\ge L_n/4$。简述理由，亦见奇素数幂三分之二次幂界第 7 节。在分圆域加入 $3^{1/n}$ 所得扩张次数 $l$ 若小于 $n/2$，则如第 1 节所证，分圆域含 $3^{1/(n/l)}$，后者生成非正规实域，矛盾。故固定 $3^{1/n}$ 的分圆自同构子群指数至多 2。归一化列 $3^{w_i-iK/n}$ 的最小周期为 $n$，其频率支撑至少含一枚阶数为 $L_n$ 的倍数的频率。该频率在上述子群下的整个轨道都出现，给所需秩界。
+
+按第 3 节的同一结式论证，$2w(i,M)-K$ 总为奇数。若偏差全小，两个共轭列相加给 $\operatorname{rank}(a)&lt;2N$，与 (8) 矛盾。若出现大偏差，沿内段延拓的两条纯倍率列同样得到
+$$
+ \frac{2^j}{c_{i_0}}u^-_{i_0+j}
+       = A_j-\frac{c_{i_0+M}}{c_{i_0}}B_j\bmod b_0,\quad j\ge0,
+$$
+且 $A,B$ 的有理平移秩均小于 $N$。此处不需要内段全是错位。按 (7) 的证明，因 $K$ 奇，真实相位在任何日期均满足
+$$
+                   c_i\ne c_{i+M},\qquad c_i\ne-c_{i+M}\pmod{b_0}.
+$$
+因此只要当前两列的真实分量与延拓分量有序一致，下一日的差值就唯一决定当前两倍率。确实四种更新的值为 $X+Y,3X+Y,X+3Y,3X+3Y$，其中 $X,Y$ 是当前带符号分量。发生碰撞只可能有 $X=0,Y=0,X=Y$ 或 $X=-Y$，全被排除。两列在首日吻合，归纳得实际两串倍率在所有后继日期都与延拓倍率一致。因倍率在有理数上和模 $b_0$ 时都只能取 1、3，故真实的 $a$ 在后继上恰为 $A$ 的常数倍，秩小于 $N$。双向延拓不影响此结论，因为 $a$ 每 $n$ 步整体乘以 $3^K$。这再次违反秩下界。
+
+这里的关键是采用两列半圈差后，即使最大素幂来自奇部分，也能用它限制真实列的秩。该分支用到了 (7) 的 S 单位输入，仍没有给出有效起点或偶重量的同等结论。</p>
+<h2>Limitations</h2><p class="plain">两倍奇素数的分母界与两倍奇素数幂的候选计数有不同量词。候选计数及一般偶长奇重量准则额外使用 Corvaja–Zannier 的 S 单位公因数推论，不给有效起点；并依赖最低日值的小分母计数输入。新增混合时钟推导尚待交叉复核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · candidate counts · denominator recovery · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/math/0311030v2" class="">https://arxiv.org/pdf/math/0311030v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-prime-power-subexponential-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-prime-power-subexponential-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/ ↗</a><a href="https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf" class="">https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8cdec12b007c21865b2d3ac6104b60b2f879b7166cc001f3e3ef3e5464546b11</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

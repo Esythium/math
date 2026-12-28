@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary-clock subexponential loss or a short true fold · Esythium</title>
+<meta name="description" content="Current 在二幂字长 $n=2m$，若 $H=\lg q&gt;0$，则 $H&lt;32(m\lg m)^{2/3}$ 或存在块长 $d\le2m\lg m/H$ 的真实折叠。两条不同的证明分别利用有理独立列给结式赋值倍数、以及保留两变量乘法矩阵的像与余核大小，比先前无折叠的 $m^{3/4}\sqrt{\lg m}$ 界更强。后者不需任…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-unfolded-binary-two-thirds-loss/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Binary-clock subexponential loss or a short true fold</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在二幂字长 $n=2m$，若 $H=\lg q&gt;0$，则 $H&lt;32(m\lg m)^{2/3}$ 或存在块长 $d\le2m\lg m/H$ 的真实折叠。两条不同的证明分别利用有理独立列给结式赋值倍数、以及保留两变量乘法矩阵的像与余核大小，比先前无折叠的 $m^{3/4}\sqrt{\lg m}$ 界更强。后者不需任何小长度数值证书。</p>
+<h2>Assumptions</h2><p class="plain">本原且有标记起点的二元字 $s$，总日数 $n$（有些命题记为 $A$）、奇位重 $K&gt;0$、$D=2^n-3^K&gt;0$。正有理周期 $2y_{i+1}=3^{s_i}y_i+s_i$。共同日分母 $Q$、空标签及所有单标签最简分母的最小公倍数 $Q_1$，遗漏分母 $q=Q/Q_1$，$H=\lg q$，$\lg=\log_2$。$S(X)=\sum_{i&lt;n}s_iX^i$，$U=(X^n-1)/(X-1)$，$R=\gcd(S,U)$ 取首一。所有候选计数包含整数周期；对完全失察是必要条件。 使用前序连续 Hankel 子式与两次结式研究，所有根和模数精度按同一论文符号。显式 32 为保守常数，不宣称最优。</p>
+<h2>Basis and argument</h2><p class="plain">## 6　二幂时钟也降至相同阶，保留短折叠分支
+
+连续子式与两次结式研究第 10 节已证明，若 $n=2m$ 为二幂，则要么 $H=O(m^{3/4}\sqrt{\lg m})$，要么有长度不超过 $2m\lg m/H$ 的真实折叠。这里在该稿的最后一个结式中计入多行独立性，得到
+$$
+ \boxed{\quad H\ll (m\lg m)^{2/3}\quad\text{或有真实折叠，块长}\quad
+ d\le2m\lg m/H .\quad} \tag{11}
+$$
+本节独立于第 2 节的高重根引理，沿用连续子式稿的记号。
+
+反设存在不满足折叠条件且 $H/(m\lg m)^{2/3}\to\infty$ 的一列。令 $x=\lg m,\ N=\lceil4mx/H\rceil$。则 $N^2=o(H)$ 且 $N^2=o(m)$。核对前稿第 10 节，直到式 (37) 的全部步骤只用这两项和 $x=O(N)$。具体地，低偏差分支由 $N^2&lt;m/4$ 得真折叠 $d&lt;2N$，再由 $H\le mx/d+O(d)$ 即得所需的 $d$ 上界。高偏差分支用长度 $\gg H$ 的纯倍率递推段，延拓的损失 $O(mx/H+N^2)$ 是 $o(H)$，两平均倍率不同由段长远大于 $N\lg m$ 确保。
+
+重述高偏差分支已经得到的对象，以便明确式 (37) 的改动。两条纯倍率串的最短周期的最小公倍数为 $h\le2N$，$h$ 是二幂。选最短周期恰为 $h$ 的一条纯列为 $A&#x27;$，另一条为 $B&#x27;$，必要时交换。它们都形如真实的 1、3 倍率列逐项乘 $2^{-i}$ 再乘初始单位。设前者每 $h$ 步重量为 $w$，两列重量差为 $\Delta\ne0$，$u=A&#x27;+B&#x27;\bmod G&#x27;$，两列各自反周期 $m$，其中 $\lg G&#x27;\ge H-O(N^2)$。令
+$$
+ o=\operatorname{ord}_{G&#x27;}3\gg H,\quad
+ g=\gcd(o,|\Delta|),\quad a=|\Delta|/g,\quad
+ \omega=o/g,\quad B=h\omega,\quad t=m/B .
+$$
+$a$ 为奇数，$\omega,B,t$ 为二幂。前移记为 $T_0$，取 $b$ 为 $a$ 模 $2m$ 的逆元，$S=T_0^b$。令
+$$
+ G&#x27;&#x27;=G&#x27;/\gcd(G&#x27;,3^{|\Delta|}-1),\quad
+ \lambda=3^w/2^h,\qquad\kappa=\lambda^{b\omega} \bmod G&#x27;&#x27;.
+$$
+有 $\lg G&#x27;&#x27;\ge H-O(N^2)$。在模 $G&#x27;&#x27;$ 上，$S^a=T_0,\ S^{ah}A&#x27;=\lambda A&#x27;,\ S^BA&#x27;=\kappa A&#x27;,\ \kappa^t=-1$。由换序位置的同余约束，前稿将符号差写成
+$$
+ U(X,Y)=\sum_{j=0}^{D_0}Q_j(Y) X^j,\quad D_0\le10h^2/g,\quad
+ \deg Q_j&lt;t,\qquad U(S,\kappa)A&#x27;=0\bmod G&#x27;&#x27; .
+$$
+$Q_j$ 的系数在 $\{0,\pm1\}$ 中。置
+$$
+ J(Y)=\operatorname{Res}_X(2^h X^{ah}-3^w,U(X,Y)),\qquad
+ \mathcal D=\operatorname{Res}_Y(Y^t+1,J(Y)).
+$$
+前稿的 2 进赋值检验和复绝对值估计给
+$$
+           0&lt;|\mathcal D|,\qquad \lg|\mathcal D|\le \frac{mh}{o}(20h+x). \tag{12}
+$$
+
+**一次整除可收取至少 $h/2$ 份。** 将 $A&#x27;$ 以首项归一，并取其有理数模型 $\mathcal A_i=2^{-i}3^{v_i}$，其中 $v_i$ 是上述延拓倍率串的前缀重量。方向周期最短为 $h$，有理平移空间的秩 $r$ 满足 $h/2\le r\le h$，由前稿第 7.2 节的正扭转秩引理即得。左上 $r$ 阶 Hankel 子式非零，因为前 $r$ 个平移独立，且在这个空间中前 $r$ 个值决定全列。清掉行列上的 2 幂，记所得非零整数为 $D_A$，则 $\lg|D_A|=O(h^2)$。
+
+取任意 $p^v\parallel G&#x27;&#x27;$。因 $t$ 为二幂而 $p$ 奇，可取 $\kappa$ 在 $\mathbb Z_p$ 上的精确提升 $\kappa_*$，使 $\kappa_*^t=-1$。令 $M$ 是下列秩 $ah$ 的自由模上乘 $U(X,\kappa_*)$ 的矩阵：
+$$
+ \mathbb Z_p[X]/(X^{ah}-\lambda).
+$$
+其行列式与 $J(\kappa_*)$ 只差一个 2 的幂，因而赋值相同。作矩阵 $E$，以 $S^j A&#x27;$ 的首 $r$ 个坐标为第 $j$ 列，$0\le j&lt;ah$，$A&#x27;$ 已归一。则 $EM=0\bmod p^v$。这是因为对每个基单项式，先在商环中约化，再用 $S$ 作用到 $A&#x27;$，与先代入后取模一致，原因是 $S^{ah}A&#x27;=\lambda A&#x27;$。列 $0,a,2a,\ldots,(r-1)a$ 给出原来 $T_0^j\mathcal A$ 的首 $r$ 个坐标。对 $E$ 取整局部提升时，可令这些列恰好等于有理模型，故其对应子式的赋值恰为 $v_p(D_A)$。
+
+对 $E$ 作 Smith 分解，设非零对角元赋值为 $\mu_1,\ldots,\mu_r$。则 $\sum_i\mu_i\le v_p(D_A)$，且 $EM=0\bmod p^v$ 使变基后 $M$ 的前 $r$ 行分别被 $p^{(v-\mu_i)_+}$ 整除。因此
+$$
+ v_p(J(\kappa_*))=v_p(\det M)
+ \ \ge\ rv-v_p(D_A).
+$$
+$Y^t+1$ 的其他根也都是 $p$ 进整元，其余结式因子无负赋值。对 $G&#x27;&#x27;$ 的各素数合并得
+$$
+                     (G&#x27;&#x27;)^r\mid D_A\mathcal D . \tag{13}
+$$
+这里没有假设 $D_A$ 在各素数处均为单位，也不需要对任一模素数的低秩下界逐层提升。
+
+由 (12)、(13) 以及 $r\ge h/2$，
+$$
+ \frac h2(H-O(N^2))\le O(h^2)+\frac{mh}{o}(20h+x).
+$$
+故 $H^2\ll m(h+x)\ll mN$，即 $H^3\ll m^2\lg m$，与反设冲突。证明 (11)。最后这个幂次比 (11) 还少一个对数因子，但连续子式延拓中另需 $N^2=o(H)$，不能直接从最后一步删掉前面的假设。
+
+
+
+### 8.2　二幂字长
+
+沿用第 6 节符号，反设 $H\ge32(mx)^{2/3}$，$x=\lg m$。因 $H\le2m$，有 $m\ge4096x^2$，故 $x\ge12$。取 $N=\lceil4mx/H\rceil$，有
+$$
+ 24\le2x\le N\le6mx/H,\qquad H\ge900N^2 .
+$$
+下面给出足以在连续子式与两次结式研究中逐处代入的常数。
+
+* $|E_i|\le H/5$ 时，偶重量的非零子式将要求 $H/2\le H/8+0.16H+4N$，奇重量的情形要求 $H\le H/8+0.32H+8N$，均不成立。外半带上 $\lg|\xi|\ge(H/20)\lg3$，多项式的系数对数不超过 $3N^2$，故仍得恒零多项式。
+* 若处处小偏差，有 $N^2&lt;m/4$，故仍得 $d&lt;2N$ 的真实折叠。沿用非零子式得 $H\le mx/d+4.2d+\lg d+1&lt;mx/d+12N$，所以 $d&lt;2mx/H$。
+* 若某处大偏差，则纯倍率区段的长度和重量差下界均为 $H/20-2N-2$，大于 $N^2$ 及 $\tfrac43N(x+4)$，足以保证两种延拓平均倍率不同。差递推的零段长至少 $H/24$，故 $\lg G\ge H-12mx/H\ge H-3N$。扣除结式及特征值差后，$\lg G&#x27;&#x27;\ge H-3N-3N^2-2h\ge H-4N^2&gt;0.99H$。特别地 $o&gt;0.6H&gt;10h$，所需的余数区间长度严格小于 $B$。
+* 由 $r\le h$ 及清分母后的元素界，$\lg|D_A|\le3h^2$。用 (12)、(13) 并除以 $h$ 得
+$$
+ 0.495H \le 3h+\frac{m}{0.6H}(20h+x)
+ \le6N+68mN/H .
+$$
+故 $H^2\le160mN\le960m^2x/H$，与 $H^3\ge32768m^2x^2$ 矛盾。于是只有短折叠可能，证得 (16)。
+
+
+## 1　独审第 9 节
+
+### 1.1　行列式、同余精度和数字
+
+令 $c_0=1,\ 2c_{i+1}=3^{s_i}c_i\bmod D$，$e_i=s_i-s_{i+m},\ u_i=c_i-c_{i+m}$，作 $m$ 日反号延拓。$Qy_i\equiv c_i Qy_0\bmod Q$，$Qy_0$ 在模 $Q$ 下可逆。把两项相差 $m$ 的单标签读数相减，按相反日期归并，有
+$$
+ \sum_{j&lt;m} e_{a+j}u_{b+j}=0\bmod q
+ \qquad(a,b\in\mathbb Z).
+$$
+这里两个反号相消，故两个起点都可任取。置 $C=(e_{a+j})_{a,j&lt;m},\ U=(u_{j+b})_{j,b&lt;m}$。$X^m+1$ 不可约且 $e\ne0$，所以 $0&lt;|\det C|\le m^{m/2}$。
+
+下面的计算在 §3、4 还要用。若 $P$ 为奇数，$A$ 是模 $P$ 的矩阵，其某 $r$ 阶子阵可通过可逆行列变换化为一整数阵 $M$ 的约化，且 $\Delta=\det M\ne0$，则
+$$
+ |\operatorname{im}(A\bmod P)|\ \ge\ P^r/|\Delta|. \tag{1}
+$$
+子阵相当于限制定义域再投影，故只需对子阵用整数 Smith 标准形，模 $P$ 时第 $i$ 个非零对角元 $b_i$ 贡献像大小 $P/(b_i,P)$。若 $C A=0\bmod P$，同样的计算给 $|\operatorname{im} A|\le|\ker C|\le|\det C|$。
+
+原稿 (25) 的奇 $K$ 版本还要用到共轭。设 $E_i=2\sum_{j&lt;m}s_{i+j}-K$，翻到相反日可取 $E_i&gt;0$。此时 $\beta=c_{i+m}/c_i$ 满足 $\beta^2=3^{E_i}$。每个 $p^a\parallel q$ 下导数 $2\beta$ 为单位，故可把指定的根升到 $\mathbb Z_p$。以此根计算的 $P_i$ 是一个确切的 $p$ 进行列式。由局部版 (1)，其赋值加上 $v_p(\det C)$ 至少为 $Na$。另一个共轭在 $\mathbb Z_p$ 内，乘积是整数。即使不同素数选择的根不同，也得到 (25)。偶 $K$ 时两个因子 $2^m\pm3^{K/2}$ 互素，选较大的 $q_\sigma$ 后 $\beta=\sigma3^{E_i/2}\bmod q_\sigma$，符号对所有切口通用。转到相反日把指数改成相反数，仍为原符号。这个证明也说明为何不可只凭子式模 $P$ 的一个同余来获取 $P^N$。
+
+第 9 节从前置命题取 $x\ge14,\ d_p\ge256$。这些前置数值证书的运行由原稿另有记录，本次复审把它们作为输入。以下是对其后常数的复算。$m=2^x\ge80x^2$，$1.6x\le N\le1.7x$，$\lg N\le x/2$。低偏差时偶 $K$ 的对数上界除以 $N$ 不超过
+$$
+ (5/16+0.16)m+3.22x&lt; m/2;
+$$
+奇 $K$ 的相应上界不超过 $(5/16+0.32)m+6.44x&lt;m$。根界所用的
+$$
+ \lg(1+N!2^N3^{N(N-1)})\le1+5.474x^2&lt;6x^2\le m(\lg3)/20
+$$
+也足够。因此 (26)、(27) 成立，尤其后者是**两个首尾系数都消失**，无须判定中间可能的抵消。
+
+### 1.2　递推及全程低偏差
+
+(28) 是首末行列的 Desnanot–Jacobi 恒等式。若高一阶子式在一段皆零，本阶子式内点非零，取其为右端平方项可使两邻点均非零，再迭代即可。若没有这样的内点，则各去掉一个端点继续。选到阶数 $r$ 后，将第 $r+1$ 列在首 $r$ 行写成前 $r$ 列的线性组合，高阶子式零使第 $r+1$ 行也服从。下个可逆块与该段共有恰好足够的方程，故系数不变。最后一列的系数归一为 1 后，首列的系数由相邻可逆子式之比给出，必非零。这就允许双向延拓。全轴时即使有零项也适用，因为最终降至一阶时，若仍然处处为零便是零列。
+
+第 9.3 节 $z_j=A_j-\sigma3^{E_0/2}B_j$ 满足 $z_{j+m}=-\sigma3^{K/2}z_j$。平移特征根均单，若最短射影周期为 $m$，根比中至少有一个本原 $m$ 次单位根，这里需用 $m$ 是二幂。系数域次数至多 2，故至少有 $m/4$ 个有序根对，超过 $N^2$。只有 $\sigma=-1$、偶 $K$ 留下。改在 $E_i=0$ 切开，两条 3 幂之和在每个块首都是 $2\cdot3^{jw}$，三进制无进位恢复其无序对，跨越不同次序须在相等处发生。如此得到真折叠，长度 $d\ge2$。
+
+有理秩至少 $d/2$ 的输入可以略作简化。设 $g=(w,d)$。对一条最短射影周期 $d$、$T^d=3^w$ 的非零有理列，有特征根 $\xi$ 使 $\xi^{d/g}/3^{w/g}$ 为本原 $g$ 次根，否则 $T^{d/2}$ 已是标量，$g=1$ 时直接取任意根。$3$ 在 $g$ 次分圆域不分歧，也可直接用原稿 §7.2 模 3 无重因子的幂基论证。令 $b$ 为 $\xi$ 在此域上的次数，取相对范数后有 $(d/g)\mid b(w/g)$，故 $b=d/g$。所得有理次数 $(d/g)\varphi(g)\ge d/2$。后面的非零子式可用前 $d$ 行、前 $d/2$ 列选取。原稿的 (A) 及 $d\ge256$ 确保 $x&lt;d/2$，末尾估计只需 $d&lt;2N\le3.4x$，两条件在使用时相容。
+
+### 1.3　偏差上升段、换序和末尾估计
+
+两条纯倍率列可单独按 (28) 取递推，将两端各至多 $N$ 天的损失同时付一次，即截取两个内部区间的交。权重差变化是 $E$ 变化的一半。$L\ge m/20-2N-2$，这个下界超过 $3.7x^2$，大于 $r(r+1)/2$，也大于 $(4/3)N(x+4)$。由二次型的递推得到全轴纯倍率后，归一化的 $r$ 项前缀重复强迫射影周期。去掉平均漂移后，原稿给出的 $(12m)^r$ 上界正反向都成立。两平均倍率不同，首一最小递推多项式根模长分离，结式不为零。
+
+$L+1-2N\ge m/24$ 只需 $m/120\ge4N+1$，由上述数值成立。把 $v$ 逐素数除去公共 $p$ 幂，余下的列若非零，其模 $p$ 平移秩严格大于连续零段长度。取独立平移并补齐基，就得 (31)。单项模数 $G$ 下可逆递推的首尾系数是单位，两列从区间延拓到整个模 $G$ 的等式成立。公共列用结式消去后，两个相邻项之商可分辨 1 与 3，因此模 $G&#x27;$ 的扭转使两列真正的倍率字都有周期 $m$。$m-12x-3N^2&gt;0.88m$，推出 $o&gt;m/2$，再由 $o\mid|\Delta|m/h\le m$ 得到 (33)。
+
+对第 9.6 节，两个残差 $u_{i+1}-u_i/2,\ 3u_i/2-u_{i+1}$ 在错位处给出分别乘了 $3/2,1/2$ 的两项，在同位处至少有一项零。因此错位模式由纯倍率字直接恢复。连续两个错位之间，真实和延拓的两对分量各自共享一串倍率，其相对因子是 $3^v$，$|v|\le h-1$。如按倍率对齐的排列改变，便有 $3^{2v}=1$，故 $v=0$，两纯分量在该错位相等。这里不在合数模数下误取平方根。每个模 $h$ 类中相等位置至多一个，因而至多 $h^2$ 个起点发生 $e_{i+h}\ne e_i$。$C_h$ 的每行范数至多 $h$，且其行列式与 $C$ 相差一个 2 幂因子。
+
+删去 $p\mid3^{|\Delta|}-1$ 的所有素幂时，由 $p$ 奇、$m/h$ 二幂，几何和是模 $p$ 单位，损失至多 $2h$ 位。式 (35) 的数值在 $x=14$ 即有 $8.67x^2+18.8x&lt;2^{x+1}/x$，往后右端增长率更大。余下每个 $p$ 上，两纯列的 $T^h$ 特征值不同，平移空间直和。周期 $h$ 的那一列仍有 $h$ 个射影方向，秩 $R$ 的首 $R$ 项可分开它们，故 $2^{R-1}\ge h$。这给出 $2+\lg h$ 的模 $p$ 秩下界。最后 $2+\lg h&lt;x$ 使 $(2+\lg h)(1-2/x)&gt;\lg h$，矛盾闭合。
+
+**审读范围。** 上述审读支持原稿 (23) 在所列输入下成立。没有从本次审读推称已独立重建原稿第 1、2 节以前的全部短档分类。
+
+## 2　独审第 10 节
+
+原稿 (36) 的反设给 $N^2=o(H)$、$N^2=o(m)$，且 $x=O(N)$。把 (25) 中阈值换成 $|E_i|\le H/5$ 后，$\lg|\det C|/N\le H/8$，两种奇偶支仍余出正比例的空间。上升段长度、重量差都至少为 $H/20-2N-2$，远大于 $N^2$ 和 $N\lg m$。因此纯倍率延拓、平均倍率不同和非零结式仍适用。连续零段长至少 $H/24$，此时
+$$
+ \lg G\ge H-O(mx/H),\qquad \lg G&#x27;\ge H-O(N^2),\qquad
+ h\le2N,\qquad o=\operatorname{ord}_{G&#x27;}3\gg H .
+$$
+并无 $o&gt;m/2$ 的保证。原稿新定义的 $g=(o,|\Delta|)$、$a=|\Delta|/g$、$\omega=o/g$、$B=h\omega$、$t=m/B$ 确实足够。$\omega&gt;1$ 整除二幂 $m/h$ 且 $(a,\omega)=1$，故 $a$ 必奇。
+
+把两个相等位置的分量比相除，得到 $o\mid k(i)-k(j)$，其中 $k(i+h)=k(i)+\Delta$。由 $|k(i)-i\Delta/h|\le2h$，得到到 $B$ 倍数的距离至多 $4h^2/g$。任一 $f_i=(e_{i+h}-e_i)/2\ne0$ 的下标后 $h$ 日内至少一次换序，故误差扩大至 $5h^2/g$ 即可。又 $f$ 非零，否则 $e$ 以 $h\mid m$ 为周期，与 $e$ 非零且反号冲突。令 $R=\lfloor5h^2/g\rfloor$，用一次平移将基准点搬至模 $B$ 的 $R$，即得 $0\le D_0\le2R&lt;B$。替换 $X\mapsto X^a$ 在反号环上置换带符号单项式，故没有两项合并。
+
+原稿的 $P(T)u=0$ 来自把 $e$ 的消去式平移后相减并除以 2。分出两纯列各自的消去式时，只耗掉 $\gcd(G&#x27;,3^{|\Delta|}-1)$。$S=T^b,\ ab\equiv1\bmod2m$，故 $S^a=T$。$S^B$ 作用于 $A&#x27;$ 确实为标量 $\kappa$，满足 $\kappa^t=-1$。两个整数结式各自都有贝祖恒等式，因此 (37) 的整除性成立。
+
+非零性核对如下。$v_2(\alpha)=-1/a,\ v_2(\zeta-1)=1/t$。移位后的 $Q_j(1+X)$ 次数小于 $t$，至少有一个奇系数，代入 $X=\zeta-1$ 后各非零单项的赋值小数部分不同。故每个非零 $Q_j(\zeta)$ 的赋值在 $[0,1)\cap\frac1t\mathbb Z$ 中。两项 $Q_j(\zeta)\alpha^j$ 等赋值会使 $(j-j&#x27;)/a$ 为分母整除二幂 $t$ 的数。因 $a$ 奇，这个数是整数，又小于 1 且大于 $-1$，只能为零。故非零项中最低赋值唯一，不能相消。该论证也覆盖 $t=1$。复数上根乘积的绝对值界可写成
+$$
+ \lg|\mathcal D|
+ \le t(2hD_0+ah x)
+ \le\frac{m}{o}\big(20h^2+|\Delta|x\big)
+ \le\frac{mh}{o}(20h+x). \tag{2}
+$$
+以上支持原稿 (36)，下节加强其整除性。
+
+## 3　保留两变量乘法矩阵的像，改进偏差分支
+
+**命题 1。** 存在绝对常数 $C$，二幂字长时至少一项成立
+$$
+ \boxed{\quad
+ H\le C(m\lg m)^{2/3}
+ \quad\text{或}\quad
+ H&gt;0\ \text{且有真实折叠 }d\le 2m\lg m/H .
+ \quad} \tag{3}
+$$
+第二项可沿原稿取 $z$ 的最短射影周期。这个结论与原稿第 10 节一样，无须小长度数值证书。
+
+**证明。** 反设存在一列字不满足第二项且 $H/(mx)^{2/3}\to\infty$。仍取 $N=\lceil4mx/H\rceil$，有 $N^2=o(H)$、$N^2=o(m)$、$x=O(N)$。原第 10 节直到 (37) 及 (2) 的论证没有用到更强的增长条件。全程低偏差分支给 $d\le(1+o(1))mx/H$，已经矛盾。以下只需处理上升段，沿用原稿记号。
+
+两纯列中至少一条倍率的最短周期是 $h$，因它们的周期都是二幂。如果有必要，交换纯列名称、倍率和前置的单位因子，仍以 $A&#x27;$ 记这一条。$a,g,\omega,B,t$ 不变，$\kappa$ 相应用本列的 $w_A$。在 $\mathbb Z[1/2]$ 上取自由代数
+$$
+ \mathcal R=\mathbb Z[1/2][X,Y]/
+ (X^{ah}-3^{w_A}/2^h,\ Y^t+1),\qquad
+ F(X,Y)=\sum_{j=0}^{D_0} X^j Q_j(Y).
+$$
+这里「自由」指作为 $\mathbb Z[1/2]$ 模有 $ah\,t$ 个标准单项式作基。乘 $F$ 的矩阵记为 $M_F$。按两个首一多项式的所有复根同时对角化，得
+$$
+ \det M_F = \prod_{\alpha,\zeta} F(\alpha,\zeta)
+ =2^{-hD_0t}\mathcal D\ne0 . \tag{4}
+$$
+因 $G&#x27;&#x27;$ 奇，以下约化都有定义。取映射
+$$
+ \Pi\colon\mathcal R/G&#x27;&#x27;\mathcal R\longrightarrow(\mathbb Z/G&#x27;&#x27;)^m,\qquad
+ R\longmapsto R(S,\kappa)A&#x27;.
+$$
+两个定义关系作用于 $A&#x27;$ 都为零，且 $F(S,\kappa)A&#x27;=0$。故 $\Pi$ 通过 $M_F\bmod G&#x27;&#x27;$ 的余核分解。清除 2 幂分母后用 Smith 标准形及 (4)，得
+$$
+ |\operatorname{im}\Pi|\le|\operatorname{coker}(M_F\bmod G&#x27;&#x27;)|
+ \le |\mathcal D|_{\rm odd}. \tag{5}
+$$
+另一方面 $S^a=T$，所以其像包含 $A&#x27;$ 的全部平移所生成的模。未除以 $2^i$ 的有理纯倍率列 $A$ 满足 $T^h A=3^{w_A}A$，最短射影周期恰为 $h$。由 §1.2 其有理秩 $r\ge h/2$，$h=1$ 时直接取 1。取前 $r$ 个平移，在前 $h$ 行中选非零 $r$ 阶子式 $\delta$，有
+$$
+ 1\le|\delta|\le r!\,3^{2hr}.
+$$
+所选矩阵与 $A&#x27;$ 的对应子阵只差可逆行列缩放。即使跨过第 $m$ 天，已证的模 $G&#x27;&#x27;$ 扭转也保证这一点。由 (1) 和 (5)，
+$$
+ r\lg G&#x27;&#x27;-\lg|\delta|
+ \le\lg|\mathcal D|
+ \le\frac{mh}{o}(20h+x). \tag{6}
+$$
+左端至少为 $(\tfrac12-o(1))hH$，因为 $\lg G&#x27;&#x27;\ge H-O(N^2)$，$h\le2N$。于是
+$$
+ H^2=O(m(h+x))=O(mN),\qquad H^3=O(m^2x),
+$$
+与 $H/(mx)^{2/3}\to\infty$ 矛盾。证毕。
+
+这里最后一行单独看似还能省去一个对数幂。前面要用 $N^2=o(H)$ 保证纯倍率延拓和结式损失足够小，故只主张 (3)。</p>
+<h2>Limitations</h2><p class="plain">没有短真实折叠的分支才有三分之二次幂遗漏分母界。另一路仍可能有固定短折叠、较小日分母完全失察。此处新加强尚待独立交叉复核；前篇连续子式及结式基本接口已经纸面自检。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · candidate counts · denominator recovery · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-prime-power-subexponential-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-prime-power-subexponential-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e187ec6d5c5a4538f5bb5bbb8f30c02aec85badb41576c6b6e7fca6dc9f70923</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common stable lattice for fixed folds and candidate-count reduction · Esythium</title>
+<meta name="description" content="Current 固定二幂字长的真实折叠形状，所有交换表在同一正号剩余模数下落入一个反周期不变的整格，归一后为稳定格。利用短向量计数，对于最短真实折叠长度 $d\ge\ell$ 或无真实折叠的所有完全失察字，候选数二进对数至多 $O((m\lg m)^{2/3}+m\lg(2\ell)/\ell+m\min\{1/\lg m,\lg m…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-stable-lattice-candidate-counts/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Common stable lattice for fixed folds and candidate-count reduction</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定二幂字长的真实折叠形状，所有交换表在同一正号剩余模数下落入一个反周期不变的整格，归一后为稳定格。利用短向量计数，对于最短真实折叠长度 $d\ge\ell$ 或无真实折叠的所有完全失察字，候选数二进对数至多 $O((m\lg m)^{2/3}+m\lg(2\ell)/\ell+m\min\{1/\lg m,\lg m/\ell\})$。因此 $\ell\to\infty$ 时为次指数多。全体二幂长度完全失察候选数是否次指数，等价于每个固定有限真实折叠模板的同一问题。另有不要求 $Q_1=1$ 的指数级失察分支。</p>
+<h2>Assumptions</h2><p class="plain">本原且有标记起点的二元字 $s$，总日数 $n$（有些命题记为 $A$）、奇位重 $K&gt;0$、$D=2^n-3^K&gt;0$。正有理周期 $2y_{i+1}=3^{s_i}y_i+s_i$。共同日分母 $Q$、空标签及所有单标签最简分母的最小公倍数 $Q_1$，遗漏分母 $q=Q/Q_1$，$H=\lg q$，$\lg=\log_2$。$S(X)=\sum_{i&lt;n}s_iX^i$，$U=(X^n-1)/(X-1)$，$R=\gcd(S,U)$ 取首一。所有候选计数包含整数周期；对完全失察是必要条件。 对二幂半长 m，反号平移在有理数域不可约；已定形状的正号因子 $q_+$ 下格共用，其指数下界使用有理秩子式。引文为所列稳定格 Gaussian 质量上界。</p>
+<h2>Basis and argument</h2><p class="plain">## 4　固定折叠形状的所有选择共用一个格
+
+固定 半圈折叠研究 §1 的两条长 $d$、等重 $w$ 的基准块。每次前缀差离零再回零算一个起伏。每对相反块各起伏内部只可整段交换，前半圈 $t=m/d$ 块中的交换符号可以不同。写 $D_\pm=2^m\pm3^{tw}$，$q_+=(q,D_+)$。半圈和的实际分母整除 $2^d-3^w$，半圈差的实际分母整除 $D_+$，具体可见同稿 §2。因为这两者互素且均奇，
+$$
+ q/q_+\le2^d,\qquad \lg q_+\ge H-d. \tag{7}
+$$
+特别地，当失察大到需要考察短折叠时，无须预先挑出产生折叠的某枚素数。
+
+取折叠起点，令 $a_i,b_i$ 为两半从切口起的前缀重量。数列 $z_i=3^{a_i}+3^{b_i}$ 只由形状决定，与任何交换符号无关，$z_{i+d}=3^w z_i$。把 $d$ 取为最短真实折叠长度。这时 $z$ 的最短有理射影周期正是 $d$，否则按 §1.2 可在同切口进一步缩短。由 §1.2，$z$ 的有理秩 $r\ge d/2$。在 $q_+$ 上，
+$$
+ u_i=2^{-i}z_i,\qquad u_{i+m}=-u_i \pmod{q_+} .
+$$
+故同一形状、同一 $q_+$ 下所有可能的 $e=(e_0,\ldots,e_{m-1})$ 都落入下面的一个格
+$$
+ \Lambda=
+ \left\{v\in\mathbb Z^m:
+        \sum_{i&lt;m}v_i u_{i+j}=0\bmod q_+\quad(0\le j&lt;m)\right\}.
+$$
+它具有三个可同时使用的性质。
+
+1. 固定形状后，$e$ 唯一决定所有交换符号，因为每个起伏的第一处错位给出此次交换的方向，其他同位字母已经固定。故不同字给出不同格点，且 $\|e\|_2\le\sqrt m$。
+2. 取 $z$ 的前 $r$ 列平移、前 $d$ 行中的一个非零 $r$ 阶子式，绝对值至多 $r!2^r3^{2dr}$。除去行列上的 2 幂后，这也是定义 $\Lambda$ 的矩阵的一个子式。由 (1)，
+$$
+ \lg\det\Lambda\ge r(H-d)-\lg(r!)-r-2dr\lg3
+ \ \ge\ dH/2-O(d^2).                                      \tag{8}
+$$
+3. $\Lambda$ 被反号平移 $T$ 保持，这是一个有理不可约的正交作用。于是归一化格 $\Lambda/R$，$R=(\det\Lambda)^{1/m}$，是稳定格，即每个非零子格在自身张成空间中的余体积至少为 1。
+
+最后一条的短证如下。对任一满秩格 $\Lambda$，令 $c$ 是所有非零子格的 $(\det L)^{1/\operatorname{rank}L}$ 的最小值。每个固定秩对应离散外幂格中的非零向量长度，故最小值可达。在达到者中取秩最大者 $L$。若 $L&#x27;$ 也达到，则
+$$
+ \det(L\cap L&#x27;)\det(L+L&#x27;)\le\det L\det L&#x27; .
+$$
+约定零格余体积为 1。该不等式可先取交格的基，分别补齐两格的基，再把公共方向正交投掉，余下两套基合并的体积不大于各自体积之积。秩加法与 $c$ 的极小性迫使 $L+L&#x27;$ 仍达到，故 $L&#x27;\subseteq L$。现在 $TL$ 也达到，$L$ 的有理张成空间为非零 $T$ 不变空间，必为全空间。只能有 $c=R$，证毕。该步需要 $m$ 是二幂，单有平移不变性还不够。
+
+## 5　短向量计数，缩减到固定块长
+
+本节使用一个外部结果。Letwin、Reis、Rothvoss 预印本 Strongly log-concave measures and lattices，v2，推论 4.4 式 (4.6) 给出，若满秩格 $\Lambda_0\subset\mathbb R^m$ 所有非零子格的余体积至少为 1，则对于每个 $s&gt;0$，
+$$
+ \sum_{\lambda\in\Lambda_0}e^{-\pi\|\lambda\|^2/s^2}
+ \le\big(1-e^{-1/(2\mathrm e s^2)}\big)^{-m}.
+$$
+该处 $\mathrm e=\exp(1)$。本文核对了预印本的定理陈述、式号、对偶方向及由谱比较到这条不等式的步骤，未重证预印本的主定理。下面只将它用于计数。
+
+取 $\Lambda_0=\Lambda/R$，$R\ge2$，令 $1/(2\mathrm e s^2)=2\ln R$。每个 $e/R$ 对左边至少贡献 $\exp(-\pi m/(s^2R^2))$，从而定长、定形、定 $q_+$ 的可能字数 $\mathcal N$ 满足
+$$
+ \lg\mathcal N
+ \le m\left(\frac{4\pi\mathrm e\lg R}{R^2}
+             -\lg(1-R^{-2})\right)
+ \ll m\,\frac{1+\lg R}{R^2}.                          \tag{9}
+$$
+若没有可取的字，后续涉及对数的上界统一理解为对 $\lg\max(1,\mathcal N)$ 的上界。这里使用对所有 $s&gt;0$ 的估计很有用。仅用 Regev、Stephens-Davidowitz 的定理，在一个 $1/O(\log m)$ 尺度代入，会得到 $O(1+m\log^2 m/R^2)$ 的位数界，还得额外要求 $R/\log m\to\infty$。
+
+**命题 2。** 若 $\ell=\ell(m)\to\infty$，则所有最短真实折叠长度 $d\ge\ell$，以及没有真实折叠的字中，完全失察候选数为 $2^{o(m)}$。更具体地，$m\ge2,\ 2\le\ell\le m$ 时，这批候选数的二进对数至多
+$$
+ O\left((mx)^{2/3}
+       +m\frac{\lg(2\ell)}{\ell}
+       +m\min\left\{\frac1x,\frac{x}{\ell}\right\}\right).             \tag{10}
+$$
+
+**证明。** 先以绝对常数 $C_0$ 取充分大的门槛
+$$
+ Y=C_0\left((mx)^{2/3}+m\,\frac{\lg(2\ell)}{\ell}\right).
+$$
+对 $H\le Y$ 且 $Q_1=1$ 的字，有 $Q\le2^Y$。沿用 前期单标签研究，指定 $Q$ 后最多 $m^{O(1)}Q$ 个字。这里用 $2^{2m/K}\le3+1/y_{\min}$ 及该稿给出的两对数线性形式下界，把最低点分子限制到 $m^{O(1)}Q$，然后由分子奇偶逐日恢复。即使对所有 $1\le Q\le2^Y$ 求和，位数仍为 $O(Y)$。特别地，由 (3) 已经包括全部无折叠字。
+
+余下由 (3) 取最短折叠，满足
+$$
+ \ell\le d\le2mx/H,\qquad H&gt;Y .
+$$
+若 $m$ 充分大，$d/H\le2mx/Y^2=o(1)$，式 (8) 得
+$$
+ \lg R\ge\frac{dH}{3m}\ge\frac{C_0}3\lg(2\ell).
+$$
+从而 (9) 至多为 $O(m\lg(2\ell)/\ell)$。切口、长度、基准形状的总选择位数为 $O(x+mx/Y)=O(Y)$。形状固定后 $q_+\mid D_+$，$\lg D_+\le m+1$。用 $\sqrt{m}$ 分开大小素数，小素数部分的约数个数的二进对数为 $O(\sqrt m\lg m)$，大素数总重数为 $O(m/x)$，故可用 $O(m/x)$ 位指定 $q_+$。另由 $H\le2mx/\ell$，直接指定它只用 $O(mx/\ell)$ 位。取较省的一种即得 (10)。证毕。
+
+**等价归结。** 对于每个固定 $d$，基准形状只有有限多种。假设每种固定形状上完全失察的数目都为 $2^{o(m)}$。给任意 $\epsilon&gt;0$，先把 (10) 中的下限 $\ell$ 取为一个充分大的常数，使右边在 $m$ 充分大时小于 $\epsilon m$。余下是有限个固定形状，各自的位数都是 $o(m)$，故全体也为 $2^{o(m)}$。反向显然。这里先取固定下限再过极限，避免对逐个模板成立的渐近式强加一致性。
+
+一个可独立使用的弱版本是，若 $H\ge\epsilon m$、$d\le2x/\epsilon$，且只要求 $q$ 漏掉这许多因子而不要求 $Q_1=1$，则只要最短 $d\to\infty$，这批字也是次指数多。因为大失察分支 (7)–(9) 全程不需 $Q_1=1$，对 $q_+$ 仍然只枚举 $D_+$ 的约数。只有处理小 $H$ 的时候必须控制真实日分母。</p>
+<h2>Limitations</h2><p class="plain">稳定格计数额外引用 Letwin–Reis–Rothvoss 预印本 v2 推论 4.4 式 (4.6)，未重证其定理。最低点计数亦依赖有效对数线性形式；该归结不排除固定长度 2 的取反成对字或其他固定模板。本文新增加强仍待独立复核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · candidate counts · denominator recovery · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://annals.math.princeton.edu/2024/199-1/p01" class="">https://annals.math.princeton.edu/2024/199-1/p01 ↗</a><a href="https://arxiv.org/pdf/2610.29238v2" class="">https://arxiv.org/pdf/2610.29238v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-effective-eighth-power-and-weight-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-effective-eighth-power-and-weight-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-unfolded-binary-two-thirds-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-unfolded-binary-two-thirds-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/ ↗</a><a href="https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf" class="">https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>40b0ae831812052e2e67f8bae81b516f71bf208ee49ced8231e74ed8bfa078fa</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

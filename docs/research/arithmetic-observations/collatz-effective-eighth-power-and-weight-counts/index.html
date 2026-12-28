@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effective eighth-power candidate counts and near-extremal fold shapes · Esythium</title>
+<meta name="description" content="Current 二幂长度 $A=2m$，固定重量 $K$、$b=\lg B$、$\rho=\min(K/A,1-K/A)$，有 $\lg(1+\mathcal N_K(B))\le\max\{b,\rho\min(m,(m+b)/2)\}+O(A/\lg A)$。全部重量上界为 $\max\{b,A/8+b/4\}+O(A/\lg A…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-effective-eighth-power-and-weight-counts/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Effective eighth-power candidate counts and near-extremal fold shapes</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">二幂长度 $A=2m$，固定重量 $K$、$b=\lg B$、$\rho=\min(K/A,1-K/A)$，有 $\lg(1+\mathcal N_K(B))\le\max\{b,\rho\min(m,(m+b)/2)\}+O(A/\lg A)$。全部重量上界为 $\max\{b,A/8+b/4\}+O(A/\lg A)$，由显式短折叠门槛与双向截距整除得到可计算有限式 (7)，无需 Corvaja–Zannier。还给出固定大遗漏分母窄档的计数界、重量范围及接近 $A/8$ 的必要形状条件。</p>
+<h2>Assumptions</h2><p class="plain">本原且有标记起点的二元字 $s$，总日数 $n$（有些命题记为 $A$）、奇位重 $K&gt;0$、$D=2^n-3^K&gt;0$。正有理周期 $2y_{i+1}=3^{s_i}y_i+s_i$。共同日分母 $Q$、空标签及所有单标签最简分母的最小公倍数 $Q_1$，遗漏分母 $q=Q/Q_1$，$H=\lg q$，$\lg=\log_2$。$S(X)=\sum_{i&lt;n}s_iX^i$，$U=(X^n-1)/(X-1)$，$R=\gcd(S,U)$ 取首一。所有候选计数包含整数周期；对完全失察是必要条件。 沿用此前连续子式与两次结式证明和翻转表双向计数。对固定重量及 $\lg B$ 的估计范围明确见正文；显式小长度阈值 $x=\lg m\ge64$。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　结论
+
+令 $A=2m$ 为二幂，$x=\lg m$。对有指定起点的本原二元字 $s$，设重量 $K&gt;0$，$D=2^A-3^K&gt;0$，正有理周期解满足
+$$
+             2y_{i+1}=3^{s_i}y_i+s_i.
+$$
+记 $Q$ 为各日的共同最简分母，$Q_0$ 为总和的分母，$Q_1$ 为总和与所有单标签 $\sum_i y_i s_{i+j}$ 的分母最小公倍数，$q=Q/Q_1$。写
+$$
+  H=\lg q,\qquad b=\lg B\ge0,\qquad \pi=K/A,\qquad
+  \rho=\min(\pi,1-\pi).
+$$
+固定 $K$，记 $\mathcal N_K(B)$ 为 $Q_1\le B$ 的字数。则一致地
+$$
+ \boxed{\displaystyle
+ \lg(1+\mathcal N_K(B))\le
+ \max\left\{b,\ \rho\,\min\left(m,\frac{m+b}{2}\right)\right\}
+       +O(A/\lg A).}                                                \tag{1}
+$$
+特别地 $b=o(A)$ 时，固定重量的主指数至多
+$$
+              \frac{A}{4}\min(\pi,1-\pi)=\frac{\min(K,A-K)}4 .
+$$
+由 $H_2(\pi)\ge 2\rho$，在 $\pi\ne1/2$ 时这一主指数严格小于 $A/8$ 与 $A H_2(\pi)/4$ 的较小值。对全部重量求和增加至多 $\lg A$ 位，得到
+$$
+         \lg\left(1+\sum_K\mathcal N_K(B)\right)
+               \le \max\{b,A/8+b/4\}+O(A/\lg A).                    \tag{2}
+$$
+故当 $b=o(A)$ 时总数至多 $2^{A/8+o(A)}$。固定 $B$ 时余项为有效的 $O(A/\lg A)$。
+
+还有两条必要条件。令
+$$
+             H_0=10m^{3/4}\sqrt x,\qquad d_0=m^{1/4}\sqrt x .
+$$
+对 $x\ge64$，若 $H\ge H_0$，则必有长 $d\le d_0$ 的真实折叠，并且 $d&lt;2\lceil4mx/H\rceil$。所以约分后的密度 $\pi$ 的分母超过 $d_0$ 时，同一重量的计数指数至多 $b+O(A/\lg A)$。若只计 $H\ge c m$ 的字，$c&gt;0$ 固定，则至多 $O_c(\lg A)$ 种重量可出现。对大分母的一个固定窄档 $j\le H&lt;j+1$，$H\ge H_0$，非空时其指数至多
+$$
+           \rho\min\{m,\ j+b,\ m-j\}+O(A/\lg A) .                   \tag{3}
+$$
+因此当 $b=o(A)$ 时，要逼近 $A/8$ 的主指数，必须同时有 $\pi=1/2+o(1)$、$H=m/2+o(m)$，且折叠每块的起伏数 $L$ 满足 $L/d=1/2-o(1)$。这些结论均不排除稀少的完全失察字。
+
+## 2　将短块折叠的门槛写成显式不等式
+
+本节具体化连续子式与两次结式研究 §§9–10，不使用该稿第 9 节在小字长处的任何有限核验。复核主要步骤另见逐层证明 §13。此处给出逐个参数的核对，避免从一个未指定常数的渐近二分式直接宣称有限保证。
+
+设 $x\ge64,\ H\ge H_0$，置 $R=\lceil4mx/H\rceil$，对应前稿中的 $N$。由 $H\le2m$，
+$$
+  2x\le R\le5mx/H\le\tfrac12m^{1/4}\sqrt{x},
+  \qquad R^2/H\le\frac{\sqrt x}{40m^{1/4}}&lt;10^{-5}.
+                                                                   \tag{4}
+$$
+最后一式在 $x=64$ 可直接代入，以后单调加强。记 $E_i=2w(i,m)-K$，$w(i,m)$ 为从 $i$ 起连续 $m$ 日的重量。$E_{i+m}=-E_i$，日增量绝对值至多 2。
+
+### 2.1　连续子式的消失
+
+从一个日期起，必要时先换到对面以使 $E_i\ge0$，令 $A_j,B_j$ 为两半从该点起的长 $j$ 前缀的 3 幂，指数是前缀重量。取
+$$
+   P_i(X)=\det(A_{a+b}-X B_{a+b})_{0\le a,b&lt;R}.
+$$
+当 $K$ 偶时取固定符号 $\sigma$ 使 $q_\sigma=(q,2^m-\sigma3^{K/2})\ge \sqrt q$。当 $K$ 奇时取两个共轭值的乘积。记所得整数为 $F_i$，即偶数时为 $P_i(\sigma3^{|E_i|/2})$，奇数时为 $P_i(3^{|E_i|/2})P_i(-3^{|E_i|/2})$。按前稿 (25)，若 $F_i\ne0$，则
+$$
+ \begin{aligned}
+   H/2&amp;\le mx/(2R)+\lg R+1+(|E_i|/2+R-1)\lg3 &amp;&amp;(K\text{ 偶}),\\
+   H&amp;\le mx/(2R)+2[\lg R+1+(|E_i|/2+R-1)\lg3] &amp;&amp;(K\text{ 奇}).
+ \end{aligned}
+$$
+这里的 $mx/2$ 来自半圈字差矩阵的 Hadamard 界，素幂处的赋值由 Smith 指数与子式误差列展开相加而得。故 $|E_i|\le H/5$ 时，右边分别至多 $H/8+0.16H+3R$ 和 $H/8+0.32H+6R$，均矛盾。若再有 $|E_i|\ge H/10$，则该根模长的二进对数至少 $3H/40$，而各系数的绝对值至多 $R!2^R3^{R(R-1)}$，加一后的二进对数小于 $3R^2$。由整数多项式根界，$P_i$ 恒为零，故两条实际纯幂列的 $R$ 阶连续子式都消失。
+
+### 2.2　低偏差给真实折叠
+
+若全部 $|E_i|\le H/5$，从任一切口取实际纯幂列，作
+$$
+   z_j=A_j-\sigma3^{E_0/2}B_j ,
+$$
+奇 $K$ 时取 $\sigma=1$，因为两个共轭值都为零。任意切口调整仅涉及交换两列和共同缩放，故该列 $R$ 阶连续子式处处为零，且 $z_{j+m}=-\sigma3^{K/2}z_j$。本原性保证 $z$ 不恒为零。前稿 (28) 的相邻行列式恒等式给出全轴平移秩小于 $R$。
+
+若最短实射影周期为 $m$，则有一对特征根之比为本原 $m$ 次单位根，因 $m$ 是二幂。对至多二次的系数域，这要求至少 $m/4$ 对不同的有序特征根，与 $R^2&lt;m/4$ 矛盾。若周期 $d&lt;m$，则 $m/d$ 偶，实数的扭转只能为正，故 $K$ 偶且 $\sigma=-1$。转到 $E_i=0$ 的切口，$z_j$ 为两个正 3 幂的和，其 $d$ 步倍率必为 $3^w$，$w$ 为整数。三进制唯一读出无序指数对。于是每块两列同重，前缀的无序重量对在各块相同，次序只在相等时可换，这正是真实折叠。前稿 §7.2 的有理秩下界 $d/2$ 给
+$$
+                        d&lt;2R\le d_0 .
+$$
+此处无须知道每个分母素因子的最短射影周期。
+
+### 2.3　排除大偏差
+
+若某处 $E_i&gt;H/5$，依前稿 §9.4 从 $H/10$ 到 $H/5$ 之间截出一段。两列在删去两端各至多 $R$ 项后各有阶小于 $R$ 的有理可逆递推。用段内首末相距 $M$ 记长度，则 $M$ 及两列的净重量差绝对值均至少为
+$$
+          H/20-2R-2 &gt; H/21 .
+$$
+所需的二次齐次式零段长度 $R(R+1)/2$，以及若平均重量相同会给出的净重量差上限 $\tfrac43 R(x+4)$，都小于 $H/21$。故两条双向延拓均为纯倍率列，且其最小递推多项式互素。它们的结式绝对值至多 $6^{R^2}$。
+
+用前稿 §§9.5–9.6 的记号，施加两递推乘积所得的连续零段长至少 $H/24$，因此
+$$
+ \lg G\ge H-12mx/H,\qquad
+ \lg G&#x27;\ge H-12mx/H-3R^2\ge H-4R^2.
+$$
+两条延拓列在模 $G&#x27;$ 上平移 $m$ 天各乘 $-2^m$，去掉 $2^j$ 后各自反周期，故实际倍率串的共同最短周期 $h\mid m$，有理秩下界给 $h\le2R$。置 $o=\operatorname{ord}_{G&#x27;}3$，得 $o&gt;H/2$。这已保证 $o&gt;2h$，所以换序只能出现在两纯分量相等处。
+
+此处只用前稿 §10 的两次整数结式，不能直接把第 9 节需要 $o&gt;m/2$ 的换序总数估计换成 $o&gt;H/2$。按前稿 (37) 的构造，设两列在周期 $h$ 的重量之差为 $\Delta\ne0$，$g=\gcd(o,|\Delta|)$，$a=|\Delta|/g$，$B&#x27;=ho/g$，$t&#x27;=m/B&#x27;$。$B&#x27;$ 整除 $m$，$a$ 为奇数。全部换序引起的非零字差，经乘 $a$ 重排并平移后，在模 $B&#x27;$ 的位置宽度至多 $10h^2/g&lt;B&#x27;$，因为 $10h&lt;o$。两次结式给出非零整数 $\mathcal D$，且
+$$
+ H-5R^2\le\lg G&#x27;&#x27;\le\lg|\mathcal D|
+ \le\frac{mh}{o}(20h+x)
+ \le\frac{164mR^2}{H}
+ \le\frac{4100m^3x^2}{H^3}\le0.41 H .
+$$
+这里 $G&#x27;&#x27;=G&#x27;/\gcd(G&#x27;,3^{|\Delta|}-1)$，损失小于 $2h$。复绝对值上界用了 $h\le2R,\ x\le R$。结式非零按前稿 §10.2 在 2 进处比较各项，因 $a$ 与 $t&#x27;$ 互素，不同项不能同为最低赋值。最后一式与 (4) 矛盾，完成有效折叠证明。
+
+## 3　翻转表计数同时利用两个方向
+
+固定一份真实折叠。半圈有 $t=m/d$ 块，块重为 $w$，$\pi=w/d$。每次完整起伏中两列的首末字母各为一个 0、一个 1，故
+$$
+         L\le\min(w,d-w)=\rho d .
+$$
+写 $U=2^d,V=3^w,D_+=U^t+V^t,D_-=U^t-V^t$。正时钟给 $V&lt;U$，$D=D_+D_-$，两因子互素。固定形状后，第 $j$ 对相反块的截距和是常数 $C$，截距差 $f_j=2F_{Z_j}-C$。令
+$$
+ J=\sum_{j&lt;t} U^j V^{t-1-j} f_j,\qquad
+ P=(J,D_+).
+$$
+用星号表示反向量。块首相反日值之差的最简分母为 $N=D_+/P$，因迭代一半圈后差变号。和的分母整除 $U-V$。日分母为奇数，由和差解出原值即得
+$$
+          (Q,D_+)=N,\qquad (Q,D_-)\mid U-V.
+$$
+同理 $(Q^*,D_+)=D_+/P^*$。由 $q\mid F_{s^*}$ 及 $Q^*=D/(D,F_{s^*})$，有 $qQ^*\mid D$。前一整除可由 $2^{A-1}\sum_i c_i s_i=F_{s^*}\bmod q$ 直接得到，其中 $c_i=3^{w(0,i)}2^{-i}$。于是
+$$
+         P^*\ge(q,D_+)\ge q/(U-V),\qquad
+         P\ge D_+/(Bq).
+$$
+还可将 $q$ 换成 $Q/Q_0$，因 $2\sum_i s_i y_i=\sum_i y_i-K$ 且 $Q$ 奇。特别地 $NN^*\mid D_+ Q_0$，所以 $PP^*\ge D_+/B$。对
+$P_{\rm big}=\max(P,P^*)$，得到
+$$
+        \lg P_{\rm big}
+           \ge\max\{0,\ H-d,\ m-H-b,\ (m-b)/2\}.                   \tag{5}
+$$
+这给出了从原稿 $Q_0=1$ 到 $Q_1\le B$ 所需的改动。不能对任意 $B&gt;1$ 原样使用 $D_+\mid JJ^*$。
+
+**一个方向的唯一恢复。** 假设较大者为 $P$。令
+$$
+       l=\max(0,\lfloor(\lg P)/d\rfloor-2).
+$$
+给出 $l\le j&lt;t$ 的所有符号后，其余前 $l$ 块至多一种。的确，若 $l&gt;0$，从 $P\mid J$ 消去已知项及固定和后，因 $2V^{t-l}$ 是单位，知道
+$$
+       F_{Z_0\cdots Z_{l-1}}
+          =\sum_{j&lt;l}U^jV^{l-1-j}F_{Z_j}\pmod P.
+$$
+单块截距小于 $U^2$，故上式非负且小于 $U^{l+2}\le P$，其整数值已知。长与重量固定的字由截距唯一确定，因为首个不同位给出截距差的精确 2 进赋值。因而所有前缀符号唯一。反向时对倒序起伏用同一论证，再恢复原表。两方向任选其一即可，无须假设两份条件统计独立。
+
+以 $\lambda=L/d\le\rho$ 记实际起伏密度。由 $l\ge(\lg P_{\rm big})/d-3$，所需符号位数至多
+$$
+ L(t-l)\le
+ \lambda\left(\min\{m,\ m-H+d,\ H+b,\ (m+b)/2\}+3d\right).
+                                                                    \tag{6}
+$$
+给出方向、$P_{\rm big}$ 后，式 (6) 同时解释固定窄档的 (3) 与全局的 (1)。这一估计对已经给出的折叠结构只依赖总和分母的限制。全体字上由大分母推出真实折叠的步骤仍须全部单标签。
+
+## 4　合并并给出可计算的有限上界
+
+为简洁起见，以 $D,K$ 固定时的计数为例。除 $x\ge64$ 外不设渐近前提。先列出总上界的一种有限形式。记
+$$
+ Z_K=(2^{A/K}-3)^{-1},\qquad
+ M_B=\rho\min\{m,(m+b)/2\}.
+$$
+有
+$$
+ \begin{split}
+ \mathcal N_K(B)
+ \ \le\ &amp; A\,\tau(D)\,B\,2^{H_0}Z_K\\
+ &amp;+2A(x+1)\,2^{2d_0+(m+1)/\lg(2m/d_0)+M_B+3\rho d_0}.           \tag{7}
+ \end{split}
+$$
+若只要求有限上界，可直接代入 $Z_K$，无需对数线性形式定理。$x&lt;64$ 时可直接用 $\binom AK$ 或第一项中把 $H_0$ 换为 $A$ 的粗界。这一门槛用于简化常数，有限公式并不保证在小范围优于直接计数。
+
+* 在 $H&lt;H_0$ 时，$Q\le B2^{H_0}$ 且 $Q\mid D$。逐日递推相乘给 $2^{A/K}\le3+1/y_{\min}$，故 $y_{\min}\le Z_K$。给定 $Q$、最低日的日期和整数分子 $Qy_{\min}$，按分子奇偶逐步读出全字。因此该分支至多花第一项。
+* 在 $H\ge H_0$ 时，§2 给 $d\le d_0$。切口、块长、两条形状基准字至多有 $A(x+1)2^{2d_0}$ 种选择，允许重复。另有两个方向，$P_{\rm big}$ 是 $D_+$ 的正约数。每个 $p\mid D_+$ 下 $V/U$ 的阶恰为 $2t$，因 $t$ 是二幂且其 $t$ 次幂为 $-1$。所以 $\lg \tau(D_+)\le (m+1)/\lg(2t)\le(m+1)/\lg(2m/d_0)$。用 (6) 即得第二项。即便不同的表有不同的 $H$，也无需再为 $H$ 编码，因为给定方向与 $P_{\rm big}$ 就知道 $l$。
+* 用同一论证限制到 $j\le H&lt;j+1$ 时，第二项中的 $M_B+3\rho d_0$ 可换成 $\rho\min\{m,m-j+d_0,j+1+b\}+3\rho d_0$。由 $H\le\lg D&lt;2m$，共有不超过 $2m+1$ 档。若 $j&gt;m$ 且档非空，则 $j&lt;m+d_0+1$ 由 (5) 得到，故 (3) 的右边也可将 $m-j$ 换成 $(m-j)_+$。
+
+为读出 (1)，用前期单标签研究，即 Baker–Wüstholz 对数线性形式下界的有效特例 $A\ln2-K\ln3\ge A^{-O(1)}$。它给 $Z_K\le A^{O(1)}$。另有
+$$
+         \lg\tau(D)\le \sqrt A\lg(A+1)+2A/\lg A
+$$
+（把素因子按 $\sqrt A$ 切分）。而 $H_0,d_0=O(A/\lg A)$，$\lg(2m/d_0)\gg\lg A$，故 (7) 推出 (1)，各常数均可有效化。原稿的 S 单位公因数定理在本证明中完全未用。
+
+**更细的重量范围。** 若约分后的 $\pi$ 分母为 $d_{\min}$，真实折叠必有 $d_{\min}\mid d$。若 $H\ge c m$，则 $d&lt;2\lceil4x/c\rceil$，而 $d$ 是二幂。可能的密度都在同一个、分母小于 $2\lceil4x/c\rceil$ 的二进网格内。这给出了 §1 所称的 $O_c(\lg A)$ 种重量。若 $\pi=1/2$ 且 $L=d/2$，则每次起伏都恰为两日，字可重新按 $10,01$ 两种块描述。计数结论本身没有排除这一边界情形。
+
+## 5　原八分之一稿的独立核验
+
+本节只检查八分之一次幂计数研究自身的路线，不使用 §§2–4 的折叠结论。以下恢复该稿的字母 $r=m/2$、$b$ 为保留模数，$W_i=w(i,r)$，$G$ 为非共同自由行数。
+
+**外部输入与统一性。** 按前期公因数能量研究所用的 Corvaja–Zannier 推论，$\{2,3\}$ 单位对 $(2^{2m}3^{-K},3^{2|t|})$ 在 $0&lt;|t|\le4A$ 时乘法独立，第一高度为 $2m\ln2$，第二高度为 $O(m)$。若 (B) 失败，取任意违例序列即可由共同素因子部分贡献至少 $\ln b\gg m$ 得矛盾。无须对 $O(m)$ 个指数逐个套用非一致余项。原稿确实只对整个 $b$ 使用此结论，未把小素数排除在外。此处沿用给定的定理输入，未重证其外部定理。
+
+**压缩后的模数。** Smith 形的层秩是像模去自身 $p$ 倍后的维数，这保证前若干个移位在原像模中生成。不同字可有不同低阶递推，两个递推相乘即给差列一个共同首一递推，故前 $2T$ 项足以保证唯一性。第二个矩阵是否需要只由 $\Phi_r\mid S$ 的真假先行分类。若需要，就在判断共同自由行之前同时删去两个矩阵的高秩层。第二个字差矩阵行范数至多 $4\sqrt{r/2}$，删层代价仍为 $O(m/\lg m)$。旋转时保留原始旋转量及新起点对应的前缀记录，子模数无须改变。
+
+**没有共同自由行。** 若 $\lg Q\le m/2$，最低点的 $Qy_{\min}$ 在长度 $J=\lceil\lg Q+C\lg A\rceil+1$ 的字首可由同余唯一恢复。按时序，只有错位且两相位互为负值时才读一位，下一天不可能仍为这种位置，因为相位比乘 $3^{\pm1}$，模数与 6 互素且大于 1。若 $\lg Q&gt;m/2$，选用前缀高度 $\lg3\cdot w_t-t$ 的最大点，其后任意长前缀净高度都非正，原因是每绕一圈净高度严格下降。末窗相位和乘以 $2^{L-1}$ 后是至多 $L2^{L-1}&lt;b$ 的正整数，已录的半圈重量保证从中恢复逆序截距的端点项。两种记录都只计一次前半圈的实际二选一，代价至多 $m/4+o(m)$。
+
+**共同自由行。** 任一 $v_i=\pm1$ 给出 $3^{2w(i,m)-K}=1\bmod b$，故 (B) 强制 $w(i,m)=K/2$。只要共同自由行存在，就有 $v_i=1$，因此全字不可能再有负号。任一共同自由行的四个起点都有正号，$W_i+W_{i+r}=W_{i+r}+W_{i+2r}=W_i+W_{i+2r}=K/2$ 给出 (C)。用两份候选的错位恢复式，换序会给 $3^v=-1$，不换序而前缀重不同会给 $3^v=1$ 且 $v\ne0$，绝对值界均在 (B) 范围。错位前缀重遂固定，同位期间各自的差列只乘单位，故共同自由段的端点重量已定。人为切口补记其前缀重足够。
+
+令 $n=r/2$。若 $\Phi_r\mid S$，则 $P_i=P_{i+n}$，其中 $P_i$ 是四个字位之和。否则对四相位和 $H_i$ 与 $P_i$ 的相关式取半周期差。先按 $r$ 折叠，再按 $n$ 配对，有
+$$
+ \sum_{i&lt;n}(P_i-P_{i+n})(H_{i+t+n}-H_{i+t})
+   =\sum_{i&lt;r}P_i(H_{i+t+n}-H_{i+t})=0\bmod q .
+$$
+左端延拓正是第二份反周期矩阵所需的零关系。已知前 $n$ 行的字位及四列各自的起始相位，就知道前 $n$ 项 $H_i$。对其余项用已压缩的差列恢复。共同自由处 $H_i=2c_i(1+3^{K/4}2^{-r})$，只要 $b\nmid2^r+3^{K/4}$ 就非零。两个候选对下一项的预测之差为 $H_i$，非零已足以区分，无须除以它。
+
+**最后一个正整数。** 设 $b\mid2^r+3^{K/4}$。按该稿定义 $d_i=W_i-K/4$，$B_i=3^{d_i^+}x_i+3^{d_i^-}x_{i+r}$，其中 $x_i=Qy_i$。则 $b\mid B_i$，等式
+$$
+  s_i+d_{i+1}^+-d_i^+=s_{i+r}+d_{i+1}^--d_i^-
+$$
+由 $d_{i+1}-d_i=s_{i+r}-s_i$ 得出，且两边只能为 0 或 1。沿圈相乘后用该稿的有效线性形式下界，得到 $\min B_i\le Q A^{O(1)}3^{G/2}$。因该支 $G&lt;m/4$，记录最小值除以 $b$ 的费用至多 $(\lg3)m/8+o(m)&lt;m/4$。
+
+可完全采用原稿末尾的逐日解码，省掉加权截距的比较。任一共同自由位置有 $d_i=0$，两列字位相同且等于各自分子的奇偶，故 $B_i=x_i+x_{i+r}$ 为偶数。若下一位仍在同段，$B_{i+1}=3^{s_i}B_i/2+Qs_i$ 亦偶，故 $s_i\equiv B_i/2\bmod2$。段尾由总重给出，孤立位也属段尾。每个已定位按原式更新 $B$。切口截断的共同段补记分段重量。这样从一份正整数和既有短记录即可唯一恢复全部自由位。
+
+综上，原稿各分支未发现影响结论的缺口。其原证与 §§2–4 的有效版本使用不同的外部输入和不同的整数结构。上述均为纸面核验，未作形式化验证。</p>
+<h2>Limitations</h2><p class="plain">本文的有效有限式可直接使用真实最低日值上界 $Z_K$，渐近余项采用有效 Baker–Wüstholz 下界。正文还独立核验了原 S 单位路线，不能把两路线的外部输入混为一谈。近极值结构仅是必要条件，未证明候选存在。新有效证明属阶段稿。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · candidate counts · denominator recovery · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/math/0311030v2" class="">https://arxiv.org/pdf/math/0311030v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-continuous-minors-and-subexponential-unfolded-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-eighth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-prime-power-subexponential-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-prime-power-subexponential-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-power-layer-rank-square-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/ ↗</a><a href="https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf" class="">https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7ebcaf69156bd7dce19c0329f39f406f08759dd57891363a15131d70c9f9bd9d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

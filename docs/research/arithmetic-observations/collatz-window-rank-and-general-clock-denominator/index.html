@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General-clock window rank and cumulative prime-power denominator bounds · Esythium</title>
+<meta name="description" content="Current 对一般本原正有理周期，窗口矩阵有理秩由前缀重量的分圆频率控制；一般式 (8) 及唯一需减半的例外频率组给出显式秩。结合对所有素幂同时成立的子式估计 (10)，在 $r-d\ge\epsilon A$ 时有 $q\le A^{1/\epsilon}3^{\overline E/\epsilon}$。奇素数幂、两不同素数乘…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>General-clock window rank and cumulative prime-power denominator bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对一般本原正有理周期，窗口矩阵有理秩由前缀重量的分圆频率控制；一般式 (8) 及唯一需减半的例外频率组给出显式秩。结合对所有素幂同时成立的子式估计 (10)，在 $r-d\ge\epsilon A$ 时有 $q\le A^{1/\epsilon}3^{\overline E/\epsilon}$。奇素数幂、两不同素数乘积及二幂字长的无序前缀高度周期分别给出具体界，并导出完全失察时最长重现段的必要门槛 (15)。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日字 $s$，长 $A$、奇位集合 $O=\{i:s_i=1\}$、重 $K&gt;0$、$D=2^A-3^K&gt;0$。唯一正有理周期满足 $2y_{i+1}=3^{s_i}y_i+s_i$。共同最简日分母为 $Q\mid D$，$Q_0$ 为总和最简分母，$Q_d$ 为所有偏移集合 $|J|\le d$ 的乘积标签和 $\sum_i y_i\prod_{t\in J}s_{i+t}$（含空标签）分母的最小公倍数。记 $q=Q/Q_1$，与仅前两偏移合并所定义的遗漏因子区别。日下标按循环处理，模环中的 $2,3$ 为单位。 沿用有理分圆域频率及局部 Smith 行列式估计。本文的 $r,d$ 是各自窗口矩阵或单标签矩阵的秩和亏秩，按每小节局部定义。</p>
+<h2>Basis and argument</h2><p class="plain">## 5　一般时钟的窗口矩阵有理秩
+
+这里不再对奇位位置作第 4 节的假设。记
+$$
+ w_i=\sum_{j&lt;i}s_j,\qquad w(i,t)=\sum_{j=0}^{t-1}s_{i+j},\qquad
+ E_t=\max_i w(i,t)-\min_i w(i,t),\quad E=\max_t E_t.
+$$
+令 $g=(A,K),\ a=A/g,\ k=K/g$。对 $0\le j&lt;a$ 置
+$$
+ B_j(Z)=\sum_{m=0}^{g-1}3^{w_{j+am}-km} Z^m,\qquad
+ \mathcal B=\{b\mid g : \ \exists j,\ \Phi_b\nmid B_j\}.
+$$
+$\Phi_b$ 是第 $b$ 个分圆多项式。把 $Z_0$ 记为 $A\times A$ 矩阵，元素为 $3^{w(i,t)-\min_l w(l,t)}$，行列下标为 $i,t$。记 $r=\operatorname{rank}_{\mathbb Q}Z_0$。此前前期单标签研究 §3 用到 $r\ge a$。
+
+**定理 4。** 有 $1\in\mathcal B$ 且 $\operatorname{lcm}_{b\in\mathcal B} b=g$。若 $a$ 为奇数或 $6\nmid g$，则
+$$
+ r=a\sum_{b\in\mathcal B}\varphi(b).                                  \tag{8}
+$$
+其余情形只需把 $b\equiv6\bmod12$ 的贡献在下界中减半，原式仍给上界。特别地：
+
+* $g=1$ 或 $g$ 为素数时，$r=A$。这里不要求字长为素数。
+* $g=P^e&gt;1$ 为任意素数幂时，$r\ge a+A(1-1/P)$。
+
+**证明。** 置 $\psi_i=3^{w_i-ki/a}$，按周期 $A$ 延拓。矩阵 $Z_0$ 与 $(\psi_{i+t})$ 只差左右可逆对角阵。后者的秩等于 $\sum_i\psi_i\zeta^i$ 在 $A$ 次单位根上的非零值个数。对每个这样的 $\zeta$ 写
+$$
+ \omega=\zeta^a,\qquad \lambda=3^{k/a}/\zeta,\qquad
+ \sum_i\psi_i\zeta^i=\sum_{j&lt;a}\lambda^{-j} B_j(\omega),\qquad
+ \lambda^a=3^k/\omega .                                               \tag{9}
+$$
+固定 $\omega$ 后有 $a$ 个候选 $\lambda$。若 $\omega$ 阶为 $b$ 且 $b\notin\mathcal B$，贡献为零。若 $b\in\mathcal B$，(9) 右侧乘以 $\lambda^{a-1}$ 是关于 $\lambda$ 的非零多项式，次数小于 $a$，系数在 $\mathbb Q(\omega)$ 中。
+
+以下给出不可约性细节，以免把偶数情形多算一倍。$X^a-3^k/\omega$ 的各根是 $3^{k/a}$ 乘单位根。若在某个含 $\omega$ 的分圆域上有 $s&lt;a$ 次非平凡因子，各根之积表明 $3^{ks/a}$ 属于某个更大的分圆域。因 $(k,a)=1$，得到 $3^{1/d}$ 也在分圆域内，$d=a/(a,s)$。$d&gt;2$ 不可能。由 Eisenstein 判别式，$X^d-3$ 不可约，正实根所生的域不包含非实共轭，不能是阿贝尔扩张的子域。故只能 $d=2,s=a/2$。
+
+若 $a$ 偶，$k$ 便是奇数。到含 $\sqrt 3$ 和 $\sqrt\omega$ 的分圆域上，两个因子 $X^{a/2}\pm\sqrt{3^k/\omega}$ 已各自不可约，否则有次数更小的因子。因此在原域上可约当且仅当 $\sqrt{3/\omega}\in\mathbb Q(\omega)$。这个条件恰为 $b\equiv6\bmod12$：
+
+* $b$ 奇时 $\omega$ 在原域中有平方根，$\sqrt3$ 却不在。取作用在单位根上的幂指数同时满足 $u\equiv1\bmod b$ 和 $u\equiv7\bmod12$，即可固定原域并将 $\sqrt3=\zeta_{12}+\zeta_{12}^{-1}$ 变号。
+* $b$ 偶时，$\sqrt\omega$ 在 $2b$ 次分圆域内而不在 $b$ 次分圆域。若 $3\nmid b$，取 $u\equiv1\bmod2b,\ u\equiv5\bmod12$ 即知 $\sqrt3$ 不在前者。若 $12\mid b$，则 $\sqrt3$ 已在后者。两种都不行。
+* 若 $b\equiv6\bmod12$，$2b$ 次分圆域在原域上的非平凡自同构由 $1+b$ 次幂给出，同时将 $\sqrt3,\sqrt\omega$ 变号。
+
+所以 (9) 的非零多项式在非例外情形不能消掉任何一个 $\lambda$，例外情形也至多消去其中一半。这给出 (8) 及其上下界。$1\in\mathcal B$ 来自正系数。若 $\mathcal B$ 中各数的最小公倍数为 $d&lt;g$，则每个 $B_j$ 的系数列都有周期 $d$，$\psi$ 有周期 $ad$。相邻比 $\psi_{i+1}/\psi_i=3^{s_i-k/a}$ 唯一决定 $s_i$，与本原性冲突。$\square$
+
+### 5.1　累计各素幂的界
+
+记 $\tau$ 为日平移，$S(X)=\sum_i s_i X^i$，$b$ 为 $S(\tau)$ 的有理秩，$d=A-b$。以下 $b,d$ 与 (8) 的局部符号无关。置 $K_*=\min(K,A-K)$，$\overline E=A^{-1}\sum_{t&lt;A}E_t$，$\lg=\log_2$。对 $d&lt;L\le r$ 有
+$$
+ \boxed{\quad
+ (L-d)\lg q\le
+ \tfrac12\big[b\lg K_*+\lg L+(L-1)\lg\min(L,K_*)\big]
+       +\alpha\sum_{j=0}^{L-2}E_j .
+ \quad}                                                               \tag{10}
+$$
+特别地，若 $r-d\ge\epsilon A$，
+$$
+ q\le A^{1/\epsilon}3^{\overline E/\epsilon}.                        \tag{11}
+$$
+
+**证明。** 取 $f=s$ 或 $1-s$，选重为 $K_*$ 的那个，$B$ 为所有 $f$ 的平移作为行得到的循环矩阵。两种选择的有理秩相同，因全 1 列在两个平移空间内。对每个 $p^e\parallel q$，$B$ 模 $p^e$ 消去 $c$ 的每个平移。取 $Z_0$ 前 $L$ 列。它们在有理数上独立，因为去掉逐列的归一化后是 $\mathbf1,T\mathbf1,\dots$，其中 $(Tx)_i=3^{s_i}x_{i+1}$。第一次相关以后秩不再增加。
+
+将首列全 1 保留，其余 $L-1$ 列改写为
+$$
+ Z&#x27;_{i,j+1}=f_{i+j} Z_{0;i,j}\qquad(0\le j&lt;L-1).
+$$
+这是分母仅用 2、3 的可逆列变换。确实记 $\epsilon_j=\min_i w(i,j+1)-\min_i w(i,j)$，则
+$3^{\epsilon_j} Z_{0;i,j+1}=(1+2s_{i+j})Z_{0;i,j}$，取差或取三倍减后一项即可。由于 $\operatorname{diag}(c) Z_0$ 每列模 $q$ 都是 $c$ 的一个平移乘单位，有 $B\operatorname{diag}(c)Z&#x27;=0\bmod q$。
+
+沿用单标签稿的 Smith 形计数。若 $B$ 的非零对角元在 $p$ 处赋值为 $a_i$，对 $B$ 作右可逆变换并对 $\operatorname{diag}(c)Z&#x27;$ 作相反的行变换后，前 $b$ 行分别至少含 $p^{\max(e-a_i,0)}$。每个 $L$ 阶子式必选到至少 $L-d$ 个这样的行，故
+$$
+ q^{L-d}\mid\Delta_b(B)\Delta_L(Z&#x27;).
+$$
+这里乘 $\operatorname{diag}(c)$ 在所考察的素数上可逆，没有丢失赋值。按行估计第一项，按列估计第二项，改写后的每一列除首列外至多有 $K_*$ 个非零数，给出 (10)。取 $L=r$ 即得 (11)。$\square$
+
+### 5.2　两批没有互素要求的字长
+
+**奇素数幂。** 若 $A=P^n$ 且 $P$ 为奇素数，则本原性迫 $S$ 至少含本原 $A$ 次频率和常数频率，否则有真周期。因此 $b\ge A-A/P+1$。因为 $g\mid A$，(8) 给 $r\ge A-A/P$，所以 $r-d\ge A/3$，即
+$$
+ q\le A^3 3^{3\overline E}.                                           \tag{12}
+$$
+
+**两个不同素数的积。** 若 $A=P R,\ P&lt;R$ 均为素数，可取 $\epsilon=1/2$，即
+$$
+ q\le A^2 3^{2\overline E}.                                           \tag{13}
+$$
+此处 $g$ 只能是 1 或素数，故 $r=A$。在 $P\times R$ 的剩余类坐标中，若缺本原 $A$ 次频率则 $s$ 是行函数与列函数之和。两个函数都不恒定时至少有三种值，否则 $s$ 有真周期。又 $P,R$ 两种频率不能同时缺失，否则所有行和相等、所有列和相等，$A\mid K$。故 $b\ge(P-1)(R-1)+(P-1)+1=A-R+1$。这一有理频率论证可比对等长块研究 §7.1。
+
+**二幂字长。** 若 $A=2^n$，令 $m=A/2$。对每个 $i$ 取两个实际前缀高度的无序对
+$$
+ \{\,a w_i-ki,\ a w_{i+m}-k(i+m)\,\}.
+$$
+设这列无序对的最短周期为 $P$，则 $P\mid m$。有
+$$
+ r\ge A/2+P/2,\qquad r-d\ge P/2,\qquad
+ q\le A^{2A/P}3^{(2A/P)\overline E}.                                    \tag{14}
+$$
+因此无序对没有比 $m$ 更小的周期时得到 $q\le A^4 3^{4\overline E}$。
+
+若 $g=1$，$r=A$，直接成立。否则 $a\mid m$。由 (8) 中 $g$ 频率组的完整贡献，$\psi$ 的全部本原 $A$ 次频率都非零。考虑 $\chi_i=\psi_i+\psi_{i+m}$。其最短周期就是 $P$。事实上 $\chi_i$ 是 $3^{-ki/a}$ 乘一个正有理数，所以任何周期都是 $a$ 的倍数。比较相同余类内的两个和，清除共同幂后，两个 3 的整数幂之和唯一决定这两个指数的无序对。这由三进展开立即得到，允许同幂两次。因此 $\chi$ 的周期也保留无序对，反向显然。$P$ 是二幂且 $a\mid P$，故 $\chi$ 有某一本原 $P$ 次频率。由 (8)、(9) 对阶 $P/a$ 的整组贡献，$\psi$ 中至少另有 $P/2$ 个阶整除 $P$ 的非零频率。最后同样由本原性有 $b\ge A/2+1$。这就证明了 (14)。
+
+### 5.3　完全失察与长重现段
+
+记 $\rho=3^{K/A}/2&lt;1$，$w$ 为两个不同日旋转的最长共同前缀。对任何满足 (11) 的字，若 $Q_1=1$，则
+$$
+ \boxed{\quad
+ w&lt;\epsilon^{-1}(\lg A+\alpha\overline E)
+       +\alpha E-\lg(2(1-\rho)).
+ \quad}                                                               \tag{15}
+$$
+确实，起点分子之差非零且被 $2^w$ 整除，故 $2^w&lt;Q\max_i y_i$。将递推向过去展开，有
+$$
+ y_i=\sum_{t\ge1}2^{-t}3^{w(i-t+1,t-1)}s_{i-t}
+ \le\frac{3^E}{2(1-\rho)} .
+$$
+这里任意长度窗口重量比平均值高出的部分至多为 $E$，跨越整圈时同样成立。代入 $Q=q$ 和 (11) 即得 (15)。
+
+例如固定 $\epsilon&gt;0$ 及 $K/A\le 1/\alpha-\delta$。若 $E=O(\log A)$，完全失察要求 $w=O(\log A)$，且 $Q$ 至多是 $A$ 的固定次幂。最低点至多为 $Q/(2^{A/K}-3)$，给定最低点分子与 $Q$ 后逐日奇偶唯一决定全字。因此在这些条件下，长度 $A$ 的完全失察候选只有多项式多个。若另有统一的因子数界 $p_s(t)\le C t^u$，其中 $p_s(t)$ 为长度 $t$ 的不同循环因子数，则 $A=p_s(w+1)\le C(w+1)^u$，故所有足够长的此类字都排除完全失察。更一般地 $E=o(A^{1/u})$ 已足够。这里 (12) 至 (14) 给出三批可直接采用固定 $\epsilon$ 的条件，二幂情形还要求 $P\gg A$。
+
+
+### C.2　秩及末节排除
+
+* 原式 (8)、(9) 的分圆域不可约性论证成立。任意严格因子的根积使 $3^{1/d}$ 落在分圆域中，$d&gt;2$ 时纯根域不正规，排除成立。$a$ 偶且 $k$ 奇时，若分成两个半次因子，$\sqrt{3/\omega}$ 必在原域。$b$ 奇时所给 CRT 条件模 3 相容，$b$ 偶且 $3\nmid b$ 时模 4 相容，$b\equiv6\bmod12$ 时幂指数 $1+b$ 同时翻转两个平方根。例外最多贡献减半。
+* 原式 (10) 的列变换在所用素数处可逆，整矩阵 $Z&#x27;$ 的首列全 1，其他列的支撑确实只有 $K_*$ 个点。Smith 变换只需在每个 $p$ 局部作，$L$ 行中至少 $L-d$ 行受约束，赋值亏损之和不超过 $v_p(\Delta_b(B))$。取 $L=r$ 时两个行列式的对数总成本至多 $A\log_2 A$，故 (11) 成立。二幂情形的附加频率阶整除 $P\le A/2$，不会与原有本原 $A$ 次频率重复。式 (15) 中减去的常数号与迭代上界相符。谈 $A^{1/u}$ 时宜明确 $u&gt;0$。</p>
+<h2>Limitations</h2><p class="plain">当 $r\le d$ 时累计子式无新界；即使秩差占固定比例，若平均窗口偏差很大仍可能弱。长重现段条件是必要限制。适用奇素数幂和两个素数的积等情形，无需 $A,K$ 互素。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery · rational cycles · tags</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-bidirectional-block-correlations-and-run-substitutions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-bidirectional-block-correlations-and-run-substitutions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-freiman-local-support-denominator-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-freiman-local-support-denominator-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-affine-block-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-affine-block-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-gap-integral-cycle-transition-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-gap-integral-cycle-transition-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bf6cffa68ec1503e70c99a8fe46266840bd73add887944002c422950be511baf</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

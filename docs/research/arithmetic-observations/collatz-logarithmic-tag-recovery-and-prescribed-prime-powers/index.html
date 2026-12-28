@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logarithmic tag recovery and prescribed multi-prime prime-power layers · Esythium</title>
+<meta name="description" content="Current 对长度至多 X 的本原正有理周期，恢复全部真实分母所需的最坏标签次数为 $\Theta(\log X)$。显式构造任意 $1\le b\le n$ 的无穷多真实圈，$Q/Q_d=5^{\min(b,(n+1-d)_+)}$，并给任意标签跨度 w 的截断精确公式。推广到多素数 p_i，在正文互素射影点参数条件下精确得到…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-logarithmic-tag-recovery-and-prescribed-prime-powers/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Logarithmic tag recovery and prescribed multi-prime prime-power layers</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对长度至多 X 的本原正有理周期，恢复全部真实分母所需的最坏标签次数为 $\Theta(\log X)$。显式构造任意 $1\le b\le n$ 的无穷多真实圈，$Q/Q_d=5^{\min(b,(n+1-d)_+)}$，并给任意标签跨度 w 的截断精确公式。推广到多素数 p_i，在正文互素射影点参数条件下精确得到 $Q/Q_d=\prod_i p_i^{\min(b_i,e_i(N_i-1-d)_+)}$，且可指定每枚因子的首次恢复次数。单因子有最短跨度公式，多因子的 CRT 见证不必同时达到同一个跨度。所有构造 $Q_0&gt;1$。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日字 $s$，长 $A$、奇位集合 $O=\{i:s_i=1\}$、重 $K&gt;0$、$D=2^A-3^K&gt;0$。唯一正有理周期满足 $2y_{i+1}=3^{s_i}y_i+s_i$。共同最简日分母为 $Q\mid D$，$Q_0$ 为总和最简分母，$Q_d$ 为所有偏移集合 $|J|\le d$ 的乘积标签和 $\sum_i y_i\prod_{t\in J}s_{i+t}$（含空标签）分母的最小公倍数。记 $q=Q/Q_1$，与仅前两偏移合并所定义的遗漏因子区别。日下标按循环处理，模环中的 $2,3$ 为单位。 定义标签跨度时只约束目标偏移的最短循环弧端点差，不强行计入观测起点。射影点由有限域乘法群及非零线性泛函构成；多素数用正文互素 h_i 的 CRT 乘积。</p>
+<h2>Basis and argument</h2><p class="plain">## 7　反向构造。需要的标签次数可以达到对数阶
+
+下面给出一个独立的反测。它表明，想用固定个数的标签一律把日分母读足，即使允许任意远的偏移，也不可能。这里用的是正有理圈的**实际最简分母**。所有例子均有 $Q_0&gt;1$，因此没有推翻 FC6。
+
+记 $Q_{d,w}$ 为下列全部读数的最简分母的最小公倍数：
+$$
+ \sum_i y_i \prod_{t\in J}s_{i+t},\qquad |J|\le d,\qquad
+ J\text{ 可在循环上放进一个端点差不超过 }w\text{ 的整数区间}.
+$$
+包括空标签，端点差只约束各标签之间的跨度，不把观测起点强行算入。去掉跨度限制时记为 $Q_d$。因而 $Q_{1,w}=Q_1$ 对所有 $w\ge0$ 成立。
+
+**定理 6。** 任取整数 $n\ge1,\ 1\le b\le n$。存在无穷多个本原正有理周期，满足 $5^b\parallel Q$ 且
+$$
+ \boxed{\qquad
+ \frac{Q}{Q_d}=5^{\min\{b,\max(0,n+1-d)\}}\qquad(d\ge1).
+ \qquad}                                                              \tag{19}
+$$
+更精确地，有构造中的日块长度 $M$ 和奇游程长度 $T$，使
+$$
+ \boxed{\quad
+ \frac{Q}{Q_{d,w}}=5^{\min\{b,\max(0,n+1-r)\}},\qquad
+ r=\min\left(d,\ 1+\left\lfloor\frac{w+T-1}{M}\right\rfloor\right).
+ \quad}                                                               \tag{20}
+$$
+因此 $b=1$ 时，即便合并所有次数不超过 $n$ 的标签，仍漏掉 5。到 $n+1$ 次才完整恢复，最小跨度恰为 $nM-T+1$。$b=n$ 时，从一次到 $n+1$ 次，每增加一次恰好恢复一层 5。这里没有将单个模板的局部模核视为真实轨道。
+
+### 7.1　由有限射影空间构造块首
+
+置
+$$
+ N=n+2,\qquad h=(5^N-1)/4,\qquad k=5^{N-1}.
+$$
+在 $N$ 维 $\mathbb F_5$ 向量空间 $\mathbb F_{5^N}$ 中，取乘法群生成元 $\gamma$ 和非零的 $\mathbb F_5$ 线性泛函 $\ell$。用 $\gamma^j$ 的射影点编号 $j\in\mathbb Z/h$。令
+$$
+ V=\{j : \ell(\gamma^j)\ne0\}.
+$$
+这用的是有限射影空间中超平面补集的标准循环差集构造。下面直接给出所需的全部计数。只需有限域存在和有限域乘法群循环这两个初等事实。前者也可由 $X^{5^N}-X$ 的全部根构成域看出，后者由有限交换群的指数可由某个元素达到及多项式根数界得到。
+
+任意 $r$ 个平移 $V-t_j$ 的交，等于使 $\ell(\gamma^{t_j}x)$ 全非零的射影点集合。若这些泛函的秩为 $l$，则交的大小是 $5^{N-l}$ 的倍数。因为每个全非零的像向量有 $5^{N-l}$ 个原像，而全非零的像向量按非零标量分成四元组。独立时交的大小恰为
+$$
+ 4^{r-1}5^{N-r}.                                                       \tag{21}
+$$
+任意两个不同平移对应的泛函独立。否则两个乘数之比在 $\mathbb F_5^\times$，它们的指标便相同。任意连续 $r\le N$ 个平移也独立。否则 $\ell(P(\gamma)x)$ 对所有 $x$ 为零，其中 $P$ 非零、次数小于 $N$，但 $\gamma$ 的次数是 $N$，所以乘以 $P(\gamma)$ 是双射。这与 $\ell\ne0$ 冲突。
+
+特别地 $|V|=k$，非零平移的交恰有 $4\cdot5^n$ 个点，$V$ 没有真周期。
+
+### 7.2　先把 5 的幂落实到日分母
+
+取
+$$
+ T=4\cdot5^{b-1},\qquad K=kT=4\cdot5^{n+b},\qquad M=K m,\qquad A=h M .
+$$
+把整圈分为 $h$ 段，每段 $M$ 日。在 $j\in V$ 的段中写 $1^T0^{M-T}$，其余全零。每个奇游程的起点都是段首，所以日字的周期必须为 $M$ 的倍数，再由 $V$ 本原得整字本原。$M/T=km\ge25$，显然 $D&gt;0$。
+
+令
+$$
+ U=\frac{2^K-1}{5^{n+b+1}},\qquad W=\frac{3^K-1}{5^{n+b+1}} .
+$$
+两者均为 5 处单位。事实上 $2^4-1,3^4-1,3^4-2^4$ 的 5 进赋值均为 1，每次将两个单位同时取五次幂，差的 5 进赋值恰增 1。由二项展开可直接验证。取正整数 $m$ 满足
+$$
+ 5^b\parallel h m U-W .                                                \tag{22}
+$$
+因 $5\nmid hU$，模 $5^b$ 的一个解有五个模 $5^{b+1}$ 的提升，去掉使差再多含一层 5 的那一个即可，故有无穷多选择。由
+$$
+ D=(1+5^{n+b+1} U)^{hm}-(1+5^{n+b+1} W)
+$$
+展开可知 $v_5(D)=n+2b+1$。
+
+按递增次序写 $V=\{j_0,\dots,j_{k-1}\}$。整圈截距为
+$$
+ F=(3^T-2^T)\sum_{\nu=0}^{k-1} 2^{Mj_\nu}3^{T(k-1-\nu)} .
+$$
+前因子的 5 进赋值为 $b$。因 $2^M=1\bmod 5^{n+b+1}$，后面的和模这个数等于 $(3^{Tk}-1)/(3^T-1)$，它的 5 进赋值恰为 $n+1$。因此
+$$
+ v_5(F)=n+b+1,\qquad v_5(Q)=v_5(D)-v_5(F)=b .                         \tag{23}
+$$
+
+### 7.3　用两点交的精确性排除其他漏素数
+
+按日期在段内的位置标号。奇位都集中于 $0,\ldots,T-1$，且 $2(T-1)&lt;M$，满足 (2)。取段首这一组 $C$，在 $\mathbb Z/h$ 中支撑正是 $V$。由命题 1，
+$$
+ M_V z=0\bmod q_h,\qquad z_j=c_{jM}\quad(j\in V).
+$$
+零平移行给 $\sum_{j\in V}z_j=0\bmod q_h$。由 (21)，$M_V^{\mathsf T} M_V$ 的对角为 $5^{n+1}$，非对角为 $4\cdot5^n$，故
+$$
+ 5^n z=0\bmod q_h .
+$$
+各分量都是单位，于是 $q_h\mid5^n$。由于 $q_h$ 保留 $q$ 的全部底素数，且 $5\nmid h$，有 $q=q_h$。再由 (23)，$Q/Q_1\mid5^b$。这是两点交计数用来**限制**失察的一面，不需要 $h$ 本身为素数幂。
+
+### 7.4　任意标签的消失层数与准确露出位置
+
+对任一标签集合 $J$，若 $5^a\mid Q$，该标签读数的分母相对 $Q$ 至少少 $a$ 层 5，等价于
+$$
+ \sum_i c_i \prod_{t\in J}s_{i+t}=0\bmod 5^a .
+$$
+因为 $2^M=3^T=1\bmod 5^b$，每个段首的 $c_{jM}=1$，且段内
+$$
+ c_{jM+u}=2^{-u}\left[1+\big(3^{\min(u,T)}-1\big)\mathbf1_V(j)\right]
+ \pmod{5^b}\qquad(0\le u&lt;M).                                          \tag{24}
+$$
+固定 $u$。若某个标签落在段内相位 $\ge T$ 的地方，乘积恒为零。其余情形，各标签只要求 $j$ 属于若干个 $V$ 的平移。跨越 $z$ 个段距的两枚标签至少相隔 $zM-T+1$ 天，所以不同的有效平移至多有 (20) 的 $r$ 个。与 (24) 合并，至多涉及 $r+1$ 个平移交。故当 $r\le n+1$ 时，每个此类和都模 $5^{\min(b,n+1-r)}$ 消失。空标签也满足所需界，直接由 $h+(3^{\min(u,T)}-1)k$ 对 $u$ 加权求和即可。更简便地，由 $2s_i c_i=2c_{i+1}-c_i$，总和等于两倍的零偏移读数模 $5^b$。结合第 7.3 节，$r=1$ 时已经得到等号。
+
+为证其余各层都恰好，令 $l=\min(r,n+1)\ge2$。取 $l$ 个偏移
+$$
+ M+T-2,\qquad 2M-1,\ 3M-1,\ldots,lM-1 .
+$$
+它们的跨度是 $(l-1)M-T+1\le w$。由于 $M\ge2T$，首两枚相隔 $M-T+1$，只能前者正落在某个奇游程末位、后者正落在下一段首位，才同时为奇。因此观测起点相位必为 $u=1$。其余标签在接下来的各段首。利用 (24)，所读的模和为
+$$
+ \begin{aligned}
+ &amp;\frac12 \sum_{j&lt;h}(1+2\mathbf1_V(j))
+                    \prod_{t=1}^{l}\mathbf1_V(j+t)\\
+ &amp;=\frac12\,4^{l-1}5^{n+2-l}+4^l5^{n+1-l}
+   =\frac{13}{2}\,4^{l-1}5^{n+1-l}\pmod{5^b}.
+ \end{aligned}
+$$
+当 $n+1-l&lt;b$ 时，恰好只少 $n+1-l$ 层。其余情况已有 (23) 所给的上限。这证明 (19)、(20)。$\square$
+
+### 7.5　界限究竟到哪里
+
+**总和不整。** 段首值的最大值至多为 $(3^T-2^T)/(2^M-3^T)$。奇位实际值之和等于
+$$
+ k\left(2\big((3/2)^T-1\big)-T\right)
+  +2\big((3/2)^T-1\big)\sum_{j\in V} y_{jM}.
+$$
+首项的最简分母恰为 $2^{T-1}$。次项严格为正且小于 $2^{1-T}$，因为 $k9^T&lt;2^M-3^T$。后一不等式可由 $M\ge kT,\ k\ge25,\ 2^k&gt;9(k+1)$ 直接得到。因此奇位和不整，日总和也不整。这说明这里证明的是恢复全部分母所需的标签次数没有统一常数界。
+
+**最坏情形的次数为对数阶。** 对任意本原日字，令 $d_{\rm rec}$ 是 $Q_d=Q$ 的最小非负次数。总有
+$$
+ d_{\rm rec}\le \lfloor\log_2\min(K,A-K)\rfloor .                      \tag{25}
+$$
+从奇位和偶位中较少的一类出发。只要还剩至少两个日期，本原性保证能选一个偏移使剩余日期出现两种标签值，保留较少的非空一侧。到单点的次数满足右侧。限制到最初的奇位或偶位不用额外标签，因为 $2s_i c_i=2c_{i+1}-c_i$，与任何标签乘积配对后，右侧换元仍只用相同次数的标签。对取 0 的限制用 $1-s_{i+t}$ 展开即可。因此若某个素数在全部这些读数里还未读足，最后就会迫使一个单位为零，矛盾。
+
+在 (19) 中固定 $b=1$，可取 $m&lt;25$，得到
+$$
+ K=4\cdot5^{n+1},\qquad A&lt;5^{2n+5},\qquad
+ d_{\rm rec}=n+1=\log_5(K/4).
+$$
+所以沿此族，所需次数同时达到 $\log A$ 和 $\log K$ 的量级。若对所有长度不超过 $X$ 的字取最坏情形，(25) 和上述每个 $n$ 都有的构造共同给出 $\Theta(\log X)$。没有断言每个给定的精确长度都达到下界。
+
+**小样本核对。** 下面按 $N$ 维向量的伴随递推直接生成射影点，用全部 $h$ 个射影点互异检查覆盖。用模幂计算整截距和时钟的必要赋值，用实际段号复算见证标签的交数。最大一行的日长超过 96 亿，只使用 781 个射影点，没有逐日枚举。输出中的最后一列是各个 $l=2,\ldots,n+1$ 的见证计数赋值，超过 $b$ 的部分只说明模 $5^b$ 消失。
+
+```python
+def sample(n,s,m,c):
+    N=n+2
+    h=(5**N-1)//4
+    k=5**(n+1)
+    T=4*5**(s-1)
+    K=T*k
+    M=K*m
+    v=(1,)+(0,)*(N-1)
+    seen=set();V=[]
+    for j in range(h):
+        w=pow(next(x for x in v if x),-1,5)
+        seen.add(tuple(w*x%5 for x in v))
+        if v[0]:V.append(j)
+        v=(*v[1:],sum(x*y for x,y in zip(v,c))%5)
+    B=set(V)
+    assert len(seen)==h and len(B)==k and not any(v[1:])
+    assert all(sum((j+t)%h in B for j in V)==4*5**n for t in range(1,h))
+    J=n+2*s+2;R=5**J
+    D=(pow(2,h*M,R)-pow(3,K,R))%R
+    F=(pow(3,T,R)-pow(2,T,R))*sum(pow(2,M*j,R)*pow(3,(k-1-i)*T,R) for i,j in enumerate(V))
+    def val(x):
+        t=0
+        assert x%R
+        while not x%5:x//=5;t+=1
+        return t
+    assert (val(D),val(F))==(n+2*s+1,n+s+1)
+    vals=[]
+    for r in range(2,n+2):
+        z=sum(1+2*(j in B) for j in range(h)
+              if all((j+t)%h in B for t in range(1,r+1)))
+        assert z==13*4**(r-1)*5**(n+1-r)
+        vals.append(val(z))
+    print(n,s,h*M,K,val(D),val(F),vals)
+sample(1,1,2,(1,0,1))
+sample(2,1,2,(2,0,2,1))
+sample(2,2,22,(2,0,2,1))
+sample(3,3,197,(1,0,0,0,4))
+```
+
+```text
+1 1 6200 100 4 3 [0]
+2 1 156000 500 5 4 [1, 0]
+2 2 8580000 2500 7 5 [1, 0]
+3 3 9616062500 62500 10 7 [2, 1, 0]
+```
+
+
+## 8　边界与反测
+
+* 标号 (2) 有时只能取常数，特别是奇位差非常稠密时，细分可能从第一步就停止。即使得到了小集合，若落在合数阶群中，某一列有理独立的条件仍须检查。第 2 节的底素数证明依赖一次幂分解 $(T-1)^h$。
+* 第 4 节行列式上界不能不经检查就推广为 $Q_1=Q$。例如取 $h=19$、$V=\{0,1,3,4,7,8,9,10,12,14\}$，局部矩阵 $M_V$ 在模 5 下已有非零核。这样的模核只检验局部支撑，未要求其系数来自整条真实轨道。
+* 第 5 节是对一般字的定量限制。若 $r\le d$，式 (10) 不给界。即使 $r-d$ 占固定比例，$\overline E$ 很大时 (11) 仍可能很弱。长重现段判据不能自行推出一般字都含足够长的重现。
+* 第 6 节加强了此前一层替换的零阶排除，没有证明更多替换层数时总和必不整。本稿所有结果为本地推导与所列有限检查，既没有证明原 FC6，也没有得到完全失察的反例。
+
+## A　不同素数在同一个实际圈中逐阶露出
+
+### A.1　精确公式
+
+对本原二元字 $s$，令字长为 $A$，重量为 $K&gt;0$，$D=2^A-3^K&gt;0$。取唯一正的周期解
+$$
+ 2y_{i+1}=3^{s_i} y_i+s_i .
+$$
+$Q$ 为任一日的最简分母，$Q_d$ 为全部 $|J|\le d$ 的读数 $\sum_i y_i\prod_{t\in J}s_{i+t}$ 的最简分母的最小公倍数，包括空标签。下标及偏移都按周期取值。
+
+取不同素数 $p_i\ge5$、整数 $e_i\ge1$、$N_i\ge3$，令
+$$
+ u_i=p_i^{e_i},\qquad h_i=\frac{u_i^{N_i}-1}{u_i-1},\qquad
+ k_i=u_i^{N_i-1},\qquad h=\prod_i h_i,\qquad k=\prod_i k_i .
+$$
+假定 $h_i$ 两两互素，且 $(h,k)=1$。任取整数 $1\le b_i\le e_i(N_i-2)$。
+
+**命题 A。** 存在无穷多个上述正有理圈，满足 $Q_0&gt;1$、$v_{p_i}(Q)=b_i$，且对所有 $d\ge1$ 有
+$$
+ \boxed{\quad \frac{Q}{Q_d}=\prod_i p_i^{\,\min\{b_i,e_i(N_i-1-d)_+\}}\quad}
+ \qquad (x_+=\max(x,0)).
+ \tag{A1}
+$$
+这里允许任意偏移。不同素数可用不同的见证标签。没有声称恢复每个素数的最小跨度相同。
+
+**任意指定整因子。** 给定 $B&gt;1$、$(B,6)=1$，将它写成 $\prod p_i^{b_i}$。取任意大于全部 $p_i$ 的素数 $N$，全部取 $N_i=N$。可使
+$$
+ Q/Q_d=B\quad(1\le d\le N-2),\qquad Q_{N-1}=Q,\qquad (Q_1,B)=1 .
+$$
+确实，依次取 $e_i=N^{a_i}\ge b_i$，并使 $N^{a_i+1}$ 大于先前各 $h_j$。若素数 $\ell\mid h_i$，则 $\ell\ne N$，因为 $p_i^{N^{a_i}}\equiv p_i\not\equiv1\bmod N$，几何和模 $N$ 为 1。又 $p_i^{N^{a_i}}\not\equiv1\bmod\ell$，否则 $\ell\mid N$。故 $p_i$ 模 $\ell$ 的乘法阶恰为 $N^{a_i+1}$，所需互素条件成立。不同的 $N_i$ 也可分别选成大于全部 $p_j$ 的素数，令 $e_i=N_i^{a_i}$ 并按同样办法避开前面的各 $h_j$，给不同因子指定不同的首次恢复次数 $N_i-1$。本论证没有给这些指定的次数提供短字长上界。
+
+### A.2　循环支撑与两点计数
+
+把 $\mathbb F_{u_i^{N_i}}$ 看成 $\mathbb F_{u_i}$ 上 $N_i$ 维空间，选乘法群生成元 $\gamma_i$ 及非零线性泛函 $L_i$。射影点恰可用 $\gamma_i^j$ 编号，$j\in\mathbb Z/h_i$。令
+$$
+ V_i=\{j:L_i(\gamma_i^j)\ne0\},\qquad
+ V=\prod_i V_i\subset\prod_i\mathbb Z/h_i=\mathbb Z/h
+$$
+（最后一个等同用中国剩余定理）。在同一个因子内，若若干平移对应的泛函 $x\mapsto L_i(\gamma_i^t x)$ 的秩为 $l$，则交的大小为 $u_i^{N_i-l}$ 的倍数。每个全非零的像向量有这么多原像，且全非零的像向量在非零标量下的轨道大小均为 $u_i-1$，正好与射影计数的分母抵消。若这 $l$ 个泛函独立，且没有其他限制，交的大小为
+$$
+ (u_i-1)^{l-1}u_i^{N_i-l}. \tag{A2}
+$$
+任意两个不同平移对应的泛函独立，否则两乘数之比为基域非零元。任意连续 $l\le N_i$ 个平移也独立，否则有次数小于 $N_i$ 的非零多项式 $P$ 使 $L_i(P(\gamma_i)x)$ 恒为零。生成元的次数为 $N_i$，所以乘数非零，这与 $L_i\ne0$ 矛盾。由此 $|V_i|=k_i$，每个非零平移与自身的交为 $(u_i-1)u_i^{N_i-2}&lt;k_i$，从而 $V_i$ 和 $V$ 均无真周期。
+
+写 $M_i=(\mathbf1_{j+t\in V_i})_{t\in\mathbb Z/h_i,\ j\in V_i}$。由两点计数，
+$$
+ M_i^{\mathsf T}M_i=u_i^{N_i-2}\big(I+(u_i-1)\mathbf1\mathbf1^{\mathsf T}\big).
+$$
+$M_i$ 的第零行全为 1。故存在整矩阵 $R_i$ 使 $R_i M_i=u_i^{N_i-2}I$，只需从 $M_i^{\mathsf T}$ 的每行中减去 $(u_i-1)u_i^{N_i-2}$ 倍的第零坐标行向量。在直积坐标下 $M_V=\bigotimes_i M_i$，于是
+$$
+ \left(\bigotimes_i R_i\right) M_V=\left(\prod_i u_i^{N_i-2}\right)I . \tag{A3}
+$$
+逐因子先作减法可避免给额外素数留下整除余量。
+
+### A.3　日块、时钟与实际分母
+
+取 $L=\operatorname{lcm}_i(p_i-1)$，令
+$$
+ T=L\prod_i p_i^{t_i},\qquad K=kT.
+$$
+各 $t_i$ 可充分大，下面给出所需条件。每段 $M$ 日。若 $j\in V$，第 $j$ 段写 $1^T0^{M-T}$，否则全偶。取 $M=Lm$ 且 $M&gt;2T$ 充分大。于是 $A=hM$，$D&gt;0$，奇游程起点要求任何周期是 $M$ 的倍数，再由 $V$ 知日字本原。
+
+固定 $p=p_i$，记 $f_i=e_i(N_i-1)$，设
+$$
+ a_i=v_p(2^L-1),\quad c_i=v_p(3^L-1),\quad
+ g_i=v_p(3^L-2^L),\quad J_i=g_i+t_i+f_i+b_i .
+$$
+此处 $a_i$ 与 A.1 中选择扩域次数的辅助指数无关。前三个赋值都至少为 1。取 $t_i\ge b_i$ 且 $t_i\ge a_i$ 即可。由二项展开，若 $p$ 为奇素数、$X,Y$ 是 $p$ 处单位且 $p\mid X-Y$，则 $v_p(X^l-Y^l)=v_p(X-Y)+v_p(l)$。可先证 $l=p$ 和 $p\nmid l$，再迭代。因而
+$$
+ v_p(3^K-1)=c_i+t_i+f_i,\quad
+ v_p(3^T-2^T)=g_i+t_i,\quad v_p(2^{Lh}-1)=a_i .
+$$
+在模 $p^j$ 下，$j&gt;a_i$ 时 $2^{Lh}$ 的阶正好为 $p^{j-a_i}$，故生成所有模 $p^{a_i}$ 等于 1 的单位。令 $m$ 满足
+$$
+ (2^{Lh})^m\equiv 3^K\pmod {p^{J_i}},\qquad
+ (2^{Lh})^m\not\equiv 3^K\pmod {p^{J_i+1}} .
+$$
+第一个条件有解，向上一层提升指数时 $p$ 种选择只需舍去一种。这给每个 $i$ 一个模 $p_i^{J_i+1-a_i}$ 的允许剩余类。合并得无穷多个任意大的 $m$。此时
+$$
+ v_p(D)=J_i,\qquad
+ v_p(2^M-1)=v_p(2^{Mh}-1)\ge\min(c_i+t_i+f_i,J_i)&gt;f_i,
+$$
+且最后的最小值也至少为 $b_i$。等号使用 $p\nmid h$。
+
+设 $V$ 的递增代表为 $j_0,\ldots,j_{k-1}$。直接迭代递推式给出 $y_0=F/D$，其中
+$$
+ F=(3^T-2^T)\sum_{\nu=0}^{k-1} 2^{Mj_\nu}3^{T(k-1-\nu)} .
+$$
+后面的和模 $p^{f_i+1}$ 等于 $(3^{Tk}-1)/(3^T-1)$，其赋值正是 $f_i$。因此
+$$
+ v_p(F)=g_i+t_i+f_i,\qquad v_p(Q)=J_i-v_p(F)=b_i .
+$$
+这里 $Q=D/(F,D)$，因 $D$ 与 6 互素且一天的变换在这些素数处斜率为单位、截距为整，各日最简分母相同。取首日分子 $X_0=Qy_0$，定义
+$$
+ c_a=2^{-a}3^{\sum_{\nu&lt;a}s_\nu}\pmod Q .
+$$
+则 $Qy_a\equiv X_0c_a\bmod Q$，$(X_0,Q)=1$。故 $Q/Q_d$ 正是 $Q$ 与全部相应标签的 $c_a$ 加权和的最大公约数。并且
+$$
+ 2s_ac_a=2c_{a+1}-c_a\pmod Q.
+ \tag{A4}
+$$
+总和确实非整。固定 $V,T$ 让 $M\to\infty$。各段首 $y_{jM}&gt;0$ 至多为 $(3^T-2^T)/(2^M-3^T)$，由段首最大值及递推得到。每段的奇位和是段首值的仿射函数，活跃段的斜率严格为正。又日总和为 $K+2\sum_{s_a=1}y_a$。故它等于一个固定有理数加严格正的 $O(2^{-M})$。若该固定数的分母为 $H_0$，非零差至少为 $1/(H_0Q_0)$，从而 $Q_0\gg_{V,T}2^M$。
+
+### A.4　所有素数的上界与每一层的见证
+
+令 $q=Q/Q_1$。由 (A4) 得 $\sum_{a:s_a=s_{a+t}=1}c_a=0\bmod q$。为完整起见，这里独立说明如何抽取段首组。各奇位的段内相位记为 $f(a)\in[0,T-1]$。因 $2(T-1)&lt;M$，同一日期差给出同一个整数相位差。在模 $q$ 且 $X^A=1$ 的环上故有
+$$
+ \left(\sum_{s_a=1}X^a Z^{f(a)}\right)
+ \left(\sum_{s_a=1} c_a X^{-a}Z^{-f(a)}\right)=0 .
+$$
+对每个 $\ell\mid q$ 素数，在 $\mathbb F_\ell$ 中将 $X^A-1$ 分成不可约因子幂。对每个 $P^v$，两因子作为 $Z$ 的 Laurent 多项式，其系数最低 $P$ 阶之和至少为 $v$，否则除共同幂再模 $P$ 得到域上非零多项式的零乘积。故任取两边各一个系数，其乘积都为零模 $\ell,X^A-1$。取两端相位 0 得 $M_V z=0\bmod\ell$，其中 $z_j=c_{jM}$。由 (A3) 及每个 $z_j$ 可逆，$\ell$ 只能为某个 $p_i$。因此 $q\mid\prod p_i^{b_i}$。本步只需底素数精度。
+
+固定 $p_i$。由 $2^M\equiv3^T\equiv1\bmod p_i^{b_i}$ 有
+$$
+ c_{jM+x}=2^{-x}\big[1+(3^{\min(x,T)}-1)\mathbf1_V(j)\big]\pmod{p_i^{b_i}}
+ \quad(0\le x&lt;M).
+$$
+固定 $x$ 后，至多 $d$ 个非空标签的乘积或为零，或指示至多 $d$ 个 $V$ 平移之交。乘权后，至多出现 $d+1$ 个平移之交。由 CRT 直积和 (A2) 前的整除，读数分子至少含 $\min\{b_i,e_i(N_i-1-d)_+\}$ 层 $p_i$。空标签由 (A4) 对零偏移求和同样成立。
+
+要达到这个下界，对 $d\ge2$ 取 $l=\min(d,N_i-1)$，以 $E_i\in\mathbb Z/h$ 表示只在第 $i$ 个坐标为 1、其余坐标为 **0** 的 CRT 元素。选偏移
+$$
+ E_i M+T-2,\quad 2E_i M-1,\ \dots,\ lE_i M-1 .
+$$
+首两枚偏移之差模 $M$ 等于 $1-T$，因此两者同时为奇只可能是第一枚落在游程末、第二枚落在段首，观测相位只能为 $x=1$。后续标签全在段首。第 $i$ 坐标读连续的 $1,\ldots,l$ 个平移，额外源权加入平移 0，其他坐标全部只要求落入 $V_j$。加权和模 $p_i^{b_i}$ 为
+$$
+ \frac{k}{k_i}\left[
+ \frac12(u_i-1)^{l-1}u_i^{N_i-l}
+ +(u_i-1)^l u_i^{N_i-1-l}\right]
+ =
+ \frac{k}{k_i}\frac{3u_i-2}{2}(u_i-1)^{l-1}u_i^{N_i-1-l}.
+$$
+除末尾的 $u_i$ 幂外均为 $p_i$ 单位。其他坐标必须小心选择，若也强迫它们取不同平移，则 $p_i\mid u_j-1$ 可能破坏见证。结合 $d=1$ 时已有上下界相等，得到 (A1)。
+
+若只有一个素数，取 $E_i=1$。如限制标签本身的循环跨度不超过 $w$，则将 (A1) 的 $d$ 换成 $\min(d,1+\lfloor(w+T-1)/M\rfloor)$ 即可。有效标签跨 $z$ 段至少需要 $zM-T+1$ 的跨度，而上述见证恰好达到所需跨度。多素数情形的 CRT 偏移一般不能给这个最短跨度结论。
+
+### A.5　独立复算入口
+
+下面用两个不同底素数检验 $N_1=4,N_2=5$，$e_1=e_2=1$，$b_1=2,b_2=3$。预期 $Q/Q_d$ 对 $d=1,2,3,4$ 依次为 $5^2 7^3,5\cdot7^2,7,1$。程序直接从两个伴随递推取得射影点，检验每个非零平移的两点计数，按实际顺序递推截距的模值，最后在全部 $h$ 个段号上统计见证标签。它独立于主稿的脚本，使用 Python 3.11 标准库。日长约 $5.42\times10^{18}$，未逐日枚举。其他标签的统一下界仍由上文证明。
+
+此例取较短的 $T=12\cdot5\cdot7^2$。A.3 中 $t_i\ge b_i$ 是充分条件，实际只需 $c_i+t_i\ge b_i$ 且 $c_i+t_i+f_i\ge a_i$，本例均满足。程序再直接检查 $2^M,3^T$ 的所需同余和整截距赋值。此时 $k9^T&lt;2^M-3^T$，活跃段的奇位总和与从段首零值算出的常数之差严格介于 0 和 $2^{1-T}$ 之间，而该常数分母整除 $2^{T-1}$，故实际奇位和非整。它的分母是奇数，日总和亦非整。
+
+```python
+from math import gcd, prod
+
+def support(p,N,c):
+    h=(p**N-1)//(p-1)
+    v=(1,)+(0,)*(N-1); seen=set(); V=set()
+    for t in range(h):
+        s=pow(next(x for x in v if x),-1,p)
+        seen.add(tuple(x*s%p for x in v))
+        if v[0]: V.add(t)
+        v=(*v[1:], sum(x*y for x,y in zip(v,c))%p)
+    assert len(seen)==h and not any(v[1:])
+    assert len(V)==p**(N-1)
+    assert all(sum((i+t)%h in V for i in V)==(p-1)*p**(N-2)
+               for t in range(1,h))
+    return h,V
+
+def val(x,p):
+    assert x
+    t=0
+    while x%p==0: x//=p; t+=1
+    return t
+
+data=[(5,4,(2,0,2,1)),(7,5,(1,0,0,0,3))]
+rows=[support(*row) for row in data]
+h=prod(H for H,V in rows)
+assert gcd(*[H for H,V in rows])==gcd(h,35)==1
+V=[j for j in range(h) if all(j%H in W for H,W in rows)]
+k=len(V); T=2940; K=k*T; M=K*14047; A=h*M
+assert k==125*2401 and M&gt;=2*T
+print(h,k,K,A)
+B=set(V)
+for (p,N,c),(H,W) in zip(data,rows):
+    a=3*N-5
+    R=p**(a+1)
+    D=(pow(2,A,R)-pow(3,K,R))%R
+    U=pow(2,M,R); Z=pow(3,T,R); F=0
+    for j in V:
+        F=(F*Z+pow(U,j,R))%R
+    F=F*(Z-pow(2,T,R))%R
+    assert (val(D,p),val(F,p))==(3*N-5,2*N-3)
+    assert pow(2,M,p**(N-2))==pow(3,T,p**(N-2))==1
+    e=(h//H)*pow(h//H,-1,H)
+    vals=[]
+    for r in range(2,N):
+        z=sum(1+2*(j in B) for j in range(h)
+              if all((j+t*e)%h in B for t in range(1,r+1)))
+        assert z==(k//len(W))*(3*p-2)*(p-1)**(r-1)*p**(N-1-r)
+        vals.append(val(z,p))
+    print(p,val(D,p),val(F,p),vals)
+```
+
+```text
+436956 300125 882367500 5415901947966510000
+5 7 5 [1, 0]
+7 10 7 [2, 1, 0]
+```
+
+
+* 原定理 6 的 $5$ 进提升、$F$ 的实际赋值、Gram 矩阵和见证读数核对相符。原式 (20) 的距离只约束标签之间。达到跨度下界的首两枚标签使观测相位为 1，权中多出的平移 0 与后续 $1,\ldots,l$ 恰好连续，系数 $13/2$ 为 5 处单位。原式 (25) 对奇、偶起始类都适用，补标签用差展开，消去起始类时的全体偏移只同时平移一次，不增加次数。
+
+### C.3　复算记录
+
+在 Python 3.11 保留断言执行主稿的四段代码。最低点检查得到 $521,124236,340,569,6$。原定理 3 的轨道数与表一致，剩余 $m=1,3$ 的实际候选给出 $158,0,0$。原定理 5 的必要整除比较共 5676 次，全部排除。原定理 6 的四个样本 $(v_5(D),v_5(F))$ 依次为 $(4,3),(5,4),(7,5),(10,7)$，见证计数赋值依次为 $[0],[1,0],[1,0],[2,1,0]$。这些是复算记录，统一结论另依赖上述推导。</p>
+<h2>Limitations</h2><p class="plain">恢复次数下界是按长度上限的最坏情形，不声称每个精确长度都实现。多素数任意指定因子构造不提供短字长上界；其 $Q_0&gt;1$，不是完全失察反例。局部实际日期分母及所有非指定素因子的排除均需使用真实截距，不可只检查模核。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery · rational cycles · tags</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-bidirectional-block-correlations-and-run-substitutions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-bidirectional-block-correlations-and-run-substitutions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-freiman-local-support-denominator-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-freiman-local-support-denominator-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-affine-block-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-affine-block-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-gap-integral-cycle-transition-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-gap-integral-cycle-transition-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9e5975fe69fe6d860b04dc19dc87bff279c32b3122096245eb3c2f6e482cbd61</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

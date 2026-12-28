@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotation-weighted eighth moments and polynomially shorter deep-drawdown windows · Esythium</title>
+<meta name="description" content="Current 在二次高度及次幂回撤下，沿 $N=q$ 的快捷日前缀，模数 $M\ge N^{16/9-o(1)}$ 即有有序碰撞数 $N^{1+o(1)}$，比此前 25/14 改进；同一上界可用于所列日期集及固定重置前后自然余数。由旋转权八阶矩和可容许固定幂缩短的窗口，额外只保留二次高度与固定重置模 3 熵上界 0.00014 时…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-rotation-weight-eighth-moment-16-over-9/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Rotation-weighted eighth moments and polynomially shorter deep-drawdown windows</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在二次高度及次幂回撤下，沿 $N=q$ 的快捷日前缀，模数 $M\ge N^{16/9-o(1)}$ 即有有序碰撞数 $N^{1+o(1)}$，比此前 25/14 改进；同一上界可用于所列日期集及固定重置前后自然余数。由旋转权八阶矩和可容许固定幂缩短的窗口，额外只保留二次高度与固定重置模 3 熵上界 0.00014 时，得到五组指定长度前缀和更深回撤；$N=q$ 上超过 562 倍的不交区间严格下指数大于 $1/40000$。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 轨道 $x_t=T^t(x_0)$，偶步除以 2、奇步取 $(3x+1)/2$，$m_t=\min_{v\ge t}x_v$，$\alpha=\lg3,p=\log_3 2$。全轨断言假定逃逸。$N$ 为快捷日前缀长度，$q$ 为 $p$ 的收敛分母；各具体前缀和高度、回撤条件按各命题。$g$ 为奇日间隔，$R$ 为固定真实重置的前置或后置自然余数，经验熵按相配前缀的每奇日计算。$J_N(D_*)$ 为前 N 日内满足 $x_i&gt;D_*x_j$ 的两两不交闭区间最大数。 沿用此前十二阶矩的有序差合并、时间权平方和及窗口熵引理；新增权矩使用分母大小和转动间距两项。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　原稿复核
+
+沿用原稿的频率 $m,n$、整数差 $Ml$、$L\le l&lt;2L$、$H=N^h$、$L=N^v$、$D=ML/H$、$a=h-\rho$、$P=N^{1+a}$ 等记号。下文以 $q$ 表示收敛分母，第一种结论取 $q=N$，窗口结论取 $N=\lfloor q^{1/\gamma}\rfloor$。
+
+1. **时间权平方和。** 单段长至多 $q$ 时，相位在模 1 下偏离公差 $-p$ 的转动至多 $O(q/H)$。$q$ 个转动点的间距至少 $1/(2q)$。对总共 $O(N/q)$ 个块，同一箱的长 $\delta$ 弧内计数至多 $O((N/q)(1+q\delta+q^2/H))$。在窗口并集里，这个块数要按单个固定箱计算，因为原覆盖的每段对该箱最多访问一次。局部计数分块不能把权本身也截开。展开频率平方和后，单位置对内层的贡献至多
+   $$
+   O((N/q)(U(1+q^2/H)+q\log(2U))).
+   $$
+   $U\ge q/16$ 时，这个式子除以 $N$ 由 $O((U/K)\log(2N))$ 控制，其中 $K=\min(q,H/q)$。外层只有 $O(B)$ 个非零日时另得因子 $B/N$。差分恒等式的符号和偏移正确，展开 $e(k\xi_i)-1$ 后，$j\ge1$ 阶除以 $A$ 的系数由 $C_0^j/j!$ 控制，因为 $A\ge U/H$，且展开只用于 $U&lt;H$。差分后的端点仍在原段内，在被删带的外端取零权即可。
+2. **平移与十二阶矩。** 曲线的自变量和因变量同加 $\tau_l=\log_3(l/L)$ 后，曲线误差完全不变。故相位是 $-(m+n)\tau_l$，必须在取绝对值前将 $l$ 求和。最后一组补齐用到原始非负主函数，这不要求补入项是实际差。原稿 (7) 的积频率需按半单位分段，避免圆周回绕；各段的分母间距估计和 $d_6$ 的次幂界均充分。低频即使按 $M$ 大于门槛处理，也只用了 $D\ge N^{v-a-o(1)}$。当 $h=\rho-o(1)$ 时取 $P\ge N$，这只改变次幂因子。
+3. **高频行列和。** $A\ge1/q$ 保证 $\sum\omega_k^2\ll(V+q)A$。中心外第 $j$ 个二倍带的行列和至多线性增长，能被三次分部积分吸收。用平方和时同时保留 $B/N$ 和 $1/B+U/H$ 是必要的。原稿 (10) 代 $v=a$ 后在 $k=h-\gamma$ 区段的两个斜率为 $0,1/2-1/(2r)$，在 $k=\gamma$ 区段分别增加 1。原稿表中首行最大指数为 $-2249/2240$，其余四行正好为 $-1$。$25/14$ 是按原稿无权矩计算的门槛。
+4. **经验极限。** 不可约窗口覆盖按左端严格排序后，右端也严格递增。若两不相邻窗口相交，则中间窗口可删，故奇、偶序号各自不交。窗口分配后的段数为 $O(N/(c_Nq))$，再按段内未来最小值切箱，段数最多再乘 $O(\log N)$。两端修剪总损失 $O(N/\log^3 N)$。固定字长的平移及按 $O(\log N)$ 字长剪边均只损失 $o(N)$。同一段中相邻奇日间隔有界，可直接由 $2^{g_j}=(3X_j+1)/X_{j+1}\le3D_*+1$ 核对。只在完整前缀上调用 $h(R\bmod3)=h(g\bmod2)$，再用混合熵凹性把 $\nu$ 的约束送回去，量词正确。固定重置余数碰撞的比较需在同商同模数组内进行，再以 Cauchy 合并各组。原稿已经采用这种分组。
+5. **严格下指数。** 允许 $c_N=N^{-o(1)}$ 时，$B_0$ 仍趋无穷。若 $J_N\le N^{1-\gamma+o(1)}$，令 $c_N=1/((1+qJ_N/N)\log N)$，则 $c_Nq\to\infty$、$c_Nq=o(N)$，且 $J_N\lceil c_Nq\rceil=o(N)$。按此块长划分前缀，包含未覆盖日期的完整块必须命中，两两不交的块数不能超过 $J_N$，矛盾。$J_N=0$ 若无限次发生，也由同一证明直接排除。从而原稿 (12) 的严格大于成立。
+
+已用 Python 3.11 复跑 `rd-check.py`。其对数下界用 $\ln3=2\operatorname{arctanh}(1/2)$ 和 $\ln2=2\operatorname{arctanh}(1/3)$ 的正项及余项，方向正确。后缀和偏序在终点权不减时保留最大值。4 个不同宽度的 306 步最大倍率取二进对数后除以 306，依次约为 $0.853205728,0.879452207,0.882913368,0.886811390$，各有理数比较均通过。
+
+## 2　带旋转权的短乘法和矩
+
+原稿 (8) 对 $|Z|$ 用无权矩。在 Hölder 的最后一项中保留旋转权，可以利用两个相互独立的间距事实。一个来自收敛分母，另一个来自约分后的有理数。
+
+**引理。** $q$ 为 $p$ 的收敛分母，$A\ge q^{-1}$，$\theta$ 任意，$I$ 是长不超过 $V$ 的连续整数区间，$V\ge q$。取固定整数 $r\ge1$，$X=L^r$，$L$ 为不超过 $N$ 的正整数。则
+$$
+ \boxed{\displaystyle
+ \sum_{k\in I}\frac{|Z(k)|^{2r}}{(1+\|kp-\theta\|/A)^2}
+ \ll_r N^{o(1)}
+ \left(1+\frac{V\sqrt{\min(1,A)}}{X}\right).}                   \tag{C1}
+$$
+式中 $Z(k)=L^{-1}\sum_{L\le l&lt;2L}e(-k\log_3(l/L))$，估计与 $I$ 的位置无关。
+
+**证明。** 先只求 $\|kp-\theta\|\le T$ 的项，其中 $A\le T\le1$，若 $A\ge1$ 就取 $T=1$。设
+$$
+ J=\max(1,\lfloor1/(4T)\rfloor),\qquad
+ K_J(x)=\left|\frac1J\sum_{0\le j&lt;J}e(jx)\right|^2 .
+$$
+在该弧上 $K_J(kp-\theta)\gg1$，其傅里叶系数只在 $|j|&lt;J$ 非零且至多 $1/J$。$J\asymp T^{-1}$，不同的 $j$ 之差小于 $q$。取区间中点 $k_0$，用
+$$
+ W(t)=\left(\frac{\sin(\pi t/4)}{\pi t/4}\right)^2
+$$
+在 $k$ 上作权 $W((k-k_0)/V)$，它在 $I$ 上有正常数下界。$W$ 的傅里叶变换支撑于 $[-1/4,1/4]$。因此
+$$
+ \left|\sum_{k\in\mathbb Z}W((k-k_0)/V)e(kz)\right|
+ \ll V\,\mathbf1_{\{\|z\|\le1/(4V)\}} .
+$$
+这由三角形傅里叶变换的周期化得到，原和绝对收敛。
+
+将 $Z^r$ 按整数积合并，积 $u$ 在 $[X,2^r X)$ 内，系数至多 $N^{o(1)}/X$。展开 $K_J|Z|^{2r}$，对 $k$ 求和后，弧内矩至多为
+$$
+ N^{o(1)}\frac V{J X^2}\cdot
+ \#\{(j,u,w): |j|&lt;J,\ X\le u,w&lt;2^r X,\
+              \|\log_3(u/w)-jp\|\le1/(4V)\}.                  \tag{C2}
+$$
+$\theta$ 只引入模长为 1 的系数。
+
+把 $u/w$ 约成互素的 $a/b$，按 $R\le b&lt;2R$ 分组，$R$ 为二次幂。每个分数对应 $O_r(X/R)$ 对 $(u,w)$。在此组内计数 $(j,a/b)$ 有两种上界。
+
+* 固定分数，$jp\bmod1$ 在这些 $j$ 上间距至少 $1/(2q)$，而检测弧长至多 $1/(2q)$，故至多有常数个 $j$。分数总数 $O_r(R^2)$。
+* 固定 $j$，因实数 $a/b$ 在固定紧区间 $[2^{-r},2^r]$ 内，条件把它限制在 $O_r(1)$ 个长 $O_r(1/V)$ 的区间。两个不同既约分数间距至少 $1/(4R^2)$，故所有 $j$ 合计至多 $O_r(J(1+R^2/V))$ 对。
+
+取两者的较小值，(C2) 中三元组总数至多
+$$
+ \ll_r\sum_{R\ll_r X,\ R\ {\rm dyadic}}
+ \frac XR\left(\min(R^2,J)+\frac{JR^2}{V}\right)
+ \ll_r X\sqrt J+\frac{JX^2}{V}.
+$$
+第一项在 $R\asymp\sqrt J$ 两侧按几何级数求和，即使 $X&lt;\sqrt J$ 也成立。这也覆盖了 $u=w$ 和有理比恰为 3 的幂。代回得弧内矩 $\ll N^{o(1)}(1+V\sqrt T/X)$。对 $T=\min(1,2^i A)$ 逐级放宽至 1，配以 $O(2^{-2i})$ 的权，求和得 (C1)。$\square$
+
+## 3　八阶矩给出 $16/9$
+
+沿用原稿大频带的 $A,\omega,Y=1+UD$，记 $\tau=1/(2r)$。在固定 $n$ 的一行上置 $k=m+n$，则 $\omega_m^2=(1+\|kp-np\|/A)^{-2}$。Hölder 给
+$$
+ \sum_m\omega_m^2|Z(m+n)|
+ \le\left(\sum_m\omega_m^2\right)^{1-\tau}
+     \left(\sum_m\omega_m^2 |Z(m+n)|^{2r}\right)^\tau .
+$$
+在 $|m+n|\le D_1Y$ 的中心区，用 $V\asymp D_1Y+q$ 及 (C1)，得
+$$
+ \ll N^{o(1)}
+ ((Y+q)A)^{1-\tau}
+ \left(1+\frac{(Y+q)\sqrt A}{L^r}\right)^\tau .                 \tag{C3}
+$$
+列和固定 $m$ 时取 $\theta=mp$ 即可。外部二倍带放大尺度后右端至多线性增长，仍由曲线积分的额外衰减控制。故乘上 $Y^{-1/2}$ 即可计入所有带上的积分。这里的 $D_1=N^{o(1)}$ 可选为至少 1。
+
+对单段，$q=N$，$A=1/B+U/H$，$A_0=1/N+U/H$。平方和的 $B/N$ 可吸收更大的 $A$，因为 $A\le (N/B)A_0$，且
+$$
+ (B/N)A^{1-\tau}(1+C\sqrt A)^\tau
+ \le (B/N)^{\tau/2} A_0^{1-\tau}(1+C\sqrt{A_0})^\tau
+ \quad(C\ge0).
+$$
+对窗口并集则直接用 $A_0=q^{-1}+U/H$，差别为次幂因子。原稿 (9) 因此改成
+$$
+ N^{o(1)}\frac{L}{K}\frac U P(1+U/P)^{-6}
+ \frac{[(Y+q)A_0]^{1-\tau}}{\sqrt Y}
+ \left(1+\frac{(Y+q)\sqrt{A_0}}{L^r}\right)^\tau .              \tag{C4}
+$$
+随 $U$ 增大，除快速衰减外各因子在将 $U$ 与 $1/\sqrt Y$ 合并后均非降，且增长速度至多固定三次幂。以 $U=P$ 的值计全部频带，另付次幂损失。此时 $Y\ge N^{1+v-o(1)}$，$Y\le PN^{o(1)}$。写
+$$
+ k_*=\min(\gamma,h-\gamma),\qquad b_*=\min(\gamma,\rho-1),
+$$
+则 $K=N^{k_*+o(1)}$，$A_0=N^{-b_*+o(1)}$，(C4) 的上指数为
+$$
+ E_*=v-k_*-(1-\tau)b_*+(\tfrac12-\tau)(1+a)
+             +\tau(1+a-rv-b_*/2)_+.                          \tag{C5}
+$$
+这里沿用 $h\ge\rho-o(1)$ 的约定。当 $a$ 略小于零时按零处理，误差计入 $o(1)$。关于 $v$ 的斜率为 $1$ 或 $1/2$，可取 $v=a$。代入后关于 $h$ 的斜率与原稿相同，均非负，故只检验 $h=2$。
+
+现取 $q=N,\ \rho=16/9,\ r=4$。在 $h=2$ 时，$a=2/9,\ k_*=1,\ b_*=7/9$，末项的正部内为 $1-3a-b_*/2=-1/18$，故
+$$
+ E_*=\frac29-1-\frac78\frac79+\frac38\frac{11}9=-1 .
+$$
+小频带旧估计仍成立，因为 $7/2-2\rho=-1/18&lt;0$。由此得到 $N^{1+o(1)}$ 的碰撞上界。固定重置余数及经验熵证明沿用原稿第 5 节。这里只是改进可证门槛，没有证明其最优。
+
+## 4　窗口可以再短一个固定幂
+
+先取任何满足 $\rho&gt;7/4$，且 $h=2,v=2-\rho$ 时 (C5) 至多为 $-1$ 的下表参数。任取固定 $0&lt;\delta&lt;\gamma$，将原稿的最短窗口改取
+$$
+ c_N q,\qquad 0&lt;c_N\le1,\qquad c_N=N^{-\delta+o(1)}.
+$$
+令
+$$
+ \epsilon=\begin{cases}
+ 2\delta,&amp;\gamma-\delta\ge\rho-1,\\
+ 4\delta,&amp;\gamma-\delta&lt;\rho-1 .
+ \end{cases}
+$$
+对模数 $M\ge N^{\rho+\epsilon-o(1)}$，保留集 $\mathcal S&#x27;$ 的碰撞上界仍为 $N^{1+o(1)}$，而 $|\mathcal S\setminus\mathcal S&#x27;|=o(N)$。
+
+**证明。** 继续取 $B_0=\lfloor c_Nq/(\log N)^4\rfloor$，原来的端点修剪损失计算不变。每一箱的短块数改为 $N^{1-\gamma+\delta+o(1)}$，故相位平方和最坏多付 $N^{\delta+o(1)}$。权导数的界使 $A$ 改成 $N^{-\gamma+\delta+o(1)}+U/H$。分母仍用原来的 $q$，所以带权矩和行列和无额外损失。
+
+曲线平滑参数仍取 $P=N^{1+h-\rho}$，**其中用原 $\rho$**。由于 $M$ 已增大，非对角碰撞迫使 $h\ge\rho+\epsilon-o(1)$ 且 $v\le a-\epsilon+o(1)$，从而 $L/P\le N^{-1-\epsilon+o(1)}$。小频带逐点分部求和现在给
+$$
+ \sum_{|j|\le \min(4U,q/2)}|F_j|
+ \ll N^{o(1)}(N^\delta+qU/H).
+$$
+其平方配上 $(1+UD)^{-1/2}$ 至多
+$$
+ N^{o(1)}\left(N^{2\delta}+\frac{q^{7/2}}{H^2\sqrt D}\right).
+$$
+第二项仍为 $O(1)$，第一项由 $L/P$ 的新增节省吸收。
+
+大频带中 $Y(P)\ge N^{1+v+\epsilon-o(1)}$，(C5) 只需加 $\delta$ 的平方和损失、将 $b_*$ 换为 $\min(\gamma-\delta,\rho-1)$ 并取 $v\le a-\epsilon+o(1)$。若 $b_*$ 不变，则 $v$ 缩短带来至少 $\epsilon/2=\delta$ 的节省。若它变小，新增代价至多 $(1-\tau/2)\delta$，而 $\epsilon/2=2\delta$ 足够。故上指数仍至多 $-1+o(1)$。$\square$
+
+保留集内的间隔字长改为 $\lceil(\rho+\epsilon)\lg N/\alpha\rceil$，边界损失是 $N^{1-\gamma+\delta+o(1)}=o(N)$。原稿 (11) 相应变为
+$$
+ \limsup\frac{|\mathcal S|}{N}
+ \le\min\left(1,\frac{h(R\bmod3)}{\alpha/(\rho+\epsilon)-b}\right)
+ \quad\text{当分母为正时}.                                      \tag{C6}
+$$
+此式沿指定的收敛子列使用。若全部极限的 $h(R\bmod3)$ 不超过严格小于分母的同一常数，则
+$$
+ \boxed{\displaystyle
+   \liminf\frac{\log J_N((3/2)2^W)}{\log N}&gt;1-\gamma+\delta .}     \tag{C7}
+$$
+确实若沿更细子列 $J_N\le N^{1-\gamma+\delta+o(1)}$，在该子列取
+$$
+ c_N=\frac{N^{-\delta}}{(1+N^{-\delta}qJ_N/N)\log N}.
+$$
+此时 $c_N=N^{-\delta+o(1)}$，且 $c_NqJ_N=o(N)$。完整块计数与 (C6) 冲突。这里允许窗口长度取决于实际前缀的 $J_N$，证明对所有满足所列大小条件的日期集一致。
+
+下表各行均满足 $\alpha/(\rho+\epsilon)-b&gt;0.00014$。$\gamma$ 决定前缀 $N=\lfloor q^{1/\gamma}\rfloor$，$q$ 仍为收敛分母。最后一列给出 (C7) 中严格超过的下指数。
+
+|$\gamma$|$\rho$|$r$|$W$|$b$|$\delta$|下指数门槛|
+|---:|---:|---:|---:|---:|---:|---:|
+|$843/1000$|$13/7$|5|7.15|$93/109$|$1/25000$|$157/1000+1/25000$|
+|$19/20$|$9/5$|4|8|0.8795|$1/1200$|$1/20+1/1200$|
+|$29/30$|$242/135$|4|8.125|0.88292|$1/1000$|$1/30+1/1000$|
+|$197/200$|$803/450$|4|8.25|0.88682|$1/1000$|$3/200+1/1000$|
+|$499/500$|$667/375$|4|8.5|0.89024|$1/1600$|$1/500+1/1600$|
+|1|$16/9$|4|8.55|0.89137|$1/40000$|$1/40000$|
+
+前四个宽度沿用原稿的正向整数证书。后两个宽度分别给出 $D_*&gt;543$ 和 $D_*&gt;562$。计算时取 $n=612$，按《rt-strip-audit》第 2 节在不同相位间平均。具体说，令 $R_n(\phi)$ 为第 $n$ 步给定层奇偶路径后末端总权除以起点权的最大倍率，最大化只在同一开格内进行。层日历确定整块经过的各开格，且仅有线性多种日历。给定这些资料及间隔奇偶，另给一位即可确定全部层奇偶。各块首相位均匀，权可沿共同端点相接，故
+$$
+ h_\nu(g)-h_\nu(g\bmod2)
+ \le n^{-1}\int_0^1\lg R_n(\phi)\,d\phi
+ \le n^{-1}\lg\int_0^1R_n(\phi)\,d\phi .
+$$
+最后的积分是 $\alpha$ 的一次式，以 $1.584962$ 和 $1.584963$ 的端点代入取较大者。相应上界约为 $0.890229056$ 和 $0.891359579$。下节按整数作比较。
+
+
+## 1　独立核查
+
+**结论。** (C1)–(C7)、$16/9$ 和 562 倍的严格下指数都通过。后文以另一种能量证明独立得到并行稿 带频率权的短乘法和研究 的乘积界，再加强短窗口与回撤指数。核查要点如下。
+
+* $J=\max(1,\lfloor1/(4T)\rfloor)$ 使三角核各 Fourier 系数至多 $1/J$，且弧上有绝对常数下界。$J&gt;1$ 时 $2(J-1)&lt;q$，故任何长 $1/(2V)$ 的弧只含 $O(1)$ 个 $jp\bmod1$。$J=1$ 时只有一个。位置任意的整数区间由实平移的平方 sinc 覆盖，取离散 Fourier 和时相位随区间中心变、支撑宽度不变，足以推出 (C2)。把有理比约分后再分母分层十分必要，原始整数积对不是一一对应。
+* 固定 $R\le b&lt;2R$，相应的 $a$ 也是 $\asymp_r R$，而 $u/w=a/b$ 的整数提升数 $\ll_r X/R$。每个 $j$ 的实轴检测区间只有 $O_r(1)$ 个，故两种上界 $\ll R^2$ 和 $\ll J(1+R^2/V)$ 都可用。小 $R$ 累计 $X\sqrt J$，大 $R$ 同阶并另有 $JX^2/V$。$T$ 分层时 $2^{-2i}$ 足够支付所有增长幂。$A\ge1$ 则直接取 $T=1$。
+* 行列不必同时固定。固定一轴时另一轴的平方权恰为条件中的平移旋转权。对单段须保留 $B/N$，(C4) 对其吸收的指数余量 $\tau/2$ 正确。$Y(P)\ge N^{1+v-o(1)}$ 只作下界，借此将 $Y+q$ 换成 $Y N^{o(1)}$ 后，剩余关于 $Y$ 的幂均非负，才可用 $Y\le PN^{o(1)}$。$\rho=16/9$ 的末项括号为 $-1/18$，三项之和确为 $-1$。小频率最坏余量同样为 $-1/18$。
+* 变长窗口的短块数只增加 $N^\delta$ 倍。将 $c_N$ 取为依赖 $J_N$ 的值仍然合法，必须把覆盖、箱数和剪边的误差对这批 $c_N$ 同时控制。原稿用原 $\rho$ 定平滑参数，新增的 $\epsilon$ 缩短了 $v$ 的范围，增益至少 $\epsilon/2$；小频零模的 $N^{2\delta}$ 也被 $\epsilon\ge2\delta$ 吸收。若实际模数要求超过高度上界，非对角本来就空。熵凹性只在完整前缀上联用固定重置恒等式。严格下指数的反设要允许再抽子列，原 (C7) 的选取正好做到这一点。
+* 重新在本地 Python 3.11 运行 有限相位平均核验程序 的两项相位平均，沿用 rd-check 的日历和单步正算子，独立累加准确长度及整数权。$W=8.5,8.55$ 的上界约为 $0.89022905534,0.89135957886$，均严格小于所用的 $0.89024,0.89137$。最末档 $(3/2)2^{171/20}&gt;562$；取 $\gamma=1,\delta=1/40000,\epsilon=2\delta$ 时 $1.584962/(16/9+\epsilon)-0.89137&gt;0.00014$。脚本的整数幂比较可按单向保留 160 位有效数核验，另曾直接运行大整数全幂比较。有限证书不独立证明极限熵或轨道条件。
+
+复算附录。先将 U1 公开记录的整数程序保存为 rd-check.py。以下第一段为八阶矩及 612 步相位平均证书，第二段为独立整数核验。
+
+```python
+from runpy import run_path
+globals().update(run_path(&#x27;rd-check.py&#x27;))
+def averaged(p,q,n):
+    f=p%q
+    def cmp(P,R):
+        u,i=P;v,j=R
+        if i==j: return u-v
+        if i&lt;j: return -cmp(R,P)
+        return 1 if u-v&gt;floor_alpha((i-j)*q) else -1
+    cuts=[]
+    for j in range(n+1):
+        for t in {0,f}:
+            k=0 if j==t==0 else 1+(floor_alpha(j*q)-t)//q
+            cuts.append((q*k+t,j))
+    cuts.sort(key=cmp_to_key(cmp)); cuts.append((q,0))
+    U=V=0
+    for c,(hs,ds) in enumerate(phase_cells(p,q,n)):
+        h=hs[0]
+        S=tuple(tuple((BASE//WEIGHTS[i])*int(j&lt;=i)
+                    for j in range(h)) for i in range(h))
+        for d,size in zip(ds,hs[1:]): S=advance(S,d,size)
+        r=max(terminal(x,WEIGHTS) for x in S)
+        u,i=cuts[c];v,j=cuts[c+1]
+        U+=(v-u)*r; V+=(i-j)*r
+    assert c+2==len(cuts)
+    assert floor_alpha(10**6)==1584962
+    T=max(U*10**6+V*q*a for a in (1584962,1584963))
+    L=10**6*q*BASE
+    advance.cache_clear()
+
+    return T,L
+
+Q=Fraction
+alpha=Q(1584962,10**6)
+rows=[
+    (Q(843,1000),Q(13,7),5,Q(93,109),25000),
+    (Q(19,20),Q(9,5),4,Q(8795,10000),1200),
+    (Q(29,30),Q(242,135),4,Q(88292,10**5),1000),
+    (Q(197,200),Q(803,450),4,Q(88682,10**5),1000),
+    (Q(499,500),Q(667,375),4,Q(89024,10**5),1600),
+    (Q(1),Q(16,9),4,Q(89137,10**5),40000)]
+for g,rho,r,b,d in rows:
+    a=2-rho
+    t=Q(1,2*r)
+    b0=min(g,rho-1)
+    E=a-g-(1-t)*b0+(Q(1,2)-t)*(1+a)+t*max(0,1+a-r*a-b0/2)
+    assert E&lt;=-1
+    eps=Q(2 if g-Q(1,d)&gt;=rho-1 else 4,d)
+    margin=alpha/(rho+eps)-b
+    assert margin&gt;Q(14,10**5)
+    print(g,rho,&#x27;E&#x27;,E,&#x27;eps&#x27;,eps,&#x27;gap &gt;&#x27;,float(margin),flush=True)
+for p,q,D,b in [(17,2,543,rows[4][3]),(171,20,562,rows[5][3])]:
+    n=612
+    T,L=averaged(p,q,n)
+    assert T**b.denominator &lt; L**b.denominator * (1&lt;&lt;(b.numerator*n))
+    assert 3**q * 2**(p-q)&gt;D**q
+    print(p,q,&#x27;OK&#x27;,flush=True)
+```
+
+```python
+&quot;&quot;&quot;Integer tests for the weighted collision estimate, no floating point certificates.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from functools import cmp_to_key
+from pathlib import Path
+from runpy import run_path
+from math import log2
+base=run_path(str(Path(__file__).with_name(&quot;rd-check.py&quot;)))
+floor_alpha=base[&quot;floor_alpha&quot;]
+weights,unit=base[&quot;WEIGHTS&quot;],base[&quot;BASE&quot;]
+step=base[&quot;advance&quot;]
+def avg(p,q,n=612):
+    assert p//q+(p%q!=0)&lt;=len(weights)
+    cells=[]
+    for j in range(n+1):
+        for e in (0,p%q) if p%q else (0,):
+            k=0 if j==e==0 else (floor_alpha(j*q)-e)//q+1
+            cells.append((e+q*k,j))
+    def cmp(a,b):
+        d=a[1]-b[1];v=a[0]-b[0]
+        if d==0:return v
+        if d&lt;0:return -cmp(b,a)
+        return 1 if v&gt;floor_alpha(q*d) else -1
+    cells.sort(key=cmp_to_key(cmp))
+    cells.append((q,0))
+    A=B=0
+    for c,(high,ds) in enumerate((base[&#x27;phase_cells&#x27;])(p,q,n)):
+        s=high[0]
+        states=tuple(tuple((unit//weights[i])*int(j&lt;=i) for j in range(s)) for i in range(s))
+        for d,h in zip(ds,high[1:]):
+            states=step(states,d,h)
+        m=max((base[&#x27;terminal&#x27;])(x,weights) for x in states)
+        a,i=cells[c];b,j=cells[c+1]
+        A+=(b-a)*m; B+=(i-j)*m
+    assert len(cells)==c+2
+    step.cache_clear()
+    R=10**6
+    assert floor_alpha(R)==1584962
+    T=max(A*R+B*q*t for t in (1584962,1584963))
+    M=R*q*unit
+    return T,M
+def check_avg(p,q,D,b,n=612):
+    T,M=avg(p,q,n)
+    print(p,q,D,&quot;entropy approx.&quot;,(log2(T)-log2(M))/n,flush=True)
+    # Certified comparison via 160-bit one-sided mantissas.
+    def power(x,ex,up):
+        if not ex:return 1,0
+        a,j=power(x,ex//2,up)
+        y=a*a*(x if ex%2 else 1)
+        shift=max(0,y.bit_length()-160)
+        return (y+up*((1&lt;&lt;shift)-1))&gt;&gt;shift,2*j+shift
+    a,j=power(T,b.denominator,1); c,k=power(M,b.denominator,0)
+    k+=n*b.numerator
+    assert (a&lt;&lt;max(0,j-k))&lt;(c&lt;&lt;max(0,k-j))
+    assert 3**q*2**(p-q)&gt;D**q
+if __name__==&#x27;__main__&#x27;:
+    check_avg(17,2,543,Q(&#x27;0.89024&#x27;))
+    check_avg(171,20,562,Q(&#x27;0.89137&#x27;))
+```</p>
+<h2>Limitations</h2><p class="plain">16/9 的碰撞结论沿全体收敛分母，不等于对任意前缀。深回撤必需额外低熵假设，适用于各自对应子列。有限向量证书不验证解析渐近步骤。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · entropy · return bounds · weighted moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-grouped-moment-hard-endpoint-growth-collisions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-grouped-moment-hard-endpoint-growth-collisions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-hard-endpoint-collision-and-384-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-hard-endpoint-collision-and-384-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-averaged-deep-drawdown-423/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-averaged-deep-drawdown-423/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-summed-difference-twelfth-moment-collisions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-summed-difference-twelfth-moment-collisions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-phase-square-sum-drawdown/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-phase-square-sum-drawdown/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:46:27Z">2026-12-28T01:46:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1a542c0cfa12eb769917ad449d9e9fa6bc0ed60342b2008a8c5bb241a99a8c6c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
