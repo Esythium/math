@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-Point Optimal Damping and Infinite Support Switches below the Second Breakpoint · Esythium</title>
+<meta name="description" content="Current 第二断点左充分小邻域，唯一最优时间概率恰三点 0,s,t，频率概率为两低一高或两低两高，无穷交替。给出显式振荡系数、三点驻值及全半轴证明、解析支和切换位置渐近；四频率区间长度比例 .16044 至 .16067，二阶导数非零跳幅极限 .3555 至 .3676，独立有理常数包络。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-second-breakpoint-three-point-saddle-infinite-switches/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Three-Point Optimal Damping and Infinite Support Switches below the Second Breakpoint</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">第二断点左充分小邻域，唯一最优时间概率恰三点 0,s,t，频率概率为两低一高或两低两高，无穷交替。给出显式振荡系数、三点驻值及全半轴证明、解析支和切换位置渐近；四频率区间长度比例 .16044 至 .16067，二阶导数非零跳幅极限 .3555 至 .3676，独立有理常数包络。</p>
+<h2>Assumptions</h2><p class="plain">固定带宽概率阻尼博弈、时间半轴和频率半轴、零原子表示高斯极限。第二断点 b0 由前件精确证书规定；新增结论仅在 b&lt;b0 充分小的左邻域。</p>
+<h2>Basis and argument</h2><p class="plain"># 第二断点左侧的三点最优解与无穷次频率支撑变化
+
+独立审查 区间及振荡稿（以下称原稿）及 gb-cert.py，回查 临界带稿、固定带宽优化 和 高斯实现复核。原稿 (1)–(12) 和两项定理通过，证书运行一致。§1 专门记录核查，§2–9 是新增研究推导。新增的证明还需交叉复核。
+
+## 0　主要结论
+
+令
+$$
+ d(s)=1-\operatorname{sech}s,\qquad \phi(x)=1-\cos x,\qquad
+ r(s,\xi)=\frac{\phi(s\xi)}{d(s)},\qquad r(0,\xi)=\xi^2.
+$$
+考虑原稿 (1) 的概率博弈，时间概率取在 $[0,\infty)$，频率概率取在 $[b,\infty)$。两轴只写非负方向。记 $b_0$ 为原稿第二断点，$1.5724738&lt;b_0&lt;1.5724743$，$p_0,\tau_0,e_0,v_0,R_0$ 均为该点的原稿参数。
+
+**定理。** 存在 $\epsilon_0&gt;0$，使每个 $b_0-\epsilon_0&lt;b&lt;b_0$ 都有唯一的时间、频率最优概率。时间概率恰有三个支撑点
+$$
+                   0,\quad s,\quad t,\qquad 0&lt;s&lt;t.
+$$
+频率概率的支撑包含 $b,v$，以及一枚或两枚形如 $2\pi/s+w_i$ 的高频。这里 $s\to0,\ t\to\tau_0,\ v\to v_0$，$w_i$ 有界。所有更远的整周回返均有严格余量。§6 给出求解最优值的有限解析方程。
+
+在该左邻域，三枚与四枚频率的区间交替无穷多次。记
+$$
+       \rho=\frac{\sigma}{2a_*}&gt;0,\qquad
+       \Delta=\frac{c p_0}{4a_*}(\pi-z_\pi)&gt;0
+$$
+其中 $\sigma,a_*,c$ 来自原稿 §6，$z_\pi$ 由本文 §2 唯一确定。对每个充分大整数 $n$ 有两处分界 $b_n^-&lt;b_n^+$，满足
+$$
+ \boxed{\quad b_0-b_n^\pm=
+     \frac{\tau_0^2}
+      {\rho\big(n+\tfrac12\ \pm\Delta/(2\pi)\big)^2}+O(n^{-4}).\quad}
+ \tag{L1}
+$$
+四频率只出现在 $(b_n^-,b_n^+)$ 内。边界上有第四个等高点，但该点的最优权恰为零。四频率区间在 $b_0$ 左邻域的渐近长度比例为 $\Delta/\pi$，在 $0.16044$ 至 $0.16067$ 之间。
+
+$R(b)$ 在每段内部实解析，邻域上为 $C^{1,1}$，在所有 $b_n^\pm$ 处二阶导数均有非零跳跃，跳幅绝对值趋向同一个正常数。由独立区间计算，该常数在 $0.3555$ 至 $0.3676$ 之间。此处给的是**充分靠近断点**的局部定理，未给 $\epsilon_0$ 的数值，也未求完其余窄带。三点结论在有零原子的时间概率类中成立，转换到原绝对连续跳分布类仍是上确界。
+
+## 1　逐段核对原稿
+
+### 1.1　区间证书
+
+用 Python 3.11 执行原脚本，断言全部启用。$205$ 个标量格及 $919$ 个二维格的下界乘 $10^{10}$ 后向下取整，依次为
+$$
+    3741202,\quad916225,\quad3087929,\quad
+    22512958440,\quad947849679,\quad2039082 .
+$$
+两处 $\mathcal C$ 的括区与 $b=2$ 的全部输出逐项吻合。脚本的关键逻辑另核如下。
+
+* 固定分母 $10^{46}$ 的加减是精确端点操作。乘法按符号取端点，异号混合时查四个角，除法对不跨零区间取反向端点的倒数，包括负分母。下取整、负数的相反下取整分别提供向下、向上舍入。重复平方跨零时的下端可能偏低，只会放宽。$z$ 与 $q$ 的浮点初猜均由独立整数括区的严格变号重新检验。
+* $f_z=-(Z-X)(\cos z-\operatorname{sinc}z)/(2z)$，$f_X=(\operatorname{sinc}z-\operatorname{sinc}x)/2$，所以 (3) 的符号和倍数正确。$\cos z&gt;.80$ 可由 $2\pi-z&lt;0.624$ 及 $\cos t\ge1-t^2/2$ 得到。$Z\ge32,\ Z-X&gt;27$，$|\operatorname{sinc}z|\le1/5.66$，从而 $|Z_X|&lt;5$。
+* $C_n$ 的实部幂递推若上一项为 $a+2i\sqrt{tw}\,c$，下一项对应 $((t-w)a-4tw c,\ a+(t-w)c)$。实部的 $t$ 导数用 $n(a-2wc)$，含 $-t^n+wt^{n-1}$ 两项也一并求导。$B_n$ 的 $X$ 导数为 $q\,\partial_t C_n+ Z_X(n B_n-q X\partial_t C_n)/Z$，$q$ 导数为 $X\partial_t C_n$。求 $h$ 的导数时使用了 $a_1^*+h B_1^*=0$，截尾误差在除法前已外加。
+* 原稿 §5 的无穷尾足够。$t+w\le42$，实部幂的任一偏导以 $n(2n-1)(t+w)^{n-1}$ 控制，可对另一个变量的奇次幂实部或虚部用中值定理。补上另外两项后用 $3n^2(t+w)^{n-1}$。$a_n$ 中 $X^{n-3}$ 及其导数直接用 $X\le4.595$，不必除以可能为零的 $X$。$B_n$ 的两偏导只多付 $q+|Z_X|$ 或 $X$。乘不超过 $n$ 的求和权后，$10n^3 42^n/(2n)!$ 足够。对 $S,S&#x27;$ 的内层多项式按 $0\le u\le3$ 求和，用 $\sum_{r\le n-4}3^r\le3^{n-3}/2$，系数取 $n$、导数再取 $n$，即可落在 $8n^3 126^n/(2n)!$ 内。其余两条外段尾由 $3X(1+q)&lt;126$、$16(1+q)&lt;126$ 直接得到。两组尾分别从 29 项起按后项比小于 $1/2$ 控制。三角级数用 $2\cdot40^{33}/66!$ 控尾。
+* $24!/\binom{24}r=r!(24-r)!$ 为整数，所以 Bernstein 权的整数除法没有截丢。先对 $a_n,B_n$ 的下端各按正权合并，再用同一正 $h$ 的有利端点求下界合法。常数项用全和替换，余项在 0 正好消去，$|U&#x27;|+8|U(0)|$ 给 $18\cdot10^{-12}$ 的斜率误差。外段在 $W=3X$ 处必须保留 $-hB_2$，程序已含。
+* 相邻 $q$ 括区分离本身只验证了端点。真正保证覆盖的是在其凸包上 $E_q&lt;0,E_X&gt;0$。对每个内部 $X$，固定两端的真 $q$ 根，$E$ 取值分别为正和负，故有一条唯一解曲线。再沿它用 $\mathcal C_X-\mathcal C_qE_X/E_q&lt;0$。这个步骤不存在把离散采样当作全格的情况。
+
+### 1.2　驻值、上界及至多两个支撑点的最优性
+
+沿用原稿 §6 的 $W,V,F,H,P$。令 $g(Y,\xi)=r(\sqrt Y,\xi)$，平方位置用 $Y$ 表示。基点的原端块与频率块分别半负定、半正定。对 Hessian 零向量，用两块方程分别与自己的分量配对后相减，交叉项消失，迫使 $t,v$ 分量为零。$W_{pe}&gt;0$ 再消去其余分量，故四变量隐函数可用。加入 $Y$ 时，在基点确有
+$$
+       -V_{YY}/2=a_*\ \ge\ p_0 c&gt;0,\qquad
+           c=-F&#x27;&#x27;(0)/2 ,
+ \tag{L2}
+$$
+因为原端多出来的对角元为 $-2p_0 c$，频率端半正定，在消元公式里带负号。由 (5) 在 $u=0$ 展开并将 $u=Y/T$ 换回，$F&#x27;(0)=-2X^3\mathcal C/((1+k)T^2)$。故 $\sigma=-V_{bY}&gt;0$ 的符号正确。左侧的驻值位置 $y$ 与值 $\overline R$ 满足原稿 (7)。
+
+若至多两点均正，整周回返给下确界零。如果有零点质量，沿任何达到 $R_*(b)$ 或更高的候选子列，基点双频率给出集中，且不能只集中在零点，因为 $R_0&gt;b_0^2$。第二支撑在 $\tau_0$ 附近，零点质量趋于 $p_0\in(0,1)$。于是尾部由正的二次项统一控制。只剩两枚局部最小点，两值的 $p$ 导数分别严格负和正，沿等高曲线求驻值即为已核准的四条方程。这证实原稿关于两点限制最优值的结论。
+
+### 1.3　三次振荡
+
+原稿 (8)–(12) 的量词及余项成立。下界中，掺入零原子同时保持小组平均平方位置，故
+$$
+   \partial_\gamma V_\gamma
+      =p\big\{F(0)-F(U)+UF&#x27;(U)\big\}
+      =-(p_0 c+o(1))Y^2.
+$$
+这里 $U=Y/(1-\gamma)$，邻域内的频率仍有界。检验无界频率时，$p\gamma\xi^2$ 先把 $\sqrt U\xi$ 限制为有界，再由小点给距整周 $O(\sqrt U)$。整周编号不可为零，否则 $\xi$ 有界。$Y=y+\ell y^{3/2}$ 导出的相位移动为 $-\pi\tau_0\ell$，而 $U-Y=O(Y^2)$ 只改动 $o(1)$ 相位。
+
+上界中固定小邻域 $I,J$ 后，双点低频率测试先给 (10)。改用 $Y$ 的驻值频率权时，$F&#x27;(Y)$ 未必为零，消失的是以 $s^2-Y$ 乘此量的积分。$J$ 上真正的局部最大值位于 $t(b,Y)$。在 (12)，$\int_I (u-1)^2d\mu=O(Y)$，且 $\int_I(u-1)d\mu=0$。全半轴界 $|\operatorname{sinc}(\pi m\sqrt u)|\le |1-u|$ 给平方项，交叉项需要在 1 展开到一次，余项一致为 $O_m((u-1)^2)$，除以 $\sqrt Y$ 后积分仍为 $O(\sqrt Y)$。$\int_I s^2 A^2d\mu$ 由有界且依测度趋零的 $\sin^2(\pi m\sqrt u)$ 控制。故 (12) 的系数 $4\pi^2m^2$ 和 $p_0w^2$ 无遗漏。邻域外成本的常数可以依赖邻域，先取固定邻域的极限再缩小即可。下文将从有限维驻值及全轴鞍点另行得到同一三次项。
+
+## 2　先把原稿的振荡系数化为显式分段式
+
+以下凡不带变量的 $c,a_*,\sigma,\tau_0,p_0$ 都在 $b_0$ 处取值。置
+$$
+ B_0=\frac{1-p_0}{d(\tau_0)},\qquad
+ \lambda_0=\frac{p_0}{B_0\tau_0^2},\qquad
+ A_0=\frac{a_*}{\pi^2\tau_0^2}.
+$$
+$\lambda_0$ 正是原稿 §2 的 $-\operatorname{sinc}z/2$ 在断点的值。由 $5.66&lt;z&lt;2\pi$ 得 $0&lt;\lambda_0&lt;1/16$。$x=\sqrt{X_0}&gt;2\pi/3$，故
+$$
+       \frac{p_0\pi^2/\tau_0^2}{R_0}
+        =\frac{\lambda_0\pi^2}{\phi(x)+\lambda_0 X_0}&lt;\tfrac12 .
+ \tag{L3}
+$$
+
+### 2.1　只有第一整周有效
+
+对每个相位 $\alpha$，在原稿 (8) 的 $m=1$ 取 $w$ 使 $\alpha+\tau_0 w$ 为整周，$|w|\le\pi/\tau_0$。由 (L3)，此项给出的 $K$ 大于 $R_0/(8\pi^2)$。而 $m\ge2$ 全体至多为 $R_0/(16\pi^2)$。故**所有相位下都只需第一整周**。
+
+对 $\zeta\in[-\pi,\pi]$，令 $z_\zeta$ 为
+$$
+      \sin z+2\lambda_0(z-\zeta)=0,\qquad |z|&lt;\pi/2
+$$
+的唯一解，$\zeta=\pi$ 时记作 $z_\pi$。确有解，且在整个闭段上可向外实解析延拓，因为左端在两端点异号、关于 $z$ 严格递增。考虑
+$$
+ W_\zeta(w)=p_0 w^2+B_0\phi(\zeta+\tau_0 w).
+$$
+令 $z=\zeta+\tau_0 w$。这就是 $B_0\{\lambda_0(z-\zeta)^2+\phi(z)\}$。当 $0&lt;\zeta&lt;\pi$ 时，同一余弦值的所有 $z$ 中，距 $\zeta$ 最近者可唯一选在 $[0,\pi]$。在 $\zeta=0$ 最小点为 0。在 $\zeta=\pi$ 同时有关于 $\pi$ 反射的两个选择。由测试 $z=0$ 的代价 $\lambda_0\pi^2&lt;1$，极小点的折回角必小于 $\pi/2$，故只能取上式的 $z_\zeta$ 或端点的反射。负相位由偶性处理。于是原稿 (8) 的 $K$ 为
+$$
+ K(\zeta)=\frac{R_0-B_0\{\lambda_0(z_\zeta-\zeta)^2+\phi(z_\zeta)\}}{4\pi^2}
+                   \quad(-\pi\le\zeta\le\pi),
+ \tag{L4}
+$$
+再作周期延拓。最小位置的 $w$ 在开段上为 $w(\zeta)=(z_\zeta-\zeta)/\tau_0$。在 $\pi$ 处有两个，分别为 $-w_*,w_*$，其中此文局部记 $w_*=(\pi-z_\pi)/\tau_0&gt;0$。这个符号仅指回返偏移，不代表横向半宽。
+
+在 $(-\pi,\pi)$，
+$$
+ K&#x27;(\zeta)=\frac{p_0 w(\zeta)}{2\pi^2\tau_0},\qquad
+ K&#x27;&#x27;(\zeta)=-\frac{p_0}{2\pi^2\tau_0^2}
+           \frac{\cos z_\zeta}{\cos z_\zeta+2\lambda_0}&lt;0 .
+ \tag{L5}
+$$
+奇数倍 $\pi$ 处的导数由负跳到正。
+
+### 2.2　相位锁定的精确范围
+
+作变量替换 $\zeta=\alpha-\pi\tau_0\ell$，原稿 (8) 的 $D_*$ 为
+$$
+         D_*(\alpha)=\min_{\zeta\in\mathbb R}
+                     \{ A_0(\alpha-\zeta)^2+c K(\zeta)\}.
+ \tag{L6}
+$$
+由 (L2)、(L5)，每个光滑段的二阶导数 $2A_0+cK&#x27;&#x27;$ 有统一正下界，折点的一阶导数只向上跳。整个目标函数对 $\zeta$ 严格凸且两端趋于正无穷。因此极小点 $\zeta(\alpha)$ 唯一。它在奇数倍 $\pi$ 附近一段固定区间内保持不动，具体地，
+$$
+ \begin{aligned}
+ \zeta(\alpha)&amp;=\pi+2n\pi
+        &amp;&amp;\Longleftrightarrow\
+            |\alpha-\pi-2n\pi|\le \Delta,\qquad
+            \Delta=\frac{c p_0}{4a_*}(\pi-z_\pi),\\
+ \alpha&amp;=\zeta+\frac{c K&#x27;(\zeta)}{2A_0}
+        &amp;&amp;\text{在其余开段}.
+ \end{aligned}                                                       \tag{L7}
+$$
+第一行是左右导数夹住零，第二行的右端严格递增。由 (L2)，$0&lt;\Delta&lt;\pi/4$。$D_*$ 是 $C^1$ 且各段解析。第一行的开段上二阶导数为 $2A_0$，第二行则为
+$$
+                 \frac{c K&#x27;&#x27;(\zeta)}{1+c K&#x27;&#x27;(\zeta)/(2A_0)}&lt;0 .
+ \tag{L8}
+$$
+这些是振荡系数本身的性质。还须证明真实博弈的支撑也按这些相位切换，并控制余项的导数。仅靠原稿 (9) 的 $o(1)$ 尚不能求真实值的二阶导数。
+
+## 3　先求一个受限三点最大值
+
+令
+$$
+  h=\sqrt{y(b)},\qquad y(b)=\rho (b_0-b)+O((b_0-b)^2),
+  \qquad t_c=t(b,y(b)),\qquad \alpha=2\pi t_c/h .
+$$
+此处 $h$ 是小位置尺度，与原稿 §3 的 $h=k/X^3$ 无关。低频驻值的参数在本文记
+$$
+  (\widehat p,\widehat t,\widehat e,\widehat v)(b,Y)
+$$
+以便与真实三点参数区别，故 $t_c=\widehat t(b,h^2)$。$V(b,Y)$ 是原稿 §6 的低频驻值，$\overline R=V(b,h^2)$。
+
+先只取下列时间概率及其支付
+$$
+ \begin{aligned}
+ \mu&amp;=q_\circ\delta_0+(p-q_\circ)\delta_s+(1-p)\delta_t,\qquad s=\sqrt Y,\\
+ P(\xi)&amp;=q_\circ\xi^2+(p-q_\circ)g(Y,\xi)+(1-p)r(t,\xi),
+                \qquad g(U,\xi)=r(\sqrt U,\xi).
+ \end{aligned}                                                       \tag{L9}
+$$
+$p,t$ 先局限在 $p_0,\tau_0$ 的小固定闭邻域，$p$ 的邻域包含于 $(0,1)$。另取 $0\le q_\circ\le p,\ 0\le Y\le\epsilon$，小位置与大位置的邻域分离。对于每个固定 $b$，$\inf_{\xi\ge b}P(\xi)$ 是这些参数的上半连续函数，因为是连续函数族的下确界。因此在该紧盒上有最大值 $M$。
+
+### 3.1　集中和内点性
+
+有
+$$
+                  \overline R-O(h^6)\le M\le R\le\overline R .
+ \tag{L10}
+$$
+下界由原稿 §7 的构造已可得，亦有更简单的版本。取 $Y=h^2$，$p,t$ 取该处低频驻值，$q_\circ=\kappa Y$，其中 $\kappa&gt;R_0/(4\pi^2)$ 固定。对有界频率，零质量造成的改动为 $O(Y^2)$，需重新调平 $b,v$ 两值。在固定 $q_\circ,Y$ 后对 $p,t,e,v$ 求同一四条低频驻值方程，隐函数定理给参数改动 $O(Y^2)$。加权值的一阶额外项为 $q_\circ\{F(0)-F(Y)\}=O(Y^3)$，因这里初始的 $F&#x27;(Y)=0$，参数改动只给 $O(Y^4)$。低频严格接触保证每个固定紧段上达到此值。若无界 $\xi$ 处有更小支付，$q_\circ\xi^2$ 和小点的项分别给 $\xi\sqrt Y=O(1)$ 以及此量距整周 $O(\sqrt Y)$，所以沿子列 $\xi=2\pi m/\sqrt Y+O(1)$，$m\ge1$。仅零点一项的极限就大于 $R_0$，矛盾。
+
+对最大值的任一实现，由原稿 (10) 的低频测试，或直接用 $\overline R$ 的两处严格负曲率，
+$$
+ q_\circ h^4+(p-q_\circ)(Y-h^2)^2
+                   +(1-p)(t-t_c)^2=O(h^6).
+$$
+所以
+$$
+ q_\circ=O(h^2),\qquad Y=h^2+\ell h^3,\quad\ell=O(1),\qquad
+              t=t_c+O(h^3).
+ \tag{L11}
+$$
+沿任一收敛子列由低频率 $b_0,v_0$ 两条约束得 $p\to p_0$。因而 $p,t,Y$ 最终为内点，$q_\circ&lt;p$。$q_\circ=0$ 时只有两个正支撑点，整周逼近使下确界为零，与 (L10) 矛盾。因此 $q_\circ&gt;0$，最大值出现在全部四变量的内点。
+
+### 3.2　活跃频率只有两低一高或两低两高的可能
+
+称达到 $M$ 的频率为接触频率。考察 $b\uparrow b_0$ 的任意子列。若 $\xi$ 有界，由基点严格性，只有 $b$ 和邻近 $v_0$ 的唯一局部极小点 $v$ 可能接触。前者用 $P&#x27;(b_0)&gt;0$，后者用 $P&#x27;&#x27;(v_0)&gt;0$。此处导数取基点的支付。未断言这两者已经都取等。
+
+令 $\kappa=q_\circ/Y$。在 $\xi=2\pi/s+w$ 处选 $|w|\le\pi/t$ 使 $t\xi$ 为整周。此处 $g(Y,\xi)=w^2+O(Y)$，$q_\circ\xi^2=4\pi^2\kappa+o(1)$，故
+$$
+ \liminf\kappa\ \ge\
+      \frac{R_0-p_0\pi^2/\tau_0^2}{4\pi^2}&gt;\frac{R_0}{8\pi^2}.
+ \tag{L12}
+$$
+若接触频率无界，仍有 $\xi=2\pi m/s+w$，$m\ge1$ 有界，$w$ 有界。由 (L12)，$m\ge2$ 时零点一项已经严格超出要求。因此 $m=1$。
+
+再抽子列使 $2\pi t/s\to\zeta$ 模 $2\pi$ 且 $\kappa$ 收敛。在每个有界 $w$ 段上，$P(2\pi/s+w)$ 连同前两阶 $w$ 导数收敛到
+$$
+               4\pi^2\lim\kappa+W_\zeta(w).
+$$
+若有远频率接触，极限的 $w$ 必是 §2.1 的全局最小点。这些点的二阶导数严格正，故每个小邻域内至多有一个真实接触点。由紧性，对所有充分靠近 $b_0$ 的 $b$，高频接触点至多两枚。两枚同时出现的子列必有 $\zeta=\pi$ 模 $2\pi$，且两个偏移极限分别为 $-w_*,w_*$。这一步防止把一枚极小点附近的两枚可能解误当作两个独立频率。
+
+## 4　由三点的驻值强制全局鞍点
+
+### 4.1　从有限接触集取得对偶概率
+
+固定这样一个 $b$ 及其受限最大点。因 $q_\circ&gt;0$，在最大点的小邻域内所有可能达到下确界的频率均在一个共同紧区间上。以 $(q_\circ,p,Y,t)$ 为四个坐标，接触频率梯度的凸包必含零。否则存在一个方向使所有接触项的一阶增加严格为正，紧集上的连续性和接触集外的固定间隔会使下确界也增加，矛盾。于是有一份支撑于这些接触点的概率，使平均梯度为零。
+
+把低频率权总和记作 $1-\gamma$，其内部权为 $1-e,e$。高频率 $\xi_i=2\pi/s+w_i$ 给质量 $\gamma_i$，总和 $\gamma=\sum_i\gamma_i$。允许先置未用的权为零。写
+$$
+ \begin{aligned}
+ H(z)&amp;=(1-\gamma)H_{\rm lo}(z)+\sum_i\gamma_i r(z,\xi_i),\\
+ H_{\rm lo}(z)&amp;=(1-e)r(z,b)+e r(z,v),\\
+ F(U)&amp;=H(\sqrt U),\qquad F_{\rm lo}(U)=H_{\rm lo}(\sqrt U).
+ \end{aligned}
+$$
+四个平均梯度为零，依次等价于
+$$
+        H(0)=H(s)=H(t)=M,\qquad F&#x27;(Y)=0,\qquad H&#x27;(t)=0 .
+ \tag{L13}
+$$
+取值为 $M$ 由时间概率和频率概率交换求和得到。$H(0)=M$ 先给 $\gamma=O(Y)$，因此可以定义低频内部权。由 $H(t)=M$，$e\to e_0$，因为 $r(\tau_0,b_0)\ne r(\tau_0,v_0)$。后二者之差是 $p_0(v_0^2-b_0^2)/(1-p_0)&gt;0$。故 $b,v$ 两处最终都带正权，均为接触点。
+
+### 4.2　新频率的质量
+
+在 $U=Y$，每个 $\xi_i=2\pi/s+w_i$ 都满足
+$$
+ \begin{aligned}
+ g(Y,\xi_i)&amp;=O(1),\\
+ \partial_U g(Y,\xi_i)&amp;=2\pi w_i Y^{-3/2}+O(Y^{-1}),\\
+ \xi_i^2&amp;=4\pi^2/Y+O(Y^{-1/2}).
+ \end{aligned}                                                       \tag{L14}
+$$
+第二行求导时须先固定 $\xi_i$，之后才代入 $2\pi/s+w_i$。由 $F&#x27;(Y)=0$ 得 $(1-\gamma)F_{\rm lo}&#x27;(Y)=O(\gamma Y^{-3/2})$。用 (L13) 第一条在低频部分展开，$F_{\rm lo}&#x27;&#x27;\to-2c$ 在趋零位置一致成立，故
+$$
+ 0=H(0)-H(s)
+      =-(c+o(1))Y^2+\frac{\gamma}{Y}\big(4\pi^2+O(\sqrt Y)\big).
+$$
+从而
+$$
+                    \boxed{\quad \gamma\sim \frac{cY^3}{4\pi^2} .\quad}
+ \tag{L15}
+$$
+特别至少有一枚高频率带正权，这个结论不能仅由低频等高推出。
+
+### 4.3　全半轴检验
+
+在每个固定 $0\le u\le K$ 上，由 (L14)–(L15)，
+$$
+ \begin{aligned}
+ \frac{M-H(\sqrt{Yu})}{Y^2}
+   &amp;\longrightarrow c\left((u-1)^2-
+                        \operatorname{sinc}^2(\pi\sqrt u)\right).
+ \end{aligned}                                                       \tag{L16}
+$$
+收敛包括前两阶 $u$ 导数。低频部分的线性项由 $F_{\rm lo}&#x27;(Y)=O(Y^{3/2})$ 消去至低阶。高频部分用
+$Yg(Yu,\xi_i)\to4\pi^2\operatorname{sinc}^2(\pi\sqrt u)$，去奇后是关于 $u,s,w_i$ 的解析函数。右端除 $0,1$ 外严格正，在 0 一阶导数为 $c(\pi^2/3-2)&gt;0$，在 1 二阶导数为 $3c/2&gt;0$。左边在两点精确为零且在 1 导数为零。因此整段不等式严格保持，只有两个指定接触点。
+
+上述严格性可直接检验。令 $x=\sqrt u$。在 $0&lt;x\le 2/3$，交错级数给
+$$
+ 0&lt;\operatorname{sinc}(\pi x)\le
+   1-\left(\frac{\pi^2}{6}-\frac{\pi^4 x^2}{120}\right)x^2
+   &lt;1-x^2 ,
+$$
+其中括号大于 $3/2-10/27&gt;1$。在 $x\ge2/3$ 且 $x\ne1$，由 $|\sin(\pi x)|\le\pi|x-1|$ 和 $x(1+x)&gt;1$，同得 $|\operatorname{sinc}(\pi x)|&lt;|1-x^2|$。这也给出 §1.3 用到的全半轴界。
+
+在 $KY\le U\le\epsilon$，固定小 $\epsilon$，由严格负曲率及 $F_{\rm lo}&#x27;(Y)=O(Y^{3/2})$，
+$$
+ (1-\gamma)\{F_{\rm lo}(Y)-F_{\rm lo}(U)\}
+                      \ge c_1 U^2 .
+$$
+这里 $K\ge2$，$Y$ 足够小，$c_1$ 可与 $K$ 无关。高频正项至多 $C\gamma/U\ll Y^3/U$。先放大固定 $K$ 再用前一段，即得这一段严格小于 $M$。
+
+在 $t$ 的固定小邻域，高频项的二阶导数为 $O(\gamma/Y)=O(Y^2)$，低频部分仍有严格负曲率，故由 (L13) 只有 $t$ 取等。其余紧段由基点严格间隔及远频权趋零处理。最后 $H(z)\le2/d(z)\to2&lt;R_0$ 给一致尾部。综上
+$$
+               H(z)\le M\ (z\ge0),\qquad
+                    H(z)=M\ \Longleftrightarrow\ z=0,s,t .
+ \tag{L17}
+$$
+对任意时间概率积分 (L17)，得 $R\le M$，而 (L9) 已给反向界。因此这个三点最大值是完整概率博弈的值。这一步无需预设全局最优概率具有有限支撑。
+
+### 4.4　唯一性
+
+任一最优时间概率必须支撑于 (L17) 的三点，且所有带正权的频率都付 $M$。用总质量、$b$ 处支付及任一带正权高频的支付即可唯一解出三点质量。将高频一行乘以 $Y$ 后，其极限为 $(4\pi^2,0,0)$，而 $b_0^2\ne r(\tau_0,b_0)$，所以矩阵可逆。
+
+任一对偶最优概率必须支撑于上述至多四个频率上，且满足 (L13)。只用总质量、$H(t)=M$ 和 $Y H(0)=YM$ 的三行，在一枚高频时已唯一。若有两枚高频，再用 $Y^{3/2} F&#x27;(Y)=0$ 的一行。末两行在低频两列的极限均为零，在高频两列的极限为
+$$
+               \begin{pmatrix}4\pi^2&amp;4\pi^2\\ -2\pi w_*&amp;2\pi w_*\end{pmatrix}.
+$$
+前两行的低频子式非零。由子列紧性，此矩阵最终一致可逆。即使其中一枚高频权恰为零，该结论也适用。
+
+## 5　真实最优参数的相位极限
+
+由 §4，低频必有 $P(v)=P(b),\ P&#x27;(v)=0$，且 $H(s)=H(t),\ H&#x27;(t)=0$。把这四式与固定 $b,Y$ 的低频驻值方程比较。前两式的零点修正 $q_\circ(\xi^2-g(Y,\xi))$ 及其频率导数为 $O(Y^2)$。后两式的高频影响为 $O(Y^3)$ 和 $O(Y^{5/2})$，分别用 (L14) 和 $t$ 远离零。四条低频方程关于 $p,t,e,v$ 的 Jacobian 可逆，因为在基点它是原稿 Hessian 的行重排及乘非零常数。故
+$$
+     (p,t,e,v)=(\widehat p,\widehat t,\widehat e,\widehat v)(b,Y)
+                         +O(h^4).
+ \tag{L18}
+$$
+写 $G_i=\gamma_i/Y^3$。任何子列可以再抽取，使 $\alpha$ 模 $2\pi$，以及 $\ell,\kappa,G_i,w_i$ 都收敛。下文极限关系中沿用相同字母表示极限。由 (L11)，
+$$
+       2\pi t/s=\alpha-\pi\tau_0\ell+o(1),\qquad
+                   \zeta=\alpha-\pi\tau_0\ell .
+$$
+(L12) 后的极小点讨论及高频必须出现给出 $\kappa=K(\zeta)$。由 (L15)，$\sum_i G_i=c/(4\pi^2)$。此外
+$$
+ F_{\rm lo}&#x27;(Y)
+    =\frac{V_Y(b,Y)}{\widehat p(b,Y)}+O(h^4)
+    =-\frac{2a_*}{p_0}\ell h^3+o(h^3).
+$$
+由 $F&#x27;(Y)=0$ 及 (L14)，得到
+$$
+       \ell=\frac{c p_0}{4\pi a_*}\sum_i \omega_i w_i,\qquad
+       \omega_i=4\pi^2 G_i/c,\qquad\sum_i\omega_i=1 .
+ \tag{L19}
+$$
+每个 $w_i$ 是 $W_\zeta$ 的最小点。若只有一个最小点，则由 (L5)，(L19) 正是 (L6) 的驻值方程。若有两个，(L19) 给出的正是左右导数夹住零的条件。由严格凸性，任意子列的极限都满足 (L7)，因此这些极限随相位唯一确定。特别在 $|\alpha-\pi-2n\pi|&lt;\Delta$ 内，
+$$
+    \ell=\frac{\alpha-\pi-2n\pi}{\pi\tau_0},\qquad
+    \omega_\pm=\tfrac12\left(1\pm
+                 \frac{\alpha-\pi-2n\pi}{\Delta}\right),
+        \qquad w_\pm=\pm w_* .
+ \tag{L20}
+$$
+两个高频都需正权。若相位离该闭区间有固定余量，极限最小点只有一个，实际高频接触也最终只有一枚。这里只是离边界有固定余量的结论。
+
+从 (L18) 还能直接核准原稿 (9)。用低频权 $1-e,e$ 对 $P(b)=P(v)$ 求平均，得到
+$$
+       R=W_{\rm lo}+q_\circ\{F_{\rm lo}(0)-F_{\rm lo}(Y)\}.
+ \tag{L21}
+$$
+$W_{\rm lo}=p F_{\rm lo}(Y)+(1-p)H_{\rm lo}(t)$，其四个参数距驻值 $O(h^4)$，所以 $W_{\rm lo}=V(b,Y)+O(h^8)$。第二项为 $-c\kappa h^6+o(h^6)$。由 $V_Y(b,h^2)=0$ 给 $V(b,Y)=\overline R-a_*\ell^2 h^6+o(h^6)$。正是 (L6) 的极小值代价。这条推导通过 §4 的全轴鞍点处理所有概率，无须再用原稿 (12) 的方差估计。
+
+## 6　去除奇异相位，解出真实解析支
+
+仅凭极限不能决定过渡层中会不会有额外细分。这里把快速变化的相位作为独立实参数，再沿真实相位曲线取值。
+
+### 6.1　精确方程及其解析延拓
+
+由 $y&#x27;(b_0)=-\rho&lt;0$，可将 $b$ 写成 $h$ 的偶实解析函数 $b(h)$，其中 $y(b(h))=h^2$。令 $\alpha$ 暂为独立实数。置
+$$
+ \begin{gathered}
+ Y=h^2(1+h\ell),\qquad s=h\sqrt{1+h\ell},\qquad
+ q_\circ=\kappa Y,\qquad
+ \xi_i=2\pi/s+w_i,\qquad \gamma_i=G_i Y^3,\\
+ (p,t,e,v)=(\widehat p,\widehat t,\widehat e,\widehat v)(b,Y)+h^4 Z,
+                  \qquad Z\in\mathbb R^4 .
+ \end{gathered}                                                       \tag{L22}
+$$
+独立相位的唯一替换规则为
+$$
+ t\xi_i\ \longmapsto\
+ \alpha+2\pi\left(\frac{t}{s}-\frac{t_c}{h}\right)+t w_i
+ \quad\text{在三角函数内部}.
+ \tag{L23}
+$$
+该差在 $h=0$ 可去，因 $t-t_c=O(h^3)$ 和 $((1+h\ell)^{-1/2}-1)/h$ 解析。另有 $s\xi_i=2\pi+s w_i$。先按原变量求 $P&#x27;,H&#x27;,F&#x27;$，高频率、时间位置各在相应偏导中先固定，然后才代入 (L22)–(L23)。在真实相位 $\alpha=2\pi t_c/h$ 模 $2\pi$ 时，每一条替换都是恒等的。
+
+取高频枚数 $j=1$ 或 $2$，使用式组
+$$
+ \begin{array}{rl}
+ 0=&amp;h^{-4}\big(P(v)-P(b),\ P&#x27;(v),\ H(s)-H(t),\ H&#x27;(t)\big),\\
+ 0=&amp;h^{-4}(H(0)-H(s)),\qquad 0=h^{-3}F&#x27;(Y),\\
+ 0=&amp;P(\xi_i)-P(b),\qquad 0=P&#x27;(\xi_i),\qquad 1\le i\le j .
+ \end{array}                                                        \tag{L24}
+$$
+原定义见 (L9)、(L13) 前的 $H,F$，所有权以 (L22) 规定，不要求解析延拓中的 $G_i$ 非负。
+
+每个分量在 $h=0$ 都实解析。第一行中，低频基点精确满足方程，参数改动为 $h^4 Z$，零点支付修正及其频率导数都是 $O(h^4)$。高频项在 $H(s),H(t)$ 中为 $O(h^6)$，在 $H&#x27;(t)$ 中为 $O(h^5)$。第二行用 $F&#x27;_{\rm lo}(Y)=V_Y(b,Y)/\widehat p+O(h^4)=O(h^3)$。高频部分的 $Y g(0,\xi_i)$ 和 $Y^{3/2}\partial_U g(Y,\xi_i)$ 按 $s^2$ 与 $s^3$ 代入后均可去奇，由 (L14) 得其常数项。第三行中 $g(Y,\xi_i)=\phi(s w_i)/d(s)$，一阶频率导数为 $s\sin(s w_i)/d(s)$，均解析。以上各处的阶数也可直接由解析幂级数看出，不是假设远处振荡函数关于 $b$ 在 $b_0$ 解析。
+
+在 $h=0$，第一行关于 $Z$ 的系数矩阵就是可逆的四条低频方程 Jacobian。其余各行在 $h=0$ 不依赖 $Z$，分别为
+$$
+ \begin{aligned}
+      4\pi^2\sum_i G_i-c &amp;=0,\qquad
+      -2a_*\ell/p_0+2\pi\sum_iG_i w_i=0,\\
+      4\pi^2\kappa+W_\zeta(w_i)-R_0&amp;=0,\qquad
+      W_\zeta&#x27;(w_i)=0,\qquad
+      \zeta=\alpha-\pi\tau_0\ell .
+ \end{aligned}                                                       \tag{L25}
+$$
+
+### 6.2　每种支撑的 Jacobian
+
+一枚高频时，(L25) 给 $G=c/(4\pi^2)$，$\ell=C w$，$C=c p_0/(4\pi a_*)$。代入 $W_\zeta&#x27;(w)=0$，对 $w$ 的导数为
+$$
+       2p_0+B_0\tau_0^2(1-\pi C)
+                  \cos(\alpha-\pi\tau_0 Cw+\tau_0 w)&gt;0 .
+$$
+因为 $\pi C\le1/4$，而真实极小点及其足够小的延拓邻域内余弦均正。随后等高式唯一给出 $\kappa$。这些逐步消元证明 Jacobian 可逆。
+
+两枚高频时，先固定 $\ell$。$W_\zeta&#x27;&#x27;(w_i)&gt;0$，故各 $w_i$ 唯一邻近解出。两高频等高式相减后，对 $\ell$ 的导数为
+$$
+ -\pi\tau_0 B_0\{\sin(\zeta+\tau_0 w_+)-\sin(\zeta+\tau_0 w_-)\}
+                          \ne0
+$$
+因为在 $\zeta=\pi$ 两者分别为 $-\sin z_\pi,+\sin z_\pi$。随后解出 $\kappa$，再用前两条线性方程解 $G_\pm$，系数行列式因 $w_+\ne w_-$ 非零。**即使某一个 $G_i=0$，Jacobian 仍可逆**。此处不可先将 $P&#x27;(\xi_i)=0$ 乘以其频率质量，否则在边界会丢掉这一行。
+
+于是 (L24) 的两种系统都有唯一邻近实解析解，可在各自闭相位段上向外延拓一点。具体地，在一周期内对 (L7) 的开段及端点用有限多个隐函数邻域，交叠处由同一 $h=0$ 解的局部唯一性粘合。高频按 $w_-&lt;w_+$ 编号。每种解只在其有意义的邻域使用。由 (L11)、(L15)、(L18)，一切真实解的缩放参数均有界。沿任何子列，其极限必满足 (L25) 和 §5 的相位规则，第一行还唯一解出 $Z$ 的极限。因此小 $h$ 时没有其他未列入的真实分支。
+
+### 6.3　切换位置与未选频率的检验
+
+先看 $\alpha=\pi-\Delta$ 附近。两高频分支在 $h=0$ 由 (L20) 给
+$$
+       G_+(0,\alpha)=\frac{c}{8\pi^2}
+                    \left(1+\frac{\alpha-\pi}{\Delta}\right).
+$$
+其 $\alpha$ 导数严格正。故存在唯一解析 $\alpha_-(h)=\pi-\Delta+O(h)$ 使 $G_+=0$。小于该角时两高频解不合格。等角时删除零权高频，余下参数恰解单高频系统，因局部唯一性与单高频支完全一致。
+
+还需排除越过等角后仍选单高频的可能。在单高频支上，继续按 $P&#x27;(2\pi/s+w)=0$ 解出邻近 $+w_*$ 的另一极小点，导数正性保证该解解析。以其支付减 $P(b)$ 为差 $D_{\rm miss}$。在上述等角处差为零。$h=0$ 时这是两个局部最小值 $W_\zeta(w_+)-W_\zeta(w_-)$ 之差，其关于 $\alpha$ 的导数为
+$$
+       -2B_0\sin z_\pi\,\frac{d\zeta}{d\alpha}&lt;0,
+$$
+其中单高频支的 $\zeta&#x27;=(1+c K&#x27;&#x27;/(2A_0))^{-1}&gt;0$，用 (L5) 的左延拓。连续性保证小 $h$ 时这一导数仍严格负。因此超过 $\alpha_-(h)$，单高频支产生更低的未选支付，不能成为真实解。
+
+右端 $\pi+\Delta$ 同理，令 $G_-=0$ 得唯一解析 $\alpha_+(h)=\pi+\Delta+O(h)$。此时未选的负偏移极小值减正偏移极小值，导数符号相反。两边与 (L20) 的内部分类合并，真实两高频区域恰为
+$$
+                \alpha_-(h)+2n\pi&lt;\alpha&lt;\alpha_+(h)+2n\pi .
+ \tag{L26}
+$$
+等号处高频极小值虽有两枚接触，最优频率权只有一枚高频为正。这里利用了 §4 已先证实必存在真实全轴鞍点，因而每一角上排除其余解析支之后即可确定所选支。
+
+## 7　无穷次真实切换及导数跳幅
+
+$h\downarrow0$ 时 $b=b_0-h^2/\rho+O(h^4)$，
+$$
+      \alpha=\frac{2\pi\tau_0}{h}+O(h),\qquad
+      \frac{d\alpha}{dh}=-\frac{2\pi\tau_0}{h^2}+O(1).
+$$
+两条 $\alpha_\pm(h)$ 的导数有界，所以每个充分大的 $n$ 都各有一个交点。按 $b$ 增大顺序即 $b_n^-,b_n^+$。代 (L26) 得 (L1)，并有
+$$
+      b_n^+-b_n^-\sim\frac{2\tau_0^2\Delta}{\pi\rho n^3},
+       \qquad b_{n+1}^--b_n^-\sim\frac{2\tau_0^2}{\rho n^3}.
+$$
+对尾部求和给长度比例 $\Delta/\pi$。任意截断端点损失至多一个 $O(n^{-3})$ 周期部分，相对尾部 $O(n^{-2})$ 可略。这里的密度是关于带宽 $b$ 的实轴长度，不涉及偶数中心的密度。
+
+### 7.1　当前分支的值可以对相位微分
+
+在每个解析图上，用 $R_j(h,\alpha)=P(b)$ 表示 (L24) 解的值，$j=1,2$ 是高频个数。因为前两项的低频等高条件恒成立，(L21) 的证明在独立相位的延拓上仍有效。$W_{\rm lo}$ 与低频驻值只差 $O(h^8)$。低频 Taylor 的线性项给 $O(h^7)$ 的总费用，二阶项系数为 $-c\kappa$。由解析性可写成
+$$
+ R_j(h,\alpha)=\overline R(b(h))-h^6
+                 \{D_j(\alpha)+h\,E_j(h,\alpha)\},
+ \tag{L27}
+$$
+其中 $D_j$ 是相应相位段 (L6) 的解析延拓，$E_j$ 在每个所用图上实解析。所有有限阶导数在略缩小的有限覆盖内一致有界。$D_j=a_*\ell^2+c\kappa$ 的系数由 (L25) 给出。这样能对余项求导，避免从原稿的 $o(y^3)$ 直接推测导数。
+
+### 7.2　真实值的二阶导数
+
+在真实分支内部，用对偶概率对活跃支付的等式逐项求导。频率 $v,\xi_i$ 的移动项因驻点消失，原端参数的移动项因 (L13) 消失，得
+$$
+        \frac{dR}{db}=(1-\gamma)(1-e)P&#x27;(b) .
+ \tag{L28}
+$$
+右边的 $P&#x27;$ 是固定原端参数后关于频率的偏导。切换处两侧的正权和支撑连续粘合，额外频率权趋零，故两个一阶导数相同。
+
+另一方面，沿真实相位
+$$
+ \frac{dh}{db}=-\frac{\rho}{2h}+O(h),\quad
+ \frac{d\alpha}{db}=\frac{\pi\tau_0\rho}{h^3}+O(h^{-1}),\quad
+ \frac{d^2\alpha}{db^2}=O(h^{-5}).
+$$
+将它们代入 (L27)，在每个分支直至其单侧端点有
+$$
+ \begin{aligned}
+ R&#x27;(b)&amp;=\overline R&#x27;(b)-\pi\tau_0\rho\,h^3 D_j&#x27;(\alpha)+O(h^4),\\
+ R&#x27;&#x27;(b)&amp;=\overline R&#x27;&#x27;(b)-
+                (\pi\tau_0\rho)^2 D_j&#x27;&#x27;(\alpha)+O(h).
+ \end{aligned}                                                       \tag{L29}
+$$
+因此在所有充分靠左邻域内的切换点，两侧二阶导数跳幅的绝对值趋向
+$$
+ \boxed{\quad
+ \mathfrak J=(\pi\tau_0\rho)^2
+ \left(2A_0-\frac{c K&#x27;&#x27;(\pi-)}{1+c K&#x27;&#x27;(\pi-)/(2A_0)}\right)&gt;0 .
+ \quad}                                                             \tag{L30}
+$$
+以 $\pi-$ 写左侧，右侧的 $K&#x27;&#x27;$ 极限相同。$D_2&#x27;&#x27;=2A_0&gt;0$ 而 $D_1&#x27;&#x27;&lt;0$，故左边界按 $b$ 增大二阶导数向下跳，右边界向上跳。$R$ 在任一段内实解析，在邻域内 $R&#x27;$ 连续且分段导数有共同界。积分或在任意两个不跨过 $b_0$ 的点之间逐段相加，再取极限，即有 $R\in C^{1,1}$。在 $b_0$ 处，$R&#x27;$ 的左导数由 (L29) 第一行给出 $\overline R&#x27;&#x27;(b_0)$，右导数为 $R_*&#x27;&#x27;(b_0)$。两者差为 $\sigma^2/(2a_*)$。这个**断点本身的单侧导数差**与 (L30) 的无穷多个内部切换跳幅是两种量。
+
+### 7.3　两条分界的共同漂移
+
+解析延拓还给出一个对称性。令 $h\mapsto-h,\ \alpha\mapsto 2\pi-\alpha,\ \ell\mapsto-\ell,\ w_i\mapsto-w_i$，两枚高频时同时交换编号，质量随编号移动，保持 $Z,\kappa$ 不变。则 $Y$ 不变，$s$ 和 $\xi_i$ 变号，(L23) 的相位模整周变号。因为支付分别关于时间与频率为偶函数，(L24) 的零点集不变。由局部唯一性
+$$
+ \alpha_+(-h)=2\pi-\alpha_-(h),\qquad
+ \alpha_+(h)-\alpha_-(h)=2\Delta+O(h^2).
+$$
+两端的相位一阶修正完全相同。
+
+令 $N=n+1/2,\ r=1/N$，并在 $r=0$ 附近按下式解出 $h_\pm(r)$
+$$
+ h_\pm=r\left(t_c(h_\pm)-
+                  h_\pm\,\frac{\alpha_\pm(h_\pm)-\pi}{2\pi}\right).
+$$
+解在零处解析，$h_+(-r)=-h_-(r)$，正参数 $r=1/N$ 对应真实边界。由 $b(h)$ 为偶函数，宽度 $b(h_+(r))-b(h_-(r))$ 是奇解析函数。故 §7 开头的渐近式可加强为
+$$
+ b_n^+-b_n^-=\frac{2\tau_0^2\Delta}{\pi\rho N^3}+O(N^{-5}).
+$$
+若 $B_n$ 为 $\alpha=2\pi n$ 的真实带宽，则 $B_n=b_0-\tau_0^2/(\rho n^2)+O(n^{-4})$，且右式是关于 $1/n$ 的偶解析展开，因为 $h=t_c(h)/n$ 的解关于 $1/n$ 为奇函数。以 $N$ 为中心取两侧差，
+$$
+ B_{n+1}-B_n=\frac{2\tau_0^2}{\rho N^3}+O(N^{-5}),\qquad
+ \frac{b_n^+-b_n^-}{B_{n+1}-B_n}
+       =\frac{\Delta}{\pi}+O(N^{-2}).
+$$
+因此整周期内的比例误差没有一阶项。任意非整周期的截断仍要计入 §7 开头的端点损失。
+
+## 8　常数的独立区间计算
+
+附 gbl-constants.py，仅用 Python 3.11 标准库，断言开启时运行。使用原稿的两个宽括区
+$$
+ X_0\in[4.594474,4.594476],\qquad
+ b_0\in[1.5724738,1.5724743]
+$$
+作为输入，未调用原稿的区间类或根求解函数。重新以 $f$ 两端变号夹住 $z$，角频率及双曲函数用 44 项幂级数加余项，中心展开以一阶界覆盖整个输入区间。四维 Hessian 分别对 $b,Y$ 两个方向做区间消元。具体地，$Z=(p,t,e,v)$ 时，
+$$
+       W_{ZZ} Z_Y=-W_{ZY},\qquad W_{ZZ} Z_b=-W_{Zb},
+$$
+$$
+       a_*=p_0 c-\tfrac12 W_{YZ} Z_Y,\qquad
+       \sigma=-p_0(1-e_0)g_{Y\xi}(0,b_0)-W_{YZ} Z_b .
+$$
+其中 $g_Y(0,\xi)=\xi^2(5-\xi^2)/12$，$g_{YY}(0,\xi)=\xi^2(2\xi^4-25\xi^2+3)/360$。脚本向外舍入至 $10^{-38}$ 格，显示端点向外舍入至 $10^{-10}$。结果如下。
+
+|量|下界|上界|
+|---|---:|---:|
+|$\tau_0$|1.3631207940|1.3631215242|
+|$p_0$|0.1499741280|0.1499810916|
+|$v_0$|4.1721738665|4.1721834374|
+|$\lambda_0$|0.0493501075|0.0493519528|
+|$R_0$|2.8926480419|2.8926686937|
+|$c$|0.0373047323|0.0373143987|
+|$a_*$|0.0079161416|0.0079246443|
+|$\sigma$|0.0688362843|0.0698715298|
+|$\rho$|4.3431782224|4.4132313722|
+|$\min K$|0.0549115614|0.0549223595|
+|$\max K$|0.0732716308|0.0732721540|
+|$z_\pi$|0.2857000000|0.2858000000|
+|$\Delta$|0.5040425286|0.5047557618|
+|$\Delta/\pi$|0.1604417199|0.1606687491|
+|$D_1&#x27;&#x27;$ 在切换的单侧极限|−0.0001647956|−0.0001646230|
+|$D_2&#x27;&#x27;$|0.0008633256|0.0008642539|
+|$\mathfrak J$|0.3555946323|0.3675517878|
+
+这些数字只核实断点处常数，真正的交替分支来自 (L22)–(L29) 的解析证明。脚本没有认证 $\epsilon_0$ 的显式大小。
+
+## 9　与高斯实现的接口及可推广之处
+
+### 9.1　第三个时间位置的实现
+
+对这段内任意固定 $b$，用 (L9) 的最优概率。取 $\beta=2,\ \theta=\beta/(R-1)$，把 临界带稿 的生成元改为
+$$
+ \psi(z)=\theta\left[-q_\circ z^2
+ +(p-q_\circ)\frac{\cos(sz)-1}{\cosh s-1}
+ +(1-p)\frac{\cos(tz)-1}{\cosh t-1}\right].
+$$
+这是正扩散加两对有界跳，$\Phi_u(z)=\exp(-z^2/2+u\psi(z))$。有 $\Re\psi(\xi+i)=\theta(1-P(\xi))$，$G(c&#x27;)=\psi(ic&#x27;)$ 严格凸且 $G(1)=\theta$。在 $b$ 处 $P&#x27;(b)&gt;0$。在 $v$ 处，$\cos(sv)\to1$，$\cos(tv)\to\cos z_0&gt;0$，其中 $z_0=\tau_0 v_0&gt;5.66$。在远频接触点，$\cos(s\xi_i)\to1$，$\cos(t\xi_i)$ 在任意极限相位上至少 $\cos z_\pi&gt;0$。因此在后面这些接触点，复导数的虚部为负，因为其负值除以 $\theta$ 等于
+$$
+ 2q_\circ+(p-q_\circ)s\coth(s/2)\cos(s\xi)
+                    +(1-p)t\coth(t/2)\cos(t\xi).
+$$
+从而同样具备 高斯实现复核 §2 的逐项窗外分部积分节省，在该稿所列条件、横向余量和外部输入下，复模的匹配指数及其余项论证均保留。原具体模板另留 $b/2&gt;0.7$ 已足够。这里每个 $b$ 都先固定。零点质量 $q_\circ$ 随 $b\uparrow b_0$ 趋零，该证明没有给变带宽与大中心同时取极限的统一常数，也未推出给定偶数的加权素数对和有正余量。
+
+### 9.2　一般化的充分机制
+
+这段分析还适用于 $r(s,\xi)=(1-\cos(s\xi))/d(s)$ 的一类其他分母。只要 $d(s)$ 在 $s&gt;0$ 连续且严格正，零点附近有偶实解析延拓 $d(s)=s^2/2+O(s^4)$，在 $\tau_0&gt;0$ 附近实解析，且 $\limsup_{s\to\infty}2/d(s)&lt;R_0$。以下只对概率博弈陈述，不另主张其他分母仍有同一高斯生成元。
+
+假设在某个带宽上已有 $\{0,\tau_0\}$ 对 $\{b_0,v_0\}$ 的严格鞍点，权均正，$R_0&gt;b_0^2$，两处低频率分别为正斜率边界和正曲率内点，$H&#x27;&#x27;(\tau_0)&lt;0$，零点用平方坐标有 $F&#x27;(0)=0,\ F&#x27;&#x27;(0)&lt;0$，且原稿 §6 的低频驻值延拓满足 $\sigma&gt;0$。则同样有三点时间解与交替的三、四频率解，常数用新鞍点计算。
+
+为说明为何无需额外的数值分隔假设，仍设
+$$
+   \lambda_0=\frac{p_0 d(\tau_0)}{(1-p_0)\tau_0^2},\qquad z=\tau_0 v_0 .
+$$
+由驻点与严格曲率，$\sin z=-2\lambda_0 z&lt;0,\ \cos z+2\lambda_0&gt;0$。必有 $z&gt;4$。否则 $\pi&lt;z\le4$，$\cos z\le\cos4&lt;-1/2$，$2\lambda_0\le1/\pi$，矛盾。于是 $\lambda_0&lt;1/8$，并有
+$$
+     \frac{p_0\pi^2/\tau_0^2}{R_0}
+       =\frac{\lambda_0\pi^2}{\phi(z)+\lambda_0 z^2}
+       \le\frac{\pi^2}{z^2}&lt;\frac34 .
+$$
+因此 (L12) 的末端即使只保留严格大于 $R_0/(16\pi^2)$，仍能排除 $m\ge2$。在 §2.1 对 $0\le\zeta\le\pi$ 改用试探角 $1/2$，得
+$$
+       \lambda_0(1/2-\zeta)^2+\phi(1/2)
+       &lt;\frac18\{(22/7-1/2)^2+1\}&lt;1 .
+$$
+这仍使折回后的全局最小角小于 $\pi/2$，唯一性、正曲率和两点竞争的分析全部适用。低频 Jacobian、全轴检验及相位延拓中其余各步只用上述严格性及零点处的二次首项。若零点的 $F&#x27;&#x27;(0)$ 也消失，或基点已有其他接触点，本文没有给出对应的相变分类。
+
+### gbl-constants.py
+
+```python
+&quot;&quot;&quot;Rational interval checks for the local 3-/4-frequency transition.
+Uses only the published brackets for X0 and b0 in g-band-cert.md.
+Every endpoint operation is rounded outward on a 10**(-38) lattice.
+Run with py -3.11 -B gbl-constants.py, assertions enabled.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from math import factorial, isqrt
+
+if not __debug__:
+    raise RuntimeError(&quot;run without -O&quot;)
+S=10**38
+
+class Interval:
+    def __init__(self,a,b=None):
+        if b is None:
+            b=a
+        a,b=Q(a),Q(b)
+        self.lo=Q((a*S).__floor__(),S)
+        self.hi=Q((b*S).__ceil__(),S)
+        assert self.lo&lt;=self.hi
+    def __repr__(self):
+        l=(self.lo*10**10).__floor__()
+        h=(self.hi*10**10).__ceil__()
+        return f&#x27;[{l},{h}]/10**10&#x27;
+    def __add__(self,o):
+        o=box(o)
+        return Interval(self.lo+o.lo,self.hi+o.hi)
+    __radd__=__add__
+    def __neg__(self):
+        return Interval(-self.hi,-self.lo)
+    def __sub__(self,o):
+        return self+(-o)
+    def __rsub__(self,o):
+        return (-self)+o
+    def __mul__(self,o):
+        o=box(o)
+        p=[x*y for x in (self.lo,self.hi) for y in (o.lo,o.hi)]
+        return Interval(min(p),max(p))
+    __rmul__=__mul__
+    def __truediv__(self,o):
+        o=box(o)
+        assert o.lo*o.hi&gt;0
+        return self*Interval(1/o.hi,1/o.lo)
+    def __rtruediv__(self,o):
+        return box(o)/self
+    def __pow__(self,n):
+        assert n&gt;=0
+        if n==0:
+            return Interval(1)
+        if n==1:
+            return self
+        v=self**(n//2)
+        return v*v if n%2==0 else v*v*self
+
+def box(a):
+    return a if isinstance(a,Interval) else Interval(a)
+def root(x):
+    assert x.lo&gt;=0
+    return Interval(Q(isqrt(int(x.lo*S*S)),S),
+                    Q(1+isqrt(int(x.hi*S*S)),S))
+
+def cs(x,odd=0,hyp=False):
+    # sin, cos, sinh or cosh at real x, |x| &lt;= 6.  Expand about midpoint.
+    assert -6&lt;=x.lo&lt;=x.hi&lt;=6
+    mid=box((x.lo+x.hi)/2)
+    d2=mid*mid*(1 if hyp else -1)
+    r=box(1)
+    for j in range(44,0,-1):
+        r=1+r*d2/((2*j+odd)*(2*j+odd-1))
+    if odd:
+        r=r*mid
+    assert 2*6**90*10**35&lt;factorial(90)
+    # On the hyperbolic calls |x|&lt;2, so cosh or |sinh| &lt; 4.
+    if hyp:
+        assert -2&lt;=x.lo&lt;=x.hi&lt;=2
+    err=(4 if hyp else 1)*(x.hi-x.lo)+Q(1,10**35)
+    return r+Interval(-err,err)
+def sin(x):
+    return cs(x,1)
+def cos(x):
+    return cs(x)
+def solve(M,rhs):
+    N=len(rhs)
+    A=[[box(a) for a in row]+[box(r)] for row,r in zip(M,rhs)]
+    for i in range(N):
+        k=next(k for k in range(i,N) if A[k][i].lo*A[k][i].hi&gt;0)
+        A[i],A[k]=A[k],A[i]
+        A[i]=[a/A[i][i] for a in A[i]]
+        for j in range(N):
+            if j!=i:
+                A[j]=[a-b*A[j][i] for a,b in zip(A[j],A[i])]
+    return [row[-1] for row in A]
+def dot(x,y):
+    return sum(a*b for a,b in zip(x,y))
+
+X=Interval(&#x27;4.594474&#x27;,&#x27;4.594476&#x27;)
+b=Interval(&#x27;1.5724738&#x27;,&#x27;1.5724743&#x27;)
+pi=Interval(&#x27;3.14159265358979&#x27;,&#x27;3.14159265358980&#x27;)
+assert sin(box(pi.lo)).lo&gt;0 and sin(box(pi.hi)).hi&lt;0
+x=root(X)
+def zf(z):
+    return cos(x)-cos(z)-sin(z)*(z*z-X)/(2*z)
+z=Interval(&#x27;5.68718&#x27;,&#x27;5.68719&#x27;)
+assert zf(box(z.lo)).lo&gt;0 and zf(box(z.hi)).hi&lt;0
+t=x/b
+v=z/t
+ch=cs(t,hyp=True)
+sh=cs(t,1,True)
+d=1-1/ch
+dp=sh/ch**2
+dd=(2-ch**2)/ch**3
+lam=-sin(z)/(2*z)
+p=lam*t*t/(d+lam*t*t)
+k=(1-cos(x)-b*b*d)/(v*v*d-1+cos(z))
+e=k/(1+k)
+R=(1-e)*b*b+e*v*v
+
+def payout(f,j):
+    q=(1-cos(j))/d
+    q_t=(f*sin(j)-q*dp)/d
+    q_f=t*sin(j)/d
+    q_tt=(f*f*cos(j)-q*dd-2*q_t*dp)/d
+    q_tf=(sin(j)+j*cos(j)-q_f*dp)/d
+    q_ff=t*t*cos(j)/d
+    return q,q_t,q_f,q_tt,q_tf,q_ff
+def low(f):
+    B=f*f
+    return B*(5-B)/12, B*(2*B*B-25*B+3)/360, f*(5-2*B)/6
+
+a,at,ab,att,atb,abb=payout(b,x)
+c,ct,cv,ctt,ctv,cvv=payout(v,z)
+l,lh,lb=low(b)
+m,mh,mv=low(v)
+curv=-((1-e)*lh+e*mh)/2
+wpe=v*v-c-b*b+a
+wpv=e*(2*v-cv)
+wtt=(1-p)*((1-e)*att+e*ctt)
+wte=(1-p)*(ct-at)
+wtv=(1-p)*e*ctv
+wvv=e*(2*p+(1-p)*cvv)
+M=[[0,0,wpe,wpv],[0,wtt,wte,wtv],
+   [wpe,wte,0,0],[wpv,wtv,0,wvv]]
+wzY=[0,0,p*(m-l),p*e*mv]
+wzb=[(1-e)*(2*b-ab),(1-e)*(1-p)*atb,-2*p*b-(1-p)*ab,0]
+zY=solve(M,[-box(a) for a in wzY])
+zb=solve(M,[-box(a) for a in wzb])
+astar=p*curv-dot(wzY,zY)/2
+sig=-p*(1-e)*lb-dot(wzY,zb)
+rho=sig/(2*astar)
+def wf(w):
+    return sin(w)+2*lam*(w-pi)
+w=Interval(&#x27;.28570&#x27;,&#x27;.28580&#x27;)
+assert wf(box(w.lo)).hi&lt;0 and wf(box(w.hi)).lo&gt;0
+delta=p*curv*(pi-w)/(4*astar)
+kmax=R/(4*pi*pi)
+kmin=(R-(1-p)/d*(1-cos(w)+lam*(w-pi)**2))/(4*pi*pi)
+A=astar/(pi*t)**2
+kpp=-p*cos(w)/(2*(pi*t)**2*(cos(w)+2*lam))
+Dpp_one=curv*kpp/(1+curv*kpp/(2*A))
+Dpp_two=2*A
+jump=(pi*t*rho)**2*(Dpp_two-Dpp_one)
+
+assert 0&lt;lam.lo&lt;=lam.hi&lt;Q(1,16)
+assert curv.lo&gt;0 and astar.lo&gt;0 and sig.lo&gt;0
+assert kmin.lo&gt;kmax.hi/2
+assert 0&lt;delta.lo&lt;=delta.hi&lt;pi.lo/4
+assert Dpp_one.hi&lt;0 and Dpp_two.lo&gt;0 and jump.lo&gt;0
+for name,I in [(&#x27;tau&#x27;,t),(&#x27;p0&#x27;,p),(&#x27;v0&#x27;,v),(&#x27;lambda&#x27;,lam),(&#x27;R0&#x27;,R),
+               (&#x27;c&#x27;,curv),(&#x27;a*&#x27;,astar),(&#x27;sigma&#x27;,sig),(&#x27;rho&#x27;,rho),(&#x27;Kmin&#x27;,kmin),(&#x27;Kmax&#x27;,kmax),
+               (&#x27;z_pi&#x27;,w),(&#x27;Delta&#x27;,delta),(&#x27;Delta/pi&#x27;,delta/pi),(&#x27;Dpp_one&#x27;,Dpp_one),
+               (&#x27;Dpp_two&#x27;,Dpp_two),(&#x27;jump&#x27;,jump)]:
+    print(name,I)
+print(&#x27;PASS&#x27;)
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">原两点/振荡证书通过独立自检；新增 §§2–9 仍待交叉复核。未给可用邻域 ε0 的显式数值、未求完窄带，对原绝对连续跳分布是上确界。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">damping · goldbach · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-damping-and-narrow-window-optimization/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-damping-and-narrow-window-optimization/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-damping-breakpoint-left-oscillatory-third-order/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-damping-breakpoint-left-oscillatory-third-order/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-exact-bandwidth-horizontal-envelope-and-corrections/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-exact-bandwidth-horizontal-envelope-and-corrections/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-two-point-damping-second-breakpoint-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-two-point-damping-second-breakpoint-certificate/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c9ccc4fdb206895280ad91c152ba3b5139053ddff633d46cefb341f18e863338</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

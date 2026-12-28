@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General Growth via Four-Segment and Cubic Energy: Above 1.07230 · Esythium</title>
+<meta name="description" content="Current 任意正整数逃逸的前缀最大值增长指数严格大于1.07230。四段法由两位1.06965、二十位1.07116及其方法极限过渡至三段六位傅里叶估计。持续低窗 D(X)≤X^{.93256871+o(1)}；任意长 N 日期窗内 x_i&gt;N^β 的日数占正比例，β&lt;2/E3。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-general-growth-four-segment-and-cubic-energy-107230/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>General Growth via Four-Segment and Cubic Energy: Above 1.07230</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任意正整数逃逸的前缀最大值增长指数严格大于1.07230。四段法由两位1.06965、二十位1.07116及其方法极限过渡至三段六位傅里叶估计。持续低窗 D(X)≤X^{.93256871+o(1)}；任意长 N 日期窗内 x_i&gt;N^β 的日数占正比例，β&lt;2/E3。</p>
+<h2>Assumptions</h2><p class="plain">假想正整数快捷 Collatz 逃逸。一般增长定理不预设回撤、固定高度包络、读数熵或遍历性。共同频率间距使用外部 Schlickewei 子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 无回撤假设时的四段法和三段法。真整数单轨的增长下界
+
+设 $2x_{j+1}=3^{w_j}x_j+w_j$，其中 $w_j=x_j\bmod2$，轨道从正整数出发且逃逸。记 $\alpha=\lg3,\ p=1/\alpha$。本稿把四段回撤稿的短弧与四次矩方法用于一般逃逸，不假设任何高度包络、固定重置熵上界、回撤控制或遍历性。$\lg$ 一律以 2 为底。
+
+## 1　结论
+
+**定理。** 对每条假想正整数逃逸轨道，有
+$$
+      \boxed{\displaystyle
+      \liminf_{N\to\infty}\frac{\lg\max_{0\le i\le N}x_i}{\lg N}
+                 &gt;1.07230 .}                                         \tag{G1}
+$$
+四段法仅用两位能量表就给严格大于 $1.06965$，二十位的精确整数表给出 $1.07116$。三段法借助一个六位傅里叶不等式突破这条四次能量公式的极限，给出上式。作为比较，逐级复核的下界为 $1.06934$。
+
+更一般地，令 $X&gt;1$，在**整条轨道**上把满足下式的日期数记作 $D(X)$。
+$$
+                  \max_{i\le t\le i+\lceil(\lg X)^2\rceil}x_t\le X .
+$$
+则
+$$
+                 D(X)\ \le\ X^{.93256871+o(1)} .                       \tag{G2}
+$$
+这里不计那些很快冲出 $[1,X]$ 的低日，(G1) 也没有把前缀最大值换成末日值。
+
+还可在任意起点之后取一段长 $N$ 的日期。对每个固定 $0&lt;\beta&lt;2/\mathcal E_3$（特别是 $\beta=1.07230$），均有
+$$
+       \inf_{u\ge0}
+       \#\{u\le i&lt;u+N:x_i&gt;N^\beta\}\gg_\beta N .                       \tag{G2a}
+$$
+这里 $\mathcal E_3$ 定义于 (G12)，证明见 §10。这给每一个长窗内高日的正比例下界。
+
+先在一个对数长度的未来窗中向前追低，保留比起点低不了许多的窗口。起点越低，普通整数的同余条件就允许更长的频率和，足以支付各段内的升幅。然后按二进制低位分块，各高位的条件分布只相差一个可逆仿射变换。用同一个有偏权重估计各段，最后只需总奇输入比例至少为 $p-o(1)$。三次绝对矩不能直接使用非负四元组计数。第 7 节改用对偶估计，在复相位任意时也能逐块传递。
+
+**外部输入与范围。** 与中间段稿 §5 及其本原化复核 §3 相同，用 Schlickewei 的子空间定理，Evertse 讲义定理 1.1。本文按上述已给出的定理陈述使用，没有重证外部结果或提供可计算的首次适用前缀。四次矩的混合分段背景见中间段稿，未作方法优先性判断。
+
+## 2　保留可追踪的低起点
+
+置 $n=\lceil(\lg X)/3\rceil$，所以 $X\le2^{3n}$。从 (G2) 中一个起日开始，若未来 $4n$ 步内有值小于该日起值的 $2^{-\sqrt n}$ 倍，改取这段中最低的一天为新起日。至多 $3\sqrt n+1$ 次便停止，因为正整数至少为 1。总向前查看的步数至多 $4n(3\sqrt n+2)&lt;(\lg X)^2$，对充分大 $X$ 成立。因此每个原起日都能对应到一个完整的 $4n$ 步真轨段。用该段内日序，有
+$$
+              x_0 2^{-\sqrt n}\le x_t\le 2^{3n}
+                 \quad (0\le t\le4n).                                \tag{G3}
+$$
+同一选中起日至多被 $O(n^{3/2})$ 个原起日使用。不同选中起日的实际正整数互异，故只须数 (G3) 的初值。
+
+记 $h_j=\lfloor\lg x_{jn}\rfloor$，$0\le j\le4$。把四段的奇步数分别记成 $k_j$，$K_j=\sum_{r=1}^j k_r$。先固定所有这些数据，只有 $n^{O(1)}$ 类。由整数互异，真轨 $4n$ 日内 $\sum 1/x_t=O(\lg(n+1))$。对数更新式于是给出
+$$
+         \alpha K_j=jn+h_j-h_0+O(\lg(n+1)),\qquad
+         K_4\ge4pn-O(\sqrt n).                                        \tag{G4}
+$$
+这不要求任何单独的 $k_j$ 接近 $pn$。
+
+记 $\mathcal W_j$ 为第 $j$ 段出现的所有长 $n$ 字，取独立直积作上界。置
+$$
+ B(w)=\sum_{a=0}^{n-1}2^a w_a3^{\sum_{b&gt;a} w_b},\qquad
+ 2^n x_{jn}=3^{k_j}x_{(j-1)n}+B(w).
+$$
+对 $j=1,2,3$ 写
+$$
+ v_j=n+\min\{(\alpha-1)n,\ (h_j-h_0)_+\},\qquad
+ \ell=4n-h_0,\qquad M_j=(5-j)n .
+$$
+下列四个界同时成立。
+$$
+ \begin{aligned}
+ B(w)&amp;\le2^{v_j+o(n)},&amp;
+ \ell&amp;\ge v_j,\\
+ M_j&amp;\ge v_j,&amp;
+ \alpha K_j&amp;\ge v_j-o(n).
+ \end{aligned}                                                        \tag{G5}
+$$
+首先 $B(w)\le n3^n$。又令 $P$ 为本段各步 $1+w_t/(3x_t)$ 的乘积。则
+$$
+ 2^{-n}B(w)=x_{jn}(1-P^{-1})
+   \le x_{jn}\sum_{\text{本段}}\frac{w_t}{3x_t}
+   \le n2^{h_j-h_0+\sqrt n+1}.
+$$
+两者合给第一式。第二式用 $h_j\le3n$，第三式用 $j\le3$ 及 $\alpha&lt;2$。第四式由 (G3)、(G4) 立即得到。第四段的截距可以更大，届时直接按其模数 $2^n$ 的周期计算。
+
+## 3　四段共用的频率和
+
+固定各段重量，合并末值是整数的条件，有
+$$
+     x_0+\sum_{j=1}^4 2^{(j-1)n}3^{-K_j}B(w^{(j)})\equiv0\bmod 2^{4n}.
+$$
+这里各逆在相应二幂环中取。令
+$$
+ \theta_j=\frac{3^{-K_j}\bmod 2^{M_j}}{2^{M_j}},\quad
+ F_j(u)=\sum_{w\in\mathcal W_j}\exp(2\pi\mathrm i u B(w)),
+ \quad L=2^{\ell-4}.
+$$
+对真实四字，$\|\sum\theta_j B(w^{(j)})\|\le2^{1-\ell}$。归一化核 $L^{-2}|\sum_{0\le m&lt;L}\exp(2\pi\mathrm i m u)|^2$ 在这段弧上至少 $1/2$，因为所有相角落在长不超过 $\pi/4$ 的弧上。初值 $x_0$ 在 $[1,2^{3n}]$ 中由四字唯一确定。将非负核放宽到全部形式四字，再取绝对值和 Hölder，初值数至多
+$$
+               2\prod_{j=1}^4
+       \left(\frac1L\sum_{|t|&lt;L}|F_j(t\theta_j)|^4\right)^{1/4}.          \tag{G6}
+$$
+
+记 $E_j$ 为 $\mathcal W_j$ 表内有序四元组使
+$$
+        B(w_1)+B(w_2)\equiv B(w_3)+B(w_4)\pmod{2^n}
+$$
+的个数。断言每个括号均至多 $2^{o(n)}E_j$。第四段有 $M_4=n,\ L\ge2^{n-4}$，把频率补齐到整周期即可，由正交性得此式。
+
+对前三段取固定小常数 $\delta&gt;0$，把频率区间切成各长至多 $2^{v_j-\delta n}$ 的小段。每一小段内，$t\theta_j$ 的圆周间距至少 $2^{-v_j}$，对充分大 $n$ 成立。否则有 $0&lt;|r|&lt;2^{v_j-\delta n}$ 和整数 $b,c$ 满足
+$$
+  |b|&lt;2^{M_j-v_j},\qquad U=3^{K_j}b,\quad V=2^{M_j}c,\quad U-V=r .
+$$
+$b=0$ 或 $c=0$ 分别与 (G5) 的第三、四式冲突。无穷处用 $U,U-V$，在 2、3 处各用 $U,V$。各线性型绝对值乘积至多
+$$
+             |b||r|2^{-M_j}&lt;2^{-\delta n}.
+$$
+高度至多 $2^{O(n)}$。若 $g=\gcd(|U|,|V|)$，约去后乘积除以 $(g|g|_2|g|_3)^2\ge1$，高度不增，故可用子空间定理。只剩有限条固定有理直线。因 $|U-V|/|V|\to0$，最终只能有 $U=V$，矛盾。
+
+按四段回撤稿 §2.3 的弧平均估计，每个小段内的四次和至多 $(2^{v_j}+8\pi\max B(w))\int_0^1|F_j|^4$。积分是普通整数加法能量，至多 $E_j$。小段数为 $O(1+L2^{-v_j+\delta n})$，用 (G5) 的前两式再除以 $L$，得 $2^{\delta n+o(n)}E_j$。$\delta$ 可任意小，断言成立。这一步专门为每个投影切分各自的频率和，切分在共同 Hölder 之后进行。
+
+## 4　整数权的二进分块能量
+
+固定正整数 $a&gt;b$。对 $x\bmod 2^m$，从最低位按真实快捷映射读出长 $m$ 的奇偶字，记其奇输入数为 $k_m(x)$，令
+$$
+ f_m(x)=a^{k_m(x)} b^{m-k_m(x)},\qquad
+ A_m=\sum_{x_1+x_2\equiv x_3+x_4\bmod 2^m}\ \prod_{i=1}^4 f_m(x_i).
+$$
+从正整数读出的奇偶字只依赖其模 $2^m$ 的类。同字的两个数满足 $2^m\mid3^k(x-y)$，所以每一个长 $m$ 字恰对应一个余数。
+
+**引理。** $A_{m+l}\le A_m A_l$。
+
+写 $x=r+2^m u$，$0\le r&lt;2^m$。前 $m$ 步与 $r$ 相同，走完以后值为 $T^m(r)+3^{k_m(r)}u$。故对固定的四个低位余数 $r_i$，高位 $u_i$ 的四份权均为 $f_l$ 的可逆仿射变换，各自的斜率可不同。若四个低位余数满足加法等式，高位关系就是 $u_1+u_2-u_3-u_4$ 等于一个固定的进位类。对这一高位等式展开离散傅里叶和，四个变换的 Fourier 系数模都只是同一份的排列。由 Hölder，带权解数至多
+$$
+     2^{-l}\sum_{t\bmod 2^l}
+        \left|\sum_{x\bmod 2^l} f_l(x)
+            \exp(2\pi\mathrm i tx/2^l)\right|^4=A_l .
+$$
+乘以低位四权并求和，即得引理。此处没有把四条迭代中的奇步数假设为相同。
+
+对每个字表 $\mathcal W_j$，由于该表内各字重量同为 $k_j$，故 $B(w)\equiv-3^{k_j}x\bmod 2^n$ 且系数在本表内是同一个单位。由非负性得
+$$
+ E_j\le A_n\,a^{-4k_j} b^{-4(n-k_j)} .
+$$
+给定固定块长 $m$，引理给 $A_n\le A_m^{n/m}2^{O_{m,a,b}(1)}$。将四项乘入 (G6)，由 $a&gt;b$ 和 (G4) 中 $K_4$ 的下界，初值数至多 $2^{(\mathcal E+o(1))n}$，其中
+$$
+   \boxed{\displaystyle
+        \mathcal E=\frac{\lg A_m}{m}
+                 -4\big[p\lg a+(1-p)\lg b\big].}                      \tag{G7}
+$$
+分类数和追低的原像数均为 $2^{o(n)}$，故 $D(X)\le X^{\mathcal E/3+o(1)}$。取 $X=\max_{i\le N}x_i$。若 $N&lt;2\lceil(\lg X)^2\rceil$，则增长指数随此前缀趋于无穷。否则前一半的起点都计入 $D(X)$，故
+$$
+          \liminf_N\frac{\lg\max_{i\le N}x_i}{\lg N}\ge 3/\mathcal E.
+$$
+
+## 5　数值和复算
+
+|块长 $m$|$a,b$|$\mathcal E$ 的近似值|$3/\mathcal E$ 的严格下界|
+|---:|---:|---:|---:|
+|2|5, 3|2.8046507584|1.06965|
+|4|5, 3|2.8032750751|1.07015|
+|8|17, 10|2.8018809311|1.0706|
+|20|17, 10|2.8006963101|1.07116|
+
+两位时按 $x=0,1,2,3$ 排列有 $f_2=(9,15,15,25)$，循环卷积的平方和为 $4219936$。二十位时 $A_{20}$ 的精确值为
+
+    3116294230232384005195951943640296670975469523400918772298795268234045850343135482631660000302474517944776201
+
+程序 ri-eg-check.py 直接枚举每个余数的真实奇输入数。参数 --short 只调用 Python 3.11 标准库，计算前三行。完整复算用 NumPy 的有符号 64 位整数运算，在不同奇素数 $q&lt;2^{31}$ 下做长度 $2^m$ 的数论变换。各 $q$ 经试除，根 $\omega$ 满足 $\omega^{2^{m-1}}=-1\bmod q$。对变换值 $F(t)$，求
+$$
+      A_m\equiv 2^{-m}\sum_t F(t)^2 F(-t)^2\pmod q .
+$$
+变换输出的次序是频率的二进位反序，$t=0$ 单独计，其他指标在 $[2^j,2^{j+1})$ 内倒序即对应负频率。两个模数内数的乘积绝对值小于 $2^{62}$，乘积先取模再加，每个部分和小于 $2^{m+31}$。最后用无限精度整数恢复唯一值，因为 $A_m\le(\sum f_m)^4=(a+b)^{4m}$，各素数乘积已超过它。八位版本同时用直接循环卷积复核。对数包络沿用 ri-middle-check.py 的有理上下界。记录见复算输出。浮点仅用于展示。
+
+## 6　这一条四次矩上界的极限
+
+单看 (G7)，无论块长和权重怎么选，零频直接给 $A_m\ge 2^{-m}(a+b)^{4m}$，所以
+$$
+           \mathcal E\ge4H_{\rm bin}(p)-1=2.7998221087\ldots .
+$$
+故仅优化这一式，所得增长下界不超过 $3/(4H_{\rm bin}(p)-1)=1.07149\ldots$。这一限制只针对 (G7)。下面的三段法越过该值。
+
+## 7　三次绝对矩的六位估计
+
+从本节起改取
+$$
+       d=64,\qquad a=.60877,\quad b=1-a,\quad
+       \Lambda=1.01729,\quad e(t)=\exp(2\pi\mathrm i t).
+$$
+仍记 $f_m(r)=a^{k_m(r)}b^{m-k_m(r)}$。令 $c_r&gt;0$ 为三次矩核验程序中 64 个整数 $A_r$ 除以其和。令 $g_0=1$，令 $g_j=g_{d-j}&gt;0$ 为下式的有理上界，取法见 §9。
+$$
+          g_j\ \ge\ \left|\sum_{r=0}^{d-1} c_r e(jr/d)\right|.
+$$
+所用的两个有限不等式为
+$$
+ \begin{aligned}
+     D&amp;=\sum_{r=0}^{d-1} f_6(r)^2/c_r&lt;1.01283,\\
+     \sum_{i,j\bmod d}g_{i-j}v_iv_j
+        &amp;\le\Lambda\left(\sum_{i\bmod d} v_i^{3/2}\right)^{4/3}
+        \qquad(v_i\ge0).
+ \end{aligned}                                                        \tag{G8}
+$$
+第二项是对所有非负实向量的断言。第 9 节证明它，只需有限次整数运算。
+
+**六位引理。** 对任意复向量 $Y$，有
+$$
+ \sum_{h\bmod d}\left|\sum_{r\bmod d} f_6(r)Y_r e(hr/d)\right|^3
+  \le (\Lambda D)^{3/2}\sum_{r\bmod d}\frac{f_6(r)^2}{Dc_r}|Y_r|^3 .    \tag{G9}
+$$
+确实，取任意 $\sum_h|z_h|^{3/2}=1$，将左侧傅里叶和与 $z$ 配对。由 Cauchy，配对模的平方至多
+$$
+    \left(\sum_r c_r\left|\sum_h z_h e(hr/d)\right|^2\right)
+    \left(\sum_r f_6(r)^2|Y_r|^2/c_r\right).
+$$
+第一项展开后由 (G8) 取 $v_h=|z_h|$ 控制在 $\Lambda$ 内。第二项除以 $D$ 后是按概率 $f_6(r)^2/(Dc_r)$ 取平方平均，因此不超过同一概率下三次绝对矩的 $2/3$ 次幂。对 $z$ 取上确界就给出 (G9)。
+
+令 $P_n$ 为
+$$
+       \sum_{t\bmod 2^n}
+       \left|\sum_{x\bmod 2^n} f_n(x)\,\epsilon_x e(tx/2^n)\right|^3,
+       \qquad |\epsilon_x|\le1
+$$
+对任意复系数的上确界。写 $x=r+d u$，$t=s+2^{n-6}h$，先固定 $0\le s&lt;2^{n-6}$。按第 4 节的仿射分解，对下列 $Y_r$ 用 (G9)。
+$$
+  Y_r=e(sr/2^n)
+       \sum_{u\bmod 2^{n-6}} f_{n-6}\big(T^6(r)+3^{k_6(r)}u\big)
+                  \epsilon_{r+d u}\, e(su/2^{n-6}).
+$$
+固定 $r$ 后，$u$ 的可逆仿射换元只产生一个模为 1 的相位、对 $s$ 的置换和对 $\epsilon$ 的重排，故 $\sum_s|Y_r|^3\le P_{n-6}$。于是
+$$
+     P_n\le(\Lambda D)^{3/2}P_{n-6},\qquad
+     P_n\le 2^{O(1)}(\Lambda D)^{n/4}.                                \tag{G10}
+$$
+初始的 $P_0,\ldots,P_5$ 由 $P_m\le2^m$ 即可控制。
+
+给定某个长 $n$、重量恒为 $k$ 的字表 $\mathcal W$，令 $F(u)=\sum_{w\in\mathcal W}e(uB(w))$。对任意实数 $\tau$，有
+$$
+ \sum_{t\bmod 2^n}|F((t+\tau)/2^n)|^3
+       \le a^{-3k}b^{-3(n-k)}P_n .                                   \tag{G11}
+$$
+每个出现的余数 $x$ 取 $\epsilon_x=e(\tau B(w)/2^n)$，未出现的取零。用 $B(w)\equiv-3^k x\bmod 2^n$ 将频率 $t$ 重排即得。等式需要同一表内的重量恒定，但无需表包含所有该重量的字。对 $0\le\tau&lt;1$ 积分即给
+$$
+     \int_0^1 |F(u)|^3\,du\le 2^{-n} a^{-3k}b^{-3(n-k)}P_n .
+$$
+
+## 8　三段计数
+
+取 $n=\lceil(\lg X)/2\rceil$。沿用 §§2–3 的证明，段数取三段，总长 $3n$，高度上限 $2^{2n}$。追低总查看步数至多 $3n(2\sqrt n+2)$，重数仍为 $O(n^{3/2})$，且 $K_3\ge3pn-O(\sqrt n)$。令
+$$
+   \ell=3n-h_0,\qquad M_j=(4-j)n,\qquad L=2^{\ell-4}.
+$$
+对 $j=1,2$ 仍取原来的 $v_j$。因 $h_j\le2n$、$M_j\ge2n$，(G5) 仍成立。第三段有 $M_3=n$。合并末值同余、非负核、Hölder 依旧成立，得到 (G6) 的三段三次方版本。
+
+第三段用 (G11) 取 $\tau=0$，补齐周期即可。前两段的频率间距由 §3 原论证给出。补充三次绝对矩的弧平均细节。对 $B=\max B(w)$，令 $D_B(u)=\sum_{r=0}^B e(ru)$。在 $\|u\|\le1/(B+1)$ 上逐项求导，在其外用等比级数公式，有
+$$
+       \|D_B&#x27;\|_1\ll (B+1)\lg(B+2).
+$$
+确实，内段逐点为 $O((B+1)^2)$，外段逐点为 $O((B+1)/\|u\|+\|u\|^{-2})$。由 $F&#x27;=F*D_B&#x27;$ 和 Hölder，
+$$
+     \int_0^1\left|(|F|^3)&#x27;\right|
+       \le3\|F\|_3^2\|F&#x27;\|_3
+       \ll(B+1)\lg(B+2)\int_0^1|F|^3 .
+$$
+每个间距至少 $2^{-v_j}$ 的样点，取其右侧长 $2^{-v_j}$ 的弧。样点值至多是弧上平均加总变差，各弧内部互不相交。沿用 §3 的小段数，三个归一化频率和均满足
+$$
+    \frac1L\sum_{|t|&lt;L}|F_j(t\theta_j)|^3
+      \le 2^{-n+o(n)}a^{-3k_j}b^{-3(n-k_j)}P_n .
+$$
+由 (G10) 及 $a&gt;b$，给定真轨高度和重量分组，初值数至多 $2^{(\mathcal E_3+o(1))n}$，其中
+$$
+          \mathcal E_3=-1+\tfrac14\lg(\Lambda D)
+                    -3[p\lg a+(1-p)\lg b] .                         \tag{G12}
+$$
+核验程序用精确的 $D$ 给出 $\mathcal E_3/2&lt;.93256871$ 和 $2/\mathcal E_3&gt;1.07230$。按第 4 节从日期数转回前缀的论证，得到 (G1)–(G2)。
+
+## 9　六位核的全向量证书
+
+程序 ri-eg-cubic-check.py 只用 Python 3.11 标准库和同目录 ri-middle-check.py 的对数区间函数。复算记录 给出所用的 $g_0,\ldots,g_{32}$。用整数 $10^{40}$ 作分母，由半角公式和向外取整的平方根包围 $\cos(2\pi j/64)$。再用自相关公式
+$$
+   \left|\sum_r c_r e(jr/64)\right|^2
+      =\sum_h\left(\sum_r c_r c_{r-h}\right)\cos(2\pi jh/64)
+$$
+向上包围其平方根，取分母 $10^{12}$，$g_0$ 直接取 1。$D$ 由 64 个真实奇偶字逐个求得有理数。数值显示 $D=1.012819537457\ldots$。
+
+设 (G8) 的第二项不成立。归一化 $\sum_i v_i^{3/2}=1$，取最大值 $\lambda&gt;\Lambda$ 的向量。所有 $v_i$ 都严格为正，因为每个 $g_j&gt;0$，从零增加一个分量时分子有严格正的一阶增长，归一化只损失更高阶。置 $u_i=\sqrt{v_i}$，循环平移使 $u_0=t=\max_i u_i$。拉格朗日乘子方程给
+$$
+      \sum_i u_i^3=1,\qquad \lambda u_i=\sum_j g_{i-j}u_j^2,\qquad
+      1/4\le t\le 1.                                                   \tag{G13}
+$$
+
+### 9.1　最大分量不超过 .85
+
+将 $[.25,.85]$ 等分为 60000 个闭区间 $[l,h]$，每段用 $t\ge l,\ t\le h$。将 $g_1,\ldots,g_{63}$ 从大到小排为 $w_1,\ldots,w_{63}$。在 (G13) 第零行中，除 $t^2$ 外的贡献至多为
+$$
+   \max\left\{\sum_j w_j y_j^2:\ 0\le y_j\le h,\quad
+                                     \sum_j y_j^3\le1-l^3\right\}.
+$$
+按权重降序时最优分量也可取降序。无上限时 Hölder 给出唯一最优点 $y_j\propto w_j$。有上限时，若最大一项没有取满，则所有项都未取满，仍须是无上限最优点。否则，以 $y_j^3$ 为变量，沿着到无上限最优点的线段走足够小的一步仍可行，且目标的凹性保证严格改善。因此，只要无上限方案给出的最大分量至少为 $h$，便可将该项取满并递归处理余项。
+
+因此从 $s=0,\ B=1-l^3,\ R=\sum w_j^3$ 开始，若 $s&lt;63$ 且 $B\ge h^3,\ w_{s+1}^3B\ge h^3R$，将这一项取满，减掉相应的 $h^3$ 与 $w_{s+1}^3$，再令 $s$ 加一。停止时
+$$
+       \lambda l\le(1+\sum_{j\le s}w_j)h^2+(R B^2)^{1/3}.
+$$
+程序逐区间证得右端严格小于 $\Lambda l$。
+
+### 9.2　最大分量超过 .85
+
+用三个闭区间 $[l,h]=[.85,.90],[.90,.95],[.95,1]$。先对每个 $i&gt;0$ 按网格宽 $.001$ 检查 $r\le u_i\le s$ 是否可能。必要条件为
+$$
+ \begin{aligned}
+ l^3+r^3&amp;\le1,\\
+ (\Lambda r-s^2-g_i h^2)^3
+   &amp;\le \left(\sum_{j&gt;0}g_j^3-g_i^3\right)(1-l^3-r^3)^2.
+ \end{aligned}
+$$
+这是把 (G13) 第 $i$ 行中的 $j=0,i$ 两项提出，余项用 Hölder 的结果。令 $U_i$ 等于该分量未被排除的格子右端点最大值，$L_i=0$，并令 $L_0=l,\ U_0=h$。若 $L_i\le u_i\le U_i$，置
+$$
+      R=\sum_{i&gt;0}g_i U_i^2,\qquad C=U_0+R/L_0 .
+$$
+第零行给 $\lambda\le C$。把每个 $i&gt;0$ 的区间与下列区间相交，右式使用本轮更新前的全部分量。
+$$
+   \left[\frac{\sum_jg_{i-j}L_j^2}{C},
+          \frac{\sum_jg_{i-j}U_j^2}{\Lambda}\right].
+$$
+用更新后的 $L_i$ 给 $U_0$ 加上限 $(1-\sum_{i&gt;0}L_i^3)^{1/3}$。又 $t^2-\Lambda t+R\ge0$，当判别式为正时，由 $t\ge .85&gt;\Lambda/2$ 可给 $L_0$ 加下限 $(\Lambda+\sqrt{\Lambda^2-4R})/2$。对所有区间均以 $10^{12}$ 为分母向外取整，分别只需 15、7、26 轮便有 $L_0&gt;U_0$，矛盾。这证明 (G8)。
+
+选出的 $c_r$ 只是一个可验证的输入，程序不依赖选取过程。三段法仍使用子空间定理，数值改进没有给出有效起点。该方法只约束假想逃逸的前缀最大值和持续低窗数，没有排除快速增长的逃逸或非平凡周期。
+
+## 10　高日占正比例
+
+先把 (G2) 中的窗长改为 $\lceil\omega(X)\lg X\rceil$，其中 $\omega(X)\to\infty$ 可以任意缓慢，保留更精确的指数 $\mathcal E_3/2+o(1)$。确实，令 $v=\min\{\sqrt{\omega(X)},\sqrt n\}$。在 §8 的三段追低中，用 $n/v$ 代替 $\sqrt n$ 作为需要重启的下降位数。至多重启 $2v+1$ 次，总查看步数至多 $3n(2v+2)$，对充分大 $X$ 仍在允许窗内。$n/v=o(n)$，所以 (G4)、(G5) 和 §8 中各指数的相对误差仍趋零。重数至多 $O(n^{3/2})$。
+
+所以对任意固定 $\varepsilon&gt;0$，存在常数 $C&gt;0$，使充分大 $X$ 时整条轨道上未来 $\lceil C\lg X\rceil$ 步始终不超过 $X$ 的日期至多有 $X^{\mathcal E_3/2+\varepsilon}$ 个。否则取 $C=1,2,\ldots$ 时的反例 $X_C$ 严格递增至无穷，选择 $\omega(X_C)=C$ 即与上一段矛盾。
+
+任取 $\beta&lt;\gamma&lt;2/\mathcal E_3$ 且 $\beta&gt;0$，再固定 $\varepsilon&gt;0$ 使 $\gamma(\mathcal E_3/2+\varepsilon)&lt;1$。令 $X=N^\gamma$，把任意长 $N$ 整数区间分成若干互不相交的小段，每段有
+$$
+        1+\lceil C\lg X\rceil+\lfloor(\gamma-\beta)\lg N\rfloor
+$$
+天，末尾不足一段的略去。完整小段数 $\asymp_\beta N/\lg N$，其中例外段数至多 $N^{\gamma(\mathcal E_3/2+\varepsilon)}=o(N/\lg N)$。其余每段的前 $1+\lceil C\lg X\rceil$ 天中有某日值严格大于 $N^\gamma$。真迭代每步至多减半，故这一日及紧随的 $\lfloor(\gamma-\beta)\lg N\rfloor$ 天均严格大于 $N^\beta$，而且仍在本段内。合计得到 (G2a)，起点一致。特别是对任意固定 $s&gt;0$，任意长 $N$ 窗内的 $s$ 次幂和都 $\gg_{\beta,s}N^{1+s\beta}$。这里仍未得到每个单日的同阶下界。
+
+### ri-eg-check.py
+
+```python
+&quot;&quot;&quot;Exact proofs of the finite inequalities in rt-energy-growth.md (Python 3.11).
+Use --short for the standard-library 2/4/8-bit versions only.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from math import isqrt
+from pathlib import Path
+from runpy import run_path
+import sys
+
+support=run_path(str(Path(__file__).with_name(&#x27;ri-middle-check.py&#x27;)))
+S,lg=support[&#x27;S&#x27;],support[&#x27;lg&#x27;]
+alpha=lg(3)
+p_lo=Q(S,alpha[1])
+
+def verify(k,a,b,E,target):
+    assert 0&lt;E&lt;(a+b)**(4*k)
+    # The exponent decreases with p when a&gt;b, so use the lower endpoint.
+    assert a&gt;b
+    he=Q(lg(E)[1],k*S)-4*(p_lo*Q(lg(a)[0],S)+(1-p_lo)*Q(lg(b)[0],S))
+    assert Q(target)*he&lt;3
+    if k==20: assert he&lt;3*Q(&#x27;.93356544&#x27;)
+    print(&#x27;block&#x27;,k,&#x27;weights&#x27;,a,b,&#x27;energy&#x27;,E,flush=True)
+    print(&#x27;exponent &lt;= %.13f, slope &gt;= %.13f, certified &gt; %s&#x27;%
+          (float(he),float(3/he),target),flush=True)
+    return E
+
+def simple(k,a,b,target):
+    l=1&lt;&lt;k
+    w=[]
+    for x in range(l):
+        wt=1
+        for _ in range(k):
+            o=x%2
+            wt*=a if o else b
+            x=((1+2*o)*x+o)//2
+        w.append(wt)
+    u=[sum(w[x]*w[(y-x)%l] for x in range(l)) for y in range(l)]
+    E=sum(v*v for v in u)
+    return verify(k,a,b,E,target)
+
+def primes(k):
+    n=1&lt;&lt;k
+    for j in range((2**31-2)//n,0,-1):
+        q=j*n+1
+        if all(q%d for d in range(3,isqrt(q)+1,2)):
+            for g in range(2,q):
+                r=pow(g,j,q)
+                if pow(r,n//2,q)==q-1:
+                    assert pow(r,n,q)==1
+                    yield q,r
+                    break
+
+def ntt_mod(w,q,r):
+    &quot;&quot;&quot;In-place order is reversed binary digits. Squares times opposite squares.&quot;&quot;&quot;
+    import numpy as np
+    assert 0&lt;q&lt;2**31
+    n=w.size
+    assert n&amp;(n-1)==0 and n&gt;=2
+    powers=np.empty(n//2,dtype=np.int64);powers[0]=1
+    j=1
+    while j&lt;n//2:
+        powers[j:2*j]=powers[:j]*pow(r,j,q)%q
+        j*=2
+    j=n
+    while j&gt;=2:
+        u=w.reshape(-1,j)
+        a=u[:,:j//2];b=u[:,j//2:]
+        d=(a-b)*powers[::n//j]%q
+        a+=b
+        a-=q*(a&gt;=q)
+        b[:]=d
+        j//=2
+    y=w*w%q
+    t=int(y[0])**2
+    j=1
+    while j&lt;n:
+        t+=int((y[j:2*j]*y[j:2*j][::-1]%q).sum())
+        j*=2
+    return t*pow(n,-1,q)%q
+
+def exact(k,a,b,target):
+    import numpy as np
+    n=1&lt;&lt;k
+    assert 1&lt;=k&lt;=22
+    u=np.arange(n,dtype=np.int64)
+    wt=np.zeros(n,dtype=np.uint8)
+    for _ in range(k):
+        o=u&amp;1
+        wt+=o.astype(np.uint8)
+        u=((1+2*o)*u+o)//2
+    del u,o
+    E=0;M=1
+    for q,r in primes(k):
+        w=np.array([(a**j*b**(k-j))%q for j in range(k+1)],dtype=np.int64)[wt]
+        h=ntt_mod(w,q,r)
+        print(&#x27;  prime root residue&#x27;,q,r,h,flush=True)
+        E+=M*((h-E)*pow(M,-1,q)%q)
+        M*=q
+        if M&gt;(a+b)**(4*k):break
+    assert M&gt;(a+b)**(4*k)
+    return verify(k,a,b,E,target)
+
+if __name__==&#x27;__main__&#x27;:
+    simple(2,5,3,&#x27;1.06965&#x27;)
+    simple(4,5,3,&#x27;1.07015&#x27;)
+    x=simple(8,17,10,&#x27;1.0706&#x27;)
+    if &#x27;--short&#x27; not in sys.argv:
+        assert x==exact(8,17,10,&#x27;1.0706&#x27;)
+        exact(20,17,10,&#x27;1.07116&#x27;)
+    print(&#x27;ok&#x27;)
+
+```
+
+### ri-eg-cubic-check.py
+
+```python
+&quot;&quot;&quot;Exact certificate for the cubic variant in rt-energy-growth.md (Python 3.11).
+No inputs other than ri-middle-check.py; no optimizer or NumPy needed.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from math import isqrt
+from pathlib import Path
+from runpy import run_path
+
+_arith=run_path(str(Path(__file__).with_name(&#x27;ri-middle-check.py&#x27;)))
+lg,S=_arith[&#x27;lg&#x27;],_arith[&#x27;S&#x27;]
+d=64
+A=[472278,1423734,1448610,1415857,1006085,990320,994801,1988842,
+   1025599,2014336,1018441,1388318,1011140,979833,2060774,1984122,
+   701633,1428447,2075671,2023581,692354,673366,1440689,1377613,
+   1020270,1398585,1009192,2872791,1467207,1424481,2048037,2816429,
+   710807,2048014,994879,955822,1462008,1449638,1439773,2845917,
+   705647,2875448,688099,2015894,1477780,1430426,1416061,2825131,
+   1037464,974293,1449747,1401909,1013826,995639,2064270,1997451,
+   1476332,2032816,1463872,2002486,2110043,2045111,2921845,3978115]
+assert len(A)==d and min(A)&gt;0
+den=sum(A)
+unit=10**12
+threshold=101729*unit//100000
+hp=10**40
+
+def ceildiv(x,y):
+    return -(-x//y)
+
+def ceilroot3(x):
+    assert x&gt;=0
+    lo,hi=-1,1&lt;&lt;((x.bit_length()+2)//3)
+    while hi&gt;lo+1:
+        mid=(hi+lo)//2
+        if mid**3&gt;=x: hi=mid
+        else: lo=mid
+    return hi
+
+def cosbound(j):
+    &quot;&quot;&quot;Endpoints scaled by hp, using the half-angle rule.&quot;&quot;&quot;
+    j%=d
+    if j&gt;32: j=64-j
+    if j==0: return hp,hp
+    if j==32: return -hp,-hp
+    if j==16: return 0,0
+    if j&gt;16:
+        lo,hi=cosbound(32-j)
+        return -hi,-lo
+    lo,hi=cosbound(2*j)
+    return isqrt((hp+lo)*hp//2),isqrt((hp+hi)*hp//2)+1
+
+def kernel():
+    # Upper bound the squared modulus by the real autocorrelation formula.
+    a=[sum(A[i]*A[(i-j)%d] for i in range(d)) for j in range(d)]
+    assert sum(a)==den**2
+    co=[cosbound(j)[1] for j in range(d)]
+    g=[unit]
+    for k in range(1,d):
+        b=sum(a[j]*co[k*j%d] for j in range(d))
+        g.append(isqrt(b*unit**2//(hp*den**2))+1)
+    assert g[1:]==g[:0:-1] and min(g)&gt;0
+    return g
+
+def diffuse(g):
+    # t=max(u), sum u^3=1, u_i&lt;=t. On each closed mesh interval [l,h]
+    # use equality of total mass relaxed to &lt;= 1-l^3 and all caps h.
+    w=sorted(g[1:],reverse=True)
+    c=[0]
+    for x in w: c.append(c[-1]+x)
+    total=sum(x**3 for x in w)
+    r=[total]
+    for x in w: r.append(r[-1]-x**3)
+    step=unit//100000
+    margins=[]
+    for l in range(unit//4,85*unit//100,step):
+        h=l+step
+        b=unit**3-l**3;s=0
+        while s&lt;len(w) and (b&gt;=h**3 and w[s]**3*b&gt;=h**3*r[s]):
+            b-=h**3;s+=1
+        rhs=(unit+c[s])*h**2+ceilroot3(r[s]*b**2)
+        margin=threshold*l*unit-rhs
+        assert margin&gt;0,(l,s,margin)
+        margins.append(margin)
+    print(&#x27;diffuse intervals&#x27;,len(margins),&#x27;minimum scaled margin&#x27;,min(margins))
+
+def concentrated(g,lo,hi):
+    # All numbers in L,U and g are scaled by unit. λ &gt;= threshold/unit.
+    c=sum(x**3 for x in g[1:])
+    step=unit//1000
+    L=[lo]+[0]*(d-1)
+    U=[hi]
+    for x in g[1:]:
+        bound=0
+        for r in range(0,unit,step):
+            b=unit**3-lo**3-r**3
+            if b&lt;0: break
+            v=r+step
+            z=threshold*r*unit-unit*v*v-x*hi**2
+            if z**3&lt;=(c-x**3)*b**2: bound=v
+        U.append(bound)
+    cap=max(U[1:])
+    for n in range(1,101):
+        R=sum(x*u*u for x,u in zip(g[1:],U[1:]))
+        up=U[0]+ceildiv(R,unit*L[0])
+        L2=[u*u for u in L]
+        U2=[u*u for u in U]
+        for i in range(1,d):
+            j=[g[(i-k)%d] for k in range(d)]
+            a=sum(x*u for x,u in zip(j,L2))//(up*unit)
+            b=ceildiv(sum(x*u for x,u in zip(j,U2)),threshold*unit)
+            L[i]=max(a,L[i]);U[i]=min(b,U[i])
+        b=unit**3-sum(x**3 for x in L[1:])
+        assert b&gt;0
+        U[0]=min(U[0],ceilroot3(b))
+        disc=threshold**2-4*ceildiv(R,unit)
+        if disc&gt;0:
+            assert 2*L[0]&gt;threshold
+            L[0]=max(L[0],(threshold+isqrt(disc))//2)
+        assert min(L)&gt;=0 and min(U)&gt;=0
+        if L[0]&gt;U[0]:
+            print(&#x27;concentrated&#x27;,lo,hi,&#x27;cap&#x27;,cap,&#x27;rounds&#x27;,n,&#x27;incompatible&#x27;,L[0],U[0])
+            return
+    raise AssertionError((lo,hi,L[0],U[0]))
+
+def exponent():
+    p=Q(S,lg(3)[1])
+    a=Q(60877,100000)
+    b=1-a
+    D=0
+    for x,m in enumerate(A):
+        k=0
+        for _ in range(6):
+            o=x%2;k+=o
+            x=((1+2*o)*x+o)//2
+        D+=(a**k*b**(6-k))**2*den/m
+    e=Q(lg(D*threshold/unit)[1],4*S)-1-3*(
+        p*Q(lg(a)[0],S)+(1-p)*Q(lg(b)[0],S))
+    print(&#x27;D approx %.14f, exponent %.14f, visits %.14f, slope %.14f&#x27;%
+          (float(D),float(e),float(e/2),float(2/e)))
+    assert D&lt;Q(&#x27;1.01283&#x27;)
+    assert Q(&#x27;1.07230&#x27;)*e&lt;2
+    assert e&lt;2*Q(&#x27;.93256871&#x27;)
+
+if __name__==&#x27;__main__&#x27;:
+    exponent()
+    g=kernel()
+    print(&#x27;majorant denominator&#x27;,unit)
+    print(&#x27;majorant numerators&#x27;,g[:33])
+    diffuse(g)
+    for u in (85,90,95): concentrated(g,u*unit//100,(u+5)*unit//100)
+    print(&#x27;ok&#x27;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">没有有效首次适用前缀，无穷计数由解析证明，有限精确整数和有理证书只核指定常数。约束前缀最大值和持续低窗或高日频率，不排除逃逸及非平凡周期。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">additive-energy · collatz · drawdowns</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-absolute-moment-segment-count-obstruction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-absolute-moment-segment-count-obstruction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-real-moment-limits-unequal-segment-obstruction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-all-real-moment-limits-unequal-segment-obstruction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-complete-local-carry-energy-critical-drawdown/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-complete-local-carry-energy-critical-drawdown/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-segment-linear-drawdowns-7701/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-segment-linear-drawdowns-7701/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f42ba7eb799362f38008beb9916b3d90318a0b2304e953b5f9c0eb54627b1294</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

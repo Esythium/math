@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growing-Modulus Wraparound and Narrow-Window Improvements · Esythium</title>
+<meta name="description" content="Current 允许辅助正向素幂超过模数，bS≥(1+ε)ρJ，ρ=1/2（b≤3/8）或19/20；单端向量误差 O(L^{-1/2}ℒ^{-c}+N^{-c0}+ηℒ(L+1/b))。不需多对数范围，推得更窄半宽和改进位移精度；含所给测量器单端位移匹配下界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-modulus-wraparound-narrow-window-improvement/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Growing-Modulus Wraparound and Narrow-Window Improvements</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">允许辅助正向素幂超过模数，bS≥(1+ε)ρJ，ρ=1/2（b≤3/8）或19/20；单端向量误差 O(L^{-1/2}ℒ^{-c}+N^{-c0}+ηℒ(L+1/b))。不需多对数范围，推得更窄半宽和改进位移精度；含所给测量器单端位移匹配下界。</p>
+<h2>Assumptions</h2><p class="plain">大偶数 N，扩模 P=KN，K 为二的幂，ℒ=log P，中央标签及窗范围见各结论。继承本原 Dirichlet 临界线、完整显式公式、零点计数、素数定理和上筛；真根表的匹配误差及导子截限分别说明。</p>
+<h2>Basis and argument</h2><p class="plain"># 单模中央向量复核与容许回绕的窄窗改进
+
+复核扩模稿 §§1–4。采用同一批本原 Dirichlet 临界线输入、完整显式公式、零点计数和 $\zeta$ 素数和估计。沿用
+$$
+ L=\log N,\quad T=\log(N/2),\quad K=2^a,\quad S=\log K,\quad
+ P=KN,\quad\Phi=\varphi(P)=K\varphi(N),\quad
+ \mathcal L=\log P=L+S,\quad v=\log\mathcal L,\quad J=v+\tfrac12\log L .
+$$
+中央区为 $dN\le r\le(1-d)N$，$0&lt;d&lt;1/2$ 固定。记 $x_r=\Lambda(r)/\sqrt r$，根表位移至多 $\eta\le1/\mathcal L$，导子可截在 $P/H$，$H=\exp(Cv^2/\log v)$，$C&gt;3$ 固定。所有结论逐个充分大的偶数成立，允许有界窗中心 $\omega$ 和 $0&lt;b\le b_{\max}$ 随 $N$ 改变。
+
+**复核判定。** 原稿 §§1–4 在声明的前件下成立。跨过零时间时须使用完整公式，将无穷处项作为整体处理。不能在零时间直接拼接两个有奇性的正时间积分。原稿先恢复完整角色表再取反变换、另付缺失角色的谱范数，这个顺序正确。
+
+**新增结论。** 给定固定 $\epsilon&gt;0$，可把原稿 (1) 改为
+$$
+       b S\ \ge\ (1+\epsilon)\rho J,\qquad
+       \rho=
+       \begin{cases}
+          1/2,&amp;0&lt;b\le 3/8,\\
+          19/20,&amp;3/8&lt;b\le b_{\max}.
+       \end{cases} \tag{A}
+$$
+仍用单个模数及原稿 (6) 的线性读数，仅改测试和极点积分。这里有意允许辅助正向素幂超过模数。结论为
+$$
+ \boxed{\displaystyle
+  \|\widetilde x-x\|_2\ll
+      L^{-1/2}\mathcal L^{-c}+N^{-c_0}
+        +\eta\,\mathcal L(L+1/b) ,} \tag{B}
+$$
+其中 $c,c_0&gt;0$ 固定。这个写法无需 $\mathcal L\le L^A$。若保留原稿的多对数范围，则 $N^{-c_0}$ 可删。对两个窗取 $b$ 为较小半宽，原稿 (3) 相应成为
+$$
+ \ll \mathcal L^{-c}+N^{-c_0/2}
+      +\eta\,\mathcal L(L+1/b)\sqrt L
+      +\eta^2\mathcal L^2(L+1/b)^2 . \tag{C}
+$$
+这里的定量加强只针对中央向量与其后选双端权。不声称同样的半宽常数适用于其他稀疏角色结构。
+
+例如固定 $0&lt;b\le3/8$ 时，$K\asymp L^B$ 的二幂可取任意 $B&gt;3/(4b)$。若 $S=L^A+O(1)$，固定 $A&gt;1$，则可取
+$$
+ b=\left(\frac{A+1/2}{2}+\delta\right)\frac{\log L}{L^A},
+ \qquad\eta=o\big((\log L)L^{-2A-1/2}\big)
+$$
+对任意固定 $\delta&gt;0$ 使 (C) 趋零。与原稿相比，前导半宽常数减半，允许的位移多一个 $\log L$ 因子。§6 还给本测量器单端位移项的匹配下界。
+
+## 1　原稿 §§1–4 的独立核查
+
+### 1.1　显式公式的全部分量
+
+沿用固定高度 §2.2的正时间约定。令 $f_0$ 为光滑紧支测试，$F(t)=f_0(t-T)$，$\widehat F(\xi)=\int F(t)e^{i\xi t}dt$。完整显式公式给
+$$
+ \begin{aligned}
+ -\sum_\gamma\widehat F(\gamma)
+ ={}&amp;\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+    \{\chi^*(n) F(\log n)+\bar\chi^*(n) F(-\log n)\}\\
+ &amp;-\mathbf1_{\chi=1}\int F(t)(e^{t/2}+e^{-t/2})\,dt\\
+ &amp;-\log(d_\chi/\pi) F(0)
+ -\frac1{2\pi}\int\widehat F(\xi)
+       \Re\frac{\Gamma&#x27;}{\Gamma}
+        \left(\frac{1/2+\epsilon_\chi+i\xi}{2}\right)d\xi ,
+ \end{aligned} \tag{1}
+$$
+其中 $\epsilon_\chi=(1-\chi(-1))/2$。对复测试仍按复线性使用，实部只取在 Gamma 对数导数上。$F(0)=f_0(-T)$，故零时间项不能遗漏。在原稿 $R_1&lt;S$ 时正向 $n\le Ne^{R_1}/2&lt;P$，反向 $1&lt;rn\le2e^{R_1}&lt;P$。单位群的反变换正向要求 $n\equiv r$，反向要求 $rn\equiv1$，因此确实只留 $r$。$\widehat F$ 速降使 (1) 的 Gamma 积分绝对收敛，其值对所有同奇偶角色相同，在完整角色表的逆变换只落在 $\pm1$。$\log(d_\chi/\pi)$ 中的常数部分同理。主极点在 (1) 带负号，故完整表反变换加原稿 $B_0/\Phi$ 正确。
+
+特别是，即使只读取高导子，计算式仍能加 $B_0$。证明时先在完整准确表上用 $f_0$，换回 $f$，最后去掉低导子的**谱和**。不能先在角色截断表上将 Gamma 项按奇偶直接消去，也不能对早已删除主角色的显式公式再添一个孤立极点。这两个错误在原稿中均未发生。
+
+### 1.2　非单位和导子
+
+若 $\ell^a\Vert P,\ n=\ell^j$，则 $\chi^*(n)\ne0$ 的必要充分条件为局部角色 $\chi_\ell$ 主。由直积结构，单位标签上的逆变换是
+$$
+    \frac1{\varphi(\ell^a)}
+      \mathbf1_{r\equiv n\bmod P/\ell^a}
+ \quad\text{或}\quad
+    \frac1{\varphi(\ell^a)}
+      \mathbf1_{rn\equiv1\bmod P/\ell^a}.
+$$
+全体单位标签上二范数恰为 $\varphi(\ell^a)^{-1/2}$，即使 $P/\ell^a=1$ 也正确。原稿 $S&lt;L/2$ 时 $n\gg N^{1/2}$，而 $S\ge L/2$ 时若 $n,\ell^a&lt;N^{1/8}$，剩余模数至少 $N^{11/8}$，两条件均不成立。中央非单位目标只有底数整除 $N$ 的素数幂，每项 $O_d(L/\sqrt N)$，共 $O(L^2)$ 项。
+
+对导子项，$\mathbf1_{d_\chi\mid P/\ell^j}$ 对应模 $P/\ell^j$ 全角色，逆变换为 $\varphi(P/\ell^j)/\Phi$ 乘 $\mathbf1_{r\equiv1\bmod P/\ell^j}$，二范数正是该比例的平方根。若 $r$ 在中央区且充分大，$P/\ell^j\mid r-1$ 迫使 $\ell^j&gt;K$。故原稿的导子估计成立。原稿的双端结论若略去 $B_0$，每中央坐标的偏差至多 $O(N^{-1/2}(P/\Phi)e^{-(1+\delta)S/2})$，用 $D/N=\Phi/P$ 和 $\sum_r|x_r|\ll\sqrt N$ 可吸收与真值的交叉项。余下按二范数估计。此处只谈原稿的 $R_1=(1-\delta)S$，后文新构造仍保留极点校正。
+
+### 1.3　根数、导子尾与物理截断
+
+在长度 $h=c_*/\mathcal L$ 的任意格上，用带限非负 Schwartz 大函数。对模 $Q\ge P^{1/2}$ 的全角色平均，本原根数的二范数为 $O(W(\xi))$，其中 $W(\xi)=1+\log(2+|\xi|)/\mathcal L$。具体地，导子和 Gamma 项为 $O(h(\mathcal L+\log(2+|\xi|)))$。取 $c_*$ 足够大使素幂多项式长度 $Y\le P^{1/8}$，改为模 $Q$ 的角色后，原先非单位素幂的绝对费用为 $O(h\sqrt{\mathcal L}\log\mathcal L)$，在 $\mathcal L$ 处分割整除 $Q$ 的素因子即可。正交后二次平均 $\ll h^2\sum_{n\le Y}\Lambda(n)^2/n\ll1$。主角色可单独用单位带计数，或把极点按 $O(hY)$ 除以 $\sqrt{\varphi(Q)}$ 计入。此处允许 $Q$ 本原子集以 $\varphi(Q)$ 作分母，因对非负平方和扩大全体只会给上界。
+
+对全模 $P$ 用格最大值和 Minkowski 得原稿 (7)，对指定 $Q$ 的本原子集也同样成立。若 $d_\chi=P/m&gt;P^{1/2}$，删去 $m\ge H$ 的那部分用
+$$
+ \sum_{\substack{m\mid P\\ m\ge H}}\frac{\varphi(P/m)}{\Phi}
+ \le\frac P\Phi H^{-\lambda}
+       \prod_{\ell\mid P,\ \ell\ {\rm prime}}(1-\ell^{-1+\lambda})^{-1}
+   \le\mathcal L^{-C+o(1)},\qquad
+ \lambda=\frac{\log v-2\log\log v}{v}.
+$$
+最后一步按 $\mathcal L$ 分割素因子，见真实泄漏稿 §2。$P/\Phi=N/\varphi(N)\ll1+\log L$，且小导子 $d_\chi\le P^{1/2}$ 的总比例至多 $P^{-1/2+o(1)}$。故删根谱代价为 $\mathcal L^{1-C/2+o(1)}$，$C&gt;3$ 则至多 $L^{-1/2}\mathcal L^{-c}$。不能在求和前用所有单角色情形的最大根数乘最大谱值，否则会多乘物理宽度。
+
+双曲因子的特征函数证明见横向窗 §4.2。对角相位的单位时长路径在 $[-1,1]$ 取值，闭合路径贡献非负，零频总质量是 $\cosh M$。故除以 $\cosh M$ 后确为概率特征函数，包括可能的原子。和光滑带限 $A$ 相乘后谱光滑。对 $|t|\ge1$，$t=y/R$，用 $M^2(t^2-1)\le1$ 与其补集分割，先用偶级数，后用链式法则，固定阶导数的损失为 $M$ 的固定多项式。因而原稿物理截断的 Fourier 一范数及一次导数费用正确。原稿 $\eta\le1/\mathcal L$ 小于支撑到读窗端点的固定相对缓冲，因为 $b\mathcal L\gg v\to\infty$。
+
+## 2　新测试及谱误差
+
+置 $\tau=\min(\epsilon,1)/20$。令
+$$
+ R=(1+6\tau)J/b,\qquad R_1=(1+\tau)R,\qquad
+ M=(1+\tau)J,\qquad \lambda_0=c_*&#x27;J ,
+$$
+其中 $0&lt;c_*&#x27;\le\tau$ 为足够小的固定常数，可依赖 $d,b_{\max}$。由 (A)，
+$$
+ S\ge\rho R,\qquad R_1\le(2-10\tau)S,\qquad
+ R\le 2\mathcal L,\qquad b\mathcal L\gg v. \tag{2}
+$$
+第二项用 $2(1+6\tau)(1+\tau)/(1+20\tau)\le2-10\tau$，对 $0&lt;\tau\le1/20$ 成立。取原稿同一 $A$，实偶、Schwartz、$A(0)=1$、变换支撑于 $[-1,1]$。定义
+$$
+ f(y)=e^{-i\omega y} A(\lambda_0 y/R)
+       \frac{\cosh(M\sqrt{1-(y/R)^2})}{\cosh M},\qquad
+ f_0(y)=\theta(y/R)f(y),
+$$
+其中 $\theta$ 是实偶光滑截断，在 $[-1,1]$ 为一，支撑于 $[-1-\tau,1+\tau]$。使用原稿 (6)，$B_0$ 按新 $f_0$ 计算。因 $\lambda_0/R=c_*&#x27; b/(1+6\tau)$，可令所有中央 $y_r=\log(2r/N)$ 满足 $|A(\lambda_0y_r/R)|\ge3/4$。又 $M/R^2=o(1)$，故 $|f(y_r)|\ge1/2$，无需趋于一。
+
+谱半宽至多 $(M+\lambda_0)/R\le b(1+2\tau)/(1+6\tau)$。原稿是把 $A$ 缩放到整个物理宽度，这里给它留固定比例的频带，以改善位移项。概率特征函数与卷积给
+$$
+              \|\widehat f^{(j)}\|_1\ll_j (R/\lambda_0)^j\ll_j b^{-j}.
+$$
+截去部分的尺度 $t=y/R$ 上每个固定 Schwartz 半范数，在除掉 $e^{-i\omega y}$ 后至多为 $e^{-M}v^{O(1)}$。因为 $\lambda_0\asymp v$，固定阶求导仍只付 $v$ 的固定次幂。故根表截断误差由原稿 (7) 控制为
+$$
+        O((\mathcal L+R)e^{-M}v^{O(1)})
+              =O(L^{-1/2}\mathcal L^{-c}).
+$$
+再对 $(e^{iT\xi}\widehat f(\xi))&#x27;$ 用同一格估计，位移费用至多
+$$
+  O\left(\eta\{\mathcal L(T+1/b)+T^2+T/b+b^{-2}\}\right)
+       =O(\eta\mathcal L(L+1/b)).
+$$
+这里对位移路径用邻格上确界，允许根在权的支撑端点进出。由 §1 的导子尾估计和逆角色 Parseval，这两项均为中央向量的欧氏误差，未多乘标签数。余下只须对准确完整根表用 $f_0$ 检查 (1)。
+
+## 3　正向单位素幂的额外同余项
+
+除 $n=r$ 外，只有 $n=r+jP$，$1\le j\le e^{R_1-S}/2$。由 (2) 可直接得中央误差的粗界
+$$
+ \sqrt N\sum_{j\le e^{R_1-S}/2,\ j\ge1}
+       O\left(\frac{\mathcal L}{\sqrt{jP}}\right)
+   \ll\mathcal L e^{R_1/2-S}
+   \le \mathcal L e^{-5\tau S}. \tag{3}
+$$
+若 $S\ge 2v/\tau$，此界已小于 $L^{-1/2}\mathcal L^{-c}$。这一支给出半宽趋零时将门槛常数减半的主要原因。只在 $N$ 个中央标签上合计，未在 $P$ 个标签上使用同一个绝对值界。
+
+现在 $S&lt;2v/\tau$，故 $S=O_\tau(\log L)$，$v=\log L+o(1)$，$R_1=O_\tau(\log L)$。可能出现的所有 $j$ 都是 $L^{O_\tau(1)}$。对每个固定的这样的 $j$，在 $r$ 上求二次和，使用 $\zeta$ 临界线输入给出的 $\sum_{n\le X}\Lambda(n)=X+O(\sqrt X\log^2(2X))$，得到一致估计
+$$
+                 \sum_{dN\le r\le(1-d)N}\Lambda(r+jP)^2\ll NL .
+$$
+这里 $jP\le NL^{O_\tau(1)}$，端点两次误差均为 $o(N)$。于是第 $j$ 次回绕的中央二范数至多为
+$$
+ C\sqrt{L/(jK)}\,\sup_r|f_0(\log(2(r+jP)/N))|.
+$$
+令
+$$
+                 h(t)=1-\sqrt{(1-t^2)_+},\qquad t\ge0 .
+$$
+则 $|f_0(y)|\ll\exp(-Mh(y/R))$ 对 $y\ge0$ 成立。按 $q\le\log j&lt;q+1$ 分组，$q\ge0$ 为整数，该组 $\sum j^{-1/2}\ll e^{q/2}$，全部 $y$ 均大于 $S+q$。故每组二范数至多
+$$
+ C\sqrt L\exp\left(-\frac{2S-y}{2}-Mh(y/R)\right),
+                           \qquad y=S+q\le R_1 . \tag{4}
+$$
+只需 $O_\tau(v)$ 组。对 $t=y/R\in[\rho,1]$，
+$$
+ \frac{2S-y}{2}+Mh(t)
+        \ge M\left(\frac{\rho-t/2}b+1-\sqrt{1-t^2}\right).
+$$
+当 $\rho=1/2,\ b\le3/8$，令 $z=1/(2b)\ge4/3$，括号至少为
+$$
+          1+z-\sqrt{1+z^2}\ge2/3
+$$
+（Cauchy 及关于 $z$ 的单调性）。当 $\rho=19/20$，只用 $1-\sqrt{1-\rho^2}&gt;2/3$ 和 $\rho-t/2\ge0$ 即可。若 $1&lt;t\le1+\tau$，$h(t)=1$ 且 $2S-y&gt;0$。因此所有组的指数费用都至少为 $2M/3\ge(1+\tau)\log L$。合计 (4) 得 $O_\tau(v L^{-1/2-\tau})$，达到 (B)。
+
+事实上 (A) 中的 $\rho$ 可取任何 $[1/2,1]$ 中满足
+$$
+         \min_{\rho\le t\le1}
+              \left(\frac{\rho-t/2}b+1-\sqrt{1-t^2}\right)\ge2/3
+$$
+的数，且可随 $b$ 改变。上面的两段选择只为简便。
+
+## 4　反向单位素幂、非单位及零时间
+
+### 4.1　反向同余可以出现
+
+反向项需要 $n\le 2e^{R_1}/N$ 且 $rn\equiv1\bmod P$。因 $r&gt;1$，必有 $n&gt;K$。若出现这样的项，则
+$$
+                L\le R_1-S+\log2\le(1-10\tau)S+\log2 .
+$$
+因此 $S\gg L$ 且 $L-S\le-10\tau S+O(1)$。每个单位标签的最小正逆元 $n_0$ 若在支撑内，其单项对中央二范数贡献合计至多
+$$
+              O(\mathcal L\sqrt{N/K})\ll \mathcal L e^{-5\tau S}.
+$$
+其余 $n=n_0+jP,\ j\ge1$ 的总贡献至多
+$$
+ O\left(\mathcal L\sqrt{\frac NP}
+           \sqrt{\frac{2e^{R_1}}{NP}}\right)
+       \ll \mathcal L e^{R_1/2-S}/N .
+$$
+两者均可忽略。不能在这个扩大的物理支撑里直接断言反向标签一定空。
+
+### 4.2　非单位的几何求和
+
+若 $S&lt;L/4$，则 $R_1&lt;L/2$，无反向项且 $n\gg N^{1/2}$。若 $S\ge L/4$，考察 $n=\ell^j$、$\ell^a\Vert P$。若 $n,\ell^a&lt;N^{1/10}$，剩余模数 $P/\ell^a\ge N^{23/20}$，正向 $r=n$ 不可能，反向 $1&lt;rn&lt;N^{11/10}$ 也不可能。故一切可能命中的项都有 $n\ge N^{1/10}$ 或 $\ell^a\ge N^{1/10}$。
+
+不再按 $\mathcal L$ 计幂次个数。对每个底数 $\ell$，前一类用 $\sum_{j : \ell^j\ge N^{1/10}}\ell^{-j/2}\ll N^{-1/20}$，后一类用全标签逆变换二范数 $\ll \ell^{-a/2}$ 及 $\sum_{j\ge1}\ell^{-j/2}\ll1$。两向合计乘 $\sum_{\ell\mid P}\log\ell=\sum_{\ell\mid N}\log\ell\le L$，这里求和仅限素数。故总误差 $O(L N^{-1/20})$，独立于 $\mathcal L$。未读非单位中央目标见 §1.2。
+
+若 $f_0(-T)\ne0$，则 $S\ge (L-\log2)/2$。由 §1.2 的逆变换公式，导子项二范数至多
+$$
+ \ll\sum_{\ell\mid N,\ \ell\ {\rm prime}}\log\ell
+                \sum_{j : \ell^j&gt;K}\ell^{-j/2}
+       \ll L e^{-S/2} .
+$$
+常数与 Gamma 项在中央为零，主角色极点仍由 $B_0$ 完整抵消。这证明 (B)，例如可取 $c_0=1/25$。极大模数时 $B_0$ 本身可能巨大，本文估计根值误差，默认权、常数积分和加法均按精确算术处理。
+
+## 5　双端及参数范围
+
+两窗分别使用各自的 $b$，可按共同较小半宽选择两套测试。原点附近、互相重叠或镜像重叠均不影响上界。由 $\sum_{r\le N}\Lambda^2(r)\ll NL$，真向量二范数 $O_d(\sqrt L)$。在中央区对误差积展开后用 Cauchy，乘有界标签和 $\varphi(N)/N\le1$，即得 (C)。逐标签的权可以在看到向量后再选。非一次素数幂至多 $N^{1/2+o(1)}$ 枚，每对的中央真权 $\ll_d L^2/N$，删去它们只需另付 $N^{-1/2+o(1)}$。该结论针对有序对。如果改算无序对或素数计数，需另换权和归一化。
+
+## 6　所给测量器在单端位移下的量级
+
+考虑 (B) 中固定的线性谱测量器作为根坐标的函数。在实位移满足同一本原根重数副本同步的模型下，即使共轭根按相反位移同步、读窗与镜像重叠，也有
+$$
+ \sup_{\|\delta\|_\infty\le\eta}
+       \|\widetilde x(\gamma+\delta)-\widetilde x(\gamma)\|_2
+            \asymp\eta\,\mathcal L(L+1/b),\qquad
+                   0&lt;\eta\le1/\mathcal L. \tag{5}
+$$
+这里估计本构造从准确根表到扰动根表的变化量，另有相对真向量的确定误差。
+
+令 $B(\xi)=\widehat f(\xi)$，由实偶 $A$ 和实偶双曲因子，$B$ 为实值平移函数。去掉单位相位后，谱导数为 $V=iTB+B&#x27;$，故
+$$
+ \int|V|\gg T\|B\|_1+\|B&#x27;\|_1\gg L+1/b,\qquad
+ \int|V&#x27;|\ll (L+1/b)/b .
+$$
+第一式用 $\int B=2\pi$、支撑宽度至多 $2b$、$\int|B&#x27;|\ge2\|B\|_\infty$。把读窗分成足够大的固定数 $m_0$ 个等长格，格宽 $h=2b/m_0$。每格取 $|V|$ 下确界的下和仍 $\gg L+1/b$，因为损失至多 $h\int|V&#x27;|$。
+
+对每格用混合差稿 §4的有正积分带限次函数。高导子 $\log d_\chi=\mathcal L-o(\mathcal L)$ 一致，$h\mathcal L\gg v\to\infty$，素幂多项式长度 $\exp(O(1/h))=P^{o(1)}$，全角色均方 $O(1)$，分歧误差 $O(h\sqrt{\mathcal L}\log\mathcal L)=o(h\mathcal L)$，Gamma 项 $O(h)$。所以除 $o(1)$ 的角色外，每格均有 $\gg h\mathcal L$ 枚计重根。由下和
+$$
+ \frac1\Phi\sum_{\chi,\ d_\chi&gt;P/H}\sum_\gamma |V(\gamma)|
+                         \gg\mathcal L(L+1/b).
+$$
+现在处理重叠镜像。令 $\mathcal R$ 为中央单位标签集合。因 $N$ 偶，$P$ 与 $N$ 的素因子集合相同，中央容斥计数给 $|\mathcal R|=(1-2d)\varphi(N)+O(2^{\omega(N)})=N^{1-o(1)}$，其中 $\omega(N)$ 在此表示不同素因子数。由角色正交，
+$$
+ \frac1\Phi\sum_{\chi\bmod P}
+    \left|\frac1{|\mathcal R|}\sum_{r\in\mathcal R}\chi^2(r)\right|^2
+ =\frac{\#\{r,s\in\mathcal R:r^2\equiv s^2\bmod P\}}{|\mathcal R|^2}
+ \le\frac{2^{\omega(N)+1}}{|\mathcal R|}=o(1).
+$$
+确实每个奇素数幂上单位 1 至多有两个平方根，二幂上至多四个。因而对除 $o(1)$ 比例外的角色，中央 $\chi^2$ 平均模长至多 $1/2$。该条件在共轭下不变，且排除了全部实角色。把同时通过此条件、导子条件及上述根数条件的角色与其共轭取交，比例仍趋于一。
+
+对留下的一对共轭角色，若根镜像同步，两个坐标合成一个实方向，在中央标签 $r$ 上的导数是
+$$
+       \frac{A_1\bar\chi(r)+A_2\chi(r)}{\Phi f(y_r)} .
+$$
+这里 $A_1,A_2$ 吸收相位、镜像位移的相反符号与各自的重数。一个本原角色在模 $P$ 上只诱导一次，重根系数同相。分子模方的中央平均至少为 $(|A_1|^2+|A_2|^2)/2$，逐点上界为 $(|A_1|+|A_2|)^2$，故分子模长的平均至少为 $(|A_1|+|A_2|)/4$。这对只在一侧有贡献时仍成立。由 $|f(y_r)|\asymp1$，将所有坐标的绝对和按 $r$ 平均，必有一个中央标签保留 $\gg\mathcal L(L+1/b)$ 的合并绝对和。再按复平面投影方向平均，可用实符号保留至少 $2/\pi$ 倍的绝对和。这给单端导数下界。若根位移不要求镜像同步，允许范围更大。
+
+最后将 §2 的邻格估计再用于二次导数，余项至多 $O(\eta&#x27;^2\mathcal L(L+1/b)^2)$，只多用一次三阶变换导数界。取 $\eta&#x27;$ 是 $\eta$ 的充分小固定倍数，因 $\eta(L+1/b)=O(1)$，余项可吸收，得到 (5)。没有从这个单标签下界推出所有恢复算法的必要精度，也没有推出双端对给定权的匹配下界。</p>
+<h2>Limitations</h2><p class="plain">新增结论为阶段性纸面推导，尚待独立复核；扩模与稀疏读数是指定构造的资源界，不主张任意真实零点算法的必要资源。无中央表示的全局保证。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">additive-energy · collatz · drawdowns</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-every-center-complex-lower/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-every-center-complex-lower/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-unmodified-prime-moment-equivalence/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-unmodified-prime-moment-equivalence/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-leakage-common-zero-first-order-necessity/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-leakage-common-zero-first-order-necessity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-prime-label-decision-and-accuracy/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-prime-label-decision-and-accuracy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/two-interval-root-conditioning/" class="">https://esythium.github.io/math/research/arithmetic-observations/two-interval-root-conditioning/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c3c975f8d6b83f3177d804c0e4af0172763cd62c26786a2feb79d1ab348a545b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

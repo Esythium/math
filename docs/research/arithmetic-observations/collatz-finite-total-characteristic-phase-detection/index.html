@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finite Total Characteristic Functions and Dyadic Phase Detection · Esythium</title>
+<meta name="description" content="Current 有限真实整数总体 A_n 的特征函数模在 t∈[1/32,1/16] 一致收敛至二幂相位对应极限，外部对数估计给误差 O((log n)^{−.097})。给可算逐 n 界，方向首频圆盘 |B1|&gt;.000317，独立样本和单条随机长轨分段概率误差，以及短轨道完全枚举反测。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-finite-total-characteristic-phase-detection/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Finite Total Characteristic Functions and Dyadic Phase Detection</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">有限真实整数总体 A_n 的特征函数模在 t∈[1/32,1/16] 一致收敛至二幂相位对应极限，外部对数估计给误差 O((log n)^{−.097})。给可算逐 n 界，方向首频圆盘 |B1|&gt;.000317，独立样本和单条随机长轨分段概率误差，以及短轨道完全枚举反测。</p>
+<h2>Assumptions</h2><p class="plain">独立实验从 1,…,2^n 均匀抽真实起点，快捷递推 n 日，自然预算 K=2，真实读数总和 A_n。沿用相位极限律及首频有限区间证书。有效逐 n 界只需有理逼近，统一速率另用 Wang–Wu 两对数线性形式界。</p>
+<h2>Basis and argument</h2><p class="plain">新增推导尚待独立复核。显式样本数和充分长度极保守，检测的是总和分布的振荡信号，不声称一份总和可一致估计或一般样本成本可操作。首频方向的区间继承已有八射线积分归约、程序与环境假设。
+
+# 从有限原始总和检测二幂相位
+
+考虑 总和涨落 的同一个总体。独立实验每次从 $1,\ldots,2^n$ 均匀抽取正整数 $x_0$，按快捷递推和自然预算 $K=2$ 走 $n$ 日，以 $A_n$ 记真实读数总和，未读日计零。实参照从 $Y_0=1$ 开始。以下用 $\log$ 表示自然对数，$\lg$ 为二进对数。
+
+## 1　有限总体上的结论
+
+令 $c_n=2^{\{\lg n\}}$，记 $C=1/\log(27/16)$，
+$$
+ \phi_n(t)=\mathbb E\exp(it A_n/n),\quad
+ R_n(t)=-\frac{\log|\phi_n(t)|}t,\qquad
+ R_c^*(t)=-\frac{\log|\mathbb E\exp(it W_c)|}t.
+$$
+$W_c$ 为原稿的相位极限律。使用特征函数的模可以完全消去任意确定平移，故不需知道截断均值。度量相位用 $\log_2 c$ 在周期为 1 的圆上的最短距离。
+
+**结论一。** 在 $1/32\le t\le1/16$ 上，充分大 $n$ 时 $\phi_n(t)$ 一致远离零，且
+$$
+ \boxed{\quad \sup_t |R_n(t)-R^*_{c_n}(t)|=O((\log n)^{-.097}).\quad}
+\tag{1}
+$$
+该速率用下述两对数线性形式的外部估计。另有完全可算的逐 $n$ 上界 (9)，只须输入一组有理逼近，无须该外部估计的隐常数。
+
+**结论二。** 取 $t_j=2^{j/G}/32,\ 0\le j&lt;G$，计算
+$$
+ D_{n,G}=\frac1G\sum_{j=0}^{G-1}R_n(t_j)e^{-2\pi i j/G}.
+$$
+存在固定复数 $B_1$，$|B_1|&gt;.000317$，使
+$$
+ |D_{n,G}-B_1 e^{-2\pi i\lg n}|
+  \le 3G^{-3/2}+\sup_t|R_n(t)-R^*_{c_n}(t)|\qquad(G\ge4).
+\tag{2}
+$$
+首频的方向和模可直接从 八射线加密日志的误差证书 得到一个复圆盘，见 §6。这里沿用该证书对积分归约、程序和浮点环境的假设，不再运行大型积分。若有一组已知相位的对照数据，可用复数之比消掉共同校准误差。
+
+**结论三。** §7 给出有限独立总体样本和一条更长的随机整数轨道分段取样的误差概率界。以 $G=65536$、$10^{17}$ 份总和为例，在一个显式但极大的充分长度下，可使对数相位误差小于 $.01$ 圈，成功概率超过 $.99$。这是保守的存在性证书，没有声称一般可操作的样本成本，也没有声称从一份总和就能一致估计。若天数已知，二幂相位当然可以直接计算。这里检测的是总和分布内的振荡信号。
+
+## 2　实参照尾的有效逼近
+
+写 $Y$ 为平稳实参照，$H(x)=e^x\Pr(Y\ge e^x)$。按 典型读数 的初等尾界 $0\le H\le4$。记 $a=\log(3/2),\ b=\log2,\ d=\log3$。由两支仿射递推，
+$$
+ H(x)=\tfrac34 H(x-a)+\tfrac14 H(x+b)+g(x),\qquad
+ g(x)=\tfrac12 e^x\Pr(e^x-1/2\le3Y/2&lt;e^x).
+$$
+积分交换给 $\int_{\mathbb R}g=1/4$。当 $x\ge1$，$\int_x^\infty g\le 3e^{-x}$。后式因每条路径至多贡献 $1/4$，且必须有 $Y\ge(2e^x-1)/3$。从负无穷到 $x$ 积分，有
+$$
+ \tfrac34\int_{x-a}^x H-\tfrac14\int_x^{x+b}H
+    =\int_{-\infty}^x g,\qquad
+ \mu_0=\tfrac34a-\tfrac14 b&gt;.13,\quad C=1/(4\mu_0).
+\tag{3}
+$$
+
+**引理。** 取 $X\ge100$，若互素整数 $P,q$ 满足
+$$
+ 8\le q\le \sqrt X,\qquad |b/d-P/q|\le1/q^2,
+$$
+则
+$$
+ \sup_{x\ge X}|H(x)-C|
+ \le E(X,q):=1000(q^{-1}+q/\sqrt X).
+\tag{4}
+$$
+
+置 $\delta=1/q$，对 $H,g$ 在 $[x,x+\delta]$ 取平均，记为 $H_\delta,g_\delta$。在 $z\ge X-5$ 处把平滑递推迭代 $m=\lfloor X\rfloor$ 步。所有出现的自变量至少为 $X/2$，故余项总和不超过 $3m q e^{-X/2}$。主项为
+$$
+ \mathbb E H_\delta(z+mb-dJ),\qquad J\sim{\rm Bin}(m,3/4).
+$$
+二项分布移一格的总变差为最大点质量，由单峰性即得。该质量小于 $2/\sqrt m$，例如取 Fourier 反演的绝对值，使用
+$|1/4+3e^{iu}/4|^m\le\exp(-3m\sin^2(u/2)/8)$，
+在 $[-\pi,\pi]$ 用 $\sin(|u|/2)\ge |u|/\pi$ 后积高斯。故 $H_\delta$ 移 $d$ 的差至多 $8/\sqrt m+6mq e^{-X/2}$。再用单步递推，$H_\delta(z+b)$ 和 $H_\delta(z-a)$ 相差一个 $d$ 的平移，故移 $b$ 的差也有同阶界。在 $z\ge X-4$ 的区间内，沿这两种平移每步可统一用 $20/\sqrt X$。
+
+对 $x\ge X-\delta$，从 $x$ 出发加 $b$ 并每次按 $d$ 折回 $[x,x+d)$。前 $q$ 个点与 $q$ 个等分点按适当次序在圆上相距至多 $d/q$，故圆上最大间隙至多 $3d/q$。对 $y\in[x-a,x+b]$，可将这些点再平移一两个 $d$，取到夹住 $y$ 的两点，各距 $y$ 至多 $3d/q$，总步数各至多 $2q+2$，所经端点都不低于 $X-4$。由概率尾的单调性，
+$H_\delta(v+w)\le e^w H_\delta(v)$ 对 $w\ge0$ 成立。于是
+$$
+ |H_\delta(y)-H_\delta(x)|\le (2q+2)20/\sqrt X+100/q .
+$$
+把 (3) 也作同样的平均。两积分权的总变差除以 $\mu_0$ 小于 4，故 $|H_\delta(x)-C|$ 至多为上行右端的 4 倍加 $24 e^{-X+\delta}$。最后用 $e^{-\delta}H_\delta(x)\le H(x)\le e^\delta H_\delta(x-\delta)$，得 (4)。
+
+对任意大的 $X$，只取 $Q=\lfloor X^{1/4}\rfloor$ 并用抽屉原理选 $1\le q\le Q$、$|qb/d-P|\le1/Q$，约分后仍满足所需逼近。由 $2^q\ne3^P$ 和整数间隔可得 $q\gg\log X$，所以 (4) 至少给 $O(1/\log X)$。若用 Fan、H. Queffélec、M. Queffélec 综述 §2 第 9 页所引 Wang–Wu 界，对 $\rho_0=4.12$ 有
+$\|qb/d\|_{\mathbb R/\mathbb Z}\gg q^{-\rho_0}$。
+此处的指数用于到整数的距离，未再错减 1。于是改取 $Q=\lfloor X^{\rho_0/(2+2\rho_0)}\rfloor$ 得 $q\gg Q^{1/\rho_0}$，从而
+$$
+ E(X,q)=O(X^{-1/(2+2\rho_0)}).
+\tag{5}
+$$
+显式例子直接验 (4)，不使用 (5) 的隐常数。
+
+## 3　用有限块逼近特征函数的模
+
+设 $T=\log n\ge200$。记 $X_i$ 为平稳读数，$V_i=\min(1,X_i/n)$，$\gamma=.967$。未读仍为零。由 $X_i\le8Y_{i+1}$、统一尾界和 总和涨落 §2 的前向乘积拆分，
+$$
+\begin{aligned}
+ \mathbb EV_i&amp;\le 100(1+T)/n,\quad
+ n\mathbb E(V_i\wedge s)^2\le64s,\\
+ \mathbb E[(V_0\wedge s)V_j]
+ &amp;\le 10^4 (1+T)^2/n^2+400\gamma^j\sqrt{s}/n
+ \qquad(0&lt;s\le1,\ j\ge1).
+\end{aligned}
+\tag{6}
+$$
+具体地，对 $u,v&gt;0$，联合尾至多
+$$
+ \min(1,32/u)\min(1,64/v)+100\gamma^j/\sqrt{uv}.
+$$
+第一项用 $Y_{j+1}=\Pi_jY_1+B_j$ 中从零出发的 $B_j$ 与 $Y_1$ 独立，第二项用 $\mathbb E\sqrt{\Pi_j}&lt;\gamma^j$ 及 $\mathbb E[\sqrt Y\,\mathbf1_{Y&gt;u/8}]\le 8\sqrt{8/u}$。积分得 (6)。有限真读数也有第一行的界。
+
+以下固定 $|t|\le1$。定义实数
+$$
+ J_{n,h}(t)=n\,\Re\mathbb E
+ \left[(1-e^{itX_0/n})\exp\left(it\sum_{j=1}^h X_j/n\right)\right].
+$$
+令 $1\le h\le T$。可找到一个复数 $z_n(t)$，使
+$$
+\begin{aligned}
+ |\phi_n(t)-e^{z_n(t)}|&amp;\le10^{10}(1+T)^2/\sqrt n,\\
+ |\Re z_n(t)+J_{n,h}(t)|&amp;\le10^{10}(1+T)^2/\sqrt n+10^5\gamma^h.
+\end{aligned}
+\tag{7}
+$$
+
+**耦合常数。** 在同一公平位上，将实参照从 $s$ 步以前以 1 重启，读数再限用至多 $s$ 枚未来位（含今日），超出记零。误差概率可取 $10^5 e^{-.002s}$。详见 典型读数 §§2–3 的证明，以下给出常数核对。记 $\gamma_*=(1+\sqrt3)/(2\sqrt2)&lt;.967$，$\eta=\log(4/3)/\log16&gt;.103$。该稿小区间界的常数可取 $(4/3)24^\eta&lt;3$。重启后末值绝对差超过 $\gamma_*^s$ 的概率至多 $17\gamma_*^{s/2}$，因 $\mathbb E\sqrt{Y+1/2}\le1/[2(1-\gamma_*)]$。平稳末值超过 $2^s$ 的概率至多 $4\cdot2^{-s}$。其余边界至多 $s+5$ 个，各邻域概率至多 $3(2\gamma_*^s)^\eta$。模数超过 $2^s$ 的概率至多 $32\cdot2^{-s}$。相加即在所给界内。真轨与平稳读数在两侧至少各留 $s$ 位时同样适用，因真轨的前 $n$ 枚奇偶位严格独立公平。均匀取数从 1 到 $2^n$ 包括模 $2^n$ 的零类。
+
+**块乘积。** 令 $H=\lceil10^4 T\rceil$，块长 $b_*=\lfloor\sqrt n\rfloor$，前后留 $H$ 日、块间留 $3H$ 日，尽量放入整块，块数为 $k$。删去的日数至多 $10H\sqrt n$，其特征函数误差至多 $2\cdot10H\sqrt n\cdot100(1+T)/n$。在保留部分耦合到平稳列、换成半径 $H$ 的局部函数，再耦合回相互独立的平稳原块，误差至多 $6\cdot10^5 n e^{-.002H}$。令
+$$
+ q_*=\mathbb E\exp(it\sum_{0\le i&lt;b_*}X_i/n)-1,\qquad z_n=k\log(1+q_*),
+$$
+其中和式从第 0 日起计，取零附近的对数分支。$|q_*|\le200 b_*(1+T)/n&lt;1/2$，故 $|z_n-kq_*|\le2k|q_*|^2$。又 $|k-n/b_*||q_*|\le200(1+T)(n-kb_*)/n$。这些费用给 (7) 第一行及第二行中的块化部分。
+
+**块内。** 对指数积逐项向后作差，将每个首项后的指数限制在 $h$ 日。块末 $h$ 个首项在乘 $n/b_*$ 后损失至多 $400h(1+T)/b_*$，其余项损失至多
+$$
+ 4n\sum_{h&lt;j&lt;b_*}\mathbb E V_0 V_j
+ \le 4\cdot10^4 b_*(1+T)^2/n+5\cdot10^4\gamma^h.
+$$
+合并即得 (7)。这个步骤利用指数函数的模不超过 1，没有把同一簇内的超越当成相互独立事件。
+
+## 4　固定段的有界误差比较
+
+仍记 $T=\log n,\ X=T/2$。固定整数 $A,B\ge1$，令 $a_*=2^{-A},\ b^*=2^B$。要求
+$$
+ n\,2^{-A}\ge 2^{h+4},\qquad n\,2^{-A}/32\ge e^X.
+$$
+定义 $J_{c,h}^*(t)$ 为将 $J_{n,h}$ 的积分换成如下齐次测度。在第 0 日及未来 $h$ 日先按公平概率平均 $e_0,\ldots,e_h$。令 $A_i=3^{e_i}/2$，第 0 日入口连续高度 $r=8Y_1/n$ 的极限测度在给定 $e_0$ 后为 $8A_0 C\,dr/r^2$，未来按 $r_i=A_1\cdots A_i r$ 更新，额度 $m_i=2^{\lfloor\lg(c r_i)\rfloor}/c$。初始读数均匀分布于 $[0,m_0)$，再按 总和涨落式 (4) 的均匀提升产生其余读数。这里入口测度已吸收外面的 $n$，不用再乘 $n$。按 $m_0$ 分层，质量为 $4C/m_0$，第 0 日的奇率因加权成为 $3/4$。
+
+**两端。** 无论原积分还是齐次积分，删去 $m_0&lt;a_*$ 及 $m_0\ge b^*$ 的代价均至多
+$$
+ 10^5\sqrt{a_*}+100/b^*+10^5 h(1+T)^2/n,
+$$
+其中齐次积分可省最后一项。对原积分，$m_i$ 是实际模数除以 $n$。高端由尾界直接得，低端对 $0\le x_0\le1$ 用
+$$
+ \left|\Re\big((1-e^{itx_0})e^{it\sum_{j=1}^h x_j}\big)\right|
+ \le (1\wedge x_0)^2+4(1\wedge x_0)\sum_{j=1}^h(1\wedge x_j)
+$$
+和 (6)。齐次积分中同样的 $V_0,V_j$ 估计可直接对 $r$ 积分，用 $x_i\le r_i$ 和 $\mathbb E\sqrt{A_1\cdots A_j}&lt;\gamma^j$。例如 $\min(1,r_j)\le\sqrt{r_j}$ 给交叉项至多 $8C\cdot4\sqrt{a_*}\gamma^j$。该计算还给
+$$
+ |J_{c,h&#x27;}^*(t)-J_{c,h}^*(t)|\le10^5\gamma^h,\qquad h&#x27;&gt;h.
+$$
+
+**中间层的高度。** 以下取 $c=c_n$。给定整段奇偶位，令 $r=8Y_1/n$，则
+$$
+ n\Pr(r\ge x\mid e_0,\ldots,e_h)=
+ \frac{8A_0}{x-4e_0/n}\,
+ H\!\left(\log\frac{nx-4e_0}{8A_0}\right).
+$$
+当 $x\ge a_*$，其与 $8A_0 C/x$ 的差至多 $24E(X,q)/x+300/(nx^2)$。给定首层 $m=m_0$，$r\in[m,2m)$。有限原递推给未来连续高度
+$$
+ r_i=P_i(r+\delta_i),\quad P_i=A_1\cdots A_i,\qquad
+ 0\le\delta_i=\sum_{j=1}^i \frac{4e_j}{nP_j}\le 8\cdot2^h/n.
+$$
+故每一个未来层号在此区间内至多一个内部切点，原式和齐次式共用的细分至多 $2h+1$ 段。各小段质量比较可用两端尾界相减。被积函数的模至多 $m$，因为第 0 日读数小于 $m$，未折回前的指数差也至多该数。先只换入口测度，再在齐次测度下移动切点。每一日可能跨越的边界在 $[m,2m+8\cdot2^h/n]$ 上至多两个，各移动距离至多 $8\cdot2^h/n$，密度至多 $24/m^2$。因此单个首层损失不超过
+$$
+ 10^4(h+1)\left(E(X,q)+\frac{2^h}{nm}\right).
+$$
+
+**中间层的余数。** 在任一固定的层链上，令 $M_i=nm_i$ 为整数模数，$Q_i=2^iM_i$ 不减，且 $Q_i\mid Q_{i+1}$。真实初始余数在 $[0,Q_h)$ 上是给定低 $h+1$ 位的等距格点。这里用的是平稳双向字，已给出的未来奇偶位恰好确定低 $h+1$ 位，过去和实参照不再影响更高位。与 $[0,Q_h)$ 上的连续均匀代表 $U$ 按同格耦合，两代表相差至多 $2^{h+1}$。记 $k_i$ 是此前 $i$ 日奇步数。连续代表给第 $i$ 日未归一化的读数为
+$$
+ [3^{k_i}U/2^i]_{M_i}.
+$$
+由于公用模数逐次扩大，每次新提升是奇因子置换下的独立均匀提升，这正是前述连续模型。真实递推还多一个除以 $2^i$ 的仿射常数，其未除前小于 $3^i$。所以每个读数在取模前的绝对差小于 $2^{2h+3}$。连续代表的该日余数均匀，且 $M_i\ge nm/2^h$。跨边界概率至多 $2^{3h+4}/(nm)$。即便该界大于 1 也仍可用。跨边界时整体被积函数差至多 $2m$；否则指数差至多 $2(h+1)2^{2h+3}/n$。乘齐次首层质量及求和后，单层额外误差至多 $10^5(h+1)2^{3h}/(nm)$。
+
+以上可先在共用细分上比较固定层链的两个条件均值，再改用理想层链。读数比较只对两个层链相同的部分需要使用，跨层区域已由 $2m$ 计费。首层数不超过 $A+B+2$，故得到有效的有限段比较，并且完全没有指数枚举奇偶字的需要。
+
+## 5　从积分比较到逐 $n$ 的上界
+
+令 $J_c^*(t)=\lim_h J_{c,h}^*(t)$。固定 $h$ 时 $J_{c,h}^*$ 关于 $c$ 在圆上连续，因齐次入口有密度，层切点零测，两端可一致截去。由上节尾界 $J_c^*$ 也连续。给定任一相位 $c$，沿 $c_n\to c$ 的子列，先固定 $A,B,h$ 并令 $n\to\infty$，在 (4) 中选 $q$ 使误差趋零。再令 $A,B,h\to\infty$。由 (7)、原稿的弱极限及平移不影响模，
+$$
+ \exp(-J_c^*(t))=|\mathbb E e^{it W_c}|.
+\tag{8}
+$$
+这里只用弱收敛认出一个已构造的极限，未从弱收敛推断任何速率。
+
+保留全部误差。对满足 §§2–4 取值条件的 $A,B,h,X,q$，置
+$$
+\begin{aligned}
+ \mathcal E_n={}&amp;10^{13}(1+T)^2/\sqrt n
+ +10^6\gamma^h+10^6 2^{-A/2}+10^3 2^{-B}\\
+ &amp;+10^6(h+1)(A+B+2)
+     \left[E(X,q)+2^{5h+2A}/n\right].
+\end{aligned}
+$$
+由 形状稿 §3，
+$$
+ R_c^*(2^s)=2C\,\mathbb E K(s+\lg Z-\lg c),\qquad
+ K(y)=\sum_{k\in\mathbb Z}\frac{1-\cos(2^{k+y})}{2^{k+y}}.
+$$
+$K\le5$，因为自变量小于 1 的各项按 $x/2$ 求和至多 1，其余按 $2/x$ 求和至多 4。故 $0\le R_c^*\le20$。若 $\mathcal E_n\le .01$，则在 $1/32\le t\le1/16$ 上，(7) 的 $|\Re z_n(t)|\le1.26$，$|\phi_n(t)|&gt;1/4$。把 (7) 的第一行转成对数误差至多乘 4，已被 $10^{13}$ 的系数覆盖。由此
+$$
+ \boxed{\qquad
+  \big|\log|\phi_n(t)|+tR^*_{c_n}(t)\big|\le\mathcal E_n,\qquad
+  \sup_t|R_n(t)-R^*_{c_n}(t)|\le32\mathcal E_n .
+ \qquad}
+\tag{9}
+$$
+取 $h=\lceil100\lg X\rceil,\ A=B=\lceil4\lg X\rceil$，代 (5) 后误差为 $O((\log X)^2 X^{-1/10.24})$，故 (1) 成立。若只使用初等对数间隔界，可改令 $h=\lceil100\lg\log X\rceil,\ A=B=\lceil4\lg\log X\rceil$，得到 $O((\log\log X)^2/\log X)$。具体有限数值使用 (9)，不需要知道上述渐近常数。
+
+## 6　把八射线积分转成带方向的首频
+
+设 $\ell=\log2,\ \omega=2\pi/\ell$。由 形状稿式 (S4) 之前的 Fourier 系数，所需的首频为
+$$
+ B_1=2C\widehat K(1)M_1,\qquad
+ \widehat K(j)=\frac{\pi}{2\ell\Gamma(2+ij\omega)\cosh(\pi j\omega/2)} .
+$$
+注意 $\Gamma(-1-i\omega)\Gamma(2+i\omega)=\pi/(i\sinh(\pi\omega))$。从而
+$$
+ \widehat K(1)=i\sinh(\pi\omega/2)\Gamma(-1-i\omega)/\ell .
+$$
+按 射线参数及归一化复核，令 $\vartheta=\arctan8,\ \rho=\sqrt{65}/8$，射线函数的首频为
+$$
+ T_1=-\rho^{i\omega}\,
+ \frac{\Gamma(-1-i\omega)e^{\vartheta\omega}}{3\ell}M_1.
+$$
+因此连 Gamma 的辐角都不需另算，
+$$
+ B_1=-6iC\sinh(\pi\omega/2)e^{-\vartheta\omega}\rho^{-i\omega} T_1 .
+\tag{10}
+$$
+该乘子的模在 $17.699$ 和 $17.701$ 之间。由 加密网格复核 §4 的复误差预算和 已有日志 的末行，
+$$
+ \begin{aligned}
+ T_{\rm tab}&amp;=1.82767753743318\cdot10^{-5}
+               -4.27815150173816\cdot10^{-6}\,i,\\
+ |T_1-T_{\rm tab}|&amp;&lt;8.235\cdot10^{-7}.
+ \end{aligned}
+$$
+这里需要原残差、截断、混叠和提取误差在求模前就控制复数差，详见该稿的三角不等式预算及射线主稿。按 (10) 取 $T_{\rm tab}$ 代替 $T_1$ 得到的校准值约为 $-.00009824919763-.00031738074183\,i$。以下直接使用舍入后的点
+$$
+ B_0=-.0000982492-.0003173807\,i,\quad
+ |B_1-B_0|&lt;.00001459,\quad |B_0|&gt;.0003322.
+\tag{11}
+$$
+复数方向与数值的有理夹逼见 rdetect-check.py。原首频区间只约束模，单独用该区间不能推出 (11) 的方向。
+
+又对 $j\ne0$，
+$$
+ |\widehat K(j)|
+ =\frac{\sqrt{\pi/2}\sqrt{\tanh(\pi|j|\omega/2)}}
+           {\ell\sqrt{|j|\omega(1+j^2\omega^2)}}
+ &lt;.07 |j|^{-3/2}.
+$$
+$G$ 个等距点的提取选出 $j\equiv1\bmod G$。当 $G\ge4$，除 $j=1$ 外可用 $|1+kG|\ge3|k|G/4$ 及 $\sum_{k\ge1} k^{-3/2}\le3$，结合 $2C&lt;4$，总混叠小于 $3G^{-3/2}$，证明 (2)。频率整体缩小 32 倍不改变周期位置，且在现在的区间内真特征函数的模易于控制。
+
+## 7　有限取样误差与一条长真轨
+
+独立抽 $S$ 份归一化原始总和，形成各点的特征均值 $\widehat\phi_j$。实虚部分各在 $[-1,1]$，故对 $d_0&gt;0$ 有
+$$
+ \Pr\left(\max_j|\widehat\phi_j-\phi_n(t_j)|&gt;d_0\right)
+ \le 4G\exp(-Sd_0^2/4).
+\tag{12}
+$$
+同一批样本可用于全部频率，不要求不同频率间独立。
+
+也可从 $1,\ldots,2^{Sn}$ 均匀取**一个**整数，沿真实原始轨道不重置地走 $Sn$ 日，切成 $S$ 个相邻的 $n$ 日段，对每段总和除以 $n$。前 $Sn$ 枚公平奇偶位分成独立的长 $n$ 字，各自反推唯一的 $1,\ldots,2^n$ 起点，给出 $S$ 份独立对照总和。每个对照段与长轨的同一位置在去掉首尾各 $H=\lceil10^4 T\rceil$ 日后，可在同一双向平稳字上按 §3 耦合。内段出错概率至多 $2\cdot10^5 n e^{-.002H}$。对任意 $|t|\le1$，两端的指数差以两份尾端的 $\min(2,X_i/n)$ 或真值对应量之和控制，统一尾界仍适用。故每段先对 $t$ 取上确界，再取特征函数差的期望，至多
+$$
+ \xi_n=10^{10}(1+T)^2/n.
+$$
+以概率至少 $1-\xi_n/d_1$，两组经验特征函数的一致差不超过 $d_1$。这是对段差平均后用 Markov 不等式，不需支付 $S$ 倍耦合概率。
+
+记 $d=d_0$ 或 $d_0+d_1$，分别用于独立样本与单长轨。设 $\mathcal E_n\le .001,\ d\le10^{-4}$。由 $R_c^*\le20$ 及 (9)，
+$$
+ \inf_{1/32\le t\le1/16} t\big(|\phi_n(t)|-d\big)&gt;1/64 ,
+$$
+可将 $te^{-20t}$ 代入两端点核对。代入经验均值并取负对数模计算 $\widehat D$，以圆上的值
+$$
+ \widehat u=-\arg(\widehat D/B_0)/(2\pi)\pmod1
+$$
+估计 $\{\lg n\}$。在上述成功事件上，令
+$$
+ E_{\rm obs}=32\mathcal E_n+3G^{-3/2}+64d .
+$$
+若 $.00001459+E_{\rm obs}&lt;|B_0|$，由圆盘切线几何，
+$$
+ \boxed{\quad
+ \operatorname{dist}_{\mathbb T}(\widehat u,\lg n)
+ \le \frac1{2\pi}\arcsin\frac{.00001459+E_{\rm obs}}{|B_0|}.
+ \quad}
+\tag{13}
+$$
+未知的常数平移不影响此估计。若另有已知相位的样本，改取两个 $\widehat D$ 之比，公共乘子 $B_1$ 消去。两份误差分别用 $\arcsin(E_{\rm obs}/.000317)/(2\pi)$ 后相加，失败概率也相加。这样在两份数据的长度、样本数及网格数一起充分增加时没有固定的方向校准误差。以上按精确计算样本特征均值书写，若数值计算还有绝对误差，可并入 $d$。
+
+## 8　数值复算和小规模反测
+
+### 8.1　一个有效但极保守的充分长度
+
+取
+$$
+ P=35270892459770675836042178475339,\quad
+ q=55903041915705101922536695520222,\qquad
+ n\ge2^{4q^4}.
+$$
+这时 $X\ge q^4$，$E(X,q)\le2000/q$。取 $A=128,\ B=64,\ h=2000$，则 $\mathcal E_n&lt;10^{-13}$。取 $G=2^{16},\ S=10^{17}$，独立统计的容许特征函数误差 $d_0=3\cdot10^{-8}$，单长轨加 $d_1=10^{-9}$。此时
+$$
+ 4G e^{-Sd_0^2/4}&lt;5\cdot10^{-5},\qquad
+ \xi_n/d_1&lt;10^{-30},\qquad E_{\rm obs}&lt;2.163\cdot10^{-6}.
+$$
+由 (13)，误差小于 $.01$ 圈，成功概率大于 $.9999$。若两组都满足这些界且各自有足够样本，对数相位差的误差小于 $.0025$ 圈，失败概率小于 $.0002$。
+
+rdetect-check.py 的 运行记录 给出关键代数界。它以 $\log v=2\sum_{j\ge0}z^{2j+1}/(2j+1)$、$z=(v-1)/(v+1)$ 及正几何尾核验有理逼近，按 Machin 公式及交错级数界核验乘子的方向。为避免相消，式 (10) 中实幅用
+$$
+ 3C\big(e^{\omega\arctan(1/8)}
+          -e^{-\omega(\pi-\arctan(1/8))}\big)
+$$
+计算。脚本只读取已有积分日志末行，完整积分误差仍依赖其原证书。巨大长度以不等式代入，未生成该长度轨道，也未实际跑 $10^{17}$ 份样本。这里 $n$ 是天数，对应起点上界还要再取一次 $2^n$。该门槛不能解读为观测必需的最小天数。
+
+### 8.2　短轨道直接套用极限可能偏离很多
+
+rdetect-small.py 对 $n=4,6,\ldots,18$ 逐个枚举 $1,\ldots,2^n$ 真实起点，未使用随机数。实际计算 $Y_j$ 时存储整数 $y_j=2^jY_j$，故层号由整数位数精确给出。对任意整数 $m$，置
+$$
+ d_m=2^{-n}\sum_{x_0=1}^{2^n}
+    \min\!\left(2,\frac{(A_n(x_0)-mn)^2}{2(32n)^2}\right).
+$$
+当 $d_m&lt;1$，由转动常相位后取实部，$|\phi_n(1/32)|\ge1-d_m$，故
+$$
+ R_n(1/32)\le32d_m/(1-d_m).
+$$
+枚举记录 中的若干结果如下，表内小数均向上取整。
+
+|天数 $n$|起点总数|观测到的不同总和数|选用 $m$|$R_n(1/32)$ 上界|
+|---:|---:|---:|---:|---:|
+|8|256|106|6|.732890|
+|12|4096|443|7|1.448708|
+|16|65536|1550|8|2.036303|
+|18|262144|2845|8|2.304856|
+
+另一方面，由 $\widehat K(0)=\pi/(2\ell)$ 和 §6 的绝对级数尾界，对所有相位有
+$$
+ R_c^*(t)\ge2C\left(\frac{\pi}{2\ell}-.42\right)&gt;6.9.
+$$
+所以在 $n=18$，即便把整个有限总体精确平均，至少该频点也与任一相位极限相距超过 $4.59$。这检验的是有限长度偏差，不能仅靠增加相同长度的样本数消掉。它也没有证明专门针对短长度另作校准的统计量不可能工作。
+
+复算附录只使用已公开八射线首频中心的两个有理数，替代读取历史输出文件。该步骤未重跑积分证书，其区间误差按前件使用。
+
+### rdetect-check.py
+
+```python
+&quot;&quot;&quot;Small rational checks for rt-detect.md. Does not execute the integral solver.&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import factorial, gcd
+from pathlib import Path
+import re
+
+def ln_pair(v,k=120):
+    v=F(v)
+    z=(v-1)/(v+1)
+    assert 0&lt;z&lt;=F(1,2)
+    p=sum(2*z**(2*j+1)/(2*j+1) for j in range(k))
+    return p,p+2*z**(2*k+1)/((2*k+1)*(1-z*z))
+
+def atan_pair(n):
+    # n positive integer, atan(1/n)
+    s=sum(F((-1)**j,(2*j+1)*n**(2*j+1)) for j in range(20))
+    return s,s+F(1,41*n**41)
+
+def exp_lower(x,k=50):
+    assert x&gt;=0
+    return sum(x**i/factorial(i) for i in range(k))
+
+def exp_upper(x,k=50):
+    assert 0&lt;=x&lt;k+1
+    return exp_lower(x,k)+x**k/factorial(k)/(1-x/(k+1))
+
+def sine(x,m):
+    return sum((-1)**j*x**(2*j+1)/factorial(2*j+1) for j in range(m))
+
+def cosine(x,m):
+    return sum((-1)**j*x**(2*j)/factorial(2*j) for j in range(m))
+
+p=35270892459770675836042178475339
+q=55903041915705101922536695520222
+lo,hi=ln_pair(2); l3,h3=ln_pair(3)
+assert gcd(p,q)==1 and F(p,q)-F(1,q*q)&lt;lo/h3&lt;hi/l3&lt;F(p,q)+F(1,q*q)
+assert F(&#x27;.693&#x27;)&lt;lo&lt;hi&lt;F(&#x27;.694&#x27;)
+print(&quot;rational approximation&quot;,p,q,&quot;OK&quot;)
+a,b=atan_pair(5); c,d=atan_pair(239)
+pl,pu=16*a-4*d,16*b-4*c
+wl,wu=2*pl/hi,2*pu/lo
+assert F(&#x27;3.14159&#x27;)&lt;pl&lt;pu&lt;F(&#x27;3.14160&#x27;)
+assert 9&lt;wl&lt;wu&lt;10
+assert pu/2/(lo*lo*wl*(1+wl*wl)) &lt; F(&#x27;.07&#x27;)**2
+la,ha=ln_pair(F(27,16),30)
+Cl,Cu=1/ha,1/la
+assert Cu&lt;2 and la/4&gt;F(&#x27;.13&#x27;)
+a,b=atan_pair(8)
+assert (pl-b)*wl&gt;27 and exp_lower(F(27),65)&gt;10**11
+gl=3*Cl*(exp_lower(a*wl)-F(1,10**11))
+gu=3*Cu*exp_upper(b*wu)
+assert F(&#x27;17.699&#x27;)&lt;gl&lt;gu&lt;F(&#x27;17.701&#x27;)
+u,v=ln_pair(F(65,64),16)
+dl,du=wl*u/2,wu*v/2
+assert 0&lt;dl&lt;du&lt;F(&#x27;.1&#x27;)
+ar=(-gu*sine(du,7),-gl*sine(dl,6))
+ai=(-gu*cosine(dl,7),-gl*cosine(du,6))
+x,y=F(&#x27;1.82767753743318e-05&#x27;),F(&#x27;-4.27815150173816e-06&#x27;)
+assert (x,y)==(F(&#x27;1.82767753743318e-05&#x27;),F(&#x27;-4.27815150173816e-06&#x27;))
+rr,ii=F(&#x27;-.0000982492&#x27;),F(&#x27;-.0003173807&#x27;)
+for r in ar:
+    for i in ai:
+        assert abs(r*x-i*y-rr)+abs(i*x+r*y-ii)&lt;F(&#x27;1e-10&#x27;)
+assert rr*rr+ii*ii&gt;F(&#x27;.0003322&#x27;)**2
+assert gu*F(&#x27;8.235e-7&#x27;)+F(&#x27;1e-10&#x27;)&lt;F(&#x27;.00001459&#x27;)
+assert F(&#x27;.0003322&#x27;)-F(&#x27;.00001459&#x27;)&gt;F(&#x27;.000317&#x27;)
+print(&quot;calibration modulus multiplier&quot;,float(gl),float(gu))
+print(&quot;complex centre&quot;,float(rr),float(ii),&quot;radius &lt; 0.00001459&quot;)
+# n &gt;= 2**(4*q**4) implies X=log(n)/2 &gt;= q**4 and T=log n &gt; 10**6.
+# Bound all explicit negative powers of n by their values at T=10**6.
+T=10**6
+assert (1+T)**2*10**13*10**40 &lt; 2**(T//2)
+A,B,h=128,64,2000
+assert 5*h+2*A+200&lt;T and T//2&gt;A+10
+E=F(2000,q)
+error=(F(1,10**40)+10**6*F(&#x27;.967&#x27;)**h+F(10**6,2**(A//2))+F(10**3,2**B)
+       +10**6*(h+1)*(A+B+2)*(E+F(1,2**200)))
+assert error&lt;F(&#x27;1e-13&#x27;)
+G,S=2**16,10**17
+d0,d1=F(&#x27;3e-8&#x27;),F(&#x27;1e-9&#x27;)
+assert 4*G/exp_lower(S*d0*d0/4,70)&lt;F(&#x27;5e-5&#x27;)
+for t in [F(1,32),F(1,16)]:
+    assert t*(1/exp_upper(20*t+F(&#x27;.001&#x27;))-F(&#x27;.0001&#x27;))&gt;F(1,64)
+obs=32*error+F(3,2**24)+64*(d0+d1)
+assert (F(&#x27;.00001459&#x27;)+obs)/F(&#x27;.0003322&#x27;) &lt; sine(pl/50,4)
+assert obs/F(&#x27;.000317&#x27;) &lt; sine(pl/400,4)
+print(&quot;finite error upper&quot;,float(error),&quot;empirical complex error upper&quot;,float(obs))
+print(&quot;all rational checks passed&quot;)
+
+```
+
+### rdetect-small.py
+
+```python
+&quot;&quot;&quot;Enumerate all genuine starts for a few short lengths. Only integer arithmetic.&quot;&quot;&quot;
+from fractions import Fraction as F
+from collections import Counter
+def histogram(n):
+    counts=Counter()
+    for x in range(1,(1&lt;&lt;n)+1):
+        # real reference after step j equals y/2**j
+        s,y=0,1
+        for j in range(1,n+1):
+            if x&amp;1:
+                y=3*y+(1&lt;&lt;(j-1))
+            k=y.bit_length()-1-j+3
+            if k&gt;=1:
+                s+=x&amp;((1&lt;&lt;k)-1)
+            x=(x+(2*x+1)*(x&amp;1))//2
+        counts[s]+=1
+    assert sum(counts.values())==1&lt;&lt;n
+    return counts
+for n in [4,6,8,10,12,14,16,18]:
+    hist=histogram(n)
+    candidates=[]
+    for shift in range(0,30):
+        d=F(sum(cnt*min((a-n*shift)**2,4*(32*n)**2) for a,cnt in hist.items()),
+            2*(32*n)**2*2**n)
+        if d&lt;1:
+            candidates.append((32*d/(1-d),shift,d))
+    bound,shift,d=min(candidates)
+    print(f&quot;n={n}, starts={1&lt;&lt;n}, distinct={len(hist)}, mean_shift={shift}, cos_loss&lt;={d}, R_upper&lt;={bound}, decimal_upper&lt; {(bound*10**6//1+1)*1e-6:.6f}&quot;)
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">新增推导尚待独立复核。显式样本数和充分长度极保守，检测的是总和分布的振荡信号，不声称一份总和可一致估计或一般样本成本可操作。首频方向的区间继承已有八射线积分归约、程序与环境假设。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">characteristic-functions · collatz · finite-populations</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/2303.06850" class="">https://arxiv.org/abs/2303.06850 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-finer-first-mode-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-finer-first-mode-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-first-mode-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-first-mode-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-mellin-jump-integral/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-mellin-jump-integral/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-phase-identification/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-semistable-phase-identification/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>149494a18cfd4fd3841b9dae17e1ffafa3739175ef2d4574bfb7723bf6acdfec</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Many-Projection Frequency Spacing and Linear 7.7135 Drawdowns · Esythium</title>
+<meta name="description" content="Current 二次高度包络下 7.7135 倍不交回撤占正线性频率。任意充分大前缀中低于 N^{2.000001} 的日期，除至多 N^{1−10^{-7}} 个外，各有对数窗内 Ω(log N) 回撤。保留多投影共同间距、非整数阶真整数计数与有理证书。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-frequency-many-projections-77135/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Many-Projection Frequency Spacing and Linear 7.7135 Drawdowns</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">二次高度包络下 7.7135 倍不交回撤占正线性频率。任意充分大前缀中低于 N^{2.000001} 的日期，除至多 N^{1−10^{-7}} 个外，各有对数窗内 Ω(log N) 回撤。保留多投影共同间距、非整数阶真整数计数与有理证书。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 逃逸，J_R 计两两不交闭区间内 x_u&gt;R x_v 的严格回撤。低日期局部定理按高度参数及例外指数，二次包络给全前缀频率。外部 Schlickewei 子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 多个频率的共同间距与 7.7135 倍线性回撤
+
+设 $x_i$ 是一条假想的正整数快捷 Collatz 逃逸轨道，
+$$
+  2x_{i+1}=3^{w_i}x_i+w_i,\qquad w_i=x_i\bmod2 .
+$$
+记 $\alpha=\lg3,\ p=1/\alpha,\ \lg=\log_2$。$J_R(I)$ 记整数区间 $I$ 中，满足 $u&lt;v,\ x_u&gt;R x_v$ 的两两不交闭区间 $[u,v]$ 的最大数目，$J_R(N)=J_R([0,N))$。
+
+## 1　结论与现有门槛
+
+**定理。** 对任一上述真轨，存在常数 $C,c&gt;0$，使每个充分大 $N$ 的前 $N$ 日中，满足
+$$
+ x_i\le N^{2.000001}
+$$
+的日期除至多 $N^{1-10^{-7}}$ 个外，均有 $i\ge\lceil C\lg N\rceil$ 且
+$$
+         J_{7.7135}([i-\lceil C\lg N\rceil,i])\ge c\lg N .          \tag{1}
+$$
+所以沿任一满足 $\max_{j\le N}x_j\le N^{2+o(1)}$ 的前缀子列，
+$$
+              \boxed{\displaystyle\liminf\frac{J_{7.7135}(N)}N&gt;0.}  \tag{2}
+$$
+这里不要求读数熵上界、遍历性、收敛分母或轨道相邻长段的独立性。式 (1) 对其余日期没有高度限制。反过来，若某子列 $J_{7.7135}(N)=o(N)$，则 $x_i\le N^{2.000001}$ 的日期只占 $o(1)$。全文没有排除逃逸，也没有给出可计算的首次适用前缀。
+
+同一证明在 $R=7.71$ 时可把 (1) 的高度指数取为 $2.0003$，例外指数取为 $1-0.00002$。相应地，若最终总有 $x_i\le 7.71\min_{j\ge i}x_j$，则 $\liminf_i\lg x_i/\lg i\ge2.0003$。
+
+### 1.1　与相邻结论的关系
+
+* 四段稿给二次高度下的 $7.701$，四次能量复核推至 $7.70144$，并将完整表的四次能量临界点限定在 $(7.70144,7.70155)$。实数阶复核 §5.4还说明，在 $7.70155$ 处，先给**每个单独投影**付全圆矩费用的办法，允许不等长段及非均匀 Hölder 指数仍不足以越过二次门槛。
+* 八倍稿及八倍复核给出的 $8.013$ 涉及读数熵差的附加条件。间隔独审稿给二次高度下模 6 间隔熵率 $&gt;.4004$。一般增长稿不设回撤条件，三段法给前缀最大值指数 $&gt;1.07230$。顶层稿与短段稿研究日历熵率取等时的分段恢复和局部公平。这里不把这些条件结论当作真轨的一般假设。
+* 我们把 $61$ 段放在同一个频率轴上，每次选 $16$ 个投影**一起**作离散到全圆的比较。交叠选组后自然出现 $61/16$ 次绝对矩。单坐标间距不足以支持这一步。关键是一个适用于任意固定维数的共同间距引理，它也处理子空间定理给出的退化有理关系。
+
+## 2　任意固定多投影的共同间距
+
+固定整数 $d&gt;b\ge1$。将连续 $T=dn$ 个快捷步等分成 $d$ 个长 $n$ 的字，奇重分别为 $k_j$，记
+$$
+ K_j=\sum_{i=1}^j k_i,\qquad M_j=(d-j+1)n,\qquad
+ \theta_j=\frac{3^{-K_j}\bmod2^{M_j}}{2^{M_j}}.
+$$
+假设 $n\to\infty$ 且 $\alpha K_j=jn+o(n)$，各逆元在对应二幂环中取。$\|\cdot\|$ 是到最近整数的距离。
+
+**引理。** 任给大小为 $b$ 的指标集 $E\subset\{1,\ldots,d\}$ 与固定 $\epsilon&gt;0$，充分大时
+$$
+      0&lt;|r|&lt;2^{(b-\epsilon)n},\quad r\in\mathbb Z
+        \quad\Longrightarrow\quad
+           \max_{j\in E}\|r\theta_j\|\ge 2^{-n}.                    \tag{3}
+$$
+
+**证明。** 反设有无穷反例，抽出固定的 $E$。取整数 $a_j$ 使
+$$
+       A_j=3^{K_j}a_j,\qquad B_j=A_j-r,\qquad
+       2^{M_j}\mid B_j,\qquad |a_j|&lt;2^{M_j-n}.
+$$
+这由 $a_j\equiv3^{-K_j}r\bmod2^{M_j}$ 得到。于是 $|A_j|,|B_j|\le2^{dn+o(n)}$。将 $r,(A_j)_{j\in E}$ 视为整数向量的坐标。选有理线性子空间 $V$，使其中包含无穷多个反例向量且维数最小，下文只看这批向量。仍用 $r,A_j,B_j$ 表示限于 $V$ 的线性型。$r$ 非零。
+
+若 $A_j=\lambda r$ 在 $V$ 上恒成立，$\lambda\in\mathbb Q$ 固定，则必有 $\lambda=0$ 或 $1$。否则同时由 $3^{K_j}\mid A_j$ 和 $2^{M_j}\mid B_j$ 得到 $|r|\gg_\lambda 3^{K_j}2^{M_j}=2^{(d+1)n+o(n)}$，矛盾。记这两类指标数分别为 $t_0,t_1$。第一类 $2^{M_j}\mid r$，第二类 $3^{K_j}\mid r$。取各自最大的幂即得
+$$
+                     |r|_2|r|_3\le 2^{-(t_0+t_1)n+o(n)}.           \tag{4}
+$$
+确实第一类最大的 $d-j+1$ 至少为 $t_0$，第二类最大的 $j$ 至少为 $t_1$。若 $t_0+t_1=b$，则 $|r||r|_2|r|_3&lt;1$，已矛盾。
+
+余下 $m=b-t_0-t_1$ 个指标，在 $V^*/\langle r\rangle$ 中给出 $m$ 个非零向量 $\bar A_j=\bar B_j$。它们生成该空间，置 $h=\dim V-1\ge1$。按指标从小到大贪心选一组基 $I$，从大到小贪心选一组基 $J$。有
+$$
+                 \sum_{j\in J}j-\sum_{i\in I}i\ \ge\ m-h.           \tag{5}
+$$
+为证此式，在每一整数切口 $l\mid l+1$，两组基左侧个数之差为左部秩加右部秩减总秩，等于左右张成空间的交维。它非负。每个未被 $I$ 选中的指标 $j$，其非零向量已被先前的向量张成，故在切口 $j-1\mid j$ 至少贡献 1。这些切口互异。对所有切口求和即得 (5)。
+
+在无穷处用 $r$ 和 $(A_i)_{i\in I}$，在 2 处用 $r$ 和 $(B_i)_{i\in I}$，在 3 处用 $r$ 和 $(A_j)_{j\in J}$。每处都是 $V^*$ 的一组固定有理基。三处型乘积的二进对数至多
+$$
+ \begin{aligned}
+ &amp;(b-\epsilon)n+hdn-(t_0+t_1)n
+      -\sum_{i\in I}(d-i+1)n-\sum_{j\in J}jn+o(n)\\
+ &amp;=\left(m-\epsilon-h+\sum_{i\in I}i-\sum_{j\in J}j\right)n+o(n)
+ \le -\epsilon n+o(n).
+ \end{aligned}
+$$
+用无穷处这组坐标把 $V$ 识别为 $\mathbb Q^{h+1}$，实际坐标仍为整数，高度至多 $2^{O(n)}$。约去公因子 $g$ 后乘积除以 $(g|g|_2|g|_3)^{h+1}\ge1$，高度不增。由四段稿 §2 所用的 Schlickewei 子空间定理，足够大的这批向量落在有限个固定真子空间中。这与 $V$ 的最小性矛盾，证毕。
+
+这里不能直接假定全部 $A_j,B_j$ 非零，也不能在降维后沿用原坐标基。(4) 负责与 $r$ 成比例的坐标，(5) 负责其余的秩损失。全程 $d,b$ 固定，允许有限次抽取无穷子列。
+
+## 3　一个非整数阶的真整数计数界
+
+第 $j$ 段允许的字表为 $\mathcal W_j$，其中每字重量都是 $k_j$。写
+$$
+  B(w)=\sum_{i=0}^{n-1} w_i2^i3^{\sum_{a&gt;i}w_a},\quad
+  P_j(x)=\sum_{w\in\mathcal W_j} \mathrm e(B(w)x),\quad
+  \mathrm e(t)=\exp(2\pi\mathrm i t).
+$$
+假设以上平衡条件成立，且 $0\le B(w)\le2^{n+o(n)}$。记 $q=d/b&gt;1$。
+
+**计数命题。** 满足这 $d$ 段限制且起值 $1\le x&lt;2^{(d-b)n}+1$ 的正整数至多有
+$$
+            2^{o(n)}
+             \prod_{j=1}^d\left(\int_0^1 |P_j(u)|^q\,du\right)^{1/q}. \tag{6}
+$$
+特别地，若各段全圆 $q$ 次矩至多为 $2^{(\Lambda+o(1))n}$，则初值数至多 $2^{(b\Lambda+o(1))n}$。
+
+合并末值为整数的条件，
+$$
+     x+\sum_j2^{(j-1)n}3^{-K_j}B(w^{(j)})\equiv0\bmod 2^{dn}.
+$$
+一组真字至多给一个这样的 $x$，且 $\|\sum_j\theta_j B(w^{(j)})\|\le2^{-bn}$。固定 $0&lt;\epsilon&lt;b$，取 $H=\lfloor2^{(b-\epsilon)n}\rfloor$。非负核 $H^{-2}|\sum_{0\le u&lt;H}\mathrm e(ut)|^2$ 在上述短弧上最终至少为 $1/2$。将计数放宽至完整表直积再展开，初值数至多
+$$
+                  \frac2H\sum_{|t|&lt;H}\prod_{j=1}^d |P_j(t\theta_j)|.
+$$
+以下令 $\mathbb E$ 表示在这些频率上均匀平均。每个指标恰属于全部 $b$ 元子集中的 $b/d$ 比例。故由 Hölder，
+$$
+ \mathbb E\prod_{j=1}^d |P_j(t\theta_j)|
+ \le\prod_{|E|=b}
+ \left(\mathbb E\prod_{j\in E}|P_j(t\theta_j)|^q\right)^{1/\binom db}.  \tag{7}
+$$
+对固定 $E$，由 (3) 用 $\epsilon/2$，频率向量 $(t\theta_j)_{j\in E}$ 在 $b$ 维环面的最大距离下相隔至少 $2^{-n}$，因为两频率差小于 $2H$。
+
+为明确离散到全圆的费用，令 $f_j=|P_j|^q$，在每点各坐标上取长 $2^{-n}$ 的居中弧 $I_j$。点值至多 $2^n\int_{I_j} f_j+\int_{I_j}|f&#x27;_j|$。逐项相乘即为矩形上 $\prod_j(2^nf_j+|f&#x27;_j|)$ 的积分。不同点的矩形内部不交。对次数为 $D$ 的三角多项式，有
+$$
+ \int |f&#x27;_j|\le q\|P_j\|_q^{q-1}\|P&#x27;_j\|_q\ll_q D\int f_j .
+$$
+后一界可由 $P_j=P_j*(2F_{2D}-F_D)$ 得到，$F_D=D^{-1}|\sum_{u&lt;D,u\ge0}\mathrm e(ut)|^2$。其导数在 $\|t\|\le1/D$ 上为 $O(D^2)$，在其余处由正弦商求导为 $O(\|t\|^{-2})$，故导数的 $L^1$ 范数为 $O(D)$。常数多项式单独处理。
+
+将矩形积分求和并除频率数，(7) 的每个括号至多为 $2^{\epsilon n+o(n)}\prod_{j\in E}\int f_j$。代回后每一矩的指数正好是 $b/d$。令 $\epsilon\downarrow0$ 即得 (6)。这里虽有很多组，每一组使用同一列频率，不需要任何独立性。
+
+## 4　少回撤的真轨段和非整数矩
+
+以下取 $d=61,\ b=16,\ q=61/16$。设长 $61n$ 的真轨段满足
+$$
+       2^n&lt;x_0\le2^{45n},\qquad J_R([0,61n])=o(n),\qquad
+                 \lg(x_{61n}/x_0)\le o(n).                          \tag{8}
+$$
+$R$ 取 $7.71$ 或 $7.7135$。要用 (6) 计数，只须对各长 $n$ 的完整字表证明
+$$
+ \int_0^1 |P_j(u)|^q\,du\le2^{(\Lambda_R+o(1))n},\qquad
+ \Lambda_{7.71}=1.405992,\qquad
+ \Lambda_{7.7135}=1.406249 &lt;45/32 .                                  \tag{9}
+$$
+
+### 4.1　分片
+
+沿用四段稿 §§3、5.1的构表步骤，列出与段数和矩有关的细节。任意内部两日 $a&lt;b$ 的下降满足
+$$
+ \lg(x_a/x_b)\le\lg R+(\lg R+2)J_R([a,b]).
+$$
+从 $a$ 起找首次严格下降超过 $R$ 的日子，跨入步至多多付 1 位，次日重开再付 1 位，最后的余段至多下降 $R$。所以 (8) 使整段各真值相差 $2^{o(n)}$ 倍，都至少为 $2^{n-o(n)}$。任意子段的奇重乘 $\alpha$ 等于长度加 $o(n)$。
+
+按最早能作回撤右端的日子贪心切开、单列该日、次日重启，余片内无严格 $R$ 倍回撤。所付单日和跨界步共 $o(n)$。每片内以后缀最小值 $z_t$ 为下界，$z_t\le x_t\le Rz_t$。各片 $\lg z_t$ 的非负升幅之和至多总净升幅加每片 $\lg R$ 及边界步费用，故为 $o(n)$。按 $\lg z_t$ 的 $10^{-9}$ 网格和 $61$ 段的边界再切，仍仅 $o(n)$ 片。每片可取 $Z$ 使 $Z\le x_t\le R2^{10^{-9}}Z$。如遇跨界步，固定其奇偶位即可。
+
+以片内日期 $t$ 和此前奇重 $s_t$ 记日历。取固定有限网中的 $\gamma$ 使 $|\gamma-\log_3(x_0/Z)|&lt;10^{-7}/4$，此处 $x_0$ 为片首。所有网点可预避可数个边界事件。由对数递推和上述下界，记
+$$
+ \epsilon_0=10^{-7},\quad Q=\log_3(R/3)+2\epsilon_0,\quad
+ L_t=\lceil pt-\gamma-\epsilon_0\rceil,\quad
+ z_t&#x27;=L_t-pt+\gamma+\epsilon_0 .
+$$
+则 $s_t-L_t\in\{0,1\}$，若 $z_t&#x27;&gt;Q$ 就必须为零。确实
+$pt-\gamma-\epsilon_0\le s_t\le pt-\gamma-\epsilon_0+1+Q$。
+相位按 $z_{t+1}&#x27;=\{z_t&#x27;-p\}$ 更新，基准步为 $\mathbf1_{\{z_t&#x27;&lt;p\}}$。在 $z_t&#x27;&gt;Q$ 的确定日处切成短行，每行保留所有前缀奇重比基准多 0 或 1、末端相同的字。把相位落到 $I=(Q,Q+1/D_0)$ 的确定日作大组起点，到下一次进入 $I$ 为止。两行参数如下。
+
+|$R$|$D_0$|证书检查的首次回返步数上限|
+|---:|---:|---:|
+|7.71|10000|30000|
+|7.7135|50000|130000|
+
+各片首尾残缺大组均可固定，因首次进入及回返时间有与 $n$ 无关的上界。所用短行只有 $011,01011011,01011011011$。有限核验按相位区间的全部预像切点进行，复用 rt-middle-energy.py 的函数 atom。其参数 sign 取 $+1$，恰给上面的 $Q$。代码以有理上下界排列 $I$ 内所有步数到表中上限为止的 0、$Q$ 及 $I$ 右端的预像，在每格检查全部返回和行类型。首尾残行、切点、网值、零散步等元数据合计 $o(n)$ 位，因为有 $o(n)$ 个位置要从 $O(n)$ 个位置中选出，每处额外选择数有固定上界。
+
+固定元数据后，各大组取完整直积。每行奇重不变，片内所有前缀奇重相对基准仍有有界偏离，故任意子段的奇重乘 $\alpha$ 一致为段长加 $o(n)$。于是放宽后仍有 $\alpha K_j=jn+o(n)$ 和 $B(w)\le2^{n+o(n)}$。这里先构表并用非负短弧核放宽计数，未假设非偶数阶 Fourier 范数在添字时单调。
+
+### 4.2　按短行传递
+
+对长 $l$、奇重 $k$ 的行 $A$，令 $U=2^l,\ V=3^k$，$P_A$ 为对应截距多项式，定义保正算子
+$$
+     (T_A f)(t)=\frac1U\sum_{j=0}^{U-1}
+     |P_A((j+t)/U)|^q f\big(V(j+t)/U\big).
+$$
+拼接的截距给 $P_{AB}(x)=P_A(V_B x)P_B(U_A x)$。$V_B$ 在模 $U_A$ 下可逆，因此对 $U_Ax=y$ 的全部前像求和即得 $T_{AB}=T_B T_A$。一个整段的全圆矩等于 $\int T_{\rm 全}1$。固定字的算子把 1 变成 1。大组 $G$ 的 $T_G1$ 上界若为常数 $C_G$，则各组费用直接相乘，因为 $T_G$ 保正。
+
+令 $\mu_G$ 是相位落在 $I$ 且下一大组为 $G$ 的区间总长度。无理旋转对有限区间的一致等分布给每段的对数费用至多
+$$
+                    n\sum_G\mu_G\lg C_G+o(n).                      \tag{10}
+$$
+这里按天计，$\sum_G\mu_G|G|_{\rm 天}=1$。对任意固定容许误差，长度足够大的片可统一使用等分布，其他片总长 $o(n)$。下一节给出的严格上界使 (10) 推出 (9)。
+
+## 5　非整数阶全圆矩的有理证书
+
+rmany-cert.py 及运行记录。用 Python 3.11 与 NumPy，启用断言，同目录可运行
+
+
+    py -3.11 -I -B rmany-cert.py
+
+NumPy 只用于带界整数数组。三种短行的 $|A|=a$、截距跨度 $D_A$ 和下文的逼近阶数分别为
+
+|行|$a$|$D_A$|$D_A$ 对应的逼近阶数 $m$|
+|---|---:|---:|---:|
+|011|3|5|524|
+|01011011|30|523|161|
+|01011011011|112|6371|105|
+
+### 5.1　有限列的统一逼近
+
+将 $T_A$ 除以 $a^q$ 后记为 $\widetilde T_A$。只需计算 $0\le j\le M=12$ 的列函数 $g_j(t)=\widetilde T_A(\cos(2\pi j\,\cdot))(t)$。各列均为实偶函数。取 $D=1024,\ K=\lfloor D/3\rfloor=341$，
+$$
+ m=\left\lfloor\frac{KU-VM}{D_A}\right\rfloor,\qquad s=q/2=61/32 .
+$$
+对 $x\in[0,1]$，$x^s$ 可由 $m$ 次多项式以误差至多
+$$
+ \delta_m=\frac{m+1+s}{s}\left|\prod_{j=0}^m\frac{s-j}{s+j+1}\right|
+$$
+一致逼近。事实上把 $x=(1+\cos t)/2$ 代入后，函数 $f(t)=x^s$ 的双边 Fourier 系数满足 $c_{j+1}/c_j=(s-j)/(s+j+1)$，这是 $(1+e^{it})f&#x27;=is(e^{it}-1)f$ 的系数比较。$|c_0|\le1$，而 $j&gt;s$ 时 $(j+s)|c_j|-(j+1+s)|c_{j+1}|=2s|c_j|$，求和即得双边尾界。余弦多项式是 $x$ 的多项式。
+
+代入 $x=|P_A|^2/a^2$，它的次数为 $D_A$。乘上输入余弦后对 $U$ 个前像平均，频率只保留 $U$ 的倍数再除以 $U$。因此 $g_j$ 具有误差 $\delta_m$ 的 $K$ 次三角多项式逼近。
+
+在 $D$ 点等距网上取值，卷积插值核用 $2F_{2K}-F_K$。该离散到连续的算子范数不超过 3，因为两个非负核对每个平移格的平均都为 1。它精确再现次数至多 $K$ 的多项式，因 $3K\le D$ 排除了混叠。因此真样本产生的插值误差至多 $4\delta_m$。若每个网值另有误差 $e$，总误差至多 $4\delta_m+3e$。先取网值的偶部不会放大误差。
+
+### 5.2　网值的整数上下界
+
+取 $S=2^{40}$。对每行先在 $UD\le2^{21}$ 个等分点生成 $S$ 倍余弦的整数近似。用 $2^{130}$ 作内部单位，从四分之一圈逐次半角开方，向外取整。程序检查末次正余弦区间宽度 $\le2^{30}$。用两下端作一次旋转，其复模至多 1。每次定点乘法的整数单位误差小于 $2^{32}$，至多 $2^{21}$ 步，换到 $S$ 倍后再向下取整，误差小于 2。正弦通过四分之一圈移位生成。
+
+若 $P,Q$ 是相应行多项式的实、虚部乘 $S$ 后的近似整数，则
+$$
+ z=\left\lfloor\sqrt{P^2+Q^2}/a\right\rfloor
+$$
+与 $S|P_A|/a$ 相差小于 4。程序对 $z^{61}$ 右移 $40\cdot45$ 位后连取四次整数平方根，恰得 $\lfloor S(z/S)^{61/16}\rfloor$。沿 $0\le z/S\le1+4/S$ 用导数上界 5，再计取整、输入余弦误差及乘积，逐项误差小于 $48/S$。故可取 $e=48/S$。所有角标乘积以及数组内的有符号加减均有 64 位余量，径向幂、整数根、点积均已转为 Python 任意精度整数。
+
+离散余弦系数还要乘一次近似根表。这里须把网值误差和最后这一次乘法分开。插值核中每个近似余弦自身误差至多 $2/S$。对固定 $t$，其给出的最坏误差还可用下节所述的单独余量控制。
+
+### 5.3　舍弃高频和逐行迭代
+
+具体地，每个列函数先生成 $D$ 个整数和 $y_r$，除以 $US^2$ 得相应网值。记 $C(t)$ 为 $S$ 倍余弦的整数近似。插值多项式的第 $k$ 个余弦系数用下列整数表示，$0\le k&lt;2K$，
+$$
+ z_k=(2-\mathbf1_{k=0})\min(K,2K-k)\sum_{r=0}^{D-1}y_r C(kr/D),
+ \qquad \mathrm{den}=S^3UDK.
+$$
+每个系数要除以 $\mathrm{den}$。最后这次 $C$ 的误差在分子上每项至多 $4K\sum_r |y_r|$，全部至多 $8K^2\sum_r |y_r|$，脚本中记为 err1。将所有 $k&gt;M$ 的项丢弃，对第 $j$ 列加统一误差分子
+$$
+ E_j=\sum_{k&gt;M}|z_k|+
+       K\left\lceil(4\delta_m+3e)S^3UD\right\rceil+
+        8K^2\sum_r |y_r|.
+$$
+于是每列与保留的有号余弦和除以 $\mathrm{den}$ 的一致距离至多 $E_j/\mathrm{den}$。
+
+从输入多项式 1 开始，每遇到一行，先按输入有号系数 $v_j$ 线性合并上述整数列，再给常数项加 $\sum_j |v_j|E_j$。整体乘数 $a^q/\mathrm{den}$ 在对数中另记。由保正性，每次都保留逐点上界。为限制整数长度，统一右移若干位并把相同幂次计入整体乘数，右移后的常数项另加 $M+1$，覆盖所有系数的舍入。最后用系数绝对值之和乘整体乘数作 $C_G$ 的上界。对数用 rt-middle-energy.py 的向外取整函数，所有判定均为有理数比较。输出转浮点仅供显示。
+
+两行参数分别产生四类大组。$R=7.7135$ 的大组天数为 $50508,50508,75235,24727$。用相位格宽上端加权，不按最坏大组统一付费。结果为
+$$
+\begin{array}{c|cc}
+R&amp;\sum_G\mu_G\lg C_G\text{ 的上界近似}&amp;\text{证书采用的严格上界}\\ \hline
+7.71&amp;1.405991649041&amp;1.405992\\
+7.7135&amp;1.406248110134&amp;1.406249
+\end{array}
+$$
+故 (9) 成立。这里用非整数幂，未把全圆矩当作整数卷积计数，也没有将离散网点的数值直接当作连续上界。
+
+## 6　回到单条真整数轨道
+
+按 §4.1 的元数据分类，(6) 与 (9) 给满足 (8) 的正整数起值数至多
+$$
+                        2^{(16\Lambda_R+o(1))n}.
+$$
+分类数仅 $2^{o(n)}$，且若有不一致的上界误差，可取一列违反的分类再用 (3)、(6)。额外加入 $x_0\le2^n$ 的所有起值仍满足这个计数。
+
+一般取定 $a&gt;0,\sigma&gt;0$，满足
+$$
+                       16a\Lambda_R/45&lt;1-\sigma.                   \tag{11}
+$$
+对正整数 $r$ 令
+$$
+ n=\left\lceil\frac{a+8/r}{45}\lg N\right\rceil,\qquad B=61rn.
+$$
+若没有任何固定 $r$ 能把 $B\le i&lt;N,\ x_i\le N^a$ 且 $J_R([i-B,i])\le(\lg N)/r$ 的日期数最终限制在 $N^{1-\sigma}$ 内，则可取任意大反例令 $r\to\infty,\ r\le\lg\lg N$。由 §4.1 的下降不等式，失败日的这个整窗内各值均有
+$$
+              \lg x_j\le a\lg N+\lg R+(\lg R+2)\lg N/r\le45n.
+$$
+将窗分成 $r$ 个相接的 $61n$ 步段。总净升幅至多 $a\lg N$，故某段净升幅 $\le a(\lg N)/r=o(n)$，其中不交回撤数也为 $o(n)$。选择该段相对于失败日的偏移只有 $r$ 种。固定偏移后因真轨互异，所选段的起值互异。故失败日总数至多
+$$
+                r\,2^{(16\Lambda_R+o(1))n}
+                  =N^{16a\Lambda_R/45+o(1)}&lt;N^{1-\sigma},
+$$
+矛盾。先略微增大 $\sigma$ 保持 (11)，即可吸收最早 $O(\lg N)$ 个日期。将已固定 $r$ 所给的窗扩大至 $\lceil C\lg N\rceil$，得到 (1)。两组数值分别满足
+$$
+ \frac{16\cdot2.000001\cdot1.406249}{45}&lt;1-10^{-7},\qquad
+ \frac{16\cdot2.0003\cdot1.405992}{45}&lt;1-.00002 .
+$$
+
+若有正比例日期满足高度上界，按日期模 $\lceil C\lg N\rceil+1$ 分组，取成功日数最多的一组，其闭窗两两不交。汇总窗内回撤即有 $J_R(N)\gg N$，得到 (2) 和所述低日推论。若最终 $x_i\le7.71\min_{j\ge i}x_j$，则严格 $7.71$ 倍回撤最多只有有限个互不交见证。若下极限小于 $2.0003$，则沿一列末值 $x_N\le N^{2.0003-\delta}$，所有充分晚且不超过 $N$ 的日期都有 $x_i\le7.71 x_N\le N^{2.0003}$，与低日推论冲突。
+
+**范围。** (3)–(7) 对任意固定的 $d&gt;b$ 成立，当前有理表只处理这里指定的两个 $R$ 和 $q=61/16$。没有让子空间定理的维数随前缀长度发散，也没有排除全部日历熵率临界情形。
+
+### rmany-cert.py
+
+```python
+&quot;&quot;&quot;Fractional moment certificate for rt-many.md. Python 3.11, NumPy, assertions on.&quot;&quot;&quot;
+from pathlib import Path
+import runpy
+from fractions import Fraction as F
+from math import isqrt
+from itertools import combinations
+import numpy as np
+if not __debug__: raise RuntimeError(&quot;Enable assertions&quot;)
+base=runpy.run_path(str(Path(__file__).with_name(&quot;rt-middle-energy.py&quot;)))
+A,lg,cells=base[&quot;S&quot;],base[&quot;lg&quot;],base[&quot;atom&quot;]
+M=12
+S=1&lt;&lt;40
+W=1&lt;&lt;130
+D=1024
+K=D//3
+# Grid roots by half angle and fixed-point multiplication.
+def roots(n):
+    l=h=0
+    j=4
+    while j&lt;n:
+        sl,sh=isqrt((W-h)*W//2),isqrt((W-l)*W//2)+1
+        l,h=isqrt((W+l)*W//2),isqrt((W+h)*W//2)+1
+        j*=2
+    assert n==j and n&lt;=1&lt;&lt;21 and max(h-l,sh-sl)&lt;=1&lt;&lt;30
+    x,y=W,0
+    L=[]
+    for j in range(n):
+        L.append(x*S//W)
+        x,y=(x*l-y*sl)//W,(x*sl+y*l)//W
+    assert max(map(abs,L))&lt;=S+1
+    return np.array(L,dtype=np.int64)
+# Uniform error in truncating the cosine expansion of ((1+cos t)/2)^(61/32).
+def tail(d):
+    s=F(61,32)
+    b=F(1)
+    for j in range(d+1): b*= (s-j)/(s+j+1)
+    return abs(b)*(d+1+s)/s
+def letters(word):
+    l=len(word);k=word.count(&#x27;1&#x27;)
+    return [sum((1&lt;&lt;j)*3**(k-1-i) for i,j in enumerate(t))
+      for t in combinations(range(l),k)
+      if all(sum(i&lt;j for i in t)-word[:j].count(&#x27;1&#x27;) in (0,1) for j in range(l+1))]
+def radial(x,y,a):
+    t=isqrt(x*x+y*y)//a
+    u=t**61&gt;&gt;(40*45)
+    for j in range(4):u=isqrt(u)
+    return u
+def row(word):
+    l=len(word)
+    u=2**l;v=3**word.count(&quot;1&quot;)
+    t=letters(word);a=len(t);span=max(t)-min(t)
+    d=(K*u-v*M)//span
+    assert d&gt;=96 and 3*K&lt;=D
+    err=4*tail(d)+F(3*48,S)
+    err0=(err*S**3*u*D).__ceil__()
+    n=u*D;C=roots(n);J=np.arange(n,dtype=np.int64)
+    P=np.zeros(n,dtype=np.int64);Q=P.copy()
+    assert a*(S+1)&lt;2**60 and n*max(max(t),v*M)&lt;2**62
+    for b in t:
+        P+=C[(J*b)&amp;(n-1)]
+        Q+=C[(n//4-J*b)&amp;(n-1)]
+    R=[radial(x,y,a) for x,y in zip(P.tolist(),Q.tolist())]
+    # Fold samples into an even real function before interpolating.
+    cs=[C[(np.arange(D,dtype=np.int64)*u*k)%n].tolist() for k in range(2*K)]
+    columns=[]
+    for j in range(M+1):
+        c=C[(J*v*j)&amp;(n-1)].tolist()
+        y=[0]*D
+        for i,(r,t0) in enumerate(zip(R,c)):y[i&amp;(D-1)]+=r*t0
+        z=[sum(x*w for x,w in zip(y,b))*(1 if k==0 else 2)*min(K,2*K-k)
+              for k,b in enumerate(cs)]
+        err1=8*K*K*sum(map(abs,y)) # Last cosine transform, all 2*K coefficients
+        columns.append((z[:M+1],sum(map(abs,z[M+1:]))+err0*K+err1))
+    den=S**3*u*D*K
+    log=(lg(a)[1]*61+15)//16-lg(den)[0]
+    print(&quot;row&quot;,word,a,&quot;degree&quot;,d,&quot;error&quot;,float(err),flush=True)
+    return columns,log
+def group(seq):
+    y=[1]+[0]*M
+    log=0
+    for w in seq:
+        mat,c=matrices[w]
+        z=[0]*(M+1)
+        for v,(col,rest) in zip(y,mat):
+            for j,u in enumerate(col):z[j]+=v*u
+            z[0]+=abs(v)*rest
+        e=max(0,max(map(abs,z)).bit_length()-70)
+        y=[t&gt;&gt;e for t in z]
+        y[0]+=M+1
+        log+=e*A+c
+    return log+lg(sum(map(abs,y)))[1]
+def cert(R,den,B):
+    s=0
+    for words,(lo,hi) in cells(R,den,B,1).items():
+        v=group(words); assert v&gt;0
+        n=sum(map(len,words))
+        print(R,n,hi/A,v/(n*A),flush=True)
+        s+=v*hi
+    bound=F(s,A*A)
+    print(&#x27;R&#x27;,R,&#x27;energy&#x27;,float(bound),&#x27;margin&#x27;,float(F(45,32)-bound),flush=True)
+    return bound
+matrices={w:row(w) for w in (&quot;011&quot;,&quot;01011011&quot;,&quot;01011011011&quot;)}
+if __name__==&quot;__main__&quot;:
+    assert cert(&quot;7.71&quot;,10000,30000)&lt;F(&quot;1.405992&quot;)
+    assert cert(&quot;7.7135&quot;,50000,130000)&lt;F(&quot;1.406249&quot;)
+
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">不依赖读数熵、遍历性或分母增长。条件不排除逃逸，且无有效起始前缀。方法保留联合投影间距，范围不同于只按每个投影全圆矩计价的既有障碍。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">additive-energy · collatz · drawdowns</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-absolute-moment-segment-count-obstruction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-absolute-moment-segment-count-obstruction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-real-moment-limits-unequal-segment-obstruction/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-all-real-moment-limits-unequal-segment-obstruction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-complete-local-carry-energy-critical-drawdown/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-complete-local-carry-energy-critical-drawdown/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-segment-linear-drawdowns-7701/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-segment-linear-drawdowns-7701/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-general-growth-four-segment-and-cubic-energy-107230/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-general-growth-four-segment-and-cubic-energy-107230/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-projection-nineteen-fifths-energy-7712/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-projection-nineteen-fifths-energy-7712/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-low-frequency-8013-drawdown-residue-entropy-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-low-frequency-8013-drawdown-residue-entropy-gap/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:35:00Z">2026-12-28T03:35:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bcbd8abdc3d24d4b89684927f1b85e9f017a7230b77055c2547ff27009ab77a2</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
