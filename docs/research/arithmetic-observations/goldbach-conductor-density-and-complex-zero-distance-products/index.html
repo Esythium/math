@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conductor density and complex-zero distance products · Esythium</title>
+<meta name="description" content="Current 交叉核查去临界线精度下界与合并导子多尺度读数；改进合并导子族的密度指数，并在导子族中建立可用于插值的复坐标距离积和不同复坐标下界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-conductor-density-and-complex-zero-distance-products/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Conductor density and complex-zero distance products</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:21:52Z">2026-12-28T05:21:52Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">交叉核查去临界线精度下界与合并导子多尺度读数；改进合并导子族的密度指数，并在导子族中建立可用于插值的复坐标距离积和不同复坐标下界。</p>
+<h2>Assumptions</h2><p class="plain">沿用完整匹配的复根输入、显式公式、原始导子族的四次矩输入等；Carneiro–Chirre 引理 4 为外部来源。</p>
+<h2>Basis and argument</h2><p class="plain"># 复零点取样与固定模读数的交叉复核
+
+审读 去临界线位移稿与 合并导子稿（下称 C 稿，6FF68AA3209C3863）。引用 固定模稿 为 I 稿、高度稿 为 H 稿。原两稿的主要结论在各自前提下通过本次检查。§§1–2 核查证明。§§3–6 是补充推导，尤其 §5 将某些固定模解码器的物理振幅下界转成真实根位移的必要条件。以下加强尚需独立复核，不涉及任意解码器的下界。
+
+## 1　N 稿。复零点距离积、复差分与真实误差
+
+### 1.1　距离积引理确实不需要临界线
+
+核对了 Carneiro–Chirre 引理 4，PDF 第 9 页。求和变量是 $z_\rho=(\rho-1/2)/i$，实轴实值足够，无偶性要求。把 $\widehat K(\log j/(2\pi))$ 与反频项配对，角频版本的素数项正好是 N 稿 (4) 的 $-\pi^{-1}\int K(t-v)\Re S_m(t)\,dt$。实轴非负只用于积分，复根上的核在取绝对值后控制。
+
+设取点失败。固定大 $R_0$ 后，在矩形内的**不同复坐标**上最大化 Vandermonde。若某行乘积太小，删掉该行的点而以其余 $m-1$ 个点构造首一 $Q$。用另一候选点替换所删点，只改动该行所有因子，故 $Q$ 在全部候选点都小。不足 $m$ 点时补根到相同次数即可。复坐标不同允许实高度相等，重复根只用一个不同点；计重仅在显式公式一侧出现。
+
+取 $F_\nu=Q B_\nu\operatorname{sinc}^{8m}$ 的 $m$ 维正交规范基。单个 $F_\nu$ 的带宽为 $8m$，因 $\deg(QB_\nu)\le2m-2$，乘多项式对矩形谱的卷积只作分布导数，不扩大支撑。实轴 $L^2$ 规范与点值泛函的 Bessel 不等式给
+$$
+        \frac1m\sum_\nu |F_\nu(t)|^2
+           \le \frac1m\frac{16m}{2\pi}=\frac8\pi .
+$$
+这一步与空间依赖实际零点相容。对每个候选空间都有同一绝对常数，无需把后选的正交基带进素数均方。
+
+再核实常数的选择顺序。先在 $[-1,1]$ 取 $\operatorname{sinc}\ge\sin1$，得 $A_\nu=Q B_\nu$ 在该处二范数 $\le e^{O(m)}$。Markov 不等式给 $\|A_\nu\|_\infty\ll m\|A_\nu\|_2$，等距插值给 $|A_\nu(z)|\le[C(1+|z|)]^{2m}$，此时 $C$ 不依赖 $Q,R_0$ 或目标距离积。因 $|\operatorname{sinc}z|\ll |z|^{-1}$ 于 $|\Im z|\le1,\ |\Re z|\ge1$，故可先定 $R_0$ 使 (9) 成立。然后在 $|z|=R_0+2$ 用 $|Q|\ge1$，由最大模原理得 $|B_\nu|\le e^{C_{R_0}m}$。最后才定距离积中的指数常数。复根上的 $F_\nu F_\nu^\#$ 只需一个因子含 $Q$ 的小值，另一个付 $e^{O_{R_0}(m)}$。没有假设该乘积在复根上非负。
+
+所以局部和外部全部根的总贡献 $\ll e^{-m}\log v$。外部按单位段计根，利用 $\log(2+|t|)\ll\log(2+v)+\log(2+|t-v|)$ 即够。Gamma 主项 $(2\pi)^{-1}\log v+O(1)$ 来自质量 1 和局部 Stirling 展开。经加权 Cauchy，素数项 $\ll\sqrt{\mathcal B_m(v)}$ 的常数由 (7)、(9) 控制。这个矛盾证明的是每个合格中心可选 $m$ 个复点且每一行距离积 $\ge e^{-Cm}$。若只知道任两点距离 $\ge e^{-Cm}$，后面的多重插值会多付一份 $m$，不可替换。
+
+### 1.2　局部密度的量词
+
+$W&lt;h$ 时，$m=\lfloor c_1\log(Wh)\rfloor$，$\mathcal B_m\ll e^{16m}\le h^{32c_1}$，取小 $c_1$ 即处处可用。$W\ge h$ 时 $J=e^{16m}\le W^{1/4}$，对任意长度 $W$ 的平移段有 $\int |S_m|^2\ll (W+J\log(2J))m^2$。特别可在卷积中的每个平移段单独用这个界，再对 $(1+|s|)^{-2}$ 积分。因局部 $\log v\gg h$，而 $m\ll c_1 h$，坏中心长度可压到 $W/4$ 以下。在好集中取相隔 $4R_0+4$ 的中心 $\asymp W$ 个，取满后每个覆盖区间长 $O(1)$，不要求好集连通。N 稿 §4 的独立推论亦成立，适用的是充分长 $W$、任意起点 $Y\ge W$ 和至少常数倍 $W\log W$ 个**不同复点**。它不保证给定单位段内有正比例的不同实高度，更未证明根单纯。
+
+### 1.3　从误差到带内加权矩
+
+* 正时间实核的共轭对在临界线上给 $P(\gamma)$，离线四点同步时给 $2\Re P(z_\rho)$。在半径 $\eta$ 的复盘中控制实部增量，解析函数在中心为零。正频 Fourier 系数给第 $j$ 阶幂系数 $\le2 n^{C_2}\eta^{-j}$，半径 $\eta/2$ 内的复模故 $\le2n^{C_2}$。只允许离线实高度变化且只计四点同步的实读数时，此推论不能直接使用。
+* Cauchy 插值圆半径 $8V$，节点到圆的距离至少 $7V$。余项至多 $M e^{8C_5hV}7^{-r}$，$r\ge10C_5hV$ 已够。取单根水平小段的等距节点，阶乘消去步长中的 $r$，粗对数界为 $O(h(1+U+m))$。实轴最大点在 $|s|&gt;T+\epsilon$ 时必须向外取段，两项才都在 (1) 控制的带外。端点附近使用 Riemann–von Mangoldt 绝对有界距离时也要朝读入区间内找根。
+* 在只需考虑 $U\le A\log(Ah)$ 的分支，正弦幂 $k=O(1+U+m)$ 满足 $k/T=O(h)$，因为 H 稿的高度下界给 $A=O(T)$。故型常数固定。$|s|\le n^{1/8}$ 时正弦 $\le e^{-h/4}$，复节点处至多付 $e^{O(k/T)}$。粗界、$k$ 的系数、最终型常数依此先后选择，不循环。
+* 多单元的同根组内费用 $(CV/\epsilon)^{\ell-1}$，同单元异根组用整行乘积给 $(CV)^{(m-1)\ell}e^{O(m\ell)}$。跨单元由 $q\asymp V$ 和 $(i-1)!(q-i)!$ 给 $e^{O(qm\ell)}$。这里 $q$ 只是单元数。$\epsilon=\eta e^{-C_4m}/16$ 足以让位移后的各距离保留一半，也覆盖 N 稿 §7 的偏置圆盘。代入 $\ell\ll h/m$，对数总费用 $\ll h(W+U/m)$。
+* 在 $s\in[0,T+1]$ 用 $\sin(\pi s/(4T))\ge s/(2T)$，沿递增方向以小步走到 $[T,T+1]$ 中有界的点。只需对**原出发点的权**乘每个后续差分，避免除以接近零的正弦。末端有界项只在 $s\le T$ 处使用，权至多 1。由此得 (14)。再以 $R=h(W+U/m)$，在长度 $R/T$ 上实相位 Taylor 到次数 $C_7R\ge k$，积分误差 $\ll e^{O(R)}R^{d+1}/(d+1)!$。H 稿局部 Markov 给 $B_0\ge c n/(TR)-C$；$W=o(A)$ 即得 $U\gg A\log(Ah)$。
+
+因此 N 稿没有用到临界线假设，也没有把复点距离误当高度间距。结论仍要求统一带外 $L^1$ 认证、实偶折叠核及单轨道绝对读数控制。单独保证分类正确、只知道实高度或先对整个输入作纠错都不自动满足这些条件。
+
+## 2　C 稿。平均密度、多尺度衰减和必要条件
+
+### 2.1　密度、读数预算
+
+重新从 I 稿 §6 推导了平滑近似函数方程。主项长度 $Y$，对偶长度 $D=d/Y$，在左线的幂为 $(\pi k/D)^z$。移到 $-1/\log(2q)$ 时分子 Gamma 的实部至少 $1/(2\log(2q))$，小圆求导与大虚部指数相消均可用。对偶侧的根数因子求模消失，奇偶分开后才向全体角色扩矩。C 稿 (C2) 三项及其二阶导数界都成立。对 $m=q/d\le q^{\Delta/4}$ 用 $Y=\sqrt q$ 时，最大的两项损失为 $m^{1/4}d^{-\Delta/2}$ 和 $\sqrt m\,d^{-\Delta}$，分别被常数与 $q^{-\Delta/2}$ 吸收。对余下 $m$ 的 Rankin 指数 $1/4$ 有 $-1+\Delta+1/4\le-1/4$，足以给 (C1)。体现在 (C3) 中是实部的指数平均；不能据此跳过每枚根的实部。
+
+$I$ 稿 (B) 与 C 稿 (C4) 的真实误差均按全部角色分母处理。位移时 $y&lt;0$ 且 $h&lt;w$ 会越过零，此时应取 $|\beta-1/2|$，由函数方程可在同一层合计。未读尾需用真根全条带粗界，C 稿的带宽余量和高斯指数有充分余量。小前缀跨零时间时，主项、导子项与两个奇偶类都要先保留；非单位按指定零延拓，$6\mid n$ 的两次零读数不构成问题。
+
+### 2.2　(C7) 与 (C9)
+
+(C7) 的 Poisson 步可直接对 $\log|e^{iTz}K(z)|$ 用上半平面次调和界，或仅取边界给定的非正连续上界作调和延拓。实轴零点不要求逐个讨论。原不等式实际给
+$$
+       \pi T\ge2\lambda\log\frac{\lambda w}{2M}-2\lambda+4M/w
+$$
+当 $M&lt;\lambda w/2$，从而 (C7) 成立。上下半平面各用一次并令 $s\downarrow0$，一般有
+$$
+       \int_{\mathbb R}\frac{-\log |K(y)|}{y^2}\,dy\le\pi T          \tag{D1}
+$$
+只要 $K(0)=1$，$K$ 为带宽 $T$ 的有限测度积分且实轴上 $|K|\le1$。因为 $\log|K(is)|+\log|K(-is)|=O(s^2)$，两方向的一阶项抵消。故对称概率可放宽到此条件，只要仍要求**两边**的同一指数包络。若只要求单侧，(D1) 仅直接给指数 $\pi T/\lambda$，不能据 (C7) 判断所有可能补偿方法。
+
+(C9) 用 $4l^2\le R y_l\le4l^2+1$，其中 $R=n/q$，节点严格递增。Lagrange 基的常数可取 $2\exp(\pi^2/24+\pi^2/9)&lt;10$；沿 $m/R\le c/T,\ m^2/(Rh)\le c^2$，阻尼损失确可并入 $\exp(-l^2/(2m))$。实部插值余项由导数的测度积分界得到 $(5c)^m\|\mu\|_{\rm TV}$，所以结论成立。固定 $T$、$\log\|\mu\|_{\rm TV}=O(L)$ 时，若 $R/L\to\infty$ 则两项都为 $\omega(L)$，故 $q\gg X/L$。下推完整表计重数时需保留充分大固定 $T$、全体角色、同一 $q$ 以及当前类的绝对包络。下面另证合并重复坐标后仍有同阶下界。
+
+## 3　合并密度的一种短证与加强
+
+保持 (C1) 符号，$\Delta=\sigma-1/2$。适当改选截断长度，可得
+$$
+ \boxed{
+ \sum_{d\mid q}N_d(\sigma,T)
+ \ll (2+T)^C\log^C(2q)\,\varphi(q)q^{-\Delta-\Delta^2/2}.
+ }                                                                  \tag{D2}
+$$
+这里只用 (C2)，甚至可以避免给接近 $q$ 的导子另建共同截断。
+
+对每个 $d\ge2$ 固定
+$$
+             Y=d^{1/(2-2\Delta)},\qquad D=d/Y .
+$$
+则 $1\le D\le\sqrt d\le Y\le d$，$Y^{1-\Delta}=\sqrt d$。以下省略允许的 $(2+T)^C\log^C(2d)$。在 $\beta\ge\sigma$ 的整个矩形，(C2) 给
+$$
+ \|M\|_4\ll1+d^{-1/4}Y^{1/2-\Delta}\ll1,\qquad
+ \|R\|_4\ll d^{-\Delta}D^\Delta=Y^{-\Delta}.
+$$
+第一项的附加量恰为 $Y^{-\Delta/2}$。在 $K\gg D$ 的对偶尾中须保留八次衰减。主和乘子方面，
+$$
+ \|PM-1\|_2\ll Y^{-\Delta}+d^{-1/2}Y^{1-2\Delta}
+                          \ll Y^{-\Delta}.
+$$
+第二个项来自 $d&lt;K\le Y^2$，因 $K^{1/2-\Delta}$ 不减，$K&gt;Y^2$ 用负八次幂。各处对数损失在预留内。到二阶导数同样成立。I 稿的矩形上确界步骤和逐角色根数界遂给
+$$
+ N_d(\sigma,T)\ll(2+T)^C\log^C(2d)\,
+                         \varphi(d)d^{-\Delta/(1-\Delta)} .          \tag{D3}
+$$
+导子一用 $\zeta$ 总根数补入。把 $\Delta/(1-\Delta)$ 先放宽为 $\alpha=\Delta+\Delta^2\le3/4$。合并后只须估
+$$
+ q^{1-\alpha}\sum_{m\mid q}m^{-1+\alpha}.
+$$
+置 $\ell=\log(2q)$。若 $\Delta\le1/\log\ell$，$p\le\ell$ 时 $p^\alpha\ll1$，用完整几何级数与素数倒数和得 $\ell^{O(1)}$；较大素数总费用 $O(1)$。若 $\Delta&gt;1/\log\ell$，乘积至多 $\exp(O(\ell^{3/4}))\ll q^{\Delta^2/2}$。有限小模数放大常数。再付 $q/\varphi(q)\ll\ell$ 即得 (D2)。
+
+例如在 (C3) 中可将 $(X/q)^{1/2}$ 换为
+$$
+ \exp\left(\max_{0\le v\le1/2}
+        \{v\log(2X/q)-v^2\log q/2\}\right)
+ \le \exp\left(\frac{\log^2(2X/q)}{2\log q}\right).                  \tag{D4}
+$$
+用实部分层或层积分即得。当 $q=X\exp(-O(\sqrt{L\log L}))$，右端仍只有固定对数幂。此估计改进平均放大，不表示相同的扩模范围能满足其余核尾条件。
+
+## 4　导子族也能取距离积。不同复坐标的下界
+
+对 $q\to\infty$，把模 $q$ 全部角色分别按其本原源取根。存在绝对 $R_0,c,C&gt;0$，对任意实中心 $v$，至少固定正比例的模 $q$ 角色各自可以在 $|\gamma-v|\le R_0$ 选出 $m=\lfloor c\log q\rfloor$ 枚不同复坐标，满足
+$$
+                        \min_i\prod_{j\ne i}|z_i-z_j|\ge e^{-Cm}.
+                                                                    \tag{D5}
+$$
+其中同一角色下重数副本合并，不同角色身份保留。证明直接复用 N 稿 §3 的取样空间和 本原显式公式 (1)，用 $z_\rho$ 代入左端。只看 $d_\chi\ge\sqrt q$ 的非主本原源。相应密度主项
+$$
+       \frac{\log(d_\chi/\pi)+\log(2+|v|)}{2\pi}+O(1)
+$$
+一致成立，因靠近零处两个奇偶类 Gamma 因子有界，远处用 Stirling，权的二阶对数矩由 (7)、(9) 一致控制。更加直接地，可用
+$|\log(2+|v+t|)-\log(2+|v|)|\le\log(1+|t|)$。
+局部与外部的根和仍 $\ll e^{-m}\log(2q(2+|v|))$。因此 (D5) 在该角色的 $\mathcal B_{m,\chi}(v)\le c&#x27;\log^2 q$ 时成立，其中 $S_m$ 的素数幂系数改乘 $\chi^*(j)$ 或其共轭，角频约定可作相应反号。
+
+把 $\chi^*(j)$ 换成模 $q$ 的 $\chi(j)$，逐点误差至多
+$$
+          \sum_{p\mid q}\frac{\log p}{\sqrt p-1}
+                    \ll\sqrt{\log(2q)}.
+$$
+在 $p=\log(2q)$ 分割，小素数用 Chebyshev 分部求和，大素数用 $\sum_{p\mid q}\log p\le\log q$。取 $c$ 小使 $e^{16m}&lt;q$。在模 $q$ 全角色上平均，替换后的素数幂和均方至多 $\sum_{j\le e^{16m}}\Lambda(j)^2/j\ll m^2$，与实频位置无关。积分后同界，因此原 $\mathcal B_{m,\chi}(v)$ 的平均 $\ll m^2+\log q$。取 $c$ 足够小，Markov 忽略不足一半的坏角色。低导子角色数 $\le\sqrt q\tau(q)=o(\varphi(q))$，结论成立。
+
+取一个完全落在 $0&lt;\gamma\le T$ 的定长区间，即得 C 稿 §4.3 的坐标数下界甚至在合并同角色内精确重复坐标后仍成立。取 $\gg T$ 个互不相交的定长区间，逐段相加给 $\gg T\varphi(q)\log q$，只需 $T$ 超过一个绝对常数。不同区间不必由同一批角色实现。这里不主张每个角色都提供正比例不同点，不把相同实高度的不同离线复点合并。</p>
+<h2>Limitations</h2><p class="plain">不同复坐标不要求不同实高度或零点单纯。新增证明待独立复核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1702.04099" class="">https://arxiv.org/abs/1702.04099 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-complex-zero-prime-decoder-precision-lower-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-complex-zero-prime-decoder-precision-lower-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-conductor-layer-multiscale-integer-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-conductor-layer-multiscale-integer-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-height-character-integer-prime-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-height-character-integer-prime-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-modulus-wraparound-narrow-window-improvement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-modulus-wraparound-narrow-window-improvement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:21:52Z">2026-12-28T05:21:52Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>886d84224bf8f8a287d9117446c928323e76feef95272443e9d1add9ef3f58d8</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

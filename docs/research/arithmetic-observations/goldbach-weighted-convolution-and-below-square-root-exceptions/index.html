@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weighted convolution and below-square-root exception bounds · Esythium</title>
+<meta name="description" content="Current 对同一指定短列的实际异常中心，建立任意权高次卷积约束；在 log H≥C l²/log(2+l) 的指定范围给出低于平方根且含 exp(-c√(log H log log H)) 的例外数界，并构造显示面积尺度必要性的真支撑比较。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-weighted-convolution-and-below-square-root-exceptions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Weighted convolution and below-square-root exception bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:21:52Z">2026-12-28T05:21:52Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对同一指定短列的实际异常中心，建立任意权高次卷积约束；在 log H≥C l²/log(2+l) 的指定范围给出低于平方根且含 exp(-c√(log H log log H)) 的例外数界，并构造显示面积尺度必要性的真支撑比较。</p>
+<h2>Assumptions</h2><p class="plain">沿前两篇的临界线、两窗显式公式、反射单位类和上筛假设；H 的上限、起步值、固定误差以及任意权的适用条件须逐式核对。</p>
+<h2>Basis and argument</h2><p class="plain">## 9　一个可在很多频率上同时使用的筛权
+
+本节与 §§2–8 可独立阅读。现在取
+$$
+      L^3\le H\le \exp(T_{\max}),\qquad T_{\max}=10^{-5}\sqrt{L l},
+      \qquad T_0=\log H,\qquad J=4H.
+$$
+仍用 §2.1 的 $M,s=d_0 h,\ sJ\le M$、$k_J,I_\beta$，网格为 $\mathcal B=(2J)^{-1}\mathbb Z/\mathbb Z$。我们将证明对每份固定光滑实权 $w$ 和任意频率子集 $\mathcal D\subset\mathcal B$，
+$$
+ \boxed{\qquad
+      \sum_{\beta\in\mathcal D} I_\beta(U_w)\ll_w T_0,
+      \quad |\mathcal D|\le R_*=
+             \left\lfloor(H/L)^{2/3}l^{-10}\right\rfloor .
+ \qquad}                                                      \tag{31}
+$$
+与 (18) 的主要区别是可取的频率数达到 $H$ 的一个固定幂次。这里实际使用的筛权是下文的 $v(n)\mathbf1_{(n,P_z)=1}$。只用 $v(n)$ 而没有小素数禁类，直接按 (S1) 对每个系数付 $O(l^5/L)$，无法承受 (31) 的频率数。
+
+### 9.1　减去精确条件均值
+
+选平方稿 (S1) 的 $g$，取
+$$
+ \begin{gathered}
+   R_0=M^{1/64},\quad Y=\log R_0,\quad
+   a_d=\mu_{\rm Mob}(d)g(\log d/Y),\qquad
+   v(n)=Y\left(\sum_{d\mid n,\ d\ge1}a_d\right)^2,\\
+   z=H^{32} L^{512},\qquad P_z=\prod_{p\le z}p,\qquad
+   v^&gt;(n)=Y\left(\sum_{\substack{d\mid n,\ d\ge1\\ (d,P_z)=1}}a_d\right)^2.
+ \end{gathered}
+$$
+只需处理充分大 $X$，此时 $z=M^{o(1)}&lt;R_0$。$\mathbf E$ 表示在每个 $p\le R_0$ 独立均匀取一个剩余类的密度平均。同一个局部剩余类用于相同整数的所有平移。由于除数均平方自由，这已定义全部需要的随机变量。令
+$$
+     m_z=\mathbf E v^&gt;
+       =Y\sum_{\substack{d,e\le R_0\\ (de,P_z)=1}}
+                            \frac{a_d a_e}{[d,e]},\qquad
+     Z(n)=\mathbf1_{(n,P_z)=1}\big(v^&gt;(n)-m_z\big).
+$$
+有 $m_z\ge0$，且
+$$
+        m_z/B(P_z)=\mathbf E\,\mathbf1_{(n,P_z)=1}v(n)
+                   \le\mathbf E v(n)\ll1,\qquad
+        m_z\ll\log z\ll T_0 .
+ \tag{32}
+$$
+一组除数的平均由平方稿 §3.1 的同一展开得到。此处只需其有界性。$Z$ 在单位类上就是 $v-m_z$，其余处为零。在实际素数端 $n\asymp_w M$，一定 $v(n)=Y$ 且 $(n,P_z)=1$。与普通 $v-c_0V$ 作差相比，这里把小素数整除时可能残留的 $v$ 一并去掉了。
+
+### 9.2　只要一枚平移单独出现，中心化四点积的平均就很小
+
+给定 $0\le b_1,\ldots,b_4\le M$ 的四个整数。仍以 $\mathbb E_x=M^{-1}\sum_{1\le x\le2M}$ 记实际整数平均。若至少有一个值恰出现一次，则
+$$
+                  \left|\mathbb E_x\prod_{j=1}^4 Z(x-b_j)\right|
+                              \ll H^{-16}.
+ \tag{33}
+$$
+下文各常数与四个整数及 $H$ 一致。
+
+**从整数计数换成密度。** 在 $p\le z$ 上有至多四枚禁类。把它们的并作为该素数的一个禁事件。若 $W$ 是命中的素数个数，取
+$$
+       k_0=\left\lceil l^4+1000 T_0/\log T_0\right\rceil ,
+$$
+容斥保留次数小于 $k_0$ 的项，误差至多 $\binom W{k_0}$。对实际整数以及密度平均，都有
+$$
+   \mathbb E_x\binom W{k_0}^2
+       \ll \sum_{a=k_0}^{2k_0}
+               \frac{(12\sum_{p\le z}1/p)^a}{a!}+M^{-99/100}
+       \le \exp(-c_2 l^4\log l-400 T_0).
+$$
+两份集合的并内每个素数有三种归属和至多四个禁点。总计数取整最多乘 $(12z)^{2k_0}\le M^{1/100}$。的确 $\log(12z)\le204T_0$，故
+$$
+      2k_0\log(12z)
+           \le o(L)+5\cdot10^5 T_{\max}^2/\log T_{\max}
+           \le (\log M)/100
+$$
+在充分大 $X$ 下成立。密度平均没有取整项。上式的指数尾用 $\sum_{p\le z}1/p\ll\log T_0$、$\log(k_0/(C\log T_0))\ge(1-o(1))\log T_0$ 及阶乘下界。另一方面 $v^&gt;$ 八次矩在两种平均下均为 $L^{O(1)}$。将十六枚除数绝对展开，密度的 Euler 积至多
+$Y^8 O_g(1)\prod_{p\le R_0}(1+(2^{16}-1)/p)$，
+整数上的取整误差 $\ll_g Y^8 R_0^{16}/M$。常数 $\|g\|_\infty^{16}$ 在展开前整项取出一次。故 Cauchy 和 Hölder 支付的容斥误差为 $o(H^{-20})$。截断容斥乘四点积展开后最多有八枚除数，全部取整误差为 $O(M^{-1+8/64+1/100+o(1)})$。因此可将 (33) 左侧内的有符号平均换为两倍密度平均，付 $o(H^{-20})$。这里没有以完整 $P_z$ 作取整模数。
+
+**在密度中分离不同平移。** $p\le z$ 的全部禁事件与 $\prod(v^&gt;(x-b_j)-m_z)$ 独立。在后者的密度平均里，再将 $p&gt;z$ 处不同平移所用的局部剩余类换成相互独立的剩余类，完全相同的平移仍共用一枚。替换之后，至少有一个因子恰好只出现一次，且期望为零，所以乘积期望精确为零。
+
+核对替换的代价。将四个括号展开，任一项有至多八枚除数。每个除数配置在一个素数上若只涉及一个平移值，局部概率不变。若涉及不同平移值而 $p$ 不整除任何非零差，原概率为零，新概率至多 $1/p^2$。若 $p$ 整除某个非零差，两者均至多 $1/p$。令 $\Delta$ 为全部非零两两差的绝对值之积，空积取 1。逐素数差分，其他素数均用至多 $1/p$ 控制有选中除数的局部概率。扔掉 $d\le R_0$ 的联立限制后，总误差至多
+$$
+ \ll_g (Y+m_z)^4\prod_{p\le R_0}(1+255/p)
+       \left(\sum_{\substack{p&gt;z\\ p\mid\Delta}}\frac{255}p
+                          +\sum_{p&gt;z}\frac{255}{p^2}\right)
+        \ll L^{260}/z=o(H^{-20}).
+$$
+因 $\log\Delta\ll L$，而 $m_z\ll \sqrt{Ll}$。系数绝对值由 $O_g(1)$ 统一控制。此处节省来自中心化后的精确消失，不依赖短平移之间在小素数上的互素性。(33) 得证。
+
+### 9.3　反复出现的平移与频率压缩
+
+其余相等型只有一个值出现四次，或两个不同值各出现两次。由 $|Z|\le v+m_z$ 及平方稿 (S2) 同一计算（此处除数截止更短），
+$$
+    \mathbb E_x Z(x-b)^4\ll L^3 l^C,\qquad
+    \mathbb E_x Z(x-b)^2 Z(x-b&#x27;)^2\ll L^2 l^C
+                     \quad (b\ne b&#x27;) .
+$$
+此处可取 $C=12$，因为 $m_z\ll\sqrt{Ll}$，$(v+m_z)^2\le2v^2+2m_z^2$，单组二次矩 $\ll Ll$。
+
+把 $\mathcal D$ 按 $2J\beta$ 的奇偶分组。固定一组中 $r\le R_*$ 枚频率，依 §5.2 定义 $U$ 及 $P=U^*U$。则 $P_{uu}=r/J$、$|P_{uv}|\le r/J$ 且 $\sum |P_{uv}|^2=r$。在实际整数上令
+$B_x=U\operatorname{diag}(Z(x-su))U^*$。展开四次迹，(33) 支付带单独平移的型。恰有两值各出现两次时，至多有 $O(1)$ 种次序，绝对边积和不超过常数乘 $(r/J)^2\sum_{u,v}|P_{uv}|^2$，因为跨两点的边至少有两条。故
+$$
+ \begin{aligned}
+     \mathbb E_x \operatorname{tr}(B_x^4)
+       &amp;\ll r^4 H^{-16}
+                   + l^{12}\left(\frac{L^2 r^3}{J^2}
+                                   +\frac{L^3 r^4}{J^3}\right)\\
+       &amp;\ll l^{-18}.
+ \end{aligned}                                                   \tag{34}
+$$
+末式用 $R_*\le(H/L)^{2/3}l^{-10}$，后一项与前一项之比至多 $(L/H)^{1/3}$。
+
+对真实素数端，§5.2 的 $P_x$ 仍有一阶矩 $O_w(1)$、二阶矩 $O_w(l)$。这可直接用 $\sum_{i\le J} B(i)\ll J$、二元上筛及 $B(s)\ll l$。素数支撑上的平方筛权可改为
+$$
+            v(n)\mathbf1_{(n,P_z)=1}=Z(n)+m_z\mathbf1_{(n,P_z)=1}.
+$$
+后一个指示矩阵压缩的算子范数至多 1。由 Cauchy、(32) 和 (34)，
+$$
+        \sum_{\beta\ {\rm 本组}} I_\beta(S_w)
+            \le \mathbb E_x P_x
+                        \big(m_z+\|B_x\|_{\rm op}\big)+o(1)
+            \ll_w T_0 .
+ \tag{35}
+$$
+真幂在物理向量中先去掉，对全频率网格的总平方费用为 $M^{-1/2+o(1)}$，与素数交叉后仍可忽略。
+
+对 $W_w$，非零差的归一系数为 $\mathfrak S(j)I_-(j/M)+O_w(M^{-c_1})$。将奇异级数截在 $p\le z$，对 $0&lt;|j|\le M$ 误差为 $O(l L/z)$，分别用 $p\mid j$ 和 $p\nmid j$ 的绝对尾估计可得。§5.2 的独立局部模型在此取 $V(n)=B(P_z)\mathbf1_{(n,P_z)=1}$，其二次矩为 $B(P_z)\ll T_0$。归一迹主项至多 $O_w(T_0)$，系数误差只乘 $r$，补去的对角代价 $O_w(rL/J)=o(1)$。这一步完全在密度模型内，不要求 $P_z\le M$。故 (35) 对 $W_w$ 也成立。用两平方和放大并合并两组，即得 (31)。
+
+在 $H\le L^5$ 时，(31) 还给 (20) 一条独立的短证明。前 $R_*$ 个最大值中小于 $l^{-30}$ 的项的平方和至多 $O_w(l^{-30}T_0)$，余项每个至多 $O_w(T_0/R_*)$，总和至多 $O_w(L)$。故余项平方和至多 $O_w(L T_0/R_*)=o(l^{-10})$，因为 $H\ge L^3$。§6 原证则不需要 (33) 的中心化。
+
+## 10　任意权的高次卷积约束
+
+### 10.1　从频率总量到分数矩
+
+先说明 (7) 的全相位上界在 §9 的长度范围仍成立。零心原证 (A5) §3.1 里 $K\le L^6$ 只用于控制 $q\mid b,\ q&gt;M^{1/8}$ 的局部模型和补弧误差。前者的归一平方质量为 $M^{-1/8+o(1)}$，后者的幂次尾也可略。现在 $K=4H\le4\exp(T_{\max})=M^{o(1)}$，$1/\xi\ll K$，这些误差仍远小于 $\xi$。其余两类中心的费用 $O_w(ML\xi)$ 与 $K$ 无关，$sK\le M$ 仍在。故任意平移的短弧可同样用 Dirichlet 逼近，分带积分后得
+$$
+      I_\beta(U_w)\ll_w \rho=\frac{L^2}{\sqrt H},\qquad
+       \sum_{\beta\in\mathcal B} I_\beta(U_w)=2C_w(0)\ll_w L .
+$$
+
+取整数
+$$
+            1\le r\le1+\frac{T_0}{12l},\qquad p=\frac{2r}{2r-1}.
+$$
+对 $I_\beta=I_\beta(U_w)$ 的前 $R_*$ 个最大值用 (31)，其余值逐个至多 $O_w(T_0/R_*)$。因此
+$$
+           \sum_{\beta\in\mathcal B} I_\beta^p
+                 \ll_w T_0\,\rho^{p-1}+L(T_0/R_*)^{p-1}
+                 \ll_w T_0\,\rho^{p-1}.
+ \tag{36}
+$$
+最后一步只需
+$$
+       L^{2r-1}\le L H^{1/6}\ll
+                      L^{4/3}H^{1/6}l^{-10}\asymp\rho R_*,
+$$
+取 $1/(2r-1)$ 次幂并用 $T_0\ge1$。故常数不依赖 $r$。特别 $r=1$ 时，
+$$
+       \sum_{\beta\in\mathcal B} I_\beta^2
+                         \ll_w \frac{L^2\log H}{\sqrt H}.
+$$
+同一证明给 $H^{-1}\sum_{i=1}^H |C_w(si)|^2\ll_w L^2(\log H)/\sqrt H$，由 §5.1 的 Parseval 等式直接读出。它改善 平方稿 (S8) 中长于 $L^{4+\epsilon}$ 后随 $H$ 下降的幂次。
+
+### 10.2　从任意物理系数返回真实异常
+
+对 $F(t)=M^{-1}\widehat{U_w U_v}(t)$，先任取整数 $b$ 满足所用 $b+sj\in[1,M]$。按 (30) 定义 $D(\beta)$，把其中 $\ell_0 b$ 换为 $b$。于是
+$$
+     (1-j/J)F(b+sj)=\tfrac12\sum_{\beta\in\mathcal B}
+                                   D(\beta)e(-j\beta)
+               \quad (1\le j\le H)
+$$
+来自核展开的直接反演，且 $|D(\beta)|\le (I_\beta(U_w)+I_\beta(U_v))/2$。下面在应用 (36) 前多保留起点的反射信息。设 $b\equiv\ell_0 a\bmod h$，令
+$$
+                K_a=\frac{B_a}{B_h}T_0\gg1 .
+$$
+在任何 $|\mathcal D|\le R_*$ 的子集上，
+$$
+              \sum_{\beta\in\mathcal D}|D(\beta)|
+                          \ll_{w,v,d_0,\ell_0} K_a.
+ \tag{36a}
+$$
+证明仍如 §8 分出反射单位类。§7 中的 $\mathcal R$ 有 $\kappa\asymp_{\ell_0} B_a/B_h$。对限制到 $\mathcal R$ 的 $S_w$，(35) 的右端只须在整数平均内插入 $R(x)$，因为 $G\mid s$。由 $\mathbb E_x R(x)P_x\ll_w\kappa$，第一项为 $O_w(\kappa T_0)$。算子范数误差项可直接用 $R(x)\le1$ 消去，仍为 $o(1)$。对限制到 $\mathcal R$ 的 $W_w$，(24) 让主项直接乘 $\kappa$，负幂余项和补去的对角仍可略。另一端同理，故所有单位配对的贡献已有 (36a)。
+
+非单位配对一端用 (8)，另一端用 (31)，按 $\beta\in\mathcal D$ 作 Cauchy，总和至多
+$$
+      \ll_{w,v} \sqrt{T_0 R_* (Ll/J+X^{-c_1})}=o(1).
+$$
+这里 (8) 与 (24) 只需 $sJ\le M$，所有分母补尾均省固定 $X$ 幂，且 $T_0R_*\le X^{o(1)}$、$T_0 H^{-1/3}\ll l/L$。这就证明 (36a)。套用 (36) 的前后两段论证，针对 $|D(\beta)|$ 自身的前 $R_*$ 个最大值用 (36a)，余项只用总和 $O_{w,v}(L)$ 和单项上界 $O_{w,v}(\rho)$。因此
+$$
+              \sum_{\beta\in\mathcal B}|D(\beta)|^p
+                     \ll_{w,v,d_0,\ell_0} K_a \rho^{p-1}.
+ \tag{36b}
+$$
+不保留反射信息时，直接从 (36) 得 $K_a$ 换成 $T_0$ 的版本。
+
+对非负实权 $z_j$，延拓到 $\mathbb Z$ 使区间外为零，记 $\mathcal E_r(z)=\|z^{*r}\|_2^2$。在每个 $j$ 乘 $\lambda_j$ 抵消 $F$ 相位并除掉 $1-j/J$，故 $|\lambda_j|\le4z_j/3$。按模 $2J$ 做 Parseval 得
+$$
+   \sum_{\beta\in\mathcal B}
+        \left|\sum_{j=1}^H \lambda_j e(-j\beta)\right|^{2r}
+      \le 2J(1+rH/(2J))(4/3)^{2r}\mathcal E_r(z)
+      \le C^{2r}H\mathcal E_r(z).
+$$
+即使 $r$ 大于 8 也成立，因为 $r$ 重和在每个模 $2J$ 类中至多有 $1+rH/(2J)$ 个可用整数。使用 (36b) 和 Hölder，
+$$
+      \left(\sum_{j=1}^H z_j |F(b+sj)|\right)^{2r}
+        \le C_{w,v,d_0,\ell_0}^{2r}\sqrt H L^2 K_a^{2r-1}\mathcal E_r(z).
+ \tag{37}
+$$
+这里 $H\rho=\sqrt H L^2$。由短列稿 (3)，式 (37) 对相同起点的实际正卷积误差 $E^+_{w,v}(b+sj)$ 同样成立。幂误差可用
+$(\sum z_j)^{2r}\le rH\mathcal E_r(z)$
+控制。对差卷积只需把一端取共轭，反射掩码在该端改用 $-c$，$\kappa$ 不变。
+
+回到 §1 的 $D$。按短列稿 (12) 取固定精度 $\tau/2$，每个 $j\in D$ 均有
+$B(N_j)\ll_\tau\sum_{\text{有限标签}}|E^+_{w,v}(\ell_0N_j)|$。各份标签选择足够大 $M$ 使 $sJ\le M$，因为 $h(H-1)\le X$。用 (37) 得出
+$$
+ \boxed{\begin{gathered}
+       \left(\sum_{j\in D} z_j B(N_j)\right)^{2r}
+         \le C_\tau^{\,2r}\sqrt H L^2
+                        \left(\frac{B_a}{B_h}\log H\right)^{2r-1}
+                           \mathcal E_r(z),\\
+       L^3\le H\le \exp(T_{\max}),\quad
+       1\le r\le 1+\frac{\log H}{12l},\quad
+       z\ge0,\quad \operatorname{supp}z\subset D.
+ \end{gathered}}                                                 \tag{38}
+$$
+常数与 $r$ 无关。取 $r=1,\ z_j=B(N_j)\mathbf1_D(j)$ 即得 (6b) 第一式。相较 等差中心族独审 (R3) 的 $L^{2r+1}$，现在右侧的代价为 $L^2 K_a^{2r-1}$。必须保留 $r$ 的上限，不能直接对任意大的卷积次数使用。
+
+## 11　将低于平方根的例外数界提前
+
+这一步使用 回避稿 §§3–5 的纯组合结果，所需的子列输入仍只用其中的 (2)。写 $T=\log H$，先在 §9 的长度内给出过渡界。设 $P_0\ge B_a$ 且所取 $D$ 满足 $B(N_j)\ge P_0$，不作额外筛选时直接取 $P_0=B_a$。令
+$$
+  K_a=\frac{B_a}{B_h}T,\quad
+  w_0=\log(2+K_a/P_0),\quad
+  W=\min\left(\frac T l,\sqrt{\frac T{\log T}}\right).
+$$
+当 $W\ge C_\tau w_0$ 时，
+$$
+      \boxed{\quad |D|\le
+           \frac{\sqrt H L^2}{K_a}
+            \exp\!\left(-cW\log(2+W/w_0)\right).
+       \quad}                                                     \tag{39}
+$$
+这里 $c&gt;0$ 为足够小的绝对常数。若 $w_0\to\infty$，$C_\tau$ 可取绝对常数，充分大的起算点仍可依赖 $\tau$。例如 $P_0=B_a$ 时 $w_0=\log(2+T/B_h)$。所有 $h$ 在 $T\gg_\tau l\log(2+l)$ 后均可使用 (39)，$B_h\asymp l$ 时只须 $T\gg_\tau l$，隐常数还允许依赖比较常数。
+
+**证明。** 令 $b=|D|&gt;0$，$\nu$ 为 $D$ 上均匀概率，$\Pi_j=\|\nu^{*j}\|_2^2$。由 (38)，对所有 $1\le j\le1+T/(12l)$，
+$$
+                  \Pi_j\ge
+                \frac{K_a}{\sqrt H L^2}\exp(-C&#x27;_\tau j w_0).
+$$
+若 $w_0\to\infty$，$C&#x27;_\tau$ 可取绝对常数。反设
+$$
+      A=c W\log(2+W/w_0),\qquad b\ge
+                            \frac{\sqrt H L^2}{K_a}e^{-A}.
+$$
+先取 $c$ 充分小，再取 $C_\tau$ 充分大。令 $J_1$ 为不超过 $\sqrt{W/w_0}$ 的最大二次幂。于是 $J_1\le1+T/(12l)$ 且 $\log J_1\asymp\log(2+W/w_0)$。因 $C&#x27;_\tau J_1 w_0\le A$，有 $b\Pi_{J_1}\ge e^{-2A}$。由 $\Pi_1=1/b$ 及单调性，按二次幂望远镜求和，有某个 $j&lt;J_1$ 使
+$$
+       z_1=\log(2\Pi_j/\Pi_{2j})
+            \le \log2+\frac{2A}{\log_2 J_1}\ll c W ,
+       \qquad b\Pi_j\ge e^{-2A}.
+$$
+此处 $C_\tau$ 也使 $c W\ge1$。
+
+为明确依赖，把回避稿 (4)、(5)、(11)–(12) 的接口列出。对 $f=\nu^{*j}$ 抽出小差集并取凸体投影，记 $y=z_1\log(2+z_1)$。得到秩 $s\ll z_1$ 的集合 $Q$，$|Q|\le e^{Cy}/\Pi_j$，且 $D$ 在某个 $Q$ 的平移内至少有 $b e^{-Cy}$ 点。取 $Q$ 中一条 $t$ 项等差列使 $t^s\ge|Q|$。由 $|Q-Q|\le4^s|Q|$ 的平均论证，$D$ 在该列的某个平移上至少有 $t e^{-2A-C&#x27;y}$ 点。若 $|Q|=1$ 取 $t=1$。仍用回避稿 (2) 对任意子列的 $\sqrt t e^{Cl}$ 上界，便得
+$$
+            T/2-A\le\log b\ll y+ z_1(l+A+y).
+$$
+左边用到 $L^2\ge K_a$。此时 $y+A\ll c W\log T$，而 $W l\le T$、$W^2\log T\le T$，因此
+$$
+                 T/2\ll c W\log T+cT+c^2 T ,
+$$
+与先选 $c$ 充分小矛盾。这里不要求 $l\ll\sqrt{T/\log T}$，因为 $l$ 在最后不等式中只乘一次 $z_1$。得到 (39)。
+
+**推出 (6b)。** 取 $P_0=B_a$。在 $C_0 l^2/\log(2+l)\le T\le l^3$ 内，$C_0$ 足够大时 $W=\sqrt{T/\log T}$，$w_0\asymp\log T$，故 $W\log(2+W/w_0)\gg\sqrt{T\log T}$。取 $C_0$ 更大，可将 $L^2/K_a$ 吸收进下降的一半。对于 $T&gt;l^3$ 的情形，直接用回避稿 (3)，因为 $\log(2+\sqrt{T/\log(2+T)}/l)\gg\log T$。故 (6b) 第二式得证。它不要求起点类可变，也不要求公差入选任何名单。
+
+在 $T\ge C_A l^2/\log(2+l)$ 时，适当选择 $C_A$ 即有 $|D|\le\sqrt H L^{-A}$，其中 $A&gt;0$ 任意固定。所有结论均允许一处孤立的异常，未证明每个指定中心通过。
+
+## 12　真实支撑上的对照，为什么 (5) 还有面积条件
+
+最后单独检查比较输入能否排除一整段相邻失效起点。采用 真支撑对照稿 的 (H1) 和物理量 $\mathcal T_V$。这一节**只论可改动的非负权**，不把结果解释成真素数的反例。
+
+令 $h=\prod_{p\le\sqrt L}p$。给定整数 $m,H\ge1$，满足
+$$
+                      m=o(l),\qquad m H=o(L^2).
+ \tag{40}
+$$
+存在连续 $m$ 个偶起点 $N_t=N_0+2t\in[1.24X,1.26X]$，$1\le t\le m$，以及一张表 $0\le a_n\le4\Lambda(n)$，仅在 $[1,2X]$ 改动，满足 (H1) 的所有有理网格和固定光滑端权，且对**全部**
+$$
+                         N=N_t+hj,\qquad |j|\le H
+$$
+两种物理量均有 $\mathcal T_V(a,N)\le-c_*+o(1)$，这里 $c_*=19\pi^2/3888$。在 $HB_h\gg L^2$ 且 $mH=o(L^2)$ 时，$m=o(l)$ 自动满足。尤其 (5) 的第二项即使取发散比值，也不能在同一比较输入下把第一项的 $L^2$ 换成 $o(L^2)$。与真支撑对照稿 §4 相比，公差含越来越多素数，且可同时要求短区间中每个偶起点整列都失效。
+
+### 12.1　相邻起点的反射重叠
+
+写 $D_t=B((N_t,h))$。可选偶数 $N_0$ 使
+$$
+                            \sum_{t=1}^m D_t^2\ll m .
+ \tag{41}
+$$
+因为在模 $h$ 偶数类上平均，任一 $D_t^2$ 的期望至多 $4\prod_{p&gt;2}(1+(B(p)^2-1)/p)\ll1$，且 $h=X^{o(1)}$，可在指定区间中提升。以下对任一满足 (41) 的位置都适用。令
+$$
+    \mathcal R_t=\{r\bmod h:(r(N_t-r),h)=1\}.
+$$
+在 $\mathcal R_t$ 中按反射分成对，删去自配以及任何一端属于某个 $\mathcal R_{t&#x27;}$、$t&#x27;\ne t$ 的对。剩余对跨所有起点互不相交。由 (12) 及 $B_h\asymp l$，
+$$
+      |\mathcal R_t\cap\mathcal R_{t&#x27;}|
+          \le\frac{\varphi(h)D_tD_{t&#x27;}}{B_h^2}
+                                  B(2|t-t&#x27;|).
+$$
+对 $t&#x27;\ne t$ 求和，利用 (41)、$\sum_{d\le m} B(d)^2\ll m$ 及 Cauchy。删去的剩余类总数对每个 $t$ 至多
+$$
+                    2+O\!\left(\frac{\varphi(h) D_t m}{B_h^2}\right).
+ \tag{42}
+$$
+在任一单位类对上，(9) 的二元上筛照样适用于 $n=r+hu,\ N-n=N-r-hu$，得到
+$$
+       \sum_{\substack{n\equiv r\bmod h\\ 1\le n&lt;N}}
+                  \Lambda(n)\Lambda(N-n)
+            \ll \frac Xh B_h^2 \frac{B(N)}{D_t}.
+$$
+在 $p\nmid h$ 处两根重合恰当 $p\mid N$，且 $B((N,h))=D_t$。因此所有删去类占归一卷积的比例上界为 $O(B_h^2/h+m/B_h)=o(1)$，对每个 $N$ 一致。非单位端只含整除 $h$ 的素数及其幂，贡献也为 $o(X)$。这一步直接控制每个中心，无需从所有 $t,j$ 的平均另行挑选。
+
+### 12.2　对互不相交的反射对取符号
+
+在保留的每一对上，写
+$n=r+hu,\ n&#x27;=N_t-r-hv$，$u,v\in\mathbb Z$。取 $K=H$，对每一对各自独立取公平符号 $\varepsilon_b$，$b\in\mathbb Z$。左端以 $b=\lfloor u/K\rfloor$ 乘 $4\mathbf1_{\varepsilon_{b-1}=\varepsilon_b=+1}$，右端以 $b=\lfloor v/K\rfloor$ 乘 $4\mathbf1_{\varepsilon_{b-1}=\varepsilon_b=-1}$。其余 $\Lambda$ 不改。若 $n+n&#x27;=N_t+hj$，$|j|\le H$，两块号相差至多 1，正权条件互斥。故对任意符号选取，
+$$
+          \frac1{X B(N)}
+               \sum_{1\le n&lt;N} a_n a_{N-n}=o(1)
+$$
+在全部上述 $N$ 上一致成立。由公差段稿 §6 开头的符号判别，$\ell_0\ge2$ 层非正，中心层正部的核有 $O(1/X)$ 上界，单位修正归一后为 $o(1)$，遂得所述两种物理量上界。
+
+### 12.3　全部有理网格同时保留
+
+按左右端与块号奇偶分成四组。每组内以相互独立的均值零因子乘互不相交的块多项式 $V_i(\theta)=\sum_{n\in B_i}\Lambda(n)e(n\theta)$，每块至多 $K$ 项，直径至多 $hK$。依真支撑对照稿 §3，只需在 $\Delta=2^d/X,\ d\ge0,\ b\Delta\le1/2$ 的有理网格估计
+$\Omega_{b,\Delta}=\{\|b\theta\|\le b\Delta\}$ 上的平方积分。记 $t_0=X\Delta$，每组在此网格上的实化 Gram 迹和算子范数分别记为 $A,B_{\rm op}$。下证
+$$
+ \begin{aligned}
+         A&amp;\ll b t_0(L+mK),\\
+         B_{\rm op}&amp;\ll b t_0
+               \left(L+mK\frac{B(b)^3}b\right),\\
+         B_{\rm op}&amp;\ll b\sqrt{t_0}(L+mK)
+                                  \qquad(b t_0\le K L^2).
+ \end{aligned}                                                 \tag{43}
+$$
+
+所有活动剩余类至多 $O(\varphi(h)m/B_h)$ 个，因 $|\mathcal R_t|\le\varphi(h)D_t/B_h$ 和 (41)。设 $C_i=\sum_{n\in B_i}\Lambda(n)$，则
+$$
+       \sum_i C_i^2\ll X(L+mK).
+$$
+零差费用为 $O(XL)$。对 $1\le j\le K$ 的差 $hj$，单类按 (9) 付 $O((X/h)B_h^2B(j))$，乘活动类数再对 $j$ 求和得到结论。故 (43) 第一式成立。
+
+令 $g=(b,h),\ q=b/g$。网格上对分子正交，只有下标差被 $b$ 整除才会有内积。各块按模 $g$ 的剩余类分成互相正交的组，算子范数至多为其中最大一组的迹。对模 $g$ 的一个固定单位类，与之相容的活动模 $h$ 类数至多
+$$
+              \frac{\varphi(h)}{\varphi(g)}
+                         \frac{B(g)}{B_h}\sum_{t=1}^m D_t
+               \ll \frac{\varphi(h)m B(g)}{\varphi(g)B_h}.
+$$
+这是直接在 $p\mid h,\ p\nmid g$ 上施加反射单位条件。非零差 $hj$ 还须 $q\mid j$，故
+$$
+       \frac{B_{\rm op}}{b t_0}
+        \ll L+\frac{m B(g)}{\varphi(g)}
+                           \sum_{\substack{1\le j\le K\\ q\mid j}} B(j)
+        \ll L+\frac{mK B(g)^2 B(q)}{b}.
+$$
+即得第二式。没有将 $h$ 当作固定数。
+
+若 $bt_0\le KL^2$，则 $hK=X^{o(1)}=o(1/\Delta)$。任取各块代表 $y_i$，对长度 $R\ge1/\Delta$ 的区间 $I$，同样有
+$$
+                   \sum_{y_i\in I} C_i^2\ll R(L+mK).
+$$
+当 $R\le X$ 时，在稍放大的区间里用长度 $\asymp R/h$ 的单类上筛即可，因 $R/h\ge X^{1-o(1)}$，真幂、取整余项即使乘 $hK=X^{o(1)}$ 仍可略。$R&gt;X$ 则直接用全局界。由真支撑对照稿 (H10) 之后的积分估计，
+$$
+     |\langle V_i,V_j\rangle|
+        \ll b\Delta C_i C_j(1+\Delta|y_i-y_j|)^{-1}.
+$$
+二进求和再取 Gram 的平方和给 (43) 第三式。
+
+最后在该稿 (H4) 的指数尾界中，对 $bt_0\le KL^2$ 取 $u=C(\log(2b)+\log(2t_0))$。按 (43) 后两式分别支付两项，利用 $B(b)^3\log(2b)/b\ll1$，得到
+$$
+                       A+B_{\rm op}u\ll bt_0(L l+mK)=o(bt_0 L^2).
+$$
+对更大网格，使用 $B_{\rm op}\ll KL^2$、$u=10L$ 和 (43) 第一式即可。固定充分大 $C$，对全部四组、整数 $b$、二幂 $t_0$ 求并，失败概率小于 1。依该稿 §3.2 的 Minkowski 延拓，存在同一张表满足 (H1)。这证明 (40) 的比较断言。该证明没有改动真实素数表或任何上游文件。
+
+## 13　复核范围
+
+有限复核程序 及 日志 共计 19,874 组检查。包括局部反射与乘积、短参数段的中国剩余定理计数、两种奇偶网格上的 Fourier 反演和迹、中心化筛权对共享及独立剩余类的直接枚举、卷积次数超过网格与行长之比时的能量混叠、相邻起点的删对与分块符号。关键的局部计数及小模数中心化均使用有理数。浮点部分的最大绝对残差小于 $10^{-11}$，另以对数比较抽查秩和阶数的取值范围。
+
+这些检查不验证无穷极限、上游临界线假设、显式公式或真实素数对照的物理比较。§11 使用回避稿的组合引理，§12 只说明一类均方和上筛输入不足以改善面积尺度。全文仍需独立复核。
+
+### gsd-check.py
+
+```python
+&quot;&quot;&quot;Finite checks for g-short-dense.md, independent of asymptotic inputs.&quot;&quot;&quot;
+import os
+for var in (&quot;OMP_NUM_THREADS&quot;, &quot;OPENBLAS_NUM_THREADS&quot;, &quot;MKL_NUM_THREADS&quot;):
+    os.environ[var] = &quot;1&quot;
+from collections import Counter
+from fractions import Fraction as F
+from itertools import product
+from math import gcd, prod, lcm, log, floor
+import random
+import numpy as np
+
+rng = np.random.default_rng(190127)
+random.seed(190127)
+checks = Counter()
+maxerr = 0
+
+
+def close(x, y, eps=2e-9):
+    global maxerr
+    delta = np.max(np.abs(np.asarray(x)-np.asarray(y)))
+    maxerr = max(maxerr, float(delta))
+    assert delta &lt;= eps, (x, y, delta)
+
+
+def e(x):
+    return np.exp(2j*np.pi*x)
+
+
+def B(p):
+    return F(p, p-1)
+
+
+# The local mask, kernel (12), and the conditional factor (26).
+for p in (2, 3, 5, 7, 11, 13, 17):
+    for c in range(p):
+        mask = [r for r in range(1, p) if r != c]
+        kappa = F(len(mask), p-1)
+        for d in range(p):
+            def y(a, r):
+                return (B(p) if a else 1) * (a != r)
+            lhs = F(sum(y(c, r)*y(d, r) for r in range(1, p)), p-1)
+            assert lhs &lt;= (B(p) if c == d and c else 1)
+            checks[&quot;local_pair&quot;] += 1
+        # All four divisibility variables belong to two labels congruent mod p.
+        z = (1+1j*rng.normal(size=4))/33
+        raw = sum((prod(1-p**(-a) for a in z) if r == 0 else 1)
+                  for r in range(p))/p
+        masked = sum((prod(1-p**(-a) for a in z) if r == 0 else 1)
+                     for r in mask)/p
+        close(raw, 1+(prod(1-p**(-a) for a in z)-1)/p)
+        close(masked, float(kappa)*(1-1/p))
+        checks[&quot;conditioned_sieve&quot;] += 1
+
+
+# Joint CRT intersections, character masks, and the restricted denominator
+# count in (43). Exact enumeration including all possible anchor classes.
+for h in (2, 6, 30, 42, 70, 210):
+    units = [i for i in range(h) if gcd(i, h) == 1]
+    primes = [p for p in (2, 3, 5, 7) if h % p == 0]
+    def bh(n):
+        return prod(B(p) for p in primes if n % p == 0)
+    masks = {c: {r for r in units if gcd(c-r, h) == 1}
+             for c in range(0, h, 2)}
+    for c, A in masks.items():
+        assert F(len(A), len(units)) == prod(
+            F(p-2, p-1) for p in primes if c % p)
+        for d, D in masks.items():
+            C = prod(B(p) for p in primes if c % p == d % p and c % p)
+            assert C == bh(c-d)/bh(gcd(c,d))
+            assert len(A &amp; D)*bh(h)**2 &lt;= len(units)*bh(c)*bh(d)*C
+            checks[&quot;joint_CRT&quot;] += 1
+        for g in range(1,h+1):
+            if h % g:
+                continue
+            f = sum(gcd(i,g)==1 for i in range(g))
+            bound = F(len(units), f)*bh(g)/bh(h)*bh(c)
+            assert max(Counter(r % g for r in A).values(), default=0) &lt;= bound
+            checks[&quot;grid_class&quot;] += 1
+
+
+# Inspect the short-interval product lemma (14), with unequal local maps.
+# The test uses the direct polynomial expansion and its CRT remainder bound.
+for T in (3,5,11,21,44):
+    for degree in (1,2,3):
+        for trial in range(6):
+            primes = (2,3,5,7,11,13,17,23,31,43,47,59)
+            bans = {p:set(random.sample(range(p),random.randint(0,min(p,degree))))
+                    for p in primes}
+            W = lambda n,y: prod(B(p) for p in primes if p &lt;= y and n%p in bans[p])
+            start = random.randrange(-150,150)
+            interval = range(start,start+T)
+            diff = sum(W(t,max(primes))-W(t,T) for t in interval)
+            assert diff &lt;= degree*prod(B(p) for p in primes)
+            for k in (1,2,3):
+                total = sum(W(t,T)**k for t in interval)
+                bound = T*prod(1+len(bans[p])*(B(p)**k-1)/p
+                               for p in primes if p &lt;= T)
+                rem = prod(1+len(bans[p])*(B(p)**k-1)
+                           for p in primes if p &lt;= T)
+                assert total &lt;= bound+rem
+                checks[&quot;short_CRT&quot;] += 1
+
+
+# (19), (20), (30), and inversion on both parities of the Fourier grid.
+for J in (4, 7, 12, 15):
+    for s in (1, 6, 12):
+        n = 1024
+        f, g = np.zeros(n), np.zeros(n)
+        f[:192], g[:192] = rng.normal(size=(2,192))
+        Fw, Fv = np.fft.ifft(f)*n, np.fft.ifft(g)*n
+        x = np.arange(n)/n
+        b = 137
+        grid = np.arange(2*J)/(2*J)
+        u = np.arange(J)
+        kern = abs(sum(e(k*(s*x[None,:]-grid[:,None])) for k in u)/J)**2
+        I = kern@(np.abs(Fw)**2)/n
+        D = kern@(Fw*Fv*e(-b*x))/n
+        C = np.fft.fft(abs(Fw)**2).real/n
+        Fp = np.convolve(f[:192],g[:192])
+        ii = np.arange(1-J,J)
+        shifts = b+s*ii
+        vals = np.array([Fp[j] if 0 &lt;= j &lt; len(Fp) else 0 for j in shifts])
+        weights = 1-abs(ii)/J
+        close(e(-np.outer(ii,grid))@D/2,weights*vals)
+        close(sum(abs(D)**2),2/J*sum(abs(weights*vals)**2))
+        close(sum(I**2),2/J*sum((weights*C[s*ii])**2))
+        for parity in (0,1):
+            U = e(-np.outer(grid[parity::2],u))/np.sqrt(J)
+            pts = rng.choice(J,size=max(2,J//2),replace=False)
+            A = U[pts]
+            P = A.conj().T@A
+            Bmat = U.conj().T@(I[parity::2,None]*U)
+            close(sum(I[parity::2][pts]),
+                  np.sum(P*C[s*(u[:,None]-u[None,:])])/J)
+            close(sum(I[parity::2]**2),
+                  np.sum(Bmat*C[s*(u[:,None]-u[None,:])])/J)
+            for a in u:
+                for d in u:
+                    z = ii+a-d
+                    close(Bmat[a,d],sum(weights[z%J==0]*C[s*ii[z%J==0]]*
+                                        (-1.)**(parity*(z[z%J==0]//J)))/J)
+            # Verify the projection trace and repeated patterns in (34).
+            coeff = rng.normal(size=J)
+            Q = (A*coeff)@A.conj().T
+            mixed = P*coeff
+            close(np.trace(np.linalg.matrix_power(Q,4)),
+                  np.trace(np.linalg.matrix_power(mixed,4)))
+            r = len(pts)
+            abab = np.sum(abs(P)**4)
+            aabb = np.sum(np.abs(P)**2*np.outer(P.diagonal(),P.diagonal()))
+            assert abab &lt;= r**3/J**2 + 1e-10
+            close(aabb,r**3/J**2)
+            checks[&quot;two_grids&quot;] += 1
+
+
+# Exact conditional means and four-point centering in a small CRT model.
+# The coefficients are integers, including omitted divisors. Equality and
+# the union bound on the absolute error are checked by independent enumeration.
+large = (5, 7, 11)
+den = prod(large)
+divs = [1,5,7,11,35,55,77]
+coef = [3,-2,-1,-1,1,0,1]
+val = [sum(c for c,d in zip(coef,divs) if i % d == 0)**2
+       for i in range(den)]
+poly = Counter()
+for (c,d),(a,b) in product(zip(coef,divs),repeat=2):
+    poly[lcm(d,b)] += c*a
+mean = F(sum(val),den)
+assert sum(F(c,d) for d,c in poly.items()) == mean
+poly[1] -= mean
+for pattern in ((0,1,2,3),(0,1,1,1),(0,1,1,2),(0,5,7,11),(0,5,5,0),
+                (0,7,7,5),(0,11,11,11),(0,35,0,77),(1,1,1,1)):
+    raw = F(sum(prod(val[(i-a)%den]-mean for a in pattern)
+                for i in range(den)),den)
+    counts = Counter(pattern)
+    ind = prod(F(sum((x-mean)**k for x in val),den) for k in counts.values())
+    if min(counts.values()) == 1:
+        assert ind == 0
+    shared = independent = cost = F(0)
+    for ds in product(poly, repeat=4):
+        coeff = prod(poly[d] for d in ds)
+        if not coeff:
+            continue
+        old = new = F(1)
+        loss = F(0)
+        for p in large:
+            labels = {a for a,d in zip(pattern,ds) if d%p == 0}
+            if not labels:
+                continue
+            collides = len({a%p for a in labels}) == 1
+            single = F(int(collides),p)
+            separate = F(1,p**len(labels))
+            if len(labels) &gt; 1:
+                loss += F(1,p if collides else p*p)
+            old *= single
+            new *= separate
+        shared += coeff*old
+        independent += coeff*new
+        cost += abs(coeff)*loss
+    assert (shared,independent) == (raw,ind)
+    assert abs(raw-ind) &lt;= cost
+    checks[&quot;centered_CRT&quot;] += 1
+
+
+# Aliased energy, including orders much larger than the grid/H ratio.
+for H in (2,3,5,8,13):
+    for r in (1,2,4,8,9,13,20):
+        J = 4*H
+        z = rng.uniform(size=H)
+        z /= z.sum()
+        t = z.copy()
+        for _ in range(1,r):
+            t = np.convolve(t,z)
+        grid = np.arange(2*J)/(2*J)
+        a = z*e(rng.random(H))/(1-np.arange(1,H+1)/J)
+        lhs = np.sum(abs(e(np.outer(grid,np.arange(1,H+1)))@a)**(2*r))
+        assert lhs &lt;= 2*J*(1+r*H/(2*J))*(4/3)**(2*r)*np.sum(t*t)+1e-9
+        checks[&quot;aliased_energy&quot;] += 1
+
+
+# Disjoint pair construction (40)-(43) on small products and a finite strip.
+for h,m in ((30,2),(70,2),(210,3),(2310,4)):
+    for a in range(0,min(h,50),2):
+        starts = [a+2*t for t in range(1,m+1)]
+        masks = [{r for r in range(h) if gcd(r*(b-r),h)==1} for b in starts]
+        used = set()
+        for i, b in enumerate(starts):
+            rem = set.union(*(masks[j] for j in range(m) if j != i))
+            pair = {(r,(b-r)%h) for r in masks[i] if r &lt; (b-r)%h and
+                    r not in rem and (b-r)%h not in rem}
+            retained = {x for p in pair for x in p}
+            assert not (used &amp; retained)
+            used |= retained
+            assert len(masks[i]-retained) &lt;= 2+2*sum(len(masks[i]&amp;masks[j])
+                                                     for j in range(m) if i!=j)
+            checks[&quot;disjoint_reflections&quot;] += 1
+for K in (1,2,3,6,12):
+    for u in range(-4*K,4*K+1):
+        for j in range(-K,K+1):
+            v = u-j
+            assert {u//K-1,u//K} &amp; {v//K-1,v//K}
+            checks[&quot;block_overlap&quot;] += 1
+
+
+# Work on a logarithmic scale to check (34), (36) and that (39)&#x27;s choice of
+# convolution order lies within (38). No use of the unknown implied constants.
+for ell in (1000, 10000, 1000000):
+    logL = ell-1
+    for T in (3*logL, 14*ell, ell*log(ell), ell*ell/log(ell), ell*ell, ell**3):
+        logR = (2/3)*(T-logL)-10*log(ell)
+        r = floor(1+T/(12*ell))
+        logRho = 2*logL-T/2
+        assert (2*r-1)*logL &lt;= logR+logRho+1e-5*T
+        assert 2*logL+3*logR-2*T+29*log(ell) &lt;= 1e-6*T
+        assert 3*logL+4*logR-3*T+29*log(ell) &lt;= 1e-6*T
+        W = min(T/ell,(T/log(T))**.5)
+        for Bh in (2,ell/2,ell):
+            width = log(2+T/Bh)
+            if W/width &lt; 100:
+                continue
+            J = 2**floor(log((W/width)**.5,2))
+            assert J &lt;= r
+            checks[&quot;rank_and_order&quot;] += 1
+
+
+print(&quot;checked&quot;, dict(checks))
+print(&quot;total&quot;, sum(checks.values()), &quot;largest numerical residual&quot;, maxerr)
+
+```</p>
+<h2>Limitations</h2><p class="plain">比较构造只说明给定均方和筛输入的局限，未改动真实素数表。有限证书不替代渐近证明；全文待独立复核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-common-denominators-and-phase-list-subpower-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-common-denominators-and-phase-list-subpower-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-reflection-starts-and-full-phase-common-hits/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-reflection-starts-and-full-phase-common-hits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-exception-count-logarithmic-rank-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-exception-count-logarithmic-rank-lifting/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-shifted-step-weighted-comparisons-below-llogl/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-shifted-step-weighted-comparisons-below-llogl/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-translation-window-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-translation-window-avoidance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-specified-step-all-phase-and-mean-square-exceptions/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-specified-step-all-phase-and-mean-square-exceptions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-specified-step-failures-and-nonzero-residue-overlap/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-specified-step-failures-and-nonzero-residue-overlap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-step-list-critical-length-and-single-step-all-phases/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-step-list-critical-length-and-single-step-all-phases/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-true-support-weighted-obstructions-to-short-lists/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-true-support-weighted-obstructions-to-short-lists/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-unshifted-steps-weighted-comparison-logarithmic-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-unshifted-steps-weighted-comparison-logarithmic-barrier/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:21:52Z">2026-12-28T05:21:52Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7cd85cf55419efa16959e99536ccca7232eea5daeefc93247fb302e65f3cfe15</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

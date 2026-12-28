@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signed two-sided prime decoder with explicit height and noise · Esythium</title>
+<meta name="description" content="Current 新有符号双侧核以 2.5√(X/log X)≤T≤X、η≤c X^{-1/2}log(2T)^{-1}exp(-6.21X/T) 为充分预算，利用枚举的整数证书证明顺序判决余量。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-signed-two-sided-prime-decoder-height-and-noise/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Signed two-sided prime decoder with explicit height and noise</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:21:52Z">2026-12-28T05:21:52Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">新有符号双侧核以 2.5√(X/log X)≤T≤X、η≤c X^{-1/2}log(2T)^{-1}exp(-6.21X/T) 为充分预算，利用枚举的整数证书证明顺序判决余量。</p>
+<h2>Assumptions</h2><p class="plain">单一完整 ζ 表、匹配重数，可扣此前已判素数的已知幂。实高度采用 RH，完整复坐标采用早先外部零密度输入；若不用零密度，充分预算的 X^{-1/2} 改为 X^{-1}。</p>
+<h2>Basis and argument</h2><p class="plain"># 双侧单表核、有限指数和与真点绝对尾的反审
+
+对象为逐整数审稿和高度复核稿 §§1–9。分别沿用两稿的计重匹配与归一化。以下 $L=\log X,\ h=\log n$。只核对证明与明列的输入如何接合，未重新检索先例或复跑他人的真根数值证书。
+
+## 1　结论
+
+两稿的主要推导均通过反审，包括新增的非负真点尾反例。下文另得三项加强。
+
+* 只用一张 $\zeta$ 表的双侧顺序判决，在允许回扣先前已判素数的已知幂时，可用
+$$
+ \frac52\sqrt{X/\log X}\le T\le X,\qquad
+       \eta\le c\,X^{-1/2}\log(2T)^{-1}e^{-6.21 X/T}.                 \tag{1}
+$$
+  实坐标沿用临界线假设，完整复坐标沿用逐整数审稿 §3 的外部零密度输入。常数 $c$ 可极小。这里算法不筛标签，不在核内放整数倍求和。用有符号核，并给出所需有限数表的整数复算。见 §§3–4。
+* 对高度复核稿 (H23)，在**非负、原支撑、全体真根绝对和指数小**同时成立时，可把未来的全整数费用压到 $0.456$ 以下，并把严格去掉第一枚后的费用压到 $0.203$ 以下。由此连原版只扣 $j&lt;n$、阈值 $3/4$ 的规则也可用，不用预扣当前高次幂。这是对只给真点绝对尾的反例，仍含交替整数倍求和，故没有声称为纯谱恢复。见 §6。
+* 对有限项纯虚指数和，若频率间距另有下界，则可把 (H3) 的最大频差放宽到 $n^{2-\alpha}/q$ 量级，$0&lt;\alpha&lt;1$ 固定，并给出更强的项数费用。只需末段网格满足采样条件。见 §7。对任意接近的无分离频率，没有得到这个推广。
+
+## 2　逐整数审稿的核查
+
+**外部输入。** 把 §3 引用的 $N(1/2+v,T)\ll_\vartheta T^{1-2\vartheta v}\log T$ 视为给定输入。按 $\vartheta&gt;1/2$ 对 $T^{v_\rho}$ 分层后确得
+$$
+ \sum_{|\gamma|\le T} n^{(\beta-1/2)_+}
+                \ll T\log(2T)(1+n/T)^{1/2}.                       \tag{2}
+$$
+把这一输入用在完整复坐标时，读表部分必须用实轴积分的 $1/T$，只用测度总变差会多损一个 $T$。尾部绝对值无需零密度。若不采用此输入，完整复表可以统一把充分精度中的 $X^{-1/2}$ 换成 $X^{-1}$，其余不变。实高度版本在临界线假设下只用通常单位带计数。
+
+**根号代换。** (A4) 中 Fourier 系数确为
+$(-1)^k\sin^2\alpha/(\alpha+k\pi)^2$，用常数项的 sinc 变换对参数微分即得。$v=1$ 处所有项同相，绝对系数和为一，$\alpha\in\pi\mathbb Z$ 须按极限。偶化后的 $g(u)=f(\sqrt{h^2+u^2})$ 可用矩阵的闭路展开；这里只需有限总变差而不需其为概率。近最大处旋相取实部再令分母 $M+\varepsilon$ 下降，角距离界有效。正支撑情形折叠到偶核时逼近误差确要加倍，相应 $M\ge1-2\delta$，仍有原文的余量。若近最大点的 $t$ 坐标超过 $h$ 固定距离，一侧长度至少为常数乘 $1/(T\sqrt h)$，按离散费用下界发散。因此严格未来最近点的权最终为 $1+o(1)$，(A3) 的常数成立。
+
+**双侧公式。** (A6) 的因子 $t^2$ 令函数及一阶导数在零点消失。删零邻域再取极限，二阶导数误差 $L^1$ 为 $O_n(\varepsilon)$，足以交换求和。负半轴要在准确全表上先利用 $\rho\mapsto1-\rho$；不能假定任意偏移后的清单仍对称。极点用全轴积分，Gamma 项用两半相加。$W$ 是 $\operatorname{sinc}(s z)$ 的正平均，$3s^2 ds$ 总质量为一。双侧核的变差 $\le e^m$、谱半宽 $2a$，$T-2a=0.004T$。负侧大值在已知前缀扣除后无残差，未读真根费用至多 $O(Xe^{m-cT^2})$，即使最低高度也趋零。
+
+**常数。** 真幂回扣须包括 $n$ 本身及 $n&lt;j&lt;2n$ 中已知的幂。任何此处 $j$ 的素数底数 $\le\sqrt{2n}&lt;n$ 对大 $n$ 成立，故记录到 $4X$ 足够。核非负使真素数中心值至少为一。反向未来振荡条件在最窄处用 $9\cdot0.498^2=2.232036&gt;2.22$。对主文数值逐项复验，
+$$
+  W(\sqrt{2.22})^2&lt;0.63186,\quad W(\sqrt{6.66})^2&lt;0.22495,\quad
+     9(1+\pi^2)/\pi^6&lt;0.10176 .
+$$
+前两式可用所列的交错级数，后式用 $\pi&gt;3.14159$。$P(7)+P(9)+P(13)+P(15)+P(19)+P(21)$ 加两段积分除六，小于 $0.12315$。因此六个邻居中两枚局部上界的总费用 $&lt;0.981$，阈值 $0.991$ 配 $0.005$ 可行。$2D/0.498=8.91566\ldots&lt;9$。若 $T\asymp X$，充分小的固定前因子仍不可从此估计中省去。
+
+## 3　一组新的有符号双侧核
+
+为保持前缀的原算术限制，仍只扣掉已判素数的幂，不在标签上运行任何筛。证明时才用 $210$ 的局部剩余类限制。
+
+定义偶整函数
+$$
+ B_l(z)=\frac{\int_{-1}^1 e^{izx}(1-x^2)^l dx}
+                {\int_{-1}^1(1-x^2)^l dx}
+       =\sum_{j\ge0}\frac{(-z^2)^j}{\prod_{i=1}^j 2i(2l+2i+1)} .
+$$
+取
+$$
+ \begin{aligned}
+ (c_3,c_4,c_5,c_6,c_7)&amp;=(10475,-34073,48991,-32875,8482)/1000,\\
+ V(z)&amp;=\sum_{l=3}^7 c_l B_l(z),\qquad D=31/5,\qquad B=10^9.
+ \end{aligned}
+$$
+$\sum c_l=1$，$\sum|c_l|&lt;135$，故 $V(0)=1$。定义
+$$
+ a=
+ \begin{cases}
+ 0.999T,&amp;n\le \sqrt T,\\
+ \min(0.999T,n/B),&amp;n&gt;\sqrt T,
+ \end{cases}
+ \quad \mu=\frac{Dn}{2a},\quad
+ F_n(t)=(t/h)^2 e^{-(t-h)^2}
+               V\left(\sqrt{a^2(t-h)^2+Dn(t-h)}\right).             \tag{3}
+$$
+用逐整数审稿 §5.1 的全轴积分和谱公式，准确全表读数是
+$$
+   \sum_{j\ge2}\sqrt{n/j}\,\frac{\Lambda(j)}h
+                  (F_n(\log j)+F_n(-\log j)).
+$$
+每次扣除先前已判素数在 $4X$ 内所有已知幂的上述贡献，包含已知的当前幂。剩余量大于 $0.912$ 判素。只在 $n$ 被判为素数之后才补记录。$B$ 取这么大只为简化有限数表，造成的常数昂贵；(1) 是渐近构造。
+
+### 3.1　变差、积分与频率窗口
+
+令 $y=t-h,\ x=ay+\mu$。$a^2 y^2+Dny=x^2-\mu^2$。每个 $B_l$ 是余弦的正平均，故 $V(\sqrt{x^2-\mu^2})$ 有支撑半宽一、总变差 $\le135e^\mu$ 的 Fourier 测度，由双曲矩阵半迹公式直接得到。换回 $y$ 频宽为 $a$。实数 $z$ 上 $|V(z)|\ll(1+|z|)^{-4}$，由三次端点消失和四次分部积分可见，也可用 §4 的有限递推。对 $v\ge0$ 有 $|V(iv)|\ll e^v/(1+v)^4$，例如令端点距离为积分变量，密度至多该距离的三次方。故
+$$
+             \int_{\mathbb R}|V(\sqrt{a^2y^2+Dny})|dy
+                                      \ll e^\mu/a .                 \tag{4}
+$$
+确实 $|x|\le\mu$ 时用 $e^\mu/(1+\mu)^4$ 的常数倍（该表达式的单调上包络与自身可比），$|x|&gt;\mu$ 时用 $|z|\ge |x|-\mu$。两部分均可积。
+
+若 $a=0.999T$，遗漏根和由高斯平移估计给 $O(Xe^{\mu-cT^2})=o(1)$。由 (2)、(4)，位移误差至多
+$$
+     O\left(\eta\sqrt n \log(2T)(1+n/T)^{1/2}e^\mu\right).
+$$
+这里 $\mu\le (6.2/0.999)X/T$ 且 $6.2/0.999&lt;6.21$，(1) 中的小固定前因子足够。
+
+若 $a=n/B$，有 $\mu=DB/2$ 固定，且 $a&gt;\sqrt T/B\to\infty$。若 $T\le3a$ 仍按上段，只损固定常数。若 $T&gt;3a$，将带内求和先截到 $3a$，按 (2) 仅到 $3a$ 计，因 $n/a=B$ 固定，位移误差 $\ll_B\eta\sqrt n\log(2T)$。在 $|\gamma|&gt;3a$ 上，高斯平移直接给全部真项与已读扰动项的归一化绝对值和 $O(Xe^{DB/2-c a^2})=o(1)$，因为 $a^2&gt;T/B^2$。这一步不用把频率 $3a$ 作为新的精确清单边界。按输入整张表求和时，近边界的任意偏移都在高斯上确界内。
+
+### 3.2　物理侧的长段与反向项
+
+在 (1) 的高度条件下，对充分大 $X$、所有 $n$ 均有 $2a^2h\ge Dn$。$a=0.999T$ 时用
+$6.25\cdot0.999^2&gt;6.2$ 及 $\max_{2\le n\le2X} n/\log n=2X/\log(2X)$；$a=n/B$ 时用 $n&gt;\sqrt T$。反向 $t=-\log j,\ j\ge n$ 的根号均为实数，故总量随 $n\to\infty$ 一致为 $o(1)$，只用 $\ll(1+\log j/h)^3 e^{-(h+\log j)^2}$ 即可。正向 $j\ge2n$ 时根号平方至少 $Dn\log 2$，由 $V(z)\ll(1+|z|)^{-4}$ 及高斯按二进段求和给 $O(1/n)$。删去其中已知正幂不会增大绝对估计。
+
+正向 $j=n+k,\ 1\le k&lt;n$ 中只剩素数，每项用 $\log(n+k)$ 作对数权。其余归一化因子一致有界且对固定 $k$ 趋一。根号平方 $\ge Dk/2$，故有可和包络 $O(k^{-2})$。若沿子列 $n\le\sqrt T,\ n\to\infty$，每个固定 $k$ 的根号趋无穷，严格未来总量为 $o(1)$。若 $n$ 有界，则沿固定标签子列，全部严格未来及反向中心同样因 $a\to\infty$ 而趋零，用高斯支配求和即可。
+
+剩下只看 $n&gt;\sqrt T$。沿任一子列再取 $a/n\to b\in[0,B^{-1}]$，$n\bmod 210=r$ 固定。固定 $k$ 的极限核为
+$$
+                  V(\sqrt{D k+b^2 k^2}).
+$$
+合数情形的正贡献上界取 $r$ 任意，素数情形的负贡献上界只需 $(r,210)=1$，两者均限 $(r+k,210)=1$。这里用的是素数的必要条件，读数从来不检查 $r$ 这一类。
+
+
+## 4　有符号核的整数复算
+
+令 $K=2100$。对 $x\ge0$ 有
+$|\partial_x V(\sqrt x)|\le\sum|c_l|/2$，由余弦的积分表示即得。故在前 $K$ 项把 $b$ 换成零，即便不计素数限制，每种符号的费用增加也不超过
+$$
+                  68 B^{-2}\sum_{k\le K} k^2&lt;10^{-6}.
+$$
+直接复算得
+$$
+ \begin{aligned}
+ \max_{r\bmod 210}\ \sum_{\substack{1\le k\le K\\ (r+k,210)=1}}
+             (V(\sqrt{Dk}))_+&amp;&lt;0.905212,\\
+ \max_{(r,210)=1}\ \sum_{\substack{1\le k\le K\\ (r+k,210)=1}}
+             (-V(\sqrt{Dk}))_+&amp;&lt;0.081188 .
+ \end{aligned}                                                       \tag{5}
+$$
+以下是仅用整数的复核入口。按 $M=210$ 项后的交错级数余项，$B_l$ 的单项绝对误差不超过
+$(DK)^{M+1}/(2M+3)!&lt;10^{-60}$，因每个分母至少是 $l=0$ 时的值，且从该项起相邻项比例小于一。递推用上下有向取整，每一步的分母为 $10j(2l+2j+1)$。对每个 $k$ 另加 $135\cdot10^{-60}$ 支付级数尾。
+
+```python
+from math import gcd, factorial
+
+M, K, S = 210, 2100, 10**80
+C = (10475, -34073, 48991, -32875, 8482)
+assert (31*K)**(M+1)*10**60 &lt; 5**(M+1)*factorial(2*M+3)
+buckets = [[0, 0] for _ in range(210)]
+for k in range(1, K+1):
+    lo = hi = 0
+    for l, c in enumerate(C, 3):
+        a = b = S
+        for j in range(M, 0, -1):
+            d = 10*j*(2*l+2*j+1)
+            a, b = S + (-b*31*k)//d, S - (a*31*k//d)
+        lo += min(c*a, c*b)
+        hi += max(c*a, c*b)
+    tail = 135000*(S//10**60)
+    buckets[k % 210][0] += max(hi+tail, 0)
+    buckets[k % 210][1] += max(-lo+tail, 0)
+for sign, limit in enumerate((905212, 81188)):
+    val, r = max((sum(buckets[k][sign] for k in range(210)
+                     if gcd(r+k, 210) == 1), r)
+                 for r in range(210) if sign == 0 or gcd(r, 210) == 1)
+    print(r, val*10**9//(1000*S))
+    assert val*10**6 &lt; limit*1000*S
+```
+
+两行分别为 $178,\ 905210979$ 和 $11,\ 81186800$。第二个整数只表示所用上包围乘 $10^9$ 后向下取整，实际验证是后面的整数不等式。
+
+**尾部。** 用
+$$
+   u_l(z)=z^{l+1}B_l(z)/(2l+1)!!,\quad
+   u_0=\sin z,\quad u_1=\sin z/z-\cos z,\quad
+   u_{l+1}=(2l+1)u_l/z-u_{l-1}.
+$$
+递推由级数逐项比较。$k&gt;K$ 时 $z=\sqrt{Dk+b^2 k^2}&gt;114$。取 $R_0=1,\ R_1=1+1/114$，$R_{l+1}=R_{l-1}+(2l+1)R_l/114$，归纳得 $|u_l|\le R_l$，且
+$$
+   \sum_{l=3}^7 |c_l|(2l+1)!!\,R_l/114^{l-3}&lt;1516.
+$$
+所以 $|V(z)|\le1516/(Dk)^2$。每个完整 $210$ 项周期仅有 $48$ 枚允许类。以每个周期的左端点作上界，
+$$
+ \sum_{\substack{k&gt;K\\ (r+k,210)=1}}
+           |V(\sqrt{Dk+b^2k^2})|
+ \le \frac{1516\cdot48}{D^2\cdot210^2}
+             \left(\frac1{100}+\frac1{10}\right)&lt;0.00473.
+$$
+合数的上极限因此 $&lt;0.910$，素数的下极限 $&gt;0.914$。各子列结论给充分大 $X$ 下的统一余量，阈值 $0.912$，根位移、尾部及有限精度误差合计限定在 $0.001$ 内即足够。数值计算可按逐整数审稿 §5.4 先将高斯截到 $|y|\le C\sqrt{L+\mu}$，二阶消失处理无穷处零端，积分与前缀逐项加精。数表 (5) 已用整数计算核对；未做真实根清单的有限认证。</p>
+<h2>Limitations</h2><p class="plain">充分常数未证最优，尚未给出实际生效阈值；整数复算见正文。新增核尚待审查。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sequential-decoder-exact-kernel-precision-exponents/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-sequential-decoder-exact-kernel-precision-exponents/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:21:52Z">2026-12-28T05:21:52Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>379b1426e65631e80d5c2b696eebf84cac5bb704e24c496d0856b86cf6891afa</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
