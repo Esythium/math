@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gap Sampling with Height Costs in First-Descent Projections · Esythium</title>
+<meta name="description" content="Current 只由前 h 个奇偶位确定的观测日 N 介于 h+⌊3h/8⌋ 与 h+⌊h/2⌋，在任意长 2^h 平移区间，S_N≥−D 的起日计数对 σ&gt;.931652904510284 为 Oσ(2^{σh+.398266D})。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Gap Sampling with Height Costs in First-Descent Projections</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:11:42Z">2026-12-28T07:11:42Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">只由前 h 个奇偶位确定的观测日 N 介于 h+⌊3h/8⌋ 与 h+⌊h/2⌋，在任意长 2^h 平移区间，S_N≥−D 的起日计数对 σ&gt;.931652904510284 为 Oσ(2^{σh+.398266D})。</p>
+<h2>Assumptions</h2><p class="plain">采用快捷 Collatz 位串和先前十五位任意复相位三次矩、三进层25输入及含有限素处子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 在两次投影之间留空，把上升高度算入间距
+
+采用快捷 Collatz 迭代 $T(x)$，奇数时为 $(3x+1)/2$，偶数时为 $x/2$。写 $\lg=\log_2,\ \alpha=\lg3,\ p=1/\alpha,\ K_t(x)$ 为前 $t$ 步的奇输入数，$S_t=\alpha K_t-t$。
+
+**定理。** 取任意实数 $\sigma&gt;.931652904510284$。可以预设一条只依赖前 $h$ 个奇偶位的观测日规则 $N(x)$，满足
+$$
+ h+\lfloor3h/8\rfloor\le N(x)\le h+\lfloor .5h\rfloor.
+$$
+对每个整数 $h\ge1$、任意 $z\in\mathbb Z$、任意 $D\ge0$，有
+$$
+ \#\{z\le x&lt;z+2^h:S_{N(x)}(x)\ge-D\}
+                         \ll_{\sigma}2^{\sigma h+.398266D}.       \tag{1}
+$$
+特别地，记 $\tau_R=\inf\{t\ge0:T^tx\le R\}$，可取空集时为无穷。则
+$$
+ \#\{U/2&lt;x\le U : \tau_{U/2}(x)&gt;\lfloor1.5\lg U\rfloor\}
+                           \ll U^{.931652905}.                     \tag{2}
+$$
+
+短段投影法把上升段的额外频率宽度逐一计入误差。三次矩稿提高了短段估计。这里继续使用同一套有限证书，给相邻两次取样之间留下空段。这样即使一个坐标在三处基的选择中消失，仍可计回一段额外间距。式 (2) 保留三次矩稿的 $1.5\lg U$ 时限。常数依赖非定量子空间定理。没有给出任何指定起值的命运。
+
+## 1　带空段的取样引理
+
+令 $I_i=[a_i,b_i)$ 是日期区间 $[0,h)$ 中从左到右互不相交的小段，段数有固定上限。设 $N=h+\ell$，$3h/8-1\le\ell\le .5h$。固定各端点奇重及每段的最低高度。置
+$$
+ l_i=b_i-a_i,\quad \Delta_i=S_{b_i}-S_{a_i},\quad
+ r_i=S_{b_i}-\min_{a_i\le t\le b_i}S_t,\quad v_i=l_i+r_i.
+$$
+每段可选 $0\le e_i\le r_i$。写 $s_i=l_i+e_i$，$\theta_i=(3^{-K_{b_i}}\bmod 2^{N-a_i})/2^{N-a_i}$。给定非空的投影指标集 $A$，记 $g_i$ 为 $b_i$ 到下一入选段左端点的空长，最后一段的 $g_i=N-b_i$。定义
+$$
+ \begin{split}
+ s(A)&amp;=\sum_{i\in A}s_i,\qquad
+ P_A=\max\left(0,\max_{j\in A}\left\{\sum_{i\in A,\ i\le j}s_i-\alpha K_{b_j}\right\}\right),\\
+ W_A&amp;=\sum_{i\in A}(e_i-g_i)_+.
+ \end{split}
+$$
+那么对任意固定 $\epsilon&gt;0$，充分大 $h$ 及任意非零整数 $t$ 有
+$$
+ |t|\le2^{s(A)-P_A-W_A-\epsilon h}
+ \quad\Longrightarrow\quad
+      \max_{i\in A}2^{v_i}\|t\theta_i\|\ge1.                       \tag{3}
+$$
+这里 $\|\cdot\|$ 指到最近整数的距离。高度可以低于零。
+
+**证明。** 沿任意平移引理的反例子列取最小维有理子空间。具体说，若 (3) 失效，置
+$$
+ U_i=3^{K_{b_i}}u_i,\qquad V_i=U_i-t,\qquad
+ 2^{N-a_i}\mid V_i,\qquad |U_i|\le 2^{N+S_{b_i}-r_i},
+$$
+其中 $u_i$ 是 $t3^{-K_{b_i}}$ 的最短代表。固定所选指标顺序，将 $t,U_i,V_i$ 看成最小空间上的型，维数为 $d$。在 3 处从右往左贪心选 $U_i$，在 2 处从左往右贪心选 $V_i$，记所选集为 $A_3,A_2$，各自若有必要用 $t$ 补齐。在无穷处选 $t$ 与 $A_3$ 中的 $d-1$ 个 $U_i$，后者的集记为 $A_\infty$。若 $|A_3|=d$，在将 $t$ 展为 $A_3$ 线性组合后删去最早有非零系数的 $U_j$。否则不删项。
+
+对 $0&lt;y&lt;N$，将 $b_i&gt;y$ 的 $U_i$ 和 $a_i&lt;y$ 的 $V_i$ 分开算秩。两秩之和至少 $d-1$，因为两批一起模掉 $t$ 后满秩。只要以下任一情形成立，秩和便至少为 $d$。
+
+1. $y$ 在某入选段内。两批分别包含同一指标的 $U_i,V_i$。
+2. 有删项且 $y&lt;b_j$。全部用于展开 $t$ 的 $U_i$ 仍在第一批内。
+3. $i\in A\setminus A_3$ 且 $b_i&lt;y&lt;b_i+g_i$。此时 $U_i$ 是**右侧**已选基元的线性组合，全部这些基元仍在第一批内，第二批含 $V_i$。即便 $U_i$ 恒为零，也有 $V_i=-t$。
+
+积分时忽略端点。贪心保证积分等于 $\sum_{A_3}b_i+\sum_{A_2}(N-a_i)$。因 $|U_i|_3\le 3^{-K_{b_i}}$，无穷处每项可回收 $r_i$。令
+$$
+ D_A=\sum_{A_3}\alpha K_{b_i}+\sum_{A_2}(N-a_i)
+      -N(d-1)-\sum_{A_\infty}(S_{b_i}-r_i).
+$$
+若无删项，由情形 1、3 的不交性，
+$$
+ D_A\ge\sum_{i\in A}l_i+\sum_{A_3}r_i+
+                    \sum_{i\in A\setminus A_3} g_i\ge s(A)-W_A .
+$$
+若删去 $j$，情形 2 使用整段 $(0,b_j)$，再用 $i&gt;j$ 的情形 1、3。$b_j+S_{b_j}=\alpha K_{b_j}$，所以
+$$
+ D_A\ge\alpha K_{b_j}+\sum_{i\in A,\ i&gt;j}s_i-W_A
+                      \ge s(A)-P_A-W_A .
+$$
+三处型值乘积的二进对数至多 $\lg|t|-D_A\le-\epsilon h$。约去公因子不增大乘积，坐标高度至多 $2^{O(h)}$。依含有限素处的子空间定理，无界高度的本原向量落入有限个真子空间。另有界高度仅给有限条直线。一维时本原向量只有两个，非零型值乘积有固定正下界。均与最小维数的选择冲突。这就证明了 (3)。
+
+## 2　按整块交替取样，同时容纳两种矩阶
+
+取固定大整数 $B$，把 $[0,h)$ 平分成 $B^2$ 个整日块，长度相差至多 1，记 $m=\lceil h/B^2\rceil$。每块在最低高度处切成两段，去掉空段。于是每个小段的 $r_i=(\Delta_i)_+$。每块只有末段可能有 $r_i&gt;0$。固定小段长度、端点奇重及最低点的位置，即固定分组。记
+$$
+ d_i=\Delta_i/l_i,\qquad e_i=l_i\min(.01,(d_i)_+).
+$$
+给各段预设非负的 $\lambda_{i,3},\lambda_{i,4}$，和为 1。它们只看以上数据。要求
+$$
+ w_i=\tfrac12\lambda_{i,3}+\tfrac38\lambda_{i,4},
+ \qquad w_i s_i\le l_i/2,\qquad
+ \ell=\left\lfloor\sum_i w_i s_i\right\rfloor .                   \tag{4}
+$$
+则 $\ell$ 在允许范围内，观测日取 $N=h+\ell$，再按末段 $[h,N)$ 的奇重细分。权重在 §4 指定。
+
+每 $B$ 块组成一组，组间独立，每组抛公平硬币选组内奇号块或偶号块。对选中块中的小段，再以条件概率 $\lambda_{i,3}$ 取三次矩，以条件概率 $3\lambda_{i,4}/4$ 取四次矩，其余不取。可以在各小段独立抽取。于是 $A$ 为最终入选集，$q_i$ 记选中的阶，有
+$$
+ \Pr(i\in A,q_i=q)=\frac{3}{2q}\lambda_{i,q},\qquad
+                         \Pr(i\in A)=w_i.
+$$
+
+除了每组边界外，每个有 $e_i&gt;0$ 的入选段后面至少空一整块，或已到最后一块，尚有 $\ell$ 天。故 $W_A=O(Bm)$。为同时控制所有前缀，置
+$$
+ Z=\max_j\left|\sum_{i\le j}(\mathbf1_{i\in A}-w_i)s_i\right|.
+$$
+整组之和是独立中心变量，单组振幅至多 $1.01 Bm$，在组边界的累积和由 $L^2$ 极大不等式给 $\mathbb E Z\ll B^{3/2}m$，这里已加至多一组的部分和。也可在第一次超阈值的组停下，将末次平方的期望分解为停时平方与后续方差，积分尾概率得同一估计。
+
+由 (4) 和 $\alpha K_{b_j}=\sum_{i\le j}(1+d_i)l_i$ 有
+$$
+ (s(A)-\ell)_+\le Z+1,\qquad
+     P_A\le Z+\sum_i l_i(-1/2-d_i)_+ .                            \tag{5}
+$$
+故所有这里用到的离散误差的期望为 $O(h/\sqrt B)+O_B(1)$ 加上 (5) 的低奇重亏损。无需逐次取样都有小前缀偏差。
+
+## 3　代价不对单次样本取最坏值
+
+复述所需的频率步骤。对一段 $I=[u,v)$，$l=v-u$，以本组中出现的奇偶字 $w$ 作
+$$
+ B(w)=\sum_{j&lt;l} w_j 2^j 3^{\sum_{j&lt;k&lt;l}w_k},\qquad
+ F_I(\xi)=\sum_w \exp(2\pi\mathrm i \xi B(w)).
+$$
+记 $Z_I(t)=|F_I(t\theta_I)|$，末段下标用 $f$。$t$ 均匀取 $|t|&lt;2^{\ell-5}$ 的整数。按短段投影法 (3)–(4)，小段次数至多 $l_i2^{v_i}$，本组计数至多 $4\mathbb E_t Z_f\prod_i Z_i$。整数平移只增加单位模的相位。此步先用非负的短弧核将各段放宽为独立选字，再取绝对值。实际的不同起点给不同整字，因为整字确定起点模 $2^N$。
+
+对每个带阶数的入选集 $A$，将频率分成长度不超过 (3) 中上限的连续段，不足 1 用单点。在段内以每个频率的投影为顶点、边长 $2^{-v_i}$ 的长方盒内部不交。由盒内平均加一阶变差及三角多项式的 Bernstein 不等式，有
+$$
+ \mathbb E_t \prod_{i\in A} Z_i^{q_i}
+ \le 2^{o_B(h)+\sum_{i\in A}(r_i-e_i)+(s(A)-\ell)_++P_A+W_A}
+              \prod_{i\in A}\int_0^1|F_i|^{q_i}.                 \tag{6}
+$$
+确实，点值乘积至多为各盒上 $\prod_{i\in A}(2^{v_i}|F_i|^{q_i}+|(|F_i|^{q_i})&#x27;|)$ 的积分。全环面上导数项相对 $2^{v_i}$ 只增多项式倍。频率分段与取平均再乘 $O(2^{-\ell}+2^{-s(A)+P_A+W_A+\epsilon h})$，令 $\epsilon$ 任意小即得 (6)。$B$ 固定，投影方案数有限，余项可统一。空集不增加损失。
+
+对 $Z_f^3$ 用权 $1/3$，对每一种带阶数的入选方案用权 **该方案概率乘 $2/3$**。每个因子的总次数恰为 1。用广义 Hölder，(6) 的对数损失按方案概率取平均。末段使用十五位二进核的完整周期估计，短频率区间只花常数倍。记该文的 $C(a),\gamma(a)$，取
+$$
+       a=.6076726,\qquad b=.6160283,\qquad \rho=3C(a)/2 .
+$$
+末段对数代价至多
+$$
+ C(a)\ell-\gamma(a)(S_N-S_h)+O(1)
+ \le\sum_{i,q}\lambda_{i,q}\rho s_i/q+\gamma(a)\sum_i\Delta_i+\gamma(a)D+O(1).
+$$
+由 (5) 得本组计数的对数至多
+$$
+ \gamma(a)D+O(h/\sqrt B)+o_B(h)+
+ \sum_i\left\{\gamma(a)\Delta_i+\tfrac23 l_i(-1/2-d_i)_+
+      +\sum_{q=3,4}\lambda_{i,q}
+        \left[\lg\|F_i\|_q+\frac{r_i-e_i+\rho s_i}{q}\right]\right\}.
+                                                                     \tag{7}
+$$
+较原来的 $r_i+\rho l_i$，此式分子节省 $(1-\rho)e_i$。
+
+## 4　两种矩阶的混合与时限
+
+沿用三进第 25 层 $u=1.0006823580631$、$z_0=81/128$，置
+$$
+ t_0=H(z_0)-1/4+(p/4)\lg u,\qquad v_0=\gamma(z_0)-(p/4)\lg u ,
+ \qquad H(x)=-p\lg x-(1-p)\lg(1-x).
+$$
+用三次矩与三进四次矩得
+$$
+ \lg\|F_i\|_3\le C(c)l_i-\gamma(c)\Delta_i+O_c(1),\qquad
+ \lg\|F_i\|_4\le t_0 l_i-(v_0+1/4)\Delta_i+O(1).
+$$
+下面均按单位长度计费，记 $d=d_i$。令
+$$
+ \begin{array}{ll}
+ x=C(b)+\rho/3, &amp; A_0=\rho/3+\gamma(a)-\gamma(b),\\
+ y=t_0+\rho/4,  &amp; B_0=v_0-\gamma(a)+(1-\rho)/4,\\
+ d_*=(y-x)/(A_0+B_0), &amp; R_*=x+A_0d_*.
+ \end{array}
+$$
+参数满足 $0&lt;d_*&lt;.01$、$A_0&gt;B_0&gt;0$、$v_0&gt;\gamma(a)$、$R_*&gt;\rho$。选择以下权重。
+
+* $d\le0$ 用三次矩，取 $c=a$，即 $\lambda_{i,3}=1$。若 $d\ge-1/2$，费用为 $\rho$。若 $d&lt;-1/2$，使用 $\lg\|F_i\|_3\le2l_i/3$。这是 Parseval 与 $\|F_i\|_\infty\le 2^{l_i}$ 的推论，因为相同奇重的不同字给不同模 $2^{l_i}$ 截距。由 $C(a)+\gamma(a)&gt;1,\ \gamma(a)&lt;2/3$，对 $-1\le d&lt;-1/2$ 有
+$$
+            2/3+(2/3)(-1/2-d)\le C(a)-\gamma(a)d .
+$$
+因此计入 (7) 的低奇重费后仍不超 $\rho$。
+* $0&lt;d\le d_*$ 用 $\lambda_{i,3}=\lambda_{i,4}=1/2$，三次矩取 $c=b$。这里 $e_i=\Delta_i$，两种费用分别为 $x+A_0d,\ y-B_0d$。两者的平均随 $d$ 递增，在 $d_*$ 处正好为 $R_*$。混合的用意在于使 $w_i=7/16$，即使计入 $e_i$ 也满足 (4)。
+* $d&gt;d_*$ 只用四次矩。到 $.01$ 时费用仍为 $y-B_0d$，超过 $.01$ 后变成 $y-(v_0-\gamma(a))d-.01(1-\rho)/4$，继续递减。此时 $w_i=3/8$ 也满足 (4)。
+
+有理复算调用十五位代价程序，另行检查时限、符号及两种三进输入。第 25 层给
+$$
+ \begin{aligned}
+ .929674772210586&amp;&lt;\rho&lt;.929674772210587,\\
+ .007744306448410&amp;&lt;d_*&lt;.007744306448411,\\
+ .931652904510283&amp;&lt;R_*&lt;.931652904510284,\qquad
+                  \gamma(a)&lt;.398266 .
+ \end{aligned}
+$$
+第 22 层也可单独复算，得 $R_*&lt;.931744844718497$。
+
+所有分组共 $h^{O_B(1)}$ 种。先取固定 $B$ 足够大，使 (7) 的 $O(h/\sqrt B)$ 小于严格余量的一半。再令 $h$ 充分大，即得 (1)。余下有限的 $h$ 任取合法时限，调整常数。用 $h=\lfloor\lg U\rfloor$ 和
+$$
+       T^N x=2^{S_N}x+E_N,\qquad 0\le E_N\le(3/2)^N-1&lt;2^{.878h}
+$$
+可见 $U/2&lt;x\le U$ 中，若当日仍在 $U/2$ 以上，则 $S_N\ge-2$ 对大 $U$ 成立。该区间至多有 $2^h$ 个整数，故 (2) 由 (1) 得证。
+
+### rtgf-price.py
+
+```python
+&quot;&quot;&quot;Cost on separated projection intervals. Python 3.11, standard library.&quot;&quot;&quot;
+from pathlib import Path
+from fractions import Fraction as Q
+import runpy
+assert __debug__
+mod=runpy.run_path(str(Path(__file__).with_name(&quot;rtfd-cube-cost.py&quot;)))
+C,G,H,lg,p=[mod[k] for k in (&quot;C&quot;,&quot;G&quot;,&quot;H&quot;,&quot;lg&quot;,&quot;p&quot;)]
+def evaluate(s,u,n,a,b):
+    assert (u-1)*u**(n-1)&gt;=s
+    z=Q(81,128)
+    rho=3*C(a)/2
+    t=H(z)-Q(1,4)+p*lg(u)/4
+    v=G(z)-p*lg(u)/4
+    A=rho/3+G(a)-G(b)
+    B=v-G(a)+(1-rho)/4
+    x=C(b)+rho/3
+    y=t+rho/4
+    assert 0&lt;rho.a&lt;rho.b&lt;1 and A.a&gt;0 and (v-G(a)).a&gt;0 and x.b&lt;y.a
+    d=(y-x)/(A+B)
+    price=x+A*d
+    assert d.a&gt;0 and d.b&lt;Q(1,100) and price.a&gt;rho.b
+    assert (C(a)+G(a)).a&gt;1 and 0&lt;G(a).a&lt;G(a).b&lt;Q(2,3)
+    assert ((1/p-1)*Q(301,200)).b&lt;Q(&quot;.881&quot;)
+    print(n,u,a,b)
+    print(&#x27;C(a),gamma(a),C+gamma&#x27;,C(a),G(a),C(a)+G(a))
+    print(&#x27;rho&#x27;,rho,&#x27;x,y&#x27;,x,y,&#x27;A,B&#x27;,A,B)
+    print(&#x27;slope&#x27;,d,&#x27;bound&#x27;,price,&#x27;saving&#x27;,1-price)
+    return price
+if __name__==&#x27;__main__&#x27;:
+    for n,s,u in [(22,&#x27;.001281751984545&#x27;,&#x27;1.001249&#x27;),(25,&#x27;.000693620893261427&#x27;,&#x27;1.0006823580631&#x27;)]:
+        r=evaluate(Q(s),Q(u),n,Q(&#x27;.6076726&#x27;),Q(&#x27;.6160283&#x27;))
+    assert r.b&lt;Q(&#x27;.931652905&#x27;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">计数常数依赖非定量子空间定理，无有效起点；不推出指定起值的命运。程序复算只使用已有十五位核与三进有限输入。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · first-descent · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-moment-verification-and-first-descent/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-moment-verification-and-first-descent/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-flexible-moments-and-25-layer-refinement/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-flexible-moment-single-day-and-first-hitting-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-flexible-moment-single-day-and-first-hitting-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-collision-sums-independent-delay-verification/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-collision-sums-independent-delay-verification/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:11:42Z">2026-12-28T07:11:42Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>779f5a329a4b4cbc76e47564b52fdcdc02369ce886fa779c72a7f1b97e2d00f4</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
