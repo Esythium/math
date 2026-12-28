@@ -1,0 +1,33 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-shallow-single-row-finite-inversion/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/"
+  ],
+  "tags": [
+    "Collatz",
+    "integer inversion",
+    "remainder observations",
+    "rotation"
+  ],
+  "previous": "",
+  "assumptions": "确定性有限整数弧，高度界和位号已知，主模数≥8，不依赖分布。三列法适用于深位号；浅截断单列法另有商量级限制。",
+  "basis": "### 1.1　共同设置\n\n在 $H$ 个连续奇日 $t_j$ 上写\n$$\nX_j=x_{t_j},\\qquad g_j=t_{j+1}-t_j,\\qquad\n2^{g_j}X_{j+1}=3X_j+1,\\qquad n_j=\\lfloor\\lg X_j\\rfloor .\n$$\n用 $b$ 个截断位置\n$$\nM_{i,j}=2^{n_j+\\nu_{i,j}},\\quad\nX_j=M_{i,j}Q_{i,j}+R_{i,j},\\quad\n0\\le R_{i,j}<M_{i,j},\\quad U_{i,j}=R_{i,j}/M_{i,j}.\n$$\n第 $i$ 行在奇日 $j$ 的位置增量和整进位为\n$$\nd_{i,j}=g_j+\\lg M_{i,j+1}-\\lg M_{i,j},\\qquad\nE_{i,j}=2^{d_{i,j}} Q_{i,j+1}-3Q_{i,j}\n       =3U_{i,j}+M_{i,j}^{-1}-2^{d_{i,j}}U_{i,j+1}.\\tag{1}\n$$\n式 (1) 末式为实数式，下文模 $3^h$ 时二幂的负指数按模逆理解。若个别日对齐尺度使模数小于 2，该日的输入可任意填充，下文涉及真实同余恒等式时只在模数合格的日子使用。假定除幂小比例位置外，所有 $M$ 是不小于 2 的整数，$|\\nu_{i,j}|\\le A\\lg H$，$d_{i,j}\\in\\{1,2\\}$。则 $E_{i,j}\\in\\mathcal E=\\{-3,-2,-1,0,1,2\\}$，因为 $3U+1/M\\le3-2/M$。\n\n本节唯一的分布输入是如下单时刻断言。对固定 $b\\in\\{1,3,4\\}$（单行供第 2 节使用），某些 $\\kappa_0,c_0>0$ 与 $1\\le h\\le\\kappa_0\\lg H$，把 $j$ 等权抽取时\n$$\n(Q_{i,j+1}\\bmod3^h)_{1\\le i\\le b}\n\\quad\\text{距均匀的 }(\\mathbb Z/3^h)^b\n\\quad\\text{总变差为 }O(H^{-c_0}).\\tag{2}\n$$\n不要求商与实际间隔、模数、种子低位独立，甚至允许这些量依赖所有商。第 2 节核对此输入。\n\n\n## 4　三种相邻尺度的有限反演\n\n这一节不使用统计。设给出了 $L+1$ 个实际奇日，所有 $Z\\le X_j\\le W$，$W\\le Z^P$，令 $L=\\lceil\\log_3 W\\rceil$。弧内固定一个非负位号 $k$，允许它随 $W$ 变，主模数为 $M_j=2^{n_j-k}\\ge8$，其下两级为 $M_j/2,M_j/4$。每个模数只给最小非负余数再模 $3^h$ 的结果，不给出 $M_j$。记主余数模值为 $r_j$。\n\n**定理 3。** 取最小的 $h$ 使 $L_h>\\lg(3W+1)$。则任一三列读数表至多容许 $O_P((1+\\lg W)^2)$ 个真实奇日初值，可在 $\\lg W$ 的多项式时间列出并逐一核验。若 $W/Z\\le C<4$ 固定，$h=1$ 即可，至多容许 $O_{P,C}(1+\\lg W)$ 个初值。除 $P,C$ 外的位号和输入高度界均是已知参数。\n\n### 4.1　先固定时钟，反演二幂单位\n\n从三列相邻差是否为零，可准确得到 $V_j=\\lfloor4R_j/M_j\\rfloor$ 的两枚二进位。因为第一差是 $0$ 或 $M_j/2$，第二差是 $0$ 或 $M_j/4$，且二幂均为单位。若 $V_j\\ne0$，同时直接得知 $M_j\\bmod3^h$。\n\n假如已给 $d_j\\in\\{1,2\\}$ 和末日 $M_L\\bmod3^h$，就可逐日倒推所有 $M_j\\bmod3^h$。只需处理 $V_j=0$ 的日子。此时 $0\\le3U_j+1/M_j<1$，故由 (1)\n$$\nE_j=-\\lfloor2^{d_j}U_{j+1}\\rfloor\n    =-\\left\\lfloor 2^{d_j} V_{j+1}/4\\right\\rfloor .\n$$\n式 (9) 等价于\n$$\n(1+3r_j)M_j^{-1}= E_j+2^{d_j}r_{j+1}M_{j+1}^{-1}\\pmod{3^h}.\\tag{13}\n$$\n左边系数为单位，故恢复唯一。若得到非单位，整项候选删去。进而 $2^{g_j}=2^{d_j}M_j/M_{j+1}$ 确定 $g_j\\bmod L_h$。在大模数情形 $g_j\\le\\lg(3W+1)<L_h$，故所有实际间隔已知。过去 $L$ 间隔给出 $X_L\\bmod3^L$，而 $3^L\\ge W$。若等号发生，余数零对应的正整数只能是 $3^L$。再按 $X_j=(2^{g_j}X_{j+1}-1)/3$ 精确反算，检验整数性、奇性、高度及全部三列输入即可。\n\n### 4.2　时钟字的短清单\n\n写 $\\phi=\\{\\lg X_0\\}$。令\n$$\nD_i=\\lfloor\\phi+i\\ell+\\epsilon_i\\rfloor,\\qquad\n0\\le\\epsilon_i=\\sum_{j<i}\\lg(1+1/(3X_j))\\ll L/Z.\n$$\n则 $d_i=D_{i+1}-D_i$。只要 $Z$ 大，便有 $d_i=1$ 或 2。将 $\\phi$ 按所有切点 $\\{-i\\ell\\}$ 向左扩张 $O(L/Z)$ 的端点划片，最多 $O(L)$ 片。对每一片，只有 $O_P(1)$ 个下标的取整仍有歧义。事实上若两个歧义指标相距 $1\\le r\\le L/(2P)$，则\n$$\n\\|r\\ell\\|\\ll L/Z,\\qquad\n\\|r\\ell\\|\\gg 3^{-r}\\gg W^{-1/(2P)}\\gg L/Z ,\n$$\n其中最后一处比值趋于无穷。第二个下界只用互异正整数 $3^r$ 和最近二幂相差至少一。因而枚举歧义的全部取值也仅 $O_P(L)$ 个时钟字。末日模数至多 $L_h=O(\\lg W)$ 种。结合上节即得大模数清单界。\n\n上述枚举并不需要精确计算超越数。以 $u=2^\\phi\\in[1,2)$ 代替 $\\phi$，用 $1\\le2^{\\epsilon_i}\\le(1+1/(3Z))^L\\le1+L/Z$，所有切点写成 $2^r/3^i$ 及其除以 $1+L/Z$ 的有理数。对整数 $Z,W$ 均可用多项式位长做精确比较。高度界为有理数时另计其输入位长。\n\n### 4.3　窄带时每个模数只需一枚三元位\n\n若 $W/Z\\le C<4$，由 (13) 只求出 $n_j-k\\bmod2$ 即足够。再把 $\\phi$ 以 $O_{C}(1)$ 个小格细分，并固定上一步的 $D_j$。此时\n$$\nn_j=\\lg X_j-\\phi-j\\ell-\\epsilon_j+D_j\n$$\n所允许的区间长度不超过 $\\lg C+$ 格宽 $+O(L/Z)<2$。已知奇偶后其中至多有一个整数。故 $n_j$ 全部确定，$g_j=d_j+n_j-n_{j+1}$ 也确定。用有理 $u$ 网格同样可实现。末日只枚举两个符号，也可按《短读数反演研究》第 3.1 节由累积间隔的奇偶直接恢复。故清单长 $O_{P,C}(1+\\lg W)$。这里宽度按奇输入日计算。若所有快捷日位于 $[Z,RZ]$ 且 $R<6$，每个还有下一日的奇输入必满足 $X_j\\le(2RZ-1)/3$，正落在这个范围内。\n\n### 4.4　与极限生成结论的关系\n\n本节先在对齐截断的联合极限内工作，不要求典型化。只要第 3 节的 $U,\\phi$ 边缘服从 (10)，三列相邻模 $3^h$ 余数的双向平稳过程就生成 $U,\\phi,g\\bmod L_h$。由相邻差获 $V$，据《二进高位研究》定理 C 可测出 $U,\\phi$。在任意未来日 $V\\ne0$ 时已知该日的模数单位，且等候至少 $l$ 天的概率 $O(3^{-l})$，因为连续 $V=0$ 要求所有新 $J$ 均为零。由 (13) 倒推即可。反向只多一个初始模数单位。事实上从 $g\\bmod L_h$ 的过去 $h$ 步可求 $X_j\\bmod3^h$。由 $U,d$ 知 $E$，以 $2^{d_j}Q_{j+1}=3Q_j+E_j$ 的过去 $h$ 步求 $Q_j\\bmod3^h$。再给一个模数单位即可在模 $3^h$ 下复原三列的所有模数与读数。故在典型列上，三列合计熵率精确为\n$$\n\\ell+h(g\\bmod L_h).\n$$\n这个结论在 $h=1$ 时已经成立。在典型列极限中，每一单列的低三元位都与真日历独立。这里相邻的固定平移位号也可一起纳入典型化，因移去有界多次平移的例外集仍只损失零比例位号。三相邻列合起来足以恢复间隔奇偶。\n\n\n# AI 交叉核验\n\n## 4　有限整数反演\n\n相邻两差的非零性确实读出两位，任一非零差还给出模数单位。$V_j=0$ 时 $3U_j+1/M_j<1$，故 $E_j=-\\lfloor2^{d_j}V_{j+1}/4\\rfloor$。式 (13) 左端系数 $1+3r_j$ 为单位，因此没有额外分支。末值由 $L$ 个间隔模 $3^L$ 唯一恢复，$W=3^L$ 的零代表也已处理。求时钟字时，若截断取整不明确的两个时刻相差 $r\\le L/(2P)$，则 $3^{-r}\\gg W^{-1/(2P)}\\gg L/Z$，与旋转距离过小矛盾。候选字数和有理比较位长都符合原稿界。此处参数 $k$ 可随 $W$ 变，前提为所有主模数至少 8。\n\n第 4.4 节的等待界只需检查 $V_j=0$ 迫使前一提升为 0，长度 $l$ 的零段概率至多 $2^{-D_{l-1}}\\ll3^{-l}$。给定时钟和模数终点，(13) 可倒推间隔模 $L_h$。反向以 $g\\bmod L_h$ 的过去 $h$ 步求 $X\\bmod3^h$，再由 $U,d$ 知 $E$，以 $2^{d_j}Q_{j+1}=3Q_j+E_j$ 的过去 $h$ 步求商。还须一个初始模数单位，代价为零熵率。典型列上的联合熵率等式成立。",
+  "evidence": "deductive",
+  "kind": "algorithm",
+  "level": "draft",
+  "limits": "清单是有限恢复结果，不宣称不同短弧种子唯一。与模729及模9频率测试不同。AI 交叉自检。",
+  "project": "arithmetic-observations",
+  "slug": "collatz-three-scale-finite-inversion",
+  "statement": "设 $L=\\lceil\\log_3 W\\rceil$，连续 $L+1$ 个实际奇输入在 $[Z,W]$，$W\\le Z^P$，给定非负位号 k（允许随 W 增长）及主模数 $M_j=2^{n_j-k}\\ge8$、下两级 $M_j/2,M_j/4$ 的余数模 $3^h$。取最小 h 使 $L_h>\\lg(3W+1)$，在 $\\lg W$ 多项式时间列出至多 $O_P((1+\\lg W)^2)$ 个实际奇日初值；若 $W/Z\\le C<4$ 固定，只需模3且清单 $O_{P,C}(1+\\lg W)$。给出高位恢复、末端二幂单位倒推、有理时钟切点清单及与平稳生成结论的关系。",
+  "title": "Finite deterministic inversion from three adjacent truncation scales in a Collatz arc",
+  "version": 1,
+  "created_at": "2026-12-28T00:43:29Z",
+  "updated_at": "2026-12-28T00:43:29Z",
+  "digest": "3dd3fb87f6332b5d0715930f2eec96d355b6549a6533f4cda1cee8a583230f76"
+}

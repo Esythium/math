@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A three-day mod-729 test and a five-day two-column test for the basic Collatz rotation · Esythium</title>
+<meta name="description" content="Current 给定符合典型单列联合高位和商条件律的平稳极限，平均间隔 $\le\ell$，一列仅模 $3^6=729$ 的三日二元检验 (S1) 已有基本频率，相关模经加强误报概率 $52/2187$ 得 $&gt;0.0038165170$（原界 $&gt;0.0026$）。任意一对合格相邻对齐位号各读取模3的五日字，逐点消掉真实符号并识别目…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-remainder-spectral-tests/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>A three-day mod-729 test and a five-day two-column test for the basic Collatz rotation</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">给定符合典型单列联合高位和商条件律的平稳极限，平均间隔 $\le\ell$，一列仅模 $3^6=729$ 的三日二元检验 (S1) 已有基本频率，相关模经加强误报概率 $52/2187$ 得 $&gt;0.0038165170$（原界 $&gt;0.0026$）。任意一对合格相邻对齐位号各读取模3的五日字，逐点消掉真实符号并识别目标时钟 $2122$ 和进位 $(-1,0,-1,-1)$；相位片 $[7-4\ell,4-2\ell)$ 内机会概率恰 $1/2304$。在假设逃逸的同一真轨相关时间谱下界 $&gt;0.0000702$。在具有相同旋转与提升律的平稳极限中，两列无穷读数可恢复实相位本身。此处两列无需相距趋于无穷、也无需先做典型化。</p>
+<h2>Assumptions</h2><p class="plain">单列模729需已取的典型联合极限及平均间隔约束；双列五日需此前真实高位联合律、合格相邻位号及实际全尾相位校正，或相应平稳模型。有限误报与时钟逐点检验使用精确仿射同余、有理切点。</p>
+<h2>Basis and argument</h2><p class="plain">## 共同记号及分布输入
+
+快捷 Collatz 轨的连续奇输入日为 $t_j$，$X_j=x_{t_j}$，真实间隔 $g_j=t_{j+1}-t_j$，$2^{g_j}X_{j+1}=3X_j+1$，$n_j=\lfloor\lg X_j\rfloor$，$\ell=\lg3$，$e(x)=\exp(2\pi ix)$。各截断位置 $M_{i,j}=2^{n_j+\nu_{i,j}}$，$X_j=M_{i,j}Q_{i,j}+R_{i,j}$，$0\le R_{i,j}&lt;M_{i,j}$，$U_{i,j}=R_{i,j}/M_{i,j}$。自然重置的 $M=8\cdot2^{\lfloor\lg Y_{t_j+1}^{(s)}\rfloor}$，参照在日 $s$ 置1并沿真实分支更新；对齐截断 $M=2^{n_j-k}$。好日 $M\ge2$、$|\nu|\le A\lg H$，时钟增量 $d_{i,j}=g_j+\lg M_{i,j+1}-\lg M_{i,j}\in\{1,2\}$，整数进位
+$$
+E_{i,j}=2^{d_{i,j}}Q_{i,j+1}-3Q_{i,j}=3U_{i,j}+1/M_{i,j}-2^{d_{i,j}}U_{i,j+1}\in\{-3,-2,-1,0,1,2\}.
+$$
+此前的移动重置与高位结果给出幂次间隔自然重置或符合幂次位号间距的对齐截断中，单时刻 $b$ 个商模 $3^h$ 的经验联合律到均匀的总变差 $O(H^{-c_0})$，$1\le h\le\kappa_0\lg H$（固定行数，适当小的 $\kappa_0$）。自然行尺度与相邻比在固定幂次范围，且除幂小比例坏日外冻结有效。对齐行选 $\epsilon\lg H\le k\le(a-\epsilon)\lg H$、$X_j\ge H^a$，少数低日可按之前的删块法处理。此输入不要求各真实标签与商独立。真实间隔可有平均上界但不是每个移动起点自动满足。
+
+典型列极限中的基准含相位、真实间隔及相关整数标签，给定基准后高位过程为 $U_{j+1}=(\{3U_j\}+J_j)/2^{d_j}$，$d_j=\lfloor\phi_j+\ell\rfloor,\phi_{j+1}=\{\phi_j+\ell\}$，相位均匀，给定初日状态后各提升 $J_j$ 在 $0,\dots,2^{d_j}-1$ 独立均匀。记 $I_j=\lfloor3U_j\rfloor$，则 $E_j=I_j-J_j$；给定基准及初日以后高位，初商模 $3^h$ 均匀。该后一条件只用于典型列的固定精度联合极限，不用于任意单列或成长精度。$L_h=2\cdot3^{h-1}$ 是 $2\bmod3^h$ 的阶。
+
+对单行相邻两日读 $r_j=R_j\bmod3^h$，记 $D_j(a)=1+3r_j-2^a r_{j+1}$。在多项式高度 $X_j\le H^P$ 下，$T=\lceil(P+1)\lg H\rceil+5$，候选判据 (7) 是 $D_j(a)=2^u e\bmod3^h$，$1\le a\le T,0\le u\le T,e\in\{-3,-2,-1,0,1,2\}$。真间隔满足 $D_j(g)=M_j E_j$。令 $\Gamma(v)=(1+v)\lg(1+v)-v\lg v$；取 $b_*&gt;\ell$ 且 $\Gamma(b_*-1)&lt;\ell$，例如 1.63。过去 $h$ 间隔之和 $\le b_*h$ 为条件 (6)，在这些位置上误判例外数为 (8)：
+$$O(H(\lg H)^C2^{-c_1h}+H^{1-c_2}).$$
+因为过去 $h$ 间隔决定真整数模 $3^h$，容许间隔串至多 $2^{h\Gamma(b_*-1)}$，固定真模数、间隔、进位及假参数后商的同余允许至多 $O((\lg H)^C)$ 个剩余类。把所有允许商集合先合并，再用一次总变差即可。三行及四行的多行条件分别得到整数间隔和剩余类，见交叉核验；不能互换。
+
+
+## 1　典型单列只读三日，第六层已带基本频率
+
+假设典型列联合极限满足前序余数反演推导第 3.1 节，且 $b=\mathbb E g\le\ell=\lg3$。记 $D_i(a)=1+3R_i-2^aR_{i+1}$，只读 $i=0,1,2$ 的三个 $R_i\bmod3^6$。定义二元函数 $F$，当且仅当存在正整数 $a,c$，$a+c\le5$，以及 $f\in\{1,2\}$，满足
+$$
+ v_3(D_0(a))=1,\qquad
+ fD_0(a)+3\cdot2^{a-2}D_1(c)=0\pmod{3^6}
+ \tag{S1}
+$$
+时取 1。负指数按模逆计算。则
+$$
+\left|\mathbb E F e(-\phi_0)\right|&gt;0.0026 .
+\tag{S2}
+$$
+因此该层读数的双向平移已有非零特征函数，特征值 $e(\ell)$。这只保证有该频率，没有断言每条遍历分支都可在该层读出全部相位。
+
+### 1.1　真标记漏掉多少
+
+记真标记事件 $A=\{E_0=-3\}$。给定整条基准，$\Pr(A)=1_{\{d_0=2\}}/12$。在 $A$ 上有 $D_0(g_0)=-3M_0$、$M_1=2^{2-g_0}M_0$，且 $U_1\in[3/4,1)$，所以 $E_1=2-J_1$。当 $g_0+g_1\le5$ 且 $E_1\in\{1,2\}$ 时，取 $a=g_0,c=g_1,f=E_1$ 保证 (S1)。若 $d_1=1$，后一个条件必成立。若 $d_1=2$，它在真标记上以概率 $1/2$ 成立。
+
+取 $d_0=2$ 弧的中心 $\gamma=(3-\ell)/2$，写 $w(u)=\cos(2\pi(u-\gamma))$，$w_+=\max(w,0)$，$w_-=\max(-w,0)$。真标记的投影为
+$$
+ \mathbb E[1_A w(\phi_0)]=\frac{\sin(\pi(\ell-1))}{12\pi}.
+$$
+因 $2-\ell&gt;1/3$，恒有 $w_+(u)+w_+(u-\ell)\le1$。两项都正时，和至多 $2\cos(\pi(2-\ell))&lt;1$。利用平稳性与 $g_0+g_1&gt;5$ 蕴涵 $(g_0-1)+(g_1-1)\ge4$，有
+$$
+\mathbb E[1_A1_{\{g_0+g_1&gt;5\}} w_+(\phi_0)]
+\le\frac{\mathbb E[(g_0-1)(w_+(\phi_0)+w_+(\phi_0-\ell))]}{48}
+\le\frac{\ell-1}{48}.
+$$
+另一项漏检只会在 $d_0d_1=22$ 即 $\phi_0\in[4-2\ell,1)$ 上发生，投影损失至多
+$$
+\frac1{24}\int_{4-2\ell}^1w_+(u)\,du
+=\frac{1-\sin(2\pi(4-2\ell-\gamma))}{48\pi}.
+$$
+
+### 1.2　误报的条件概率
+
+先固定完整基准，再固定 $U_i$ 的整个未来。前序余数反演推导的未来独立性给 $R_0$ 在这些条件下仍为 Haar 均匀。以 $h=6$ 写下估计，$D_0(a)$ 对 $R_0$ 的仿射斜率为 $3(1-2^{a-g_0})$，$D_1(c)$ 的斜率为 $9\cdot2^{-g_0}(1-2^{c-g_1})$。设 $u=v_3(1-2^{a-g_0})$，零值时赋值无穷。在 $A$ 外若 $u\ge2$，则 $D_0(a)\equiv M_0E_0\bmod9$，不可能有赋值 1。故只余 $u=0,1$。这时 (S1) 的总斜率赋值恰为 $1+u$，每个固定参数组的条件通过概率至多 $3^{1+u-h}$。
+
+再将必需的低位条件计入。在给定基准后，$E_0\bmod3$ 与 $R_2\bmod3$ 独立均匀，因为前者是 $2^{d_0}Q_1\bmod3$，后者是 $X_2-M_2Q_2\bmod3$，而低商位串为独立均匀。两者又都由基准和未来 $U$ 确定，后者可用两步仿射递推消掉 $R_0\bmod3$。因此以下概率可以乘在上段的条件上界上。
+
+* $u=0$ 时，$D_0(a)\equiv0\bmod3$ 指定 $E_0\bmod3$ 的一个值，且 (S1) 强制 $D_1(c)$ 为单位。必要条件概率为 $2/9$，该组误报贡献至多 $(2/3)3^{-h}$。
+* $u=1$ 时，须有 $E_0\equiv0\bmod3$。在 $A$ 外，这就是 $E_0=0$，故
+  $D_0(a)/3\equiv(1-2^{a-g_0})/3\bmod3$。用 (S1) 除 3 后取模 3，又指定 $R_2\bmod3$ 的一个值。必要条件包含于两个低位被指定的事件，概率至多 $1/9$，该组误报贡献至多 $3^{-h}$。
+
+共 10 对 $(a,c)$ 和两种 $f$，故给定基准后 $\Pr(F=1,A^c)\le20\cdot3^{-6}$。由 $\int w_-=1/\pi$，有
+$$
+\mathbb E[F w(\phi_0)]
+\ \ge\ \frac{\sin(\pi(\ell-1))}{12\pi}
+ -\frac{\ell-1}{48}
+ -\frac{1-\sin(2\pi(4-2\ell-\gamma))}{48\pi}
+ -\frac{20}{729\pi}
+ &gt;0.0026 .
+$$
+这证明 (S2)。因 $F$ 已是该层可见函数，$e(\phi_0)$ 对读数全列的条件期望非零，平移与条件期望交换即得特征函数。全部估计只用前序余数反演推导的基准条件律，可将 $\phi$ 替换为有固定原点平移的重置相位。
+
+## 2　任意一对相邻位号的五日谱检验
+
+取前序余数反演推导第 5.1 节的任意一枚合格 $k$，以及相邻 $k+1$。不需要典型化，也不需要再选第二个相距趋于无穷的位号。以下用奇日序号。设 $m_j=M_j\bmod3$，$r_j=R_j\bmod3$。先要求连续五日 $r_j-r_{k+1,j}\ne0\bmod3$，即每个 $U_j\ge1/2$，从而这五个 $m_j$ 全都可由两列得到。
+
+在这五日上，以第一日为 0，取
+$$
+ (d^*_0,d^*_1,d^*_2,d^*_3)=(2,1,2,2),\qquad
+ (E^*_0,E^*_1,E^*_2,E^*_3)=(-1,0,-1,-1).
+$$
+再要求四个同余式
+$$
+ m_{i+1}r_{i+1}=(-1)^{d_i^*}(m_i-E_i^*)\pmod3,\qquad0\le i\le3 .
+ \tag{S3}
+$$
+令 $G_j$ 为从第 $j$ 日起五日的全部条件同时满足的指示。若真轨逃逸且使用前序余数反演推导第 5.1 节的绝对奇日编号与 $\phi_*$，则
+$$
+\frac1H\sum_jG_j e(-j\ell)
+\ \longrightarrow\ \frac{e(\phi_*)}{2304}
+ \int_{7-4\ell}^{4-2\ell} e(-u)\,du .
+ \tag{S4}
+$$
+未满五日的项可补零。右边模为 $\sin(\pi(2\ell-3))/(2304\pi)&gt;0.0000702$，对窗口位置及合格的位号选取均有效。
+
+**逐点识别。** 五日均在上半格，且模数充分大时，由 $E_i=3U_i+1/M_i-2^{d_i}U_{i+1}$ 与整数性，$d_i=1$ 时 $E_i\in\{0,1\}$，$d_i=2$ 时 $E_i\in\{-2,-1,0\}$。真实同余式和 (S3) 比较，步长相同则 $E_i=E_i^*$，步长不同则 $E_i+E_i^*\equiv2m_i\ne0\bmod3$。因而除目标字以外只须排除下表。只考虑通常的无理旋转四步字，跨过低日或跨越相位边界的例外按高位律为 $o(H)$。
+
+| 实际步长 | 尚可能的 $E$ | 迫使某个 $U_i$ 大于 1 的下界 |
+|---|---|---|
+| $1212$ | $(0,-2,0,-1)$ 或 $(0,-1,0,-1)$ | $17/16$ 或 $39/32$ |
+| $1221$ | $(0,-2,-1,0)$ 或 $(0,-1,-1,0)$ | $17/16$ 或 $165/128$ |
+| $2121$ | $(-1,0,-1,0)$ | $183/128$ |
+| $2212$ | $(-1,-2,0,-1)$ 或 $(-1,-1,0,-1)$ | $93/64$ 或 $69/64$ |
+
+表中下界只需从 $U_0\ge1/2$ 反复代入 $U_{i+1}\ge(3U_i-E_i)/2^{d_i}$。因此 (S3) 连同五个上半格精确识别了目标时钟字与进位字。反向成立是由真实同余式直接代入。
+
+**机会的大小。** $2122$ 对应的相位区间为 $[7-4\ell,4-2\ell)$。在该相位片的极限高位过程中，五日上半格并实现目标 $E$ 字恰要求
+$$
+ U_0\in[1/2,5/9),\qquad (J_0,J_1,J_2,J_3)=(2,1,3,3).
+$$
+事实上 $U_1=(3U_0+1)/4$，$U_2=3U_1/2&lt;1$ 恰给 $U_0&lt;5/9$，此后两步均按 $(3u+1)/4$ 更新。故条件概率是 $(1/18)2^{-7}=1/2304$。用前序余数反演推导的单列高位律及 $\phi_j=j\ell+\phi_*+o(1)\pmod1$ 即得 (S4)。对任意 $k$ 都有效，是因为检验中的真实符号已经逐点消去。
+
+在双向平稳极限中，若相位和高位过程满足同一旋转与提升律，则这两列已经给出实相位本身。给定相位后，在相位片的每个内部有理开子弧上，五日标记有正的平均密度，两个相隔 $l&gt;4$ 的试验协方差为 $O(2^{-(l-4)})$，由提升产生的等距点格即得。沿平方数取样本长度并用 Borel–Cantelli，所有这些子弧都几乎必然被命中无限次。故标记日的 $\{j\ell\}$ 的闭包恰为 $[7-4\ell,4-2\ell]-\phi_0$，从左端能恢复 $\phi_0$。这一步没有推出两个低三元位也能恢复 $U$ 的所有细节。
+
+
+# AI 交叉核验、加强的误报界
+
+## 2　典型单列的三日检验
+
+在 $b=\mathbb E g\le\ell$ 的典型列极限中，$A=\{E_0=-3\}$ 给定基准后的概率是 $1_{\{d_0=2\}}/12$。事件 $A$ 使 $U_1\ge3/4$，故 $E_1=2-J_1$。若 $g_0+g_1\le5$ 且 $E_1=1,2$，真参数使 (S1) 成立，因为 $M_1=2^{2-g_0}M_0$。余弦 $w$ 的两次平移正部之和至多 1，理由是两圆心的短距离为 $2-\ell&gt;1/3$。用平稳性估计间隔超限的漏检损失至多 $(\ell-1)/48$。另一项只落在 $d_0d_1=22$ 的弧 $[4-2\ell,1)$ 上，其正部截到 $\gamma+1/4$，与短读数推导的积分相符。
+
+误报处有两层不同的条件。先给定基准，再给定未来全部 $U$，则 $R_0$ 仍是 Haar 均匀。置 $\lambda=2^{a-g_0}$、$u=v_3(1-\lambda)$。有
+$$
+D_0(a)=(1-\lambda)(1+3R_0)+\lambda M_0E_0.
+$$
+在 $A^c$ 上，$u\ge2$ 时右边模 9 只能为零或单位。$u=0,1$ 时，(S1) 左端第一项的斜率赋值为 $1+u$，第二项斜率赋值至少 3，故条件通过概率至多 $3^{1+u-6}$。必要低位条件都已由基准与未来 $U$ 确定。回到仅给定基准时，$E_0\bmod3$ 与 $R_2\bmod3$ 是两个独立均匀三元位，分别由 $Q_1,Q_2\bmod3$ 逐位双射得到。
+
+* $u=0$ 时，$D_0(a)\equiv0\bmod3$ 指定 $E_0\bmod3$，且 $D_1(c)$ 须为单位，从 $R_2$ 排除一个三元值，故上述必要条件概率为 $2/9$。
+* $u=1$ 时，在 $A^c$ 上必须 $E_0=0$。将 (S1) 除 3 模 3 后指定 $R_2$ 的值。必要条件包含于两个三元位均指定的事件，概率至多 $1/9$。
+
+因此每组误报至多为 $(2/3)3^{-6}$ 或 $3^{-6}$。乘法在此是把条件上界乘以已知事件的指示后再平均。没有在进一步给定 $U$ 后继续使用三元位独立性。
+
+**可略微加强 (S2)。** 对 $a=1,2,3,4$，依次有 $4,3,2,1$ 个 $c$。只有 $a\equiv g_0\bmod2$ 的至多六对可能有 $u=1$。因而计入两种 $f$ 后，给定基准的误报率至多 $2(6+4\cdot2/3)3^{-6}=52/2187$。原稿用 $20/729$ 亦足够。于是
+$$
+|\mathbb E F e(-\phi_0)|
+\ge \frac{\sin(\pi(\ell-1))}{12\pi}
+-\frac{\ell-1}{48}
+-\frac{1-\sin(\pi(5-3\ell))}{48\pi}
+-\frac{52}{2187\pi}
+&gt;0.0038165170.
+$$
+原误报常数给出下界 $0.0026521461$。二者都只保证投影非零，不保证每条遍历分支都能从这层读出相位。
+
+
+## 3　任意合格位号的双列五日检验
+
+在上半格 $U_i,U_{i+1}\ge1/2$ 且模数充分大时，有限式 $E_i=3U_i+1/M_i-2^{d_i}U_{i+1}$ 只允许 $d_i=1$ 时的 $0,1$，或 $d_i=2$ 时的 $-2,-1,0$。同一步长的两个允许值若模 3 相同便相等。与目标步长不同时，(S3) 迫使 $E_i+E_i^*=2m_i\ne0\bmod3$。可先只据这条必要条件列出所有伪进位字，不必知道实际符号。
+
+以 $v=2^{\phi_0}\in[1,2)$ 切分，四步的内切点为 $2^{\lceil i\ell\rceil}/3^i$，$i=1,\ldots,4$。复算五个步长字及七个伪进位字。各伪字从 $U_0=1/2$ 作下界递推，在首次达到 1 以上时，恰给原表中的七个分数。这里真实的 $1/M_i$ 非负，有限弧上也不会救回任何伪字。
+
+目标字的相位区间在 $v$ 坐标下为 $[128/81,16/9)$。在极限提升过程中枚举全部 $2^7$ 份 $J$，用每一步的线性不等式与首日区间求交，只剩 $(2,1,3,3)$ 一份，区间为 $[1/2,5/9)$，概率 $1/2304$。故 (S4) 的模为
+$$
+\frac{\sin(\pi(2\ell-3))}{2304\pi}&gt;0.0000702987.
+$$
+这一精确的首日区间来自极限，有限弧上仍有 $1/M_i$ 的漂移。取极限只用无条件的相位与提升联合律，有限边界均为零测。未把实际模数符号与高位设成独立。用 $\phi_j=j\ell+\phi_*+o(1)$ 替换时，误差在任意长度趋于无穷的移动弧上平均趋零。单一指定逃逸轨道保证 $\phi_*$ 取同一原点。平稳极限中的相位恢复由相隔超过四日的标记协方差可和，以及沿平方样本长度作 Borel–Cantelli 得出。这个推论仅恢复相位，未要求恢复整条高位过程。
+
+
+# 典型列、模数塔及时间频率的交叉核验
+
+## 3　典型列与三进塔
+
+对基准信息的有限柱集，取实相位测试弧端点为有理数即可。相位边际为 Haar 测度，所以端点没有质量。给定柱集指示 $Y_j$ 与固定实商测试，若异常列数无界，可取任意固定的 $b$ 枚相距趋于无穷的异常列，调整相关符号后，Cauchy 给 $b^2\epsilon^2\le O(b)+o_b(1)$。对角化得到每弧相对比例 $1-o(1)$ 的位号集合。这里不支持把任意一枚特选位号直接称作典型列。
+
+对任意固定 $m,h$，实商模 $2^{2m}3^h$ 条件均匀。给定小数部分后二进低位与三进低位独立，逐次提升只消耗二进低位。因而 $Q_0\bmod3^h$ 在给定基准和未来 $U_0,\ldots,U_m$ 后仍均匀。分别对所有 $m,h$ 取一致极限即可条件化于整条未来。过去 $U$ 会通过 $E$ 决定商的相应低位，不能也放入条件。利用末端实商反读时，$i=0,\ldots,m-1$ 正好用 $m$ 个三进位。增长长度版本可对无基准标签的商词应用，但不能由固定精度的典型化导出随 $H$ 增长的条件独立。
+
+式 (10a) 中在给定基准及未来 $U$ 后，$R_k\bmod3^h$ 对 $k\ge h$ 固定。$f$ 允许 $-3$，故非真候选概率上界中的系数 9 是必需保留的安全值。真值在限额内时只可能因一段 $E_k$ 全零而未检出，这意味着对应 $Q_{k+1}\bmod3$ 全零，概率至多 $3^{-h}$。各层错误可和，遂由同一联合极限恢复全部日历。标记 $v_3(D)=1$ 确为 $E=-3$，条件均值是 $1_{\{d=2\}}/12$。相位已知后先求 $M$，再求所有 $E$，最后以实区间夹逼恢复 $U$，该次序正确。恢复 $X,Q$ 全塔需双向读数，恢复 $g_0,\phi_0,U_0$ 只需未来。
+
+熵率下界还可直接用 $R\bmod3$ 独立于整个基准，故联合熵率 $h(R\bmod3,g)=\ell+h(g)$。上界由全系统熵率和生成性得到。固定层的差额由额外给出的错误标记加上错误日间隔控制。高度密度 $\Delta$ 需沿所取经验极限的同一子列核对。第 3.5 节显式误差为 $0.01683386$ 以下，基本频率的相关模仍大于 $0.00875$。
+
+第 3.6 节的固定重置组与逐日对齐的截断确有区别。若 $B_{s_k,j}=2^{k+\tau_k}(1+o(1))$ 一致成立，按真实模数的公式，除切点附近的 $o(H)$ 个例外，$\lg M_{k,j}=n_j-k+2+\lfloor\phi_j+\ell-\tau_k\rfloor$。每列只多有界个步函数切点，正交估计仍对相距趋于无穷的位号有效。取典型列和 $\tau_k$ 收敛子列后，旋转相位是 $\{\phi_j+\ell-\tau\}$。原均值有界条件仍须保留，第 3.5 节的数值尤其以 $b\le\ell$ 为条件。若从末次越线位置本身开始，则由望远镜自动满足。若从任意更晚位置开始，必须另行核定。
+
+
+## 5　真实时间频谱
+
+在 (14) 的非零差事件上，$m_j$ 已由读数给出，且
+$$
+m_{j+1}r_{k,j+1}=(-1)^{d_j}(m_j-I+J)\pmod3 .
+$$
+$d=1$ 不可能命中。$d=2$ 时，正负两种符号下的高位机会概率分别为 $1/12,1/8$。只对两列的高位机会作条件独立，不要求真符号独立。固定间距趋于无穷的两列可直接用高频盒估计，两类命中数分别给出 $1/48$ 与 $5/12$ 的下上界。余弦在 $d=2$ 弧的负部积分绝对值为 $(1-\sin(\pi(\ell-1)))/\pi$，故 (15) 右端为 $0.00193485\ldots$。这里的实际时间频率按奇日序号计，非快捷日的原始日期。
+
+第 5.2 节的显式门槛也可核实。$|665\ell-1054|&lt;0.000063$。两个长 $0.004$ 的弧各扩大 $0.0001$ 后，一整块至多各含 3 个格点，原稿保守取 4 即足够。自然参照的角度漂移由 $\lg(c_j/c)\le\lg(1+4\cdot10^{-8})&lt;6\cdot10^{-8}$ 控制。幅度只受 $b_j$ 的漂移影响。$q&#x27;$ 的取整不跨界是因 $M_{j+1}\nmid X_{j+1}$。若 $q,q&#x27;$ 是单位且 $r_j=(-1)^dq/q&#x27;$，则 $X_j=q(m_j+(-1)^d/q&#x27;)$ 为单位，迫使括号内两项相等，故 $r_{j+1}=0$。这直接核对 (17)。该式和 $d_j$ 的使用只需 $j&lt;H$。
+
+按周期 12 的分部积分公式，截断系数界为 $12(4\cdot30\cdot40000)/(4\pi^2 k^2)&lt;1.5\cdot10^6/k^2$。带外低端的导数差至少 $(\ln2/12-1/24)|k|B$，足以作 $0.01\lambda$ 下界。高端同样满足。总尾误差可用
+$$
+2\cdot2\cdot4\cdot 6\cdot10^7(1+\ln 10^9)/B&lt;3\cdot10^{10}/B
+$$
+估计。Parseval 后正频平方和至少 $0.15^2/40&gt;10^{-4}$。分块版本仅保证各好块分别有能量，若按 $\phi_j$ 取实际高度校正，则不再是 (16) 的时间频率。两种限定原文均已有区分。
+
+以上为书面复算，依赖既有高频旋转估计及相关平稳极限论证。没有进行全篇形式化验证。</p>
+<h2>Limitations</h2><p class="plain">单列有限层只保证非零谱投影，不保证每条遍历分支恢复相位；双列无限读数恢复相位不推出完整状态恢复。真实频率以奇日序号计。原有三行、四行、三日模9证书属不同输入，不相互替换。AI 交叉自检。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · finite certificates · remainder observations · rotation</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>fdd5f8e9d91a00c4a48fec5d20a2ee3379be74ce9773faa1d2959daacb1e32ff</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

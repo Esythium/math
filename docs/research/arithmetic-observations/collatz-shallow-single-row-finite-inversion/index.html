@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deterministic finite integer inversion from one shallow Collatz remainder row · Esythium</title>
+<meta name="description" content="Current 设 $L=\lceil\log_3 W\rceil$，$L+1$ 个连续奇输入满足 $Z\le X_j\le W\le Z^P$。已知一列模 $3^h$ 余数，$K$ 为 $1+\lg W$ 的固定幂以内上界，浅对齐位号 $2^k\le K$，或一枚预定自然重置初比值 $1/c_0\le K$。取最小 h 使 $L_h…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-shallow-single-row-finite-inversion/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · algorithm</div>
+<h1>Deterministic finite integer inversion from one shallow Collatz remainder row</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">设 $L=\lceil\log_3 W\rceil$，$L+1$ 个连续奇输入满足 $Z\le X_j\le W\le Z^P$。已知一列模 $3^h$ 余数，$K$ 为 $1+\lg W$ 的固定幂以内上界，浅对齐位号 $2^k\le K$，或一枚预定自然重置初比值 $1/c_0\le K$。取最小 h 使 $L_h&gt;\lg(3W+1)$，在 $\lg W$ 多项式时间内列出含全部真初值的清单。对齐列清单大小 $O_P((1+K)^{O_P(1)}(1+L)^2)$，自然重置 $O_P((1+K)^{O_P(1)}(1+L)^3)$；若 $W/Z\le C&lt;4$ 固定，仅需 $h=1$ 且各省一因子 $1+L$。不借用概率极限。有限复算含630份对齐标签、210份自然标签。</p>
+<h2>Assumptions</h2><p class="plain">限定浅截断与多项式高度包络、足够大 Z、整数界和精确余数。时钟与完整商字由有理切点枚举，后续为模数塔反演和真整数检查。若高度界为一般有理数，其位长另计。</p>
+<h2>Basis and argument</h2><p class="plain">## 共同记号及分布输入
+
+快捷 Collatz 轨的连续奇输入日为 $t_j$，$X_j=x_{t_j}$，真实间隔 $g_j=t_{j+1}-t_j$，$2^{g_j}X_{j+1}=3X_j+1$，$n_j=\lfloor\lg X_j\rfloor$，$\ell=\lg3$，$e(x)=\exp(2\pi ix)$。各截断位置 $M_{i,j}=2^{n_j+\nu_{i,j}}$，$X_j=M_{i,j}Q_{i,j}+R_{i,j}$，$0\le R_{i,j}&lt;M_{i,j}$，$U_{i,j}=R_{i,j}/M_{i,j}$。自然重置的 $M=8\cdot2^{\lfloor\lg Y_{t_j+1}^{(s)}\rfloor}$，参照在日 $s$ 置1并沿真实分支更新；对齐截断 $M=2^{n_j-k}$。好日 $M\ge2$、$|\nu|\le A\lg H$，时钟增量 $d_{i,j}=g_j+\lg M_{i,j+1}-\lg M_{i,j}\in\{1,2\}$，整数进位
+$$
+E_{i,j}=2^{d_{i,j}}Q_{i,j+1}-3Q_{i,j}=3U_{i,j}+1/M_{i,j}-2^{d_{i,j}}U_{i,j+1}\in\{-3,-2,-1,0,1,2\}.
+$$
+此前的移动重置与高位结果给出幂次间隔自然重置或符合幂次位号间距的对齐截断中，单时刻 $b$ 个商模 $3^h$ 的经验联合律到均匀的总变差 $O(H^{-c_0})$，$1\le h\le\kappa_0\lg H$（固定行数，适当小的 $\kappa_0$）。自然行尺度与相邻比在固定幂次范围，且除幂小比例坏日外冻结有效。对齐行选 $\epsilon\lg H\le k\le(a-\epsilon)\lg H$、$X_j\ge H^a$，少数低日可按之前的删块法处理。此输入不要求各真实标签与商独立。真实间隔可有平均上界但不是每个移动起点自动满足。
+
+典型列极限中的基准含相位、真实间隔及相关整数标签，给定基准后高位过程为 $U_{j+1}=(\{3U_j\}+J_j)/2^{d_j}$，$d_j=\lfloor\phi_j+\ell\rfloor,\phi_{j+1}=\{\phi_j+\ell\}$，相位均匀，给定初日状态后各提升 $J_j$ 在 $0,\dots,2^{d_j}-1$ 独立均匀。记 $I_j=\lfloor3U_j\rfloor$，则 $E_j=I_j-J_j$；给定基准及初日以后高位，初商模 $3^h$ 均匀。该后一条件只用于典型列的固定精度联合极限，不用于任意单列或成长精度。$L_h=2\cdot3^{h-1}$ 是 $2\bmod3^h$ 的阶。
+
+对单行相邻两日读 $r_j=R_j\bmod3^h$，记 $D_j(a)=1+3r_j-2^a r_{j+1}$。在多项式高度 $X_j\le H^P$ 下，$T=\lceil(P+1)\lg H\rceil+5$，候选判据 (7) 是 $D_j(a)=2^u e\bmod3^h$，$1\le a\le T,0\le u\le T,e\in\{-3,-2,-1,0,1,2\}$。真间隔满足 $D_j(g)=M_j E_j$。令 $\Gamma(v)=(1+v)\lg(1+v)-v\lg v$；取 $b_*&gt;\ell$ 且 $\Gamma(b_*-1)&lt;\ell$，例如 1.63。过去 $h$ 间隔之和 $\le b_*h$ 为条件 (6)，在这些位置上误判例外数为 (8)：
+$$O(H(\lg H)^C2^{-c_1h}+H^{1-c_2}).$$
+因为过去 $h$ 间隔决定真整数模 $3^h$，容许间隔串至多 $2^{h\Gamma(b_*-1)}$，固定真模数、间隔、进位及假参数后商的同余允许至多 $O((\lg H)^C)$ 个剩余类。把所有允许商集合先合并，再用一次总变差即可。三行及四行的多行条件分别得到整数间隔和剩余类，见交叉核验；不能互换。
+
+
+## 3　只读一档浅截断的有限整数反演
+
+设 $L=\lceil\log_3 W\rceil$，有 $L+1$ 个连续奇输入日，满足 $Z\le X_j\le W\le Z^P$。给定这些界和一列 $R_j\bmod3^h$。设 $K\ge1$ 为 $1+\lg W$ 的某个固定幂以内的已知上界。考虑以下两种情形。
+
+1. 对齐位号 $k\ge0$，$M_j=2^{n_j-k}$，$2^k\le K$。位号可直接提供，也可在这个范围内枚举。
+2. 一枚预定自然重置，$c_j=Y^{(s)}_{t_j+1}/x_{t_j+1}$，$1/c_0\le K$。不须给出精确参照值或截断层数。这里下标 0 是这段的首个奇输入日。每个固定重置在此后的所有弧上均有 $1/c_0\le x_s$，故对这样的重置可取与弧长无关的常数上界。
+
+取最小 $h\ge1$ 使 $L_h&gt;\lg(3W+1)$。能在 $\lg W$ 的多项式时间内列出一个包含全部可能首日真整数的清单。对齐情形的大小为
+$$
+ O_P\big((1+K)^{O_P(1)}(1+L)^2\big),
+$$
+自然重置情形为
+$$
+ O_P\big((1+K)^{O_P(1)}(1+L)^3\big).
+$$
+若 $W/Z\le C&lt;4$ 固定，两种情形均只读 $h=1$ 即可，各省去一因子 $1+L$，隐常数允许依赖 $C$。因而对固定对齐位号，一列即有前序余数反演推导三列的两个清单上界。前序余数反演推导三列法可用到更深的位号，并不受这里的 $K$ 限制。
+
+### 3.1　只要列出时钟与完整商字
+
+给定 $d_0,\ldots,d_{L-1}$ 和 $Q_0,\ldots,Q_L$ 后，$E_j=2^{d_j}Q_{j+1}-3Q_j$ 已知。枚举末日 $M_L\bmod3^h$ 的 $L_h$ 种单位，由
+$$
+(1+3r_j)M_j^{-1}=E_j+2^{d_j}r_{j+1}M_{j+1}^{-1}\pmod{3^h}
+\tag{S5}
+$$
+逐日倒推，非单位结果剔除。于是 $2^{g_j}=2^{d_j}M_j/M_{j+1}$ 给出全部 $g_j\bmod L_h$。大模数时 $g_j&lt;L_h$，已无歧义。照前序余数反演推导第 4.1 节由过去 $L$ 个间隔求末值模 $3^L$，再精确反推首日。每份标签至多给一个首值。
+
+窄带时只知间隔奇偶也够。将 $X_0\in[Z,W]$ 分成常数个小区间，每个区间上下端点比值至多固定的 $C&#x27;$，取 $CC&#x27;&lt;4$。写 $G_i=\sum_{j&lt;i}g_j$。在每份标签内
+$$
+2^{G_i}=3^i\frac{X_0}{X_i}P_i,\qquad
+ P_i=\prod_{j&lt;i}\left(1+\frac1{3X_j}\right)\in[1,1+L/Z] .
+$$
+上式右侧的估计上下界之比不超过 $CC&#x27;(1+L/Z)&lt;4$，同奇偶指数的二幂至多一个。故可精确得到每个 $G_i$，随后照旧。这个简化同时适用于前序余数反演推导三列反演，毋须另求每个 $n_i$。更一般地若给定 $L_h$ 后有 $W/Z\le 2^{L_h}/C&#x27;&#x27;$，$C&#x27;&#x27;&gt;1$ 固定，按端点比小于 $C&#x27;&#x27;$ 作格即可，代价是 $O_{C&#x27;&#x27;}(1+\lg(W/Z))$ 个格。
+
+### 3.2　对齐位号的短清单
+
+置 $v=X_0/2^{n_0}\in[1,2)$，则
+$$
+D_i=\sum_{j&lt;i}d_j=\lfloor\lg(v3^iP_i)\rfloor,\qquad
+Q_i=\lfloor 2^{k-D_i}v3^iP_i\rfloor .
+$$
+作为 $vP_i$ 的函数，二者的所有切点都在
+$$
+ \frac{r2^s}{2^k3^i},\qquad 2^k\le r&lt;2^{k+1}
+ \tag{S6}
+$$
+之中。对每个 $i$ 只需保留 $[1,3]$ 内的切点，$s$ 为非负整数且只有常数个可能。所有时刻一共 $O(K(1+L))$ 个切点。将每个切点 $z$ 及 $z/(1+L/Z)$ 列作分格端点，每个单点也可单列。每个格内仅当 $[v,v(1+L/Z)]$ 能触及该切点时，取整结果仍须分支。
+
+以下核对分支数。把下标按长度至多 $L/(2P)$ 分为 $O_P(1)$ 段，略去 $L$ 有界的小情形。两枚可能触及的切点若下标 $i\ge j$ 落在同段，且值不同，它们的比与 1 相差至少 $c/(K3^{i-j})$。确实，按 (S6) 作比后分母至多 $O(K3^{i-j})$，因为 $s_i-s_j\ge-O(1)$。这个距离远大于 $L/Z$。故每段只能有一个不同的切点值仍有歧义。两个实际相等的切点满足 $3^{i-j}\mid r_i$，因为二幂为三进单位，从而 $i-j\le\log_3(2K)$。每格内至多 $O_P(1+\log K)$ 个二元待定选择。直接逐一枚举，时钟与商字的总清单长为 $(1+K)^{O_P(1)}O_P(1+L)$。这里允许不同日的漂移不同，没有把所有 $P_i$ 错当成一个共同变量。
+
+### 3.3　预定自然重置
+
+令 $b_i=t_i+\lg X_i$，$\delta_i=\lg(1+1/(3X_i))$。有
+$$
+t_i+\lg M_i=2+\lfloor b_i+\ell+\delta_i+\lg c_i\rfloor .
+$$
+先列出 $D_i$。设 $\theta=\{b_0+\ell+\delta_0+\lg c_0\}$，则
+$$
+D_i=\left\lfloor\theta+i\ell+\sum_{j=1}^{i}\delta_j+\lg(c_i/c_0)\right\rfloor .
+$$
+奇步后 $c_i$ 每次增加至多 $1/(3Z)$，故总漂移非负且 $O(KL/Z)$。由前序余数反演推导第 4.2 节相同的间距估计，$2^{O(KL/Z)}$ 可用有理上界 $1+4KL/Z$ 控制，按 $2^\theta$ 分格后时钟字总数 $O_P(1+L)$。充分大时均有 $d_j=1$ 或 2，且 $3^i2^{-D_i}\in[1/4,2]$。
+
+固定一份时钟，令 $z=X_0/M_0$，则 $1/16\le z\le K$，且
+$$
+ Q_i=\left\lfloor 3^i2^{-D_i}zP_i\right\rfloor .
+$$
+切点为 $r2^{D_i}/3^i$，在 $[1/16,2K]$ 上只需 $1\le r\le4K$。再依第 3.2 节作分格。$D_i$ 递增，不同切点的比值离 1 仍至少为 $1/(4K3^{i-j})$，同值碰撞仍要求 $3^{i-j}\mid r_i$。所以每份时钟只产生 $(1+K)^{O_P(1)}O_P(1+L)$ 份商字。再用 (S5) 即得结论。上述分格全用有理数，若两高度界为整数，比较所需位长是 $\lg W$ 的多项式。一般有理高度界另计其输入位长。
+
+**清单的含义。** 对齐情形可逐一复算并验证所有输入。自然重置情形若不提供弧前历史，可检查候选是否容许某个首日参照值。对固定真整数候选，$M_j=2^{D_j-G_j}M_0$，其实际初始二幂 $M_0$ 只需从 $[1,16W]$ 的二幂中枚举。按固定奇偶分支，后续 $c_j$ 为 $c_0$ 的正斜率仿射函数。将 $M_j/8\le c_j(3X_j+1)/2&lt;M_j/4$、$1/K\le c_0\le1$ 的区间取交即可。未给弧前历史时，所得清单允许保留不能由指定更早重置实际实现的候选。清单的保证是包含全部实际初值，未主张严格等价于给定整条历史的可行集。
+
+# AI 交叉核验
+
+## 4　浅截断一列的有限反演
+
+给定一份时钟与完整商字，$E$ 已定。(S5) 的 $1+3r_j$ 和 $M_j$ 是单位，故倒推没有新的分支。余下步骤只有枚举末日单位、解间隔模 $L_h$、由过去 $L$ 步求 $X_L\bmod3^L$ 并反推整数。若 $W=3^L$，零代表只可能对应 $W$，再核验真递推即可。窄带下把首值限定在端点比 $C&#x27;$ 的格内，$CC&#x27;&lt;4$。对每个 $i$，$2^{G_i}$ 允许范围的比值至多 $CC&#x27;(1+L/Z)&lt;4$，同奇偶指数只能有一个，因而 $h=1$ 已足够。
+
+两种切点清单使用相同的间距论证。按下标分成 $O_P(1)$ 段，每段内 $i-j\le L/(2P)$。两枚不同切点比值与 1 的距离至少为常数乘 $1/(K3^{i-j})$，因为清去二幂后的分母至多为常数乘 $K3^{i-j}$。对齐式 (S6) 中 $s_i-s_j\ge-O(1)$，自然式中 $D_i-D_j\ge0$。当 $K$ 至多是固定的对数幂，$3^{i-j}=O(Z^{1/2})$，故上述距离远大于漂移宽度。每段每格最多遇到一个歧义切点值。同值要求 $3^{i-j}\mid r_i$，故涉及的日期至多 $O(1+\log K)$ 个。逐日独立地保留两个取整选择已经足够，不需要共用同一漂移。
+
+自然情形特别核对下标。参照比 $c_i$ 在第 $i$ 个奇输入经过奇步后取值。令 $\delta_i=\lg(1+1/(3X_i))$，$P_i=\prod_{j&lt;i}(1+1/(3X_j))$。从 $\theta=\{t_0+\lg X_0+\ell+\delta_0+\lg c_0\}$ 出发，剩余的时钟漂移乘子为
+$$
+2^{\sum_{j=1}^i\delta_j} (c_i/c_0)
+=P_i\frac{1+1/(3X_i)}{1+1/(3X_0)}\,\frac{c_i}{c_0}
+\le (1+L/Z)(1+KL/(3Z))\le 1+4KL/Z
+$$
+对充分大的 $Z$ 成立。故可先独立列出 $O_P(1+L)$ 份时钟字，再对每份时钟列商字。多项式时间按 $K\le(1+\lg W)^A$ 且 $A$ 固定理解。预定自然重置若缺弧前历史，清单允许保留不可由指定早日重置产生的伪初值。其保证是包含所有真实候选。
+
+综上，对齐清单为 $(1+K)^{O_P(1)}O_P((1+L)^2)$，自然清单为 $(1+K)^{O_P(1)}O_P((1+L)^3)$，窄带各少一因子 $1+L$。短读数推导第三节可按原结论使用。
+
+
+# 有限复算范围与算法
+
+* 枚举 $h=1,\ldots,6$ 的慢精度障碍，验证单位覆盖和周期。
+* 对 (S1) 由 $I_0,\lfloor3\{3U_0\}\rfloor,J_0,J_1$ 生成等权原子，对每个原子解 $R_0\bmod729$ 的仿射同余，取候选并集。枚举 $d_0,d_1\in\{1,2\}$、$1\le g_0,g_1\le9$、$M_0\in\{\pm1,\pm4\}$ 的 1,296 种局部模型。包含只为代数检查用的时钟组合。所测最大误报率为 $52/2187$。
+* 用有理切点和区间交复核 (S3)、(S4)。用有理级数余项复核 (S2)、加强的 (S2) 与 (S4) 的数值下界。
+* 对实际奇整数弧测试 630 份对齐标签及 210 份自然标签，含窄带。自然标签从弧前第四个奇输入重置后逐步生成。检查真标签的有限漂移公式、(S5) 倒推、窄带提升、末值和初值恢复。测试时给出真时钟与商字以及末日单位，未枚举所有切点分支，清单完备性依靠上面的证明。
+
+原有有限核验也通过。这些检查没有提供任何实际逃逸轨道，不构成分布定理或全稿的形式化验证。</p>
+<h2>Limitations</h2><p class="plain">清单包含全部真候选，不承诺唯一性。缺少弧前历史时，自然重置清单允许无法由指定历史实现的候选。三列深截断反演是不同输入。有限复算用真时钟及商字、末日单位，完备性由切点枚举证明，未把测试当作全量清单枚举。AI 自检。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · finite certificates · remainder observations · rotation</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>42b3ad5c7314c493047dfe23c354c809c0c13582ab8cfe794a1d08234808c559</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

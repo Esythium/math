@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving-window time-frequency lower bounds from adjacent low-trit columns and a single remainder row · Esythium</title>
+<meta name="description" content="Current 假设同一真实整数轨逃逸，在任意长的移动奇日窗，取对齐位号区间及相邻列，每枚余数只读模3、连续两奇日，通过相距趋于无穷两组联合高位机会检验，除有界多位号外有原 (15) 的基本时间频率下界。另有不用高频等分布的显式有限窗：$H\ge10^6$，自然参照尺度 $B=1/(12c)$ 或对齐 $B=2^k$，若 $B\ge1…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-remainder-frequency-windows/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Moving-window time-frequency lower bounds from adjacent low-trit columns and a single remainder row</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">假设同一真实整数轨逃逸，在任意长的移动奇日窗，取对齐位号区间及相邻列，每枚余数只读模3、连续两奇日，通过相距趋于无穷两组联合高位机会检验，除有界多位号外有原 (15) 的基本时间频率下界。另有不用高频等分布的显式有限窗：$H\ge10^6$，自然参照尺度 $B=1/(12c)$ 或对齐 $B=2^k$，若 $B\ge10^{14}$、$B\sum X_j^{-1}\le10^{-8}$，则模3读数三个类别的频带 $B/24&lt;m\le\lceil10^9 B\rceil$ 的真正时间傅里叶平方和至少 $10^{-4}$，明确相位相关检验至少 $0.15$。任一先前定量移动重置行在除幂小比例坏块之外的长块内满足局部频率窗界。</p>
+<h2>Assumptions</h2><p class="plain">两相邻列两日的实际频率需假设逃逸及此前高频旋转等分布。单列显式有限窗只需所列尺度、模数、真实递推和倒数界，不需要 H 是 B 的固定正幂。移动自然重置局部化另用前序冻结好块。</p>
+<h2>Basis and argument</h2><p class="plain">### 1.1　共同设置
+
+在 $H$ 个连续奇日 $t_j$ 上写
+$$
+X_j=x_{t_j},\qquad g_j=t_{j+1}-t_j,\qquad
+2^{g_j}X_{j+1}=3X_j+1,\qquad n_j=\lfloor\lg X_j\rfloor .
+$$
+用 $b$ 个截断位置
+$$
+M_{i,j}=2^{n_j+\nu_{i,j}},\quad
+X_j=M_{i,j}Q_{i,j}+R_{i,j},\quad
+0\le R_{i,j}&lt;M_{i,j},\quad U_{i,j}=R_{i,j}/M_{i,j}.
+$$
+第 $i$ 行在奇日 $j$ 的位置增量和整进位为
+$$
+d_{i,j}=g_j+\lg M_{i,j+1}-\lg M_{i,j},\qquad
+E_{i,j}=2^{d_{i,j}} Q_{i,j+1}-3Q_{i,j}
+       =3U_{i,j}+M_{i,j}^{-1}-2^{d_{i,j}}U_{i,j+1}.\tag{1}
+$$
+式 (1) 末式为实数式，下文模 $3^h$ 时二幂的负指数按模逆理解。若个别日对齐尺度使模数小于 2，该日的输入可任意填充，下文涉及真实同余恒等式时只在模数合格的日子使用。假定除幂小比例位置外，所有 $M$ 是不小于 2 的整数，$|\nu_{i,j}|\le A\lg H$，$d_{i,j}\in\{1,2\}$。则 $E_{i,j}\in\mathcal E=\{-3,-2,-1,0,1,2\}$，因为 $3U+1/M\le3-2/M$。
+
+本节唯一的分布输入是如下单时刻断言。对固定 $b\in\{1,3,4\}$（单行供第 2 节使用），某些 $\kappa_0,c_0&gt;0$ 与 $1\le h\le\kappa_0\lg H$，把 $j$ 等权抽取时
+$$
+(Q_{i,j+1}\bmod3^h)_{1\le i\le b}
+\quad\text{距均匀的 }(\mathbb Z/3^h)^b
+\quad\text{总变差为 }O(H^{-c_0}).\tag{2}
+$$
+不要求商与实际间隔、模数、种子低位独立，甚至允许这些量依赖所有商。第 2 节核对此输入。
+
+
+## 5　移动的时间频谱
+
+### 5.1　只用两相邻列、两个奇日、每枚余数模 3 的实际频率
+
+此处用第 3 节的对齐截断，仍令 $X_j$ 来自同一条指定的真实逃逸轨道。按绝对奇日编号，倒数可和使
+$$
+\phi_j=\{\lg X_j\}=j\ell+\phi_*+o(1)\pmod1
+$$
+有同一个相位原点 $\phi_*$。取任意长度 $H\to\infty$ 的移动奇日窗。取 $\epsilon\lg H\le k\le(1-\epsilon)\lg H$，$0&lt;\epsilon&lt;1/2$。弧中低于 $H^{1-\epsilon/2}$ 的日子至多 $H^{1-\epsilon/2}$ 个。因此第 3.1 节的无条件高位联合律及低日删块法适用。这里不要求间隔均值有界。低日或边界缺失处可任意补位。
+
+记 $r_{k,j}$ 为该列最小代表模 3，置
+$$
+B_{k,j}=r_{k,j}-r_{k+1,j}\pmod3 .
+$$
+当且仅当 $U_j\ge1/2$ 时它非零，此时 $m_j=2B_{k,j}$ 就是 $M_j\bmod3$。用符号 $\pm1$ 表示两个单位。定义完全可读的二元事件
+$$
+F_{k,j}=1_{\{B_{k,j}B_{k,j+1}\ne0,\quad
+  m_{j+1} r_{k,j+1}=2-m_j\bmod3\}}.\tag{14}
+$$
+无需知道 $t_j,n_j,M_j$ 的数值。
+
+**定理 4。** 设 $k,k&#x27;$ 均在上述范围，且 $|k-k&#x27;|\to\infty$。则
+$$
+\liminf_{H\to\infty}
+\left|\frac1H\sum_{j\text{ 在弧内}}(F_{k,j}+F_{k&#x27;,j})e(-j\ell)\right|
+\ \ge\ \frac1{48\pi}-\frac{5}{12\pi}\big(1-\sin(\pi(\ell-1))\big)
+&gt;0.0019 .\tag{15}
+$$
+末日缺失时可补零。《短读数反演研究》第 2 节另用相邻两列五日的模 3 读数，对每个合格位号都给出一个极限模非零的检验。特别地，从 (15) 可见，傅里叶系数模小于 $0.0009$ 的位号全落在一个有界宽度的位号区间内，否则取两枚相距趋于无穷的例外即矛盾。该区间可随窗口移位。
+
+**证明。** 在有效日期令 $I=\lfloor3U_j\rfloor$，$J=\lfloor2^{d_j}U_{j+1}\rfloor$。有 $E_j=I-J$。因为 $3R_j+1$ 若被 $M_j$ 整除，则由真递推 $M_{j+1}\mid 2^{d_j}X_{j+1}$，这与 $M_{j+1}&gt;4$ 且 $X_{j+1}$ 奇矛盾。故 $1/M_j$ 不会让 $\lfloor3U_j\rfloor$ 跨界。再由 $X_{j+1}\equiv(-1)^{g_j}$ 得
+$$
+m_{j+1}r_{k,j+1}=(-1)^{d_j}(m_j-I+J)\pmod3.
+$$
+要使 (14) 发生，需 $U_j,U_{j+1}\ge1/2$。若 $d_j=1$，$J=1$ 且 $I=1$ 或 2，事件不可能。若 $d_j=2$，则等价于 $J-I\equiv2+m_j\bmod3$。按 (10) 的高位边缘律，在 $d_j=2$ 的相位片内有两类互斥的命中机会
+$$
+\begin{array}{c|c|c}
+\text{要求的 }m_j &amp; \text{高位条件，另需 }U_j,U_{j+1}\ge1/2 &amp; \text{条件频率}\\ \hline
++1 &amp; J-I=0 &amp; 1/12\\
+-1 &amp; J-I=1 &amp; 1/8 .
+\end{array}
+$$
+第一类是 $I=J=2$，第二类是 $(I,J)=(1,2)$ 或 $(2,3)$。此表先不选择真实符号，绝没有假设它与高位独立。
+
+两列的高位机会在给定共同相位后独立。这里只用第 3.1 节的双列等分布，实际符号 $m&#x27;_j=(-1)^{k-k&#x27;}m_j$ 未参与该断言。若位号同奇偶，取一列要求正、一列要求负的并集，无论真实符号如何总有一列命中，概率 $2/(12\cdot8)=1/48$。位号异奇偶时取两列都要求正或都要求负，概率 $1/12^2+1/8^2\ge1/48$。反过来两列命中数至多为全部机会数，平均 $2(1/12+1/8)=5/12$。因此对 $d=2$ 弧上任意连续非负权函数，都有对应的加权下界和上界。该弧长为 $\ell-1$，中心为 $c$。以 $\cos(2\pi(\phi_j-c))$ 取实投影，中心半圈上正部积分为 $1/\pi$，两端负部的绝对积分为 $(1-\sin(\pi(\ell-1)))/\pi$。代入即为 (15)。相位误差在任意长移窗平均趋零，故用实际奇日序号 $j$ 的频率无损。这里没有把 $j$ 换成快捷日编号 $t_j$。证毕。
+
+**典型列有更准确的归一化。** 在 (14) 命中时，$m_j=1$ 就给权 12，$m_j=-1$ 就给权 8，未命中给 0。按第 3.1 节的典型化，给定整个基准后的平均值就是 $1_{\{\phi_j\in[2-\ell,1)\}}$。因而该加权序列在 $e(\ell)$ 上的系数绝对值趋于 $\sin(\pi(\ell-1))/\pi$。对任一固定容差，只有 $O(1)$ 枚位号可超过该容差。这一断言只需将第 3.1 节的正交估计用于共同相位和 $n_j\bmod2$ 两个基准标签，无须间隔均值界。单列最低层在典型联合极限中仍是独立均匀的。
+
+### 5.2　单列移动高频的显式有限窗
+
+下面不需要高频等分布。取 $H\ge10^6$ 个连续奇日，对自然参照截断，令 $s$ 不晚于首日，置
+$$
+c=Y^{(s)}_{t_1+1}/x_{t_1+1},\qquad B=1/(12c).
+$$
+也可用对齐截断 $M_j=2^{n_j-k}\ge8$，此时直接置 $B=2^k$。$r_j=R_j\bmod3$。
+
+**定理 5。** 若
+$$
+B\ge10^{14},\qquad B\sum_{j=1}^H X_j^{-1}\le10^{-8},
+$$
+则在这份有限输入上
+$$
+\sum_{a=0,1,-1}\sum_{B/24&lt;m\le\lceil10^9 B\rceil}
+\left|H^{-1}\sum_{j=1}^H1_{\{r_j=a\}}e(-mj\ell)\right|^2
+\ge10^{-4}.\tag{16}
+$$
+常数取得很松，目标是可直接核对的尺度条件。允许 $B$ 与 $H$ 一起移动，无需 $H$ 是 $B$ 的任何固定正幂。若 $B$ 远大于 $H$，频率很多，单凭平方和的区分力会下降。证明实际给出一个明确的相位相关检验，其归一相关量不小于 $0.15$。
+
+**相位近似。** 写 $b_j=t_j+\lg X_j$，$\bar b_j=b_1+(j-1)\ell$。则 $|b_j-\bar b_j|\le10^{-8}/B$。参照情形令
+$$
+\theta_j=\{\bar b_j+\ell+\lg c\}.
+$$
+由《移动重置研究》式 (3)，$c_j=Y^{(s)}_{t_j+1}/x_{t_j+1}$ 满足
+$$
+0\le c_j-c\le\frac13\sum X_j^{-1},\qquad
+0\le\lg(c_j/c)\le 6\cdot10^{-8}.
+$$
+因此对 $1\le j&lt;H$，除 $\theta_j$ 距 0 或 $2-\ell$ 不到 $10^{-3}$ 的位置，
+$$
+d_j=\lfloor\theta_j+\ell\rfloor,\qquad
+|X_j/M_j-B2^{\theta_j}|&lt;2\cdot10^{-8}.
+$$
+这里只把参照比放入取整号，具体用 $t_j+\lg M_j=2+\lfloor b_{j+1}+\lg c_j\rfloor$，所以比值误差未被 $B$ 再放大。对齐时改用 $\theta_j=\{\bar b_j\}$，结论相同。
+
+**逐点约束。** 若 $d=1,2$，实数 $z=X_j/M_j$ 给出 $q=\lfloor z\rfloor=Q_j$ 和 $q&#x27;=\lfloor3z/2^d\rfloor=Q_{j+1}$。后式没有忽略进位，因 $3X_j+1$ 若恰好跨过 $2^{g_j}M_{j+1}$ 的倍数，则 $M_{j+1}\mid X_{j+1}$，与奇输入矛盾。对所有实数 $z$ 用同一取整定义 $q,q&#x27;$，构造周期为 12 的三分量函数 $L^d$。第 0 分量在 $q=0\bmod3$ 时取 4，第 $\pm1$ 分量在 $q,q&#x27;\ne0\bmod3$ 且 $(-1)^d q/q&#x27;=\pm1\bmod3$ 时取 1，其他情形各分量为零。记 $Z_j$ 是 $r_j$ 所在类别的单位向量。由《真实轨道增长与熵研究》式 (12)、(13)，
+$$
+L^{d_j}(X_j/M_j)\cdot Z_j\le1_{\{r_{j+1}=0\}},\qquad 2\le j&lt;H.\tag{17}
+$$
+两种 $d$ 的三个分量周期均值都是 $(4/3,2/9,2/9)$，因为固定 $q\bmod3$ 的四个单位区间在乘 $3/2^d$ 后模 3 等重覆盖整圈。
+
+**去掉非连续边界。** 将每个 $L^d$ 分量在每个切点的左右各 $\eta=10^{-4}$ 长度内线性降至切点值零，记所得非负函数为 $V^d\le L^d$。每周期至多 30 个切点，各均值 $\mu_a^d$ 的损失至多 $4\cdot30\cdot2\eta/12=0.002$，Lipschitz 常数至多 $40000$。在 $d=\lfloor u+\ell\rfloor$ 的开弧上取 $0\le\chi_d\le1$，到边界距离不超过 $10^{-3}$ 时取零，超过 $2\cdot10^{-3}$ 时取一，过渡区以 $3v^2-2v^3$ 插值，弧外取零。定义
+$$
+W_a(u)=\sum_{d=1,2}\chi_d(u)\big(V_a^d(B2^u)-\mu_a^d\big).
+$$
+$\sum\chi_d\ne1$ 的取样比例小于 $0.015$。事实上每 665 个连续角与平移的完整 665 点格逐点相差小于 $0.0001$，因为 $|665\ell-1054|&lt;0.00007$ 且二整数互素。两个长 $0.004$ 的弧每块合计至多 8 枚，末尾不足一块全部扣除即可。
+
+把 (17) 先乘 $\chi_d$ 再求和。令 $p_0$ 是 $r_j=0$ 的比例。由近似误差与均值下界，
+$$
+H^{-1}\sum_j W(\theta_j)\cdot Z_j
+\le p_0-\tfrac43p_0-\tfrac29(1-p_0)
++0.002+\tfrac43\cdot0.015+0.0008+10/H&lt;-0.19 .\tag{18}
+$$
+这个负相关是关键。它并未用商位在高频上的等分布，更未要求各日独立。
+
+**频带截取。** 对每个 $V_a^d-\mu_a^d$ 在周期 12 内作傅里叶展开。导数总变差至多 $4\cdot30\cdot40000$，所以非零第 $k$ 个系数绝对值至多 $1.5\cdot10^6/k^2$，也至多 4。先截到 $1\le |k|\le10^9$，一致误差至多 $0.003$。再对 $u$ 作周期 1 展开。对于带外频率 $m$，相位
+$$
+f(u)=kB2^u/12-mu,\qquad \lambda=|k|B+|m|
+$$
+满足 $|f&#x27;|\ge0.01\lambda$、$|f&#x27;&#x27;|,|f&#x27;&#x27;&#x27;|\le\lambda$。两次分部积分，利用 $\|\chi&#x27;_d\|_1\le2,\ \|\chi&#x27;&#x27;_d\|_1\le12000$ 及端点值、端点导数为零，得
+$$
+\left|\int_0^1\chi_d(u)e(f(u))\,du\right|
+\le\frac{12000\cdot10^4+7\cdot10^6+3\cdot10^8}{4\pi^2\lambda^2}
+&lt;2\cdot10^7\lambda^{-2}.
+$$
+对所有带外 $m$ 求和，先用 $\sum_m\lambda^{-2}\le3/(|k|B)$，再对两种 $d$ 与 $k$ 求和，所损失的每分量一致误差小于 $3\cdot10^{10}/B$。因此剩余带通三角多项式与实际符号的归一相关绝对值大于 $0.15$。其三分量系数平方和小于 20，因为截取前的分量上界为 $4.003,1.003,1.003$，再用 Parseval。由 Cauchy 不等式和正负频率共轭性，(16) 成立。
+
+**如何使用门槛。** 对固定逃逸轨道，若全窗 $X_j\ge Z$，由《移动重置研究》第 6 节的尾界，$B=o(Z^\rho)$ 自动满足倒数条件。更直接的充分条件是 $10^8 BH\le\min_j X_j$。若只取真实高度校正的相位，在对齐截断中直接用 $\theta_j=\phi_j$，则无需 $B\sum X_j^{-1}$ 小。此时 $X_j\ge8B$ 已保证每 665 步相位累计偏差远小于 $0.00001$，(17) 没有实商误差。相同证明给出 (16) 中将 $e(-mj\ell)$ 换成 $e(-m\phi_j)$ 的版本。后一个式子使用了实际高位相位，不能当作未校正的时间谱。
+
+### 5.3　移动单行的频率可在任意大窗上局部检验
+
+对《移动重置研究》定量假设下的任一自然重置行，$H^\eta\le B_{s,j}\le H^P$。按其第 2 节略去首日，然后切成 $\lfloor\sqrt H\rfloor$ 个奇日一块，末尾不足一块剔除。除幂小比例坏块外，块内
+$$
+\sum B_{s,j}\delta_j\le H^{-1/5},\qquad
+\max_j|\lg(c_j/c_{\rm first})|\le H^{-1/5},
+\qquad
+\delta_j=\lg(1+1/(3X_j)).
+$$
+由于 $1/X_j\ll\delta_j$，各好块的 $B=1/(12c_{\rm first})$ 满足定理 5 的倒数门槛。因此当总弧充分长时，除幂小比例块外，每块都有 (16) 的真实时间频带能量下界。各块的频率范围按各自 $B$ 选取，不能将块上的复系数直接相加后仍保留下界。
+
+
+# AI 交叉核验
+
+## 5　真实时间频谱
+
+在 (14) 的非零差事件上，$m_j$ 已由读数给出，且
+$$
+m_{j+1}r_{k,j+1}=(-1)^{d_j}(m_j-I+J)\pmod3 .
+$$
+$d=1$ 不可能命中。$d=2$ 时，正负两种符号下的高位机会概率分别为 $1/12,1/8$。只对两列的高位机会作条件独立，不要求真符号独立。固定间距趋于无穷的两列可直接用高频盒估计，两类命中数分别给出 $1/48$ 与 $5/12$ 的下上界。余弦在 $d=2$ 弧的负部积分绝对值为 $(1-\sin(\pi(\ell-1)))/\pi$，故 (15) 右端为 $0.00193485\ldots$。这里的实际时间频率按奇日序号计，非快捷日的原始日期。
+
+第 5.2 节的显式门槛也可核实。$|665\ell-1054|&lt;0.000063$。两个长 $0.004$ 的弧各扩大 $0.0001$ 后，一整块至多各含 3 个格点，原稿保守取 4 即足够。自然参照的角度漂移由 $\lg(c_j/c)\le\lg(1+4\cdot10^{-8})&lt;6\cdot10^{-8}$ 控制。幅度只受 $b_j$ 的漂移影响。$q&#x27;$ 的取整不跨界是因 $M_{j+1}\nmid X_{j+1}$。若 $q,q&#x27;$ 是单位且 $r_j=(-1)^dq/q&#x27;$，则 $X_j=q(m_j+(-1)^d/q&#x27;)$ 为单位，迫使括号内两项相等，故 $r_{j+1}=0$。这直接核对 (17)。该式和 $d_j$ 的使用只需 $j&lt;H$。
+
+按周期 12 的分部积分公式，截断系数界为 $12(4\cdot30\cdot40000)/(4\pi^2 k^2)&lt;1.5\cdot10^6/k^2$。带外低端的导数差至少 $(\ln2/12-1/24)|k|B$，足以作 $0.01\lambda$ 下界。高端同样满足。总尾误差可用
+$$
+2\cdot2\cdot4\cdot 6\cdot10^7(1+\ln 10^9)/B&lt;3\cdot10^{10}/B
+$$
+估计。Parseval 后正频平方和至少 $0.15^2/40&gt;10^{-4}$。分块版本仅保证各好块分别有能量，若按 $\phi_j$ 取实际高度校正，则不再是 (16) 的时间频率。两种限定原文均已有区分。
+
+以上为书面复算，依赖既有高频旋转估计及相关平稳极限论证。没有进行全篇形式化验证。</p>
+<h2>Limitations</h2><p class="plain">真正时间傅里叶与按实际高度相位修正的和须区分；B 远大于 H 时频率数极多，不能由平方和自动恢复相位或种子。局部好块频带可变化，复系数不能直接合并保留下界。AI 自检。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · integer inversion · remainder observations · rotation</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-symbol-state-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reset-bit-process/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-remainder-spectral-tests/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-remainder-spectral-tests/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-binary-rows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>4fee23f990841c1bc5f0c4da8f52fa9f0822b801b98f8ba7303b92ade5a7db5c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

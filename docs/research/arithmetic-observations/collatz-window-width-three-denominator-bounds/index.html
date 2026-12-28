@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window weight width, actual denominator orders and infinite partial-loss families in shortcut cycles · Esythium</title>
+<meta name="description" content="Current 取 $g=\gcd(A,K)$，$(a,k)=(A/g,K/g)$，$E$ 为各长度的窗口重量最大跨度。$E\le3$ 时，遗漏量 $q=Q/Q_1$ 满足 $\log_2 q\le(1/2+o(1))g\log_2g$，且 $1\le g\le17$ 除 $g=12,14,16$ 外均完全恢复；三种例外只可能分别漏…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-width-three-denominator-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Window weight width, actual denominator orders and infinite partial-loss families in shortcut cycles</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">取 $g=\gcd(A,K)$，$(a,k)=(A/g,K/g)$，$E$ 为各长度的窗口重量最大跨度。$E\le3$ 时，遗漏量 $q=Q/Q_1$ 满足 $\log_2 q\le(1/2+o(1))g\log_2g$，且 $1\le g\le17$ 除 $g=12,14,16$ 外均完全恢复；三种例外只可能分别漏 5、5、17 一次幂，均无完全失察。三种实际无穷族均有 $E=2,Q_0=Q_1&gt;1$。$E\le3$ 时 $3^k2^{-a}$ 在真实正反日分母上阶恰为 $g$；素数 $g$ 完全恢复，素数幂 $g=\ell^n\le4^{\ell-1}$ 排除完全失察；两奇素数乘积 $g=uv,13\le u&lt;v&lt;2u$ 亦排除完全失察。若 $E=4$，每个宽度4的窗口长度互不相邻时仍有真实分母阶数结论；恰一种长度宽度为4时排除完全失察。</p>
+<h2>Assumptions</h2><p class="plain">真实本原正有理递推 $2y_{i+1}=3^{s_i}y_i+s_i$，长 $A$、重 $K&gt;0$，$D=2^A-3^K&gt;0$；宽度4须保留上述附加条件，整数障碍用真实整份 $Q$。g≤17 完整分类依赖两套有限精确结式枚举。</p>
+<h2>Basis and argument</h2><p class="plain">取无真周期二元字 $s$，长 $A$、重量 $K&gt;0$，令 $D=2^A-3^K&gt;0$。唯一周期解满足
+$$
+ 2y_{i+1}=3^{s_i}y_i+s_i .
+$$
+日期循环。日值的共同最简分母记为 $Q$，总和的分母为 $Q_0$，总和及全部单标签 $\sum_i y_i s_{i+t}$ 的分母最小公倍数为 $Q_1$，置 $q=Q/Q_1$。定义
+$$
+ w(i,t)=\sum_{j=0}^{t-1}s_{i+j},\quad
+ E=\max_{0\le t&lt;A}\big(\max_i w(i,t)-\min_i w(i,t)\big),\quad
+ g=\gcd(A,K),\quad (a,k)=(A/g,K/g).
+$$
+
+**主要结论。** 在 $E\le3$ 下有以下结果。
+
+* 漏掉的整份分母 $q$ 受只依赖 $g$ 的上界控制。特别地，$\log_2 q\le (\tfrac12+o(1))g\log_2 g$ 当 $g\to\infty$。证明还给出一个可由实际字计算的整数倍数界。
+* 对 $1\le g\le17$，除 $g=12,14,16$ 外必有 $Q_1=Q$。三种例外分别只可能漏掉 $5,5,17$ 中对应的一枚素数。即使在这些例外上，也不可能有 $Q_1=1&lt;Q$。这里没有限制 $A$ 或 $K$ 的大小。第 8 节给出全部三种例外各自的无穷族。
+* 第 4 节另给一条不要求 $E\le3$ 的整数障碍。它检查模真实分母 $Q$ 的幂次关系与前缀高度能否相容。该步骤确实使用 $Q$，若只有 $q$ 就不能套用。
+* 第 6 节用正日值的乘积给出独立的阶数限制。若 $E\le3$，则 $3^k2^{-a}$ 模 $Q$ 的阶恰为 $g$，逆向分母也同样成立。更一般的局部条件只涉及一种窗口长度的一侧偏差。
+* 对所有素数 $g$ 都有 $Q_1=Q$。对所有素数幂 $g=\ell^n\le4^{\ell-1}$ 都不能有 $Q_1=1&lt;Q$。第 7 节另给出基于高度层平移秩的统一判据。这里仍假设 $E\le3$。
+
+第 1–4、6、7 节是纸面推导，第 5 节的短枚举代码是 $g\le17$ 证明的一部分。尚未去掉 $E\le3$，也不能据此断言一般的 $Q_0=1$ 必有 $Q_1=Q$。
+
+## 1　窗口重量多项式上的两个二重根
+
+令 $w_i=w(0,i)$，相位 $c_i=3^{w_i}2^{-i}$ 按模 $D$ 周期延拓。令 $F=\sum_{i:s_i=1} 2^i3^{K-1-w_i}$ 为整圈截距。由递推 $Dy_0=F$，$Q=D/(D,F)$，且
+$$
+ Q y_i\equiv Qy_0 c_i\pmod Q,\qquad (Qy_0,Q)=1 .
+$$
+因此 $q$ 是 $Q$ 的最大因子，使得
+$$
+ \sum_i c_i=\sum_i c_i s_{i+t}=0\pmod q\qquad(\text{所有 }t).
+ \tag{1}
+$$
+下文如 $q=1$ 则相应的整除断言自动成立。模数仅含 2、3 之外的素数。
+
+对每个固定的 $t$ 在 $(\mathbb Z/q)[X]$ 中写
+$$
+ P_t(X)=\sum_i c_i X^{w(i,t)} .
+$$
+由 (1) 有 $P_t(1)=P&#x27;_t(1)=0$。另一方面 $3^{w(i,t)}c_i=2^t c_{i+t}$，故
+$$
+ P_t(3)=2^t\sum_i c_{i+t}=0,\quad
+ 3P&#x27;_t(3)=2^t\sum_{j=0}^{t-1}\sum_i c_{i+t}s_{i+j}=0 .
+$$
+平移后内和仍为 (1) 中的一个标签。因 $3-1=2$ 是单位，$(X-1)^2(X-3)^2$ 整除 $P_t$，不要求 $q$ 为素数。去掉最低可能幂次的 $X$ 因子后仍有此整除。故在 $E\le3$ 下
+$$
+ \boxed{\quad\sum_{i:w(i,t)=j}c_i=0\pmod q\quad(\text{所有 }j,t).\quad}
+ \tag{2}
+$$
+反过来，(2) 在任意 $E$ 下都推出 (1)。只需取 $P_{t+1}&#x27;(1)-P_t&#x27;(1)$，总和可用 $P_0(1)$。若只在某个 $t$ 上重量差至多 3，(2) 对该 $t$ 仍成立，例如存在唯一的某重量窗口就足以使 $q=1$。
+
+## 2　从相对高度到两个绝对高度
+
+定义整数高度和块乘子
+$$
+ e_i=aw_i-ki,\qquad r=3^k/2^a.
+$$
+$e_i$ 以 $A$ 为周期，$r^g=1\bmod D$。对出现过的每个高度 $b$，由于 $e_i\equiv-ki\bmod a$，所有该高度的日期都在唯一余位 $j_b\in[0,a)$ 上。定义
+$$
+ B_b=\{m\in\mathbb Z/g:e_{j_b+am}=b\},\quad
+ H_b(Z)=\sum_{m\in B_b}Z^m .
+$$
+幂次取 $[0,g)$ 中的代表。对同一余位上的所有 $b$，集合 $B_b$ 分割 $\mathbb Z/g$。该余位该高度上
+$$
+ c_{j_b+am}=\kappa_b r^m,\qquad
+ \kappa_b=2^{-j_b}3^{(b+k j_b)/a}.
+ \tag{3}
+$$
+$\kappa_b$ 在所有有关模数下可逆。
+
+设 (2) 成立。置 $f=\gcd_b |B_b|$，于是 $f\mid g$。还有
+$$
+ \frac{q}{(q,f)}\ \mid\ H_b(r)\qquad(\text{每个 }b).
+ \tag{4}
+$$
+事实上 $e_{i+t}-e_i=a w(i,t)-kt$。由 (2)，$\sum_i c_i X^{e_{i+t}-e_i}$ 为零 Laurent 多项式。对 $t$ 求和得到
+$$
+ \left(\sum_u X^{e_u}\right)
+ \left(\sum_i c_i X^{-e_i}\right)=0\pmod q .
+$$
+对 $p^l\parallel q$，两个多项式的系数最小 $p$ 进赋值相加至少为 $l$。这是因为各自除掉公共 $p$ 幂后，两个非零 Laurent 多项式在剩余域中相乘仍非零。第一个因子的最小赋值为 $v_p(f)$，第二个的系数用 (3) 表示，即得 (4)。
+
+### 2.1　双层交集与素数幂
+
+给出比 (4) 更细的结论。令
+$$
+ q&#x27;=\operatorname{lcm}\left(\operatorname{rad}(q),\frac{q}{(q,g)}\right)
+$$
+其中 $\operatorname{rad}(q)$ 是不同素因子的乘积。对任意两层 $B,C$ 和 $u\in\mathbb Z/g$ 有
+$$
+ \boxed{\quad\sum_{\substack{m\in B\\ m+u\in C}} r^m=0\bmod q&#x27;.\quad}
+ \tag{5}
+$$
+允许 $B=C$，也可独立换成它们的补集，因为补集就是同余位其他层的并。特别地，只要 $q&gt;1$，这类交集绝不可能只有一个点。这里的双层指起点和终点各自的高度，(2) 最初只知道两者的差。
+
+**先证每个素数都保留。** 在群环 $R_p=\mathbb F_p[T]/(T^A-1)$ 上有
+$$
+ \left(\sum_j T^j X^{e_j}\right)
+ \left(\sum_i c_i T^{-i} X^{-e_i}\right)=0\quad (p\mid q).
+ \tag{6}
+$$
+取 $T^t$ 的系数就是 (2)。将 $T^A-1$ 分为不同首一不可约因子的幂。模每一项 $P(T)^n$，对两个关于 $X$ 的因子分别取所有系数的最小 $P$ 阶，截在 $n$。两阶之和至少为 $n$，证明同 (4)，此时约去公共幂后在域 $\mathbb F_p[T]/P$ 中相乘。因此任取前一因子的一个 $X$ 系数和后一因子的一个 $X$ 系数，它们的乘积都在 $R_p$ 中为零，重根也适用。选择高度 $b&#x27;$ 和 $b$，再取 $T^{j_{b&#x27;}-j_b+au}$ 的系数，用 (3) 即得 (5) 模 $p$。
+
+**再证 $q/(q,g)$ 精度。** 在复分圆域 $\mathbb Q(\mu_A)$ 取任意 $A$ 次单位根 $\chi$，将 (6) 按原式模 $q$ 代入 $T=\chi$，允许分母 2、3 的幂。对 $p^l\parallel q$，在任一位于 $p$ 之上的素理想处取离散赋值，令 $v(p)=1$。同样的系数最小赋值论证表明，任意两个指定高度系数的乘积的赋值至少为 $l$。去掉单位因子 $\chi^{j_{b&#x27;}-j_b}\kappa_b$ 后得到
+$$
+ v\big(H_{b&#x27;}(\gamma)H_b(r/\gamma)\big)\ge l,\qquad \gamma=\chi^a.
+$$
+这里 $\gamma$ 可以遍历全部 $g$ 次单位根。若某因子为零，取赋值 $+\infty$。乘 $\gamma^{-u}$ 后对 $\gamma$ 求和，所得有理数正好为 $g$ 乘 (5) 中的和，故其通常 $p$ 进赋值也至少为 $l$。这说明何处可能损失 $v_p(g)$，并没有把整环上的系数论证无条件套到有零因子的群环上。两步合并即证。
+
+上面的分圆域论证还可以用逆矩阵的代数整数性质来理解。这里只用数域中素理想赋值的乘法性、剩余域无零因子和有限单位根的正交和，不要求 $p\nmid A$。
+
+## 3　正逆序的共同消去及只依赖 $g$ 的界
+
+令
+$$
+ R(Z)=\gcd_{\mathbb Q[Z]}\big(Z^g-1,\{H_b(Z)\}_b\big),\qquad
+ S(Z)=\frac{Z^g-1}{R(Z)}
+$$
+取首一。它们都是分圆多项式的积，具有整数系数。$S$ 必含 $Z-1$。记 $\mathcal E=\{d : \Phi_d\mid S\}$。
+
+**实际日分母的限制。** 不需要 (2)，就有
+$$
+ Q\mid S(r),\qquad Q^*\mid S(r)
+ \tag{7}
+$$
+其中 $Q^*$ 是反向字的日分母，有理整除均只计 2、3 之外的部分。确实，$F$ 对应正向整截距，$F^*$ 对应逆向。按定义
+$$
+ F=3^{K-1}\sum_i s_i c_i^{-1},\qquad
+ F^*=2^{A-1}\sum_i s_i c_i .
+$$
+这里先按有理数理解 $c_i=3^{w_i}2^{-i}$。因 $2c_{i+1}=(1+2s_i)c_i$，模 $D$ 求和得 $\sum_i s_i c_i=\tfrac12\sum_i c_i$。对倒数，$c_{i+1}^{-1}=2(1-\tfrac23 s_i)c_i^{-1}$，所以 $\sum_i s_i c_i^{-1}=\tfrac34\sum_i c_i^{-1}$。由 (3)，两方向分别提取出 $R(r)$ 和 $R(r^{-1})$。后者与前者只差一个符号及 $r$ 的幂。又 $D$ 与 $R(r)S(r)$ 亦仅差 2 的幂及符号，所以 $D/(D,F)$ 和 $D/(D,F^*)$ 都整除 $S(r)$。这一步在实际分母上去掉了双向都无法使用的因子。
+
+**整数上界。** 对每个 $d\in\mathcal E$，选一层 $B_{b_d}$ 满足 $\Phi_d\nmid H_{b_d}$。则在 (2) 下
+$$
+ \frac{q}{(q,f)}
+ \ \bigg|\ \prod_{d\in\mathcal E}
+ \big|\operatorname{Res}(\Phi_d,H_{b_d})\big|.
+ \tag{8}
+$$
+事实上对每个 $p^v\parallel q/(q,f)$，(7) 给出 $\sum_{d\in\mathcal E}v_p(\Phi_d(r))\ge v$。而 (4) 对每个选出的层都成立，整系数 Bézout 结式恒等式使第 $d$ 个非零整数结式至少含 $p^{\min(v,v_p(\Phi_d(r)))}$。相乘即可。即使某个素数出现在多个分圆因子中也没有重复使用它的精度。
+
+当 $g=1$，某层只有一个点，(4) 即给 $q=1$。当 $g\ge2$，$d=1$ 的结式至多为 $g$。对 $d&gt;1$，若所选层大小为 $u$，由正交关系
+$$
+ \sum_{\gamma^g=1,\ \gamma\ne1}|H_{b_d}(\gamma)|^2
+ =gu-u^2\le g^2/4 .
+$$
+对其中本原 $d$ 次根用算术几何平均不等式得
+$$
+ q\le g^2 \prod_{\substack{d\mid g\\ d&gt;1}}
+ \left(\frac{g}{2\sqrt{\varphi(d)}}\right)^{\varphi(d)}
+ \le g^2 \left(\frac{g^2(\tau(g)-1)}{4(g-1)}\right)^{(g-1)/2} .
+ \tag{9}
+$$
+第一步允许补齐所有 $d&gt;1$ 的因子，因为 $g^2\ge4(g-1)$ 且 $\varphi(d)\le g-1$。第二步是以 $\varphi(d)$ 为权的算术几何平均，$\tau(g)$ 记约数个数。标准初等界 $\tau(g)=g^{o(1)}$ 由对任意 $\epsilon&gt;0$ 将 $p^\epsilon&lt;2$ 的有限多个素数单列，余者用 $n+1\le2^n\le p^{n\epsilon}$ 即得。于是 $\lg q\le(\tfrac12+o(1))g\lg g$。特别地，若 $g\log(g+1)=o(A)$ 则 $\lg q=o(A)$，不需另加字位多项式的有理满秩假设。
+
+## 4　真实分母上的整数障碍
+
+本节暂不假设 (1) 或 (2)，也不限制 $E$。把 $w_i$ 延拓到全部整数，使 $w_{i+A}=w_i+K$。对任意整数 $j$ 和 $m\bmod g$ 置
+$$
+ M_j=\max_{0\le m&lt;g}(w_{j+ma}-mk),\qquad
+ u_{j,m}=M_j-w_{j+ma}+mk,\qquad b_j=M_{j+1}-M_j .
+$$
+显然 $b_j\in\{0,1\}$，$M_{j+a}=M_j+k$，$u_{j+a,m}=u_{j,m+1}$。高度 $e_{j+ma}=a(M_j-u_{j,m})-kj$，因此固定 $j$ 的 $u$ 就是在反方向上从该余位最大高度向下数层数。
+
+用 $T$ 表示 $m$ 的前移。令
+$$
+ z_{j,m}=3^{u_{j,m}}(2y_{j+ma}+1),\qquad d_{j,m}=3^{u_{j,m}} .
+$$
+平移坐标 $2y+1$ 使每日的加法项脱离字位。由 $2(2y_{i+1}+1)=3^{s_i}(2y_i+1)+1$ 得
+$$
+ 2z_{j+1,m}=3^{b_j}z_{j,m}+d_{j+1,m},\qquad
+ z_{j+a,m}=z_{j,m+1}.
+ \tag{10}
+$$
+关键是同一时刻的乘子不再依赖 $m$。同时
+$$
+ Q z_{j,m}\equiv (2Qy_0)\,2^{-j}3^{M_j}r^m\pmod Q .
+ \tag{11}
+$$
+
+**整数障碍。** 对整系数多项式 $L$，要求 $L(1)=0,\ Q\mid L(r)$。若存在与 $D$ 互素的正整数 $c$，使每个 $(L(T)d_j)_m$ 都属于 $\{0,c,-c\}$，则必有 $L(T)d_j=0$ 对全部 $j$ 成立。
+
+由 (11)，$L(T)z_j$ 是整数列。令 $v_{j,m}=(L(T)z_j)_m/c$，则
+$$
+ 2v_{j+1,m}=3^{b_j}v_{j,m}+\epsilon_{j+1,m},\qquad
+ \epsilon_{j+1,m}\in\{-1,0,1\}.
+$$
+该列分母整除 $c$。沿 $j$ 迭代 $A$ 步，因 $v$ 为 $A$ 周期、$\sum_{j=0}^{A-1}b_j=K$，又得 $Dv_{j,m}$ 整，故 $v$ 整。对每个固定 $m$，某日为零则下一日只能仍为零。由周期性整列为零。若从不为零，正值下一日不能为负，负值下一日不能为正，因此整列同号。移位关系 $v_{j+a,m}=v_{j,m+1}$ 把这一性质传到所有 $m$。但 $\sum_m v_{j,m}=0$，只能全零。代回即证。
+
+**两层取反情形。** 设 $g$ 偶。每个 $u_j$ 都恒为零，或取值为 0、1 且 $u_{j,m+g/2}=1-u_{j,m}$。非恒定时置 $h_{j,m}=2u_{j,m}-1$，恒定时置 $h_{j,m}=0$。若能找到偶数项的多重集 $I$ 满足
+$$
+ \sum_{i\in I}r^i=0\bmod Q,\qquad
+ \max_{j,m}\left|\sum_{i\in I}h_{j,m+i}\right|=2 ,
+ \tag{12}
+$$
+就有矛盾。取 $L=(1-T^{g/2})\sum_{i\in I}T^i$，则 $L(T)d_j$ 的各项恰为 $2\sum_{i\in I}h_{j,m+i}$，用 $c=4$ 即可。这里的偶数项保证符号和为偶数。(12) 的模数不能减到任意 $q\mid Q$，因为 (11) 中要让整份日分母消失。
+
+若所有非恒定 $u_j$ 仅互为旋转，且其中一个的最小周期恰为 $g$，还有直接推论。$0&lt;t&lt;g$ 时若 $r^t=-1\bmod Q$，取 $I=\{0,t\}$，(12) 迫使所有非恒定符号列在移 $t$ 后取反。因此必有 $t=g/2$。若 $r^t=1\bmod Q$ 且 $r^{g/2}=-1\bmod Q$，同理取 $I=\{0,t+g/2\}$ 也不可能。后一个推论只用了半周期的额外同余。
+
+## 5　有限层数的完整排除
+
+在本节始终假设 $E\le3$。若 $q&gt;1$，取任一 $p\mid q$，则 $p\ge5$，且 (5) 模 $p$ 对所有层与它们的补集成立。以下枚举的对象是 $g$ 位层集合，与 $a$ 无关。
+
+### 5.1　没有满周期层时
+
+层集合的最小周期的最小公倍数必为 $g$。否则设其为 $d&lt;g$，就有 $e_{i+ad}=e_i$ 对所有 $i$ 成立，由 $e_{i+1}-e_i=as_i-k$ 得到字的真周期。故若 $g&gt;1$ 是素数幂，至少有一层最小周期为 $g$。$g=1$ 已在第 3 节处理。
+
+在 $2\le g\le17$ 中，非素数幂只须看 $6,10,12,14,15$。除 $12$ 外它们都是 $g=uv$，其中 $u=2$ 或 3，$v=3,5$ 或 7 且 $u&lt;v$。若无满周期层，必有一层周期 $u$，另一层周期 $v$。允许取补集，前者在一个周期中可只取一处，后者非空且至多三处。取两者交集，在前一层的等差日期 $m=m_0+un$ 上，后一层选出模 $v$ 的相应一至三处。由 (5)，这些位置上 $(r^u)^n$ 的和模 $p$ 为零。若 $r^u=1$，则和是 1、2 或 3，不可能。否则 $r^u$ 为本原 $v$ 次根。一项不行，两项也不行，因为阶为奇数。只剩 $v=7$ 的三项。模 7 的三点集经过平移和单位倍乘只有 $\{0,1,2\},\{0,1,3\}$ 两型，把前两点移至 0、1 后逐一看第三点即可。对应多项式与 $\Phi_7$ 的绝对结式分别为 1、8，均不被 $p$ 整除。
+
+若 $g=12$ 且无满周期层，则每个层的周期 $l\mid12$ 且 $l\le6$。由 (8)，$p\nmid g$，只需排除分圆结式的 $p$ 因子。对 $d=1$ 直接在 (4) 中求同余位所有层的和，用该和代替 $H_{b_1}$，其在 1 处取值 12。对 $d&gt;1$，选作用非零的一层，设其最小周期为 $l$。该层多项式是长 $l$ 的 0、1 多项式乘上 $1+Z^l+\cdots+Z^{12-l}$，故必有 $d\mid l$。可取补集，长 $l$ 的一段至多三项。对 $d=2$，非零取值的绝对值至多 3。对 $d=3$，若 $l=6$，折到三份之后各重数在 0 到 2 内，减去最小重数后只剩至多两份，可能的非零范数为 $1,3,4$，$l=3$ 也包括在内。对 $d=4$，长 4 至多两项，范数只含 2 的因子。对 $d=6$，正六边形中任取至多三个不同顶点，和的绝对值至多 2，范数至多 4。额外乘子 $12/l$ 也没有 $p$ 因子。于是这种情形不可能漏检。
+
+### 5.2　存在满周期层时
+
+若有满周期层，取它或补集为 $B$，使 $|B|\le g/2$，再作循环移位。令 $o$ 为 $r$ 模 $p$ 的乘法阶，$o\mid g$ 且 $p\nmid o$。对每个 $t$，取交集 $B\cap(B+t)$，令 $C_t(Z)$ 为各位置对应幂次之和，可除掉最低幂次的单项式。由 (5)，$p$ 整除每个非空交集多项式和 $\Phi_o$ 的结式。单点交集立即排除，二点相差 $j$ 时须有 $o\mid2j$ 且 $o\nmid j$。对余下候选计算非空交集各结式的最大公约数，剔除 2、3 因子。代码检验该数始终非零，只取 $1,5,17$ 三个值。对后两值，进一步检验每个模 $p$ 的 $r$ 是否使所有 $C_t(r)$ 都为零。
+
+下表中 $B$ 用 $\sum_{m\in B}2^m$ 编码，同一旋转类选最大值。候选的 $p$ 均不整除 $g$。所以 (5) 在该素数上保留 $p^{v_p(q)}$ 的全部精度。因为 $r^g=1\bmod p^{v_p(q)}$ 且 $p\nmid g$，分解 $Z^g-1$ 后只有 $\Phi_o(r)$ 会被 $p$ 整除，故这整个素数幂也必须整除所有上述结式。由最大公约数的计算，$v_p(q)=1$。同一个 $g$ 只出现一个可能的 $p$，故表中 $q=p$。
+
+|$g$|$B$|$o$|$p$|$r\bmod p$|$I$|
+|---:|---:|---:|---:|---:|---|
+|12|3654|4|5|3|0,2|
+|12|3780|4|5|2|0,2|
+|14|14986|2|5|4|0,1|
+|16|58650|16|17|7|0,1,2,5|
+|16|59670|16|17|3|0,1,2,12|
+|16|60180|16|17|5|0,1,2,13|
+|16|60690|16|17|6|0,1,2,6|
+|16|61710|16|17|14|0,1,4,7|
+|16|63240|16|17|11|0,1,10,13|
+|16|63750|16|17|12|0,2,5,9|
+|16|64260|16|17|10|0,2,7,12|
+
+对每一行还有限地检查两项事实。
+
+1. $B$ 的后半恰是前半取反。任一非空真子集 $V\subset\mathbb Z/g$，若对 $(B,V)$ 以及 $(V,V)$ 的全部平移交集都通过 (5) 模 $p$，它必是 $B$ 的一个旋转。这里可以直接对两方向使用 $B$ 的旋转，因为 $m$ 平移只会使相关式整体乘以 $r$ 的一个幂。
+2. 表中 $I$ 满足 $\sum_{i\in I} r^i=0\bmod p$。将 $B$ 写成符号列 $h=2\mathbf1_B-1$ 后，有 $\max_m|\sum_{i\in I} h_{m+i}|=2$。这对旋转或全体符号同时取反不变。
+
+由第 1 项，同一余位若不恒高，必恰有两个高度，各占一半，半圈平移交换两者。两层的高度差是 $a$ 的正整数倍 $aL$。在该余位各日取 $t=A/2$，则 $e_{i+t}-e_i$ 分别为 $\pm aL$，从而 $E\ge2L$。故 $L=1$，第 4 节的 $u_j$ 确实只有 0、1 两值。若 $Q_1=1&lt;Q$，就有 $Q=q=p$，第 2 项正好给出 (12)，与整数障碍矛盾。这个最后步骤允许部分失察，因而没有过度排除。
+
+### 5.3　可独立运行的完整检查
+
+用 CPython 3.11 标准库，开启断言。第一个位对应 $m=0$。代码对取补后的每个满周期集合遍历全部可用阶数。绝对结式由在 $\mathbb Z[Z]/(\Phi_o)$ 幂基上乘以交集多项式的行列式求得，使用无分数消元并检查每次除法的余数。程序的逐行输出即上表。
+
+~~~python
+from functools import cache
+from math import gcd
+from itertools import combinations
+
+# Polynomials are listed from low to high.
+def divmod_poly(f, d):
+    f = list(f)
+    q = [0] * max(0,len(f)-len(d)+1)
+    while len(f) &gt;= len(d):
+        a, k = f[-1], len(f)-len(d)
+        q[k] = a
+        for i,b in enumerate(d):
+            f[i+k] -= a*b
+        while f and f[-1] == 0:
+            f.pop()
+    return q,f
+
+@cache
+def phi(n):
+    f = [-1] + [0]*(n-1) + [1]
+    for i in range(1,n):
+        if n%i == 0:
+            f,rem = divmod_poly(f,phi(i))
+            assert not rem
+    return f
+
+@cache
+def norm(o,m):
+    a = [(m&gt;&gt;j)&amp;1 for j in range(m.bit_length())]
+    d = phi(o)
+    n = len(d)-1
+    M = []
+    for j in range(n):
+        f = divmod_poly([0]*j+a,d)[1]
+        M.append(f+[0]*(n-len(f)))
+    prev = 1
+    for j in range(n-1):
+        if M[j][j] == 0:
+            k = next((k for k in range(j+1,n) if M[k][j]),None)
+            if k is None:
+                return 0
+            M[j],M[k] = M[k],M[j]
+        pivot = M[j][j]
+        for k in range(j+1,n):
+            for i in range(j+1,n):
+                u = M[k][i]*pivot-M[k][j]*M[j][i]
+                assert u%prev == 0
+                M[k][i] = u//prev
+        prev = pivot
+    return abs(M[-1][-1])
+
+def orbit(v,g):
+    for j in range(g):
+        yield v
+        v = ((v&lt;&lt;1)&amp;((1&lt;&lt;g)-1))+(v&gt;&gt;(g-1))
+
+def masks(g):
+    for v in range(1,1&lt;&lt;g):
+        if v.bit_count() &lt;= g//2:
+            R = set(orbit(v,g))
+            if len(R)==g and v==max(R):
+                yield v
+
+def test(g,B):
+    P = {z//(z&amp;-z) for t in orbit(B,g) if (z:=t&amp;B)}
+    if 1 in P:
+        return
+    for o in range(1,g+1):
+        if g%o:
+            continue
+        if any(2*j%o or j%o==0 for z in P if z.bit_count()==2
+               for j in [z.bit_length()-1]):
+            continue
+        d = 0
+        for z in sorted(P,key=int.bit_count):
+            d = gcd(d,norm(o,z))
+            while d and d%2==0:
+                d //= 2
+            while d and d%3==0:
+                d //= 3
+            if d==1:
+                break
+        assert d != 0
+        if d==1:
+            continue
+        assert d in (5,17)
+        p = d
+        for r in range(1,p):
+            if next(i for i in range(1,p) if pow(r,i,p)==1)!=o:
+                continue
+            def ok(C,V):
+                return all(sum(r**i for i in range(g)
+                       if (t&amp;V)&gt;&gt;i&amp;1)%p==0 for t in orbit(C,g))
+            if not ok(B,B):
+                continue
+            assert g%p != 0
+            assert B^next(t for j,t in enumerate(orbit(B,g))
+                          if j==g//2)==(1&lt;&lt;g)-1
+            for V in range(1,(1&lt;&lt;g)-1):
+                if ok(B,V) and ok(V,V):
+                    assert V in set(orbit(B,g))
+            h = [2*((B&gt;&gt;i)&amp;1)-1 for i in range(g)]
+            def witness(J):
+                if sum(r**i for i in J)%p:
+                    return False
+                W = [sum(h[(m+i)%g] for i in J) for m in range(g)]
+                return max(map(abs,W))==2
+            J = next(J for l in [2,4] for J in combinations(range(g),l)
+                     if witness(J))
+            print(g,B,o,p,r,J)
+
+for g in range(2,18):
+    for B in masks(g):
+        test(g,B)
+~~~
+
+## 6　两条真实日值的比较和乘法阶
+
+本节无需 (1)、(2)。若 $Q=1$，约定模 1 的乘法阶为 1。对任意整数 $0&lt;d&lt;g$，置 $t=ad$、$l=kd$，则
+$$
+ \boxed{\quad Q\mid 2^t-3^l\quad\Longrightarrow\quad
+ \min_i w(i,t)\le l-2,\qquad \max_i w(i,t)\ge l+2 .\quad}
+ \tag{13}
+$$
+特别地，只要各个这样的 $t$ 在至少一侧达不到 (13) 要求的偏差，就有
+$$
+ \operatorname{ord}_{Q}(r)=\operatorname{ord}_{Q^*}(r)=g.
+ \tag{14}
+$$
+这涵盖 $E\le3$ 的任意字。它同时约束两方向，是因为逆序保持各长度的窗口重量多重集。对可能的整数周期，$g&gt;1$ 时每个整均值窗口长度都必须达到 (13) 的两侧偏差。
+
+**证明。** 记 $\delta_i=w(i,t)-l$，$a_i=\max(\delta_i,0)$，$b_i=\max(-\delta_i,0)$。这些局部记号与第 4 节的 $b_j$ 无关。因每个字位恰被计入 $t$ 次，$\sum_i\delta_i=Kt-Al=0$。写 $x_i=2y_i+1$，定义
+$$
+ z_i=\frac{3^{a_i}x_i-3^{b_i}x_{i+t}}2 .
+$$
+若 $Q\mid2^t-3^l$，则 $Qy_{i+t}\equiv3^{\delta_i}Qy_i\bmod Q$，故 $z_i$ 的括号内为整数。又括号内两项都是奇分母、奇分子，差在模 2 下为零，故 $z_i\in\mathbb Z$。
+
+令 $\lambda_i=s_i+a_{i+1}-a_i=s_{i+t}+b_{i+1}-b_i$。等号用 $\delta_{i+1}-\delta_i=s_{i+t}-s_i$。当两位相同，$\lambda_i=s_i$，两位不同时 $a_{i+1}-a_i$ 是 0 或 $s_{i+t}-s_i$，所以 $\lambda_i\in\{0,1\}$。由 $2x_{i+1}=3^{s_i}x_i+1$ 得
+$$
+ 2z_{i+1}=3^{\lambda_i}z_i+\frac{3^{a_{i+1}}-3^{b_{i+1}}}{2}.
+$$
+若 $\delta_i\ge-1$ 对所有 $i$ 成立，最后一项至少为 $-1$。从 $z_i\ge0$ 出发就有 $2z_{i+1}\ge-1$，因 $z_{i+1}$ 整，仍有 $z_{i+1}\ge0$。周期性迫使全列非负或全列严格负。另一方面
+$$
+ \prod_i\frac{3^{a_i}x_i}{3^{b_i}x_{i+t}}=1 .
+$$
+这里用了每个 $x_i$ 严格为正及 $\sum_i\delta_i=0$。故两种可能性中只剩 $z_i=0$ 对所有 $i$ 成立。代回递推即有 $\delta_i=0$，从而 $s_{i+t}=s_i$，违背本原性。若所有 $\delta_i\le1$，对 $-z_i$ 同样论证。于是 (13) 成立。最后 $Q,Q^*\mid D$ 使两个阶都整除 $g$，若有任一真约数是阶，就触发 (13)，得到 (14)。
+
+注意 (13) 只需一个窗口长度的单侧估计，完全不要求 $Q_0=1$。在第 5 节表中的 $g=12,14$ 上，假设 $Q=q$ 时模 $Q$ 的阶分别为 4、2，故仅用 (14) 就足以排除全失察。
+
+## 7　同一整数矩阵上的配对与无穷多个公因子
+
+继续假设 (2)。把所有层 $B_b$ 的指示行及它们在 $\mathbb Z/g$ 上的全部平移排成整矩阵 $W$，加一行全 1。记其有理秩为 $h$，$1\le h\le g$。全 1 已在原行空间中。复 Fourier 变换把平移对角化，故 $h=\deg S$，其中 $S$ 如第 3 节。具体地，某个频率能出现恰当相应的根不是所有 $H_b$ 的公共根。若能出现，投影到该频率是平移的复线性组合，该一维空间就在行空间中。
+
+**统一不等式。** 当 $2h&gt;g$ 时，
+$$
+ \boxed{\qquad (q&#x27;)^{2h-g}\le \frac{g^h}{4^{h-1}},\qquad
+ q&#x27;=\operatorname{lcm}\left(\operatorname{rad}(q),q/(q,g)\right) .\qquad}
+ \tag{15}
+$$
+特别地 $h=g$ 时 $q&#x27;\le g/4^{1-1/g}$。若 $g&gt;1$、$E\le3$ 且 $(Q,g)=1$，则 $h=g$ 足以排除 $Q_1=1&lt;Q$。这是因为此时 (14) 要求 $Q&gt;g$，而全失察会使 $Q=q&#x27;=q$。
+
+**证明。** 对所有相位一同用 (5)，得
+$$
+ W\,\operatorname{diag}(1,r,\ldots,r^{g-1})\,W^{\mathsf t}=0\bmod q&#x27;.
+$$
+两行若都平移，只须把 $m$ 重新编号，利用 $r^g=1\bmod q&#x27;$。取含全 1 的 $h$ 个独立行，选其非零 $h$ 阶子式，再补 $g-h$ 个标准基行得到可逆方阵 $U$，行列式绝对值等于所选子式绝对值。$U\operatorname{diag}(r^m)U^{\mathsf t}$ 左上 $h\times h$ 块的每一项都被 $q&#x27;$ 整除。行列式任意一项至少用到这个块中 $2h-g$ 项，因此 $(q&#x27;)^{2h-g}\mid(\det U)^2$，因对角乘积在模数下可逆。将每个非首指示行减去全 1 行的二分之一，所得实向量长度均为 $\sqrt g/2$。首行长度 $\sqrt g$，补行长 1，Hadamard 界给出 (15)。这里整份 $q&#x27;$ 只用一次配对，没有先取各个素数的平移秩再相加。
+
+### 7.1　素数幂中不能漏掉底素数
+
+若 $g=\ell^n$，$\ell$ 为素数，$n\ge1$，则
+$$
+ \ell\nmid q.
+ \tag{16}
+$$
+只需考虑 $\ell\ge5$。若 $\ell\mid q$，因 $r^g=1\bmod\ell$，有 $r=1\bmod\ell$。由 (5) 对每个层与自身的各平移配对，得
+$$
+ H_b(Z)H_b(Z^{-1})\equiv0
+ \pmod{Z^g-1}\quad\text{在 }\mathbb F_\ell[Z,Z^{-1}]\text{ 中}.
+$$
+$Z^g-1=(Z-1)^g$，倒数代换保持 1 处的零点重数，故 $H_b$ 至少被 $(Z-1)^{\lceil g/2\rceil}$ 整除。特别地 $Z^{g/\ell}-1$ 整除 $H_b$。于是每个模 $g/\ell$ 的余类中属于该层的位置数都是 $\ell$ 的倍数，只能为 0 或 $\ell$。所有层都以 $g/\ell$ 为周期，与本原性冲突。
+
+### 7.2　素数上完全恢复与一批素数幂上的原题排除
+
+若 $E\le3$，$g=\ell^n$ 且
+$$
+ \ell^n\le 4^{\ell-1},
+ \tag{17}
+$$
+则 $Q_1=1&lt;Q$ 不可能。当 $g$ 是素数时更有 $Q_1=Q$。条件 (17) 之外仍有以下略强的数值检验，置 $h_0=g-g/\ell+1$，若
+$$
+ g^{g-h_0}\le 4^{h_0-1}
+ \tag{18}
+$$
+且 $2h_0&gt;g$，则 $q\le g$。在 (18) 下若 $q&gt;1$，任何 $p\mid q$ 的 $r\bmod p$ 都须另检验其阶，不能单由 $q\le g$ 推出所有部分漏检均已排除。
+
+**阶数的区别与结论的精确范围。** 由本原性至少有一个满周期层，其多项式在某个本原 $g$ 次根上非零，因有理系数而在所有这些根上非零。连同常数频率得 $h\ge h_0$。由 (16)，$q&#x27;=q$，故 (15) 给 $q\le g$ 的充分条件为 $g^{g-h}\le4^{h-1}$。由 $g-h_0=g/\ell-1$ 知 (17) 蕴涵 (18)，(18) 又保证该充分条件。
+
+若 $Q_1=1&lt;Q$，此时 $Q=q\le g$ 直接违背 (14)。若 $g$ 是素数且 $p\mid q$，则 $p\ne g$。若 $r=1\bmod p$，由 (5) 每层及所有层的并的大小都被 $p$ 整除，从而 $p\mid g$，矛盾。故 $r\bmod p$ 的阶恰为 $g$，得到 $p\ge g+1$，同样不可能。对于更高次幂的部分失察，这一步只能排除阶为 $g$ 的素数，阶为真约数时仍须保留。
+
+## 8　三种例外都由实际的无穷族达到
+
+第 5 节中的三个公因子值都有 $E=2$ 的真实部分失察。前两只小例 $A=24,32$ 已见前期记录及两块结构与定向搜索第 8 节。下面固定 $g$，让块长增大，并给出 $g=14$ 的第三类。
+
+仍用第 5 节的位掩码，令 $b_m$ 为整数 $B$ 的第 $m$ 位，最低位编号为 0。取 $a\ge2$，按 $m=0,\ldots,g-1$ 拼接 $g$ 个长 $a$ 的块。第 $m$ 个块只有一个 1，位于块内偏移 $b_m$。参数和结果如下。令 $U=2^a,\ L=U-3,\ n=g/2,\ D_\pm=U^n\pm 3^n,\ Z=L D_+$。
+
+|$g$|$B$|块长 $a$|$p$|$r=3/U\bmod p$|$Q$|$Q^*$|$Q_0=Q_1$|
+|---:|---:|---|---:|---:|---|---|---|
+|12|3780|$a\equiv2\bmod4$|5|2|$Z$|$Z/5$|$Z/5$|
+|14|14986|$a\equiv17\bmod20$|5|4|$Z/5$|$Z/5$|$Z/25$|
+|16|60180|$a\equiv2\bmod8$|17|5|$Z$|$Z/17$|$Z/17$|
+
+在这些族中 $A=ag,\ K=g$，正时钟条件成立。各 $b$ 的最小周期是 $g$。字中相邻 1 之间的长度为 $a+b_{m+1}-b_m$，若该间距列有真周期，$b_m$ 沿此平移的差是常数，求和知只能为零。故间距列也无真周期，原二元字本原。长度 $t\ge1$ 的窗口中的 1 至少有 $\lfloor(t-1)/a\rfloor$ 个，至多有 $\lceil(t+1)/a\rceil$ 个，因为每个 1 只从一个倍数右移 0 或 1。若 $t$ 是 $a$ 的倍数，两界相差至多 2，否则至多 1。$t=a$ 时两种变号都出现，重量 0 和 2 都达到，故 $E=2$。
+
+**日分母。** 写 $H(X)=\sum_{m&lt;g} b_m X^m$，$J(X)=\sum_{m&lt;g}X^m$。两截距为
+$$
+ F=3^{g-1}(J(r^{-1})+H(r^{-1})),\quad
+ F^*=2^{a-2}3^{g-1}r^{1-g}(2J(r)-H(r)).
+$$
+后式将 1 的块内偏移改为 $a-1-b_m$ 并倒转块序。因 $b_{m+n}=1-b_m$，$J$ 和 $H$ 都被 $(X^n-1)/(X-1)$ 整除。所以 $D_-/L$ 整除两截距。模 $L$ 时 $r=1$，两个括号均等于 $3n$。$n=6,8$ 时 $L$ 与 $3n$ 互素，$n=7$ 时还用 $2^a\bmod7\in\{1,2,4\}$。故在 $D_-$ 部分两方向的日分母均为 $L$，且 $(L,D_-/L)=1$。
+
+在 $D_+$ 部分 $J(r^{\pm1})$ 均为零，正逆分别只看 $H(r^{-1}),H(r)$。对 $X^n+1$ 的各分圆因子，下面列出 $|\operatorname{Res}(\Phi_d,H)|$，可由第 5.3 节的 norm 函数直接计算。
+
+|$g$|各 $d$ 及绝对结式|
+|---:|---|
+|12|$d=4$ 时为 10，$d=12$ 时为 16|
+|14|$d=2$ 时为 5，$d=14$ 时为 64|
+|16|$d=16$ 时为 $2176=2^7\cdot17$|
+
+因此每一方向在 $D_+$ 上的可约因子都整除所列的 $p$。三行分别有
+$$
+ (H(r),H(r^{-1}))\equiv(0,4),\ (0,0),\ (0,10)\pmod p .
+$$
+表中的 $r$ 恰满足 $r^n=-1\bmod p$。此外 $g=14$ 时 $2^{17}\equiv-3\bmod25$ 且 $2^{20}\equiv1\bmod25$，故 $25\mid D_+$。结合两方向的可约因子、$(D_+,D_-)=1$ 以及 $Q_0=QQ^*/(D,QQ^*)$，得到表中 $Q,Q^*,Q_0$。
+
+**全部一阶读数。** 模 $p$ 时每个日相位 $c_{ma+j}$ 都是 $r^m$ 乘一个关于 $b_m$ 的仿射式，因为块内只有一个 1。任意单标签位都是某个 $b_{m+t}$ 的仿射式，$t$ 可依赖 $j$。写 $h_m=2b_m-1$。对 $m$ 求和时，常数项与 $h_m h_{m+t}$ 项因 $r^n=-1$ 及后半取反而消去。任意平移的一次项之和都是 $2H(r)-J(r)$ 的单位倍数，也为零。由 (1) 得 $p\mid q$。另一方面 $Q_0\mid Q_1$，表中 $Q/Q_0=p$，所以 $Q_0=Q_1$ 且 $q=p$。三个无穷族都有 $Q_0&gt;1$，不构成总和为整数的反例。
+
+## 9　结论边界
+
+**额外交叉检查。** 直接按 $F$、$2F_{i+1}=3^{s_i}F_i+s_iD$ 以及每个单标签的最简分母复算了第 8 节三行，块长依次取 $(2,6,10)$、$(17,37)$、$(2,10,18)$，正逆日分母及正向的 $E,Q_0,Q_1$ 都符合表格。另对 $2\le A\le14$ 的 2,046 个正时钟本原旋转类核验 (13) 及适用时的小 $g$ 结论。以上检查只用来排除代入和方向错误，独立于第 5.3 节的必要枚举。
+
+第 5 节及第 7.2 节对原题的排除没有用总和为整的额外先验。它们分别在小 $g$ 和一批素数幂 $g$ 上处理 $E\le3$ 的字。在证明 $Q_1=Q$ 的子类内，当然也排除了 $Q_0=1&lt;Q_1&lt;Q$。第 8 节的三个例外族只验证部分失察的界确实可达，仍未决定一般的总和整条件能否与部分失察相容。第 4、6 节的正日值递推不受 $E\le3$ 限制，但使用的是整份日分母。全文未依赖未列出的搜索上限，也未经形式化验证。
+
+# AI 交叉核验及新增延伸
+
+沿用窗口重量与整数递推的符号，$E_t=\max_i w(i,t)-\min_i w(i,t)$。本稿的全失察指 $Q_1=1&lt;Q$，部分失察指 $1&lt;Q_1&lt;Q$。正文 §1–8 的证明与短程序通过此次核对。另得两项排除。
+
+* 若 $E\le3$，且 $g=uv$ 是两枚奇素数之积，$13\le u&lt;v&lt;2u$，则全失察不可能。由伯特兰定理，这覆盖无穷多个非素数幂。
+* 若 $E=4$，且只有一种窗口长度的宽度为 4，则全失察不可能，无需限制 $g$。更一般地，若宽度为 4 的各长度互不相邻，两个真实分母上的阶数结论 (14) 仍成立。
+
+这两项都保留了部分失察的可能性。正文 §8 的三族确有部分失察，但其总和分母均大于 1。
+
+## 1　从相位到高度的核对
+
+1. 在模 $q$ 的系数环中，$P_t(1)=P_t&#x27;(1)=P_t(3)=P_t&#x27;(3)=0$ 由求和及平移得到。两首一平方因子互素，因为两中心相差单位。除去单项式后仍被两因子的乘积整除，所以 $E_t\le3$ 时该多项式为零。$E_t=4$ 时仅能断言它是常数倍的 $(X-1)^2(X-3)^2$，这一区别在下文使用。
+2. 在 (6) 内按 $T^t$ 取系数，指数为 $e_{i+t}-e_i$，它和窗口重量逐一对应。模素数时，先分解 $T^A-1$，再逐个不可约因子取截断赋值。若两个最低阶之和小于截断长度，除掉各自公因子后乘积在剩余域的 Laurent 多项式环中仍非零，矛盾。这给出每一对指定高度系数的乘积均为零，包含 $p\mid A$ 的重根情形。
+3. 处理素幂时把 $T$ 换成根 $\chi$，在同一个素理想处使用赋值。此时每个乘积均有足够精度。消去指定余位的单位因子后，$\gamma=\chi^a$ 取遍所有 $g$ 次根，按 $\gamma^{-u}$ 反演只需除以 $g$，得到 (5) 的第二个精度。两步合并为 $q&#x27;$。若 $p\mid g$，不可直接用 $q$ 代替 $q&#x27;$。
+4. $F$ 使用 $H_b(r^{-1})$，$F^*$ 使用 $H_b(r)$。在 $D$ 上由循环求和把两个截距化到相位和，因 $R$ 由分圆因子构成，$R(r^{-1})$ 与 $R(r)$ 只相差单位。故 (7) 同时适用于两个真实分母。由 Bézout 恒等式，第 $d$ 个非零结式至少提供 $\min(v,v_p(\Phi_d(r)))$ 份赋值，合起来不少于 $v$。随后用非平凡频率平方和 $gu-u^2$ 及带权算术几何平均，正文 (8)、(9) 的指数与常数一致。
+5. (10) 的关键是 $u_{j+1,m}-u_{j,m}=b_j-s_{j+ma}$，因而乘子是统一的 $3^{b_j}$。(11) 消去的是实际分母 $Q$。迭代 $A$ 步后 $D v_{j,m}$ 为整数，又 $c v_{j,m}$ 为整数，所以 $(D,c)=1$ 足以恢复整性。零点向前传播，没有零点则符号不变。平移关系把同一符号传到所有列，和为零遂使整列为零。
+
+## 2　第 5、8 节的有限核验及部分失察
+
+无满周期层时，$g=6,10,14,15$ 的两种周期由最小公倍数强制出现。取补后分别选出一处和至多三处，唯一须验的三点情形在模 7 下只有两个仿射等价类，结式为 1、8。$g=12$ 的真周期只可能为 $1,2,3,4,6$。非平凡频率只有阶整除所选周期时能出现，周期内取补后直接计算二、三、四、六次根处的范数，均无 2、3 外的素因子。平凡频率可用同一余位所有层的和，取值得 12。
+
+正文程序按原样执行得到 11 行，另用第 6 节的另一种算法重算绝对结式。对 $2\le g\le17$，取大小至多半数的满周期集合，每个旋转类保留一份。逐档类数如下。
+
+| $g$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 类数 |1|1|2|3|6|9|19|28|62|93|205|315|703|1091|2440|3855|
+| 合格参数行 |0|0|0|0|0|0|0|0|0|0|2|0|1|0|8|0|
+
+共 8,833 类。另一种实现保留全部二点交集，不使用二点阶数预筛。各合格行的掩码、阶、素数、余数、见证集与正文逐项一致。每行又遍历全部非空真子集，验证自配对及与已选层配对之后只剩同一旋转类。检验时可预先要求子集的加权和为零，因为它已包含于自配对的零位移。这里 $p\nmid g$，故结式公因子中的一次幂排除了更高幂。最终排除全失察时必须先用 $Q=q$，才能将模 $p$ 的短见证用于 (12)。
+
+**反例核验。** 正文 §8 的三行均满足 $b_{m+n}=1-b_m$。$J,H$ 的共同因子在 $D_-$ 上消去 $D_-/L$，而 $D_-/L\equiv n3^{n-1}\pmod L$，与 $L$ 互素。在 $D_+$ 上，独立求得三组绝对结式分别为 $(10,16),(5,64),(2176)$。$g=14$ 时 $25\mid D_+$，两个方向各消去一次 5，使 $Q_0=Z/25$。另外两行仅逆向消去一次 $p$，$Q_0=Z/p$。三行的一阶相位和中，常量和二次项由反周期消失，一次项由 $H(r)=J(r)=0\bmod p$ 消失。故 $p\mid q$，又 $Q/Q_0=p$，恰得 $q=p$。直接重建的块长分别为 $(2,6,10,14)$、$(17,37,57,77)$、$(2,10,18,26)$，12 例全部符合 $E=2$、正逆分母及 $Q_0=Q_1$ 的公式。这些代入检查不替代无穷族的证明。
+
+## 3　第 6、7 节的核对
+
+对 $t=ad,l=kd$，若 $Q\mid2^t-3^l$，则 $3^{a_i}x_i-3^{b_i}x_{i+t}$ 分母被消尽，又在模 2 下为零，故除以 2 所得 $z_i$ 确为整数。递推中 $\lambda_i$ 只可能为 0、1。若 $\delta$ 的一侧被 1 限制，整数递推使一个闭半轴向前不变，周期性迫使整列同侧。正实数比值的乘积为 1，故逐项相等。等号再代回迫使真周期。这一步对逆序照样成立，也涵盖 $Q=1$ 的约定。
+
+矩阵 $W$ 的有理秩为出现的复频率总数，因为平移的谱投影给出每一根对应的直线。配对矩阵左上块的每一项都在模 $q&#x27;$ 下消失。行列式的每一排列至少使用 $2h-g$ 个块内元素，且对角权重均为单位，故 $(q&#x27;)^{2h-g}\mid(\det U)^2$。非首指示行减去半个全 1 行，长度变为 $\sqrt g/2$，补行保持单位长，得到 (15)。
+
+素数幂 $g=\ell^n$ 处，若 $\ell\mid q$，则 $r=1\bmod\ell$。自配对使每层至少被 $(Z-1)^{\lceil g/2\rceil}$ 整除，从而被 $Z^{g/\ell}-1$ 整除。折叠后每一系数是 $0$ 至 $\ell$ 之间的 $\ell$ 倍数，强制所有层都有周期 $g/\ell$。这证明 (16)。满周期层在某个本原 $g$ 次根上非零，否则其频率的阶全部整除 $g/\ell$。由共轭得 $h\ge g-g/\ell+1$，代回 (15) 与正文 (17)、(18) 一致。排除全失察时用 $\operatorname{ord}_Q r=g$，排除素数 $g$ 时的部分失察则另用 $\operatorname{ord}_p r=g$。后一结论不能直接推广到高次幂。
+
+## 4　延伸一：两枚相近奇素数之积
+
+**阶数给出的下界。** 若 $g$ 平方自由、$(g,\varphi(g))=1$ 且 $\operatorname{ord}_Q r=g$，则
+$$
+ \operatorname{rad}(Q)\ge g.
+$$
+事实上，将每个 $\ell\mid g$ 的素因子 $\ell$ 分配给一个 $p^e\parallel Q$，要求 $\ell\mid\operatorname{ord}_{p^e}r$。由最小公倍数公式总能选取。若 $p\nmid g$，该处所分到的素因子之积整除 $p-1$。若 $p\mid g$，由互素假设，能分到的只有 $p$ 自身。相乘即证。
+
+故在 $E\le3$ 下，若 $g$ 满足以上算术条件且 $2h&gt;g,\ g^{g-h}&lt;4^{h-1}$，则全失察不可能。否则 (14) 与上式给 $q&#x27;\ge\operatorname{rad}(Q)\ge g$，而 (15) 给 $q&#x27;&lt;g$。
+
+**定理。** 设 $E\le3,\ g=uv$，其中 $13\le u&lt;v&lt;2u$ 为素数，则 $Q_1=1&lt;Q$ 不可能。
+
+首先 $u\nmid v-1$，因为 $v-1$ 为偶数且小于 $2u$，所以 $(g,\varphi(g))=1$。分两种情况。
+
+**有满周期层。** 在 $\mathbb Z/u\times\mathbb Z/v$ 上看它的指示函数。若所有本原 $g$ 次频率均为零，剩下的频率只依赖单个坐标，故指示函数可写成 $f(i)+b(j)$。若 $f$ 有两个不同值，取相应两行。两行的差为非零常数，两行又只取 0、1，故两行都恒定，$b$ 也恒定。反之若 $f$ 恒定，同样只依赖一个坐标。都与满周期矛盾。于是一整个本原共轭类和常数频率出现，$h\ge1+(u-1)(v-1)$。现在
+$$
+ \lg(uv)&lt;\lg(2u^2)&lt;u-1
+ \le\frac{2(u-1)(v-1)}{u+v-2}.
+$$
+第二个严格不等式从 $u=13$ 开始成立，左端随整数 $u$ 每次增加不到 1。这给 $g^{g-h}&lt;4^{h-1}$，且 $2h&gt;g$，由上面的判据得证。
+
+**没有满周期层。** 此时甚至 $q=1$。由最小公倍数必有最小周期分别为 $u,v$ 的两层，且 $S$ 的分圆因子阶只可能为 $1,u,v$。若 $p\mid q$ 又 $p\mid g$，则 $r=1\bmod p$。选择最小周期为 $p$ 的层，一个周期中有 $c$ 项，$0&lt;c&lt;p$。自配对的零位移要求 $p\mid(g/p)c$，矛盾。
+
+若 $p\mid q,\ p\nmid g$，则由 (7) 得 $r\bmod p$ 的阶为 $1,u,v$ 之一。阶 1 会由全 1 行的自配对给 $p\mid g$。若阶为 $w\in\{u,v\}$，取周期 $w$ 的层，配对在长度 $w$ 上重复 $g/w$ 次，因而可除去这一单位。截到一个周期的非恒定指示行之平移在有理数上张满 $w$ 维，因为 $w$ 是素数且其多项式既不在 1 消失也不被 $\Phi_w$ 整除。全 1 行可由平移有理张成，与所有行的模 $p$ 配对由原来的全 1 行直接给出。在这 $w$ 个坐标上重复 (15) 的行列式证明，得到 $p^w\le w^w/4^{w-1}$，而 $w\mid p-1$，矛盾。定理得证。
+
+## 5　延伸二：孤立的宽度 4
+
+**加强的单侧条件。** 沿用正文 §6 的 $\delta_i,z_i,\lambda_i$。若所有 $\delta_i\le2$ 且没有连续两个 $\delta_i=2$，则 $Q\nmid2^t-3^l$。将上界与正极值换成下界 $-2$ 和负极值也成立。
+
+反设整除成立。由正文 §6 的整数递推，从 $z_i\le0$ 出发，若 $\delta_{i+1}\le1$ 则 $2z_{i+1}\le1$，故 $z_{i+1}\le0$。若 $\delta_{i+1}=2$，则相邻差不超过 1 和孤立性给 $\delta_i=\delta_{i+2}=1$。此时 $\lambda_i=1$，故
+$$
+ 2z_{i+1}=3z_i+4.
+$$
+所以 $z_i$ 偶，若严格负则右边至多 $-2$。若 $z_i=0$ 则 $z_{i+1}=2$，但下一步 $2z_{i+2}=3^{\lambda_{i+1}}2+1$ 为奇数，矛盾。于是非正半轴向前不变。正日值乘积与本原性给出和正文相同的矛盾。另一侧对 $-z$ 验证。
+
+若 $E\le4$ 而 (14) 失败，由 (13) 存在 $t=ad$ 使 $\max\delta_i=2,\ \min\delta_i=-2$，且上述加强迫使连续两个起点达到最大值。两窗口等重给 $s_i=s_{i+t}$。该位为 0 时，删去首位保留最大重量，最小重量窗口缩短后重量不增，所以 $E_{t-1}\ge4$。该位为 1 时，最大重量窗口向右增加 1，最小重量窗口扩展后增加至多 1，所以 $E_{t+1}\ge4$。逆序不改变各 $E_t$。故若宽度为 4 的各长度互不相邻，(14) 成立。
+
+**定理。** 若 $E=4$ 且恰有一个 $t$ 满足 $E_t=4$，则 $Q_1=1&lt;Q$ 不可能。
+
+由 $E_t=E_{A-t}$ 得 $t=A/2$。对任意最大重量起点 $i$ 和最小重量起点 $j$，令 $d=j-i\bmod A$ 取正代表。沿同一个长 $d+t$ 窗口作两种切分，得到
+$$
+ w(i,d)-w(i+t,d)=w(i,t)-w(j,t)=4 .
+$$
+于是 $E_d=4$，故 $d=t$。固定任一端即知另一端唯一，所以最大、最小重量各有唯一的窗口，且起点相距 $t$。两者互补，故 $K$ 偶，写 $l=K/2$，则最大、最小重量为 $l+2,l-2$。
+
+由正文 §1 的两个二重根，反设 $Q_1=1&lt;Q$ 时在模 $q=Q$ 下有
+$$
+ P_t(X)=c_i X^{l-2}(X-1)^2(X-3)^2 .
+$$
+比较最低系数得 $c_{i+t}=9c_i$。由相位又有 $c_{i+t}=3^{l+2}2^{-t}c_i$。$c_i$ 为单位，故 $Q\mid2^t-3^l$。但 $g$ 为偶数，$t=a(g/2),l=k(g/2)$，违反刚证的阶数结论。此处用 $Q=q$ 至关重要，不能据此排除部分失察。
+
+该条件确有任意大的字长。例如 $A=2t,\ t\ge4$，只在 $0,1,2,t-1$ 置 1。四个 1 的最短覆盖窗口为唯一的前半圈，长 $t$，后半圈全为零。较短窗口至多有三个 1，较长窗口用互补长度处理。前半圈的唯一性也保证字本原。
+
+## 6　AI 交叉核验程序
+
+使用 Python 3.11 标准库，保留断言。结式的计算采取与正文不同的途径。对交集 $C$ 在整数环 $\mathbb Z[X]/(X^o-1)$ 中乘出
+$$
+ \prod_{u\in(\mathbb Z/o)^\times}\sum_{i\in C} X^{iu}.
+$$
+代入任一本原 $o$ 次根均得同一个整数范数。将所有这样的代入相加再除以 $\varphi(o)$，各幂的迹由全体单位根幂和减去真约数阶的幂和得到。算法只做整数运算。
+
+
+~~~python
+from math import gcd
+from functools import cache
+from itertools import combinations
+@cache
+def unit(n):return tuple(i for i in range(1,n+1) if gcd(i,n)==1)
+@cache
+def ram(o,j):return (o if not j%o else 0)-sum(ram(d,j) for d in range(1,o) if not o%d)
+@cache
+def norm(o,C):
+ v=[1]+[0]*(o-1)
+ for u in unit(o):
+  w=[0]*o
+  for j,t in enumerate(v):
+   for i in C:w[(j+i*u)%o]+=t
+  v=w
+ a,b=divmod(sum(x*ram(o,j) for j,x in enumerate(v)),len(unit(o)))
+ assert not b
+ return abs(a)
+def rot(B,g):
+ return {frozenset((j+i)%g for j in B) for i in range(g)}
+def code(B):return sum(2**i for i in B)
+for g in range(2,18):
+ count=0; raw=[]
+ seen=set()
+ for k in range(1,g//2+1):
+  for c in combinations(range(g),k):
+   B=frozenset(c)
+   if B in seen:continue
+   R=rot(B,g)
+   seen.update(R)
+   if len(R)!=g:continue
+   count+=1
+   B=max(R,key=code)
+   C=sorted({B&amp;X for X in R if B&amp;X},key=len)
+   if len(C[0])==1:continue
+   for o in range(1,g+1):
+    if g%o:continue
+    z=0
+    for T in C:
+     z=gcd(z,norm(o,T))
+     if z==1:break
+    assert z
+    while not z%2:z//=2
+    while not z%3:z//=3
+    if z==1:continue
+    assert z in (5,17)
+    p=z
+    for r in range(1,p):
+     if next(i for i in range(1,p) if pow(r,i,p)==1)!=o:continue
+     weights=[pow(r,i,p) for i in range(g)]
+     def ok(T):return sum(weights[i] for i in T)%p==0
+     if not all(map(ok,C)):continue
+     assert (B|{(i+g//2)%g for i in B})==set(range(g))
+     def wit(I):
+      return ok(I) and max(abs(2*len(B&amp;V)-len(I)) for V in rot(I,g))==2
+     I=next(I for s in [2,4] for I in combinations(range(g),s) if wit(I))
+     raw.append((code(B),o,p,r,I))
+     for j in range(1,g):
+      for subset in combinations(range(g),j):
+       V=frozenset(subset)
+       if ok(V) and all(ok(V&amp;X) for X in R) and all(ok(V&amp;X) for X in rot(V,g)):
+        assert V in R
+ print(g,count,sorted(raw))
+for g,B,p,base,step in [(12,3780,5,2,4),(14,14986,5,17,20),(16,60180,17,2,8)]:
+ n=g//2
+ print(g,[(o,norm(o,frozenset(i for i in range(g) if B&gt;&gt;i&amp;1))) for o in range(1,g+1) if g%o==0 and n%o])
+ for a in range(base,base+4*step,step):
+  w=[int(((B&gt;&gt;m)&amp;1)==j) for m in range(g) for j in range(a)]
+  N=len(w)
+  D=2**N-3**g
+  def orbit(w):
+   x=sum(2**j*3**sum(w[j+1:]) for j,s in enumerate(w) if s)
+   xs=[]
+   for t in w:xs.append(x);x=(3**t*x+t*D)//2
+   assert len(set(xs))==N and x==xs[0]
+   return xs
+  X=orbit(w); Y=orbit(w[::-1])
+  Q=D//gcd(D,X[0]);Qr=D//gcd(D,Y[0]);Q0=D//gcd(D,sum(X))
+  odd=[i for i,b in enumerate(w) if b]
+  Q1=D//gcd(D,sum(X),*(sum(X[i-t] for i in odd) for t in range(N)))
+  Z=(2**a-3)*(2**(a*n)+3**n)
+  assert (Q,Qr,Q0,Q1)==((Z//5 if g==14 else Z), Z//p, Z//(25 if g==14 else p), Q0)
+  pre=[0]
+  for b in w+w:pre.append(pre[-1]+b)
+  E=0
+  for t in range(1,N):
+   vals=[pre[i+t]-pre[i] for i in range(N)]
+   E=max(E,max(vals)-min(vals))
+  assert E==2
+ print(g,&#x27;directly checked&#x27;)
+~~~</p>
+<h2>Limitations</h2><p class="plain">一般完全失察未排除。三组无限族的总和分母均大于1；孤立宽度4结论未排除部分失察。有限检验只针对指定层数，短字及无穷族代入仅作反测。</p>
+<h2>Evidence</h2><p class="plain">finite</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominators · exact enumeration · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-complementary-half-rank/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-complementary-half-rank/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-block-tag-rigidity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-block-tag-rigidity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:43:29Z">2026-12-28T00:43:29Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>15bc96a15f037fcdfa5e9abeaf4fc9203bb18994e7e7f4c3a6ee334363e5111a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
