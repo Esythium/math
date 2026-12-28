@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same-difference multiplicities, real-trajectory Fourier bounds and drawdown thresholds · Esythium</title>
+<meta name="description" content="Current 在任一假想逃逸轨道上，若 $\limsup x_j/m_j&lt;6.25$，则 $\limsup\log m_j/\log j\ge2000/999&gt;2$，仅需收敛分母。原细界借 Wu–Wang 的 $\|np\|\gg n^{-4.12}$ 推至6.35；相位整段傅里叶法、同差配对球交叠再不用此无理性度，得到五档 $(R…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Same-difference multiplicities, real-trajectory Fourier bounds and drawdown thresholds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:51:43Z">2026-12-28T00:51:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在任一假想逃逸轨道上，若 $\limsup x_j/m_j&lt;6.25$，则 $\limsup\log m_j/\log j\ge2000/999&gt;2$，仅需收敛分母。原细界借 Wu–Wang 的 $\|np\|\gg n^{-4.12}$ 推至6.35；相位整段傅里叶法、同差配对球交叠再不用此无理性度，得到五档 $(R_0,u)=(6,.44),(6.1,.454),(6.25,.478),(6.35,.493),(6.4,.4999)$ 的增长下界 $1/u$。在二次高度上界下分别得到指定前缀子列上的回撤频率，阈值6.35时窗口 $N^{.857}$、阈值6.4时 $N^{.858}$，例外起日数至多 $N^{.9998+o(1)}$。</p>
+<h2>Assumptions</h2><p class="plain">真实正整数快捷轨，假设逃逸仅用于全轨结论；同一固定窄带内的有限段计数需要明确区分是否要求互异。采用收敛分母的分离性质，原细界另调用 Wu–Wang 2014 的线性形式估计。五档整段增强仅用收敛分母基本性质。</p>
+<h2>Basis and argument</h2><p class="plain">研究任一假设的正整数快捷 Collatz 逃逸轨道，$T(x)=x/2$（偶）或 $(3x+1)/2$（奇），$x_j=T^j(x_0)$，$m_j=\min_{k\ge j}x_k$。记 $\lg=\log_2,p=\log_3 2,b=1-p,a=1/p=\lg 3$；q 为 p 的收敛分母。有限轨段的互异性由所述假设或直接指定。所有渐近结论针对指定收敛分母子列、相应前缀或子窗，不随机化轨道。
+
+## 1　主要结论
+
+在任一假想的正整数逃逸轨道上，设 $m_j=\min_{k\ge j}x_k$。则
+\[
+ \boxed{\quad
+ \limsup_{j\to\infty}x_j/m_j&lt;6.25
+ \quad\Longrightarrow\quad
+ \limsup_{j\to\infty}\frac{\log m_j}{\log j}
+ \ \ge\ \frac{2000}{999}&gt;2 .
+ \quad}                                                     \tag{1}
+\]
+所以若 $x_j\le j^{2+o(1)}$，则对每个 $R&lt;6.25$，任意晚都有 $i&lt;j$ 使 $x_i&gt;R x_j$。若存在不减标尺 $H_j\le j^{2+o(1)}$，则不可能最终有 $H_j\le x_j\le R H_j$。整数互异来自逃逸，有限段的停留上界只需要该段互异。
+
+前稿的差表法在 $6$ 处遇到真实的合并。分别起于 $18+32n,19+32n$ 的两段真轨，可以在宽度比从上方趋于 $6$ 的带内合并，故某些反向整数差有多种合法延拓。这里保留大重数差的提取，改用**同一条真轨上的相位排列**给出矛盾。具体地，若两个日期的整数值相差 $d$，则两个对数相位落在一条曲线附近。曲率与 $|d|/H$ 同阶。把轨道切成小块可控制真实仿射修正，按两个相位变量同时做傅里叶展开，可利用收敛分母控制真轨在曲线附近的日期对数。这样无须沿长窗口反向传播同差。
+
+这也说明与《一条真实轨道上同时移动的窗口》《真轨上的二进高位与右端读数》的关系。此处用到了相同的慢变对数修正，但等分布对象是一对同差日期。局部奇偶字给出三进剩余，另一半论证限制这些剩余在真轨上的排列。式 (1) 没有假设商位独立或对数比有特定的无理性度。
+
+第 6 节在前稿已有的 Wu–Wang 估计下把回撤下界进一步提高到 $6.35$。第 7 节处理任意有界回撤，甚至允许次幂回撤。它给出实际 $R_t$ 直接取模的碰撞上界和固定阶熵率下界。例如二次高度上界且回撤有界时，沿指定前缀子列，$R_t\bmod 9$ 每奇日的熵率至少为 $.37870$ 位。此结论没有使用 Wu–Wang 估计。
+
+## 2　统一尺度与三进差
+
+以下固定十进制有理常数
+\[
+ u=.4995,\qquad v=.928,\qquad \beta=.4275,\qquad
+ f=.5377,\qquad g=.941 .
+\]
+我们将构造一列只依赖 $p$ 的 $X\to\infty$，在
+\[
+ X^v\le H\le X,\qquad h=\log_X H,\qquad R_0=6.25
+\]
+上同时排除长 $N=\lceil X^u\rceil$ 的互异真轨段全部位于 $[H,R_0 H]$。先说明这样的段必须提供什么样的整数差。
+
+### 2.1　时刻表
+
+取 $N$ 个日期的后半部作候选末日。以 $\log_3(x/H)$ 落入同一小区间 $[\alpha,\alpha+\epsilon]$ 保留正比例，$\epsilon$ 固定而充分小。可用有限多个等长小区间覆盖相位全域，选取端点时避开可数个禁值，使下文的 $z_i$ 对所有整数 $i$ 均不恰等于 $0,p,\delta$。每个保留位置记作第 $0$ 日。对长度 $\lg H+O(1)$ 的历史，取 $s_i=-\#1[i,0)$，其中 $1$ 表示奇步。逐步相乘得到
+\[
+ pi-\alpha-\epsilon\le s_i\le pi-\alpha-\epsilon+1+\delta,\qquad
+ \delta=p+\tau,\quad \tau=\log_3(R_0/6)+2\epsilon .
+\]
+这里的 $pi$ 表示 $p$ 乘 $i$。误差来自过去奇步的 $\log_3(1+1/(3x_i))$，其和 $O((\log H)/H)&lt;\epsilon$。置
+\[
+ L_i=\lceil pi-\alpha-\epsilon\rceil,\qquad
+ z_i=L_i-(pi-\alpha-\epsilon)\in[0,1).
+\]
+则 $z_{i+1}=\{z_i+b\}$。当 $z_i&gt;\delta$ 时 $s_i=L_i$，称为确定日。其余日只可取 $L_i,L_i+1$。
+
+先以 $p$ 为阈值画出所有 $z_i&gt;p$ 的日期。相邻两日之间的长度为 $2$ 或 $3$。事实上从 $z_i&gt;p$ 出发，第 1 步到 $[0,b)$，第 2 步在 $(b,2b)$，若仍低于 $p$，第 3 步必超过 $p$。长度 $2$ 的频率为 $2b-p$，长度 $3$ 为 $p-b$，均按全部快捷日计。现删掉 $z_i\in(p,p+\tau]$ 的日期。这里 $0&lt;\tau&lt;2b-p$，每个删日之前的间隔为 $2$，之后的间隔为 $3$，删日不会相邻。故合成长度为 $5$ 的行。各行的允许字和行截距如下，截距定义为 $2^\ell x_{\rm 右}=3^k x_{\rm 左}+B$，$k$ 是该行总奇步数。
+
+| 长度 $\ell$ | $k$ | $B$ 的可能值 | $B$ 的个数 | 有符号差个数上界 | 行频率 |
+|---:|---:|---|---:|---:|---:|
+| 2 | 1 | 1, 2 | 2 | 3 | $2b-p-\tau$ |
+| 3 | 2 | 5, 7, 10 | 3 | 7 | $p-b-\tau$ |
+| 5 | 3 | 58, 46, 38, 49, 37, 29, 31, 23 | 8 | 41 | $\tau$ |
+
+长度 $2,3$ 的字依次为 $01,10$ 和 $011,101,110$。长度 $5$ 的基准字为 $01011$，把内部 $s_i-L_i$ 写作 $e_1,e_2,e_3,e_4\in\{0,1\}$，两端补零。要求每步仍是 $0,1$，等价于 $e_1\ge e_2,\ e_3\ge e_2,\ e_3\ge e_4$。八组选择给出表中八个截距。相减得到至多 $41$ 个不同整数差。不要求这些差模 $27$ 仍相异。
+
+由无理旋转关于起点一致的等分布，任意两端确定的长 $m$ 窗中各行数等于其频率乘 $m$ 加 $o(m)$。所有过去字种数和所有行差表种数分别至多 $2^{fm+o(m)}$ 和 $2^{gm+o(m)}$。这是因为
+\[
+ \begin{aligned}
+  (2b-p)+a(p-b)+(2-a)\tau &amp;&lt;.5377,\\
+  a(2b-p)+(\lg7)(p-b)+\lg(41/21)\tau &amp;&lt;.941 .
+ \end{aligned}
+\]
+在 $\epsilon=0$ 处两左端约 $.53767011,.94092355$，所以可固定充分小的正 $\epsilon$。以上误差关于 $H$、末日和小区间一致。两端确定时的奇步总数为 $pm+O(1)$。
+
+### 2.2　大重数的差
+
+先把末日共同向左挪至最近的确定日，至多 $4$ 天。所有末值仍然互异。只看最近 $v\lg X+O(1)$ 天，长度可向上调整到首日确定，所有末日作完全一致的调整。相同字意味着这些末值模 $3^{p v\lg X+O(1)}$ 相同。因 $fv&lt;u$，Cauchy 不等式按相同字配对并去掉对角后，至少有 $X^{2u-fv-o(1)}$ 对互异末日。每对的绝对差至少是常数乘 $X^v$。
+
+共同向左补足长度 $\lg H+O(1)$，常数足够大，使总奇步数 $k$ 满足 $3^k&gt;2R_0 H$，并使首日确定。最近部分的行差表全零，因此所有这些配对只产生至多 $X^{g(h-v)+o(1)}$ 个不同的整数差。事实上行差表给出全窗截距差，因 $2$ 在模 $3^k$ 下可逆，便确定末差模 $3^k$，由范围唯一确定整数。若补入长度有界，同一估计仍成立。综上，必存在一个 $d&gt;0$，满足
+\[
+ X^v\ll d\le R_0 H,\qquad
+ \#\{(i,j)\in[0,N)^2:x_i-x_j=d\}
+ \ \ge\ X^{2u-B(h)-o(1)},\qquad
+ B(h)=fv+g(h-v).                                          \tag{2}
+\]
+以下始终在原来同一条长 $N$ 的整数轨段上计算重数。
+
+## 3　直接按真实旋转角计数
+
+取 $p$ 的一个连分数收敛分母 $q$。把同一轨段切成若干长度至多 $L$ 的相邻块，$L\le q$，令 $P=H/L\ge q$，$D=d/H$。以下估计同样适用于别的固定带宽。由真实乘积公式，在开始日为 $t$ 的块内，每个偏移 $0\le i&lt;L$ 满足
+\[
+ y_{t+i}=\log_3(x_{t+i}/H)=y_t+m_i+z_i+O(P^{-1}),\qquad z_i=\{-ip\}.\tag{3}
+\]
+记 $e(x)=\exp(2\pi\mathrm i x)$，$\widehat\phi(y)=\int\phi(x)e(-xy)\,dx$，$\|x\|$ 为到最近整数的距离。因 $y_{t+i},y_t$ 有界，只有有界多种整数平移 $m_i$。固定两个块与各自的整数平移，令 $c_1,c_2$ 是 $y_t+m_i$ 在两块中对应的常数项。第一块取较小整数，第二块取较大整数。同差要求
+\[
+ |F(z_i)-z_j|\le C/P,\qquad
+ F(z)=\log_3(3^{c_1+z}+D)-c_2,\qquad
+ F&#x27;&#x27;(z)=\frac{(\log 3)D3^{c_1+z}}{(3^{c_1+z}+D)^2}.
+\]
+在任意固定紧区间上 $F&#x27;&#x27;\asymp D$。取光滑非负紧支撑函数 $\psi$ 在 $[0,1]$ 上至少为 $1$，再取 $\phi$ 在 $[-C,C]$ 上至少为 $1$，亦光滑非负紧支撑。对每对块，放宽为所有块内偏移，不再要求 $m_i$ 恰好取预先指定值，相应日期对数不超过
+\[
+ \sum_{i,j}\sum_{a,b\in\mathbb Z}
+ \psi(-ip+a)\ \phi\big(P(F(-ip+a)+jp-b)\big).
+\]
+内和为光滑二元周期函数，在 $(-ip,-jp)$ 处取值。其频率 $(m,n)$ 的系数为
+\[
+ P^{-1}\widehat\phi(-n/P)\int\psi(z)e(-mz-nF(z))\,dz.
+\]
+写 $S(k)=\min(L,1/\|kp\|)$，$S(0)=L$。对整数 $i,j$ 的两次几何求和各自至多为常数乘 $S(m),S(n)$。任意长度 $U\ge1$ 的整数区间都有
+\[
+ \sum S(k)\ll(U+q)\log(2q).                                               \tag{4}
+\]
+事实上每 $q$ 个相邻指标的相位彼此相距至少 $1/(2q)$，且 $L\le q$，分成这样的组即可。稍后为改进常数，若另有 $\|np\|\gg n^{-4.12}$，则对参数 $X^\theta\le q$，同一间距求和还给出
+\[
+ \sum_{1\le |k|\le X^\theta}S(k)\ll X^{4.12\theta}\log X.                   \tag{5}
+\]
+
+$n=0$ 的全部贡献为 $O(L^2/P)$，这里利用 $\widehat\psi(m)$ 快速衰减。对 $n\ne0$ 令 $Y=1+|n|D$，有
+\[
+ \sum_m S(m)\left|\int\psi(z)e(-mz-nF(z))\,dz\right|
+ \ll (\log X)\left(\sqrt{Y}+\frac q{\sqrt Y}\right).                         \tag{6}
+\]
+理由如下。在 $\psi$ 的支撑上 $F&#x27;(z)-1=O(D)$，$F&#x27;&#x27;(z)\asymp D$，其余各固定高阶导数也为 $O(D)$。若 $|m+n|\ll Y$，积分为 $O(Y^{-1/2})$。当 $|n|D\ge1$，删去绝对一阶导不超过 $\sqrt{|n|D}$ 的区间，区间长度 $O(1/\sqrt{|n|D})$，余下两侧直接分部积分即可。$|n|D&lt;1$ 时用平凡界。对 $|m+n|$ 大于足够大常数乘 $Y$ 的项，一阶导绝对值与 $|m+n|$ 同阶，反复分部积分得 $O((1+|m+n|)^{-3})$。两部分分别用 (4) 直接相加或按二倍区间相加得到 (6)。
+
+将非零 $n$ 按 $U\le |n|&lt;2U$ 分组，$U=1,2,4,\ldots$。由 (4)、(6) 及 $\widehat\phi$ 快速衰减，每组至多贡献
+\[
+ \ll \frac{\log^2 X}{P}(1+U/P)^{-3}(U+q)
+ \left(\sqrt{1+UD}+\frac{q}{\sqrt{1+UD}}\right).
+\]
+对 $U\ge q$ 求和，至多是 $X^{o(1)}(\sqrt P+q/\sqrt{PD})$。对 $U&lt;q$，首个根式的总贡献也至多是 $X^{o(1)}\sqrt P$。第二个根式一律用 $q$ 代替给出 $X^{o(1)}q^2/P$。若有 (5)，可用更精细的估计。在 $|n|\le X^\theta$ 时用 (5)，其余用 $\sqrt{1+|n|D}\ge\sqrt{X^\theta D}$。因此每个块对贡献至多
+\[
+ X^{o(1)}\left(
+ \frac{L^2}P+\sqrt P+\frac q{\sqrt{PD}}+
+ \frac{q^2}P\min\left(1,\frac{X^{4.12\theta}}q+
+                            \frac1{\sqrt{X^\theta D}}\right)\right).        \tag{7}
+\]
+若二倍区间跨过 $X^\theta$ 则切为两部分。全式在各高度和允许的 $D$ 上一致。只用括号中粗界 $1$ 时，完全不需要 (5)。这里假定 $P,q$ 至多为 $X$ 的固定幂次，以下各次应用都满足这一点。
+
+
+## 4　对比同差的上下界
+
+令 $q$ 沿任意趋于无穷的收敛分母，取 $X=q^{1/\beta}$。用 (7) 的粗界 $1$，取 $L=q$，则 $P=H/q\ge q$。代入 (2) 所给的 $D=d/H\gg X^{v-h}$，每个块对中该正差的重数至多
+\[
+ X^{o(1)}\left(X^{3\beta-h}+X^{(h-\beta)/2}+X^{(3\beta-v)/2}\right).
+\]
+总块对数为 $O((N/L)^2)$。所以全段内的重数至多为 $X^{2u-C(h)+o(1)}$，其中
+\[
+ C(h)=\min\{C_1(h),C_2(h),C_3(h)\},\qquad
+ C_1=h-\beta,\quad C_2=\tfrac52\beta-\tfrac12h,\quad C_3=\tfrac12(\beta+v).
+\]
+在 $v\le h\le1$ 上，$C_1-B$ 在 $v$ 取最小，另两差在 $1$ 取最小。直接代入
+\[
+ u-fv=.0005144,\quad
+ C_1(v)-B(v)=.0015144,\quad
+ C_2(1)-B(1)=.0020124,\quad
+ C_3(1)-B(1)&gt;.11 .
+\]
+这与 (2) 相矛盾。故沿已选取的 $X$，任何 $X^v\le H\le X$ 的带内，互异真轨的连续停留都少于 $\lceil X^u\rceil$ 天。
+
+## 5　整条轨道
+
+若 $H&lt;X^v$，只需第 2 节的原始字数估计。在长度 $\lg H+O(1)$ 的窗中，相同过去字的末值模 $3^k$ 相同，常数足够大即在带内唯一。每个相位分组中共同向左平移末值后仍互异。因此任一连续停留长度
+\[
+ \ll \log(2H)+H^{f+o(1)} .
+\]
+取足够小的固定余量 $\eta&gt;0$ 使 $v(f+\eta)&lt;u$，这一界在所有小箱中均为 $O(X^u)$，有界 $H$ 直接用整数互异。
+
+最后若 $\limsup x_j/m_j&lt;6.25$，取 $D_0&lt;6.25$ 使充分晚 $x_j\le D_0m_j$。对 $m_j$ 用比值 $6.25/D_0&gt;1$ 的几何箱分割。每箱的日期连续，箱左端点 $H$ 对应的真轨全部在 $[H,6.25 H]$ 内。因此沿上述无穷多个 $X$，满足 $m_j&lt;X$ 的全部日数为 $O(X^u\log X)$。在首次 $m_j\ge X$ 时读取增长指数，即得 (1)。$\square$
+
+**边界。** 这里选取了分母子列，结论是上极限。没有据此推出下极限，也没有覆盖任意固定回撤带。对回撤严格小于 $6$ 的情形，前稿给出的上极限 $250/121$ 仍然更强。
+
+
+## 6　再提高到 6.35
+
+这一节给出更强的推论，额外使用前稿中的对数线性形式输入
+\[
+ \|np\|\gg n^{-4.12}.                                                       \tag{8}
+\]
+按前稿已核的 Wu–Wang 定理 1，对 $n\log2-\lfloor np\rceil\log3$ 套用其估计即得。这里不需要更近的指数改进。方法的变化有两处。提取同差时可以让早期字在少量表行上有差别，依靠球的交叠数找到更大的重数。计数时在较小的高度箱中用 (5) 处理少数低频，允许选择比 $q$ 更短的块。
+
+**定理 2。** 在 (8) 的输入下，
+\[
+ \boxed{\quad
+ \limsup_{j\to\infty} x_j/m_j &lt; 6.35
+ \quad\Longrightarrow\quad
+ \limsup_{j\to\infty}\frac{\log m_j}{\log j}\ \ge\ \frac{10000}{4999}&gt;2 .
+ \quad}                                                                    \tag{9}
+\]
+尤其是 $x_j\le j^{2+o(1)}$ 的正整数逃逸要求 $\limsup x_j/m_j\ge6.35$。
+
+本节重设
+\[
+ R_0=6.35,\quad u=.4999,\quad v=.918,\quad f=.5437,\quad g=.955,\quad
+ \gamma=.428,\quad \theta=.092 .
+\]
+以任意趋于无穷的收敛分母 $q$ 令 $X=q^{1/\gamma}$。仍取 $H=X^h$，$v\le h\le1$，假设一段 $N=\lceil X^u\rceil$ 天的互异轨道全部在 $[H,R_0H]$。第 2.1 节完全适用，将 $R_0$ 改为 $6.35$ 后，$\epsilon=0$ 处的字和行差表两个指数为 $.54366680\ldots$、$.95486979\ldots$，都严格小于本节的 $f,g$。下文仍固定充分小的正 $\epsilon$。
+
+### 6.1　同差的下界
+
+对于 $v\le h\le.97$，沿用第 2.2 节即可。存在一个正差 $d$，使
+\[
+ d\gg X^v,\qquad \text{重数}\ \ge X^{2u-B(h)-o(1)},\quad
+ B(h)=fv+g(h-v).                                                           \tag{10}
+\]
+
+对于 $.97\le h\le1$，把每个末日配上长 $\lg H+O(1)$ 的过去字，首尾均确定，$3^k&gt;2R_0H$。将每个表行视为一个字母，字母表大小 $k_i$ 依次为 $2,3,8$，这里只在下标 $i=1,2,3$ 处区分行类型。所有可能的形式字是一个乘积集 $\Omega$，$|\Omega|\le X^{fh+o(1)}$。所取末值对应 $\Omega$ 内互异的字，构成子集 $E$，$|E|\gg X^u$。
+
+只允许在最早 $.26\lg H+O(1)$ 天内交换字母，分界调整到确定日。令 $a_i$ 为第 $i$ 类可交换行的个数。它等于 $.26h n_i\lg X+o(\lg X)$，其中
+\[
+ n_1=2b-p-\tau,\qquad n_2=p-b-\tau,\qquad n_3=\tau,\qquad
+ \tau=\log_3(6.35/6)+2\epsilon .
+\]
+给定 $0&lt;r_i&lt;1$，对每个字 $x$ 定义集合 $\mathcal B(x)$，其中的字在各类可交换行中恰改动 $\lfloor r_i a_i\rfloor$ 个字母，其余位置不变。其大小 $V$ 与中心无关。设 $H_2$ 为二元熵函数，则
+\[
+ \begin{aligned}
+ \log_X V
+ &amp;=.26h\sum_i n_i[H_2(r_i)+r_i\lg(k_i-1)]+o(1)=V_0(h)+o(1),\\
+ B(h)&amp;= fh+.52h\sum_i n_i r_i\lg k_i .
+ \end{aligned}                                                            \tag{11}
+\]
+首式直接由二项式系数得到。下面选取 $r_i$ 使 $V_0(h)&gt;fh-u$。于是
+\[
+ \sum_{\substack{x,y\in E\\ x\ne y}}|\mathcal B(x)\cap\mathcal B(y)|
+ \ \ge\ |E|^2 V^2/|\Omega|-|E|V
+ \ \gg\ |E|^2 V^2/|\Omega|.
+\]
+
+两字的**相异位置及各位置的有序字母对**称为本段的记录。记录确定全部行截距差，因此对于真实字对，按第 2.2 节确定整数差。固定一份非空记录，真实字对数至多是某个非零整数差的重数。交叠量 $|\mathcal B(x)\cap\mathcal B(y)|$ 只取决于相异位置集合 $S$，记为 $J(S)$，因为每个位置可独立置换字母。若 $J(S)&gt;0$，第 $i$ 类相异位置数 $s_i\le 2r_i a_i$。对任意固定的 $x\in\Omega$，有
+\[
+ \sum_S J(S)\prod_i(k_i-1)^{s_i}
+ =\sum_{y\in\Omega}|\mathcal B(x)\cap\mathcal B(y)|=V^2 .
+\]
+最后的等式也使用了邻接关系的对称性。计入所有记录，每个 $S$ 需再乘 $\prod_i k_i^{s_i}\le X^{B(h)-fh+o(1)}$。所以全部记录的交叠量之和至多为 $V^2 X^{B(h)-fh+o(1)}$，与前述下界比较可得某一非零差的重数至少为 $X^{2u-B(h)-o(1)}$。最近 $.74\lg H+O(1)$ 天完全相同，故
+\[
+ d\gg X^{.74h}                                                             \tag{12}
+\]
+成立，必要时交换两字使差为正。
+
+具体参数只需两个端点。令每个 $h r_i$ 在下表的两端点间作线性插值。后两列给出 $\epsilon=0$ 时的近似值。
+
+| $h$ | $r_1$ | $r_2$ | $r_3$ | $V_0(h)-(fh-u)$ | $B(h)$ |
+|---:|---:|---:|---:|---:|---:|
+| .97 | .1006 | .0585 | .0097 | .000642 | .540801 |
+| 1 | .1424 | .1041 | .0311 | .000622 | .568360 |
+
+由二元熵的凹性，$hH_2(r_i)$ 关于 $h$ 凹，故 $V_0(h)-(fh-u)$ 在整个区间有统一的正裕量。$B(h)$ 是仿射函数。这两个事实在 $\epsilon$ 充分小时都保留。
+
+### 6.2　比较
+
+只需证明 (7) 比 $L^2 X^{-B(h)}$ 小一个固定幂次，因为总块对数 $O((N/L)^2)$。
+
+当 $.97\le h\le1$，取 $L=q$，用 (7) 中的粗界 $1$ 和 (12)。所需不等式为
+\[
+ B(h)&lt;\min\left\{h-\gamma,\quad\tfrac52\gamma-\tfrac h2,\quad
+                       \tfrac12(\gamma+.74h)\right\}.
+\]
+两端点分别代入第 6.1 节的 $B(h)$ 即得，最小裕量超过 $.0011$。此范围连 (8) 都不需要。
+
+当 $.918\le h\le.97$，取 $L=\lfloor H^{3/7}\rfloor$，于是 $\ell=\log_X L=3h/7+o(1)$，$p_0=\log_X P=4h/7+o(1)$。用 (10) 及 (7) 中的精细界，需要 $2\ell-B(h)$ 大于
+\[
+ 2\ell-p_0,\quad p_0/2,\quad
+ \gamma-\tfrac12(p_0+v-h),\quad
+ \gamma+4.12\theta-p_0,\quad
+ 2\gamma-p_0-\tfrac12(\theta+v-h).
+\]
+忽略 $o(1)$，两端点逐项对应的差如下，全部严格为正。
+
+| $h$ | 第 1 项 | 第 2 项 | 第 3 项 | 第 4 项 | 第 5 项 |
+|---:|---:|---:|---:|---:|---:|
+| .918 | .025454 | .025454 | .122026 | .005271 | .002311 |
+| .97 | .005509 | .005509 | .105794 | .029897 | .000937 |
+
+所有比较都是仿射式，故整段成立。又 $fv=.4991166&lt;u$，低于 $X^v$ 的箱仍按第 5 节处理。沿所取的 $X$ 得到 (9)。$\square$
+
+**适用范围。** 第 6 节提升了回撤下界，代价是上极限的增长指数更接近 $2$。三个档位的结论可以并用。特别地，本文没有排除任意固定大回撤上界下的全部多项式逃逸，也没有从商位的均匀性推出整条真轨的奇偶字独立。
+
+
+## 8　回撤必须多频繁
+
+(9) 还能加强为一个局部频率结论。若真实逃逸满足 $x_j\le j^{2+o(1)}$，则取第 6 节的 $X=q^{1/.428}$，$N=\lfloor X^{1/2}\rfloor$，对每个固定 $R&lt;6.35$，在 $0\le t&lt;N$ 中，除至多
+\[
+ N^{.9998+o(1)}
+\]
+个起日外，每个 $[t,t+\lceil N^{.857}\rceil)$ 中都有 $i&lt;j$ 使 $x_i&gt;R x_j$。
+
+**证明。** 先观察第 6 节的论证对分散的连续段同样有效。对同一 $[H,6.35H]$ 内若干互不相交的轨段，要求不同日期的整数都互异。若 $X^v\le H\le X^{1+o(1)}$ 且每段长度至少 $q$，它们的总长度小于 $2 X^u$，这里 $u=.4999,v=.918$。否则可取若干段并在末段必要时截短，使每段仍有至少 $q$ 天，总长在 $X^u$ 与 $2X^u$ 之间。每段只需略去开头 $O(\log X)$ 天作前史，损失比例为 $o(1)$。同差下界只用末值互异、共同相位小区间与这些前史。上界对每段分别切块，所有块对包括跨段的块对均受 (7) 控制。因 $L\le q$，总块数仍为 $O(X^u/L)$。第 6.2 节各不等式的正裕量覆盖了 $h\le1+o(1)$，所以同样矛盾。若 $H&lt;X^v$，对每段略去开头 $O(\log(2H))$ 天后，统一用过去字区分全体末日，亦得所需上界。对有界 $H$ 直接用整数互异。
+
+现在令 $W=\lfloor N^{.857}/3\rfloor$，在前 $2N$ 天排不相交的对齐整块，每块 $W$ 天。称没有上述回撤的整块为好块。在每个好块内，改用截至该块末端的未来最小值，以固定比值 $6.35/R$ 分箱。只需处理 $1&lt;R&lt;6.35$，更小的 $R$ 可由此推出。每个好块分成 $O_R(\log X)$ 个连续段，每段的整数值都在对应的 $[H,6.35H]$ 内，其中 $H$ 从同一几何格取。短于 $q$ 的段总长至多 $O_R((N/W)q\log X)$。长段按同一个 $H$ 跨块汇总，刚证得的结论给出总长至多 $O_R(X^u\log X)$。两者之和为 $N^{.9998+o(1)}$。任一没有回撤的待检窗口都包含至少一个对齐好块，而每个好块只对应 $O(W)$ 个起日，所以没有回撤的起日数也满足同一上界。$\square$
+
+## 9　剩下的障碍
+
+这条路线的定量瓶颈可以直接从 (7) 看出。以最常用的 $L=q$、$P=H/q$ 为例，主项 $q^3/H$ 与误差 $\sqrt{H/q}$ 在 $q=H^{3/7}$ 平衡，给定差的重数相对于日期对总数至多节省 $H^{4/7}$ 这一量级。若末值的局部字数很大，仅凭第 6.1 节的相异位置记录就难以迫出这样高的重数。这是现有不等式的限制，未证明其他方法不能提高指数。
+
+另一方面，对于任意固定大 $A$，(14) 在间隔序列上的下界是 $a/(A-1/3)$，仍会随 $A$ 增大趋近零。要排除所有多项式增长，还需对全部真轨证明更强的必要复杂度，或从整数商位与过去字的接合得到真正的复杂度上界。此处没有把读取中间高位得到的近似均匀性当作这些位与低位之间的独立性。
+
+
+
+# AI 交叉复核与无定量无理性度的五档加强
+
+## 1　同差研究中同差提取与曲线计数
+
+**时刻表。** 若候选末日视为 0，$i&lt;0$，则
+$$
+s_i=\log_3(x_i/H)-\log_3(x_0/H)+pi+
+\sum_{i\le t&lt;0:\,x_t\ {\rm odd}}\log_3(1+1/(3x_t)).
+$$
+其中 $pi$ 表示乘法。于是同差研究的上下界方向正确。长度 $O(\lg H)$ 的最后一项为 $O((\lg H)/H)$。取有限个等长小区间覆盖全部末日相位时可避开 $\{0,p,p+\tau\}$ 的可数个临界平移，同差研究已有这一步。一定要避开等号，例如当中间日恰等于 $p$ 时，原始间距未必仍为 2 或 3。
+
+设 $z_i&gt;p$。下两步的 $z$ 是 $z_i-p$ 及 $z_i-p+b$，第二步若仍小于 $p$，则第三步必大于 $p$。在 $(p,p+\tau]$ 内，向前最近确定点距 3，向后距 2，前一个已超过 $p+\tau$。合并产生的行互不覆盖。三种基准字的截距分别是
+$$
+\{2,1\},\qquad\{10,7,5\},\qquad\{58,46,38,49,37,29,31,23\}.
+$$
+其有符号非零整数差的种数为 $2,6,40$。核验时按 $B\leftarrow 3^{w_i}B+2^i w_i$ 从左向右计算。单行内部不要求各差模 $3^k$ 仍互异。固定行边界后，相同位置各行的奇步总数相同，故行截距差逐行合成即可确定全窗截距差。令全窗 $3^k&gt;2R_0H$ 后，末值有符号差在允许范围内唯一。以最近确定日为末日的平移必须在同一相位分组内完全一致，同差研究对此已作限定。行首尾补足 $O(1)$ 日不影响任何指数。
+
+**曲线。** 同差研究 (3) 的误差为 $O(L/H)$。周期化后，固定两块及两个整数平移，取二元系数时先按第二个坐标换元，得到 $P^{-1}\widehat\phi(-n/P)$，第一个坐标恰给出相位 $-mz-nF(z)$。收敛分母 $q$ 保证 $1\le r&lt;q$ 时 $\|rp\|&gt;1/(2q)$。因几何和已截为 $L\le q$，任意 $q$ 个连续频率的和界均为 $O(q\log q)$，即使其中有一个频率特别靠近整数也有效。
+
+式 (6) 的中心区 $\lvert m+n\rvert\le C(1+|n|D)$ 上，二阶导与 $|n|D$ 同阶且同号。删去一阶导小于 $\sqrt{|n|D}$ 的区间后，在两侧用单调一阶导估计，与所删区间长度同阶。远区的高阶导数由 $O_j(|n|D)$ 控制，分部积分三次的常数可统一。非零 $n$ 在 $U\ge q$ 的各段，两个主项分别受 $O(\sqrt P)$ 和 $O(q/\sqrt{PD})$ 控制。$U&lt;q$ 的粗界与细界分别按 (4) 及 (5) 求和，得到 (7)。在使用 (5) 时，须将零频单独剔除，因为它没有无理数间距下界。
+
+**外部输入。** 已核对 Wu 与 Wang，2014，定理 1，适用的是含 $1,\log 2,\log 3$ 的线性形式下界。取常数项零、其余系数 $n,-\lfloor np\rceil$，高度就是 $n$，再除 $\log3$。因 $4.12&gt;4.1163051$，可吸收有限个小分母。只引用摘要中单个 $\log3$ 的无理性度尚不够。
+
+**球交叠。** 形式字空间可取所有行字母的直积，球心和共同邻点不要求对应可实现的正整数。对每个位置独立置换字母，说明交叠量只依赖相异位置集合。记录中连同相异位置的有序字母对一起给出，确实固定了全窗末差。对非空记录，真实字对的数目受同一个非零差的重数控制。因此同差研究 (11) 的最大记录代价可用。$hr_i$ 仿射时，$hH_2(r_i)$ 是凹函数的透视，故只核对两个端点是充分的。两档参数在 $\epsilon=10^{-6}$ 时均通过下文脚本的有理区间复算。
+
+
+## 3　加强一。对全部真实相位一次求和
+
+以下证明 (R1) 及同类的更高增长指数。仅用 $p$ 的无理性及连分数的基本性质。令 $q\to\infty$ 沿 $p$ 的收敛分母，$X=q^{7/3}$。设 $H=X^h$，$.84\le h\le 1+o(1)$，有 $J$ 段快捷轨道，所有日期的真值均落入 $[H,R_0H]$，$R_0$ 固定。各段共 $N$ 天，$q\le N\le X$，$J\le N/q$。此计数引理不要求整数互异。对任意 $0&lt;d\le R_0H$，写 $D=d/H$，令 $\mathcal M(d)$ 为全部有序日期对中差为 $d$ 的对数，包含跨段对。则
+$$
+\boxed{\quad
+\frac{\mathcal M(d)}{N^2}
+\ \le\ X^{o(1)}
+\left[H^{-4/7}+\frac{q^4}{H^{18/7}}
+                  +\frac{q}{H^{8/7}\sqrt D}\right].
+\quad}
+\tag{R2}
+$$
+
+**证明。** 令 $y_i=\log_3(x_i/H)$，各段独立从 0 编号，$T(k)$ 表示对所有段内日期求和的 $\sum_i e(ky_i)$。在每段内，
+$$
+y_i=y_0+s_i-ip+\eta_i,\qquad
+s_i\in\mathbb Z,\qquad
+0\le\eta_{i+1}-\eta_i\ll1/H .
+$$
+这里 $s_i$ 是此前的奇步总数。先在每段内对 $e(-ikp)$ 作几何求和，再对 $e(k\eta_i)$ 作分部求和，得
+$$
+ |T(k)|\ll\min\!\left(N,\frac{J+|k|N/H}{\|kp\|}\right)\qquad(k\ne0),
+ \qquad T(0)=N.
+\tag{R3}
+$$
+由此和 $1\le |k|&lt;q$ 时的连分数间距界，
+$$
+\sum_{|k|\le q/2}|T(k)|
+\ll N+(J+qN/H)q\log(2q)
+\ll N(1+q^2/H)\log(2q).
+\tag{R4}
+$$
+正负两半分开应用间距界，零项单计。这里用到了 $Jq\le N$。处理低频时整段只出现一次。
+
+设 $P=H^{4/7}$，$F(z)=\log_3(3^z+D)$。取光滑非负紧支撑函数 $\psi,\phi$，满足 $\psi\ge1$ 于 $[0,\log_3R_0]$，$\phi(0)\ge1$。对二元函数 $\psi(y)\phi(P(F(y)-z))$ 作逐坐标周期化。在真实的较小和较大两个高度的对数处计算，只要两者对应的整数差为 $d$，不平移的那项就至少为 1。故
+$$
+\mathcal M(d)\le\frac1P\sum_{m,n\in\mathbb Z}
+ |\widehat\phi(-n/P)|\,|T(m)T(n)|\,|I(m,n)|,\qquad
+ I(m,n)=\int\psi(z)e(-mz-nF(z))\,dz .
+\tag{R5}
+$$
+对每个固定 $P,D$ 该周期化光滑，傅里叶级数绝对可和。不必把真实相位更换为分块线性相位。
+
+当 $|m|&gt;2|n|$ 时，因 $0&lt;F&#x27;&lt;1$，三次分部积分给 $I(m,n)\ll |m|^{-3}$，双重求和至多贡献 $O(N^2/P)$。当 $|m|\le2|n|$ 且 $|n|\le q/4$ 时，(R4) 的平方除 $P$ 给
+$$
+\ll N^2 X^{o(1)}P^{-1}(1+q^4/H^2).
+$$
+
+余下的 $n$ 按 $U\le |n|&lt;2U$ 分成二倍区间，$U\gg q$。写 $S_q(k)=\min(q,1/\|kp\|)$，$S_q(0)=q$。在 $|k|\le4U$ 上，由 (R3) 及 $J\le N/q$，
+$$
+ |T(k)|\ll (N/q+UN/H)S_q(k).
+$$
+当 $S_q(k)=q$ 时这由 $|T(k)|\le N$ 保证。同差研究 (4)、(6) 的单段求和只涉及 $S_q$ 和曲线导数，故这里仍有
+$$
+ \sum_{U\le |n|&lt;2U} S_q(n)\ll U\log(2q),\qquad
+ \sum_m S_q(m)|I(m,n)|\ll
+ (\log X)\left(\sqrt{1+UD}+\frac q{\sqrt{1+UD}}\right).
+$$
+原式中高频部分每段的贡献因而至多为
+$$
+\ll N^2(\log X)^2 \frac{U}{P}
+ (1+U/P)^{-6}(q^{-1}+U/H)^2
+ \left(\sqrt{1+UD}+\frac q{\sqrt{1+UD}}\right).
+$$
+因为 $H^{3/7}\le q X^{o(1)}$，有 $q^{-1}+U/H\le X^{o(1)}(P/H)(1+U/P)$。在 $U\le P$ 内，$U\sqrt{1+UD}$ 和 $U/\sqrt{1+UD}$ 都递增。在 $U&gt;P$ 上按快速衰减求和。使用 $D\ll1$，高频合计至多
+$$
+ N^2 X^{o(1)}(P/H)^2
+       \left(\sqrt P+\frac q{\sqrt{PD}}\right).
+$$
+合并各项代入 $P=H^{4/7}$ 即为 (R2)。整个论证允许 $D$ 很小，代价已显式写成 $D^{-1/2}$。$\square$
+
+## 4　加强二。球交叠只记录整数差
+
+沿用同差研究第 6.1 节的时刻表、早期可交换行、形式字空间 $\Omega$、实际字子集 $E$ 和交叠量 $J(S)$。本节 $J(S)$ 不再指轨段数。三类行的字母数和非零整数差的种数分别是
+$$
+ k_i=(2,3,8)_i,\qquad t_i=(2,6,40)_i .
+$$
+置
+$$
+ \mu_i=\frac{t_i}{k_i-1},\qquad
+ c_i=1-\frac{1+(k_i-2)\mu_i}{(k_i-1)\mu_i^2}.
+\tag{R6}
+$$
+故 $\mu_i$ 依次为 $2,3,40/7$，$0&lt;c_i&lt;1$。设可交换行数为 $a_i$，每类恰改动 $l_i=\lfloor r_i a_i\rfloor$ 行，$0&lt;r_i&lt;1$。球大小仍为
+$$
+ V=\prod_i \binom{a_i}{l_i}(k_i-1)^{l_i}.
+$$
+
+**记录代价。** 在相异位置上只记两个截距的有符号整数差。该记录仍固定全窗截距差，从而固定真实末值的整数差。相异位置集合为 $S$ 时，记各类位置数为 $s_i$。有
+$$
+\boxed{\quad
+\sum_S J(S)\prod_i t_i^{s_i}
+\ \le\ V^2\prod_i \left[\mu_i^{2l_i}
+      (1-c_i l_i/a_i)^{l_i}\right].
+\quad}
+\tag{R7}
+$$
+没有可交换行的类别按因子 1 处理。左边可把空记录也计入。此处必须保证每类的不同字母对应不同的**整数**截距，本稿三张表均已核对。
+
+**证明。** 固定 $x\in\Omega$，先从 $\mathcal B(x)$ 均匀选 $z$，再从 $\mathcal B(z)$ 均匀选 $y$。因关系对称，给定一份 $y$ 的概率恰为 $J(S)/V^2$。相异位置集合相同的 $y$ 有 $\prod_i(k_i-1)^{s_i}$ 个，因此 (R7) 的左侧除以 $V^2$ 正是 $\mathbb E\prod_i \mu_i^{s_i}$。各类独立。
+
+固定一类，略去下标。两次改动各选 $l$ 个位置，第二次所选均匀且与首次所选独立。设交集大小为 $T$。在单次改动的位置必与原字母不同。在交集内，第二次恰好改回原字母的概率为 $1/(k-1)$，其余选择均与原字母不同。条件于两份位置集的贡献为
+$$
+\mu^{2l-2T}\left(\frac{1+(k-2)\mu}{k-1}\right)^T
+=\mu^{2l}(1-c)^T.
+$$
+于是 $\mathbb E(1-c)^T$ 是在 $l$ 个 $1-c$ 和 $a-l$ 个 1 中无放回抽 $l$ 项的期望乘积。它不超过全体均值的 $l$ 次方 $(1-cl/a)^l$。可直接将任意两项替换为其均值来证明，初等对称和中仅含这两项之一的总和不变，同时含两项的项只增不减。反复平均最大、最小项即可趋于全相等。乘回各类因子即证 (R7)。$\square$
+
+若 $|E|V/|\Omega|$ 趋于无穷，同差研究中的 Cauchy 下界仍给
+$$
+\sum_{x\ne y\in E}|\mathcal B(x)\cap\mathcal B(y)|
+ \ \ge\ (1-o(1)) |E|^2 V^2/|\Omega|.
+$$
+左侧按非空记录分组，每组内字对数至多是该记录确定的整数差的重数。每对的交叠量仅由 $S$ 决定。因此 (R7) 给出一个非零同差的大重数。两字末值互异保证该差不为零，必要时交换次序即可取正。
+
+## 5　五档回撤和增长指数
+
+**定理。** 对下表的每一行，假想正整数逃逸满足
+$$
+\limsup_j x_j/m_j&lt;R_0
+\quad\Longrightarrow\quad
+\limsup_j\frac{\log m_j}{\log j}\ge 1/u .
+\tag{R8}
+$$
+各行只用收敛分母，无须对数线性形式下界。
+
+| $R_0$ | $u$ | $v$ | $f$ | $r_1$ | $r_2$ | $r_3$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| $6$ | $.44$ | $.84$ | $.52226$ | $.194$ | $.174$ | $.166$ |
+| $6.1$ | $.454$ | $.858$ | $.52850$ | $.178$ | $.151$ | $.131$ |
+| $6.25$ | $.478$ | $.88$ | $.53768$ | $.155$ | $.12$ | $.09$ |
+| $6.35$ | $.493$ | $.9$ | $.54367$ | $.14$ | $.1015$ | $.068$ |
+| $6.4$ | $.4999$ | $.914$ | $.54664$ | $.1328$ | $.0926$ | $.0586$ |
+
+**证明。** 取 $q,X$ 如第 3 节，先设 $v\le h=\log_X H\le1$。取 $N\asymp X^u$ 个日期，来自同一个带 $[H,R_0H]$ 的一段或若干段，所有真值互异，各段至少 $q$ 日。将每段开头 $O(\lg X)$ 日留作前史，损失比例 $o(1)$。固定 $\epsilon=10^{-6}$，按同差研究第 2.1 节作同一份末日分组与时刻表。三类行的频率是
+$$
+ n_i=(2b-p-\tau,\ p-b-\tau,\ \tau)_i,\qquad
+ \tau=\log_3(R_0/6)+2\epsilon .
+$$
+各行均有 $\sum_i n_i\lg k_i&lt;f$ 且 $fv&lt;u$。取长 $\lg H+O(1)$ 的全窗，使两端确定且 $3^k&gt;2R_0H$。全窗的形式字数至多 $X^{fh+o(1)}$，相同字不能有两个互异末值，所以有实际字子集 $|E|\gg X^u$。
+
+令 $\lambda(h)$ 为满足 $\lambda(v)=.01$、$\lambda(1)=.284$ 的仿射函数。在全窗最早的 $\lambda(h)\lg X+O(1)$ 天使用第 4 节的改动，截止日调整到确定日。于是 $a_i=n_i\lambda(h)\lg X+o(\lg X)$。设
+$$
+\begin{aligned}
+ V_0&amp;=\sum_i n_i[H_2(r_i)+r_i\lg(k_i-1)],\\
+ B_0&amp;=\sum_i n_i r_i\,[2\lg \mu_i+\lg(1-c_i r_i)],\\
+ B(h)&amp;=fh+\lambda(h)B_0 .
+\end{aligned}
+$$
+由 Stirling 公式，$\log_X V=\lambda(h)V_0+o(1)$。(R7) 的右侧除 $V^2$ 后的 $\log_X$ 为 $\lambda(h)B_0+o(1)$。若
+$$
+ \lambda(h)V_0-fh+u&gt;0 ,
+\tag{R9}
+$$
+则由上节有一个 $d&gt;0$，$\mathcal M(d)\ge X^{2u-B(h)-o(1)}$。由于最近 $(h-\lambda(h))\lg X+O(1)$ 天完全相同，这两个末值之差至少为该段对应的三幂，故 $D=d/H\gg X^{-\lambda(h)}$。用 (R2) 即得矛盾，只要
+$$
+B(h)&lt;\min\left(\frac{4h}7,\ \frac{18h-12}7,\quad
+                   \frac{8h-3}7-\frac{\lambda(h)}2\right).
+\tag{R10}
+$$
+
+逐项比较时所有差均关于 $h$ 仿射。下表给出 (R9) 左端和 (R10) 右减左的严格下界，向下取整到小数点后 6 位。
+
+| $R_0$ | (R9) 在 $v$ | (R9) 在 $1$ | (R10) 在 $v$ | (R10) 在 $1$ |
+|---:|---:|---:|---:|---:|
+| $6$ | $.004264$ | $.001877$ | $.005298$ | $.000390$ |
+| $6.1$ | $.003193$ | $.000656$ | $.035328$ | $.000209$ |
+| $6.25$ | $.006992$ | $.001410$ | $.028519$ | $.000270$ |
+| $6.35$ | $.005514$ | $.000954$ | $.024014$ | $.000270$ |
+| $6.4$ | $.001922$ | $.000168$ | $.021791$ | $.000208$ |
+
+这些界关于起始相位与所选各段一致，且因有正裕量，$h\le1+o(1)$ 亦可。故不存在上述 $N\asymp X^u$ 的真值集合。对总长更大的多段族，可按同差研究第 8 节截取总长在 $[X^u,2X^u]$ 之间的若干段，并保留每段至少 $q$ 天，因为 $u&gt;3/7$。
+
+低于 $X^v$ 的带仍用同差研究第 5 节的全窗字数界 $O(\log(2H))+H^{f+o(1)}$。若有多段，每段舍去头部 $O(\log(2H))$ 日，剩下的所有末日共用一份字数上界。对单段的回撤结论，取最终 $x_j/m_j\le D_0&lt;R_0$，把 $m_j$ 按固定比 $R_0/D_0$ 分箱。每箱的日期连续，真值均在相应 $[H,R_0H]$ 内。于是 $m_j&lt;X$ 的天数至多 $O(X^u\log X)$。首次 $m_j\ge X$ 时读出上极限，得到 (R8)。$\square$
+
+**频率。** 若 $x_j\le j^{2+o(1)}$，取上述 $X=q^{7/3}$、$N=\lfloor X^{1/2}\rfloor$。对任意固定 $R&lt;6.4$，在首 $N$ 日中，除至多 $N^{.9998+o(1)}$ 个起日外，长 $\lceil N^{.858}\rceil$ 的每个相应窗口内都存在 $i&lt;j$ 使 $x_i&gt;R x_j$。只需在同差研究第 8 节将比值改为 $6.4/R$，令整块长为 $\lfloor N^{.858}/3\rfloor$。短于 $q$ 的各段总长至多 $N^{1-.858+6/7+o(1)}$，指数低于 $.9998$，长段总长至多 $N^{2u+o(1)}$。此处前缀长度子列与同差研究第 8 节不同。
+
+**数值核验。** 所列标准库有理核验程序 仅用 Python 标准库的有理数。将对数的自变量按二幂归一到 $[1,2]$ 后，令 $t=(x-1)/(x+1)$，以 $2\sum_{j=0}^{31}t^{2j+1}/(2j+1)$ 为 $\ln x$ 下界，余项至多 $2t^{65}/(65(1-t^2))$。除以 $\ln2$ 的包络并向外舍入，再以有理区间运算核对各端点。脚本已运行通过，包含前序推导两档参数和这里五档参数。它核对了固定常数与有限表格，不是渐近推导的形式化验证。</p>
+<h2>Limitations</h2><p class="plain">增长和回撤阈值沿指定子列；多段版本需要每段至少适当收敛分母长度并控制段头历史。不是逐点高度结论或一般逃逸排除。AI 交叉自检。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Fourier estimates · difference multiplicity · drawdown · integer trajectories</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/ ↗</a><a href="https://www.sciencedirect.com/science/article/pii/S0022314X14001218" class="">https://www.sciencedirect.com/science/article/pii/S0022314X14001218 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:51:43Z">2026-12-28T00:51:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3ed7d03f67c53fb2fe1fd4b72b58bfc50f974074cf3607e71902661d1a1e2215</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

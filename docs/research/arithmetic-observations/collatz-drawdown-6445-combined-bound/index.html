@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A combined low-frequency and weighted-difference argument for the 6.445 drawdown threshold · Esythium</title>
+<meta name="description" content="Current 仅使用收敛分母基本分离性，结合整段真实相位低频曲率与按差大小调整过去字长度的配对法，新增阈值 $\limsup_j x_j/m_j&lt;6.445\implies\limsup_j\log m_j/\log j\ge10000/4999&gt;2$。二次高度上界下遂得回撤上极限至少6.445。对于 $R&lt;6.445$ 的相应指定…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-drawdown-6445-combined-bound/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>A combined low-frequency and weighted-difference argument for the 6.445 drawdown threshold</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:51:43Z">2026-12-28T00:51:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">仅使用收敛分母基本分离性，结合整段真实相位低频曲率与按差大小调整过去字长度的配对法，新增阈值 $\limsup_j x_j/m_j&lt;6.445\implies\limsup_j\log m_j/\log j\ge10000/4999&gt;2$。二次高度上界下遂得回撤上极限至少6.445。对于 $R&lt;6.445$ 的相应指定前缀，长 $N^{.991}$ 窗口未发生该回撤的起日至多 $N^{.9998+o(1)}$；较弱阈值6.44使用另一子列及窗口指数 .911。具体组合常量同时列出两行并用标准库有理代码验证固定不等式。</p>
+<h2>Assumptions</h2><p class="plain">真实假设逃逸轨及指定收敛分母；用前序同差和差长引理 (R4),(R5),(E2)–(E8)，本次不调用细法的定量无理性度。指数表按精确有理数处理。</p>
+<h2>Basis and argument</h2><p class="plain">研究任一假设的正整数快捷 Collatz 逃逸轨道，$T(x)=x/2$（偶）或 $(3x+1)/2$（奇），$x_j=T^j(x_0)$，$m_j=\min_{k\ge j}x_k$。记 $\lg=\log_2,p=\log_3 2,b=1-p,a=1/p=\lg 3$；q 为 p 的收敛分母。有限轨段的互异性由所述假设或直接指定。所有渐近结论针对指定收敛分母子列、相应前缀或子窗，不随机化轨道。
+
+此项使用同差重数研究 (R4)、(R5) 的整段真实相位傅里叶界与差长配对研究 (E2)–(E8) 的组合下界。两个前序研究已把各自的符号和证明单独给出：$H=X^h$、$D=d/H$、$N\asymp X^u$，$\mathcal M(d)$ 是整批真实日期中给定整数差的重数，$q=X^\gamma$。此处的增强来自保留实际低频曲率尺度再与末段差记录结合。
+
+## 7　结合《差长》的记录方法，回撤下界达到 6.445
+
+以下直接使用《差长》第 2 节的组合证明，不用该稿第 3 节的无理性度估计。在本节中，$q=X^\gamma$，$\gamma$ 不再固定为 $3/7$。取 $u=.4999$，$N\asymp X^u$，各段仍至少 $q$ 日。令 $J$ 专指真轨段数，$Jq\le N$。另用 $K$ 记《差长》划分早期改动区间的小窗个数。
+
+### 7.1　把低频也按差的实际量级计入
+
+对任意 $q\le P\le X$，(R5) 的同一证明给出
+$$
+\frac{\mathcal M(d)}{N^2}\le X^{o(1)}
+\left[
+ \frac{1}{P}\left(1+\frac{q^{7/2}}{H^2\sqrt D}\right)
+ +(q^{-1}+P/H)^2
+       \left(\sqrt P+\frac q{\sqrt{PD}}\right)\right].
+\tag{R11}
+$$
+高频部分只须保留 (R5) 后已经出现的 $q^{-1}+P/H$，不再将其替换为 $P/H$。低频处仍先除去 $|m|&gt;2|n|$ 的非驻相部分。对 $1\le U\le q/4$，取 $U\le|n|&lt;2U$ 并另限 $|n|\le q/4$，则 $|m|\le2|n|\le q/2$。将 (R4) 只用到本段的指标，(R3) 中 $|k|$ 可用 $4U$ 代替，因此对 $m,n$ 的两个绝对值和分别不超过
+$$
+C N(1+qU/H)\log(2q).
+$$
+同时 $|I(m,n)|\ll(1+UD)^{-1/2}$，这里即使用二阶导估计，也对所有 $m$ 一致。此组除去公因子 $N^2 X^{o(1)}/P$ 后的贡献不超过常数乘
+$$
+\frac{(1+qU/H)^2}{\sqrt{1+UD}}
+\ll 1+\frac{q^2 U^{3/2}}{H^2\sqrt D}
+\ll 1+\frac{q^{7/2}}{H^2\sqrt D}.
+$$
+算上原点和对数多个频段即为 (R11)。这个改动在 $q^2&gt;H$ 的高度箱尤其有用。
+
+### 7.2　常数及下界
+
+沿用《差长》式 (E2) 的 $f,W,T,S,v,w,t_0$，其中 $\epsilon=10^{-6}$，改设
+$$
+\delta=.00005,\quad K=8192,\quad \eta=.00001,\qquad
+ v=\frac{u-\delta/2}{f},\qquad
+ w=\frac{fh-u+\delta}{W},\quad t_0=h-w .
+$$
+两种参数均列出，以便将用到低频曲率的第二行同只需 (R4) 的第一行区分。
+
+| $R_0$ | $\gamma$ | $r_1$ | $r_2$ | $r_3$ |
+|---:|---:|---:|---:|---:|
+| $6.44$ | $.455$ | $.159$ | $.054$ | $.0167$ |
+| $6.445$ | $.495$ | $.146$ | $.049$ | $.0145$ |
+
+两行都满足 $0&lt;w&lt;1/2$，$W+S&lt;.2$，$t_0&gt;0$。为明确记号，取 (R6) 的 $\mu_i$，这里
+$$
+ W=\sum_i n_i[H_2(r_i)+r_i\lg(k_i-1)],\quad
+ T=\sum_i n_i\left(2r_i-\frac{k_i}{k_i-1}r_i^2\right)\lg\mu_i,\quad
+ S=2\sum_i n_i r_i\lg\mu_i .
+$$
+改变参数后，《差长》从 (E3) 到 (E8) 的论证不变。全窗记录的额外指数为 $\eta$，末段记录的分组损失 $w(W+S)/K&lt;.000013$。故存在 $t\in[t_0,h]$ 及 $d\gg X^t$，满足
+$$
+\mathcal M(d)\ge X^{2u-B(h,t)-.00003-o(1)},\qquad
+B(h,t)=\min\{fh+wT,\ u-\delta+(t-t_0)(W+S)\}.
+\tag{R12}
+$$
+球交叠 Cauchy 下界的对角比例是 $X^{-\delta+o(1)}$，虽 $\delta$ 很小仍会趋零。这里没有要求每个差量级都能达到 (R12)。
+
+### 7.3　差重数上界与矛盾
+
+对每一行，在 $v\le h\le1$ 上，下面四个量都大于 $.00010$。
+$$
+\begin{split}
+ &amp;4h/7-fh-wT,\qquad (\gamma+t_0)/2-u+\delta,\\
+ &amp;(3h+t_0-2\gamma)/5-u+\delta,\qquad 2h-w/2-7\gamma/2 .
+\end{split}
+\tag{R13}
+$$
+每一项关于 $h$ 都是仿射式，故只查两端点。脚本 check_combination 在 $R_0=6.44$ 时两端的最小值分别大于 $.020425,.000143$，$R_0=6.445$ 时分别大于 $.020147,.000121$。第一行另有 $v&gt;.91=2\gamma$，因而低频亦可直接使用 (R4) 的粗界。
+
+令 $B&#x27;=B(h,t)+.00008$。由于 $t\ge t_0$ 且 $W+S&lt;1/5$，前三式推出
+$$
+ B&#x27;&lt;4h/7,\qquad B&#x27;&lt;(\gamma+t)/2,\qquad
+ 5B&#x27;&lt;3h+t-2\gamma.
+$$
+第四式及 $D\gg X^{t-h}\gg X^{-w}$ 确保 (R11) 的低频部分至多为 $X^{o(1)}/P$。又 $B(h,t)\ge u-\delta&gt;\gamma$。下面两种情况的 $P$ 均不小于 $q$。
+
+* 若 $B&#x27;\le h-\gamma$，取 $P=H/q$。相对 $N^2$ 的三项节省指数分别为 $h-\gamma,(5\gamma-h)/2,(\gamma+t)/2$。中间一项至少 $4h/7$，由 $\gamma\ge3/7$ 和 $h\le1$ 即得。
+* 若 $B&#x27;&gt;h-\gamma$，取 $P=X^{B&#x27;}$。因 $P/H&gt;1/q$，三项节省为 $B&#x27;,\,2h-5B&#x27;/2,\,(3h+t)/2-\gamma-3B&#x27;/2$。末项由上面的第三个不等式严格大于 $B&#x27;$。中间一项由第一个不等式也严格大于 $B&#x27;$。
+
+两种情况都给 $\mathcal M(d)\le X^{2u-B&#x27;+o(1)}$，与 (R12) 矛盾。低箱用 $fv=u-\delta/2$，再照第 5 节作几何分箱并取首次越线日期，得到 (R1)。特别地，在 $x_j\le j^{2+o(1)}$ 下，
+$$
+\boxed{\qquad \limsup_j x_j/m_j\ \ge\ 6.445 .\qquad}
+$$
+这仍是由指定收敛分母子列推出的上极限。另按《差长》第 4 节的分散段论证，$R&lt;6.445$ 时可用 $\gamma=.495$ 的前缀 $N&#x27;=\lfloor q^{1/(2\gamma)}\rfloor$，长 $\lceil(N&#x27;)^{.991}\rceil$ 的窗口至多有 $(N&#x27;)^{.9998+o(1)}$ 个起日未出现该回撤。若只要求 $R&lt;6.44$，第一行 $\gamma=.455$ 可把窗口指数降到 $.911$。这些频率断言分别使用各自行的前缀子列。
+
+# 标准库精确常数核验程序
+
+以下为完整 Python 3.11 程序，启用断言。它只检验固定整数及有理区间预算。
+
+```python
+&quot;&quot;&quot;Rational checks of the fixed inequalities in the mathematical derivation.
+
+Run with Python 3.11. All assertions use rational arithmetic. Decimal
+outputs of positive margins are rounded down. This script does not test
+the asymptotic parts of the argument.
+&quot;&quot;&quot;
+from dataclasses import dataclass
+from fractions import Fraction as Q
+from functools import lru_cache
+from itertools import product
+
+
+@dataclass(frozen=True)
+class Interval:
+    lo: Q
+    hi: Q
+
+    def __post_init__(self):
+        assert self.lo &lt;= self.hi
+
+    def __add__(self, other):
+        other = box(other)
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-box(other))
+
+    def __rsub__(self, other):
+        return (-self) + other
+
+    def __mul__(self, other):
+        other = box(other)
+        vals = [x*y for x in (self.lo, self.hi)
+                for y in (other.lo, other.hi)]
+        return Interval(min(vals), max(vals))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = box(other)
+        assert other.lo &gt; 0
+        return self * Interval(1 / other.hi, 1 / other.lo)
+
+    def __rtruediv__(self, other):
+        return box(other) / self
+
+
+def box(x):
+    if isinstance(x, Interval):
+        return x
+    return Interval(Q(x), Q(x))
+
+
+def ln_small(x):
+    &quot;&quot;&quot;Atanh expansion with rational geometric tail, 1 &lt;= x &lt;= 2.&quot;&quot;&quot;
+    assert 1 &lt;= x &lt;= 2
+    t = (x-1)/(x+1)
+    assert isinstance(t, Q)
+    n = 32
+    s = sum(2*t**(2*j+1)/(2*j+1) for j in range(n))
+    err = 2*t**(2*n+1)/((2*n+1)*(1-t*t))
+    return Interval(s, s+err)
+
+
+@lru_cache(None)
+def lg(x):
+    x = Q(x)
+    assert x &gt; 0
+    k = 0
+    while x &lt; 1:
+        x *= 2
+        k -= 1
+    while x &gt; 2:
+        x /= 2
+        k += 1
+    v = k + ln_small(x)/ln_small(Q(2))
+    D = 10**23
+    return Interval(Q(int(v.lo*D//1), D), Q(int(v.hi*D//1)+1, D))
+
+
+def pos(*values):
+    v = min(box(x).lo for x in values)
+    assert v &gt; 0, str(v)
+    return str(v*10**9//1) + &quot;e-9&quot;
+
+
+def row_alphabet(baseline):
+    letters = []
+    for middle in product((0, 1), repeat=len(baseline)-1):
+        e = (0,) + middle + (0,)
+        w = [b+e[i+1]-e[i] for i, b in enumerate(baseline)]
+        if set(w) &lt;= {0, 1}:
+            B = 0
+            for j, v in enumerate(w):
+                B = 3**v * B + v * 2**j
+            letters.append(B)
+    assert len(set(letters)) == len(letters)
+    return letters
+
+
+families = [row_alphabet(w) for w in [(0,1), (0,1,1), (0,1,0,1,1)]]
+k = [len(F) for F in families]
+jumps = [len({a-b for a in F for b in F})-1 for F in families]
+assert k == [2, 3, 8] and jumps == [2, 6, 40]
+print(&quot;alphabets&quot;, families, &quot;nonzero difference counts&quot;, jumps)
+m = [Q(j,i-1) for i,j in zip(k,jumps)]
+alpha = [1-Q(1+(i-2)*d,(i-1)*d*d) for i,d in zip(k,m)]
+assert all(0 &lt; x &lt; 1 for x in alpha)
+p = 1/lg(3)
+
+
+def profile(R):
+    tau = lg(Q(R)/6)/lg(3) + Q(2, 10**6)
+    n = [2-3*p-tau, 2*p-1-tau, tau]
+    pos(*n)
+    f0 = sum(x*lg(i) for x,i in zip(n,k))
+    g0 = sum(x*lg(j+1) for x,j in zip(n,jumps))
+    return n, f0, g0
+
+
+def costs(n,r):
+    V, B, B0 = 0, 0, 0
+    for ni,ri,ki,mi,ai in zip(n,r,k,m,alpha):
+        V += ni*(-ri*lg(ri)-(1-ri)*lg(1-ri)+ri*lg(ki-1))
+        B += ni*ri*(2*lg(mi)+lg(1-ai*ri))
+        B0 += 2*ni*ri*lg(ki)
+    return V,B,B0
+
+
+def check_original():
+    _,f0,g0 = profile(&#x27;6.25&#x27;)
+    f,g,u,v,b = map(Q,[&#x27;.5377&#x27;,&#x27;.941&#x27;,&#x27;.4995&#x27;,&#x27;.928&#x27;,&#x27;.4275&#x27;])
+    print(&quot;original 6.25 input&quot;,pos(f-f0,g-g0,u-f*v))
+    for h in (v, Q(1)):
+        B = f*v+g*(h-v)
+        print(&quot;original 6.25 phase&quot;,h,pos(h-b-B,(5*b-h)/2-B,(b+v)/2-B))
+    n,f0,g0 = profile(&#x27;6.35&#x27;)
+    f,g,u,v,b,th = map(Q,[&#x27;.5437&#x27;,&#x27;.955&#x27;,&#x27;.4999&#x27;,&#x27;.918&#x27;,&#x27;.428&#x27;,&#x27;.092&#x27;])
+    print(&quot;original 6.35 input&quot;,pos(f-f0,g-g0,u-f*v))
+    for h in (v,Q(&#x27;.97&#x27;)):
+        L,P = 3*h/7,4*h/7
+        B = f*v+g*(h-v)
+        print(&quot;original 6.35 low&quot;,h,pos(*[2*L-B-x for x in
+              [2*L-P,P/2,b-(P+v-h)/2,b+Q(&#x27;4.12&#x27;)*th-P,2*b-P-(th+v-h)/2]]))
+    for h,rs in [(Q(&#x27;.97&#x27;),&#x27;.1006 .0585 .0097&#x27;),(Q(1),&#x27;.1424 .1041 .0311&#x27;)]:
+        V,_,B0 = costs(n,list(map(Q,rs.split())))
+        B = f*h+Q(&#x27;.26&#x27;)*h*B0
+        print(&quot;original 6.35 high&quot;,h,pos(Q(&#x27;.26&#x27;)*h*V-f*h+u,
+              h-b-B,(5*b-h)/2-B,(b+Q(&#x27;.74&#x27;)*h)/2-B))
+
+
+def check_extension():
+    data = [
+        &#x27;6 .44 .84 .52226 .194 .174 .166&#x27;,
+        &#x27;6.1 .454 .858 .52850 .178 .151 .131&#x27;,
+        &#x27;6.25 .478 .88 .53768 .155 .12 .09&#x27;,
+        &#x27;6.35 .493 .9 .54367 .14 .1015 .068&#x27;,
+        &#x27;6.4 .4999 .914 .54664 .1328 .0926 .0586&#x27;,
+    ]
+    for line in data:
+        R,u,v,f,*r = map(Q,line.split())
+        n,f0,_ = profile(R)
+        V,B,_ = costs(n,r)
+        print(&quot;extension&quot;,R,&quot;input&quot;,pos(f-f0,u-v*f,u-Q(3,7),v-Q(3,4)))
+        for h,t in [(v,Q(&#x27;.01&#x27;)),(Q(1),Q(&#x27;.284&#x27;))]:
+            D = f*h + t*B
+            print(&quot; h&quot;,h,&quot;volume&quot;,pos(t*V-f*h+u),
+                  &quot;count&quot;,pos(4*h/7-D,(18*h-12)/7-D,(8*h-3)/7-t/2-D))
+
+
+def energy_terms(n, r):
+    W = costs(n,r)[0]
+    T = sum(d*(2*x-i*x*x/(i-1))*lg(z)
+            for d,x,i,z in zip(n,r,k,m))
+    S = sum(2*d*x*lg(z) for d,x,z in zip(n,r,m))
+    return W,T,S
+
+
+def check_energy():
+    for line in [
+        &#x27;6 .461 .4200 .115&#x27;, &#x27;6.25 .493 .4233 .115&#x27;, &#x27;6.30 .4995 .4239 .115&#x27;,
+        &#x27;6 .446 0 .155&#x27;, &#x27;6.25 .474 0 .320&#x27;, &#x27;6.35 .486 0 .220&#x27;,
+        &#x27;6.40 .495 0 .180&#x27;, &#x27;6.43 .4995 0 .169&#x27;,
+    ]:
+        R,u,g,r1=map(Q,line.split())
+        n,f,_ = profile(R)
+        W,T,S = energy_terms(n,[r1,Q(&#x27;.058&#x27;),Q(&#x27;.0185&#x27;)])
+        d=Q(&#x27;.00015&#x27;)
+        v=(u-d/2)/f
+        threshold=Q(&#x27;.00030&#x27;)
+        gamma=g or Q(3,7)
+        theta=Q(&#x27;.092&#x27;)
+        h_values=[v,box(1)]
+        if g:
+            pos(v-2*gamma)
+        else:
+            h_values.append((u-d+theta*W)/f)
+            pos(gamma-(Q(&#x27;4.12&#x27;)+Q(1,2))*theta,
+                8*v/7-2*gamma-theta)
+        pos(v-Q(&#x27;.85&#x27;),Q(&#x27;.25&#x27;)-W-S,u-gamma)
+        gaps=[]
+        for h in h_values:
+            w=(f*h-u+d)/W
+            pos(w,Q(&#x27;.47&#x27;)-w)
+            A=f*h+w*T
+            B=u-d
+            if g:
+                gaps.extend([h-gamma-A,(5*gamma-h)/2-A])
+            else:
+                lower = h-gamma-B + max(0,(theta-w).lo)/4 - max(0,(w-theta).hi)*(W+S)
+                gaps.extend([4*h/7-A,lower])
+            gaps.append((gamma+h-w)/2-B)
+        print(&quot;energy&quot;,R,u,&quot;gap&quot;,pos(*gaps))
+        pos(*(x-threshold for x in gaps))
+
+
+def check_combination():
+    for line in [
+        &#x27;6.44 .455 .159 .054 .0167&#x27;,
+        &#x27;6.445 .495 .146 .049 .0145&#x27;,
+    ]:
+        R,g,*r=map(Q,line.split())
+        u=Q(&#x27;.4999&#x27;)
+        n,f,_=profile(R)
+        W,T,S=energy_terms(n,r)
+        d=Q(&#x27;.00005&#x27;)
+        v=(u-d/2)/f
+        pos(Q(&#x27;.2&#x27;)-W-S,u-d-g,g-Q(3,7))
+        for h in (v,box(1)):
+            w=(f*h-u+d)/W
+            A=f*h+w*T
+            pos(w,Q(&#x27;.5&#x27;)-w,h-w)
+            gaps=[4*h/7-A,(g+h-w)/2-u+d,(4*h-w-2*g)/5-u+d,2*h-w/2-7*g/2]
+            print(&#x27;combination&#x27;,R,&#x27;gap&#x27;,pos(*gaps))
+            pos(*(x-Q(&#x27;.00010&#x27;) for x in gaps))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    check_original()
+    check_extension()
+    check_energy()
+    check_combination()
+```</p>
+<h2>Limitations</h2><p class="plain">新增组合推导与固定参数脚本已给出，另有 AI 纸面交叉审读，未作外部或形式化验证。脚本仅复算固定不等式，不能替代渐近论证。结论为前缀子列及上极限，不证明所有真轨的回撤行为。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · drawdown · integer trajectories · low-frequency curvature · weighted pairs</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-difference-scale-adaptive-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-difference-scale-adaptive-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:51:43Z">2026-12-28T00:51:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>21149651d52a5035ad17d2dbad16a6d411c7152b0f8cedb94a48ba63b3182060</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,30 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://github.com/Esythium/math/tree/main/docs/research/arithmetic-observations/small-material-places",
+    "https://rstation.ai/problems/collatz/papers/326",
+    "https://smf.emath.fr/sites/default/files/2024-10/AST317__sample.pdf"
+  ],
+  "tags": [
+    "Collatz",
+    "S-units",
+    "open trajectories",
+    "rational sources"
+  ],
+  "previous": "",
+  "assumptions": "有理数用奇分母，按分子奇偶分别走 (3x+1)/2 或 x/2。以 lg 表二进对数，α=lg 3。使用 Schlickewei 的有限处子空间定理（Bilu 综述定理 2.5）。短描述条件表示 lim_{t→0+} limsup p(⌈tN⌉)/N=0，内层是长度 N→∞ 的给定字列，p 只数该字内部的不同子字。分子分母位长 O(N)，允许有符号。",
+  "basis": "任给固定小比例 λ，短描述条件可用有界多个串接、截段、任意次幂和复用写出字，逐位原料合计至多 λN。按小固定比例的长窗前进，已有较早出现就复制整窗，重叠时把间距长的前文末段反复写后截段。否则记一位，尾巴不足一窗也直接写。直接记的位数至多子字数加一窗，复制次数有界。反向每次拼接或取幂至多添一窗长的过缝新型，故也蕴含短描述条件。对奇偶字 u 写 l 为长度、k 为奇重，F_u=Σ_{i:u_i=1}2^i 3^{i 之后的奇重}。有 F_{uv}=3^{|v|₁}F_u+2^{|u|}F_v，F_{u^m}=F_u(2^{ml}−3^{mk})/(2^l−3^k)。任意固定多份子段同时向下查询，每次幂只需两端残片和一次基字查询。对原料的所有查询端点同时切开，再按最大 μN 均切，先定 λ 后取 μ 使切口数乘 μ≤λ。同一原料位置只计一次。片截距 F_i 共 r 枚，有 r max limsup lg(1+F_i)/N≤2αλ。清去共同的幂分母后，每条截距为这些 F_i 乘有界多枚 2,3 单位的线性组合。次数、项数及位长常数可以依赖精度，均在长字极限前固定。\n\n沿子列仅保留基长 o(N) 的幂公式，其余基长占正比例的幂直接展开，有界多份。全偶幂截距为零。故公分母 G 位长 o(N)。保留的几何和拆成两个单位时，每项与原和的比至多 max(2^l,3^k)/|2^l−3^k|，为 2^{o(N)}。串接无符号消去。记 X_j=2^j3^{−K_j} y_j=a+Z_j，其中 Z_j=q3^{−K_j}F_{前j位}。用 ρ,v,w 表 lg|·|,ν₂,αν₃ 除 N 的极限，H=ρ−v−w。\n\n高位时 X_N/a=∏_{奇源}(1+1/(3x_i))，实误差 O(N2^{−ηN})。把 GZ_N 拆成 qUF_i 各项，U 为单位，全部项的 ρ 至多 ρ(a)−η。按共同乘数换基引理中的有限维构造，任给 ε 取维数 D 的单项式基 b_i，各 H≤ε，所有 qUF_i b_j 合计维数≤(1+ε)D。按 ρ(b_i) 递增，每组先放修正项乘 b_i 再放 Ga b_i，择独立基。每漏一枚后者都给原 b 空间一枚实级别降低至少 η 的三角换列。子空间定理给漏选数≤εD/η。在 2 处换入 GX_N b_i，其余至多 (1+ε)D 列各收费 H(q)+2ε。得 v(X_N)+w(a)≤ρ(a)+H(q)。全偶直接。a=2^m−1,q=1 走 m 个奇步。另取 n=⌊rm⌋,0<r<α/2，q 为 3^m 模 2^n 最小非负余数，a=2^m−q。前 m 步全奇，y_i=3^i2^{m−i}−q，随后 n 步全偶，奇源均高。故 lg q≥n−o(m)，反向由定义，给另一系数锐例。\n\n先处理 lg q=o(N) 且状态互异。第一低于 2^{δN} 的日期 i 之前高弧给 i≤lg|a|+o(N)。此后任一连续高弧由低处进入，入口分子≤2^{δN+o(N)}，故长度≤δN+o(N)，随后所有分子至多 2^{αδN+o(N)}。长 ⌈2δN⌉ 的完整未来必互异，否则分子差被相应 2 幂整除。故 N−i≤p(⌈2δN⌉)+⌈2δN⌉。先取 N 极限再令 δ→0 即得。正比例子弧继承短描述条件。\n\n现允许固定奇素数集（含 3）支持的部分位长为 O(N)，其余次指数。反设 A=lim lg|a|/N<1。将 S 扩入该固定集，H_S(q)=0。选 n=N−1，若状态为零则改取 N−2。对包含 n 的任意固定多日前缀，GZ_j 均按前式拆开。取 H_S≤ε 的基 b_i，全部修正单项乘基列的空间 W 维数≤(1+ε)D，各生成列 H_S≤2ε。在生成列中选 W 的基，再添 d 枚 Ga b_i。只在 2 处换入 GX_n b_i，差在 W。于是 d(1−A−ε)≤2ε(1+ε)D。除去 G，a b_i,Z_j b_i 合计维数≤(1+O_A(ε))D。共同乘数引理的排序证明遂可用于其中任意固定两列 U,V：若 ρ(V−U)<ρ(U)，有 v(U)+w(V)≤ρ(U)。若在某个奇素处 V−U 比 U 严格升阶，改在该处排序并在 2 处换入，U 为整数时 v(V)≤ρ(U)。\n\n若 p>3 在 q 中占正比例，用 U=a,V=X_n 即矛盾。故 q=3^h b，lg b=o(N)。置 r=⌊(1+A)N/2⌋。若 h−K_r 占正比例，在 3 处以 U=a,V=X_r 同样矛盾。故取 t≤r 使 0≤h−K_t=o(N)。此时分母约去至少 3^{K_t}，余段由次指数版得 T=ρ(X_t)≥1。因 A<1，Z_t 的实级别也为 T。置 u=lim t/N，L=T−u>0，δ=L/(4α)。Z_t 各奇日 i 的实级别为 i/N+W_i+o(1)，W_i=α(h−K_{i+1})/N≤α(t−i)/N+o(1)。所有 W_i<L+δ 的项合计严格低于 T：在 i/N>u−2δ 时 W_i≤L/2+o(1)，其余实级别至多 T−δ+o(1)。保留的项恰为前缀 Z_m，w(Z_m)≥L+δ。对 n,t,m 同时取上述空间。U=X_t,V=Z_m 得 T≥u+L+δ，矛盾。",
+  "evidence": "deductive",
+  "kind": "bound",
+  "level": "draft",
+  "limits": "固定斜率机械字的高度指数已有 Lean Assurance Lab 第 326 稿。这里处理一般短描述和去 3 幂的时刻。分子版需 lg q=O(N)，若允许提前入圈，还须另查真周期。所有主界非有效。",
+  "project": "arithmetic-observations",
+  "slug": "collatz-open-segment-cost",
+  "statement": "源 x₀=a/q 非零最简，q>0，x_i=y_i/q。长 N 的字满足短描述条件。若全部奇源 |x_i|≥2^{ηN}，η>0 固定，则 N+ν₂(y_N)+α(ν₃(a)+ν₃(q))≤lg|a|+lg q+o(N)，两份主项系数均不可减。另若前 N 个出发状态互异、去尽固定有限素数集后分母余下 o(N) 位，则无需奇源高位，且 N≤lg|a|+o(N)。",
+  "title": "Two-source costs and cancellation of the 3-part along an open shortcut orbit",
+  "version": 1,
+  "created_at": "2026-12-28T00:51:43Z",
+  "updated_at": "2026-12-28T00:51:43Z",
+  "digest": "fe54c8c87db395570dc5399276a8be8d143b20a28a3e1819a24806f0afd07c70"
+}

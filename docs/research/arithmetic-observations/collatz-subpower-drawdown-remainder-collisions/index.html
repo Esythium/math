@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collision and entropy bounds for actual remainder observations under subpower drawdown · Esythium</title>
+<meta name="description" content="Current 若假想逃逸有 $x_j\le j^{A+o(1)}$、$x_j/m_j\le j^{o(1)}$、$A\ge7/4$，置 $\gamma=\min(3A/7,1)$，$\rho(A)=1+3A/7$ 当 $A\le7/3$，否则 $A-1/3$，取 $N=\lfloor q^{1/\gamma}\rfloor$。任意…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-subpower-drawdown-remainder-collisions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Collision and entropy bounds for actual remainder observations under subpower drawdown</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T00:51:43Z">2026-12-28T00:51:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">若假想逃逸有 $x_j\le j^{A+o(1)}$、$x_j/m_j\le j^{o(1)}$、$A\ge7/4$，置 $\gamma=\min(3A/7,1)$，$\rho(A)=1+3A/7$ 当 $A\le7/3$，否则 $A-1/3$，取 $N=\lfloor q^{1/\gamma}\rfloor$。任意 $M\ge N^{\rho(A)-o(1)}$ 的真实整数碰撞和固定重置真实余数碰撞均至多 $N^{1+o(1)}$；含奇步前 $M_t=4\cdot2^{\lfloor\lg Y_t\rfloor}$ 与只在奇日读的奇步后 $M_{t_j}=8\cdot2^{\lfloor\lg Y_{t_j+1}\rfloor}$ 两种约定。在指定前缀任一联合经验极限，奇日间隔熵率 $h(g)\ge a/\rho(A)$，固定 k 时 $h(R\bmod3^k)\ge a/\rho(A)-\Gamma((a-1)/(2\cdot3^{k-1}))$。奇步前公式需另外核对旋转编码，补证已给出；奇步后可直接沿用前序结果。长 $N^{1-o(1)}$ 的连续子窗及区间数 $o(J/\log N)$ 的并、$J=N^{1-o(1)}$ 的奇日子样本也满足熵率界。</p>
+<h2>Assumptions</h2><p class="plain">次幂回撤和多项式高度上界、指定收敛分母前缀、固定实际重置日，熵以每奇日计。碰撞模数可依前缀选但一次统计内固定；截断模数每天可变。固定阶熵率须使用真实余数奇步前或奇步后的相应零熵旋转辅助编码。</p>
+<h2>Basis and argument</h2><p class="plain">研究任一假设的正整数快捷 Collatz 逃逸轨道，$T(x)=x/2$（偶）或 $(3x+1)/2$（奇），$x_j=T^j(x_0)$，$m_j=\min_{k\ge j}x_k$。记 $\lg=\log_2,p=\log_3 2,b=1-p,a=1/p=\lg 3$；q 为 p 的收敛分母。有限轨段的互异性由所述假设或直接指定。所有渐近结论针对指定收敛分母子列、相应前缀或子窗，不随机化轨道。
+
+## 7　任意有界回撤下对实际 $R_t$ 的限制
+
+这里不要求回撤小于 $6.35$，也不使用 (8)。把假设进一步放宽到
+\[
+ x_j\le j^{A+o(1)},\qquad x_j/m_j\le j^{o(1)},\qquad A\ge7/4 .                \tag{12a}
+\]
+第二条允许任意固定有界回撤，也允许缓慢增大的回撤。定义
+\[
+ \gamma=\min(3A/7,1),\qquad
+ \rho(A)=
+ \begin{cases}
+ 1+3A/7,&amp;7/4\le A\le7/3,\\
+ A-1/3,&amp;A\ge7/3.
+ \end{cases}
+\]
+取 $p$ 的任意趋于无穷的收敛分母 $q$，这次选择快捷日前缀长度 $N=\lfloor q^{1/\gamma}\rfloor$。
+
+**定理 3。** 对每个正整数模数 $M\ge N^{\rho(A)-o(1)}$，有
+\[
+ \#\{0\le i,j&lt;N:x_i\equiv x_j\pmod M\}\le N^{1+o(1)}.                       \tag{13}
+\]
+这包括任意混合精度 $M=2^b3^c$。同样的上界适用于比较下列实际读数。固定一个重置日 $s$，把初值设为 $1$，照真实分支更新 $Y^{(s)}$。在 $t\ge s$ 读自然余数
+\[
+ R_t=x_t\bmod M_t,\qquad M_t=4\cdot2^{\lfloor\lg Y_t^{(s)}\rfloor}.
+\]
+在奇输入日 $t_j$ 也可将 $M_{t_j}$ 换成 $8\cdot2^{\lfloor\lg Y_{t_j+1}^{(s)}\rfloor}$，与《一条真实轨道上同时移动的窗口》一致。初期模数小于 2 的读数可略去。对任一约定，满足 $R_i\equiv R_j\bmod M$ 的日期对也只有 $N^{1+o(1)}$ 个，第二种约定只计奇日。换言之，均匀抽取一个已读日期，$R_i\bmod M$ 的碰撞熵至少为 $(1-o(1))\lg N$。不要求每个剩余类只出现一次。
+
+### 7.1　证明 (13)
+
+按 $m_j$ 所处的二倍区间分箱，所有日期分成 $O(\log N)$ 个连续段。一段中若箱左端为 $H$，则 $H\le x_j\le HN^{o(1)}$，上界中的小量一致。只需证明各段内部的碰撞数至多 $N^{1+o(1)}$，因为对每个剩余类跨段求和后平方，Cauchy 不等式最多损失段数。
+
+取某段，记 $H=N^h$。若 $HN^{o(1)}&lt;M$，由整数互异便只有对角。否则 $\rho(A)-o(1)\le h\le A+o(1)$。把段切成长至多 $L=q$ 的块。任一非零碰撞差的绝对值 $d$ 都是 $M$ 的正倍数，因此
+\[
+ \#\{d\}\le N^{h-\rho(A)+o(1)},\qquad D=d/H\ge N^{\rho(A)-h-o(1)}.
+\]
+使用第 3 节的粗界，并允许降低相位分辨率。取
+\[
+ P=\min(H/q,q^{4/3}),\qquad w=\log_N P=\min(h-\gamma,4\gamma/3)+o(1).
+\]
+若 $P$ 比 $q$ 小一个次幂因子 $N^{o(1)}$，可原样使用 (4)，将各项均扩大 $N^{o(1)}$ 倍。因为 $\rho(A)\ge2\gamma$，这里 $P\ge qN^{-o(1)}$。同理，$D$ 的上界、$3^{c_i}$ 及其倒数至多为 $N^{o(1)}$，整数平移只需取 $O(\log N)$ 种。此时 $F&#x27;&#x27;$ 的上下界和各阶导数上界只增加 $N^{o(1)}$ 倍的损失。在 (6) 的频率切分处把 $Y$ 的常数倍放宽为 $N^{o(1)}Y$ 即可。最后，降低分辨率仍可覆盖真实误差，因为 $L/H\le1/P$。由此每个块对每个差的重数至多
+\[
+ N^{o(1)}\left(q^2/P+\sqrt P+q/\sqrt{PD}\right).
+\]
+乘以块对数和差的个数，三个指数依次为
+\[
+ 2+h-\rho-w,\qquad
+ 2-2\gamma+h-\rho+w/2,\qquad
+ 2-\gamma+\tfrac32(h-\rho)-w/2,\qquad \rho=\rho(A).
+\]
+忽略 $o(1)$，三者关于 $h$ 均不减。在 $h=A$ 代入 $w=4\gamma/3$ 即得前两式均为 $1$，第三式至多为 $1$。故 (13) 成立。
+
+对实际余数读数，重置固定时 $1/x_s\le Y_t^{(s)}/x_t\le1$，由同一分支逐步归纳。这也说明未读日期仅有有限个。两种模数约定下，商 $\lfloor x_t/M_t\rfloor$ 均有只依 $s$ 的常数上界，$M_t$ 只有 $O(\log N)$ 种。按模数与商同时分组，在每组内 $R_t$ 等于 $x_t$ 减去同一整数，故再用一次 Cauchy 就得到余数版的 (13)。这里用于截断的 $M_t$ 可以每日不同，最后用于比较的 $M$ 在一次统计中固定。$\square$
+
+### 7.2　固定三进阶数的熵率改进
+
+在上述 $N$ 前缀取奇日 $t_j$，其中的 $R_{t_j}$ 采用第一种自然余数约定，记 $g_j=t_{j+1}-t_j$。令 $a=\lg3$，$L_k=2\cdot3^{k-1}$，$\Gamma(z)=(1+z)\lg(1+z)-z\lg z$。对这列前缀的任一联合经验极限，均有
+\[
+ h(g)\ \ge\ a/\rho(A),\qquad
+ \boxed{\quad h(R\bmod3^k)\ \ge\
+ \frac a{\rho(A)}-\Gamma((a-1)/L_k) .\quad}                                 \tag{14}
+\]
+这里的熵率每个奇日计一单位。本结论指定了前缀子列，若全部前缀经验律收敛，当然也适用于该极限。
+
+证明只需更换《单条真实轨道的增长、有限剩余读数与旋转谱》第 3 节中的长块下界。奇日数为 $pN+O(\log N)$，因为 $\sum_{j&lt;N}1/x_j=O(\log N)$ 由正整数互异得到，再用逐步乘积及多项式上界即可。相邻奇日平均间隔趋于 $a$。取 $b=\lceil\rho(A)\lg N/a\rceil$，同一过去 $b$ 个间隔强制奇日末值模 $3^b$ 相同。因此按 (13)，这些过去块的相同有序对数至多为 $N^{1+o(1)}$，开头补成循环块只增 $O(N\log N)$ 对。于是循环长块的 Shannon 熵至少为碰撞熵 $(1-o(1))\lg N$。对任一固定块长 $l$，平稳分块次可加性给出 $H_b\le\lceil b/l\rceil H_l$。平均间隔有界保证固定块熵在弱极限下连续，具体可用该稿第 3 节的几何尾界。先取极限再令 $l\to\infty$ 得第一式。第二式直接用该稿式 (5)、(6)，即 $h(R\bmod3^k)=h(g\bmod L_k)$，且把 $g$ 截到模 $L_k$ 的熵率损失至多为所列 $\Gamma$。
+
+例如，二次增长上界下 $\rho(2)=13/7$，因此 $R\bmod 9$ 熵率至少为 $.37870$ 位，$R\bmod27$ 至少为 $.64514$ 位。反之若 $R\bmod 9$ 的全部前缀极限均为零熵，且有 (12a) 中的回撤假设，那么多项式上界的指数必须至少为
+\[
+ \frac13+\frac{\lg3}{\Gamma((\lg3-1)/6)}=3.671959\ldots.
+\]
+模 $27$ 时相应下界为 $7.942661\ldots$。若待检指数低于 $7/3$，可先放宽至 $7/3$ 亦得矛盾。由此给出一类任意有界回撤下的直接排除，附加条件是实际有限阶剩余读数的熵率足够低。没有证明所有真轨必满足这一低熵条件。
+
+
+### 7.3　移动子窗与非连续取样
+
+第 7.2 节的结论也适用于同一批前缀中长 $N^{1-o(1)}$ 的任意连续子窗。更一般地，在奇日索引上保留 $J=N^{1-o(1)}$ 个位置，若它们是 $o(J/\log N)$ 个连续区间的并，则其联合经验极限同样满足 (14)。
+
+证明时只需在每个区间舍去头尾各 $O(\log N)$ 个位置，再用 (13) 控制所有内部过去块的相同有序对数。这批内部末点占比 $1-o(1)$，在拼接串的循环分布上先按内部事件取条件熵，仍得 $H_b\ge(1-o(1))\lg N$。各段的间隔总和比 $a$ 乘各段奇日数相差 $O(\log N)$，由逐步乘积、全前缀多项式上界与正整数互异得到。累计误差为 $o(J)$。固定长块的拼接损失也为 $o(J)$。截断熵率等式所需的旋转辅助信息仍为零熵，因为每个固定相位邻域在任意长的连续区间上均匀等分布，而有界短段的总长为 $o(J)$。故同一证明适用。这里未把任意弱极限的遍历分支自动当作这样的取样。
+
+
+# AI 交叉复核及奇步前模数公式补证
+
+## 2　同差研究的真轨复杂度与移动窗
+
+第 7 节允许 $x_j/m_j\le j^{o(1)}$。在一个 $m_j$ 的二倍箱中，有 $H\le x_j\le HN^{o(1)}$，小量在前缀上可统一取值。若箱内存在非零碰撞差，则 $h=\log_N H\ge \rho-o(1)$，其中 $\rho=\rho(A)$。块内所有对数平移至多 $O(\log N)$ 种，$3^{\pm c_i}$、$D$ 的上界至多为 $N^{o(1)}$，二阶导的下界损失也只是 $N^{o(1)}$。取 $P=\min(H/q,q^{4/3})$，即使 $P&lt;q$ 也只会相差 $N^{o(1)}$。此时将 $P$ 替换为 $q$ 来估计和式的损失仍为 $N^{o(1)}$，实际覆盖宽度仍按原 $P$。
+
+设 $w=\log_N P$。乘上块对数和非零差个数后，同差研究三个指数关于 $h$ 的斜率在 $w=h-\gamma$ 时为 $0,3/2,1$，在 $w=4\gamma/3$ 时为 $1,1,3/2$，故可取 $h=A$。前两项在该处恰为 1，第三项在 $A\le7/3$ 时为 $1/2+\gamma/3$，在 $A\ge7/3$ 时为 $5/6$。碰撞上界成立，包括逐前缀选择的任意满足门槛的模数。将候选按截断模数与商分组再用 Cauchy 是必要的。重置固定时这些组的个数为 $O_s(\log N)$，移动重置无此自动保证。
+
+过去 $d=\lceil\rho\lg N/a\rceil$ 个间隔相同的奇日末值必模 $3^d$ 相同。相同字的有序对数受 (13) 控制，循环补头额外增加 $O(N\log N)$。有界一阶矩使固定块的离散熵在有限维弱收敛下连续，长块熵经分块得到 $h(g)\ge a/\rho$。第 7.3 节的区间并取样中，区间个数 $o(J/\log N)$ 使头尾损失和各段平均间隔误差都为 $o(J)$。这里不能直接换成任意子集的抽样，更没有将联合极限的每个遍历分支都赋予这一结论。
+
+**需要补入的前置模数公式。** 《单条真实轨道的增长、有限剩余读数与旋转谱》式 (5) 用的是奇步后的模数。同差研究第 7.2 节指定奇步前的 $M_{t_j}=4\cdot2^{\lfloor\lg Y_{t_j}\rfloor}$。从固定重置日开始重新编号，令 $j$ 是此前奇步数，沿用该稿 $A_t,S_t$，应改写为
+$$
+p_j=t_j+\lg M_{t_j}=2+\lfloor ja+\lg S_{t_j}\rfloor,\qquad
+\frac{X_j}{M_{t_j}}=\frac{x_0 A_{t_j}}{4S_{t_j}}\,2^{\{ja+\lg S_{t_j}\}} .
+$$
+由 $A_t,S_t$ 收敛到正有限值及固定圆周旋转的均匀分布，$2^{p_j}\lfloor X_j/M_{t_j}\rfloor\bmod3^k$ 仍是有限切点旋转的编码，熵率零。双向编码恒等式 (4) 对此模数原样成立，故所需的熵率等式与 (14) 都成立。若改用奇步后模数就可直接引原式。上述补充不改变同差研究数值。
+
+第 8 节的多段汇总只需每段先留 $O(\log X)$ 天历史，再在各段间统一作相位分组。每段至少 $q$ 日时，这部分损失为 $o(1)$ 比例。短段的总日数少于 $N^{1-.857+.856+o(1)}$，长段至多 $N^{.9998+o(1)}$。因此该节给出的频率和指定前缀子列均成立。</p>
+<h2>Limitations</h2><p class="plain">不能换为任意移动重置、任意日期稀疏抽样或每个遍历分支。碰撞界不意味着各所读剩余类互异。熵率下界不能自动排除全部多项式增长。AI 交叉自检。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · collision entropy · drawdown · fixed resets · integer trajectories</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-high-binary-digit-sampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-tag-mismatch-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-narrow-band-residence/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T00:51:43Z">2026-12-28T00:51:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>4e29b108cac0939af16b0f17b50e88b3c20206ee1529e78a0638a83f105c8055</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
