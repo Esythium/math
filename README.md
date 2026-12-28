@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Mixed Powers in Zero&#45;Pair Counts for Prime Square Shifts](https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-mixed-power-density-refinement/) · Research draft · Current · v1 · goldbach &#183; root&#45;conditioning &#183; spectral&#45;margins
+- [Solenoid&#45;Compatible Angles and Conditional Digit Dimension](https://esythium.github.io/math/research/arithmetic-observations/collatz-solenoid-compatible-angles-and-conditional-dimension/) · Research draft · Current · v1 · collatz &#183; dimension &#183; odd&#45;brick &#183; solenoid
+- [Pure&#45;Brick Tail Audit and Intermediate Amplitude Constraints](https://esythium.github.io/math/research/arithmetic-observations/collatz-pure-brick-tail-audit-and-intermediate-amplitudes/) · Research draft · Current · v1 · collatz &#183; moment &#183; odd&#45;brick
 - [Short Square&#45;Shift Parameters and Same&#45;Height Zero&#45;Pair Counts](https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-short-parameter-and-zero-pair-counts/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
 - [Critical&#45;Zero Gap Cube Audit and Dyadic Counting Bounds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-zero-gap-cube-audit-and-dyadic-counts/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;gaps &#183; zero&#45;spacing
 - [Common Angle Distributions and Finite Separation for Odd Gaps](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-gap-common-angle-distribution-and-finite-separation/) · Research draft · Current · v1 · collatz &#183; fourier&#45;moments &#183; trajectory&#45;bounds
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Periodic Atom Audit and Joint&#45;Limit Realization](https://esythium.github.io/math/research/arithmetic-observations/collatz-periodic-atom-audit-and-joint-limit-realization/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
 - [Odd&#45;Gap Transfer Audit and Double&#45;Weight Refinement](https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-gap-transfer-audit-and-double-weight-refinement/) · Research draft · Current · v1 · collatz &#183; fourier&#45;moments &#183; trajectory&#45;bounds
 - [Audit and Linear Oversampling Cost for Time&#45;Outlier Recovery](https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-linear-oversampling-cost-and-audit/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
-- [Scale&#45;Dependent Critical Slack for Time&#45;Outlier Recovery](https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-critical-slack-by-scale/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
-- [Critical&#45;Zero Gap Third Moments and Near&#45;Linear Height Precision](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-zero-gap-third-moment-and-height-precision/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;gaps &#183; zero&#45;spacing
-- [Unique Remainder Readings&#44; Variable Widths and Atom&#45;Mass Audit](https://esythium.github.io/math/research/arithmetic-observations/collatz-unique-remainders-variable-width-and-atom-mass-audit/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
 
 <!-- research:end -->
 
