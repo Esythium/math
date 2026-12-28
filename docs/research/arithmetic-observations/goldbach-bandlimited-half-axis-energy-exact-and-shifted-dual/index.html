@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact Half-Axis Bandlimited Energy and Shifted Extremal Costs · Esythium</title>
+<meta name="description" content="Current 谱总变差 ≤e^M、f(0)=1 的带限函数，半轴能量唯一最小元与端点精确公式；前移 D 的全范围双侧界、一致渐近、Bessel/Coulomb 过渡及精确对偶。回到换模核减小 e^{3m} 的位移费用并给换模正向二次矩匹配下界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-bandlimited-half-axis-energy-exact-and-shifted-dual/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Exact Half-Axis Bandlimited Energy and Shifted Extremal Costs</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:23:00Z">2026-12-28T04:23:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">谱总变差 ≤e^M、f(0)=1 的带限函数，半轴能量唯一最小元与端点精确公式；前移 D 的全范围双侧界、一致渐近、Bessel/Coulomb 过渡及精确对偶。回到换模核减小 e^{3m} 的位移费用并给换模正向二次矩匹配下界。</p>
+<h2>Assumptions</h2><p class="plain">带限复测度支撑 [-b,b]、总变差≤e^M、逆 Fourier 角频率约定；换模应用另继承原半轴稿真实根模型。</p>
+<h2>Basis and argument</h2><p class="plain"># 带限函数的半轴最小能量、前移与换模代价
+
+核对 半轴换模稿（SHA256 前缀 0A98ED2ABE3EC9C2）§2 及其在 §§3–5 的计费。以下先给独立的连续极值定理，再回到该稿的参数。采用角频率和复测度。若写成 Fourier 变换密度，本文的谱总变差是 $\|\widehat f\|_1/(2\pi)$。乘载频不会改变能量和总变差。
+
+## 1　结论
+
+给定 $b&gt;0,\ M\ge0,\ D\ge0$，考虑
+$$
+ f(y)=\int_{-b}^b e^{ixy}\,d\mu(x),\qquad
+ f(0)=1,\qquad \|\mu\|_{\rm TV}\le e^M .
+$$
+以 $\mathcal E_b(M,D)$ 表示 $\int_{-D}^{\infty}|f(y)|^2\,dy$ 的下确界。三个参数中只有两个无量纲量，
+$$
+ \mathcal E_b(M,D)=b^{-1}\mathcal E_1(M,bD).
+$$
+有限测度类中极小元存在且唯一。事实上可行集弱星紧，能量由有限区间积分取上确界，故下半连续。均匀谱给有限值。两个极小元的中点仍可行，由严格凸性，其变换在半轴相同，再由整函数唯一性和谱的唯一性得两者相同。
+
+**端点精确式。** 令 $a\ge0$ 由 $2\sinh(a/2)/a=e^M$ 唯一确定，零处取极限。则
+$$
+ \boxed{\displaystyle
+ \mathcal E_b(M,0)=\frac{\pi}{b}\frac{a-1+e^{-a}}{a^2},
+ \qquad
+ d\mu_*(x)=\frac{\sinh(a/2)}{ab}
+     e^{\,i(a/\pi)\operatorname{artanh}(x/b)}\mathbf1_{|x|&lt;b}\,dx .}
+ \tag{1}
+$$
+因此 $M=0$ 时为 $\pi/(2b)$，$M\to\infty$ 时 $a=2M+2\log(2M)+o(1)$，能量为 $(1+o(1))\pi/(2bM)$。特别地，对全部 $M$ 都有 $\mathcal E_b(M,0)\asymp 1/(b(1+M))$。
+
+**前移的一致结果。** 写 $d=bD$，则对所有 $b,M,D$，
+$$
+ \boxed{\displaystyle
+ \mathcal E_b(M,D)\asymp
+ \frac1b\min\left\{1,\frac{1+\sqrt{(1+M)d}}{1+M}\right\}.}
+ \tag{2}
+$$
+更精确地，令 $a=2M&gt;0$，$A=a/\pi$。下述 $G_a$ 在零点解析，
+$$
+ G_a&#x27;&#x27;(t)+(1+A/t)G_a(t)=0,\qquad
+ G_a(0)=0,\quad G_a&#x27;(0)=1,\qquad
+ E_a(t)=G_a&#x27;(t)^2+(1+A/t)G_a(t)^2,\quad E_a(0)=1 .
+$$
+当 $M\to\infty$，一致于任意 $d\ge0$，
+$$
+ \boxed{\displaystyle
+ b\mathcal E_b(M,D)=\frac{\pi}{a E_a(d)}(1+o(1)).}
+ \tag{3}
+$$
+这里 $a$ 在 (1) 中按总变差精确匹配，在 (3) 中只需取 $2M$。若 $z=Ad$ 有界，(3) 中的 $E_a(d)$ 可换为 $J_0(2\sqrt z)^2+J_1(2\sqrt z)^2$。若 $Ad\to\infty$，则
+$$
+             b\mathcal E_b(M,D)\sim \pi(1+A/d)^{-1/2}.
+ \tag{4}
+$$
+因而在 $Md\to\infty,\ d/M\to0$ 的中间范围，前移代价首项为 $\pi\sqrt{\pi d/(2M)}/b$。有限 $M,D$ 的双侧夹逼与精确对偶式见 §4，(3) 只陈述渐近结果。
+
+原稿 $m$ 是核形状参数，$M$ 在原稿里另指截尾参数。以下 §§2–5 的 $M$ 一律只指谱预算的对数。§6 证明该稿的正半轴能量阶已达到上述限制，并把其位移代价中的 $e^{3m}$ 改进为 $[2\sinh(m/2)/m]^6$。连续极值不能直接作为离散根表坐标数或一切非线性判决的下界。
+
+## 2　半轴二次型
+
+先取 $b=1$，谱密度 $h\in L^2(-1,1)$，记
+$$
+ \mathcal Fh(y)=\int_{-1}^1e^{ixy}h(x)\,dx,\qquad
+ \langle \mathsf A h,h\rangle=\frac1{2\pi}\int_0^\infty|\mathcal Fh(y)|^2dy .
+$$
+内积对第一变量线性。由 Plancherel，$0\le\mathsf A\le I$。作酉变换
+$$
+ x=\tanh t,\qquad H(t)=\operatorname{sech}t\,h(\tanh t),\qquad
+ \widehat H(k)=\frac1{\sqrt{2\pi}}\int_{\mathbb R}e^{-ikt}H(t)\,dt .
+$$
+则 $\mathsf A$ 变为乘子
+$$
+                      w(k)=\frac{1}{1+e^{\pi k}}.                  \tag{5}
+$$
+为核正负号，先对光滑紧支密度在 $y$ 积分中加 $e^{-\epsilon y}$。核 $(\epsilon-i(x-z))^{-1}$ 的极限为 $\pi\delta(x-z)+i\,\mathrm{pv}(x-z)^{-1}$，由分开实虚部并在对角减常数即可见。变元替换后，在输出坐标 $u$ 得到
+$$
+ \tfrac12 H(u)-\frac{i}{2\pi}\,\mathrm{pv}\int\frac{H(t)}{\sinh(u-t)}\,dt.
+$$
+对角两侧的截断长度比趋于 1，主值不增加常数。用高 $i\pi$ 的矩形在 $i\pi/2$ 取留数，得到 $\int e^{-ikt}\operatorname{sech}t\,dt=\pi/\cosh(\pi k/2)$。再将 $e^{-ikt}/\sinh t$ 的路径由实轴上方绕开 0 后上移至 $i\pi/2$，得
+$$
+ \mathrm{pv}\int\frac{e^{-ikt}}{\sinh t}\,dt-i\pi
+     =-i e^{\pi k/2}\frac{\pi}{\cosh(\pi k/2)} .
+$$
+这给出 (5)，再由稠密性延伸到 $L^2$。以上不要求端点密度有迹。
+
+对任意 $a&gt;0$，记 $\lambda=(e^a-1)^{-1}$，$g_d(x)=e^{-idx}$，
+$$
+ \mathsf R_a=(\mathsf A+\lambda I)^{-1},\qquad
+ K_a(d)=\langle\mathsf R_a g_d,g_d\rangle .
+$$
+先看 $d=0$。常函数 1 的酉变换为 $g(k)=\sqrt{\pi/2}\operatorname{sech}(\pi k/2)$，有 $|g|^2=-2w&#x27;$。因此
+$$
+ K_a(0)=\int_{\mathbb R}\frac{|g(k)|^2}{w(k)+\lambda}\,dk=2a,\qquad
+ \frac{g(k)}{w(k)+\lambda}=
+ \frac{g(k-a/\pi)}{\sqrt{\lambda(1+\lambda)}} .
+$$
+写 $\varphi_a(x)=e^{i(a/\pi)\operatorname{artanh}x}$，
+$$
+ h_a=\frac{\mathsf R_a1}{2a}=\frac{\varphi_a}{C_a},\qquad
+ C_a=2a\sqrt{\lambda(1+\lambda)}=\frac{a}{\sinh(a/2)} .
+$$
+于是 $\int h_a=1$，$|h_a|=1/C_a$，$\|h_a\|_1=2/C_a$，以及
+$$
+ \int_0^\infty|\mathcal Fh_a|^2
+   =2\pi\left(\frac1{2a}-\lambda\frac2{C_a^2}\right)
+   =\pi\,\frac{a-1+e^{-a}}{a^2}.                                \tag{6}
+$$
+
+## 3　总变差约束恰在端点取等
+
+若 $\int h=1$ 且 $\|h\|_1\le 2/C_a$，恒模性质给
+$$
+ \Re\langle h-h_a,h_a\rangle\le\|h\|_1/C_a-2/C_a^2\le0 .
+$$
+因 $(\mathsf A+\lambda I)h_a=1/(2a)$，交叉项 $\Re\langle h-h_a,\mathsf A h_a\rangle\ge0$，从而
+$$
+ \int_0^\infty|\mathcal Fh|^2\ge
+ \int_0^\infty|\mathcal Fh_a|^2+\int_0^\infty|\mathcal F(h-h_a)|^2.
+ \tag{7}
+$$
+这一步使二次惩罚的极小元同时解决总变差约束。$2/C_a$ 由 1 严格递增至无穷，故可匹配任何 $M&gt;0$。$M=0$ 可令 $a\downarrow0$。
+
+对任意允许的测度 $\mu$，先卷积 $[-\epsilon,\epsilon]$ 上的均匀概率，再按 $x\mapsto x/B$ 推前，$B=1+\epsilon$。所得密度 $h_\epsilon$ 支撑在 $[-1,1]$，
+$$
+ \int h_\epsilon=1,\quad \|h_\epsilon\|_1\le e^M,\quad
+ \|h_\epsilon\|_2^2\le B e^{2M}/(2\epsilon),\qquad
+ \mathcal Fh_\epsilon(y)=f(y/B)\operatorname{sinc}(\epsilon y/B).
+ \tag{8}
+$$
+原能量有限时左端能量由换元及支配收敛趋于原能量，右端差的能量用 Fatou。故 (7) 也对任意复测度成立，得到 (1) 和端点的稳定性。若希望谱密度光滑紧支，可改用支撑在 $(-\epsilon,\epsilon)$ 的光滑概率，并取 $B=1+2\epsilon$。固定 $D$ 时换元只多出趋零的端点长度，故光滑类的下确界相同。此逼近并未保证统一的谱导数代价。
+
+## 4　平移后的夹逼和精确对偶
+
+先给 $K_a$ 的实变量公式。记 $\mathsf U_a$ 为乘 $\varphi_a$ 的算子。由 (5) 和标量恒等式
+$$
+ \frac1{w(k)+\lambda}=\frac1\lambda-
+      \frac{w(k-a/\pi)}{\lambda(1+\lambda)}
+$$
+得到 $\mathsf R_a=\lambda^{-1} I-[\lambda(1+\lambda)]^{-1}\mathsf U_a\mathsf A\mathsf U_a^*$。设 $F_a=\mathcal F h_a$，由 Hermitian 对称它在实轴取实值。于是 $\mathcal F(\mathsf U_a^*g_d)(y)=C_a F_a(d-y)$。取全轴积分后扣去负半轴，等价于
+$$
+ K_a(d)=2(1-e^{-a})+\frac{2a^2}{\pi}\int_d^\infty F_a(t)^2dt
+       =2a-\frac{2a^2}{\pi}\int_0^d F_a(t)^2dt.                 \tag{9}
+$$
+特别地 $2(1-e^{-a})\le K_a(d)\le2a$，且随 $d$ 下降。
+
+对 $b=1$，有下列可直接使用的有限参数界，
+$$
+ \boxed{\displaystyle
+ \sup_{a&gt;0}\frac{2\pi}{K_a(d)}
+     \left(1-e^M\sqrt{\lambda K_a(d)/2}\right)_+^2
+ \ \le\ \mathcal E_1(M,d)\
+ \le\ \frac{2\pi}{K_{2M}(d)}\qquad(M&gt;0).}
+ \tag{10}
+$$
+下界也适用于 $M=0$，此时上界可用 $\pi$。为证上界，令 $a=2M$，$u=\mathsf R_a g_d/K_a(d)$，以 $e^{idx}u(x)$ 为谱密度。则 $\langle u,g_d\rangle=1$，平移后的能量为 $2\pi\langle \mathsf A u,u\rangle\le2\pi/K_a(d)$。而
+$$
+ \|u\|_1\le\sqrt{2}\|u\|_2\le\sqrt{2/(\lambda K_a(d))}\le e^{a/2}.
+$$
+故该谱可用。下界对 (8) 的密度令 $u=e^{-iBdx}h_\epsilon$，有 $\langle u,g_{Bd}\rangle=1$。带正算子 $\mathsf A+\lambda I$ 的 Cauchy 不等式及 (8) 给出
+$$
+  \int_{-d}^\infty|f|^2\ge
+  \frac{2\pi}{B K_a(Bd)}-\frac{\pi\lambda e^{2M}}\epsilon
+  \ge\frac{2\pi}{(1+\epsilon)K_a(d)}-\frac{\pi\lambda e^{2M}}\epsilon .
+$$
+对 $\epsilon&gt;0$ 优化即得 (10)。
+
+也有一个精确的对偶表达式，可在固定 $M,d$ 下用有限区间测试逼近。设 $v$ 遍历 $[-d,\infty)$ 上非零的紧支 $L^2$ 函数，$H_v(x)=\int_{-d}^\infty e^{ixy}\overline{v(y)}\,dy$，下式的无穷范数在 $[-1,1]$ 上取。则
+$$
+ \sqrt{\mathcal E_1(M,d)}
+  =\sup_v \frac{(1-e^M\|1-H_v\|_\infty)_+}{\|v\|_2}.            \tag{11}
+$$
+右端为下界可直接积分。反向先把时间限制在 $[-d,R]$，记有限段最优范数为 $m_R&gt;0$。可行集的像为紧凸集，取最近于零的函数 $v_0$ 并令 $v=v_0/m_R$，则 $\inf_{\mu\ {\rm 可行}}\Re\int H_v\,d\mu=m_R$。对任意 $\delta&gt;0$，在 $\mathbb C\times\mathbb R$ 中把
+$$
+ \left\{ \left(\int d\mu,\Re\int H_v\,d\mu\right):\ \|\mu\|_{\rm TV}\le e^M\right\}
+$$
+与点 $(1,m_R-\delta)$ 严格分离。因集合包含 $(1,m_R)$，第二坐标系数可规范为 1，故存在 $\zeta\in\mathbb C$ 满足
+$$
+ \Re\zeta-e^M\|H_v-\zeta\|_\infty&gt;m_R-\delta .
+$$
+取 $\delta&lt;m_R$ 后以 $v/\bar\zeta$ 代入 (11)，得下界 $m_R-\delta$。最后由弱星紧性，有限段最小值递增至全半轴最小值，沿一列增长区间的极小元取子列并测试每个固定有限段即可。这证明了 (11)。
+
+## 5　前移的三个尺度
+
+对 $(1-x^2)h_a(x)$ 分部积分，两端该乘积趋零，导数为 $(-2x+iA)h_a$，其中 $A=a/\pi$。故
+$$
+ t F_a&#x27;&#x27;+2 F_a&#x27;+(t+A)F_a=0.
+$$
+这说明 $G_a=t F_a$ 正是 §1 的解析解。其能量满足 $E_a&#x27;=-A F_a^2$，由 (9) 得
+$$
+                 K_a(t)=2a E_a(t),\qquad E_a(\infty)=(1-e^{-a})/a .
+ \tag{12}
+$$
+
+**有界 $At$。** 写 $z=At$，$H_A(z)=A G_a(z/A)$，则
+$$
+ H_A&#x27;&#x27;+(A^{-2}+1/z)H_A=0,\qquad H_A(0)=0,\quad H_A&#x27;(0)=1 .
+$$
+当 $A\to\infty$，在任意有界 $z$ 段上 $H_A,H_A&#x27;$ 分别一致收敛到
+$$
+ H(z)=\sum_{k=0}^\infty\frac{(-1)^k z^{k+1}}{k!(k+1)!}
+      =\sqrt z J_1(2\sqrt z),\qquad H&#x27;(z)=J_0(2\sqrt z).
+$$
+例如积分两次后，$H_A(z)/z$ 的积分核为 $-(1-v/z)(1+v/A^2)$，$0\le v\le z$。在固定紧段上一致有界，迭代余项由指数级数控制，可逐项取极限。一次积分给导数收敛。故 $E_a(t)=H_A&#x27;^2+(A^{-2}+1/z)H_A^2$ 的极限为 $J_0^2+J_1^2$，在紧段严格正，因为正点上解和导数不同时为零，零点极限为 1。
+
+**$At$ 趋于无穷。** 令 $w=(1+A/t)^{1/2}$，$J=E_a/w$，直接微分得到
+$$
+ J&#x27;=\chi(G_a G_a&#x27;)&#x27;,\qquad
+ \chi=-w&#x27;/w^2=\frac{A}{2t^{1/2}(t+A)^{3/2}}\le\frac1{2\sqrt{At}},
+ \qquad |G_a G_a&#x27;|\le J/2 .
+$$
+$\chi$ 单调趋零，故从 $t$ 积到无穷并分部积分，
+$$
+ |J(t)-J(\infty)|\le\chi(t)\sup_{u\ge t}J(u).
+$$
+同样控制左侧对 $u\ge t$ 的上确界，$\chi(t)&lt;1/2$ 时即可吸收。于是
+$$
+ K_a(t)=2(1-e^{-a})\sqrt{1+A/t}\left(1+O((At)^{-1/2})\right).
+ \tag{13}
+$$
+该估计在 $t/A$ 趋零、有界正比或趋无穷时都适用，只要求 $At$ 充分大。
+
+现在在 (10) 的下界取 $a_+=2M+4\log(2+M)$。因为 $K_{a_+}\le2a_+$，括号中的损失为 $O(M^{-3/2})$。又 $K_{a_+}(d)/K_{2M}(d)\to1$ 一致于 $d\ge0$。否则沿反例子列，$Md$ 可取有界或趋于无穷，前一情形用 $J_0^2+J_1^2$ 的紧段正性与一致连续性，后一情形用 (13)，均矛盾。由 (10)、(12) 得 (3)–(4)。同样分段给出 (2) 在大 $M$ 的结论。有界 $M$ 时用端点下界和均匀谱的全轴上界即可。
+
+### 5.1　删去短前段仍有下界
+
+若改取积分区间 $[\ell,\infty)$，其中 $0\le b(1+M)\ell\le C$，则
+$$
+ \inf_f\int_\ell^\infty |f|^2\asymp_C\frac{1}{b(1+M)} .
+$$
+这一步允许在换模中跳过最前面的几个同余项。确切地，置 $d=-b\ell\le0$，(9)、(12) 对负参数的有限段仍然成立。上面 $H_A$ 的积分方程对有界负 $z$ 同样成立，沿负实轴积分即可。极限能量为 $I_0(2\sqrt{|z|})^2-I_1(2\sqrt{|z|})^2$，其中 $I_j$ 由 $J_j$ 的级数去交替号得到。由 $E_a&#x27;=-A F_a^2$，此极限至少为 1。故 $K_a(d)\asymp_C a$ 对有界 $|ad|$、大 $a$ 成立。
+
+此时 $K_a(Bd)\le K_a(d)$ 未必成立，应保留 (10) 证明中含 $K_a(Bd)$ 的那一行。令 $a=a_+$，$\epsilon=1/M$，$M\to\infty$ 时扣除项 $O(M^{-3})$，而 $K_{a_+}(Bd)/K_{2M}(d)\to1$ 一致。上界谱仍可用，故 (3) 在该负参数范围也成立。$M$ 有界时，将谱预算统一放大到某个固定常数并把时间下限改到 $C/b$。由紧性和整函数唯一性该固定问题的最小值严格正，再按 $b$ 缩放即可。
+
+## 6　核对半轴换模稿，改进位移常数
+
+以下恢复 半轴换模稿 的 $N,L,u,m,b,G,d,\alpha=bm$，特别是 $d$ 改指中央区间比例。设 $M_{\rm cut}=5u+5m$，$R=16 M_{\rm cut}/b$，$Z=e^{3R}$。为免与上文的参数混淆，把原稿 §2 的小常数 $a$ 记作 $\delta_0$。写
+$$
+ U_m(s)=\operatorname{sinc}^{6}\!\sqrt{(\delta_0s+m/2)^2-(m/2)^2}.
+$$
+这里的平方根通过偶幂级数理解。该核在 $s$ 变量的谱宽和代价可一起计算。取均匀球面点 $(X,Y,Z_1)\in S^2$，则
+$$
+ \mathbb E\exp\{i(\delta_0s+m/2)X+(m/2)Y\}
+     =\operatorname{sinc}\!\sqrt{(\delta_0s+m/2)^2-(m/2)^2}.
+$$
+对纯虚系数先由旋转不变性和单坐标在 $[-1,1]$ 均匀得式，再按整函数延拓。取六个独立副本，频率为 $\xi=\delta_0\sum X_i$，正权为 $\exp((m/2)\sum Y_i)$，相位恰为 $e^{im\xi/(2\delta_0)}$。因此正权推前后无抵消，谱总变差**精确**为
+$$
+ T_m=\left(\frac{2\sinh(m/2)}m\right)^6
+     =\frac{e^{3m}(1-e^{-m})^6}{m^6},
+ \qquad \operatorname{supp}\mu_{U_m}\subset[-6\delta_0,6\delta_0].
+ \tag{14}
+$$
+这也可由实轴 $s=-m/(2\delta_0)$ 处的最大模达到该上界看出。
+
+在 $y\ge0$，令 $Q=\delta_0^2 b^2y^2+\delta_0\alpha y$。$Q\le1$ 用整函数导数，$Q\ge1$ 用 $(\sqrt Q)&#x27;=O(1)$ 和 $\operatorname{sinc}^6$ 及其一阶导数均为 $O(Q^{-3})$，即得原稿 (2) 第一行。负侧 $\sqrt Q$ 的虚部绝对值至多 $\sqrt{\delta_0\alpha |y|}$，故 $\int_{-\infty}^0 e^{y/2}|U_m(by)|\,dy=O(1)$，这里用 $\alpha\le1$。中央 $y$ 有界，$\delta_0$ 取足够小可保所需正下界。双曲余弦门是谱宽 $M_{\rm cut}/R=b/16$ 的概率特征函数，$W$ 的谱也是概率。因此原稿的合成核 $f$ 在去载频后谱半宽 $&lt;b/2$，且
+$$
+ \|\widehat f^{(j)}\|_1\ll_j b^{-j}T_m .
+$$
+把导数全落在 $\widehat W$ 的缩放上即可。由 单端稿 的格长计根均方界，实高位移成本由 $e^{iT\gamma}\widehat f(\gamma)$ 的一、二阶导数一范数乘相应格长因子控制，故半轴换模稿 (3) 可换为
+$$
+ E_*\ll L^{-1}+\eta L^2 T_m.                                  \tag{15}
+$$
+其余计费不变。事实上截断尾在 $y/R$ 尺度对固定阶导数只需 $M_{\rm cut}^{O(1)}e^{-M_{\rm cut}}T_m$。门在 $|y|\ge R$ 化为余弦除以 $\cosh M_{\rm cut}$，近端用偶级数，远端用链式法则，导数损失是 $M_{\rm cut}$ 的固定次幂。$W$ 提供 Schwartz 衰减，$U_m$ 的导数由 (14) 支付。于是乘 $L$ 后仍为 $O(L^{-1})$。位移以外的核估计全部可沿用原稿。表中各阶结论保留，另允许 $\eta L^2 e^{3m}/(m^6\sqrt{B_N})\to0$。式 (14) 的精确值只针对 $U_m$，并未断言合成核或位移响应一定耗尽该上界。
+
+正半轴的平方积分确为 $\asymp1/(bm)$。其上界来自原稿 (2) 的衰减，下界可由本文 (1) 及谱预算 $\log T_m\le3m$ 给出。更一般地，若 $|f(y_r)|\gg1$，把 $f(y+y_r)/f(y_r)$ 代入 (1)，则每个标签的右侧能量都至少为 $c/(b(1+\log T_m))$。若还必须覆盖标签前长为 $D$ 的区间，则改用 (2)–(4)。对非紧支谱密度的推广未在此讨论。
+
+## 7　正向二次矩费用的匹配下界
+
+这里沿用半轴换模稿 §§3–5 的临界线输入和 换模稿 (8)–(10) 的非对角估计。对每个足够大的偶数、该稿全体参数范围，有
+$$
+ \boxed{\displaystyle
+ \mathbb E_P |Y_P(r)|^2\asymp GL/\alpha
+ \quad(r\in\mathcal A_N\text{ 除 }O(N^{1-c_1})\text{ 个外}),\qquad
+ \mathbb E_P V_P\asymp \frac{G}{L\alpha}.}
+ \tag{16}
+$$
+实际上，只要每个 $N$ 预先固定一个有界载频、谱半宽 $\le b$、总变差 $\le e^{Cm}$ 的核，中央 $|f(y_r)|\gg1$，并在 $y\ge0$ 满足 $|f(y)|+|f&#x27;(y)|\ll(1+\alpha y)^{-3}$，仍按原稿定义 $f_0,Y_P,V_P$，则 (16) 保留。例外集可依赖该核。这里仅推广正向二次矩及其计费，不对这些一般核另行断言负侧极点处理或位移代价。$V_P$ 计算的是掩码前所有候选的正向平方误差、另加若干坏事件。它与最终误判指标可能差很多。
+
+### 7.1　非对角不足以抵消对角
+
+设 $x=r/N,\ v=GP/N$，取 $0\le\psi\le1$ 光滑紧支在 $(2,3)$ 且积分正，用 $(G/N)\sum_P\psi(v)$ 对非负量作下界平均，差一个趋于 1 的归一因子。原稿的非对角估计可对这个固定权重再用一次，例外集合取并。确切地，将 $P/N$ 变量权替换为 $G F(x,GP/N)$，其有限阶导数只多付 $L^{O(1)}$。$r$ 的素因子均大于 $N^\kappa&gt;Z^4$，合法使用 (8)–(10) 的局部因子。实际除数尾 $m&#x27;&gt;N^{1/10}$ 的平均密度依旧为 $O(1/m&#x27;)$，因可能贡献者 $m&#x27;\le3N/G$。固定大 $C_0$ 后全部 $(j,k)$ 误差和例外并集仍按原稿吸收。分部求和因子不变，故非对角总和的绝对值至多常数乘
+$$
+ G\{(1+\log G)/\alpha+\alpha^{-2}\}=o(GL/\alpha),
+$$
+因为 $G\le L,\ \alpha L\ge C_0 u\to\infty$。这里用的是保留符号求和后的绝对值。
+
+选固定小 $\epsilon&gt;0$，令 $J_0=\lfloor G e^{\epsilon/\alpha}\rfloor$。对所有 $1\le j\le J_0$、$2\le v\le3$，
+$$
+ 0\le y=\log((x+jv/G)/d)\le \log(4/d)+\epsilon/\alpha .
+$$
+该上界为 $o(R)$，且 $J_0\le Z$。$\delta_0$ 取足够小使 $Q$ 在此段保持小，$U_m(by)$ 有固定正下界。$b\to0,\ by\le o(1)+\epsilon/m$ 保证 $W(by)$ 同样如此，$M_{\rm cut}(y/R)^2=O((by)^2/M_{\rm cut})=o(1)$ 保证双曲门趋于 1。于是对原稿 $a_j$ 有
+$$
+ |a_j(x,v)|^2\gg(1+j/G)^{-1}.
+$$
+因 $(j,r)=1$，对 $\psi$ 为正下界的一个固定闭子区间使用模 $j$ 的素数定理，在长度 $\asymp jN/G$ 的区间上得到
+$$
+ \frac GN\sum_P\psi(GP/N)\Lambda(r+jP)^2\gg L\, j/\varphi(j).
+$$
+这里 $J_0=N^{o(1)}$，临界线余项与高次幂合计 $N^{1/2+o(1)}$ 在归一前可略。只在素数上使用 $\Lambda^2\ge(L-O(1))\Lambda$。$A(P)=P/\varphi(P)$ 的二次平均有界，用 $|\Lambda-A|^2\ge\Lambda^2/2-A^2$ 给每个 $j$ 的中心化均方下界 $\gg L$。对角只取这部分已有
+$$
+ \gg L\sum_{j=1}^{J_0}(1+j/G)^{-1}\gg GL/\alpha .
+$$
+与非对角合并即得 (16) 第一式，另一向为原稿 (7)。
+
+### 7.2　从连续极值转入一般核的对角
+
+对上述一般核，每个固定阶物理导数均为 $N^{o(1)}$，由谱支撑、载频有界及 $e^{Cm}=N^{o(1)}$ 即得。因此 §7.1 的非对角证明照用，固定阶导数的额外耗费并入 $N^{o(1)}$。同一正向包络也给出原稿 (7) 的上界。为替代点态对角下界，先算
+$$
+ \mathcal D=\sum_{1\le j\le Z}\int\psi(v)|a_j(x,v)|^2\,dv .
+$$
+换元 $t=jv/G$ 后，测度密度为 $\sum_j (G/j)\psi(Gt/j)$。对 $t\ge C_\psi/G$，只要 $t\le d e^{2R}$，该密度 $\gg_\psi G$。事实上在 $\psi$ 有正下界的闭子段 $[v_1,v_2]$，$Gt/v_2\le j\le Gt/v_1$ 贡献 $\gg Gt$ 个 $j$，均不超过 $Z$，只需 $C_\psi$ 足够大。于是换元 $y=\log((x+t)/d)$ 得
+$$
+ \mathcal D\gg G\int_{y_r+\ell_r}^{R}|f(y)|^2\,dy,\qquad
+ \ell_r=\log(1+C_\psi/(Gx)).
+$$
+这里用到 $dt/(x+t)=dy$ 及 $f_0=f$ 于 $[0,R]$。对 $f(y+y_r)/f(y_r)$ 去掉载频，总变差至多 $e^{C&#x27;m}$，$b(1+C&#x27;m)\ell_r=O(1)$。由 §5.1 从 $y_r+\ell_r$ 到无穷的积分 $\gg1/\alpha$，包络又给出 $R$ 后的尾部 $\ll(1+\alpha R)^{-5}/\alpha=o(1/\alpha)$。故 $\mathcal D\gg G/\alpha$。
+
+对每个 $j$ 用权 $\psi(v)|a_j(x,v)|^2$ 做模 $j$ 的素数定理和分部求和。$(j,r)=1$，保留素数项，$\log(r+jP)\ge L-O(1)$。累计到 $Z$ 的高次幂、端点和临界线余项，在归一后合计至多 $N^{-1/2+o(1)}Z^{O(1)}$，因为每个权的上界及一次变差至多 $N^{o(1)}Z^{O(1)}$。于是
+$$
+ \frac GN\sum_P\psi(GP/N)\sum_j |a_j|^2\Lambda(r+jP)^2
+  \gg L\,\mathcal D .
+$$
+另一方面 $A(P)^2\ll(\log L)^2=o(L)$，普通格点求积给 $\frac GN\sum_P\psi(GP/N)\sum_j|a_j|^2=\mathcal D+O(N^{-1+o(1)}Z^{O(1)})$。因此减去 $A(P)$ 后的对角仍 $\gg GL/\alpha$。这就将连续下界和换模的中心化二次矩联系起来，无需假设该核在中央以外有逐点正下界。
+
+### 7.3　候选总量确有筛上界的阶
+
+为使第二式不依赖真素数对是否充足，给出一个初等下筛。置 $z=N^{1/100}$，$\nu_p$ 为 $r(N-r)\equiv0\bmod p$ 的根数，等于 $p\mid N$ 时的 1 或其余情形的 2。因 $N$ 偶，$\nu_p&lt;p$。对平方自由 $q$，整除标签数为
+$$
+ (1-2d)N \prod_{p\mid q}(\nu_p/p)+O\!\left(\prod_{p\mid q}\nu_p\right)
+$$
+由中国剩余定理得到。取充分大的固定 $p_0$，从 $z_0=z$ 出发令 $z_{i+1}=\sqrt{z_i}$，在第一个 $z_k&lt;p_0^2$ 处停下。$p\le z_k$ 精确筛，余下每组 $z_{i+1}&lt;p\le z_i$ 满足
+$$
+ \sum \nu_p/p\le1.5,\qquad \prod(1-\nu_p/p)\ge e^{-2}.
+$$
+由原稿所用素数定理分部求和，前一和至多 $2\log2+o(1)$，再取大 $p_0$ 即可。
+
+对每组的无整除指示 $T_i$，取容斥至偶阶 $8+2i$ 为 $U_i$，至下一奇阶为 $L_i$，则 $0\le T_i\le U_i,\ L_i\le T_i$。逐项相减给
+$$
+ \prod T_i\ge\prod U_i-\sum_i(U_i-L_i)\prod_{h\ne i}U_h.
+$$
+乘小素数的精确筛指示，再展开求和。所有模数至多
+$O_{p_0}(z^{\,1+\sum_{i\ge0}(8+2i)2^{-i}})=O_{p_0}(N^{0.21})$。
+每个模数系数绝对值至多 $k+1$，故总取整误差
+$\ll(k+1)\sum_{q\ll_{p_0}N^{0.21}}2^{\omega(q)}=o(N/L^2)$，用 $2^{\omega(q)}\le\tau(q)$。主项按各素数独立、概率 $\nu_p/p$ 算。每组 $U_i$ 主均值至少 $e^{-2}$，$U_i-L_i$ 主均值至多 $1.5^{9+2i}/(9+2i)!$，而 $e^2\sum_{i\ge0}1.5^{9+2i}/(9+2i)!&lt;1/2$。因此
+$$
+ \#\mathcal A_N\gg N\prod_{p\le z}(1-\nu_p/p)\asymp B_N N/L^2.
+$$
+最后一式由 $\prod_{p\le z}(1-1/p)\asymp1/\log z$ 及局部比值得到。$p\nmid N$ 处相对 $(1-1/p)^2$ 只多乘 $1-1/(p-1)^2$，$p\mid N$ 处多乘 $(1-1/p)^{-1}$，且 $p\mid N,\ p&gt;z$ 的因子至多 100 枚。乘积估计也可由原稿的素数定理分部求和再对数展开得到。
+
+扣除 §7.1 的例外仍余 $\gg B_N N/L^2$ 个标签。求和后仅原稿 $V_P$ 第三项中的 $|Y_P|^2$ 部分就给出 (16) 第二式的下界。上界由原稿获得，其中低端坏标签的 $G/L$ 和极点求积的 $G^2/L^2$ 均不超过 $G/(L\alpha)$。
+
+**范围。** (16) 表明若坚持用 $\mathbb E V_P=o(1)$ 作为充分判据，恰需 $G=o(bLm)$。在该判据和原稿的坐标预算 $NbL/G$ 中，仅改进正向二次矩的估计不能进一步降低阶数。二次矩下界不保证典型模数有同量级费用，也未排除直接估阈值尾概率、改掩码、改变核族或联合多个读数的改进。没有从这些结论推出素数对主量下界。</p>
+<h2>Limitations</h2><p class="plain">连续极值与指定换模费用的限定成果，新增证明尚待独立复核；不可直接推出所有非线性判决的根坐标资源下界。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-all-dyadic-expansions-reflected-sum-root-derivative/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-all-dyadic-expansions-reflected-sum-root-derivative/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-double-label-decision-adversary/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-double-label-decision-adversary/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-prime-label-decision-and-accuracy/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-prime-label-decision-and-accuracy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-half-axis-single-table-sharp-error-bits/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-half-axis-single-table-sharp-error-bits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-modulus-narrow-window-majority-vote/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-modulus-narrow-window-majority-vote/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-single-modulus-wraparound-and-block-wide-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-single-modulus-wraparound-and-block-wide-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sublinear-root-recovery-by-small-random-moduli/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-sublinear-root-recovery-by-small-random-moduli/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:23:00Z">2026-12-28T04:23:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>39af26a358e5bea9c8cb58f5108ea6df33cdcd8cec1c07143a3b695c22632f0a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
