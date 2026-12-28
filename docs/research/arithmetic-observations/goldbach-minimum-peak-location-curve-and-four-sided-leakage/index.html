@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimum-Peak Location Curves and Four-Sided Absolute Leakage · Esythium</title>
+<meta name="description" content="Current 达到最小峰幂 κ 时任意固定缩放纵向区间的长端物理峰具有精确幂 H(τ)；真表反对角线任意固定开段外泄漏完整幂，内区饱和。四条边异预算及两种长端各自强制有峰；矩阵损失再降。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-minimum-peak-location-curve-and-four-sided-leakage/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Minimum-Peak Location Curves and Four-Sided Absolute Leakage</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:43:23Z">2026-12-28T03:43:23Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">达到最小峰幂 κ 时任意固定缩放纵向区间的长端物理峰具有精确幂 H(τ)；真表反对角线任意固定开段外泄漏完整幂，内区饱和。四条边异预算及两种长端各自强制有峰；矩阵损失再降。</p>
+<h2>Assumptions</h2><p class="plain">继承变化复核的真实表绝对泄漏、最小峰幂和临界线输入，固定半宽 b，物理平均坐标以 log log N 缩放。单独局部定理要求指定解析点态及 L1 预算。</p>
+<h2>Basis and argument</h2><p class="plain"># 达到最小峰时的整条峰位曲线与分段泄漏
+
+复核 前件研究记录（SHA256 前缀 DBE9F024DF2D），沿用 前件研究记录 §§1–3 的真表取样输入。这里只核对如何使用这些输入，不重证本原临界线等前提。
+
+**判断与加强。** 所审稿的长端结论成立。它适用于所有满足所列假设且达到最小峰幂的复核。可以进一步指定物理平均坐标所在的任意固定缩放区间，得到精确的局部峰幂。§6 还证明两种长端方向各自有峰。同时，两侧带外沿反对角线的每个固定开段都必须付足泄漏幂。§4 给出四条边预算不同时的精确峰幂。这些结论都没有证明真实算术方差会饱和上筛，也没有抬高已知一阶必要精度。
+
+## 1　设定和结论
+
+沿用原稿的 $L=\log N,\ u=\log L$ 和半宽 $b$，记
+$$
+ h=2b,\quad s_0=\tanh(\pi h/2),\qquad
+ \kappa=p(1/s_0-1),\qquad d_0=p(s_0^{-2}-1),\qquad p&gt;0 .
+$$
+若两窗中心为 $I_0,J_0$，令
+$$
+ y=t+a,\quad z=t-a,\quad
+ q(t,a)=e^{iI_0 y-iJ_0 z}q_1(y,z),\qquad
+ F(w,\zeta)=\iint e^t q(t,a)e^{iwt+i\zeta a}\,dt\,da .
+$$
+则 $2F(s+i,\zeta)=K_1(I_0+(s+\zeta)/2,J_0+(\zeta-s)/2)$。物理支撑满足 $|t|,|a|\le L^{o(1)}$，且
+$$
+ \|e^t q\|_\infty\le L^{o(1)},\quad
+ |\langle e^t q,\psi\rangle|\ge L^{-o(1)},\quad
+ \|q\|_\infty\le L^{\kappa+o(1)}
+ \tag{1}
+$$
+对某个固定紧支光滑测试 $\psi$ 成立。先只要求对每个固定 $\Delta&gt;0$，
+$$
+ \sup_{|s|+|\zeta|\ge h+\Delta}|F(s+i,\zeta)|\le L^{-p+o(1)} .
+ \tag{2}
+$$
+真表假设会额外给出同一区域上的 $L^1$ 上界 $L^{-p+o(1)}$，记作 (2′)。
+
+定义
+$$
+ U_c(x,d)=-pc+(\kappa+p)\int_{-d}^d
+ \frac{\sin(\pi c)}{2(\cosh\pi(x-r)+\cos(\pi c))}\,dr,\qquad
+ V(c)=U_c(0,h)
+ =-pc+\frac{2(\kappa+p)}{\pi}\arctan(s_0\tan(\pi c/2)),
+$$
+$$
+ H(\tau)=\min_{0\le c\le1}\{V(c)+(1-c)\tau\},\qquad \tau\ge0,
+ \tag{3}
+$$
+端点取连续延拓。因
+$$
+ V&#x27;(c)=\frac{p}{1-(1-s_0^2)\sin^2(\pi c/2)}-p,
+$$
+$V&#x27;$ 从 0 严格增加至 $d_0$。$H$ 在 $[0,d_0]$ 从 0 严格增至 $\kappa$，此后恒为 $\kappa$。
+
+**定理一。** 任给固定 $A&gt;0,\ \tau\ge0,\ \epsilon&gt;0$，仅用 (1)–(2) 就有
+$$
+ \sup_{\max(y,z)&gt;Au,\ \left|-t/u-\tau\right|&lt;\epsilon}|q_1(y,z)|
+       \ \ge L^{H(\tau)-o(1)} .
+ \tag{4}
+$$
+若再有 (2′)，任意固定 $0\le a_1&lt;a_2&lt;\infty$ 满足
+$$
+ \boxed{\displaystyle
+ \sup_{\max(y,z)&gt;Au,\ a_1&lt;-t/u&lt;a_2}|q_1(y,z)|
+     = L^{H(a_2)+o(1)} .}
+ \tag{5}
+$$
+去掉长端限制也有同样等式。故原稿可取任意 $C\ge d_0$，且在真表假设下不能取 $0&lt;C&lt;d_0$。在 $d_0$ 以后任意窄的固定缩放区间中仍有完整峰幂。在 $d_0$ 之前则有严格损失。这里只在固定精度考察缩放位置，未声称一个预定长度为 1 的物理小格恰有此峰。
+
+**定理二。** 在原稿真表假设下，取任意一个含反对角线上点 $(s,0)$ 的固定有界开集 $S$，此处使用去载波坐标。若 $S$ 全在 $|s|+|\zeta|&gt;h$ 内，则
+$$
+ \mathcal B(S)=L^{2-p+o(1)} .
+ \tag{6}
+$$
+若 $S$ 全在 $|s|+|\zeta|&lt;h$ 内，则 $\mathcal B(S)=L^{2+\kappa+o(1)}$。这里 $\mathcal B$ 用原稿跨模合并后的有序绝对和，$S$ 映回实际频率。特别是两侧相反的外角、距离窗口任意大的固定外段、单独每条边向外超出任意固定距离的半平面，都有完整外泄漏幂。结论不要求每一导子层单独饱和，不声称与反对角线隔开的开集也饱和。
+
+## 2　原论证的关键检查
+
+**真表转连续。** 前件研究记录 §2 给每个有限导子层的合成核 $G_e$ 及 $K_1=\sum_e\mu(e)G_e$。以下方便直接用该节下和不等式的推论。取 $0\le E\le1$，逆变换支撑半宽 $L^{o(1)}$，在集合 $S$ 外有 $E\le L^{-D}$。该节逐格根对下界应用到 $E G_e$，按层求和得
+$$
+ \sum_e\|E G_e\|_1\le L^{-2+o(1)}
+       \{\mathcal B(S)+L^{-D}\mathcal B(\mathbb R^2)\}.
+ \tag{7}
+$$
+每格只需同时满足该两轴小窗计数的角色比例有正常数下界。格子可重合，因为全表包含等高对和重数平方。$E G_e$ 在两轴仍有小物理支撑，光滑再生卷积给 $\|E G_e\|_\infty\le L^{o(1)}\|E G_e\|_1$。取 $S=B^c$，$B$ 是两个原窗的乘积。用原稿的 $1-U_1U_2$ 截断，在 $|s|+|\zeta|\ge h+\Delta$ 上可使 $E\ge1/2$。取 $D&gt;p+\kappa+2$，因 $\mathcal B(\mathbb R^2)\le L^{2+\kappa+o(1)}$ 得 (2)、(2′)。此处即使只以 $L^{O(1)}$ 控制全表也足够，只须相应增大 $D$，峰假设 (1) 只对 $q_1$ 使用。
+
+**饱和判据。** 对数均除以 $u$。由顶底边及 (2)，每个固定 $0&lt;c&lt;1$ 和固定 $\Delta&gt;0$ 有
+$$
+ u^{-1}\log|F(x+ic,\zeta)|
+ \le U_c(x,(h+\Delta-|\zeta|)_+)+o(1).
+ \tag{8}
+$$
+误差对实 $x,\zeta$ 一致。在任何有界非空开区间 $J$，都不能对某个子列有
+$$
+ u^{-1}\log|F(x+ic,\zeta)|\le U_c(x,h+\Delta)-\eta+o(1)
+ \qquad (x\in J,\ \zeta\in\mathbb R)
+ \tag{9}
+$$
+同时适用于所有足够小的固定 $\Delta$，其中 $c,J,\eta&gt;0$ 的选取独立于 $\Delta$（$J$ 指上述区间）。确实，应用宽 $c$ 条带的调和上界，移至高度 $v&lt;c$ 时损失为 $\eta\int_J c^{-1}P_{v/c}((x-r)/c)\,dr$，其中 $P_c$ 是定义 $U_c$ 时的核。此损失除以 $v$ 在固定紧集有统一正下界。另一方面 $U_v(x,h+\Delta)/v$ 在 $\Delta,v\downarrow0$ 时的极限为
+$$
+ -p+(\kappa+p)\int_{-h}^h\frac\pi4
+                       \operatorname{sech}^2(\pi(x-r)/2)\,dr .
+$$
+其最大值为零，恰在 $x=0$ 达到，远尾一致趋于 $-p$。依次取固定小 $\Delta,v$ 后全线严格为负，反演配对 $e^{vt}\psi$ 与 (1) 矛盾。无须假设 $\zeta=0$ 切片本身非零。
+
+**横向尖点。** 下面给 (9) 的一个充分条件。若某个 $c,J$ 上对每个 $x\in J$ 可把 $F(x+ic,\cdot)$ 用指数型不超过 $Du$ 的整函数逼近，实轴绝对误差至多 $L^{U_c(x,h)-\beta}$，$D,\beta&gt;0$ 固定，且整函数乘 $e^{\pm iDu\zeta}$ 后分别在上下半平面有界，则发生 (9)。这是原稿 §§3.1–3.2 的核心步骤。具体地，取有界 $J$，$\partial_d U_c(x,d)&gt;0$ 在其闭包及 $d$ 靠近 $h$ 处一致远离零。整函数的实轴对数上界可由 (8) 取作
+$$
+ U_c(x,h+\Delta)-\rho\min(|\zeta|,r_0)+o(1),
+$$
+其中 $\rho,r_0&gt;0,\ \rho r_0&lt;\beta/2$ 独立于小 $\Delta$。半平面 Poisson 上界在 $|\Re\zeta|\le2r,\ |\Im\zeta|\le r$ 时仅用 $4r&lt;t&lt;r_0$ 部分，就从常数项中扣掉至少 $\rho|\Im\zeta|\log(r_0/(4r))/(4\pi)$，另有型代价 $D|\Im\zeta|$。取固定小 $r$ 使净扣除至少 $|\Im\zeta|$，再以 $|\zeta_0|\le r$ 的实点为心作半径 $r$ 的圆周平均，余下实点直接用尖点。这样省下固定正幂，再加回误差即可。这个步骤是双侧的，不会自动指定长端必为 $y$ 或必为 $z$。
+
+原稿只截 $|a|\le(A+C)u$ 时，$t&gt;0$ 由底边，$t&lt;-Cu$ 由物理峰，余下由长端缺峰来控制。$c\kappa-U_c(x,h)\ll1-c$ 在 $|x|\le h/3$ 一致，故可先定 $C$ 后处理任意小缺峰量。未发现需补充的符号、导数或可分离性假设。下面改为先在 $t$ 上定位，再作同样的横向截断。
+
+## 3　高斯分解确定纵向峰位
+
+先固定 $\tau&gt;0$ 和空间容差 $\epsilon&gt;0$。反设有固定 $\delta&gt;0$、一列中心，在 (4) 的区域上 $|q|\le L^{H(\tau)-\delta}$。减小 $\epsilon$ 后仍然如此，故可取 $0&lt;\epsilon&lt;\min(\delta/4,\tau/2)$。记 $\omega=\epsilon/2$。取固定的 $\gamma&gt;0$ 足够大，使 $\gamma\epsilon^2/8&gt;\kappa+2$。
+
+### 3.1　选截面
+
+下面选择固定 $c\in(0,1)$、$0&lt;\sigma&lt;\min(c,1-c)$ 和有界非空开区间 $J$。写 $W(x)=U_c(x,h)$。要求在 $J$ 上
+$$
+ W(x)\ge0,\qquad W(x)\ge H(\tau)-(1-c)\tau-\delta/4,
+ \tag{10}
+$$
+$$
+ \sup_{r\in\mathbb R}\{U_{c\pm\sigma}(x+r,h+\Delta)-r^2/(2\gamma)\}
+       \le W(x)\pm\sigma\tau+\sigma\omega/2
+ \tag{11}
+$$
+对所有充分小的固定 $\Delta&gt;0$，两个符号均成立。
+
+若 $0&lt;\tau&lt;d_0$，取 $V&#x27;(c)=\tau$。在 $x=0,\Delta=0$，(10) 有严格余量，(11) 左边等于 $V(c\pm\sigma)$，取小 $\sigma$ 即可。再用 $U_{c\pm\sigma}(\cdot,h+\Delta)\le U_{c\pm\sigma}(0,h+\Delta)$ 和连续性扩大到 $J$。
+
+若 $\tau\ge d_0$，关键是靠近顶边时不同 $x$ 有不同法向导数。对 $|x|&lt;h$，
+$$
+ D(x)=\partial_c U_c(x,h)|_{1-}
+ =-p+\frac{\kappa+p}{2}
+   \left\{\coth\frac{\pi(h-x)}2+\coth\frac{\pi(h+x)}2\right\}.
+ \tag{12}
+$$
+用 $c\kappa-U_c=(\kappa+p)\int_{|r|&gt;h}P_c(x-r)\,dr$ 即得。$D(0)=d_0$，在 $[0,h)$ 严格增加至无穷。取 $D(x_0)=\tau$，在 $x_0$ 附近紧含于 $(-h,h)$ 的小区间 $J$ 使 $|D(x)-\tau|&lt;\omega/8$。令 $c=1-\lambda,\ \sigma=\lambda/2$。在稍大紧区间上
+$$
+ U_{1-v}(x,h)=\kappa-vD(x)+O(v^2),\qquad
+ |\partial_x U_{1-v}(x,h)|=O(v)
+$$
+由同一远尾积分一致成立。于是 (10) 成立，且在 (11) 的 $\Delta=0$ 情形，对小固定邻域内的 $r$，平移所增至多 $O(\lambda |r|)-r^2/(2\gamma)\le O_\gamma(\lambda^2)$。在邻域以外，用 $U\le\kappa$ 及固定负高斯项即可。先取充分小的 $\lambda$，再取充分小的 $\Delta$，便有 (11)，因固定高度下 $U$ 对带宽一致连续。故任意大的固定 $\tau$ 也可处理。选择 $\gamma$ 在先至关重要。
+
+### 3.2　只保留纵向中心在目标区间的高斯窗
+
+对实 $v$ 设
+$$
+ F_v(w,\zeta)=
+ \sqrt{\frac{u}{2\pi\gamma}}\int_\mathbb R
+ e^{-ur^2/(2\gamma)+iuvr}F(w+r,\zeta)\,dr .
+$$
+这恰给物理被积函数乘以 $\exp(-u\gamma(t/u+v)^2/2)$，故有恒等式
+$$
+ F(w,\zeta)=\sqrt{\frac{u\gamma}{2\pi}}\int_\mathbb R F_v(w,\zeta)\,dv .
+$$
+当 $v\ge\tau+\omega$ 时在 $w=x+ic$ 将 $r$ 沿虚部上移 $\sigma$，当 $v\le\tau-\omega$ 时下移 $\sigma$。每一 $N$ 的条带内有界和高斯尾保证移线。由 (8)、(11) 得
+$$
+ u^{-1}\log |F_v(x+ic,\zeta)|
+ \le W(x)-\sigma |v-\tau|+\sigma\omega/2+
+                              \sigma^2/(2\gamma)+o(1).
+ \tag{13}
+$$
+此处还需 $\sigma/(2\gamma)\le\omega/4$，在上节选小时同时满足。取积分上界时，可先固定大 $r$ 截点，紧集用 (11)，远尾用 $U\le\kappa$ 留半个高斯，故误差对实 $v,\zeta$ 一致。积分掉 $|v-\tau|\ge\omega$ 的部分由 (13) 省下固定幂。
+
+在剩余的 $v$ 积分中，去掉 $|a|&gt;(A+\tau+\epsilon)u$。若 $|-t/u-\tau|\ge\epsilon$，高斯省下 $\gamma\epsilon^2/8$，而
+$$
+ |e^{(1-c)t}q|\le\|e^t q\|_\infty^{1-c}\|q\|_\infty^c
+             \le L^{c\kappa+o(1)} .
+$$
+若 $|-t/u-\tau|&lt;\epsilon$，被去掉的部分必满足 $t+|a|&gt;Au$，由反设及 (10)，
+$$
+ |e^{(1-c)t}q|\le L^{H(\tau)-\delta-(1-c)(\tau-\epsilon)}
+                   \le L^{W(x)-\delta/2}.
+$$
+支撑体积和积分前因子都只付 $L^{o(1)}$。这样实 $\zeta$ 上总误差相对 $L^{W(x)}$ 省下固定幂，保留部分是 $\zeta$ 的整函数，指数型至多 $(A+\tau+\epsilon)u$，且有 §2 所需的半平面界。由横向尖点推出 (9)，矛盾。$\tau=0$ 只须在其邻域内取正的 $\tau&#x27;$。这证明 (4)。
+
+(13) 用的是移线后的复相位消去。若直接把 $t$ 作硬截断，非目标区间可以有很大绝对质量，(11) 单独并不控制这个硬截断误差。
+
+### 3.3　由真实绝对尾得相同曲线的上界
+
+(8) 控制了整条内线的上确界，不能直接拿来积无限长的频率轴。这里单独用 (2′)。取 $m=\lceil u\rceil$，
+$$
+ W_m(z)=e^{-z^2}\sum_{j=0}^m\frac{z^{2j}}{j!}.
+$$
+实轴上 $0\le W_m\le1$，任意固定紧集上 $1-W_m$ 小于任意固定负 $L$ 幂，来自阶乘余项。对 $|v|\le1$，
+$$
+ \int_{\mathbb R}|W_m(x+iv)|\,dx
+ \le e\sum_{j=0}^m\sum_{k=0}^j
+          \frac{\Gamma(k+1/2)}{k!(j-k)!}
+ \ll m+1 .
+$$
+将反演 $q$ 的顶边积分乘以 $W_m(s)W_m(\zeta)$。固定扩大菱形内由 (1) 和紧集近似，外面由 (2′)，总误差 $O(L^{-p+o(1)})$ 对物理位置一致。再把 $s$ 移到 $s-i(1-c)$，得到 $F(s+ic,\zeta)$ 且反演因子模长为 $e^{-(1-c)t}$。故固定 $0&lt;c&lt;1$ 时
+$$
+ |q(t,a)|\le L^{-p+o(1)}
+       +e^{-(1-c)t}L^{U_c(0,h+\Delta)+o(1)}.
+$$
+令 $\Delta\downarrow0$，按 $a_2$ 选 (3) 的极小 $c$ 或趋近端点，即得 (5) 上侧。下侧由 (4) 让 $\tau$ 从左趋向 $a_2$。取 $a_2&lt;d_0$ 时，上侧同样控制闭区间。
+
+## 4　逐段真表饱和以及单侧额外预算
+
+### 4.1　共用一批横切片的对数饱和
+
+设 $K$ 是实线任意固定紧集，避开 $\pm h$，记 $w(s)=\kappa$ 于 $|s|&lt;h$，其余取 $-p$。任给 $\xi,\beta&gt;0$，令
+$$
+ Z_N=\left\{|\zeta|&lt;\xi:
+    \int_K \big(w(s)-u^{-1}\log|F(s+i,\zeta)|\big)_+\,ds&lt;\beta
+           \right\}.
+$$
+则 $|Z_N|\ge L^{-o(1)}$。可先减小 $\xi$ 使 $K$ 上两种分区对这些切片不变。若 $|\zeta|&lt;\xi$ 但不合格，顶边常数包络与实际对数模在 $K$ 上的积分差至少 $\beta-o(1)$，这里采用 (2) 及 (1)，且 $\Delta$ 小于 $K$ 到两端的距离。故在任一固定紧的 $x$ 区间、固定内高 $c_*$，用顶边 Poisson 密度在该紧集上的正下界，得相对 $U_{c_*}(x,h+\Delta)$ 的固定损失。若 $|\zeta|\ge\xi$，(8) 本身给同类损失。重复 §2 的传播，可将所有不合格 $\zeta$ 的 $F$ 在足够低的每条固定内线上统一压到负幂。
+
+假如有子列 $|Z_N|\le L^{-\eta}$，取上述传播所许的小固定高度 $v$ 并使 $v\kappa&lt;\eta/2$。合格切片用粗略的 $L^{v\kappa+o(1)}$，不合格用负幂，反演配对固定 Schwartz 权，总和为负幂，与 (1) 矛盾。对有限多个内外紧区间可一次取并集。这个结果要求的是存在足够多切片，允许零点造成个别位置的深凹。
+
+### 4.2　返回局部绝对和
+
+在定理二的 $S$ 内选一小闭矩形 $D$，轴向按实际频率取，内部仍含所给的反对角线点。§4.1 在该点附近一小段 $K$ 上取任意小 $\beta$，并限制 $\xi$ 使所有对应点均在 $D$ 内，得到
+$$
+ \sup_D |K_1|\ge L^{w(s)-o(1)}.
+$$
+在 (7) 取 $E=U_1U_2$，每轴用一个略放大 $D$ 的区间与非负的归一化 $\operatorname{sinc}^{2j}$ 卷积，$j\asymp_D u$ 的常数足够大，两个放大后的区间乘积闭包仍在 $S$。这样 $E\ge1/2$ 在 $D$，$E\le L^{-D_1}$ 在 $S^c$，$D_1&gt;p+\kappa+2$。由 (7)、再生和有限反演，可得
+$$
+ L^{w(s)-o(1)}\le L^{-2+o(1)}
+ \{\mathcal B(S)+L^{-D_1}\mathcal B(\mathbb R^2)\}.
+$$
+全表上界与给定泄漏上界即证定理二。各半平面包含这样的有界开集，故也适用。特别是不能把两侧或某一固定外段的泄漏单独改进一个固定幂而保持最小峰幂。$o(1)$ 因子如 $u^{-J}$ 不受此结论排除。
+
+### 4.3　不等余量的显式必要条件
+
+将峰上界放宽为 $\|q\|_\infty\le L^{m+o(1)}$，全表至多固定幂。先假设在菱形外按 $s&gt;0$ 和 $s&lt;0$ 两部分分别给真实绝对预算 $L^{2-p_++o(1)},L^{2-p_-+o(1)}$，$p_\pm&gt;0$。则必要条件为
+$$
+ \boxed{\displaystyle
+ m\ge\frac{p_++p_-+2e^{\pi h}\sqrt{p_+p_-}}{e^{2\pi h}-1}.}
+ \tag{14}
+$$
+在连续版本中只须对每个 $\Delta&gt;0$ 将相应负幂要求放在 $s&gt;h+\Delta$ 或 $s&lt;-h-\Delta$，不必管 $\zeta$。真表版用 (7) 以一维光滑半线截断转成后一要求。即把半线指示函数与同样的归一化 $\operatorname{sinc}^{2j}$ 卷积，逆变换作为分布仍有小紧支，乘积 $EG_e$ 的再生及下和论证不变。
+
+令 $k(x)=\frac\pi4\operatorname{sech}^2(\pi x/2)$。对密度 $k(x-s)\,ds$，记 $R_x,L_x$ 为 $s&gt;h,s&lt;-h$ 的质量，$D_x=1-R_x-L_x$。条带底部法向导数上界为 $mD_x-p_+R_x-p_-L_x$。若其上确界为负，(1) 的非退化配对与之矛盾，理由同 §2。记 $a=e^{\pi h},T=e^{\pi x}$，则 $R_x=T/(a+T),L_x=1/(1+aT)$。故
+$$
+ m\ge\inf_{T&gt;0}
+ \frac{p_++p_-+a(p_+T+p_-/T)}{a^2-1}
+$$
+即 (14)。只有两侧余量相同时，最优的 $x$ 才为零。
+
+若只对一条单独的边，例如 $s+\zeta&gt;h$，在全局预算 $p$ 外再省 $\eta&gt;0$，则有另一必要条件
+$$
+ m\ge \inf_{x\in\mathbb R,\ |\zeta|&lt;h}
+ \frac{p(1-D(x,\zeta))+\eta R(x,\zeta)}{D(x,\zeta)}&gt;\kappa ,
+ \tag{15}
+$$
+$$
+ D(x,\zeta)=\int_{-h+|\zeta|}^{h-|\zeta|}k(x-s)\,ds,\qquad
+ R(x,\zeta)=\int_{h-\zeta}^{\infty} k(x-s)\,ds .
+$$
+这里每个真表预算分别用 (7) 扩宽 $\Delta$ 后转移，取较强者。右端来自同一底边导数论证。所有积分在以 $P_v/v$ 代替 $k$ 时的误差一致趋零，由核的 $L^1$ 收敛即得。扩宽误差也一致趋零。当 $D=0$ 时导数至多 $-p$，趋近此处亦保有统一负量。$D$ 的唯一最大值 $s_0$ 在 $(0,0)$，趋向无穷远或 $|\zeta|\uparrow h$ 时 $D$ 趋零，而 $R(0,0)&gt;0$，故严格大于 $\kappa$。其余三边同理。若四边各有不同额外余量，在顶边各点取适用的最大额外余量，再按 $k(x-s)$ 积分，即得同类必要条件。这里没有断言任意不等余量的最优构造都已达到这些界。
+
+### 4.4　两侧预算 (14) 在峰与泄漏模型内精确
+
+可以直接构造不对称的解析阻尼，不需要强行将两侧平顶对称化。取 $p&#x27;_\pm&gt;p_\pm$，取小 $d&gt;0$，$h&#x27;=h-3d&gt;0$。在实线上定义阶梯函数，$|s|\le h&#x27;$ 上取 $m$，左右两尾分别取 $-p&#x27;_-, -p&#x27;_+$。与方差 $\alpha^2$ 的归一化高斯卷积，得 $f_m$。取唯一的 $m$ 使
+$$
+ \sup_x(k*f_m)(x)=0 .
+ \tag{16}
+$$
+这是因为 $m=0$ 时严格负且远尾极限为负，大 $m$ 时中心为正，关于 $m$ 连续，零处最大值在有限点取得，且每个固定点严格递增。$\alpha\downarrow0$ 时卷积 $k*f_m$ 对有界 $m$ 一致趋向未平滑的版本，由 $k$ 的 $L^1$ 平移连续性得到。故由 (14) 的求极值，$m$ 趋向将 $h,p_\pm$ 改成 $h&#x27;,p&#x27;_\pm$ 后的右端。取 $\alpha$ 充分小，使
+$$
+ f_m(s)\le-p_\pm-\eta\qquad
+   (\pm s\ge h-2d)
+$$
+有某个 $\eta&gt;0$。同时 $f_m\le m$ 全轴成立。
+
+取解析函数 $B$ 的实部在 $0&lt;c&lt;1$ 为 $P_c*f_m$，底边零，顶边 $f_m$。条带单连通保证共轭存在。为说明越界移线，$f_m$ 是高斯与有界函数的卷积，整延拓在每条固定水平带有界。实部在底边作奇反射，在顶边先减去 $\Re f_m(z-i)$ 再奇反射，故可延拓至包含 $-1/2\le c\le3/2$ 的较宽条带，且实部一致有界。这也可直接对延拓后的调和实部取全带调和共轭。
+
+选 (16) 的一个最大点 $x_*$，令 $B(x_*)=0$。底边实部恒零，法向导数 $k*f_m$ 在此值和切向一阶导数均为零。调和性再给纯法向二阶导数为零，因而 $B(z)=O((z-x_*)^3)$。取 $2/3&lt;\beta&lt;1$，
+$$
+ \Phi(z)=\exp\{-u^\beta(z-x_*)^2/2+uB(z)\},\qquad
+ w(t)=\Phi^\vee(t)/\Phi^\vee(0)
+$$
+用正号正变换约定。沿实轴以 $u^{-\beta/2}$ 缩放及支配收敛得 $\Phi^\vee(0)\sim (2\pi)^{-1/2}u^{-\beta/2}$，$\|w\|_\infty\le1+o(1)$，紧集上 $w(t)\to e^{-ix_*t}$。这里不要求 $w$ 实值。顶边移线给 $\|e^{-t}w(t)\|_\infty\le L^{m+o(1)}$，频谱 $\Phi(s+i)/\Phi^\vee(0)$ 在相应 $\pm s\ge h-2d$ 处至多
+$$
+ L^{-p_\pm-\eta+o(1)}
+           \exp(-u^\beta(s-x_*)^2/2).
+$$
+
+取 $W$ 为频支撑 $[-1,1]$ 的 Schwartz 函数，$W(0)=1$，去载波后用
+$$
+ q(t,a)=e^{-t}w(t) W(dt) W(da).
+$$
+未截断时和频限于 $|\zeta|\le d$，故菱形外在 $s$ 的对应两侧，卷积只遇到上述好尾。带外上界再乘一个关于 $s$ 的固定速降包络仍成立，允许常数依赖当前参数和阶数。可光滑截断 $|t|,|a|\le R/2$，$R=L^{o(1)}$。确实向 $-i/2,3i/2$ 两边移线后，$e^{-t}w(t)$ 的每个固定阶导数在两尾都有 $L^{O(1)}e^{-|t|/2}$ 界。关于 $a$ 则可取足够慢趋零的 $\epsilon_N&gt;0$ 和 $R=L^{\epsilon_N}$，依次调用 $W$ 的固定阶速降，使丢弃部分及其至多六阶导数的 $L^1$ 范数小于 $L^{-D}$，其中 $D&gt;p_++p_-+3$。例如按 $R=L^{1/j}$ 各级取足够大的 $N$ 后再升 $j$。故截断所生频谱误差至多 $O(L^{-D}(1+|s|+|\zeta|)^{-6})$。真表逐角色按两轴单位带计数可求和，得到两侧分别满足原定预算。取 $k_0=1$，无须跨模协调。
+
+最后依次选择 $p&#x27;_\pm\to p_\pm$、$d\downarrow0$、充分小 $\alpha$ 的参数序列，逐级推迟 $N$ 门槛。最大点 $x_*$ 收敛至 (14) 中的唯一极小位置 $\log(p_-/p_+)/(2\pi)$，由卷积一致收敛和远尾一致为负得到。故固定测试可一直非退化，峰幂达到 (14)。这是峰与真表绝对泄漏之间的等式，未要求一阶精度同步达到、拟合给定目标函数，或消除全部倍模回绕。
+
+### 4.5　四条单独边的预算也可取到
+
+这里仍允许任意非退化局部测试，未指定载波以外的局部极限。给四个开半平面
+$$
+ H_j=\{(s,\zeta):\alpha_j s+\beta_j\zeta&gt;h\},
+ \quad(\alpha_j,\beta_j)\in\{1,-1\}^2
+$$
+各自指定 $\mathcal B(H_j)\le L^{2-p_j+o(1)}$，所有 $p_j&gt;0$ 固定。定义 $P(s,\zeta)=\max(\{0\}\cup\{p_j:(s,\zeta)\in H_j\})$。则最小峰幂为
+$$
+ \boxed{\displaystyle m_*=\min_{x\in\mathbb R,\ |\zeta|&lt;h}
+ \frac{\int k(x-s)P(s,\zeta)\,ds}{D(x,\zeta)} .}
+ \tag{17}
+$$
+这给出 (15) 的精确性。绝对尾有限次合并只取最强预算。必要性见 §4.3。商连续，因移动有限个阈值对积分连续，且分子至少为 $(\min p_j)(1-D)$，故最小值在内部取得。注意 $|\zeta|&lt;h$ 才有一段正长度的好区。
+
+充分性用一个可选的固定和频位移。取极小点 $(x_*,\zeta_*)$。在 $\zeta_*$ 截面把所有 $h$ 改为 $h-3d$，所有 $p_j$ 改为 $p_j+\varepsilon$，$3d&lt;h-|\zeta_*|$。把该截面无边越界的部分取值 $m$，其余取负的最强预算。对这个有限阶梯函数作 §4.4 同样的平滑，选 (16) 的 $m$。当 $d,\varepsilon,\alpha\to0$，该 $m$ 收敛到 (17)，因为固定 $\zeta_*$ 时 $k$ 卷积一致收敛，且极限的零点条件正是
+$$
+ \sup_x\big\{mD(x,\zeta_*)-\int k(x-s)P(s,\zeta_*)ds\big\}=0.
+$$
+可选子列使最大点收敛，远尾一致性保证有界。物理核再乘 $e^{-i\zeta_* a}$。未截断时若 $(s,\zeta)\in H_j$ 且 $|\zeta-\zeta_*|\le d$，则对全部 $|s&#x27;-s|\le d$ 有
+$$
+ \alpha_j s&#x27;+\beta_j\zeta_*&gt;h-2d .
+$$
+故在平滑前至少还有 $d$ 的邻域处处满足第 $j$ 项加强后的负界。取 $\alpha$ 充分小，损失小于 $\varepsilon/2$。同一移线、截断及单位带计数遂同时给出四条上界，测试可沿收敛子列固定。特别地，若不同边的代价不同，先强制 $\zeta_*=0$ 有可能丢掉优化自由度。定理一和 §4.1 的尖点与切片结论针对原始等预算，不由 (17) 自动推广。
+
+### 4.6　哪些情形可以直接用闭式
+
+记右侧 $s+\zeta&gt;h,\ s-\zeta&gt;h$ 预算分别为 $r_1,r_2$，左侧 $-s-\zeta&gt;h,\ -s+\zeta&gt;h$ 分别为 $l_1,l_2$。置 $a=e^{\pi h}$，$R=\max r_i,\ Q=\max l_i$，
+$$
+ m_0=\frac{R+Q+2a\sqrt{RQ}}{a^2-1}.
+$$
+这正是把 (17) 限在 $\zeta=0$ 的值。对 $(i,j)=(1,2),(2,1)$ 分别检验
+$$
+ (r_j-r_i)_+(l_i-l_j)_+\le (m_0+r_i)(m_0+l_j).
+ \tag{18}
+$$
+两次都成立当且仅当 $m_*=m_0$。特别地只加严一条边时 (15) 等于
+$$
+ \frac{2p+\eta+2a\sqrt{p(p+\eta)}}{a^2-1}.
+$$
+
+为证判别式，先看 $\zeta\ge0$，取 $i=1,j=2$。令 $T=e^{\pi(x+\zeta)},\ U=e^{\pi(x-\zeta)}$，故 $U\le T&lt;a^2 U$。写 $R(t)=t/(a+t),\ B(t)=1/(1+at)$，此处 $R(t)$ 与常数 $R$ 分用。固定 $m=m_0$，则 (17) 的分母乘 $m$ 减分子为
+$$
+ m-f(T)-g(U),\quad
+ f(t)=(m+r_i)R(t)+(l_i-l_j)_+B(t),\quad
+ g(t)=(r_j-r_i)_+R(t)+(m+l_j)B(t).
+$$
+这是把每侧较远的半线只计超出近侧的部分。若该差有正值，其最大值可在有限点取得，因为 $D$ 趋零时它一致为负。在 $T=U$ 最大值为零，故正的最大值须在 $T&gt;U$ 同时有 $f&#x27;(T)=g&#x27;(U)=0$。函数 $A R(t)+C B(t)$ 的导数符号是
+$$
+ A\left(\frac{1+at}{a+t}\right)^2-C
+$$
+的符号，括号严格递增。若有一个远侧增量为零，已不可能同时驻定。两者均正时，$T&gt;U$ 要求 (18) 严格反向。反之若 (18) 严格反向，在对角线上的最优点 $T=U=t_0$ 有 $f&#x27;(t_0)+g&#x27;(t_0)=0$，由同一导数公式 $f&#x27;(t_0)&lt;0$。故单独增大 $T$ 少许即可使差严格正。$\zeta\le0$ 时交换标号即可。
+
+例如 $a=10,\ r_1=l_2=1,\ r_2=l_1=10$，有 $m_0=20/9$，$81&gt;(1+20/9)^2$。此时 (17) 确会严格改善零截面值。这个现象不影响等预算结论。
+
+直接的有理数检查也很简单。取同一例中 $x=0,T=2,U=1/2$，则 $D=1-2R(2)=2/3$，分子 $2R(2)+18B(2)=25/21$，商为 $25/14&lt;20/9$。
+
+## 5　上界部分的复核及矩阵损失再降
+
+### 5.1　有序矩阵
+
+原稿 §1 的非驻点等式可将 $\tanh(\tau)/a(\tau)=\coth(\tau/2)$ 代入逐项验证。$U=(I+iJ)/\sqrt2$ 将 $iaE$ 共轭为上右 $a$、下左 $-a$ 的实反对称矩阵。原来的迹闭合消去首尾多付的范数，因子之积正是最大 $d_i$ 除以最小 $d_i$，这一步与各段是否交换无关，只用列表单调及 $d$ 的单谷性质。路径表示和虚轴估计仍采用 前件研究记录 §3。
+
+还可按权重选取较大的正则化尺度。若横向测度对任意短区间满足
+$\mu(I)\ll |I|^\beta$，$\beta=1/2$ 或 $1$，保持格长 $O(u^{-2})$ 和同一个矩阵因子，只在估计时取
+$$
+ \lambda=u^{-1/(\beta+1/2)},\qquad
+ d_i=\sqrt{\max(|B_i-x|,\lambda)/(B_i+x)} .
+$$
+当 $|B_i-x|&lt;\lambda$ 时，两个非对角元均为 $O(u\sqrt\lambda)$。所有这些小格的总权至多 $O(\lambda^\beta)$，故在指数内合计仅付 $O(u\lambda^{\beta+1/2})=O(1)$。其余格的 Hermitian 部估计不变。循环接口的积为 $O(\lambda^{-1/2})$，平方后为 $O(\lambda^{-1})$。复圆扰动仍按 $\sum_i w_i/d_i$，从 $\lambda$ 起二倍分块给 $\beta=1/2$ 时 $O(\log(2u))$、$\beta=1$ 时 $O(1)$。大 $x$ 无小分母。原来离散化 $D$ 的误差仍为 $O(u^{-1})$，故得到
+$$
+ |K_u^{(j)}(a)|\ll_j e^{-uD(|a|/u)}
+ \begin{cases}
+ u\log^j(2u),&amp;\beta=1/2,\\
+ u^{2/3},&amp;\beta=1 .
+ \end{cases}
+$$
+这两种短区间条件分别对应原稿一般有限 $\sigma$ 和有界密度 $\sigma$。用到 $R_*&gt;0$ 固定及 $\sigma$ 有界支撑。改进的只是辅助幂，未改变带宽和主指数。
+
+### 5.2　带符号构造与误差范围
+
+原稿 §2 的半高积分是 $2\arctan(s_h)/\pi$。故 $G_h&lt;\theta_h$，$Q_h&gt;2$。在 $\ell&gt;1$ 时第二项的额外指数为 $(\ell+r-1)/2+G_h-\theta_h\le(x-Q_h+1)/2$，另有全局上界 $1/2$。单原子包络的饱和值与导数均正确，左侧因导数不超过 $1/2$ 仍盖住正部。$h\downarrow0$ 时 $Q_h\sim4p/(\pi h)$，故 $w_0(h)\sim1/(2Q_h)$。单独用顶边负幂删除窗外项，一阶误差付 $L^{3-p+o(1)}$，需要 $p+\theta_h+\lambda&gt;1/2$，原文 $p+\kappa&gt;1/2$ 足够。固定阶导数、测量步长、原有硬窗边缘与辅助模板余量仍须照所引各稿处理。这里不把跨过硬窗的相位跳跃作为可微量。$p=2$ 的解析恢复仍需另行保留拟合与回绕的预算。
+
+最后，原稿长端处 $|q_1|$ 达到完整峰幂，确实阻止用逐格绝对包络同时压掉两个方向的长端半幂。单独方向见 §6。长素数和本身仍可能因方差或跨格相消而更小。局部非退化、全平面有序绝对尾与实际读数的区别在这些结论中都不可省略。
+
+## 6　进一步加强，两个方向各自都强制有峰
+
+**定理三。** 定理一 (4)、(5) 中的 $\max(y,z)&gt;Au$ 均可单独换为 $y&gt;Au$，也均可单独换为 $z&gt;Au$。两个方向各有峰，位置可以不同。只用 §2 对称整函数引理不能直接得出这一点。以下用单侧物理截断，在条带中沿倾斜的复直线应用调和估计。
+
+证明 $y&gt;Au$，另一侧作 $a\mapsto-a,\ \zeta\mapsto-\zeta$ 即可。反设在 $y&gt;Au,\ |-t/u-\tau|&lt;\epsilon$ 上缺峰，参数 $\tau,\delta,\epsilon,\gamma,c,\sigma,J,\omega,W$ 同 §3。取 $D=A+\tau+\epsilon+1$。令 $\chi(a)$ 在实际支撑中 $a\le(D-1)u$ 时恒一，$a\ge Du$ 时为零，$0\le\chi\le1$。可在支撑左端以外再光滑截断，令
+$$
+ \|\widehat\chi\|_1\ll\|\chi\|_1+\|\chi&#x27;&#x27;\|_1\le L^{o(1)}
+$$
+成立，例如右侧在宽 $u$ 内过渡，左侧在宽 1 内过渡。记 $\widetilde F$ 为 $q$ 换成 $\chi q$ 后的变换。与 $\widehat\chi$ 在实 $\zeta$ 上卷积可知，对任一固定内高 $v$ 和实 $x,\zeta$，
+$$
+ u^{-1}\log|\widetilde F(x+iv,\zeta)|\le U_v(x,h+\Delta)+o(1).
+ \tag{19}
+$$
+此步不继承尖点，但保留无尖点的主上界。底边仍有 (1)，因为固定配对支撑上 $\chi=1$。
+
+在 $x\in J$ 的高度 $c$，$\widetilde F$ 与原 $F$ 相差至多 $L^{W(x)-\beta}$，某固定 $\beta&gt;0$。确实，§3.2 的远 $v$ 高斯窗估计 (13) 仅需无尖点的条带上界，故对 $q$ 和 $\chi q$ 都成立。近 $v$ 的差只在 $a&gt;(D-1)u$ 上存在。在 $|-t/u-\tau|&lt;\epsilon$ 时这蕴含 $y=t+a&gt;Au$，正好可以用单向缺峰假设。在其余位置照旧用高斯压低。因此由 (8) 有固定 $\rho,r_0&gt;0$，
+$$
+ u^{-1}\log|\widetilde F(x+ic,\zeta)|
+ \le U_c(x,h+\Delta)-\rho\min(|\zeta|,r_0)+o(1),
+ \qquad x\in J,\quad \zeta\in\mathbb R .
+ \tag{20}
+$$
+这些常数仍可独立于所有充分小的固定 $\Delta$。
+
+由于仅需 $a\le Du$，在下半平面乘 $e^{-iDu\zeta}$ 即可有界。给定小固定 $\lambda&gt;0$，用 (19)、(20) 及下半平面 Poisson 估计，得
+$$
+ \frac1u\log|\widetilde F(x+ic,\xi-i\lambda)|
+ \le U_c(x,h+\Delta)+D\lambda
+       -c_1\rho\lambda\log(r_0/\lambda)\mathbf1_J(x)+o(1)
+ \tag{21}
+$$
+对所有实 $\xi$ 一致，$c_1&gt;0$ 为绝对常数。确实，Poisson 对 $\min(|t|,r_0)$ 的平均在中心 $\xi=0$ 时最小，因每个区间 $[-r,r]$ 的质量在该处最大。只积 $\lambda\le |t|\le r_0$ 即有下界 $\lambda\log(r_0/\lambda)/\pi$。
+
+关键是不能直接在所有高度平移同一个虚量。改为对任意实 $\xi_0$ 在宽 $c$ 的条带中考察
+$$
+ G(w)=\widetilde F(w,\xi_0-\lambda w/c).
+$$
+底边两个频率均为实数，故底值仍为 $L^{o(1)}$。顶边用 (21)，每个 $N$ 在闭带有界。移至高度 $0&lt;v&lt;c$，记
+$$
+ H_J(x,v)=\int_J c^{-1}P_{v/c}((x-r)/c)\,dr .
+$$
+则
+$$
+ \frac1u\log|G(x+iv)|
+ \le U_v(x,h+\Delta)+D\lambda v/c
+     -c_1\rho\lambda\log(r_0/\lambda)H_J(x,v)+o(1).
+ \tag{22}
+$$
+先定足够大的紧区间，使其外 $U_v(x,h+\Delta)/v&lt;-p/2$ 对小 $\Delta,v$ 一致。紧区间内 $H_J(x,v)/v$ 有固定正下界。现在取小固定 $\lambda$，使 $D\lambda/c&lt;p/4$，且紧区间内第三项除以 $v$ 所省超过 $2D\lambda/c$。再取小固定 $\Delta,v$ 使第一项除以 $v$ 的全局上界小于 $D\lambda/(2c)$。如此 (22) 在全轴严格负，误差对 $\xi_0$ 一致。
+
+最后，对每个实 $x$ 让 $\xi_0$ 取遍实数，便知
+$\widetilde F(x+iv,\xi-i\lambda v/c)$ 在所有实 $x,\xi$ 上统一小固定幂。它是
+$e^{t}\chi q\exp(-vt+\lambda va/c)$ 的实频变换。反演配对固定的 $\exp(vt-\lambda va/c)\psi$ 与 (1) 矛盾。这就证明单向版本的 (4)，由 §3.3 原样得到 (5)。
+
+因此在最小峰幂处，哪怕固定一种顺序只控制准确端 $z$，也无法要求对每格使用上筛的逐点绝对包络时统一省掉正的固定幂。此处仍未给真实角色方差下界。</p>
+<h2>Limitations</h2><p class="plain">新增纸面推导待核。只约束峰/绝对泄漏模型，不证明真实算术方差饱和，不抬高已有一阶必要精度。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-leakage-common-zero-first-order-necessity/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-leakage-common-zero-first-order-necessity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-bandwidth-two-point-damping/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-damping-breakpoint-left-oscillatory-third-order/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-damping-breakpoint-left-oscillatory-third-order/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-ordered-matrix-envelope-and-minimum-peak-obstruction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-ordered-matrix-envelope-and-minimum-peak-obstruction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-second-breakpoint-three-point-saddle-infinite-switches/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-second-breakpoint-three-point-saddle-infinite-switches/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-two-point-damping-second-breakpoint-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-two-point-damping-second-breakpoint-certificate/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:43:23Z">2026-12-28T03:43:23Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d93ee15b7ab01595b50f939fc3a39d60fc44588b1b26500d04825738a2a8ba70</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

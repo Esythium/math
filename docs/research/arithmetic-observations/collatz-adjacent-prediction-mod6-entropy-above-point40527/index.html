@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adjacent Predictions and Modulo-Six Entropy Above 0.40527 · Esythium</title>
+<meta name="description" content="Current 复核 .4004（最小余量行 .4004000277530）；局部漂移选择性给段达 .40125，相同输出前缀的共同预测加强至 .40527。一般增长 ν≥1 时 10α/ν≤8h(g mod6)+4.6826，反推低熵增长指数保留。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-prediction-mod6-entropy-above-point40527/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Adjacent Predictions and Modulo-Six Entropy Above 0.40527</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:43:23Z">2026-12-28T03:43:23Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核 .4004（最小余量行 .4004000277530）；局部漂移选择性给段达 .40125，相同输出前缀的共同预测加强至 .40527。一般增长 ν≥1 时 10α/ν≤8h(g mod6)+4.6826，反推低熵增长指数保留。</p>
+<h2>Assumptions</h2><p class="plain">假想正整数快捷逃逸，前缀高度 max x_j≤N^{ν+o(1)}，固定 ν≥1，沿同一经验极限，熵按每奇日计；子空间定理输入。</p>
+<h2>Basis and argument</h2><p class="plain"># 对 $.4004$ 的复核及相邻预测的约束
+
+**结论。** 本次对第一份审查稿的 $.373,.394$ 和两端真值稿的 $.4004$ 重新核算，未发现影响定理的缺口。第一份审查稿出自同一复核者，本次对该稿是换算法自检。$.4004$ 中余量最小一行的下界为 $.4004000277530\ldots$，原断言通过。本文另在相同假设下证明
+
+$$
+              \boxed{\quad h(g\bmod 6)&gt;.40527.\quad}             \tag{1}
+$$
+
+更一般地，沿满足 $\max_{j\le N}x_j\le N^{\nu+o(1)}$ 的前缀子列，固定 $\nu\ge1$，任一间隔模 6 过程的经验极限满足
+$$
+                  10\alpha/\nu\le 8h(g\bmod6)+4.6826,
+                  \qquad \alpha=\lg 3.                           \tag{2}
+$$
+取 $\nu=2$ 即得 (1)。反向看，在一列收敛到 $h\le.4004$ 的前缀上，前缀最大值的对数增长指数下极限至少为 $10\alpha/(8\cdot.4004+4.6826)&gt;2.00989$。若 $h=0$，则至少为 $10\alpha/4.6826&gt;3.38479$。这里只需在下极限有限时再沿其实现子列使用 (2)，不能把前缀最大值替换为日值本身。
+
+读数方面可接固定自然重置的恒等式及前置、后置核对。只给出读数极限时需沿该子列取联合极限。本文始终讨论假想正整数逃逸的必要条件，熵按每奇输入日计。没有排除全部逃逸，也没有给出子空间定理的有效首次适用高度。
+
+本文新增两步。首先将中段按各小段的真实漂移选择性给出，费用从一个固定方向的前缀熵改成各小段的局部熵乘一个确定的比例。单用这一步及旧的逐位不等式已达到 $.40125$。其次，保留相加后整串 $Y$ 的预测条件。给出相同的 $Y$ 前缀，下一位预测必须相同，即使原快捷位的过去有多种可能。§5 把这个要求写成有限个正数的不等式，获得 (1)。计算部分只有两个文件，重核脚本和相邻预测脚本，放在同一目录，用 Python 3 标准库开启断言运行。后者只导入前者的有理运算函数与常数。
+
+## 1　原推导的共同输入和 $.394$ 版本
+
+设正整数快捷迭代 $2x_{j+1}=3^{w_j}x_j+w_j,\ w_j=x_j\bmod2$ 满足 $x_j\to\infty$。奇输入日值 $X_i$ 与相邻奇日间隔 $g_i$ 满足 $2^{g_i}X_{i+1}=3X_i+1$。取最小 $k$ 使 $3^{2k}&gt;\max(N^\nu,\max_{j\le N}x_j)$，记 $s=\lceil\alpha k\rceil$。去掉两端各 $4k$ 个奇日后均匀抽取 $i$，$H_0=H(i)$。$W^-,W,W&#x27;$ 为从 $i-k,i,i+k$ 开始的三个 $k$ 间隔字，$H=H(W)$。在任一字内从 1 给间隔编号，置
+$$
+  m_j=\sum_{r=1}^j g_r,\quad m=m_k,\quad
+  G=\max_{0\le j\le k}(m_j-\alpha j),\quad J=\min\arg\max_j(m_j-\alpha j).
+$$
+未来字的对应量加撇号。记 $g=1+B+6C,\ 0\le B\le5$，$h=h(g\bmod6)$，$S=\alpha-1$。
+
+**抽样。** 逃逸和确定性排除日值重复，故前 $N$ 日的倒数和 $O(\lg N)$。迭代取对数后奇输入日数 $N/\alpha+O(\lg N)$，所以 $H_0/k\to2\alpha/\nu$。每个间隔 $O(s)$，包括跨出前缀的一项。由 $2^m X_{i+k}\le 4^k X_i$ 有 $m=O(s)$，由有限前缀天数和得 $\mathbb E m=\alpha k+o(k)$。平移 $O(k)$ 个奇日只变 $O(k/N)$ 样本质量，经验律支撑至多 $N$，故熵差 $o(1)$，任意统一为 $O(k)$ 的同一字函数期望差也是 $o(1)$。长 $2k$ 的间隔字决定末值模 $3^{2k}$，故决定真末值和日期，$H(W,W&#x27;)=H_0$，$H\ge H_0/2-o(1)$。$H(B^k)\le hk+o(k)$ 用固定块长分块后先取前缀极限，再取块长极限。这里没用无界间隔在弱极限中保存均值。
+
+**普通整数等式。** 记
+$$
+ F=\sum_{j&lt;k}2^{m_j}3^{k-1-j},\qquad
+ a=X_i\bmod2^m,\quad b=(3^k a+F)/2^m .
+$$
+则 $2^m X_{i+k}=3^k X_i+F$。给 $W$ 唯一确定 $a,b$，并且
+$$
+ X_i=a+2^m z_0,\qquad X_{i+k}=b+3^kz_0,\qquad 0\le z_0&lt;3^k .
+$$
+$b$ 确为正的最小三进代表。因为 $a-2^m&lt;0$ 与 $X_i$ 前 $m$ 日奇偶一致，负数每步仍负，故其末值 $b-3^k&lt;0$。早期复核 §2 已把这一附注改正。对于任意正整数位宽 $l$，定义最小非负代表
+$$
+\begin{array}{lll}
+ u=2^{-m}a\bmod3^k,&amp;v=3^{-k}b\bmod2^l,&amp; Z=(u-v)\bmod2^l,\\
+ A=2^{-m}X_i\bmod3^k,&amp; D=3^{-k}X_{i+k}\bmod2^l,&amp;Y=(D+Z)\bmod2^l .
+\end{array}
+$$
+则 $Y=(A+e3^k)\bmod2^l$，只需 $e\in\{0,1\}$，因为 $u+z_0&lt;2\cdot3^k$。过去字和 $m$ 确定 $A$。
+
+**偏移重数。** 第一份审查稿取 $l=s$。置 $c=(2^m u-a)/3^k$，有 $|c|\le2^m$ 与
+$$
+ 3^k2^m Z=3^{2k}c-F-2^{m+s}f,\qquad f\in\mathbb Z .
+$$
+在给定 $m,Z,J_0=\lceil G\rceil$ 后，同一 $c$ 对应同一 $F$，因为 $F/2^m\le(3/2)^k-1&lt;2^s$。由逐次二进赋值恢复各 $m_j$，最后用 $m$ 补末间隔。$J_0\ge s-\sqrt s$ 时 $f$ 只有 $O(2^s)$ 种，每种的 $F$ 按模 $3^{2k}$ 固定，故字数 $O(2^s+k2^{J_0})$。其余情形若 $0&lt;|\Delta c|&lt;2^{m-J_0-\delta s}$，取 $P=3^{2k}\Delta c,\ Q=2^{m+s}\Delta f$，无穷处取 $P,P-Q$，2、3 处取 $P,Q$，三处乘积至多 $k2^{-\delta s}$。因高度 $2^{O(s)}$ 且 $Q/P\to1$ 一致，子空间定理排除这类异字。故组内字数 $\le2^{J_0+o(s)}$，得 $H(W\mid m,Z)\le\mathbb E G+o(s)$。使用的子空间定理版本见 Evertse 讲义定理 1.1，每次维数为 $d$ 时约去公因子 $b_1$，左端除以 $(b_1|b_1|_2|b_1|_3)^d\ge1$，右端高度负幂不减。以下也按此处理。
+
+**逐位估计。** 给定低位和侧信息，$p=\Pr(Z_j=1)$，$q$ 为去掉进位后 $Y_j$ 是 1 的概率，$u_b=\Pr(D_j=1\mid Z_j=b)$。记该上下文中的 $Y_j,Z_j$ 互信息为 $i_j$，给 $Z_j$ 后 $D_j$ 对比较概率 $\beta$ 的平均相对熵为 $k_j$。对 $a_1,b_1&gt;0,\ n_1=a_1+b_1$ 设
+$$
+ A_\beta(q)=\beta^{b_1/n_1}q^{a_1/n_1}+
+       (1-\beta)^{b_1/n_1}(1-q)^{a_1/n_1}.
+$$
+将 $a_1D_2(u_b\Vert q_b)+b_1D_2(u_b\Vert\beta)$ 合为对归一化几何平均的散度减 $n_1\lg A_\beta(q_b)$，其中 $q_0=q,q_1=1-q$。再对 $Z_j$ 权重用相对熵非负，得
+$$
+ h_2(p)\le a_1 i_j+b_1 k_j+\lg(A_\beta(q)^{n_1}+A_\beta(1-q)^{n_1}).
+                                                               \tag{3}
+$$
+零权分支无需计入。第一份审查稿 §2 的 $(6,3)$ 版本，给定最大点后分别给 $B$ 和给定 $B$ 的 $C$ 倾斜，散度增量不超过 $25\lg(k+1)$。前段和后段的系数差为 3，在平均上费用是 $3\mathbb E G+o(s)$。完整 $s$ 位时，有效性由先前的 $D$ 位决定，直到第 $k$ 个后续奇位且包括它。乘奇单位和快捷奇偶编码都是二进前缀树双射，故数据处理、停止后用专用符号、缩减条件时的凸性均可用。停止后的真实位只在整串熵及未受约束的 $h_2(p)\le1$ 中保留。三项漂移费用、$19=1+2\cdot6+2\cdot3$ 和 $28\lambda-3&gt;1$ 均核过。数值给 $.5\le.489708+o(1)$。
+
+**短截和 $.394$。** 位宽截为 $l=\min(s,m&#x27;+1)$，所得低位串加停止符。若 $m&#x27;&lt;s$，则 $3^k X_{i+k}&lt;2^{m&#x27;}X_{i+2k}&lt;2^{m&#x27;}3^{2k}$，所以 $z_0&lt;2^{m&#x27;}$，$W,D_*$ 仍能恢复日期。令 $P,T,I$ 分别为逐位先读 $Z$ 的熵、再读 $D$ 的熵和 $Y,Z$ 互信息的和，均给定已读的 $D,Z$、$m,J&#x27;$。置 $R=\mathbb E G+\mathbb E(s-m&#x27;)_+$。得到
+$$
+ P+T\ge H_0-R-o(s),\quad I+T\le H+o(s),\quad T\ge H_0-H-o(s).
+$$
+第一式只补 $Z$ 的高位，第二式按给出的进位由链式法则得到。用 (3) 的 $(5.25,1.75)$ 版，展开 $k_j$ 并合并公共条件熵，得 $7H_0\le11.25H+\mathbb E\Psi+R+o(s)$，其中 $\Psi$ 是实际已读位的费用。加上 $(H_0-H-H(D_*))/8\le0$ 的对应松弛后，完整已读间隔与尾段的条件熵费用分别为 $11.5,11.375$。用 $t=.575$，$v_+-v_-=2-t$，有
+$$
+ R\le(2-t)\mathbb E G&#x27;+t\mathbb E(m&#x27;-(s-1))_++o(s).
+$$
+这用的是平均正负部相等至 $o(s)$。切口放在第 $s-1$ 位，余下尾长恰是最后一项中的长度。跨界的一个间隔可能长达 $O(s)$，其已读零段和未读部分的费用系数分别为 $v_\sigma+L_\sigma/6&lt;0$ 和 $v_\sigma+t&lt;0$，故除 $O(\lg s)$ 的条件熵外只需 $O(1)$。原稿没有错误地把长间隔直接删掉。
+
+
+## 2　$.4004$ 的关键处与独立证书
+
+**过去、未来和一小段。** 取 $q=\max\{j:m_j\le G\}$，$V=(g_1,\ldots,g_q)$。由 $m-G=m-m_J+\alpha J\ge k$，总有 $q&lt;k$。$J&gt;0$ 时 $q&lt;J$，否则 $q=J=0$。令 $b_2=\lceil G\rceil+\lceil\epsilon s\rceil$，先固定足够小的 $\epsilon&gt;0$。$V$ 和 $g_{q+1}$ 已给出开头 $\lceil G\rceil$ 个快捷奇偶位，因为 $m_{q+1}&gt;G$。多给 $\lceil\epsilon s\rceil$ 位后仍不超过 $m$，长零串跨过截口也不影响此处。
+
+同一 $W^-,W&#x27;,m$ 和附加信息下，取异日起点作差，$P=3^k\Delta X_i,\ Q=2^m\Delta X_{i+k}$。过去字固定 $X_i\bmod3^k$，未来字固定 $X_{i+k}\bmod2^{m&#x27;}$，中间前缀及总奇重固定 $F\bmod2^{b_2}$。因此
+$$
+ 3^{2k}\mid P,\qquad 2^{m+m&#x27;}\mid Q,\qquad
+ 2^{b_2}\mid Q-P=\Delta F .
+$$
+正截距给 $X_i&lt;2^{m+m&#x27;}$。取无穷处 $P,Q-P$，2 处 $Q,Q-P$，3 处 $P,Q$，三处型乘积至多 $k2^{\lceil G\rceil-b_2}$。三对均是固定的基。若 $\Delta F=0$，由固定总长和逐次赋值直接得到同一字，已矛盾。其余情形约分并用子空间定理后，在任何固定直线 $uP=vQ$ 上 $2^{m+m&#x27;}3^k\mid u\Delta X_i$。这里 $3^k\mid\Delta X_i$，而 $2^{m+m&#x27;}\mid u\Delta X_i$ 来自直线关系和 $3^k$ 为奇数。固定非零 $u$ 与 $0&lt;|\Delta X_i|&lt;2^{m+m&#x27;}$ 不相容。$P,Q$ 均非零，故坐标轴也排除了。于是
+$$
+          R_0:=H(i\mid W^-,W&#x27;,m)\le H(V)+o(k).                     \tag{4}
+$$
+这一论证无需 $G&lt;s$ 或两真值比趋于 1。
+
+**长度按真实未来取值。** 自此用 $l=m&#x27;+1$。设 $\mathcal C$ 包含 $m,m&#x27;$ 及有限个 $O(k)$ 值域的整数标记，$H(\mathcal C)=o(k)$。给定 $\mathcal C$，$W&#x27;$ 和 $D$ 互相确定，因所读快捷奇偶位包含第 0 位和第 $k$ 个后续奇位。$Y$ 是 $W^-,e,\mathcal C$ 的函数。由条件熵的方向和链式法则
+$$
+ H(D\mid Y,\mathcal C)\ge H_0-H-R_0-o(k),\quad
+ H(Y\mid\mathcal C)\le H+o(k),\quad T\ge H_0-H-o(k).             \tag{5}
+$$
+第一式只由过去给出 $Y$，未要求反解。第三式是先用 $W$ 决定 $Z$，再用 $W,W&#x27;$ 恢复日期。这里及以下的 $P,T,I$ 都在 $\mathcal C$ 和先前 $D,Z$ 下读位，非有效位置统一用停止符。
+
+给定 $D$，$Y,Z$ 互换，所以 $P+T=H(Y\mid\mathcal C)+H(D\mid Y,\mathcal C)$，又有 $I+T\le H(Y\mid\mathcal C)$。式 (3) 的 $(4,1)$ 版本给 $P\le4 I-T+\mathbb E\Psi(W&#x27;)$，即
+$$
+               5H_0\le 8H+R_0+\mathbb E\Psi(W)+o(k).              \tag{6}
+$$
+最后一步只平移整段费用。比较概率按给定的 $J&#x27;,q&#x27;$ 和快捷前缀选，未假设给定这些标记后未来字是乘积律。
+
+**前缀费用。** 用 (4)，给 $J,q$ 后分别取各坐标的条件熵。前缀 $r\le q$ 多付一份 $H(B_r)$ 和一份 $H(C_r\mid B_r)$，其余仅付 $8H(C_r\mid B_r)$，外加总的 $8hk+o(k)$。前缀和 $r&gt;J$ 的系数均为 $v_-$，$q&lt;r\le J$ 的系数为 $v_+$。设 $d=v_+-v_-&gt;0$，则
+$$
+ \sum_r [v_{\sigma_r}(g_r-\alpha)-d\alpha\mathbf1_{\{r\le q\}}]
+       =v_-(m-\alpha k)+d(G-m_q).
+$$
+平均后至少 $-o(k)$，所以可加到上界里。若改为完整读到跨界间隔，该符号方向就不保证成立。一次完整间隔的位费用为 $E_{\sigma,B}+L_\sigma C$。给定 $B$ 后对 $C$ 用几何分布，参数 $2^{(L_\sigma+6v_\sigma)/(8+\mathbf1_{\{\sigma=*\}})}&lt;1$，前缀类再对 $B$ 用六点 Gibbs 律，其余取最大值。得到原稿 (10)，系数和条件熵的方向均正确。
+
+**独立数值核算。** 重核脚本 不读原程序。对数用归一到 $[1,2)$ 后反复平方、判断是否越过 2 的二进制逐位法，遇到区间跨界立即包住余位。指数对 $2$ 反复取整数平方根给上下界，再按定点二进制幂相乘。定点精度 168 位，每步向外。三个版本的二元多项式分别为 18、84、20 次。把 $q=r^{m_0}/(1+r^{m_0})$，$0\le r\le1$，代入 (3)，分母的非整数幂先用正整数幂消去，两个根号系数向上取整至 $2^{-83}$ 网格。用有理中点平移后的 Taylor 系数正性核验，常数项扣除所有奇次项的绝对值及负偶次项的绝对值，若不足则等分。覆盖了所有端点。浮点只作打印。
+
+* $.373$ 的头两类有效位占比上界是 $.6924414613095,.1099510010145$，倾斜的两项为 $.3506134693448,.3510797545041$。
+* $.394$ 已读两项为 $6.7596402279270,6.7597621785585$，尾部两项为 $6.3854956414303,6.7600854698183$，四者均低于 $6.761$，所需门槛为 $6.7618578176382\ldots$。
+* $.4004$ 的最窄余量约 $2.7753\cdot10^{-8}$。下表为展示近似，每行断言用区间下端直接比较 $.40040002$。
+
+|标记|$L_\sigma$|$A_\sigma$|$M_\sigma$|$(5\alpha-M_\sigma)/8$|
+|---|---:|---:|---:|---:|
+|$+$|7.0094216540558|.2403308259851|4.7216108868233|.4004002020978|
+|$-$|7.1003133330831|.1515146531013|4.7216122815815|.4004000277530|
+|$*$|7.9188995302995|.9011337903789|4.7216110705494|.4004001791321|
+
+## 3　新恢复界，按局部漂移选择一批间隔
+
+固定整数 $M\ge2$。将 $W$ 按间隔编号分成 $M$ 个尽量等长的大段。每个大段再从自身的首个最大漂移点切开，空段丢弃。所得非空段记为 $I$，其间隔数、快捷长度分别为 $n_I,t_I$，平均间隔 $\mu_I=t_I/n_I$。标记 $\mathcal U(W)$ 给出这些段的 $n_I,t_I$ 及切割位置，熵 $O_M(\lg k)$。每段的漂移从本段起点重算，有精确等式
+$$
+          G_I=(t_I-\alpha n_I)_+,\qquad
+          b_I=\alpha n_I+G_I=\max(\alpha n_I,t_I).              \tag{7}
+$$
+确实首段的最大点即末端，后段的最大值为 0。取
+$$
+             u_I=G_I/b_I=(1-\alpha/\mu_I)_+.
+$$
+给定 $\mathcal U(W)=U$ 后，在段 $I$ 中再均匀取一个间隔，记其 $B,C$ 联合分布为 $P_I$，$T_I=H_{P_I}(B,C)$。这些量依赖 $U$，不需要同段内各个位置分布相同。断言
+$$
+ R_0\le\mathbb E\sum_I n_Iu_I T_I+
+        O(\epsilon k)+O(k\lg M/M)+o_{M,\epsilon}(k),             \tag{8}
+$$
+其中固定任意小 $\epsilon&gt;0$，两个大 $O$ 的常数不依赖 $M,\epsilon$。
+
+### 3.1　任意有限批已知段的准则
+
+假设选出若干段给出完整间隔字，相邻未知段合并。若每两个合并后的未知段间有至少 $\delta k$ 个已知快捷位，且所选集合 $\mathcal A$ 满足
+$$
+       \sum_{I\in\mathcal A} b_I\ge \sum_I G_I+\delta k          \tag{9}
+$$
+其中 $\delta&gt;0$ 固定，则给 $W^-,W&#x27;,\mathcal U$ 和所选字后，充分大时日期唯一。
+
+在同组内两异日作差。仍取 §2 的 $P,Q$，有 $|P|&lt;3^k2^{m+m&#x27;}$、$3^{2k}\mid P$、$2^{m+m&#x27;}\mid Q$。对每个合并的未知段 $J$，记左侧快捷位数为 $a_J$，右侧奇步数为 $d_J$。把该段从自身起点算出的仿射常数记为 $F_J$。只有这些段可能不同，因此
+$$
+ Q-P=\sum_J R_J,\qquad R_J=2^{a_J}3^{d_J}\Delta F_J .
+$$
+去掉零项。若全零，则 $2^{m+m&#x27;}\mid\Delta X_i$，违背真值差的范围。余下 $r\ge1$ 项，用 $Q,R_1,\ldots,R_r$ 作整数向量。在无穷和 3 处取 $P,R_1,\ldots,R_r$，2 处取 $Q,R_1,\ldots,R_r$。各处都是固定的基，乘积上界为
+$$
+ 3^{-k}\prod_J |\Delta F_J|
+ \le 3^{-k} k^{2M}\,2^{\sum_{I\notin\mathcal A} b_I}
+ \le k^{2M}2^{-\delta k}.
+$$
+第一步因为每个 $2^{a_J}3^{d_J}$ 在三处绝对值的乘积为 1。第二步用拼接的最大漂移不超过各段最大漂移之和，故 $|\Delta F_J|\le k\,2^{\sum_{I\subset J} b_I}$。第三步用 $\sum_I b_I=\alpha k+\sum_I G_I$ 和 (9)。这是分段日历稿 §2的三处消去在当前真实端点下的用法。
+
+高度 $2^{O(k)}$，故按 §1 的本原化和子空间定理，只剩有限条固定关系 $cQ+\sum c_JR_J=0$，系数可取整数。若某个 $c_J\ne0$，看最靠左的这项。同一段内首次不同的奇位一侧系数是奇数，其他尚未抵消的项都带更高的 2 幂，故 $v_2(\Delta F_J)&lt;t_J$。于是在该关系中，此项的 2 进赋值小于 $a_J+t_J+O(1)$，后续非零项至少是 $a_J+t_J+\delta k$，且 $v_2(Q)\ge m+m&#x27;\ge m+k$。不能相消。若没有这种项，关系迫使 $Q=0$ 也不可能。维数、线性型及 $\delta$ 在前缀极限前固定，故结论一致。
+
+
+### 3.2　付多少熵就可满足准则
+
+对每个标记 $U$ 考虑以 $b_I$ 为权、$n_I T_I$ 为费用的选择问题。给出所有标记后，完整给出一个选中段的熵至多 $n_I T_I$，由次可加性及熵对分布的凹性可知。允许按分数选择，取
+$$
+              z_I=u_I+\epsilon(1-u_I).
+$$
+则 $\sum z_I b_I=\sum G_I+\epsilon\alpha k$。其费用不超过 $\sum n_Iu_I T_I+O(\epsilon k)$。这里单间隔熵以给定均值的几何分布估计，有 $T_I\le\lg(e\mu_I)$。对数凹性和 $m=O(k)$ 给出 $\sum n_I T_I=O(k)$。
+
+按 $n_I T_I/b_I$ 从小到大取至同一权重，最后一项可取分数。用便宜权重交换昂贵权重，可见成本不超过上述分数方案。把最后一项向上取整，增加至多
+$$
+ \max_I n_I\lg(e t_I/n_I)=O(k\lg M/M),
+$$
+因为 $n_I\le\lceil k/M\rceil$，$t_I\le O(k)$。这里允许少量间隔占去整段的 $O(k)$ 个快捷位。
+
+再把已选段中 $t_I&lt;\epsilon k/(4M)$ 的都撤回。每段 $b_I\le\alpha t_I$，至多 $2M$ 段，共失去至多 $\epsilon\alpha k/2$ 的权，不增加费用。剩余选择满足 §3.1 两项要求，取 $\delta=\epsilon/(4M)$ 即可。对同一 $U$ 选择同一批段，平手按索引处理即可。由唯一恢复、标记费用及平均得到 (8)。正的余量使 (9) 必有选中段。若没有未知段，直接给出全字已足够，不需假设各子段都长。
+
+## 4　与逐位不等式的接口
+
+以下只要求比较费用按一段内的 $\mu_I$ 选择。每段内，已过零数模 6 为 $a$ 时，读到下一奇输入的费用为 $w_{a,0}$，读到零的费用为 $w_{a,1}$。下标 0 表示本间隔结束，下标 1 表示等待。整段 $W$ 的这些费用记为 $\Psi(W)$，包括每个间隔的终止奇位。用 $\mathcal C=(m,\mathcal U(W&#x27;))$，故 $m&#x27;$ 也给出。每到新间隔，已经完成的间隔数由读到的 $D$ 低位确定，段号因此确定。
+
+需要的接口是
+$$
+           P\le4H(Y\mid\mathcal C)-5T+\mathbb E\Psi(W&#x27;)+o(k).    \tag{10}
+$$
+式 (3) 的 $(4,1)$ 版本和 $I+T\le H(Y\mid\mathcal C)$ 已经给出此式的一组费用。§5 将证明可取更小的另一组费用。用 (5) 和 $P+T=H(Y\mid\mathcal C)+H(D\mid Y,\mathcal C)$，(10) 仍给出 (6)。平移整段费用时按各自的 $\mathcal U$ 重新分段，两边是同一字函数，绝对值 $O(k)$。
+
+在 $H$ 内先给 $B^k,\mathcal U$，再将 $C$ 的各坐标条件缩减到本位 $B$ 及 $\mathcal U$。逐段混合仍用条件熵的凹性。由 (8) 得
+$$
+ 8H+R_0\le 8hk+
+ \mathbb E\sum_I n_I\left[
+ (8+u_I)H_{P_I}(C\mid B)+u_I H_{P_I}(B)\right]
+ + O(\epsilon k+k\lg M/M)+o_{M,\epsilon}(k).                     \tag{11}
+$$
+这一步使用**同一个段内的真实平均分布**，其平均间隔严格等于 $\mu_I$。
+
+对每一行费用另给一个实数 $v$，记
+$$
+ L=\sum_{a=0}^5 w_{a,1},\qquad
+ D_B=\sum_{a&lt;B}w_{a,1}+w_{B,0}+vB,\qquad \ell=L+6v&lt;0.
+$$
+这里 $D_B$ 是六个实数，与低位串 $D$ 无关。每个完整间隔费用加 $v(g-\alpha)$ 恰是 $-Sv+D_B+\ell C$。取固定的全局系数 $v_0$，在总上界内加 $v_0\mathbb E(m-\alpha k)=o(k)$。对一段 $I$，取 $u=u_I$，其在 (11) 及 $\Psi$ 中每间隔总贡献除去 $8h$ 后至多为
+$$
+\begin{aligned}
+ f(u)+(v_0-v)(\mu_I-\alpha),\qquad
+ f(u)&amp;=-Sv+\operatorname{LSE}_u(D_B)
+           -(8+u)\lg(1-2^{\ell/(8+u)}),\\
+ \operatorname{LSE}_u(D_B)&amp;=
+ \begin{cases}u\lg\sum_{B=0}^{5}2^{D_B/u},&amp;u&gt;0,\\
+               \max_B D_B,&amp;u=0 .
+ \end{cases}
+\end{aligned}                                                     \tag{12}
+$$
+这是 $C$ 的几何律及 $B$ 的六点律的相对熵不等式。$u=0$ 时用 $v=v_0$。$u&gt;0$ 时 $\mu_I-\alpha=\alpha u/(1-u)$，取 $v&gt;v_0$，需控制
+$$
+                  f(u)-d\,u/(1-u),\qquad d=(v-v_0)\alpha&gt;0.       \tag{13}
+$$
+
+**连续区间的上界。** $f$ 在 $[0,1]$ 凸，因两项分别是仿射函数 $uH(B)+\mathbb E D_B$、$(8+u)H(C)+\ell\mathbb E C$ 对所有有限或几何可积概率律的上确界。在 $[a,b]$ 上以弦 $f(a)+m_1(u-a)$ 为上界，再减 $du/(1-u)$。如果导数在左端非正，用左端，如果在右端非负，用右端。其余用 $f(a)+m_1(1-a)+d-2\sqrt{m_1 d}$，即允许在 $u&lt;1$ 任一点取最大。$b=1$ 时右端永远不取。判定用区间算术，不在有极点的 $u=1$ 直接代值。
+
+**只用旧位不等式的过渡结果。** 重核脚本的 TABLE、CUTS 和 verify401 给出每行比较概率 $\pi_a$ 和二点上界 $c_a$，取 $w_{a,0}=\lg(c_a/\pi_a),\ w_{a,1}=\lg(c_a/(1-\pi_a))$。每行的二点上界由 20 次有理多项式独立检验。按 (12)–(13) 每个正 $u$ 区间分三段取弦，所有行对应的 $(5\alpha-\text{上界})/8$ 大于 $.40125$。先固定 $M,\epsilon$ 取 $k\to\infty$，再令 $M\to\infty,\epsilon\downarrow0$ 即可得到二次高度下 $h&gt;.40125$，其严格性由有限行的统一正余量保证。下面加强预测，最终的 (1) 不依赖这张过渡表。
+
+## 5　相同的输出过去必须使用同一份下一位预测
+
+### 5.1　单点条件概率与一个额外约束
+
+给定 $\mathcal C$，按 $j=0,\ldots,m&#x27;$ 读位。令 $\mathcal F_j=(\mathcal C,D_{&lt;j},Z_{&lt;j})$。对第 $j$ 个 $Y$ 位，仅用 $(\mathcal C,Y_{&lt;j})$ 取其真实预测律，较小的概率记为 $q$。给少数输出编为 $y=1$，多数为 $y=0$，平手固定处理。于是 $q_0=1-q,\ q_1=q$。给定 $\mathcal F_j$ 后这份预测一般不同于该上下文自己的条件律，但在所有 $Y$ 过去相同的上下文中是**同一份**。按真实权重求和，输出的交叉熵仍恰为 $H(Y\mid\mathcal C)$。
+
+对于 $j\ge1$，将这一位对应的快捷奇输入编为 $d=0$，零编为 $d=1$。在给定 $\mathcal F_j$ 时，$d$ 是 $D_j$ 的固定翻转或原位。令 $z=d\mathbin{\mathrm{xor}}y$，则 $z$ 也是 $Z_j$ 或其固定翻转。因而单个上下文中 $H(z)$ 和 $T_j=H(d\mid z)$ 正是所需的两项。记该处的真实联合律为 $P_{d,y}$。以 $\pi_0=p,\pi_1=1-p$ 为这一状态的任意严格正比较概率，定义
+$$
+ t_{d,y}=\pi_d^{1/5}q_y^{4/5},\qquad
+ A_z=\sum_{d=0}^1 t_{d,d\mathbin{\mathrm{xor}}z},\qquad
+ W_{d,y}=t_{d,y} A_{d\mathbin{\mathrm{xor}}y}^{4}.
+$$
+有
+$$
+ H(z)+5T_j+4\mathbb E\lg q_y+\mathbb E\lg\pi_d
+       \le \mathbb E\lg(W_{d,y}/P_{d,y}).                         \tag{14}
+$$
+右端减左端为 $4$ 倍给定 $z$ 后 $d$ 对 $t/A_z$ 的条件散度。因 $q_y$ 取自真实边缘，正质量分支上不会出现 $\lg0$。
+
+设有限行中每个状态 $a=0,\ldots,5$ 有一个函数 $F_a(q)$，对所有 $q$ 都介于两个统一严格正有限常数间。令 $a(0)=0$，$a(1)=(a+1)\bmod6$。要求对 $q,q&#x27;_0,q&#x27;_1\in[0,1/2]$ 同时有
+$$
+ \sum_{d,y} K_{d,y}(q) F_{a(d)}(q&#x27;_y)\le F_a(q),\qquad
+ K_{d,y}(q)=\frac{2^{-w_{a,d}}}{\pi_d} W_{d,y}(q).                \tag{15}
+$$
+关键在于每个 $y$ 只有一个 $q&#x27;_y$。在真过程上给定 $\mathcal F_j$ 后，当前输出定为 $y$，下一份按 $(\mathcal C,Y_{\le j})$ 取的预测就已确定，不再依赖 $d$。不可能的分支任取。若允许 $q&#x27;$ 依赖 $d$，下文证书不再支持相同常数。
+
+由 (14)、对联合质量的对数和不等式及 (15)，
+$$
+ H(z)+5T_j+4\mathbb E\lg q_y-\mathbb E w_{a,d}
+ \le \lg F_a(q)-\mathbb E\lg F_{a(d)}(q&#x27;_y).                     \tag{16}
+$$
+以条件期望求和，右端在同一段内望远镜消去，因为成功结束间隔后状态重置，等待零位后状态加一。行切换时按原行评价的末项与新行首项至多相差固定常数。行切换次数不超过 $2M$，计费按实际发生的路径，包括切换只在某一支发生的情形。末位后可任取一次预测用于收尾。第 0 位 $D_0$ 确定，$T_0=0$，$H(Z_0\mid\mathcal C)=H(Y_0\mid\mathcal C)$，单独由四倍输出交叉熵覆盖。故 (10) 对满足 (15) 的费用成立。
+
+
+### 5.2　有限正数如何给出全部连续预测
+
+相邻预测脚本 末尾的 ROWS 按 $v,\ell,(D_0,\ldots,D_5),(p_0,\ldots,p_5)$ 给出 11 组有理参数。为免与位号混淆，这里的 $D_B$ 均为式 (12) 的费用参数。取
+$$
+       w_{a,1}=\ell/6-v,\qquad w_{a,0}=D_a-a\ell/6,\qquad
+       \pi_0=p_a,\quad\pi_1=1-p_a .
+$$
+这些费用给出式 (12) 指定的 $D_B$ 与 $\ell$。比较概率只用于 (14)，不必与费用通过同一个 $c_a$ 相联系。
+
+令 $r=(q/(1-q))^{1/5}$，$0\le r\le1$，$R=(1+r^5)^4$，$b_0=p_a^{1/5}$，$b_1=(1-p_a)^{1/5}$。则
+$$
+ RW_{d,y}
+   =b_d r^{4y}(b_z+b_{1-z}r^4)^4,\qquad z=d\mathbin{\mathrm{xor}}y.
+$$
+所有分子及 $R$ 的次数至多 20，幂基系数非负。对 $[0,1]$ 八等分，每段都用 20 次 Bernstein 基，编号 $t$ 同时记录所属小段和 $0,\ldots,20$ 的基号，共 $168$ 项。界点两侧任选一侧，固定一种。记该基函数为 $B_t(r)$，小段外取 0，$R_t&gt;0$ 为 $R$ 的对应系数。令
+$$
+    \lambda_t(r)=B_t(r)R_t/R(r),\qquad
+    k_{a,d,y,t}=\frac{[RK_{d,y}]_t}{R_t}.
+$$
+于是 $\sum_t\lambda_t=1$，且对同一组权重有 $K_{d,y}(q)=\sum_t\lambda_t k_{a,d,y,t}$。只须找正数 $f_{a,t}$ 使所有 $a,t$ 满足
+$$
+   \sum_{y=0}^1\max_{t&#x27;}
+      \{k_{a,0,y,t} f_{0,t&#x27;}+
+        k_{a,1,y,t} f_{(a+1)\bmod6,t&#x27;}\}\le f_{a,t}.              \tag{17}
+$$
+取 $F_a(q)=\sum_t\lambda_t(r)f_{a,t}$ 即得 (15)。证明时对每个 $y$，同一 $q&#x27;_y$ 产生同一组 $\lambda_{t&#x27;}$，故可对花括号内**两项的和**取最大。再对当前 $r$ 的系数混合。函数 $F_a$ 在小段连接处无需连续，正性和有界性由有限正数保证。
+
+**证书实现。** 单项式 $r^i$ 在全区间的 20 次 Bernstein 系数乘 $20!$ 为 $\binom ti i!(20-i)!$，$t&lt;i$ 时是零。三次中点等分，各层再乘同一正因子清去分母，分子分母同比例不改变商。程序还对全部 21 个单项式在每个小段直接作仿射代换，独立核对每个基系数。两个五次根向上取到 $2^{-83}$ 网格，乘 $2^{-w}$ 的上包围后，$k$ 再统一向上取到 $2^{-51}$ 网格。所有单项式系数及其基变换均非负，故这是上界。
+
+从全 $2^{66}$ 的整数数组出发，算 (17) 左端的上界，按最大项归一并向最近整数取整，最小取 1。此过程只寻找候选，不使用其极限或收敛性。每次找到候选后对每个 $a,t,y$ **重新穷举全部 168 个 $t&#x27;$**，用整数检验 (17)。搜索中删除被支配点的做法不参与最终判断。实际各行 23 至 31 次更新就得到通过的候选。无须依赖浮点参数搜索或外部优化器。
+
+## 6　最终常数及适用范围
+
+全局系数 $v_0=-6.53471$。参数表 0 行用于 $\mu_I\le\alpha$，其余行按 $u=1-\alpha/\mu_I$ 分配。覆盖端点时任选一行即可。每个正 $u$ 区间再五等分，用 §4 的弦和解析极大值。表格列示近似，严格比较在脚本中用有理区间端点执行。
+
+|行|$1000u$|$v$|(17) 更新次数|式 (12) 总上界|相应二次高度熵界|
+|---:|---|---:|---:|---:|---:|
+|0|0|−6.534710|23|4.679626433|.405648259|
+|1|0–28|−6.132465|25|4.670243582|.406821115|
+|2|28–51|−6.077987|25|4.673858648|.406369232|
+|3|51–74|−6.031009|25|4.677727292|.405885651|
+|4|74–94|−5.955213|25|4.679859724|.405619097|
+|5|94–115|−5.933124|31|4.681658234|.405394284|
+|6|115–139|−5.893203|30|4.682548427|.405283010|
+|7|139–168|−5.847683|30|4.682021218|.405348911|
+|8|168–204|−5.783713|29|4.679051702|.405720100|
+|9|204–275|−5.598987|28|4.670578915|.406779199|
+|10|275–1000|−4.886090|28|4.604286338|.415065771|
+
+将统一上界 $4.6826$ 代回 (6)、(11)，得到
+$$
+ 5H_0\le 8hk+4.6826k+O(\epsilon k+k\lg M/M)+o_{M,\epsilon}(k).
+$$
+先固定 $M,\epsilon$ 取前缀极限，再令 $M\to\infty$、$\epsilon\downarrow0$，得到 (2)。因为 $5\lg3-4.6826&gt;8\cdot.40527$，二次高度时得到 (1)。证明中没有让子空间定理的维数随前缀增长。$\square$
+
+本稿检验了有限数值比较和纸面证明的接口，没有进行形式化证明或外部同行评议。系数未作最优性判断。相邻预测约束可以继续用于其他模数，参数表本身只核过模 6。
+
+### r4ca_verify.py
+
+```python
+&quot;&quot;&quot;Independent rational certificate for rt-middle-400-audit.md.
+Fixed point dyadic interval arithmetic and centered Taylor positivity.
+No data or functions imported from earlier scripts. Python 3, stdlib only.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import isqrt, comb, gcd
+if not __debug__: raise RuntimeError(&quot;enable assertions&quot;)
+
+W=168
+B=1&lt;&lt;W
+def ceildiv(x,y):return -((-x)//y)
+class J:
+    __slots__=(&#x27;lo&#x27;,&#x27;hi&#x27;)
+    def __init__(s,x,t=None):
+        if t is not None:s.lo,s.hi=x,t
+        elif isinstance(x,J):s.lo,s.hi=x.lo,x.hi
+        else:
+            q=F(x)*B
+            s.lo,s.hi=q.__floor__(),q.__ceil__()
+        assert type(s.lo)==type(s.hi)==int and s.lo&lt;=s.hi
+    def __add__(s,t):
+        t=J(t)
+        return J(s.lo+t.lo,s.hi+t.hi)
+    __radd__=__add__
+    def __neg__(s):return J(-s.hi,-s.lo)
+    def __sub__(s,t):return s+-J(t)
+    def __rsub__(s,t):return t+-s
+    def __mul__(s,t):
+        t=J(t)
+        p=[x*y for x in (s.lo,s.hi) for y in (t.lo,t.hi)]
+        return J(min(p)//B,ceildiv(max(p),B))
+    __rmul__=__mul__
+    def __truediv__(s,t):
+        t=J(t)
+        assert t.lo*t.hi&gt;0
+        p=[(x*B,y) for x in (s.lo,s.hi) for y in (t.lo,t.hi)]
+        return J(min(x//y for x,y in p),max(ceildiv(x,y) for x,y in p))
+    def __rtruediv__(s,t):return J(t)/s
+    def __pow__(s,d):
+        assert type(d)==int and d&gt;=0
+        return s*(s**(d-1)) if d else J(1)
+    def check(s,l,h):
+        assert F(l)*B&lt;s.lo&lt;=s.hi&lt;F(h)*B,(l,s,h)
+        return s
+    def __repr__(s):
+        assert s.hi-s.lo&lt;B//10**11, (s.lo,s.hi)
+        return f&#x27;{s.lo/B:.13f}&#x27;
+def maxI(seq):return J(max(x.lo for x in seq),max(x.hi for x in seq))
+
+def log_single(a):
+    assert a&gt;0
+    n=a.bit_length()-1-W
+    q=(J(a,a)/F(2)**n)
+    lo=hi=n*B
+    for k in range(1,78):
+        q=q*q
+        if q.lo&gt;=2*B:
+            q=q/2
+            lo+=B&gt;&gt;k
+            hi=lo
+        elif q.hi&gt;=2*B:return J(lo,lo+(B&gt;&gt;(k-1)))
+    return J(lo,hi+(B&gt;&gt;77))
+def lg(x):
+    x=J(x)
+    return J(log_single(x.lo).lo,log_single(x.hi).hi)
+def sqrtI(q):
+    a=isqrt(B*q.lo)
+    b=isqrt(B*q.hi)
+    return J(a,b+int(b*b!=B*q.hi))
+R=[]
+q=J(2)
+for k in range(W):
+    q=sqrtI(q)
+    R.append(q)
+def exp_single(q):
+    n,f=divmod(q,B)
+    val=J(F(2)**n)
+    for i,r in enumerate(R):
+        if f&amp;(B&gt;&gt;(i+1)):val=val*r
+    return val
+def ex(q):
+    q=J(q)
+    return J(exp_single(q.lo).lo,exp_single(q.hi).hi)
+def nth(x,d):
+    # Round upward to the grid 2^-83
+    assert 0&lt;x&lt;1
+    a,b=0,1&lt;&lt;83
+    while b-a&gt;1:
+        v=(a+b)//2
+        if v**d*x.denominator&lt;x.numerator&lt;&lt;(83*d):a=v
+        else:b=v
+    assert F(b,1&lt;&lt;83)**d&gt;=x
+    return b
+
+def positive(P):
+    # P( (t+z)/d )*d^N, -1&lt;=z&lt;=1. Keep the center,
+    # subtract all odd terms and all negative even terms in modulus.
+    N=len(P)-1
+
+    def step(t,d):
+        assert d&lt;=1&lt;&lt;28
+        # Taylor coefficients by Horner, exactly integral
+        q=[P[-1]]
+        power=d
+        for a in P[-2::-1]:
+            q=[t*q[0]+a*power]+[x+t*y for x,y in zip(q,q[1:])]+[q[-1]]
+            power*=d
+        if q[0]&gt;sum(abs(x) if j%2 else max(0,-x) for j,x in enumerate(q[1:],1)):return 1
+        assert q[0]&gt;0
+        return step(2*t-1,2*d)+step(2*t+1,2*d)
+    return step(1,2)
+def poly(p,c,m,n,j=None):
+    # j/m=a/n, (m-j)/m=b/n
+    if j is None:j=m-1
+    p,c=F(p),F(c)
+    e=m//gcd(n*j,m)
+    a,b=nth((1-p)**(m-j),m),nth(p**(m-j),m)
+    A=[(a**u*b**(n-u)+b**u*a**(n-u))*comb(n,u) for u in range(n+1)]
+    T=[1]
+    for _ in range(e):
+        t=[0]*(n+len(T))
+        for i,u in enumerate(T):
+            for k,v in enumerate(A):t[i+k]+=u*v
+        T=t
+    D=n*e*j
+    P=[0]*(D+1)
+    for i,u in enumerate(T):P[i*j]-=u*c.denominator**e
+    for i in range(D//m+1):P[i*m]+=comb(D//m,i)*c.numerator**e&lt;&lt;(83*n*e)
+    return positive(P)
+
+alpha=lg(3)
+S=alpha-1
+def audit373():
+    print(&#x27;--- .373 ---&#x27;)
+    z,y,h=map(J,(&#x27;.048&#x27;,&#x27;.0735&#x27;,&#x27;.373&#x27;))
+    y0=y
+    def tot(z):return sum(z**j for j in range(6))
+    b=-lg(y)
+    l=b/(-6*lg(z))
+    u,v=lg(tot(z)),-lg(1-y)
+    eps=(1-l)*h+l*u+v+b*S/6-alpha/2
+    t=28*l-3
+    t.check(&#x27;1.0118&#x27;,&#x27;1.0119&#x27;)
+    m=S+6*(v+h-alpha/2)/b
+    print(((1+S/6)/alpha).check(&#x27;.69244&#x27;,&#x27;.69245&#x27;),((S+5*m)/(6*alpha)).check(&#x27;.10995&#x27;,&#x27;.10996&#x27;))
+    q=J(1)
+    for j in range(6):
+        w=(1-y)*z**j/tot(z)
+        r=w/q
+        q-=w
+        (1-r if j==0 else r).check(0,[&#x27;.119&#x27;,&#x27;.36&#x27;,&#x27;.028&#x27;][min(2,j)])
+    for x,y,c in [(&#x27;.119&#x27;,&#x27;1.039&#x27;,&#x27;.056&#x27;),(&#x27;.36&#x27;,&#x27;1.85&#x27;,&#x27;.89&#x27;),(&#x27;.028&#x27;,&#x27;1.0005&#x27;,&#x27;.001&#x27;)]:
+        print(&#x27;subintervals&#x27;,poly(x,y,3,9),lg(y).check(0,c))
+    for v,lo,hi in [(&#x27;1.79&#x27;,&#x27;.3506134&#x27;,&#x27;.3506135&#x27;),(&#x27;-1.21&#x27;,&#x27;.3510797&#x27;,&#x27;.3510798&#x27;)]:
+        v=F(v)
+        m=-S*v+t*(lg(tot(z*ex(v/t)))-u)+25*lg((1-y0)/(1-y0*ex(6*v/25)))
+        print(((28*eps+m)/alpha).check(lo,hi))
+    assert F(&#x27;.352&#x27;)+F(&#x27;.693&#x27;)*F(&#x27;.056&#x27;)+F(&#x27;.11&#x27;)*F(&#x27;.89&#x27;)+F(&#x27;.001&#x27;)==F(&#x27;.489708&#x27;)
+
+
+def row(v,ps,cs,m,n,j=None):
+    pi=list(map(F,ps.split()))
+    c=list(map(F,cs.split()))
+    assert len(pi)==len(c)==6
+    if j is None:j=m-1
+    b=F(n*(m-j),m)
+    print(&#x27;subintervals&#x27;,*[poly(p,w,m,n,j) for p,w in zip(pi,c)])
+    L=J(0)
+    E=[]
+    v=F(v)
+    for i,(p,w) in enumerate(zip(pi,c)):
+        E.append(L+lg(w)-b*lg(p)+v*i)
+        L+=lg(w)-b*lg(1-p)
+    assert (L+6*v).hi&lt;0
+    return v,L,E
+def bound(v,L,E,r,u=0):
+    r,u=J(r),J(u)
+    if u.hi==0:
+        a=maxI(E)
+    else:
+        peak=maxI(E)
+        assert u.lo&gt;0
+        a=peak+u*lg(sum(ex((e-peak)/u) for e in E))
+    m=a-S*v-r*lg(1-ex((L+6*v)/r))
+    return m,a
+def audit394():
+    print(&#x27;--- .394 ---&#x27;)
+    h,t,r,s=map(F,(&#x27;.394&#x27;,&#x27;.575&#x27;,&#x27;11.5&#x27;,&#x27;11.375&#x27;))
+    assert r==2*F(&#x27;5.25&#x27;)+F(&#x27;1.75&#x27;)-1+F(&#x27;.25&#x27;) and s==r-F(&#x27;.125&#x27;)
+    K=F(&#x27;7.125&#x27;)*alpha-r*h
+    print(&#x27;threshold&#x27;,K.check(&#x27;6.7618&#x27;,&#x27;6.7619&#x27;))
+    pp=[(&#x27;-8.039&#x27;,&#x27;.902501 .565932 .054698 .0023965 .0000995 .00000413&#x27;,
+          &#x27;1.09544 1.97715 1.02287 1.00004 1.000001 1.000001&#x27;),
+        (&#x27;-9.464&#x27;,&#x27;.931095 .472385 .021121 .0005082 .00001198 .000000283&#x27;,
+          &#x27;1.03961 1.99601 1.00279 1.000003 1.000001 1.000001&#x27;)]
+    assert F(pp[0][0])-F(pp[1][0])==2-t
+    for pa in pp:
+        v,L,E=row(*pa,4,7)
+        A,Q=bound(v,L,E,r)
+        assert v+t&lt;0
+        T=-S*v+t-s*lg(1-ex(6*(v+t)/s))
+        print(&#x27;L,Q,M_A,M_T&#x27;,L,Q,A.check(&#x27;6.759&#x27;,&#x27;6.761&#x27;),T.check(&#x27;6.385&#x27;,&#x27;6.761&#x27;))
+        assert max(A.hi,T.hi)&lt;K.lo
+def audit400():
+    print(&#x27;--- .4004 ---&#x27;)
+    pp=[(&#x27;-5.812797&#x27;,&#x27;.948726805 .637902222 .033322656 .000613641 .0000413757 .00000395362&#x27;,
+          &#x27;1.120695 1.937893 1.063256 1.000651 1.000042 1.000004&#x27;),
+        (&#x27;-6.585233&#x27;,&#x27;.963975093 .554689927 .013218431 .000139531 .0000105896 .00000028201&#x27;,
+          &#x27;1.070719 1.990400 1.018932 1.000143 1.000011 1.000001&#x27;),
+        (&#x27;-6.585233&#x27;,&#x27;.929064831 .757683213 .152468575 .021422383 .002635825 .000349782&#x27;,
+          &#x27;1.209546 1.770419 1.547108 1.034751 1.003023 1.000365&#x27;)]
+    d=F(pp[0][0])-F(pp[1][0])
+    assert d==F(&#x27;.772436&#x27;) and pp[2][0]==pp[1][0]
+    for j,pa in enumerate(pp):
+        v,L,E=row(*pa,5,5)
+        A,Q=bound(v,L,E,8+(j==2),int(j==2))
+        T=A-d*alpha*int(j==2)
+        print(&#x27;L,Q,M,h&#x27;,L,Q,T,((5*alpha-T)/8).check(&#x27;.40040002&#x27;,&#x27;.40040021&#x27;))
+if __name__==&#x27;__main__&#x27;:
+    audit373()
+    audit394()
+    audit400()
+    print(&#x27;independent audit OK&#x27;)
+
+# Positive drift bands cover 0 &lt;= u &lt;= 1.
+# Row 0 has no positive drift. Its v is the global price.
+TABLE=[
+ (&#x27;-6.517&#x27;,&#x27;.962887810 .562988299 .01436160 .00015915 .00000180 .000000022&#x27;,
+  &#x27;1.073841 1.987261 1.020965 1.000173 1.000012 1.000010&#x27;),
+ (&#x27;-6.122740&#x27;,&#x27;.954951969 .619081379 .025559341 .000410576 .000006373 .000003288&#x27;,
+  &#x27;1.098589 1.953943 1.043896 1.000439 1.000016 1.000013&#x27;),
+ (&#x27;-6.057064&#x27;,&#x27;.952634468 .638973677 .031074511 .000583791 .000010357 .000003285&#x27;,
+  &#x27;1.106528 1.936913 1.057347 1.000627 1.000019 1.000013&#x27;),
+ (&#x27;-5.996096&#x27;,&#x27;.950165190 .653291847 .036424725 .000793099 .000015979 .000003282&#x27;,
+  &#x27;1.115368 1.922883 1.071865 1.000858 1.000026 1.000013&#x27;),
+ (&#x27;-5.940011&#x27;,&#x27;.947675770 .663986739 .041545259 .001042413 .000023237 .000003278&#x27;,
+  &#x27;1.124692 1.911407 1.087213 1.001138 1.000033 1.000013&#x27;),
+ (&#x27;-5.890442&#x27;,&#x27;.945288523 .671502762 .046252537 .001307641 .000032605 .000003271&#x27;,
+  &#x27;1.134039 1.902820 1.102673 1.001441 1.000041 1.000013&#x27;),
+ (&#x27;-5.822096&#x27;,&#x27;.941793210 .678997531 .052711634 .001770747 .000051190 .000003265&#x27;,
+  &#x27;1.148477 1.893820 1.126182 1.001982 1.000062 1.000013&#x27;),
+ (&#x27;-5.731294&#x27;,&#x27;.936801052 .683264585 .060565649 .002565423 .000089773 .000003262&#x27;,
+  &#x27;1.170757 1.888497 1.158753 1.002945 1.000101 1.000013&#x27;),
+ (&#x27;-5.605364&#x27;,&#x27;.929701696 .680057546 .069311178 .003958020 .000173975 .000007333&#x27;,
+  &#x27;1.206148 1.892511 1.200947 1.004720 1.000189 1.000017&#x27;),
+ (&#x27;-4.990522&#x27;,&#x27;.861544122 .545101226 .065199974 .006522977 .000502541 .000036367&#x27;,
+  &#x27;1.501221 1.993487 1.180271 1.008257 1.000539 1.000046&#x27;)
+]
+CUTS=[0,0,30,54,76,97,122,158,205,274,1000]
+def chord(t,a,b,d,n=1):
+    # For convex t, upper secant on each of n pieces, maximize
+    # secant - d*x/(1-x) using concavity.
+    assert d.lo&gt;0 and 0&lt;=a&lt;b&lt;=1
+    out=[]
+    l=a
+    T=t(a)
+    for i in range(1,n+1):
+        u=a+(b-a)*F(i,n)
+        U=t(u)
+        slope=(U-T)/(u-l)
+        if (slope*(1-l)**2-d).hi&lt;=0:out.append(T-d*l/(1-l))
+        elif u&lt;1 and (slope*(1-u)**2-d).lo&gt;=0:out.append(U-d*u/(1-u))
+        else:
+            assert slope.lo&gt;0
+            out.append(T+slope*(1-l)+d-2*sqrtI(slope*d))
+        l,T=u,U
+    return maxI(out)
+def verify401():
+    v0=F(TABLE[0][0])
+    assert CUTS[0]==CUTS[1]==0 and CUTS[-1]==1000 and len(CUTS)==len(TABLE)+1
+    for i,p in enumerate(TABLE):
+        v,L,E=row(*p,5,5)
+        def t(u):return bound(v,L,E,8+u,u)[0]
+        if i==0:M=t(F(0))
+        else:M=chord(t,F(CUTS[i],1000),F(CUTS[i+1],1000),(v-v0)*alpha,3)
+        print(&#x27;new&#x27;,i,M,((5*alpha-M)/8).check(&#x27;.40125&#x27;,&#x27;.5&#x27;))
+if __name__==&#x27;__main__&#x27;:verify401()
+
+```
+
+### r4ca_bell.py
+
+```python
+&quot;&quot;&quot;Local two-step information bound by positive potentials.
+All search and validation steps use integer or enclosed rational
+arithmetic. Input rows are literals, no optimization is invoked.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import factorial,comb
+from r4ca_verify import J,B,ex,nth,lg,chord,alpha,S,ceildiv,bound,maxI
+if not __debug__:raise RuntimeError(&quot;enable assertions&quot;)
+D=20
+DEPTH=3
+Q=1&lt;&lt;51
+P=1&lt;&lt;66
+def bern(num):
+    # coefficients x^num of degree &lt;=20 homogenized to degree D
+    A=[0 if i&lt;num else comb(i,num)*factorial(num)*factorial(D-num) for i in range(D+1)]
+    def split(T,h):
+        if not h:return T
+        L,R=[],[]
+        for i in range(D+1):
+            L.append(T[0]&lt;&lt;(D-i))
+            R.append(T[-1]&lt;&lt;(D-i))
+            T=[x+y for x,y in zip(T,T[1:])]
+        return split(L,h-1)+split(R[::-1],h-1)
+    return split(A,DEPTH)
+
+R=[sum(t) for t in zip(*[[comb(4,i)*z for z in bern(5*i)] for i in range(5)])]
+X=[bern(4*i) for i in range(6)]
+N=len(R)
+assert all(z&gt;0 for z in R)
+
+def weights(p,success,wait):
+    # joint weights W_{d,y} times 2^(-cost)/P(d), rounded up
+    a,b=nth(p,5),nth(1-p,5)
+    out=[]
+    for y in (0,1):
+        pair=[]
+        for d in (0,1):
+            h1,h2=(a,b) if d==y else (b,a)
+            t=a if d==0 else b
+            q=p if d==0 else 1-p
+            h=success if d==0 else wait
+            scale=F(Q*ex(-h).hi,B&lt;&lt;415)/q
+            coeff=[comb(4,i)*t*h1**(4-i)*h2**i*scale.numerator for i in range(5)]
+            pair.append([ceildiv(sum(coeff[i]*X[i+y][j] for i in range(5)),scale.denominator*R[j]) for j in range(N)])
+        out.append(pair)
+    return out
+
+def upper_hull(X,Y):
+    # drop points dominated in either both coordinates or by a segment
+    pts=sorted(zip(X,Y),reverse=True)
+    ret=[]
+    for x,y in pts:
+        if ret and y&lt;=ret[-1][1]:continue
+        while len(ret)&gt;1:
+            a,b=ret[-2]
+            c,d=ret[-1]
+            if (d-b)*(a-x)&gt;(y-b)*(a-c):break
+            ret.pop()
+        ret.append((x,y))
+    return ret
+
+def step(K,h,plain=False):
+    out=[]
+    for a,k in enumerate(K):
+        H=list(zip(h[0],h[(a+1)%6])) if plain else upper_hull(h[0],h[(a+1)%6])
+        assert H and min(x for x,y in H)&gt;0 and min(y for x,y in H)&gt;0
+        vals=[0]*N
+        for y in (0,1):
+            for j,(u,v) in enumerate(zip(*k[y])):
+                vals[j]+=max(u*x+v*z for x,z in H)
+        out.append(vals)
+    return out
+
+def certify(row,raw=False):
+    v,l,ds,ps=row
+    v,l=F(v),F(l)
+    ds=list(map(F,ds.split()))
+    ps=list(map(F,ps.split()))
+    assert len(ds)==len(ps)==6 and all(0&lt;p&lt;1 for p in ps)
+    assert l&lt;0
+    K=[weights(p,d-j*l/6,l/6-v) for j,(p,d) in enumerate(zip(ps,ds))]
+    h=[[P]*N for _ in range(6)]
+    for i in range(160):
+        y=step(K,h)
+        if all(u&lt;=Q*v0 for a,b in zip(y,h) for u,v0 in zip(a,b)):
+            # check final envelope from scratch, no pruning
+            z=step(K,h,plain=True)
+            assert all(u&lt;=Q*v0 for a,b in zip(z,h) for u,v0 in zip(a,b))
+            assert all(0&lt;t&lt;=P for row0 in h for t in row0)
+            return i
+        m=max(max(a) for a in y)
+        h=[[max(1,(P*u+m//2)//m) for u in a] for a in y]
+    if raw:return None
+    raise ArithmeticError(&#x27;no envelope&#x27;,v)
+def account(row,v0,aa,bb):
+    v,l,ds,ps=row
+    v,l=F(v),F(l)
+    ds=list(map(J,ds.split()))
+    def f(t):return bound(v,l-6*v,ds,8+t,t)[0]
+    if bb==0:
+        assert aa==0 and v==v0
+        return f(F(0))
+    assert 0&lt;=aa&lt;bb&lt;=1 and v&gt;v0
+    return chord(f,aa,bb,(v-v0)*alpha,5)
+
+
+# Parameters v, ell, six D, six p. Bands for u, in thousandths.
+ROWS=[
+    (&#x27;-6.53471&#x27;, &#x27;-32.33447&#x27;,
+      &#x27;.134148 .134148 .134148 .134148 .134148 .134148&#x27;,
+      &#x27;.962406206 .528831728 .012346947 .00015849412 .000001799662 .0000000219983&#x27;),
+    (&#x27;-6.132465&#x27;, &#x27;-29.859929&#x27;,
+      &#x27;0.173748 0.126068 0.069722 -0.064797 -0.192055 -5.360052&#x27;,
+      &#x27;0.9555878058 0.5996719378 0.0246488146 0.0004104039 0.0000063729 0.0000032880&#x27;),
+    (&#x27;-6.077987&#x27;, &#x27;-29.456967&#x27;,
+      &#x27;0.183365 0.067405 -0.066481 -0.317060 -0.602015 -5.003885&#x27;,
+      &#x27;0.9537725543 0.6294945481 0.0285721177 0.0005800859 0.0000103545 0.0000032847&#x27;),
+    (&#x27;-6.031009&#x27;, &#x27;-29.080604&#x27;,
+      &#x27;0.190235 0.017323 -0.179708 -0.594856 -0.979523 -4.692420&#x27;,
+      &#x27;0.9524634011 0.6544847816 0.0358356947 0.0007930186 0.0000159788 0.0000032820&#x27;),
+    (&#x27;-5.955213&#x27;, &#x27;-28.550996&#x27;,
+      &#x27;0.203309 -0.012256 -0.257324 -0.836759 -1.291532 -4.405981&#x27;,
+      &#x27;0.9512476619 0.6710688873 0.0417262971 0.0010426117 0.0000232370 0.0000032780&#x27;),
+    (&#x27;-5.933124&#x27;, &#x27;-28.397798&#x27;,
+      &#x27;0.215007 -0.047377 -0.336204 -0.991509 -1.582690 -4.156691&#x27;,
+      &#x27;0.9491517622 0.6839858704 0.0473660987 0.0013095657 0.0000326057 0.0000032710&#x27;),
+    (&#x27;-5.893203&#x27;, &#x27;-28.078992&#x27;,
+      &#x27;0.223730 -0.077038 -0.401572 -1.193708 -1.976647 -3.829988&#x27;,
+      &#x27;0.9478835281 0.6990343503 0.0538778787 0.0017774424 0.0000511915 0.0000032649&#x27;),
+    (&#x27;-5.847683&#x27;, &#x27;-27.700805&#x27;,
+      &#x27;0.231859 -0.104341 -0.466370 -1.271738 -2.461569 -3.421305&#x27;,
+      &#x27;0.9462477937 0.7156368274 0.0629370838 0.0025162722 0.0000897424 0.0000032617&#x27;),
+    (&#x27;-5.783713&#x27;, &#x27;-27.297984&#x27;,
+      &#x27;0.256090 -0.112936 -0.500416 -1.437439 -2.444663 -3.397460&#x27;,
+      &#x27;0.9432868578 0.7222394682 0.0703216159 0.0026521375 0.0000898748 0.0000032621&#x27;),
+    (&#x27;-5.598987&#x27;, &#x27;-26.522195&#x27;,
+      &#x27;0.365018 -0.043291 -0.471199 -1.580567 -2.891502 -3.933046&#x27;,
+      &#x27;0.9310534975 0.6937341197 0.0682095958 0.0039471203 0.0001740314 0.0000073333&#x27;),
+    (&#x27;-4.886090&#x27;, &#x27;-23.900228&#x27;,
+      &#x27;0.886120 0.379157 -0.180808 -1.480992 -2.991128 -4.187890&#x27;,
+      &#x27;0.8441888303 0.5058445640 0.0435008812 0.0053925993 0.0004992200 0.0000363530&#x27;),
+]
+CUTS=[0, 0, 28, 51, 74, 94, 115, 139, 168, 204, 275, 1000]
+
+def verify_basis():
+    # Independent interval substitution for all 21 monomials on all 8 cells.
+    den=(1&lt;&lt;DEPTH)
+    for i in range(D+1):
+        got=bern(i)
+        for m in range(den):
+            for j in range(D+1):
+                expected=sum(comb(i,r)*m**(i-r)*comb(j,r)*factorial(r)*factorial(D-r)
+                             for r in range(min(i,j)+1))*den**(D-i)
+                assert got[m*(D+1)+j]==expected
+    print(&#x27;basis substitution OK&#x27;)
+
+def verify405():
+    verify_basis()
+    assert CUTS[0]==CUTS[1]==0 and CUTS[-1]==1000
+    assert len(CUTS)==len(ROWS)+1
+    v0=F(ROWS[0][0])
+    print(&#x27;row, updates, upper, h&#x27;)
+    for t,row0 in enumerate(ROWS):
+        n=certify(row0)
+        M=account(row0,v0,F(CUTS[t],1000),F(CUTS[t+1],1000))
+        print(t,n,M.check(&#x27;4.60&#x27;,&#x27;4.6826&#x27;),((5*alpha-M)/8).check(&#x27;.40527&#x27;,&#x27;.5&#x27;),flush=True)
+    assert (5*alpha-J(&#x27;4.6826&#x27;)-8*F(&#x27;.40527&#x27;)).lo&gt;0
+    (10*alpha/J(&#x27;4.6826&#x27;)).check(&#x27;3.38479&#x27;,&#x27;3.3848&#x27;)
+    (10*alpha/(8*J(&#x27;.4004&#x27;)+J(&#x27;4.6826&#x27;))).check(&#x27;2.00989&#x27;,&#x27;2.0099&#x27;)
+    print(&#x27;Bellman inequality OK&#x27;)
+if __name__==&#x27;__main__&#x27;:verify405()
+
+```</p>
+<h2>Limitations</h2><p class="plain">.4004 已复核；.40527 及一般高度关系仍是新增纸面研究。没有有效首次适用前缀，不排除逃逸，不将前缀最大值换成单日值。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · integer-compatibility</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point394/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point394/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point4004-two-end-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point4004-two-end-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-segmented-entropy-and-mixed-radix-carries/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-segmented-entropy-and-mixed-radix-carries/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:43:23Z">2026-12-28T03:43:23Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1952ae0298e8506c82e0a55f2cfbfe94e90d16e9a76c83b5e8bf69f59446fefc</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
