@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-Variable Fractional-Power Label Denominators · Esythium</title>
+<meta name="description" content="Current 四变量校准将各阶位数降到 lg Q_j=A^{1/2+j/(2k)+o(1)}，保留全组近满长跳变，固定 k 或增长 k 均有明确量词；给出完整位表、精确等价式、前后位数和局部消失、参数限制及不用等差素数定理的方法。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-variable-fractional-power-label-denominators/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Four-Variable Fractional-Power Label Denominators</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:01:23Z">2026-12-28T03:01:23Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">四变量校准将各阶位数降到 lg Q_j=A^{1/2+j/(2k)+o(1)}，保留全组近满长跳变，固定 k 或增长 k 均有明确量词；给出完整位表、精确等价式、前后位数和局部消失、参数限制及不用等差素数定理的方法。</p>
+<h2>Assumptions</h2><p class="plain">25日块校准构造的本原正有理快捷 Collatz 圈，整和标签与指定大因子；k 固定或按正文规定缓慢增长，素数幂选取及正逆截距投影见证明。</p>
+<h2>Basis and argument</h2><p class="plain"># 25 日校准的独立复审及四变量改进
+
+复核 分数次幂稿。下文沿用该稿符号。上标 $*$ 表示倒读截距，$\lg$ 取底 2，$\ln$ 为自然对数。
+
+**结论。** 原定理及所列错位证明通过本次独审。只需把跨段位移改为零，原定理就有全在 $[-50k,0)$ 的标签见证。再将每组三变量改为以下四变量，可把位数幂降至
+$$
+ \boxed{\quad
+ \lg Q_j=A^{1/2+j/(2k)+o(1)}\quad(1\le j\le k),\qquad
+ Q_0=1,\qquad
+ \lg(Q_k/Q_{k-1})\sim\lg Q\sim A .
+ \quad}                                                        \tag{A}
+$$
+同一族内实际还有逐阶等价式，见 (G)。可取 $k\ge2$ 固定，也可取 $k=(1/4+o(1))\ln A/\ln\ln A$，后一情形 $o(1)$ 对 $j$ 一致。仍为日值一致有界的本原正有理圈。特别地，二阶近满长跳变时 $\lg Q_1=A^{3/4+o(1)}$。取增长的 $k$，任意固定正阶位数为 $A^{1/2+o(1)}$。关于 $Q_1=1&lt;Q$ 尚无结论。
+
+## 1　原稿的独核
+
+### 校准、拼接和实现
+
+直接按四行奇位求和，八日正截距依次为 $97,194,143,46$，逆向 $128R$ 为 $194,97,329,232$。25 日块中固定 $\delta$，令 $a=3^{3+\delta}/2^{17}$。分开 $\sigma$ 的常数项和一次项可得
+$$
+ \begin{aligned}
+ A_\delta&amp;=120(3^{3+\delta}+2^{17})+27\delta\,2^{16},\\
+ B_\delta&amp;=3^{3+\delta}(97v-23)-2^{17}(97v&#x27;-23),\\
+ C_\delta&amp;=\tfrac{523}{256}(1+a)+\tfrac{27\delta}{2^{16}}
+             -\tfrac{97}{128}(v+av&#x27;),\qquad
+ D_\delta=\tfrac{135}{256}(a-1).
+ \end{aligned}
+$$
+代入原式 (2) 后，$97c/128=46/256$，恰将 $523/256$ 换成 $477/256$，得到 (3)。按有理数复算四个均值均逐项相符，分母最小公倍数确为 $17177615370479150482767$。所有指定区间完整落在 $[0,T_0)$，且 $T_0 q_1&gt;1$。对 $u=0,1$，交换前的 $v$ 依次为 0 和 1，$v&#x27;$ 均等于 $\delta$。这里后两项只要求在这两个 $u$ 取值正确。交换在整个 $t$ 内只动两个单点，保持边际均值。
+
+因为每块长度、重量只由 $\delta$ 决定，拼接时施于截距的权在固定主坐标后与开关和符号均无关。即使跨块所有开关完全相关，求和也只用上述一次矩。正向符号项逐块消失，逆向常数项按线性倍率望远镜求和。逆向的常数 $5/3$ 也不影响任何 $D$ 上的同余。
+
+有 $M=100k+25,\ T=26k+6,\ K=NT$。所有 25 日块的线性倍率至多 $3^7/2^{25}&lt;1$，仿射常数由有限张表控制。在周期上取块首日值的最大值，得到与参数无关的上界，再递推至块内即可。因整段收缩且有奇位，周期解唯一且严格为正。$D$ 与 6 互素。轮换日字给 $Dy_i$ 都是整数，在 $\ell\mid D$ 处 $Dy_i\equiv Fc_i\pmod D$，$c_i=3^{\sum_{a&lt;i}s_a}2^{-i}$ 是单位。因此各日约分后的分母相等，皆为 $Q=D/(D,F)$，各 $Qy_i$ 在模 $Q$ 下为单位。由 $c_A\equiv c_0$ 及 $2s_i c_i=2c_{i+1}-c_i$ 得
+$$
+ D\sum_i y_i\equiv F\sum_i c_i\equiv 2^{2-A}FF^*\pmod D.
+$$
+故 $Q_0=D/(D,FF^*)$。若另需核对日字与奇偶的一致性，将递推乘以奇数 $Q$ 再模 2 化简，即 $Qy_i\equiv s_i\bmod2$。
+
+### 素数幂、整和与低阶
+
+每个指定的 $r=P_i,p$ 为 $5\bmod8$ 的素数。$M$ 奇、$T$ 偶给 $\rho=U/V$ 在模 $r$ 下为非平方，故其阶含有 $r-1$ 的全部 2 部分，即 4。$v_2(N)=1$，遂有 $(nd,D)=1$。若 $\ell^\lambda\parallel D$ 且 $f=P_i$ 或 $d$，则 $\omega_f^f=1$，其中 $\ell\nmid f$。若 $\omega_f=1\bmod\ell$，将 $\omega_f^f-1$ 分解即可升至 $\ell^\lambda$。若非平凡，几何和为零。下述整化不要求 $\ell\nmid t$。
+
+令 $a=v_\ell(U^{nd}-V^{nd})$。对任一与 $u$ 无关的项，按 $z,z+nd,\ldots$ 求和，得到公比 $\rho^{\pm nd}$ 的 $t$ 项几何和。$a=0$ 时此和为零模 $\ell^\lambda$，$a&gt;0$ 时其赋值为 $\lambda-a=v_\ell(t)$。后一式用奇素数处二项展开，乘一次 $\ell$ 使赋值增 1，乘与 $\ell$ 互素的数不变。$a&gt;0$ 还给出 $\omega_t\equiv1\bmod\ell^a$，因 $t$ 坐标的幂等元是 $nd$ 的倍数。
+
+* $d$ 非平凡时，逆向只剩与 $u$ 无关的 $\sigma D_1$。若 $a&gt;0$，正向 $\sigma B_1$ 在模 $\ell^a$ 下沿 $u$ 求和为零。
+* $d$ 平凡时，$\sum_e\sigma(e)=0$，正向只剩与 $u$ 无关的 $A_1$。若 $a&gt;0$，逆向 $C_1$ 模 $\ell^a$ 沿 $u$ 求和恰为 $t(5/3)(1-V/U)$。只要有一个主坐标非平凡，常数投影为零。否则全部坐标模 $\ell^a$ 平凡，$\rho$ 为各权底之积，故 $1-V/U\equiv0$。
+
+因此两向的赋值之和至少 $\lambda$。在 $\ell\mid t$ 时没有任何除以 $t$ 的步骤，原整化证明有效。
+
+原 (8) 的三种剔除分别用 $N/P_i,N/d,N/q$。前两项分摊整层 $\ell^\lambda$，第三项先得 $\ell\mid U^{N/q}-V^{N/q}$，再升幂只多 $v_\ell(q)$，各不同 $\ell$ 多出的总位数至多 $\lg q$。同一素数多重计入只会放大上界。原 (9) 选择多个平凡主坐标时，权的阶同时除以各相应的 $N/P_i$，故整层可归入指数为 $N/R$ 的差幂。这里对 $\ell\mid Q_j$ 有 $\ell\mid Q$，读数乘 $Q$ 后须在模 $\ell^{v_\ell(Q)}$ 下检查，原文层数无误。
+
+对固定的源日相位和任意标签偏移，目标所属段与源段的差是常数。平移在每个中国剩余坐标上独立相加。未触及组的指示变量只出现在源日权中。即使源日在本组更新块内部，块内前缀对本组也只经 $\delta$ 变化，可由 $1,3^\delta$ 线性插值。原 (4) 由表直接复算，包括 $4/3-(1/9+3)=-16/9$ 与 $3-9=-6$。这证明 (5) 对全部源相位都够用。
+
+### 主投影与错位
+
+中间块第一张八日表之后尚有 $T-12k-h-3$ 个奇位，故正向变化正是 $97\cdot 2^{50k}3^{T-12k-3}3^{-h}\sigma W$。原 (7) 保证 $\omega_t^{T_0}\ne1\bmod\ell$，因而所有只依赖 $u\bmod T_0$ 的项均消失，$1-\omega_t^{\pm1}$ 为单位。$S(X)=\sum_e\sigma(e)X^e$ 对 $X=\omega_d^{\pm1}$ 的两分式也正确。若 $X^p=-1$ 且 $1+X^2=0$，模 $\ell$ 的阶须为 4，与 $d=2p$ 矛盾。
+
+原第 7 节中 $r=50k+2$。还原交换前可先把 $Qy_0$ 提为固定因子，余下才是关于 $u\bmod T_0$ 的函数，毋需比较两个日字的分母。若目标在中间块，则它不涉及主组，至少缺一组。若目标全在其他块，则放回交换只会改变源相位 $r+h&#x27;$，其中 $-1\le h&#x27;\le5$。$h&#x27;=-1$ 时第二枚标签恒零，$h&#x27;&gt;0$ 时第一枚越过块尾，漏掉第一组。$h&#x27;=0$ 时源系数为 $3(\sigma-1)W$，第一目标为 $(1+\sigma(e+1))/2-\sigma(e+1)J_1$。把四处变号的项列出，(10) 恰为
+$$
+ -2(X^{p-2}+X^{p-1}+X^p+X^{-1})-X^{-1}S(X),
+$$
+化简得原稿两式。$X^p=1$ 的潜在例外须有 $\ell\mid3^p+1$，但 $p\le2\ln P$，故 $3^p+1&lt;P^6\le n\le\ell-1$。错位证明有效。
+
+**可直接去掉跨段错位。** 令 $L=0$。所有排除其他相位的理由仍然成立。在 $h&#x27;=0$ 时只须考虑 $\sigma=-1$，于是第一目标恰为 $J_1$。符号求和变成 $3S(X)$，无需比较 $3^p+1$。见证的全部偏移绝对值小于 $50k$。
+
+若日字有真周期 $A&#x27;\le A/2$，唯一解也有该周期，故 $Q\le 2^{A&#x27;}-3^{K A&#x27;/A}&lt;2^{A/2}$，与 $\lg Q\sim A$ 矛盾。原末节渐近中 $\ln\binom{k}{j}=O(k)$ 一致，代入 $\ln A=3k\ln P+O(k+\ln k+\ln\ln P+1)$ 即得原定理。原文素数供应引用了固定模素数定理，若要求全初等证明，可按第 5 节改选。
+
+## 2　四变量组与局部消失
+
+沿用原稿全部日程、校准和符号，只取 $4k$ 枚不同的主素数，每 4 枚为一组，依次更换原稿累计表。每组的 4 个二元变量记为 $x_1,\ldots,x_4$，各为相应剩余类坐标等于 0 的指示函数。令 $w=\sum_i x_i$，置
+$$
+ \begin{aligned}
+ J&amp;=\mathbf1_{\{x_2=x_3=x_4\}}
+ =1-x_2-x_3-x_4+x_2x_3+x_2x_4+x_3x_4,\\
+ (H_0,H_1,H_2,H_3,H_4)&amp;=(0,J,|2-w|,1+J,2),\qquad f=3^{H_2}.
+ \end{aligned}                                                     \tag{B}
+$$
+$w=0,4$ 时 $J=1$，$w=2$ 时 $J=0$，$w=1,3$ 时 $H_2=1$。所以每次增量都是 0 或 1，每组总增量仍为 2。尤其 $M,T$、正逆均值和整和证明全部沿用。
+
+关键是 5 个前缀 $3^{H_l}$ 的多线性次数都至多 2。其中
+$$
+         f=1+2(w-2)^2=9-6w+4\sum_{i&lt;j}x_ix_j .                       \tag{C}
+$$
+设 $\Delta$ 为对该组取 $\sum_x(-1)^w$ 加权和，则
+$$
+         \Delta(f^{-1})=2/9-8/3+6=32/9,\qquad
+         \Delta(fJ)=2\cdot9-2\cdot3=12 .                            \tag{D}
+$$
+在模 $\ell\mid D$ 下称某主坐标活跃，若 $\omega_{P_i}\ne1\bmod\ell$。在模 $\ell^\lambda$ 下求和时，活跃坐标的 $x=0,1$ 权和分别是 $-1,1$，不活跃时分别是 $P_i-1,1$。故全组活跃时投影为 $\Delta$。若有至少 3 个活跃坐标，任何次数至多 2 的源权投影都为零。更新内部的 $3^{H_l}g(\delta)$ 仍是 $3^{H_l},3^{H_{l+1}}$ 的线性组合。正如第 1 节，只要目标未涉及此组，该组就能独自消去这一相位，允许任意远的偏移。
+
+于是 $\ell\mid Q_j$ 必有至多 $j$ 个组拥有至少 3 个活跃坐标。在其余至少 $k-j$ 个组中各选两个不活跃坐标，按原稿 (9) 的证明得
+$$
+        \lg Q_j\le A\binom{k}{j}(6/P^2)^{k-j}.                        \tag{E}
+$$
+而全组活跃的主投影由 (D) 得到，原稿第 5 节的 $(16/9)^k$ 换成 $(32/9)^k$，第 7 节各组的标签因子换成 12。取 $L=0$ 即得同一组短标签在全活跃且 $d,t$ 满足原 (7) 时读取全部这些素数幂。到这里已证明 (A) 右侧结论、左侧上界及本原性。下文给全阶相合下界。
+
+## 3　每一阶的位数等价式
+
+对第 $i$ 组的素数集合 $\mathcal P_i$ 定义
+$$
+ \begin{aligned}
+ a_i&amp;=\prod_{\pi\in\mathcal P_i}(1-1/\pi),\\
+ b_i&amp;=\sum_{\{p&#x27;,p&#x27;&#x27;\}\subset\mathcal P_i}
+    \frac1{p&#x27;p&#x27;&#x27;}\prod_{\pi\in\mathcal P_i\setminus\{p&#x27;,p&#x27;&#x27;\}}(1-1/\pi),
+ &amp; W_j&amp;=[X^j]\prod_{i=1}^k (b_i+a_i X).
+ \end{aligned}                                                       \tag{F}
+$$
+$b_i$ 只计恰好两个活跃的情形。固定 $k$ 或增长 $k$，只要 $k/P\to0$，沿上述取素数的族对全部 $1\le j\le k$ 一致有
+$$
+             \boxed{\quad
+             \lg(Q_j/Q_{j-1})\sim\lg Q_j\sim A W_j .
+             \quad}                                                  \tag{G}
+$$
+证明沿用三变量全阶分析中按阶计数的思路，补入四变量的双活跃计算、单枚标签的邻日项以及 $t$ 的重根处理。
+
+### 3.1　上界
+
+令 $\Phi_m(U,V)$ 为齐次圆分多项式，$m\mid N$。因 $V/U$ 一致小于某绝对常数 $c&lt;1$，
+$$
+  D=\prod_{m\mid N}\Phi_m(U,V),\qquad
+  \lg\Phi_m(U,V)=M\varphi(m)+O(1).
+$$
+误差由莫比乌斯反演后取绝对值，用 $\sum_{h\ge1}-\lg(1-c^h)&lt;\infty$ 即得。若 $\ell\mid\Phi_m(U,V)$，则 $\rho\bmod\ell$ 的阶为 $m/\ell^{v_\ell(m)}$。确实，写 $m=\ell^v m&#x27;$，$\ell\nmid m&#x27;$。$v=0$ 时 $X^{m&#x27;}-1$ 无重根，按约数分解即可识别阶。$v&gt;0$ 时 $\Phi_m(X)=\Phi_{m&#x27;}(X^{\ell^v})/\Phi_{m&#x27;}(X^{\ell^{v-1}})$ 模 $\ell$ 等于 $\Phi_{m&#x27;}(X)^{\varphi(\ell^v)}$。由于 $(nd,D)=1$，主坐标是否活跃恰好看对应素数是否整除 $m$，即使 $\ell\mid t$ 也如此。因此 $Q_j$ 整除所有满足第 2 节活跃组数限制的圆分因子之积，不会因重复素因子漏计层数。
+
+给各 $m\mid N$ 赋质量 $\varphi(m)/N$。按互素坐标分解后各自独立，主素数 $\pi$ 活跃的概率为 $1-1/\pi$。一个组有至少 3 个、至多 2 个活跃坐标的概率分别为 $a_i(1+O(1/P))$、$b_i(1+O(1/P))$，因为 $a_i\asymp1,\ b_i\asymp P^{-2}$。故恰 $r$ 个组有至少 3 个活跃坐标的概率为 $W_r(1+O(k/P))$，对 $r$ 一致。把含 $r$ 个 $a_i$ 的单项中一个换为 $b_i$，再数每个结果的重数，可得
+$$
+        W_{r-1}/W_r\le \frac{r}{k-r+1}\max_i b_i/a_i=O(k/P^2).
+$$
+故至多 $j$ 组的总质量为 $(1+o(1))W_j$。圆分误差 $O(\tau(N))$ 可一致忽略。这里 $\tau(N)=4\cdot 2^{4k}\tau(t)$，$t=T_0q$，$q$ 为不整除 $T_0$ 的素数，故 $\tau(t)=2\tau(T_0)$ 固定。又 $b_i\ge 1/P^2$ 对所有充分大 $P$ 成立，$A W_j\ge A W_0\ge Mdt\,P^{2k}$。这给出 (G) 的上界。
+
+### 3.2　正向单位
+
+下界只取以下 $m\mid N$。选 $j$ 个组组成 $I$，这些组的 4 个素数皆整除 $m$，其余组各恰有 2 个素数整除 $m$。此外要求 $(m,d)&gt;1,\ q\mid m$。这些 $m$ 的总质量为
+$$
+                  W_j(1-1/d)(1-1/q).
+$$
+对其任一 $\ell\mid\Phi_m(U,V)$，所有所选主素数均整除 $\ell-1$。故
+$$
+                  \ell-1\ge P^{4j+2(k-j)} .
+$$
+特别地，$\ell$ 大于 $d,t$ 及每个主素数，$\ell\nmid N$，$\rho\bmod\ell$ 的阶正好是 $m$，该素数在 $D$ 中的全部层数只来自这一个圆分因子。此时 $\omega_d\ne1,\ \omega_t^{T_0}\ne1$ 模 $\ell$。
+
+$F$ 的交换差中每组需投影 $f^{-1}$。全活跃组用 (D)。若恰有两个活跃坐标，记不活跃的素数为 $c_1,c_2$。对两个活跃变量求二阶差分时，依其余两个变量的重量为 $0,1,2$，$f^{-1}$ 的差分别为 $4/9,-4/3,4/9$，而 $f$ 的差恒为 4。再对不活跃坐标求和，得到
+$$
+ \mathcal P(f^{-1})=\tfrac49(c_1c_2-4c_1-4c_2+8),\qquad
+ \mathcal P(f)=4c_1c_2 .                                              \tag{H}
+$$
+括号内整数对充分大 $P$ 为正，并且所有分子均为 $O(P^2)&lt;\ell$。故两项均为单位。连同 $S(\omega_d)$、$1-\omega_t$ 和原正向交换的固定单位，得到 $\ell\nmid F$，即 $\ell^\lambda\mid Q$。而 $j$ 个组全活跃，故 $\ell\nmid Q_{j-1}$。
+
+### 3.3　小偏移见证，包括一阶
+
+给定 $I$，任选 $a\in I$。令 $r=50k+2$，恰取以下 $j$ 个偏移
+$$
+ b_a=25(a-1)+24-r,\qquad
+ b_\nu=25(\nu-1)+16-r\quad(\nu\in I\setminus\{a\}).                    \tag{I}
+$$
+在求读数乘以 $Q$ 的模 $\ell^\lambda$ 值时，每个全活跃组都必须至少被一个目标触及。故任何目标落在中间块均消失。余下相位先还原交换，按 $u\bmod T_0$ 周期投影为零。放回交换时仍只需看 $r+h&#x27;$，$-1\le h&#x27;\le5$。$h&#x27;&gt;0$ 时第 $a$ 枚标签进入下一块，其余标签保持原组，漏掉 $a$。若 $a=k$，下一块为第二轮第 1 组，因 $k\ge2$ 仍漏掉 $a$。
+
+在 $h&#x27;=0$ 时，提去共同因子
+$$
+             Qy_0\,\rho^{-z}2^{-r}3^{12k}\prod_i f_i
+$$
+后，交换差乘各标签之积为
+$$
+        -6\mathbf1_{\{\sigma=-1\}} W(u)\prod_{\nu\in I}J_\nu .
+$$
+若 $j\ge2$，$h&#x27;=-1$ 时至少一枚目标处于第 15 日，恒零。若 $j=1$，必须保留相邻项。$h&#x27;=-1$ 时源只经过中间块第 0 日，其前缀倍率在 $v$ 从 0 变 1 时由 3 变为 1，与符号无关。因早一天有额外因子 2，故相对于上述共同因子变化为 $-4W$。目标在本组第一轮的第 23 日，即第二张表第 6 日，仅在该表符号为正且 $v&#x27;=0$ 时取 1。在交换支撑上即 $\mathbf1_{\{\sigma=-1\}}(1-J_a)$。两日合起来得到
+$$
+        -\mathbf1_{\{\sigma=-1\}} W(u)(4+2J_a).
+$$
+常数 4 在第 $a$ 组被投影消去。因而所有 $j$ 均只需用下列单位
+$$
+  \sum_e\mathbf1_{\{\sigma=-1\}}X^e=-S(X)/2,\quad X=\omega_d^{-1},
+  \qquad 1-\omega_t^{-1},\qquad
+  \Delta(f_\nu J_\nu)=12\ (\nu\in I),\qquad
+  \mathcal P(f_i)=4c_1c_2\ (i\notin I).
+$$
+剩余数值系数为 $-6$ 或 $-2$，也是单位。于是这一读数的分母含 $\ell^\lambda$。所有第 3.2 节选取的圆分因子之积整除 $Q_j/Q_{j-1}$。因 $d,q\to\infty$，位数下界与第 3.1 节相合，证毕。
+
+取 $j=k$ 时只用一组偏移。中间各阶 (G) 允许每个 $I$ 一组偏移，不能从上述论证推出单一读数同时见证该阶所有因子。不过若只要求位数**幂次**，每阶任选一个 $I$ 已足够，因其质量为 $\exp(-2(k-j)\ln P+O(k))$。甚至可固定 $a=1$，取 $I=\{1,\ldots,j\}$，使这些见证逐层嵌套。
+
+## 4　参数规模与局部限制
+
+由
+$$
+ \ln W_j=-2(k-j)\ln P+O(k),\qquad
+ \ln A=4k\ln P+O(k+\ln k+\ln\ln P+1)
+$$
+即得 (A)。选 $P=\lceil k(\ln k)^2\rceil$ 有所述增长率。若希望控制固定阶 $j$ 相对平方根的次幂外因子，还可由 (F) 得
+$$
+ \frac{\lg Q_j}{\sqrt A}
+  =(1+o(1))\sqrt{Mdt}\left(\prod_i b_i\sqrt{n_i}\right)
+                   \sum_{|I|=j}\prod_{i\in I}\frac{a_i}{b_i},
+ \qquad n_i=\prod_{\pi\in\mathcal P_i}\pi .
+$$
+当每组的最大、最小素数之比为 $1+o(1)$（组间不要求）时，$b_i\sqrt{n_i}=6+o(1)$ 一致。足量素数按大小排序，每连续四枚一组，再丢掉跨度超过 $P/\sqrt k$ 的组即可，丢掉的组数至多 $\sqrt k$。于是 $j$ 固定、$k\to\infty$ 时
+$$
+        \ln\frac{\lg Q_j}{\sqrt A}
+          = k\ln6+2j\ln P+o(k)+O_j(\ln k+\ln\ln P+1).
+$$
+取 $\ln P=k\ln6/(2j)+o(1)$，可得
+$$
+ \lg Q_j=\sqrt A\,\exp\!\left((\sqrt{2j\ln6}+o(1))\sqrt{\ln A}\right).
+$$
+对于本四变量表、主素数皆在同一倍长区间的取法，以上常数也是该尺度的下限。确实，$\sqrt{n_i}/(p&#x27;p&#x27;&#x27;)$ 与补对的相应项互为倒数，故 $b_i\sqrt{n_i}\ge 6(1-1/P)^2$，且 $a_i/b_i\gg P^2$。因此对固定 $j$ 而 $k\to\infty$，对数至少为 $k\ln6+2j\ln P-O_j(1)$。应用算术几何均值和 $\ln A\sim4k\ln P$ 即得。
+
+另有两个局部限制帮助判断改进空间。
+
+* 若某组中 $H$ 只取 $0,1,2$，则 $f=3^H$ 的倒数在这三个函数值上为 $f$ 的二次多项式。若全组 $m$ 个变量的倒数投影非零，必有 $m\le2\deg f$。故在这个三值前缀范围内，只凭低次数消去活跃坐标，所需的次数比至少为 $1/2$。
+* 更一般地，设 $f$ 只取非负整数次的 3 的幂。若某对变量的混合差恒零，固定余下变量有 $f_{00}+f_{11}=f_{10}+f_{01}$。三进制相加无进位，两边是同一对数，故 $f^{-1}$ 的相应混合差也恒零。于是全组倒数投影非零的二次 $f$ 必须有每一对变量的二次项。特别地，4 变量时 (C) 的六对皆出现是必要的。
+
+这些限制只约束指定表型与消失机制，未证明所有正有理圈均有平方根下界。
+
+## 5　如何避免调用等差数列素数定理
+
+若希望连素数供应也初等化，可将原稿和本稿的参数选择一并改成如下方案。取 $p,q$ 为不超过 $\ln\ln P$ 的最大和次大的两个 $5\bmod8$ 素数。它们都趋于无穷。若此类素数只有有限个，取 $b$ 为它们的乘积，$4b^2+1\equiv5\bmod8$，其奇素因子均为 $1\bmod4$（$2b$ 的阶为 4），至少一个为 $5\bmod8$ 且不整除 $b$，矛盾。充分大时 $p,q&gt;T_0$。用模 $p$ 的 2 非平方性仍可得 $p\nmid D$。具体地，在 $2,4,\ldots,p-1$ 中超过 $p/2$ 的有 $(p-1)/2-\lfloor p/4\rfloor$ 个，为奇数，改用带符号的绝对最小代表后相乘得 $2^{(p-1)/2}\equiv-1\bmod p$。
+
+主素数改为 $[P,2P]$ 内任意不整除 $U^{dt}-V^{dt}$ 的不同素数，$P$ 取整数。对每个所选 $\pi$，有 $(\pi-1,n)=1$，因为 $\pi-1$ 偶且小于 $2P$，不能有至少 $P$ 的奇素因子。若 $\pi\mid D$，则 $\rho$ 的阶同时整除 $\pi-1,N$，从而整除 $dt$，与排除条件矛盾。其余步骤均只需 $(nd,D)=1$。被排除的素数个数至多
+$$
+          Mdt\,\ln2/\ln P=O(k(\ln\ln P)^2/\ln P)=o(P/\ln P)
+$$
+对上文给出的各条参数序列均成立。
+
+最后简述倍长区间的初等供应。记 $\vartheta(x)=\sum_{\pi\le x}\ln\pi$。对 $\lfloor x\rfloor$ 的中间二项式系数，$(x/2,x]$ 中的素数至多漏一枚，故 $\vartheta(x)-\vartheta(x/2)\le x\ln2+O(\ln x)$。逐次折半得 $\vartheta(x)\le x\ln4+O((\ln x)^2)$。再分解 $\binom{2P}P\ge4^P/(2P+1)$。每个 $\pi\le\sqrt{2P}$ 的总贡献至多 $2P$，因为阶乘赋值公式中每级只贡献 0 或 1。更大素数各至多贡献一次，且 $(2P/3,P]$ 内不贡献。因此
+$$
+ \vartheta(2P)-\vartheta(P)
+   \ge P\ln4-O(\sqrt P\ln P)-\vartheta(2P/3)
+   \ge \tfrac13 P\ln4-O(\sqrt P\ln P).
+$$
+可用主素数有 $\gg P/\ln P$ 枚，足以选择 $4k$ 枚乃至先取 $4(k+\lceil\sqrt k\rceil)$ 枚再分组。这样既保留原稿指数，也保留四变量改进及 (G)，无需等差数列素数定理。
+
+**复算范围。** 已用精确分数复算 25 日块的均值和最小公倍数，并枚举四变量表 16 行的增量、全部三变量面差及 (D)。这只检验局部运算。全周期断言使用上述代数与计数证明，没有逐日生成巨大周期。</p>
+<h2>Limitations</h2><p class="plain">结论仅对指定构造及其主因子；不推出任意正有理圈的普遍跨度下界，也未得到 Q1=1&lt;Q 的例子。有限位串复算与任意 k 的证明区分。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · fractional-powers · label-denominators</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-sublinear-label-bit-exponents/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-total-sublinear-label-bit-exponents/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-power-block-exact-label-window-thresholds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-power-block-exact-label-window-thresholds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:01:23Z">2026-12-28T03:01:23Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7953efe33ce52a9827df763d051133c3ee0ca0ac2c5038bee884c6af5acfa6f0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

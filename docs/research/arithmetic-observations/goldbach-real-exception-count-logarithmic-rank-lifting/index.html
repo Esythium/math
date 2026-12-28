@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Exception Counts via Improved Logarithmic Rank Lifting · Esythium</title>
+<meta name="description" content="Current 在任意偶数等差列中，log H≥(1+log L)^{2+ε} 时，真实异常数至多 √H exp(−cε√(log H·log log H))；提升格以较大二幂模数把所需秩降至 O(w)，从卷积能量抽取低秩集合并优化。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-exception-count-logarithmic-rank-lifting/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Real Exception Counts via Improved Logarithmic Rank Lifting</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:01:23Z">2026-12-28T03:01:23Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在任意偶数等差列中，log H≥(1+log L)^{2+ε} 时，真实异常数至多 √H exp(−cε√(log H·log log H))；提升格以较大二幂模数把所需秩降至 O(w)，从卷积能量抽取低秩集合并优化。</p>
+<h2>Assumptions</h2><p class="plain">继承本原 Dirichlet 临界线、显式公式、上筛和固定两窗 G28、G48 的真实物理量比较。一维能量与二维高低位算术输入按各项分别使用；异常下标均指真实中心，抽象构造另列。</p>
+<h2>Basis and argument</h2><p class="plain"># 真实中心的例外数、稀疏平移回避与仅靠一维能量的边界
+
+本轮复核 前件研究记录，并在 前件研究记录 的真实中心能量不等式上继续推导。沿用本原 Dirichlet 临界线、显式公式、上筛和固定两窗的物理等式。没有重新检查形式化工程。下文的逻辑分为三个部分。
+
+1. 第 1 节复核多核、舍入与后缀。第 2–5 节只用每条等差列上的一维卷积下界，证明真实例外数的加强。方法取自 Karalis–Cleveland 的卷积尺度、覆盖及抽线论证与其中转述的 Raghavan 熵方法。本地对照 全文 第 21–28、34–39 页。关键改动在 §4.3，对提升格改用较大的二次幂模数计数，将所需秩由 $O(w\log(2+w))$ 降到 $O(w)$。这是一处独立推导，不主张首创。
+2. 第 6–8 节给出指定中心的稀疏平移保证。特别地，任意大偶数可以用同一组固定比例参数选择三个窗口，最远位移小于平方根尺度，至少一窗全部通过。若放宽到更长位移，可以让两个窗口中的至少一个全部通过。更短的对数长度样本可以同时适用于任意公差。
+3. 第 9 节给出抽象例外集，说明全体子等差列、任意概率、任意整数阶的一维能量不等式合用，仍允许第 2 节所得的例外数量级。这个限制只针对所列不等式。§9.4 进一步证明这种抽象构造可以严格违反先前的二维条件。第 10 节把这个排除推广到任意整数生成元及边长不同的长盒。
+
+**结论速览。** 记 $L=\log(3X)$。在 $[X,2X]$ 内取任意公差、$H$ 项的偶数等差列。对固定 $\tau&gt;0$，$D_\tau$ 为任一真实窗口 G28、G48 与逐点算术主值 $P(N)$ 偏离至少 $\tau$ 的下标。若 $\log H\ge (1+\log L)^{2+\epsilon}$，则对充分大 $X$，
+$$
+ \boxed{\quad |D_\tau|\le\sqrt H\,
+  \exp\big(-c_\epsilon\sqrt{\log H\,\log\log H}\big). \quad}       \tag{A}
+$$
+系数 $c_\epsilon&gt;0$ 可不依赖固定 $\tau$，起算点可依赖。未通过集合也满足同一界。第 2 节给出更短列上的统一公式。对整个二幂块，写 $F_X=\sqrt{\log X\log\log X}$，$J=\lfloor\exp(cF_X)\rfloor$，$c&gt;0$ 足够小。对几乎所有事先固定的两个独立比例 $\theta_1,\theta_2\in[0,1]$，令
+$$
+ s_0=0,\qquad s_i=\left\lfloor\theta_i\frac{\sqrt X}{J^2}\right\rfloor
+ \quad(i=1,2).
+$$
+则所有充分大的二幂 $X$，对每个偶数 $N\in[X,2X]$，至少一个 $i$ 使
+$$
+                 N+2(s_i+v)\qquad (v\in\mathbb Z,\ |v|\le J)
+                                                                  \tag{B}
+$$
+全部通过，且两窗谱偏离均为一致的 $o(1)$。三个窗口彼此分离。此处把 $X$ 限于二幂仅用来规定每个 $N$ 使用哪一组位移。没有推得某个指定的 $i$ 总有效，特别不能断言 $N$ 自身通过。
+
+## 1　上轮推导重查
+
+这次是对我上一稿的自查，不计作第二人的独立审查。
+
+* **真实多核。** 前件研究记录 (10)–(13) 先用共同物理截窗和固定有限组网格，再上界全部标签的绝对误差和，适用于两个真实读数的并事件。常数误差须在固定 $\tau$ 后取小。逐点 $P(N)$ 的无限层尾由 $\sum b(\ell)|I_\ell^\infty|$ 控制。真实主值的下界严格超过 $0.0704$，因此可取例如 $\tau_0=10^{-4}$ 覆盖未通过名单。此处没有使用改过权的素数或改过位置的根。
+* **实数阶和后缀。** 上轮 §2–4 在非整数阶保留对全部叶相位的最大值。最大模的导数只需几乎处处存在的上界。有限频谱集取 $\lceil r\rceil$ 次和集后，降回 $2r$ 阶时可约去额外的最大模幂。最近整数残差展开中只有 $({\rm i}h/V)^a$ 随平移编号变，取绝对值即可。其余叶相位对这个编号独立，能送入树估计。不同标签组须在分配每叶唯一见证后才使用随机符号合并。最优禁法事前固定，事后选择的是从哪个前缀开始核算。
+* **物理取整。** 重新检查上轮 (8)–(14)。固定形状数时，前件研究记录 §6.2、§8.4 给有界低列基。若仅有单位球 $N^{o(1)}$ 界，要保留相应额外量，不能擅自照抄常数。第一轮每个活动投影步的期望势能下降为步长平方乘投影秩。停止时冻结大偏差行，秩仍不小于活动数的一半。第二轮投影去掉大奇异值方向后，时钟在每个活动数二进段的期望有界。后续测量的 $G^{-1}a_j$ 等方向在第二轮开始前已选定。再用 $\sigma_j a_j^{\mathsf T}G^{-1}z$ 的修正，计数列使最后取顶点时亏量总和不变。这些操作都只给一张公用表。取 $C_3$ 大时，(13) 的常数可固定，因为 $b_p$ 一致趋于 1。
+* **例外活权。** 低列必须对每个低角色都含计数和对数权，才能得到上轮 (15)。本地给出的 $\mathcal H$ 确实是形状空间与角色的全部乘积。限制到真实支撑后的有理指示矩阵满行秩来自真表 Gram。无理位置的列秩若不足，用消灭它们的有理行组合与素数唯一分解矛盾。若列数恰等于行秩，则计数方程又把它们都解成有理数。§9.3 从二幂序列扩到一般 $N$ 时，$x=1/b$ 的区间长度应为 $\asymp A/L$，其中 $A=N/\varphi(N)$。已改正我上一稿的这一句，代入后误差 $O(L/(An_a))$，原结论保留。
+* **边界。** 所有幸存点严格同权时，只有计数和近似低列的版本。给出精确低列的两种基准有理权版本还需至多 $K$ 个例外活权。相配的任意有界行下界不保证角色行也达到。归一 G28 新增费用 $O(\sqrt A L^{-1/8}(\log L)^{9/2})$ 趋零，仍需真实分数极值的上界才可调用逐角色小容量模拟。不能把这一步当成真实异常中心已经消除。
+
+## 2　所用算术输入和统一长度公式
+
+在一条有 $H$ 项的偶数等差列上，把异常下标记为 $D$。取 $D_\tau$ 或未通过集，允许再取任意子集。固定 $\tau$ 后，前件研究记录 (R3) 及 前件研究记录 §2 给出
+$$
+ \|\nu^{*j}\|_2^2\ge H^{-1/2}\exp(-Cj\ell),\qquad
+ \ell=1+\log L,\quad j=1,2,\ldots,                            \tag{1}
+$$
+$\nu$ 为 $D$ 上任意概率，卷积为普通整数卷积。这里可取绝对常数 $C$，因为先使 $L$ 超过固定的误差常数。对每个整数等差下标列 $I$，不论是否越出 $[1,H]$，同样有
+$$
+              |D\cap I|\le \sqrt{|I|}\exp(C\ell).              \tag{2}
+$$
+把 $I$ 截到 $[1,H]$ 后再用原均方界即可，只有一项时直接成立。对下标使用整数卷积与在对应偶数上使用卷积的碰撞概率相同。
+
+设 $T=\log H$，定义
+$$
+       M_T=\sqrt{\frac{T}{\log(2+T)}},\qquad
+       U_T=\frac{M_T}{\ell},\qquad
+       F(T,\ell)=M_T\log(2+U_T).
+$$
+存在绝对常数 $C_0,c&gt;0$，当 $U_T\ge C_0$ 时，
+$$
+              \boxed{\quad |D|\le\sqrt H\,e^{-cF(T,\ell)}.\quad}  \tag{3}
+$$
+因此对任何固定 $B&gt;0$，只要 $T\ge C_B\ell^2\log(2+\ell)$，就有 $|D|\le\sqrt H L^{-B}$。当 $T\ge\ell^{2+\epsilon}$ 时，$\log(2+U_T)\gg_\epsilon\log(2+T)$，得到 (A)。对相同临界线输入下的普通无表示例外可直接沿用本文结论，因为真实通过意味着有中央表示。
+
+**和本轮已有结果的关系。** 本地的 Karalis–Cleveland 命题 12(b) 对普通无表示例外在 $T\ge\ell^4$ 给出 $\sqrt H\exp(-c\sqrt T)$。本轮先前的真实两窗稿用到了它的矩估计方法，保留的是 $\sqrt H L^3$ 尺度。下面重写抽取、低秩及最终优化，明确 (3) 哪些地方超出直接套用该命题。本文没有核实本地文献之外是否另有相同或更强结论。
+
+## 3　从卷积能量抽取一个集合
+
+先给出所需的小差集引理。若 $f$ 为整数上的有限支撑概率，记
+$$
+ \Pi=\|f\|_2^2,\quad K=\Pi/\|f*f\|_2^2\ge1,\qquad z=\log(2K),
+$$
+则存在非空 $S\subset\operatorname{supp} f$ 满足
+$$
+ e^{-Cz}/\Pi\le |S|\le e^{Cz}/\Pi,\quad
+ |S-S|\le e^{Cz}|S|,\qquad f(s)\ge e^{-Cz}\Pi\quad(s\in S).     \tag{4}
+$$
+这是 Karalis–Cleveland 引理 10 所用抽取的一种形式。这里不需要从差集再估和集。为便于复核，列出允许常数变大的直接论证。
+
+保留 $\Pi/(64K)\le f(s)\le64K\Pi$ 的原子得 $g$，支撑为 $S_0$，大小 $n$。被舍去的低原子二范数至多 $\sqrt{\Pi/(64K)}$，高原子质量至多 $1/(64K)$。由 $f*f-g*g=(f-g)*(f+g)$ 和 Young 不等式，$\|g*g\|_2\ge \tfrac12\sqrt{\Pi/K}$。所以
+$$
+ n\le64K/\Pi,\qquad
+ E(S_0)=\|\mathbf1_{S_0}*\mathbf1_{S_0}\|_2^2
+    \gg K^{-5}\Pi^{-3},\qquad E(S_0)\le n^3 .
+$$
+于是 $n\ge e^{-Cz}/\Pi$ 且 $\delta=E(S_0)/n^3\ge e^{-Cz}$。
+
+在 $S_0$ 的两个副本间连边，要求差值至少有 $\delta n/2$ 组表示，这些差值组成 $P$。因为按相同差值也计出 $E(S_0)$，边数至少 $\delta n^2/2$，且 $|P|\le2n/\delta$。从右侧均匀抽一个点，令 $W$ 为其邻域。把共有邻点少于 $\eta n$ 的左侧有序对称为差对，$\eta=\delta^2/1000$。$W$ 内差对数 $B$ 满足
+$$
+             \mathbb E |W|^2\ge\delta^2 n^2/4,\qquad
+             \mathbb E B\le\eta n^2 .
+$$
+选一例 $|W|^2-100 B\ge\delta^2 n^2/8$。移去在 $W$ 中有超过 $|W|/4$ 个差对伙伴的点，得到 $|S|\ge |W|/2$。每个 $x,x&#x27;\in S$ 都有至少 $|W|/2$ 个共同中间点 $w\in W$，使 $(x,w),(w,x&#x27;)$ 均非差对，故有至少 $|W|(\eta n)^2/2$ 条长四的路径。对固定 $x,x&#x27;$，相应的四个差值按次序唯一确定路径，且交替和等于 $x-x&#x27;$。每个不同差选一对端点，故
+$$
+              |S-S|\le \frac{2|P|^4}{|W|(\eta n)^2}
+                         \le \delta^{-O(1)}O(n).
+$$
+代入即可。
+
+## 4　小差集中的低秩结构
+
+### 4.1　目标和熵增长
+
+对有限非空 $A\subset\mathbb Z$，设 $|A-A|\le K|A|$，$w=\log(2K)$，$y=w\log(2+w)$。我们只需下述结论
+$$
+ \boxed{\begin{gathered}
+    Q=\varphi(C\cap\mathbb Z^s),\quad s\le C_1 w,\qquad
+    |Q|\le e^{C_1 y}|A|,\\
+    |A\cap(a+Q)|\ge e^{-C_1 y}|A|\qquad\text{对某个整数 }a .
+ \end{gathered}}                                               \tag{5}
+$$
+其中 $C$ 为中心在原点的紧对称凸体，$\varphi:\mathbb Z^s\to\mathbb Z$ 为群同态。秩零时 $Q=\{0\}$。体积和覆盖费用仍允许有 $\log(2+w)$ 因子。我们只在秩上去掉该因子。
+
+按 Karalis–Cleveland 附录 B 的熵方法，令 $d=d_0+w$，$d_0$ 为充分大的绝对常数，$\lambda=1/(2000\log d)$。用 $H_e(X)$ 表示有限整数分布的自然对数熵。记 $X_n$ 为 $n$ 个独立副本之和。以下熵式中相加减的分布均独立取样。定义
+$$
+ \operatorname{dist}(X,Y)=H_e(X-Y)-\tfrac12(H_e(X)+H_e(Y)).
+$$
+记 $U$ 为 $A$ 上均匀分布。选支撑在 $A$ 上的两个分布 $X,Y$ 使
+$$
+ \operatorname{dist}(X,Y)
+        +\lambda\big(\operatorname{dist}(X,U)+\operatorname{dist}(Y,U)\big)
+$$
+最小。概率单形紧，目标连续。距离非负，用 $U,U$ 作竞争者得到
+$$
+ \operatorname{dist}(X,Y)\ll d,\qquad
+ \operatorname{dist}(X,U)\ll d\log d .
+$$
+我们需要
+$$
+ H_e(X_n)-H_e(X)\ll d\log n\qquad(2\le n\le d^8).              \tag{6}
+$$
+
+为说明没有对熵方法增加额外前提，给出推导。记
+$$
+ b_n=\operatorname{dist}(X_n,Y_n),\qquad
+ G(n)=H_e(X_n)-H_e(X)+H_e(Y_n)-H_e(Y).
+$$
+设 $X_n=X&#x27;+X_{n-1},Y_n=Y&#x27;+Y_{n-1}$。对两项差 $X&#x27;-Y&#x27;$、$X_{n-1}-Y_{n-1}$ 先给定其和再给定 $X_n,Y_n$，后者条件熵不增。因此
+$$
+ b_1+b_{n-1}\ge b_n+
+   \mathbb E\,\operatorname{dist}\big((X&#x27;\mid X_n),(Y&#x27;\mid Y_n)\big).
+$$
+独立两组的条件分布仍相互独立。将条件分布代入极小化目标，平均后 $\operatorname{dist}(X&#x27;\mid X_n,U)$ 相对 $\operatorname{dist}(X,U)$ 至多增加 $I(X&#x27;;X_n)/2$，因为差的熵在条件化后不增。此互信息等于 $H_e(X_n)-H_e(X_{n-1})$。对 $Y$ 同理，相减并望远镜求和即有
+$$
+                          b_n\le b_1+\lambda G(n)/2.
+$$
+
+还用到三角不等式和熵增量递减。前者由独立的 $P,Q,R$ 所形成的差对 $(P-Q,Q-R)$ 决定 $P-R$，且给定 $P-R$ 后差对的条件熵至少为 $H_e(Q)$ 得到。后者由
+$$
+ H_e(P+Q+R)-H_e(Q+R)=I(P;P+Q+R)
+                   \le I(P;P+Q)=H_e(P+Q)-H_e(Q)
+$$
+得到。记 $P&#x27;$ 是 $P$ 的独立副本，$h=H_e(P), h_-=H_e(P-P&#x27;)$。三角不等式在 $P,-P&#x27;$ 之间插入一个独立的对称分布 $P-P&#x27;$，再由递减性 $H_e(P+P&#x27;-P&#x27;&#x27;)\le2h_--h$，得
+$$
+ H_e(P+P&#x27;)-h\le 3(h_--h)\le6\operatorname{dist}(P,Q).
+$$
+分别用于 $X_n,Y_n$，于是 $G(2n)\le(1+6\lambda)G(n)+12b_1$。递推到 $j\le\lceil8\log_2 d\rceil$ 的 $2^j$，此时 $(1+6\lambda)^j\le2$，故 $G(2^j)\ll dj$。熵不减，(6) 成立。
+
+### 4.2　任意细的相位条件和固定宽度的体积上界
+
+取 $l=\lceil C_2d\log d\rceil$，$C_2$ 为充分大的绝对常数。记 $Z=X_l$。由增量递减和 (6)，
+$$
+ H_e(Z+X)-H_e(Z)\le \frac{H_e(X_{l+1})-H_e(X)}{l}\le1/32 .
+$$
+左侧是对 $a$ 按 $X$ 抽样时 $a+Z$ 相对 $X+Z$ 的 KL 散度的平均。因此存在 $A&#x27;\subset A$，$X(A&#x27;)\ge1/2$，使每个 $a\in A&#x27;$ 的这一散度至多 $1/16$。由 Pinsker 不等式，任意两个 $a+Z,b+Z$ 的共同质量至少为 $1/2$。只需用 $\|P-Q\|_1^2\le2D_{\rm KL}(P\|Q)$ 和三角不等式。又 $H_e(X)\ge\log|A|-2\operatorname{dist}(X,U)$，按 $A&#x27;$ 内外分组估熵得到
+$$
+                  |A&#x27;|\ge |A|\exp(-C_3 d\log d).                \tag{7}
+$$
+
+取稍后选定的 $\epsilon&gt;0$，定义
+$$
+ \Gamma=\{\xi\in\mathbb T:|\widehat p_Z(\xi)|\ge 1-\epsilon^2\},\qquad
+ B(\rho)=\{x\in\mathbb Z : \|\xi x\|_{\mathbb T}\le\rho
+                         \text{ 对全部 }\xi\in\Gamma\}.
+$$
+这里 $\widehat p_Z(\xi)=\mathbb E e(\xi Z)$，$e(t)=\exp(2\pi{\rm i}t)$。在 $\Gamma$ 上，$e(\xi Z)$ 与某个单位复数的均方偏差至多 $2\epsilon^2$。在两平移的共同质量上用平方三角不等式，得到 $|1-e(\xi(a-b))|\le4\epsilon$，所以 $A&#x27;-A&#x27;\subset B(\epsilon)$。**(7) 与该包含关系对多小的 $\epsilon$ 都适用。**
+
+取 $m_0=\lceil d^6\rceil$，$n=m_0l\le d^8$，只需使 $d_0$ 充分大。由 (6) 和熵增量递减，
+$$
+ H_e(X_n-U)\le H_e(X-U)+H_e(X_n)-H_e(X)
+             \le\log|A|+C_4 d\log d.
+$$
+由 Jensen 与 Parseval，
+$$
+ \int_{\mathbb T} |\widehat p_Z|^{2m_0}|\widehat p_U|^2
+       \ge |A|^{-1}\exp(-C_4 d\log d).
+$$
+只要 $2m_0\epsilon^2\ge C_4 d\log d+\log2$，$\Gamma$ 外的积分就至多为此下界的一半。对任意有限非空 $F\subset B(1/8)$，其均匀分布的变换在 $\Gamma$ 上实部至少为 $1/\sqrt2$。被积函数再乘该变换的模平方，整个积分至多为 $1/|F|$。故
+$$
+ |B(1/8)|\le4|A|\exp(C_4 d\log d),\qquad
+ \frac{|B(1/8)|}{|B(\epsilon)|}\le\exp(C_5 d\log d),           \tag{8}
+$$
+其中第二式用了 (7)。$C_3,C_4,C_5$ 的选择都在下一节的模数及相位宽度之前。
+
+### 4.3　用较大的二次幂替换模二计数
+
+令 $r=\lceil(C_5+2)d\rceil$，$P$ 为 $[d,2d)$ 中的二次幂，取
+$$
+                \epsilon=\frac1{16P(r+2)} .
+$$
+这样 $2m_0\epsilon^2\gg d^2$，所以 (8) 所需的条件对充分大的 $d_0$ 成立。上面的绝对常数只要求 $d$ 足够大，不会随 $d_0$ 一起增大。
+
+写 $B=B(\epsilon)$。对 $b\in B$ 取提升
+$$
+                  v(b)=\big(b,(\langle\xi b\rangle)_{\xi\in\Gamma}\big),
+$$
+$\langle\cdot\rangle$ 取最靠近零的实代表。提升生成有限秩无挠阿贝尔群 $\Lambda\simeq\mathbb Z^s$。在所有相位坐标绝对值都小于 $1/2$ 的区域中，第一坐标投影在 $\Lambda$ 上为单射，因为相位坐标模 1 由第一坐标确定。
+
+若 $s\ge r$，可从生成元中取 $v(b_1),\ldots,v(b_r)$ 使其模 $2\Lambda$ 线性无关。考虑
+$$
+       P v(b)+\sum_{i=1}^{r} a_i v(b_i),
+       \qquad b\in B,\quad 0\le a_i&lt;P,\quad a_i\in\mathbb Z .     \tag{9}
+$$
+这 $P^r|B|$ 个向量互异。若两个表示相同，先模二得全部对应系数之差为偶数，在无挠群中除二后重复，直到每个差都被 $P$ 整除。由系数范围知全部相等，再由无挠性知 $b$ 相同。所有相位坐标绝对值至多 $P(r+1)\epsilon&lt;1/8$，故投影仍互异，全部属于 $B(1/8)$。于是
+$$
+             |B(1/8)|/|B|\ge P^r&gt;\exp(C_5 d\log d),
+$$
+与 (8) 矛盾。由此 $s&lt;r=O(d)=O(w)$。
+
+最后在 $\Lambda$ 的格基中取 $C=\operatorname{conv}\{v(b):b\in B\}$，第一坐标投影记为 $\varphi$。每个格点上的相位坐标是格上的实线性函数，可延拓到 $\mathbb R^s$，故在 $C$ 上其绝对值仍至多 $\epsilon$。由模 1 同余可知 $\varphi(C\cap\mathbb Z^s)=B$。$B$ 对称且有限，$A&#x27;$ 落在它的一个平移中，(7)–(8) 证明了 (5)。如需覆盖整个 $A$，在 $A$ 中取极大的一族使 $a-A&#x27;$ 两两不交。其数目至多 $|A-A|/|A&#x27;|$，极大性说明 $A$ 被等量的 $A&#x27;-A&#x27;$ 平移覆盖。下文只用单个平移。
+
+## 5　用低秩结构和子列均方推出 (3)
+
+设 $b=|D|&gt;0$，$\nu$ 为 $D$ 的均匀概率。以下写 $M=M_T,\ U=U_T$，并假设 $U\ge C_0$。反设
+$$
+ b\ge\sqrt H e^{-A},\qquad A=cM\log(2+U).
+$$
+取 $c$ 充分小，之后再取 $C_0$ 充分大。令 $J$ 是不超过 $\sqrt U$ 的最大二次幂，记 $\Pi_j=\|\nu^{*j}\|_2^2$。由 Young 不等式 $\Pi_j$ 不增，且 $\Pi_1=1/b$。由 (1)，
+$$
+              b\Pi_J\ge\exp(-A-CJ\ell).
+$$
+取 $C_0$ 足够大使 $CJ\ell\le A$。把 $\log(\Pi_1/\Pi_J)$ 按 $j=1,2,4,\ldots,J/2$ 望远镜求和，至少有一个 $j$ 满足
+$$
+ z=\log(2\Pi_j/\Pi_{2j})\le\log2+\frac{2A}{\log_2 J}\ll cM .
+                                                                  \tag{10}
+$$
+这里 $C_0$ 也保证 $cM\ge1$。以下写 $f=\nu^{*j},\Pi=\Pi_j$。得 $b\Pi\ge e^{-2A}$。
+
+对 $f$ 用 (4)，再对抽出的 $S$ 用 (5)，记 $y=z\log(2+z)$，得到秩 $s\ll z$ 的 $Q$ 和某个 $a$ 使
+$$
+           |Q|\le e^{C y}/\Pi,\qquad f(a+Q)\ge e^{-C y}.
+$$
+第二式使用 $f$ 在 $S$ 上的逐点下界和 $|S|\ge e^{-Cz}/\Pi$。任意有限 $W$ 满足
+$$
+       b f(W)\le\max_t |D\cap(t+W)| ,
+$$
+只须在 $\nu^{*j}$ 中固定后 $j-1$ 个加数再取平均。故某个 $a&#x27;$ 使 $D&#x27;=D\cap(a&#x27;+Q)$ 满足
+$$
+             |D&#x27;|\ge b e^{-Cy},\qquad |D&#x27;|/|Q|\ge e^{-2A-C&#x27;y}. \tag{11}
+$$
+
+对 $Q=\varphi(C\cap\mathbb Z^s)$ 有一个 $t$ 项等差列 $I\subset Q$ 满足 $|Q|\le t^s$。确实，$|Q|\ge2$ 时，取最大正整数 $l$ 使 $l^s&lt;|Q|$。每个像选一格点原像，模 $l$ 碰撞的两个不同原像间按格点内分成 $l$ 段，凸性保证所得 $t=l+1$ 个像都在 $Q$ 内，且是不同的整数。另有 $|Q-Q|\le4^s|Q|$，因为 $Q-Q$ 包含在 $2C$ 的格点投影中，将这些格点按模 4 分类，各类减去一个代表再除 4 都落回 $C$。$|Q|=1$ 时取 $t=1$，两式亦成立。
+
+沿 $I$ 平移求平均，$D&#x27;-I\subset a&#x27;+Q-Q$，故有某个 $u$ 使
+$$
+           |D\cap(u+I)|\ge\frac{t|D&#x27;|}{4^s|Q|}
+                         \ge t e^{-2A-C&#x27;&#x27;y}.
+$$
+用 (2) 得 $\log t\ll\ell+A+y$。所以
+$$
+ \tfrac12 T-A\le\log b
+     \le C y+\log|Q|\le C y+s\log t
+     \ll y+ z(\ell+A+y).                                      \tag{12}
+$$
+记 $m=\log(2+T)$。由 (10)，$z\ll cM$，$y\ll cMm$，$A\ll cMm$，且 $\ell=M/U\le cM$。因 $M^2m=T$，上式推出
+$$
+                         T/2\ll cMm+c^2T .
+$$
+先取 $c$ 小，再取 $C_0$ 大及 $X$ 充分大，矛盾。所有隐常数先于 $c,C_0$ 固定。这就证明 (3)。
+
+这一步同时需要两种算术信息。在整条列上须有阶数随 $X$ 增长而常数损失仍至多 $e^{Cj\ell}$ 的卷积界。抽出的短线可以有完全不同的公差，因此还须每条子等差列都能用 (2)。只知道全块二次平均或固定有限阶卷积不够按此证明得到 (A)。
+
+
+
+## 1　从一维输入到线性秩
+
+### 1.1　逐项量词和提取
+
+对任一预先固定的 $\tau&gt;0$，用有限个物理层和网格，在两窗共同的误差预算中先花小于 $\tau/2$ 的总量。若至少一窗偏离 $\tau$，则真实点上相应卷积的未归一化误差绝对值之和至少 $\tau B(N)/2$，再放大到全部层和网格即可应用 任意权估计 (R1)。正是先给出**与阶数无关**的固定测试清单和算术常数，才允许在《原稿》(1) 中让 $j$ 随尺度发散。固定的测试常数可在 $X$ 充分大后吸收到 $L$ 的绝对幂。对实际未通过集可固定取 $\tau=10^{-4}$。截断任意子等差列时，交集仍是一段等差列，故 (2) 的截断与原始总长上界兼容。
+
+原稿 (4) 的质量截断中，低原子与高原子对卷积二范数的总损失至多
+$$
+ 2\sqrt{\Pi/(64K)}+2\sqrt\Pi/(64K)&lt;\tfrac12\sqrt{\Pi/K}.
+$$
+截断后从 $g(s)\le64K\Pi$ 得到 $E(S_0)\gg K^{-5}\Pi^{-3}$，再用 $n\le64K/\Pi$ 即得所需的密度幂。差对法中
+$\mathbb E(|W|^2-100B)\ge(.25-.1)\delta^2 n^2$，大于 $.125\delta^2n^2$。选出的 $W$ 有 $B\le|W|^2/100$，删掉差对伙伴多于 $|W|/4$ 的点至多损失 $|W|/25$。两个幸存点在原 $W$ 中有至少一半可共用中间点。每条路径的四差有固定交替和，给定起点和四差后走法唯一。对不同目标差各选一对端点时，路径记录仍不重叠，故差集界成立。这里不要求中间点也幸存。
+
+### 1.2　熵估计和常数先后
+
+《原稿》§4.1 中 $X,Y$ 取为支撑包含于 $A$ 的两个概率分布，条件分布仍可作为极小化目标的竞争者。$X&#x27;,X_{n-1}$ 独立，故
+$$
+ H_e(X&#x27;)+H_e(X_{n-1})=H_e(X_n)+H_e(X&#x27;\mid X_n).
+$$
+先用两差的和给条件，再用 $X_n,Y_n$ 给条件，代入这条等式及 $Y$ 的对称式，即得 $b_1+b_{n-1}$ 的下界。条件化把 $\operatorname{dist}(X&#x27;,U)$ 改动的平均量恰为
+$$
+ \tfrac12 I(X&#x27;;X_n)-I(X&#x27;-U;X_n)\le
+ \tfrac12[H_e(X_n)-H_e(X_{n-1})].
+$$
+此处 $U$ 独立抽样。于是 $b_n\le b_1+\lambda G(n)/2$。三角不等式中插入独立的 $P_1-P_2$，两段距离各至多 $\tfrac32(h_--h)$，所用
+$H_e(P+P_1-P_2)\le2h_--h$ 是把 $P$ 加到 $-P_2$ 与加到 $P_1-P_2$ 的增量比较。再由 $h_--h\le2\operatorname{dist}(P,Q)$，得到倍增式 $G(2n)\le(1+6\lambda)G(n)+12b_1$。$\lambda=1/(2000\log d)$，直到 $d^8$ 所需的步数只有 $\lceil8\log_2 d\rceil$，因此 (6) 中的乘法常数可在 $d$ 的下界充分大后绝对固定。
+
+取 $l=\lceil C_2d\log d\rceil$，$C_2$ 可在 $d_0$ 之前固定。再取 $d_0$ 足够大就有 $(\lceil d^6\rceil)l\le d^8$，并且熵增量不超过 $1/32$。KL 散度平均给质量至少一半的一组平移，每份与 $X+Z$ 的全变差至多 $\sqrt{1/32}$，任两份共同质量超过一半。若 $\xi\in\Gamma$，两份平移与各自固定相位的均方误差都不超过 $2\epsilon^2$，在共同质量上比较可得 $|1-e(\xi(a-b))|^2\le16\epsilon^2$。由 $|1-e(t)|\ge4\|t\|$ 得 $A&#x27;-A&#x27;\subset B(\epsilon)$。$A&#x27;$ 本身可以先固定。
+
+设 $m_0=\lceil d^6\rceil$。在 $\Gamma$ 外，积分至多
+$e^{-2m_0\epsilon^2}\int|\widehat p_U|^2=e^{-2m_0\epsilon^2}/|A|$，其中 $1/|A|$ 不可遗漏。对任意有限 $F\subset B(1/8)$，在 $\Gamma$ 上有 $|\widehat p_F|^2\ge1/2$。Parseval 及熵下界遂给 $|F|\le4|A|e^{C_4 d\log d}$，这也证明整个 $B(1/8)$ 有限。$B(\epsilon)$ 至少包含 $A&#x27;$ 的一个平移，故 (8) 的比值界成立。
+
+### 1.3　大模数提升检查
+
+写 $P=2^a\in[d,2d)$，$r=\lceil(C_5+2)d\rceil$，$\epsilon=1/(16P(r+2))$。有
+$$
+ 2m_0\epsilon^2\ge \frac{d^4}{512(r+2)^2}\gg_{C_5}d^2 .
+$$
+先固定上面的 $C_2,C_3,C_4,C_5$ 再加大 $d_0$ 即可满足 (8) 的条件。尽管 $d=d_0+\log(2K)$，$d_0$ 为绝对常数且 $\log(2K)\ge\log2$，最终仍有 $d=O(\log(2K))$。
+
+$\Gamma$ 可能不可数，但 $\Lambda$ 只由有限个 $v(b)$ 生成，且是实向量群的无挠子群，故为有限秩自由阿贝尔群。这里不要求它在原坐标拓扑中离散，只在抽象选定的格基中取凸包。生成元在 $\Lambda/2\Lambda$ 中张满，若秩至少为 $r$，当然有 $r$ 个模 2 线性无关的生成元。若 (9) 中两表示相同，先得所有系数差被 2 整除。关系式在 $\Lambda$ 中可整体消去 2，因该群无 2 挠。重复 $a$ 次得全部系数差被 $P$ 整除，故每一项相同，余下 $v(b)$ 也相同。没有假定模 2 无关的生成元必然能在原群里扩成一组整基。
+
+所得 $P^r|B|$ 个向量每个相位坐标的绝对值都小于 $1/8$。若第一坐标相同，其余每个坐标之差是绝对值小于 $1/4$ 的整数，故向量相同。于是第一坐标给出同样多个不同的 $B(1/8)$ 元素。$r\log P\ge(C_5+2)d\log d$，与 (8) 严格冲突。最后凸包在抽象格基下有对称性，且每个相位坐标都可作实线性延拓，所以投影不会引入 $B(\epsilon)$ 外的格点。秩为零时单独取原点。这验证了 (5) 的线性秩结论。
+
+### 1.4　长列指数
+
+令 $M=\sqrt{T/\log(2+T)},\ U=M/\ell$，$J$ 为不超过 $\sqrt U$ 的最大 2 的幂。则 $J\ell\le M/\sqrt U$，$\log J\asymp\log U$。取 $c$ 后再调大 $C_0$ 使 $U\ge C_0$ 时 $CJ\ell\le c M\log(2+U)$ 且 $cM\ge1$。由 $\Pi_1=1/b$、$b\Pi_J\ge e^{-2A}$ 得某一级 $z\ll cM$。原稿 (5) 在这一层花费的对数体积为 $O(y)=O(cM\log(2+T))$，秩仅为 $O(cM)$。凸体内两原像模 $l$ 相等后等分，在普通整数投影中确实给 $l+1$ 个不同值。$|Q-Q|\le4^s|Q|$ 的证明对非单射投影也成立，因为每个模 4 类减代表再除 4 后的投影值个数至多为 $|Q|$。因此 (11)–(12) 中两种损失分别出现，最后有
+$$
+ T/2\ll cM\log(2+T)+c^2 T .
+$$
+常数先于 $c,C_0$ 固定，可以取到矛盾。$T\ge\ell^{2+\epsilon}$ 时 $\log(2+U)\gg_\epsilon\log(2+T)$，故 (A) 的系数可独立于固定 $\tau$，只让起算点依赖之。
+
+复现附录：原脚本的开头为原始稿件 TeX 渲染检查，需要 Node.js、KaTeX 与完整原始稿件文本。本文已拆为数条研究记录；如仅复算数学有限环节，可跳过从变量 n 到公式数量打印这一段，后续独立算术检查不读取稿件文本。浮点参数尺度展示不作严格证书。
+
+### ga-final-check.cjs
+
+```javascript
+&quot;use strict&quot;;
+// Local finite checks only. No zero hypothesis or asymptotic estimate is tested.
+const fs=require(&quot;node:fs&quot;), path=require(&quot;node:path&quot;);
+const assert=require(&quot;node:assert/strict&quot;), katex=require(&quot;katex&quot;);
+let n=0;
+const doc=fs.readFileSync(path.join(__dirname,&quot;g-avoid-final.md&quot;),&quot;utf8&quot;);
+for(const m of doc.matchAll(/\$\$([\s\S]*?)\$\$|\$([^\$\r\n]+)\$/g)){
+  katex.renderToString(m[1]??m[2],{displayMode:!!m[1],throwOnError:true,strict:false}); n++;
+}
+assert(doc.split(/\r?\n/).every(l=&gt;(l.match(/\$/g)||[]).length%2===0));
+console.log(&quot;KaTeX formula count&quot;,n);
+const mod=(a,h)=&gt;((a%h)+h)%h;
+const gcd=(a,b)=&gt;b===0?a:gcd(b,a%b);
+function* box(s,p){
+  if(!s){yield [];return;}
+  for(let j=0;j&lt;p;j++)for(const b of box(s-1,p))yield [j,...b];
+}
+for(const r of [1,2,3]){
+  const basis=Array.from({length:r},(_,i)=&gt;Array.from({length:r},(_,j)=&gt;+(i===j)+2*(i-2*j)));
+  for(const P of [2,4,8]){
+    const B=Array.from(box(r,3));
+    const counts=new Set();
+    for(const b of B)for(const a of box(r,P)){
+      const v=b.map((c,j)=&gt;P*c+a.reduce((w,x,i)=&gt;w+x*basis[i][j],0));
+      counts.add(v.join(&quot;,&quot;));
+    }
+    assert.equal(counts.size,B.length*P**r);
+  }
+}
+console.log(&quot;2-adic lift multiplicities for ranks 1-3 and P=2,4,8 ok&quot;);
+let checked=0;
+for(let H=7;H&lt;=79;H++){
+  for(let J=1;J&lt;=5;J++)for(let R=0;R&lt;=2;R++){
+    const bad=Array.from({length:H},(_,i)=&gt;i).filter(i=&gt;mod(i*i+3*i+2,H)&lt;3);
+    const diffs=new Set();
+    for(const a of bad)for(const b of bad)for(let v=-2*R;v&lt;=2*R;v++)diffs.add(mod(a-b+v,H));
+    let fail=0;
+    const near=Array.from({length:H},(_,j)=&gt;bad.some(i=&gt;Math.min(mod(i-j,H),mod(j-i,H))&lt;=R));
+    for(let s=0;s&lt;H;s++){
+      let collision=false,twice=false;
+      for(let d=1;d&lt;=J;d++)if(diffs.has(mod(d*s,H)))collision=true;
+      for(let x=0;x&lt;H;x++){
+        let hits=0;
+        for(let d=0;d&lt;=J;d++)hits+=+near[mod(x+d*s,H)];
+        if(hits&gt;=2){twice=true;break;}
+      }
+      assert.equal(twice,collision);
+      fail+=+collision;
+    }
+    let sum=0;
+    for(let d=1;d&lt;=J;d++)sum+=gcd(H,d);
+    assert(fail&lt;=sum*diffs.size);checked++;
+  }
+}
+console.log(&quot;Simultaneous window difference and gcd counts&quot;,checked);
+const p=10007,r=3,B=5,P=2500,alpha=[P,17,409];
+assert(P&gt;=p/B&amp;&amp;P&lt;=2*p/B);
+const C=Array.from(box(r,B),v=&gt;mod(v.reduce((a,x,i)=&gt;a+x*alpha[i],0),p));
+assert.equal(new Set(C).size,B**r);
+function energies(A){
+  const counts=new Map(),pairs=new Map(),Z=new Set();
+  for(const x of A)for(const y of A){
+    const key=[Math.floor(x/P)+Math.floor(y/P),x%P+y%P].join(&quot;,&quot;);
+    pairs.set(key,(pairs.get(key)??0)+1);
+    counts.set(x+y,(counts.get(x+y)??0)+1);
+    Z.add((x+y)%P);
+  }
+  const sq=m=&gt;[...m.values()].reduce((s,v)=&gt;s+v*v,0);
+  assert(sq(pairs)&lt;=sq(counts));
+  assert(Z.size&lt;=6*(2*B)**(r-1));
+  assert(sq(counts)*counts.size&gt;=A.length**4);
+  return {size:A.length,energy:sq(counts),joint:sq(pairs),low:Z.size};
+}
+console.log(&quot;Small projection / joint-energy tests&quot;,energies(C),energies(C.filter((x,j)=&gt;j%3!==1)));
+for(const T of [1e14,1e16,1e18,1e20]){
+  const r=Math.floor(Math.sqrt(T/Math.log(T)));
+  const logB=T/(2*r)-512*Math.log(r);
+  assert(logB&gt;1);
+  assert(.5*logB-r*Math.log(2)-5*Math.log(T)&gt;0);
+  assert(500*r*Math.log(r)*Math.floor(r/16)&gt;10*T);
+}
+console.log(&quot;Parameter scale inequalities on four logarithmic sizes ok (floating point)&quot;);
+let nProj=0,nLift=0;
+for(const H of [41,80,101,127])for(const a of [3,11,23])for(const b of [5,7,13]){
+  const s=8,t=11;
+  for(const [x,y] of [[1,2],[-1,1],[0,-1],[2,0]]){
+    const P=Math.min(mod(a*x+b*y,H),mod(-a*x-b*y,H));
+    if(!P)continue;
+    const Z=new Set();
+    let starts=0;
+    for(let i=0;i&lt;2*s-1;i++)for(let j=0;j&lt;2*t-1;j++){
+      if(i-x&lt;0||i-x&gt;=2*s-1||j-y&lt;0||j-y&gt;=2*t-1)starts++;
+      Z.add(mod(a*i+b*j,H)%P);
+    }
+    const volume=(2*s-1)*(2*t-1);
+    assert(starts&lt;=Math.abs(x)*(2*t-1)+Math.abs(y)*(2*s-1));
+    assert(Z.size&lt;=2*starts+volume*P/H);
+    nProj++;
+  }
+  for(let q=1;q&lt;=7;q++){
+    const d=q*a-H*Math.round(q*a/H);
+    if(!d)continue;
+    const Delta=Math.abs(d),P=Delta/gcd(Delta,q),e=q*b-H*Math.round(q*b/H);
+    const blocks=new Map();
+    for(let i=0;i&lt;s;i++)for(let j=0;j&lt;t;j++){
+      const x=mod(a*i+b*j,H),l=(q*x-d*i-e*j)/H;
+      assert(Number.isInteger(l));
+      if(!blocks.has(l))blocks.set(l,[]);
+      blocks.get(l).push([x,j]);
+    }
+    for(const v of blocks.values()){
+      const pred=new Map();
+      for(const [x,j] of v)for(const [y,k] of v){
+        if(!pred.has(j+k))pred.set(j+k,(x+y)%P);
+        assert.equal(pred.get(j+k),(x+y)%P);
+      }
+      nLift++;
+    }
+  }
+}
+console.log(&quot;General box orbit projection cases&quot;,nProj,&quot;fixed carry classes&quot;,nLift);
+
+```</p>
+<h2>Limitations</h2><p class="plain">条件性阶段结果，未复跑上游形式工程；原稿主要推导已由后续数学自检复核，有限脚本只验证指定有限环节。不能排除孤立失败中心。抽象名单不表示真实素数身份。来源 Karalis–Cleveland 卷积尺度、覆盖与抽线及其转述的 Raghavan 熵方法已注明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">additive-energy · exceptional-centres · goldbach</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.5281/zenodo.24701241" class="">https://doi.org/10.5281/zenodo.24701241 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-height-goldbach-pairs/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fixed-window-progression-conductor-covariance/" class="">https://esythium.github.io/math/research/arithmetic-observations/fixed-window-progression-conductor-covariance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-digit-rules-and-residue-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-digit-rules-and-residue-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-true-sparse-rational-weight-rounding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-true-sparse-rational-weight-rounding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-centre-multiscale-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-centre-multiscale-avoidance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-order-joint-suffix-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-order-joint-suffix-avoidance/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:01:23Z">2026-12-28T03:01:23Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>81fb30194cc9a66ade0765dfeabf0f2457e1fdb334d0a9ab3c84278c7608b554</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
