@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unfiltered Prime-Label Decoding with Eight and Nine Zeta Zeros · Esythium</title>
+<meta name="description" content="Current 纯谱八根 T=48 每根 704 个二进小数位（共 5632），及纯谱九根 T=3185/64 同精度的两套参数，均在第10000行判清全部 9999 个素性标签；不预筛奇偶或任何同余倍数。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eight-nine-zero-unfiltered-prime-label-decoding/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Unfiltered Prime-Label Decoding with Eight and Nine Zeta Zeros</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:36:57Z">2026-12-28T07:36:57Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">纯谱八根 T=48 每根 704 个二进小数位（共 5632），及纯谱九根 T=3185/64 同精度的两套参数，均在第10000行判清全部 9999 个素性标签；不预筛奇偶或任何同余倍数。</p>
+<h2>Assumptions</h2><p class="plain">已认证所用高度以下全部根及临界线括区，显式公式、非负性及已知素数的自身与幂；python-flint 0.9.0。</p>
+<h2>Basis and argument</h2><p class="plain"># 不加筛的八个正高度算例与带外误差核验
+
+仅取 $\zeta$ 的正高度 $0&lt;\gamma&lt;48$ 的全部八个非平凡零点，存每个高度的整数部分和 **704 位二进制小数**，小数共 5632 位。计重总数、根区间、实部 $1/2$ 另作有限验证。按下述规则从 2 到 10000 逐行盲判，在第 10000 行确认全部 9999 个标签。复核用的另一套参数取九个正高度。两套均不预筛奇偶、同余类或其他倍数，已判素数只记录自身和幂。选参曾用既有输出在末段估计分支压力。正式程序重新取根并独立解码，不读先前标签或分支数据。
+
+|正高度数|截断 $T$|半径 $R$| $m$ | $d$ | $s$ |预设末行 $C$ |实际末行|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|8|48|48|1244|190|1214|10512|10000|
+|9|3185/64|48|1300|196|1272|10256|10000|
+
+两例均得到 1229 枚素数。对 $4,6,\ldots,10000$ 的 4999 个中心，共有 850833 对有序表示，最少为 1 对。系数由 $(\sum_p2^{16p})^2$ 的十六位分组读取，每个系数至多 1229，无进位。另用试除和直接计数逐项复核。这里只给有限算例，不声称根数、位数最优，也不从中推出渐近结论或一般哥德巴赫猜想。程序依赖 python-flint 0.9.0 及其区间运算，未经形式化验证。
+
+## 1　算术规则与矩阵
+
+沿用原子稿公式 (1) 的偶核显式公式和无筛前缀规则 §1。令 $B(F)=\sum_{k\ge2}\Lambda(k)F(\log k)/\sqrt{k}$。记
+$$
+ u=t/R,\quad Y=1-u^2,\quad h_j=\log j,\quad y_j=1-(h_j/R)^2,\quad
+ w_j=(h_j/R)^2 h_j/\sqrt j.
+$$
+当前行 $n$ 取 $z=1/y_n,\ \delta=1-zy_{n+1},\ f=z^m/w_n,\ \ell(Y)=1+(zY-1)/\delta$。这一步的下一位置始终是 $n+1$。设
+$$
+ p_i(v)=\binom{d+i}d^{-1}
+     \sum_{r=0}^d\binom{d+i}{d-r}\binom{d+s+i+r}r(v-1)^r
+       \quad (1\le i\le4).
+$$
+这是折线核稿 §2 的 Jacobi 多项式在 1 处的展开。直接把 Rodrigues 公式按 $v-1$ 展开或逐次求导即可验证。特别地 $p_i(1)=1$，所有根都在 $(0,1)$。前者用于矩阵归一化，后者用于复路径估计。
+
+取 $\mathbf p=(p_1,p_2,p_3)^\mathsf T$ 与 $\mathbf q=(p_2,p_3,p_4)^\mathsf T$。在 $|u|\le1$ 上测试
+$$
+ F=f u^2 Y^m\mathbf p(zY)\mathbf p(zY)^\mathsf T,\qquad
+ D=f u^2 Y^m\ell(Y)\mathbf q(zY)\mathbf q(zY)^\mathsf T,
+$$
+区间外补零。对每个历史先扣除已确认素数及**截至当前行**的已知高次幂，再按该历史扣掉未决过去各位猜为 1 的单位质量。记剩余读数为 $G,H$。若当前位为 $a\in\{0,1\}$，必要条件是
+$$
+                 G-aJ\succeq0,\qquad aJ-H\succeq0,                    \tag{1}
+$$
+其中 $J$ 为全 1 矩阵。程序每行核实 $n&lt;j_0^2$，$j_0$ 是最早未决下标，故没有未决底数的高次幂需要处理。幂 $p^b$ 的实际质量为 $\log p/\sqrt{p^b}$，底数确认后仅预约，等行号到达该幂时扣一次。对真历史，当前位以后的量非负且 $\ell(y_k)\le0$，所以 (1) 成立。每个历史都延伸 0、1，先过两组中共有的 $p_2$ 对角条件，若结果多于一个再过两张三阶矩阵。只确认所有存活历史共有的前缀。故真历史始终在内，确认的每一位均正确。若断言失败或到末行仍未确认目标前缀则不作成功结论。
+
+## 2　基础读数、舍入和半正定判决
+
+使用 zatom.py 的 zeta_moments。以 $5000$ 位工作精度计算仅含表内根中心的 $u^2Y^l$ 读数，$m\le l\le m+2d+1$。每个读数和每笔以后要扣的已知量分别圆整到 $2^{-2320}$ 格上，逐笔逐阶用球验证绝对误差小于一格。扣 $k$ 笔后，中心用整数精确更新，半径取 $k+1$ 格。余下读数用 $2432$ 位球计算。若 $p_i(v)p_j(v)=\sum_r a_r v^r$，令
+$$
+ Q_b(z)=\sum_r a_r z^r M_{m+r+b}.
+$$
+上测试取 $f Q_0$，下测试取 $f[Q_0+(zQ_1-Q_0)/\delta]$。谱截断和高度变动按下一节在合并各阶矩以后计入。未决历史中 $j&lt;n$ 的 1 对上测试扣 $(w_j/w_n)(zy_j)^m p_i(zy_j)p_k(zy_j)$，下测试还乘 $\ell(y_j)$。用 256 位球在 $zy_j-1&gt;0$ 上取值。
+
+基础量及历史项各自乘 $2^{64}$ 向外取整，其后只用整数加减和判别。对区间矩阵 $[L,U]$，对角上端为负，或两对角上端乘积小于对应非对角区间到零距离的平方时，可立即排除。最后对
+$$
+  A_{ii}=2U_{ii}+\sum_{j\ne i}(U_{ij}-L_{ij}),\qquad
+  A_{ij}=U_{ij}+L_{ij}\quad(i\ne j)
+$$
+计算整数行列式，若为负也排除。因为矩阵盒中任意实对称 $X$ 都使 $A-2X$ 对角占优且对角非负，若 $X\succeq0$ 则 $A\succeq0$。程序在第二张矩阵取负时交换区间两端。检验是必要条件，无须把所有不可能的伪历史逐行全部删除。
+
+## 3　温和的高度误差界与带外折线
+
+写 $J_0$ 为正根个数，$g$ 为二进中心，$\epsilon=2^{-704}$。对表内共轭对用 $|\cos(gt)-\cos(\gamma t)|\le\epsilon |t|$。上测试 $(i,j)$ 的总测高误差至多
+$$
+ f\epsilon J_0 R^2 \sqrt{I_i(z) I_j(z)},\quad
+ I_i(z)=\int_0^1(1-Y)Y^m p_i(zY)^2\,dY.
+$$
+下测试多乘 $(1+z)/\delta$ 即足。这里 $2t\,dt=-R^2\,dY$ 消掉共轭对的因子 2。程序对 $p_i(v)^2$ 的 $v^r$ 系数除以 $(m+r+1)(m+r+2)$，先用整数公分母做 $z=1+x$ 的平移，再用球求值。
+
+未知根采用折线核稿 §5 不假设带外临界线的估计。所有符号和重数合并有
+$$
+ \sum_{|\gamma|&gt;T}|\gamma|^{-2}\le S=
+ (1+T^{-2})\Big(2+\gamma_E-\log(4\pi)
+       -2\sum_g ((g+\epsilon)^2+1/4)^{-1}\Big).
+$$
+两组参数用同一条右半折线，依次取下列整数对除以 100，再接 $(1,0)$。
+
+    (0,88), (30,71), (40,58), (46,50), (55,43), (65,39), (75,37), (85,35), (100,29), (100,18)
+
+左半面反射，负高度取共轭。对绝对值估计，左右的 2 抵掉显式公式中的 $1/2$。除末段外，按每段整数坐标差绝对值的最大值乘 16 等分。记小段中点 $u_0$，半长 $r$，$v=\Im u_0-r$，$Y_0=1-u_0^2$，$D_0=r(2|u_0|+r)$，$H_0=|Y_0|+D_0$，$z_*=1/y_C$。逐小段验证 $H_0&lt;3,\ |Y_0|&gt;D_0,\ (|Y_0|-D_0)^2&gt;\Re Y_0+D_0,\ RTv&gt;2$。由此 $|zY-\alpha|$ 对 $1\le z\le z_*$ 及任意根 $\alpha\in(0,1)$ 随 $z$ 递增。于是
+$$
+ U_i=|p_i(z_*Y_0)|\left(1+\frac{z_*D_0}{\operatorname{dist}(z_*Y_0,[0,1])}\right)^d
+$$
+是模上界，分母可换用正的下界。未乘 $f$ 的右半段积分乘 $\gamma^2$ 后按小段累加
+$$
+ 2rR(|u_0|+r)^2 H_0^m U_i U_j T^2
+ \exp\{R[(\Re u_0+r)/2-Tv]\}.
+$$
+末段 $u=1+iv,\ 0&lt;v\le b=0.18$，$|Y|\le 2.1v$。用
+$\gamma^2 e^{-R\gamma v}\le (T+1/(Rv))^2 e^{-RTv}$，因 $m-2&gt;RTb$，乘 $v^m$ 后右边随 $v$ 递增。以端点 $b$ 的上界乘段长，另用 $p_i$ 的绝对系数多项式在 $2.1bz_*$ 处界住其模。折线合计乘 $fS$，下测试再乘 $(1+3z)/\delta$。这些上界及所有分支比较都用球或向外整数，日志中的浮点误差只供查看。
+
+## 4　运行与独立复核
+
+在本目录使用 Python 3.11、python-flint 0.9.0，保留断言。程序单线程运行。八根和九根各有独立的固定参数入口。选项 --contour 可只验折线和末行费用。
+
+    py -3.11 -B gvft-small.py --export gvft-eight.json
+    py -3.11 -B gvft-nine.py --export gvft-nine.json
+    py -3.11 -B gvft-verify.py gvft-nine.json gvft-eight.json
+
+|正高度数|逐行输入历史总数|进入完整矩阵检验的延伸总数|行末峰值及其行号|最长未决段及其行号|多历史行数|
+|---:|---:|---:|---:|---:|---:|
+|8|150879|186431|1513 @ 9866|264 @ 9891|2911|
+|9|26208|22703|88 @ 9876|149 @ 9914|2218|
+
+独立复核脚本 不调用制表程序的根数和根定位函数。先对每份输入的 $g\pm\epsilon$ 验证 $\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 在 $s=1/2+it$ 两端实部异号。由函数方程，该量沿临界线为实。再对从 $2+iT$ 到 $1/2+iT$ 的水平线分段延拓辐角，每小段将 $\zeta$ 乘起点值的共轭后在整段上验证实部为正，故端点辐角增量可取主值。在 $\Re s=2$，由绝对收敛可知 $\Re\zeta&gt;0$。将连续辐角代入
+$$
+  1+\frac{\Im\log\Gamma((1/2+iT)/2)-T\log\pi/2+
+                      \arg_{\rm cont}\zeta(1/2+iT)}{\pi}
+$$
+得到唯一整数 8 和 9，分别用了 60 和 45 段。由函数方程另一半水平线也无根，故区间内各含一枚单根，表内没有漏根。最后检查各行首尾、数量和峰值，再独立试除并直接遍历数对。复核脚本检查输入及输出，并未重放每次分支运算，重放需运行对应的主程序。
+
+- 八根的程序、记录、根分子、行状态和输出。
+- 九根的程序、记录、根分子、行状态和输出。
+- 事后核对记录 含根分子和输出指纹。二进小数位账另需高度整数部分、根数信息、参数和内部运算，不代表压缩任意二值串的位数。
+
+## 5　一组七根备选核的严格分支下界
+
+为了了解继续减根的难点，固定 $R=48,m=1123,d=170,s=1097$，作为 $T=693/16$、七个正高度的备选参数。下界本身不依赖截断估计，甚至允许读数完全精确。取 $r$ 阶时上、下各用 $(p_1,\ldots,p_r)$ 和 $(p_2,\ldots,p_{r+1})$。仍对每个整数尝试两个标签，只以 (1) 判断可否排除，只按已知幂的到达日扣质量。
+
+即便预先给出到 9369 的真实前缀，三阶检验在第 9439 行也至少保留 **25239** 条历史。六阶检验在第 9464 行至少保留 **25196** 条历史。每一条在从 9370 起到该行的所有前缀检验都能过关。因此，沿用八根程序的严格小于 25000 条上限，在这两种阶数下都无法通过。即使采用这些多项式张成空间中的任意线性组合，正定性也保证它们通过。这里约束的只是这套逐行枚举和两组多项式，未排除换核、改用其他约束、压缩历史或放宽资源上限。
+
+**核验思路。** 本节是事后下界，可以使用由前文盲判得到且已逐项核对的真标签 $b_k$。固定行 $n$，令 $x_k=zy_k$，把上、下贡献记成一对矩阵
+$$
+ U(k)=\frac{w_k}{w_n}x_k^m\big(\mathbf p(x_k)\mathbf p(x_k)^\mathsf T,
+                 -\ell(y_k)\mathbf q(x_k)\mathbf q(x_k)^\mathsf T\big).
+$$
+对从 9370 至 $n$ 的猜测串 $a_k$，两项真实剩余矩阵各自在半正定序下不小于
+$$
+   \sum_{n&lt;k\le 10000} b_k U(k)
+   +\sum_{9370\le k\le n}(b_k-a_k)U(k).                          \tag{2}
+$$
+当前及之前的幂都已按真实前缀正确扣除，未决底数的平方大于一万。未来只保留一万以内的一次素数质量，省去的量对两项都是半正定。故若 (2) 的两项都严格正定，则这个分支在该行就算用精确的矩阵判决也无法删除。
+
+以 $a_k\ne b_k$ 的位置组成掩码，初始只有空历史。逐行各延伸两种，**仅把两项都已证正定的历史纳入下界**。每项用 256 位球计算，再分别向外圆整为 $2^{-90}$ 或 $2^{-128}$ 格整数区间。与 §2 相反，这里对区间盒中所有 $X$ 构造 $D\preceq2X$，取
+$$
+ D_{ii}=2L_{ii}-\sum_{j\ne i}(U_{ij}-L_{ij}),\qquad
+ D_{ij}=L_{ij}+U_{ij}\quad(i\ne j).
+$$
+仍由对角占优可证。验证 $D$ 的所有顺序主子式严格为正。三阶直接计算，六阶按 Bareiss 无换行消元，正枢轴依次给出这些主子式。全零掩码沿途一直保留。删去共同前缀不会合并两条不同的历史。
+
+    py -3.11 -B gvft-obstruction.py
+    py -3.11 -B gvft-obstruction6.py
+
+三阶程序及记录，六阶程序及记录都读取八根输出。这些程序与数据不反向用于八根和九根解码。
+
+
+附录：两版高度分子及完整参数、有限结果摘要。完整逐行状态表可按各主程序命令重新生成，复核程序以生成的全 JSON 为输入。两版均每根 704 个二进小数位，八根共 5632，九根共 6336。原八根完整导出 SHA256 af387f7e50be2f3335c1206ade71b88ada8c26a2d8986fce3392d9050a459c30，九根为 33ee34ae2e4d9110e225f81fa4c93b619c326e476738fe09c82f75a8e54f6f5b。十进制根分子以逗号连接的 SHA256 依次为 0f417d53a5f79ffcc1c3051dea706cf1a8afabfee5be5f171cf9f96dcfd06200 与 4f249dbbb07b8a731e81d35ea763a21fa6c41b8b5b51d11471cd772ba9ec9911。
+
+### gvft-small.py
+
+```python
+&quot;&quot;&quot;Blind 8-height recovery. Python 3.11 + python-flint 0.9.0. Local, one thread.
+The two PSD tests use every integer label. No CRT phases or primality pretest.
+See g-vote-future-tail.md, g-vote-atom-shift.md and g-vote-future.md.
+&quot;&quot;&quot;
+import sys,json,time,hashlib
+from pathlib import Path
+from math import comb, lcm
+D=Path(__file__).resolve().parent
+sys.path.insert(0,str(D/&#x27;num&#x27;/&#x27;dep&#x27;))
+from flint import arb as A, arb_poly as P, acb as C, acb_poly as CP, fmpz_poly as Z, ctx
+from zatom import make_table,read_table,zeta_moments
+if not __debug__:raise RuntimeError(&quot;enable assertions&quot;)
+ctx.threads=1
+N,R,m,d,shift,bits,cap=10000,48,1244,190,30,704,10512
+M=m+2*d+1
+grid=2320
+unit=1&lt;&lt;64
+begin=time.perf_counter()
+def say(*a):print(round(time.perf_counter()-begin,2),*a,flush=True)
+pairs=[(0,0),(0,1),(1,1),(0,2),(1,2),(2,2),
+       (1,3),(2,3),(3,3)]
+upper=[0,1,2,3,4,5]
+lower=[2,4,5,6,7,8]
+def jac(a):
+    c=Z([comb(d+a,d-i)*comb(d+m-shift+a+i,i) for i in range(d+1)])
+    return c(Z([-1,1])),int(c[0])
+def contour(T,polys,parts):
+    path=[(0,88),(30,71),(40,58),(46,50),(55,43),(65,39),(75,37),(85,35),(100,29),(100,18)]
+    with ctx.workprec(1472):
+        z=1/(1-(A(cap).log()/R)**2)
+        acc=[A(0) for i in pairs]
+        poly=[CP([A(x)/q for x in p.coeffs()]) for p,q in polys]
+        def add(f,V):
+            for l,(j,k) in enumerate(pairs):acc[l]+=f*V[j]*V[k]
+        for (a,h),(c,k) in zip(path,path[1:]):
+            size=max(c-a,h-k)*parts
+            step=C(c-a,k-h)/(100*size)
+            rad=abs(step)/2
+            for j in range(size):
+                u=C(A(a)/100,A(h)/100)+(A(j)+A(1)/2)*step
+                l=abs(u)+rad
+                Y=1-u*u
+                dy=rad*(2*abs(u)+rad)
+                H=abs(Y)+dy
+                assert H&lt;3 and abs(Y)&gt;dy and (abs(Y)-dy)**2&gt;Y.real+dy
+                q=Y*z
+                dist=abs(q-1) if q.real&gt;1 else abs(q.imag)
+                assert dist&gt;0
+                v=u.imag-rad
+                assert v&gt;0 and R*T*v&gt;2
+                f=2*rad*R*l*l*H**m*T**2*(R*((u.real+rad)/2-T*v)).exp()
+                adj=(1+z*dy/dist)**d
+                add(f,[abs(p(q))*adj for p in poly])
+        v=A(18)/100; y=A(21)/10*v
+        assert m-2&gt;R*T*v
+        pp=[P([abs(A(x))/q for x in p.coeffs()])(z*y) for p,q in polys]
+        add(R*v*(1+v*v)*y**m*(T+1/(R*v))**2*(R*(A(1)/2-T*v)).exp(),pp)
+        return acc
+def polydata(pq):
+    c=[]; noise=[]; right=[]
+    for p,q in pq:
+        v=p(Z([1,1]))
+        assert v[0]==q and all(x&gt;0 for x in v.coeffs())
+        right.append(P([A(x)/q for x in v.coeffs()]))
+        a=(p*p).coeffs()
+        h=[(i+m+1)*(i+m+2) for i in range(len(a))]
+        g=lcm(*h)
+        ap=Z([x*(g//u) for x,u in zip(a,h)])(Z([1,1]))
+        noise.append(P([A(u)/(g*q*q) for u in ap.coeffs()]))
+    for j,k in pairs:
+        den=pq[j][1]*pq[k][1]
+        c.append(((pq[j][0]*pq[k][0]).coeffs(),den))
+    return c,noise,right
+def main():
+    ctx.prec=5000
+    T=A(48)
+    nums=make_table(T,bits)
+    assert len(nums)==8
+    roots,eps=read_table(nums,bits,T)
+    S=(1+1/(T*T))*(2+A.const_euler()-(4*A.pi()).log()-
+                  2*sum(1/((g+eps)**2+A(1)/4) for g in roots))
+    assert S&gt;0
+    pq=[jac(a) for a in range(1,5)]
+    say(&#x27;roots&#x27;,len(nums),&#x27;T&#x27;,T.str(8),&#x27;S&#x27;,S.str(8))
+    cut=contour(T,pq,16)
+    with ctx.workprec(256):
+        c,noise,right=polydata(pq)
+        def errors(z,delta,f):
+            v=[p(z-1) for p in noise]
+            assert all(u&gt;0 for u in v)
+            out=[]
+            for i,(j,k) in enumerate(pairs):
+                n=eps*len(nums)*R**2*(v[j]*v[k]).sqrt()
+                a=cut[i]*S
+                out.append((f*(a+n), f*((1+3*z)*a+(1+z)*n)/delta))
+            return out
+        h=A(cap).log()
+        z=1/(1-(h/R)**2)
+        fee=errors(z,1-z*(1-(A(cap+1).log()/R)**2),A(cap).sqrt()*R**2*z**m/h**3)
+        say(&#x27;cap upper/lower fees&#x27;,[(float(fee[j][0]),float(fee[k][1])) for j,k in zip(upper,lower)])
+        amp=max((P([abs(A(x))/q for x in p])(z) for p,q in c),key=float)
+        say(&#x27;grid worst exponent&#x27;,float((amp*R**2*z**m*(cap+2)*A(cap).sqrt()*10**9).log()/A(2).log()))
+    if &#x27;--contour&#x27; in sys.argv:return
+    one=1&lt;&lt;grid
+    B=zeta_moments(A(R),M,roots)[m:]
+    def togrid(x):
+        t=x*one
+        v=int((t.mid()+A(1)/2).floor().unique_fmpz())
+        assert abs(t-v)&lt;1
+        return v
+    centers=[togrid(v) for v in B]
+    assert len(centers)==M-m+1
+    say(&#x27;spectrum ready&#x27;,max(t.rad() for t in B).str(6))
+    radius=1
+    ctx.prec=grid+112
+    from functools import lru_cache
+    from operator import add
+    @lru_cache(maxsize=720)
+    def point(i):
+        h=A(i).log()
+        y=1-(h/R)**2
+        return h,y,(h/R)**2*h/A(i).sqrt()
+    polys={}; ps=[]; states=[]; powers={}
+    def charge(j,p):
+        nonlocal radius
+        h,y,w=point(j)
+        a=w*y**m
+        if p!=j:a*=point(p)[0]/h
+        for i in range(len(centers)):
+            centers[i]-=togrid(a)
+            a*=y
+        radius+=1
+        polys.clear()
+    def box(v):
+        t=v*unit
+        return (int(t.lower().floor().unique_fmpz()),int(t.upper().ceil().unique_fmpz()))
+    def psd(v):
+        a,b,c,d,e,f,g,h,i,j,k,l=v
+        if min(b,f,l)&lt;0:return False
+        if b*f&lt;max(0,c,-d)**2 or b*l&lt;max(0,g,-h)**2 or f*l&lt;max(0,i,-j)**2:return False
+        A=2*b+d-c+h-g; D=2*f+d-c+j-i; F=2*l+h-g+j-i
+        B=c+d; C=g+h; E=i+j
+        return A*(D*F-E*E)+2*B*C*E-B*B*F-C*C*D&gt;=0
+
+    live=[0]; head=2
+    total=full=0
+    maxlist=maxlag=(0,0)
+    maxerr=[0.,0.]
+    for n in range(2,cap+1):
+        assert n&lt;head**2
+        if n in powers:charge(n,powers.pop(n))
+        h,y,w=point(n)
+        z=1/y;delta=1-z*point(n+1)[1];f=z**m/w
+        assert 0&lt;delta&lt;1
+        with ctx.workprec(256):
+            errs=errors(z,delta,f)
+            maxerr=[max(maxerr[b],*(float(errs[i][b].upper()) for i in ids)) for b,ids in enumerate((upper,lower))]
+        raw={}
+        def moment(i,t):
+            key=(i,t)
+            if key not in raw:
+                a,q=c[i]
+                if key not in polys:
+                    polys[key]=P([A(x*centers[k+t],abs(x)*radius) for k,x in enumerate(a)])
+                raw[key]=(polys[key])(z)/(one*q)
+            return raw[key]
+        def base(i,b):
+            val=moment(i,0)
+            if b:val+=(z*moment(i,1)-val)/delta
+            return box(f*val+A(0,errs[i][b].upper()))
+        L=n-head
+        init=base(2,0)+base(2,1)
+        terms={}
+        def term(k,allrows):
+            if k in terms and len(terms[k])==(24 if allrows else 4):return terms[k]
+            j=head+k
+            assert head&lt;=j&lt;n
+            hh,v,mass=point(j)
+            x=z*v
+            assert x&gt;1
+            val=-(mass/w)*x**m
+            l=1+(x-1)/delta
+            if not allrows:
+                a=val*(right[1])(x-1)**2
+                row=box(a)+box(l*a)
+            else:
+                p=[pol(x-1) for pol in right]
+                a=[val*p[i]*p[k] for i,k in pairs]
+                row=tuple(u for t,mask in ((A(1),upper),(l,lower)) for j in mask for u in box(t*a[j]))
+            terms[k]=row
+            return row
+        def adjust(base,complete):
+            cache={0:base}
+            def one(v):
+                if v not in cache:
+                    k=v.bit_length()-1
+                    cache[v]=tuple(map(add,one(v^(1&lt;&lt;k)),term(k,complete)))
+                return cache[v]
+            return one
+        viable=[]
+        total+=len(live)
+        with ctx.workprec(256):
+            eval1=adjust(init,False)
+            for mask in live:
+                _,up,lo,_=eval1(mask)
+                if lo&lt;=0&lt;=up:viable.append(mask)
+                if lo&lt;=unit&lt;=up:viable.append(mask+(1&lt;&lt;L))
+        if len(viable)&gt;1:
+            row=tuple(v for b,ids in enumerate((upper,lower)) for i in ids for v in base(i,b))
+            keep=[]; full+=len(viable)
+            with ctx.workprec(256):
+                eval2=adjust(row,True)
+                for mask in viable:
+                    vals=eval2(mask&amp;((1&lt;&lt;L)-1))
+                    a=(mask&gt;&gt;L)*unit
+                    if psd(tuple(v-a for v in vals[:12])) and psd(tuple(a-vals[j^1] for j in range(12,24))):
+                        keep.append(mask)
+            viable=keep
+        assert 0&lt;len(viable)&lt;25000 and L&lt;=760,(n,L,len(viable))
+        live=viable;prev=head
+        while head&lt;=n and all((v^live[0])&amp;1==0 for v in live):
+            if live[0]&amp;1:
+                ps.append(head)
+                charge(head,head)
+                k=head*head
+                while k&lt;=cap:
+                    assert k&gt;n and k not in powers
+                    powers[k]=head
+                    k*=head
+            head+=1
+            live=[v&gt;&gt;1 for v in live]
+        states.append((n,prev,head,len(live)))
+        maxlist=max(maxlist,(len(live),n))
+        maxlag=max(maxlag,(n+1-head,n))
+        if n==2 or n%500==0:say(&#x27;row&#x27;,n,&#x27;head&#x27;,head,&#x27;now&#x27;,len(live),&#x27;max list&#x27;,maxlist,&#x27;lag&#x27;,maxlag,&#x27;total&#x27;,total)
+        if head&gt;N:break
+    assert head&gt;N
+    ps=[p for p in ps if p&lt;=N]
+    marks=sum(1&lt;&lt;(16*p) for p in ps)**2
+    counts=[(marks&gt;&gt;(16*n))&amp;65535 for n in range(4,N+1,2)]
+    def digest(v):return hashlib.sha256(&#x27;,&#x27;.join(map(str,v)).encode(&#x27;ascii&#x27;)).hexdigest()
+    say(&#x27;primes&#x27;,len(ps),&#x27;hash&#x27;,digest(ps))
+    say(&#x27;ordered&#x27;,sum(counts),&#x27;minimum&#x27;,min(counts),&#x27;hash&#x27;,digest(counts))
+    say(&#x27;done&#x27;,n,&#x27;total&#x27;,total,&#x27;full&#x27;,full,&#x27;peak&#x27;,maxlist,&#x27;lag&#x27;,maxlag,&#x27;open&#x27;,sum(x[3]&gt;1 for x in states),&#x27;errors&#x27;,maxerr)
+    if &#x27;--export&#x27; in sys.argv:
+        out=dict(params=[N,R,m,d,shift,bits,cap,grid],height=str(T),numerators=list(map(str,nums)),primes=ps,counts=counts,states=states,
+                 total=total,full=full,peak=maxlist,lag=maxlag,maxerr=maxerr)
+        (D/sys.argv[sys.argv.index(&#x27;--export&#x27;)+1]).write_text(json.dumps(out,separators=(&#x27;,&#x27;,&#x27;:&#x27;)),encoding=&#x27;ascii&#x27;)
+
+if __name__==&#x27;__main__&#x27;:main()
+
+
+
+```
+
+### gvft-nine.py
+
+```python
+&quot;&quot;&quot;Blind 9-height recovery. Python 3.11 + python-flint 0.9.0. Local, one thread.
+The two PSD tests use every integer label. No CRT phases or primality pretest.
+See g-vote-future-tail.md, g-vote-atom-shift.md and g-vote-future.md.
+&quot;&quot;&quot;
+import sys,json,time,hashlib
+from pathlib import Path
+from math import comb, lcm
+D=Path(__file__).resolve().parent
+sys.path.insert(0,str(D/&#x27;num&#x27;/&#x27;dep&#x27;))
+from flint import arb as A, arb_poly as P, acb as C, acb_poly as CP, fmpz_poly as Z, ctx
+from zatom import make_table,read_table,zeta_moments
+if not __debug__:raise RuntimeError(&quot;enable assertions&quot;)
+ctx.threads=1
+N,R,m,d,shift,bits,cap=10000,48,1300,196,28,704,10256
+M=m+2*d+1
+grid=2320
+unit=1&lt;&lt;64
+begin=time.perf_counter()
+def say(*a):print(round(time.perf_counter()-begin,2),*a,flush=True)
+pairs=[(0,0),(0,1),(1,1),(0,2),(1,2),(2,2),
+       (1,3),(2,3),(3,3)]
+upper=[0,1,2,3,4,5]
+lower=[2,4,5,6,7,8]
+def jac(a):
+    c=Z([comb(d+a,d-i)*comb(d+m-shift+a+i,i) for i in range(d+1)])
+    return c(Z([-1,1])),int(c[0])
+def contour(T,polys,parts):
+    path=[(0,88),(30,71),(40,58),(46,50),(55,43),(65,39),(75,37),(85,35),(100,29),(100,18)]
+    with ctx.workprec(1472):
+        z=1/(1-(A(cap).log()/R)**2)
+        acc=[A(0) for i in pairs]
+        poly=[CP([A(x)/q for x in p.coeffs()]) for p,q in polys]
+        def add(f,V):
+            for l,(j,k) in enumerate(pairs):acc[l]+=f*V[j]*V[k]
+        for (a,h),(c,k) in zip(path,path[1:]):
+            size=max(c-a,h-k)*parts
+            step=C(c-a,k-h)/(100*size)
+            rad=abs(step)/2
+            for j in range(size):
+                u=C(A(a)/100,A(h)/100)+(A(j)+A(1)/2)*step
+                l=abs(u)+rad
+                Y=1-u*u
+                dy=rad*(2*abs(u)+rad)
+                H=abs(Y)+dy
+                assert H&lt;3 and abs(Y)&gt;dy and (abs(Y)-dy)**2&gt;Y.real+dy
+                q=Y*z
+                dist=abs(q-1) if q.real&gt;1 else abs(q.imag)
+                assert dist&gt;0
+                v=u.imag-rad
+                assert v&gt;0 and R*T*v&gt;2
+                f=2*rad*R*l*l*H**m*T**2*(R*((u.real+rad)/2-T*v)).exp()
+                adj=(1+z*dy/dist)**d
+                add(f,[abs(p(q))*adj for p in poly])
+        v=A(18)/100; y=A(21)/10*v
+        assert m-2&gt;R*T*v
+        pp=[P([abs(A(x))/q for x in p.coeffs()])(z*y) for p,q in polys]
+        add(R*v*(1+v*v)*y**m*(T+1/(R*v))**2*(R*(A(1)/2-T*v)).exp(),pp)
+        return acc
+def polydata(pq):
+    c=[]; noise=[]; right=[]
+    for p,q in pq:
+        v=p(Z([1,1]))
+        assert v[0]==q and all(x&gt;0 for x in v.coeffs())
+        right.append(P([A(x)/q for x in v.coeffs()]))
+        a=(p*p).coeffs()
+        h=[(i+m+1)*(i+m+2) for i in range(len(a))]
+        g=lcm(*h)
+        ap=Z([x*(g//u) for x,u in zip(a,h)])(Z([1,1]))
+        noise.append(P([A(u)/(g*q*q) for u in ap.coeffs()]))
+    for j,k in pairs:
+        den=pq[j][1]*pq[k][1]
+        c.append(((pq[j][0]*pq[k][0]).coeffs(),den))
+    return c,noise,right
+def main():
+    ctx.prec=5000
+    T=A(3185)/64
+    nums=make_table(T,bits)
+    assert len(nums)==9
+    roots,eps=read_table(nums,bits,T)
+    S=(1+1/(T*T))*(2+A.const_euler()-(4*A.pi()).log()-
+                  2*sum(1/((g+eps)**2+A(1)/4) for g in roots))
+    assert S&gt;0
+    pq=[jac(a) for a in range(1,5)]
+    say(&#x27;roots&#x27;,len(nums),&#x27;T&#x27;,T.str(8),&#x27;S&#x27;,S.str(8))
+    cut=contour(T,pq,16)
+    with ctx.workprec(256):
+        c,noise,right=polydata(pq)
+        def errors(z,delta,f):
+            v=[p(z-1) for p in noise]
+            assert all(u&gt;0 for u in v)
+            out=[]
+            for i,(j,k) in enumerate(pairs):
+                n=eps*len(nums)*R**2*(v[j]*v[k]).sqrt()
+                a=cut[i]*S
+                out.append((f*(a+n), f*((1+3*z)*a+(1+z)*n)/delta))
+            return out
+        h=A(cap).log()
+        z=1/(1-(h/R)**2)
+        fee=errors(z,1-z*(1-(A(cap+1).log()/R)**2),A(cap).sqrt()*R**2*z**m/h**3)
+        say(&#x27;cap upper/lower fees&#x27;,[(float(fee[j][0]),float(fee[k][1])) for j,k in zip(upper,lower)])
+        amp=max((P([abs(A(x))/q for x in p])(z) for p,q in c),key=float)
+        say(&#x27;grid worst exponent&#x27;,float((amp*R**2*z**m*(cap+2)*A(cap).sqrt()*10**9).log()/A(2).log()))
+    if &#x27;--contour&#x27; in sys.argv:return
+    one=1&lt;&lt;grid
+    B=zeta_moments(A(R),M,roots)[m:]
+    def togrid(x):
+        t=x*one
+        v=int((t.mid()+A(1)/2).floor().unique_fmpz())
+        assert abs(t-v)&lt;1
+        return v
+    centers=[togrid(v) for v in B]
+    assert len(centers)==M-m+1
+    say(&#x27;spectrum ready&#x27;,max(t.rad() for t in B).str(6))
+    radius=1
+    ctx.prec=grid+112
+    from functools import lru_cache
+    from operator import add
+    @lru_cache(maxsize=720)
+    def point(i):
+        h=A(i).log()
+        y=1-(h/R)**2
+        return h,y,(h/R)**2*h/A(i).sqrt()
+    polys={}; ps=[]; states=[]; powers={}
+    def charge(j,p):
+        nonlocal radius
+        h,y,w=point(j)
+        a=w*y**m
+        if p!=j:a*=point(p)[0]/h
+        for i in range(len(centers)):
+            centers[i]-=togrid(a)
+            a*=y
+        radius+=1
+        polys.clear()
+    def box(v):
+        t=v*unit
+        return (int(t.lower().floor().unique_fmpz()),int(t.upper().ceil().unique_fmpz()))
+    def psd(v):
+        a,b,c,d,e,f,g,h,i,j,k,l=v
+        if min(b,f,l)&lt;0:return False
+        if b*f&lt;max(0,c,-d)**2 or b*l&lt;max(0,g,-h)**2 or f*l&lt;max(0,i,-j)**2:return False
+        A=2*b+d-c+h-g; D=2*f+d-c+j-i; F=2*l+h-g+j-i
+        B=c+d; C=g+h; E=i+j
+        return A*(D*F-E*E)+2*B*C*E-B*B*F-C*C*D&gt;=0
+
+    live=[0]; head=2
+    total=full=0
+    maxlist=maxlag=(0,0)
+    maxerr=[0.,0.]
+    for n in range(2,cap+1):
+        assert n&lt;head**2
+        if n in powers:charge(n,powers.pop(n))
+        h,y,w=point(n)
+        z=1/y;delta=1-z*point(n+1)[1];f=z**m/w
+        assert 0&lt;delta&lt;1
+        with ctx.workprec(256):
+            errs=errors(z,delta,f)
+            maxerr=[max(maxerr[b],*(float(errs[i][b].upper()) for i in ids)) for b,ids in enumerate((upper,lower))]
+        raw={}
+        def moment(i,t):
+            key=(i,t)
+            if key not in raw:
+                a,q=c[i]
+                if key not in polys:
+                    polys[key]=P([A(x*centers[k+t],abs(x)*radius) for k,x in enumerate(a)])
+                raw[key]=(polys[key])(z)/(one*q)
+            return raw[key]
+        def base(i,b):
+            val=moment(i,0)
+            if b:val+=(z*moment(i,1)-val)/delta
+            return box(f*val+A(0,errs[i][b].upper()))
+        L=n-head
+        init=base(2,0)+base(2,1)
+        terms={}
+        def term(k,allrows):
+            if k in terms and len(terms[k])==(24 if allrows else 4):return terms[k]
+            j=head+k
+            assert head&lt;=j&lt;n
+            hh,v,mass=point(j)
+            x=z*v
+            assert x&gt;1
+            val=-(mass/w)*x**m
+            l=1+(x-1)/delta
+            if not allrows:
+                a=val*(right[1])(x-1)**2
+                row=box(a)+box(l*a)
+            else:
+                p=[pol(x-1) for pol in right]
+                a=[val*p[i]*p[k] for i,k in pairs]
+                row=tuple(u for t,mask in ((A(1),upper),(l,lower)) for j in mask for u in box(t*a[j]))
+            terms[k]=row
+            return row
+        def adjust(base,complete):
+            cache={0:base}
+            def one(v):
+                if v not in cache:
+                    k=v.bit_length()-1
+                    cache[v]=tuple(map(add,one(v^(1&lt;&lt;k)),term(k,complete)))
+                return cache[v]
+            return one
+        viable=[]
+        total+=len(live)
+        with ctx.workprec(256):
+            eval1=adjust(init,False)
+            for mask in live:
+                _,up,lo,_=eval1(mask)
+                if lo&lt;=0&lt;=up:viable.append(mask)
+                if lo&lt;=unit&lt;=up:viable.append(mask+(1&lt;&lt;L))
+        if len(viable)&gt;1:
+            row=tuple(v for b,ids in enumerate((upper,lower)) for i in ids for v in base(i,b))
+            keep=[]; full+=len(viable)
+            with ctx.workprec(256):
+                eval2=adjust(row,True)
+                for mask in viable:
+                    vals=eval2(mask&amp;((1&lt;&lt;L)-1))
+                    a=(mask&gt;&gt;L)*unit
+                    if psd(tuple(v-a for v in vals[:12])) and psd(tuple(a-vals[j^1] for j in range(12,24))):
+                        keep.append(mask)
+            viable=keep
+        assert 0&lt;len(viable)&lt;25000 and L&lt;=500,(n,L,len(viable))
+        live=viable;prev=head
+        while head&lt;=n and all((v^live[0])&amp;1==0 for v in live):
+            if live[0]&amp;1:
+                ps.append(head)
+                charge(head,head)
+                k=head*head
+                while k&lt;=cap:
+                    assert k&gt;n and k not in powers
+                    powers[k]=head
+                    k*=head
+            head+=1
+            live=[v&gt;&gt;1 for v in live]
+        states.append((n,prev,head,len(live)))
+        maxlist=max(maxlist,(len(live),n))
+        maxlag=max(maxlag,(n+1-head,n))
+        if n==2 or n%500==0:say(&#x27;row&#x27;,n,&#x27;head&#x27;,head,&#x27;now&#x27;,len(live),&#x27;max list&#x27;,maxlist,&#x27;lag&#x27;,maxlag,&#x27;total&#x27;,total)
+        if head&gt;N:break
+    assert head&gt;N
+    ps=[p for p in ps if p&lt;=N]
+    marks=sum(1&lt;&lt;(16*p) for p in ps)**2
+    counts=[(marks&gt;&gt;(16*n))&amp;65535 for n in range(4,N+1,2)]
+    def digest(v):return hashlib.sha256(&#x27;,&#x27;.join(map(str,v)).encode(&#x27;ascii&#x27;)).hexdigest()
+    say(&#x27;primes&#x27;,len(ps),&#x27;hash&#x27;,digest(ps))
+    say(&#x27;ordered&#x27;,sum(counts),&#x27;minimum&#x27;,min(counts),&#x27;hash&#x27;,digest(counts))
+    say(&#x27;done&#x27;,n,&#x27;total&#x27;,total,&#x27;full&#x27;,full,&#x27;peak&#x27;,maxlist,&#x27;lag&#x27;,maxlag,&#x27;open&#x27;,sum(x[3]&gt;1 for x in states),&#x27;errors&#x27;,maxerr)
+    if &#x27;--export&#x27; in sys.argv:
+        out=dict(params=[N,R,m,d,shift,bits,cap,grid],height=str(T),numerators=list(map(str,nums)),primes=ps,counts=counts,states=states,
+                 total=total,full=full,peak=maxlist,lag=maxlag,maxerr=maxerr)
+        (D/sys.argv[sys.argv.index(&#x27;--export&#x27;)+1]).write_text(json.dumps(out,separators=(&#x27;,&#x27;,&#x27;:&#x27;)),encoding=&#x27;ascii&#x27;)
+
+if __name__==&#x27;__main__&#x27;:main()
+
+
+```
+
+### gvft-verify.py
+
+```python
+&quot;&quot;&quot;Independent postchecks; never used by the decoder. Run without -O.&quot;&quot;&quot;
+import sys,json,hashlib
+from pathlib import Path
+from math import isqrt
+D=Path(__file__).resolve().parent
+sys.path.insert(0,str(D/&#x27;num&#x27;/&#x27;dep&#x27;))
+from flint import arb as A, acb as C, ctx
+if not __debug__:raise RuntimeError(&quot;enable assertions&quot;)
+ctx.threads=1
+def digest(v):return hashlib.sha256(&#x27;,&#x27;.join(map(str,v)).encode(&#x27;ascii&#x27;)).hexdigest()
+def verify(file):
+    raw=(D/file).read_bytes()
+    r=json.loads(raw)
+    N,R,m,d,b,bits,cap,grid=r[&#x27;params&#x27;]
+    assert N==10000 and R&gt;11 and cap&lt;=20000 and grid&gt;0
+    num=list(map(int,r[&quot;numerators&quot;]))
+    ctx.prec=bits+178
+    t=A(r[&#x27;height&#x27;])
+    assert t.is_exact()
+    a=A(1)/2; pi=A.pi()
+    def sign(g):
+        s=C(a,g)
+        u=(s/2).gamma()*(-pi.log()*s/2).exp()*s.zeta()
+        assert u.imag.contains(0) and (u.real&gt;0 or u.real&lt;0)
+        return 1 if u.real&gt;0 else -1
+    prev=0
+    for x in num:
+        l,h=A(x-1)/2**bits,A(x+1)/2**bits
+        assert prev&lt;l&lt;h&lt;t and sign(l)!=sign(h)
+        prev=h
+    print(file, &#x27;SHA256&#x27;,hashlib.sha256(raw).hexdigest())
+    print(len(num),&#x27;sign changes, numerators SHA256&#x27;,digest(num))
+    ctx.prec=192
+    def cross(l,h,depth):
+        assert depth&lt;64
+        u=C(l,t).zeta()
+        ball=C(A((l+h)/2,abs(l-h)/2),t).zeta()
+        if (u.conjugate()*ball).real&gt;0:
+            v=C(h,t).zeta()
+            return (u.conjugate()*v).arg(),1
+        x,j=cross(l,(l+h)/2,depth+1)
+        y,k=cross((l+h)/2,h,depth+1)
+        return x+y,j+k
+    diff,count=cross(A(2),a,0)
+    theta=(C(a,t)/2).lgamma().imag-t*A.pi().log()/2
+    q=1+(theta+C(2,t).zeta().arg()+diff)/A.pi()
+    assert q.unique_fmpz()==len(num)
+    print(&#x27;argument count&#x27;,q.str(9),&#x27;at&#x27;,t.str(10),&#x27;pieces&#x27;,count)
+    head=2; live=1; total=0; peak=lag=(0,0)
+    for i,(n,old,new,t) in enumerate(r[&#x27;states&#x27;],2):
+        assert n==i and head==old and 2&lt;=old&lt;=new&lt;=n+1 and n&lt;old**2 and old&lt;=N
+        assert 1&lt;=t&lt;=2*live and (t==1)==(new==n+1) and t&lt;=2**(n+1-new)
+        total+=live; head=new; live=t
+        peak=max(peak,(t,n)); lag=max(lag,(n+1-head,n))
+    assert n&lt;=cap and head&gt;N and total==r[&#x27;total&#x27;] and list(peak)==r[&#x27;peak&#x27;] and list(lag)==r[&#x27;lag&#x27;]
+    print(&#x27;rows&#x27;,len(r[&#x27;states&#x27;]),&#x27;peak&#x27;,peak,&#x27;lag&#x27;,lag,&#x27;total&#x27;,total,&#x27;head&#x27;,head)
+    ps=[i for i in range(2,N+1) if all(i%k for k in range(2,isqrt(i)+1))]
+    assert ps==r[&#x27;primes&#x27;]
+    pset=set(ps)
+    counts=[sum(n-p in pset for p in ps if p&lt;n) for n in range(4,N+1,2)]
+    assert counts==r[&#x27;counts&#x27;]
+    print(&#x27;post-test primes&#x27;,len(ps),digest(ps),&#x27;ordered&#x27;,sum(counts),&#x27;min&#x27;,min(counts),digest(counts))
+if __name__==&#x27;__main__&#x27;:
+    for arg in sys.argv[1:] or [&#x27;gvft-nine.json&#x27;]:verify(arg)
+
+
+```
+
+### gvft-eight-root-summary.json
+
+```json
+{
+  &quot;params&quot;: [
+    10000,
+    48,
+    1244,
+    190,
+    30,
+    704,
+    10512,
+    2320
+  ],
+  &quot;height&quot;: &quot;48.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&quot;,
+  &quot;numerators&quot;: [
+    &quot;1189609202824913360388582627494944512963048640238103177679437671864161053889025046816509700547725031394708351458000648522126517332285471642027856429643024737560963128333157239108015919485318872105765837897842929292&quot;,
+    &quot;1769260566842804120966290008328048266428712932803143567611965879014270131516703578105755682802130313851749137616514305988181450254332333479209536516539120529932223770799230234713492267345372853017505318223931241192&quot;,
+    &quot;2104968158173401823425320619124400799803083805847498592429906007926092372538379148785053236098322994774649642082716744615767848528402213526913702325042980998073908427051220085362521033558442963094978664835350092292&quot;,
+    &quot;2560623731356729855175289881451575918827810858736743371226090008064071136100314136558178907013886506830936893132587967527369591818146913442649632021378155374479742552293139400347527262493768156723986634371859128037&quot;,
+    &quot;2771886398037979013609100091909191028667761896599878446634191014005641695891638785245615561200317709290495099347557477119746441751148440911770275078620969820083808898533661648975908403949737443474548285458052971003&quot;,
+    &quot;3163334482163716123540078209298263913592838087327996363259692389177151870599536908932073974877653524261609300040892309926697592882218958270055844591872099778819856513664333609834695810892323896219632696523140978387&quot;,
+    &quot;3443808366738672575983320080053411131981298077522812151393751206329554328469330905220040396116451076563617813464339275857232349360666769422892847841423860778233233180486325278121178060895409335263700501475660795314&quot;,
+    &quot;3646500698783332259767072678455264968431046012568469266338415714323250541309423188900922211571678309348165683079583057892187143913722390589742243534207429814370135885959067833246566187139588246493500955408229618938&quot;
+  ],
+  &quot;total&quot;: 150879,
+  &quot;full&quot;: 186431,
+  &quot;peak&quot;: [
+    1513,
+    9866
+  ],
+  &quot;lag&quot;: [
+    264,
+    9891
+  ],
+  &quot;maxerr&quot;: [
+    4.2569798016132967e-10,
+    3.4559559757747926e-07
+  ]
+}
+```
+
+### gvft-nine-root-summary.json
+
+```json
+{
+  &quot;params&quot;: [
+    10000,
+    48,
+    1300,
+    196,
+    28,
+    704,
+    10256,
+    2320
+  ],
+  &quot;height&quot;: &quot;49.765625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&quot;,
+  &quot;numerators&quot;: [
+    &quot;1189609202824913360388582627494944512963048640238103177679437671864161053889025046816509700547725031394708351458000648522126517332285471642027856429643024737560963128333157239108015919485318872105765837897842929292&quot;,
+    &quot;1769260566842804120966290008328048266428712932803143567611965879014270131516703578105755682802130313851749137616514305988181450254332333479209536516539120529932223770799230234713492267345372853017505318223931241192&quot;,
+    &quot;2104968158173401823425320619124400799803083805847498592429906007926092372538379148785053236098322994774649642082716744615767848528402213526913702325042980998073908427051220085362521033558442963094978664835350092292&quot;,
+    &quot;2560623731356729855175289881451575918827810858736743371226090008064071136100314136558178907013886506830936893132587967527369591818146913442649632021378155374479742552293139400347527262493768156723986634371859128037&quot;,
+    &quot;2771886398037979013609100091909191028667761896599878446634191014005641695891638785245615561200317709290495099347557477119746441751148440911770275078620969820083808898533661648975908403949737443474548285458052971003&quot;,
+    &quot;3163334482163716123540078209298263913592838087327996363259692389177151870599536908932073974877653524261609300040892309926697592882218958270055844591872099778819856513664333609834695810892323896219632696523140978387&quot;,
+    &quot;3443808366738672575983320080053411131981298077522812151393751206329554328469330905220040396116451076563617813464339275857232349360666769422892847841423860778233233180486325278121178060895409335263700501475660795314&quot;,
+    &quot;3646500698783332259767072678455264968431046012568469266338415714323250541309423188900922211571678309348165683079583057892187143913722390589742243534207429814370135885959067833246566187139588246493500955408229618938&quot;,
+    &quot;4040217881748382633943842001499427411738916156131065894801651190844402894174440617119143564453242119902557657167722582658965196792007762277615990170297119741043438112968153495152076481675506286551324688791085347209&quot;
+  ],
+  &quot;total&quot;: 26208,
+  &quot;full&quot;: 22703,
+  &quot;peak&quot;: [
+    88,
+    9876
+  ],
+  &quot;lag&quot;: [
+    149,
+    9914
+  ],
+  &quot;maxerr&quot;: [
+    5.641471094658874e-10,
+    4.303315435220427e-07
+  ]
+}
+```</p>
+<h2>Limitations</h2><p class="plain">有限算例，事后试除只用于独立输出核对；独立复核未逐支重放，需对应主程序。输入位数不含整数位、根数认证、参数和工作精度，不主张根数或位数最小。与带筛四根或三根的证据口径不同。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">finite-certificates · goldbach · zeta-zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-decoder-energy-and-matrix-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-independent-blind-decoding-and-624-bits/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-independent-blind-decoding-and-624-bits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-four-zero-prime-label-decoding-with-wheel210/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-four-zero-prime-label-decoding-with-wheel210/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-three-zero-wheel210-partial-decoding-and-majorants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-three-zero-wheel210-partial-decoding-and-majorants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:36:57Z">2026-12-28T07:36:57Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>6462b53824dc67c03b9400f3ffb8d73072fa561f43a3d20d18939722c87d7303</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

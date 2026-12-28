@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live-History Lower Bounds for a Seven-Zero Candidate Kernel · Esythium</title>
+<meta name="description" content="Current 固定七根的备选核参数时，即便已知至9369的真实前缀且允许完全精确读数，三阶矩阵在第9439行至少保留25239条历史，六阶在第9464行至少保留25196条，超过原枚举上限。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-seven-zero-kernel-live-history-obstruction/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Live-History Lower Bounds for a Seven-Zero Candidate Kernel</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:36:57Z">2026-12-28T07:36:57Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定七根的备选核参数时，即便已知至9369的真实前缀且允许完全精确读数，三阶矩阵在第9439行至少保留25239条历史，六阶在第9464行至少保留25196条，超过原枚举上限。</p>
+<h2>Assumptions</h2><p class="plain">仅固定 R=48,m=1123,d=170,s=1097 的两组多项式及逐行半正定判决，给定至9369真实前缀，允许精确读数。</p>
+<h2>Basis and argument</h2><p class="plain">## 5　一组七根备选核的严格分支下界
+
+为了了解继续减根的难点，固定 $R=48,m=1123,d=170,s=1097$，作为 $T=693/16$、七个正高度的备选参数。下界本身不依赖截断估计，甚至允许读数完全精确。取 $r$ 阶时上、下各用 $(p_1,\ldots,p_r)$ 和 $(p_2,\ldots,p_{r+1})$。仍对每个整数尝试两个标签，只以 (1) 判断可否排除，只按已知幂的到达日扣质量。
+
+即便预先给出到 9369 的真实前缀，三阶检验在第 9439 行也至少保留 **25239** 条历史。六阶检验在第 9464 行至少保留 **25196** 条历史。每一条在从 9370 起到该行的所有前缀检验都能过关。因此，沿用八根程序的严格小于 25000 条上限，在这两种阶数下都无法通过。即使采用这些多项式张成空间中的任意线性组合，正定性也保证它们通过。这里约束的只是这套逐行枚举和两组多项式，未排除换核、改用其他约束、压缩历史或放宽资源上限。
+
+**核验思路。** 本节是事后下界，可以使用由前文盲判得到且已逐项核对的真标签 $b_k$。固定行 $n$，令 $x_k=zy_k$，把上、下贡献记成一对矩阵
+$$
+ U(k)=\frac{w_k}{w_n}x_k^m\big(\mathbf p(x_k)\mathbf p(x_k)^\mathsf T,
+                 -\ell(y_k)\mathbf q(x_k)\mathbf q(x_k)^\mathsf T\big).
+$$
+对从 9370 至 $n$ 的猜测串 $a_k$，两项真实剩余矩阵各自在半正定序下不小于
+$$
+   \sum_{n&lt;k\le 10000} b_k U(k)
+   +\sum_{9370\le k\le n}(b_k-a_k)U(k).                          \tag{2}
+$$
+当前及之前的幂都已按真实前缀正确扣除，未决底数的平方大于一万。未来只保留一万以内的一次素数质量，省去的量对两项都是半正定。故若 (2) 的两项都严格正定，则这个分支在该行就算用精确的矩阵判决也无法删除。
+
+以 $a_k\ne b_k$ 的位置组成掩码，初始只有空历史。逐行各延伸两种，**仅把两项都已证正定的历史纳入下界**。每项用 256 位球计算，再分别向外圆整为 $2^{-90}$ 或 $2^{-128}$ 格整数区间。与 §2 相反，这里对区间盒中所有 $X$ 构造 $D\preceq2X$，取
+$$
+ D_{ii}=2L_{ii}-\sum_{j\ne i}(U_{ij}-L_{ij}),\qquad
+ D_{ij}=L_{ij}+U_{ij}\quad(i\ne j).
+$$
+仍由对角占优可证。验证 $D$ 的所有顺序主子式严格为正。三阶直接计算，六阶按 Bareiss 无换行消元，正枢轴依次给出这些主子式。全零掩码沿途一直保留。删去共同前缀不会合并两条不同的历史。
+
+    py -3.11 -B gvft-obstruction.py
+    py -3.11 -B gvft-obstruction6.py
+
+三阶程序及记录，六阶程序及记录都读取八根输出。这些程序与数据不反向用于八根和九根解码。
+
+
+附注：两份程序在八根盲判结束后读取其完整解码导出，以真标签构造事后必要性下界。八根导出由配套主程序按原命令生成，不参与八根或九根的解码输入。
+
+### gvft-obstruction.py
+
+```python
+&quot;&quot;&quot;Prove a lower bound on live histories for a specific pair of 3x3 tests.
+This is an AFTER-THE-FACT obstruction check. It reads certified prime labels.
+It is not a decoder and supplies no input to gvft-small.py or gvft-nine.py.
+&quot;&quot;&quot;
+import sys,json,hashlib,time
+from pathlib import Path
+from math import comb
+from operator import add
+D=Path(__file__).resolve().parent
+sys.path.insert(0,str(D/&#x27;num&#x27;/&#x27;dep&#x27;))
+from flint import arb as A, arb_poly as P, ctx
+if not __debug__:raise RuntimeError(&#x27;enable assertions&#x27;)
+ctx.prec=256;ctx.threads=1
+R,m,d,s=48,1123,170,1097
+start,stop,N=9370,9470,10000
+unit=2**90
+pairs=[(0,0),(0,1),(1,1),(0,2),(1,2),(2,2)]
+def poly(i):
+    return P([A(comb(d+i,d-j)*comb(d+s+i+j,j))/comb(d+i,d) for j in range(d+1)])
+def point(i):
+    h=A(i).log()
+    return (1-(h/R)**2,(h/R)**2*h/A(i).sqrt())
+def box(v):
+    t=v*unit
+    return (int(t.lower().floor().unique_fmpz()),int(t.upper().ceil().unique_fmpz()))
+def negate(v):
+    return tuple(-v[i^1] for i in range(len(v)))
+def pd(v,i):
+    a,b,c,d,e,f,g,h,j,k,l,u=v[i:i+12]
+    A=2*a-(d-c)-(h-g);D=2*e-(d-c)-(k-j);F=2*l-(h-g)-(k-j)
+    B=c+d;C=g+h;E=j+k
+    return A&gt;0 and A*D&gt;B*B and A*D*F+2*B*C*E-A*E*E-B*B*F-C*C*D&gt;0
+def run():
+    ps=json.loads((D/&#x27;gvft-eight.json&#x27;).read_text(encoding=&#x27;ascii&#x27;))[&#x27;primes&#x27;]
+    assert hashlib.sha256(&#x27;,&#x27;.join(map(str,ps)).encode(&#x27;ascii&#x27;)).hexdigest()==&#x27;d145bdb8e41ae6842f0d7e771cff9ca339c5faaf79285e553a5cf96685541850&#x27;
+    prime=set(ps)
+    polylist=[poly(i) for i in range(1,5)]
+    points={i:point(i) for i in range(start,N+1)}
+    print(&#x27;R m d s&#x27;,R,m,d,s,&#x27;start&#x27;,start,&#x27;suffix to&#x27;,N,flush=True)
+    live=[0]
+    for n in range(start,stop+1):
+        y,w=points[n];z=1/y;delta=1-z*points[n+1][0]
+        def contrib(k):
+            b,v=points[k]; x=z*b
+            a=(v/w)*x**m; h=-(1+(x-1)/delta)
+            p=[f(x-1) for f in polylist]
+            return [t*p[i+u]*p[j+u] for u,t in enumerate((a,a*h)) for i,j in pairs]
+        future=[A(0) for _ in range(12)]
+        for k in ps:
+            if k&gt;n:future=list(map(add,future,contrib(k)))
+        base=tuple(y for x in future for y in box(x))
+        moves=[]
+        for k in range(start,n+1):
+            v=tuple(y for x in contrib(k) for y in box(x))
+            moves.append(v if k in prime else negate(v))
+        cache={0:base}
+        def get(mask):
+            if mask not in cache:
+                j=mask.bit_length()-1
+                cache[mask]=tuple(map(add,get(mask^(1&lt;&lt;j)),moves[j]))
+            return cache[mask]
+        keep=[]
+        for t in live:
+            for mask in (t,t+(1&lt;&lt;(n-start))):
+                v=get(mask)
+                if pd(v,0) and pd(v,12):keep.append(mask)
+        live=keep
+        assert 0 in live
+        if n%5==0 or len(live)&gt;=25000:print(&#x27;n&#x27;,n,&#x27;certified histories&#x27;,len(live),flush=True)
+        if len(live)&gt;=25000:
+            print(&#x27;survival fingerprint&#x27;,hashlib.sha256(&#x27;,&#x27;.join(map(str,live)).encode(&#x27;ascii&#x27;)).hexdigest())
+            return
+    print(&#x27;target not reached&#x27;)
+if __name__==&#x27;__main__&#x27;:run()
+
+
+```
+
+### gvft-obstruction6.py
+
+```python
+&quot;&quot;&quot;Prove a lower bound on live histories for a specific pair of 6x6 tests.
+This is an AFTER-THE-FACT obstruction check. It reads certified prime labels.
+It is not a decoder and supplies no input to gvft-small.py or gvft-nine.py.
+&quot;&quot;&quot;
+import sys,json,hashlib,time
+from pathlib import Path
+from math import comb
+from operator import add
+D=Path(__file__).resolve().parent
+sys.path.insert(0,str(D/&#x27;num&#x27;/&#x27;dep&#x27;))
+from flint import arb as A, arb_poly as P, ctx
+if not __debug__:raise RuntimeError(&#x27;enable assertions&#x27;)
+ctx.prec=256;ctx.threads=1
+R,m,d,s=48,1123,170,1097
+start,stop,N=9370,9510,10000
+unit=2**128
+rank=6
+pairs=[(i,j) for j in range(rank) for i in range(j+1)]
+half=2*len(pairs)
+def poly(i):
+    return P([A(comb(d+i,d-j)*comb(d+s+i+j,j))/comb(d+i,d) for j in range(d+1)])
+def point(i):
+    h=A(i).log()
+    return (1-(h/R)**2,(h/R)**2*h/A(i).sqrt())
+def box(v):
+    t=v*unit
+    return (int(t.lower().floor().unique_fmpz()),int(t.upper().ceil().unique_fmpz()))
+def negate(v):
+    return tuple(-v[i^1] for i in range(len(v)))
+def pd(v,t):
+    z=[[0]*rank for _ in range(rank)]
+    for i,j in pairs:
+        l,h=v[t],v[t+1]
+        if i==j:z[i][j]+=2*l
+        else:
+            z[i][i]-=h-l;z[j][j]-=h-l
+            z[i][j]=l+h
+        t+=2
+    last=1
+    for k in range(rank):
+        p=z[k][k]
+        if p&lt;=0:return False
+        for i in range(k+1,rank):
+            for j in range(i,rank):
+                z[i][j]=(p*z[i][j]-z[k][i]*z[k][j])//last
+        last=p
+    return True
+def run():
+    ps=json.loads((D/&#x27;gvft-eight.json&#x27;).read_text(encoding=&#x27;ascii&#x27;))[&#x27;primes&#x27;]
+    assert hashlib.sha256(&#x27;,&#x27;.join(map(str,ps)).encode(&#x27;ascii&#x27;)).hexdigest()==&#x27;d145bdb8e41ae6842f0d7e771cff9ca339c5faaf79285e553a5cf96685541850&#x27;
+    prime=set(ps)
+    polylist=[poly(i) for i in range(1,rank+2)]
+    points={i:point(i) for i in range(start,N+1)}
+    print(&#x27;rank&#x27;,rank,&#x27;R m d s&#x27;,R,m,d,s,&#x27;start&#x27;,start,&#x27;suffix to&#x27;,N,flush=True)
+    live=[0]
+    for n in range(start,stop+1):
+        y,w=points[n];z=1/y;delta=1-z*points[n+1][0]
+        def contrib(k):
+            b,v=points[k]; x=z*b
+            a=(v/w)*x**m; h=-(1+(x-1)/delta)
+            p=[f(x-1) for f in polylist]
+            return [t*p[i+u]*p[j+u] for u,t in enumerate((a,a*h)) for i,j in pairs]
+        future=[A(0) for _ in range(half)]
+        for k in ps:
+            if k&gt;n:future=list(map(add,future,contrib(k)))
+        base=tuple(y for x in future for y in box(x))
+        moves=[]
+        for k in range(start,n+1):
+            v=tuple(y for x in contrib(k) for y in box(x))
+            moves.append(v if k in prime else negate(v))
+        cache={0:base}
+        def get(mask):
+            if mask not in cache:
+                j=mask.bit_length()-1
+                cache[mask]=tuple(map(add,get(mask^(1&lt;&lt;j)),moves[j]))
+            return cache[mask]
+        keep=[]
+        for t in live:
+            for mask in (t,t+(1&lt;&lt;(n-start))):
+                v=get(mask)
+                if pd(v,0) and pd(v,half):keep.append(mask)
+        live=keep
+        assert 0 in live
+        if n%5==0 or len(live)&gt;=25000:print(&#x27;n&#x27;,n,&#x27;certified histories&#x27;,len(live),flush=True)
+        if len(live)&gt;=25000:
+            print(&#x27;survival fingerprint&#x27;,hashlib.sha256(&#x27;,&#x27;.join(map(str,live)).encode(&#x27;ascii&#x27;)).hexdigest())
+            return
+    print(&#x27;target not reached&#x27;)
+if __name__==&#x27;__main__&#x27;:run()
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">只限制该固定核、三阶或六阶测试空间、逐行枚举与25000历史上限；不能据此排除其他核、约束、算法和资源下的七根认证。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">finite-certificates · goldbach · zeta-zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eight-nine-zero-unfiltered-prime-label-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eight-nine-zero-unfiltered-prime-label-decoding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-eleven-zero-prime-label-forward-matrix-decoding/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:36:57Z">2026-12-28T07:36:57Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>a82821508b563ce429087350c0e1baf74cf6f69904552cf0f3b866f22c8f1027</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

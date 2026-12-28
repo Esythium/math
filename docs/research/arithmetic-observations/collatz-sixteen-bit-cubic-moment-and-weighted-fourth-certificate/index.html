@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sixteen-Bit Cubic Moment and Weighted Fourth-Moment Certificate · Esythium</title>
+<meta name="description" content="Current 独立十六位有限核与加权四次估计给稳定性及真轨低窗必要指数 1.0764597374；采用相应二进、三进四次矩及投影输入时，首降时限 19/14 lg U、1.5 lg U 的计数指数分别可取 .93283092、.93151897。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sixteen-bit-cubic-moment-and-weighted-fourth-certificate/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sixteen-Bit Cubic Moment and Weighted Fourth-Moment Certificate</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T07:36:57Z">2026-12-28T07:36:57Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立十六位有限核与加权四次估计给稳定性及真轨低窗必要指数 1.0764597374；采用相应二进、三进四次矩及投影输入时，首降时限 19/14 lg U、1.5 lg U 的计数指数分别可取 .93283092、.93151897。</p>
+<h2>Assumptions</h2><p class="plain">沿用十五位解析引理，十六位新证书给二进三次矩数值；计数另外采用指定二进第20层、三进第22或25层四次矩以及所引投影。真轨必要条件以假想逃逸为前提。</p>
+<h2>Basis and argument</h2><p class="plain"># 十六位三次矩的加权四次估计与真轨计数
+
+本文给出独立的一组参数。沿用十五位稿及稳定性稿的解析引理，**所有二进三次矩的有限核验均由新的十六位证书完成**。不需要十五位数值结论，也不把两个长度的改进相乘。三进四次矩和二进四次矩分别在应用时注明来源。
+
+## 1　定义及核心结论
+
+$\lg=\log_2$，$\alpha=\lg 3$，$p=1/\alpha$。$T$ 是快捷 Collatz 映射，奇数取 $(3x+1)/2$，偶数取 $x/2$。令 $k_l(r)$ 为前 $l$ 步的奇步数，它只依赖 $r\bmod 2^l$。记
+$$
+ f_{l,a}(r)=a^{k_l(r)}(1-a)^{l-k_l(r)},\qquad
+ H(a)=-p\lg a-(1-p)\lg(1-a),\qquad \gamma(a)=p\lg(a/(1-a)).
+$$
+$\mathcal F$ 为未归一化、指数取负号的 Fourier 矩阵，$\ell^q$ 范数用总和。置
+$$
+ P_l(a)=\sup_{|\epsilon_r|\le1}\sum_{t\bmod 2^l}
+                        |\widehat{f_{l,a}\epsilon}(t)|^3 .
+$$
+
+取 $n=2^{16}$，$x=1507/2500=.6028$，$f_a=f_{16,a}$，$f=f_x$。写
+$$
+ \begin{gathered}
+ F=\mathcal F f,\quad A=\|F\|_3,\quad J(z)=z|z|,\quad
+ y=\mathcal F^{-1}J(F),\quad c^0_r=f(r)/y_r,\quad Z_0=\sum_r c^0_r,\quad c=c^0/Z_0,\\
+ K=\mathcal F\operatorname{diag}(c)\mathcal F^*,\qquad
+ \lambda_*=\frac n{AZ_0},\qquad
+ \lambda=\max_{\|z\|_{3/2}=1}\langle z,Kz\rangle .
+ \end{gathered}
+$$
+
+**命题 1。** $y$ 全部为正，$\lambda=\lambda_*$，$P_{16}(x)=A^3$，取等相位恰为公共相位乘以角色。所有
+$$
+       KJ(U)=\lambda&#x27; U,\qquad \|U\|_3=1,\qquad \lambda&#x27;\ge1.014
+                                                                   \tag{T1}
+$$
+的解均为 $F/A$ 的频率平移及公共相位倍。第 4 节将定量稳定性传给逐层的三次矩成本。
+
+与十五位稿 §1 相同，奇偶字与输入余类双射给 $F_0=1$，共轭对称给 $y$ 为实，正性由主证书直接核查。于是 $K$ 正定、循环、对角全为 1，且 $KJ(F/A)=\lambda_*F/A$，所以 $\lambda\ge\lambda_*$。令 $P$ 把第 0 项置零，$g=PKe_0$。本次主证书得到
+$$
+ \begin{gathered}
+ 1.0209875&lt;\lambda_*\le1.0209876,\qquad G=\|g\|_3\le.29615,\\
+ Y=\|PF\|_3\le.34202,\qquad I=\|PF-g\|_3\le.05673 .
+ \end{gathered}                                                    \tag{T2}
+$$
+
+## 2　带正权的四次矩
+
+下标在 $\mathbb Z/n$ 上，卷积按总和。以下引理允许在稳定性稿 (S15) 的两种配对之间加入逐坐标正权，减小过大的单坐标代价。
+
+**引理。** 给定非负向量 $h$、正向量 $u$、$\mu_0&gt;0$ 及 $k\ge0$，令
+$$
+ b_i=h_i u_i,\quad L_s=(b*b)_s/n,\quad
+ \theta_s=(1-\mu_0/L_s)_+,\quad C_i=n^{-1}\sum_s\theta_s b_{s-i}^2 .
+$$
+$L_s=0$ 时取 $\theta_s=0$。则对任何复向量 $a$，
+$$
+ \|n^{-1/2}\mathcal F(\sqrt h\,a)\|_4^4
+ \le\max_i\frac{(2\mu_0+k+C_i)^2}{4(\mu_0+k)u_i^2}\,\|a\|_2^4.
+                                                                   \tag{T3}
+$$
+
+**证明。** 置 $A_i=|a_i|^2/u_i$，$S=\sum_i A_i$。由 Parseval，左边为
+$$
+ n^{-1}\sum_s\left|\sum_i \sqrt{h_i h_{s-i}}a_i a_{s-i}\right|^2.
+$$
+乘权 $1-\theta_s$ 的部分，用 Cauchy 及 $(1-\theta_s)L_s\le\mu_0$，共至多 $\mu_0 S^2$。乘权 $\theta_s$ 的部分，用
+$$
+ \sum_i\sqrt{b_i b_{s-i}A_i A_{s-i}}\le\sum_i b_{s-i} A_i,\qquad
+ \left(\sum_i b_{s-i} A_i\right)^2\le S\sum_i b_{s-i}^2 A_i .
+$$
+第一个不等式是交换 $i,s-i$ 后用算术几何平均。两部分之和至多
+$$
+ S\left(\mu_0 S+\sum_i C_i A_i\right)
+ \le \frac{[\sum_i(2\mu_0+k+C_i)A_i]^2}{4(\mu_0+k)} .
+$$
+末式清分母后的差是 $(\sum_i C_iA_i-kS)^2$。利用 $\sum_i u_i A_i=\|a\|_2^2$ 即得。
+
+本次取
+$$
+ h_i=(nc_i-1)_+^{3/2},\qquad \mu_0=.234342,\qquad k=.008275 .
+$$
+主证书的 propose 函数从全 1 向量开始，用浮点运算做六轮选择。每轮用当前 $u$ 计算 $L$，用 $.805\max L$ 代替 $\mu_0$ 计算 $C$，用 $k&#x27;=\sum C_i h_i/\sum h_i$ 及 $\mu&#x27;=.805\max L$ 更新 $u_i=(2\mu&#x27;+k&#x27;+C_i)/(2\mu&#x27;+k&#x27;+\max C)$。最后舍入至 $10^{-9}$ 的整数倍。
+
+此后只保留这份有理向量，直接检查 $0&lt;u_i\le1$，用上面固定的 $\mu_0,k$ 重算 (T3)。用 $c$ 上端算非负 $h,b$ 的上端，由 $L\mapsto(1-\mu_0/L)_+$ 的单调性，按顺序对 $L,\theta,C$ 求上界。两次卷积分别用 $b,b$ 及 $\theta$ 与反序 $b^2$。主证书的 weighted 函数得 (T3) 的系数至多
+$$
+                         .298704401465317&lt;.6686^3 .
+$$
+浮点只产生候选，核验对舍入方式和迭代收敛性都无要求。
+
+将 (T3) 用于十五位稿 (C8) 的三线插值。令 $d_i=(nc_i-1)_+$，在右边界 $d_i^{3z/4}$ 为 $\sqrt{h_i}$ 乘单位相位，故 $n^{-1/2}\mathcal F\operatorname{diag}(d_i^{3z/4})$ 的 $2\to4$ 范数至多 $.6686^{3/4}$。左边界 $2\to2$ 范数至多 1。在 $z=2/3$ 得到 $2\to3$ 范数至多 $\sqrt{.6686}$，从而
+$$
+               \langle v,(K-\mathrm{Id})v\rangle\le .6686\|v\|_{3/2}^2 .
+                                                                   \tag{T4}
+$$
+
+## 3　中间区间和大坐标分支
+
+先对全局极值作一次证明，再将结论用于 (T1) 的全部解。全局极值满足 (T1) 且 $\lambda&#x27;=\lambda$，见十五位稿 (C6)。平移、转相位后设 $t=U_0=\max|U_i|$，$s=(1-t^3)^{1/3}$。因 $\|J(U)\|_2^2\le t$，由 (T4) 得 $t\ge1.014-.6686=.3454$。
+
+对下表两段，置 $Q=P(K-\tau\,\mathrm{Id})P$。第一行有 $\langle v,Qv\rangle\le N\|v\|_{3/2}^2$ 来自 (T4)。第二行先在全局极值情形用 (T1) 的第 0 坐标得
+$$
+ \lambda\le t+G s^2/t\le t+.29615(1/t-2t^2/3)&lt;1.1 .
+$$
+中间用 $(1-t^3)^{2/3}\le1-2t^3/3$，末式的中间函数凸，在 $.51,.889$ 两端均小于 $1.1$。故第二行的二次型界也成立。稍后对一般驻点重复证明时，已知 $\lambda=\lambda_*&lt;1.1$，第二行直接用全局界。
+
+|范围|$\tau$|$N$|$D$|$B$|$\epsilon$|$\Re\langle w,g\rangle$ 上界|$M_0$|迭代数|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|$[.3454,.51]$|$1$|$.6686$|$3.780$|$1.33788$|$.00004$|$.29214$|$2.4424$|7|
+|$[.51,.889]$|$0$|$1.1$|$5.700$|$2.20631$|$.00272$|$.29177$|$3.8831$|6|
+
+从 $g$ 的整数中心开始，按十五位稿 §6 逐轮取当前中心的单位方向 $y&#x27;$，置 $w=J(y&#x27;)$，再取 $Qw+Dg$ 的中心。仅检验末轮的 $y&#x27;,w$，所得 $\|Qw+Dg-By&#x27;\|_3$ 上界分别为 $.000035593898875$ 与 $.002716392412377$。两行有 $B\ge2N$ 且 $B+D\Re\langle w,g\rangle+5\epsilon\le M_0$，因此十五位稿 (C9)–(C12) 给
+$$
+ \lambda&#x27;(1-2t^3)+t^4+2Dt(\lambda&#x27;-t)s^2
+                   \le M_0s^4+\tau t s^3 .
+$$
+主证书的 stronger 函数按 $10^{-5}$ 子段核验 $2Dts^2&gt;1$ 及上式在 $\lambda&#x27;=1.014$ 时的严格反向不等式。具体取 $t\in[j/T,(j+1)/T]$，$T=10^5$，以 $\lfloor(T^3-(j+1)^3)^{1/3}\rfloor/T$ 及 $(1+\lfloor(T^3-j^3)^{1/3}\rfloor)/T$ 夹住 $s$，左边各项向下、右边各项向上取。左边关于 $\lambda&#x27;$ 严格递增，故两行都被排除。
+
+最后 $t&gt;.889$，$s(.889)&lt;.668$，$s+tY$ 递减。十五位稿 (C14) 对 $U/t$ 和 $F$ 的比较若二者不同，给
+$$
+                      \lambda&#x27;\le(\lambda+IG)(s+tY).
+$$
+全局极值时除以 $\lambda&gt;1$，用 $(1+.05673\cdot.29615)(.668+.889\cdot.34202)&lt;1$ 得矛盾，所以 $\lambda=\lambda_*$。再重复上述论证至此，一般解有
+$$
+ \lambda&#x27;\le(1.0209876+.05673\cdot.29615)(.668+.889\cdot.34202)&lt;1.014 ,
+$$
+亦矛盾。这就证明 (T1) 的分类。由十五位稿 (C5) 的 Cauchy 取等条件，$P_{16}(x)=A^3$，取等向量即为角色的单位相位倍，命题 1 得证。
+
+## 4　二阶项与新的行权
+
+令
+$$
+ D_a=\sum_r f_a(r)^2/c_r,\qquad \mu_a(r)=\frac{f_a(r)^2}{c_rD_a},
+ \quad\mu=\mu_x,\quad b=\sqrt{\mu_a/\mu},\quad
+ \mathcal T Z=\mathcal F(fZ)/A .
+$$
+命题 1 给出稳定性稿 (S1)，即 $\|\mathcal T\|_{L^2(\mu)\to\ell^3}=1$，$\mathcal T\mathcal T^*=K/\lambda_*$。对 $\|Z\|_{L^2(\mu)}=1$ 设
+$$
+ r(Z)^2=1-\max_j|\langle Z,\chi_j\rangle_\mu|^2,\qquad
+                  \chi_j(u)=\exp(2\pi i ju/n).
+$$
+稳定性稿 (S3) 说明非角色驻点有 $\lambda_* \|\mathcal T Z\|_3^2&lt;1.014$。这里及下文称角色时包含其公共相位倍。因此在这些驻点上
+$$
+ 1-\|\mathcal T Z\|_3^3&gt;1-(1.014/1.0209875)^{3/2}&gt;.01012 .
+$$
+
+**局部二阶项。** 置 $v=F/A$，$D=\operatorname{diag}(\sqrt{|v_i|})$，
+$\mathcal B=D(K/\lambda_*-vv^*)D$。主证书的 gram 函数按稳定性稿 §8.2 证明
+$$
+                         \|\mathcal B\|_{2\to2}&lt;.256 .              \tag{T5}
+$$
+具体取按整数近似模长排序的前 48 个频率为 $I$，其余为 $J$。验证 $\|v_J\|_3&lt;t_0=.2061$，所以 $\mathcal B$ 的 $J,J$ 块至多 $t_0\mathrm{Id}$，由 $\mathcal T$ 在常数正交补上的范数及 Hölder 即得。对 $I,I$ 和 $I,J$ 块，用 $Q=2^{88}$ 近似 $v_i,K_{i0}/\lambda_*$，再用分母 $2^{30}$ 取矩阵近似 $H_0,C_0$，前者只用上三角并补共轭，复元素误差至多 $3/2^{30}$。误差控制与稳定性稿 §8.2 相同。取 $q=.2557$，验证
+$$
+             (q-t_0)(q\mathrm{Id}-H_0)-C_0 C_0^*\succ0 .
+$$
+实化整数矩阵的 96 个顺序主子式全为正，最终行列式位长 7639。用 Schur 补再加上原矩阵误差 $3\sqrt{2\cdot48\cdot65536}/2^{30}&lt;.0003$，得到 (T5)。
+
+**改变行权。** 当 $0&lt;R\le.1295$，置
+$$
+ \sigma=.732-R,\quad d=\sigma R^2,\quad
+              0&lt;\kappa\le\sigma(1+\sqrt{1-R^2})/2 .
+$$
+稳定性稿 §8.3 用 (T5) 估计三次函数在角色处展开的二阶项，给出 $1-\|\mathcal T Z\|_3^3\ge(.732-r)r^2$，$r=r(Z)$。若 $r\ge R$，在该闭集上取极大，边界和内部驻点分别给损失至少 $d$ 和超过 $.01012&gt;d$。令期望按 $\mu$，写
+$$
+ e=1-\kappa\mathbb E(b-1)^2,\quad L=e+1/2,\quad
+ w=\frac{2[(L-\kappa)b+\kappa]}{3b^2}.
+$$
+若 $e&gt;0,\ L&gt;\kappa,\ (1-d)^2\mathbb E w^{-2}\le1$，按稳定性稿定理 2 及 §8.3 得
+$$
+ \|\mathcal F(f_a X)\|_3^3
+ \le e(\lambda_*D_a)^{3/2}\sum_r\pi_r|X_r|^3,\qquad
+                  \pi_r=\mu(r) w_r b_r^3/e .                      \tag{T6}
+$$
+这里 $\pi$ 为概率。用主证书算出的 17 个整数 $W_j$ 满足
+$$
+ W_j-1\le 10^{15}\lambda_*\sum_{r:k_{16}(r)=j}1/c_r\le W_j .
+$$
+置
+$$
+ M(a)=10^{-15}\sum_{j=0}^{16} W_j a^{2j}(1-a)^{32-2j},\qquad
+ C_{\mathrm s}(a)=H(a)-\frac13+\frac{\lg M(a)}{32}+\frac{\lg e}{48}.
+$$
+于是 $\lambda_*D_a\le M(a)$。模 $2^{l+16}$ 的输入写成 $r+2^{16}v$ 后，高位依 $v\mapsto T^{16}r+3^{k_{16}(r)}v$ 作可逆仿射变换。逐行求和得到
+$$
+                     P_{l+16}(a)\le e\,M(a)^{3/2}P_l(a).
+$$
+如十五位稿 (C2)，长 $l$、同奇重 $k$ 的任意字集 $\mathcal W$，令
+$$
+ B(w)=\sum_{i=0}^{l-1}2^i w_i3^{\sum_{j&gt;i} w_j},\qquad
+ Z(t)=\sum_{w\in\mathcal W}\exp(2\pi i tB(w)).
+$$
+将 $B(w)\equiv-3^kr\bmod 2^l$ 代入任意相位上界，除以单字权并对平移积分，即得对任意 $\xi\in\mathbb R$
+$$
+ (2^{-l}\sum_{j\bmod 2^l}|Z(\xi+j/2^l)|^3)^{1/3},\qquad
+ \|Z\|_{L^3([0,1])}\ \ll_a 2^{C_{\mathrm s}(a)l-\gamma(a)(\alpha k-l)}.
+                                                                   \tag{T7}
+$$
+缩放中每 16 位的三次和乘因子 $e$，三次根成本故增加 $(\lg e)/48$。
+
+## 5　数值与计数
+
+有理区间程序直接用 $W_j$ 的双侧界计算 $\mu,\mu_a$ 的奇重边缘分布、仅依奇重的 $b$ 及所有标量，并逐行验证 (T6) 的条件。
+
+|用途|偏置|$R$|$\kappa$|$(1-d)^2\mathbb E w^{-2}$ 上界|$C_{\mathrm s}$ 上界|
+|---|---:|---:|---:|---:|---:|
+|真轨|$.614$|$.10874$|$.6214$|$.999998596$|$.619336186688298$|
+|真轨及短时限|$.61604$|$.12775$|$.60177$|$.999997127$|$.619314075111757$|
+|22 层 $a$|$.60803$|$.05166$|$.67988$|$.999998820$|$.619647364637051$|
+|22 层 $b$|$.61704$|$.1295$|$.54753$|$.999999633$|$.619337841283766$|
+|25 层 $a$|$.60833$|$.05458$|$.67691$|$.999998519$|$.619623227540958$|
+|25 层 $b$|$.61694$|$.1295$|$.55363$|$.999999790$|$.619334472599744$|
+
+**真轨持续低窗。** 取第二行，令 $\rho=\tfrac32 C_{\mathrm s}(.61604)$。得到
+$$
+ .928971112667635&lt;\rho&lt;.928971112667636,\qquad
+       1.076459737406040&lt;1/\rho&lt;1.076459737406041.
+$$
+由循环分组 §2，对任一假想逃逸真轨和任一 $\omega(X)\to\infty$，随后连续 $\lceil\omega(X)\lg X\rceil$ 步均不超过 $X$ 的起始日期有至多 $X^{\rho+o(1)}$ 个。由十五位稿 §7 的窗内分配论证得
+$$
+ \liminf_{N\to\infty}\frac{\lg\max_{0\le i\le N}T^i y}{\lg N}
+                         \ge 1/\rho&gt;1.0764597374060 ,
+$$
+且任意足够长的 $N$ 日窗中有固定正比例的真值超过 $N^{1.0764597374}$。这里 $y$ 是逃逸轨道起值。只取第一行也有 $1/\rho&gt;1.07642130557$。
+
+**无峰值上限的首次下降。** 对 $U/2&lt;y\le U$，记 $\tau_{U/2}(y)$ 为首次降至 $U/2$ 或以下的时刻。取三进第 22、25 层的参数 $u=1.001249,1.0006823580631$，置 $z_0=81/128$，
+$$
+ t_0=H(z_0)-1/4+(p/4)\lg u,\qquad v_0=\gamma(z_0)-(p/4)\lg u .
+$$
+对首次下降稿 §7的两段配对，取该稿二进第 20 层的 $H_D,\gamma_D$，并令 $\eta=(t_0-H_D)/(1+4(v_0-\gamma_D))$。取本节第二行，有
+$$
+ R_{19}=\frac{16(H_D+\eta)-20\eta(\gamma_D-\gamma(.61604))
+                         +3C_{\mathrm s}(.61604)}{14}.
+$$
+按层数依次有 $R_{19}&lt;.932963817053608,\ .932830911500569$。这里 $0&lt;\gamma_D-\gamma(.61604)&lt;1/4$，原有终点费用的削减可用。
+
+对间距加强稿 §4，取上表相应层的 $a,b$，置
+$$
+ \begin{gathered}
+ \rho=\tfrac32 C_{\mathrm s}(a),\quad
+ X=C_{\mathrm s}(b)+\rho/3,\quad Y=t_0+\rho/4,\\
+ A_0=\rho/3+\gamma(a)-\gamma(b),\qquad B_0=v_0-\gamma(a)+(1-\rho)/4,\\
+ d_*=(Y-X)/(A_0+B_0),\qquad R_*=X+A_0d_* .
+ \end{gathered}
+$$
+两组均有 $0&lt;d_*&lt;.01$、$A_0&gt;B_0&gt;0$、$v_0&gt;\gamma(a)$、$R_*&gt;\rho$、$\gamma(a)&lt;2/3$ 及 $C_{\mathrm s}(a)+\gamma(a)&gt;1$。这些条件也保证原有极低奇重的 Parseval 补救可用。第 22 层给 $R_*&lt;.931611247736019$，第 25 层给
+$$
+ \begin{aligned}
+ .929434841311436&amp;&lt;\rho&lt;.929434841311437,\qquad\gamma(a)&lt;.400777,\\
+ .008572964562649&amp;&lt;d_*&lt;.008572964562650,\\
+ .931518963368292&amp;&lt;R_*&lt;.931518963368293 .
+ \end{aligned}
+$$
+因此保留严格余量后，沿用相应稿件的频率投影论证，得到
+$$
+ \#\{y\in\mathbb Z:U/2&lt;y\le U,\ \tau_{U/2}(y)&gt;\lfloor c\lg U\rfloor\}
+ \ll
+ \begin{cases}
+ U^{.93283092},&amp; c=19/14,\\
+ U^{.93151897},&amp; c=3/2 .
+ \end{cases}
+$$
+第二行还用到所引稿的高维子空间定理及选组论证。两个上界都是渐近的，允许期间任意高度的峰值。没有给出最早生效的 $U$，也没有排除单条逃逸轨道。
+
+## 6　核验
+
+用 Python 3.11，第一条命令重新核验 65536 点的有限证书并核对全部 17 个整数的上下端，再计算数值。第二条直接采用列出的 17 个整数界及已证的稳定性常数复算标量。
+
+    python -I -B rtfd-sixteen-cost.py --prove
+    python -I -B rtfd-sixteen-cost.py
+
+主证书的复数用分母 $2^{240}$ 的中心和统一误差圆盘。单位根、变换、归一化、核乘法和三次范数按十五位稿 §6 的误差规则。四次估计中两组卷积输出均除以 $n$，并取实部上端。$W_j$ 逐项按小数点后 26 位向两侧舍入，再按奇重求和乘 $10^{15}$，上、下端分别向外取整，逐个验证差为 1。对数取 72 位有向平方取位，平方根以分母 $2^{110}$ 双向包围。两条命令均不重算另引的二、三进四次矩。
+
+### rtfd-sixteen.py
+
+```python
+&quot;&quot;&quot;A certificate of the phase-uniform dyadic cubic inequality.
+
+Run with Python 3.11+: python -I -B rtfd-sixteen.py
+Integer checks. Floating values are used only to propose positive weights.
+Complex vectors (a,b,e) enclose the true coordinates in discs of radius
+e/R about (a[j]+i*b[j])/R.  R = 2**P.
+&quot;&quot;&quot;
+from math import isqrt
+assert __debug__
+m=16
+n=1&lt;&lt;m
+P=240
+R=1&lt;&lt;P
+
+def up(a,b=R):
+    assert b&gt;0
+    return -((-a)//b)
+
+def icbrt(v):
+    assert v&gt;=0
+    if not v:return 0
+    t=1&lt;&lt;up(v.bit_length(),3)
+    while True:
+        s=(2*t+v//(t*t))//3
+        if s&gt;=t:
+            assert t**3&lt;=v&lt;(t+1)**3
+            return t
+        t=s
+
+def floor_sqrt(x):return isqrt(x*R)
+
+def roots():
+    # Leading root starts at angle pi/2, then successive halvings.
+    l=h=0
+    for i in range(3,m+1):
+        a,b=floor_sqrt((R-h)//2),1+floor_sqrt(up(R-l,2))
+        l,h=floor_sqrt((R+l)//2),1+floor_sqrt(up(R+h,2))
+    e=b-a+h-l
+    re,im=[R],[0]
+    for j in range(1,n//2):
+        x,y=re[-1],im[-1]
+        re.append((x*l+y*a)&gt;&gt;P)
+        im.append((y*l-x*a)&gt;&gt;P)
+    assert max(abs(x)+abs(y) for x,y in zip(re,im))&lt;=2*R
+    # At each multiplication: rotate the old error, pay 2e and rounding.
+    return re,im,(2*e+2)*(n//2)
+
+W0,W1,Eroot=roots()
+rev=[0]
+for i in range(m):rev=[2*x for x in rev]+[2*x+1 for x in rev]
+
+def fft(X,inv=False):
+    a,b,e=X
+    A=[a[j] for j in rev]
+    B=[b[j] for j in rev]
+    root=W0
+    imag=[-v for v in W1] if inv else W1
+    # Each true intermediate is a sum of distinct rotated inputs.
+    L=sum(map(abs,A))+sum(map(abs,B))+n*e
+    for j in range(m):
+        d=1&lt;&lt;j
+        step=n//(2*d)
+        for k in range(0,n,2*d):
+            for t,r in zip(range(k,k+d),range(0,n//2,step)):
+                u=t+d
+                x,y=A[t],B[t]
+                v,w=A[u],B[u]
+                c,g=root[r],imag[r]
+                s=(c*v-g*w)&gt;&gt;P
+                h=(g*v+c*w)&gt;&gt;P
+                A[t],B[t],A[u],B[u]=x+s,y+h,x-s,y-h
+        e=2*e+up(Eroot*(L+e))+2
+    if inv:
+        A=[v&gt;&gt;m for v in A]
+        B=[v&gt;&gt;m for v in B]
+        e=up(e,n)+2
+    return A,B,e
+
+def real(A,e=0):return A,[0]*n,e
+def above(X):
+    a,b,e=X
+    return max(map(abs,a))+max(map(abs,b))+e
+def diff(X,Y):
+    a,b,e=X
+    c,d,f=Y
+    return [x-y for x,y in zip(a,c)],[x-y for x,y in zip(b,d)],e+f
+def off(X):
+    a,b,e=X
+    return [0]+a[1:],[0]+b[1:],e
+def norm3(X):
+    a,b,e=X
+    h=[isqrt(x*x+y*y) for x,y in zip(a,b)]
+    return (icbrt(sum(max(0,t-e)**3 for t in h)),
+            1+icbrt(sum((t+e+1)**3 for t in h)))
+def J(X):
+    a,b,e=X
+    h=[isqrt(x*x+y*y) for x,y in zip(a,b)]
+    L=max(h)+1
+    # |x*|x|-y*|y|| &lt;= (|x|+|y|)|x-y|.  The square root is also floored.
+    err=up((2*L+e)*e+L)+2
+    return ([(v*t)&gt;&gt;P for v,t in zip(a,h)],
+            [(v*t)&gt;&gt;P for v,t in zip(b,h)],err)
+def scale(X,p,q=1):
+    a,b,e=X
+    return [x*p//q for x in a],[x*p//q for x in b],up(e*abs(p),q)+2
+def re_dot_upper(X,Y):
+    a,b,e=X
+    c,d,f=Y
+    h=sum(x*y+z*w for x,z,y,w in zip(a,b,c,d))
+    return up(h+n*(above(X)*f+above(Y)*e))
+def check(tag,v,num,den=1):
+    assert v*den&lt;=num*R, (tag,v*den-num*R)
+    print(tag,&#x27;&lt;=&#x27;,up(v*10**15),&#x27;/ 10^15&#x27;)
+
+def odd_weights():
+    k=[]
+    for r in range(n):
+        y=r
+        h=0
+        for _ in range(m):
+            u=y&amp;1
+            h+=u
+            y=(y+(2*y+1)*u)//2
+        k.append(h)
+    return k
+
+orders=odd_weights()
+prob=[(R*1507**k*993**(m-k))//2500**m for k in range(m+1)]
+f=[prob[k] for k in orders]
+F=fft(real(f,1))
+y=fft(J(F),True)
+a,b,e=y
+assert min(a)&gt;e and max(map(abs,b))&lt;=e
+low=[x*R//(v+e) for x,v in zip(f,a)]
+high=[up((x+1)*R,v-e) for x,v in zip(f,a)]
+lo,hi=sum(low),sum(high)
+assert lo&gt;0
+c=[x*R//hi for x in low]
+cmax=[up(x*R,lo) for x in high]
+ec=max(v-u for u,v in zip(c,cmax))
+assert min(c)&gt;0 and sum(c)&lt;=R&lt;=sum(cmax)
+Fmin,Fmax=norm3(F)
+Lmin=n*R**3//(Fmax*hi)
+Lmax=up(n*R**3,Fmin*lo)
+assert Lmin*10000000&gt;10209875*R
+check(&#x27;lambda*&#x27;,Lmax,10209876,10000000)
+g=off(fft(real(c,ec)))
+check(&#x27;G&#x27;,norm3(g)[1],29615,100000)
+check(&#x27;Y&#x27;,norm3(off(F))[1],34202,100000)
+check(&#x27;J0&#x27;,norm3(diff(off(F),g))[1],5673,100000)
+
+def convolve(a,b):
+    x=fft(real(a))
+    y=x if a is b else fft(real(b))
+    ar,ai,er=x
+    br,bi,es=y
+    u=[(j*k-l*t)//R for j,l,k,t in zip(ar,ai,br,bi)]
+    v=[(j*t+l*k)//R for j,l,k,t in zip(ar,ai,br,bi)]
+    e=up(above(x)*es+above(y)*er)+2
+    h,z,err=fft((u,v,e),True)
+    assert max(map(abs,z))&lt;=err
+    return [up(t+err,n) for t in h]
+
+def propose(h):
+    # This entire function only selects one integer vector.
+    W=[complex(x/R,y/R) for x,y in zip(W0,W1)]
+    def transform(X,inverse=False):
+        A=[X[j] for j in rev]
+        roots=[x.conjugate() for x in W] if inverse else W
+        for j in range(m):
+            d=1&lt;&lt;j
+            step=n//(2*d)
+            for k in range(0,n,2*d):
+                for t,r in zip(range(k,k+d),range(0,n//2,step)):
+                    x=A[t]
+                    y=A[t+d]*roots[r]
+                    A[t]=x+y
+                    A[t+d]=x-y
+        return A
+    def conv(x,y):
+        a=transform(x)
+        b=a if x is y else transform(y)
+        return [v.real/(n*n) for v in transform([r*s for r,s in zip(a,b)],True)]
+    u=[1.0]*n
+    p=[x/R for x in h]
+    for _ in range(6):
+        b=[x*y for x,y in zip(p,u)]
+        H=conv(b,b)
+        mu=.805*max(H)
+        th=[1-mu/x if x&gt;mu else 0.0 for x in H]
+        C=conv(th,[b[-j]*b[-j] for j in range(n)])
+        k=sum(x*y for x,y in zip(C,p))/sum(p)
+        M=2*mu+k+max(C)
+        u=[(2*mu+k+y)/M for y in C]
+    return [round(x*10**9) for x in u]
+
+def weighted():
+    h=[isqrt(max(0,n*x-R)**3//R)+1 for x in cmax]
+    u=propose(h)
+    Q=10**9
+    assert min(u)&gt;0 and max(u)&lt;=Q
+    b=[up(v*w,Q) for v,w in zip(h,u)]
+    H=convolve(b,b)
+    # Exact rational choices of mu and k.
+    mu=234342
+    k=8275
+    z=10**6
+    theta=[max(0,R-(mu*R*R)//(z*t)) if t&gt;0 else 0 for t in H]
+    C=convolve(theta,[up(b[-i]*b[-i]) for i in range(n)])
+    M=max(up(((2*mu+k)*R+z*r)**2*Q*Q,4*z*(mu+k)*R*t*t)
+          for r,t in zip(C,u))
+    check(&#x27;quartic bound cubed&#x27;,M,6686**3,10000**3)
+
+weighted()
+print(&#x27;quartic PASS&#x27;,flush=True)
+
+def project(X):
+    # F diag(c) F^* X = F diag(nc) F^{-1} X
+    W=fft(X,True)
+    a,b,e=W
+    v=up(n*((max(c)+ec)*e+above(W)*ec))+2
+    return off(fft(([(n*t*x)&gt;&gt;P for t,x in zip(c,a)],
+                    [(n*t*x)&gt;&gt;P for t,x in zip(c,b)],v)))
+def unit_centre(X):
+    # A dyadic direction (centres only), renormalised to norm 1 exactly
+    # in the mathematical proof, and enclosed here.
+    a,b,_=X
+    h=icbrt(sum(isqrt(v*v+w*w)**3 for v,w in zip(a,b)))
+    h1=1+icbrt(sum((isqrt(v*v+w*w)+1)**3 for v,w in zip(a,b)))
+    assert h&gt;0 and a[0]==b[0]==0
+    return ([v*R//h for v in a],[v*R//h for v in b],
+            up(R*(h1-h),h)+2)
+
+def witness(tau,D,B,eps,dot,M,it):
+    # tau integral, D/1000, B/10^5, eps/10^5, dot/10^5, M/10^4.
+    X=g
+    for i in range(it):
+        y=unit_centre(X)
+        w=J(y)
+        X=diff(diff(project(w),scale(w,tau)),scale(g,-D,1000))
+    residual=norm3(diff(X,scale(y,B,100000)))[1]
+    check(&#x27;residual&#x27;,residual,eps,100000)
+    check(&#x27;real inner product&#x27;,re_dot_upper(w,g),dot,100000)
+    assert 1000*B+D*dot+5000*eps&lt;=10000*M
+    assert B&gt;=2*(66860 if tau else 110000)
+witness(1,3780,133788,4,29214,24424,7)
+witness(0,5700,220631,272,29177,38831,6)
+print(&#x27;witness PASS&#x27;,flush=True)
+
+from operator import mul
+from fractions import Fraction as Q
+def stronger():
+    # Main proof (C13), here for stationary values lambda&#x27; &gt;= 1.014.
+    A=Q(101400,100000)
+    assert Q(&#x27;.3454&#x27;)+Q(&#x27;.6686&#x27;)==A
+    for j in range(34540,88900):
+        k=j+1
+        a=icbrt(100000**3-k**3)
+        b=1+icbrt(100000**3-j**3)
+        if j&lt;51000:tau,D,M=1,3780,24424
+        else:tau,D,M=0,5700,38831
+        T=100000
+        assert 2*D*j*a*a&gt;1000*T**3
+        diff=10000*101400*(T**3-2*k**3)+10000*j**4
+        diff+=20*D*j*(101400-k)*a*a-M*b**4-10000*tau*k*b**3
+        assert diff&gt;0,(j,diff)
+    assert (Q(&#x27;1.0209876&#x27;)+Q(&#x27;.29615&#x27;)*Q(&#x27;.05673&#x27;))*(Q(&#x27;.668&#x27;)+Q(&#x27;.889&#x27;)*Q(&#x27;.34202&#x27;))&lt;A
+    assert (A/Q(&#x27;1.0209875&#x27;))**3 &lt; Q(&#x27;.98988&#x27;)**2
+    assert Q(&#x27;.668&#x27;)**3&gt;1-Q(&#x27;.889&#x27;)**3
+    assert (1-3*Q(&#x27;.256&#x27;))&lt;=Q(1,4)
+    assert 1-3*Q(&#x27;.256&#x27;)+Q(1,2)==Q(&#x27;.732&#x27;)
+stronger()
+
+def pd(M):
+    # Exact fraction-free symmetric elimination.
+    n=len(M)
+    prev=1
+    for k in range(n):
+        p=M[k][k]
+        assert p&gt;0, (&#x27;nonpositive leading minor&#x27;,k)
+        for i in range(k+1,n):
+            for j in range(i,n):
+                h=M[i][j]*p-M[k][i]*M[k][j]
+                q,r=divmod(h,prev)
+                assert r==0
+                M[i][j]=q
+        prev=p
+    print(&#x27;positive leading minors:&#x27;,n,&#x27;last bits:&#x27;,prev.bit_length())
+
+def gram(lib):
+    n,R,F,Fmin,Fmax,Lmin,Lmax,g=(lib[k] for k in (
+        &#x27;n&#x27;,&#x27;R&#x27;,&#x27;F&#x27;,&#x27;Fmin&#x27;,&#x27;Fmax&#x27;,&#x27;Lmin&#x27;,&#x27;Lmax&#x27;,&#x27;g&#x27;))
+    Q=1&lt;&lt;88
+    P=1&lt;&lt;30
+    h=48
+    z=10000
+    lam,t=2557,2061
+    assert 50*P&lt;isqrt(Q) and 2*h*n*9*10**12&lt;300**2*P**2
+    def scale(X,lo,hi):
+        x,y,e=X
+        assert 0&lt;lo&lt;=hi
+        M=max(max(map(abs,x)),max(map(abs,y)))
+        assert Q*(M*(hi-lo)+e*hi)&lt;lo*lo
+        return [v*Q//lo for v in x],[v*Q//lo for v in y]
+    a,b=scale(F,Fmin,Fmax)
+    c,d=scale(([R]+g[0][1:],g[1],g[2]),Lmin,Lmax)
+    r=[isqrt(x*x+y*y) for x,y in zip(a,b)]
+    ids=sorted(range(n),key=lambda i:-r[i])
+    head,tail=ids[:h],ids[h:]
+    assert sum((r[i]+4)**3 for i in tail)*z**3 &lt; (Q*t)**3
+    w=[isqrt(v*Q) for v in r]
+    den=(Q**4)//P
+    def row(i,J):
+        v=w[i]
+        x,y=a[i],b[i]
+        u=[v*w[j]*(Q*c[i-j]-x*a[j]-y*b[j])//den for j in J]
+        v0=[v*w[j]*(Q*d[i-j]-y*a[j]+x*b[j])//den for j in J]
+        return u,v0
+    H=[row(i,head) for i in head]
+    C=[row(i,tail) for i in head]
+    def dot(x,y):return sum(map(mul,x,y))
+    M=[[0]*(2*h) for _ in range(2*h)]
+
+    for i,(u,v) in enumerate(C):
+        x,y=H[i]
+        for j in range(i,h):
+            r0,r1=C[j]
+            re=(lam-t)*P*(int(i==j)*lam*P-z*x[j])-z*z*(dot(u,r0)+dot(v,r1))
+            im=0 if i==j else -(lam-t)*P*z*y[j]-z*z*(dot(v,r0)-dot(u,r1))
+            M[i][j]=M[i+h][j+h]=re
+            M[i][j+h]=-im
+            M[j][i+h]=im
+    pd(M)
+
+
+gram(globals())
+print(&#x27;Gram PASS&#x27;,flush=True)
+U=[0]*(m+1)
+V=[0]*(m+1)
+for j,r in enumerate(orders):
+    U[r]+=up(10**26*Lmax,c[j])
+    V[r]+=(10**26*Lmin)//cmax[j]
+W=[up(v,10**11) for v in U]
+assert all(b//10**11==a-1 for a,b in zip(W,V))
+print(&#x27;W:&#x27;,W,flush=True)
+
+```
+
+### rtfd-sixteen-cost.py
+
+```python
+&quot;&quot;&quot;16-bit moment and Collatz counting consequences.
+    python -I -B rtfd-sixteen-cost.py [--prove]
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+import sys
+assert __debug__
+
+class I:
+    def __init__(self,x,y=None):
+        if isinstance(x,I):
+            self.a,self.b=x.a,x.b
+        else:
+            self.a,self.b=Q(x),Q(x if y is None else y)
+        assert self.a&lt;=self.b
+    def __add__(self,v):
+        v=I(v)
+        return I(self.a+v.a,self.b+v.b)
+    __radd__=__add__
+    def __neg__(self):return I(-self.b,-self.a)
+    def __sub__(self,v):return self+(-I(v))
+    def __rsub__(self,v):return I(v)+(-self)
+    def __mul__(self,v):
+        v=I(v)
+        w=[x*y for x in (self.a,self.b) for y in (v.a,v.b)]
+        return I(min(w),max(w))
+    __rmul__=__mul__
+    def __truediv__(self,v):
+        v=I(v)
+        assert v.a&gt;0
+        return self*I(1/v.b,1/v.a)
+    def __rtruediv__(self,v):return I(v)/self
+    def __repr__(self):
+        t=10**15
+        def dec(v):
+            return (&#x27;-&#x27; if v&lt;0 else &#x27;&#x27;)+str(abs(v)//t)+&#x27;.&#x27;+str(abs(v)%t).zfill(15)
+        return &#x27;[&#x27;+dec((self.a*t)//1)+&#x27;, &#x27;+dec(-((-self.b*t)//1))+&#x27;]&#x27;
+
+def lg(v):
+    if isinstance(v,I):return I(lg(v.a).a,lg(v.b).b)
+    x=Q(v)
+    assert x&gt;0
+    k=x.numerator.bit_length()-x.denominator.bit_length()
+    if x&lt;Q(2)**k:k-=1
+    R=1&lt;&lt;250
+    V=Q(2)**(-k)*R*x
+    a,b=V//1,-((-V)//1)
+    assert R&lt;=a&lt;=b&lt;=2*R
+    for j in range(72):
+        k*=2
+        a,b=(a*a)//R,-((-b*b)//R)
+        if a&gt;=2*R:
+            a,b,k=a//2,(b+1)//2,k+1
+        else:
+            assert b&lt;2*R
+    return I(Q(k,1&lt;&lt;72),Q(k+1,1&lt;&lt;72))
+
+def H(a):return -p*lg(a)-(1-p)*lg(1-a)
+def G(a):return p*lg(a/(1-a))
+
+p=1/lg(3)
+h=H(p)
+from pathlib import Path
+from math import isqrt
+import runpy
+W=[2371016154240608876091,
+   25137467499022891354129,
+   124682592464508626820666,
+   385226023250548646318992,
+   830216107330201543869121,
+   1323271768818979842477782,
+   1615236171186429248310532,
+   1542754366692780428491133,
+   1166087558792476289501934,
+   699134972163916757447562,
+   331093058213264820452981,
+   122546614169787011764553,
+   34760291318880568135672,
+   7308454459373268468849,
+   1076390992485974385161,
+   99668695737899876931,
+   4408482275512470960]
+if &#x27;--prove&#x27; in sys.argv:
+    assert W==runpy.run_path(str(Path(__file__).with_name(&#x27;rtfd-sixteen.py&#x27;)))[&#x27;W&#x27;]
+def oldC(a):
+    v=sum(w*a**(2*j)*(1-a)**(32-2*j) for j,w in enumerate(W))/10**15
+    return H(a)-Q(1,3)+lg(v)/32
+def sqrt(v):
+    v=I(v)
+    assert v.a&gt;0
+    T=1&lt;&lt;110
+    return I(Q(isqrt((v.a*T*T)//1),T),Q(1+isqrt((v.b*T*T)//1),T))
+def narrow(x):
+    T=1&lt;&lt;120
+    return I(Q((x.a*T)//1,T),Q(-((-x.b*T)//1),T))
+def law(a):
+    f=[a**k*(1-a)**(16-k) for k in range(17)]
+    v=[I(w-1,w)*(q*q) for w,q in zip(W,f)]
+    M=sum(v,I(0))
+    return f,M,[narrow(t/M) for t in v]
+x=Q(&#x27;.6028&#x27;)
+fx,Mx,px=law(x)
+
+def strict(a,kap=Q(&#x27;.339&#x27;),verbose=True,rad=None):
+    a,kap=Q(a),Q(kap)
+    fa,Ma,pa=law(a)
+    b=[narrow(sqrt(Mx/Ma)*(z/y)) for z,y in zip(fa,fx)]
+    d2=2-2*sum((r*h for r,h in zip(px,b)),I(0))
+    e=1-kap*d2
+    L=e+Q(1,2)
+    if rad is None:
+        raise ValueError(&#x27;need a radius&#x27;)
+    else:
+        r=Q(rad)
+        coeff=Q(&#x27;.732&#x27;)-r
+        deficit=coeff*r*r
+        assert 0&lt;r&lt;=Q(&#x27;.1295&#x27;) and 0&lt;deficit&lt;Q(&#x27;.01012&#x27;)
+        assert kap&lt;=(coeff*(1+sqrt(1-r*r))/2).a
+    assert 0&lt;kap and L.a&gt;kap and e.a&gt;0
+    w=[narrow(((L-kap)*y+kap)*2/(3*y*y)) for y in b]
+    glob=sum((narrow(r/(v*v)) for r,v in zip(px,w)),I(0))*(1-deficit)**2
+    assert glob.b&lt;1, (a,kap,glob)
+    C=oldC(a)+lg(e)/48
+    if verbose:print(&#x27;a&#x27;,a,&#x27;kappa&#x27;,kap,&#x27;e&#x27;,e,&#x27;global&#x27;,glob,&#x27;C&#x27;,C,&#x27;g&#x27;,G(a))
+    return C
+
+def flexible(j,s,u,a,b,kb,gap,ka=&#x27;.339&#x27;,ra=None,rb=None):
+    a,b,u,s=map(Q,(a,b,u,s))
+    assert (u-1)*u**(j-1)&gt;=s
+    z=Q(81,128)
+    CT=H(z)-Q(1,4)+p*lg(u)/4
+    GT=G(z)-p*lg(u)/4
+    A=strict(a,ka,rad=ra)
+    B=strict(b,kb,rad=rb)
+    r=3*A/2
+    X=B+r/3
+    Y=CT+r/4
+    t=((r if gap else I(1))/3)+G(a)-G(b)
+    v=GT-G(a)+((1-r)/4 if gap else 0)
+    d=(Y-X)/(t+v)
+    assert d.a&gt;0 and d.b&lt;Q(&#x27;.01&#x27;) and (GT-G(a)).a&gt;0 and t.a&gt;v.b&gt;0
+    R=Y-v*d
+    assert R.a&gt;r.b and (A+G(a)).a&gt;1 and G(a).b&lt;Q(2,3)
+    print(&#x27;level&#x27;,j,&#x27;gap&#x27;,gap,&#x27;rho&#x27;,r,&#x27;d&#x27;,d,&#x27;R&#x27;,R,&#x27;saving&#x27;,1-R)
+    # Shorter horizon (19/14) log_2 U, first-descent (D18)--(D19).
+    aD=Q(15773,25000)
+    uD=Q(&#x27;1.000006952&#x27;)
+    assert (uD-1)*uD**19&gt;=Q(&#x27;.000006951919&#x27;)
+    HD=H(aD)-Q(1,4)+lg(uD)/4
+    GD=G(aD)
+    eta=(CT-HD)/(1+4*(GT-GD))
+    delta=GD-G(Q(&#x27;.61604&#x27;))
+    assert eta.a&gt;0 and (GT-GD).a&gt;0 and 0&lt;delta.a&lt;=delta.b&lt;Q(1,4)
+    C=strict(&#x27;.61604&#x27;,&#x27;.60177&#x27;,False,&#x27;.12775&#x27;)
+    R19=(16*(HD+eta)-20*eta*delta+3*C)/14
+    print(&#x27;R19&#x27;,R19)
+    return R
+
+if __name__==&#x27;__main__&#x27;:
+    for a,k,r in ((&#x27;.614&#x27;,&#x27;.6214&#x27;,&#x27;.10874&#x27;),(&#x27;.61604&#x27;,&#x27;.60177&#x27;,&#x27;.12775&#x27;)):
+        v=strict(a,k,rad=r)*3/2
+        print(&#x27;visits&#x27;,v,&#x27;growth&#x27;,1/v)
+    lv22=(22,&#x27;.001281751984545&#x27;,&#x27;1.001249&#x27;)
+    lv25=(25,&#x27;.000693620893261427&#x27;,&#x27;1.0006823580631&#x27;)
+    flexible(*lv22,&#x27;.60803&#x27;,&#x27;.61704&#x27;,&#x27;.54753&#x27;,True,&#x27;.67988&#x27;,&#x27;.05166&#x27;,&#x27;.1295&#x27;)
+    flexible(*lv25,&#x27;.60833&#x27;,&#x27;.61694&#x27;,&#x27;.55363&#x27;,True,&#x27;.67691&#x27;,&#x27;.05458&#x27;,&#x27;.1295&#x27;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">阶段有限证书，首降第二行另依高维子空间定理及选组论证；两条计数渐近并允许任意中间峰值。无有效起点，不排除单条逃逸。此次组稿未重跑核或上游四次矩。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · first-descent · fourier-moments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-moment-strict-stability-and-frequency-mismatch/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-moment-strict-stability-and-frequency-mismatch/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fifteen-bit-complex-phase-cubic-moment/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-shorter-observation-time/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T07:36:57Z">2026-12-28T07:36:57Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>63a4b8de08250ea1e039bbd02468b80ba5db057834b6fe9e80f3b859838e173d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
