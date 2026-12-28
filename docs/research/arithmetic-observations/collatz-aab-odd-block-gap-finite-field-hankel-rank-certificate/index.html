@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AAB odd-block gap via finite-field Hankel rank certificates · Esythium</title>
+<meta name="description" content="Current 以四元域 Hankel 满秩证书排除每个奇数 1025≤M≤4095 的等重 AAB 完全失察，有限筛覆盖 152343 组、152652 次测试且无剩余；接合早先小块长和大块长证书，得所有奇数块长 Q₁&gt;1。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-odd-block-gap-finite-field-hankel-rank-certificate/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>AAB odd-block gap via finite-field Hankel rank certificates</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:29:28Z">2026-12-28T06:29:28Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">以四元域 Hankel 满秩证书排除每个奇数 1025≤M≤4095 的等重 AAB 完全失察，有限筛覆盖 152343 组、152652 次测试且无剩余；接合早先小块长和大块长证书，得所有奇数块长 Q₁&gt;1。</p>
+<h2>Assumptions</h2><p class="plain">不同 A,B 同长 M 同正重，2^M&gt;3^w，AAB 正有理周期；分圆因子集合和端点条件按正文。</p>
+<h2>Basis and argument</h2><p class="plain"># AAB 奇数长度缺口的四元域 Hankel 秩证书
+
+沿用三块稿记号。长度 $M$ 的不同二元块 $A,B$ 同重 $w&gt;0$，$U=2^M&gt;V=3^w$，日字为 $AAB$。$Q_1$ 记录空标签与所有单标签的公分母。记 $\alpha=\lg 3$，对数以 2 为底，$H_C(i)$ 是块 $C$ 前 $i$ 位的重，
+$$
+ F_C=\sum_{i:C_i=1}2^i3^{w-H_C(i)-1},\quad B_3=U^2+UV+V^2,\quad
+ Q_+=B_3/(B_3,F_B-F_A),\quad q=Q_+/(Q_+,Q_1).
+$$
+
+**定理。** 对每个奇数 $1025\le M\le4095$，
+$$
+ \lg q&lt;0.630M,\qquad
+ \lg Q_1&gt;(1/\alpha-0.630)M&gt;0.
+$$
+
+本段结合小块长筛选 §4及大块长稿 §7即可推出全部奇数块长 $Q_1&gt;1$。以下只证明新覆盖段，接合两头时分别引用上述结果。证明中的有限计算只枚举分圆因子集合及一个端点参数。对应的一对集合往往包含许多块对，检验与重量无关。
+
+## 1　秩和行列式的共同上界
+
+反设 $\lg q\ge0.630M$。写 $M=um$，$u$ 是 $M$ 的 3 部分。记 $d_{3&#x27;}$ 为去掉全部因子 3 后所得的数。置
+$$
+ S=2A+B,\quad \varepsilon=B-A,\qquad
+ \mathcal R=\{d\mid M : \Phi_d\nmid S\},\quad
+ I=\{d\mid m : \Phi_{3ud}\mid\varepsilon\},
+$$
+$$
+ r=\sum_{d\in\mathcal R}\varphi(d),\quad j=u\sum_{d\in I}\varphi(d),\quad
+ g=r-j,\quad c=\sum_{d\in\mathcal R,\ d_{3&#x27;}\in I}\varphi(d).
+$$
+把字看成从 0 起编号的多项式。首末异位分别记 $h-1,M-e$，其中 $h,e\ge1$。由三块稿 §1–3 的 (2) 及其细化、(3)–(5)，有
+$$
+ 2j&lt;M,\qquad 1\in\mathcal R,\qquad h+e-1+c\le g,\qquad
+ \lg Q_+&gt;M/\alpha.
+ \tag{1}
+$$
+另有 $\operatorname{lcm}\mathcal R=M$。否则 $S$ 有真周期 $n\mid M$，其每位唯一确定 $A_i,B_i$，故 $\varepsilon$ 也有周期 $n$。由双相位周期引理 得 $q&lt;3^n\le3^{M/3}$，矛盾。
+
+取本原三次根 $\omega$ 和 $\mathcal O=\mathbb Z[\omega]$。在 $X^M=1,\omega$ 的根中分别保留 $S,\varepsilon$ 非零的根，定义 $J_0,J_1$ 为对应的常数项为 1 的多项式，$J=J_0J_1\in\mathcal O[X]$。则
+$$
+ \deg J=M+g,\qquad X^{M+g}J(1/X)=\kappa\bar J(X),
+$$
+$\kappa$ 为首项系数，是单位。记
+$$
+ D(X)=\sum_{i=0}^{M-1}2^{-i}(3^{H_B(i)}-3^{H_A(i)})X^i,\qquad \eta=V/U.
+$$
+逐个 $\ell^\beta\parallel q$，取 $\omega\mapsto\eta\bmod\ell^\beta$ 对应的 $\ell$ 进嵌入。$q$ 与 6 互素且 $\eta^2+\eta+1\equiv0$，根可提升。$J_0,J_1$ 分属相差单位的两个多项式，故 $\mathbb Z_\ell[X]/(J)$ 分解为对应两部分。令 $T_\ell$ 分别是乘 $S(X^{-1}),\varepsilon(X^{-1})$ 的直和。三块稿 (4)、(5) 的证明给出
+$$
+ T_\ell(D f)=0\bmod\ell^\beta\quad(f\in\mathbb Z_\ell[X]),\qquad
+ \sum_{\ell\mid q}v_\ell(\det T_\ell)\lg\ell\le\lg(C_SC_\varepsilon),\qquad
+ q^{g+2}\le C_SC_\varepsilon.
+ \tag{2}
+$$
+这里 $C_S$ 是普通根上所有非零值的绝对值之积，$C_\varepsilon$ 是两个非平凡三次相位的相应乘积。普通因子只计一次，另一因子的范数给出两个相位。全过程允许 $\ell\mid M$。
+
+写 $L=\lg M$。三块稿 (6) 先给出 $\lg(C_SC_\varepsilon)\le M(1.5L+\alpha)$，故 $g&lt;3L$。再由 $S_i^2=3S_i-2\varepsilon_i^2$ 和 Parseval 等式，扣除普通直流 $3w$ 后，余下全部非零值的平方和是 $9w(M-w)$。数目为 $s=r-1+2(M-j)=2M+g-j-1$。因 $3w&lt;2M$，
+$$
+ \lg(C_SC_\varepsilon)\le1+L+\tfrac{s}{2}\lg\frac{9M^2}{4s}.
+$$
+右端在 $0&lt;s\le3M$ 递增。先以 $2M+3L$ 代 $s$，用 $\lg(9/8)&lt;.17$ 及
+$1+L+1.5L(L+.17)&lt;.23M$ 得上界 $M(L+.40)$。由 (2) 得 $g&lt;1.70L$。再取 $s\le2M+1.70L$，用 $1+L+.85L(L+.17)&lt;.11M$ 得
+$$
+ \lg(C_SC_\varepsilon)&lt;M(L+.28)&lt;MH/100,\qquad
+ H=100(\lfloor L\rfloor+1)+28,\quad
+ 1\le g\le G=\lfloor H/63\rfloor-2\le17 .
+ \tag{3}
+$$
+两处二次式除以 $2^L$ 在 $L\ge10$ 递减，核对 $L=10$ 即可。
+
+## 2　从无穷远处的系数抽取整除性
+
+令
+$$
+ \widetilde D(X)=\eta^{-1}X^MD(1/X)
+ =\sum_{i=0}^M2^i(3^{H_B(M-i)-w}-3^{H_A(M-i)-w})X^i,\qquad
+ L_t=[X^t]\frac{X^g\widetilde D(X)}{2^{e+1}\bar J(X)}.
+$$
+$\widetilde D_i$ 在 $i&lt;e$ 时为零，其余项的 2 进赋值至少 $i+1$。在 $i=e$ 时两指数相差 1，赋值恰为 $e+1$。因此 $L_t\in\mathcal O[1/3]$，而且
+$$
+ L_t\bmod2=[X^{t-g-e}]\frac1{\bar J}\quad\text{于 }\mathbb F_4=\mathcal O/(2).
+ \tag{4}
+$$
+约定负下标取零。另一方面，对 $t\ge1$，
+$$
+ L_t=\frac{\kappa}{\eta 2^{e+1}}
+       [X^{-1}]_\infty\frac{X^{t-1}D(X)}{J(X)}.
+ \tag{5}
+$$
+提取 $X^{-1}$ 项等于先取分子模 $J$ 的余式，再抽取其 $M+g-1$ 次项并除以 $\kappa$。
+
+取矩阵 $(L_{i+a+1})_{0\le i&lt;B,\ 0\le a\le k}$，$n=k+1$，$B\ge n$。任取 $n$ 行所得子式记 $\Delta$。在模 $\ell^\beta$ 下，对应矩阵由列向量 $X^aD\bmod J$ 经过同一个线性映射得到。由 (2) 和 Smith 标准形，其像大小至多为
+$$
+ \#\ker(T_\ell\bmod\ell^\beta)\le \ell^{v_\ell(\det T_\ell)}.
+$$
+再次对该方阵用 Smith 标准形，$v_\ell(\Delta)\ge n\beta-v_\ell(\det T_\ell)$。这一步只看有限模上的像，行列式需积累的赋值可以超过 $\beta$。
+
+将每项 $L_{i+a+1}$ 乘 $3^{i+a+1-g}$，所得行列式记 $\Delta&#x27;$。若指数为负则该项原为零。对 $0\le v\le i+a+1-g$，$3^v\widetilde D_v\in\mathbb Z$，各项中 2 的分母又已消去，故 $\Delta&#x27;\in\mathcal O$。缩放分解为行列因子，在每个 $\ell\mid q$ 处是单位。若 $\Delta&#x27;\ne0$，其整数范数包含每个选定嵌入贡献的赋值，故
+$$
+ \lg|N(\Delta&#x27;)|\ge n\lg q-\lg(C_SC_\varepsilon)&gt;
+ .630Mn-MH/100 .
+ \tag{6}
+$$
+
+## 3　绝对值上界与检验参数
+
+令 $\nu(m)$ 是 $m$ 的不同素因子个数，$C=\lceil1.43\cdot2^{\nu(m)}\rceil$。对任意一个复嵌入，
+$$
+ \sum_{a\ge0}|X^a|2^{-a}\le2^C .
+ \tag{7}
+$$
+为核对常数，先看普通因子。由 Möbius 展开，固定 $v\mid M$ 的 $1-X^v$ 的指数是若干 $\mu(d/v)$ 之和，$v\mid d\mid M$，故绝对值至多 $\max(1,2^{\nu(M)-1})$。第二相位作代换 $Y=\omega^m X^u$，则 $X^M=\omega^2$ 时 $Y^m=1$，$Y$ 的阶正是 $X$ 的阶的去 3 部分。因此 $\bar J_1$ 是 $d\mid m,\ d\notin I$ 的 $\Phi_d(Y)$ 之积，差一个常数单位。对 $1-Y^v$ 的相应指数绝对值至多 $\max(1,2^{\nu(m)-1})$。
+
+正负一次因子 $1-\xi X^v$ 及其倒数在半径 $1/2$ 上的绝对系数和至多 $(1-2^{-v})^{-1}$。所有正奇数 $v$ 对应的 $-\lg(1-2^{-v})$ 之和小于 $1.27$，只取 3 的奇倍数时小于 $.21$。两式保留 $v\le15$ 直接乘算，余项用 $-\lg(1-x)\le 2x$ 即可。$3\nmid M$ 时两类指数上界均为 $2^{\nu(m)-1}$。$3\mid M,\ m&gt;1$ 时两类总贡献至多 $(1.27+.21/2)2^{\nu(m)}$。$m=1$ 时总贡献小于 $1.48&lt;C=2$。这就证明了 (7)。
+
+由 $|\widetilde D_i|\le2^i$ 和 $e\ge1$，得 $|L_t|\le 2^{t-g+C-2}$。对 $\Delta&#x27;$ 各项再提出行列因子 $6^{i+a+1-g}$，余下每项绝对值至多 $2^{C-2}$。选出的 $n$ 个行号平均至多 $B-1-k/2$，全部列号平均为 $k/2$，故由 Hadamard 界，
+$$
+ \lg|N(\Delta&#x27;)|\le n[\lg n+2C-4+2\lg6\,(B-g)].
+$$
+取 $16\le k\le45$，并置
+$$
+ b=\min\left(128-k,
+ \left\lfloor\frac{63Mn-MH-100n(2C+2)}{518n}\right\rfloor\right),
+ \qquad B=b+g.
+ \tag{8}
+$$
+只用 $b\ge1,\ B\ge n$ 的参数。因 $\lg n&lt;6,\ 2\lg6&lt;5.18$，上界与 (6) 矛盾。因此该矩阵每个 $n$ 阶子式在特征零下均为零。由 (4)，只要某次参数检验在 $\mathbb F_4$ 上给出满列秩，就可排除该组。
+
+## 4　有限证书与复算
+
+利用 (7) 中的代换，$\mathbb F_4[X]/(X^{128})$ 中有
+$$
+ \frac1{\bar J}=
+ \prod_{d\mid M,\ d\notin\mathcal R}\Phi_d(X)
+ \ \prod_{d\in I}\Phi_d(\omega^m X^u) .
+ \tag{9}
+$$
+这是补足两个整相位后的恒等式。两个整相位的常数项规范为 1，下一项均在次数 $M$。模 2 后 $\Phi_1$ 的负号消失。若 $m\equiv2\bmod3$，程序以共轭把 $\omega^m$ 换成 $\omega$，秩不变。记式 (9) 的第 $v$ 项为 $z_v$，负下标仍取零。检验矩阵为
+$$
+ (z_{i+a-(g+e-1)})_{0\le i&lt;B,\ 0\le a\le k}.
+$$
+最大所需下标为 $b+k-e\le127$。
+
+枚举 $I,\mathcal R$ 使 (1)、(3) 及最小公倍数条件成立，其中只需 $g\ge1+c$。对每组置 $E_*=g-c$，所有可能的 $e$ 在 $[1,E_*]$ 内。先取 $k=32$，从每个 $e$ 对应的矩阵删去前 $e-1$ 行并保留接下来的 $B+1-E_*$ 行。该子矩阵与 $e$ 无关，项为 $z_{i+a-g}$。若它满列秩则一次排除全组。否则按 $e=1,\ldots,E_*$ 逐一检验，每个 $e$ 只须在 $16\le k\le45$ 中找到一次满列秩。
+
+主程序按 $\varphi$ 从大到小排序分母。递归中 $r&gt;j+G$、当前 $c\ge G$ 或 $r$ 加余下全部 $\varphi$ 仍不超过 $j+c$ 时即可剪枝。$\Phi_d$ 由 $1+X^d$ 除以所有真因子对应的乘积求出，常数 1 的元素 $f$ 满足 $f^{128}=1$，故逆为 $f^{127}$。四元域列以 $x+\omega y$ 表示，乘 $\omega$ 是 $(x,y)\mapsto(y,x+y)$，相加为按位异或。行号至多 126，程序在个别测试中舍弃 $B\ge128$ 的参数，公共测试则由 $B\le96+17$ 保证。在工作目录用支持 .NET UInt128 的 PowerShell 运行
+
+~~~powershell
+$env:DOTNET_PROCESSOR_COUNT=&#x27;1&#x27;
+Add-Type -Path ./fasod.cs -CompilerOptions &#x27;/optimize&#x27;
+[FasOdd]::new().Run(1025,4097)
+~~~
+
+得到
+
+~~~text
+large M=3465 groups=64667
+large M=4095 groups=52679
+odd 1025..4095 sets=125, groups=152343, tests=152652, survivors=0
+~~~
+
+其中 125 是分圆条件后仍有候选组的长度数。每一组的每个允许端点均已排除。故 $\lg q&lt;.630M$，由 $Q_1\ge Q_+/q$ 及 (1) 得证。
+
+独立复算程序直接按 Möbius 公式生成分圆系数，以两个二元列 $v,\omega v$ 展开每个四元域列，检验二元秩是否为 $2n$。低段样本运行以下两条命令，均得 10 个长度、2598 组、无剩余。主程序该段做了 2687 次测试。独立复算只覆盖这段样本。
+
+~~~powershell
+py -3.11 -I -B fasod-check.py
+[FasOdd]::new().Run(1025,1281)
+~~~
+
+### fasod.cs
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+
+public sealed class FasOdd {
+    int M,N,u,nd,ni,G,C,Dmax;
+    int[] d,phi,low,inds,baseIndex;
+    UInt128[] cyclo,tx,ty;
+    UInt128[] ax=new UInt128[128],ay=new UInt128[128];
+    long sets=0,cases=0,fail=0,checks=0;
+    static int Gcd(int a,int b){return b==0?a:Gcd(b,a%b);}
+    static int Remove(int d){while(d%3==0)d/=3;return d;}
+    static int Phi(int d){
+        int r=d;
+        for(int p=3;p*p&lt;=d;p+=2)if(d%p==0){r-=r/p;while(d%p==0)d/=p;}
+        if(d&gt;1)r-=r/d;return r;
+    }
+    static int Omega(int d){
+        int r=0;
+        for(int p=3;p*p&lt;=d;p+=2)if(d%p==0){r++;while(d%p==0)d/=p;}
+        return r+(d&gt;1?1:0);
+    }
+    static UInt128 Mul(UInt128 a,UInt128 b){
+        UInt128 t=0;
+        while(a!=0){t^=b&lt;&lt;(int)UInt128.TrailingZeroCount(a);a&amp;=a-1;}
+        return t;
+    }
+    static UInt128 Inv(UInt128 a) {
+        UInt128 t=1; for(int j=0;j&lt;7;j++){t=Mul(t,a);a=Mul(a,a);}
+        return t;
+    }
+    bool Test(UInt128 x,UInt128 y,int k,int len,int shift){
+        if(len&lt;k+1)return false;
+        checks++;
+        Array.Clear(ax,0,len);Array.Clear(ay,0,len);
+        UInt128 mask=((UInt128)1&lt;&lt;len)-1;
+        for(int j=0;j&lt;=k;j++){
+            int v=shift-j;
+            UInt128 a=(v&gt;=0 ? x&lt;&lt;v:x&gt;&gt;(-v)) &amp; mask;
+            UInt128 b=(v&gt;=0 ? y&lt;&lt;v:y&gt;&gt;(-v)) &amp; mask;
+            for(;;){
+                if((a|b)==0)return false;
+                int i=127-(int)UInt128.LeadingZeroCount(a|b);
+                UInt128 z=ax[i],w=ay[i];
+                bool aa=(a&gt;&gt;i)!=0,bb=(b&gt;&gt;i)!=0;
+                if((z|w)==0){
+                    if(!bb){ax[i]=a;ay[i]=b;}
+                    else if(aa){ax[i]=b;ay[i]=a^b;}
+                    else {ax[i]=a^b;ay[i]=a;}
+                    break;
+                }
+                if(!bb){a^=z;b^=w;}
+                else if(aa){a^=z^w;b^=z;}
+                else {a^=w;b^=z^w;}
+            }
+        }
+        return true;
+    }
+    int Width(int k){
+        long num=(long)63*M*(k+1)-M*Dmax-(long)(k+1)*100*(2*C+2);
+        return Math.Min(128-k,(int)(num/(518*(k+1))));
+    }
+
+    void Accept(int r,int j,ulong I,ulong R,int charge){
+        cases++;
+        int g=r-j;
+        UInt128 a=1;
+        for(int i=0;i&lt;nd;i++)if(((R&gt;&gt;i)&amp;1)==0)a=Mul(a,cyclo[i]);
+        UInt128 x=1,y=0;
+        for(int i=0;i&lt;ni;i++)if(((I&gt;&gt;i)&amp;1)!=0){
+            UInt128 p=tx[i],q=ty[i];
+            (x,y)=(Mul(x,p)^Mul(y,q),Mul(y,p)^Mul(x^y,q));
+        }
+        x=Mul(a,x);y=Mul(a,y);
+        int lim=g-charge;
+        int k=32,b=Width(k);
+        if(Test(x,y,k,b+g+1-lim,g))return;
+        for(int e=1;e&lt;=lim;e++){
+            bool ok=false;
+            for(k=16;k&lt;=45;k++){
+                b=Width(k);
+                if(b+g&gt;=128 || b&lt;1 || b+g&lt;=k)continue;
+                if(Test(x,y,k,b+g,g+e-1)){ok=true;break;}
+            }
+            if(!ok){
+                fail++;
+                if(fail&lt;=60)Console.WriteLine(&quot;survivor {0} r={1} j={2} e={3} R={4} I={5}&quot;,M,r,j,e,R,I);
+                return;
+            }
+        }
+    }
+    void RecurR(int i,int r,int j,ulong I,ulong R,int lcm,int charge){
+        if(r&gt;j+G || r+low[i]&lt;=j+charge)return;
+        if(i==nd){if(lcm==M)Accept(r,j,I,R,charge);return;}
+        int q=phi[i];
+        if(d[i]!=1)RecurR(i+1,r,j,I,R,lcm,charge);
+        int c=charge+((((I&gt;&gt;baseIndex[i])&amp;1)!=0)?q:0);
+        if(c&lt;G)RecurR(i+1,r+q,j,I,R|(1UL&lt;&lt;i),lcm/Gcd(lcm,d[i])*d[i],c);
+    }
+    void RecurI(int i,int j,ulong I){
+        if(i==ni){RecurR(0,0,j,I,0,1,0);return;}
+        RecurI(i+1,j,I);int s=j+u*phi[inds[i]];
+        if(2*s&lt;M)RecurI(i+1,s,I|(1UL&lt;&lt;i));
+    }
+
+    public void Run(int start,int stop){
+        for(M=start;M&lt;stop;M+=2){
+            if(M&lt;1025 || M&gt;32767 || M%2==0)throw new Exception();
+            N=Remove(M);u=M/N;
+            int bits=32-BitOperations.LeadingZeroCount((uint)M);
+            Dmax=100*bits+28;
+            G=Dmax/63-2;
+            C=(143*(1&lt;&lt;Omega(N))+99)/100;
+            var divs=new List&lt;int&gt;();
+            for(int i=1;i*i&lt;=M;i+=2)if(M%i==0){divs.Add(i);if(i*i!=M)divs.Add(M/i);}
+            divs.Sort((a,b)=&gt;Phi(b)==Phi(a)?b-a:Phi(b)-Phi(a));
+            d=divs.ToArray();nd=d.Length;
+            if(nd&gt;62)throw new Exception();
+            phi=new int[nd];low=new int[nd+1];cyclo=new UInt128[nd];
+            var elements=new List&lt;int&gt;();
+            for(int i=nd-1;i&gt;=0;i--){
+                phi[i]=Phi(d[i]);low[i]=low[i+1]+phi[i];
+                if(d[i]%3==0){} else elements.Add(i);
+                UInt128 prod=1;
+                for(int t=i+1;t&lt;nd;t++)if(d[i]%d[t]==0)prod=Mul(prod,cyclo[t]);
+                UInt128 numer=1;if(d[i]&lt;128)numer^=(UInt128)1&lt;&lt;d[i];
+                cyclo[i]=Mul(numer,Inv(prod));
+                if(Mul(cyclo[i],prod)!=numer)throw new Exception();
+            }
+            inds=elements.ToArray();ni=inds.Length;
+            tx=new UInt128[ni];ty=new UInt128[ni];baseIndex=new int[nd];
+            for(int i=0;i&lt;nd;i++)baseIndex[i]=elements.IndexOf(divs.IndexOf(Remove(d[i])));
+            for(int i=0;i&lt;ni;i++){
+                UInt128 a=cyclo[inds[i]];
+                for(int j=0;j*u&lt;128;j++)if(((a&gt;&gt;j)&amp;1)!=0){
+                    if(j%3!=1)tx[i]^=(UInt128)1&lt;&lt;(j*u);
+                    if(j%3!=0)ty[i]^=(UInt128)1&lt;&lt;(j*u);
+                }
+            }
+            long prev=cases;
+            RecurI(0,0,0);
+            if(prev!=cases)sets++;
+            if(cases-prev&gt;50000)Console.WriteLine(&quot;large M={0} groups={1}&quot;,M,cases-prev);
+        }
+        Console.WriteLine(&quot;odd {0}..{1} sets={2}, groups={3}, tests={4}, survivors={5}&quot;,start,stop-2,sets,cases,checks,fail);
+    }
+}
+
+```
+
+### fasod-check.py
+
+```python
+&quot;&quot;&quot;Independent low odd checks, including binary-expanded rank. Python 3.11.&quot;&quot;&quot;
+from fractions import Fraction as F
+from functools import cache
+from itertools import combinations
+from math import prod,lcm
+import sys
+
+assert 3**1000&lt;2**1585 and 9**1000&lt;8**1000*2**170
+for L in (10,11):
+    assert 1+L+F(&#x27;1.5&#x27;)*(L+1)*(L+1+F(&#x27;.17&#x27;))&lt;F(&#x27;.23&#x27;)*2**L
+    # Use the decreasing envelope at the left endpoint for the sharper bound.
+    assert 1+L+F(&#x27;.85&#x27;)*L*(L+F(&#x27;.17&#x27;))&lt;F(&#x27;.11&#x27;)*2**L
+for m,t in ((1,127),(3,21)):
+    hi=prod(1/(1-F(1,2**j)) for j in range(m,16,2*m))
+    assert hi**100 &lt; 2**(t-1)
+    # discarded terms have total binary log &lt; .01.
+    assert 2*F(1,2**15)&lt;F(&#x27;.01&#x27;)
+
+@cache
+def factors(n):
+    r=[]
+    for p in range(3,n+1,2):
+        while n%p==0:
+            n//=p
+            r.append(p)
+        if n==1:break
+    return tuple(r)
+@cache
+def phi(n):
+    for p in set(factors(n)):n-=n//p
+    return n
+@cache
+def ds(n):
+    return sorted((i for i in range(1,n+1,2) if n%i==0),key=phi,reverse=True)
+def base(n):
+    while n%3==0:n//=3
+    return n
+mask=(1&lt;&lt;128)-1
+
+@cache
+def cyc(d):
+    # Direct Moebius product.
+    f=1
+    P=set(factors(d))
+    for k in range(len(P)+1):
+        for v in combinations(P,k):
+            a=d//prod(v)
+            if k%2==0:
+                f=(f^(f&lt;&lt;a))&amp;mask
+            else:
+                while a&lt;128:
+                    f=(f^(f&lt;&lt;a))&amp;mask
+                    a*=2
+    return f
+@cache
+def product(D):
+    if not D:return 1
+    a,b=cyc(D[0]),product(D[1:])
+    f=0
+    while a:
+        f^=b&lt;&lt;((a&amp;-a).bit_length()-1)
+        a&amp;=a-1
+    return f&amp;mask
+
+def rank(x,y,n,k,s):
+    # Expand both each column and its omega multiple as binary vectors.
+    if n&lt;=k or n-1+k-s&gt;=128:return False
+    m=(1&lt;&lt;n)-1
+    rows={}
+    for j in range(k+1):
+        a,b=(((w&lt;&lt;s)&gt;&gt;j)&amp;m for w in (x,y))
+        for t in (a|(b&lt;&lt;n),b|((a^b)&lt;&lt;n)):
+            while t:
+                z=t&amp;-t
+                if z not in rows:
+                    rows[z]=t
+                    break
+                t^=rows[z]
+            else:return False
+    return True
+def subsets(D,lo,hi):
+    def rec(i,h,v,left):
+        if h&gt;hi or h+left&lt;lo:return
+        if i==len(D):
+            yield h,v
+            return
+        d=D[i]
+        yield from rec(i+1,h,v,left-phi(d))
+        yield from rec(i+1,h+phi(d),v+(d,),left-phi(d))
+    yield from rec(0,0,(),sum(map(phi,D)))
+def run(M):
+    m=base(M);u=M//m
+    H=M.bit_length()*100+28
+    G=H//63-2
+    C=(143*(1&lt;&lt;len(set(factors(m))))+99)//100
+    def B(k):
+        return min(128-k,(63*M*(k+1)-M*H-100*(k+1)*(2*C+2))//(518*(k+1)))
+    sets=0
+    for j0,I in subsets(ds(m),0,(M-1)//(2*u)):
+        j=u*j0
+        for r,R in subsets(ds(M),j+1,j+G):
+            if 1 not in R or lcm(*R)!=M:continue
+            g=r-j
+            emax=g-sum(phi(d) for d in R if base(d) in I)
+            if emax&lt;1:continue
+            sets+=1
+            h=product(tuple(d for d in ds(M) if d not in R))
+            t=product(I)
+            x=y=0
+            for i in range((127//u)+1):
+                if t&gt;&gt;i&amp;1:
+                    if i%3!=1:x^=h&lt;&lt;(u*i)
+                    if i%3!=0:y^=h&lt;&lt;(u*i)
+            if rank(x,y,B(32)+g-emax+1,32,g):continue
+            for e in range(1,emax+1):
+                assert any(rank(x,y,B(k)+g,k,g+e-1) for k in range(16,46) if B(k)&gt;=1),(M,I,R,e)
+    return sets
+
+if __name__==&#x27;__main__&#x27;:
+    start,stop=map(int,sys.argv[1:] or (&#x27;1025&#x27;,&#x27;1281&#x27;))
+    ans=[run(M) for M in range(start,stop,2)]
+    print(start,stop-2,&#x27;sets&#x27;,len(ans)-ans.count(0),&#x27;groups&#x27;,sum(ans),&#x27;survivors 0&#x27;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">主有限证书覆盖明确奇数区段，独立 Python 复算仅覆盖低段样本。结论针对这一等长等重 AAB 字型，非一般 Collatz 圈。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cycle · cyclotomic</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-bridge-2731-and-shorter-two-sided-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-bridge-2731-and-shorter-two-sided-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-bridge-threshold-and-second-color-reciprocity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-bridge-threshold-and-second-color-reciprocity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-multiple-prime-factors-and-three-frequency-products/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-multiple-prime-factors-and-three-frequency-products/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-projections-and-general-block-resultant-sieve/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-projections-and-general-block-resultant-sieve/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:29:28Z">2026-12-28T06:29:28Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>a8c877f4977fd94b6c292d8777eb67218f2abca9acc4c41b71af0ee75a9a72a6</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

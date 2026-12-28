@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explicit AAB bridge threshold and second-color reciprocity · Esythium</title>
+<meta name="description" content="Current 以第二色倒数比和短幂和抽取分圆因子，排除所有 M≥4096 的等重不同块 AAB 完全失察，得 lg q&lt;.630M 与 lg Q₁&gt;(1/lg3−.630)M&gt;0；保留 M≥32768 的独立较大块长路线及不降模数的统一证明。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-bridge-threshold-and-second-color-reciprocity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Explicit AAB bridge threshold and second-color reciprocity</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T06:29:28Z">2026-12-28T06:29:28Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">以第二色倒数比和短幂和抽取分圆因子，排除所有 M≥4096 的等重不同块 AAB 完全失察，得 lg q&lt;.630M 与 lg Q₁&gt;(1/lg3−.630)M&gt;0；保留 M≥32768 的独立较大块长路线及不降模数的统一证明。</p>
+<h2>Assumptions</h2><p class="plain">不同 A,B 同长度 M、同重 w&gt;0，3^w&lt;2^M，AAB 正有理周期，沿空标签及全部单标签分母定义。</p>
+<h2>Basis and argument</h2><p class="plain"># AAB 完全失察的显式门槛与第二色的倒数比
+
+长 $M$、重 $w&gt;0$ 的二元块 $A\ne B$ 满足 $3^w&lt;2^M$，取 $AAB$ 的正有理周期解。$Q_1$ 合并空标签及全部单标签读数的最简分母。写 $F_A,F_B$ 为块截距，$\alpha=\lg3$，$\lg$ 以 2 为底，令
+$$
+ B_3=2^{2M}+2^M3^w+3^{2w},\qquad
+ Q_+=B_3/(B_3,F_B-F_A),\qquad q=Q_+/(Q_+,Q_1).
+$$
+
+**最终定理见第 7 节，起点为 $M\ge4096$。** 第 8 节给出不降模数的统一证明路线。第 1–6 节先给出一条独立的较大块长证明。
+$$
+ \boxed{\quad M\ge32768\quad\Longrightarrow\quad
+    \lg q&lt;.630 M,\qquad \lg Q_1&gt;(1/\alpha-.630)M&gt;0 .\quad}     \tag{1}
+$$
+
+本稿主要追求降低排除完全失察所需的块长。大块长的分母下界宜另用首尾稿。这里没有全体覆盖 $M&lt;4096$，没有给一般日字或 Collatz 正整数圈下结论。有限辅助计算只核对分圆高度及参数不等式。
+
+关键在于普通色 $J_0$ 从 $J/\bar J$ 中完全消失。这个比的前端由 $D$ 的实性决定，末端另给精确倒数对称，故分圆抽取只需很短的幂和。剩余五分之一分支用模 2 的次数界，两半分支用两相位小范数。前者在特征 2 允许重根，后者不要求出现一对同时异位。
+
+## 1　公共输入与数值
+
+用 $a_i,b_i$ 记两块前 $i$ 位的重量。按常数项起排
+$$
+ S_i=2A_i+B_i,\quad \varepsilon_i=B_i-A_i,\quad
+ D_i=2^{-i}(3^{b_i}-3^{a_i}),\quad 0\le i&lt;M.
+$$
+$\omega$ 为本原三次根，$\mathcal O=\mathbb Z[\omega]$，横线表示系数复共轭。令 $J_0,J_1$ 分别取 $X^M=1,\omega$ 上使 $S,\varepsilon$ 非零的全部根，常数项归一到 1。写
+$$
+ J=J_0J_1,\quad r=\deg J_0,\quad j=M-\deg J_1,\quad
+ g=r-j,\qquad E=(\varepsilon,1+X^M+X^{2M}).
+$$
+有 $J_0\in\mathbb Z[X], J_1\in\mathcal O[X]$，其最高项都是单位。以下用 $V^R=X^{\deg V}V(X^{-1})$ 表示非零多项式的倒序。
+
+按三块稿 §§1–3，$\deg E=2j&lt;M$，$\lg Q_+&gt;M/\alpha$。若 $\varepsilon$ 的首末非零位置是 $i_0,i_1$，令 $h=i_0+1,\ e=M-i_1$，则
+$$
+ \operatorname{ord}_0D=h,\quad\deg D=M-e,\qquad
+ g\ge h+e-1+r_{\mathcal I}.
+$$
+$r_{\mathcal I}$ 数 $J_0$ 中其根的阶去 3 部分也在 $E$ 根的阶去 3 部分中出现的根。尤其 $h,e\le g$。模 $q$ 取 $\omega\mapsto\eta=2^{-M}3^w$，因为 $\eta^2+\eta+1=0$ 且 $(q,6)=1$。同余为零的 Eisenstein 整数，其普通绝对范数被模数整除。以下对任意 $q&#x27;\mid q$ 也沿用这个特化。
+
+反设 $\lg q\ge .630M$。置
+$$
+ L=\lg M\ge15,\qquad C=(M/32768)^{1/3},\qquad
+ k=\lceil 6.5L\rceil,\qquad d=\lceil10L\rceil .
+$$
+粗行列式估计给 $g&lt;3L$。更精确地，由第三相位稿 (25)，联合行列式对数至多
+$$
+ \lg(2M)+\tfrac s2\lg(9M^2/(4s)),\qquad
+ s=r-1+2(M-j)\le2M+3L.
+$$
+这是因为 $S_i^2=3S_i-2\varepsilon_i^2$，去掉直流项后两批平方和合计 $9w(M-w)$。右式随 $s$ 递增，代入上界后不超过 $M(L+.2)$。这里 $\lg(9/8)&lt;.170$，$(1+L+1.5L(L+.170))/M&lt;.012$ 对 $L\ge15$ 成立。
+
+按短递推稿 §2逐素数降精度，有 $q&#x27;\mid q$ 使
+$$
+       \lg q&#x27;\ge \lg q-\frac{M(L+.2)}{k+1}&gt;.475M .                 \tag{2}
+$$
+在 $q&#x27;$ 的每个整素幂处，$\mathcal L=D/J$ 的原点展开从首项起满足阶数至多 $k$ 的可逆线性递推。简述理由如下。对 $\ell^\beta\parallel q$，在 $\mathbb Z_\ell[X]/J$ 上取两色分别乘以 $S(X^{-1}),\varepsilon(X^{-1})$ 的算子。其核模 $\ell^\beta$ 包含 $D$ 生成的理想。以第 $k+1$ 大 Smith 赋值 $t_\ell$ 扣减 $\beta$，保留 $(\beta-t_\ell)_+$，该理想落在至多 $k$ 个坐标中，总损失至多联合行列式对数除以 $k+1$。取理想最小生成系，乘 $X$ 在其上的表示矩阵模 $\ell$ 可逆，故特征多项式常数项可逆，代入 $X$ 后湮灭 $D\bmod J$。因 $\deg D&lt;\deg J$，乘 $\mathcal L$ 后得次数低于递推阶数的多项式。这里并未假设 $\ell\nmid M$。
+
+下文反复用到
+$$
+ k\le99 C,\quad d\le151 C,\quad g&lt;45 C,\quad
+ D_*:=2^{\#\{p:p\mid M,\ p\ne3\}}\le38 C.                          \tag{3}
+$$
+最后一条对至多 5 个素因子显然，6 个时 $M\ge170170$，以后每增加一个，最小乘积至少乘 19。其余三条只需比较 $L$ 与 $2^{(L-15)/3}$。
+
+## 2　两个高度估计
+
+**全局。** 两个复嵌入下都有
+$$
+                    \lg\|J\|_1,\ \lg\|J_0\|_1 &lt;M/20 .             \tag{4}
+$$
+这里是系数绝对值之和。记 $f(n)=\lg\|\Phi_n\|_1$，$f(n)$ 只依赖奇平方自由核，核为 1 时取 1。这由去重素幂及 $\Phi_{2n}(X)=\Phi_n(-X)$ 的带号版本得到。两色的总高度可用
+$$
+           \sum_{n\mid M}f(n)+\sum_{n\mid M,\ 3\nmid n}f(n)
+$$
+界住。第二色每组因子是把 $\Phi_n$ 的变量换为三次单位根乘 $X^{3^{v_3(M)}}$，再乘单位，因而系数绝对值和不变。
+
+对奇平方自由 $n$，另记 $z(n)=\lg\|(1-X^n)/\Phi_n\|_1$。奇素数 $p\nmid n$ 时
+$$
+ f(pn)\le f(n)+z(n)+\lg p,\qquad z(pn)\le f(n)+z(n).
+$$
+前式由 $\Phi_{pn}=\Phi_n(X^p)/\Phi_n(X)$ 乘出 $(1-X^n)/\Phi_n$，再把 $1/(1-X^n)$ 截在 $pn$ 次以前得到。后式用 $(1-X^{pn})/\Phi_{pn}=\Phi_n(X)(1-X^{pn})/\Phi_n(X^p)$。从 $f(p)=\lg p,\ z(p)=1$ 起算即可。程序对每个素数按升序加入，用整数 $\lceil\lg p\rceil$ 代替 $\lg p$，再按约数求和。在 $2^{15},2^{16},2^{17}$ 起始的三个二倍区间中，总界除以 $M$ 的最大值依次是 $1240/40040,\ 1776/78540,\ 2368/157080$，均小于 $1/20$。
+
+若奇核有 $a\ge2$ 个素因子，将上述两步上界按加入顺序取平均，得 $f(n)\le2^{a-1}\lg n/a+2^{a-2}$。具体地，两项上界之和每加一素数便翻倍再加 $\lg p$，最后一步第一项等于原和加 $\lg p$。故一律可用
+$$
+              f(n)\le 2^a(L/6+1/4)+(2/3)\lg n+1 .
+$$
+记 $m_p=v_p(M)$。两组 $2^a$ 的和是 $2(m_2+1)(m_3+1)\prod_{p\ge5,\ p\mid M}(2m_p+1)\le17 M^{3/8}$，另有 $\tau(M)\le8.5M^{1/4}$。程序用整数局部极大值核验两常数，$p\ge32$ 时局部因子至多 1，其余用相邻比递减。因 $\sum_{n\mid M}\lg n=\tau(M)L/2$，总界至多
+$$
+        17 M^{3/8}(L/6+1/4)+8.5M^{1/4}(2L/3+2).
+$$
+在 $L=18$ 即小于 $M/20$，以后相对量递减。这证明 (4)。
+
+**短段。** 另有
+$$
+      \left|[X^i]\mathcal L\right|\le2^{i+2.1D_*+2}.                 \tag{5}
+$$
+把 $J$ 两色分别作 Möbius 反演。普通色每个 $1-X^a$ 的整数指数是若干 $\mu(b)$ 的和，$b\mid M/a$，绝对值至多 $2^{\#\{p:p\mid M\}-1}$，因为全部正项与负项数各至多这个数，$M/a=1$ 的单项也满足。第二色只在去 3 部分反演，每一长度 $a$ 对应唯一的 $1-\omega^t X^a$，且 $3^{v_3(M)}\mid a$。$D_*&gt;1$ 时第二色指数绝对值至多 $D_*/2$，否则至多 1。
+
+在半径 $1/2$ 上，$\sum_{a\ge1}-\lg(1-2^{-a})&lt;1.8$，只取 3 的倍数时相应和小于 $.23$。可分别算前 10 项和前 4 项再用 $-\lg(1-x)\le 2x$ 界尾项。若 $3\nmid M$，每色各花至多 $1.8D_*/2$。若 $3\mid M$，合计至多 $(1.8+.23)D_*$。因此 $1/J$ 的模至多 $2^{2.1D_*}$，而 $|D(X)|\le\sum_i(3/4)^i=4$，得到 (5)。
+
+## 3　先找非最短关系，再用两端消掉普通色
+
+取 $p_0$ 为不整除 $3M$ 的最小素数，置
+$$
+ T=\left\lfloor\max(M/8+d,\ 2dp_0)\right\rfloor,\qquad T&lt;.131M .
+$$
+为核对后式，$32768\le M&lt;40040$ 没有 $10010=2\cdot5\cdot7\cdot11\cdot13$ 的倍数，所以 $p_0\le13$。以后到 $170170$ 以前用 $p_0\le17$，再到 $3233230$ 以前用 $p_0\le19$。各段用 $2(10L+1)p_0/M$ 在左端的界，第二段为最大，仍小于 $.131$。更远处按除 3 外连续素数的乘积分段，每跨一段，$M$ 的最小值至少乘 19，$p_0$ 的上界由 Bertrand 定理至多翻倍，故比值递减。
+
+**小系数。** 取正整数
+$$
+ N=\left\lfloor\frac{k(2d+k+2.1D_*+\lg(64(d+1)))}{d+1-k}\right\rfloor+1.
+$$
+存在非零 $P\in\mathcal O[X]$，次数至多 $d$，系数绝对值至多 $2^{N+1}$，使
+$$
+      [X^i]P\mathcal L=0\qquad (d\le i&lt;d+k)
+$$
+在特征零成立。确实令未知多项式的 $2(d+1)$ 个整坐标各取 $0$ 到 $2^N-1$。在第 $i$ 行乘 $2^i$，像在 $\mathcal O$ 内。由 (5) 和 $|\lambda|,|\mu|\le2|\lambda+\mu\omega|$，每个像坐标的可能值数至多 $2^{N+2i+2.1D_*}\,64(d+1)$。比较全部可能数便有碰撞。取差即得所需 $P$。
+
+令 $F=[P\mathcal L]_{&lt;d}\in\mathcal O[1/2][X]$。第 1 节的递推在每个保留素幂处均让 $P\mathcal L$ 从第 $d$ 位起全零，故
+$$
+                           PD\equiv JF\pmod{q&#x27;}.                    \tag{6}
+$$
+这里的递推可从第 $d$ 位起使用，因为卷积里最远向后平移 $d$。若 $F=0$，则 $P\mathcal L$ 的首项次数至多 $d+h&lt;d+k$，矛盾。记 $p=\deg P,\ f=\deg F$，有
+$$
+       \lg\|P\|_\infty\le935C,\qquad \lg\|F\|_\infty\le1180C .
+$$
+事实上 $k/(d+1-k)\le(6.5L+1)/(3.5L)&lt;1.877$ 且 $\lg(64(d+1))&lt;14C$。再将 (5) 卷积到第 $d-1$ 项即得第二式。$F_i$ 的分母整除 $2^i$。
+
+**首末提升。** (6) 两侧的最高项系数在模 $q&#x27;$ 下都非零，因 $D$ 的最高项是带号的 2、3 整次幂之积，$P,F$ 的非零系数清分母后范数均小于 $q&#x27;$。故
+$$
+                       p=g+e+f .                                    \tag{7}
+$$
+在 $i\le T$ 处清 $2^i$，(6) 的差的模的对数至多
+$$
+          1+\max\{\alpha i+935C+\lg(d+1),\ i+.05M+1180C\}&lt;.2375M .
+$$
+第一项由 $2^s3^{i-s}\le3^i$，第二项由 (4) 与各个 $F_j$ 的分母得到。取范数即可把 (6) 提升为前 $T+1$ 项的真等式。
+
+置 $\kappa$ 为 $J$ 的最高项系数。全部根在单位圆上，所以 $J^R=\kappa\bar J$。置
+$$
+        \widetilde D_i=2^i(3^{b_{M-i}-w}-3^{a_{M-i}-w})\quad(1\le i\le M),
+ \qquad \widetilde D_0=0 .
+$$
+在总次数 $M+p$ 倒序，(6) 给
+$$
+         \omega P^R\widetilde D\equiv
+                        \kappa X^e\bar J F^R\pmod{q&#x27;}.               \tag{8}
+$$
+对 $i\le5d+g$ 清 $2^d3^i$ 后差的模的对数至多
+$$
+ 1+d+\max\{(1+\alpha)i+935C+\lg(d+1),\ \alpha i+.05M+1180C\}
+       &lt;.2375M .
+$$
+故这段也为真等式。再由 $\bar J(0)=1$ 逐项反解 (8)，知 $F\in\mathcal O[1/3][X]$，与原分母合并便有 $F\in\mathcal O[X]$。
+
+**比值。** 置
+$$
+         S^\circ=\frac J{\bar J}=\frac{J_1}{\bar J_1},\qquad
+         R=\frac{P\bar F}{\bar P F}.
+$$
+$R$ 的分子、分母约分后次数相等，记为 $m\le p+f\le2d$。令 $s=\operatorname{ord}_0 F$，则 $s=h+\operatorname{ord}_0 P&lt;d$。在已提升的首段利用 $D$ 为实系数，末段利用 $\widetilde D$ 为实系数，分别得到
+$$
+ \begin{aligned}
+    S^\circ(X)&amp;=R(X)+O(X^{T-s+1}),\\
+    1/S^\circ(X)&amp;=\omega^2(\bar\kappa/\kappa)R(1/X)
+                                  +O(X^{5d+1}).
+ \end{aligned}
+$$
+在第二行除掉两边恰好带有的 $X^e$，用 $e\le g$。两行都只在真等式中作共轭。因 $T-s\ge 4d$，交叉相乘比较至多 $2m$ 次的多项式，得精确等式
+$$
+ R(0)=1,\quad \bar R=1/R,\quad
+ R(X)R(1/X)=c=\frac{\kappa}{\omega^2\bar\kappa}\in\mu_3,\qquad
+           (S^\circ/R)(\infty)=\omega^2 .                            \tag{9}
+$$
+还有 $T-s\ge\lfloor M/8\rfloor$ 和 $T-s\ge m p_0$。后一个不等式用约分至少去掉 $X^s$，所以 $m\le 2d-s$。
+
+## 4　只抽取第二色
+
+**一次抽取。** 对常数项 1 的有理函数 $W$ 令
+$$
+         W^{[a]}(X)=\prod_{Y^a=X} W(Y).
+$$
+即把每个带符号因子 $1-zX$ 改成 $1-z^a X$。令 $\sigma$ 在 $p_0\equiv1\bmod3$ 时为恒等，否则为复共轭。因 $p_0\nmid3M$，$S^{\circ[p_0]}=\sigma S^\circ$。把第 3 节的首段近似代入，用 $T-s\ge mp_0$，得
+$$
+                R^{[p_0]}=\sigma R+O(X^{m+1}).
+$$
+确实在 $Y$ 中相乘后误差阶至少 $T-s+1$，且只出现 $p_0$ 倍数次。由 (9)，两边各自与其 $X\mapsto1/X$ 的积都为 $c^{p_0}=\sigma c$。故在无穷处也相合到同样阶数。两边的分子分母各至多 $m$ 次，交叉相乘后次数至多 $2m$，无穷处的误差又将它降到至多 $m-1$ 次。原点有 $m+1$ 阶的零，必为零多项式。因此
+$$
+                     R^{[p_0]}=\sigma R .
+$$
+从有限个带号根的集合看，右侧的不同点和原来一样多，左侧不能发生碰撞或相消。再作一次，$p_0^2$ 次幂即置换此集合，故 $R$ 的全部有限零极点均为单位根。
+
+若某根阶为 $b$，由 $\mathbb Q(\omega)$ 共轭性有 $\varphi(b)\le2m\le4d$。将反复用到
+$$
+                 \varphi(b)\le604C\ \Longrightarrow\
+                        b/\varphi(b)\le5C .                         \tag{10}
+$$
+对至多 5 个不同素因子，前五个素数的 $\prod p/(p-1)$ 小于 5。6 个时比值至多 $30030/5760$，而 $\varphi(b)\ge5760$。以后每加一个素因子，最小 $\varphi$ 至少乘 16，最大比值至多翻倍。故 (10) 成立。特别地 $b\le3020 C^2&lt;M/8$。
+
+**带号二项式。** $H=S^\circ/R$ 满足 $\bar H=1/H$，定义在 $\mathbb Q(\omega)$，常数项 1。这类仅有单位根作零极点的函数能且只能写成有限乘积
+$$
+      \prod_{\ell\ge1}
+       \left(\frac{1-\omega X^\ell}{1-\omega^2 X^\ell}\right)^{z_\ell},
+                                      \qquad z_\ell\in\mathbb Z .
+$$
+事实上阶与 3 互素的根和共轭根同属一个 $\mathbb Q(\omega)$ 轨道，重数必为零。阶 $3\ell$ 则由 $x^\ell=\omega$ 或 $\omega^2$ 分为两个轨道，互为共轭。用上式的第 $\ell$ 个基元去掉这两个轨道，只引入阶为 $3\ell$ 的真因子且 3 部分相同的低阶根。按阶递减即可。唯一性由最小有效 $\ell$ 的首个非常数项得到。
+
+由 $H=1+O(X^{T-s+1})$，有效长度均大于 $T-s$。这些长度不可能来自 $R$，因为它的根阶都小于 $M/8$。来自 $S^\circ$ 的阶均整除 $3M$，且 3 部分为 $3^{1+v_3(M)}$。因此只余
+$$
+   H=\prod_{b\in\mathcal B}
+       \left(\frac{1-\omega^{t_b}X^{M/b}}{1-\omega^{-t_b}X^{M/b}}\right)^{u_b},
+ \quad
+ \mathcal B=\{1,2,4,5,7\}\cap\{b:b\mid M\},\qquad bt_b\equiv-1\bmod3 .
+                                                                    \tag{11}
+$$
+分子在 $X^M=\omega$，分母在共轭色。取纯 3 幂阶的 $\pi$ 使 $\pi^M=\omega$，则在 $\pi\exp(2\pi\mathrm i l/M)$ 上，$H$ 的重数是 $\sum_{b\mid l}u_b$。这是由于 $\pi^{M/b}=\omega^{-t_b}$。以后集合外下标的系数都取 0。
+
+**可取的遗漏密度。** 记 $v_b=\mathbf1_{b=1}-u_b$，$V(l)=\sum_{b\mid l}v_b$。因 $S^\circ$ 在第二色上的重数就是 $J_1$ 的指示，$V$ 与第二色实际遗漏指示相差的绝对值之和至多 $m$。确实 $R$ 只有这两种颜色，且两色带号重数在共轭点相反，故第二色绝对重数之和等于分子次数 $m$。
+
+$V$ 是模 4 的整值函数及 $5\mid l,7\mid l$ 两个指示的整数倍之和，三组变量独立，只使用整除 $M$ 的指标。模 4 的三类为奇数、2 的奇倍数、4 的倍数，出现的每种取值占比至少 $1/4$。若两组非常数，各取两个不同值，其余坐标固定时，四个和至少有一个不在 $\{0,1\}$，否则两个独立整增量的总极差至少 2。故坏点占比至少 $1/35$，与 $m\le2d&lt;M/35$ 矛盾。只有一组有效时，坏点若存在也至少占 $1/7$。故 $V$ 为布尔函数，至多一组非常数。
+
+因 $j&lt;M/2$ 而 $m\le2d$，$V$ 的均值至多 $1/2+2d/M$，只能取 $0,1/4,1/2,1/5,1/7$。由 (9)、(11) 另得
+$$
+             \sum_b b u_b\equiv2,\qquad
+             \sum_b b v_b\equiv2\pmod3 .
+$$
+空集、七分之一类被排除。四分之一类的两种系数分别是 $\mathbf e_4$ 与 $\mathbf e_2-\mathbf e_4$，加权和均为 $1\bmod3$。只余
+$$
+            v=\mathbf e_5,\qquad
+            v=\mathbf e_2,\qquad v=\mathbf e_1-\mathbf e_2 .         \tag{12}
+$$
+记 $H_1=\prod_b(1-\omega^{t_b}X^{M/b})^{u_b}$，这是常数项 1、整除 $1-\omega^2X^M$ 的多项式。令
+$$
+           J_1/H_1=U/V_0,\qquad
+           \deg U=u,\quad\deg V_0=v_0,\quad u+v_0=m\le2d,           \tag{13}
+$$
+已约分，常数项均为 1。两多项式的根都在单位圆上，故各自系数绝对值和至多 $2^{u},2^{v_0}$。$R=U\bar V_0/(\bar U V_0)$，没有额外常数。
+
+## 5　五分之一分支只需模 2 的两端
+
+假设 $v=\mathbf e_5$。置 $n=M/5$，有
+$$
+ H_1=(1-\omega^2 X^M)/(1-\omega X^n),\qquad
+ r=n-u+v_0+g .
+$$
+$H_1$ 的最高项系数正是 $\omega$。记
+$$
+     A_*=PV_0,\qquad B_*=FU,\qquad a=\deg A_*=p+v_0,\quad b=\deg B_*=f+u .
+$$
+由 $P\bar F/(\bar P F)=U\bar V_0/(\bar U V_0)$ 得 $A_*\bar B_*=\bar A_* B_*$。由 (6) 得 $A_*D\equiv J_0H_1B_*\pmod{q&#x27;}$，这里在多项式环中用 (13) 代入，无需模意义下的约分。
+
+令 $\kappa_0=\pm1$ 为 $J_0$ 的最高项系数。依 (7) 在 $M+a$ 次倒序，利用 $H_1^R=\omega\bar H_1$、$\bar H_1=1+O(X^n)$，得
+$$
+   A_*^R\widetilde D\equiv\kappa_0 X^e J_0 B_*^R
+                                      \pmod{q&#x27;,X^n}.                \tag{14}
+$$
+令
+$$
+       N_0=r+2b=n+\Delta,\qquad
+       \Delta=g+2f+u+v_0=a+b-e,\qquad
+       t_0=\lfloor N_0/2\rfloor .
+$$
+(14) 在 $0\le i\le e+t_0$ 是真等式。为此先同乘 $\bar A_*^R$，两侧都变为有理数。由 (3)、(7) 有 $e+t_0\le M/10+2d+g&lt;.111 M&lt;n$。两系数绝对值和的对数分别有
+$$
+         \lg\|A_*\|_1&lt;1250 C,\qquad \lg\|B_*\|_1&lt;1500 C .
+$$
+将第 $i$ 项乘 $3^i$ 后，差为普通整数，其模的对数至多
+$$
+     1+\max\{(1+\alpha)i+2500 C,\ \alpha i+.05M+2750 C\}&lt;.475 M .
+$$
+故由 (2) 得真等式。因 $\bar A_*^R(0)\ne0$，在特征零的幂级数中可除去此因子，保留同样长度。
+
+**仅取最低 2 进层。** 记 $\lambda(W)$ 为 $\mathcal O$ 上多项式各系数的最小 2 进赋值。$\mathcal O/(2)=\mathbb F_4$，故该赋值可乘法相加。由于 $M-e$ 是最后一个异位，$\widetilde D_e$ 的 2 进赋值恰好为 $e+1$。其后各项 $\widetilde D_i$ 的赋值至少 $i+1$。因此
+$$
+       Z(X)=2^{-e-1}X^{-e}\widetilde D(X)
+                 \equiv 1\pmod2
+$$
+在 2 进整数上成立。把已提升的 (14) 各除去 $X^e$，在前 $t_0+1$ 项比较最小赋值。$t_0\ge\max(a,b)$，而 $J_0(0)=1$，所以
+$$
+    \lambda(B_*)=\lambda(A_*)+e+1,\qquad
+    J_0\widehat B^R\equiv\widehat A^R\pmod{2,X^{t_0+1}},
+              \quad \widehat W=2^{-\lambda(W_*)}W_*\quad(W=A,B).
+                                                                    \tag{15}
+$$
+这里倒序先按特征零的次数取，再作约化。即便首项在约化时消失，(15) 仍成立。
+
+考察 $Y=J_0\widehat B\widehat B^R$。它的模 2 像非零，且在 $N_0$ 次上倒序不变，因为 $J_0^R=\kappa_0 J_0$。由 (15)，此前半段模 2 的次数至多 $a+b$，故全体非零项只可能在 $[0,a+b]$ 及 $[N_0-a-b,N_0]$。由 $\Delta=a+b-e$，可写成
+$$
+         X^eY=Y_0+X^nY_1\quad\text{在 }\mathbb F_4[X]\text{ 中},
+              \qquad \deg Y_0,\deg Y_1\le a+b+e .                  \tag{16}
+$$
+
+**四个五次根逐个给矛盾。** 在 $J_0$ 的根里至多 $u+r_{\mathcal I}$ 个满足 $x^n=1$。确实此时 $\pi x$ 在第二色粗遗漏的根中。除至多 $u$ 个由 $J_1$ 多保留的根外，$\pi x$ 是 $E$ 的根，而且其阶的去 3 部分与 $x$ 相同。故
+$$
+      G_*=(J_0,\Phi_5(X^n)),\qquad
+      \deg G_*\ge r-u-r_{\mathcal I}\ge n-2u+v_0 .
+$$
+在 $\overline{\mathbb F}_2$ 上，$\Phi_5(X^n)=\prod_{\xi}(X^n-\xi)$，$\xi$ 遍历四个本原五次根。这四个多项式两两互素，Frobenius $x\mapsto x^2$ 在四个 $\xi$ 上传递，而 $G_*$ 来自整系数首一因子。因此约化后的 $G_*$ 与每个 $X^n-\xi$ 的公共因子次数均为 $\deg G_*/4$，**按重数计算**，这里允许 $2\mid n$。由 (16)，此公共因子整除 $Y_0+\xi Y_1$。但
+$$
+      \deg G_*/4\ge n/4-d&gt;4d+g\ge a+b+e .
+$$
+故四个 $Y_0+\xi Y_1$ 都恒为零，违反 $Y$ 的模 2 像非零。这排除了五分之一。
+
+## 6　两半分支只需一个异位
+
+设 $n=M/2$。由 (12)，第二色粗遗漏及其共轭之积是
+$$
+             E_c=1-\sigma X^n+X^{2n},\qquad \sigma=\pm1 .
+$$
+令 $Z_*=(E_c,\varepsilon)$ 首一，$V_*=E_c/Z_*$，$F_*=\varepsilon/Z_*$，$l=\deg F_*$，$r_*=\deg V_*$。由 (13)，
+$$
+        0\le l&lt; r_*=2u\le4d,\qquad
+        (F_*)_l=\pm1,\qquad |(F_*)_i|\le2^{r_*}.                   \tag{17}
+$$
+最后一条在 $i\le l&lt;n$ 处用 $F_*=\varepsilon V_*/E_c$，再用 $V_*$ 的根模长皆为 1。令 $p_i$ 是真分式 $F_*/V_*$ 的系数，纯周期延拓到所有整数。它的 Fourier 支撑至多 $r_*$，全部是非平凡的单位根，按有理共轭成组。由 $E_c$ 的形状，
+$$
+ p_{i+2n}=\sigma p_{i+n}-p_i,\quad p_{i+3n}=-\sigma p_i,\qquad
+ p_i=\varepsilon_i,\quad p_{i+2n}=\sigma\varepsilon_{n+i}
+                                         \quad(0\le i&lt;n).
+$$
+所以在一个 $6n$ 周期上，平方均值至多 $(1+4+1)/3=2$。
+
+**半段偏差。** 记 $\delta_i=b_i-a_i$。要控制的 $\delta_n=\sum_{i&lt;n}p_i$ 是短谱列的部分和。按出现的单位根阶 $b$ 分组，因
+$$
+      \sum_{\substack{\xi^b=1\\ \xi\ne1}}
+                  \frac4{|1-\xi|^2}=\frac{b^2-1}{3}
+$$
+（对 $(X^b-1)/(X-1)$ 在 1 处取两次对数导数即可），Parseval 与 Cauchy–Schwarz 给
+$$
+      |\delta_n|\le\sqrt{(2/3)\sum_b b^2}
+                     \le \sqrt{2/3}\,5C r_*&lt;4.1 C r_* .
+                                                                    \tag{18}
+$$
+这里用了 (10) 和 $\sum_b\varphi(b)\le r_*$。$p$ 非零，至多 $r_*$ 阶的可逆递推不可能连续 $r_*$ 项为零。于是存在 $l\le s&lt;l+r_*&lt;n-1$ 使 $\varepsilon_s\ne0$。取 $t=s-l$ 或 $s-l+1$，使 $\delta_{t+l}$ 为奇数。此时 $0\le t\le r_*$。
+
+**两个相位。** 令 $a&#x27;_i=2^{-i}3^{a_i},\ b&#x27;_i=2^{-i}3^{b_i},\ W_i=2a&#x27;_i+b&#x27;_i$。由第三相位稿 (12)，
+$$
+    D(X)\varepsilon(X^{-1})=0\bmod(q,X^M-\eta),\quad
+    W(X)\varepsilon(X^{-1})=0\bmod(q,X^M-\eta^2).
+$$
+分别投影到 $X^n=\sigma\eta^2,\sigma\eta$，两环里 $E_c(X^{-1})=-2\sigma X^{-n}$ 是单位，故由 $\varepsilon V_*=E_c F_*$ 可将乘子同时换成 $F_*(X^{-1})$。本步仍用完整 $q$。
+
+对 $c=0,n$ 置
+$$
+ \begin{aligned}
+ m_c&amp;=\min(a_{c+t},b_{c+t}),\\
+ P_c&amp;=\sum_{j=0}^l (F_*)_j 2^{l-j}3^{a_{c+t+j}-m_c},\qquad
+ R_c=\sum_{j=0}^l (F_*)_j 2^{l-j}3^{b_{c+t+j}-m_c},\\
+ L_c&amp;=R_c-P_c,\qquad N_c=2P_c+R_c .
+ \end{aligned}
+$$
+$P_c,R_c,N_c$ 全奇，且 $L_0\equiv2\bmod4$，因最后一项两指数差为奇数，其余差都被 4 整除。取第 $t$ 项时窗口不跨界，故
+$$
+      L_0+\sigma\eta^2 z L_n=0,\qquad
+      N_0+\sigma\eta z N_n=0\bmod q,\qquad z=2^{-n}3^{m_n-m_0}.
+$$
+由此 $x-\eta y\equiv0\bmod q$，其中 $x=L_0N_n\ne0,\ y=L_nN_0$。于是 $q\mid x^2+xy+y^2$，右侧是严格正整数。用
+$$
+        |P_c|,|R_c|\le2^{r_*}3^{|\delta_{c+t}|+l+1}
+$$
+及 $|\delta_t|+|\delta_{n+t}|\le2r_*+4.1 C r_*$，得
+$$
+ \lg q\le\lg108+4r_*+2\alpha(4r_*+4.1 C r_*)
+       &lt;18000 C^2&lt;.630M .
+$$
+与反设矛盾。这完成 (1) 的证明。两半分支中的 (18) 与只取一个异位的做法，可独立用于出现同一 $E_c$ 且缺失小因子的其他估计。
+
+## 7　把全部模数用在两种不同次数上
+
+**加强定理。** (1) 的起点可改为 $M\ge4096$，即
+$$
+ \boxed{\quad M\ge4096\quad\Longrightarrow\quad
+    \lg q&lt;.630 M,\qquad\lg Q_1&gt;(1/\alpha-.630)M&gt;0 .\quad}            \tag{19}
+$$
+这里给出新的 $4096\le M&lt;32768$ 一段。直接在完整模数的核中作计数的办法由并行研究者 forest 提出。下文把该法分别用在大次数、小系数和小次数、大系数两组参数上。两组的交叉乘积可精确提升，从而同一个比值兼有两种优点。半段偏差的改进采用复核者 fixedarc 提醒的两段作差。除分圆高度程序，只用整数参数核验，均不枚举实际字对。
+
+### 7.1　精度与系数
+
+仍反设 $\lg q\ge.630M$。对 $12\le L&lt;15$，第 1 节的粗估给 $g&lt;3L$，第二次取 $s\le2M+3L$ 后联合行列式对数至多 $E_b=M(L+.25)$。这是因 $(1+L+1.5L(L+.170))/M&lt;.058$。再由 $(g+2)\lg q\le E_b$ 得 $g\le22$。
+
+在新范围，(4) 中的 $M/20$ 改成 $.08M$ 即可。程序的新增部分在取对数前累乘整数范数上界。奇核 $rp$ 为两素数乘积且 $r&lt;p$ 时，取 $u=r^{-1}\bmod p,\ v=p^{-1}\bmod r$ 为最小正代表，$ur+vp=rp+1$。有
+$$
+ \Phi_{rp}(X)=\sum_{i&lt;u,\ j&lt;v} X^{ir+jp}
+                   -X\sum_{i&lt;p-u,\ j&lt;r-v} X^{ir+jp},
+$$
+两和下标从 0 起。把两侧乘 $(1-X^r)(1-X^p)$ 立即得到。故范数可用 $uv+(p-u)(r-v)$，而 $(1-X^{rp})/\Phi_{rp}(X)$ 的范数可用 $2r$。其他递推如第 2 节。三个二倍区间所得总乘积的位数除以 $M$，最大值依次为 $366/4620,\ 488/9240,\ 610/18480$，均小于 $.08$。
+
+记 $D^\flat=16$ 若 $M&lt;10010$，否则取 32，则 $D_*\le D^\flat$。除 (5) 外有
+$$
+             |[X^i]\mathcal L|\le(3/2)^i 2^{4.55D^\flat}.             \tag{20}
+$$
+确实把 $1/J$ 展开为带号二项式之积，以半径 $2/3$ 计算绝对系数和。全部长度的 $-\lg(1-(2/3)^a)$ 之和小于 $3.852$，只取 3 的倍数时小于 $.694$，分别算前 30 项和前 10 项再用几何和即可。第 2 节的指数界因而给 $4.55D^\flat$。最后逐项用 $|D_j|\le(3/2)^j$，不用把 $D$ 的模在半径 $2/3$ 上再求和。
+
+### 7.2　两个关系相同
+
+若 $P$ 遍历 $\mathcal O[X]$，其像 $PD\bmod(q,J)$ 落在第 1 节所用算子的核里。各整素幂处，Smith 赋值为 $s_i$ 时，核大小为 $\ell^{\sum_i\min(\beta,s_i)}$。因此联合像数至多 $2^{E_b}$。这一步不再把模数降到 $q&#x27;$。
+
+置
+$$
+ d=220,\qquad t=\begin{cases}26&amp;M&lt;8192,\\ 30&amp;M\ge8192.\end{cases}
+$$
+取次数界 $d_1=d,\ d_2=t$。在第 1 组里每个 $0\le i\le d$ 的两个 Eisenstein 整坐标各取 $0$ 到 $2^{n_i}-1$，其中
+$$
+ n_i=\left\lfloor\frac{E_b}{2(d+1)}-.584\,d/2+.584\,i\right\rfloor+1 .
+$$
+这些 $n_i$ 都为正，且 $2\sum n_i&gt;E_b$。第 2 组用常数 $n_i=\lfloor E_b/(2(t+1))\rfloor+1$。每组各取一对像相同者的差得非零 $P_i$，于是 $P_iD$ 模 $q$ 被 $J$ 整除。因 $\deg J=M+g$ 且 $J$ 最高项为单位，商次数低于 $d_i$，其模 $q$ 代表可取
+$$
+           F_i=[P_i\mathcal L]_{&lt;d_i},\qquad P_iD\equiv JF_i\bmod q .
+                                                                    \tag{21}
+$$
+下标 $i=1,2$ 在这里是组号。初始 $F_i$ 的分母至多为 $2^{d_i}$ 的约数。
+
+记 $\ell=\lceil8L\rceil,\ E^\flat=M(\ell+2)/8\ge E_b$。下列各量均为位数上界，$A_i$ 控制 $\lg\|P_i\|_1$，$B_i$ 控制 $\lg\|F_i\|_\infty$，记号仅限本节。
+$$
+ \begin{aligned}
+ h_1&amp;=\lfloor E^\flat/(2(d+1))\rfloor+3-64,&amp;
+ h_2&amp;=\lfloor E^\flat/(2(t+1))\rfloor+2,\\
+ A_1&amp;=h_1+.585d+8,&amp; B_1&amp;=A_1+4.55D^\flat,\\
+ A_2&amp;=h_2+5,&amp; B_2&amp;=A_2+t+2.1D^\flat .
+ \end{aligned}                                                       \tag{22}
+$$
+第一组第 $i$ 项系数的模至多 $2^{h_1+.584i}$，由 (20) 卷积及 $d+1&lt;256$ 得 $B_1$。第二组用半径 $1/2$ 处的绝对系数和，或用 (5) 同一证明直接给 $|[X^i]\mathcal L|\le2^{i+2.1D^\flat}$，因为 $|D_j|\le2^j$。$t+1\le31$ 即得 $B_2$。
+
+以下数值界在 §7.4 一次核验。各组 $P_i$ 最高项在模 $q$ 下非零，$D$ 最高项是模 $q$ 的单位。故 $F_i\ne0$，其任意非零项清分母后范数也小于 $q$。同 (7)，有
+$$
+                        \deg P_i=g+e+\deg F_i .
+$$
+先取第 1 组作 (8) 的倒序提升，做到第 $d+22$ 项。于是 $F_1$ 没有分母。再由 (21) 及 $J(0)=1$ 得
+$$
+                       P_1 F_2\equiv P_2 F_1\bmod q .
+$$
+乘 $2^t$ 后各系数的模至多 $2^{t+\max(A_1+B_2,A_2+B_1)+1}$，故由 §7.4 可提升成
+$$
+                       P_1F_2=P_2F_1 .                              \tag{23}
+$$
+两组分别除掉 $X^{\operatorname{ord}_0P_i}$，这对各组均为公因子，因为 (21) 的初段是真等式，且 $F_i\ne0$。以后仍用原名，此时 $P_i(0)\ne0,\ \operatorname{ord}_0 F_i=h$。以上高度上界保留，(23) 保留，倒序多项式也不受影响。
+
+令 $p^\flat=13$ 若 $M&lt;10010$，否则取 17，则 $p_0\le p^\flat$。令
+$$
+             T=\max\{\lfloor M/8\rfloor+22,\ (2t-3)p^\flat+1\}.
+$$
+用第一组在第 $T$ 项以前含端点提升 (21)。现在第一组 $F_1$ 已整，直接用 $A_1,B_1$ 作第 3 节的高度控制。由 (23) 及 $P_1(0)\ne0$，把首段真等式传给第二组。倒序时因 $\deg P_i-\deg F_i=g+e$ 两组相同，也有 $P_1^R F_2^R=P_2^R F_1^R$，所以倒序真等式同样传给第二组。
+
+### 7.3　接回两个分支
+
+此后用第 2 组作 $R$。其约分次数满足
+$$
+          m\le 2t-g-e-h\le2t-3,\qquad T-h\ge mp_0 .
+$$
+最后一式由 $g,e,h\ge1$ 得到。$T-h\ge\lfloor M/8\rfloor$，倒序长度扣去 $e$ 后尚有 $d\ge4t$，故 (9) 用到的两个真等式均足够长。此时 $\varphi(b)\le2m\le120$ 的根阶满足 $b/\varphi(b)\le 35/8$，因为五个不同素因子已经给 $\varphi(b)\ge480$，前四个给最大比值 $35/8$。于是 $b\le525$，实际在 $M&lt;8192$ 时 $b\le(35/8)\cdot104=455&lt;M/8$，在更大范围 $525&lt;M/8$。并有 $m\le2t&lt;M/35$，第 4 节全部成立。
+
+五分之一分支的 (14) 也先用第 1 组做。准确说，在两组分别设 $A_{*,i}=P_iV_0,\ B_{*,i}=F_iU$。按第 5 节用第 2 组的次数定义 $a,b,N_0,\Delta,t_0$。在第 1 组用 $\bar A_{*,1}^R$ 把 (14) 化为有理整数比较，做到 $e+t_0\le\lfloor M/10\rfloor+2t+22&lt;n$。第 1 组的系数界用 $\lg\|P_1\|_1\le A_1,\ \lg\|F_1\|_\infty\le B_1$ 及 $u+v_0\le2t$ 即够，卷积只需一个因子取最大系数，其他各取绝对值和。由 (23) 倒序后交叉相乘，即可把同一长度传给第 2 组。必要时将第 2 组 $P_2,F_2$ 同乘 $2^t$ 恢复整数系数。此时按第 5 节作最低 2 进层的比较，最后用
+$$
+                 n/4-t&gt;4t+22\ge a+b+e
+$$
+即可。这里以及第 5 节的 (15)，带帽多项式在约化之前先按各自原次数倒序。
+
+两半分支有 $r_*\le4t\le120$。把 (18) 改为
+$$
+       |\delta_n|\le \frac{1}{2\sqrt{2}}\sqrt{\sum_b b^2}
+                                   &lt;1.55r_* .                         \tag{24}
+$$
+事实上等重给 $2\delta_n=\sum_{i&lt;n}(p_i-\sigma p_{i+2n})$，每个频率 $\xi$ 有 $|1-\sigma\xi^{2n}||1-\xi^n|=\sqrt3$，两种符号都成立。再与第 6 节同样求和，用 $b/\varphi(b)\le35/8$ 即得。故第 6 节末式的上界可取 $7+21.6\cdot4t&lt;.630M$，同样矛盾。
+
+### 7.4　复验用不等式
+
+置 $R_0=d+22,\ R_1=\lfloor M/10\rfloor+2t+22$，仅在下式记两个截断长度。依次所需的 5 条界为
+$$
+\begin{aligned}
+ 1+\max\{1.585T+A_1,\ T+.08M+B_1\}&amp;&lt;.315M,\\
+ 1+d+\max\{2.585R_0+A_1,\ 1.585R_0+.08M+B_1\}&amp;&lt;.315M,\\
+ 1+t+\max\{A_1+B_2,\ B_1+A_2\}&amp;&lt;.315M,\\
+ 1+\max\{2.585R_1+2A_1+4t,\ 1.585R_1+.08M+A_1+B_1+2t\}&amp;&lt;.630M,\\
+ 7+21.6\cdot4t&amp;&lt;.630M .
+\end{aligned}
+$$
+前两条是第 1 组首段和末段，第三条是交叉乘积，第四条是五分之一的普通整数提升，第五条是两半。尤其前 3 条也保证了两组任何单个非零系数清分母后范数小于 $q$。第四条的第二项用 $\|J_0\|_1\|\bar A_{*,1}\|_1\|B_{*,1}\|_\infty$。
+
+整数参数核验 把每个 $M$ 的所有比较乘 1000，$\ell$ 用 $M^8-1$ 的二进位数，未用浮点数。五条界的最小余量依次是 $61.295,95.725,55.370,847.460,327.080$ 位，达到处依次为 $4097,4097,4098,4100,4096$。执行方式为在项目根目录依次运行下列两行。
+
+~~~powershell
+py -3.11 fpbridge-height.py
+py -3.11 fpbridge-grid.py
+~~~
+
+这给出 (19) 在两个范围的全部依赖。对比第 1–6 节可见，压缩比值后只需一枚辅助素数，而 (23) 允许准备这一比值的关系与做精确提升的关系具有完全不同的次数。
+
+## 8　较短的统一证明路线
+
+若只需要 (19)，可跳过第 1 节的 Smith 降精度及第 3 节的小系数构造。第 7 节同样可用于 $M\ge32768$。保留 $C=(M/32768)^{1/3}$，取
+$$
+          d=\lceil220C\rceil,\qquad t=\lceil2L\rceil,\qquad
+          E_b=M(L+.25),\qquad D^\flat=38C.
+$$
+仍有 $g\le25C$，由 $(g+2)\lg q\le E_b$ 即可。用第 7 节两次核计数，第一组的第 $i$ 个系数模长位数不超过
+$$
+        \frac{E_b}{2(d+1)}-.584d/2+2+.584i .
+$$
+第二组用 $E_b/(2(t+1))+2$。故
+$$
+ \begin{array}{c|cc}
+    &amp;\lg\|P_i\|_1/M&amp;\lg\|F_i\|_\infty/M\\ \hline
+   i=1&amp;&lt;.038&amp;&lt;.044\\
+   i=2&amp;&lt;.251&amp;&lt;.255
+ \end{array}
+$$
+首格用 $(L+.25)/C\le15.25,\ d\le221C,\ 2+\lg(d+1)&lt;11C$，再用 (20) 多加 $4.55\cdot38 C/M$。第二行用 $(L+.25)/(4L+2)&lt;1/4,\ t\le31C$ 及第 7 节的半径 $1/2$ 界。
+
+取 $T=\lfloor M/8\rfloor+g,\ R_0=d+g,\ R_1=\lfloor M/10\rfloor+2t+g$。由第 3 节的小素数界有 $2tp_0\le\lfloor M/8\rfloor$，具体地用 $2(10L+1)p_0/M&lt;.131$ 再乘 $(2L+1)/(10L+1)$ 即足。数值上有
+$$
+ T&lt;.126M,\quad R_0&lt;.008M,\quad R_1&lt;.103M,\quad
+                   d&lt;.007M,\quad t&lt;.001M .
+$$
+故 §7.4 中前四个左端除以 $M$ 后依次小于 $.252,.145,.297,.36$，其中 $J$ 的高度仍可宽放到 $.08M$。第 4 节的阶数估计照用 (10)，因为 $4t\le124 C$ 且 $620 C^2&lt;M/8$。五分之一仍有 $n/4&gt;5t+g$。两半改回第 6 节的 (18)，用 $r_*\le4t$，有 $\lg q&lt;7+30 C\cdot124 C&lt;.630M$。这就把 (19) 的两个范围都归至同一条完整模数证明。
+
+这条路线只需第 1 节的联合行列式与两端输入、第 2 节高度、第 3 节中 (7)–(9) 的首末关系、第 4–6 节的分支判别和第 7–8 节的两次核计数。另一种短关系构造可以保留作交叉检查。
+
+### fpbridge-height.py
+
+```python
+&quot;&quot;&quot;Integer certificates for the two cyclotomic height estimates in fc-aab-bridge.md.&quot;&quot;&quot;
+from math import isqrt
+
+
+def prime(p):
+    return p &gt;= 2 and all(p % q for q in range(2, isqrt(p) + 1))
+
+
+def local_constants():
+    for name, t, s, base, c, denom in [
+        (&quot;tau&quot;, 4, 1, 1, 17, 2), (&quot;weighted&quot;, 8, 3, 2, 17, 1)
+    ]:
+        num, den = base ** t, 1
+        choices = []
+        for p in range(2, 32):
+            if not prime(p):
+                continue
+            z = 1 if name == &quot;tau&quot; or p in (2, 3) else 2
+            x, y, a = 1, 1, 0
+            while True:
+                xx, yy = (1 + z * (a + 1)) ** t, p ** (s * (a + 1))
+                if xx * y &lt;= x * yy:
+                    break
+                a += 1
+                x, y = xx, yy
+            num *= x
+            den *= y
+            if a:
+                choices.append((p, a))
+        assert num * denom ** t &lt; c ** t * den
+        assert (2 if name == &quot;tau&quot; else 3) ** t &lt;= 32 ** s
+        print(name, choices, &quot;bound&quot;, str(c) + &quot;/&quot; + str(denom), &quot;OK&quot;)
+
+
+def finite_heights(a=15, b=18):
+    limit = 1 &lt;&lt; b
+    radical = [1] * limit
+    f, g = [1] * limit, [0] * limit
+    # At each prime, the previous odd squarefree part n is coprime to p.
+    for p in range(3, limit, 2):
+        if radical[p] != 1:
+            continue
+        for d in range(p, limit, p):
+            n = radical[d]
+            if n == 1:
+                f[d], g[d] = p.bit_length(), 1
+            else:
+                f[d], g[d] = f[d] + g[d] + p.bit_length(), f[d] + g[d]
+            radical[d] = n * p
+    total = [0] * limit
+    for d in range(1, limit):
+        v = f[d] * (1 + int(d % 3 != 0))
+        for m in range(d, limit, d):
+            total[m] += v
+    for i in range(a, b):
+        worst = 1 &lt;&lt; i
+        for m in range(worst, 2 * worst):
+            assert 20 * total[m] &lt; m
+            if total[m] * worst &gt; total[worst] * m:
+                worst = m
+        print(&quot;2^%d &lt;= M &lt; 2^%d&quot; % (i, i + 1),
+              &quot;maximum&quot;, str(total[worst]) + &quot;/&quot; + str(worst), &quot;&lt; 1/20&quot;)
+
+
+def small_heights(n=1 &lt;&lt; 15):
+    # This time multiply norm bounds before taking any logarithms.
+    F, G, R = [2]*n, [1]*n, [1]*n
+    for p in range(3, n, 2):
+        if R[p] != 1:
+            continue
+        for d in range(p, n, p):
+            r = R[d]
+            if r == 1:
+                F[d], G[d] = p, 2
+            elif G[d] == 2:  # the previous odd radical r is a single prime
+                u, v = pow(r, -1, p), pow(p, -1, r)
+                F[d] = u*v + (p-u)*(r-v)
+                G[d] = 2*r
+            else:
+                F[d], G[d] = p*F[d]*G[d], F[d]*G[d]
+            R[d] = r*p
+    H = [1]*n
+    for d in range(1, n):
+        term = F[d]**(1 + int(d % 3 != 0))
+        for m in range(d, n, d):
+            H[m] *= term
+    for i in range(12, 15):
+        worst = 1 &lt;&lt; i
+        for m in range(worst, 2*worst):
+            assert 25*H[m].bit_length() &lt; 2*m
+            if H[m].bit_length()*worst &gt; H[worst].bit_length()*m:
+                worst = m
+        print(&quot;2^%d &lt;= M &lt; 2^%d&quot; % (i, i+1), &quot;maximum&quot;,
+              str(H[worst].bit_length()) + &quot;/&quot; + str(worst), &quot;&lt; 2/25&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    local_constants()
+    finite_heights()
+    small_heights()
+
+```
+
+### fpbridge-grid.py
+
+```python
+&quot;&quot;&quot;All comparisons use integer thousandths of a bit.&quot;&quot;&quot;
+def check():
+    least = [10**9] * 5
+    args = [0] * 5
+    d = 220
+    for m in range(4096, 32768):
+        ell = (m**8 - 1).bit_length()
+        e = m * (ell + 2)  # E &lt;= e/8
+        # floor log2 upper ceilings, plus one bit for the box difference
+        h = e // (16 * (d+1)) + 3
+        # subtract 0.584*d/2 = 64.24. h here is an upper bound.
+        h -= 64
+        t = 26 if m &lt; 8192 else 30
+        h2 = e // (16 * (t+1)) + 2
+        assert h &gt; 0
+        v = 16 if m &lt; 10010 else 32
+        p = 13 if m &lt; 10010 else 17
+        a = 1000 * (h+8) + 585*d
+        b = a + 4550*v
+        a2 = 1000 * (h2+5)
+        b2 = a2 + 1000*t + 2100*v
+        front = max(m//8+22, (2*t-3)*p+1)
+        back = d+22
+        half = m//10+2*t+22
+        j = 80*m
+        sizes = [
+          max(1585*front+a, 1000*front+j+b)+1000,
+          1000*d+max(2585*back+a, 1585*back+j+b)+1000,
+          1000*t+max(a+b2, b+a2)+1000,
+          max(2585*half+2*a+4000*t, 1585*half+j+a+b+2000*t)+1000,
+          7000+4*t*21600,
+        ]
+        for i, bound in enumerate(sizes):
+            budget = (315 if i &lt; 3 else 630)*m
+            assert budget &gt; bound, (m, i)
+            if budget-bound &lt; least[i]:
+                least[i] = budget-bound
+                args[i] = m
+    print(&quot;Minimum margins (0.001 bits):&quot;, least)
+    print(&quot;Attained at M =&quot;, args)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+
+```</p>
+<h2>Limitations</h2><p class="plain">本稿目标为排除失察的有效阈值；大块长分母系数有前件更强结果。未覆盖全部较小长度或一般字型。后续补段另见关联复核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cycle · cyclotomic</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-all-dyadic-and-three-times-dyadic-lengths/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-all-dyadic-and-three-times-dyadic-lengths/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-bridge-2731-and-shorter-two-sided-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-bridge-2731-and-shorter-two-sided-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-bound-via-two-ended-cyclotomic-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-bound-via-two-ended-cyclotomic-lifting/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-denominator-thresholds-256-and-512/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-denominator-thresholds-256-and-512/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-omission-point114-and-twenty-segments/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-omission-point114-and-twenty-segments/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T06:29:28Z">2026-12-28T06:29:28Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>344de72b733672d110f25d347e7a0c994003715a71086bb092f92ef92cb6ad0d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
