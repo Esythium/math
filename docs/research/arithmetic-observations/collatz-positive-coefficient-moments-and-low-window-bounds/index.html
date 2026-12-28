@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Positive-Coefficient Moment Tests and Low-Window Refinement · Esythium</title>
+<meta name="description" content="Current 复核联合任意相位指数与有限测试，新增无宽度定奇重比例的圆矩凹包极限、全正系数端点测试到真轨低窗的归约、两端逐块剥离的截断误差及低窗曾到 Y 以下时 X^{C+o(1)}Y^{C/2} 的条件折减。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-coefficient-moments-and-low-window-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Positive-Coefficient Moment Tests and Low-Window Refinement</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:19:08Z">2026-12-28T09:19:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核联合任意相位指数与有限测试，新增无宽度定奇重比例的圆矩凹包极限、全正系数端点测试到真轨低窗的归约、两端逐块剥离的截断误差及低窗曾到 Y 以下时 X^{C+o(1)}Y^{C/2} 的条件折减。</p>
+<h2>Assumptions</h2><p class="plain">沿用二、三进全表矩、偏置和完整字类；低窗采用假想逃逸真整数轨、互异状态与子空间定理等明确输入，三进25层和十六位核按已有证书使用，C=.619149880695098。</p>
+<h2>Basis and argument</h2><p class="plain"># 联合矩的反向核查与低窗的全正系数判据
+
+核查对象为联合稿的定理 1–4 和式 (J1)–(J22)。记 $\lg=\log_2,\ \alpha=\lg3,\ p=1/\alpha$。以下把任意相位全圆范数记作 $A_q(W)$，把所有系数都取 1 时的全圆范数记作 $C_q^+(W)$。原稿的 $C_q$ 仍是一个只依赖于 $q$ 的常数。
+
+**核查结论。** 联合指数的双向证明、单向零指数判据、非整数阶拼接和均匀有限窗误差都通过本轮核查。第七层例子用另一种整数相关式复算通过。三进第 25 层和后文所引十六位大核只作输入。下文另给两条补充。
+
+* **不带宽度的全圆指数。** 固定奇重比例时，去掉 $2^{v/q}$ 后仍有确切极限，由端点类给出的上凹包决定。这个论证没有给出 (J15) 型误差率。
+* **持久低窗。** 在假想逃逸轨道上，用三次矩时，只需对两种完整端点类估计**全 1 系数**的全圆范数。任意删项、任意相位及模二幂上取最坏相位的要求全部可以去掉。细节见 §§4–6。实数 $q\ge23/8$ 还有允许固定有限切口的版本。§7 缩小了联合指数的有限误差。§8 给出按低窗内小值折减的界 $X^{C+o(1)}Y^{C/2}$，其中 $C=.619149880695098$。这项折减适用于窗口前段曾到达 $Y$ 以下的日期。没有改进不带附加条件的最坏低窗数值。
+
+## 1　原稿单向判据
+
+### 1.1　不同模数和系数
+
+对固定 $l,k$，从右到左记第 $i$ 个 1 右侧的零段长为 $g_i$，$i$ 从 0 数起。该 1 的位置为 $l-1-i-\sum_{j\le i}g_j$，故
+$$
+ B(w)=2^{l-1}\sum_{i&lt;k}3^i2^{-i-\sum_{j\le i}g_j}.
+$$
+这是有理数上的等式。右侧整体是整数。给定 $l$ 和各零段长，左侧额外零的个数唯一。因 $b&lt;1$，几何间隔列的概率 $a^kb^{\sum g_i}$ 至少为 $a^k b^{l-k}$。因此同一三进余数类里的所有字，即便带任意不同的相位，加权归并以后模也不超过其概率质量。只有先归并、再除以该质量这一步需要处理余数碰撞。反向按 $l=k+\sum g_i$ 分类时，恰好只取首位为 1 的字，左端没有剩余零，每个字的权重恰等于上述下界。尾部用 $\mathbb E z^l=(za/(1-bz))^k$ 和 $3^{k/q}$ 的平凡范数即可，不要求 $C$ 对全部 $a$ 一致。
+
+二进对每个固定 $k$ 以 $-3^{-k}$ 作频率置换。整表分解时只要对各 $k$ 分别应用三角不等式，无须不同 $k$ 共享该置换。(J1) 用圆平移调制系数，(J3) 用两个独立平移并平均。一次平均给某个允许的测试函数，不表示原来的一个频率在两个方向独立。这两步都允许非整数阶。$\lambda_P$ 的量纲确为 $(\lg P)\Lambda_q/q$，因为任意相位稿的 $\mathcal P_{n,q}$ 未开 $q$ 次根。
+
+将同一端点类串联任意次，下降类之末仍是最低点，上升类之首仍是最低点，且 $\max(l,\alpha k)$ 可加。按 (J1)–(J3) 串联再令次数趋无穷即得 (J5)。**任何严格性论断均限于正长度的类**。若把空字也称作端点类，它只作单位，不参加 (J21) 的严格性推论或 $\Gamma_m$ 的最大化。
+
+### 1.2　辅助字和短弧
+
+下降类倒序，上升类反号，确实都化为总和 $-D$、部分和不正、单步不低于 $-1$ 的要求。令 $T_j$ 为部分和，$M$ 为最大值。用倒看的严格纪录点 $i$，区间 $[\max_{u&gt;i}T_u,T_i)$ 互不交叠，其并是 $[-D,M)$。每段至多长 1，故至少 $D$ 个与 $[M-D,M)$ 相交。相交蕴含 $T_i&gt;M-D$，从 $i$ 后切开，绕回部分的最高值至多 $M-D-T_i$。同一个字被多次循环切开没有影响，计数的是字与切点的对。这给出 (J7)。严格漂移时 $m\asymp_a l+1$，舍入 $j$ 对总高至多改动 $\alpha/2$。临界时 $m\asymp(l+1)^2$，$|d|\asymp l+1$，$|d|/m$ 和二项单层质量各付一个 $(l+1)^{-1}$。故 (J8) 的幂数正确。
+
+二进取 $UV$，$c=3^j,\ M=2^l,\ N=2^m$。三进取 $VU$，$c=2^m,\ M=3^k,\ N=3^j$。这两行都是 $F(cz)G(Mz)$。前者有 $r_U+d\le0$，后者有 $v_U-\alpha k=-\min S_t\le l\le d$，所以 $cB(u)\le lMN$。辅助多项式的次数至多 $mN$。对每个固定 $s$，离散误差向量是原表中每个系数乘
+$$
+                  \exp(2\pi\mathrm i c B(u)s/M)-1
+$$
+后再作一次频率置换。系数模至多 $2\pi/100&lt;1/2$，误差向量的范数至多 $D_P(U)/2$。不需要逐点相对误差，也不要求哪个频率达到最大值。对于 $M=1$，置换退化为单点，结论相同。按 $z=(i+s)/M$ 积分时另有 $1/M$，短弧 $s$ 的长度为 $\asymp((l+m+1)N)^{-1}$。故 (J9) 恰好对应 $(MN)^{1/q}$。补一层长度求和后得到 (J6) 的 $3/2+1/q$ 或 $3+2/q$。
+
+若 $q$ 为正偶数，展开后用正交性，完整离散表和完整圆积分确实都可取相位全 1。只取本原频率时，正交核含负项，不能逐项作此断言。原稿从全表到真本原层的论断另引偶阶复核 §2，依赖范围正确。$a=1/2$ 的二进真本原层恒零，不能套用有正常数下界的说法。
+
+## 2　非整数阶的双向拼接与联合指数
+
+### 2.1　一般系数的两次分解
+
+(J10) 所引有限矩阵估计适用于复系数和每个实 $q\ge2$。独核其关键点如下。若一列分解为振幅档 $\lambda/2&lt;|x_i|\le\lambda$，该档被抽到的概率为 $\lambda^q/2^{q+1}$。每个输入坐标仅在没有其他档同时命中时保留，条件保留概率至少 $1/2$。除以 $\lambda$ 和条件保留概率，条件均值是 $x/\lambda$，所得各档向量支撑互斥，模至多 2。独立符号给出的下界是
+$$
+       \mathbb E_\varepsilon\left|\sum\varepsilon_j z_j\right|^q
+                \ge\left(\sum|z_j|^2\right)^{q/2}\ge\sum|z_j|^q.
+$$
+配合条件 Jensen 恰付 $2^{2q+1}$。小振幅余项付 1，合并 $\lceil(\lg d)/q\rceil+1$ 档再用 Hölder。因而 (J10) 可逐个字作输入坐标，包括有同余碰撞的矩阵。所选概率权与后续积分变量无关。这一点对有任意二元系数的 (J12) 有必要。
+
+(J11) 对**每一固定多项式**即成立，右侧也可以保留该多项式自己的全圆范数。事实上对任意正整数 $M$ 和平移 $\xi$，
+$$
+ \sum_{i\bmod M}|F(\xi+i/M)|^q
+       \le (M+2\pi q\deg F)\int_0^1|F(z)|^q\,dz .                 \tag{1}
+$$
+从每个网格点到下一点用均值和总变差，再用 Hölder 与圆上 Bernstein 即可。复多项式在零点处也有 $|(|F|^q)&#x27;|\le q|F|^{q-1}|F&#x27;|$，故无分数幂的分支问题。
+
+令 $\epsilon_{uv}$ 任意。二进分解 $z=(i+s)/2^{l_U}$ 后，$V$ 的因子无 $i$，$U$ 的频率指标为 $3^{k_V}i$。三进分解 $z=(i+s)/3^{k_V}$ 后，$U$ 的因子无 $i$，$V$ 的频率指标为 $2^{l_U}i$，输入为
+$$
+ e\!\left(\frac{2^{l_U}sB(v)}{3^{k_V}}\right)
+                         \sum_u\epsilon_{uv}e(sB(u)),
+                  \qquad e(t)=\exp(2\pi\mathrm i t).
+$$
+分别用 (J10)，再对 $s$ 积分，外面各除以 $2^{l_U}$ 和 $3^{k_V}$。剩余指数分别是 $r_U/q$ 和 $(r_V-\Delta_V)/q$。两者的较小值恰为 $(v_U+v_V-v_{UV})/q$，从而 (J12) 确实覆盖非秩一系数，无须交换上确界与积分来取得等号。
+
+**秩一补充。** 若 $\epsilon_{uv}=\xi_u\eta_v$，则可直接对含 $i$ 的因子用 (1)。于是对这两个特定多项式
+$$
+ \|F(3^{k_V}\cdot)G(2^{l_U}\cdot)\|_q
+ \le (1+2\pi q\max(l_U,l_V))^{1/q}
+   2^{\min(r_U,r_V-\Delta_V)/q}\,\|F\|_q\|G\|_q .                \tag{2}
+$$
+特别地，若 $U$ 下降或 $V$ 上升，额外的二次幂消失。右端无须最大化相位，且本式对 $q\ge1$ 已适用。
+
+### 2.2　极限、截断和严格性
+
+最低点高度 $\Delta-r$ 确定其日期及该日奇重，因为 $\alpha$ 无理。给定对应的两段，一段最低点在末端，一段最低点在起端，任意相配所得的整字仍在规定类内。故 (J14) 是直积，未增添原类外的字。一般接缝 (J13) 的差可为线性量，不能把 (J14) 的无指数损失擅自放给一般接缝。
+
+对 (J15)，长度 $l$ 的数据数至多 $(l+1)^3$，故中切时按两边数据分组至多 $(l+1)^6$。同一数据对下即便只取子集，仍可补零系数，按 (J12) 计。$K(l)$ 至多贡献一次 $C_q(l+1)$。对 $2^im$ 逐级相加时每项权为 $2^{-i-1}/m$，故给 $7\lg(m+1)+7$ 和一次 $\lg C_q$。再作一次 (J14)，合计正是原式。固定端点类反复拼接，在**前面**补零保持宽度可加，给出所有长度的下极限。有限表全圆近似采用圆盘中的有限网及独立的圆变量网，范数误差被多项式一致误差控制，因而适用于非整数阶。这里有可计算的夹逼，短表的保证误差可以远大于实际目标。
+
+(J16) 两边的三进偏置必须不同。换算式 (J17) 对 $k=0$ 也成立。三进截尾用 $a&#x27;$ 的原来概率，所需长度常数可以依赖 $a&#x27;$。固定 $k$ 后每个 $l$ 只需 $(l+1)^2$ 个最低点数据，故多项式幂次无缺项。证明 $\Gamma\ge0$ 只需二进的 (J18)，避开 $\delta&lt;0$ 时 $a&#x27;$ 可能不合法的情形。
+
+(J21) 中唯一分解用于保证同一组内不同序列的字集不相交。对每个序列已可单独选相位，再用独立符号，故 §2.1 的二次矩下界可复用。长度及奇重的组数仅为 $O(N^2)$。证明严格性时，取同一正长表多次拼到 $L\ge3$，下降可另选 $k=0$ 或 1，上升可另选 $k=L$ 或 $L-1$，后者因为 $\alpha(L-1)&gt;L$。选择与原奇重不同者即可。这里用的是两个同长子表可唯一分解。由 (J16) 得有限最大值严格小于联合极限，未声称有偏置一致的正间隔。
+
+(J19) 的下界按端点方向重新排列后，下降段全放在前，随后的每个上升段都有 $r_V=\Delta_V$。取整后所缺的 1 与 0 两种单字只需有界多个，补在各自方向中即可。上凹包的支撑线在有限表端点可取有限斜率，故上界误差关于密度一致。二阶闭式 (J20) 与 Parseval 相符，特别是 $[1/2,3/4]$ 上为常数的平台只属于含宽度的曲线。
+
+### 2.3　四次矩例子的独立小核
+
+第七层可避开整数打包，直接由全部 $128$ 个字算原像余数与**自相关**。设 $R_i$ 为分母清掉后的整数权，$G_j=\sum_iR_iR_{i+j}$。其离散变换为原变换模平方，故原公式中的循环卷积可以换成 $G_j$。独立复算得
+$$
+ a=\frac{1620000000}{2560160317},\qquad
+ H=\frac{2560436608}{2560160317},\qquad
+ .00031804269&lt;S_7&lt;.00031804270,
+ \qquad (H^4-1)H^{24}&gt;.00043286718.
+$$
+另有 $t^4=1.00068237454365920383666672650625$，$\lg H&lt;.0001556865$。由 (J16) 得到的有限类不等式，化简用 $H/a=t/a&#x27;$ 和 $H/b=1/(1-a&#x27;)$，恰为 (J22)。没有从这一侧界读出 $\Gamma=0$。
+
+以下是本次小核的可复验写法。文末数值仅需粗熵不等式，附在同一段中。对数用 $2\operatorname{arctanh}$ 的正项级数和几何尾界。
+
+```python
+from fractions import Fraction as Q
+from itertools import product
+t=Q(&#x27;1.00017055&#x27;)
+a3=Q(81,128)
+a=a3/(a3+(1-a3)*t)
+h=t/(a3+(1-a3)*t)
+assert a==Q(1620000000,2560160317) and h==Q(2560436608,2560160317)
+assert t**4==Q(&#x27;1.00068237454365920383666672650625&#x27;)
+R=[0]*128
+for w in product((0,1),repeat=7):
+    k=u=0
+    for j,e in enumerate(w):
+        if e:
+            k+=1
+            u=3*u+(1&lt;&lt;j)
+    i=(-pow(3,-k,128)*u)%128
+    assert not R[i]
+    R[i]=a.numerator**k*(a.denominator-a.numerator)**(7-k)
+assert sum(R)==a.denominator**7
+G=[sum(R[i]*R[(i+j)%128] for i in range(128)) for j in range(128)]
+S=Q(64*sum((G[j]-G[j+64])**2 for j in range(64)),a.denominator**28)
+assert Q(&#x27;.00031804269&#x27;)&lt;S&lt;Q(&#x27;.00031804270&#x27;)&lt;Q(&#x27;.00043286718&#x27;)&lt;(h**4-1)*h**24
+def ln(x):
+    assert x&gt;=1
+    y=Q(x-1,x+1)
+    n=36
+    low=2*sum(y**(2*j+1)/(2*j+1) for j in range(n))
+    return low,low+2*y**(2*n+1)/((2*n+1)*(1-y*y))
+def lg(x):
+    l,r=ln(x)
+    i,j=ln(2)
+    return l/j,r/i
+def H(x,e):
+    return x*lg(1/x)[e]+(1-x)*lg(1/(1-x))[e]
+assert lg(h)[1]&lt;Q(&#x27;.0001556865&#x27;)
+al,au=lg(3)
+assert Q(&#x27;1.58496&#x27;)&lt;al&lt;au&lt;Q(&#x27;1.58497&#x27;)
+pl,pu=Q(&#x27;.63092975&#x27;),Q(&#x27;.63092976&#x27;)
+assert pl&lt;1/au&lt;1/al&lt;pu
+assert Q(&#x27;.94995552&#x27;)&lt;H(pu,0)&lt;H(pl,1)&lt;Q(&#x27;.94995554&#x27;)
+assert H(Q(3,5),0)&gt;Q(&#x27;.97095&#x27;)
+q=Q(23,8)
+R0=Q(&#x27;.928725&#x27;)
+assert (q*Q(&#x27;.94995&#x27;)-1)/(q-1)&gt;Q(&#x27;.92325&#x27;)&gt;Q(&#x27;.99&#x27;)*Q(&#x27;.932&#x27;)
+assert (Q(&#x27;.97095&#x27;)-R0-(1-R0)/q)&gt;Q(&#x27;.355&#x27;)*(1-Q(&#x27;.6&#x27;)*al)
+assert 1/q+(1-1/q)*Q(&#x27;.01&#x27;)&lt;Q(&#x27;.355&#x27;)
+assert Q(&#x27;1.5&#x27;)*Q(&#x27;.619149880695098&#x27;)&lt;R0
+assert (Q(&#x27;.97095&#x27;)-Q(1,3)-Q(&#x27;.619149880695098&#x27;))&gt;Q(&#x27;.376&#x27;)*(1-Q(&#x27;.6&#x27;)*al)
+assert Q(&#x27;3.36&#x27;)*Q(&#x27;.94995552&#x27;)-1&gt;Q(&#x27;2.36&#x27;)*R0
+print(&#x27;PASS&#x27;)
+```
+
+## 3　不带宽度的端点包络
+
+对 $q\ge2$，把点
+$$
+  \left(\frac{k}{l},\frac{\lg A_q(W)}{l}\right),\qquad
+                W\text{ 为任一正长度的完整端点类}
+$$
+所成集合取闭凸包，记其上边界为 $\varphi_q(x)$。记 $\mathcal W_{l,k}$ 为长 $l$、奇重 $k$ 的**全部**字，不限制最低点。则有
+$$
+ \boxed{\displaystyle
+ \varphi_q(x)=\lim_{l\to\infty}\frac{\lg A_q(\mathcal W_{l,\lfloor xl\rfloor})}{l}
+ =\lim_{l\to\infty}\frac1l\lg\max_r A_q(\mathcal W(l,\lfloor xl\rfloor,r)).
+ }                                                               \tag{3}
+$$
+
+事实上每个完整 $(l,k,r)$ 类按最低点作 (J14) 的切分，宽度相消，故
+$$
+   \lg A_q(\mathcal W(l,k,r))
+        \le l\varphi_q(k/l)+\lg K(l).
+$$
+全表至多再用 $(l+1)^2$ 项三角不等式。反向对任一有限端点凸组合，按原稿 (J19) 的方法取整数份数并补齐长和奇重。此时 (J3) 甚至不要求按方向排。得到特定 $(l,k,r)$ 的子表，因任意相位允许补零，给同一极限下界。对内点 $x$，若闭凸包的逼近组合横坐标有误差，可加趋于零比例的全 0 或全 1 以校正。两端由二项熵上界直接处理。有限端点的上凹包还一致收敛到 $\varphi_q$，因为它们连续、单调递增，极限在内部凹且在两端由 $0\le\varphi_q(x)\le H_2(x)$ 保证连续。**这一致收敛没有得到 (J15) 的速率。**
+
+写 $\chi_q$ 为联合稿 (J19) 的含宽度曲线，$H_2(x)=-x\lg x-(1-x)\lg(1-x)$。有
+$$
+ \max\left\{\frac{H_2(x)}2,\ H_2(x)-\frac{\max(1,\alpha x)}q\right\}
+ \le\varphi_q(x)\le \chi_q(x)-\frac{\max(1,\alpha x)}q .            \tag{4}
+$$
+左边第一项用 Parseval。第二项对完整端点类在零频附近用 $|z|\le[100(l+1)2^v]^{-1}$、$C_q^+(W)\gg |W|((l+1)2^v)^{-1/q}$。两项都用端点类字数至少 $\binom lk/l$。右边因 $v\ge\max(l,\alpha k)$，直接用 (3) 和 (J19)。$q=2,\ x=p$ 时左边第一项是确值，右边为 $1/2$，说明去掉宽度后不宜把原上凹包直接减去一个折线当作等式。
+
+再记 $h_a(x)=-x\lg a-(1-x)\lg(1-a)$。对任意 $a\in(0,1)$ 和 $q\ge2$，
+$$
+ \varphi_q(x)\le h_a(x)+\min\left\{\lambda_2(a)-1/q,\,
+                                  x(\lambda_3(a)-\alpha/q)\right\}. \tag{5}
+$$
+这是对整张固定奇重表用 (J1)–(J2) 后取极限，或对其反复串联再用这两式。与联合稿的同步上界不同，这里可对两项分别选择偏置。也有标准支撑线表达式
+$$
+ \varphi_q(p)=\inf_{\gamma\in\mathbb R}
+       \sup_{W\text{ 为端点类}}
+        \frac{\lg A_q(W)+\gamma(\alpha k-l)}l .                     \tag{6}
+$$
+该式把只关心中性奇重密度 $p$ 的问题缩到两个方向的完整端点类。
+
+## 4　全正系数输入
+
+持久低窗甚至可以避开 (3) 中的任意相位。给定整数 $b\ge1$，令 $\mathscr P_b$ 为所有至多 $b$ 个完整 $\mathcal W(l_i,k_i,r_i)$ 的串联。取所有长度 $l\to\infty$ 时下列点的聚点
+$$
+         \left(\frac{k}{l},\frac{\lg C_q^+(W)}l\right),
+                \qquad W\in\mathscr P_b .
+$$
+再取闭凸包，记上边界为 $\psi_{q,b}(x)$。记 $\psi_{q,\infty}=\sup_{b\ge1}\psi_{q,b}$。先固定 $b$ 取渐近，再取上确界。没有取随 $l$ 任意增加的切口数。全零字与全一字给出两端，所有函数均在 $[0,H_2(x)]$，且
+$$
+ \max\left\{\frac{H_2(x)}2,\ H_2(x)-\frac{\max(1,\alpha x)}q\right\}
+ \le\psi_{q,1}(x)\le \psi_{q,b}(x)\le\psi_{q,\infty}(x)
+                    \le\varphi_q(x).                              \tag{7}
+$$
+下界与 (4) 相同，最后一步因任意相位全表可只保留该子集。这里没有声称全正系数的范数关于字集单调。
+
+**单块只看完整端点。** $\psi_{q,1}$ 的定义可以只取全部正系数的完整端点类。事实上对任一 $\mathcal W(l,k,r)$ 按最低点分成完整下降段和完整上升段，(2) 给出原范数至多为两段正系数范数的积乘 $(1+2\pi ql)^{1/q}$。取极限时长度占比为零的段直接略去，其余段各自取聚点，所得上边界不超过只取完整端点类的包络。反向为集合包含。这特别避免了非偶阶的 Fourier 主项极值问题。正偶数阶下还有 $\psi_{q,1}=\varphi_q$，因为每个正系数端点表可重复串联，(J3) 和正偶阶全正最优保证其指数在任意长的同方向完整类中仍可达到。
+
+**可使用的直线。** 取 $c=\psi_{q,b}(p)$。任一支撑线可写成
+$$
+        \psi_{q,b}(x)\le c-\gamma(\alpha x-1).
+$$
+则关于每个 $W\in\mathscr P_b$ 一致有
+$$
+         \lg C_q^+(W)\le cl-\gamma\Delta+o(l).                     \tag{8}
+$$
+否则取一列违反固定正余量的聚点，与支撑线矛盾。对 $b=1$ 只需在两种完整端点类上证明 (8)。反过来，任何已证的形如 (8) 的上界都可直接代入下文，并不需要先算出 $c$ 的极小值。取 $c=\varphi_q(p)$ 时，(6) 也给所有 $b$ 可用的一条线。
+
+## 5　从全正系数到真轨低窗
+
+沿循环分组稿 §2的定义，取一条互异的正整数快捷轨道和任意 $\omega(X)\to\infty$，记
+$$
+ D_\omega(X)=\#\left\{i : \ x_{i+t}\le X\,
+                       (0\le t\le\lceil\omega(X)\lg X\rceil)\right\}.
+$$
+所用的轨道假设只为互异，相同证明也可数有限互异段中有足够余长的日期。该稿的二维子空间定理间距作为输入。则对**有理数** $q=d/b\ge23/8$（最低项）有
+$$
+        D_\omega(X)\le X^{R_{q,b}+o(1)},\qquad
+          R_{q,b}=\frac{q}{q-1}\psi_{q,b}(p).                      \tag{9}
+$$
+本节最后会明确所用的旧数值输入。特别地
+$$
+ \boxed{\quad D_\omega(X)\le X^{\frac32\psi_{3,1}(p)+o(1)}.\quad}   \tag{10}
+$$
+式 (10) 中的指数只用正系数、完整端点类、普通全圆积分。它的上界不高于旧的任意相位模矩结果。
+
+### 5.1　追低、放大和两种采样
+
+固定 $d,b$，$n=\lceil\lg X/(d-b)\rceil,\ h=(d-b)n,\ T=dn$。按循环分组稿 §2.1 追低。即每次未来 $T$ 日有值低于本日起值 $n/v$ 位以上时移至最低日，$v=\min(\sqrt{\omega(X)},\sqrt n)$。至多 $(d-b)v+1$ 次重启，每个新日最多由 $O_{d,b}(n^{3/2})$ 个旧日到达，时限足够。定下新的起日后，
+$$
+ x_0\,2^{-o(n)}\le x_j\le 2^h\quad(0\le j\le T).
+$$
+按 $h_j=\lfloor\lg x_{jn}\rfloor$、每段奇重及每段的最低点数据分组，记 $s_j=h_j-h_0,\ D=h-h_0,\ K_j$ 为前 $jn$ 日总奇重。组数为 $n^{O_{d,b}(1)}$。正整数互异使 $T$ 步倒数和为 $O(\lg(n+1))$，故
+$$
+     -o(n)\le s_j\le D,\quad
+     \alpha K_j=jn+s_j+O(\lg(n+1)),\quad
+     s_j-(d-j)n\le s_d .                                         \tag{11}
+$$
+末式由每步至多降一位，向下取整不影响。
+
+对每个长 $n$ 的分段，在用非负 Fejér 核放大时直接放到**整个** $\mathcal W(n,k_i,r_i)$，其后才展开并取绝对值。允许加入来自其他起点或形式上无法同时实现的字，核值非负，且原组整字对起点单射。分组已固定每段的净升降和最低点数据，故加入这些字不改后面需要的次数界。取 $F_i$ 为各完整字表的正系数多项式，
+$$
+ \theta_i=\frac{3^{-K_i}\bmod 2^{T-(i-1)n}}{2^{T-(i-1)n}},\qquad
+ \ell=bn+D,\qquad |t|&lt;2^{\ell-4}.
+$$
+由循环分组稿 (5)，原组计数至多为常数乘 $\mathbb E_t\prod_{i=1}^d|F_i(t\theta_i)|$。对长度 $b$ 的全部 $d$ 个循环连续组 $E$，
+$$
+ \mathbb E_t\prod_i|F_i(t\theta_i)|
+     \le\prod_E\left(\mathbb E_t\prod_{i\in E}|F_i(t\theta_i)|^q
+                                                            \right)^{1/d}. \tag{12}
+$$
+每个指标恰出现 $b$ 次，故这是 Hölder，允许 $q=d/b$ 非整数。
+
+对一段不跨首尾的连续组 $I=[i,j]$，置 $l_I=(j-i+1)n$，$M=T-(i-1)n$。上述乘积中这一段合成 $F_I(t(3^{-K_j}\bmod2^M)/2^M)$。$F_I$ 正是 $\mathscr P_b$ 中一个表的正系数多项式。由 (11) 及最低点固定，
+$$
+       \deg F_I\le 2^{l_I+s_j+o(n)}.
+$$
+确实相对前缀的每一个部分和都不低于 $-o(n)$，这一性质对形式串联仍成立。记 $v_I=l_I+(s_j)_+$。若 $l_I\le M&#x27;\le M$，$|\mathcal T|\gg 2^{v_I}$ 为连续整数个数，任意实平移 $z$，则
+$$
+ \frac1{|\mathcal T|}\sum_{t\in\mathcal T}
+       \left|F_I\left(z+t\frac{3^{-K_j}\bmod 2^{M&#x27;}}{2^{M&#x27;}}\right)\right|^q
+   \le 2^{(v_I-M&#x27;)_++o(n)}\|F_I\|_q^q.                           \tag{13}
+$$
+若 $M&#x27;\le v_I$，补至整个周期后直接用 (1)，此处必须付 $v_I-M&#x27;$。若 $M&#x27;&gt;v_I$，循环分组稿 §2.2 的二维间距论证只需 $\alpha K_j\ge v_I-o(n)$ 和模长严格大于 $v_I$。两项在这里满足。把 $\mathcal T$ 分成长至多 $2^{v_I-\epsilon n}$ 的部分，在各部分上取不交弧，弧平均与总变差给上界 $2^{v_I+o(n)}\int|F_I|^q$。先固定 $\epsilon$，再令其趋零即得 (13)。不论哪种情形，平移 $z$ 都没有进入多项式本身的全圆范数。
+
+### 5.2　末端损失只付给少量循环组
+
+不跨首尾且长 $bn$ 的组，取 $M&#x27;=M$，有 $\ell\ge v_I$，所以 (13) 适用。其 $q$ 次和的对数损失至多
+$$
+         [(s_j)_+-(d-j)n]_+\le (s_d)_+ .
+$$
+除了 $j=d$，只有 $(d-j)n&lt;D$ 时才可能发生，至多有 $D/n$ 个这样的 $j&lt;d$。
+
+若跨首尾，记其尾段 $I=[i,d]$，首段 $J=[1,j]$，$l_I+l_J=bn$。先按 $t\bmod 2^{l_I}$ 分组，尾段因子在每组内不变。首段使用 (13)，有效模长 $M&#x27;=T-l_I$，每组内的样本量级 $2^{\ell-l_I}=2^{l_J+D}$ 足够，且
+$$
+                M&#x27;-v_J=h-(s_j)_+\ge0 .
+$$
+因此首段无损。余下尾段对全部余类的平均用 (1)，其对数损失至多 $(s_d)_++o(n)$。这种跨首尾组共有 $b-1$ 个。移入 (12)，**所有损失合起来**至多
+$$
+          \left(\frac1q+\left(1-\frac1q\right)\frac D h\right)
+                      (s_d)_++o(n).                              \tag{14}
+$$
+若 $D&lt;n$，可把括号直接换成 $1/q$。这是取全圆固定多项式代替统一模矩时的额外代价，不能在 (13) 里把粗网格也视为连续平均。
+
+用 (8) 估计 (13) 中的各范数。跨首尾的两段分别计费，按出现次数相加，每个分段的长度和净升降在最终指数中恰出现一次。因此组计数的对数上界为
+$$
+    \frac{q c}{q-1}h-\gamma s_d+
+     \left(\frac1q+\left(1-\frac1q\right)\frac D h\right)(s_d)_+
+       +o(n).                                                     \tag{15}
+$$
+$s_d\ge-o(n)$，故只要支撑斜率 $\gamma$ 足以支付括号，就得到所需的界。整个推导只使用正系数多项式的全圆范数。
+
+### 5.3　数值范围和输入层次
+
+先证最常用的 (10)。由行权核验乙组 $c$ 的全表三次估计，亦即该文的 $C(.6162678)$，有
+$$
+        \psi_{3,1}(p)\le\varphi_3(p)
+                           \le .619149880695098 .                  \tag{16}
+$$
+这里用 (5) 的二进项或直接取该行权给出的固定奇重全圆界。任选支撑线，由 (7) 在 $x=.6$ 得
+$$
+       \gamma\ge
+       \frac{H_2(.6)-1/3-.619149880695098}{1-.6\alpha}&gt;.376 .
+$$
+若 $D\ge n=h/2$，起值数本身至多 $2^{h/2+1}$，低于 (7) 给出的目标。其余组 (14) 只花 $1/3$，已经足够。故 (10) 不依赖任意高处轨道访问界。进一步，**也可不引用大表**。只要直接在两向的完整正系数端点类上取得
+$$
+       \lg C_3^+(W)\le c l-\gamma\Delta+o(l),\qquad
+                         \gamma\ge1/3,\quad c\ge1/3,
+$$
+就有 $D_\omega(X)\le X^{3c/2+o(1)}$。这是由 (2)、(13)–(15) 导出的独立接口。
+
+再证 (9)。若 $R_{q,b}\ge .928725$，已由 (10)、(16) 成立。若 $R_{q,b}&lt;.928725$，由 (7) 有
+$$
+ R_{q,b}\ge\frac{qH_2(p)-1}{q-1}&gt;.92325,\qquad
+ \gamma\ge
+ \frac{H_2(.6)-.928725-(1-.928725)/q}{1-.6\alpha}&gt;.355 .
+$$
+右端最弱情形均为 $q=23/8$。若 $D\ge.01h$，起值小于 $2^{.99h+1}$，由全轨访问稿的较弱版本 $\#(\mathcal O\cap[1,U])\ll U^{.932}$，其数至多 $O(2^{.99\cdot.932h})$，低于所需指数。若 $D&lt;.01h$，则 (14) 的括号至多 $1/q+.01(1-1/q)&lt;.355$。代入 (15) 即得结论。先固定有理阶和分段数，再令 $X\to\infty$，所有多项式选择数与追低重数均被 $o(1)$ 吸收。
+
+**只用普通熵的另一版本。** 在 $q\ge3$ 时，可以免去上一段使用的全轨访问稿。若 $R_{q,b}&lt;.928725$，则 $R_{q,b}\ge .9249$ 且 $\gamma&gt;.376$。当 $D\ge.03h$，新起日之后的前 $h_0$ 步奇重至少 $ph_0-o(n)$。起值在长 $2^{h_0}$ 的整数段内，公平字计数给 $2^{H_2(p)h_0+o(n)}$，在 $h_0=o(n)$ 时用平凡计数。因 $.97H_2(p)&lt;.9249$，这已足够。若 $D&lt;.03h$，括号小于 $.354$，也足够。
+
+对所有实数 $q\ge23/8$ 有
+$$
+     D_\omega(X)\le X^{\frac q{q-1}\psi_{q,\infty}(p)+o(1)}
+                    \le X^{\frac q{q-1}\varphi_q(p)+o(1)} .         \tag{17}
+$$
+对任一 $2\le q&lt;q&#x27;$，固定正系数表的 $l^{-1}\lg C_q^+$ 增加量介于 0 和 $1-q/q&#x27;$ 之间，只需 $\|F\|_\infty\le2^l$ 和 $\|F\|_q\ge1$。这个界与切口数无关，传到聚点、上凹包和上确界仍成立。因此用有理数逼近实数，先取式 (9) 中 $X$ 的上极限，再改变有理数即可。整数阶尤其 $q=3$ 应优先保留 (10) 的单块优势。
+
+## 6　判据所允许的提升与局限
+
+1. 对正系数三次端点法，(7) 迫使
+$$
+   \frac32\psi_{3,1}(p)\ge\frac{3H_2(p)-1}{2}
+                                 = .92493329\ldots .
+$$
+   目前由旧核只得上界 $.928724821042647$。若能把完整端点类在 $p$ 处的支撑线压低，(10) 会直接改进真轨低窗指数。即使下界取等，仍不意味着排除逃逸。
+2. 所有 (9) 和 (17) 的右侧指数都至少为 $(qH_2(p)-1)/(q-1)$。当 $q\ge3.36$，此下界已经超过 $.928725$，故仅把全正系数的全圆矩估到最优，也不能用此公式改进旧核给出的三次结果。这里限制的是上述转移公式，不限制真轨本身。
+3. 取任意由 (9)、(10)、(17) 给出的 $R&lt;1$，按循环分组稿的持久低窗推论，逃逸时前缀最大值对数除以前缀长度对数的下极限至少为 $1/R$。对每个固定 $r&lt;1/R$，任意充分长的 $N$ 日窗中也有固定正比例日期的值大于 $N^r$。可先选 $r&lt;r&#x27;&lt;1/R$，由任意慢发散的低窗界推出某个固定 $C$ 可用于长度 $\lceil C\lg X\rceil$ 的低窗上界 $X^{R+\epsilon}$，其中 $r&#x27;(R+\epsilon)&lt;1$。否则逐一取 $C\to\infty$ 的反例就与原界矛盾。取 $X=N^{r&#x27;}$，将总窗切成长 $2\lceil C\lg X\rceil$ 的整块，除 $o(N/\lg N)$ 个块首外，余下的块在前半已有值超过 $X$，随后每步至多减半即可保证正比例。没有推断所有末日在同一幂以上。
+
+本稿把正系数与任意相位的任务分开。固定一条实际轨道并不能产生可任意重排的奇偶字，§3 的自由串联只用于有限表指数。§5 用到的扩表全部发生在取绝对值之前的非负核上，圆积分处从未把系数的删减当作非偶阶的单调操作。
+
+## 7　联合指数还可从两端逐块剥离
+
+最后给一个比 (J15) 稍紧的有限误差，同时所得上界可直接用模矩核验。理由是完整下降段切掉**左边**以后剩下的段一定下降，完整上升段切掉**右边**以后剩下的段一定上升。每次只对固定长度的小段使用一次矩阵估计。以下 $b_a=1-a$，保持 $b$ 作为 §5 的分母记号。
+
+### 7.1　直接有限上界
+
+对所有长 $m$ 奇重 $k$ 的字，取矩阵
+$$
+              (T_{P,m,k}X)_j=\sum_{w\in\mathcal W_{m,k}}
+                               X_w e(jB(w)/M_P),\qquad
+                          M_2=2^m,\quad M_3=3^k.
+$$
+记 $R_{P,m,k}$ 为使下式成立的最小常数，允许选概率权 $\pi$，
+$$
+               \|T_{P,m,k}X\|_q^q\le R_{P,m,k}^q\sum_w\pi_w |X_w|^q .
+$$
+任何已经核验的上界均可代替 $R$ 给单侧证书。定义
+$$
+ U_m(a)=\frac1m\lg\max_{P=2,3}
+             \sum_{k=0}^m a^k b_a^{m-k} R_{P,m,k},\qquad
+ Z_m(a)=\sum_{k,r}J_a(\mathcal W(m,k,r)).
+$$
+置 $K_*(m)=K(m)$，当 $q$ 是正偶数时可换成 $(1+2\pi q m)^{1/q}$。则
+$$
+                \Gamma(a)\le U_m(a)
+              \le\frac{\lg K_*(m)+\lg Z_m(a)}m .                   \tag{18}
+$$
+
+先对固定方向、长度 $n$ 的所有完整端点类取 $E_a$ 的最大值，记为 $D_n^-,D_n^+$，$D_0^\pm=1$。下降时先固定总奇重，把前 $m$ 位奇重定成 $k$，余下 $n-m$ 位属于一个完整下降类 $V$。前段可以放到所有 $\mathcal W_{m,k}$，不符合原条件的二元系数补零。按 §2.1 二进分解，所得圆范数至多
+$$
+                       2^{-m/q}R_{2,m,k} A_q(V).
+$$
+乘 $2^{n/q}$ 后，正好留下 $V$ 的宽度因子。相反，上升时固定最后 $m$ 位的奇重 $k$，前 $n-m$ 位属于一个完整上升类 $U$，三进分解给 $3^{-k/q}R_{3,m,k} A_q(U)$，乘整段宽度后也正好留下 $U$ 的宽度。$k=0$ 时矩阵只有一个频率，这一步仍然成立。乘入偏置，按 $k$ 作三角不等式给
+$$
+     D_n^-\le D_{n-m}^-\sum_k a^k b_a^{m-k}R_{2,m,k},
+ \qquad
+     D_n^+\le D_{n-m}^+\sum_k a^k b_a^{m-k}R_{3,m,k}\quad(n\ge m).
+$$
+迭代至剩余长度小于 $m$。每个固定正长度的端点类均可同方向重复拼接，故 $\limsup_n n^{-1}\lg \max(D_n^-,D_n^+)=\Gamma(a)$。这证明第一侧。
+
+一般 $q$ 下由 (J10) 得 $R$ 至多是 $D_P(\mathcal W_{m,k})$ 乘以矩阵的对数损失。按 $r$ 三角分解再用 (1) 得
+$$
+            R_{P,m,k}\le K_*(m)\sum_r B_q(\mathcal W(m,k,r)).
+$$
+正偶数 $q$ 时，矩阵最优常数本身恰为 $D_P(\mathcal W_{m,k})$。展开 $q$ 次幂后同余条件只带非负系数，取模后对每一项的 $q$ 个因子用算术均值控制几何均值。各坐标得到的 $|X_w|^q$ 系数非负，和恰为全 1 的矩值，归一化即 $\pi$。由此得到 (18) 中偶阶的较小常数。这里包含三进同余碰撞，不要求余数单射。
+
+### 7.2　同时改进下界
+
+以 $E_a(W_{l,k}^\pm)$ 表示该方向的完整端点测试，不存在的类取 0。置
+$$
+  L_m(a)=\max_{\substack{1\le l\le m\\ \pm}}
+                  \frac1{ql}\lg\sum_{k=0}^l E_a(W_{l,k}^\pm)^q .
+$$
+(J21) 同长度同方向的版本加上 (J16)–(J17) 给
+$\Gamma_m(a)\le L_m(a)\le\Gamma(a)$。于是
+$$
+ \boxed{\displaystyle
+    \Gamma_m(a)\le L_m(a)\le\Gamma(a)\le U_m(a)
+    \le L_m(a)+
+      \frac{2\lg K_*(m)+(3-2/q)\lg(m+1)}m .}                        \tag{19}
+$$
+确实，(J14) 按最低点日期 $t$ 切分整表，每对完整下降、上升段都只需计一次。偶阶时其中的 $K(m)$ 也可换成 $K_*(m)$，只需对全 1 的乘积用 (2)。于是
+$$
+ \begin{aligned}
+ Z_m(a)
+  &amp;\le K_*(m)\sum_{t=0}^m
+       \left(\sum_k E_a(W_{t,k}^-)\right)
+       \left(\sum_j E_a(W_{m-t,j}^+)\right)\\
+  &amp;\le K_*(m)2^{m L_m(a)}
+                \sum_{t=0}^m(t+1)^{1-1/q}(m-t+1)^{1-1/q}\\
+  &amp;\le K_*(m)2^{m L_m(a)}(m+1)^{3-2/q}.
+ \end{aligned}
+$$
+空段和取 1，第二步仅用 Hölder。结合 (18) 即得。若仍保留原下界 $\Gamma_m$，将 $3-2/q$ 换成 3 也给同样形式的误差上界，甚至不需要 (J21)。改进下界后的误差在一般阶为 $((5-2/q)\lg m+O_q(1))/m$，正偶阶为 $(3\lg m+O_q(1))/m$。具体计算时 (18) 首个 $U_m$ 往往比这个保证误差更有用。这里只给出可核验途径，没有声称小 $m$ 足以判定临界偏置的零指数。
+
+## 8　进一步的真轨结论，按低窗内的最小值折减
+
+记
+$$
+       C=.619149880695098,\qquad
+       \gamma_0=p\lg(.6162678/.3837322).
+$$
+给定 $1\le Y\le X$，把 §5 的 $D_\omega(X)$ 再限制为窗口前段曾低至 $Y$ 的起日。准确地说，取任意非负整数函数 $J(X)$ 满足
+$$
+ J(X)+\left\lceil\tfrac12\omega(X)\lg X\right\rceil
+    \le \lceil\omega(X)\lg X\rceil,\qquad \lg(1+J(X))=o(\lg X),
+$$
+写 $D_\omega(X;Y,J)$ 为这些低窗起日中另满足 $\min_{0\le t\le J(X)}x_{i+t}\le Y$ 者的个数。则由乙组十六位模矩输入，有
+$$
+ \boxed{\displaystyle
+       D_\omega(X;Y,J)\le X^{C+o(1)}Y^{C/2}
+             = X^{3C/2+o(1)}(Y/X)^{C/2}.}                        \tag{20}
+$$
+余项关于 $Y$ 一致。特别地，若 $Y=X^{1-\eta}$，原三次指数 $3C/2$ 还可减去 $.309574940347549\,\eta$。这里的低窗约束比单纯在 $[1,Y]$ 上计访问更强，(20) 可与 $O(Y^{.932})$ 等访问界取小。
+
+### 8.1　有限时间的中间观测
+
+先给一条对任意整数平移区间的估计，单独使用乙组的**任意相位模矩**。取 $n\to\infty$，$E\ge0$ 为整数，$E=O(n)$，$N=3n+E$。从每个整数起点按原定义取 $S_t$。在头两个长度 $n$ 的段上，记
+$$
+   m_i=\min_{(i-1)n\le t\le in} S_t,\qquad r_i=S_{in}-m_i,\qquad
+   d_i=\max\{0,r_i-E,-(i-1)n-m_i\}\qquad (i=1,2).
+$$
+任意 $2^{2n}$ 个连续整数中，满足 $S_N\ge-D&#x27;$ 及 $d_i\le d_i^*$ 的起值个数至多
+$$
+        2^{C(3n+E)+\gamma_0 D&#x27;+(d_1^*+d_2^*)/3+o(n)} .            \tag{21}
+$$
+例如 $S_t\ge0$ 只须在头 $n$ 步成立，且两段末端相对各自最低点的回升都不超过 $E$，则两个附加费为零。末段不要求任一日的峰高或谷底。
+
+**证明。** 固定端点奇重及前两段最低点，仍只花多项式组数。按 §§5.1–5.2 取三段长 $n,n,n+E$，Fejér 频率长度为常数倍 $2^{n+E}$。任意起始区间只改变核的中心。末段频率恰好可按完整周期估计。对头两段写 $v_i=n+r_i$，$M_i=N-(i-1)n$，有
+$$
+       v_i-d_i=\min(v_i,n+E,\alpha K_{in}),\qquad
+               M_i\ge 2n+E&gt;v_i ,
+$$
+最后一步用 $r_i\le(\alpha-1)n&lt;n$。这里 $K_{in}$ 指前 $in$ 日总奇重。把频率分成长至多 $2^{v_i-d_i-\epsilon n}$ 的部分，上界过小时取单点。若两个点模 1 间距小于 $2^{-v_i}$，其差 $u\ne0$ 满足
+$$
+ P=3^{K_{in}}w,\qquad P-Q=u,\qquad
+ Q\equiv0\bmod 2^{M_i},\qquad |w|&lt;2^{M_i-v_i}.
+$$
+$P=0$ 或 $Q=0$ 均与 $0&lt;|u|&lt;2^{\min(M_i,\alpha K_{in})}$ 矛盾。三处乘积至多 $|uw|2^{-M_i}&lt;2^{-\epsilon n}$，按循环分组稿 §2.2 的二维子空间定理排除。故弧积分后各个三次平均只多付 $2^{d_i+o(n)}$。三个因子均可用该稿 (7) 的统一模矩上界，其中每段开三次根后的价格由乙组 (Y4)给为 $C l-\gamma_0\Delta+O(1)$。对前两段可先在格平移上积分取得全圆形式。相加并用 $S_N\ge-D&#x27;$ 即为 (21)。
+
+### 8.2　取不等长三段
+
+以下 $h=\lceil\lg X\rceil+1$。先平移至一日 $x\le Y$，原日期至多有 $J(X)+1$ 个。再按 §5.1 追低，检查长度改成 $2h$，每次下降超过 $h/\min(\sqrt{\omega(X)},\sqrt h)$ 位才重启。所需时长 $o(\omega(X)\lg X)$，原像代价 $2^{o(h)}$。最终起值仍不超过 $Y$。写 $h_0=\lfloor\lg x_0\rfloor$。在未来 $2h$ 步中，
+$$
+                       -o(h)\le S_i\le h-h_0+O(1).
+$$
+下界来自追低和 $O(\lg h)$ 的互异整数倒数和。若 $h_0\le h/2$，平凡计数已经足够。其余各组取
+$$
+                   n=\lceil h_0/2\rceil,\qquad E=h-2n .
+$$
+$E\ge0$，$E=O(n)$，$N=h+n$。对本组可用 (21)，因为 $2n\ge h_0$，$d_1,d_2=o(h)$，$S_N\ge-o(h)$。从而该组起值数至多 $2^{C(h+h_0/2)+o(h)}$。合并 $h_0\le\lg Y$ 的各组便得 (20)。这里利用了末段可以长于任一前段，模频率的完整周期恰好配上这一长度。
+
+### 8.3　只使用正系数连续矩时仍可折减
+
+设两向完整端点类满足 (8) 的三次形式，$c\ge1/2$，$\gamma&gt;1/3$，令 $\theta=\min(c/2,\gamma-1/3)$。则有
+$$
+         D_\omega(X;Y,J)\le X^{3c/2+o(1)}(Y/X)^\theta .            \tag{22}
+$$
+此时不能直接照用 (21) 的末段估计。追低后仍记 $D=h-h_0$，另写 $s(t)=\lfloor\lg x_t\rfloor-h_0$（此处用逐日时间，不用分段编号）。若 $h_0\le h/2$，平凡计数成立，因为 $3c/2-\theta\ge c\ge1/2$。若 $h_0&gt;h/2$，取满足
+$$
+                   2T\ge 3h-D+(s(T))_+
+$$
+的最小非负整数 $T$。每步 $s(t)$ 至多改变 1，故 $2T=3h-D+(s(T))_++O(1)$，且 $T\le\lceil 3h/2\rceil$。把这一个日期也列入分组参数。选三段长度
+$$
+                   T-h,\qquad T-h,\qquad 2h-T.
+$$
+均与 $h$ 同阶。核的对数频率长度为 $\ell=T-h_0$。前两段的次数宽度至多 $(T-h)+D+o(h)=\ell+o(h)$，可取 (13) 中的 $v_I$ 为段长加正部的末端相对高度。模长各为 $T,h$，均至少为 $\ell-O(1)$。末段相应宽度为 $2h-T+(s(T))_+\le\ell$，模长为 $2h-T$，在 (13) 中只多付 $(s(T))_+$。该式的证明对上述不等长三段不变，因为各段长与 $h$ 同阶，且累计奇重仍由 (11) 的逐日版本控制。由 (8) 得本组对数计数至多
+$$
+ \begin{aligned}
+       cT-(\gamma-1/3)(s(T))_++o(h)
+       &amp;=\tfrac32ch-\tfrac c2(D-(s(T))_+)
+                     -(\gamma-1/3)(s(T))_++o(h)\\
+       &amp;\le \tfrac32ch-\theta D+o(h).
+ \end{aligned}
+$$
+取 $h_0\le\lg Y$ 即得 (22)。在 (16) 的情形中，$\gamma&gt;.376$ 给 $\theta&gt;.0426$。
+
+### 8.4　若只在中性密度改进，也足以严格推动低窗
+
+定义
+$$
+  c_{\rm neu}=\lim_{\eta\downarrow0}
+      \limsup_{l\to\infty}
+        \max_{\substack{W\ \mathrm{完整端点类}\\ |\Delta|\le\eta l}}
+                                    l^{-1}\lg C_3^+(W) .
+$$
+若能证 $c_{\rm neu}&lt; C$，则低窗上指数**严格**小于 $3C/2$。无需同时对所有远离 $p$ 的密度改进。以下给出对量词的说明。
+
+先固定 $c_{\rm neu}&lt;C&#x27;&lt;C$，取充分小的固定 $\eta&gt;0$ 使 $|\Delta|\le\eta l$ 的端点类在充分大长度上有 $\lg C_3^+(W)\le C&#x27;l$。令 $n=\lceil\lg X/2\rceil$，取充分小的固定 $\epsilon&gt;0$。若前 $3n$ 天有任一天值不超过 $X^{1-\epsilon}$，用 (20) 取 $Y=X^{1-\epsilon},\ J=3n$ 即得固定的指数节省。
+
+否则首 $3n$ 步的全部值在 $[X^{1-\epsilon},X]$ 中，故任一子段的 $|\Delta|\le 2\epsilon n+o(n)$。直接从原起日做三个长 $n$ 的分段，按各段最低点分组并扩到完整字表。每段在最低点切开后，长度至少 $3\epsilon n/\eta$ 的子段可用 $C&#x27;$，短段仅用每位至多 1 的平凡费用。由 (2)，三个正系数全圆范数的对数之和至多 $3C&#x27;n+O(\epsilon n/\eta)+o(n)$。取频率长度为常数倍 $2^n$，前两段的采样损失按 §8.1 的证明（取 $E=0$）各为 $O(\epsilon n)+o(n)$。最后一段对完整周期用 (1)，次数宽度至多 $n+2\epsilon n+o(n)$，损失亦为 $O(\epsilon n)+o(n)$。合计指数至多 $3C&#x27;/2+O(\epsilon/\eta)+o(1)$。取 $\epsilon$ 充分小，即和前一类一起给出严格改进。这个条件对任一未舍入的可用模矩价格 $C_*$ 和对应正斜率同样成立，只要 $C_*&gt;1/2$，把 (20) 及本段中的 $C$ 全换为 $C_*$ 即可。比较须针对同一精度的原价格，单靠小数上界向上舍入留下的余量没有实质意义。本稿没有给出可改进已报数值的中性密度新证书。</p>
+<h2>Limitations</h2><p class="plain">内部独立复核及加强。无宽度极限未给原联合式同样的误差率。低窗改进只适用曾达到Y以下的日期或中性密度证书另满足严格阈值，未提高无附加条件的已报最坏上界。第七层另用整数自相关复算，已报大核未重算。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · fourier-moments · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-low-value-visits-on-a-single-orbit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-all-low-value-visits-on-a-single-orbit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-tangent-audit-and-coordinate-direction-weights/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cubic-tangent-audit-and-coordinate-direction-weights/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-diffuse-spectra-and-fourth-moment-grouping-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-diffuse-spectra-and-fourth-moment-grouping-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-two-base-moment-growth-and-finite-endpoint-tests/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-two-base-moment-growth-and-finite-endpoint-tests/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-nonbalanced-cyclic-projections-growth-1073201/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-primitive-even-moment-limits-and-high-probability-tails/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-primitive-even-moment-limits-and-high-probability-tails/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-primitive-frequency-sums-through-layer25/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:19:08Z">2026-12-28T09:19:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7cf2cbeee9cf56ad0561895bed0bbfc835e838697719eca50a907c796f3740be</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

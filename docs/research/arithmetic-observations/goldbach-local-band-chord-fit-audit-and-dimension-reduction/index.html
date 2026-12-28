@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit of Local Calibration and Smaller Upper-Half-Plane Fits · Esythium</title>
+<meta name="description" content="Current 逐段复核弦域拟合的局部谱尾、真递推、未知坏段、弧上常数与有限位运算，给同时可用的明确常数及整体拟合列数降至 O_D(Hℓ) 的变体。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-chord-fit-audit-and-dimension-reduction/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Audit of Local Calibration and Smaller Upper-Half-Plane Fits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:19:08Z">2026-12-28T09:19:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">逐段复核弦域拟合的局部谱尾、真递推、未知坏段、弧上常数与有限位运算，给同时可用的明确常数及整体拟合列数降至 O_D(Hℓ) 的变体。</p>
+<h2>Assumptions</h2><p class="plain">沿用原弦域稿受损复表、相同表局部平移、L+X/T 精度及小允许支撑比例；明确常数与变体保持各自条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 局部校准与上半平面拟合独立复审
+
+逐段核对 弦域稿 §§1–6。**未发现破坏定理的漏洞。** 关键量词是各个样本可以使用不同的局部预测系数，但对固定频率，所有平移必须使用同一张受损表。未知坏段的位置只在比较解和调和测度证明里出现。本文给出一组同时可用的常数，并在 §6 给出减小整体拟合规模的变体。这里只是理论审查，未作数值验收。
+
+## 1　输入、截断和局部频带
+
+沿用主稿的 $X,T,L,\ell,q,w,H$。首段可以单独采用 正比例多项式判决，见 首段复审。只调用它在 $n\le 2^{\lfloor(\lg X)/1000\rfloor}$ 内的判决，无需承接其旧长窗的指数精度。首段归一化矩阵中非低秩余项只需固定负幂级。对每坐标误差 $\eta\le e^{-C_1(L+X/T)}$，其固定负幂精度要求仍成立。
+
+对有符号复点 $z=(\rho-1/2)/i$，去掉 $|\Re\tilde z|&gt;T+1$ 或 $|\Im\tilde z|&gt;1$ 的观测不伤正确匹配。坏点预算控制的是两侧未配点各自合并相同坐标后的支撑数之和。一处替换一般消耗两个支撑。表总副本数假设仍用于求和及输入长度，不能用支撑预算替代。算法不需要知道如何配对。
+
+为具体核实常数先后次序，可取下列保守值
+$$
+ D=8192,\quad\delta=2^{-24},\quad
+ E=2^{18},\quad D_1=2^{19},\quad M=2^{20},
+ \quad C_0=2^{30},\quad C_1=2^{22}.
+ \tag{A}
+$$
+局部步骤可取 $c\le2^{-80}$，再和首段取小。例如 首段复审 中 $c\le2^{-648}$ 已覆盖其入口。所有验证均指 $X$ 充分大，未给可实践的最小 $X$。
+
+确实，$q=\ell+\lceil X/T\rceil\asymp L+X/T$，$q\le2(L+X/T)$，$w=\ell/10^6\le h/16$，$H=32Tq\ge32X$。由 $m=Mq$，
+$$
+ \frac{R_0}{T}=16\cdot10^6 M\frac{q}{T\ell}
+ \le 16\cdot10^6M\left(\frac2T+\frac1{C_0^2}\right)&lt;1/8 .
+$$
+令 $P_0=\lfloor T/R_0\rfloor$，等宽 $r=T/P_0$ 在 $[R_0,2R_0]$。取区间闭包并在两端各扩 $r$ 后，每个扩段长 $3r$，同一点至多落入四份，端点重计也包含在内。若有超过 $q$ 个未配支撑落入扩段，该原段才算坏。即便许多复点的实部相同，也应按复坐标支撑逐一计数。坏段总长
+$$
+ |U|\le 4rk/q\le128\cdot10^6 M c(L/\ell)T\le\delta T .
+$$
+不要求这些段分散。$t$ 的坏段应按 $-\Re z$ 分配，因为在 $\widehat G_t(z)$ 内实际相位是 $(t+z)y$。主稿已说明反射。所有理论样本点均在对应原段内，域边界的有限多个端点不影响后面的调和测度。
+
+## 2　局部观测、真实尾项和正定预测
+
+令 $G_t(y)=W(y)e^{ity}$。从 双侧显式公式 看，测试 $G_t(\cdot-u)$ 对每个根给出的因子为
+$$
+ e^{izu}\int_{-w}^w W(y)e^{i(t+z)y}\,dy .
+$$
+时间支撑严格为正。$u_a=h/2+ah/(8q)$，当 $a&lt;3q$ 时支撑在 $[7h/16,15h/16]$ 内，算术项只需已判标签及其已知幂。$a=4q$ 时中心恰为 $h$，扣掉所有 $j&lt;n$ 项再乘 $\sqrt n/\log n$，剩余正时间读数恰为 $F(t)$。这里没有额外的 $e^{ith}$ 相位。$ne^w&lt;X^2$，$j\ge n$ 且 $W(\log(j/n))\ne0$ 时 $\log j/\log n\le1+w/h$，故 $|f_j|\le2$。判决位置即使为已知底的幂，扣除只做到 $j&lt;n$，首项仍为 $\Lambda(n)/\log n$。
+
+### 2.1　误差分解
+
+在每个好段和一个固定 $t$ 上，近处未配项至多 $q$ 个底，带上重数而不改变项数。平移之比为 $\xi=e^{izh/(8q)}$，模至多 $R=e^{h/(8q)}$。其余项统一核算如下。
+
+- 良配对误差由 $\int |u+y|W(y)e^{|u+y|}\,dy$ 控制每单位位移，再乘表长度。$e^{|u+y|}\le e^{h+w}\le X^3$，其它因子只有固定多项式费用。频带边界取舍不作用于良配对，两边直接按位移估计。
+- 端点处 $W$ 的前 $m-1$ 阶导数连同函数值均为零。$m$ 次分部积分合法，区间内的第 $m$ 阶导数由 Leibniz 展开给
+$$
+ \|W^{(m)}\|_\infty\le
+ \sum_{a=0}^{m}\binom ma (m/w)^m 2^{m}=(4m/w)^m .
+$$
+因而在 $|t+\Re z|\ge r$ 时积分模至多
+$$
+ 2we^w\,4^{-(m-2)}\frac{(4m/w)^2}{|t+z|^2}.
+$$
+还要乘 $|e^{izu}|\le e^h$。对表内远点按总副本数估计，对表外真点由 $|t+\Re z|\ge|\Re z|/2$ 及单位带计重上界求和。所有表外真点在此处，因 $r\le T/4$ 且 $|t|\le T/2$。没有把未知无限谱尾当作低秩项。
+
+所以对充分大的 $X$，取粗界 $X^{12}(\eta+4^{-(m-2)})$ 已足够。这里用 $4m/w\le T$，没有暗藏随着窗次数指数增长的因子。代入 (A) 可压至 $e^{-D_1q}$。选择 $\epsilon=2^{-Eq}$ 后，给有理残差 $R_a$ 和目标读数留有严格的计算误差预算。
+
+### 2.2　系数增长与正定性
+
+设 $S_a$ 为近处未配和。反复出现的相同离散底可以并项。对固定平移起点，$\sum_{j\ge0} S_{a+j}R^{-j}Z^j$ 乘 $\prod_\nu(1-\xi_\nu Z/R)$ 成为次数小于 $q$ 的多项式。分母系数绝对值和至多 $2^q$，倒数在前 $2q$ 阶的系数模至多 $\binom{3q}q$。所以从任何连续 $q$ 项传到第 $2q$ 项用的是同一组系数 $b_j^*$，
+$$
+ \sum |b_j^*|\le q2^q\binom{3q}q R^{2q}
+              =q2^q\binom{3q}q n^{1/4}\le e^{10q}.
+$$
+全程不除以底之差。结论也适用于同底乘多项式、次数加一合计不超过 $q$ 的形式。没有近处项时系数取零。
+
+对有理残差做原稿 §2.2 的正则最小二乘。其 Gram 矩阵为 $C^*C+\epsilon^2 I$，$C_{aj}=R_{a+j}$，无论样本是否可用都严格正定。好段上 $b^*$ 给目标值至多
+$$
+ \epsilon^2\big[q(1+e^{10q})^2+e^{20q}\big].
+$$
+故最优解 $b$ 的一范数不超过 $\sqrt q$ 乘方括号的平方根，小于 $e^{13q}$。拟合残差由同一目标值开方控制，换回真实样本再付 $(1+\|b\|_1)\epsilon$，得到
+$$
+ \max_{a&lt;q}\left|S_{a+2q}-\sum_{j&lt;q}b_j S_{a+j}\right|
+ \le e^{15q}\epsilon .
+$$
+括号里的整个序列仍由原底生成。将统一递推直接用于它，求 $a=2q$ 时的误差至多 $e^{25q}\epsilon$。最后将 $S_{2q+j}$ 换成 $R_{2q+j}$ 只需 $e^{13q}\epsilon$，故主稿的 $e^{27q}\epsilon$ 有余量。所用最大下标是 $3q-1$，从未使用目标真读数。归一化最多再乘 $X$，有 $E\log2-27&gt;10D+2$，故好点采样误差不超过 $e^{-10Dq}$。因为 $|F(t)|\le2X^2$，裁至 $X^4$ 不误伤好点。坏段照样解有理方程，若超界便置零。
+
+## 3　整体拟合不需要坏段名单
+
+$K_v$ 对 $|Z|\le e^{r/(2H)}$ 的实部严格正。坏段内置 $a=r/H\le1/32$，由
+$$
+ 1-e^{-2a}\ge a,\qquad
+ |1-e^{-a}e^{i(x-v)/H}|\le a+a/2
+$$
+得 $\Re K_v\ge4/9$，主稿用 $1/4$ 足够。因此乘子模在每个坏段上至多 $e^{-25Dq}$。中心处
+$$
+ |A_*(e^{-1})|\ge e^{-300Dq |U|/H}
+                 \ge e^{-300D\delta/32}&gt;3/4.
+$$
+注意归一化位置是 $e^{-1}$，对应 $z=iH$。半径 $e^{r/(2H)}$ 的 Cauchy 界使 Taylor 尾 $\le(1-e^{-r/(2H)})^{-1}e^{-30Dq}$。分母倒数至多 $1+2H/r$，是固定多项式。归一化后满足原稿 (6)。
+
+原稿 (7) 中比较解 $b_{lj}=a_l f_j$ 仅用于证明。它的系数费用
+$$
+ \le4\zeta(2)+16\zeta(2)^2&lt;72 .
+$$
+好点残差至多 $2e^{-10Dq}$，坏点至多 $(2X^2+X^4)e^{-15Dq}$。乘上 $\lambda^2$ 并对所有点求和仍是 $o(1)$。真正求出的向量无需满足乘积约束，也无须在坏段压低自身。只要精确系数下目标值不超过 100，则在好节点
+$$
+ |B(x)-A(x)F(x)|\le10/\lambda+
+     10\sum_{l=0}^J(1+l)e^{-10Dq}\le e^{-4Dq}.
+$$
+这里用 $\lambda=2^{7Dq}$ 和 $7\log 2&gt;4$。同理 $|A(iH)-1|\le10/\lambda$。算法不需要除以可能很小的实轴 $A(x)$。
+
+$J/H\le60Dq/r+1/H$，$r\ge16\cdot10^6 Mq/\ell$，故 $J=O_D(H\ell)$，$H=O(X\ell)$，所有频率在 $[0,C_D\ell]$，原稿给出的 $C_D=100D+10$ 足够。系数模总和 $X^{20}$ 是宽松上界。实轴上单个频率的 $p_0$ 阶导数模只付其频率的 $p_0$ 次幂，不付复圆上的额外指数。因此中点 Taylor 余项有原稿界。在 $p_0$ 个 Chebyshev 零点上取插值，复系数也可直接用离散余弦正交，段上范数至多 $2p_0$ 倍节点最大模。$p_0=O_D(q)$，所以好段上一致有 $|V|\le e^{-3Dq}$。两端点均包含在该闭区间界内。样本总数
+$$
+ P_0p_0=O_D(T\ell+Tq/r)=O_D(T\ell)
+$$
+甚至比 $O_D(X^3)$ 更小。
+
+## 4　弧上常数与内点判断
+
+在 $y&gt;0$，
+$$
+ \sum_{l\ge0}(1+l)e^{-ly/H}=(1-e^{-y/H})^{-2}\le(1+H/y)^2 .
+$$
+对 $s=j-n$，当 $0&lt;y\le4$ 时，$\sum_{s=0}^{X^2-n}(1+s)(1+s/n)^{-y}\le X^4\le(1+H/y)^4$。当 $y&gt;4$ 时，对 $s\ge1$ 在 $[s-1,s]$ 上有
+$(2+u)(1+u/n)^{-y}\ge(1+s)(1+s/n)^{-y}$。积分加首项得
+$$
+ 1+\frac{2n}{y-1}+\frac{n^2}{(y-1)(y-2)}\le (1+H/y)^2
+$$
+因为 $n/H\le1/16$。由系数界，$|V(z)|\le30(1+H/y)^6$。下文变体允许把 30 放宽为 500。
+
+令 $d=T/2$，$R=\sqrt{H^2+d^2}$。圆上 $x^2+y^2-d^2=2Hy$，故
+$$
+ |z^2-d^2|^2=(x^2+y^2-d^2)^2+4d^2y^2=4R^2y^2 .
+$$
+对 $G(z)=((z^2-d^2)/H^2)^6 V(z)$，因 $R/H\le2$，$y/H\le3$，圆弧上可取 $C_*=500\cdot16^6$，与 $D$、未知数个数及 $X$ 都无关。底弦上的六次因子模至多 1，而中心处至少 1，方向正确。
+
+调和测度两次比较方向相反。先把整圆盘中删去小弧的调和延拓限制到上部弦域，保留弧上为 0，底弦至多 1，所以弦的调和测度至少为 $\arctan(d/H)/\pi$。再把上半平面中坏段指示的调和延拓限制到弦域，保留弧上非负，底弦除端点外等于坏段指示，所以坏段测度至多 $|U|/(\pi H)$。端点有限且调和测度无原子。若 $G$ 非恒零，边界的零只给对数型奇性，也可先用 $\max(\log|G|,-A)$ 的次调和性，再取 $A\to\infty$。主稿 (10) 由此成立。代入 (A) 有
+$$
+ \log C_*-D/(64\pi)&lt;-17&lt;\log(1/100).
+$$
+故 $|V(iH)|&lt;1/100$。又
+$$
+ |F(iH)-f_n|\le2(1+1/n)^{-H}\left(1+\frac{n+1}{H-1}\right)&lt;1/100
+$$
+来自保留 $j=n+1$ 再积分，$H\ge32X,\ n\le2X$。目标首项在 $[0,1]$，所以 $F(iH)$ 也有固定模上界。$A(iH)$ 距 1 至多 $10/\lambda$，据此无需除法即可使用 $\Re B(iH)$。总误差连同 $1/100$ 的读出舍入仍小于 $1/4$，按 $3/4$ 比较正确。
+
+## 5　未知数、正定性和有理位操作
+
+原方案的未知数是 $J+1$ 个 $a_l$ 和 $(J+1)(X^2-n+1)$ 个独立 $b_{lj}$，共 $O_D(X^2H\ell)$。这里 $f_j$ 仅用于证明比较解存在，真实拟合只用频率 $\log(j/n)$。原方案即使从不先判断哪些 $W(\log(j/n))$ 为零，也可以按所有 $n\le j\le X^2$ 建列。
+
+两层算法都可用有理数执行。第一层取有理的理论节点读数近似值，得到正定方程。即使坏段样本恶劣，矩阵规模和输入位长仍是多项式。目标点、核支撑端点、节点及积分中的初等常数可用多项式位长近似。具体地，校准时间下端 $h/2-w\ge7h/16$，可用几何级数展开无穷处项，$X^3$ 项的余尾远小于所需误差。$W$ 在其单一非零片内为 $2m$ 次多项式，所有复指数的自变量都是 $X^{O(1)}$。逐片仿射到 $[0,1]$ 后用足够高但仍为多项式次的 Taylor 式并精确积分，阶乘尾界可任意覆盖 $e^{-O(q)}$ 的要求。幂基展开即使付 $e^{X^{O(1)}}$ 的绝对条件损失，额外所需的位数仍为多项式。支撑接缝处采用一阶导数界，不依赖判定两个超越数是否相等。
+
+整体层写成
+$$
+ \min_a\ \ a^*Q a+\lambda^2\|Ca-d_0\|_2^2,                         \tag{B}
+$$
+这里 $a$ 泛指所有线性未知量，$Q$ 为原稿系数费用的**精确正有理对角阵**，$d_0$ 只有归一化那一格为 1。将 $C$ 每个实虚部分量近似至 $2^{-100Dq}$。注意坏段的 $u(x)$ 已经是裁剪后的确定有理输入，允许直接作为精确常数。读数条件只在理论上的好节点生效。将比较解送入量化后的 (B)，其加权残差范数增加至多 $X^{O(1)}\lambda 2^{-100Dq}=o(1)$。有理最优解的系数经 $Q$ 控制也只具固定次幂大小，送回原矩阵时同样支付 $o(1)$。这是目标值的双向比较，无需把一个条件数很大的浮点解当作精确最小点。
+
+**可以只按样本数求逆。** 精确有理的解可写为
+$$
+ a=Q^{-1}C^* (\lambda^{-2}I+C Q^{-1} C^*)^{-1}d_0 .                 \tag{C}
+$$
+将其左乘 $Q+\lambda^2 C^*C$ 即得正规方程。中间括号严格正定，只有 $1+P_0p_0=O_D(T\ell)$ 行，复形式或拆成实数都可。矩阵条目是多项式个有理项的和，公共分母的位数至多是各项位数之和。清分母后用子式界和有理消元控制解及中间量位长。每个标签重新读前缀整数与底数，不把上一标签的有理解代入下一次拟合。故一共 $O(X)$ 次判决仍是关于 $X$ 的多项式位操作。真正的谱输入则为 $O(TL(L+X/T))$ 位。两种计费不同。
+
+## 6　附加加强，将整体层列数降到 $O_D(H\ell)$
+
+以下变体另行证明，不用于支撑原方案。保留 $A$、全部样本、局部校准及最终读出方式。把拟合 $B$ 的长频率清单换为公共整数格加少量近零频率。大频率只在**实弦上**插值，最后传到内点的是拟合残差的上界，故无需声称高频插值本身在 $iH$ 也准确。
+
+令 $p=10Dq$，$J&#x27;=J+2\ell H+p$。取拟合函数
+$$
+ B(z)=\sum_{\substack{0\le l\le\min(J,2p)\\ n\le j\le\min(X^2,n+p)}}
+ b_{lj}e^{i(l/H+\nu_j)z}
+ +\sum_{k=0}^{J&#x27;}c_ke^{ikz/H}.
+$$
+第一项保留原来的正系数费用，第二项新增 $\sum_k|c_k|^2/(1+k)^8$。即使两块有同频列，(B) 仍然严格正定。$p^2=O_D(q^2)=O_D(H\ell)$，因为 $q/(T\ell)=O(1)$。两块列数和 $A$ 的列数总计 $O_D(H\ell)$。该表不使用任一未知真系数，也不需要算法判定下述频率的取整位置。
+
+### 6.1　比较解的中心插值
+
+只为证明比较解存在，将原 $AF$ 的每一项记为 $a_l f_j e^{i\mu z/H}$，$\mu=l+H\log(j/n)$。若 $\mu&lt;2p$，则 $l&lt;2p$，且对充分大的 $X$，
+$$
+ j-n\le n(e^{2p/H}-1)\le4np/H\le p/4.
+$$
+故这些项可逐个原样放入第一块。对 $\mu\ge2p$，写 $b=\lfloor\mu\rfloor,\ \theta=\mu-b$，在整数点 $b+s$，$s=-p+1,\ldots,p$，以 $2p$ 点 Lagrange 插值替换频率 $\mu$。所用整数点都在 $[0,J&#x27;]$ 内。
+
+各插值权 $\mathcal L_s(\theta)$ 的模至多 1。事实上
+$$
+ \mathcal L_0=(1-\theta/p)\prod_{j=1}^{p-1}(1-\theta^2/j^2)\in[0,1],
+ \qquad \mathcal L_1(\theta)=\mathcal L_0(1-\theta).
+$$
+对 $s&lt;0$ 比较
+$$
+ \left|\frac{\mathcal L_s}{\mathcal L_0}\right|
+ = \frac{\theta}{\theta-s}\,
+   \frac{(p-1)!p!}{(p+s-1)!(p-s)!}\le1 ,
+$$
+对 $s&gt;1$ 用对称性。整数情形直接取原节点。
+
+当 $x\in[-T/2,T/2]$ 时，$|x|/H\le1/(64q)$。对频率变量的实部、虚部分别用插值余项，乘积距离至多 $p^{2p}$，误差至多
+$$
+ 2\frac{(p|x|/H)^{2p}}{(2p)!}\le2(e/(128q))^{2p}.
+$$
+原始系数总和是固定次幂，故合计弦上误差 $\le e^{-20Dq}$。该估计在好、坏段都成立。
+
+### 6.2　归并后的系数界
+
+能贡献到 $k$ 的每个高频项满足 $k\ge p$，$\mu\le k+p\le2k$。因此 $l\le2k$ 且 $j\le n e^{2k/H}$。若 $k\le H/2$，则
+$j-n\le4nk/H\le k/4$。若 $k&gt;H/2$，直接用 $X^2\le k^2$。故共有至多 $2(1+k)^3$ 个可能的 $(l,j)$。每项贡献至多 $|a_l f_j|\le4$，于是 $|c_k|\le8(1+k)^3$。该部分比较解的系数费用至多 $64\zeta(2)$，加原有两块不超过 $72+64\zeta(2)&lt;180$。弦上拟合付出的附加误差在乘 $\lambda$ 后仍可忽略。故有理最优解送回精确输入后目标值可控制在 256 以内。
+
+此时 $|c_k|\le16(1+k)^4$，原来两类系数和残差界中的 10 改为 16。由
+$$
+ \sum_{k\ge0}(1+k)^4 e^{-ky/H}
+ \le 24(1-e^{-y/H})^{-5}\le24(1+H/y)^5
+$$
+得 $|V(z)|\le500(1+H/y)^6$。$J&#x27;/H\le C_D\ell$，全实轴的系数粗界 $X^{20}$ 也保持。前面的有限节点插值、弧上常数、调和测度与首项判决完全适用。式 (C) 进一步将正定求逆的边长控制在 $O_D(T\ell)$。这一变体只改整体拟合的列数，不降低原模型的输入位数要求，也不主张已有实用的数值实现。</p>
+<h2>Limitations</h2><p class="plain">内部独立理论复核，无大规模数值验收。变体仅降低拟合列数，不进一步减少输入精度。明确常数不代表实用最小起效 X。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-positive-error-decoder-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-positive-error-decoder-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:19:08Z">2026-12-28T09:19:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>42da94efe6ab9a5490400f4476043452198ad94f711807684ee687e0152e6459</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

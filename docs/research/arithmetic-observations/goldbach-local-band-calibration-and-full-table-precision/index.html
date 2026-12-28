@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local-Band Calibration and Full-Table-Order Spectral Precision · Esythium</title>
+<meta name="description" content="Current 真实受损复谱表的正比例支撑错误仍可用完整表同阶的充分输入位数恢复全部素数标签：每坐标 O(log X+X/T)，总谱 O(X log X+T log²X)。方法为窄频带局部校准及未知坏段的整体上半平面解析拟合。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-local-band-calibration-and-full-table-precision/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Local-Band Calibration and Full-Table-Order Spectral Precision</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:19:08Z">2026-12-28T09:19:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">真实受损复谱表的正比例支撑错误仍可用完整表同阶的充分输入位数恢复全部素数标签：每坐标 O(log X+X/T)，总谱 O(X log X+T log²X)。方法为窄频带局部校准及未知坏段的整体上半平面解析拟合。</p>
+<h2>Assumptions</h2><p class="plain">L=log X、C0√(X/L)≤T≤X、0≤k≤cTL，η≤exp[−C1(L+X/T)]；有理计重复根表、两侧未匹配不同支撑数合计、输入舍入和 O(TL) 副本预算，同一份表跨全部平移复用。</p>
+<h2>Basis and argument</h2><p class="plain"># 局部校准与上半平面拟合　正比例坏点不增加 ζ 复表的充分位数阶
+
+只用同一张有误差的谱表。把各个整数判对以后，给定任何中心或区间，素数对只需查表。这个问题问的是所给信息能否稳定还原算术标签。没有假设每个偶数有表示，也没有从解码推出这种存在性。
+
+## 1　输入和结论
+
+取充分大的整数 $X$，令 $L=\log X$，$\lg$ 为二进对数。真表由全部 $|\Im\rho|\le T$ 的 Riemann $\zeta$ 非平凡零点组成，给 $z_\rho=(\rho-1/2)/i$，按重数计。观测复表有 $O(TL)$ 个副本。存在部分匹配，每对误差至多 $\eta$。将未配真点和未配观测点各自合并相同坐标，其支撑大小之和至多 $k$。只给上界，匹配和坏点位置均未知。前后各步均须用同一份观测表。
+
+**定理。** 有绝对常数 $C_0,C_1,c&gt;0$，使在
+$$
+ C_0\sqrt{X/L}\le T\le X,\qquad 0\le k\le cTL,\qquad
+               \eta\le\exp[-C_1(L+X/T)]                              \tag{1}
+$$
+下，可确定性恢复 **全部** $2\le n\le2X$ 的准确素数指示。整数标尺和有理复坐标按所需位长给出，输入误差计入舍入时，位操作数是 $X$ 的多项式。允许先裁去 $|\Re z|&gt;T+1$ 或 $|\Im z|&gt;1$ 的观测点。正确匹配不会被裁去。
+
+因此 $O(L+X/T)$ 位每坐标，$O(XL+TL^2)$ 位总谱输入就足够。这与完整表的充分阶一致。它给出的是一组充分条件，未主张两模型的常数相同或位数最优。也未从表内数据验证匹配承诺。当只有实高度时，仍需临界线假设，或受损谱稿 §6关于偏离和异常根的附加预算。复表版不需临界线假设。
+
+短距外推稿已经把每坐标的额外位数从 $O(k)$ 降至 $O(k^2/(TL))$。本稿换了要预测的量。按窄频带校准，每带只须对付 $O(L+X/T)$ 个坏点。若某带故障太密，整带听任它给出任意读数。最后要从不知哪些带可用的样本中提取一个有界系数的首项。
+
+采用正比例解码稿或行列平衡稿的多项式首段，求出至 $2^{\lfloor(\lg X)/1000\rfloor}$ 的全部标签。该段只用固定负幂级的读数精度，见位复杂度复核及首段复核，与 (1) 相容。允许其所用的候选标签乘积等式。后段既不调用试除、判素、已有素数表，也不重新求零点。下面给出后段的独立推导。
+
+## 2　把坏点变成少量不知位置的坏区间
+
+假定已知 $2\le j&lt;n$ 的标签。设
+$$
+  h=\log n\ge L/2000,\quad \ell=\lceil\lg X\rceil,\quad
+  q=\ell+\lceil X/T\rceil,\quad w=\ell/10^6,\quad H=32Tq.
+$$
+有 $H\ge32X$，$w\le h/16$，$q\asymp L+X/T$。下文 $D$ 是一个足够大的**固定整数**，由 §5 选择。允许在 $D$ 之后确定 $C_0,C_1,c$。对任意固定常数，若 $C_0$ 足够大，$q/(TL)=O(1/T)+O(C_0^{-2})$ 即可取到所需的小量。
+
+取整数 $m=\lceil M q\rceil$，$M$ 是足够大的固定常数，依赖 $D$。用实窗
+$$
+  W(y)=(1-y^2/w^2)^m\quad (|y|\le w),\qquad W(y)=0\quad (|y|&gt;w).
+$$
+对每个实频 $t$ 计算时间测试 $G_t(y)=W(y)e^{ity}$ 的若干平移。令 $R_0=16m/w$，把 $[-T/2,T/2]$ 等分成 $\lfloor T/R_0\rfloor$ 段，每段宽 $r\in[R_0,2R_0]$。取 $C_0$ 充分大使 $2R_0\le T/4$。把各段向左右各扩 $r$。扩段内若有超过 $q$ 个未配支撑的实部，原段称为坏段，其余称为好段。每个坏点至多计入四次。因此坏段总长至多
+$$
+                     4rk/q\le\delta T .                            \tag{2}
+$$
+$\delta&gt;0$ 可在确定 $D$ 后任意预给，再取 (1) 中的 $c$ 足够小。算法不知道好坏划分。
+
+所需信号是一个有限的指数和
+$$
+  F(z)=\sum_{j=n}^{X^2} f_j e^{i\nu_j z},\qquad
+  \nu_j=\log(j/n),\qquad
+  f_j=\frac{\Lambda(j)}{\log n}\sqrt{\frac nj}\,W(\nu_j).          \tag{3}
+$$
+其中 $\Lambda$ 为 von Mangoldt 函数。窗支撑给 $ne^w&lt;X^2$，$|f_j|\le2$，$\nu_n=0$。首项 $f_n$ 在素数时为 1，非素数时至多 $1/2$。我们将对每一好段的任意给定实点 $t$ 得到样本 $u(t)$，满足
+$$
+                       |u(t)-F(t)|\le e^{-10Dq}.                    \tag{4}
+$$
+全部样本均可限制为 $|u(t)|\le X^4$。超界时置零即可，不会影响好段。
+
+### 2.1　每个好段只须预测少量错误
+
+对测试 $G_t(\cdot-u)$，记其算术读数为 $B$，由观测表代入显式公式得到的值为 $\widetilde B$。用受损谱稿 §2的双侧显式公式和变换符号，平移量取
+$$
+                     u_a=h/2+ah/(8q),\quad 0\le a\le4q .
+$$
+所有支撑均在正半轴，$a&lt;3q$ 时严格早于 $h$，可由已译前缀算出 $B$。平移 $u_{4q}=h$ 处，扣除 $j&lt;n$ 的贡献后乘 $\sqrt n/\log n$，真读数恰为 (3)。
+
+在一个好段上，固定 $t$。把扩段内的未配点收在 $S_a$ 内。精确公式给出
+$$
+        \widetilde B_a-B_a=S_a+e_a,\qquad
+        S_a=\sum_{\nu=1}^{d} c_\nu \xi_\nu^a,\qquad
+         d\le q,\quad |\xi_\nu|\le e^{h/(8q)} .                     \tag{5}
+$$
+这里 $\xi_\nu=e^{iz_\nu h/(8q)}$，$c_\nu$ 包括重数差、核变换和初始相位。若变换的号使中心为 $-t$，则实际用的是 **$-t$ 所在段** 的扩段。为固定记号，以下按 $t$ 坐标把各未配点投到 $-\Re z_\nu$，即将 (2) 的坏段左右反射。总长估计不变。
+
+任给固定 $D_1$，可取 $M,C_1$ 充分大使全部 $|e_a|\le e^{-D_1 q}$。匹配位移由变换的一阶导数控制，总费用至多 $X^{C}\eta$，因为支撑长度及端点为 $O(L)$，复频虚部绝对值至多 1。对远处点，令 $\tau=t+z$。在两端 $W$ 到 $m-1$ 次导数均为零。对 $(1-y/w)^m(1+y/w)^m$ 用 Leibniz 公式后分部积分 $m$ 次得
+$$
+ \left|\int W(y)e^{i\tau y}\,dy\right|
+      \le 2w e^w\left(\frac{4m}{w|\tau|}\right)^m .
+$$
+距离大于等于 $r$ 时括号至多 $1/4$。保留两次幂作求和，利用真零点单位带计重数 $O(\log(2+|\Re z|))$ 及给定输入长度，总和至多 $X^C 4^{-m+2}$。所有 $|\Re z|&gt;T$ 的真点也在这一部分。平移因子只多付一个固定次幂的 $X$。这些估计不以一般高度处根之间的间距为条件。
+
+
+### 2.2　校准用一次正定求解
+
+记 $\epsilon=2^{-E q}$，$E$ 充分大于 $D$。取 $D_1$ 更大并计入数值误差，对 $0\le a&lt;3q$ 可给有理残差 $R_a$ 使 $|R_a-S_a|\le\epsilon$。沿用受损谱稿 §5的递推及有限判据的最小二乘思路。存在同一组复数 $b_j^*$ 使
+$$
+   S_{a+2q}=\sum_{j&lt;q}b_j^* S_{a+j},\qquad \sum_{j&lt;q}|b_j^*|\le e^{10q}.
+$$
+所有未注明的格点下标从 0 起。确实，先把底除以 $e^{h/(8q)}$，用 $\prod_\nu(1-e^{-h/(8q)}\xi_\nu Z)$ 乘幂级数，分子次数小于 $q$。倒数到 $2q$ 阶的系数模至多 $\binom{3q}q$。乘回放大后 $q 2^q\binom{3q}q n^{1/4}&lt;e^{10q}$。这是对同一组底上任意系数均成立的恒等式。
+
+取唯一最小化解
+$$
+ b=\arg\min_v\left\{
+   \sum_{a&lt;q}\left|R_{a+2q}-\sum_{j&lt;q}v_j R_{a+j}\right|^2
+                       +\epsilon^2\sum_{j&lt;q}|v_j|^2\right\}.
+$$
+用 $b^*$ 比较，$\sum|b_j|\le e^{13q}$ 且真实序列的差 $S_{a+2q}-\sum b_j S_{a+j}$ 在 $0\le a&lt;q$ 上模至多 $e^{15q}\epsilon$。差仍用原底，再用真递推取 $a=2q$，故
+$$
+                |S_{4q}-\sum_{j&lt;q}b_j R_{2q+j}|\le e^{27q}\epsilon .
+$$
+在目标读数减去此预测值并按 §2.1 扣旧项、归一化，便得 (4)。坏段上算法照常执行，最后裁剪。尚须说明未知好段的位置不妨碍判别。
+
+## 3　不知坏段位置的解析拟合
+
+以下拟合不需要零点。给定 (3) 型信号，$|f_j|\le2$，只在每段有限个节点取得 (4)，假定坏段遵守 (2)。为抵消任意坏段，先证明存在一个乘子。它不交给算法。
+
+令 $P=H$，$\rho_0=e^{-r/P}$。对各坏段中心 $v$ 定义
+$$
+    K_v(Z)=\frac rP\frac{1+\rho_0 e^{-iv/P}Z}{1-\rho_0e^{-iv/P}Z},
+ \qquad A_*(Z)=\exp\left(-100Dq\sum_v K_v(Z)\right).
+$$
+在 $|Z|\le e^{r/(2P)}$ 上各项实部为正，故 $|A_*|\le1$。对实数 $x$，若 $|x-v|\le r/2$，置 $Z=e^{ix/P}$，则
+$$
+ \Re K_v(Z)=\frac{(r/P)(1-\rho_0^2)}
+                    {|1-\rho_0e^{i(x-v)/P}|^2}\ge1/4
+$$
+因为 $r/P\le1/32$，分母不超过 $(3r/(2P))^2$。所以 $A_*$ 在坏段至多 $e^{-25Dq}$。在 $Z=e^{-1}$ 上每项模至多 $3r/P$，于是
+$$
+           |A_*(e^{-1})|\ge \exp(-300Dq\,\delta T/H)\ge 3/4
+$$
+只要 $\delta$ 足够小。以下令 $\delta\le10^{-3}/D$。
+
+截断 $A_*$ 的 Taylor 级数到
+$$
+                         J=\lceil 60 DqH/r\rceil .
+$$
+第 $l$ 个系数模至多 $e^{-rl/(2H)}$。在单位圆盘上总尾不超过 $(1-e^{-r/(2H)})^{-1} e^{-30Dq}\le e^{-20Dq}$。把截断式除以它在 $e^{-1}$ 的值，代 $Z=e^{iz/H}$，得到 $A(z)$，满足
+$$
+ A(iH)=1,\quad A(z)=\sum_{l=0}^J a_l e^{il z/H},\quad
+ |a_l|\le2,\quad |A(x)|\le2,\quad
+           |A(x)|\le e^{-15Dq}\ \text{在坏段上}.                    \tag{6}
+$$
+这里的 $x$ 总为实数。这一步容许坏段全部相邻。
+
+引入线性未知量 $a_l,b_{lj}$，其中 $0\le l\le J,\ n\le j\le X^2$。置
+$$
+ A(z)=\sum_l a_l e^{ilz/H},\qquad
+ B(z)=\sum_{l,j} b_{lj}e^{i(l/H+\nu_j) z}.
+$$
+已知乘子存在时的比较解是 (6) 和 $b_{lj}=a_l f_j$，即 $B=AF$。实际求解时各 $b_{lj}$ 独立。下文的 $B(z)$ 是拟合函数，不再表示算术读数。对样本集合 $\mathcal T$ 作以下正定二次最小化，$\lambda=2^{\lceil 7Dq\rceil}$，
+$$
+\begin{aligned}
+ \mathcal J={}&amp;\sum_l\frac{|a_l|^2}{(1+l)^2}
+   +\sum_{l,j}\frac{|b_{lj}|^2}{(1+l)^2(1+j-n)^2}\\
+   &amp;+\lambda^2\left(
+       |A(iH)-1|^2+
+       \sum_{x\in\mathcal T}|B(x)-u(x)A(x)|^2\right).              \tag{7}
+\end{aligned}
+$$
+样本数见 §4，至多 $O_D(X^3)$。比较解的前两项总和小于 72，余项为 $o(1)$。在好段用 (4)，在坏段用 (6) 和裁剪界。只要给出 $\mathcal J\le100$ 的解即足够。其系数模分别至多 $10(1+l)$ 和 $10(1+l)(1+j-n)$，且
+$$
+ |A(iH)-1|\le10/\lambda,\qquad
+ |B(x)-u(x)A(x)|\le10/\lambda\quad(x\in\mathcal T).
+$$
+特别地，令 $V=B-AF$，在所有好段节点上 $|V(x)|\le e^{-4Dq}$。这并没有断言相同的乘子也压低了所有坏段。
+
+## 4　每段只须有限个读数
+
+$J=O_D(H\ell)$，$H=O(X\ell)$。在 $X$ 足够大时，两者及 $J+1$ 均小于 $X^2$。由 (3)、(7)，$V$ 是一个频率落在 $[0,C_D\ell]$、系数模总和至多 $X^{20}$ 的指数和。可取 $C_D=100D+10$。每个宽 $r$ 的段取仿射搬移的 $p_0$ 个 Chebyshev 零点，令
+$$
+ p_0=\left\lceil 20(C_D\ell r +Dq)\right\rceil .
+$$
+这是 $O_D(q)$，因为 $M$ 只依赖 $D$。在该段用围绕中点的 $p_0-1$ 次 Taylor 式，实线上的一致余项至多
+$$
+          X^{20}(e C_D\ell r/(2p_0))^{p_0}\le e^{-5Dq}.
+$$
+对于次数小于 $p_0$ 的复多项式，区间上确界至多为这些节点最大值的 $2p_0$ 倍。确实把多项式写成 Chebyshev 基后，离散余弦正交给出各系数至多为节点最大模的两倍。在每个好段上因而有
+$$
+                         |V(x)|\le e^{-3Dq}.                        \tag{8}
+$$
+节点、拟合和分析都只用一次分段。未知坏段可以带着任何一套假信号通过局部校准。
+
+
+## 5　把整条弦上的信息传到一个内点
+
+对 $z=x+iy,\ y&gt;0$，(7) 的系数界给一个与 $D$ 无关的常数 $C$ 使
+$$
+                         |V(z)|\le C(1+H/y)^6 .                      \tag{9}
+$$
+事实上 $\sum_{l\ge0}(1+l)e^{-ly/H}\ll(1+H/y)^2$。另一方面
+$$
+ \sum_{j=n}^{X^2}(1+j-n)(j/n)^{-y}\ll (1+H/y)^4 .
+$$
+当 $y\le4$ 时左侧至多 $O(X^4)$。当 $y&gt;4$ 时保留首项，对 $s=j-n\ge1$ 在 $[s-1,s]$ 上以 $(2+u)(1+u/n)^{-y}$ 积分控制，合计至多
+$1+2n/(y-1)+n^2/((y-1)(y-2))$。这同时上界 (3) 及 $B$ 中相应的和，得到 (9)。
+
+取 $d=T/2$，以 $iH$ 为圆心、$R=\sqrt{H^2+d^2}$ 为半径，保留上半平面内的部分。置
+$$
+                 G(z)=\left(\frac{z^2-d^2}{H^2}\right)^6 V(z).
+$$
+在圆弧上 $|z^2-d^2|=2Ry$，故由 (9) 有 $|G|\le C_*$，$C_*\ge1$ 为绝对常数。在底弦上，(8) 给好段 $|G|\le e^{-3Dq}$，坏段用 $|G|\le X^{20}$。在中心 $|G(iH)|\ge |V(iH)|$。取该域中从中心出发的调和测度。底弦的总测度至少为
+$$
+        \frac1\pi\arctan\frac dH\ \ge\ \frac T{4\pi H},
+$$
+而坏段测度至多为 $\delta T/(\pi H)$。前者由比较完整圆盘下方被删去的弧得到，后者由上半平面 Poisson 核的上界得到。具体地，取相应弧或坏段指示的调和延拓，限制到本域，在圆弧及弦上分别与所求边界数据比较即可。有限个端点对这些测度均无贡献。
+
+对 $\log |G|$ 用次调和性及 $D\ge100$，
+$$
+ \log |V(iH)|\le
+       \log C_*-\frac{3DqT}{4\pi H}
+                 +(3Dq+20L)\frac{\delta T}{\pi H}
+                  \le\log C_*-\frac{D}{64\pi}.                    \tag{10}
+$$
+取 $D$ 充分大使右侧低于 $\log(1/100)$，再按前文确定 $\delta,E,D_1,M,C_0,C_1,c$。这是先选固定常数再取 $X$ 大。尤其 $\log C_*$ 不随拟合的维数增加。若只用实轴统一的 $X^{20}$ 去估计整段圆弧，就无法得到同一预算。
+
+只须读 $B(iH)$。由 $A(iH)=1+O(1/\lambda)$ 及 (10)，它距 $F(iH)$ 小于 $1/50$。又
+$$
+   |F(iH)-f_n|
+     \le 2(1+1/n)^{-H}\left(1+\frac{n+1}{H-1}\right)&lt;1/100 ,
+$$
+其中保留 $j=n+1$ 后作积分，且 $H\ge32X$。故 $\Re B(iH)$ 与 $3/4$ 比较即可准确判出标签，留有固定余量。逐整数归纳完成。
+
+## 6　有理运算与解释
+
+两个最小化都可用一次有理正定线性求解。在 (7) 中把复数拆为实部、虚部，把每个输入系数算到绝对误差 $2^{-100Dq}$。比较解所有项的误差乘维数及 $\lambda$ 后仍为 $o(1)$。有理最优解也就有同样的加权系数界。把这个解代回精确矩阵，利用系数模与维数仅为固定次幂，$\mathcal J\le100$ 依然成立。§2.2 的残差已是有理输入。在坏段上即使误差不受控制，真实计算的输入位长、矩阵规模、方程的有理解位长仍是 $X$ 的多项式。正定性来自显式的正权平方和。最后读 $B(iH)$ 的舍入可控制在 $1/100$ 内。无须算出 $A_*$ 或找出坏段。
+
+为清楚起见，理论节点可保持精确定义，只在计算相应系数和读数时近似。Chebyshev 节点、指数、整数的对数与简单有理常数均可按多项式位长求出。显式公式的几何侧在离 0 至少 $7h/16$ 的正时间上，可用受损谱稿 §7的正时间公式。这里 $W$ 在支撑区间内是次数 $2m$ 的多项式，截断平移端点已明。几何项的 $(1-e^{-2u})^{-1}$ 展开至 $X^3$ 项足够。各复指数的参数、窗次数和分段数均为 $X^{O(1)}$，Taylor 展开及分片积分可作到所需误差。中间系数模至多 $\exp(X^{O(1)})$，用多项式位长来近似端点、节点与常数即可。对接缝并不要求可靠判断一个对数是否恰好等于端点，窗在端点为零且一阶导数有同类界。若 $T$ 为整数，$w,r,H,m,J,p_0$ 都可按上述有理式选取。使用的是理论位复杂度，不声称这些矩阵大小或常数适于实际根表。
+
+**误差模型的作用。** 不同 $t$ 的外推系数可以不同。对每个 $t$，同一批近处坏点须在全部平移上产生同底的指数和。跨 $t$ 则只须有少量总长度的坏段。若逐平移重新给根表，(5) 便没有这个保证。坏段内即便给出位置一致的假标签，(7)–(10) 也允许它。短距外推的常规反例只约束从一段时间信号预测端点的办法，未限制本文的局部校准和整体解析拟合。</p>
+<h2>Limitations</h2><p class="plain">内部阶段定理并另有复核。充分阶与完整表一致，不断言最优。每频带局部外推必须共用一份表，坏段位置未知且可任意集中。仅实高度需前件额外条件，无数值大规模验收。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-observable-matrix-balancing-spectrum-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectral-coordinate-precision-short-extrapolation/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectral-coordinate-precision-short-extrapolation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:19:08Z">2026-12-28T09:19:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9d4bbe0d6e2f3a4227988d0d9d14af2a6a0acfff60a721b5674ec18c139be57f</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
