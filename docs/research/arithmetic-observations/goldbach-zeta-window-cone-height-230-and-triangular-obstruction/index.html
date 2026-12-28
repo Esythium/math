@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeta-window cone height 2.30 and a triangular-number obstruction · Esythium</title>
+<meta name="description" content="Current 以共同模 210 平移约束的短二值窗口判决，得到高度常数 2.30、精度 η≤cX^{-1/2}log(2T)^{-1}exp(-5.29X/T) 的整块恢复；给固定极限读数模型的 π/√2 三角数障碍及允许质量二的平方变体。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-window-cone-height-230-and-triangular-obstruction/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Zeta-window cone height 2.30 and a triangular-number obstruction</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">以共同模 210 平移约束的短二值窗口判决，得到高度常数 2.30、精度 η≤cX^{-1/2}log(2T)^{-1}exp(-5.29X/T) 的整块恢复；给固定极限读数模型的 π/√2 三角数障碍及允许质量二的平方变体。</p>
+<h2>Assumptions</h2><p class="plain">充分大 X，计重匹配 ζ 根表、RH 实高度或沿早先零密度输入的完整复表；允许回扣已知素数幂及共同平移信息。有限二值窗口的全部候选和整数证书见正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 一张 ζ 表的 2.30 高度常数与三角数障碍
+
+这里把单原子稿的两侧约束改成**对一个固定长度的二值窗口作区间判决**。窗口后面仍只用正负部分估计，不寻找未来素数。代价是用到额外信息，即临近未知标签的质量为零或一，且所有非零标签的相对位置必须允许某个共同的模 $210$ 平移。测试时穷举平移，不读取当前标签的余数。与双侧核稿 §§3–4 相比，高度常数从 $2.5$ 降至 $2.30$。最后给出限制这一办法的解析反例，常数 $\pi/\sqrt2=2.22144\ldots$，适用于明确的极限模型。
+
+## 1　整块恢复
+
+令 $L=\log X$。对充分大的 $X$，任取
+$$
+  2.30\sqrt{X/L}\le T\le X,\qquad
+  \eta\le c X^{-1/2}\log(2T)^{-1}\exp(-5.29X/T) .                 \tag{1}
+$$
+$c&gt;0$ 是充分小的绝对常数。使用一张计重匹配、高度 $T$ 的 $\zeta$ 非平凡根表，允许每个坐标独立或相关地偏移至多 $\eta$。临界线假设下用实高度，无该假设时用完整复坐标，后者沿用逐整数审稿 §3 的零密度输入。可精确恢复所有 $2\le n\le2X$ 的素数指示，因此同一表给出块内全部中央表示真值。这里没有断言表示非空。这个常数是渐近保证，不能据此选取具体小样本的计算精度。
+
+### 核与归一化
+
+令 $h=\log n,\ D=132/25=5.28,\ B=10^{20}$，取
+$$
+ a=\begin{cases}0.9995T,&amp; n\le\sqrt T,\\
+                 \min(0.9995T,n/B),&amp;n&gt;\sqrt T,
+   \end{cases}
+ \qquad \mu=Dn/(2a).
+$$
+定义 $3\le l\le16$ 的十四个基函数
+$$
+ B_l(z)=\frac{\int_{-1}^1(1-u^2)^l e^{izu}\,du}
+                  {\int_{-1}^1(1-u^2)^l\,du},\qquad
+ F_{n,l}(t)=(t/h)^2 e^{-(t-h)^2}
+ B_l\!\left(\sqrt{a^2(t-h)^2+Dn(t-h)}\right).
+$$
+沿用双侧核稿 §3.1 的谱读数。准确全表的物理侧为
+$$
+  \sum_{j\ge2}\sqrt{n/j}\,\frac{\Lambda(j)}h
+                 [F_{n,l}(\log j)+F_{n,l}(-\log j)] .
+$$
+每一步从各行扣掉所有已判素数 $p&lt;n$ 及其幂在 $4X$ 内的已知贡献，包括当前位置和未来位置的真幂。若前缀正确，在 $[n,2n)$ 中剩下的仅为素数。确实该段内真幂的底数小于 $n$。只记录判出的整数，不递推早先读出的浮点数。
+
+谱误差估计逐行复用该稿。为明确各参数的作用，$B_l$ 为余弦平均，双曲矩阵公式给频率半宽 $a$ 和总变差上界 $e^\mu$，实轴上一范数对去掉高斯及 $t^2/h^2$ 的因子是 $O(e^\mu/a)$。当 $a=0.9995T$ 时
+$$
+ \mu\le (5.28/0.9995)X/T,\qquad
+ 5.28/0.9995&lt;5.29,\qquad 0.9995^2\,2.30^2&gt;5.28.
+$$
+第一条严格余量吸收位移费
+$O(\eta\sqrt n\log(2T)(1+n/T)^{1/2}e^\mu)$
+中的多项式，且带外绝对费 $O(Xe^{\mu-c_1T^2})=o(1)$。第二条保证 $2a^2h\ge Dn$，反向的所有未扣项均在实根号区。当 $a=n/B$ 时，$\mu=DB/2$ 固定，$a&gt;\sqrt T/B$，故仍有 $2a^2h\ge Dn$。若 $T&gt;3a$，位移费在 $3a$ 内算，余段真项和扰动项合计 $O(Xe^{DB/2-c_2a^2})=o(1)$。否则 $T/a\le3$。两种情形均只损依赖 $B$ 的固定常数。于是把 (1) 的 $c$ 取足够小，并将数值积分及回扣精度取得足够高，可让每个基函数行的总读数误差小于 $10^{-16}$。常数很昂贵。
+
+### 物理侧的有限窗口
+
+$n\le\sqrt T$ 时只用 $l=3$ 行，阈值 $1/2$。此时每个固定偏移 $k\ge1$ 的正向根号都趋向无穷，中心反向项也趋零。$n\to\infty$ 时，反向总量由高斯给 $o(1)$，正向 $j\ge2n$ 由实轴衰减 $B_l(z)=O((1+|z|)^{-4})$ 给 $O(n^{-1})$。区间 $j=n+k,\ 1\le k&lt;n$ 内根号平方至少 $Dk/2$，故有统一可和包络 $O(k^{-2})$。$n$ 有界时固定标签后用高斯支配即可。因而此处规则一致有效。
+
+$n&gt;\sqrt T$ 时，任取子列再抽取 $a/n\to b\in[0,B^{-1}]$、$n\bmod210=r$ 固定、每个固定 $k\ge0$ 的素数指示收敛到 $d_k\in\{0,1\}$。后者可作对角抽取。由同一支配估计，回扣后准确物理侧趋向
+$$
+              \sum_{k\ge0} d_k B_l(\sqrt{Dk+b^2k^2}),\qquad
+ d_k=1\ \Longrightarrow\ (r+k,210)=1.                             \tag{2}
+$$
+若不止一条子列趋向不同的 $d$，后面所给区间包含性对各自的 $d$ 都成立，故对全部标签一致。算法始终不检查 $n\bmod210$。
+
+## 2　有限二值判决
+
+用 $K=21000,\ Q=10^{35}$，下节代码的 $V_{k,l}$ 使
+$$
+ |V_{k,l}/Q-B_l(\sqrt{Dk})|\le 2/Q\quad(0\le k\le K).
+$$
+取代码生成的 $22$ 个整向量 $c=(c_3,\ldots,c_{16})$，$\|c\|_\infty\le H=10^{21}$，在十四行上作线性组合，系数为 $c_l/H$。对应有限表为
+$$
+      y_{c,k}=\frac{\sum_l c_l V_{k,l}}{HQ}.
+$$
+$|B_l&#x27;(z)|\le1$ 对实数成立，且
+$$
+   \sqrt{Dk+b^2k^2}-\sqrt{Dk}\le b^2 k^{3/2}/(2\sqrt D)
+$$
+因此去掉 (2) 前 $K+1$ 项根号中的 $b^2 k^2$，组合行的实际总误差小于 $10^{-27}$，充分小于证书间隙。表中取整也只损 $28(K+1)/Q$。
+
+记 $\mathcal A_r=\{k\ge0:(k+r,210)=1\}$。任选 $r$ 和一个二值窗口 $E\subset\mathcal A_r\cap[0,93]$。为 $c$ 定义区间
+$$
+ I_c(E,r)=\sum_{k\in E}y_{c,k}
+ +\left[-\tau_c-\sum_{\substack{93&lt;k\le K\\ k\in\mathcal A_r}}(-y_{c,k})_+,\ 
+         \tau_c+\sum_{\substack{93&lt;k\le K\\ k\in\mathcal A_r}}(y_{c,k})_+\right]. \tag{3}
+$$
+$\tau_c$ 为下节代码中未加倍的 `tail` 除以 $HQ$，控制 $k&gt;K$ 的整段。
+
+**判决规则。** 枚举所有 $0\le r&lt;210$ 及上述 $E$。若每个组合读数均落在 $I_c(E,r)$ 向两端各扩大 $10^{-13}$ 的区间中，保留 $(E,r)$。由 (2)、二次界、读数误差及尾界可知真实窗口必被保留。严格地说，若有无限个失配，取失配子列固定真实窗口、余类及失配的行，按 (2) 抽取极限，即与上述余量矛盾。
+
+下节整数证书证明，对于任意两个中心位不同的窗口，哪怕选用不同的平移，至少一行的两个未扩区间之间距离大于 $10^{-12}$。所以所有保留窗口的中心位必一致，输出该位。可先把读数算成有理近似值再作闭区间比较。归纳从 $n=2$ 开始，不以候选窗口中的未来位充作已知事实。只需固定数量的球面函数读数，不提供关于总处理速度的改进。这里允许回扣先前已判的幂至 $4X$，与只扣到 $n$ 且未来质量可任意大的单原子模型不同。
+
+## 3　整数证书与复算
+
+### 尾界和有限表误差
+
+设 $z_0=\lfloor\sqrt{DK}\rfloor$，对于 $z\ge z_0$，置
+$u_l(z)=z^{l+1}B_l(z)/(2l+1)!!$。这里 $l=0,1,2$ 的定义也按上式。分部积分给
+$$
+ u_0=\sin z,\quad u_1=\sin z/z-\cos z,\quad
+ u_{l+1}=(2l+1)u_l/z-u_{l-1}.
+$$
+所以 $|u_l|\le R_l$，其中 $R_0=1,R_1=1+1/z_0$，后续用上式的加号版本在 $z_0$ 递推。任意 $210$ 个连续整数至多 $48$ 个在 $\mathcal A_r$，对 $k&gt;K$ 用 $z\ge z_0\sqrt{k/K}$，分块后与单调积分比较给
+$$
+ \sum_{\substack{k&gt;K\\ k\in\mathcal A_r}}
+       |B_l(\sqrt{Dk+b^2k^2})|
+ \le T_l=\frac{R_l(2l+1)!!}{z_0^{l+1}}\,48
+         \left(1+\frac{2K}{210(l-1)}\right).
+$$
+程序取 $\tau_c=(1+\lfloor Q\sum_l|c_l|T_l\rfloor)/(HQ)$。这覆盖 (2) 的尾项，无须在无限多个 $k$ 上把 $b$ 当成零。
+
+有限表以 $P=10^{110}$ 为定点单位，在 $w=\sqrt{Dk}/512&lt;1$ 上由 $55$ 阶偶幂 Horner 式计算 $\cos w,\operatorname{sinc}w$。交错尾均小于 $1/112!&lt;1/P$，每步舍入小于 $1/P$，故误差至多 $56/P$。九次倍角用 $(2c^2-1,cs)$，每步最大误差至多前次六倍加 $1/P$。$B_0=s,\ B_1=3(s-c)/(Dk)$，后续用
+$$
+ B_{l+1}=(2l+1)(2l+3)(B_l-B_{l-1})/(Dk)
+$$
+至 $B_{16}$。每步最大误差至多前次的 $400$ 倍加 $1/P$，故最终误差小于 $10^{-59}$。再下取整至单位 $1/Q$ 满足 §2 的界。
+
+### 搜索树真正证明的命题
+
+固定非素候选的平移 $r$ 和素候选的平移 $s$，首位差记为 $+1$。只需枚举二者在后续位置的差 $d_k\in\{-1,0,1\}$。差为零不收紧平移集合，两者同为一也在其中。差为负要求 $k\in\mathcal A_r$，差为正要求 $k\in\mathcal A_s$。程序把 $r,s$ 按模 $6$ 分组，动态保存两边还可用的平移集合 $R,S$。
+
+每一步把已取位置从相应尾费中扣掉。若对某个方向 $c$ 或 $-c$，
+$$
+ \sum_{k=0}^i d_k y_{c,k}&gt;
+  2\tau_c+10^{-12}
+ +\max_{r\in R}\sum_{\substack{i&lt;k\le K\\ k\in\mathcal A_r}}(y_{c,k})_+
+ +\max_{s\in S}\sum_{\substack{i&lt;k\le K\\ k\in\mathcal A_s}}(-y_{c,k})_+ ,
+$$
+则任何延伸均被该行分离，停止分支。固定一条延伸时，较短窗口的区间包含较长窗口的区间。因此只要所有分支至多到 $i=93$ 即停止，便证明 §2 所声称的分离。程序只把仍在 $R,S$ 内的余类的历史尾费保持为准确值。余类集合在下降时只会缩小，回溯时恢复历史尾费。根节点的 $s$ 自带 $(s,210)=1$，$r$ 无此限制。
+
+组合系数的取得方法仅影响能否找到证书。下列程序用有限 Gram 矩阵在 $k&gt;m$ 的表中将第 $l$ 行对较低各行投影取残差，再把系数归一化到整数。所有分离不等式直接用所得整数核验，不依赖于任何最优性。程序使用 Python 3 标准库，正常开启断言。本地复算输出为 `rows 22` 和 `93 537`，依次是组合数、最深偏移和访问的总节点数。程序没有读取任何真实零点或素数表。
+
+```python
+from fractions import Fraction as F
+from math import gcd,isqrt,prod
+D=F(132,25)
+K=21000
+P=10**110
+Q=10**35
+def row(k):
+    u=132*k
+    v=25*512**2
+    c=s=P
+    for i in range(55,0,-1):
+        c=P-u*c//(v*(2*i-1)*2*i)
+        s=P-u*s//(v*(2*i+1)*2*i)
+    for i in range(9):
+        c,s=2*c*c//P-P,c*s//P
+    a,b=s,75*(s-c)//u
+    w=[]
+    for l in range(1,16):
+        a,b=b,25*(2*l+1)*(2*l+3)*(b-a)//u
+        if l&gt;=2: w.append(b//(P//Q))
+    return w
+V=[[Q]*14]+[row(k) for k in range(1,K+1)]
+def add(G,v):
+    for i,x in enumerate(v):
+        for j,y in enumerate(v):
+            G[i][j]+=x*y
+def project(G,l):
+    # Solve G[0:r,0:r]c=-G[0:r,r], c[r]=1
+    r=l-3
+    A=[g[:r+1] for g in G[:r]]
+    old=1
+    for i in range(r):
+        p=A[i][i]
+        assert p&gt;0
+        for t in range(i+1,r):
+            for j in range(i+1,r+1):
+                A[t][j]=(p*A[t][j]-A[t][i]*A[i][j])//old
+        old=p
+    c=[F(0)]*14
+    c[r]=F(1)
+    for i in range(r-1,-1,-1):
+        c[i]=-sum(A[i][j]*c[j] for j in range(i+1,r+1))/A[i][i]
+    h=max(map(abs,c))
+    return [round(x*10**21/h) for x in c]
+pick=[(84,14),(96,13),(24,7),(60,10),(6,5),(72,13),(90,15),(36,9),
+ (60,5),(54,11),(78,14),(96,12),(60,12),(66,10),(96,16),(42,9),
+ (66,12),(66,13),(72,10),(84,9),(84,11),(96,11)]
+G=[[0]*14 for _ in range(14)]
+C=[]
+for m in range(K-1,-1,-1):
+    add(G,V[m+1])
+    for j,l in pick:
+        if m==j: C.append(project(G,l))
+print(&quot;rows&quot;,len(C),flush=True)
+z=isqrt(int(D*K))
+R=[F(1),1+F(1,z)]
+for i in range(1,16): R.append(R[-2]+R[-1]*F(2*i+1,z))
+T=[R[l]*prod(range(1,2*l+2,2))*48*(1+F(2*K,210*(l-1)))/z**(l+1)
+   for l in range(3,17)]
+def dot(c,v): return sum(x*y for x,y in zip(c,v))
+rows=[]
+for c in C:
+    W=[dot(c,v) for v in V]
+    tail=1+int(Q*dot(map(abs,c),T))
+    for sg in (1,-1):
+        Y=[sg*y for y in W]
+        a=[sum(max(y,0) for y in Y[k:K+1:210]) for k in range(1,211)]
+        b=[sum(max(-y,0) for y in Y[k:K+1:210]) for k in range(1,211)]
+        def fees(a):
+            return [sum(x for j,x in enumerate(a,1) if gcd(j+i,210)==1)
+                    for i in range(210)]
+        rows.append((Y,fees(a),fees(b),2*tail+Q*10**9))
+def test(i,d,R,S):
+    global depth,nodes
+    depth=max(depth,i)
+    nodes+=1
+    for j,(Y,A,B,t) in enumerate(rows):
+        if d[j]&gt;t+max(A[x] for x in R)+max(B[x] for x in S): return
+    assert i&lt;110,(i,R,S)
+    k=i+1
+    r=[x for x in R if gcd(x+k,210)==1]
+    s=[x for x in S if gcd(x+k,210)==1]
+    for Y,A,B,t in rows:
+        for x in r: A[x]-=max(Y[k],0)
+        for x in s: B[x]-=max(-Y[k],0)
+    test(k,d,R,S)
+    if r: test(k,[w-row[0][k] for w,row in zip(d,rows)],r,S)
+    if s: test(k,[w+row[0][k] for w,row in zip(d,rows)],R,s)
+    for Y,A,B,t in rows:
+        for x in r: A[x]+=max(Y[k],0)
+        for x in s: B[x]+=max(-Y[k],0)
+depth=nodes=0
+for r in range(6):
+    for s in (1,5):
+        test(0,[row[0][0] for row in rows],list(range(r,210,6)),
+             [x for x in range(s,210,6) if gcd(x,210)==1])
+assert (depth,nodes)==(93,537)
+print(depth,nodes)
+```
+
+## 4　为何继续压低常数会遇到三角数
+
+考虑抽象极限读数
+$$
+                   \sum_{k\ge0} d_k f(\sqrt{k})                  \tag{4}
+$$
+其中 $d_k\in\{0,1\}$，支持集对每个素数至少漏掉一个剩余类。各测试 $f$ 为偶整函数，在实轴 $O((1+|x|)^{-4})$，复平面上 $|f(z)|\le C_f e^{W|\Im z|}$。这里所有测试均可用，甚至可在看到之前的回答后自适应提问。$b=0$ 时的 (2) 属于此模型，$W=\sqrt D$。对最低高度量级和 $n\sim2X$，物理侧的 $b$ 正好趋于零。
+
+**反例。** 取 $q_j=j(j+1)/2,\ j\ge0$。一个候选只在偶数 $q_j$ 上取一，另一个只在奇数 $q_j$ 上取一。二者的中心位相反，并且都满足上述每素数限制。模二各占单类，模任意奇素数 $p$，因 $8q_j+1=(2j+1)^2$，全体 $q_j$ 最多占 $(p+1)/2$ 类。故对任一有限模数可用中国剩余定理分别选两个平移，使各自所有位置与该模数互素。若 $W\le\pi/\sqrt2$，这两个候选在 (4) 下具有完全相同的所有读数。
+
+证明是一个带平移的采样恒等式。令
+$$
+       g(x)=f\left(\sqrt{(x^2-1/4)/2}\right).
+$$
+由偶性它是整函数，实轴衰减仍为四次。由 $|\Im\sqrt{z^2-1/4}|\le\sqrt{(\Im z)^2+1/4}$ 知其型至多 $W/\sqrt2$。取角频率 Fourier 变换，则 $\widehat g$ 支撑在 $[-W/\sqrt2,W/\sqrt2]$，且在端点为零。可直接乘 $\operatorname{sinc}^2(\epsilon x)$ 后移水平积分线，得到超过 $W/\sqrt2+2\epsilon$ 时为零，再令 $\epsilon\downarrow0$，用 $g\in L^1$ 及连续性即可。
+
+因此 $g(x)e^{\pm i\pi x/2}$ 的整数周期化在所有 Fourier 系数上均为零，其周期化绝对且一致收敛，故恒零。在 $x=1/2$ 处取值，由
+$\sqrt2\cos(\pi(j+1/2)/2)=(-1)^{q_j}$
+及 $q_{-1-j}=q_j$ 得
+$$
+                  \sum_{j\ge0}(-1)^{q_j} f(\sqrt{q_j})=0.
+$$
+这正是两份候选的读数差。
+
+**对单原子判决的含义。** 若 $f(0)=1$，上证在所有严格未来非负，则奇三角数候选的上证读数至少为一。若下证在所有严格未来非正，则偶三角数候选的下证读数至多为零。即使两证完全独立、在无限多行中寻找，也不能在这个模型上逐一认证这两个候选。这个障碍对任意多个固定核的联合二值窗口判决也成立。
+
+若未来只要求非负，允许单点质量达 $2$，可改用正偶平方上的质量 $2$ 加中心 $1$，以及奇平方上的质量 $2$ 两个候选。此时
+$$
+               f(0)+2\sum_{j\ge1}(-1)^j f(j)=0
+                      \qquad (W\le\pi)
+$$
+由 $f(x)e^{i\pi x}$ 的整数周期化立即得到。平方支持同样通过每素数的局部限制。此加强必须允许未来质量达到 $2$，不能拿来否定 §1 的二值恢复。
+
+**边界。** 该反例允许两候选分别平移，且只涉及极限读数。对真实标签，未知素数的平移已由 $n$ 确定，两份三角数图样也没有被证明可由素数实现。读数若使用随规模变化的高增益、依赖前缀的进一步限制或直接检查标签余类，同样不在此反例的范围。在 $2a^2 h\ge Dn$、$a\le T$ 的同类构造中，若 $T=C\sqrt{X/\log X}$，在 $n\sim2X$ 处有 $W=\sqrt D\le C+o(1)$。因此这里给出的是该极限模型对固定间隙保证的界，不能宣称 $\zeta$ 真根表本身存在同样的必需高度。</p>
+<h2>Limitations</h2><p class="plain">充分常数非最优。障碍允许不同候选分别平移，针对极限固定核而非真实素数表或任意根表算法。新增写本待核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-atom-moment-separation-and-sparse-precision-tradeoff/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-atom-moment-separation-and-sparse-precision-tradeoff/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-signed-two-sided-prime-decoder-height-and-noise/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-signed-two-sided-prime-decoder-height-and-noise/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>677459161440adc600bd4ba9b69ab939737e2f4525fb70c3a7e4c1383f33eb94</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

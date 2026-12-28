@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原版 Collatz 的素数分拆路径　六步模板和深逆轨道的端点盲测 · Esythium</title>
+<meta name="description" content="Current 在 T 的六步重对齐族 m=27s+2，z=64s+3，1≤s≤100000 中，两端各自都有素数分拆，99753 个 s 有指定模板的四素数见证，247 个没有，最后一次缺失为 s=4012。对所有 245&lt;z≤2^20 且 T^k(z)=245 的 21107 个起点，12922 个能让一对素数沿相同时间 k 映成…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/goldbach-trajectory-witness-census/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · experiment</div>
+<h1>原版 Collatz 的素数分拆路径　六步模板和深逆轨道的端点盲测</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在 T 的六步重对齐族 m=27s+2，z=64s+3，1≤s≤100000 中，两端各自都有素数分拆，99753 个 s 有指定模板的四素数见证，247 个没有，最后一次缺失为 s=4012。对所有 245&lt;z≤2^20 且 T^k(z)=245 的 21107 个起点，12922 个能让一对素数沿相同时间 k 映成 490 的素数分拆。去掉 490 各无序分拆的较大素数后，其中 12920 个起点仍有原来的源分拆，但所有目标见证失效。</p>
+<h2>Assumptions</h2><p class="plain">T 为偶数减半、奇数取 (3n+1)/2。只在有限区间计算；第二部分允许三条奇偶路径不同，要求同一时间到达，不要求中途对齐。所有无序加数对按小端点在先统计。</p>
+<h2>Basis and argument</h2><p class="plain">六步检验枚举 a,b≥0 且 a+b=s−1。检查 (128a+25,128b+109) 和 (54a+11,54b+47) 四数是否为素数。以筛表形成两组下标，移位取并计算和集。前 3000 项和所有缺失项另逐项核对。
+深轨道检验用 Python 3.11.2、NumPy 2.2.1。筛至 2^21，各时间并行更新所有整数起点，监测溢出。至第 348 步全部进入 1,2，所见最大值 78457189112。对每个到达 m 的 z&gt;m，遍历素数 P≤z，Q=2z−P，检查 Q 为素数且 T^k(P)+T^k(Q)=2m。另按目标筛除 2、3 的倍数，先不筛目标素性，再按素性分类，与先筛目标素数的计数交叉核对。
+m=245 时，41 个两端均与 6 互素的无序目标候选均获命中，其中 18 对为真素数对。74770 个源分拆命中这些候选，35908 个命中真素数对。删掉 19 个较大素数后，仍有 35905 个这样的源分拆在源端保留。直接逐偶数查到 2^21，删后仅 490 失去分拆。
+m=10001 时，1063 个逆轨道起点中，551 个有四素数见证。1667 个局部候选中 176 对为真素数对，轨道命中 1545 个候选，含 164 对真素数对。12261 个源分拆中 1276 个命中真素数对。
+对 10001 至 10100 的全部 56 个不被 3 整除的合数 m 用同一上限 2^20，先计两端均与 6 互素的目标候选命中，再检验目标素性。264586 次命中里 31039 次为真素数对，比例 11.7312%。对每个 m，先求局部候选中真素数对的比例，再以该 m 的命中次数加权平均，得 11.8319%。逐中心看 25 个高于各自基准，31 个较低。</p>
+<h2>Limitations</h2><p class="plain">试验没有真实坏中心。删点对照改变了加数集，全部轨道完全保留。有限比例不外推到渐近分布，通道命中次数也不能当成独立抽样。</p>
+<h2>Evidence</h2><p class="plain">finite</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Goldbach · inverse orbits</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>a10dd24268c4fd43ad52058b8ca2f496ee375ab2f667b186b0c25600ecd87a9b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

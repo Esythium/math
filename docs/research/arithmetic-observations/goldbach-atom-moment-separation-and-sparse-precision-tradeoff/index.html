@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atom-moment separation and sparse precision tradeoffs · Esythium</title>
+<meta name="description" content="Current 复核单原子的解析常数；给逐项未知未来上帽的精确分离准则及连续质量最优误差；在独立原始矩误差模型中有 B≫√(NH)、sB≫NH 及自适应各阶总预算下界。给 4k−2 共用稀疏矩与 O(NH/k) 精度的匹配构造，并给实际复根表的充分高度。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-atom-moment-separation-and-sparse-precision-tradeoff/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Atom-moment separation and sparse precision tradeoffs</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核单原子的解析常数；给逐项未知未来上帽的精确分离准则及连续质量最优误差；在独立原始矩误差模型中有 B≫√(NH)、sB≫NH 及自适应各阶总预算下界。给 4k−2 共用稀疏矩与 O(NH/k) 精度的匹配构造，并给实际复根表的充分高度。</p>
+<h2>Assumptions</h2><p class="plain">H=log N,R=2H，未知未来为独立非负上帽变量；矩误差按原始阶分别独立，实际复根充分方案另有其输入。</p>
+<h2>Basis and argument</h2><p class="plain"># 单原子判决的复核、未来质量的分离条件与稀疏共同矩
+
+复核 单原子稿§§1–5。公式、截断和全体 $N\ge4$ 的统一常数通过。未审第 6 节计算。下文 §2 以后是新增论证，讨论把未知未来作为独立非负变量的鲁棒问题。
+
+令 $H=\log N,\ R=2H$。新增结论可概括为
+
+* 对给定的一组矩，允许逐项有上帽的未知未来和有界噪声。能否保证二值判决，由一个精确的分离不等式决定。若改为估计 $[0,1]$ 上的任意质量，则有相应的最优连续误差公式。若仅有非负性、无任何总量或逐项上帽，未来列通常已张成全空间，故不能保证每次都能判出。
+* 若在 $n=N$ 一行只观察 $s$ 枚原稿的原始矩，阶数任选，各坐标可独立误差至多 $e^{-B}$，要求对所有允许的未来表均可判定，则渐近必有
+$$
+                        B\gg\sqrt{NH},\qquad sB\gg NH .
+$$
+  若各阶可分别取精度 $e^{-B_l}$，则总预算仍须 $\sum_l B_l\gg NH$。此结论也涵盖根据已得读数自适应选阶和分配精度的确定性算法，见 §3.4。
+* 对每个整数 $1\le k\le\sqrt{NH}$，有一套所有行共用的稀疏矩，仅需 $4k-2$ 枚，$B=O(NH/k)$ 即可。另从实际复零点表出发，足够高度为 $O(N/k)$，单坐标位数 $O(NH/k)$，不使用全局临界线假设。该构造的常数保守，意在匹配数量与精度之间的阶。
+
+这里的必要性针对**原始矩的独立误差模型**和任意未来上帽表。由真实零点移动产生的矩误差有关联，不能据此声称相同的真实根精度下界。矩的数量也不等于输入零点的数量。
+
+## 1　原稿的逐项复核
+
+### 1.1　公式及有限表
+
+按 Guinand–Weil 公式的归一化，以 $\int_{-R}^RF(t)e^{iut}\,dt$ 为测试，素幂一项为 $-2B(F)$，两极点折半后给 $\int_0^R F(t)(e^{t/2}+e^{-t/2})dt$。$F(0)=0$ 去掉常数，$\Gamma$ 对数导数的积分式给 $-e^{-t/2}/(1-e^{-2t})$。与第二个极点合并后，无穷和从 $e^{-5t/2}$ 开始。也可按正负时间分开，先在原点挖去小段，$O(t^2)$、$O(t)$ 和有界二阶导数保证二阶导数的 $L^1$ 改变量为 $O(\epsilon)$。原稿使用的多项式均有这些性质。零点项负号、$1/2$ 倍数以及一对临界线根贡献的系数 $-2$ 一致。
+
+前缀须连同当前位置已知的真幂一并扣去，每枚只扣一次。于是归一化当前项是素数指示。下核在 $x=\delta$ 处恰为零，更远处非正。取 $R$ 仅略大于 $\log N$ 时若 $\delta&gt;1$，支撑内已没有未来点，不影响 (4)。两核都为 1 于 $h$。由 $1-x=Y/y$ 得到 (5)，特别是下行的第二项多 $1/y$。一旦两边同时严格判出不同值，说明输入包围、前缀或算术中至少一处出错。
+
+由 $\xi&#x27;/\xi(1)-\xi&#x27;/\xi(0)$ 和函数方程得 $2\sum_\rho\Re(1/\rho)=2+\gamma_E-\log(4\pi)$。在带外按 $\beta,1-\beta$ 对称，有 $\sum\gamma^{-2}=2\sum\beta/\gamma^2$，再用 $\beta^2\le1$ 即得 (6)。带内正负两枚临界线根对右端总常数的贡献是 $2/(\gamma^2+1/4)$，所以只减去有认证的下界。整体分部积分后，$F_l(R+w)=(-1)^l(1+w/R)^2((1+w/R)^2-1)^l$，系数同号。两端贡献乘 $1/2$，恰给 $e^{R/2}SD_l$。令 $q(s)=(1+s/z)^2-1$，两次分部积分用
+$$
+ (q^j)&#x27;&#x27;=\frac{2j}{z^2}\big((2j-1)q^{j-1}+2(j-1)q^{j-2}\big).
+$$
+对 $j\ge2$ 在零点无剩余边界项，得到 (7)。$j=1$ 必须单算，原稿如此处理。
+
+实位移误差中，先合并平方核，再用
+$\int_0^R t(t/R)^2Y^l\,dt=R^2/(2(l+1)(l+2))$，与正负根的系数 2 抵消，故 (9) 成立。可把 $W_2$ 进一步改为 $\max(1+(1/y-1)/\delta,\ |1-1/\delta|)$，因为只需在 $x=1-1/y,1$ 两端比较绝对值。$I_a$ 是严格正积分，带符号展开不得事先取绝对值。$V_j$ 的两个递推方向和超几何初值均由积分直接给出，$u=0$ 时用 $V_j(0)=R/(j+1)$。令 $a=K+1/4$，无穷尾延长上限后的和是 $j!\zeta(j+1,a)/(2(2R)^j)$，减去部分由 $e^{-2aR}\sum_{i\ge0}e^{-2iR}/(2a-j/R)$ 控制。
+
+### 1.2　统一参数的最小值及三个误差
+
+本小节用原稿 §5 的 $k,m,T$，$h=\log n$。当 $N\ge4$，
+$$
+ k\ge47,\quad H^2\le k/24,\quad (5/2)H/k\le5/(48\log4)&lt;0.08 .
+$$
+函数 $t/\log t$ 在 $[2,N]$ 最大值取在端点，$2/\log2=4/\log4$，故 $n/h\le N/H$。由 $\lambda=2h/(4H^2-h^2)$ 及 $\log(1+1/n)\ge1/(2n)$，
+$$
+ \delta\ge\lambda/(2n),\qquad
+ \delta^{-1}\le4NH,\qquad
+ k\lambda\ge12h&gt;5/2+3/h,\qquad
+ k^2\lambda\ge9n/2 .
+$$
+第三项只需验 $h=\log2$，末项包括 $N=4,\ n=2$。$n+1\le N^2$ 在这里严格成立，故 $0&lt;\delta&lt;1$。
+
+**未来项。** 写 $u=\log(j/n),\ v=j-n$。上、下核之差按 $x/\delta$ 计一次，避免重复估计。$\Lambda(j)\le\log j$ 给 $(1+u/h)^3$，$J_k^4\le(k^2x)^{-4}$ 后尚余 $x^{-3}$，乘 $1/\delta$ 至多给 $2n/(\lambda^4u^3)$。再以 $e^u-1\le u e^u$，残余指数为 $(3/h+5/2-k\lambda)u\le0$。合计至多
+$$
+        2(2/9)^4\sum_{v\ge1}v^{-3}\le 3(2/9)^4&lt;1/100 .
+$$
+
+**谱尾。** $J_k$ 的根为 $\sin^2(\pi j/k)$，$1\le j&lt;k$ 按重数列入，即内部成双，偶 $k$ 时的端点 1 单独一次。因此在 $x=1+z$ 处 $J_k$ 的非零展开系数同号。下核的最后线性因子在 $z\ge0$ 确为同一负号，(11) 可对整体用。由
+$$
+ \frac{16\sqrt s+8s}{\sqrt3}\le\frac43+21s,\qquad
+ \frac43e^{4/3}&lt;6
+$$
+得到 $z e^{8\sqrt z}\le6s e^{22s}$，第一式配方即得。$1+z\le e^{2s}$，且 $|1-x/\delta|\le(1+z)/\delta$。原稿的 $20NH^3/h^2$ 足够。于是 (11) 右端至多
+$$
+ \frac{20TNH^3}{h^2}
+  \left(\frac6{48k}\right)^k\int_0^\infty e^{-u/2}u^kdu
+ \le \frac{40TNH^3}{h^2}\,4^{-k}.
+$$
+乘 $N\sqrt n/h$，用 $1920/(\log2)^3&lt;6000$，最后界至多 $250k^2 e^{0.08k}4^{-k}$，从 47 起递减且小于 $1/100$。
+
+**复坐标。** $|J_k(-1/3)|=3(T_k(5/3)-1)/(2k^2)\le3^k$，故 $(4/3)^k3^{4k}=108^k$。零点总数用带内函数方程配对给 $\#\{|\gamma|\le T\}&lt;1+T^2$。沿复位移线段绝对指数至多 $e^R=N^2$。$|t|$ 在整个区间积分为 $R^2$，乘原稿 (1) 的 $1/2$。代回 (10)，误差上界至多
+$$
+       \frac{40}{2^{13}(\log2)^3\sqrt N}
+                        (108/128)^k&lt;1/100 .
+$$
+这最后一式即使将幂比放到 1 仍成立。每个区间即使把尾误差与位移误差各付两次，另加 $1/16$ 数值误差和 $1/100$ 未来差，仍保留严格余量。第 5 节的结论不依赖第 6 节的实例调参。
+
+### 1.3　Jacobi 连续比较公式
+
+原稿该版本尚未列出此式，以下直接按程序中两种系数检验。固定非负整数 $m,d$ 及整数 $a\ge1$，在 $\deg p\le d,\ p(0)=1$ 下有
+$$
+ \min_p\int_0^1 x^{a-1}(1-x)^m p(x)^2\,dx
+         =\frac{\mathrm B(a,m+d+1)}{\binom{a+d}d}.
+$$
+这里 $\mathrm B$ 是 Beta 函数。唯一极小多项式为
+$$
+ p(x)=\frac{1}{d!\binom{a+d}d x^a(1-x)^m}
+              \frac{d^d}{dx^d}\left[x^{d+a}(1-x)^{d+m}\right].
+$$
+Leibniz 公式直接给多项式性和 $p(0)=1$。同约束下另一候选与它相差 $xq(x)$，$\deg q&lt;d$。分部积分 $d$ 次表明二者之差与 $p$ 正交，故为唯一极小。与常数 1 比较可把极小积分的 $p^2$ 换成 $p$。这时分部积分 $d$ 次，导数转到 $1/x$ 上，原点各边界积均为 $O(x^a)$，所余即上述 Beta 积分。取 $a=1,2$ 分别得到
+$$
+  \frac1{(d+1)(m+d+1)},\qquad
+  \frac{2}{(d+1)(d+2)(m+d+1)(m+d+2)} .
+$$
+
+换到 $u=1-x$ 后，$\binom{a+d}d p(1-u)$ 由 Leibniz 公式等于
+$$
+ \sum_{j=0}^d(-1)^{d-j}\binom{d+m}{d-j}\binom{d+a}j u^j(1-u)^{d-j}.
+$$
+收集 $u^i$，用 $\sum_{j=0}^i\binom{m+i}{i-j}\binom{d+a}j=\binom{d+a+m+i}i$，得到 $(-1)^{d-i}\binom{d+m}{d-i}\binom{d+a+m+i}i$。这与两种候选平方前的整数系数一致。该最小值只针对连续权的比较，不能替代真实离散格点、下核线性因子和谱误差的验证。
+
+## 2　未知未来究竟要多大的间隔
+
+### 2.1　逐项上帽的精确准则
+
+固定一行 $n$，设较早各项已精确扣除，只观察有限个原始矩 $M_l$，$l$ 在指标集 $\mathcal I$ 内。这里的原始矩是对 $(t/R)^2Y(t)^l$ 的未归一化读数。定义
+$$
+ t_j=\log j,\quad Y_j=1-t_j^2/R^2,\quad
+ a_j=\frac{t_j}{\sqrt j}(t_j/R)^2,\qquad
+ v_j=a_j(Y_j^l)_{l\in\mathcal I}.
+$$
+允许未知未来各有独立的系数 $0\le z_j\le1$，即以 $\log j$ 作 $\Lambda(j)$ 的逐项上帽。观测向量为
+$$
+             b\,v_n+\sum_{n&lt;j\le e^R} z_j v_j+e,\qquad
+             e\in E ,
+$$
+其中 $E$ 为已知非空紧凸误差集，$b$ 是当前未知归一化质量。假设 $v_n\ne0$。定义
+$$
+ \Delta_n=\inf_{c\cdot v_n=1}
+ \left(\sum_{j&gt;n}|c\cdot v_j|+
+                  \max_{e\in E}c\cdot e-\min_{e\in E}c\cdot e\right). \tag{A}
+$$
+和只到支撑末端。若列入零次幂，以 $Y_j^0=1$ 计，即使在末端亦然。这里容许给判决器额外的抽象观测量，原稿的谱截断定理只用于足够高的阶。矩误差为各自半径 $\epsilon_l$ 的独立实区间时，最后两项正好是 $2\sum_l\epsilon_l|c_l|$。
+
+**二值。** 若 $b\in\{0,1\}$，存在保证全对的判决当且仅当 $\Delta_n&lt;1$。达到 1 已可能混淆。$\Delta_n&lt;1$ 时某个线性读数加阈值即够。若 $\Delta_n\ge1$，要求输出二值就无法保证全对。允许输出任意实数且按最坏绝对误差计，则此时最小误差恰为 $1/2$，相反情形最小误差为零。
+
+**连续。** 若 $b\in[0,1]$，所有判决器中最小的最坏绝对误差为
+$$
+                         \frac12\min(1,\Delta_n).
+$$
+当同一观测允许多个质量时，取所有相容质量的区间中点即可实现。
+
+证明。置 $K=E+\sum_{j&gt;n}[0,v_j]$，其中 $[0,v_j]$ 是向量线段。两个质量 $b,b+t$ 能产生同一观测，当且仅当 $t v_n\in K-K$。紧凸对称集 $K-K$ 在方向 $c$ 的支撑函数就是 (A) 括号。分离定理给
+$$
+                \{t\ge0:t v_n\in K-K\}=[0,\Delta_n].
+$$
+方向 $c\cdot v_n=0$ 没有额外限制，负方向改号即可。二值两集合不交时的严格分离与连续区间的最长相容长度随即得到。若只有任意非负未来而无上帽，则差集包含未来列的整个线性张成。对连续的 $s$ 个矩阶，只要有 $s$ 个不同的内点未来标签，Vandermonde 矩阵即满秩。因此无上帽的一次区间若确能判出仍是有效证书，但不存在对所有非负未来都通过的保证。
+
+### 2.2　只有总量上限的连续未来
+
+另一个模型有简洁的精确解。观察当前点 $x=0$ 及未来点 $x\in[\delta,1]$ 的 $0$ 至 $d$ 次普通幂矩，$0&lt;\delta&lt;1$。未来为任意非负测度，总质量不超过 $W$，没有额外观测误差。这里 $W$ 指同一变换后的坐标系中的总质量，非原稿的逐项上帽。对 $p(0)=1,\ \deg p\le d$，未来投影区间宽度为
+$$
+     W\big(\max(0,\max_{[\delta,1]}p)-\min(0,\min_{[\delta,1]}p)\big).
+$$
+其极小值为
+$$
+ \boxed{\displaystyle
+        \Delta=\frac{2W}{1+T_d((1+\delta)/(1-\delta))}
+               =W\,\operatorname{sech}^2(d\,\operatorname{artanh}\sqrt\delta).}
+ \tag{B}
+$$
+事实上设括号内宽度为 $D$，区间左端非正，仿射变到 $[-1,1]$ 后在 0 的值至少为 $2/D-1$。次数 $d$ 的多项式在 $[\delta,1]$ 有界于 1 时，区间外 0 的模至多为该处的 Chebyshev 值。可在 $d+1$ 个交替极值点插值，因外点的 Lagrange 系数交替变号，绝对值和正好等于此值。取
+$$
+ p(x)=\frac{1+T_d((1+\delta-2x)/(1-\delta))}
+               {1+T_d((1+\delta)/(1-\delta))}
+$$
+取等，$d=0$ 直接成立。总量上帽下未来矩构成紧凸集，§2.1 的差集证明仍可用。若 $W\ge1$，保证二值判定的精确条件是
+$d\,\operatorname{artanh}\sqrt\delta&gt;\operatorname{arcosh}\sqrt W$。等号仍会混淆。连续质量的误差则用 (B) 截至 1 再折半。连续未来的结论不能直接拿来给整数格作必要性，因为连续区间填补了格间空隙。
+
+## 3　原始共同矩的必要精度与数量
+
+以下回到 (A)，取末行 $n=N\ge4,\ H=\log N,\ R=2H$。设 $\mathcal I$ 是任意 $s$ 个不同的非负整数阶，误差集 $E=[-e^{-B},e^{-B}]^s$，$B\ge0$。假定对每个逐项服从上帽的非负未来都能正确二值判决。证明
+$$
+ B+H+1\gg\sqrt{NH},\qquad
+ s(B+H+1)\gg NH .                                                 \tag{C}
+$$
+当 $N\to\infty$ 时，$H+1=o(\sqrt{NH})$，故得开头所述的两个必要条件。证明同时给出即使完全无噪声，最大矩阶也必须 $\gg\sqrt{NH}$。
+
+### 3.1　末行的变换整数格
+
+置
+$$
+ y=Y_N=3/4,\qquad z_j=Y_j/y,\qquad
+ w_j=\frac{a_j}{a_N}=\sqrt{N/j}\,(\log j/H)^3,\qquad D=3NH/2 .
+$$
+$z_N=1,\ z_{N^2}=0$。记 $\Delta_j=z_{j-1}-z_j$，则
+$$
+            0&lt;\Delta_j\le D^{-1},\qquad w_j\ge(2/\sqrt5) D\Delta_j .
+ \tag{D}
+$$
+事实上 $D\Delta_j=N\int_{j-1}^j(\log t)/(Ht)\,dt$，被积函数从 4 起递减。以 $(\log j)/(H(j-1))$ 再作上界，得 $w_j/(D\Delta_j)\ge(j-1)/\sqrt{Nj}\ge\sqrt{N/(N+1)}$。
+
+由 (A)，有实系数 $c_l$，多项式 $p(z)=a_N\sum_{l\in\mathcal I}c_l y^l z^l$ 满足
+$$
+ p(1)=1,\qquad \sum_{j=N+1}^{N^2} w_j |p(z_j)|&lt;1,\qquad
+                  \sum_l |c_l|&lt;e^B/2.                             \tag{E}
+$$
+无噪声时仅保留前两条。若 $p$ 次数为 $d\ge1$，在 $[0,1]$ 上最大模 $M\ge1$。Markov 不等式给出从最大点向一侧至少长 $1/(4d^2)$ 的区间，模始终至少 $1/2$。由 (D)，任意长度 $a$ 的子段内总样本权至少为 $(2/\sqrt5)(Da-1)$，因为以段内的左网格端点计费只会漏掉长度至多 $1/D$。这迫使 $d^2&gt;D/16$。常数多项式由全段计费直接排除。这一步的次数限制没有使用噪声或连续未来替代。
+
+### 3.2　截去大指标，防止用极少量极高矩绕过下界
+
+令 $K=\lceil16(B+H+1)\rceil$，以 $p_0$ 表示只保留 $l\le K$ 的部分。由 $a_N=H/(4\sqrt N)\le1$ 和 $y=3/4$，
+$$
+ \|p-p_0\|_{[0,1]}\le e^B(3/4)^K\le e^{-3B-4H-4}.
+$$
+取 $Q(z)=z^K p_0(z)$。因 $w_j\le8$，
+$$
+       |Q(1)|\ge15/16,\qquad \sum_{j&gt;N}w_j|Q(z_j)|\le 2,\qquad
+       \|Q\|_{[0,1/2]}\le e^B2^{-K}.                             \tag{F}
+$$
+这里只在证明中乘 $z^K$。它使小 $z$ 的部分可忽略，保留项数不增加。$Q$ 的非零幂次 $\lambda_i$ 都在 $[K,2K]$ 内，项数不超过 $\min(s,K+1)$。
+
+下面给出所需的稀疏导数估计。相关背景可见 Borwein 与 Erdélyi 的 Newman 不等式，Theorem 2.1。这里直接证明二范数版及点值常数。记 $S=\sum_i(2\lambda_i+1)$，范数为 $L^2([0,1],dz)$。有
+$$
+              |Q(z)|\le\sqrt{S/z}\,\|Q\|_2\quad(0&lt;z\le1),
+       \qquad \|zQ&#x27;(z)\|_2\le S\,\|Q\|_2 .                        \tag{G}
+$$
+对各幂次递增作实正交规范化，得 $q_i$。$D_0=z\partial_z$ 在此基的矩阵为上三角，对角为 $\lambda_i$。积分分部得
+$$
+ \langle D_0 q_i,q_j\rangle+\langle q_i,D_0q_j\rangle
+                       +\delta_{ij}=q_i(1)q_j(1).
+$$
+故 $q_i(1)^2=2\lambda_i+1$。在 1 处 Cauchy 给点值界，再用于 $Q(z\,\cdot)$。矩阵上方每项为 $q_i(1)q_j(1)$，所以其 Frobenius 范数不超过 $S$，得到导数界。
+
+### 3.3　把积分下界送回网格
+
+设 $j_0$ 第一次满足 $z_{j_0}\le1/2$，则 $z_{j_0}\ge3/8$，因为 $D\ge8$。由 (D)、(F)、(G)，
+$$
+ \begin{aligned}
+ \int_{z_{j_0}}^1 Q^2
+ &amp;\le\sum_{N&lt;j\le j_0}\Delta_j Q(z_j)^2+
+                  D^{-1}\int_{z_{j_0}}^1 2|Q Q&#x27;|\\
+ &amp;\le 6D^{-1}\sqrt S\,\|Q\|_2+6D^{-1} S\,\|Q\|_2^2 .
+ \end{aligned}
+$$
+另一方面 $\|Q\|_2\ge (15/16)/\sqrt S$。若 $S\le D/16$，则被省去的低段积分至多 $e^{2B}2^{-2K}&lt;\|Q\|_2^2/16$，用 $D=3e^H H/2$ 和 $K\ge16(B+H+1)$ 即可。将上一式除以 $\|Q\|_2^2$，得到 $15/16\le(6\cdot16/15+6)S/D&lt;15/16$，矛盾。因此
+$$
+                (4K+1)\min(s,K+1)\ \ge S&gt;D/16 .
+$$
+这证明 (C)。任意挑选矩阶、允许非线性的最终判决均在该结论内，前提是固定观测的这些原始矩及其独立容错盒。
+
+### 3.4　各阶精度不同，甚至可自适应选取
+
+仍取末行。允许第 $l$ 阶误差半径 $e^{-B_l}$，$B_l\ge0$。无噪声时，任何足以判决的阶集都满足
+$$
+                    \sum_{l\in\mathcal I}(l+1)\gg NH .
+$$
+有噪声时更有
+$$
+                  \sum_{l\in\mathcal I} B_l+(H+1)^2\gg NH .
+                  \tag{C&#x27;}
+$$
+故总预算渐近至少为常数乘 $NH$，即便不同阶精度悬殊也如此。
+
+**网格引理。** 先证明任意 $r$ 项实多项式 $P(z)=\sum_{i=1}^r b_i z^{l_i}$ 满足 $|P(1)|\ge15/16,\ \sum_{j&gt;N}w_j|P(z_j)|\le2$ 时，必有
+$$
+                     L:=\sum_{i=1}^r(l_i+1)&gt;D/1280 .
+$$
+设指数互异，$r^2\le 2L$。若 $D&lt;32r$ 立即成立。否则在 $[1/2,1]$ 取 $r$ 个区间
+$$
+ \left[\frac12+\frac{i}{2r},\frac12+\frac{i}{2r}+\frac1{4r}\right],
+                        \quad 0\le i&lt; r .
+$$
+由 (D) 每段总权至少 $(2/\sqrt5)(D/(4r)-1)&gt;2$，故每段可取一个点 $u_i$ 满足 $|P(u_i)|\le1$。这些点的最小间距为至少 $1/(4r)$。
+
+在 $0\le z\le1/2$ 上，按这组幂作插值，基函数绝对值不超过同节点普通 Lagrange 插值基函数的绝对值。证明这个比较只需说明对 $0\le l_1&lt;\cdots&lt;l_r$，
+$$
+ \frac{\det(x_i^{l_j})_{i,j=1}^r}{\prod_{i&lt;j}(x_j-x_i)}
+$$
+是系数非负的多项式。设 $x_r=y$，按 $j=r-1,\ldots,1$ 将列 $j+1$ 减去列 $j$ 乘 $y^{l_{j+1}-l_j}$。按末行展开并消去 $\prod_{i&lt;r}(y-x_i)$ 后，余下 $y^{l_1}$ 乘一个降一阶的行列式商，分子矩阵元为
+$$
+             \sum_{m=l_j}^{l_{j+1}-1}x_i^m y^{l_{j+1}-1-m}.
+$$
+按列展开，各组选出的 $m$ 仍严格递增，归纳即成。该商在正节点处严格正。把任一节点换为更小的非负数 $z$，商只减不增。用替行行列式表达插值系数，约去该商即得所说的比较。故
+$$
+ \max_{[0,1/2]}|P|\le
+ \sum_{i=0}^{r-1}\frac{(4r)^{r-1}}{i!(r-1-i)!}
+ =\frac{(8r)^{r-1}}{(r-1)!}\le64^{r-1}.
+$$
+
+令 $K=12r+\lceil\log_2(16(L+1))\rceil$，取 $Q=z^K P$。此时
+$$
+ S=\sum_i(2l_i+2K+1)\le 80L,\qquad
+ \max_{[0,1/2]}|Q|\le 2^{-6r}/(16(L+1)).
+$$
+第一式用 $\log_2(16(L+1))\le5\sqrt L$ 及 $r^2\le2L$。第二式使低段平方积分小于 $\|Q\|_2^2/16$，因为 $\|Q\|_2\ge15/(16\sqrt S)$。上段完全沿用 §3.3，故 $80L\ge S&gt;D/16$。这证明网格引理，也证明了无噪声结论。
+
+**按精度删项。** 对有噪声的 (A)，(E) 最后一项改成 $\sum_l |c_l|e^{-B_l}&lt;1/2$。从 $p$ 中只保留
+$$
+              l\log(4/3)\le B_l+4(H+1)
+$$
+的幂，所得 $P$ 与 $p$ 的一致差不超过 $e^{-4(H+1)}/2$，因此仍满足网格引理的两条假设。所留阶中 $l\le 8(H+1)/\log(4/3)$ 的那些，总共贡献 $O((H+1)^2)$ 到 $L$。更高的每一阶满足 $l+1=O(B_l)$。合并即 (C&#x27;)。同理，保留的阶最多为 $O(\max_l B_l+H+1)$，每阶至多给出同阶的贡献，故 $\max_l B_l\gg\sqrt{NH}$ 也不可省。
+
+**自适应。** 允许算法根据过往回答选择下一枚原始矩及其误差半径，要求在每个容许输入上有限步结束且无误。给每次查询都回答名义中心 $b=1/2,\ z_j=1/2,\ e=0$ 对应的矩值。这里中心仅用来选择路径。只要已查询坐标的 $\Delta_N\ge1$，这组回答就同时兼容两个合法的二值输入。事实上误差盒与逐项区间相加所得 $K$ 关于其中心 $k_0$ 对称，$v_N\in K-K$ 等价于 $k_0\pm v_N/2\in K$。重复查询同阶只需取最小半径。若所有有限前缀都相容，按紧致性两个输入各有一个未来表能支持整条无限路径，与有限步结束矛盾。因此首次 $\Delta_N&lt;1$ 的前缀存在，且直至最后一次查询之前仍相容于真实的二值输入。该次查询的费用在最坏情形必已付出。对此前缀用 (C&#x27;) 即得自适应下界。此论证只允许查原始单矩，若可直接查询任意线性组合则精度的定义已经改变。
+
+## 4　少取矩、多留位数的匹配构造
+
+现在取任意 $N\ge4$ 及整数 $1\le k\le\sqrt{NH}$，重新定义参数
+$$
+ a=\left\lceil \frac{12NH}{k^2}\right\rceil,\qquad
+ d_0=8ak,\qquad T=256d_0/H .
+$$
+对全部行 $2\le n\le N$ 只取下列共同矩阶
+$$
+                   l=d_0+ai,\qquad 0\le i\le4(k-1)+1 .              \tag{H}
+$$
+共 $4k-2$ 枚，均在 $[d_0,3d_0/2]$。显然 $12\le a\le13NH/k^2$，$96\sqrt{NH}\le d_0\le104NH/k$。下面验证
+
+* 在原始矩独立误差半径 $e^{-2d_0}$ 下，所有行均能稳健判出，且不需要未来比逐项上帽更强的任何结构。
+* 对真实素数问题，读取 $|\gamma|\le T$ 的全体复坐标，按重数匹配，误差 $\eta\le e^{-3d_0}$，也足以完成所有行。这里用整个多项式在实区间的界和分部积分控制实际谱尾，不假设临界线。
+
+### 4.1　加大幂次间距
+
+对行 $n$ 写 $h=\log n,\ y=Y(h),\ x=1-Y(t)/y,\ \delta=x(\log(n+1))$。令
+$$
+        Z=(1-x)^a,\qquad X=1-Z,\qquad \delta_a=1-(1-\delta)^a .
+$$
+采用原稿的 $J_k$，取
+$$
+ \begin{aligned}
+ F_+(t)&amp;=(t/h)^2(1-x)^{d_0}J_k(X)^4,\\
+ F_-(t)&amp;=F_+(t)(1-X/\delta_a)
+ \end{aligned}                                                     \tag{I}
+$$
+在 $[-R,R]$ 外置零。两者都是 (H) 的线性组合。当前 $X=0$，未来 $\delta_a\le X\le1$，故夹持方向保持。函数 $1-(1-x)^a$ 在 $[0,1]$ 上凹且在 0 消失。于是
+$$
+ \frac{X}{\delta_a}\le\frac{x}{\delta},\qquad
+     X=x\sum_{j=0}^{a-1}(1-x)^j\ge a x(1-x)^a .
+$$
+在 $x=1$ 直接取零。其余每一未来点的上下差以 $u=\log(j/n),\ v=j-n$ 表示，按 §1.2 同一推导至多为
+$$
+ (1+u/h)^3 e^{-u/2-(d_0-4a)\lambda u}
+                 \frac{x}{\delta(ak^2x)^4}
+          \le 2\left(\frac{n}{ak^2\lambda}\right)^4 v^{-3}.
+$$
+这里
+$$
+  ak^2\lambda\ge6n,\qquad
+  (d_0-4a)\lambda\ge4ak\lambda
+        \ge24h\,\frac{\sqrt{NH}}{H^2}&gt;5/2+3/h .
+$$
+最后一项用 $H^{3/2}e^{-H/2}\le(3/e)^{3/2}&lt;1.2$ 及 $h\ge\log2$。故总差至多 $3/6^4&lt;1/100$，包括 $k=1$。由于 $X&#x27;(0)=a$，新坐标在当前点附近将间距放大约 $a$ 倍。幂次 $d_0$ 同时控制谱尾。
+
+### 4.2　线性组合的条件数
+
+令 $v=Y^a$，用变量 $v$ 表示 $J_k(1-v/y^a)^4$ 及其乘下核线性因子后的多项式。根都为非负实数，所以系数绝对和恰是各自在 $v=-1$ 的模。这里即便 $a$ 是偶数，也直接在变量 $v$ 上计算。由 $y\ge3/4$，
+$$
+ |J_k(1+y^{-a})|\le (6y^{-a})^k,\qquad
+ |1-(1+y^{-a})/\delta_a|\le8NH y^{-a}.
+$$
+第一式用 $|T_k(-1-2y^{-a})|\le(2+4y^{-a})^k$，第二式用 $\delta_a\ge\delta$。所以从 (H) 的未归一化矩到每一归一化读数的系数绝对和至多
+$$
+  \frac{\sqrt n}h (R/h)^2\,8NH\,6^{4k}
+             (4/3)^{d_0+4ak+a} \ \le\ e^{d_0}.                     \tag{J}
+$$
+为核最后的绝对常数，$d_0\ge226$，$H\le d_0/96$，$4k\le d_0/24$，$d_0+4ak+a\le13d_0/8$。前两个因子合计的对数至多 $\log(32/(\log2)^3)+(3/2)H+3\log H\le5+4.5H$，将其余两项的对数加入仍小于 $d_0$。
+
+于是各原始矩单独误差 $e^{-2d_0}$ 只给读数误差 $e^{-d_0}$。这足以按夹持判决。亦可直接只用上核取半高阈值，因上核未来误差非负且小于 $1/100$。后一种只需 $4k-3$ 枚矩，特别是 $k=1$ 时一枚极高矩就够。这解释了只数矩的数量而不限制位数为什么没有平方根下界。
+
+### 4.3　实际复表的充分精度
+
+对 (H) 的每一枚原始矩直接使用原稿 (7)，记 $z=RT=512d_0$。有
+$$
+ \begin{aligned}
+ D_l&amp;=T\int_0^\infty e^{-u}(1+u/z)^2((1+u/z)^2-1)^l\,du\\
+ &amp;\le T(2/z)^l\int_0^\infty e^{-u/2}u^l\,du
+ \le 2T(4l/z)^l
+ \le 2T\,64^{-d_0}.
+ \end{aligned}
+$$
+中间用了 $(2+l/2)/z&lt;1/2$，末步用了 $l\le3d_0/2$。因此每枚原始矩带外误差至多 $2TN\,64^{-d_0}&lt;e^{-2d_0}$。取 $\eta\le e^{-3d_0}$ 时，表内误差至多
+$$
+      (1+T^2)\eta (R^2/2)N^2&lt;e^{-2d_0},
+$$
+这里原始核的模至多 1。两处数值只用 $d_0\ge226,\ H\le d_0/96,\ \log T\le\log(256d_0)\le d_0/16$。截断、位移和再留一份 $e^{-2d_0}$ 数值积分误差后，由 (J) 对读数的总费用至多 $3e^{-d_0}$。即使区间端点再付一遍，和未来误差相加仍有严格判决余量。扣前缀可任意精确计算，各行只把已经判定的整数信息传给下一行。
+
+**资源边界。** (H) 在全体 $N\ge4$ 上使用统一的稀疏指标表。给定 $k$，真实表高度 $O(N/k)$、计重数 $O((N/k)\log(2N/k))$、每坐标位数 $O(NH/k)$。矩数和独立矩误差所需位数的乘积为 $O(NH)$，与 (C) 匹配。这里没有把这项乘积当作真实根表的总位数，也不声称该构造比原稿 §5 的同阶密集参数有更小常数。</p>
+<h2>Limitations</h2><p class="plain">没有把原始矩误差的必要性外推到相关的真实零点误差，亦未重验单原子稿的第 6 节数值计算。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1702.04099" class="">https://arxiv.org/abs/1702.04099 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3a6de78e273b775ccb65e31b2c2b371b9a3846c387ade77d2fd10d252337c369</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

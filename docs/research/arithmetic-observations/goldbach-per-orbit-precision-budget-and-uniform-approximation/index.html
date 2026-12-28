@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Per-orbit precision budgets and uniform bandlimited approximation · Esythium</title>
+<meta name="description" content="Current 将局部误差精度按各真实零点对称轨道分别分配，无条件得 n log n≪T(log n)²+截顶精度指数之和，及低高度下须有 Ω(√(n log n)) 个足够精度的轨道；进一步把连续带外积分条件放宽为全轴带限一致逼近，给仅整数格控制的反例。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-per-orbit-precision-budget-and-uniform-approximation/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Per-orbit precision budgets and uniform bandlimited approximation</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">将局部误差精度按各真实零点对称轨道分别分配，无条件得 n log n≪T(log n)²+截顶精度指数之和，及低高度下须有 Ω(√(n log n)) 个足够精度的轨道；进一步把连续带外积分条件放宽为全轴带限一致逼近，给仅整数格控制的反例。</p>
+<h2>Assumptions</h2><p class="plain">V1–V2 的支撑、归一化、绝对泄漏与每轨道稳定条件，重根每轨道一次且按所列精度截顶。统一逼近推广另须 V24 的全轴控制。</p>
+<h2>Basis and argument</h2><p class="plain"># 按真实零点分别分配精度时的总位数
+
+本稿是无临界线复核稿的独立加强。它也给出该稿 (C3) 的第二个证明。共用的工具是该稿 (C5) 的复坐标取样引理、(C9) 的插值系数界及 §4.3 的解析函数估计。这里用 $P&#x27;$ 取代固定步长差分，因而不要求低精度和高精度根共享一个步长。以下为内部证明，尚未交叉复核。
+
+## 1　把精度预算放在不同轨道上
+
+沿用 (C1)。具体令 $n$ 充分大，$h=\log n$，$G$ 为实偶连续函数，支撑在 $[-C_0h,C_0h]$，$G(h)=1$，并有
+$$
+ P(z)=\int G(t)e^{izt}\,dt,\qquad
+ \sum_{j&gt;n}\sqrt{n/j}\,|G(\log j)|\le B_0,\qquad
+ \int_{|s|&gt;T}|P(s)|ds\le 2\pi/16,\quad T\ge1.                       \tag{V1}
+$$
+把 $\zeta$ 非平凡零点的坐标 $z=(\rho-1/2)/i$ 按 $z,-z,\bar z,-\bar z$ 分成互异轨道 $\mathcal O$，重根只计一轨。同一轨道内正高度复坐标有一个或两个，实高度均记为 $\gamma_{\mathcal O}$。每个 $1\le\gamma_{\mathcal O}\le T-1$ 的轨道可以单独选 $0\le\eta_{\mathcal O}\le1/4$，只假设对代表元 $z$ 有
+$$
+ \begin{cases}
+  |P(z+w)-P(z)|\le n^{C_2},
+      &amp;z\in\mathbb R,\quad w\in\mathbb R,\quad |w|\le\eta_{\mathcal O},\\
+  |\Re(P(z+w)-P(z))|\le n^{C_2},
+      &amp;z\notin\mathbb R,\quad w\in\mathbb C,\quad |w|\le\eta_{\mathcal O}.
+ \end{cases}                                                       \tag{V2}
+$$
+$C_0,B_0,C_2$ 固定。由实偶性，条件对其他代表元也成立。离线允许改成仅在原半条带内要求第二行，或改成只允许实位移但控制复差的模。记
+$$
+             U_{\mathcal O}=\min\{\log(1/\eta_{\mathcal O}),\sqrt{nh}\},\qquad
+             \mathcal E=\sum_{1\le\gamma_{\mathcal O}\le T-1}
+                                     U_{\mathcal O}.
+$$
+约定 $\log(1/0)=+\infty$。即使完全不要求某些轨道有任何正半径的稳定性，每个这样的轨道也只记 $\sqrt{nh}$。§7 会把 (V1) 的带外积分条件削弱为原核的全实轴带限一致逼近。
+
+**定理。** 在 (V1)–(V2) 下，无临界线假设，有
+$$
+               \boxed{\displaystyle nh\ll Th^2+\mathcal E .}      \tag{V3}
+$$
+因此，只要 $T\log T=o(n)$，就有 $\mathcal E\gg n\log n$。高度稿定理 A 给 $T\gg\sqrt{n/h}$，故此时 $\log T\asymp h$。同宽时由轨道数 $\ll Th$ 即得 $n/T\ll h+\log(1/\eta)$。
+
+还有一个关于数量的推论。取小固定 $c&gt;0$，精度指数 $\log(1/\eta_{\mathcal O})&lt; c n/T$ 的轨道合计至多贡献 $O(cnh)$。其余每轨至多贡献 $\sqrt{nh}$。故在 $T\log T=o(n)$ 下，
+$$
+        \#\{\mathcal O: 1\le\gamma_{\mathcal O}\le T-1,\
+                \log(1/\eta_{\mathcal O})\ge c n/T\}
+                                \gg \sqrt{n\log n}.                 \tag{V3a}
+$$
+特别在最低阶高度 $T\asymp\sqrt{n/h}$，必须有固定正比例的不同轨道达到该阶精度。即使给 $o(\sqrt{n\log n})$ 个轨道无限精度，其他轨道仍受到限制。
+
+若全表各坐标允许的欧氏误差半径不同，且担保对所有这些独立位移成立，可取每轨道内最小半径，重数副本也一并取最小。每轨道的最大精度指数至多其各坐标指数之和。故 (V3) 同样约束按轨道或按坐标分别付费、保证逐行最坏绝对误差的二进制定点格式。它没有限制利用坐标相关性纠错、改用不同的认证条件或只保证分类正确的编码。
+
+## 2　导数取样及全局粗界
+
+只需考虑
+$$
+          c_0\sqrt{n/h}\le T\le n/h,\qquad \mathcal E\le c_*\;nh .  \tag{V4}
+$$
+其中 $c_*&gt;0$ 是 §2.2 待取的充分小常数。反向情形直接满足 (V3)。
+下文取 $m=\lfloor\kappa h\rfloor$，$\kappa&gt;0$ 是充分小的固定数，$J=\lfloor e^{16m}\rfloor\le n^{1/100}$。用 (C4) 的
+$$
+ S_m(t)=\sum_{j\le J}\frac{\Lambda(j)}{\sqrt j}e^{-it\log j},
+ \qquad \mathcal B_m(v)=\int_{\mathbb R}
+       \frac{|S_m(t)|^2}{(1+|t-v|)^2}dt.
+$$
+
+### 2.1　局部有足够多的低精度轨道时
+
+令 $D=P&#x27;$，$M_D=\max_\mathbb R|D|$。$D$ 是型至多 $C_0h$ 的紧支撑变换，故
+$$
+                   |D(x+iy)|\le M_D e^{C_0h|y|}.                   \tag{V5}
+$$
+对任意固定实 $x$，以及 $V_0\le V\le T/40$，设
+$$
+ \begin{split}
+ |x|&amp;\le T+1,\qquad \max(|x|,V)\ge n^{1/8},\\
+ \int_{|x|-V}^{|x|+V}\mathcal B_m(v)\,dv&amp;\le \epsilon h^2 V .
+ \end{split}                                                       \tag{V6}
+$$
+$\epsilon$ 是先取的充分小绝对常数，$V_0$ 为足够大绝对常数。将轨道代价局部化为
+$$
+      \mathcal E(x,V)=\sum_{|\gamma_{\mathcal O}-|x||\le V}
+                                      U_{\mathcal O},
+$$
+求和始终只含 (V2) 范围内的轨道。若某 $0&lt;Y\le\sqrt{nh}/2$ 满足
+$$
+                      \mathcal E(x,V)\le c_1 V h Y,                \tag{V7}
+$$
+则距 $x$ 不超过 $V$ 的盘内有 $q\asymp V$ 个相互分开的单元，每个单元能取 $m&#x27;\asymp h$ 个 $U_{\mathcal O}\le Y$ 的**不同复坐标**，仍满足距离积 (C5)，可换固定常数。此处 $Y$ 严格小于封顶值，故保留轨道的真实容许半径至少为 $e^{-Y}$。
+
+为证此事，当 $|x|\le T/2$，在 $[|x|+V/4,|x|+3V/8]$ 取中心。否则在 $[|x|-3V/8,|x|-V/4]$ 内取。因 (V6)，所取小段离端点均超过 $R_0+1$ 且 $\log v\gg h$。由 (V6) 的积分界及 (C5)，至少一半的中心可用。按 $4R_0+4$ 的间距贪心取 $\asymp V$ 个单元，每个有 $m$ 枚可用的不同复坐标。不同单元不会取到同一实高度，每轨至多付两个复坐标。由 (V7)，去掉所有 $U_{\mathcal O}&gt;Y$ 的坐标至多删 $2c_1 V h$ 个，$c_1$ 取足够小，至少一半的单元还能保留 $m&#x27;=\lfloor m/2\rfloor$ 个。原距离积中去掉的因子至多 $2R_0+1$，故新距离积 $\ge e^{-Cm&#x27;}$。$x&lt;0$ 时取各点的负号副本。
+
+在这些点取统一水平半宽
+$$
+                    b=e^{-Y-C_3 h}/32 ,
+$$
+$C_3$ 足大，使同单元异点距离在各自偏移 $5b$ 后仍保留至少一半。按复核稿 §2.2，临界线时以真根为中心，离线时以真根或向半条带内竖移 $4b$ 后的点为中心，均有
+$$
+       |P(a+w)-P(a)|\ll n^{C_2},\qquad w\in[-b,b].
+$$
+这里 $a$ 是所取中心。复差的模在水平段受控时也直接得到此式。
+
+**转成导数估计。** 在 $a$ 将 $P(a+w)-P(a)$ 展开到次数 $n$。由 (V5)，对 $k\ge1$，第 $k$ 个系数乘 $k$ 后的模至多 $M_D n^{2C_0}$，用半径一的圆即可。故在 $[-b,b]$ 上余项与其导数分别为 $O(M_D n^{2C_0} b^{n+1})$ 和 $O(M_D n^{2C_0}b^n)$。对 Taylor 多项式应用实段 Markov 界，导数放大系数 $n^2/b$，得到
+$$
+            \sup_{|w|\le b,\ w\in\mathbb R}|D(a+w)|
+          \le C n^{C_2+2}/b+M_D e^{-c n}.                         \tag{V8}
+$$
+这一步保留了余项的 $b$ 次幂，因而没有因取很小的 $b$ 放大第二项。也未对复值函数使用实中值定理。
+
+在每中心小段放 $\ell\ge1$ 个等距节点，$r=q m&#x27;\ell$。设 $\Pi$ 为这些节点上 $D$ 的次数不超过 $r-1$ 的插值。按 (C9) 的分母估计，由 (V8)
+$$
+      |\Pi(x)|\le
+          \exp\{ C r+C\ell(h+Y)\}\big(1+M_D e^{-c n}\big).          \tag{V9}
+$$
+这里 $C$ 与 $x,V,Y,\ell$ 无关。实质是同一根的小段仅付 $\ell-1$ 次 $b^{-1}$，异根只用距离积，异单元的阶乘吸收中心间距。
+
+### 2.2　粗界不依赖最坏的个别精度
+
+有
+$$
+                      \log(2+M_D)\ll\sqrt{nh}.                     \tag{V10}
+$$
+若 $|D|$ 在 $|x|\ge T$ 取到全轴最大，(V5) 给 $|D&#x27;|\le eC_0 h M_D$。在向外的长 $c/h$ 小段上，$D$ 实值同号且模长 $\ge M_D/2$，故 $|P|$ 在此小段的积分至少 $c&#x27;M_D/h^2$，由 (V1) 即够。否则在最大点取
+$$
+   V=c_2\sqrt{n/h},\qquad Y=\sqrt{nh}/2 .
+$$
+以 $c_2$ 小保证 $V\le T/40$。由 (C10) 和卷积换序，(V6) 左边 $\ll V m^2$，因 $J\log(2J)\ll V$。取 $\kappa$ 小确保 (V6)，再取 $c_*&lt;c_1 c_2/2$，由 (V4) 即有 (V7)。选 $\ell=\lceil10 C_0hV/(qm&#x27;)\rceil\ll1$，在半径 $8V$ 用 Cauchy 插值余项和 (V5)，得
+$$
+ M_D\le \exp(C\sqrt{nh})\big(1+M_D e^{-cn}\big)
+                 +M_D e^{8C_0hV}7^{-r}.
+$$
+吸收即得 (V10)。
+
+还需一个带外推论。在 $|s|\ge T+1/8$ 有
+$$
+              |P(s)|+|P&#x27;(s)|+|P&#x27;&#x27;(s)|\ll n^6 .                   \tag{V11}
+$$
+在 $s$ 中心半径 $1/16$ 的实段上用 $P$ 的 $n$ 次 Taylor 多项式。常数项保留不动，余项由 (V5)、(V10) 及半径一上的导数估计为 $O(e^{-cn})$。由 (V1) 该多项式在实段的一范数 $O(1)$。在最大模点较长一侧用 Markov 给上确界 $O(n^2)$，再用两次 Markov 即得 (V11)，因为中心处两阶导数均完全匹配。此处没有假设带外输入或带外稳定。
+
+## 3　在每个尺度控制不满足取样密度的中心
+
+下文需把 (V6) 中积分不合格的区间按长度平方求和。对 $a\ge1$，任意长至多 $10T$ 的实区间 $I$，有
+$$
+ \left|\left\{x\in I:
+     \frac1{2a}\int_{x-a}^{x+a}\mathcal B_m(v)\,dv
+                          &gt;\frac{\epsilon h^2}{16}\right\}\right|
+                        \ll_\epsilon \frac{T}{a^2}.                 \tag{V12}
+$$
+只须把 $\kappa$ 选得足够小，与 (V6) 中 $\epsilon$ 一并固定。这里 $a$ 与 $m$ 无需满足 $J\le a$，尤其可用于小尺度。
+
+**证明。** 首先 $S_m$ 中素数高幂的部分一致 $O(\log(2J))$，平方项用 $\sum_{p\le\sqrt J}\log p/p\ll\log(2J)$，再高次绝对收敛。令 $a_p=\log p/\sqrt p$，$p\le J$。对素数部分的平方模作长 $2a$ 的中心平均，得到
+$$
+    \sum_p a_p^2+H_a(x),\qquad
+    H_a(x)=\sum_{p\ne q} b_{pq}e^{-ix\log(p/q)},\qquad
+    b_{pq}=a_p a_q\operatorname{sinc}(a\log(p/q)).
+$$
+对角项 $\ll\log^2(2J)$。先证
+$$
+                \sum_{p\ne q}|b_{pq}|^2\ll h^4/a .                \tag{V13}
+$$
+固定 $p$，对 $p/2&lt;q&lt;2p$，$a_q^2\ll h^2/p$，其余衰减因子按
+$$
+       \sum_{d\ge1}\min(1,(2p/(ad))^2)\ll p/a
+$$
+求和，已放宽到所有整数间距 $d$。远处的 sinc 平方 $\ll1/a^2$。故内层去掉 $a_p^2$ 后至多 $C h^2/a$。再对 $p$ 求和即得 (V13)。
+
+对任意长 $10T$ 的平移段 $I&#x27;$，
+$$
+                    \int_{I&#x27;}|H_a(x)|^4 dx\ll T h^8/a^2 .          \tag{V14}
+$$
+确实，将 $H_a^2$ 按相同正有理频率比合并。分子分母均 $\le J^2$，任两不同对数频率之距 $\gg J^{-4}$，由交叉相乘即可。展开二次矩，按频率次序及两平方均值估非对角项，得上界为 $O(T+J^4\log(2J))$ 乘合并系数平方和。由 (V4)，括号内 $\ll T$。唯一分解表明，此平方和恰为
+$$
+         \mathbb E\left|\sum_{p\ne q} b_{pq}Z_p\bar Z_q\right|^4
+$$
+其中 $Z_p$ 独立均匀取单位圆上的值。因 $b_{pq}=b_{qp}$ 为实数，内和为实。展开四次幂，非零期望只来自每个顶点入度等于出度的四条有向边。无自环，故可拆成两条二环或一条四环。以 $B=(|b_{pq}|)$ 并令其对角为零，总贡献至多
+$$
+         4!\left\{(\operatorname{tr}B^2)^2+
+                          \operatorname{tr}B^4\right\}
+                   \le 2\cdot4!\left(\sum_{p\ne q}|b_{pq}|^2\right)^2.
+$$
+这是对真实 Dirichlet 多项式展开的计数，没有对零点或素数作随机性假设。代入 (V13) 得 (V14)。
+
+最后，平均 $\mathcal B_m$ 相当于平均平方模后再卷积 $(1+|t|)^{-2}$。用 $|u+v|^2\le2|u|^2+2|v|^2$，素数高幂与素数对角项合计 $O(\log^2(2J))$，由 $\kappa$ 足够小可压到 $\epsilon h^2/32$ 以下。剩余部分由 $2|H_a|$ 与同一核卷积控制。核可积，(V14) 在所有平移段成立，故由 Jensen 与换序，剩余部分的四次积分 $\ll T h^8/a^2$。过阈值的长度满足 (V12)。
+
+## 4　按导数的对数高度选不交区间
+
+要证明
+$$
+          \int_{-T-1}^{T+1}\log^+|D(s)|\,ds
+                            \ll T h+\mathcal E/h .                 \tag{V15}
+$$
+点值估计若直接引用最大平均的弱一型，会多出一个对数。本节让每个峰先分配一段与自身高度成比例的区间，然后只计互不相交的区间上的代价。
+
+令 $L(s)=\log^+|D(s)|$，$R(s)=L(s)/h$，取充分大常数 $\Lambda$。高值集 $\mathcal H=\{L&gt;\Lambda h\}$ 由 (V11) 包含在 $[-T-1/8,T+1/8]$。取 $x\in\mathcal H$，若
+$$
+       L(y)&gt;2L(x)\quad\Longrightarrow\quad |y-x|\ge4 R(y),         \tag{V16}
+$$
+则保留该点。任意不满足 (V16) 的 $x\in\mathcal H$，均可沿着使其失败的 $y$ 走到一枚保留点 $u$，且 $L(u)\ge L(x),\ |x-u|\le8R(u)$。因为每步高度至少翻倍，步长总和由几何级数控制，(V10) 保证有限终止。
+
+从保留点的闭区间 $[x-R(x),x+R(x)]$ 中选出不交族 $I_j=[x_j-R_j,x_j+R_j]$，$R_j=R(x_j)$，$\lambda_j=L(x_j)=hR_j$。每步取半径至少为剩余上确界一半的一段，删去所有与之相交的段。中心有界，半径上下有界且下界 $\Lambda&gt;0$，故有限终止。任意保留点 $u$ 对应某 $j$，满足 $R(u)\le2R_j,\ |u-x_j|\le3R_j$。因此任意 $x\in\mathcal H$ 对应某 $j$，满足 $L(x)\le2\lambda_j,\ |x-x_j|\le19R_j$。记
+$$
+             H_*=\int_{\mathcal H} L(x)dx .
+$$
+于是
+$$
+                    H_*\le76h\sum_j R_j^2 .                       \tag{V17}
+$$
+
+### 4.1　先支付远处更高峰的影响
+
+设
+$$
+ F_j=\int_{L(y)&gt;2\lambda_j}
+                     \frac{L(y)}{|y-x_j|^2}dy.
+$$
+则
+$$
+                       \sum_j R_j^2 F_j\ll H_* .                    \tag{V18}
+$$
+固定 $y$，参与的 $j$ 满足 $R_j&lt;R(y)/2$ 和 $|y-x_j|\ge4R(y)$。因此 $I_j$ 上 $|y-s|\asymp|y-x_j|$，且 $|y-s|\ge3R(y)$。用不交性得
+$$
+ \sum_{j : \,L(y)&gt;2\lambda_j}\frac{R_j^2}{|y-x_j|^2}
+       \ll R(y)\int_{|s-y|\ge3R(y)}\frac{ds}{|s-y|^2}\ll1 .
+$$
+换序即得 (V18)。先取绝对常数 $K_0$ 足大，则 $F_j&gt;K_0 h$ 的项在 (V17) 中合计至多 $H_*/2$。以下只看 $F_j\le K_0 h$。
+
+和复核稿 §3.2 一样，对 $D$ 在上下半平面分别去掉指数型后用次调和 Poisson 上界。得到
+$$
+                   \max_{|z-x_j|\le R_j}\log^+|D(z)|
+                                    \le C_5\lambda_j.              \tag{V19}
+$$
+确实，型的费用 $\le C_0h R_j$，实轴上 $L(y)\le2\lambda_j$ 的部分至多贡献 $2\lambda_j$。其余部分由 (V16) 离中心充分远，Poisson 核至多 $C R_j/|y-x_j|^2$，故至多贡献 $C R_j F_j$。$C_5$ 至此固定。
+
+### 4.2　短缺的取样区间总费用
+
+取一个充分大的常数 $K$，置 $V_j=R_j/K$。由 (V4)、(V10)，$R_j\ll T$，故可使所有 $V_j\le T/40$。最后才取 $\Lambda\ge K V_0$，保证 $V_j\ge V_0$。若 $\max(|x_j|,V_j)&lt;n^{1/8}$，所有此类 $I_j$ 均位于长 $O_K(n^{1/8})$ 的区间内，不交性给此类 $h\sum R_j^2\ll_K h n^{1/4}\ll_K Th$。
+
+再看 (V6) 的积分界失败的区间。固定二幂 $D_1\ge1$，考虑 $D_1\le V_j&lt;2D_1$。离 $|x_j|$ 不超过 $D_1$ 的每个点，以 $4D_1$ 为半径求平均，均包括原来积分过大的区间，故均落入 (V12) 的坏集。这里半径 $4D_1$ 的平均至少 $\epsilon h^2/8$。这些长 $2D_1$ 的段在折回正半轴后重叠度至多二，因为原 $I_j$ 两两不交。所有中心段落在 $[-2T,2T]$。据 (V12)，
+$$
+  \sum_{\substack{D_1\le V_j&lt;2D_1\\ \text{积分界失败}}}D_1
+            \ll T/D_1^2,\qquad
+  \sum_{\substack{D_1\le V_j&lt;2D_1\\ \text{积分界失败}}}hR_j^2
+            \ll_K hT/D_1 .
+$$
+对 $D_1$ 作几何求和，费用 $O_K(Th)$。
+
+### 4.3　其余区间必有足够多的高精度轨道
+
+对 $F_j\le K_0h$ 且满足 (V6) 的每个剩余中心，有
+$$
+            \mathcal E(x_j,V_j)\gg V_j h\lambda_j
+                                      \asymp_K h^2 R_j^2.           \tag{V20}
+$$
+否则对 $Y=\delta\lambda_j$，(V7) 成立，$\delta&gt;0$ 为稍后指定的小常数。于是使用 (V9)，取
+$$
+                \ell=\left\lceil\frac{\alpha\lambda_j}{qm&#x27;}\right\rceil,
+                      \qquad r=qm&#x27;\ell .
+$$
+常数的取法如下。先按 (V9) 取小 $\alpha&gt;0$ 使 $2C\alpha&lt;1/8$。再取 $K$ 充分大，使 $qm&#x27;\ll V_jh=\lambda_j/K$ 的上界小于 $\alpha\lambda_j$，并使 $\alpha\log(K-1)&gt;C_5+2$。于是
+$$
+          \alpha\lambda_j\le r\le2\alpha\lambda_j,\qquad
+                      \ell\ll_{\alpha,K}1 .
+$$
+取 $\delta$ 小、$\Lambda$ 大，保证 $C\ell(h+\delta\lambda_j)&lt;\lambda_j/8$，并用 (V10) 确保 $\delta\lambda_j\le\sqrt{nh}/2$。由 (V10)，$M_D e^{-cn}=o(1)$。故 (V9) 给 $|\Pi(x_j)|\le e^{\lambda_j/2}$。在半径 $R_j$ 的圆上由 (V19) 及 Cauchy 插值余项，
+$$
+          |D(x_j)-\Pi(x_j)|\le e^{C_5\lambda_j}(K-1)^{-r}
+                                            \le e^{-2\lambda_j}.
+$$
+若中心本身就是节点，余项为零。两式与 $|D(x_j)|=e^{\lambda_j}$ 矛盾。因此 (V7) 必失败，得到 (V20)。
+
+按不交性，$[|x_j|-V_j,|x_j|+V_j]$ 的重叠度至多二，故 (V20) 对应的 $h\sum R_j^2\ll\mathcal E/h$。回到 (V17)，先移走 $H_*/2$，得到
+$$
+                       H_*\ll Th+\mathcal E/h.
+$$
+在 $[-T-1,T+1]$ 内的其余点 $L\le\Lambda h$，得到 (V15)。
+
+## 5　直接由导数版本的对数积分回到整数
+
+本节沿用复核稿 §4.3 已证明的吸收步骤，但给出 $P&#x27;$ 版本需要的全部边界估计。需要特别核对，(V1) 并没有直接控制 $P&#x27;$ 的带外积分。
+
+由 (V1) 取 $S\in[T+1/2,T+3/4]$ 使 $|P(S)|+|P(-S)|\ll1$。令
+$$
+ \begin{aligned}
+ f(t)&amp;=\frac1{2\pi}\int_{-S}^S P(s)e^{-its}ds,\quad
+ M=\sup_{t\ge h}|f(t)|,\quad R=S h+\mathcal E/h,\qquad B=R/S,\\
+ Q(s)&amp;=\frac{D(s)}{t_0},\qquad
+ g(t)=\frac1{2\pi}\int_{-S}^S Q(s)e^{-its}ds,\qquad
+                          h\le t_0\le C_0 h+1 .
+ \end{aligned}
+$$
+$\|f-G\|_\infty\le1/16$，故 $M\ge15/16$ 并在 $[h,C_0h]$ 取到。分部积分给
+$$
+       g(t)=\frac{it}{t_0}f(t)+E(t),\qquad
+                |E|\ll1/t_0,\qquad |E&#x27;|\ll S/t_0.                 \tag{V21}
+$$
+特别是 $|g(t_0+x)|\ll M(1+x/t_0)$，$x\ge0$。$Q$ 的全轴反演为 $g_{\rm all}(t)=itG(t)/t_0$，故 $\int_{t_0}^\infty|g_{\rm all}(t)|dt\ll Mh$。这一反演可直接按一范数作。因 $P$ 可积，取 Schwartz 函数 $\psi$ 使其 Fourier 变换在 $[-C_0h,C_0h]$ 上恒一，则 $P=P*\psi$，$P&#x27;=P*\psi&#x27;$ 可积。此处不索求该一范数的一致上界。
+
+按复核稿 §4.2 置
+$$
+ V(z)=\frac1{2\pi M}\int_{-S}^S
+                    \frac{Q(u)e^{-it_0u}}{1-uz/R}\,du,\qquad
+ a(v)=\log^+|V(v+i0)|.
+$$
+于是 $V&#x27;(0)=ig&#x27;(t_0)/(MR)$。在下半平面，$\xi=R/z$ 满足 $\Im\xi&gt;0$，仍有
+$$
+ V(z)=\frac{\xi}{iM}\int_0^\infty g(t_0+x)e^{i\xi x}dx,\qquad
+ |V(z)|\ll\frac{|z|}{|\Im z|}
+             \left(1+\frac{|z|^2}{Rt_0|\Im z|}\right).             \tag{V22}
+$$
+在上半平面只需核验复核稿 (C28) 的边界积分。令实数 $s=R/v$，考察 $|v|\ge B-1/20$，故 $|s|\le 2S$。当 $\xi$ 从上半平面趋于 $s$，把 $g$ 换成 $g_{\rm all}$，未来积分由 $Mh$ 控制，换回时需要估计
+$$
+        \mathcal J(\xi)=\int_{|u|&gt;S}
+                         \frac{P&#x27;(u)e^{-it_0u}}{\xi-u}\,du .
+$$
+
+* $|s|&lt;S$ 时令 $d=S-|s|$。在两条外射线上分部积分，端点由 $P(\pm S)$ 控制，导数若落到相位和分母上则只用 (V1)。所以边值的模 $\ll (1+t_0)/d+1/d^2$。从 $\xi$ 的上侧边值转到下侧时要再计入带内 Cauchy 跳跃，$V$ 的跳跃模为 $|s P&#x27;(s)|/(M t_0)$。于是
+$$
+             a(R/s)\ll h+L(s)+\log^+(1/d).
+$$
+* $S&lt;|s|\le R/(B-1/20)$ 时令 $d=|s|-S$。此处 $V$ 没有带内跳跃，但 $\mathcal J$ 的积分本身有奇点。把外射线切成 $|u-s|\le1/8$ 的部分与其余部分。其余部分的分母离零，分部积分和 (V1)、(V11) 使该部分至多为 $n$ 的固定幂，截开处端点均在 (V11) 范围。近段密度 $P&#x27;(u)e^{-it_0u}$ 的模及一阶导数也至多为 $n$ 的固定幂。减去密度在 $s$ 的值后直接积分，常数部分的边值由对数差及跳跃控制，故 $\mathcal J$ 的边值模 $\ll n^C(1+\log^+(1/d))$。因此
+$$
+                     a(R/s)\ll h+\log^+(1/d).
+$$
+
+由于 $(1+v^2)^{-1}|dv|\le |ds|/R$，上面两式与 (V15) 合起来给
+$$
+                  \int_{|v|\ge B-1/20}\frac{a(v)}{1+v^2}dv
+                    \ll\frac{Sh+\mathcal E/h}{R}\ll1 .             \tag{V23}
+$$
+现可原样使用复核稿 §4.3。其所需条件是密度在闭段 $[-S,S]$ 光滑、$B\to\infty$、下半平面的 (V22) 以及 (V23)。简言之，在 $|x|&lt;B-1/20$ 的实轴点用半径 $1/20$ 圆平均，上半圈以边值 Poisson 控制，下半圈由 (V22) 给 $O(1+\log(2+|x|))$。在权 $(1+x^2)^{-1}$ 下，上半圈卷积的费用不超过全轴积分的 $3/4$，能吸收到左边。继而取圆心在零、半径介于一和二的圆，Poisson 估计及 Cauchy 给 $|V&#x27;(0)|\ll1$。
+
+故 $|g&#x27;(t_0)|\ll M R$。由 (V21) 有
+$$
+                   \sup_{h\le t\le C_0h+1}|f&#x27;(t)|\ll M R.
+$$
+在 $|f|$ 达到未来最大模的点右侧长 $c/R$ 的段内有 $|G|\ge1/4$，按复核稿 §4.4 的对数格计数得到 $B_0\ge c&#x27;n/R-C$，即
+$$
+                 n\ll R\asymp Th+\mathcal E/h.
+$$
+这就证明了 (V3)。
+
+## 6　量词与可用范围
+
+1. (V3) 要求的是每个轨道允许的**全部**小位移，无需假定不同轨道的误差独立随机。只要允许每次单独扰动一个完整对称轨道，且逐行绝对读数误差有固定幂界，就能推出 (V2)，甚至无需使用同时扰动多轨的最坏情形。
+2. 若禁止实部误差且离线时只控制同步四点的实读数，水平段上的复差模尚未受到控制，不能引用 (V8)。若仅允许一个固定舍入方向或由整表约束的位移集合，也未必能得到 (V2)。
+3. (V3) 说明把超高精度集中在少量轨道上，不能把此模型的总精度指数降到 $o(n\log n)$。以上证明使用逐行绝对泄漏、支撑和连续带外积分三项条件，下一节将放宽最后一项。没有对仅认证真点尾部、非逐行联合解码或一般素数判定作信息量下界。
+
+## 7　把连续带外积分改成全轴一致逼近
+
+(V3) 与 (V3a) 还可在高度稿定理 A 的较弱认证下成立。保留 (V1) 中关于 $G$ 的全部假设，删除最后的带外积分条件，改为存在某个有限复测度 $\mu$ 使
+$$
+       f_0(t)=\int_{-T}^T e^{-ist}d\mu(s),\qquad
+                  \|G-f_0\|_{L^\infty(\mathbb R)}\le1/16 .         \tag{V24}
+$$
+不限制测度总变差，也不要求 $f_0$ 是 $P$ 的硬截断。这里 $P$ 仍是原核 $G$ 的 Fourier 变换，(V2) 仍在 $P$ 上检验。高度下界照旧。下面按原证明逐处更换使用带外条件的环节。
+
+### 7.1　弱测试和带外粗界
+
+若 $\psi$ 光滑紧支撑且在 $[-T,T]$ 的邻域恒零，由 (V24) 得
+$$
+      \left|\int P(u)\psi(u)\,du\right|
+       =\left|\int(G(t)-f_0(t))\widehat\psi(t)\,dt\right|
+       \le \tfrac1{16}\|\widehat\psi\|_1,
+       \qquad \widehat\psi(t)=\int\psi(u)e^{iut}\,du .              \tag{V25}
+$$
+对任意固定非负光滑小支撑凸起 $\omega$，$\psi(u)=\omega((u-a)/b)$ 的右边为 $O(1)$，换成 $\psi&#x27;$ 后为 $O(1/b)$，均与 $a$ 无关。
+
+在 (V10) 最大点位于带外的情形，仍取向外的长 $c/h$ 小段，$D$ 在其上同号且至少保留一半模。在小段内部放上述凸起，$b\asymp1/h$，则
+$$
+            b M_D\ll\left|\int D\psi\right|
+                      =\left|\int P\psi&#x27;\right|\ll1/b ,
+$$
+正好仍给 $M_D\ll h^2$。带内最大点的证明不变。证明 (V11) 时，先如前用 (V10) 以 $n$ 次多项式逼近到 $O(e^{-cn})$。在多项式最大模点较长的一侧，有长 $\gg n^{-2}$ 的区间，多项式旋相后实部至少保留最大模的一半，来自 Markov 界。把 (V25) 的非负凸起放入这段，$b\asymp n^{-2}$，即知多项式最大模 $O(n^2)$，再次得到 (V11)。§§3–4 不用任何别的带外估计。因此 (V15) 也成立。
+
+### 7.2　无硬端点的反演
+
+取固定实偶光滑函数 $\phi$，在 $[-3/2,3/2]$ 上恒一，支撑于 $[-5,5]$，满足 $\|\check\phi\|_1\le3$，$\check\phi(t)=(2\pi)^{-1}\int\phi(u)e^{-itu}du$。例如先取
+$$
+                   2(1-|u|/2)_+-(1-|u|)_+ ,
+$$
+它在 $[-1,1]$ 恒一，逆变换为两个非负且各积分一的三角窗逆变换的相应线性组合。再与支撑于 $[-1/8,1/8]$ 的非负实偶光滑概率密度卷积，并把自变量换成 $u/2$，即得所需函数。
+
+令 $S=5T$，$\phi_T(u)=\phi(u/T)$，将 §5 改为
+$$
+   f=(\phi_T P)^\vee,\quad Q=\phi_T D/t_0,\quad g=Q^\vee,\quad
+   M=\sup_{t\ge h}|f(t)|,\quad R=S h+\mathcal E/h,\qquad B=R/S .
+$$
+由 $\check\phi_T*f_0=f_0$，有
+$$
+         \|G-f\|_\infty
+           \le(1+\|\check\phi_T\|_1)\|G-f_0\|_\infty\le1/4 .
+$$
+于是 $M\ge3/4$ 且仍在 $[h,C_0h]$ 取到。分部积分给
+$$
+       g(t)=\frac{it}{t_0}f(t)-
+          \frac{(\phi_T&#x27; P)^\vee(t)}{t_0}.
+$$
+因 $\phi_T&#x27;$ 在原带邻域为零，误差项可把 $G$ 换为 $G-f_0$ 后卷积。由缩放，$\|(\phi_T&#x27;)^\vee\|_1\ll T^{-1}$、$\|(u\phi_T&#x27;)^\vee\|_1\ll1$，故误差及其导数分别为 $O(1/(Tt_0))$、$O(1/t_0)$，(V21)–(V22) 仍成立。
+
+### 7.3　对偶控制带外 Cauchy 积分
+
+§5 的 $V$ 现在使用刚定义的 $Q$。当 $\Im\xi&gt;0$，$D/t_0$ 的全轴逆变换仍是 $itG(t)/t_0$，与 $e^{i\xi x}\mathbf1_{x\ge0}$ 配对仍给同一 Cauchy 表示。这次 $D$ 未必属于 $L^1$，但由 $G$ 连续紧支撑有 $P,D\in L^2$，而 $1/(\xi-u)\in L^2(du)$，故可由 Plancherel 或 $L^2$ 截断取极限得到。未来积分仍由 $O(Mh)$ 控制。
+
+换回 $g$ 时只要控制
+$$
+  \mathcal J_\phi(\xi)=\int_{\mathbb R}
+       \frac{(1-\phi_T(u))P&#x27;(u)e^{-it_0u}}{\xi-u}\,du .
+$$
+对任意实数 $s$，当 $\xi$ 从上方趋于 $s$，这一边值的模一致至多为 $n$ 的固定幂。取实偶光滑截断 $\chi$，在 $[-1/8,1/8]$ 恒一，支撑于 $[-1/4,1/4]$。含 $\chi(u-s)$ 的近段，密度 $(1-\phi_T)P&#x27;e^{-it_0u}$ 和一阶导数由 (V11) 一致为 $O(n^C)$，因为 $1-\phi_T$ 在 $[-3T/2,3T/2]$ 恒零。减去密度在 $s$ 的值后直接积分，常数部分的 Cauchy 边值也有界。
+
+远段置
+$$
+       \psi(u)=\frac{(1-\chi(u-s))(1-\phi_T(u))e^{-it_0u}}{\xi-u}.
+$$
+在 $|\xi-s|\le1/16$ 时，$\|\psi\|_2+\|\psi&#x27;\|_2+\|\psi&#x27;&#x27;\|_2\ll(1+h)^2$，因为奇点已截去，远处至少按 $1/|u-s|$ 衰减。此处 (V25) 可用于 $\psi&#x27;$。确实，对 $\psi&#x27;$ 先乘扩大的光滑紧截断，极限在函数及其一阶导数的 $L^2$ 范数中都成立。左边由 $P\in L^2$ 收敛，右边用 Plancherel 和 Cauchy–Schwarz 给
+$$
+                 \|\widehat{\psi&#x27;}\|_1
+                             \ll\|\psi&#x27;\|_2+\|\psi&#x27;&#x27;\|_2 .
+$$
+故远段
+$$
+             \left|\int D\psi\right|=\left|\int P\psi&#x27;\right|
+                                     \ll (1+h)^2 .
+$$
+分部积分可用同一紧截断极限。因 $|\xi-s|\le1/16$ 的远段核一致有上界，趋向实点时也在上述二阶范数中收敛。至此 $\mathcal J_\phi$ 已受控。
+
+回到 $a(v)=\log^+|V(v+i0)|$，横越实段的跳跃模为 $|sQ(s)|/M$，段外为零。故对 $|s|\le R/(B-1/20)\le2S$，除零点处按极限解释外，
+$$
+                      a(R/s)\ll h+\mathbf1_{|s|\le S}L(s).
+$$
+(V15) 可扩大到 $[-S,S]$，因为额外部分用 (V11) 仅付 $O(Th)$。由倒数换元再次得到 (V23)。沿用 §5 所引的圆平均吸收，得 $|f&#x27;|\ll MR$ 于 $[h,C_0h+1]$。最大点右侧长 $c/R$ 的段上 $|f|\ge M/2$，故 $|G|\ge3/8-1/4=1/8$，足够完成 (V3) 与 (V3a)。
+
+### 7.4　为何不能把全轴一致逼近无条件改成只看整数格
+
+在 (V24) 如果只要求对所有 $t=\pm\log j$、$j\ge1$ 成立，结论可失败。取逐整数稿低高度构造的偶折叠核 $G_*$，$T=C\sqrt{n/h}$，$C$ 足大。它满足 (V1)，故有在全轴逼近 $G_*$ 的相应 $f_0$，其未来泄漏有界。现在在每个非零样本点 $\pm\log j$ 周围放互不相交的实偶配对光滑小凸起，高度取 $G_*(\pm\log j)$，令它们避开所有其余整数格点。因非零样本有限，宽度可小到使新核 $G$ 仍支撑于 $[-2h,2h]$ 且 $\int|G|\le e^{-n}$。该核在全部整数格与原核相同，保留未来泄漏、中心值及仅在格点要求的 (V24)。但当 $|\Im z|\le3/4$ 时，
+$$
+                         |P(z)|\le e^{3h/2-n}.
+$$
+故 (V2) 可对所有轨道取 $\eta_{\mathcal O}=1/4$，与 (V3) 的结论相违。这里改动的是 $G$ 在格点之间的值，不能由这些格点重新控制其真实 Fourier 响应。这个反例不影响高度稿对仅高度问题的格点推广。</p>
+<h2>Limitations</h2><p class="plain">只用于这些逐行误差认证模型，不约束任意分类编码；新证明尚未交叉核验。仅格点一致逼近不足。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1702.04099" class="">https://arxiv.org/abs/1702.04099 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-row-complex-zero-precision-linear-height-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-absolute-row-complex-zero-precision-linear-height-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-complex-zero-prime-decoder-precision-lower-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-complex-zero-prime-decoder-precision-lower-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-prime-decoder-row-height-lower-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>66131cfd9311cfbaf501c90f411c9b0739457740145f56eadd12508097835776</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

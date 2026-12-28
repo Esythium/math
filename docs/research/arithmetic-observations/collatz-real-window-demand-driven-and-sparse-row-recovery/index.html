@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demand-driven auxiliary rows and sparse-date real-window recovery · Esythium</title>
+<meta name="description" content="Current 在实际自然重置窗中按需补读足距副行，恢复全部间隔；进一步两行同时稀疏取日期，平均线性总位数。若一枚完整余数可读，单行两次模三幂读数足以确定真实整数，并给首日及一般起点的位数预算。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Demand-driven auxiliary rows and sparse-date real-window recovery</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在实际自然重置窗中按需补读足距副行，恢复全部间隔；进一步两行同时稀疏取日期，平均线性总位数。若一枚完整余数可读，单行两次模三幂读数足以确定真实整数，并给首日及一般起点的位数预算。</p>
+<h2>Assumptions</h2><p class="plain">沿真窗原逐项时钟、位长、进位和行间距条件，K=⌈lg H⌉；分别遵从副行按需、稀疏取日、首日无例外与一般起点带例外的不同量词。</p>
+<h2>Basis and argument</h2><p class="plain">## 7　真窗中按需补读副行
+
+本节在**实际正整数轨道**上工作。采用原稿 §4 的自然重置窗。记 $J\asymp K$ 为行数，$K=\lceil\lg H\rceil$，选择主行 $a$ 与副行 $b$，位号差的绝对值至少 $C_B\lg K$。对固定 $A\ge1$ 可照用
+$$
+ T=\lceil K^{2A+4}\rceil,\qquad h=\lceil(20A+60)\log_3 K\rceil,
+ \qquad B=200A+600 .
+$$
+对任意 $3h\le n\le C K^A$，要恢复窗口内的 $n$ 个间隔，只从这段的 $n+1$ 个奇日取读数。常数允许依赖 $A,C$ 及真窗参数。以下使用原稿 §4 已核的两行商估计，特别是所有 $m\le K^B$ 上的同日两商模 $m$ 到均匀直积的总变差为 $O(K^{-B})$，以及 $\sum_{i&lt;H}g_i\le\alpha H+O(1)$。**不**使用第 2 节的理想核条件。
+
+### 7.1　只在开始时求一个有用的参照
+
+暂从目标段起点编号。按原稿记
+$$
+ \begin{aligned}
+ W_i&amp;=R_{a,i}-R_{b,i},\quad m_i=M_{a,i},\quad
+ u_i=\lg(M_{b,i}/m_i)\in a-b+[-20,20],\\
+ V_i&amp;=W_i/m_i=2^{u_i}Q_{b,i}-Q_{a,i},\qquad
+ F_i=E_{a,i}-2^{u_i}E_{b,i},\\
+ B_i(t)&amp;=3W_i-2^t W_{i+1}.
+ \end{aligned}
+$$
+$F_i$ 在由位号差确定的常数大小集合 $\mathcal F_{a-b}$ 中。$B_i(g_i)=m_iF_i$。非零 $f\in\mathcal F_{a-b}$ 都有 $3^{v_3(f)}\ll K$，并且 $F_i=0$ 恰好是两处进位同时为 0。位号足距保证了后者。
+
+先在第 $0,\ldots,h-1$ 日中从左往右，按需读相邻两枚副行读数。若 $1\le t\le T$ 中有唯一解使 $B_i(t)\equiv0\bmod3^h$，就把该日判作零进位差并恢复该间隔。若没有解，就取第一处这样的日期为 $j$，停止本轮扫描。若多解可报失败。再独立地在第 $2h,\ldots,3h-1$ 日做同样的扫描，找第一处无解的日期 $l$。两处都找到时，取原稿 (10) 的检验
+$$
+ fB_j(t)\equiv e2^q B_l(t&#x27;)\pmod{3^h},
+ \quad 1\le t,t&#x27;\le T,\quad |q|\le 2T,\quad
+ e,f\in\mathcal F_{a-b},\quad f\ne0 .                             \tag{16}
+$$
+若 $t$ 唯一，就选作 $g_j$。扫描找不到所需日期或结果不唯一时可以报失败。
+
+以下把失败集按**实际日期**计。除 $O(H/K^{2A+1})$ 个开始日期外，此过程对全部足距主副行同时正确。逐项核对如下。
+
+* 整段头 $3h$ 个间隔的和超过 $T$ 的比例为 $O(h/T)$。某个固定扫描段的 $h$ 处 $F$ 全为零，会迫使主行连续 $h$ 次零进位，故扫描段的首商被 $2^h$ 整除，比例至多 $2^{-h}+O(K^{-B}+h/H)$。对所有行对求并仍足够。
+* 若 $0&lt;|\Delta|=|t-g_i|\le T$，则
+$$
+ B_i(t)/m_i=3(1-2^\Delta)V_i+2^\Delta F_i .                       \tag{17}
+$$
+对固定参数，首日两商在均匀直积下使右边为零的概率 $O(T3^{-h})$。所有差值和常数选项取并后才付总变差，单对行单一日期比例至多 $O(T^2 3^{-h}+K^{-B})$。真间隔在范围内时，零检验所以能准确区分两类日期。
+* 式 (16) 的距离为 $h+1\le l-j&lt;3h$。真值通过，用 $e=F_j,f=F_l,2^q=m_j/m_l$。检验错误 $t$ 时，原稿 §5.1 的消元只需把商的二进部分从 $2^{4h}$ 改为 $2^{6h}$，仍有 $2^{6h}3^h\le K^B$。具体地，给定首日两商模 $2^{6h}$，右端除以 $m_j$ 后的 $V_l,V_{l+1}$ 在模 $3^h$ 下只剩常数多个选择。因为距离至少 $h$，式 (12) 的取整主体在初商增加 $2^{6h}$ 时改变 $3^h$ 的倍数，时钟和离相应距离乘 $\alpha$ 不超过 2，修正量有界。式 (16) 的右端剩两个绝对值 $O(T)$ 的二幂指数。左端用式 (17)，乘 $f$ 后某个三进变量的系数赋值至多 $\log_3(O(KT))$。固定距离和各项选择，误报率为 $O(KT3^{-h})$。对两个指数、差值以及常数选项取并，最后一次性付该距离的总变差。即使对全部 $O(h^2)$ 种扫描日期组合和 $O(K^2)$ 种行对求并，仍至多
+$$
+             O\big(h^2 K^2(KT^4 3^{-h}+K^{-B})\big).
+$$
+
+该初始化平均只用常数个副行读数。对任一主行，若需查看第 $d+1$ 处，前 $d$ 处主行 $E$ 必连续为零，或者发生原已剔除的错误。前者用首商模 $2^d$ 估计，比例至多 $2^{-d}+O(K^{-B}+n/H)$。对 $0\le d&lt;h$ 求和即可。两段扫描从预定位置开始，故没有在随机选出的日期上套用均匀商估计。这个估计对副行的自适应选择也有效。
+
+### 7.2　按主行的局部候选数决定是否补读
+
+从参照 $j$ 开始，前面的日期已由零检验解决。按顺序向后处理，设 $G_{j,i}$ 为已恢复的 $g_j+\cdots+g_{i-1}$。对任一行 $r\in\{a,b\}$，写
+$$
+ D_{r,i}(t)=1+3R_{r,i}-2^tR_{r,i+1}.
+$$
+列出所有 $1\le t\le T$，使某组下述参数通过
+$$
+ fD_{r,i}(t)\equiv B_j(g_j)\,2^{l-G_{j,i}+v}e\pmod{3^h},
+ \quad
+ \begin{cases}
+ f\in\mathcal F_{a-b}\setminus\{0\},\ e\in\mathcal E,\\
+ |l-(i-j)\alpha|\le2,\quad l\in\mathbb Z,\\
+ v=0\ \ (r=a),\qquad
+ v\in (a-b+[-20,20])\cap\mathbb Z\ \ (r=b).
+ \end{cases}                                                     \tag{18}
+$$
+副行的 $v$ 取相应区间内的整数。真实选择 $f=F_j,\ l$ 为主行时钟和，副行时再取 $v=u_i$，所以在前史正确且 $g_i\le T$ 时列表必含真值。先只算主行。若主行唯一即输出。若有多个才查询副行的 $R_{b,i},R_{b,i+1}$，用其唯一答案。空表或两行都出现多解可以报失败。
+
+为给这个决策作统一保证，考虑所有可能的真实参照、起点、主副行选择。若某行上出现额外候选，写 $\Delta=t-g_i\ne0$。设 $v_K=\lceil\log_3(C_0 K)\rceil$，$C_0$ 足够大使 $v_3(f)\le v_K$。除去 $f$ 可得
+$$
+ (1-2^\Delta)(1+3R_{r,i})
+   \equiv M_{r,i}(c-2^\Delta E_{r,i})\pmod{3^{h-v_K}},              \tag{19}
+$$
+其中 $c=2^\xi F_j e/f$，$|\xi|\le44$。确实主时钟和候选时钟总差至多 4，副行再加候选偏移与实际偏移之差至多 40。所有位号差一共 $O(K)$ 种，每种的 $F_j,f,e,\xi$ 均只有常数种选择，故 $c$ 的公共候选集只有 $O(K)$ 个成员，**不随段长或可能的参照日期数增加**。
+
+令 $v_T=\lceil\log_3(3T)\rceil$，$\ell=h-v_K-v_T$。还原 $R=X-MQ$，式 (19) 推出
+$$
+ \frac{1+3X_i}{2^{\lfloor\lg X_i\rfloor}}
+     \equiv 2^{\nu_{r,i}}(3Q_{r,i}+C_r)\pmod{3^\ell},
+ \quad C_r=\frac{c-2^\Delta E_{r,i}}{1-2^\Delta}.                  \tag{20}
+$$
+$C_r$ 必为三进整数，不合者可丢弃。若另有一行 $s$ 也有歧义，两式相减消去共同真值。$\nu_{r,i}-\nu_{s,i}$ 只有常数种选择。固定参数后，均匀直积商下命中率至多 $3^{1-\ell}\ll KT3^{-h}$，两枚 $C$ 合计只有 $O(K^2 T^2)$ 种选择。对每对足距行，实际比例至多
+$$
+                 O(K^3T^3 3^{-h}+K^{-B}).
+$$
+对全部行对求并，再计入 $g_i&gt;T$ 的 $O(1/T)$ 日，得到除 $O_A(H/K^{2A+1})$ 个日期外，对任一日期的所有歧义行，位号都在长度 $O_A(\lg K)$ 的某个区间内。这一说法只要求此前间隔已正确，副行和参照可以在所有允许选项中任取。
+
+因此用首次错误归纳，所有非例外日期上主行或副行必有一行能给唯一真值。把例外日期按滑动长度 $n$ 扩张，并合并初始化例外，至多 $O_A(H/K^A)$ 个开始日期可能失败。余下所有开始日期的保证对整批足距行对共用。
+
+### 7.3　平均副行读数与整段整数恢复
+
+每个正常日期至多 $O_A(\lg K)$ 枚主行可能要求补读。主行数 $J\asymp K$，滑动 $n$ 格的平均补读量于是至多 $O_A(n\lg K/K)$。剔出的开始日期一律用 $n+1$ 的最坏读数，平均代价 $O_A(1)$。加上第 7.1 节的参照成本即得
+$$
+ \mathbb E_{\rm 主行,始日}[\text{副行读数个数}]
+                 \ll_A 1+\frac{n\lg K}{K}.                       \tag{21}
+$$
+所有主行都可预先指定一个足距副行，式 (21) 甚至可以先对每个主行和始日取足距副行中的最坏代价再平均。固定某一主行的全部开始日期不一定也有这个平均成本。成功保证则对任意主行都成立。
+
+给定末日真值上界 $W=H^P$，取 $n=\lceil\log_3 W\rceil$，由恢复字可求 $X_{i+n}\bmod3^n$，在 $[1,W]$ 内至多一个正代表。再由间隔字倒推所有输入。仅对末日要求高度上界即可。取任意固定 $\epsilon&gt;0$，由式 (21) 至少 $1-\epsilon$ 比例的主行和始日组合，只补读 $O_{P,\epsilon}(\lg K)$ 个副行符号就可确定整段普通真整数。若允许读数个数随实际数据变化，则共同成功率为 $1-O_A(K^{-A})$，计算量为 $K$ 的多项式。上述 $n\asymp K$ 时可任取更大的固定 $A$ 来提高成功率，相应增加精度常数及足距门槛。
+
+### 7.4　有整段高度上界时无需参照
+
+只要所需位置 $X_i\le H^P$，该日的两个候选行模数指数都满足 $1\le\lg M_{r,i}\le PK+10$。在每枚行上只需读相邻两日，直接列出使下式可能的 $t$，
+$$
+  D_{r,i}(t)\equiv 2^p e\pmod{3^h},\qquad
+       e\in\mathcal E,\quad 1\le p\le\lceil PK\rceil+10 .
+$$
+额外解仍满足式 (19)，现在 $c=2^{p-\lg M_{r,i}} e$，一共 $O_P(K)$ 种。原式 (20) 及其后的行对估计完全适用。对足距行对，除了上述共同例外集，两个表至少有一张仅含真值。两张表都不用给定真实前史，故可乱序独立恢复各日。主行唯一便不读取副行。平均副行成本不再有参照项，实际上 $g_i&gt;T$ 由高度上界自动排除，单日共用例外比例可直接取 $O_P(K^5T^3 3^{-h}+K^{2-B})$。
+
+
+## 8　进一步稀疏读日，平均每个间隔只需常数个三元位
+
+在两行都允许抽样时，可以少读大部分日期。下述结果仍在第 7 节的**真实整数窗**中。取 $K\asymp\lg H$，$c_1K\le n\le c_2K^A$，$c_1,c_2&gt;0$ 固定，$A\ge1$。选两行位号差 $d_0$ 满足
+$$
+                 C_B\lg K\le |d_0|\le 2C_B\lg K .                  \tag{22}
+$$
+充分大时这种行对存在。允许先读低层，随后只在已经抽到的若干日期把精度提高。
+
+**定理。** 用两行合计 $O_A(n/\lg K)$ 个日期读数，能在除 $O_A(H/K^A)$ 个开始日期外，恢复全部 $n$ 个正整数间隔。例外集对所有满足式 (22) 的行对共用。保留这一成功保证时，读入的总三元位数对开始日期平均只有 $O_A(n)$。若另知该段首值至多 $H^P$，则总三元位数可逐段限制为 $O_{A,P}(n)$。若整段奇值均不超过 $H^P$，取 $n=\lceil P\log_3 H\rceil$，即以 $O_P(K/\lg K)$ 枚读数、$O_P(K)$ 个三元位确定整段普通真整数。读数个数同时计算两行，不把高精度读取的成本忽略。算法为 $K$ 的多项式时间。
+
+### 8.1　跨若干日的消元
+
+按第 7 节选 $h,T,B$。保留最初 $3h+1$ 天，随后只保留步长 $k=\lfloor\lg K\rfloor$ 的端点和右端最后一天，起算点为第 $3h$ 日。先全部读到模 $3^h$。按第 7.1 节取一处 $j&lt;h$，使其间隔已知且 $F_j\ne0$。在 $j$ 以前的间隔已知。至少有一行 $q$ 满足
+$$
+ D_{q,j}(g_j)\not\equiv0\bmod3^h .
+$$
+记其 3 赋值为 $\epsilon=0$ 或 1，真实进位为 $e_*=E_{q,j}\ne0$。**准确数值不需要知道**。令 $e&#x27;$ 遍历 $\mathcal E$ 中赋值同为 $\epsilon$ 的非零元素。任意 $e_*/e&#x27;$ 都是 $\pm1,\pm2,\pm1/2$ 之一。以下把这行叫 $q$，另一行叫 $s$，位号差记 $d_0=q-s$，因此 $M_{s,i}/M_{q,i}=2^{u_i}$，$u_i\in d_0+[-20,20]$。
+
+对一个保留的左端 $i\ge j$，距下一端为 $1\le d\le k$。在开头连续读的部分取 $d=1$。记
+$$
+ G_t=\sum_{\ell=0}^{t-1}g_{i+\ell},\qquad G=G_d,\qquad
+ P=\sum_{t=0}^{d-1}3^{d-1-t}2^{G_t}.
+$$
+这里 $P$ 为该段的整数截距，暂时与高度指数区分。实际的行 $r=q,s$ 满足
+$$
+ 3^d R_{r,i}+P-2^G R_{r,i+d}=M_{r,i} e_r,\qquad
+ e_r=2^{D_r}Q_{r,i+d}-3^dQ_{r,i},                                  \tag{23}
+$$
+其中 $D_r$ 是对应时钟增量和。因 $2^{D_r}\le4\cdot3^d$，又
+$$
+ \frac{3^d X_i+P}{3^d X_i}=\prod_{t=0}^{d-1}(1+1/(3X_{i+t})),
+$$
+$P/M_{r,i}\ll3^d Z^{b-\rho}$，这里 $b&lt;\rho$ 是自然重置的上端尺度指数。以 $R/M\in[0,1)$ 代入式 (23)，充分大后有 $|e_r|\le6\cdot3^d$。这是整数表，枚举规模为 $K$ 的多项式。
+
+在已恢复从 $j$ 至 $i$ 的总间隔 $G_{j,i}$ 后，枚举主行时钟总和 $l$，其中 $|l-(i-j)\alpha|\le2$，取候选模数
+$$
+                 \widehat M_i=
+       \frac{D_{q,j}(g_j)}{e&#x27;}\,2^{l-G_{j,i}}.                       \tag{24}
+$$
+除以 $-3$ 至多少一层，故以精度 $h-1$ 计算。候选与真模数 $M_{q,i}$ 的比值等于某个 $\lambda=\pm2^\xi$，$|\xi|\le5$，均按当前精度解释。这只需前面各段的**总间隔**正确，不用知道段内各间隔。取 $W_i=R_{q,i}-R_{s,i}$，对 $d\le t\le T$ 测试
+$$
+ 3^d W_i-2^t W_{i+d}
+       \equiv \widehat M_i(e&#x27;_q-2^{u&#x27;}e&#x27;_s)\pmod{3^{h-1}},             \tag{25}
+$$
+其中 $|e&#x27;_q|,|e&#x27;_s|\le6\cdot3^d,\ u&#x27;\in d_0+[-20,20]$ 为整数。若 $t$ 唯一就把它写成 $G$。真值在范围内时一定通过。
+
+### 8.2　所有短段总间隔都可唯一确定
+
+若有错误 $t$，置 $\Delta=t-G$。用式 (23) 相减，再除以 $M_{q,i}$，得
+$$
+ 3^d(1-2^\Delta)(2^{u_i}Q_{s,i}-Q_{q,i})
+    +2^\Delta(e_q-2^{u_i}e_s)
+       \equiv \lambda(e&#x27;_q-2^{u&#x27;}e&#x27;_s)\pmod {3^{h-1}}.                 \tag{26}
+$$
+只有 $O(T)$ 种差值，四个截距进位共有 $O(3^{4d})$ 种选择，两个偏移和 $\lambda$ 的候选数有绝对上界。给定各项选择，均匀直积商下的概率至多 $O(3^d T3^{-h})$。故对一对行和一个 $d$，实际坏日期比例至多
+$$
+              O(T^2 3^{5d-h}+K^{-B}).
+$$
+对 $O(K^2)$ 对行和 $d\le k$ 求和，利用 $3^{5k}\le K^{5\alpha}$，结果仍为 $O_A(K^{-2A-2})$。任一 $d\le k$ 过长只需按最长的一段查，比例 $O(k/T)$。与第 7.1 节一起，除共同的 $O_A(H/K^A)$ 个始日外，按首次错误归纳得到全部段的真总间隔。因为第 7.1 节用到的首段日期本来就全读，这里不必在段外读取。
+
+### 8.3　补读端点后唯一确定截距
+
+已知某一段总间隔 $G$，提高两行两端以及第 $j,j+1$ 日参照的精度至
+$$
+              h_* = h+G+2d+|d_0|+300 .
+$$
+参照只需按全段最大精度一次补读。按式 (24) 重新计算候选模数到 $3^{h_*-1}$。枚举上述 $\widehat M_i,u&#x27;,e&#x27;_q,e&#x27;_s$，要求同一正整数 $P&#x27;$ 满足
+$$
+ \begin{aligned}
+ 3^d R_{q,i}+P&#x27;-2^G R_{q,i+d}&amp;\equiv \widehat M_i e&#x27;_q ,\\
+ 3^d R_{s,i}+P&#x27;-2^G R_{s,i+d}&amp;\equiv 2^{u&#x27;}\widehat M_i e&#x27;_s
+ \end{aligned}
+ \qquad \pmod{3^{h_*-1}},\qquad
+                0&lt;P&#x27;\le3^d2^G .                                   \tag{27}
+$$
+右侧的大小限制包含真 $P$。每组参数按第一式取模代表即可，**不枚举**指数长的普通整数区间。
+
+将式 (27) 与真式相减。除以主行真模数后，两式给出
+$$
+ A_0=\lambda e&#x27;_q-e_q
+  \equiv 2^{u_i}\big(\lambda 2^{u&#x27;-u_i} e&#x27;_s-e_s\big)
+       =2^{u_i} B_0\pmod{3^{h_*-1}}.
+$$
+$A_1=2^{45}A_0$ 和 $B_1=2^{45}B_0$ 都是整数，绝对值小于 $2^{94}3^d$。按 $u_i$ 符号将非负二幂放在一边，比较的两个整数之差绝对值小于 $2^{|u_i|+95}3^d&lt;3^{h_*-1}$，故必须是普通整数相等。由式 (22)，$|u_i|\ge C_B\lg K-20$。放大足距常数使 $C_B&gt;5$ 后，充分大时 $2^{|u_i|}&gt;2^{94}3^d$，迫使两整数同为零。故 $P&#x27;\equiv P\bmod3^{h_*-1}$，再用大小限制得 $P&#x27;=P$。此处用到式 (22) 的上限只为控制补读成本，下限才保证两种普通大小分离。
+
+给出准确的 $P$ 后，将 $3^{d-1}$ 减掉，余项若非空，其 2 赋值恰为 $G_1$。再减去 $3^{d-2}2^{G_1}$，依次恢复 $G_2,\ldots,G_{d-1}$。最后一步用已知 $G_d$。各差就是所求的真实整数间隔，检查正性及重构等式即可。这里没有从单个跨段总间隔直接推断整个内部字。
+
+### 8.4　读数、位数和计算量
+
+最初的两行 $O_A(h+n/k)$ 枚读数费用为 $O_A((h+n/k)h)=O_A(n)$ 个三元位。第二次只在这些点补读，所需总位数至多
+$$
+                O_A\left(n+\sum_{\rm 各段} G\right).
+$$
+参照的最大精度也包含在这个界中。若首值不超过 $H^P$，真实的总间隔至多 $\alpha n+P K+O(1)$，故可预定一个常数倍 $n$ 的费用上限，初步解码超限就报失败。若没有这个高度条件，真实总间隔在始日上平均为 $O(n)$。初步解码后若总数超过 $nK^A$ 就直接报失败。由 Markov 不等式，这只另加 $O_A(H/K^A)$ 个共同的例外日期，初步误判的日期也至多按该上限计，总平均仍为 $O_A(n)$。可以对每个开始日期先取允许行对中的最坏费用，再作此平均。
+
+对每段枚举的 $e$ 表长 $O(3^k)=O(K^\alpha)$，试探总间隔不超过 $T$。模幂指数、精度以及取整比较所用的整数位长都是 $K$ 的多项式，因此没有在提取普通截距时引入指数级搜索。这里每个单独读数的最高精度可以远超过 $\lg K$。若要求逐枚都限于 $O_A(\lg K)$ 层，可在已知总间隔后只对 $G&gt;k$ 且 $d&gt;1$ 的块对半增读中点，递归应用式 (25)，单间隔直接使用总数。式 (26) 已经对全部长度和起点取并，故适用于自适应分割。每层待分块数至多为全段总间隔除以 $k$，深度 $O(\lg k)$。相应平均代价为 $O_A(n\lg\lg K/\lg K)$ 枚读数和 $O_A(n\lg\lg K)$ 个三元位。有首值上界时也有逐段上限，超过上限可依前述方法报失败。
+
+
+## 9　如果允许单枚精度随高度增长，两次读取即可
+
+前面限制单枚低精度或控制平均总位数。在真窗中另有一条简单的确定性方法。它只读同一行的两个奇日，第一枚的精度足以读出普通整数余数。两种预算不能混用。
+
+**从真窗首日读。** 对每枚允许的自然重置行，取位号 $r$。从最后一次不超过 $Z$ 的次日 $u$ 开始，即原稿的 $t_0=u$。在第 0 日和第 $l$ 个后继奇日分别读
+$$
+ \begin{aligned}
+ m&amp;=\lfloor\lg Z\rfloor-r-10,\qquad l=\lceil (r+16)/\alpha\rceil,\\
+ R_0&amp;\bmod3^{h_1},\qquad h_1=\lceil (m+21)/\alpha\rceil,\\
+ R_l&amp;\bmod3^{h_2},\qquad h_2=l+17 .
+ \end{aligned}                                                     \tag{28}
+$$
+则能准确确定 $X_0$ 和整个未来，不要求任何多项式峰值上界，没有行例外或日期例外。两次读取的总二进位数，按各自模数的向上取整计算，至多 $\lg Z+60$。这里并未从空白的初始资料求出最后退出日。所给读数必须已按该假想轨道的真实奇日采集。
+
+**证明。** 由退出日定义，$Z&lt;X_0\le(3Z+1)/2&lt;2Z$，且 $X_0$ 必为奇数，否则次日又降到 $Z$ 以下。由真实模数的位号带，$L=2^m$ 整除 $M_0$ 且 $M_0\le2^{21}L$，故第一枚给出完整的普通整数 $R_0$。
+
+更一般地，从任何奇日 $i$ 开始，若 $\alpha l+r\le\lg Z-20$，则直接以普通奇整数 $R_i$ 为种子，按 $3x+1$ 除去全部二幂，头 $l$ 个间隔与真实日历完全一致。事实上记 $G_t$ 为这 $t$ 个实际间隔的和，则
+$$
+ G_t=\alpha t+\lg X_i-\lg X_{i+t}
+             +\sum_{j=i}^{i+t-1}\lg(1+1/(3X_j))
+ \le \alpha l+\lg X_i-\lg Z+o(1)&lt;\lg M_i .
+$$
+末式用 $\lg M_i\ge\lg X_i-r-11$。只需 $l=O(\lg Z)$，误差项也可以直接由 $X_j&gt;Z$ 估计。初始两数之差被 $M_i$ 整除，按相同前缀迭代后其差被 $M_i/2^{G_t}$ 整除。因为下一间隔仍在全部剩余的二进位以内，$3x+1$ 的 2 赋值相同。如此归纳即可。式 (28) 中 $r\le b\lg Z$，$2b&lt;1$，故所用长度满足要求。
+
+这样已经知道 $G=G_l$ 和第 8 节的截距 $P$。用第二枚读数计算
+$$
+       e^\star=\frac{3^lR_0+P-2^G R_l}{L}\pmod{3^{h_2}}.             \tag{29}
+$$
+真分子是 $M_0 e_0$，由式 (23) 有 $|e_0|\le6\cdot3^l$。该估计也适用于本节的 $l=O(\lg Z)$，因乘法修正偏离 1 至多 $O(l/Z)$，再乘首商尺度 $O(Z^b)$ 仍趋于零。故 $e^\star$ 的普通整数真代表绝对值至多 $6\cdot2^{21}3^l&lt;3^{h_2}/2$。取中心代表，反解式 (29)，即得完整真实 $R_l$。不需要给出模数或两个商。
+
+最后 $2^G M_l=2^{D}M_0$，其中 $D\ge l\alpha-2\ge r+14$。故
+$$
+           3^l X_0\equiv 2^G R_l-P\pmod{2^{m+r+14}}.              \tag{30}
+$$
+右侧模数严格超过 $2Z$，$3^l$ 为单位，取正代表即可。两枚的位数之和不超过 $\lfloor\lg Z\rfloor+27+19\alpha+2&lt;\lg Z+60$。此处只用了实际两幂截断关系和足够高的首枚精度。它不是用固定的低三元层识别无界普通整数。
+
+### 9.1　同一真窗的任意起点
+
+给定 $A\ge1$，置 $b_A=\lceil(A+3)\lg K\rceil$。若被测奇日 $X_i\le W$，则在第 $i$ 日和第 $i+l$ 日分别读
+$$
+ \begin{aligned}
+ l&amp;=\lceil(r+b_A+20)/\alpha\rceil,\qquad
+ h_1=\lceil(\lfloor\lg W\rfloor-r+10)/\alpha\rceil,\\
+ h_2&amp;=l+\lceil(b_A+10)/\alpha\rceil .
+ \end{aligned}
+$$
+两枚仍只用同一行，合计至多 $\lg W+2b_A+46$ 个二进位。对所有允许行共用地，除 $O_A(H/K^A)$ 个开始日期外，均能准确确定 $X_i$ 及其后继。只需要该位置的高度上界，不要求整段或后续高度受控。
+
+证明只需排除 $R_i/M_i&lt;2^{-b_A}$。第一枚读到完整 $R_i$ 后，以 $L=2^{\lfloor\lg R_i\rfloor}$ 替换上面的 $L$。此时 $L$ 整除 $M_i$，$M_i/L\le2^{b_A+1}$，且 $X_i/L\le 2^{r+b_A+12}$。前 $l$ 个间隔仍可从 $R_i$ 直接迭代。式 (29) 的中心代表条件改为 $12\cdot2^{b_A+1}3^l&lt;3^{h_2}$，成立。式 (30) 改用模数 $L2^{r+b_A+18}$，仍超过真实 $X_i$，所以最小正代表正确。只需被测首个位置有 $X_i\le W$ 才能保证第一枚给出全值。
+
+按原稿 §4 的单行实商盒估计，真实小数落在 $[0,2^{-b_A})$ 的比例至多 $2^{-b_A}+O_A(K^{-A-4})$。具体地，用首日实商冻结和角度片上的单行估计，把取整误差的两个幂小边界邻域也覆盖进去。对单实商模 1 的这一个区间，只需任意给定对数幂的盒误差。再对 $O(K)$ 行取并即可。末端缺失 $O_A(K)$ 个日期也可直接剔除。这个共同保证不要求选择哪个位置满足 $X_i\le W$ 与商或日历独立。
+
+若读到的是未经限制精度的整数 $R_i$，则本节可以不要首值上界，第二枚的精度仍为 $O_A(K)$。但第一枚输入本身可能很长，不能计作 $O_A(K)$。第 8 节处理的是完全不知首值上界、还要求平均总低位数受控的场合。
+
+
+### 9.2　首日的常数可以压到 13
+
+式 (28) 故意只用统一粗带 $\pm10$。对原定义的首日 $u$ 和后置自然重置，直接利用 $V=X_0/Y_u^{(s_r)}\in[2^r,2^{r+1})$，可改取
+$$
+ m=\lceil\lg(3Z)\rceil-r,\quad L=2^m,\quad
+ l=\lceil(r-2)/\alpha\rceil,\quad
+ h_1=\lceil(m+2)/\alpha\rceil,\quad h_2=l+3 .                       \tag{31}
+$$
+由 $Y_{u+1}=(3X_0/V+1)/2$ 和 $4Y_{u+1}&lt;M_0\le8Y_{u+1}$，
+$$
+       3Z/2^r&lt;M_0\le(18Z+6)/2^r+4&lt;8L .
+$$
+故 $M_0/L\in\{1,2,4\}$，第一枚已经完整。按式 (29) 复原的整数绝对值小于 $12\cdot3^l$ 即足够使用第二枚。这是因为 $2^D\le(2+o(1))3^l$，真实 $e_0=3^l U_0-2^D U_l+P/M_0$ 绝对值小于 $3\cdot3^l$，再乘 $M_0/L\le4$。
+
+同时 $D\ge\lfloor l\alpha\rfloor\ge r-2$。确实 $t+\lg X$ 在每个奇日到下一奇日增加 $\alpha$ 加非负修正，$C=Y/x\le1$ 在实际分支上单调不减。故后置模数的未取整时钟增量至少为 $l\alpha$，且只多 $o(1)$，两端取整给出所需上下界。式 (30) 现可用模数 $L2^{r-2}\ge3Z/4$，在 $(Z,(3Z+1)/2]$ 中取唯一可能的代表。它比区间长度大，未要求比 $X_0$ 本身大。两次读数总二进位数严格小于
+$$
+                      \lg Z+3+6\alpha&lt;\lg Z+13.
+$$
+因而这条两次读取的确定恢复不要求给出第三天、实际模数、绝对高度、上一日数值或后续峰值。第 10 节的有限脚本另有本式的局部算术测试。
+
+## 10　原稿各项复核
+
+### 10.1　全塔和有限层
+
+* 两对观测的真实指数方向为 $2^q=M_i/M_{i+k}$。固定基准及从 $i$ 起的进位后，$R_{i+k}$ 关于 $R_i$ 的系数是 $3^k2^{-G}$，两边同斜率正给出原稿 (3)。去掉 2 因子后 $e,f$ 的奇部只有 1 或 3，故指数至少 3。若 $(2^m-1)/(2^l-1)$ 为非平凡 3 幂，有 $l\mid m$。$l$ 偶时，商的 3 赋值等于 $v_3(m/l)$，而普通大小超过 $m/l$。$l$ 奇时先知 $m$ 偶，若 $2l&lt;m$ 对 $2l$ 重用前式。只剩 $m=2l$，此时 $v_3(2^l+1)=1+v_3(l)$，仅 $l=1,3$ 能给纯 3 幂，指数为 1、2。故至少相隔四日的说法成立，不曾把短距离也排除。
+* 给定下一小数，逆分支均匀三选一，故指定 $m$ 处的进位全为零的概率**至多** $3^{-m}$。精确等于 $3^{-m}$ 的是这 $m$ 处都模 3 为零，可能包括 $-3$。原文按后者放宽前者正确。长度 $n$ 的间隔字中所有非零进位被长 4 的段覆盖时，共 $n-3$ 种覆盖，因而 $(n-3)3^{4-n}$ 的界有效。
+* 原稿 (4) 中逆向检查时待猜间隔在有向和里带负号，故 $\widehat G=G-\Delta$，式 (5) 的系数 $2^\Delta$ 正确。参考进位为 $-3$ 时最多损失一层。$c$ 的有限集可以在选择参照之前取并。大赋值条件压成一组嵌套事件后没有额外的 $h$ 损失。若 $v\ge h-1$，$g_i\gg3^h$ 用概率 1 已经够。所有首错误概率指未额外条件化的联合概率。
+* 初始两段相距至少 $h$，给定全部基准和这段未来进位后，后一枚读数模 $3^h$ 已固定。错误参考项乘非零 $f$ 最多损失一层，单个条件概率至多 $3^{2+v-h}$。令 $T=\lfloor3^{h/4}\rfloor$，求和 $\sum_{0&lt;|j|\le T}3^{v_3(1-2^j)}=O(T(1+\lg T))$，其余试探数 $O(h^2T^2)$，得到原稿 (7)。$n/3^h\to0$ 时截为 $\lfloor n/4\rfloor$ 仍保留原条件。
+* 原稿 §3.1 的重尾反模型可以固定。每个 $p_jL_{k_j}=.02/(3j^2)$，和严格小于 $\alpha-1$，剩余概率可放在 1 与 3。若同一长间隔出现多次，把质量相加只会降低成功上界。即使公布所有外部量及 $g\bmod L_h$，独立间隔在各自剩余类内仍独立，故整字成功率至多 $(1-p_j)^{n_j}\le\exp(-.01j^2)$。这证无界序列上存在一条固定的模型反例，无需改变实际整数轨道。
+* 原稿 §3.2 的联合熵恒等式使用最低三元位的条件白噪声给下界。上界时每个固定初商代表只需 $O(n)$ 个小数断点，因为每一日的斜率在 $[1/2,2]$。首个模数、读数及旋转字费用除以块长消失。几何尾的最坏分布允许随精度改变，因此式 (15) 不与之矛盾。
+
+### 10.2　真实自然重置窗
+
+* $u$ 当天确实为奇输入日，证明见第 9 节。$Z&lt;X_0&lt;2Z$，故由真实连乘和倒数尾界，$\sum_{i&lt;H}g_i\le\alpha H+O(1)$。真实的 $t_i+\lg M_{r,i}$ 等于 $2+\lfloor t_i+1+\lg x_{t_i+1}+\lg C_{s_r,t_i+1}\rfloor$。相邻增量与 $\alpha$ 之差在取整前为 $o(1)$，不跨越 1 或 2 的固定外边界，故取整之差逐步为 1 或 2。有向和的偏差至多 2，足以覆盖切点上不等于冻结时钟的日期。$\nu+r$ 的粗带 $\pm10$ 也足够。
+* 商盒估计先冻结 $t+\lg M$，再冻结实商，切点邻域的损失幂小。Fejér 截止 $K^{10B+20}$，若位号差至少 $(10B+24)\lg K$，非零模式的高位项支配另一项，频率上下有固定幂次范围。有限个角片、两个方向的截断模式和 $m^2$ 个盒求和的允许次数都只耗对数幂，边界 $K^{-5B-10}m^2\ll K^{-B}$。幂次分离版本先选足够小的幂次截止，再把可用模数幂指数取小。这一步依赖 前件研究记录 的旋转指数和估计及其无理性度输入，此处只审其应用，不另证这个外部数论输入。
+* 原稿 (9)–(11) 的差分方向由 $W=M_sQ_s-M_rQ_r$ 确定。非零进位差的 3 赋值界只需对 $1\pm2^a$ 逐项提升，负 $a$ 先乘二幂；同为 $-3$ 时提出一个 3。原稿 (12) 的 $\delta\ge0$ 用真值和乘法修正的正性，$\delta\le8$ 用比例至多 4 和高位误差 $o(1)$。$k+1\le2h$ 时 $D\le4h$，故远端两步模 $3^h$ 的确只需首日两商的二进部分及有界选项。固定 $k$ 后两指数 $q&#x27;,b&#x27;&#x27;$ 的符号都为加，取值数 $O(T^2)$，差值 $O(T)$，赋值损失 $O(KT)$。因此误报比例 $O(hKT^4 3^{-h}+K^{-B})$ 可靠。选择日期和位号都可在共用坏集之外事后进行。
+* 原稿幂次版的 $h=\lfloor\kappa\lg H/8\rfloor$ 使 $2^{4h}3^h\le H^{(4+\alpha)\kappa/8}&lt;H^\kappa$。$T=\lceil H^{\kappa/100}\rceil$ 后，$h/T$、$2^{-h}$、$hKT^4 3^{-h}$ 的幂次节省都大于 $2\kappa/400$，对数行对数和端点扩张可支付。
+* 原稿 (13) 中 $3Q_{r,i}$ 来自真实 $R=X-MQ$，没有漏项。两个歧义行同日相减才得到不含真实日历的商事件。$O(T)$ 个候选常数、两行及赋值损失合为 $O(T^3 3^{-h})$。单行初始化时 $h_0\le(\lg K)^{1/3}$，真标签总数 $3^{O(h_0^2)}=K^{o(1)}$。先对固定标签的冻结函数做中心化，再与真实标签相乘，避免了条件独立误用。角度分割和实商周期 $2^{6h_0}3^{h_0}$ 支持所需三进和所有二进提升。该证明给主行和起点的联合平均，不自动逐行成立。
+* 一行清单的补码用一元串，只在有多解时读，故码长正为这些日期的真实间隔总和。先求真路径总费用再枚举所有预算内的字符串，不需要事先获知歧义日，也不要求错误前史能自纠。取真末值范围 $[1,3^n]$ 时，模 $3^n$ 为 0 的正代表应取 $3^n$，原文约定已覆盖。末值多数票的严格过半给的是同一目标奇日及以后，不可据此倒推不唯一的早期历史。空清单和给定期限内到达 1 的检验是必要条件的否证手段，尚未证明它们一定触发。
+
+### 10.3　算术复算范围
+
+在本目录运行 rpl-check.py，命令为
+
+~~~powershell
+py -3.11 -I -B rpl-check.py
+~~~
+
+脚本枚举 37448 个短正间隔字，逐次按 2 赋值从截距反求全部间隔。另取固定可复现的普通正整数输入，检验 4032 组两点读取公式及 2304 组正反位号差、正反间隔差的式 (26) 算术恒等式。式 (31) 用 960 组按真实仿射更新的局部参照复算，三种 $M_0/L$ 比值均覆盖。测试中的模数位号和时钟满足所需局部代数条件，并未断言它们来自无限逃逸。以上有限计算不检验无限复现、条件概率极限或旋转指数和。
+
+### rpl-check.py
+
+```python
+&quot;&quot;&quot;Arithmetic stress checks for rt-predict-list §7–9. No trajectory statistics.&quot;&quot;&quot;
+from itertools import product
+from fractions import Fraction as F
+
+from random import Random
+assert __debug__
+def v2(x):
+    return (x &amp; -x).bit_length()-1
+def floorlog3(x):
+    k=0
+    while x&gt;=3:x//=3;k+=1
+    return k
+def ceilpow(t):
+    return floorlog3((1&lt;&lt;t)-1)+1
+def lag(P,G,d):
+    ans=[0]
+    for j in range(d-1):
+        P-=3**(d-1-j)&lt;&lt;ans[-1]
+        ans.append(v2(P))
+    assert P==1&lt;&lt;ans[-1]
+    ans.append(G)
+    return [b-a for a,b in zip(ans,ans[1:])]
+def nxt(x):
+    y=3*x+1;g=v2(y)
+    return g,y&gt;&gt;g
+def iterate(x,d):
+    P=G=0;gs=[]
+    for _ in range(d):
+        g,x=nxt(x)
+        P=3*P+(1&lt;&lt;G);G+=g;gs.append(g)
+    return P,G,gs,x
+def center(t,m):
+    t%=m
+    return t if 2*t&lt;=m else t-m
+def two(R0,r1,h2,l,L,power):
+    P,G,gv,_=iterate(R0,l)
+    mod=3**h2
+    E=center((3**l*R0+P-(r1&lt;&lt;G))*pow(L,-1,mod),mod)
+    R,rem=divmod(3**l*R0+P-L*E,1&lt;&lt;G)
+    assert rem==0 and R&gt;=0
+    a=L&lt;&lt;power
+    x=(((R&lt;&lt;G)-P)*pow(3**l,-1,a))%a
+    return x,gv,R
+def stress():
+    rng=Random(592937)
+    num=0
+    for d in range(1,6):
+        for g in product(range(1,9),repeat=d):
+            P=G=0
+            for t in g:P=3*P+(1&lt;&lt;G);G+=t
+            assert list(g)==lag(P,G,d)
+            num+=1
+    print(&#x27;intercepts&#x27;,num)
+    ok=0
+    # Large positive ordinary starts, arbitrary offsets inside the allowed band.
+    # No assertion about infinite escape.  Keep the exact hypotheses needed
+    # for the local two-reading identity separately.
+    for bits in (200,720,1024,2048):
+        Z=1&lt;&lt;bits
+        for shift in range(-10,11):
+            for ratio in (1,2,5):
+                for _ in range(12):
+                    r=rng.randint(2,bits//8)
+                    x=Z**ratio + (rng.randrange(Z**ratio//2)|1)
+                    l=ceilpow(r+16)
+                    M=1&lt;&lt;(x.bit_length()-1-r+shift)
+                    R=x%M
+                    P,G,g,y=iterate(x,l)
+                    D=(3**l).bit_length()-1+rng.randint(-1,2)
+                    M2=(M&lt;&lt;D)&gt;&gt;G
+                    r1=y%M2
+                    assert G&lt;M.bit_length()-1
+                    assert abs((3**l*R+P-(r1&lt;&lt;G))//M)&lt;=6*3**l
+                    if ratio==1:
+                        m=bits-r-10
+                        h1=ceilpow(m+21)
+                        assert R&lt;3**h1
+                        assert two(R,r1%3**(l+17),l+17,l,1&lt;&lt;m,r+14)==(x,g,r1)
+                        ok+=1
+                    ba=16
+                    l=ceilpow(r+ba+20)
+                    P,G,g,y=iterate(x,l)
+                    D=(3**l).bit_length()-1+rng.randint(-1,2)
+                    M2=(M&lt;&lt;D)&gt;&gt;G
+                    r1=y%M2
+                    assert G&lt;M.bit_length()-1
+                    if (R&lt;&lt;ba)&gt;=M:
+                        h2=l+ceilpow(ba+10)
+                        assert two(R,r1%3**h2,h2,l,1&lt;&lt;(R.bit_length()-1),r+ba+18)==(x,g,r1)
+                        ok+=1
+    print(&#x27;two reads&#x27;,ok)
+    checked=0
+    for gap in (176,-176):
+        for d in range(1,13):
+            for _ in range(16):
+                x=(1&lt;&lt;768)+rng.getrandbits(767)|1
+                m=1&lt;&lt;480
+                h=96
+                P,G,g,y=iterate(x,d)
+                lm=(3**d).bit_length()-1
+                D1=lm+rng.randint(-1,2);D2=lm+rng.randint(-1,2)
+                s=int(m*F(2)**gap)
+                m1=(m&lt;&lt;D1)&gt;&gt;G;s1=(s&lt;&lt;D2)&gt;&gt;G
+                a=x%m;b=x%s;a1=y%m1;b1=y%s1
+                W=a-b;W1=a1-b1
+                e=(y//m1&lt;&lt;D1)-3**d*(x//m)
+                f=(y//s1&lt;&lt;D2)-3**d*(x//s)
+                assert e*m==3**d*a+P-(a1&lt;&lt;G)
+                assert f*s==3**d*b+P-(b1&lt;&lt;G)
+                for delta in (-8,-3,0,1,3,7):
+                    L=3**d*W- F(2)**(G+delta)*W1
+                    V=F(2)**gap*(x//s)-(x//m)
+                    assert V==F(W,m)
+                    assert L/m==3**d*(1-F(2)**delta)*V+F(2)**delta*(e-F(2)**gap*f)
+                    checked+=1
+    print(&#x27;pair signs&#x27;,checked)
+if __name__==&#x27;__main__&#x27;:stress()
+def sharp():
+    def mm(Y):
+        X=(3*Y+1)/2
+        return 8 &lt;&lt; ((X.numerator//X.denominator).bit_length()-1)
+    rng=Random(280401)
+    check=0
+    ms=set()
+    for bits in (256,512,768,1024):
+        for r in (9,12,15,21):
+            for j in range(60):
+                Z=(1&lt;&lt;bits)+rng.randrange(1&lt;&lt;bits)
+                seed=(Z+1+rng.randrange(Z//2-1))|1
+                V=2**r+rng.randrange(1&lt;&lt;r)
+                Y=F(seed,V)
+                M=mm(Y)
+                m=(3*Z-1).bit_length()-r
+                L=1&lt;&lt;m
+                d=ceilpow(r-2)
+                h1=ceilpow(m+2)
+                h2=d+3
+                assert (M%L)==0 and M//L in (1,2,4)
+                ms.add(M//L)
+                t=seed
+                for _ in range(d):
+                    g,t=nxt(t)
+                    Y=(3*Y+1)/(1&lt;&lt;g)
+                M2=mm(Y)
+                a=seed%M%3**h1
+                b=t%M2%3**h2
+                b0,_,b1=two(a,b,h2,d,L,r-2)
+                assert b1==t%M2
+                m0=L&lt;&lt;(r-2)
+                rec=Z+1+(b0-Z-1)%m0
+                assert rec==seed
+                assert (1&lt;&lt;((3**h1).bit_length()+(3**h2).bit_length()))&lt;(Z&lt;&lt;13)
+                check+=1
+    print(&#x27;exit bracket&#x27;,check,sorted(ms))
+if __name__==&#x27;__main__&#x27;:sharp()
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">对需要真值上界的推论明确保留该输入；稀疏恢复与两次读取有不同精度预算。有限复算不验证逃逸轨统计。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · inverse-problem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-mod9-information-and-continuous-ratio-hits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-mod9-information-and-continuous-ratio-hits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-remainder-frequency-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-remainder-frequency-windows/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-single-row-critical-precision-and-fixed-model-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-single-row-critical-precision-and-fixed-model-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-day-inversion-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-day-inversion-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>06bba899dc37b2cdfc02753fc22ef0a3459e6d915c08b2788802ca3a94f31c68</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

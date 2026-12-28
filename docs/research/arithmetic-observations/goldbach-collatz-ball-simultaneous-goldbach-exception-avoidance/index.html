@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simultaneous Goldbach exception avoidance in undirected Collatz balls · Esythium</title>
+<meta name="description" content="Current 在丰富性假设 H 下，几乎全部入口的半径 c lg m 无向球（c&lt;27/73）中，全部偶中心同时有至少 N^.8 个真表示。另在本轮任意等差列的条件性例外界下，将半径增至 d_* lg m+c₁√(lg m lg lg m)，d_*=1.21122569…；并接回公开的稀疏素数匹配孤立空缺构造。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-collatz-ball-simultaneous-goldbach-exception-avoidance/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Simultaneous Goldbach exception avoidance in undirected Collatz balls</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在丰富性假设 H 下，几乎全部入口的半径 c lg m 无向球（c&lt;27/73）中，全部偶中心同时有至少 N^.8 个真表示。另在本轮任意等差列的条件性例外界下，将半径增至 d_* lg m+c₁√(lg m lg lg m)，d_*=1.21122569…；并接回公开的稀疏素数匹配孤立空缺构造。</p>
+<h2>Assumptions</h2><p class="plain">第一层只用 H：X 以下 R(N)&lt;N^.8 的偶数 O(X^.73) 个。第二层另用本原临界线、显式公式、上筛及任意公差例外界；球以正整数快捷 Collatz 图无向距离计。改权构造另须公开原记录的匹配与观测条件。</p>
+<h2>Basis and argument</h2><p class="plain"># Collatz 无向球中同时避开 Goldbach 异常中心
+
+平行记录《用稀疏素数匹配制造孤立的分拆空缺》 在独立丰富性假设 H 下给出半径 $\lfloor0.15\lg m\rfloor$ 的构造。这里先在**未经改动的正整数与素数上**讨论整球是否能同步保证很多表示，再把估计接回原构造。写 $\lg=\log_2$。
+
+令 $T(x)=x/2$（偶）或 $(3x+1)/2$（奇），以每一条 $x,T(x)$ 为无向边，$\mathcal B_D(m)$ 为半径 $D$ 的闭球。以正整数 $z$ 为中心，考察偶数 $2z$ 的表示。记 $R(2z)$ 为全部有序素数表示数，$R_{\rm mid}(2z)$ 为共同两窗所用的固定中央区间中的表示数。
+
+## 1　两个层次的结论
+
+**只用 H 时。** 假设 $X$ 以下 $R(N)&lt;N^{0.8}$ 的偶数只有 $O(X^{0.73})$ 个。对任意固定 $c&lt;27/73=0.36986\ldots$，除 $O(Y^{1-\delta_c})$ 个 $m\in[Y,2Y]$ 外，$\mathcal B_{\lfloor c\lg m\rfloor}(m)$ 内每个 $z$ 都有 $R(2z)\ge(2z)^{0.8}$。于是原记录可直接把 $0.15$ 换为任意这样的 $c$。只给零表示的例外数时只能相应保证表示非空。
+
+**使用本轮的任意等差列界时。** 沿用任意公差例外估计 (A) 的本原临界线、显式公式和筛输入。$a\in(0,1/2)$ 为二元熵 $\mathcal H_2(a)=1/2$ 的唯一小根，置
+$$
+       \rho=(1-a\lg3)/2,\qquad
+       d_*=\frac1{2\rho}=1.21122569\ldots,\qquad
+       f(u)=\sqrt{\lg u\,\lg\lg u}.
+$$
+存在绝对正常数 $c_1,c_2,c_3$，除至多 $O(Y2^{-c_2 f(Y)})$ 个 $m\in[Y,2Y]$ 外，
+$$
+ \boxed{\quad z\in\mathcal B_{\lfloor d_*\lg m+c_1 f(m)\rfloor}(m)
+       \ \Longrightarrow\
+ R_{\rm mid}(2z)\ge c_3\,\frac{(2z)^2}{\varphi(2z)\log^2(2z)}
+      \quad\text{同时成立}.\quad}                                     \tag{1}
+$$
+事实上球内的两个固定统计量都超过 $0.07$。只读 (1) 时无需知道窗的定义。反过来若只掌握下文的等差列假设，证明可以原样用于任何满足该假设的坏点集。这一步本身只涉及图与计数。
+
+## 2　把球内碰撞转到共同终点
+
+每条最短路都是先沿箭头走 $i$ 步、再逆箭头走 $j$ 步，$i+j\le D$。因为向后再向前会原路返回。双向边任选一致的走法，等价地沿一条单路径不可能在内点同时向两边发出不同的正向箭头。故只须计数
+$$
+                         T^i m=y=T^j z.                           \tag{2}
+$$
+两段奇步数为 $k,l$。长 $i$、重 $k$ 的字给出
+$$
+       T^i m=3^k m/2^i + b,\qquad 0\le b\le (3/2)^k-1 .            \tag{3}
+$$
+将偶步移至字首只增大截距，或直接归纳。每个字恰指定一类模 $2^i$ 的入口，因 $3^k$ 为奇数，追加一步时可取两种提升中的一种。
+
+令 $P_i(y,r)=\sum_{T^i v=y}r^{\#\text{奇步}}$，$v$ 为正整数。原像按最后一步分解成
+$$
+ P_{i+1}(y,r)=P_i(2y,r)+r\,\mathbf1_{y\equiv2\bmod3}
+                          P_i((2y-1)/3,r),\quad P_0=1 .              \tag{4}
+$$
+带指标的项只在合法时使用。令 $P_i(r)=\sup_y P_i(y,r)$，有 $P_{i+j}(r)\le P_i(r)P_j(r)$。又若一枚逆偶步从 $y\equiv2\bmod3$ 开始，下一步只许逆偶步。若 $y\not\equiv2\bmod3$，第一步就只能是逆偶步。因此
+$$
+  P_i(r)\ll_r \lambda(r)^i,\qquad
+                \lambda(r)=\tfrac12(r+\sqrt{r^2+4}).
+$$
+这里对 $i\ge2$ 用 $P_i(r)\le\max(P_{i-1}(r),rP_{i-1}(r)+P_{i-2}(r))$ 归纳，$P_1\le1+r$。重恰 $k$ 的原像至多 $P_i(r)r^{-k}$。
+
+**第一层的证明。** $D\le .38\lg Y$ 时 (3) 给 $y\ll Y 3^k/2^i$，从而 $z\le 2^j y\ll Y 2^{j-i}3^k$。对每个坏 $z$，$y$ 已定。以 $\theta=.73,\ r=3^\theta$ 代入 (4)，H 给每个 $i,j,k$ 的坏入口个数至多
+$$
+              \ll Y^\theta 2^{\theta j}
+                         (\lambda(3^\theta)/2^\theta)^i .
+$$
+由于 $\lambda(3^\theta)&lt;2^{2\theta}$，在 $D\le c\lg Y+O(1)$ 下，即使对所有三项求和也只有 $O((\log Y)^3Y^{(1+c)\theta})$。证明第一层。更一般地，只改 H 的计数指数时，此式本身仍有效，只要控制 (3) 的截距，不能不核对两底数大小就略去 $i$ 的费用。
+
+
+## 3　十五步反向权及正向集中
+
+取 $r=3/2$，每步乘 2 清分母。在模 $3^b$ 上，令 $G_b(y)=2^bP_b(y,3/2)$。由 (4) 它恰是整表递推，首表 $G_0=1$，逆偶项乘 2，逆奇项乘 3。于是
+$$
+        \max_{y\bmod3^{15}}G_{15}(y)=109089986=:M,\qquad
+         P_i(3/2)\ll (M^{1/15}/2)^i .                              \tag{5}
+$$
+完整证书 和记录给出每层最大值和一处达到者。最大可能整数不超过 $5^{15}$，无整数溢出。独立递归复算所有七步以内的项及十五步达到者。为便于人工核查，若 $q=3^b$，令 $u_s=G_b(2s\bmod q)$。下表先将 $2u$ 重复三遍，再在 $3s+2$ 位置加上 $3 u_{s+(q+1)/2}$，下标取模 $q$。使用的确切数值比较为
+$$
+ \frac{\lg M}{15}-\frac32+\frac35\lg(2/\sqrt3)&lt;.405,\qquad
+                   .4128049&lt;\rho&lt;.4128051 .                        \tag{6}
+$$
+第一项移项乘 600 后比较整数，第二项用正负幂级数余项的有理包围。
+
+写 $h=\lg Y,\ F=f(Y)$，令 $\xi&gt;0$ 为待取的小常数。删去至多 $O_\xi(Y2^{-c_\xi F})$ 个入口后，同时对 $i\le1.22 h$ 有
+$$
+                        .4i-\xi F\le k\le.6i+\xi F .               \tag{7}
+$$
+确实对 $i\le b=\lfloor h\rfloor$，每个字至多出现 $O(Y/2^i)$ 次，二项分布偏差界给出失败比例
+$\ll\exp(-2(.1i+\xi F)^2/i)$，对正 $i$ 求和仍指数小。$i&gt;b$ 时只用 $b$ 步奇重在 $[.49 b,.51 b]$ 内，此项另付 $O(Y e^{-c h})$。即使剩余全奇或全偶，因 $.4\cdot1.22&lt;.49$ 仍有 (7)。
+
+## 4　从整体例外切到稀疏分支
+
+现在 $i+j\le d_*h+c&#x27; F\le1.22 h$，$c&#x27;&gt;0$ 待取。置
+$$
+      V=Y3^k/2^i,\qquad W=V 2^j/3^l.
+$$
+由 (3)、(7)，有 $y\asymp V,\ z\asymp W$。第一式的相对截距不超过 $2^{i-k}/Y=o(1)$，第二式要用 $(3/2)^l=o(V)$。后一项由
+$$
+ V/(3/2)^j\ge Y\,2^{-(1-.4\lg3)i-(\lg3-1)j-O(\xi F)}&gt;Y^{.28}
+$$
+推出。因此 $Y^{.28}\le W\le Y^{2.23}$。范围内的任一常数倍区间分作有界个二倍区间即可。
+
+对失败集只用这项输入。在任一二倍区间，任一合法的等差列上，只要列长 $B$ 为 $Y$ 的正幂以上，失败点数至多
+$$
+                         O(\sqrt B\,2^{-cF})                      \tag{8}
+$$
+其中 $c$ 对固定的最小幂次一致。对 $z$ 的列取两倍即偶数列，(8) 正是例外估计 (A)。用 (8) 的全区间版时，任一 $i,j,k,l$ 下的坏 $z$ 个数至多
+$$
+            O\big(\sqrt V\,2^{j/2}3^{-l/2}\,2^{-cF}\big).          \tag{9}
+$$
+若 $l\le a j$，还按 $T^j z$ 的分支字分开。每字一类模 $2^j$ 的算术进程。放大到常数倍整段，每一列长 $\asymp W/2^j=V/3^l\ge Y^{.54}$，因为
+$\max(1-.4\lg3,a\lg3)\cdot1.22&lt;.45$。即使某个端片很短，也可补到整个二倍区间内的该剩余类。于是另有
+$$
+                  O\big(\sqrt V\,\binom jl3^{-l/2}\,2^{-cF}\big).
+                                                                    \tag{10}
+$$
+对 $l\ge aj$ 只用 (9)。对 $l\le aj$ 用 (10)，二元熵上界以及
+$x\mapsto\mathcal H_2(x)-x\lg3/2$ 在 $[0,a]$ 上递增，给出相同的
+$$
+                 O\big(\sqrt V\,2^{\rho j-cF}\big).
+$$
+$j=0$ 直接用 (9)。
+
+对每个 $z$ 已知 $y$。将上界乘 (5) 所给的重 $k$ 原像数，(6)–(7) 给坏入口数
+$$
+  \ll \sqrt Y\,2^{\rho j-cF}
+       \left(\frac{M^{1/15}}{2\sqrt2}\right)^i
+       (2/\sqrt3)^k
+  \ \ll\ \sqrt Y\,2^{\rho j+.405i-(c-\xi\lg(2/\sqrt3))F}.
+$$
+先取 $\xi$ 再取 $c&#x27;$ 足够小。因 $\rho d_*=1/2$，四个下标一共 $O(h^4)$ 种取值，仍有 $O(Y2^{-c_2 F})$ 上界，加回 (7) 的代价也可。将 $h$ 换成 $\lg m$ 花费有界，略减 $c&#x27;$ 得 (1)。
+
+## 5　接回孤立空缺
+
+应用上述结论，已不必单独假设 H。事实上 (8) 取完整区间，加上通过即有中央表示下界，已经给出更强的相应丰富性计数。保留本轮上游输入的条件性。
+
+在平行记录的每一阶段先固定之前的同余约束，候选 $m=2\ell,\ \ell$ 为给定既约进程上的素数。按固定模素数定理，这样的候选数 $\gg_{\rm 进程} Y/\log Y$，而 (1) 的例外为其小阶。故可使整球全通过，且本球所有点位于 $[Y^{.27},Y^{2.24}]$，与其余阶段按数值彻底隔开。这里的下端须保留 (7) 后再用，不能从半径大于 $\lg m$ 单独推出。
+
+因此沿用原匹配构造及其观测条件，在素数上赋 $0,1,2$ 权，每个指定 $m_i$ 的和 $2m_i$ 全部配对被删，邻球中每个不同中心的有序加权表示数仍至少为常数倍 $z/\log^2 z$。原因是同时误差 $O(\sqrt{R(2z)\log(2z)})$ 在 (1) 的下界下为真计数的小阶。因权都至多 2，支集本身的每个非指定邻居也至少保留真表示数的一个固定正比例。事实上对全部未指定和的同一误差配合全区间 (8)，还使改权支集的偶数例外计数只需
+$$
+                        O(\sqrt X\,2^{-c_4 f(X)}).
+$$
+指定和按平方增长故只有 $O(\log\log X)$ 个，跨二倍块求和可将 $X^{1/3}$ 以下平凡计入。
+
+这给出两条可分别使用的结论。对真实素数，是大多数入口的**整球同时丰富**。对改动支集，是在仍有大量邻居表示、线性观测仍接近的条件下也能留下一个孤立空缺。没有证明任何一个给定的真实异常点有坏邻居，也没有构造出真实素数反例。一般球的增长率、预像树的低阶计数、真实素数精确权的乘法性质是不同的输入。
+
+### gsballs.py
+
+```python
+&quot;&quot;&quot;Exact certificates for inverse Collatz branches and the exponents.&quot;&quot;&quot;
+from fractions import Fraction as F
+import numpy as np
+
+def lift(f,b=3,c=2):
+    n=f.size
+    t=np.empty_like(f)
+    t[:(n+1)//2]=f[::2]
+    t[(n+1)//2:]=f[1::2]
+    g=np.tile(c*t,3)
+    g[2::3]+=b*np.roll(t,-((n+1)//2))
+    return g
+
+def direct(i,y):
+    if not i:return 1
+    z=2*direct(i-1,2*y)
+    if y%3==2:z+=3*direct(i-1,(2*y-1)//3)
+    return z
+
+f=np.ones(1,np.int64)
+for i in range(1,16):
+    f=lift(f)
+    assert f.size==3**i and f.max()&lt;=5**i
+    if i&lt;=7:
+        assert all(direct(i,j)==v for j,v in enumerate(f))
+    print(i,int(f.max()),int(f.argmax()))
+assert 5**15&lt;2**63
+M=109089986
+assert f.max()==M and direct(15,int(f.argmax()))==M
+# 1/15 lg M - 3/2 + 3/5 lg(2/sqrt(3)) &lt; .405
+assert M**40 * 2**360 &lt; 2**(900+243)*3**180
+
+def ln(z):
+    q=(z-1)/(z+1)
+    a=sum(2*q**(2*i+1)/(2*i+1) for i in range(140))
+    error=2*abs(q)**281/(281*(1-q*q))
+    return a-error,a+error
+a,b=F(&#x27;0.11002786&#x27;),F(&#x27;0.11002787&#x27;)
+l,L=ln(F(2)); t,T=ln(F(3))
+assert -a*ln(a)[0]-(1-a)*ln(1-a)[0] &lt; l/2
+assert -b*ln(b)[1]-(1-b)*ln(1-b)[1] &gt; L/2
+lo=(1-b*T/l)/2; hi=(1-a*t/L)/2
+assert F(&#x27;.4128049&#x27;)&lt;lo&lt;hi&lt;F(&#x27;.4128051&#x27;)
+assert F(&#x27;1.2112256&#x27;)&lt;1/(2*hi)&lt;1/(2*lo)&lt;F(&#x27;1.2112258&#x27;)
+print(&#x27;certified exponents&#x27;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">真实素数整球丰富与改权支集的孤立空缺属于两个结论。未构造真实素数反例，未证明给定真实异常点的邻居状态。二层上游假设不能混用。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · exception-sets · goldbach</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-arithmetic-progression-spectral-margins/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-exception-count-logarithmic-rank-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-exception-count-logarithmic-rank-lifting/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-translation-window-avoidance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-translation-window-avoidance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-weighted-convolution-and-below-square-root-exceptions/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-weighted-convolution-and-below-square-root-exceptions/ ↗</a><a href="https://esythium.github.io/math/research/collatz/goldbach-prime-matching-isolation/" class="">https://esythium.github.io/math/research/collatz/goldbach-prime-matching-isolation/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>133ea66594d645bd1a195295da7028ac604244dfc3c7ab078dfda98f8f013b2e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

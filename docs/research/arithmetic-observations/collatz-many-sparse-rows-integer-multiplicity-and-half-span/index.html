@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Many sparse rows, integer multiplicity and half-span entropy · Esythium</title>
+<meta name="description" content="Current 通过截距与进位同时反求低三进位，得到多数行、日期中单行字重数的次指数界；总读取 O(K) 位，线性精度时有界个读数。普通前缀上将二次高度的取样跨度减半，且允许事后最低量级选带时推广至任意固定多项式高度。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-many-sparse-rows-integer-multiplicity-and-half-span/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Many sparse rows, integer multiplicity and half-span entropy</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">通过截距与进位同时反求低三进位，得到多数行、日期中单行字重数的次指数界；总读取 O(K) 位，线性精度时有界个读数。普通前缀上将二次高度的取样跨度减半，且允许事后最低量级选带时推广至任意固定多项式高度。</p>
+<h2>Assumptions</h2><p class="plain">假设正整数快捷轨逃逸，实际自然重置窗的逐项估计及 n∼K=⌈lg H⌉。低精度慢增与线性精度、预给位号带与事后最低量级选带、字典可后选及取样日程辅助信息须区分。</p>
+<h2>Basis and argument</h2><p class="plain"># 多行稀疏读数的真实整数重数界
+
+设一条正整数快捷 Collatz 轨道逃逸。本文沿用三日稿定理 1的自然重置真窗。下面的重数界对实际日期计数。它不依赖真窗的旋转指数和或商的联合等分布。
+
+核心是把跨段截距和进位同时解开。截距给末值的三进低位，进位还给末商的三进低位。后者能把以往的末值门槛 $3^n$ 提高到约 $2^r3^{n+h}$，其中 $r$ 是重置位号，$n$ 是跨越的奇日数，$h$ 是每次读取的三元位数。很多行可以分别使用这一加强。即使 $h$ 任意缓慢地趋于无穷，经过稀疏抽取后每一行仍要单独承载几乎全部的日期信息，允许删去少数行和日期。这里的抽取规则和例外量词在下文给出。第 8 节进一步在普通前缀上按始日选择实际重置，二次高度时把能迫使近最大经验熵的取样跨度缩到原来的一半。
+
+## 1　真窗和两个结论
+
+记 $\alpha=\lg3,\ K=\lceil\lg H\rceil$。取 $Z\to\infty,\ Z^\gamma\le H\le Z^\Gamma$，其中 $0&lt;\gamma\le\Gamma$ 固定。取最后一次处于 $[1,Z]$ 的翌日为第 0 个奇输入日。该日必奇，因为值小于 $2Z$ 而下一日仍大于 $Z$。从此按奇日编号，真值 $X_i$、到下一奇日的间隔 $g_i$ 满足
+$$
+ 2^{g_i}X_{i+1}=3X_i+1,\qquad
+ \sum_{i&lt;H}g_i\le\alpha H+O(1).
+$$
+行位号 $r$ 取 $[a\lg Z,b\lg Z]$ 中的整数，$0&lt;a&lt;b&lt;\rho$，$\rho$ 是移动窗稿的倒数尾指数。也可取其中任意一个含 $J\asymp K$ 行的子集。令
+$$
+ X_i=M_{r,i}Q_{r,i}+R_{r,i},\qquad
+ M_{r,i}=2^{m_{r,i}},\quad 0\le R_{r,i}&lt;M_{r,i}.
+$$
+用相邻读数稿 §4的逐项输入
+$$
+ |m_{r,i}-\lfloor\lg X_i\rfloor+r|\le10,\qquad
+ d_{r,i}:=g_i+m_{r,i+1}-m_{r,i}\in\{1,2\},
+\quad \big|\sum_{q=i}^{i+l-1}d_{r,q}-\alpha l\big|\le2.
+ \tag{1}
+$$
+另有 $E_{r,i}=2^{d_{r,i}}Q_{r,i+1}-3Q_{r,i}\in[-3,2]$。这些逐项不等式及上面的总间隔界是唯一用到的轨道估计。假定
+$$
+ n\asymp K,\qquad \alpha n\ge\max_r r+12.
+$$
+合法始日取 $0\le i&lt;H-n$。以下 $\mathcal D_r$ 是任意预先给定的字典，每行独立选择，允许根据整条真轨道选字典。每行的每个字母都是单行读数 $R_{r,j}\bmod3^h$。记
+$$
+ W_r=2^{r-11}3^{n+h}.
+$$
+
+**定理 1　固定等距取样，任意慢增长的精度。** 令 $h\to\infty,\ h=o(K)$，取 $l=\lfloor\sqrt h\rfloor$。对始日 $i$，在相对位置 $0,l,2l,\ldots$ 和 $n$ 取样，末点只读一次，得单行字 $C_r(i)$。存在与字典无关的集合 $I$，漏掉 $o(H)$ 个始日。对每个 $i\in I$ 存在一个行集 $J_i$，漏掉 $o(J)$ 行，且对每个 $r$ 和每个给定的字 $z$，
+$$
+ \#\{i\in I:r\in J_i,\ X_{i+n}\le W_r,\ C_r(i)=z\}
+                         \le 2^{o(K)}.                              \tag{2}
+$$
+所有小量一致。甚至可将相等换为归一化 Hamming 距离至多任意给定的 $o(1)$。若精度固定取 $h=\lfloor\eta K\rfloor,\ \eta&gt;0$，仍用 $l=\lfloor\sqrt h\rfloor$，则在 $\sum_{q=i}^{i+n-1}g_q\le A K$ 的始日上可令 $J_i$ 为全体行，其中 $A$ 任意固定。
+
+**定理 2　总读数压到线性位数。** 令 $h\to\infty,\ h=o(K)$。在 $\sum_{q=i}^{i+n-1}g_q\le A K$ 的始日上，存在只依赖间隔字、所有行共用的取样日程，每行只用 $O_A(K/h)$ 个读数，共 $O_A(K)$ 比特，日程记录只需 $o(K)$ 比特。仍有 (2)，可计入同长度字的 $o(1)$ 比例错误。真窗内逐始日平均的取样比特数也是 $O(K)$。日程可作为辅助记录，不要求从稀疏读数本身求出它。
+
+若 $h=\lfloor\eta K\rfloor$，其中 $\eta&gt;0$ 固定，则在总间隔 $\le AK$ 时每行只用有界个读数，所有始日和行均无例外，(2) 的右边可换为 $K^{O_{A,\eta}(1)}$，此处取精确匹配。在这一档，每枚读数可以只占真实位长的任意小固定比例。若 $\alpha\eta&lt;(1-b)/\Gamma$，则 $3^h/M_{r,i}$ 甚至一致地幂次趋零。全文不需要读取完整的普通整数余数。
+
+定理 1 的慢增长版有初等证明。定理 2 用二维有理子空间定理取得密度零的坏行，线性精度时该工具能完全排除坏行。若 $X_i\le H^P$，总间隔上界 $AK$ 自动成立，取 $A&gt;P+\alpha n/K+1$ 即可，因为 $\lg X_{i+n}\ge0$，且这段 $\sum\lg(1+1/(3X_q))=o(1)$。
+
+## 2　一个同时给出高低位的等式
+
+固定始日和一行。对段 $[j,j+d)$，写 $G_t=\sum_{q=j}^{j+t-1}g_q,\ D_t=\sum_{q=j}^{j+t-1}d_{r,q}$，省略行下标。置
+$$
+ B=\sum_{t&lt;d}3^{d-1-t}2^{G_t},\qquad
+ F=\sum_{t&lt;d}3^{d-1-t}2^{D_t}E_{j+t}.
+$$
+相应的三条**普通整数**等式为
+$$
+ \begin{aligned}
+  2^{G_d}X_{j+d}&amp;=3^d X_j+B,\\
+  2^{D_d}Q_{j+d}&amp;=3^d Q_j+F,\\
+  2^{G_d}R_{j+d}-3^d R_j&amp;=B-2^{m_j}F .
+ \end{aligned}                                                       \tag{3}
+$$
+有 $0&lt;B\le 3^d2^{G_d},\ |F|\le 3\cdot4^d$。后一式用 $D_t\le2t$ 及几何和即可。这里使用了按需补读稿 §8的跨段截距。以下直接从同一行的两端点求两项，无须给第二行、进位参照或绝对高度的完整序列。
+
+若各段的 $G_d,D_d,B,F$ 都已给出，再附首日模数指数 $m_i$ 和首个三进读数，则可把两条仿射递推分别合成到 $i+n$。由第二条知 $Q_{i+n}\bmod3^n$。因 $Q_{i+n}&lt;2^{r+11}&lt;3^n$，末商准确已知。倒推即知 $Q_i$，于是
+$$
+ X_i\bmod3^h=(R_i+2^{m_i}Q_i)\bmod3^h.
+$$
+由第一条合成式知 $X_{i+n}\bmod3^{n+h}$，同时 $m_{i+n}=m_i+\sum (D_d-G_d)$ 已知。若 $X_{i+n}\le W_r$，则 $M_{i+n}\le3^{n+h}$，结合确切末商，落在长度至多 $3^{n+h}$ 的半开整数区间中，末值唯一。真轨道逃逸，两个不同始日的末值不可能相同。
+
+因此只需控制在给定读数字后重建以上参数所需的额外信息。若首枚读数损坏且 $h=o(K)$，直接补给它仍只需 $o(K)$ 比特。若 $h$ 为线性且采用定理 1 的容错版，首枚损坏时须另外处理，见第 4 节。
+
+## 3　坏指数的密度及绝对排除
+
+称整数 $m$ 在精度 $h$ 和预算 $s$ 下坏，若存在非零整数 $u,v$，满足
+$$
+   0&lt;|u|,|v|\le 2^s,\qquad 2^m u\equiv v\pmod{3^h}.               \tag{4}
+$$
+负指数按模逆理解。下文只用 $1\le s\le h/10$。若两端读数准确，给出 $m_j,G_d$ 后，(3) 最后一条在
+$$
+         3^d2^{G_d}\le2^{s-1},\qquad 3\cdot4^d\le2^{s-1}           \tag{5}
+$$
+且 $m_j$ 不坏时唯一确定普通整数 $B,F$。事实上两解之差满足 (4)，若任一差为零，另一差由大小比较也为零。
+
+**初等分离。** 两个坏指数差 $\Delta&gt;0$ 若不超过 $h/2$，消去各自的 (4) 得
+$$
+                   2^\Delta u_2 v_1\equiv u_1 v_2\pmod{3^h}.
+$$
+两边差的绝对值小于 $3^h$，故在整数内相等，从而 $\Delta\le2s$。在任一固定段首 $j$，由 (1) 可知坏行数
+$$
+                    O((1+K/h)(1+s)).                              \tag{6}
+$$
+这不要求各 $m_{r,j}$ 单调或互异。把长度 $O(K)$ 的指数带按 $h/2$ 分片，坏指数在每片内的直径至多 $2s$，对应行号只多出常数宽度。
+
+**定比分离。** 固定 $C&gt;1$。当 $h$ 充分大时，即使 $\Delta\le Ch$，仍必有 $\Delta\le2s+1$。证明套用中段稿 §1 所列的有理 $S$ 进子空间定理。否则取趋于无穷的反例，令
+$$
+             x=2^\Delta u_2v_1,\qquad y=u_1v_2 .
+$$
+在无穷处和 2 处取 $x,y$，在 3 处取 $x-y,y$。各处二型满秩，绝对值乘积至多
+$$
+             2^{4s}3^{-h}\le 2^{-(\alpha-.4)h}.
+$$
+高度至多 $2^{(C+.2)h}$，先约去公因子 $d$ 时乘积再除以 $(d|d|_2|d|_3)^2\ge1$。若本原向量高度有界，本来只需有限条直线。否则按该定理也落在有限条固定有理直线上。这里 $v_3(y)\le2s/\alpha$，故 $x/y\to1$ 在三进意义下成立，有限条直线最终只容许 $x=y$。这迫使 $\Delta\le2s$，矛盾。此证明对 $s$ 在整个指定范围内一致，没有把无界的原指数代入高度。
+
+当 $h=o(K)$ 时，用宽 $C h$ 的片替换 (6) 中的片，先令 $K$ 趋于无穷，再令 $C$ 趋于无穷，得每个段首均只有 $o(J)$ 行坏。特别是，此结论允许 $s=\lfloor h/10\rfloor$，原指数整体可以任意大。坏行可依段首改变。
+
+**线性精度的绝对排除。** 取 $h=\lfloor\eta K\rfloor$，若 $cK\le m\le C&#x27;K$，其中 $c,C&#x27;&gt;0$ 固定，且 $s\le\min(h/10,cK/2)$，则充分大时 (4) 无解。只需把上证的 $x,y$ 换成 $2^m u,v$，乘积上界变成 $2^{2s}3^{-h}$，最后的 $x=y$ 与 $m&gt;s$ 矛盾。在本文要数的低末值且总间隔不超过 $AK$ 的始日上，整个目标段所有指数均有这种上下界。下界用 $X_j&gt;Z$ 和 (1)，可取 $c=(1-b)/(2\Gamma)$。上界由 $X_j\le 2^{AK}X_{i+n}$ 与末值门槛得到。这一档不需要假定全窗峰值。
+
+## 4　固定网格上的每行计数
+
+先证明定理 1 的慢增长版。取 $s=\lfloor h^{3/4}\rfloor$，删去总间隔超过 $K h^{1/16}$ 的始日。按总间隔均值和并计重数，只删去 $O(Hh^{-1/16})$ 个。对每个保留始日，全部 $q=\lceil n/l\rceil$ 段中，每个段首坏行比例由 (6) 至多 $O(h^{-1/4})$。故可删去 $O(h^{-1/8}J)$ 行，使其余每行的坏段比例至多 $O(h^{-1/8})$。此外，标出 $G_d&gt;s/2$ 的段，比例至多 $O(h^{-3/16})$。其余段在 $h$ 充分大时满足 (5)。
+
+补给各段的 $G_d$、各段的 $D_d$ 和 $m_i$。总间隔最多 $K h^{1/16}$，全部总数的记录只需
+$$
+        \lg\binom{\lfloor K h^{1/16}\rfloor+q}{q}+O(q+\lg K)
+                      = O((K/\sqrt h)\lg h+\lg K)=o(K)
+$$
+比特。这里 (1) 使 $D_d$ 仅有常数种选择，$m_i=O(K h^{1/16})$ 由低末值及总间隔上界可知。各段首的实际 $m_j$ 已随之确定。
+
+在读数精确时，对标出的超长段和坏段，另补全部内部间隔及 $F$。这些段共含 $O(K h^{-1/8})$ 个间隔。若只要求匹配给定字 $z$ 到 $\delta=o(1)$ 的 Hamming 误差，再标出所有触及损坏点的段。标记本身只需 $O(q)$ 比特。为避免在 $\delta$ 衰减太慢时误把 $\delta\lg h$ 当作小量，容错时把前述总间隔截断因子 $h^{1/16}$ 改为
+$$
+             A_h=\min(h^{1/16},\delta^{-1/2}),
+$$
+其中对 $\delta=0$ 用第一项。此因子仍趋于无穷。令 $u$ 为全部待补间隔数，$u/K=O(h^{-1/8}+\delta)$。给出这些正间隔的费用至多 $\lg\binom{\lfloor K A_h\rfloor}{u}+O(\lg K)=o(K)$，因为
+$$
+        (u/K)\lg(eK A_h/u)\longrightarrow0
+$$
+（$u=0$ 时取零）。所有待补的 $F$ 由 (3) 的大小界共用 $O(u)$ 比特。对其他段按 (5) 唯一解出 $B,F$。按第 2 节，附加记录确定唯一真实末值，故每个给定字及行的始日重数至多 $2^{o(K)}$。这也证明了其余行集和始日集可在看到字典前选定。
+
+线性精度版以固定 $A$ 截断，用第 3 节绝对排除去掉全部坏段。仍取 $s=\lfloor h^{3/4}\rfloor$，其余论证不变。若首枚读数损坏，取相对位置 $t$ 的第一枚完好读数，必有 $t=o(K)$。由已经重建的全部段商递推倒推到此处，求得 $X_{i+t}\bmod3^h$。向后合成得到 $X_{i+n}\bmod3^{n-t+h}$，再补 $t$ 个三元位即可。此处完好读数的位置可以额外记录。
+
+## 5　只有线性总位数的日程
+
+取 $s=\lfloor h/10\rfloor$，线性精度时再与 $\lfloor cK/2\rfloor$ 取小。令 $L=\lfloor s/8\rfloor$。从左到右取总间隔不超过 $L$ 的最长非空段。若当前一项已超过 $L$，单列该项。如此分到末端。连续两段的总间隔之和必超过 $L$，所以段数不超过 $1+2\sum g/L$。只读这些段的所有边界。总间隔至多 $AK$ 时段数 $q=O_A(1+K/h)$，全窗平均同阶。每段的奇日长度 $d$ 及 $G_d$ 分别是总和为 $n$ 和至多 $AK$ 的正数表，连同 $D_d$ 及初始指数，辅助记录总数至多
+$$
+       2^{O_{A,\eta}(q\lg(2+K/q)+\lg K)} .
+$$
+慢增长版常数不需要 $\eta$。日程长度和相对位置在这些记录中已有，读数字本身不必标明时间。
+
+除超长单项外，$d\le G_d\le L$，故 (5) 成立。超长单项的 $B=1$，$G_1$ 已知，直接把 $F=E$ 记入常数位的附注。慢增长版对每个给定始日，在所有行与所有段的直积上，坏段比例为 $o(1)$。再按行平均，除 $o(J)$ 行外每行坏段数 $o(q)$。损坏的 $o(q+1)$ 个端点至多再影响两倍的段数。由于每段长度不超过 $L$ 或为 1，待补内部间隔合计 $o(K)$ 个，用上节的组合计数、固定 $A$ 即可。首读数若损坏另补 $h=o(K)$ 位。这样得到 (2)，若实际段数变化，可给出 $q$ 后在相同长度上比较。
+
+当 $h=\lfloor\eta K\rfloor$，总间隔 $\le AK$ 时只需常数段，排除坏指数后不需补任何非单项内部资料。辅助记录仅有 $O_{A,\eta}(\lg K)$ 比特。故每个单行字只对应至多多项式个可能末值。可用多项式位运算将其列出。枚举上述多项式个辅助记录后，解 (3) 中的最后一式只需寻求有界矩形内的二维格陪集点。设左侧的标准代表为 $y$，$P=3^h$，$U=2^{m_j}$，则需 $B=y+UF-Pz$。把同余写成普通整数的带界线性不等式组，即可用固定维整数规划。唯一性由 (4) 保证，对枚举到的错误辅助记录也可先检查 (4)，若存在坏关系就跳过该记录。这里使用通常的固定维整数规划算法仅说明计算代价，重数界不依赖该算法。
+
+## 6　字典大小直接变成高度倍率
+
+重数界可以保留超过门槛的末值，形成更强的排除条件。在两个定理各自的始日、行和容错范围内，对任一行和任一给定字 $z$ 都有
+$$
+  \boxed{\displaystyle
+   \sum_{\substack{i\in I,\ r\in J_i\\ C_r(i)\ \text{匹配}\ z}}
+       \min(1,W_r/X_{i+n})\le 2^{o(K)} .}                           \tag{7}
+$$
+定理 2 线性精度档右侧可取 $K^{O_{A,\eta}(1)}$。定理 2 慢增长档在此固定 $A$，$I$ 取总间隔不超过 $AK$ 的全部始日。
+
+证明只需考虑 $X_{i+n}\le W_r H^2$，其余至多贡献 $1/H$。前述辅助记录大小界及绝对排除所用指数范围仍成立，只需把上界常数加大。每个解码后的记录已给定末商 $Q_{i+n}$ 和末模数 $M=M_{r,i+n}$，故真实末值个数至多 $1+M/3^{n+h}$。对每个这样的末值，由 (1) 有
+$$
+        M/3^{n+h}\le X_{i+n}/W_r.
+$$
+因 $M$ 对同一记录固定，全部末值的权重之和至多 2。这里对不同始日只利用了末值互异，无须考虑正向映射的逆像重数。
+
+这有三个应用。
+
+* **稀疏字典强迫超过门槛的倍率。** 设 $|\mathcal D_r|\le H^\beta,\ 0\le\beta&lt;1$，取固定 $0&lt;\epsilon&lt;1-\beta$。对于每个 $r$，在 $r\in J_i$ 的保留始日中，匹配该行字典且
+$$
+              X_{i+n}\le W_r H^{1-\beta-\epsilon}                 \tag{8}
+$$
+  的日期至多 $H^{1-\epsilon+o(1)}$。对所有行求并仍是 $o(H)$。因此定理 1 慢增长档下，除共同的 $o(H)$ 个始日外，若某日有固定正比例的行各自匹配小字典，那么除其中 $o(J)$ 行外每个匹配行均迫使真末值严格超过 (8)。例如所有这些行位号都不低于 $r_*$，就得到同一日的实际下界 $X_{i+n}&gt;2^{r_*-11}3^{n+h}H^{1-\beta-\epsilon}$。给定峰值上界时，可据此排除大量重复读数字的情形。字典可用实际数据事后选取，结论对每次选取都有效，共同例外始日允许随整组字典而变。
+* **经验熵与平均对数高度互补。** 对任意一行，从任意 $m\ge1$ 个满足 $i\in I,\ r\in J_i$ 的日期均匀取 $i$，则
+$$
+ {\mathsf H}(C_r(i))
+   +\mathbb E\,\lg^+(X_{i+n}/W_r)\ \ge\ \lg m-o(K).                 \tag{9}
+$$
+  按精确字 $z$ 分组。若组大小为 $m_z$，由 (7) 和算术几何均值不等式，该组的平均正部至少 $\lg m_z-o(K)$。取各组平均即得 (9)。不要求各段平稳。这给出连续的高度折扣，尤其在字典只对一个子样本有效时不必先确定统一截断高度。
+* **多数行各自携带近乎全部日期信息。** 若所有合法末值均低于 $\min_r W_r$，对定理 1 慢增长档，除 $o(J)$ 行外的每行都有 $H-o(H)$ 个保留日期。各行在自己的这些日期上，单个字的最大经验概率至多 $2^{-K+o(K)}$。在全部日期均匀抽样时，这些行各自的 Shannon 熵仍为 $K-o(K)$，由条件熵下界即得。若另有逐段总间隔 $\le AK$，定理 2 的线性总位数日程同样适用，读数字本身可不附日程。联合熵至多 $\lg H$，故各行熵和超过联合熵 $(1-o(1))JK$ 比特。这种重复信息来自同一日期的真实种子，不能把各行提供的独立恢复机会相乘为独立样本数。
+
+若只要求一个最坏高度结论，可将 (9) 改写为
+$$
+  \max_i X_{i+n}\ \ge\ W_r\,m\,2^{-{\mathsf H}(C_r)-o(K)}
+$$
+在右侧的倍率指数 $\lg m-{\mathsf H}(C_r)-o(K)$ 为正时成立。高频出现的稀疏字并不自动存在。本文没有从商等分布推出稀疏字典，也没有由高度代价推出逃逸不可能。
+
+## 7　量词和边界
+
+1. 定理 1 的慢增长档是固定网格的纯读数检验，逐样本不需要给出间隔和日程。定理 2 的日程允许依赖实际日历，给出日程也计入辅助费用。它证明的是重数与编码，不宣称仅读常数枚任意预定位置的低精度余数就能唯一恢复所有日期。
+2. $I$ 对所有行共用，$J_i$ 可以依日期变化。用 $o(J)$ 行的预算可以使异常集中在某一指定行，因此上述计数没有给出每个指定行在几乎所有日期均成功的保证。定理 2 的线性精度档则不需要这个预算。该档子空间定理给出的首次适用规模没有在本文中有效化。
+3. 不同于把完整普通整数余数当起点直接迭代，(3) 的关键步骤需要同时控制截距和进位的可能碰撞。只还原间隔字也可由末值模 $3^n$ 得到重数界，却会丢失 $2^r3^h$ 的倍率。只知道商的边际分布则不能给出 (7) 中对任意字典的一致加权计数。
+
+
+## 8　普通前缀上把读数跨度缩到末值三进长度的一半
+
+以上只需要 (1) 在每个目标段内成立。若允许每个滑窗按同一规则选择自己的真实重置，可摆脱 $\rho$ 的窄位号带。这一节改用普通前缀的前 $H$ 个奇输入日，仍令 $K=\lceil\lg H\rceil$。不需要先定位最后退出日，也不需要幂次倒数尾估计。
+
+**定理 3。** 取固定 $p&gt;0$，任意 $h\to\infty,\ h=o(K)$，令
+$$
+ n=\lceil pK/\alpha\rceil,\qquad
+ w=\lceil\sqrt{Kh}\rceil,\qquad
+ \min(p,1)K-3w\le r\le\min(p,1)K-2w .
+$$
+在每个始日 $i$，把移动窗稿 §6的首次跨阈重置规则用在当日，即取首个 $s\le t_i$ 满足 $X_i/Y_{t_i}^{(s)}\ge2^r$，随后在该段内固定这个 $s$。若不存在则标出该始日。对每行每个始日，按定理 1 的固定网格读取。除了共同的 $o(H)$ 个始日，每个始日只需再排除 $o(w)$ 行，就有对每行每个字一致的
+$$
+ \sum_{\substack{i\ \text{保留},\ r\in J_i\\ C_r(i)\ \text{匹配}\ z}}
+      \min\big(1,H^{p+\min(p,1)}/X_{i+n}\big)\le 2^{o(K)}.             \tag{10}
+$$
+同样允许趋零比例的字母错误。若只看总间隔至多 $AK$ 的段，定理 2 的线性总比特数版本也成立。
+
+**证明。** 正整数互异使全前缀中 $X_j&lt;2^{K-w}$ 的日期至多 $2^{K-w}$ 个，覆盖它们的段至多 $(n+1)2^{K-w}=o(H)$ 个。对保留段，阈值远低于所有实际奇值。初始重置比值至多 $x_0$，当日重置比值正好是 $X_i$。相邻重置比值之比在 $[1/2,2]$ 内，因为在后一重置日参照初值从 $1/2$ 或 2 改为 1，继之以正斜率、非负截距的共同仿射更新。故首次跨阈时比值在 $[2^r,2^{r+1})$ 内。
+
+令 $C_t=Y_t^{(s)}/x_t$。偶日不变，奇日 $C_{t+1}-C_t=(1-C_t)/(3x_t+1)$。整个段连同末奇日的更新，$C$ 的相对变化至多 $O(K2^{-w})$。代入 $M_{r,j}=8\cdot2^{\lfloor\lg Y^{(s)}_{t_j+1}\rfloor}$，得 (1) 的指数带。再看取整前的 $t_j+\lg Y^{(s)}_{t_j+1}$，在相隔 $d$ 个奇日的两点间增加
+$$
+  d\alpha+\sum_{q=j+1}^{j+d}\lg(1+1/(3X_q))
+       +\lg(C_{t_{j+d}+1}/C_{t_j+1})=d\alpha+o(1).
+$$
+故 (1) 的时钟界也成立。进位界直接从 $E_j=3R_j/M_j+1/M_j-2^{d_j}R_{j+1}/M_{j+1}$ 得到。普通前缀总间隔为 $O(H)$，因每步奇更新有 $2^{g_j}X_{j+1}\le4X_j$，连乘即可。删去总间隔过长的段仍只损失 $o(H)$。
+
+每个固定始日的各段首，指数带总长现在为 $w+O(1)$。在 (6) 和定比分离后两处均可直接以 $w$ 替代带长 $K$，因为 $w/h\to\infty$。段内重置必须固定，段与段之间的跨窗比较只需实际末值互异，允许重置随始日变化。由 (7) 及 $W_r=H^{p+\min(p,1)+o(1)}$ 得 (10)。
+
+**二次高度的特例。** 取 $p=1$，只跨 $n=\lceil\log_3(2^K)\rceil$ 个奇日。若沿前缀有 $\max_{j&lt;H}X_j\le H^{2+o(1)}$，则除 $o(w)$ 行外，每一行在 $H-o(H)$ 个始日上，任一个稀疏读数字的最大经验概率至多 $H^{-1+o(1)}$。这个跨度是按二次上界仅靠末值模 $3^n$ 所需跨度的一半。反向地，若某正比例的始日均有正比例的行落在各自任意 $H^\beta$ 个模板中，$\beta&lt;1$，则对每个固定 $\epsilon&gt;0$，除 $o(H)$ 个这样的日期外均有
+$$
+                         X_{i+n}&gt;H^{3-\beta-\epsilon}.
+$$
+这个下界不预设二次或其他多项式峰值。模板和行可以事后选择，稀疏日期网格与行位号带事先固定。结论用的是随始日重新选择的实参照，重置可在不同滑窗间改变。对于 $1\le P\le2$ 的峰值上界 $H^{P+o(1)}$，取 $p=P/2$ 同样得到半长跨度。对 $P&gt;2$ 则可取 $p=P-1$。
+
+
+### 8.1　允许用段内最小值选带时，任意多项式高度都可减半
+
+还可把 (10) 的 $p+\min(p,1)$ 一致替换为 $2p$。对于 $p&gt;1$，此时需改用以下选带规则。令
+$$
+    L_i=\min\big(\lfloor pK\rfloor,\ \min_{i\le j\le i+n}
+                           \lfloor\lg X_j\rfloor\big),\qquad
+    r_i(v)=L_i-v,\qquad 2w\le v\le3w.
+$$
+以相对位号 $v$ 标记各行，字典按 $v$ 给出。此为事后取样规则，依赖段内最低量级，不能当作事先固定的位号。仍在始日按该位号选择首次跨阈重置。删去前述含 $X_j&lt;2^{K-w}$ 的段后，$L_i\gg K$，且每段起点至终点所有实际奇值都至少为 $2^{r_i(v)+2w}$。重置变动、时钟和坏指数的计数完全照旧。把 $L_i$ 作为辅助记录只需 $O(\lg K)$ 比特。
+
+对给定 $v$ 的每一份解码记录，若 $L_i=\lfloor pK\rfloor$，旧重数证明中的 $W_{r_i(v)}$ 已有 $H^{2p+o(1)}$。否则存在 $j$ 满足 $X_j&lt;2^{L_i+1}$。逐步用 $X_{q+1}\le2X_q$ 得
+$$
+ X_{i+n}&lt;2^{L_i+1+n},\qquad
+ M_{r_i(v),i+n}\le2^{n+v+11}&lt;3^{n+h}
+$$
+（最后一步用 $v=o(K)$ 及 $\alpha&gt;1$）。故第二类每份记录直接确定唯一末值。两种情形合并得到
+$$
+ \sum_{\substack{i\ \text{保留},\ v\in J_i\\ C_v(i)\ \text{匹配}\ z}}
+      \min(1,H^{2p}/X_{i+n})\le2^{o(K)}.                              \tag{11}
+$$
+因此对任意固定 $P&gt;0$，若峰值受 $H^{P+o(1)}$ 控制，取 $p=P/2$ 就在半长跨度上得到多数行各自 $K-o(K)$ 比特的经验熵。反过来，正比例的日期上正比例的这些相对位号各自命中 $H^\beta$ 个固定模板，将迫使这些日期除 $o(H)$ 个外都满足 $X_{i+n}&gt;H^{2p+1-\beta-\epsilon}$，其中 $\beta&lt;1,\ \epsilon&gt;0$ 固定。
+
+这一改动也能用多个预先固定的位号带来表达。枚举 $\lfloor pK\rfloor+1$ 种 $L_i$，保留符合该最小量级的样本，再把各带的重数相加，代价仅为多项式因子。只有正确带享有本节保证，不能推论任一固定错误带也有 (11)。</p>
+<h2>Limitations</h2><p class="plain">定理 1 的慢增稀疏版可初等处理，定理 2 及线性精度的绝对排除使用二维 S 进子空间定理。结论针对真实整数重数，不依赖联合等分布，也未排除逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · inverse-problem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-remainder-frequency-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-remainder-frequency-windows/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f90a18d5223545f5dbfe79c3aa28373743ae2a69cc9d854e603f18d7a3bcb40d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

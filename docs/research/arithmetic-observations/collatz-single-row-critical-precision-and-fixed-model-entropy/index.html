@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical precision for single-row recovery and fixed-model entropy loss · Esythium</title>
+<meta name="description" content="Current 对每个固定平稳理想核，补齐临界 n/3^h=O(1) 的单列恢复：确定性多项式算法以趋一概率恢复全部 n 个正整数间隔；有限层熵亏损改善为 o(h3^{-h})。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-single-row-critical-precision-and-fixed-model-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Critical precision for single-row recovery and fixed-model entropy loss</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对每个固定平稳理想核，补齐临界 n/3^h=O(1) 的单列恢复：确定性多项式算法以趋一概率恢复全部 n 个正整数间隔；有限层熵亏损改善为 o(h3^{-h})。</p>
+<h2>Assumptions</h2><p class="plain">先取共同晚重置极限律；有限平均间隔及正文的 Haar、实小数和三进核性质。对每个固定模型，非跨模型一致速度。</p>
+<h2>Basis and argument</h2><p class="plain"># 单列恢复的临界精度与真窗中的按需补读
+
+独立复核 前件研究记录 第 1–6 节。记 $\alpha=\lg3$，奇日间隔 $g_i\ge1$，奇值 $X_i$ 满足 $2^{g_i}X_{i+1}=3X_i+1$。对一行写 $R_i=X_i-M_iQ_i$。以下把固定的晚重置极限律和同时移动的真实整数窗分开。
+
+## 1　新增结论
+
+1. **单行极限律的临界情形可以补齐。** 对每个固定的平稳理想核模型，只需原稿的有限平均间隔等假设，若 $n\to\infty$ 且 $n/3^h=O(1)$，一列 $n+1$ 日模 $3^h$ 的读数足以按一个与模型无关的确定性算法，以趋于 1 的概率恢复全部 $n$ 个正整数间隔。算法相对于输入长度为多项式时间。结合原稿 §3.1 的单一反模型，$n/3^h$ 有界正好是对**每个固定模型**有效的范围。收敛速度不对所有模型一致。
+2. 同一固定极限律中，原稿 §3.2 的有限层熵亏损可改成 $o(h3^{-h})$。这和随 $h$ 改换模型的同阶下界相容。
+3. **直接真窗可减少第二行的读数。** 对原稿 §4 的实际自然重置窗，先读固定主行的 $n+1$ 个模 $3^h$ 读数，$n=\lceil K^A\rceil,\ K=\lceil\lg H\rceil,\ A\ge1$ 固定，$h=O_A(\lg K)$。再从任意足距副行按需取少量读数，整个算法只读这 $n+1$ 个日期。除 $O_A(H/K^A)$ 个始日外，每一对足距主副行都能恢复整字。主行和始日等权平均，副行只需 $O_A(1+n\lg K/K)$ 个读数，副行选择在允许范围内可以变化。给定末值 $\le H^P$，取 $n=\lceil P\log_3 H\rceil$ 即可准确恢复整段真整数，平均只需 $O_P(\lg K)$ 个副行读数。
+4. 若整窗奇值 $\le H^P$，可以事先在每一行的每一日只用两个相邻读数列出局部候选。除共用的稀少例外日外，足距两行中至少一行只列出唯一的真间隔。此时不需先求参照，副行只在主行当日显式报出多个候选时才读。
+5. **两行也可同时少读日期。** 第 8 节在 $n\asymp K$ 时只读 $O(K/\lg K)$ 枚余数，平均合计 $O(K)$ 个三元位。对某些端点需要提高精度。无需假定任何普通高度上界即可还原间隔，精确量词见第 8 节。
+6. **若允许第一枚给出完整余数，同一行的两次读取就能确定普通真整数。** 对真窗首日，没有日期例外且无需任何后续高度上界，两枚模三幂读数的总二进位数可取至多 $\lg Z+13$。对一般起点仅给该日真值上界 $W$，总位数 $\lg W+O_A(\lg K)$ 也足以在所有行共用的少量例外外确定真值，见第 9 节。
+7. 原稿第 1–6 节主要推导通过独审，见第 10 节。高精度、低精度和先取极限的结论有不同量词。本文没有由可恢复性推出正整数逃逸不可能。
+
+## 2　临界恢复所用的核
+
+第 2–6 节全在同一个固定的双向平稳模型中。基准含 $g_i$、$M_i\in\mathbb Z_3^\times$、$\theta_i\in[0,1)$。假定 $b=\mathbb E g_0&lt;\infty$，以及
+$$
+ \theta_{i+1}=\{\theta_i+\alpha\},\qquad d_i=\lfloor\theta_i+\alpha\rfloor,\qquad
+ M_{i+1}=2^{d_i-g_i}M_i.
+$$
+令 $z_i=2^{\theta_i}$，则 $2^{d_i}z_{i+1}=3z_i$。实小数 $U_i\in[0,1]$，进位 $E_i\in\mathcal E=\{-3,-2,-1,0,1,2\}$，三进读数 $R_i$ 满足
+$$
+ 2^{d_i} U_{i+1}=3U_i-E_i,\qquad
+ 2^{g_i} R_{i+1}=1+3R_i-M_iE_i. \tag{1}
+$$
+$E_i=-3$ 必有 $d_i=2$，核中零概率的端点可去掉。候选也将显式要求这条限制。沿用原稿理想核的三项性质。
+
+* 给定整个基准和从位置 $i$ 开始的所有未来进位，含 $E_i$，$R_i$ 是 Haar 均匀。有限个未来进位的结论由单调类即可延至全部未来。
+* 实小数向未来几乎必然同时趋近 0 和 1。标记 $E_j=-3$ 的未来位置的 $\theta_j$ 在 $[2-\alpha,1]$ 上稠密。
+* 给定基准后，$R_j\bmod3^j$ 对每个 $j\ge1$ 均匀。更具体地，前 $j$ 步从任意初始三进数出发使用实际的 $E_0,\ldots,E_{j-1}$，都给出同一个 $R_j\bmod3^j$。
+
+第二点可从原小数核直接验证。给定 $U_i$ 与基准，$k$ 步后的实小数在 $2^{D}$ 个等距点上均匀，其中 $D=\sum_{j=i}^{i+k-1} d_j$。这是连续引入均匀的 $J_j$ 所致，因乘 3 在相应的二幂模数上可逆。该格落在固定区间内的概率与区间长度之差至多 $2/2^D$。在任一指定的 $d_i=2$ 内角弧中，取无限多个相隔足够远的日期，每次小数落在 $(0,1/3)$ 且 $J_i=3$ 的条件概率有固定正下界，故几乎必然无限次出现 $E_i=-3$。同法处理接近 0 与 1，再取可数多个弧。第三点由第一点及式 (1) 得到。这里不要求 $M_i$ 的边际没有原子，也不要求它与时钟或间隔独立。
+
+先给出一个特例以说明临界困难。若 $M_0$ 几乎必然不是有理数，未来有界的错误间隔候选将由第 4 节的截距等式直接否定。一般模型允许 $M_0$ 有理，处理这种情况需要下面的实小数引理。
+
+## 3　有理初值的过去实小数至多一个
+
+对固定基准，取有理单位 $M_0=m\in\mathbb Q\cap\mathbb Z_3^\times$。沿该行的各 $M_j$ 都是 $m$ 乘二幂，在本节既作三进数也作实有理数。令 $Y_j=R_j/M_j$。它满足
+$$
+ 2^{d_j}Y_{j+1}=3Y_j+M_j^{-1}-E_j. \tag{2}
+$$
+若 $Y_0=y\in\mathbb Q\cap\mathbb Z_3$，则每个倒推值 $Y_j$ 亦有理，且要求它在 $\mathbb Z_3$ 中。
+
+**引理。** 对几乎每个基准，任取上述有理 $m,y$ 以及任一使式 (2) 对 $j&lt;0$ 可倒推的进位串，都至多有一个 $U_0$ 使式 (1) 的实数递推对全部过去保持在 $[0,1]$。此结论允许这串过去进位本身在实际模型中概率为零。
+
+**证明。** 若有两个可行实值，线性递推使两者之间的闭区间全部可行。取正长有理端点闭区间 $I$，长度 $\delta$，中点 $x$。固定 $m,y,I$，考察在当前日 $M=m$ 且存在某串过去进位使 $Y=y$ 与整个 $I$ 都可倒推的基准事件。它可测，因为在每个有限长度检验有限个进位串，再用有限分支树的紧性。只须证明该事件概率为零。
+
+否则由平稳复现，可取一条基准使该事件在无限多个非负时刻 $r$ 成立。对每次复现选一条相应的负向行，记为 $Y_{j;r},U_{j;r},E_{j;r}$，其中 $j\le r$，从 $Y_{r;r}=y,\ U_{r;r}=x$ 开始。由区间的整个可行性以及变化倍率 $z_j/z_r\in[1/2,2]$，有
+$$
+              \delta/4\le U_{j;r}\le 1-\delta/4.                 \tag{3}
+$$
+把式 (1) 的实数式减去式 (2) 后除以相位倍率，得到
+$$
+ \frac{U_{j;r}-Y_{j;r}}{z_j}=h_r+\sum_{t=j}^{-1}\frac{1}{3M_t z_t},
+ \qquad
+ h_r=\frac{x-y}{z_r}+\sum_{t=0}^{r-1}\frac{1}{3M_t z_t}
+ \qquad(j\le0).                                                   \tag{4}
+$$
+所有 $M_t$ 同号，在复现点等于 $m$，故 $|h_r|\to\infty$。
+
+$Y_{0;r}$ 约分后分母的奇部都整除某个固定奇数 $b_0$。可取 $y$ 和 $1/m$ 分母奇部的最小公倍数。确实每次倒推时只用这些分母、二幂和除以 3，最后一项由于各 $Y_{j;r}$ 都为三进整数，不会增加约分后的分母。故有无限多个 $r$ 使 $Y_{0;r}$ 两两之差属于 $\mathbb Z[1/2]$。这是因为 $(b_0^{-1}\mathbb Z[1/2])/\mathbb Z[1/2]$ 有限。对这批 $r$ 中的任意有限组，向过去退到充分远后，所有 $Y_{j;r}$ 两两之差都是整数。逐步相减式 (2)，分母里的 2 每步至少消掉一个，除以 3 仍由三进整性消去。
+
+现在由式 (3)–(4)，对所有充分负的 $j$，这有限组点 $z_j h_r\bmod1$ 能放入同一条长度 $1-\delta/2$ 的闭弧。因为减掉的平移对整组相同。$\theta_j$ 向过去稠密，该可放入闭弧的条件是闭的，故对每个 $z\in[1,2]$，这组 $z h_r\bmod1$ 都应满足同样条件。这对任意有限组均成立，和 $|h_r|\to\infty$ 矛盾。具体地，先取足够细的有限等距网格，要求所选点依次各落到一个网格点的很小开邻域，使最大空弧严格小于 $\delta/2$。从 $z\in(1,2)$ 开始，每次取下一个 $|h_r|$ 足够大，则当前非空开区间在乘 $h_r$ 模 1 后覆盖全圆，可缩入一个非空子开区间满足新要求。只需有限步。
+
+最后对可数的 $m,y,I$ 取并即得引理。证明只用了基准的平稳性和无理相位。特别地，它没有把选中罕见事件之后的过去小数当作独立均匀。
+
+
+## 4　排除在指定日首次分叉的极限对
+
+记
+$$
+             L=\sum_{j\ge0}\frac{g_j}{(1+j)^2},\qquad
+             \mathbb E L=b\sum_{j\ge0}(1+j)^{-2}&lt;\infty.           \tag{5}
+$$
+给定真实基准和真实的未来进位 $E_{\ge0}$。考虑两条都满足式 (1) 的双向行，三进读数 $R$ 完全相同。第一条取给定基准和未来进位，**过去**进位可以重新任取。第二条也用同一时钟，要求
+$$
+ M&#x27;_0=M_0,\qquad g&#x27;_j=g_j\ (j&lt;0),\qquad
+ g&#x27;_0\ne g_0,\qquad 1\le g&#x27;_j\le L(1+j)^2\ (j\ge0).
+ \tag{6}
+$$
+两行的实小数都须留在 $[0,1]$。两条行都可以自由选择符合要求的 $R_0$，但二者的选择必须一致。
+
+**命题。** 上述给定资料几乎必然不允许这样的两行。
+
+### 4.1　向未来只能剩有限处分歧
+
+先限制 $L\le C$，其中 $C$ 为任一正整数。若第 $j$ 日再有分歧，写 $\Delta=g&#x27;_j-g_j$，$M&#x27;_j/M_j=2^q$。则 $0&lt;|\Delta|\le C(j+1)^2$，$|q|\ll C(j+1)^3$，由式 (1) 得
+$$
+ (1-2^\Delta)(1+3R_j)
+      =M_j(2^q E&#x27;_j-2^\Delta E_j).                                \tag{7}
+$$
+$j\ge1$ 时，即使 $R_0$ 是事后选择的，$R_j\bmod3^j$ 也由真实基准和未来进位唯一决定，给定基准后均匀。固定 $q,\Delta,E_j,E&#x27;_j$，将式 (7) 降到模 $3^j$ 后，命中概率至多
+$$
+  3^{1+v_3(1-2^\Delta)-j}\ll C(j+1)^2\,3^{-j}.
+$$
+这里先枚举全部可能的进位，不在给定进位后再声称 $R_j$ 均匀。所有可能条件的并至多 $O_C((j+1)^7 3^{-j})$，可求和。故几乎处处存在一个有限位置，此后即使换选候选行也不再有分歧。再对 $C$ 取可数并。
+
+两行的间隔最终相同。取其后的一处真实 $E_j=-3$。共同的 $1+3R_j-2^{g_j}R_{j+1}$ 恰有 3 赋值 1，故 $E&#x27;_j$ 也为 $-3$，进而 $M&#x27;_j=M_j$。同一时钟和同一间隔给出尾部模数相同，因而进位相同。真实未来进位能实现一条同时趋近 0 与 1 的小数轨。任意两条实现此尾部进位的小数之差是常数乘 $z_j$，故在 $[0,1]$ 内尾部实现唯一，即 $U&#x27;_j=U_j$。这里第一行所选 $R_0$ 可能不是真实初值，但真实未来的实小数仍是这一进位串的一个实现。
+
+### 4.2　有限处分歧会强制一个有理初值
+
+取足够大的 $k$，使第 $k$ 日 $M&#x27;_k=M_k$ 且 $U&#x27;_k=U_k$。令 $G_j=\sum_{0\le t&lt;j}g_t$，$D_j=\sum_{0\le t&lt;j}d_t$，加撇表示第二条行。由 $M&#x27;_0=M_0$ 和 $M&#x27;_k=M_k$ 得 $G&#x27;_k=G_k$，因有理二幂在三进单位群中彼此不同。写
+$$
+ P=\sum_{j=0}^{k-1}3^{k-1-j}2^{G_j},\qquad
+ T=\sum_{j=0}^{k-1}3^{k-1-j}2^{D_j}E_j .
+$$
+逐步展开式 (1)，得
+$$
+ 2^{G_k}R_k=3^kR_0+P-M_0T,\qquad
+ 2^{D_k}U_k=3^k U_0-T.
+$$
+$P&#x27;\ne P$。否则取 $G_j\ne G&#x27;_j$ 的第一个位置，其两项之差的 2 赋值为 $\min(G_j,G&#x27;_j)$，严格低于以后各项的 2 赋值，不可能相消。这样的位置必存在，因为 $g&#x27;_0\ne g_0$ 但总和相同。于是
+$$
+ 0\ne P&#x27;-P=M_0(T&#x27;-T),\qquad 3^k(U&#x27;_0-U_0)=T&#x27;-T\ne0.              \tag{8}
+$$
+第一式使 $M_0$ 是有理单位。第 0 日式 (7) 中 $q=0$ 且 $\Delta\ne0$，故 $R_0$ 及 $Y_0=R_0/M_0$ 都有理。对负时刻，两个间隔串、时钟和模数完全相同，读数也相同，因而过去进位完全相同。第 3 节引理与式 (8) 第二式矛盾。命题得证。
+
+### 4.3　有限检验的坏集
+
+对整数 $p\ge2$，用 $\mathcal B_p$ 表示下述事件。只给**基准和从 0 起的未来进位**，存在满足第 4 节要求的两条有限行，按以下方式放宽。
+
+* 在 $-p\le j\le p$ 检验递推，保留右端第 $p+1$ 日的端值。三进等式只取模 $3^p$，实小数等式仍精确，两列小数都在 $[0,1]$。
+* 共同的 $R$ 字任取，第一条行的过去进位任取。第二条行的过去间隔和整个局部时钟与第一条相同，$M&#x27;_0=M_0\bmod3^p$，第 0 日间隔不同。未来候选满足式 (6) 的逐格上界，进位取自 $\mathcal E$。
+
+这些事件可测且随 $p$ 递减。若全部成立，逐格用有限字母、三进紧性和实闭区间紧性取对角极限，就得到被命题排除的两行。故
+$$
+             \mathbb E[L\mathbf1_{\mathcal B_p}]\longrightarrow0 .
+ \tag{9}
+$$
+它保留了即使错误候选有权重选过去和 $R_0$ 也无法长期通过的结论。因而在下一节中仍可把真实的 $R_0$ 按 Haar 分布计一次，而不与上述稀有事件混淆。
+
+## 5　临界长度的单列确定算法
+
+给定 $n+1$ 个读数和精度 $h$，假设 $n\to\infty$，$n/3^h$ 有界。先把精度向下截至 $\min(h,\lceil\log_3 n\rceil)$，仍记 $h$。这样 $3^h\le3n$ 且 $n/3^h$ 仍有界。下面只处理充分大的 $n$。
+
+### 5.1　前缀和局部试探
+
+先按原稿 §2 用开头 $\lfloor h^2\rfloor$ 个间隔对应的读数确定该前缀。这一步的失败概率为 $o(1)$，因为 $h^2/3^h\to0$。其后由左至右处理每一位置 $i$。置 $w=B=\lfloor h^{1/3}\rfloor$，$v=\min(w,n-1-i)$。枚举从 $i$ 开始的候选正间隔 $a_0,\ldots,a_v$，条件为
+$$
+              \sum_{j=0}^{v}\frac{a_j}{(1+j)^2}\le B.             \tag{10}
+$$
+拼接已恢复的全部前缀，要求从第 0 日至 $i+v$ 通过如下检验。
+
+1. 枚举所有可能的无理旋转时钟字，和首日模数单位模 $3^h$。用间隔递推模数。逐日由实际读数检查式 (1) 的三进同余，并读出唯一可能的 $E\in\mathcal E$。要求 $E=-3$ 只在 $d=2$ 出现。
+2. 对同一串 $E$ 检查实数递推是否有一个 $U_0\in[0,1]$ 使每一步都在 $[0,1]$ 中。各步对 $U_0$ 的要求是闭区间，可用有理算术精确求交。
+
+若有候选，取式 (10) 左端最小的一组，平手按字典序，输出首个间隔。若无，退到只检验当前一步与前缀的相容性，取最小正间隔，检查至 $2\cdot3^{h-1}$ 即足够，因为同余对间隔以此为周期且当前实递推只用 $E,d$。若此前已算错导致无解，可任意报告失败。
+
+在首次算错的位置，令 $L_i$ 为式 (5) 从该日起算的值。必有
+$$
+                            a_0\le L_i.                          \tag{11}
+$$
+真实局部代价不超预算时，真串参与极小化。真实代价超预算时，任何通过预算的候选也满足此界。退到单步时首错之前的真实前缀仍在，故 $a_0\le g_i$。此外只要 $L_i\le B$ 且剩余长度足够，整个选中字满足 $a_j\le L_i(1+j)^2$，不会退回单步。
+
+算法不需要知道模型。每步枚举的局部字数至多 $(B(w+1)^2)^{w+1}=n^{o(1)}$。时钟长度 $n$ 至多由 $n+1$ 个角片决定，次序可用 $2^u$ 和 $3^v$ 的整数比较确定。模数单位个数 $O(n)$。对给定参数，进位由同余唯一确定，实区间端点的位长为 $O(n)$，故整体是多项式时间。
+
+
+### 5.2　带未来代价的单步误差
+
+写 $D_i(a)=1+3R_i-2^aR_{i+1}$。若真实前缀和候选前缀有一处共同的 $E_j=-3$，则 $M&#x27;_j\equiv M_j\bmod3^{h-1}$。从 $j$ 到 $i$ 的时钟总和至多相差 1，间隔总和相同，故
+$$
+                    M&#x27;_i\equiv2^rM_i\bmod3^{h-1},\qquad |r|\le1.
+$$
+在首错位置，令 $\Delta=a_0-g_i\ne0$。式 (1) 给出
+$$
+ (1-2^\Delta)(1+3R_i)
+       \equiv M_i(c-2^\Delta E_i)\pmod {3^{h-1}},
+ \qquad c\in\{2^r e: |r|\le1,\ e\in\mathcal E\}.                \tag{12}
+$$
+按式 (11) 有 $|\Delta|\le L_i$。给定基准和未来进位，存在任何这种 $\Delta,c$ 的条件概率至多
+$$
+                     C L_i3^{-h}                               \tag{13}
+$$
+其中 $C$ 是绝对常数，允许右侧超过 1。它是原稿首错估计的双向差值版本。令 $v=v_3(1-2^\Delta)$，有 $3^v\le3|\Delta|$。$v\ge h-1$ 可直接用 1。固定 $v_0$ 大于所有非零 $c-E_i$ 的 3 赋值。若 $v&lt;v_0$，单项概率至多 $3^{2+v-h}$，对 $O(L_i)$ 个整数差求和。若 $v_0\le v&lt;h-1$，必有 $c=E_i$，故只需
+$$
+ 1+3R_i\equiv M_i E_i\pmod{3^{h-1-v}} .
+$$
+这些事件嵌套，取最大的 $v$ 一次即足够。式 (13) 没有额外的 $h$ 因子，也没有对选出的前缀参照作概率条件化。
+
+### 5.3　总失败概率趋于零
+
+固定 $p\ge2$ 和很小的 $\delta&gt;0$。以概率趋于 1，前缀已正确恢复，且有以下两项性质。
+
+* 所有通过前缀检验的候选时钟起始角都与真实起始角相距小于 $\delta$，距离取圆周距离。
+* 前缀内有一处 $E_j=-3$ 且 $\theta_j\in(0.6,0.8)$。
+
+这是因为当间隔相同，$v_3(D_j(g_j))=1$ 恰好标出 $E_j=-3$，同样标出候选的 $E&#x27;_j=-3$。每个标记都必须落在 $d=2$ 的闭弧。真实标记在这条弧上稠密，只有零平移能把整条弧送入自己。由紧性，所有保留前缀标记的平移最终都在给定的 $\delta$ 邻域内。第二项也由标记稠密得到。
+
+考察这些前缀条件下的首错 $i$。若 $L_i\le B$，离末端至少 $p+1$ 个间隔，且所有 $|t|\le p+1$ 都有 $\theta_{i+t}$ 距 0 不小于 $2\delta$，则候选和真实在局部 $[-p,p]$ 的时钟相同。从上述内部标记 $j$ 到 $i$ 的时钟总和也相同，因为首尾相位都没越过取整分界。故 $M&#x27;_i\equiv M_i\bmod3^{h-1}$。在 $w\ge p,\ h-1\ge p$ 时，候选提供了以 $i$ 为原点的 $\mathcal B_p$ 见证。
+
+令 $C_{p,\delta}$ 是 $|t|\le p+1$ 内有 $\theta_t$ 距 0 小于 $2\delta$ 的基准事件。首错还必须通过式 (12)。把式 (13) 在基准和从当前日起的未来进位上积分，对所有位置求和，失败率至多
+$$
+ o(1)+C n3^{-h}\mathbb E\big[L(\mathbf1_{\mathcal B_p}
+    +\mathbf1_{C_{p,\delta}}+\mathbf1_{\{L&gt;B\}})\big]
+    +C(p+1)3^{-h}\mathbb EL.                                    \tag{14}
+$$
+$C$ 可取独立于 $p,\delta$。这里仅把前缀正确且有足够标记的事件用于推出必要条件，随后放弃对该前缀事件的限制。$\mathcal B_p$ 不含真实过去进位，不含真实的 $R_0$，故仍能与式 (13) 相乘。
+
+先让 $n\to\infty$，再送 $\delta\downarrow0$，最后送 $p\to\infty$。无理相位边际无原子，$L$ 可积，式 (9) 适用，故式 (14) 趋零。这补齐原稿 §3.1 留下的临界情形。若 $n/3^h$ 无界，原稿构造固定的重尾独立间隔模型使任何算法沿某子列成功率趋零，见第 8 节的核对。这里没有声称每个固定模型都需要对数精度，例如某些确定间隔模型本身更易识别。
+
+## 6　固定模型的有限层熵损失
+
+设 $\mathfrak h_h=h(R\bmod3^h)$，仍指先取晚重置极限的模型律。原稿 §3.2 已有 $h(R\bmod3^h,g)=\alpha+h(g)$。现在固定 $h$ 再用任意长块计算条件熵，另送块首 $M_0\bmod3^h$ 和整个时钟字，费用 $O(h+\lg n)$。由左至右按链式法则展开，在每一项的条件中前面真实间隔已给定，故所需过去与当前模数都已知。
+
+使用第 5.1 节的局部算法，直接代入给定的模数和时钟。内区距两端各超过 $w+1$ 的每一项，出错时必满足式 (12)，且 $r=0$。若 $L_i\le B$，还需 $\mathcal B_w$ 在当前日成立。所以每格误差至多
+$$
+ \eta_h\le C3^{-h}\mathbb E[L(\mathbf1_{\mathcal B_w}
+                 +\mathbf1_{\{L&gt;B\}})]=o(3^{-h}).
+$$
+每次猜错再给真实间隔，几何参考律给费用至多 $H_{\rm bin}(\eta_h)+\eta_h\Gamma(b/\eta_h)$，其中 $\Gamma(x)=(1+x)\lg(1+x)-x\lg x$，可用实际误差率再取小误差区间上界。边界处用有限的单格熵，固定 $h$ 后除块长消失。故
+$$
+       0\le\alpha+h(g)-\mathfrak h_h=o(h3^{-h}).                   \tag{15}
+$$
+原稿的同阶最坏例对每个 $h$ 另选几何分布，故不能把此处的小量改成对所有模型一致。第 2–6 节的结论都只在固定的理想核律中得到，不能将本节的 Haar 条件替换成真实整数窗内给定全部标签后的均匀性。</p>
+<h2>Limitations</h2><p class="plain">临界范围及固定反模型属于理想核模型类；真实同步移动窗另有假设。后半篇的真窗证明见关联补记。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · inverse-problem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-mod9-information-and-continuous-ratio-hits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-mod9-information-and-continuous-ratio-hits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-remainder-frequency-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-moving-remainder-frequency-windows/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-real-window-demand-driven-and-sparse-row-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-day-mod-nine-frequency/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-day-inversion-precision/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-day-inversion-precision/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-pair-ternary-inversion-and-moving-window-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7b7a608914c9d2dd23d349da4a3f53b22271ff7b1273e78184e09486fc1ab345</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

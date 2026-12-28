@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiple prime factors and three-frequency products for AAB blocks · Esythium</title>
+<meta name="description" content="Current 由第三相位得普通差列真周期长度界、三个普通频率与扭曲谱乘积计费；排除全部奇块长 M=p²q₀、p^a q₀（p&gt;q₀）、pq₀、3^a q₀，以及满足指定间距条件的其他奇块长。附有限商枚举程序。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-multiple-prime-factors-and-three-frequency-products/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Multiple prime factors and three-frequency products for AAB blocks</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">由第三相位得普通差列真周期长度界、三个普通频率与扭曲谱乘积计费；排除全部奇块长 M=p²q₀、p^a q₀（p&gt;q₀）、pq₀、3^a q₀，以及满足指定间距条件的其他奇块长。附有限商枚举程序。</p>
+<h2>Assumptions</h2><p class="plain">不同 A,B 同长度 M 同正奇重 w，3^w&lt;2^M，字型 AAB；因子、整除、真周期及其他分支条件按各节。</p>
+<h2>Basis and argument</h2><p class="plain"># AAB 的同长度因子、普通谱乘积及两素数间隔
+
+沿用三块稿的 $A,B,M,w,S=2A+B,\varepsilon=B-A,Q_1,Q_+,q$ 及 $\alpha=\lg3$。两块不同，重都为 $w&gt;0$，$3^w&lt;2^M$。本稿先复核结式筛选稿新增部分，再给一组不用穷举块对的必要条件。讨论限于 $AAB$。
+
+**可直接使用的结论。**
+
+* 若 $\varepsilon$ 有长度 $n\mid M$ 的真周期，则 $q&lt;3^n$。任意奇数块长只要差列有真周期，就有 $\lg Q_1&gt;(1/\alpha-\alpha/3)M$。允许 $S$ 本身的周期仍为 $M$。更一般的多个周期及三个普通频率的乘积见第 2、3 节。
+* 对 $3\nmid M$，有 $g\ge\gcd_{p\mid M}(p-1)$，此处 $p$ 遍历素数。因而对于任意多个素因子的奇数，若这些素数同余于 $1$ 模某个 $h\ge1.70\lg M-1$，就有 $Q_1&gt;1$。
+* **所有奇数块长 $M=p^2q_0$ 都有 $Q_1&gt;1$，其中 $p,q_0$ 为素数，大小次序任意。** 最后可能的孪生素数分支用两坐标加法分解及两种奇偶行上的相位差排除，仅有 $11^2\cdot13$ 的一个分支另算了 265720 个长度至多 12 的模 3 商。结合已知的奇素数幂与下述 $pq_0$ 情形，所有仅含至多两个不同素数且总重数不超过三的奇数块长均已覆盖。
+* **$M=p^a q_0$，奇素数 $p&gt;q_0$，$a\ge1$，也全部排除。** 若 $q_0&gt;p\ge5$ 是素数，且某个正整数 $s$ 满足
+$$
+                 2p^s\le q_0-1\le(p-3)p^s,                         \tag{1}
+$$
+  则块长 $M=p^a q_0$ 满足 $Q_1&gt;1$。例如 $M=5^a\cdot11,\ 7^a\cdot 17,\ 11^a\cdot 47$。还证明 $M=pq_0$ 与 $M=3^a q_0$ 的全部奇素数组合，以及对 $p^a q_0^b$ 可直接检查的充分条件。
+* 第 4 节给出一般块长的整除和权重条件。第 5 节再处理 $M=p^a m$ 的一个大素数族，允许 $m$ 含任意多个素因子，但要满足文中的独立条件。
+
+这些不等式没有覆盖任意奇数 $M$。小长度用结式筛选稿已有的连续区间，未作大规模延长。
+
+## 1　新增证明及程序复核
+
+### 1.1　正负两种投影
+
+结式筛选稿 §2 的 (B) 可用。$Q_1=1$ 时 $\lg q&gt;M/\alpha&gt;.63M$，由第三相位稿 (18)、(25) 先后取粗秩、真实总秩，得到
+$$
+        g&lt;1.70\lg M-1\quad (M\ge128).                                \tag{2}
+$$
+具体地，第二次取 $s\le2.14M$，$\lg(2M)\cdot2/M\le1/8$，$\lg(9/8.56)&lt;.073$。于是 $1.26(g+2)&lt;2.14\lg M+.125+2.14\cdot.073$，足以给出 (2)。以下应用 (2) 时只需 $M&gt;1023$ 的奇数情形，或其他长度中 $M&gt;151$ 的情形。
+
+在该稿 (A) 的长度下，$n=3^u p^a,b=n/p$，两个商确实只保留 $p$ 部分恰为 $p^a$ 的阶。下层两族的半次数之和是 $2b$。若两者都未选，$S$ 没有真周期迫使 $r\ge\varphi(p^a)$，给出稿内的 $g$ 下界。分支 $11\le p&lt;37,a=1,M\ge128$ 中只剩 $u=1$，$p\ge23$，参数覆盖无缺。
+
+对已选的一族写 $E_n=1-\xi X^n+X^{2n}$。$E_n(X^{-1})$ 在 $X^n=\xi\eta^2,\xi\eta$ 下为 $-2\xi X^{-n}$，所以只乘短分母即可得共同的 $F$ 杀掉两列。$e_{i+3b}=-\xi e_i$ 给 $e_{i+6b}=e_i$。当 $p\equiv1\bmod6$ 时 $e_{n+i}-\xi e_i=\xi e_{2b+i}$，当 $p\equiv-1\bmod6$ 时等于 $-e_{b+i}$。固定模 $b$ 的非零子列，三连项中若有两个零即全零，若三项皆非零则由 $\pm1$ 的差不可能为 $\pm1$ 得矛盾。因此稿内选出的两处同异位存在。两个行列式方程右侧同乘 $-\xi$，消元后不变。$p=11,M=128$ 处已满足 $\lg108+(4\alpha/p)M&lt;M/\alpha$，之后余量只增。
+
+### 1.2　结式与有限筛选
+
+对 (D)，在每个素数处分别把 $C_\varepsilon$ 的赋值截到 $B^{b_0}$ 的赋值，不会损失 $q^{b_0}$ 要求的部分。$S_i^2$ 求和为 $9w-2v$，扣直流 $9w^2$ 后确得 $U$。非直流的 $r-1$ 项作算术几何平均后严格号来自 $q&gt;B/T$。$U=0$ 或候选漏选 $E$ 的因子都不是有效候选。
+
+下面几处容易造成程序漏解，已逐项核对。
+
+1. $h=\prod_{d\notin R}\Phi_d(1)$ 除掉与 3 的公因数后才作重量步长。首个非零系数的符号约定只用差列整体取反，所有后续检验保持。$M-L_\varepsilon$ 的代码使用最高下标减最低下标，没有把跨度添 1。
+2. $s=2M+g-1$ 是预筛上界，真秩的比较仍另做。取 $2^{\lfloor1.26M(g+2)\rfloor}$ 使必要条件更宽。原稿 $k$ 的表达式用于已声明的那个模 3 除子是正确的。第 3 节给出更强的除子，旧程序多枚举了一些不可能的候选。
+3. 伪余式写成 $gR$ 后，在 $B$ 的每个根处有 $gR=b^{n-m+1}A$。连同两个结式首项因子相除得 $|b|^{m(n-m+1)+k-n}$ 的分母。允许重根。第一次交换后次数递降，末常数的幂次也正确。
+
+本次只用原稿内嵌程序复算 $M=5,11,33,51,55,60,77,85,175,275,385,1023$，全部余数为零。$60$ 的五栏为 $967,38062,1117,1112,3851$，$385$ 的组数、短商数为 $46,138019$，$1023$ 为 $1,4$。另用 Sylvester 矩阵的 Bareiss 消元核对 $\Phi_d$ 与全部五位三元列的绝对结式，$d=3,6,9,12,15,18$，共 $1458$ 次吻合。没有独立重跑全区间。源码、上述复算及数学核查中未见影响已报结论的缺口。
+
+## 2　第三相位给普通差列的长度下界
+
+写 $a_i=2^{-i}3^{H_A(i)}, b_i=2^{-i}3^{H_B(i)}, D_i=b_i-a_i,W_i=2a_i+b_i$。若 $q&gt;1$，则 $\eta=3^w2^{-M}$ 在模 $q$ 下满足 $\eta^2+\eta+1=0$，$3$ 和 $\eta-1$ 都是单位。由第三相位稿 §2 的 (12)，
+$$
+       D(X)\varepsilon(X^{-1})=0\bmod(q,X^M-\eta),\qquad
+       W(X)\varepsilon(X^{-1})=0\bmod(q,X^M-\eta^2).
+$$
+这两条未取半步的式子对奇数 $M$ 同样成立，直接在两个模多项式下对三块日权和标签相乘即可。
+
+**引理 1。** 设整系数多项式 $T$ 的次数为 $1\le t\le M$，最高项系数为 $\pm1$，且
+$$
+             T(X)\varepsilon(X)=(1-X^M)F(X),\qquad
+             \|F\|_\infty\le K.
+$$
+则
+$$
+                         q&lt;K3^t .                                    \tag{3}
+$$
+事实上 $F\in\mathbb Z[X]$，令 $l=\deg F&lt;t$，有 $F_l=\pm1$。两相位中均可除以 $1-X^{-M}$，所以 $F(X^{-1})$ 杀掉相应序列。在位置 $0\le i&lt;M-l$ 不发生回绕，两条方程为
+$$
+         \sum_{j=0}^l F_j(b_{i+j}-a_{i+j})=
+         \sum_{j=0}^l F_j(2a_{i+j}+b_{i+j})=0\bmod q .
+$$
+因 3 为单位，两条纯幂列的和也各自为零。对任意一个块 $Z=A,B$，乘去起始权得到
+$$
+          q\ \Big|\ \sum_{j=0}^l F_j2^{l-j}
+                   3^{H_Z(i+j)-H_Z(i)} .                            \tag{4}
+$$
+末项奇且其余项偶，整数非零，绝对值至多 $K(3^{l+1}-2^{l+1})$，证毕。$q=1$ 时 (3) 平凡。
+
+若 $\varepsilon$ 以 $n\mid M$ 为周期，取 $T=1-X^n$，$F$ 为首 $n$ 项，因此 $q&lt;3^n$。当 $M$ 为奇数且 $n&lt;M$，有 $n\le M/3$，由 $\lg Q_+&gt;M/\alpha$ 即得开头所说线性下界。
+
+**多个长度。** 记 $\mathcal C$ 为 $\varepsilon$ 的普通非零 Fourier 频率的阶集合。若 $d_1,\ldots,d_h\mid M$，且每个 $c\in\mathcal C$ 都整除某个 $d_j$，则
+$$
+           \lg q&lt;h+\alpha\sum_jd_j .                               \tag{5}
+$$
+取 $T=\prod(1-X^{d_j})$ 即可。若 $\deg T&gt;M$，直接改用 $T=1-X^M$。否则 $\deg F&lt;t\le M$，各系数由 $T\varepsilon$ 的头部给出，故 $K\le2^h$。不能把 $\varepsilon$ 含某些扭曲零点直接当成这个普通长度条件。
+
+再记 $t=\sum_{c\in\mathcal C}\varphi(c)$。可取 $T=\prod_{c\in\mathcal C}\Phi_c$，则
+$$
+                  \lg q&lt; \alpha t+\lg\|T\|_1
+                     \le (1+\alpha)t .                            \tag{6}
+$$
+后一步用所有根均在单位圆上。更精细地用 Möbius 分解，截到 $M$ 次的 $T$ 的系数绝对值和至多 $(M+1)^{\tau(M^2)}$，因为二项式或其倒级数至多有 $\sum_{c\mid M}2^{\omega(c)}=\tau(M^2)$ 个。这里 $\omega(c)$ 为不同素因子数。因此在 $Q_1=1$ 时，统一要求
+$$
+            t&gt;\frac{M/\alpha-\tau(M^2)\lg(M+1)}{\alpha},
+       \qquad t&gt;\frac{M}{\alpha(1+\alpha)} .                         \tag{7}
+$$
+第一式渐近为 $t\ge(1/\alpha^2-o(1))M$，只用标准初等除数估计，亦可对每个固定 $\delta&gt;0$ 把 $2a+1\le p^{a\delta}$ 失效的有限个小素数单独计常数。
+
+## 3　三个普通频率与扭曲零点同时计费
+
+用结式筛选稿的记号。$M=um$，$u=3^{v_3(M)}$。$R$ 为 $S$ 的普通非零频率的阶集合，$r=\sum_{d\in R}\varphi(d)$。$I$ 由
+$$
+ E=\gcd(\varepsilon,1+X^M+X^{2M})
+     =\prod_{d\in I}\Phi_{3ud},\qquad
+ j=u\sum_{d\in I}\varphi(d),\qquad g=r-j
+$$
+定义。对 $d\mid m$ 记 $a_d=\sum_{s\mid u,\ ds\in R}\varphi(ds)$，特别有 $1\in R$。
+
+令 $\mathcal B$ 为以下可由 $R$ 计算的阶集合。取三个阶在 $R$ 中的单位根，记录其乘积的阶，去掉阶 1。允许三者有重复。则
+$$
+                    \mathcal C\subseteq\mathcal B.                   \tag{8}
+$$
+因为
+$$
+                    \varepsilon_i=S_i(3-S_i)(3-2S_i)/2 ,
+$$
+且 $1\in R$，所以次数不足三的项可添单位根；两块等重给 $\varepsilon(1)=0$。若要免去枚举根，可以把 $\mathcal B$ 再放宽到所有 $\operatorname{lcm}(d_1,d_2,d_3)$ 的非平凡因子，$d_i\in R$。由 (5)–(7)，这些集合只要有便宜的公倍数覆盖，或总 $\varphi$ 权很低，就已经不可能完全失察。特别地若三个阶的最小公倍数都避免同时包含 $M$ 在素数 $p_1,\ldots,p_h$ 上的全部整素幂，可取 $d_j=M/p_j$。于是
+$$
+              \lg Q_1&gt;M/\alpha-h-\alpha M\sum_j 1/p_j .              \tag{9}
+$$
+例如若任一普通阶至多包含指定四个不同素数中的一份满素幂，且四个素数都至少为 11，则取这四个长度，已给出严格正的线性系数。
+
+**同一个 $d$ 上的额外收费。** 令 $b_d=\sum_{s\mid u,\ ds\in\mathcal B}\varphi(ds)$。在 $\mathbb F_3[X]$ 中 $\bar\varepsilon$ 必须被下式整除
+$$
+    \prod_{d\mid m}\bar\Phi_d^{e_d},\qquad
+    e_d=\max\left(u-\frac{a_d}{\varphi(d)},\
+          2u[d\in I]+u-\frac{b_d}{\varphi(d)}\right).
+$$
+第一项来自 $S\equiv\varepsilon\bmod3$。第二项用的是先在特征零下把 $E$ 和 $\prod_{c\mid M,\ c\notin\mathcal B}\Phi_c$ **相乘**，因为两者的复根阶不交，且都整除 $\varepsilon$。再模 3 才使不同阶的重数相加。由 $L_\varepsilon$ 表示首末非零下标之差，故
+$$
+ \boxed{\quad g\ \ge\ M-L_\varepsilon+
+     \sum_{d\in I}\bigl(a_d+u\varphi(d)-b_d\bigr)
+       +\sum_{d\notin I}(a_d-b_d)_+ .\quad}                           \tag{10}
+$$
+其中最后一个和的下标限于 $d\mid m$。这是从 $\sum\varphi(d)e_d\le L_\varepsilon$ 直接移项。若改用真正的 $\mathcal C$ 代替 $\mathcal B$，结论更强。特别是 $1\in I$ 时，即使不用三次式，$1\notin\mathcal C$ 也使原来模 3 商的长度至少少 1。原结式筛选稿先验只用了 $E$ 和 $G$ 的最小公倍式，$1\in I$ 时还可以先乘 $X-1$。
+
+亦可把最后两项解释为以下约束。凡 $d\in I$，所有 $ds,\ s\mid u$ 的普通差列频率中未出现的部分都要另付次数；同时 $S$ 在这里出现的部分也付次数。这和仅禁止两种非零频率重叠不同。
+
+## 4　通用整数条件与两种素因子的间隔
+
+凡用 (2) 的反证，$S$ 的普通阶的最小公倍数是 $M$，否则由三块稿 (7) 已矛盾。以下先取 $3\nmid M$，令 $h=\gcd_{p\mid M}(p-1)$。所有 $d\mid M$ 中除 1 外，$\varphi(d)$ 都是 $h$ 的倍数。若 $1\in I$，$g=r-j$ 是正的 $h$ 倍数。若 $1\notin I$，则 $g\equiv1\bmod h$，但 (10) 的最后一项在 $d=1$ 处至少为 1，故 $g\ge2$。于是总有
+$$
+                            g\ge h.                                 \tag{11}
+$$
+当 $h\ge1.70\lg M-1$ 已由 (2) 得矛盾，$M&lt;128$ 的部分用原有限区间。这也给三块稿 (1) 中适用于全体块对的 $g$ 下界，不限于反证。
+
+**任意多个因子的一种间隔检验。** 令
+$$
+    \mathcal A=(R\setminus I)\cup(I\setminus R),\qquad
+    D=\max\mathcal A,\qquad P_*=\max_{p\mid M}p^{v_p(M)} .
+$$
+集合非空，因为 $g&gt;0$。若 $Q_1=1$ 且 $P_*/2\ge G=1.70\lg M-1$、$M\ge128$，则 $D\ge P_*$。确实，某个 $R$ 中的阶包含 $P_*$，其 $\varphi$ 至少为 $P_*/2$，由 (10) 它不在 $I$。由于 $g$ 是 $\mathcal A$ 中各项 $\varphi$ 的带号和，必须存在某个 $D\mid M,\ D\ge P_*$ 满足
+$$
+            \varphi(D)-\sum_{\substack{d\mid M\\ d&lt;D}}\varphi(d)&lt;G.   \tag{12}
+$$
+对固定 $M$，排列因子并累加即可。还可以逐个 $D$ 用模数 $H$ 追踪所有不超过 $D$ 的 $\pm\varphi(d)$ 或零的可能剩余类，交上 $(0,G)$ 和 (10) 对首项的限制。这只作必要筛选。
+
+一个具体推论如下。设 $M=p^a q_0^b$，$5\le p&lt;q_0$ 为素数，$a,b\ge1$。若任意两不同因子之比（大除小）都至少为 $5/2$，则 $Q_1&gt;1$。只需考虑奇数 $M&gt;1023$。此时 $P_*\ge\sqrt M$，且 $\varphi(P_*)\ge4P_*/5&gt;G$。故 $D\ge P_*$。按间隔用几何级数求和，
+$$
+              \varphi(D)-\sum_{d&lt;D,\ d\mid M}\varphi(d)
+                      \ge (24/35-2/3)D=2D/105.
+$$
+若 $P_*\ge2048$，用 $G\le3.4\lg P_*-1$ 已矛盾。较小 $P_*$ 时以下整数程序检查 (12) 的左边，命中间隔条件的 $23959$ 个块长均已排除。这只遍历因子，未枚举重量或任何字列。
+
+~~~python
+L=2047
+powers=[(p,p**a,a) for p in range(5,L+1)
+        if all(p%i for i in range(2,46) if i*i&lt;=p)
+        for a in range(1,6) if p**a&lt;=L]
+def phi(p,a):
+    return 1 if a==0 else (p-1)*p**(a-1)
+count=0
+for p,A,a in powers:
+    for q,B,b in powers:
+        if p&gt;=q or A*B&lt;1024: continue
+        D=sorted((p**i*q**j,phi(p,i)*phi(q,j))
+                 for i in range(a+1) for j in range(b+1))
+        if any(2*y[0]&lt;5*x[0] for x,y in zip(D,D[1:])): continue
+        count+=1
+        t=0
+        for d,h in D:
+            if d&gt;=max(A,B):
+                assert 10*(h-t)&gt;17*(A*B).bit_length()-10
+            t+=h
+assert count==23959
+~~~
+
+**单份较大素数，有效窗口。** 设 $M=p^a q_0,\ 5\le p&lt;q_0$，$M&gt;1023$，反设 $Q_1=1$。由于 $\varphi(M)\ge24M/35&gt;M/2+G$，而 $r=j+g&lt;M/2+G$，$M$ 不在 $R$ 或 $I$。于是 $p^a\in R$，并有某个 $q_0 p^i\in R$，$i&lt;a$。
+
+为使下述窗口不受 $p^a$ 太小的影响，先处理这种情况。若 $\varphi(p^a)&lt;G$，则所有包含 $q_0$ 的项合并后可写为 $(q_0-1)Z$，$Z$ 整数。这里 $q_0&gt;G+p^a+1$，因为 $p^a&lt;5G/4$，而 $M/(5G/4)&gt;2.25G+1$ 在 $M=1024$ 已成立且以后成立。由于 $|g|&lt;G$，其余项的绝对值和最多 $p^a$，必有 $Z=0$。但 $\varphi(p^i)$ 各项大于所有较小项之和，所以带号和为零只能逐项抵消，含 $q_0$ 的 $R$ 项都在 $I$，由 (10) 矛盾。
+
+因而 $\varphi(p^a)\ge G$，有 $p^a\notin I$。把不含 $q_0$ 的带号和记为 $P$，含 $q_0$ 的总和记为 $-(q_0-1)Q$。有
+$$
+       (p-2)p^{a-1}\le P\le p^a,\qquad g=P-(q_0-1)Q .
+$$
+若 $Q\le0$，须有 $(p-2)p^{a-1}&lt;G$，从而 $p^a&lt;5G/3$，$q_0&gt;M/(5G/3)&gt;G+1$。最后的不等式在 $M=1024$ 成立，且以后 $M/G^2$ 递增。于是 $Q&lt;0$ 会令 $g&gt;G$，$Q=0$ 则同前由重叠矛盾。故 $Q&gt;0$。
+
+令 $j_*$ 为含 $q_0$ 的非抵消项中最大的 $p$ 指数。最高项必来自 $I$，因为 $\varphi(p^{j_*})$ 大于较小项之和。若 $j_*=0$，含 $q_0$ 的 $R$ 项必都在 $I$，且含有某个 $p^i,\ i\ge1$。于是 $(p-1)(q_0-1)&lt;G$。又 $P&lt; G+q_0-1$、$p^a\le(5/3)P$，推出 $M&lt;(5/3)(5G/4)(G/4+1)$，不可能。故 $1\le j_*\le a-1$，并有
+$$
+                (p-2)p^{j_*-1}\le Q\le p^{j_*}.
+$$
+特别地，$a=1$ 已排除。一般情形取 $b=a-j_*$，得到一个必要窗口
+$$
+  1\le b\le a-1,\qquad
+  \left(1-\frac2p\right)p^b-\frac{G}{p^{a-b}}
+                 &lt;q_0-1&lt;\frac p{p-2}\,p^b.                         \tag{13}
+$$
+若 (1) 成立，由 $p/(p-2)&lt;2$ 知 $b\ge s+1$，特别 $a\ge3$。而
+$$
+     g\ge(p-2)p^{a-1}-(p-3)p^s p^{a-b}\ge p^{a-1}&gt;G.
+$$
+末步用 $q_0&lt;p^{a-1}$ 及 $p^{a-1}&gt;1.70(2a-1)\lg p$，在 $a=3,p=5$ 即成立，随后递增。矛盾，证毕。
+
+## 5　含 3 及一个大素数方向
+
+**全部 $M=3^a q_0$。** 取 $a\ge1$，$q_0\ge5$ 为素数。仍只需反设 $M&gt;1023$ 且 $Q_1=1$。写 $u=3^a$。由 $2j&lt;M$，$I$ 为空或只含 1。若为空，$g=r\ge\max(2u/3,q_0-1)&gt;\sqrt M/2\ge G$，矛盾。若 $I=\{1\}$，则 $j=u$。$M$ 阶不可能在 $R$，否则 $g\ge2(M-u)/3-u\ge M/3$。为了使普通阶的最小公倍数为 $M$，必有 $u\in R$，而 (10) 迫使 $2u/3\le g&lt;G$。同时 $q_0-1\le r=u+g&lt;5G/2$，故
+$$
+                  M&lt;(3G/2)(5G/2+1).
+$$
+在 $M=1024,G=16$ 时右端只有 984，且 $M/G^2$ 随后递增，矛盾。
+
+**一般大素数方向。** 为避免混淆，本段改写 $M=p^a n$，$p\ge5$ 是素数，$p\nmid n$，$u=3^{v_3(n)}$。先给出一个与 $a$ 无关的关于 $n$ 的有限条件，允许 $n$ 为偶数。
+
+&gt; 取 $I&#x27;\subseteq\{d:d\mid n/u\}$ 以及 $R&#x27;\subseteq\{c:c\mid n\}$，若每个 $c\in R&#x27;$ 的去 3 部分都不在 $I&#x27;$，则不可能有
+&gt; $$
+&gt;       0&lt;\sum_{c\in R&#x27;}\varphi(c)=u\sum_{d\in I&#x27;}\varphi(d)
+&gt;                         \le n/2 .                                  \tag{14}
+&gt; $$
+
+若这个条件成立且 $M\ge128$，则
+$$
+     p^{a-1}(p-1-n)\ge G=1.70\lg M-1
+                     \quad\Longrightarrow\quad Q_1&gt;1.                \tag{15}
+$$
+证明时假设完全失察，取 $R&#x27;=\{c:p^ac\in R\},\ I&#x27;=\{d:p^ad\in I\}$。记 (14) 中左右的和为 $r&#x27;,j&#x27;$。$R&#x27;$ 非空，且 (10) 保证它与 $I&#x27;$ 满足上述不交条件，因为一处重叠就至少要付 $\varphi(p^a)&gt;G$。把未含满 $p$ 幂的部分合并，可得
+$$
+              g=\varphi(p^a)(r&#x27;-j&#x27;)+g_0,\qquad |g_0|\le p^{a-1}n .
+$$
+这里两边的低层权重分别至多 $p^{a-1}n$，每边至多用一次全体低层。若 $r&#x27;-j&#x27;\ne0$，则 $|g|\ge p^{a-1}(p-1-n)\ge G$，与 $0&lt;g&lt;G$ 矛盾。于是 $r&#x27;=j&#x27;&gt;0$。又 $2j&lt;M$ 给 $2j&#x27;&lt;np/(p-1)&lt;n+1$，因为 (15) 已含 $p-1&gt;n$。故有 (14)，矛盾。
+
+以下几类 $n$ 自动满足上述条件。
+
+1. $n$ 为 3 的幂，含 1。右侧正值只能为 $n$。
+2. $n=3^v q_0$，$q_0\ge5$ 为素数。若 (14) 成立，则只能 $I&#x27;=\{1\}$，右侧为奇数 $3^v$，左侧因每项均含 $q_0$ 为偶数。
+3. $n=3^v\prod_{i=1}^s q_i^{b_i}$，其中 $q_i\ge5$ 为递增素数，且
+$$
+                  q_i-1&gt;3^v\prod_{j&lt;i} q_j^{b_j}\quad(1\le i\le s).
+$$
+   对最大素数 $q_s$ 的每一指数分别按系数比较。令 $n_0=n/q_s^{b_s}$。若最高出现不等的指数为 $l\ge1$，这一项至少差 $(q_s-1)q_s^{l-1}$，低项两边各自至多 $n_0 q_s^{l-1}$，不能补齐。因此各指数对应的系数都相等。对正系数逐层重复，最后在纯 3 幂上得到不交的正等权，右边非零会要求选中去 3 部分 1，左边再无可选项，矛盾。这里归纳过程中不需要 $n/2$ 的上界。
+
+特别地，若 $n=q_0^b$ 为任意奇素数幂，第三类或第一类即可用。更一般地，可在 (15) 中把 $p-1$ 那一项乘以所有允许的非零差 $|r&#x27;-j&#x27;|$ 的共同下界，但须另行检查重叠不可能及 $2j&#x27;\le n$。
+
+## 6　所有奇数 $p^2q_0$ 的排除
+
+**定理。** 设 $p,q_0$ 为任意奇素数。块长 $M=p^2q_0$ 有 $Q_1&gt;1$。
+
+### 6.1　只剩孪生素数
+
+相等的情形由三块稿的奇素数幂定理给出。$p=3$ 用第 5 节，$M\le1023$ 用已有的奇数区间，以下反设其他情形有 $Q_1=1$。
+
+若 $q_0=3$，则 $j\le3p$，因为 $2j&lt;M$ 禁止 $p^2\in I$。同时 $r\ge p(p-1)$，故 $g\ge p(p-4)$，而此时 $p\ge19$，已超过 (2)。若 $5\le q_0&lt;p$，有 $p\ge11$。$\varphi(M)&gt;M/2+G$，所以 $M$ 阶未出现在 $R$ 或 $I$。因此 $p^2\in R$，其权重超过 $G$，不在 $I$。于是 $j\le pq_0$，$r\ge p(p-1)+q_0$，后式另计直流与一个含 $q_0$ 的阶。得到 $g\ge(p-1)(p-q_0)\ge2(p-1)&gt;5.1\lg p&gt;G$。
+
+只剩 $q_0&gt;p\ge5$。由 (13)，此时 $b=1$，
+$$
+                     q_0-1&lt; p+2+\frac4{p-2}.
+$$
+故只有 $q_0=p+2$。$p=5,7$ 已由小长度或合性排除。以下简写 $P=p+2=q_0$，$p\ge11$。
+
+由第 4 节的分析，$p^2\in R,\ p^2\notin I$，$pP\in I$ 且 $pP\notin R$，故 $P\in R$。若 $P\in I$，则 (13) 前的 $Q=p-1$，$g\le p^2-(p+1)(p-1)=1$，与 (10) 的重叠矛盾。记 $\delta=[p\in R]-[p\in I]$，$\epsilon=[1\notin I]$，则
+$$
+                       g=2+\delta(p-1)+\epsilon.
+$$
+因此 $\delta\ge0$，且重叠不允许 $p$ 同时属于两侧。若 $\delta=1$，则 $g\ge p+1$。对 $p\ge23$ 这已经超过 $G$，只需在 23 检查，随后右侧导数小于 1。$11\le p&lt;23$ 只剩 $11,17$。$p=17$ 的 $\delta=1$ 直接用结式筛选稿的真实秩预筛排除，整数断言列于本节末。
+
+### 6.2　从加法分解提取两个短表达式
+
+由于 $R\subseteq\{1,p,p^2,P\}$，由普通 Fourier 支撑可写
+$$
+                        S_t=U_{t\bmod p^2}+V_{t\bmod P}.             \tag{16}
+$$
+两列都可取为整数。事实上在中国剩余定理的矩阵上，混合二阶差为零，固定一行一列即可得到这种分解。两列都非常数，否则 $S$ 有真周期。因全部取值对均出现，两个整数极差之和至多 3。若 $\delta=0$，则 $p\notin R$，还知道
+$$
+                 \sum_{j=0}^{p-1} U_{\beta+pj}
+                  \quad(0\le\beta&lt;p)\quad\text{与 $\beta$ 无关}.    \tag{17}
+$$
+这就是 $U$ 在非平凡 $p$ 次根处为零。
+
+接下来先假定 $\delta=0$。在 $\mathbb F_3[X]$ 中，$G_S=(X^M-1)/(\Phi_1\Phi_{p^2}\Phi_P)$ 整除 $\bar\varepsilon$，而 $\Phi_{3pP}$ 的整除给 $\bar\Phi_{pP}^2$。因 $G_S$ 含 $\Phi_{pP}$ 恰一次，再添一份；且 $\varepsilon(1)=0$，再添 $\Phi_1$。这个固定除子的次数为 $M-2$，所以存在 $a,b\in\mathbb F_3$，不全为零，使
+$$
+ \bar\varepsilon(X)=
+ \frac{(1-X^M)(1-X^{pP})}{(1-X^{p^2})(1-X^P)^2} C(X),
+ \qquad C(X)=(1-X)^2(a+bX).                                        \tag{18}
+$$
+这里未要求 $1\notin I$。即使 $1\in I$，上述除子也有效。展开得到
+$$
+ \begin{aligned}
+ \varepsilon_{\beta+Pl}&amp;\equiv(l+1)c_\beta
+   &amp;&amp;(0\le\beta&lt;P,\ 0\le\beta+Pl&lt;p^2),\\
+ V_\beta-V_{\beta-4}&amp;\equiv p c_\beta
+   &amp;&amp;(\beta\bmod P),
+ \end{aligned}                                                       \tag{19}
+$$
+其中 $c_0,c_1,c_2,c_3=a,a+b,a+b,b$，其余为零。第二式看 $(1-X^{p^2})\bar\varepsilon$ 在区间 $[p^2,p^2+P)$ 的各项，因 $p^2=(p-2)P+4$，$\beta\le3$ 时用 $l=p-1$；全区间低于 $pP$。左边由 (16) 和 $\varepsilon\equiv S$ 得出。
+
+选一个非零 $c_\beta$，第一式在 $l=0,1,2$ 处说明 $U$ 模 3 遍历了所有值。故 $U$ 的极差恰为 2，$V$ 的极差恰为 1，可以分别平移为 $U\in\{0,1,2\},V\in\{0,1\}$，且 $S=U+V$，因为总极差为 3，其最小值必为零。于是第二式的左边由模 3 唯一恢复。若 $a,b$ 中有一个零，则三个非零差同号，不可能求和为零。若 $a=b\ne0$，则四个非零差的符号在 $0,1,2,3$ 处为同一个符号乘 $(+,-,-,+)$。步长 4 在模 $P$ 绕行时对这四点的次序是 $0,1,2,3$ 或 $0,3,2,1$，由 $P\equiv\pm1\bmod4$ 直接得到。二元列的非零差必须交替变号，故也不可能。只剩 $b=-a\ne0$。
+
+### 6.3　两种奇偶行不能同时配平
+
+在 (17) 中令 $3\le\beta\le p-3$。下标 $\beta+pj$ 模 $P$ 遍历除了 $\beta+2,\beta+4$ 的全部余类，因为 $p\equiv-2\bmod P$。两处遗漏都不在 $0,3$。在这些实际出现的余类 $d$ 中，若 $d\ne0,3$，第一式 (19) 迫使该项 $U$ 为 $-V_d\bmod3$ 在 $\{0,1,2\}$ 中的代表。把 $\beta$ 换成 $\beta+2$ 时，遗漏的两项只把 $\beta+2$ 换成了 $\beta+6$。只要两行都在区间内，$V_{\beta+6}=V_{\beta+2}$，这是 (19) 第二式的零差。因此这些 $d\ne0,3$ 的项的总贡献在每种奇偶性的行上恒定。
+
+于是由 (17)，余下两项的和也在每种奇偶性的行上恒定。记这两处下标为 $Pl_0,\ 3+Pl_3$。由 $P\equiv2\bmod p$ 有
+$$
+   l_0=\frac{\beta+p[\beta\ \text{奇}]}2,\qquad
+   l_3=\frac{\beta-3+p[\beta\ \text{偶}]}2 .
+$$
+每式都给出 $[0,p-1]$ 中的唯一解，且对应位置就在该行。每当 $\beta$ 增加 2，$l_0,l_3$ 同时增加 1。因此 (19) 给出这两项 $U$ 分别模 3 等于
+$$
+              a(l_0+1)-V_0,\qquad -a(l_3+1)-V_3 .
+$$
+同一种奇偶性至少有三行，因为 $p\ge11$。所以两项各在连续三行中遍历 $\{0,1,2\}$。它们的恒定整数和只能为 2。在两种奇偶性下都要有 $a(l_0-l_3)-V_0-V_3\equiv2\bmod3$，但两种 $l_0-l_3$ 分别为 $(3+p)/2,(3-p)/2$，相差 $p$，矛盾。
+
+### 6.4　仅剩的 $p=11,\delta=1$
+
+此时 (16) 仍成立，(17) 不再可用。模 3 计算中 $G_S$ 少了一份 $\Phi_p$，故只须检查
+$$
+        \bar\varepsilon(X)=
+        \frac{(1-X^M)(1-X^{pP})(1-X^3)}
+        {(1-X^{p^2})(1-X^p)(1-X^P)^2}\,f(X),\qquad \deg f\le p .   \tag{20}
+$$
+这就是 (18) 的固定除子再除去 $\Phi_p$，用到 $(1-X)^3=1-X^3\bmod3$。实际有 $pP\in I$，故 $\Phi_{3pP}(2)\mid\varepsilon(2)$。下列程序对 $p=17$ 先核对预筛，对 $p=11$ 枚举 (20) 全部非零短商到整体变号。分母的各个逆因子逐次累加，分子按倒序作差，取次数小于 $M$ 的部分。两张二进制掩码分别记加一、减一的位置。将一张新的正负掩码对加入，正位来自正加零、零加正、负加负，负位同理。首个非零位取正，变号保持零和及整除条件。总数 $(3^{12}-1)/2=265720$，零和 24184 个，通过点值整除的为零。
+
+~~~python
+p,P=17,19
+M=p*p*P
+for e in (0,1):
+    r=p*p+P-1
+    j=p*p-1+e
+    g=r-j
+    s=r-1+2*(M-j)
+    assert 2**(126*M*(g+2)//100)*(4*s)**s &gt;= (2*M)**2*(9*M*M)**s
+p,P=11,13
+M=p*p*P
+c=[1]+[0]*(M-1)
+for t in (p,p*p,P,P):
+    for i in range(t,M):
+        c[i]=(c[i]+c[i-t])%3
+for t in (3,p*P):
+    for i in reversed(range(t,M)):
+        c[i]=(c[i]-c[i-t])%3
+assert max(i for i,h in enumerate(c) if h)==M-p-1
+a=sum(1&lt;&lt;i for i,h in enumerate(c) if h==1)
+b=sum(1&lt;&lt;i for i,h in enumerate(c) if h==2)
+def gen(k,x,y,u,v):
+    if k==0:
+        yield x,y
+        return
+    yield from gen(k-1,x,y,u&lt;&lt;1,v&lt;&lt;1)
+    h=~(x|y)
+    j=~(u|v)
+    for A,B in ((u,v),(v,u)):
+        yield from gen(k-1,(x&amp;j)|(A&amp;h)|(y&amp;B),
+                       (y&amp;j)|(B&amp;h)|(x&amp;A),u&lt;&lt;1,v&lt;&lt;1)
+def z(t):
+    return (1&lt;&lt;t)-1
+E=z(3*p*P)*z(3)*z(p)*z(P)//(z(3*p)*z(3*P)*z(p*P)*z(1))
+count=[0,0,0]
+for t in range(p+1):
+    for x,y in gen(p-t,a&lt;&lt;t,b&lt;&lt;t,a&lt;&lt;(t+1),b&lt;&lt;(t+1)):
+        count[0]+=1
+        if x.bit_count()!=y.bit_count():
+            continue
+        count[1]+=1
+        if (x-y)%E==0:
+            count[2]+=1
+assert count==[265720,24184,0]
+~~~
+
+这补齐了所有分支，定理得证。第 4、6 节两段代码均以 Python 3.11、启用断言运行。
+
+**推论。** 任意奇素数 $p&gt;q_0$、任意 $a\ge1$，$M=p^a q_0$ 都满足 $Q_1&gt;1$。$a=1$ 已由第 4、5 节，$a=2$ 由本节。若 $a\ge3$，只需考虑 $M&gt;1023$。此时
+$$
+        p^{a-1}(p-1-q_0)\ge p^{a-1}
+                 &gt;1.70(a+1)\lg p&gt;G.
+$$
+中间的不等式在 $p=5,a=3$ 已成立，随后保持。用第 5 节 (15) 取 $n=q_0$ 即可。
+
+## 7　界限
+
+普通差列满足真周期时，(3) 不要求相同位置的两个块在相等位上也周期重复。反过来，如果只有 $\bar\varepsilon$ 的周期差分在若干区间消失，不能直接用 (3)，因为穿过区间边界会有额外项。若只知道模 3 下一个二阶或更高的混合差为零，也不能视为整数混合差为零。
+
+因子方法仍有真实的整数障碍。例如 $n=105=3\cdot5\cdot7$，取 $I&#x27;=\{5\}$，$R&#x27;=\{21\}$，两侧都是 12，满足不交与 (14)。可见不能只从 $n$ 奇就删去 (15) 的条件。这个例子只展示因子权重等式，并未构造合格的 $A,B$。另一个尚未排除的部分是 (13) 允许的窄区间内、没有满足其他筛选条件的奇合数。因而这些推广没有给出全体奇数块长的证明。</p>
+<h2>Limitations</h2><p class="plain">尚未覆盖所有奇数 M；因子权重等式例子并非 A,B 实例。有限商枚举只用于明确分支。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cycle · cyclotomic</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-all-dyadic-and-three-times-dyadic-lengths/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-all-dyadic-and-three-times-dyadic-lengths/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-arbitrary-length-one-hundredth-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-arbitrary-length-one-hundredth-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-complete-coarse-block-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-complete-coarse-block-lifting/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-phase-denominator-and-candidate-count/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-projections-and-general-block-resultant-sieve/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-two-projections-and-general-block-resultant-sieve/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bab3013dd2689454170978379b29041954f1efbf24cad4a13c2484675efd48d9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

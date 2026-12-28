@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent thirty-eight-zero atom certification with shifts · Esythium</title>
+<meta name="description" content="Current 独立证实 38 个正零点、960 位二进小数的单步移位证书，一万以内 9999 个标签全数严格判决，7 次移位均由未决条件触发，最小余量大于 .06；4999 个偶数全有表示。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-thirty-eight-zero-certificate/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Independent thirty-eight-zero atom certification with shifts</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立证实 38 个正零点、960 位二进小数的单步移位证书，一万以内 9999 个标签全数严格判决，7 次移位均由未决条件触发，最小余量大于 .06；4999 个偶数全有表示。</p>
+<h2>Assumptions</h2><p class="plain">N=10000,R=20,T=120,m=880,d₀=90,d₁=89。使用前两件的带外与根计数方式、同一区间库，逐根半径 2^{-960}；程序和完整分子表见附录。</p>
+<h2>Basis and argument</h2><p class="plain">## 5　10000 的 38 根表与移位下界
+
+独立复核 zatom.py与 zshift.py的这次运行。另核对移位函数并入 zatom.py 后的版本，其单步判决、误差放大和扣费处理与下述验证相容。参数 $N=10000,\ R=20,\ T=120,\ m=880,\ d_0=90,\ d_1=89$，输入为 38 个正零点的 960 位二进制小数，逐个半径 $2^{-960}$。**此次严格复验通过**，共 7 个标签需要把下测试移到下一整数。下文只需该单步移位，不依赖更远的候选位置或其它搜索。
+
+### 5.1　为什么可以用下一位判当前位
+
+设已正确扣除 $n$ 之前各位和当前位已登记的高次幂，当前剩余质量经 $\log n/\sqrt n$ 归一后为 $b_n\in\{0,1\}$。对未来仍只知 $b_j=\Lambda(j)/\log j\in[0,1]$。在**完全不更新这份剩余矩**的情况下，令 $a=n+1$，把原下测试对准 $a$。记
+$$
+ y_j=1-(\log j/R)^2,\qquad
+ \delta_a=1-y_{a+1}/y_a,\qquad u_j=y_j/y_a .
+$$
+若 $P$ 表示以 $x=0$ 为中心、值归一为一的下侧 Jacobi 多项式，则在支撑内 $b_j$ 在该次测试的系数为
+$$
+ C_j=\sqrt{\frac a j}
+      \left(\frac{\log j}{\log a}\right)^3
+       u_j^m P(1-u_j)^2\left(1+\frac{u_j-1}{\delta_a}\right).
+$$
+对数的三次幂来自素数质量的一次幂和测试中的二次幂。$C_a=1$，$C_j\le0$ 对 $j\ge a+1$ 成立，支撑外系数为零。$u_n&gt;1$，且 $P(1-u_n)$ 的终止超几何展开各项都严格为正，故 $C_n&gt;0$。因此移位测试真值 $L_{a\mid n}$ 满足
+$$
+ L_{a\mid n}\le C_n b_n+1,\qquad
+ b_n\ge (L_{a\mid n}-1)/C_n .
+$$
+即使 $a$ 自身是高次幂，统一扣一仍安全。这里不是从 $n+1$ 的已知判决倒推，也没有使用其奇偶性。只要含尾误差与输入舍入误差的整个 $L_{a\mid n}$ 区间严格大于 1，当前位即被强制判素。
+
+### 5.2　重新从 38 个分子开始
+
+完整独立代码 只需同目录 分子文件，后者从原导出摘出 T、bits 和 numerators，分子串 SHA256 为 874a3d4d1e0c625e31679069470990c7c9118f75dd95a5bbe72c7a8c0e0f3374。脚本没有预置移位次数、标签清单或素数表。独立程序在普通两侧测试均无法判决时，仅再试一次 $a=n+1$ 的下测试。对移位因子按 $s=u_n-1&gt;0$ 作正项计算。设 $e=89$，从 $p_0=1$ 依次取
+$$
+ p_{k+1}=p_k\,s\,\frac{(e-k)(e+m+3+k)}{(k+1)(k+3)},\qquad
+ P(-s)=\sum_{k=0}^e p_k .
+$$
+这样没有调用主程序在 $u_n$ 处的交替系数多项式代入。
+
+对高度 120 横边用 192 个区间验证辐角，计重数为 38。直接在全部 38 对输入端点 $\widetilde\gamma\pm2^{-960}$ 验证临界线变号，区间互不相交。沿 §4 的独立积分路径，最高两阶为 1060、1061，衰减项仍先算 58 项，余下参数为 $a=R(2\cdot58+5/2)=2370$，上尾用分母 $a-2122$，小于 $2^{-3300}$。181 个已读谱矩的数值半径均小于 $2^{-1700}$。工作精度分段为 5300、2600、1984 位，最后一项对应实际逐位判决，与主程序统一使用的 3240 位不同。严格判决另计 §1 和 §2 的未读根及输入舍入误差。
+
+有限复算 给出的 7 处单步移位按顺序为
+$$
+                   8623,\ 9007,\ 9277,\ 9337,\ 9431,\ 9433,\ 9461.
+$$
+每一处都由区间算术严格验证 $L_{a\mid n}&gt;3/2$、$14/5&lt;C_n&lt;3$ 和 $(L_{a\mid n}-1)/C_n&gt;1/6$。全部 9999 个标签的认证余量均大于 $0.06$，最小值约为 $0.06385504416579$，在 9829。共 1229 个素数，4 至 10000 的 4999 个偶数均有表示，合计 850833 个有序表示。
+
+在安装 python-flint 0.9.0 的 Python 3.11 环境下执行 gva-120.py，保留断言。可选的末尾参数是原程序导出的 z120s.json 路径，只有完成全部独立判决和表示计数后才会读取。实跑的逐格比较中，标签、移位位置与方向及每个偶数的表示数全同。浮点端点的最大绝对差约 $2.28\times10^{-13}$，不作为严格判决依据。
+
+### gva-120.py
+
+```python
+&quot;&quot;&quot;Independent certification using only the 38 dyadic numbers in gva-120-roots.json.
+Run python-flint 0.9.0, Python 3.11, with assertions enabled.
+Optional final argument z120s.json is used ONLY after all decisions.
+&quot;&quot;&quot;
+from pathlib import Path
+from math import comb, factorial
+from time import perf_counter
+import hashlib,json,sys
+import flint
+from flint import arb as A, acb as C, ctx, fmpq as Q, arb_poly as AP
+
+if not __debug__:
+    raise RuntimeError(&quot;Assertions required&quot;)
+N,R,T,m,d,e=10000,20,120,880,90,89
+M=m+max(2*d,2*e+1)
+def digest(nums):
+    return hashlib.sha256(&quot;,&quot;.join(map(str,nums)).encode()).hexdigest()
+
+def verify():
+    data=json.loads(Path(__file__).with_name(&quot;gva-120-roots.json&quot;).read_bytes())
+    assert sorted(data.keys())==[&#x27;T&#x27;,&#x27;bits&#x27;,&#x27;numerators&#x27;]
+    assert data[&quot;T&quot;]==T and data[&quot;bits&quot;]==960
+    nums=list(map(int,data[&quot;numerators&quot;]))
+    print(&quot;numerator SHA256&quot;,digest(nums))
+    ctx.prec=120
+    # Enclose Re zeta at t=T all the way from 2 to 1/2; right edge automatic.
+    K=192
+    for j in range(K):
+        slab=C(A(A(1)/2+A(3*(2*j+1))/(4*K),A(3)/(4*K)),T).zeta()
+        assert slab.real&gt;0
+    s=C(A(1)/2,T)
+    count=1+((s/2).lgamma().imag-T*A.pi().log()/2+s.zeta().arg())/A.pi()
+    assert count.unique_fmpz()==len(nums)==38
+    print(&quot;argument count&quot;,count.str(14))
+    ctx.prec=1300
+    def completion(t):
+        z=C(A(1)/2,t)
+        v=(-A.pi().log()*z/2).exp()*(z/2).gamma()*z.zeta()
+        assert v.imag.contains(0)
+        return v.real
+    eps=A(2)**-960
+    roots=[A(n)*eps for n in nums]
+    prev=0
+    for t in roots:
+        assert prev&lt;t-eps and t+eps&lt;T
+        prev=t+eps
+        assert completion(t-eps)*completion(t+eps)&lt;0
+    print(&quot;38 disjoint sign changes using +/- 2^-960&quot;)
+    return roots,eps
+
+# Seed the two highest moments directly by beta-series. Integrate backwards
+# in the exponent of (1-x^2), not by monomials or finite differences.
+def row(z,cosine=False):
+    a=-z*z if cosine else z*z
+    def J(l):
+        h=A(1)/2
+        ev=(A(2)**(2*l)*factorial(l)**2/factorial(2*l+1)
+            *(a/4).hypgeom([], [l+1+h]))
+        if cosine:
+            return ev
+        return ev+z/(2*l+2)*(a/4).hypgeom([1],[1+h,l+2])
+    v,w=J(M),J(M+1)
+    vals=[R*(v-w)]
+    for l in range(M,m,-1):
+        b=(a*w+2*(l+1)*(2*l+1)*v+(0 if cosine else z))/(4*l*(l+1))
+        vals.append(R*(b-v))
+        v,w=b,v
+    return vals[::-1]
+
+def moments(roots):
+    ctx.prec=5300
+    vals=row(A(R)/2)
+    for g in roots:
+        for i,h in enumerate(row(R*g,True)): vals[i]-=2*h
+    cut=58
+    for i in range(cut):
+        for j,h in enumerate(row(-R*(A(2*i)+A(5)/2))): vals[j]-=h
+    # Remaining negative exponential moments, integrated to infinity.
+    # The discarded x&gt;1 correction is bounded on the unexpanded polynomial.
+    ctx.prec=2600
+    a=A(cut)+A(5)/4
+    z=2*R*a
+    assert z&gt;2*M+2
+    err=R*(-z).exp()/(z-2*M-2)/(1-(-A(2*R)).exp())
+    assert err &lt; A(2)**-3300
+    H=[A(factorial(2*k+2)*R)*A(2*k+3).zeta(a)/(2*R)**(2*k+3)
+       for k in range(M+1)]
+    for l in range(m,M+1):
+        # Generate binomials by exact integer updates.
+        c=1
+        tail=A(0)
+        for k in range(l+1):
+            tail+=c*H[k]
+            c=-c*(l-k)//(k+1)
+        vals[l-m]-=tail+A(0,err.upper())
+    print(&quot;first and last spectral moments&quot;,vals[0].str(12),vals[-1].str(12))
+    print(&quot;max absolute moment radius&quot;,max(v.rad() for v in vals).str(6))
+    assert all(v.rad()&lt;A(2)**-1700 for v in vals)
+    return vals
+
+def end(l):
+    # Sum the Taylor coefficients in (2x+x^2)^l with derivative weights.
+    z=R*T
+    term=acc=factorial(l)*(2*z)**l
+    for i in range(l):
+        term,rest=divmod(term*(l-i)*(l+i+1), 2*z*(i+1))
+        assert rest==0
+        acc+=term
+    return A(acc)/z**(2*l)
+
+def square(a,k):
+    # Hypergeometric at the center, shifted to v=1-x. Exact arithmetic.
+    poly=[Q(1)]
+    for i in range(k):
+        poly.append(poly[-1]*(i-k)*(k+a+m+1+i)/((a+1+i)*(i+1)))
+    shift=[(-1)**j*sum(comb(i,j)*poly[i] for i in range(j,k+1))
+           for j in range(k+1)]
+    ans=[Q(0)]*(2*k+1)
+    for i,x in enumerate(shift):
+        for j,y in enumerate(shift): ans[i+j]+=x*y
+    assert sum(ans)==1
+    return [A(c) for c in ans]
+
+
+def shifted_coefficient(n,center,delta):
+    # Coefficient of the n-th prime atom under the (n+1)-centered test.
+    # All terms in this evaluation of the unsquared polynomial are positive.
+    assert center==n+1
+    h,ha=A(n).log(),A(center).log()
+    s=(ha**2-h**2)/(R*R-ha**2)
+    assert s&gt;0
+    term=P=A(1)
+    for j in range(e):
+        term=term*s*(e-j)*(e+m+3+j)/((3+j)*(j+1))
+        P+=term
+    return ((h/ha)**3*(A(center)/n).sqrt()*(1+s)**m*
+            P**2*(1+s/delta))
+
+def decode(B,roots,eps):
+    ctx.prec=1984
+    h=2+A.const_euler()-(4*A.pi()).log()-sum(2/((g+eps)**2+A(1)/4) for g in roots)
+    assert h&gt;0
+    tail=h*(1+A(1)/T**2)*(A(R)/2).exp()
+    ends=[end(j) for j in range(m,M+2)]
+    D=[T*(x+y) for x,y in zip(ends,ends[1:])]
+    U,V=square(1,d),square(2,e)
+    def dot(c,v):
+        assert len(c)&lt;=len(v)
+        return AP([x*y for x,y in zip(c,v)])
+    # In the variable z=1/y build three test polynomials. As decisions
+    # become known, subtract each atom&#x27;s contribution to these polynomials.
+    H0,H1,H2=dot(U,B),dot(V,B),dot(V,B[1:])
+    D0,D1,D2=dot(list(map(abs,U)),D),dot(list(map(abs,V)),D),dot(list(map(abs,V)),D[1:])
+    def noise(c):
+        return AP([x*(A(1)/(m+i+1)-A(1)/(m+i+2))*R**2*len(roots)*eps
+                   for i,x in enumerate(c)])
+    J0,J1=noise(U),noise(V)
+    def remove(q,mass):
+        nonlocal H0,H1,H2
+        y=1-q
+        v=mass*q*y**m
+        powers=[]
+        for i in range(len(B)):
+            powers.append(v)
+            v*=y
+        H0=H0-dot(U,powers)
+        H1=H1-dot(V,powers)
+        H2=H2-dot(V,powers[1:])
+    primes=[]
+    seen={}
+    best=A(1)
+    worst=0
+    trace=[]
+    def test(n):
+        an=A(n)
+        logn=an.log()
+        q=(logn/R)**2
+        y=1-q
+        delta=((A(n+1).log()/R)**2-q)/y
+        assert y&gt;0 and delta&gt;0 and delta&lt;1
+        z=1/y
+        f=an.sqrt()/logn/q*z**m
+        t=z/delta
+        c=1/delta-1
+        j0,j1=J0(z),J1(z)
+        assert j0&gt;0 and j1&gt;0
+        b0=f*(tail*D0(z)+j0)
+        b1=f*(tail*(c*D1(z)+t*D2(z))+(1+(1+z)/delta)*j1)
+        assert b0&gt;0 and b1&gt;0
+        up=f*H0(z)+A(0,b0.upper())
+        low=f*(t*H2(z)-c*H1(z))+A(0,b1.upper())
+        assert not(up&lt;1 and low&gt;0)
+        return up,low,delta
+    moved=[]
+    for n in range(2,N+1):
+        an=A(n)
+        logn=an.log()
+        q=(logn/R)**2
+        if n in seen:
+            remove(q,seen[n]/an.sqrt())
+        up,low,_=test(n)
+        if not(up&lt;1 or low&gt;0):
+            # No update to the residual moment polynomials, and no look-up of
+            # whether n+1 has been registered as a power of an earlier prime.
+            _,alt,delta=test(n+1)
+            assert alt&gt;A(3)/2
+            coeff=shifted_coefficient(n,n+1,delta)
+            assert coeff&gt;A(14)/5 and coeff&lt;3
+            low=(alt-1)/coeff
+            assert low&gt;A(1)/6
+            print(&quot;shift&quot;,n,&quot;L&quot;,alt.str(12),&quot;Cn&quot;,coeff.str(12),
+                  &quot;normalized lower&quot;,low.lower().str(12))
+            moved.append([n,2,1])
+        if low&gt;0:
+            primes.append(n)
+            gap=low
+            remove(q,logn/an.sqrt())
+            j=n*n
+            while j&lt;=N:
+                assert j not in seen
+                seen[j]=logn
+                j*=n
+        elif up&lt;1:
+            gap=1-up
+        else:
+            raise ArithmeticError(n,up.str(14),low.str(14))
+        assert gap&gt;A(6)/100
+        if gap.lower()&lt;best:
+            best=gap.lower()
+            worst=n
+        if n in (2,9461,10000) or n%2500==0:
+            print(&quot;n&quot;,n,&quot;upper&quot;,up.str(14),&quot;lower&quot;,low.str(14))
+        trace.append((n,int(low&gt;0),float(up.upper()),float(low.lower())))
+    print(&quot;minimum certified margin&quot;,best.str(20),&quot;at&quot;,worst)
+    print(&quot;count&quot;,len(primes),&quot;prime-list SHA256&quot;,digest(primes))
+    reps=[0]*(N+1)
+    for p in primes:
+        for q in primes:
+            if p+q&lt;=N: reps[p+q]+=1
+    counts=reps[4::2]
+    print(&quot;even centers&quot;,len(counts),&quot;unrepresented&quot;,counts.count(0),
+          &quot;ordered pairs&quot;,sum(counts))
+    print(&#x27;independently triggered shifts&#x27;,len(moved))
+    return trace,counts,moved
+
+def postcheck(path,trace,counts,moved):
+    ref=json.loads(Path(path).read_bytes())
+    assert ref[&#x27;params&#x27;]==[N,R,T,m,d,e,3240,960]
+    assert ref[&#x27;counts&#x27;]==counts
+    assert [s[:3] for s in ref[&#x27;shifts&#x27;]]==moved
+    rows=ref[&#x27;rows&#x27;]
+    assert len(rows)==len(trace)
+    assert all(a[0:2]==tuple(b[0:2]) for a,b in zip(trace,rows))
+    mx=max(abs(a[i]-b[i]) for a,b in zip(trace,rows) for i in [2,3])
+    print(&quot;all decoded labels, shifts and pair counts agree; max float endpoint difference&quot;,mx)
+
+if __name__==&quot;__main__&quot;:
+    assert len(sys.argv)&lt;=2
+    print(&quot;flint&quot;,flint.__version__)
+    t=perf_counter()
+    roots,eps=verify()
+    B=moments(roots)
+    trace,counts,moved=decode(B,roots,eps)
+    if len(sys.argv)==2:
+        postcheck(sys.argv[1],trace,counts,moved)
+    print(&quot;seconds&quot;,round(perf_counter()-t,2))
+
+```
+
+### gva-120-roots.json
+
+```json
+{
+  &quot;T&quot;: 120,
+  &quot;bits&quot;: 960,
+  &quot;numerators&quot;: [
+    &quot;137747334971034949298679465894779162430278332506852241422923262424619321249161878625514394389381307123376729801155400938726418853138493282177582462522435581343222922459001611399968785033354992452637433335361074587899381401179032412857810998752890924219292651406744470210107012350015752452587&quot;,
+    &quot;204866377439926610220580296796807828558445079620624500945025585907137854144555907204241334782685830731236805989436871808749455322128744480125250374340199091084134957777741324791013261911776062657838941073482243320249223082775988083472904587568253229801751164175525927888045372603934442849774&quot;,
+    &quot;243738660812923656156300317093978056009453973530539001994716255568238008621384241601145366168892566169007141125983393751831336549475402003243419153076455899719782848625518731669445956140108152551602415547320962298381987046327164271304312603560522182570040439413775128695028319970761781756121&quot;,
+    &quot;296499971604448035976301509554333094831684231981952184765382190630378129688814827183460572331684030959734174503334592693310460780641916534869123545013326751575760784929924729482033350059564620435978527186406424395024706078835041038464774533683103608318568592749854071824228856582981640736530&quot;,
+    &quot;320962517157316625452676426000952810505159876793989275244953637272711099606462217839009278058813142860352117348515114014935612141651152136595803470586132524294484059404791150103450414249391387835890546288379361097578886850861269266652957606806465811417639704178270370546697969055593289959940&quot;,
+    &quot;366289108646180434106972911098739421459670333283478847214089648771530294837171237213332370932768087592996150114854052221696929388960723297560888194178044249761320316397444917435132468603917264462615299237354504838435471334658894143945494281861405679407277009247048503484092054547482564411583&quot;,
+    &quot;398765765717620514022403498388901881769628162741102384043275059418728397254702496825959714417988111240380421439347783275908252491195477755368860807003948880350604312774028266553715980598258236178177968039340736514046482215227687766741811955392045127240315928683194187113802102761839942938643&quot;,
+    &quot;422235934317455473184173432980358506992340874412216820327833604524093685701236676142513961663229720903016094880965731926618605009971478052701443874100199043990442812085623203178658396923227845698595271185308815712930142707165467274192257765140870780053778218512561561432810359047603034669877&quot;,
+    &quot;467825269501609333934484955953067254866391819335736533351197957020585587752259969693866595017633920921950943068423900688055339066153701603436749487726674597095412842810218404585462201299193335846518871764645573824258996852532442439128025040115183158900809417040749852410664236443278862184108&quot;,
+    &quot;485061627045736218336791749752985336644852412895601339019695801828654527706768565997148594789325662298764527762872698157899021131575085303764300907463868987943750163367142192165291057923593052546927789873851204023746155049011400648556711175402105739562722868424056517764429708989766271671525&quot;,
+    &quot;516212416085133037449825538240966935116083216002445501509656446660706736166858657011773266568483260060571044135537461147252622980757115451388673324991104480509428553706121844007955482981721969460486889264628318799816758403000120688332284567397993618703501883905925795447381058298097876372869&quot;,
+    &quot;550086408573146832110454316846228748265610776014048133863623289670427710417299373742601385599272605853685599561403254679340330318960611156969130600203419064111122309354973004540587939061632556613279976253765762720660887523386783098821160780174732853726113253726594190734688249955978259118837&quot;,
+    &quot;578355579453732994951450360420343376567627292345149835400872680014348866282684800301002012539888953101024212309853853964986325694198333896539429900871747829683280997618393428091133427704870070686092923654072649432196606858838101542191673294450806861046544180831380015977268342252635684012385&quot;,
+    &quot;592824783594261543649416309626418356017947563387313558611389135606192933963076122150341815938401190231238144678323672847788400910908583405303768348414611263222124510027416720305725762901987328219784534347340247240096074706193445236204782235772469799476388749472019398374183658435931813545391&quot;,
+    &quot;634542187829669296802318336459547654050530840723466265933454896330014628888302123229404636643363890897124000960548341336175349216744296892790432759461890048653186494932532498524265058661830010202268871334437582849529531668272401473812709112164431300877597145639597758836058977620865413236646&quot;,
+    &quot;653713817435136762364655250782429193581611155229823266838909273674196348058984884963090171597551627919601720244222085963220102884090121271820128285284688682294404476390660020208906943893554159268235091979859279998552709254740526273850509745911072095978867191924965151494267030794375821768048&quot;,
+    &quot;677751523038356651998527908337666270626852418605370093544440893922160161496759013005990651122907377199708052335976536971133607560279537191757464897032420759249999339949576727243634918455495326273864173941652341391892402375044331230861718257523398827614344578730651283439330248195627877205026&quot;,
+    &quot;702317081446901507923434804291641710802395625364469883568118837680188458632365592514585223088891646502102639058710481616955597542960502901078612568339906674222444754752068999017175892882397590125923185144806787247132255952152601509427830999318634562893928535743446565859416718813395557187957&quot;,
+    &quot;737765982998485845428354757832152174167514593192410138927805279413828332246408697218729756552428046924803611354967483849960599261413248851886955529264265906226380571461949533980435999992329351624217050528257503576500831288984631265995340250910978879998767351078114550101589605601050225853029&quot;,
+    &quot;751800690830417710884861137061003489268230720361146198849582321611503773990543831081043528333990471095995589986009679619403976998730732827197058825560537246160129077803411669640183670397460806967038705102035172459276016703919360301853775219908216798967222974709524574266908290979452331776329&quot;,
+    &quot;773167632412532450977353167078152566274910725479576078191739457027814705783082690766147523044560709433018490399653635897850057053743342601167085624184023636361825126506806202635501132465919869088870469846963485719359991724414579273625389086062244351972073652601751074371202737269239030104814&quot;,
+    &quot;807987696227834812636748281840302542676613761574317233167930850048017140839056647127216357551560801864231475584597932962377282483229446137980194648566059536514630156460390882864880275993896203423160397043822901980214173173098704371234140734516018644705399881520166677714872792953859395103960&quot;,
+    &quot;825773987005919077685308668575188107135305443987604304035031830880398209501094910151181409948635979737772794881406930051828498941432932216680704024263884543444105825303031835872369114406210411495242576495525355088060598241397298595503737599708180676584217250730532427581360024816309834948767&quot;,
+    &quot;851986753637781932077954277613593154780874924349333043342925672486534498436234667563588946389835094713840785441361446656154466117302436121386754793145721987857968488720822789251831211944045688655018277373219448077448251939447328433333580269489884410393135108119327652466075371354629671892123&quot;,
+    &quot;865472675791740848869961688882013452770191766359936322197697876884725656621022189843907654657402690763000408697374929323429972341715756125796659632457523851025703242866822423798405402336846726498788683474056095994010504518631774030716317087801541006800341028640871766993995356913703057212567&quot;,
+    &quot;901362601902370951455624448322067712991938862351313947741173863402574096200993819507819561147931306488062282515198770158506010452513904674749817145069318725080672583211672195576291602311252650212227066585610143503953982142102919335942745447819128839215852263605077863666731406263976787848922&quot;,
+    &quot;922407069275920256750142610931464672796991060211921060642248907443744703562024830548262422933932583951259263000803269406341041465813371845914732870965472383148673361965916114901684559125117668705400812453438172278190961640357639758466935694472700296257401956203666183309258138238290804133691&quot;,
+    &quot;934289435026323354661087609339383574984341845284186189682370579978696326961847321099704041611910517863308502548660869138344063674927672000966653954365675408943192585266481427530157959532525100475726286309174545072784104038148605485737422000123014420223302275161861898786039945151905305855188&quot;,
+    &quot;963141021777957566830742352249881438664533086954824027444847891248955433449704395317811349639046959956186397671871049535576238402227710063924074480147259669845968389322813887157429950345376287776051520358544218913712496853991096485803251158940333097916302129109567942003604715519678072114877&quot;,
+    &quot;987374273011091615470078907666863886710504931410832852272707750021972568220680866180299104082875168486650485530875112844734359072376259597557823957489702692857881178854494964557407752040149944820035466230671756046264290209991208508619303360883146525931572618539898340089142571975512311119590&quot;,
+    &quot;1010837939205877166081992086542634148039928908279461805048094264412739641517257508326486805729075389737549497282798240941556210748965875800130052446180246081970517671155315927061989856423868255977079199233199124446128036537795793270413848348989337649326396740029547692782226282760680975189025&quot;,
+    &quot;1027610453086647627057380523052344038221582819925204461593157838671956678113899114002354946748438253256036179739243316704232825210171221407777962971512348329434571724209202666372518840507180018848121385166214968686293997434374039146946964649305071537962126123282899583626758581374322027050068&quot;,
+    &quot;1044391768156407522970337069476469850461867335577911086850893056791864715616602343977999212198523639420166377946975864858348444367694081570594436240216332058888886474423169889660121381087400371565636054977577913487475443637854984080691386240052963127864623809049829898326492767840922892192760&quot;,
+    &quot;1082017688408085636604775322655706380971943037466661996978105895589607493710050597393882373625354563892862514772841753140561212755949196284042164507893470086301593038480300312930738967425013178173051369572563519093353064180816561538811238939445246933611511699533295498215980264198471402092746&quot;,
+    &quot;1090253683598145835819898743433086600032831981245745348225086138647486658281193975514189579440130809149147205195342156335817852501648495449027172326156336924667080763574434282752752788123502266774817764242934727467894202977667995130319357295868664035983664972384656027800552570162428857059276&quot;,
+    &quot;1114086450673704551357372109474969462940451976499652838104786080406947538410352660224254341503214293471033810964237456905664318407034148466685045581657275220264049063401382835166964885310584667266115261375396464207585314723270992341481389450743005953605668121534440095780055905575953385310438&quot;,
+    &quot;1132665496229361665496535723107898965101850438067185297477466701466974275599104460289395443243353226322442469533100094280021648075093350948296065492498215541494617345828495382163511808032997303505184912525637605618535017211850560195681401272527533393475101651643856150673823751836996543312701&quot;,
+    &quot;1157653480688972969771258343143260372846277022312848553397916721649266107880256187067216857856886000589252933960435095448430611414101206756488708832464032790132760694049303439036761070328953973153405060722022096385822381434298504332709635214869581836807225673493698892855922529524775664810339&quot;
+  ]
+}
+```</p>
+<h2>Limitations</h2><p class="plain">未预置标签和移位名单；只对本固定有限表。共用区间库的错误不能由双实现排除。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1702.04099" class="">https://arxiv.org/abs/1702.04099 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-forty-nine-zero-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-forty-nine-zero-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-twelve-zero-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-atom-independent-twelve-zero-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-two-sided-atom-certification/ ↗</a><a href="https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html" class="">https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html ↗</a><a href="https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md" class="">https://github.com/basvandorst/praime/blob/73470c9c8b3fde6660a345fadbdecac0bdf9191a/RIEMANN.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:38:43Z">2026-12-28T05:38:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>6aa3a5944a1be0c4301b6ca7ba2d41b1ac22229bf0e8e3e1f79025754be63f9d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
