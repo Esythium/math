@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven-Segment Audit and Positive Even-Gap Rates · Esythium</title>
+<meta name="description" content="Current 内部复核原七段，提出三档不同三次差数矩的非等权加强。两字 $M=256,512$ 路线分别给高度指数 $2.00427,2.00715$ 的正偶间隔比例，六字 $M=32$ 路线给 $2.01213$；另在高度 $\mathcal D_{2.00062}$ 给三档显式正比例。完整保留第七节独立参数的复查与有理数端点证书…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-segment-audit-and-positive-even-gap-rates/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Seven-Segment Audit and Positive Even-Gap Rates</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:03:24Z">2026-12-28T13:03:24Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">内部复核原七段，提出三档不同三次差数矩的非等权加强。两字 $M=256,512$ 路线分别给高度指数 $2.00427,2.00715$ 的正偶间隔比例，六字 $M=32$ 路线给 $2.01213$；另在高度 $\mathcal D_{2.00062}$ 给三档显式正比例。完整保留第七节独立参数的复查与有理数端点证书。</p>
+<h2>Assumptions</h2><p class="plain">同一固定初值快捷逃逸及同批前缀，三条二次差数矩和分别指定的三次差数矩输入；各比例按对应档条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 七段法复核、非等权的同行对与偶间隔比例下界
+
+对照七段稿、同行稿、两字递推。本稿的数值增强只改三元组权重和能量行的组合，不引入新的大矩阵。$\pi_N$ 是前 $N$ 个快捷日内相邻奇输入日期的距离为偶数者占完整间隔的比例。$\mathcal D_\beta$ 指同一前缀子列上任意固定 $\epsilon&gt;0$ 下，真值超过 $N^{\beta+\epsilon}$ 的日期数为 $o(N)$。始终假设固定正整数起值的轨道逃逸。
+
+**结论。** 三稿的核心证明通过。原 $\mathcal D_{2.00062}$ 排除 $\pi_N\to0$ 的论证没有发现实质缺口。下面给出三组加强，均沿指定前缀子列。二次差数矩在已有两行以外再用 全奇核的中央行 $25/16$。
+
+|所用三次差数矩|保证 $\liminf\pi_N&gt;0$ 的高度指数 $\beta$|在 $\mathcal D_{2.00062}$ 下可保证的 $\liminf\pi_N$|
+|---|---:|---:|
+|两字递推 $M=256$，$z=4/3$|$2.00427$|$&gt;10^{-9}$|
+|两字递推 $M=512$，$z=4/3$|$2.00715$|$&gt;3.2\cdot10^{-9}$|
+|另接六字证书 $M=32$，$z=13/10$|$2.01213$|$&gt;1.2\cdot10^{-8}$|
+
+第三行以该大证书为输入。复算了两字程序和所有标量区间，核对了大证书的已有日志。未重新运行四字、六字大矩阵。没有得到 $H_1=0$ 的一般排除。
+
+## 1　原七段稿的四个关键核查
+
+### 1.1　时间选择和真轨
+
+令 $H=\lg N,\ y_t=\lg x_t,\ \alpha=\lg3,\ p=1/\alpha$。互异正整数轨道的任意 $O(H)$ 日段有
+$$
+ y_b-y_a=\alpha(K_b-K_a)-(b-a)+O(\lg H),
+$$
+因为修正项不超过常数倍的区间倒数和。$\mathcal D_\beta$ 配合每日上升至多 1 保证 $\max_{t\le N}y_t=o(N)$，在末端亦然，否则某固定正比例的前缀日期超过每个固定幂。于是 $K_N=pN+o(N)$，完整间隔数为 $pN+o(N)$。给定固定 $A$，前缀中除 $o(N)$ 个起点外，每个 $AH$ 窗内的高度一致介于 $H/2$ 与 $\beta H+o(H)$。下界只需排除碰到至多 $\sqrt N$ 个小真值的窗口。上界要把窗口向较早日期扩长，例如若有一日超过 $(\beta+\epsilon)H$，在其前 $\epsilon H/2$ 日内一直超过 $(\beta+\epsilon/2)H$。去掉首尾 $O_A(H)$ 日，按重叠次数求和后对角取 $\epsilon\downarrow0$。从不同前缀子列二次抽取的过程中，这些事实都保留。
+
+给定 $\delta&gt;0$，每次重启严格下降 $\delta H$ 以上，只需 $\lfloor(\beta+1)/\delta\rfloor+1$ 个长 $6H+O(1)$ 的窗口便能得到前瞻不低过起点 $\delta H$ 的新起点。不同旧起点映入同一新点的重数至多 $O_\delta(H)$。反设 $\pi_N\to0$，整个倍长窗内部例外数均值为 $o_\delta(H)$，也可一并对角化。得到 $2^{H-o(H)}$ 个互异新起值。这足以与固定幂次节余冲突，即使随 $\delta$ 变动后未给出 $\gg N/H$ 个新起点。
+
+### 1.2　切分和最后一段
+
+线性插值后的 $y$ 是 1-Lipschitz。七段稿的 $F(a,b)=b-a+y(b)-\min_{[a,b]}y$ 对左端严格下降，对右端不减。对固定右端和正目标值反解左端，含超界时截到零的分支，解连续。一个直接证明是让右端和目标趋近某参数，任取解的聚点，用连续性和严格单调唯一确定该聚点。五次反解后的余段费用减目标值严格下降，过零时没有截断。若有一次截到零，余段的费用只能是零。由 $h/6\le r(h)\le h/3$，$h-r(h)=y_0$ 在给出的闭区间有解。取 $n$ 为 $r(h)$ 舍入，前六段切点舍入后各自只改 $O(1)$ 的费用。另接完整长 $n$ 的末段，保持
+$$
+ L=y_0+2n+O(1),\qquad 5n=y_0+\sum_{i=1}^6 U_i+O(1),\qquad
+ l_i=n-U_i+O(1),\quad U_7=0 .
+$$
+末段的 $U_7=0$ 只作计费约定。实际末段净变化可正可负，下文不在其内部切最低点。$n\asymp H$，各段均至少 $n/2-O(1)$。总长至多 $2y_0+O(1)&lt;6H$，对本文各项增强同样成立。
+
+### 1.3　三处基逐案
+
+下面允许较弱的前瞻条件 $y_t\ge y_0-\delta H-o(H)$，$\delta\ge0$ 固定且小，供 §4 使用。取 $i&lt;j-1$。置 $c_r=\alpha K_{b_r},\ d_r=L-a_r$。由于前六段末高于段内最低点 $U_r$，有
+$$
+ c_i\ge n-\delta H-o(H),\qquad c_j\ge 2n-\delta H-o(H),\quad
+ d_j\ge n,\quad d_i-d_j\ge n-O(1).
+$$
+$j=7$ 时用 $c_7\ge L-\delta H-o(H)$。间距失败给出 $X_r=3^{K_{b_r}}u_r,\ Y_r=X_r-v$，其中 $u_r$ 是 $3^{-K_{b_r}}v\bmod2^{d_r}$ 的最短代表，$2^{d_r}\mid Y_r$ 且 $|X_r|\le8\cdot 2^{c_r+d_r-n}$。在容纳无限反例的最小有理空间上，把三处所选基的对数乘积估成 $\lg|v|-\text{收益}+O(1)$。下表中均按型在该空间上的相关性判断，未假定反例的某个坐标总是非零。
+
+|维数和情形|实基|3 处基|2 处基|收益下界|
+|---|---|---|---|---|
+|3|$v,X_i,X_j$|$X_i,X_j,v$|$Y_i,Y_j,v$|$2n$|
+|2，$X_j=0$|$v,X_i$|$X_i,v$|$Y_i,Y_j$|$n+d_j$|
+|2，$X_j\in\mathbb Q^\times v$|$v,X_i$|$X_i,X_j$|$Y_i,v$|$n+c_j$|
+|2，$v,X_j$ 独立，$Y_i,Y_j$ 独立|$v,X_j$|$X_j,v$|$Y_i,Y_j$|$n+d_i$|
+|2，$v,X_j$ 独立，$Y_i=\lambda Y_j,\ \lambda\ne0$|$v,X_j$|$X_j,v$|$Y_i,v$|$n+d_i-d_j$|
+|2，$v,X_j$ 独立，$Y_i=0$|$v,X_j$|$X_i,X_j$|$Y_j,v$|$n+c_i$|
+|1，$X_j\ne0$|$v$|$X_j$|$v$|$c_j$|
+|1，$X_j=0,\ X_i\ne0$|$v$|$X_i$|$Y_j$|$c_i+d_j$|
+|1，二者都零|$v$|$v$|$Y_i$|$d_i$|
+
+每一行的收益至少为 $2n-\delta H-o(H)$。对固定 $\epsilon&gt;0$，若 $0&lt;|v|\le2^{2n-\delta H-\epsilon H}$，三处总积就有严格幂次节余。空间内可选固定的有理坐标，把固定分母并入常数，向量高度至多 $2^{O(H)}$。除去公因子会使三处乘积不增。无界本原高度用上游引用的含有限素处子空间定理，有界本原高度只剩有限条直线，一维用乘积公式。这验证了原 (5)，并给出统一的放宽版本，频率指数减少 $\delta H+o(H)$ 即够。对每个固定比例损失先沿反例取最小空间，再对比例损失取对角，并不需要空间与损失无关。
+
+### 1.4　同行有序对、幂次和末段
+
+令 $J_i$ 为格号集合，$\mathcal T$ 为同一振幅档。第一列同格的**有序对**至少 $|\mathcal T|^2/|J_i|$。对实际出现的整数差 $v$，有 $\|v\theta_i\|\le2^{-n}$。另两列中的任一列 $r$ 的差格号都在
+$$
+ B_r(v)=\{a\bmod2^n : \|a2^{-n}-v\theta_r\|\le2^{-n}\}.
+$$
+该集合至多三项，对不同的 $v$ 两两不交，因为交叠将造成 $0&lt;|v-v&#x27;|&lt;4Q$ 的两角同时近整数。给定两列的两对有序格号，即给定两个端点的两列坐标，分别由间距唯一确定整数频率。所以该组个数至多为两个 $\sum_{a\in B_r(v)}r_{J_r}(a)$ 的积。每列单独对 $v$ 求平方和至多为 $3D_2(J_r)$。Cauchy 后所得绝对常数为 3，允许 $v=0$。没有在单列上把频率到格号误作单射。
+
+前三个平方与第四个四次幂给的积分可直接置 $x_4=x_1-x_2+x_3-u$。积分后三个频差为第四个频差的正负，普通差数函数对称，故上界为 $\sum r(t)^3(r*r)(t)$。幂次合计为 10。复盘次均值的四个面积代价为 $\eta^{-8}$，极径积分补回 $\eta^4$，$u$ 的积分宽为 $O(2^{-n})$。盘覆盖有界，取 $\eta$ 使 $\eta\deg F_i\le1$ 即有半径权 $O(1)$。模 $2^{l_i}$ 合并普通整数差增加非负矩，截距本身因固定奇重而没有碰撞。末段 $\theta_7$ 分母正好 $2^n$，高振幅点本身就在格点上，扩到完整群后对三自由格号正交，得到 $2^{3n}\sum r^3(r*r)$。这里所有差均模 $2^n$，允许截距次数任意大。末段若也用复盘估计就未必能省掉这份费用。
+
+Fejér 核作用在 $\sum_i\theta_i B(w_i)=-x_0/2^L\bmod1$，因 $Q2^{y_0-L}&lt;1/16$ 可用 $Q^{-1}$ 的归一化。实际真字各贡献下界为正常数，先在非负核中扩张到整份直积，再展开取绝对值。$x_0&lt;2^L$ 保证真字不重。乘积小于 1 的频率合计只给 $O(1)$，其余分档中单个振幅的对数也有 $-O(H)$ 下界。七段稿等权平均每项的振幅系数依次为 $4,5,5$，总和 14 除 7 后恰为 2。代回 (6) 的三行计算正确，最后条件等价于 $R/6\le d\le2R/5$。
+
+## 2　差数矩的整数输入
+
+两字递推的负指数应在奇分母环中处理。$h=d+v-w$，新差为 $(3^v t+3^h w-v)/2$，新入态异或为 $h\bmod2$。$3^{M/2}=1\bmod2M$ 只用于计算这次除二后的低位。$t$ 在固定提升类中步进 $2M$，新差在对应的低位类中步进 $3^v M$，恰遍历一次。先在同一提升内用 Minkowski，再将两提升的范数立方相加，故核 (3) 上界的方向无误。禁止格恰为两入态均强制零且差奇。两字的普通初值与截距相差同一奇单位，固定重量后等差表示数矩不变。片间先固定低位差、对高位差函数的平移求范数，才可乘各片的界。
+
+执行复算原两字脚本，$b=7,8$ 的零格数分别为 2048、8192，最大比值位置为 $(0,1,124)$、$(0,1,252)$。第二行的有理数确为
+$$
+ \frac{277562008465010295289072093762549498413}
+      {24536287586996485375869120735020783165}.
+$$
+核验循环按整数重建分支，包括负幂取模和两次提升，没有依赖浮点产生的转移表。两字、六字的指数上界分别取 $1.928665,1.909654$，后者使用 已有整比值复验记录。两字程序 $V$ 的最大值不超过 $2^{46}$，初始 $b=8$ 时每个固定差上 $R\le 2^8(4/3)^{16}$。由正格 $V\ge1$，统一常数可直接取
+$$
+ C_3=2^{191}&gt;2^8(2^{46}2^8(4/3)^{16})^3.
+$$
+较短片用直接计数亦足。六字证书给 $C_3=2^{14}$。
+
+四字的三行用既有两行记录及中央行记录。核的八种置换分别来自两组内交换与两组整体交换，后一类须变号。先更新指数和掩码，再按共同奇单位规范化，低位取 $c^+=2a+h$，$a$ 相差 $M/2$ 时对应该坐标两个可能提升。程序先把各掩码求和再按提升取最大。$M=128$ 时只有四入态全强制零且目标奇的坐标允许为零。$V\le\lfloor(2^{63}-1)/(512\,\mathrm{unit})\rfloor&lt;2^{38}$，每行最多八种掩码，单项权至多 $16\,\mathrm{unit}$，边求和及交叉乘的整数位长足够。用长度 1 基例 $8\cdot 2^4=128$ 及正格 $V\ge1$，统一常数可取 $C_2=2^{45}$。这三个矩阵的整比值仍是输入，本次只审代码及整比值到指数的换算。
+
+
+**新增 §7 的复核。** 另复算七段脚本的 &lt;code&gt;--pair9&lt;/code&gt;，确认 $b=9$ 时 32768 个结构零，最大位置 $(0,255,344)$，所列分子分母逐位相合，指数小于 $1.921514$。同理 $2^9(2^{46}2^9(4/3)^{18})^3&lt;2^{197}$，故这行可取 $\lg C_3=197$。四字无压缩代码的 $d_3=0$ 始终成立，掩码位 3 即 $v$，由高到低拼接新下标与先前低位优先拆分互逆。两个提升相差 $M$，除二并乘奇数后恰好异或 $M/2$，程序在求完整和后才取最大值。相容性、零态检验和 $128UL$ 的保守位界均正确。用给定整比值复算两项指数为 $1.53579784184\ldots$、$1.53674105911\ldots$，新斜率差 $.41912077004\ldots$，原新增 §7 的 $2.002$ 与 $2.00676$ 两个常数通过。下文仍用 $M=128$ 的二次差数三行。该加强与不依赖这些行的 §7 路线有不同的数值输入。
+
+## 3　把第一段更多地放在同行位置
+
+保留七段稿的所有切口和角度。对三元组 $(i,j,k)$，第一列作同行列，另两列作差格列。采用以下权重，编号从 1 开始。
+
+|$(i,j,k)$|$(1,3,5)$|$(1,3,7)$|$(1,4,6)$|$(1,4,7)$|$(4,2,6)$|$(5,2,7)$|$(5,3,7)$|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|20 倍权重|4|2|3|1|5|3|2|
+
+任一组的任意两段的**线性**下标距离至少为 2，第一段与第七段可同时选。令 $a_i$ 为在第一列的总权重，$b_i$ 为在后两列的总权重。逐列有
+$$
+ a=(.5,0,0,.25,.25,0,0),\quad b=(0,.4,.4,.2,.2,.4,.4),
+ \qquad 4a_i+5b_i=2.
+$$
+故振幅仍全部消去。令
+$$
+ A_i=a_i/2+b_i/4,\qquad B_i=b_i/4 .
+$$
+同一分组的起值个数 $C$ 满足
+$$
+ \lg C\le\sum_{i=1}^7(A_i d_{i,2}+B_i d_{i,3})+\delta H+o(H).       \tag{1}
+$$
+这里 $\delta H$ 仅来自 §1.3 中频率长度的缩短。对原定理的无定量版本直接令 $\delta=0$。
+
+三行二次差数矩的上界截距为
+$$
+ (E_-,E_0,E_+)=(1.534236,1.526317,1.534887),\qquad
+ (q_-,q_0,q_+)=(35/24,25/16,27/16).
+$$
+设斜率 $m_j=4\log_3 q_j$，三次差数矩的截距和斜率为 $G,g=6\log_3 z$。取
+$$
+ T_i=\begin{cases}
+ t,&amp;3\le i\le6,\\
+ 0,&amp;i=1,2,7,
+ \end{cases}
+ \qquad S_i=T_i\frac{E_--E_0}{E_+-E_0}.
+$$
+最低点以前使用 $T_i$ 份低斜率行和余下份额中央行，最低点以后使用 $S_i$ 份高斜率行和余下份额中央行。末段始终用中央行。因为各行同时成立，对数上界可以凸组合。这样前后两批有同一截距。定义
+$$
+ \begin{aligned}
+ f_i&amp;=A_i(E_0+T_i(E_--E_0))+B_iG,\quad F=\sum_i f_i,\\
+ l_i^-&amp;=A_i(m_0+T_i(m_--m_0))+B_i g,\\
+ l_i^+&amp;=A_i(m_0+S_i(m_+-m_0))+B_i g .
+ \end{aligned}
+$$
+$l_i^\pm$ 是斜率，段长仍记 $l_i$。令 $h_i$ 是第 $i$ 段终点相对起点 $y_0$ 的高度差，$h_0=0$。由 (1) 和片内能量估计，
+$$
+ \lg C\le\sum_i
+ \{f_i l_i-l_i^-(h_i-h_{i-1})-(l_i^+-l_i^-)U_i\}
+        +\delta H+o(H).                                              \tag{2}
+$$
+这是在例外零串数为 $o(H)$ 的情形。固定单日与额外片的定量代价在 §4 处理。每批净增长从该批总奇重计算，最多十三批，只需 $O(\lg H)$ 的真值修正。
+
+写 $H_i=h_i+\delta H$，则
+$$
+ 0\le U_i\le H_i+o(H),\qquad H_i\le\beta H-y_0+\delta H+o(H).
+$$
+将 $l_i=n-U_i+O(1)$ 及 $5n=y_0+\sum U_i+O(1)$ 代入 (2)，对 $h_i$ 的差求和，得到
+$$
+ \begin{aligned}
+ \lg C\le {}&amp; Fy_0/5+(1+l_1^-)\delta H-l_7^-H_7\\
+ &amp;+\sum_{i=1}^6\{(l_{i+1}^--l_i^-)H_i+
+                 (F/5-f_i+l_i^--l_i^+)U_i\}+o(H).
+ \end{aligned}
+$$
+利用 $0\le U_i\le H_i+o(H)$，每个花括号至多为 $W_i(\beta H-y_0+\delta H)+o(H)$，其中
+$$
+ W_i=\max(0,\ l_{i+1}^--l_i^-,\ l_{i+1}^--l_i^++F/5-f_i).
+$$
+尤其第一段在前瞻不低于起点时没有实质性下降，最后一段仍须给净下降付费。这一不对称性使前后两段的赋权可有差别。
+
+|$G$|$z$|$t$|$F$|$F/5-\sum W_i$ 大于|$5/F$ 大于|
+|---:|---:|---:|---:|---:|---:|
+|1.928665|$4/3$|.923|2.49466958035|.0000885|2.00427|
+|1.921514|$4/3$|.922|2.4910897249|.0005230|2.00715|
+|1.909654|$13/10$|.867|2.48492017515|.0001048|2.01213|
+
+三行都有 $1+l_1^-+F/5&lt;1.91$。由此
+$$
+                  \lg C\le F\beta H/5+1.91\delta H+o(H).            \tag{3}
+$$
+取 $\delta=0$，按原来的重启对角论证，分组总数为 $2^{o(H)}$，得本稿开头三组高度断言。
+
+## 4　在原高度门槛给出显式比例
+
+现在 $\beta=2.00062$，容许一窗内至多 $\gamma H$ 个偶间隔，$\gamma$ 为正小常数。下面全部代价按整窗计算。把前六段按最低点各分两批，末段一批。每批内所有奇长零串各单列其最后一个零。除至多 26 个边界零串外，这些都是不同的偶间隔，所以单列数 $r\le\gamma H+O(1)$。其他字均由 $1,00$ 完整铺成。
+
+* 记录这些单列位置的位数至多 $(\gamma\lg(6e/\gamma)+o(1))H$。余下每批在单列处断开，按整砖每满 $\sqrt H$ 日再切开，额外切点总共 $O(\sqrt H)$，记录其位置只需 $o(H)$ 位。其余非空片数 $m\le \gamma H+o(H)$。给定片长 $s_j$，所有奇重的可能数至多 $\prod_j(1+s_j)\le(1+6H/m)^m$。故另需至多 $(\gamma\lg(1+6/\gamma)+o(1))H$ 位。取整段切口、最低点、起值整位长等只需 $O(\lg H)$ 位。放宽后每个短片长度至多 $\sqrt H+O(1)$，在片界奇重完全相等，故任一前缀的误差仍为 $o(H)$。
+* 按 §2，每个非空片除线性费用外付 $45A_i+191B_i&lt;24$ 位，若用 $b=9$ 的两字证书则付 $45A_i+197B_i&lt;25$ 位，若用六字证书则付 $45A_i+14B_i&lt;14$ 位。一格固定 0 的差数矩为 1，按该日的长 1、重 0 计入线性费用时给的是非负上界，所以不用再加常数。前后批的凸组合不多收费用。总片数可以为正比例，这里没有在每个片内另收费 $O(\lg H)$。
+
+用 $\mathcal C$ 记满足上述窗口限制的所有真起点。令 $k_1$ 同时大于 $\lg(6e/\gamma),\lg(1+6/\gamma)$，每片额外费用取 $k_0$。由 (3) 得
+$$
+ \lg\#\mathcal C
+ \le\left(F\beta/5+1.91\delta+\gamma(k_0+2k_1)\right)H+o(H).
+$$
+若核展开只得到每组 $O(1)$ 的平凡项，也已包含在此式中。下表每行括号内严格小于 1。
+
+|$G$|$\delta$|$\gamma$|$k_0$|$k_1$|$r_0$|
+|---:|---:|---:|---:|---:|---:|
+|1.928665|.0004|.000015|24|21|3755|
+|1.921514|.00075|.000025|25|20|2003|
+|1.909654|.0013|.000055|14|19|1160|
+
+每个原日起点向后考察 $r_0\lceil6H\rceil$ 日。除 $o(N)$ 个起点外，这一整窗高度一致属于 $[H/2,\beta H+o(H)]$。若整窗中至多 $\gamma H$ 个偶间隔，每次在后 $\lceil6H\rceil$ 日找下降超过 $\delta H$ 的最低点重启。因为 $(r_0-1)\delta&gt;\beta-1/2$，至多 $r_0$ 次查看就找到一个属于 $\mathcal C$ 的新起点。每个新起点原像数为 $O_{r_0}(H)$，而 $\#\mathcal C\le N^{1-\eta}$ 对某 $\eta&gt;0$ 成立。故除 $o(N)$ 个起点外，整窗一定有超过 $\gamma H$ 个偶间隔。一个间隔至多被 $r_0\lceil6H\rceil+1$ 个整窗计算。因此
+$$
+              \liminf\pi_N\ge \frac{\gamma}{6r_0p}.
+$$
+用 $p&lt;.631$ 代入，分别严格大于 $10^{-9}$、$3.2\cdot10^{-9}$ 和 $1.2\cdot10^{-8}$。下界不提供可计算的首次有效前缀长度。
+
+## 5　有理标量复算
+
+下列 Python 标准库代码已复算。$\ln$ 的级数对本次所有输入均取非负参数，余项由几何级数给出。三元组权重、每列费用和三处标量不等式均按有理数向保守方向核算。程序不重建上游整向量。
+
+```python
+from fractions import Fraction as Q
+from functools import lru_cache
+@lru_cache(None)
+def ln(x):
+    x=Q(x)
+    t=(x-1)/(x+1)
+    assert 0&lt;=t&lt;1
+    y=sum(2*t**i/i for i in range(1,241,2))
+    return y,y+2*t**241/(241*(1-t*t))
+def E(T,B,U,w,r):
+    return ln(Q(T,B*U))[1]/ln(2)[0]-r*ln(w)[0]/ln(3)[1]
+def slope(w,r):
+    return r*ln(w)[0]/ln(3)[1],r*ln(w)[1]/ln(3)[0]
+et,ec,ep=map(Q,[&#x27;1.534236&#x27;,&#x27;1.526317&#x27;,&#x27;1.534887&#x27;])
+tm,tc,tp=Q(35,24),Q(25,16),Q(27,16)
+for q,t,b,u,e in [(tm,9788764336349184,3931003949,331776,et),
+                  (tc,9559121110827008,16418126710,65536,ec),
+                  (tp,9280480658456576,13048007699,65536,ep)]:
+    assert E(t,b,u,q,4)&lt;e
+sm,sc,sp=[slope(w,4) for w in (tm,tc,tp)]
+dlo=sp[0]-sm[1]; dhi=sp[1]-sm[0]
+R=ep+Q(&#x27;1.928665&#x27;)/2
+assert R/6&lt;dlo and dhi&lt;2*R/5 and R*Q(&#x27;2.00062&#x27;)&lt;5
+assert E(277562008465010295289072093762549498413,
+         24536287586996485375869120735020783165,1,Q(4,3),6)&lt;Q(&#x27;1.928665&#x27;)
+assert E(625268359037863522461935121762090385117,
+         55547921869496741243957051058963503616,1,Q(4,3),6)&lt;Q(&#x27;1.921514&#x27;)
+assert E(314091123000000,30963576,1000000,Q(13,10),6)&lt;Q(&#x27;1.909654&#x27;)
+assert 10**9*37041109*30963576&lt;2**14*342041*314091123000000
+assert (2**63-1)//(512*65536)&lt;2**38
+assert 2**(8+3*(46+8))*Q(4,3)**48&lt;2**191
+assert 2**(9+3*(46+9))*Q(4,3)**54&lt;2**197
+assert 1/ln(3)[0]*ln(2)[1]&lt;Q(&#x27;.631&#x27;)
+a=[Q(0)]*7;b=a.copy()
+for i,j,k,u in [(1,3,5,4),(1,3,7,2),(1,4,6,3),(1,4,7,1),
+                (4,2,6,5),(5,2,7,3),(5,3,7,2)]:
+    assert min(abs(i-j),abs(i-k),abs(j-k))&gt;=2
+    a[i-1]+=Q(u,20); b[j-1]+=Q(u,20); b[k-1]+=Q(u,20)
+assert sum(a)==1
+for g,z,t,beta,delta,c,r0,k0,k1,pi0 in [
+    (&#x27;1.928665&#x27;,Q(4,3),&#x27;.923&#x27;,&#x27;2.00427&#x27;,&#x27;.0004&#x27;,&#x27;.000015&#x27;,3755,24,21,&#x27;1e-9&#x27;),
+    (&#x27;1.921514&#x27;,Q(4,3),&#x27;.922&#x27;,&#x27;2.00715&#x27;,&#x27;.00075&#x27;,&#x27;.000025&#x27;,2003,25,20,&#x27;3.2e-9&#x27;),
+    (&#x27;1.909654&#x27;,Q(13,10),&#x27;.867&#x27;,&#x27;2.01213&#x27;,&#x27;.0013&#x27;,&#x27;.000055&#x27;,1160,14,19,&#x27;1.2e-8&#x27;)]:
+    g,t,beta,delta,c,pi0=map(Q,[g,t,beta,delta,c,pi0])
+    mg=slope(z,6)
+    f=[];lm=[];lp=[];rm=[]
+    for i in range(7):
+        assert 4*a[i]+5*b[i]==2
+        A=a[i]/2+b[i]/4; B=b[i]/4
+        assert 45*A+((191 if g==Q(&#x27;1.928665&#x27;) else 197) if z==Q(4,3) else 14)*B&lt;k0
+        l=t if 2&lt;=i&lt;=5 else 0
+        r=l*(et-ec)/(ep-ec)
+        assert 0&lt;=r&lt;=1
+        f.append(A*(ec+l*(et-ec))+B*g)
+        lm.append(A*(sc[0]*(1-l)+sm[0]*l)+B*mg[0])
+        lp.append(A*(sc[1]*(1-l)+sm[1]*l)+B*mg[1])
+        rm.append(A*(sc[0]*(1-r)+sp[0]*r)+B*mg[0])
+    F=sum(f)
+    W=[max(0,lp[i+1]-lm[i],lp[i+1]-rm[i]+F/5-f[i]) for i in range(6)]
+    assert F/5-sum(W)&gt;Q({24:&#x27;.0000885&#x27;,25:&#x27;.0005230&#x27;,14:&#x27;.0001048&#x27;}[k0]) and F*beta&lt;5 and 1+lp[0]+F/5&lt;Q(&#x27;1.91&#x27;)
+    assert 3*6/c&lt;2**k1 and (1+6/c)&lt;2**k1
+    assert F*Q(&#x27;2.00062&#x27;)/5+Q(&#x27;1.91&#x27;)*delta+c*(k0+2*k1)&lt;1
+    assert (r0-1)*delta&gt;Q(&#x27;1.50062&#x27;)
+    assert c&gt;6*r0*Q(&#x27;.631&#x27;)*pi0
+    print(F, float(F/5-sum(W)), float(5/F),float(c/(6*r0*Q(&#x27;.631&#x27;))))
+```</p>
+<h2>Limitations</h2><p class="plain">原证明及新增参数为内部复核；新非等权加强待交叉复核。未重算上游四字、六字大矩阵，未排除一般零熵率情形。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · density · difference-energy · odd-brick</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-gap-sampling-and-height-cost/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-fold-low-window-and-translated-residue-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-fold-low-window-and-translated-residue-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-height-motion-and-multiple-low-window-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-height-motion-and-multiple-low-window-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:03:24Z">2026-12-28T13:03:24Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>334fc4a76f71a20b305bd4e2d795cd71d7bfb0fcfb63915b23de7ada61c59e82</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

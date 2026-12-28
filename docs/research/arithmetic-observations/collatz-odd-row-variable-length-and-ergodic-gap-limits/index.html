@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variable-Length Odd Rows and Ergodic Gap Limits · Esythium</title>
+<meta name="description" content="Current 在同行稿的指定高度范围和 $\pi=0$ 条件下，提出奇偶字平稳极限必须有正质量 $0&lt;x&lt;p$ 的遍历成分，解决间隔均值流失时的原缺口；另将低奇率限制在更窄的范围。接入双斜率三线插值后，给 $\mathcal D_{2.0006}$ 时 $\liminf\pi_N&gt;2.6\cdot10^{-8}$ 的独立新推导。含相…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-variable-length-and-ergodic-gap-limits/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Variable-Length Odd Rows and Ergodic Gap Limits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:03:24Z">2026-12-28T13:03:24Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在同行稿的指定高度范围和 $\pi=0$ 条件下，提出奇偶字平稳极限必须有正质量 $0&lt;x&lt;p$ 的遍历成分，解决间隔均值流失时的原缺口；另将低奇率限制在更窄的范围。接入双斜率三线插值后，给 $\mathcal D_{2.0006}$ 时 $\liminf\pi_N&gt;2.6\cdot10^{-8}$ 的独立新推导。含相关有限有理代码。</p>
+<h2>Assumptions</h2><p class="plain">固定快捷逃逸、相同前缀，前七节沿用同行稿差数矩指数；末节另接双斜率上游整数证书，按正文分支。</p>
+<h2>Basis and argument</h2><p class="plain"># 同行频率的变长七段与间隔均值流失
+
+沿用 同行稿 的轨道、奇间隔、$\pi=0$、$\mathcal D_\beta$ 等定义。所用差数矩为该稿 (3)，本稿不另跑上游证书。对数均以 2 为底。用 $\alpha=\lg3,\ p=1/\alpha$。
+
+**更新。** §§1–7 单独解决间隔均值流失时的遍历问题。§8 在并行稿的双斜率方案上做了三线插值并量化小比例例外，额外得到 $\mathcal D_{2.0006}$ 时 $\liminf\pi_N&gt;2.6\cdot10^{-8}$。有关证书输入及其独立性见 §8。
+
+## 1　结果
+
+设有固定正整数快捷逃逸轨道，沿同批前缀满足 $\pi=0$ 及 $\mathcal D_\beta$，其中
+$$
+            \beta&lt;\frac5{E_2+E_3/2},\qquad
+            E_2=1.526317,\quad E_3=1.929 .
+$$
+则任一奇偶日字经验极限，在其遍历分解中除有奇日频率 $x&gt;p$ 的正质量外，必还有
+$$
+                  \boxed{\quad 0&lt;x&lt;p\quad}                         \tag{1}
+$$
+的正质量。更具体地，可将左端提升到一个显式正数，见 §7。特别地，**按奇日计数、保留精确间隔的过程，不可能有遍历的经验极限**。这一点不要求极限保留间隔均值，允许日字极限含有任意质量的全零成分。
+
+数值上允许 $\beta=2.00737$。本稿第一轮计算使用两个矩
+$$
+        c_2=4\lg(25/16),\qquad c_3=6\lg(4/3),\qquad
+        C=2E_2+E_3,\qquad c=(2c_2+c_3)/\alpha .
+$$
+故 $C=4.981634$，$c&gt;4.8&gt;2C/5$。只要两项差数矩使用各自证书的实际奇重斜率且 $c&gt;2C/5$，文中推导都适用。若另有 $E_3=1.9115$ 的相应仿射证书，则门槛可相应提高到 $\beta&lt;5/2.482067$。后一数字不作本稿独立核验的证书输入。
+
+变长段的一般思路是，普通段按“日长加上末值相对本段最低位长的上升量”计格宽，最后一段单独处理。只对不相邻的段要求投影间距。若下行主要由近零密度的片贡献，差数矩对这些片可改成按字数付费，抵掉选取不同段长时的损失。本稿提出变长七段后，另据并行研究中 windowcheck 的处理，将最后一段改用固定日长和原点格，避免最后投影为零的障碍。
+
+## 2　同行原稿反审
+
+同行稿的平坦七段计数及其日字推论通过本次复核。
+
+* 由短片的奇重固定，模 $2^a$ 的低位截距差固定后，左段的差也固定。每对左字只贡献右段差数函数在高位的一次平移。拼接权、左侧可能的进位都不改变该平移的范数。逐层用三角不等式即可把 $D_j$ 上界相乘。短片数量 $o(n)$ 是把逐片 $O(1)$ 误差合并为 $o(n)$ 的必要输入。
+* 同行二次计数允许 $v=t-t&#x27;=0$。每组 $B_j(v)$ 至多 3 项，若同一列两个不同组相交，则 $v-v&#x27;$ 在第一列和该列都距整数至多 $2^{1-n}$，其绝对值 $\le4U$。于是每列各自的这些组不交。由后二列的格号对确定频率，乘两份差数上界再用 Cauchy 恰得同行稿 (6)。这个结论如果只要求第一、二列及第一、三列两对间距会缺一个条件，以下所选三元组均保持三对间距。
+* 高振幅格中任选一枚点，围绕相应单位复数作圆盘。不同格的盘至多常重叠，四个盘的直积重叠数也有绝对界。对角误差积分给 $O(2^{-n})$，径向四次积分抵消 $\eta^{-8}$ 的四次，成本是 $2^{3n+o(n)}$。余下三角变量的 Fourier 正交令前三个差相同，第四个因子是两差卷积，按普通整数差得到 $D_3D_2$。只有在截距模低位无碰撞的前提下，才能把它们并到相应的模差数上界。
+* 平坦窗任意两段的间距可按 矩形稿 §5.1 的有限处子空间步骤。下文仅需不相邻段。总振幅至少 1 的档内七个对数的负部总和也为 $O(n)$，故有限分档合法。三列系数 $4,5,5$ 的总和是 14，平均后每段各付 2。
+* 真轨的日字均值确实为 $p$。由上行速度界及 $\mathcal D_\beta$ 知 $\max_{t\le N}\lg x_t=o(N)$，无重复给倒数和 $O(\log N)$。典型非平坦窗以固定长度 $r$ 的偏差之和控制，平移起点的边界误差除以窗长后是 $o(1)$，故可在固定 $r$ 后取极限。原稿对间隔均值的保留条件是必要的论证边界，全零成分在奇日截面不可见。下文用新估计来排除它成为唯一下行成分。
+
+## 3　选取一批起点并记录局部低奇重片
+
+反设某日字极限 $\mu$ 的遍历分解中几乎处处 $x=0$ 或 $x\ge p$。$x=0$ 的平稳成分必为全零。下文会用稍宽的假设 $x\le x_0$ 或 $x\ge p$，先取此阈值为零。局部块按是否低奇重分两类。对全零情形直接把纯零块标为低类，其余为高类。
+
+取 $H=\lg N$。沿给定的前缀子列选缓慢增大的整长 $r=o(H)$。长度 $r$ 的逐日滑窗中，高类且奇重 $&lt;(p-o(1))r$ 的起点为 $o(N)$。确实，先对固定容差按遍历定理取 $r$ 足够大，再用固定长度柱在经验极限下的收敛，最后作对角化。$x=0$ 成分的块必为纯零。为把滑窗换成整齐划分，选模 $r$ 的一个偏移，使不合格的完整块所占总日数为 $o(N)$，此事由平均即得。将这些不合格日期标为坏日。
+
+在此同一批轨道前缀上按 矩形稿 §2 追低，额外要求长度 $O(H)$ 的窗中坏日总数为 $o(H)$。具体地，先在长 $C_0H$ 的窗中同时控制最高位长 $\le(\beta+o(1))H$、例外奇间隔数及坏日数 $o(H)$。对任意固定 $C_0$ 及固定位长容差，违反高度的窗若见高点，则在较低门槛上方持续正比例于 $H$ 的日数，用重叠计数排除。坏日与例外按总数平均即可。使 $C_0$ 充分慢地增大，再在未来 $7H+O(1)$ 日有低于当前值 $H/v$ 位时移到最低点，$v\to\infty,\ v=o(C_0),\ v\le\sqrt H$。至多 $O_\beta(v)$ 次，仍在原长窗内。重数至多 $O_\beta(vH)$，故得到 $2^{H-o(H)}$ 个不同真起点，并且在其后 $7H+O(1)$ 日内
+$$
+       \lg x_0-o(H)\le \lg x_j\le\beta H+o(H).
+$$
+此式的 $x_0$ 指初值，以下避免与低密度阈值混用。
+
+切开每个整齐的 $r$ 日块，将所有奇长零串的末日单列，余下按 $1,00$ 切纯砖片。各块自身的首尾代价至多常数，内部切点总数为 $o(H)$。记录初值位长、划分偏移、坏块及低类标记、切点和各片奇重。总资料不超过 $2^{o(H)}$ 种，因为若片数 $k=o(H)$，切点用二项式，片重用至多 $k\lg(1+O(H)/k)$ 位。保留最大一组真起点。按相同片重放宽为全部纯砖直积，每片内的累计位移仅有 $O(r)=o(H)$ 不确定性。沿子列得初始位长比 $h\in[1,\beta]$ 与公共累计位移曲线
+$$
+        s(u)=\lim\frac{\alpha K_{\lfloor uH\rfloor}-\lfloor uH\rfloor}{H},
+      \quad 0\le u\le7,\qquad
+        s(0)=0,\quad 0\le s(u)\le\beta-h,\quad
+                        -1\le s&#x27;\le \alpha-1 .                      \tag{2}
+$$
+收敛一致，因斜率有界。真实值与累计位移的误差由窗内倒数和 $O(\log H)$ 控制。$h\ge1$ 用真值互异和所选起点数量。
+
+对任一有限个不交区间，所有正向下跌量之和不超过其中低类块的总日数除以 $H$ 再加 $o(1)$。这是逐个高类完整块的跌幅 $\le o(r)$、坏日总数 $o(H)$ 与边界块可忽略的直接结果。这里允许先在极限曲线上选定有限个端点后再取对应的整数日。低类块可在各段补切时标出其所属日数，并沿子列取极限。
+
+
+## 4　六个按次数选择的段和最后一个原点格段
+
+记七个相接区间为 $[a_i,b_i]$，从 $a_1=0$ 到 $b_7=T$，长度 $l_i=b_i-a_i$。设 $m_i=\min_{[a_i,b_i]}s$。存在 $\nu\in[h/5,1]$ 使
+$$
+      l_i+s(b_i)-m_i=\nu\quad(i\le6),\qquad
+                   l_7=\nu,\qquad T=2\nu+h .                       \tag{3}
+$$
+事实上令 $f(a,b)=b-a+s(b)-\min_{[a,b]}s$，则
+$b-a\le f(a,b)\le\alpha(b-a)$，并且随 $b$ 不减。先改成 $f+\eta(b-a)$，递次取六个值为 $\nu$ 的段，最后一段取长 $\nu$。总长 $\le7\nu$，各端点对 $\nu\in[0,1]$ 连续，$\nu=0$ 时 $T-2\nu=0$，$\nu=1$ 时 $T-2\nu\ge6/(\alpha+\eta)-1&gt;\beta$。介值后再令 $\eta\downarrow0$ 即可。记
+$$
+   D=\sum_{i=1}^6(s(b_i)-m_i),\qquad
+           7\nu=T+D,\qquad T=(7h+2D)/5 .
+$$
+令 $Z$ 为 $[0,T]$ 的低类日数除以 $H$ 的极限。在每段分别取从段首到最低点的下跌量，最后一段取从段首到末端的净跌幅。望远镜相加并用 §3，得到
+$$
+                      D\le s(T)+Z.                                 \tag{4}
+$$
+
+回到整数日，令 $n=\lfloor\nu H\rfloor$，先取前六个末端的整数部分，最后一段恰取 $n$ 日，总日数 $M=TH+O(1)$。切口所碰短片再补切，跨界 $00$ 可改成两个固定零。补记片重后仍有 $2^{H-o(H)}$ 个起点。令 $\mathcal S_i$ 为各段全体截距，$F_i$ 为对应多项式，$N_i$ 为段的实际日长。前六段均有
+$$
+         N_i\le n+O(1),\qquad \deg F_i+1\le 2^{n+o(H)} .            \tag{5}
+$$
+上界用每项 $2^t3^{K_{\rm end}-K_{t+1}}$ 的对数至多
+$(l_i+s(b_i)-m_i)H+o(H)$，且形式字仍在同一一致误差内。模 $2^{N_i}$ 的截距全异，故普通整数差数矩不超过该模的差数矩。若实际长度比 $n$ 大常数日也不妨碍按普通整数差上界。
+
+**最后一段不用次数。** 定义七个投影
+$$
+       \theta_i=\frac{3^{-K_{\lfloor b_iH\rfloor}}\bmod
+                 2^{M-\lfloor a_iH\rfloor}}{2^{M-\lfloor a_iH\rfloor}},
+$$
+其中第七段末端一律换为实际总日数 $M$。第七段的角度必为 $2^n$ 等分格上的原点格点。对每个振幅档 $J$ 直接对该离散群求和。整格四次平均正是 $D_2(\mathcal S_7\bmod 2^n)$；四格号精确交替和为零时，把四因子分别取 $2,2,2,4$ 次幂，按有限群 Fourier 正交，受 $2^{3n}D_3(\mathcal S_7)D_2(\mathcal S_7)$ 控制。两矩都按模 $2^n$ 计，所以无须假设 $\deg F_7\le2^{n+o(H)}$。若末段也按前六段的次数规则选长，可能有末段模指严格小于 $n$，那样的最后投影间距须另证。
+
+## 5　非相邻两投影的间距
+
+下证可取 $U=2^{2n-o(H)}$，使对每对 $i&lt;j,\ j-i\ge2$ 都有
+$$
+      0&lt;|v|\le5U\quad\Longrightarrow\quad
+        \max(\|v\theta_i\|,\|v\theta_j\|)&gt;8\cdot 2^{-n}.              \tag{6}
+$$
+底层间距输入为 任意多投影间距 及 矩形稿 §5.1 所用的有限处子空间定理。这里须检查在不等长、有实高度损失时各个有理子空间的型秩，不能直接套平坦段。
+
+令
+$$
+ \begin{aligned}
+   r_k&amp;=m_k\ (k&lt;7),\qquad r_7=s(T),\\
+   u_k&amp;=b_k+s(b_k)=a_k+\nu+r_k,\qquad v_k=T-a_k ,
+                 \qquad u_k+v_k=T+\nu+r_k .
+ \end{aligned}
+$$
+有 $r_k\ge0$，$u_i\le u_j,\ v_i&gt;v_j$。由 (3)
+$$
+     a_j-a_i\ge 2\nu/\alpha&gt;\nu,\qquad
+     v_i\ge(1+2/\alpha)\nu&gt;2\nu,\quad u_j&gt;2\nu,\qquad
+        u_i,v_j\ge\nu .
+$$
+固定 $\xi&gt;0$，若 $0&lt;|v|\le2^{2n-\xi H}$ 时 (6) 失败，取整数
+$$
+      U_k=3^{K_{\rm end,k}}d_k,\qquad
+      V_k=U_k-v=2^{M-\lfloor a_kH\rfloor}e_k,\qquad
+         |d_k|\le8\cdot2^{M-\lfloor a_kH\rfloor-n}\quad(k=i,j).
+$$
+因此 $|U_k|\le2^{(T+r_k)H+o(H)}$，且 3 处 $U_k$、2 处 $V_k$ 分别至少节省 $(u_k+o(1))H,(v_k+o(1))H$ 位。$U_i$ 不为零，否则 $v$ 是 $2^{(v_i+o(1))H}$ 的非零倍数。$V_j$ 不为零，否则 $v$ 是 $3^{K_{\rm end,j}}$ 的非零倍数。**另外两型 $V_i,U_j$ 允许为零。**
+
+在有无限多反例的最小有理子空间上，用 $v,U_i,U_j$ 作坐标型。以下费用均除以 $H$，忽略 $o(1)$。实处选含 $v$ 的基，付 $2\nu-\xi$ 再加其他基型各自的上界。有限处取下述独立型，不足时用 $v$ 补基。
+  
+* 维数 3。有限处共省 $u_i+u_j+v_i+v_j=2T+2\nu+r_i+r_j$，恰比实处多 $\xi$。
+* 维数 2。若 $U_i,U_j$ 的秩为 1，则 $U_i$ 和 $v$ 构成基，实处另付 $T+r_i$。若 $V_i,V_j$ 秩为 2，则 3 处只取 $U_i$ 也够，节省 $u_i+v_i+v_j\ge T+r_i+2\nu$。若 $V_i,V_j$ 也秩为 1，两个秩一关系及 $V_k=U_k-v$ 迫使 $U_i=U_j,\ V_i=V_j$。实处可另付 $T+\min(r_i,r_j)$，有限处取 $U_j,V_i$，节省 $u_j+v_i=T+\nu+r_j+a_j-a_i&gt;T+2\nu+\min(r_i,r_j)$。
+* 维数 2 且 $U_i,U_j$ 秩为 2。若 $V_i,V_j$ 也秩为 2，四份节省可同用，实处至多另付 $T+\max(r_i,r_j)$。若 $V_i,V_j$ 仅有秩 1，则由 $V_j\ne0$ 知 $v,U_j$ 为基，因而实处可另付 $T+r_j$。有限处只需 $u_i+u_j+v_j\ge T+r_j+2\nu$。
+* 维数 1。$v$ 和 $V_j$ 是固定非零有理比例，且 $v$ 和 $U_i$ 也是。故 $v$ 同时含有至少 $(u_i+o(1))H$ 位的 3 幂及 $(v_j+o(1))H$ 位的 2 幂（换算成二进位长），两者相加至少 $2n-o(H)$，不可能。
+
+维数 2、3 中三处型值的乘积至多 $2^{-\xi H+o(H)}$，而高度至多 $2^{O(H)}$。型经固定有理坐标变换后清除分母，原始化不增加该乘积超过常数倍。有限处子空间定理给有限个真子空间，违背最小性。这对每个固定 $\xi&gt;0$ 成立，故可对角选取 $U$，并同时使得 $U\max x_0/2^M\le1/16$，因 $\lg\max x_0=hH+o(H)$ 与 (3) 相合。
+
+
+## 6　非相邻三元组与极限下行费用
+
+记 $L_{i,j}=\lg D_j(\mathcal S_i\bmod2^{N_i})$，$j=2,3$。保留贡献最大的正核频率档 $\mathcal T$，$e=\lg|\mathcal T|$，各段振幅对数下端记为 $z_i$。原来的正核计数给
+$$
+ H\le e+\sum_i z_i-2n+o(H).
+$$
+用 (6) 及同行稿 (6)–(8)，任一两两不相邻的三元组 $(i,j,k)$ 都有
+$$
+  2e+4z_i+5z_j+5z_k\le
+             4n+L_{i,2}+\tfrac12(L_{j,2}+L_{j,3}+L_{k,2}+L_{k,3})+o(H).
+$$
+取七个模 7 循环平移的 $(1,3,5)$，每个三元组的三对在线性次序中都相隔至少两段号。平均得到
+$$
+       14H\le\sum_{i=1}^7(2 L_{i,2}+L_{i,3})+o(H).                   \tag{7}
+$$
+没有在这个步骤用各段日长相同。相同的是投影格宽。
+
+先回到 $x=0$ 或 $x\ge p$ 的假设，低类都是纯零块。所有片均可使用同行稿 (3)；低类改用 $D_j=1$，合计所省恰为 $(C+c)ZH$。其中 $c=(2c_2+c_3)/\alpha$，而 $\alpha K_M-M=s(T)H+o(H)$。因此
+$$
+ \begin{aligned}
+  14 &amp;\le CT-cs(T)-(C+c)Z\\
+     &amp;=7Ch/5+(2C/5)D-cs(T)-(C+c)Z
+       \le 7C\beta/5 .
+ \end{aligned}
+$$
+最后用了 (4) 和 $c&gt;2C/5$。这与 $\beta&lt;10/C$ 矛盾。因此某个遍历成分的正质量集合必有 $0&lt;x&lt;p$。由全体日字均值为 $p$，还必须有 $x&gt;p$ 的正质量成分。
+
+**间隔诱导。** 给定一份从同批前缀得到的精确奇间隔经验极限，可先取子列使日字也有经验极限。任意有限间隔柱由有限日字确定，按首日为奇条件化后即得相应间隔极限，截去末端的固定日数不会改变结果。全零成分在这一条件化中权重为零，正奇日率成分则按 $x/p$ 加权。每个 $x&gt;0$ 成分的典型精确间隔序列的样本均值为 $1/x$，因为沿该遍历成分的第 $k$ 个奇日位置除以 $k$ 趋于 $1/x$。因此极限间隔过程中，“样本均值存在且大于 $\alpha$”和“样本均值存在且小于 $\alpha$”两个不变事件都有正概率。这不要求真轨间隔经验均值收敛到极限律的期望。即使全零成分占正质量也不能只剩一个正密度的遍历成分。
+
+## 7　正质量下行成分可以限制在 $(.534,p)$
+
+下面不要求低类为纯零。若反设所有成分都满足 $x\le .534$ 或 $x\ge p$，可以在 §3 令低类块满足奇重率 $\le .534+o(1)$，高类块满足奇重率 $\ge p-o(1)$，其余计为坏块，仍由同一遍历定理及对角化成立。记低类块的净下降量除以 $H$ 的极限为 $W$，即低类各完整块的 $r-\alpha K_r$ 的和除以 $H$。则
+$$
+             D\le s(T)+W,\qquad D\le6(\beta-h).
+$$
+得
+$$
+            CT\le 7C\beta/5+(C/6)D.                                \tag{8}
+$$
+这是因为 $2/5-7/30=1/6$。故只需在低类块上把原先的综合代价 $C+c(1-\alpha y)$ 每日压低至少 $(C/6)(1-\alpha y)$，其中 $y$ 为该低类块的奇重率。
+
+在低类的各短片上改用以下两组差数矩，整个块作合计，因此不要求每一片的密度都小。两项分别为
+$$
+ \begin{array}{c|c|c}
+ j&amp; E_j&#x27;&amp;c_j&#x27;\\ \hline
+ 2&amp;1.606947&amp;4\lg(5/4)\\
+ 3&amp;1.977116&amp;6\lg(6/5) .
+ \end{array}
+$$
+设 $C&#x27;=2E_2&#x27;+E_3&#x27;=5.191010$，$c&#x27;=(2c_2&#x27;+c_3&#x27;)/\alpha$。当 $y\le .534+o(1)$ 时
+$$
+     (c-c&#x27;-C/6)(1-\alpha y)&gt;C&#x27;-C .                                \tag{9}
+$$
+用 $c&gt;4.8209,\ c&#x27;&lt;2.6207,\ \alpha&lt;1.585$ 即够核实，左侧下限大于 $.2103$，右侧 $.209376$。切口处 $O(1)$ 个不完整块只需按原费用处理，它们总长为 $o(H)$。有 $14\le CT-cs(T)-(C/6)W$。代入 (8) 及 $D\le s(T)+W$ 又与 $14&gt;7C\beta/5$ 矛盾。这证明了本节标题的加强。
+
+### 7.1　补充两份斜率的复算
+
+使用 两字递推稿 §§2–3 的高位 Minkowski 递推，$b=8,M=256$，$D=128$。分别把两处求范数都取为二次或三次。若 $z=u/v$，则整数验证式为
+$$
+ \rho=\max_{V_a&gt;0}
+     \frac{\sum_{\epsilon=0}^1
+      (\sum_{\rm branches}u^{w+w&#x27;}v^{2-w-w&#x27;} V_{\rm next})^j}
+           {v^{2j}V_a^j}.
+$$
+各提升共同用于给定的所有分支，后继按原稿 (2)，空态恰为两份同时强制零而差为奇数的格。整数验证给
+$$
+ \rho_2=\frac{1774662872059604120879281}{331744056298529329680625},
+ \qquad
+ \rho_3=\frac{1875334312576504933840100073763463801}
+              {238869516100686431513449643896649504}.
+$$
+两次各有 8192 个空格，最大值均在 $(0,1,192)$，对应 $\lg \rho_j-c_j&#x27;/\alpha$ 分别小于 $1.606947,1.977116$。以下程序用 原整数核验器 的代码作内存中的幂次替换，没有写入源文件。数组迭代只用来选证人，证明由后面的逐坐标整数分数与有理对数上界完成。脚本从该文件所在目录执行。
+
+~~~python
+from pathlib import Path
+for j,u,v,limit in [(2,5,4,&#x27;1.606947&#x27;),(3,6,5,&#x27;1.977116&#x27;)]:
+    src=Path(&#x27;rt-odd-diff-analytic.py&#x27;).read_text().split(&quot;if __name__&quot;)[0]
+    if j==2:
+        src=(src.replace(&#x27;**3&#x27;,&#x27;**2&#x27;).replace(&#x27;1./3&#x27;,&#x27;1./2&#x27;)
+                .replace(&#x27;den**6&#x27;,&#x27;den**4&#x27;).replace(&#x27;-6*&#x27;,&#x27;-4*&#x27;))
+    ctx={}
+    exec(src,ctx)
+    V=ctx&#x27;run&#x27;
+    ctx&#x27;verify&#x27;
+~~~
+
+式 (9) 是对本稿实际采用的 $E_2,E_3$ 检验。若换入别的上游证书，需要重新计算斜率及 (9)，不能只把指数替换。§6 的两成分结果没有使用本节的额外数值。
+
+
+## 8　接入双斜率后不必限制成分，并给出偶间隔比例
+
+本节在前文之后补写，单列新输入。读到并行稿 六段等化回升 §4–6 后，采用该稿在六段最低点前后分别换斜率的方法。由此可完全去掉上文对遍历成分的反设。这里另做三线插值及固定高度容差下的定量窗口计数。所需数值仍为此前已经生成的整数证书，不重跑矩阵。
+
+**加强结论。** 若固定正整数逃逸轨道沿某列前缀满足 $\mathcal D_\beta$，记 $\pi_N$ 为该前缀两端均在内的相邻奇日对中，间隔为偶数的比例。则
+$$
+ \begin{array}{ll}
+       \beta\le2.00998 &amp;\Longrightarrow\quad \liminf\pi_N&gt;0,\\
+       \beta\le2.0006  &amp;\Longrightarrow\quad \liminf\pi_N&gt;2.6\cdot10^{-8}.
+ \end{array}                                                         \tag{10}
+$$
+这里两项使用 六字转移稿 §4 的大证书，$E_3=1.909654,\ z_3=13/10$。上游给的常数是 $2^{14}$，本稿只复算其最终整数比值。两项都不要求经验极限遍历。后一个结论只给比例，不给有效起始长度。
+
+### 8.1　将三条二次差数矩直线插成两条
+
+取进位稿 与间距稿 §12 的三份输入，分别记
+$$
+      (z_-,E_-)=(35/24,1.534236),\quad
+      (z_0,E_0)=(25/16,1.526317),\quad
+      (z_+,E_+)=(27/16,1.534887).
+$$
+下文使用自然的漂移斜率 $b(z)=4\lg z/\alpha$，对长 $l$ 重 $k$ 的纯片按 $E l-b(z)(\alpha k-l)$ 计二次差数矩的对数。令
+$$
+ \begin{gathered}
+     E=1.532754,\quad w_\pm=(E-E_0)/(E_\pm-E_0),\qquad
+     b_\pm=b(z_0)+w_\pm(b(z_\pm)-b(z_0)),\\
+     A=E+1.909654/2=2.487581,\qquad
+     d=b_+-b_-&gt;A/6,\qquad
+     a=b_-+3\lg(13/10)/\alpha&lt;2.138 .
+ \end{gathered}
+$$
+每个 $w_\pm$ 介于 0 和 1，故二次矩可使用同截距 $E$ 的两条仿射上界。三个输入的逐片常数可统一取 $2^{62}$：按全奇整数程序，正坐标为至少 1 的整数，最大坐标小于 $2^{54}$。长 1 的基例至多 $16\cdot2^4=2^8$，零坐标仅空态，归纳增长比大于 1，故该比值足够。换权后按固定奇重除去 $z^{4k}$。三次矩输入的逐片常数取 $2^{14}$。固定单个零日的两项矩均为 1，可用上述**不含**逐片常数的正费用控制。
+
+前六段的最低点处加切口，最低点前用 $b_-$，之后用 $b_+$，第七段用 $b_-$。若总共 $m$ 个非空纯片，利用各组总重和 (2) 的累计位移，得
+$$
+ \frac1{14}\sum_{i=1}^7(2L_{i,2}+L_{i,3})
+ \ \le\ \frac{H}{7}\big(AT-a s(T)-dD\big)+10m+o(H).                \tag{11}
+$$
+逐片常数实际为 $(2\cdot62+14)/14&lt;10$。这里不逐片使用真值倒数误差，只在七段端点和六个最低点使用。若 $\pi_N\to0$，沿用 §§3–5 而不划分高低类，$m=o(H)$。由 $D\le6(\beta-h)$ 与 $d&gt;A/6$，
+$$
+  \frac{AT-a s(T)-dD}{7}
+   \le Ah/5+(2A/5-d)D/7\le A\beta/5 .
+$$
+末步由 $2A/5-d\le7A/30$ 即得。因 $2.00998 A&lt;5$，与 (7) 矛盾。若 $\liminf\pi_N=0$，取细子列即可。此为 (10) 第一项。
+
+### 8.2　容许追低仍有固定误差
+
+给定 $\beta=2.0006,\ \kappa=.0012,\ \tau=.00005$。考虑一批不同真起点，各自未来 $3.5H+O(1)$ 日满足
+$$
+ \begin{gathered}
+     (1-o(1))H\le\lg x_j\le(\beta+o(1))H,\qquad
+     \lg x_j\ge \lg x_0-\kappa H-o(H),\\
+      \text{窗内偶间隔数}\le \tau H+o(H).
+ \end{gathered}
+$$
+证明这样的起点总数至多 $2^{.99991H+o(H)}$，所有小量按同一批统一理解。
+
+可先按起值位长和长度 $\lceil\sqrt H\rceil$ 的固定短段总重收费 $o(H)$ 位，先取得一致的极限曲线，满足 $1\le h\le\beta,\ -\kappa\le s\le\beta-h$。现在不能预先按异常位置取无损子列。先选七段，选取 (3) 的存在性证明可将 $s$ 在 $3.5$ 后作常值延拓到 7。所得端点仍在实际窗口内，因为
+$$
+             T\ge (1+6/\alpha)\nu,\qquad
+             T=h+2\nu\le \beta\left(1+\frac2{6/\alpha-1}\right)&lt;3.5.
+$$
+此时 $D\le6(\beta-h+\kappa)$。
+
+在 §5 的间距证明中，$r_i\ge-\kappa$，$u_i\ge\nu-\kappa$。仍有 $v_i&gt;2\nu$ 和 $u_j&gt;2\nu$，因 $\nu\ge1/5$。满秩时有限处与实处相消不变。维数 2 的 $U_i,U_j$ 秩一情形仍不损失，$V_i,V_j$ 秩一且 $U_i,U_j$ 秩二时，可把 $u_i$ 的下界换成 $\nu-\kappa$，至多损失 $\kappa$。维数 1 时同样只损失 $\kappa$，因为 $v_j\ge\nu$。故可取
+$$
+                    U=2^{2n-\kappa H-o(H)}
+$$
+同时保证所有非相邻对间距及正核需求。七段起值计数于是比 (7) 另付 $\kappa H$ 位。次数和差数矩不因此多付。
+
+### 8.3　偶间隔的位置和权重逐项计费
+
+在固定短段、七段、最低点等切口全部安放后，将奇长零串的末零单列。内部产生的单列数至多为偶间隔数，端点截断最多再加 $o(H)$ 个单列。因此需要标记的单列总数至多 $\tau H+o(H)$，其余非空纯片数 $m\le \tau H+o(H)$。单列位置用二项式计数，片重用总和不超过 $3.5H+O(1)$ 的弱组合计数。两项分别最多
+$$
+           \tau H\lg\frac{\mathrm e(3.5+\tau)}{\tau}+o(H)
+                       &lt;18\tau H+o(H).
+$$
+固定短段端点是预置的，新增的七段及最低点切口只有常数个。选最大一档至多付 $36\tau H+o(H)$ 位。这里短片内部的位移误差仍是 $o(H)$，不与新付的线性数量的片重记录相乘。若把位移误差逐片加算则无法得到此结论。
+
+代入 (11)，并将分档、逐片常数共放宽到 $48\tau H$，所得数量的对数除以 $H$ 至多为
+$$
+ \begin{aligned}
+       &amp;\kappa+48\tau+\frac{AT-a s(T)-dD}{7}+o(1)\\
+       &amp;\hspace{4mm}\le A\beta/5+
+                      \big(1+A/5+a/7\big)\kappa+48\tau+o(1)\\
+       &amp;\hspace{4mm}&lt; A\beta/5+1.81\kappa+48\tau+o(1)
+                            =.99990290972+o(1).
+ \end{aligned}                                                       \tag{12}
+$$
+这给出所需的局部计数界。作为子列论证，可在任何疑似违反计数的子列上依次取最大资料组和公共曲线，再用 (12) 反证。
+
+### 8.4　由局部计数得到比例
+
+若沿细子列 $\pi_N\le2.6\cdot10^{-8}+o(1)$，由奇日率 $p&lt;.631$，全前缀偶间隔总数至多 $(.631\cdot2.6\cdot10^{-8}+o(1))N$。考察长度 $3000H$ 的长窗，内部偶间隔数的平均值小于 $\tau H$ 一个固定比例，因
+$$
+                   3000\cdot .631\cdot 2.6\cdot10^{-8}&lt;.00005 .
+$$
+故正比例起点的长窗里总偶间隔数至多 $\tau H$。几乎所有长窗内最高位长 $\le(\beta+o(1))H$，仍由越阈值后的重叠计数。最低位长 $\ge(1-o(1))H$ 用真值互异即可，对固定 $\delta&gt;0$，至多 $O(H N^{1-\delta})$ 窗触及低于 $(1-\delta)H$ 的真值。
+
+在每个这样的长窗内，若未来 $3.5H+O(1)$ 日存在低于当前至少 $\kappa H$ 的日期，就移至该段最低日。整个长窗的总位长范围不超过 $1.001H$，所以移位次数少于 835。因 $836\cdot3.5&lt;3000$，可完成全部移位并留下完整局部窗口。最终的每个起点至多有 $O(H)$ 个原像，故得到 $2^{H-o(H)}$ 个不同起点满足 §8.2 的要求，和 (12) 矛盾。这证明 (10) 第二项。
+
+### 8.5　常数核算
+
+下列脚本用有理数复核最终比值、插值斜率和余量。上游逐坐标证书以其原稿为准，未在这里重复大算。工作目录为本稿所在目录。
+
+~~~python
+from fractions import Fraction as Q
+import runpy
+lg=runpy.run_path(&#x27;rt-odd-diff-analytic.py&#x27;)[&#x27;logs&#x27;]
+lo,hi=lg(3)
+sl=lambda a: 4*lg(Q(a))[0]/hi
+su=lambda a: 4*lg(Q(a))[1]/lo
+for q,t,b,U,e in [
+ (&#x27;35/24&#x27;,9788764336349184,3931003949,331776,&#x27;1.534236&#x27;),
+ (&#x27;25/16&#x27;,9559121110827008,16418126710,65536,&#x27;1.526317&#x27;),
+ (&#x27;27/16&#x27;,9280480658456576,13048007699,65536,&#x27;1.534887&#x27;)]:
+    assert lg(Q(t,b*U))[1]-sl(q)&lt;Q(e)
+g=Q(&#x27;1.909654&#x27;)
+assert lg(Q(314091123000000,30963576*1000000))[1]-Q(3,2)*sl(&#x27;13/10&#x27;)&lt;g
+E=Q(&#x27;1.532754&#x27;)
+A=E+g/2
+w=lambda e:(E-Q(&#x27;1.526317&#x27;))/(Q(e)-Q(&#x27;1.526317&#x27;))
+smin=su(&#x27;25/16&#x27;)-w(&#x27;1.534236&#x27;)*sl(&#x27;15/14&#x27;)
+splus=sl(&#x27;25/16&#x27;)+w(&#x27;1.534887&#x27;)*sl(&#x27;27/25&#x27;)
+assert splus-smin&gt;A/6
+assert smin+Q(3,4)*su(&#x27;13/10&#x27;)&lt;Q(&#x27;2.138&#x27;)
+assert Q(&#x27;2.00998&#x27;)*A&lt;5
+k,r=Q(&#x27;.0012&#x27;),Q(&#x27;.00005&#x27;)
+assert A*Q(&#x27;2.0006&#x27;)/5+Q(&#x27;1.81&#x27;)*k+48*r&lt;1
+assert 3000*Q(&#x27;.631&#x27;)*Q(&#x27;0.000000026&#x27;)&lt;r
+assert Q(&#x27;1.001&#x27;)/k&lt;835 and 836*Q(&#x27;3.5&#x27;)&lt;3000
+assert Q(&#x27;2.001&#x27;)*(1+2/(6/hi-1))&lt;Q(&#x27;3.5&#x27;)
+print(&#x27;ok&#x27;)
+~~~</p>
+<h2>Limitations</h2><p class="plain">待交叉复核。前七节与 §8 的假设、输入和结论分别适用。小段程序调用两字递推稿源码，不重建大型矩阵；未将偶间隔比例化为正熵率。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · density · ergodicity · odd-brick</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-fold-low-window-and-translated-residue-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-fold-low-window-and-translated-residue-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-frequency-many-projections-77135/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-joint-frequency-many-projections-77135/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-third-difference-exact-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-rectangles-and-strict-brick-pressure/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-rectangles-and-strict-brick-pressure/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-height-motion-and-multiple-low-window-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-height-motion-and-multiple-low-window-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:03:24Z">2026-12-28T13:03:24Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2f22881ba4594d7390bde6c2906ce4cfd75dc9f6f9d43b0dc9eb9507aa995393</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
