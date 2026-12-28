@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-Word Carry Certificates for Fixed Parity-of-Gap Tables · Esythium</title>
+<meta name="description" content="Current 对任意预给的间隔奇偶表和入态建立二次差数矩的统一四字递推。主证书 $\lambda_2=32/25$、$z_-=16/11,z_+=80/49$，$M=128$ 两行可取 $E_2=1.535736$ 与斜率差大于 $.42057$。另有小模数独立证书及有限参数扫描，并给七段接口及 C# 整行独立复核。 最新 §7 另…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-gap-table-four-word-carry-certificates/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Four-Word Carry Certificates for Fixed Parity-of-Gap Tables</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:29:27Z">2026-12-28T13:29:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对任意预给的间隔奇偶表和入态建立二次差数矩的统一四字递推。主证书 $\lambda_2=32/25$、$z_-=16/11,z_+=80/49$，$M=128$ 两行可取 $E_2=1.535736$ 与斜率差大于 $.42057$。另有小模数独立证书及有限参数扫描，并给七段接口及 C# 整行独立复核。 最新 §7 另给 160 轮附加权重行的条件熵率推论。</p>
+<h2>Assumptions</h2><p class="plain">固定间隔奇偶表、入态和消耗标记数；逐日权重、证书及整行核验按正文。浮点候选只供选取证人，最终用整数不等式。</p>
+<h2>Basis and argument</h2><p class="plain"># 固定奇间隔表的四字进位证书
+
+本稿给出七段估计所需的二次差数矩输入。用模进位稿的四字递推，允许任意固定奇间隔奇偶表，允许各真段有各自的表和入态。不需要该表遍历，也不需要它的奇偶位独立。以下 $p=1/\lg3$。主证书取
+$$
+             \lambda_2=32/25,\qquad z_-=16/11,\qquad z_+=80/49 .
+$$
+两行可共同用 $E_2=1.535736$，回升费用斜率差 $d=4p\lg(z_+/z_-)&gt;.42057$。另有较小、可单独复算的 $M=64$ 证书。文末把两组输入分别接到七段计数。
+
+## 1　一次给定的表与逐日归纳
+
+快捷日字由 $2x_{i+1}=3^{w_i}x_i+w_i$ 给出。对于每个奇日，记从它到下一奇日的间隔为偶数时表位为 1，否则为 0。奇日后的零串长度奇偶恰为本表位。若未来下一奇日位于本字之外，可照样使用真实表位，也可在只要求上界时把最后的未定表位单列。对长度 $m$、奇重 $k$ 的字，给定起始入态 $s$ 及这 $k$ 个表位，就有一个字集。规则为
+
+* $s=1$ 时只能读 0，转成 $s=0$。
+* $s=0$ 时可读 0，转成 $s=1$。也可读 1，转成下一表位 $\eta$ 并把表推进一格。
+* 字尾可以在任一状态停止。若首个奇日前还有 $t$ 个零，入态取 $t\bmod 2$。
+
+逐日权重为 $z^w\lambda^{w\eta}$，整字权为 $z^k\lambda^h$，其中 $h$ 是本字消耗的 $k$ 个表位之和。不同的起值有不同的模 $2^m$ 字当且仅当它们的起值模 $2^m$ 不同，这由 $X=3^{-w}(2Y-w)$ 逐日反推。若 $S$ 是这样一份固定资料下的截距集或任意子集，写
+$$
+ B(w)=\sum_{i:w_i=1}2^i3^{\sum_{j&gt;i}w_j},\qquad
+ r_S(u)=\#\{(a,b)\in S^2:a-b\equiv u\bmod 2^m\},\qquad
+ D_2(S)=\sum_{u\bmod 2^m} r_S(u)^2 .
+$$
+因为 $B(w)\equiv-3^k X\bmod 2^m$，四份奇重相同后，$D_2(S)$ 等于有符号四初值之和为零的计数。
+
+给四份各自固定的未来表和入态，令 $\epsilon=(1,1,-1,-1)$，考虑
+$$
+               \sum_{i=0}^3\epsilon_i3^{-e_i}X_i=c\bmod 2^m
+$$
+下四字总权。此处可自由求和全部奇重，互相独立的表后缀也允许不同。读出四位组成掩码 $w$，入态组成掩码 $s$。须 $w\cap s=\varnothing$，$|w|\equiv c\bmod2$。下一日参数为
+$$
+ \begin{aligned}
+        f_i&amp;=e_i+w_i,\qquad
+        c&#x27;=\left(c+\sum_i\epsilon_i w_i3^{-f_i}\right)/2,\\
+        s&#x27;&amp;=\big(\{0,1,2,3\}\setminus(s\cup w)\big)\cup(w\cap\eta) .
+ \end{aligned}                                                      \tag{1}
+$$
+$c&#x27;$ 分母仍为奇数，当前权为 $z^{|w|}\lambda^{|w\cap\eta|}$。各表后缀在 $w_i=1$ 时才推进。
+
+**对固定表的保证。** 归纳命题同时覆盖任意四份确定的未来表，对所有表都用同一个状态向量作上界。对给定入态，当前表位 $\eta$ 在求和前已经固定。每个子项将自己的实际后缀交给同一个归纳命题。最后才在所有 $\eta$ 上取最大值。递推的不同节点可以由不同 $\eta$ 达到上界，完全不要求这些取大者由某个相容的表实现。这是逐个固定表的统一上界，不将不同表下的字混作一个无权总表。因此无须逐日记录任何表位、提升选择或规范化选择，也没有相应的指数费用。把若干不同真实表合并计数时，仍须在外层支付真实表本身的选择费用。
+
+## 2　有限状态和正向量
+
+取 $M=64$ 或 $128$，$D=M/2$。3 模 $2M$ 的阶为 $D$。保留 $e_i\bmod D,c\bmod M,s$。在正号两份、负号两份中分别可交换，亦可交换正负两组并翻转等式符号。每次排列后把第一个指数从四个指数中减去，并给 $c$ 乘以对应的正三幂。故每组指数的规范代表为
+$$
+ (0,f_{\pi(1)}-f_{\pi(0)},f_{\pi(2)}-f_{\pi(0)},f_{\pi(3)}-f_{\pi(0)})\bmod D
+$$
+中按字典序最小者。相等时取程序列举的首个排列，$s&#x27;$ 同排列，$c&#x27;$ 还乘 $\pm 3^{f_{\pi(0)}}$，负号只在换组时取。相等指数产生的不同规范状态之间不必假设向量取值相等。每次直接选定合法的一份即可。
+
+写 $a$ 为规范状态，$\Phi$ 为以下非负齐次算子
+$$
+ (\Phi V)_a=\max_{\eta,\,c_+\equiv c\bmod M}
+     \sum_{\substack{w\cap s=\varnothing\\ |w|\equiv c\bmod 2}}
+       z^{|w|}\lambda^{|w\cap\eta|}
+       V_{\operatorname{can}(f,c&#x27;,s&#x27;)}.                              \tag{2}
+$$
+$c_+$ 遍历模 $2M$ 的两种提升，(1) 中用它代 $c$。因 $s$ 位被迫为零日，$\eta$ 只取与 $s$ 不交者。除 $s=15$ 且 $c$ 奇的空状态，若每个 $V_a&gt;0$ 且 $\Phi V\le\rho V$，则对任一给定四表，总权至多 $C\rho^m V_a$。从长度 1 起作归纳，空状态永无可行字，其余有限状态上的长度 1 总权有统一上界，故可取同一个 $C$。长度至少 2 时按 (1) 和 (2) 递推即可。
+
+固定每份字的 $k,h$ 后，从 $e_i=c=0$ 的关系去权，得
+$$
+ \boxed{\quad\lg D_2(S)
+ \le E_2 m-4\lg z\,(k-pm)-4\lg\lambda\,h+O(1),\qquad
+ E_2=\lg\rho-4p\lg z .\quad}                                        \tag{3}
+$$
+隐常数仅依赖证书，不依赖表。
+
+## 3　两组可分别复算的整数结果
+
+两组都用 $\lambda=\lambda_2=32/25$，权单位 $U=2^{25}=33554432$，整数向量的坐标上界 $L=2^{27}=134217728$。每条边的整数系数为
+$$
+        C_{ij}=\left\lceil U z^i\lambda^j\right\rceil,\qquad
+        i=|w|,\quad j=|w\cap\eta|.
+$$
+以这些整数系数代替 (2) 的权作一次完整更新，记结果为 $W$。显然 $U\Phi V\le W$。取
+$$
+         \frac{\mathrm{top}}{\mathrm{bot}}
+                       =\max_{a:V_a&gt;0}\frac{W_a}{V_a},\qquad
+         \rho=\frac{\mathrm{top}}{U\,\mathrm{bot}} .
+$$
+
+| $M$ | 规范指数数 | $z$ | 轮次 | top | bot | $E_2$ 严格上界 |
+|---:|---:|---:|---:|---:|---:|---:|
+|64|4377|29/20|128|4546475991833664|18253750|1.539134|
+|64|4377|163/100|128|5597956137916556|16725703|1.539360|
+|128|33841|16/11|144|2448718158626816|9777066|1.535736|
+|128|33841|80/49|144|2297080651143744|6858729|1.534393|
+
+程序的浮点迭代只产生候选向量。以常向量一开始，用 (2) 的浮点近似更新后按最大坐标归一化，总轮次减一后把各坐标乘 $L$ 取最近的非负整数。末轮从该整数向量重做完整更新。浮点小误差可能改变向量，任何通过末轮不等式的同规模向量都能独立证明 (3)。
+
+可从以下几点逐一核对末轮。
+
+1. 每个规范指数三元组保存 $16M$ 个向量坐标。对给定 $s$，先按 $c$ 奇偶排列，再按 $\lfloor c/2\rfloor$ 排列。枚举 $u=0,\ldots,M-1$，令 $c_+=2u+(|w|\bmod 2)$。从 (1) 得子进位为关于 $u$ 的仿射函数，再乘规范化的有号三幂，模 $M$ 的结果按同一方式编码。两个提升分别对应 $u$ 与 $u+M/2$。
+2. 在整数检查函数 verify 中，先对全部 $w,m&#x27;,u$ 缓存整数 $C_{|w|,|w\cap m&#x27;|}V_{\rm dest}$，其中 $m&#x27;$ 为规范化前出态。实际读取时 $m&#x27;=(15-s-w)\cup(w\cap\eta)$，因 $s\cap w=\varnothing$，有 $w\cap m&#x27;=w\cap\eta$。对每一行固定 $s$ 和进位奇偶，遍历所有与 $s$ 不交的 $\eta$，对相容 $w$ **先求和**，然后对 $\eta$ 取大值，再合并两个提升。向量零坐标逐格验证恰为上述空状态，并对这些状态验证 $W_a=0$。
+3. 此处 $1\le z\le2,\ 1\le\lambda\le3/2$，每行至多 8 项，$W_a\le8\cdot81 UL&lt;2^{63}$。有理边权上取整先按四个字分别乘分子或分母，分母乘积的四次方根至多 15000，分子乘积的四次方根至多 45000。两者的四次方都小于 $2^{63}$。乘 $U$ 再整除、比较 $W_a/V_a$ 时都用 128 位中间结果。末轮不调用浮点迭代的向量化求和代码。
+4. 有理复核脚本将 $\ln x$ 的自变量归一到 $[1,2]$。以 $t=(x-1)/(x+1)$ 展开到 $t^{53}$，余项至多 $2t^{55}/(55(1-t^2))$。从每行的 $\mathrm{top},\mathrm{bot}$ 得表中严格上界。
+
+在本目录的子目录 h1four 下，使用 Python 3.11 或更高版本。完整计算需要支持 AVX2 的机器及带 OpenMP 的 C++17 编译器。在已能调用 MSVC 的开发者终端中，两组任选一行命令即可独立重建。
+
+~~~powershell
+py -3.11 -B certify.py 64 --build --run
+py -3.11 -B certify.py 128 --build --run
+~~~
+
+已编译后可以省去 --build，默认三线程，指定 --threads 1 可单线程。只作表中常数代入时，省去两个选项。编译时用 gen.py 生成候选迭代的向量化指令。使用不同编译器时精确整数向量可以稍有差异，应以末轮及有理比较的直接结果为准。
+
+## 4　七段接口与真实表的费用
+
+在 任意间隔表稿的一批真实日字中，固定全部表字、切口日号、各批奇重及初始入态即可。第 $j$ 批开始时剩余表的首格，由前 $j-1$ 批总奇重唯一决定。给定表后，批内出态如需固定，至多在每个切口再用 1 位。切成 $o(H)$ 片仍只增加 $o(H)$，不需要记录任何单日的表头或四分支选择。每段选中同一份起值类资料，使该段两种差数矩对应同一个 $h$，这是相消所需的条件。
+
+取 $\lambda_3=18/25$，有
+$$
+       \lambda_2^4\lambda_3^3=1.00192997081088&gt;1 .
+$$
+若三次差数矩来自同一固定表，参数 $z_3=4/3$、$E_3=G$，则
+$$
+ \lg D_2+\tfrac12\lg D_3
+ \le Rm-p(4\lg z_\pm+3\lg z_3)(\alpha k-m)
+       -(\lg(\lambda_2^4\lambda_3^3))h+O(1)
+$$
+中末项的 $h$ 费用非正，这里 $\alpha=\lg3,\ R=E_2+G/2$。只须在每段最低点两侧分别取两行。各片的总奇重偏差直接汇总，净变化和最低点以后回升分别付
+$$
+       c=p(4\lg z_-+3\lg z_3),\qquad d=4p\lg(z_+/z_-).
+$$
+按七段稿 §6的逐固定表估计，所需条件为 $0&lt;2R/5-d$、$6(2R/5-d)\le7R/5$ 和 $R\beta&lt;5$。下表列出有理脚本核对的数值。$G$ 依赖两字证书的独立复核，这里未重算该部分。
+
+|$M_2$|$M_3$|$G$|$R$|$d$ 的严格下界|$\beta$|$R\beta$|
+|---:|---:|---:|---:|---:|---:|---:|
+|64|1024|1.916915|2.4978175|.42605|2.00174|4.99998120245|
+|128|1024|1.916915|2.4941935|.42057|2.00465|4.999984999775|
+|128|2048|1.913544|2.492508|.42057|2.006|4.999971048|
+
+本稿没有把某条实际轨道的所有表字都预先视为同一表。真起点跨表的计数及其熵率费用另见任意间隔表稿。
+
+## 5　独立整行复核
+
+第二个程序 Replay.cs 只读候选整数向量，不读 C++ 转移表。对每个实际出位 $w$，令 $a=f_{\pi(0)}$，直接计算
+$$
+ \frac{\pm1}{2}\left(3^a c_++\sum_{i=0}^3\epsilon_i w_i3^{a-f_i}\right)\bmod M .
+$$
+所有幂次在模 $2M$ 下先按 $D$ 约化。该式先变换共同斜率再除二，避免复用首个程序的反幂查表。它按给定 $s$ 枚举全部 $\eta,w$，覆盖每个 $c_+\bmod 2M$，逐个将整数和与 $\lfloor V_a\mathrm{top}/\mathrm{bot}\rfloor$ 比较，并要求至少一个正坐标严格达到所报的比值。系数上取整用任意精度整数，交叉比较用 128 位。所有固定宽度整型运算均开启溢出检查。
+
+在支持 128 位整数的 PowerShell 7 中，先将环境变量 H1DUMP 置为 1，再用 §3 的 --run 命令输出同编号的两个临时向量，最后用复核入口读取。选择 64 或 128 之一时只需计算相应那一组。
+
+~~~powershell
+$env:H1DUMP=&#x27;1&#x27;
+py -3.11 -B certify.py 64 --build --run
+.\replay.ps1 -M 64
+py -3.11 -B certify.py 128 --run
+.\replay.ps1 -M 128
+~~~
+
+两种模数的四行均已由 C++ 从头重建，并由 C# 独立核验每条不等式。按 §3 表中次序，精确取等的正分母记录数分别为 $4,2,2,1$，见 64 的记录 和 128 的记录。若编译环境产生的浮点候选不同，首次核验以实际输出的比值为准，独立复核入口所填的比值也需改成相应值。二进制临时向量由复算命令现场产生。
+
+## 6　另四组权重的有限扫描
+
+先用 64 级粗扫 选择中部和两侧的试探点，再用 $M=128$。给出的中心值是同组三个位置里的最小值，没有证明全局最优。每项均取实际整数上界向量的比值，再以有理复核上取到小数点后六位。两侧的斜率差都在 $(.417,.45)$。
+
+| $\lambda_2$ | $z_-$ | 中部 $z$ | $z_+$ | $E_{2,-}$ | $E_2$ 中部 | $E_{2,+}$ |
+|---:|---:|---:|---:|---:|---:|---:|
+|5/4|1.46|1.55|1.64|1.534540|1.528364|1.533822|
+|32/25|1.46|1.54|1.64|1.534957|1.529196|1.535155|
+|13/10|1.45|1.54|1.63|1.536772|1.529986|1.535232|
+|27/20|1.44|1.53|1.62|1.539569|1.532253|1.537414|
+
+第一、三、四行使用 144 轮记录，第二行使用 160 轮记录。这些比较点无需作为 §3 的四行前置输入。已按 §3 编译后，可另在 h1four 目录运行
+
+~~~powershell
+py -3.11 -B sweep.py 128 144 extra144 1.30 &#x27;1.54,1.45,1.63&#x27; 1.25 &#x27;1.55,1.46,1.64&#x27; 1.35 &#x27;1.53,1.44,1.62&#x27;
+py -3.11 -B sweep.py 128 160 extra160 1.28 &#x27;1.54,1.46,1.64&#x27;
+py -3.11 -B survey.py 有限复算表 有限复算表
+~~~
+
+最后一条命令对新输出的两个记录作有理换算。省去两个文件参数则核对上述已留存的两个记录。
+
+## 7　160 轮附加行的条件推论
+
+若使用 §6 的第二行，可将两侧的上界统一成 $E_2=1.535155$。仍取 $M_2=128,\lambda_2=32/25$，精确整数如下。
+
+| $z$ | top | bot | $E_2$ 严格上界 |
+|---:|---:|---:|---:|
+|73/50|4570497866683760|18086948|1.534957|
+|77/50|4732203575083248|16433507|1.529196|
+|41/25|2286748324262016|6747384|1.535155|
+
+取上述首尾行和任意间隔表稿的 $M_3=2048$ 行，有 $R=2.491927,\ d&gt;.42329$。这里 $c=p(4\lg(73/50)+3\lg(4/3))&lt;2.164$，略高于原组所用的 $2.16$，实际需要的 $c(\beta-.5+6\delta)/7&lt;.5$ 仍逐一成立。按该稿 §6 的端点公式，有理脚本得到
+
+| $\beta$ | $\delta$ | $\max(F(0),F(\beta))$ 严格上界 | $H_1$ 严格下界 |
+|---:|---:|---:|---:|
+|2|.00182|.99999|.00089|
+|2.006|.00013|.999995|.000063|
+|2.0064|.000022|.9999999|.0000107|
+|2.00645|.000008|.9999999|.0000039|
+
+以上熵率结论使用该稿的全部真轨前提、信息费用估计与两字证书。仅靠四字矩的有限计算不能推出真实逃逸轨道的性质。
+
+附加三行已从头重建，并经独立复核，按上表次序的精确取等数为 $4,4,1$。复算时先按 §3 编译，随后执行
+
+~~~powershell
+$env:H1DUMP=&#x27;1&#x27;
+py -3.11 -B sweep.py 128 160 extra160 1.28 &#x27;1.54,1.46,1.64&#x27;
+.\replay.ps1 -M 128 -Extra
+py -3.11 -B extra_bounds.py
+~~~
+
+### four.cpp
+
+~~~cpp
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cmath&gt;
+#include &lt;algorithm&gt;
+#include &lt;cstdint&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;cassert&gt;
+#include &lt;climits&gt;
+#include &lt;chrono&gt;
+#include &lt;immintrin.h&gt;
+#include &lt;omp.h&gt;
+#ifdef NDEBUG
+#error Keep assertions enabled for certificate checks
+#endif
+#ifdef _MSC_VER
+#include &lt;intrin.h&gt;
+using U=unsigned __int64;
+#define H1NOINLINE __declspec(noinline)
+#else
+using U=std::uint64_t;
+using U128=unsigned __int128;
+#define H1NOINLINE __attribute__((noinline))
+static U _umul128(U x,U y,U* hi){U128 z=U128(x)*y;*hi=U(z&gt;&gt;64);return U(z);}
+static U _udiv128(U h,U l,U d,U* r){U128 z=(U128(h)&lt;&lt;64)+l;*r=U(z%d);return U(z/d);}
+#define __popcnt __builtin_popcount
+#endif
+using namespace std;
+using Time=chrono::steady_clock;
+auto born=Time::now();
+double sec(){return chrono::duration&lt;double&gt;(Time::now()-born).count();}
+int M,D,N;
+int pm[8][4],pop[16],pw[256],ng[256];
+struct Desc { unsigned grid[16]; unsigned base[16][16]; };
+vector&lt;unsigned&gt; grid;
+vector&lt;Desc&gt; data4;
+int canon(int a[4],int&amp;sw){
+ int mn=INT_MAX;
+ for(int t=0;t&lt;8;t++){
+  int b=a[pm[t][0]], ix=0;
+  for(int j=1;j&lt;4;j++) ix=ix*D+((a[pm[t][j]]-b)&amp;(D-1));
+  if(ix&lt;mn){mn=ix;sw=t;}
+ }
+ return mn;
+}
+void init(int m){
+ M=m; D=N=m/2;
+ assert(M&gt;=16&amp;&amp;M&lt;=128&amp;&amp;(M&amp;(M-1))==0);
+ for(int t=0;t&lt;8;t++){int j=(t&gt;&gt;1)&amp;2;pm[t][0]=j^(t&amp;1);pm[t][1]=pm[t][0]^1;pm[t][2]=j^2^((t&gt;&gt;1)&amp;1);pm[t][3]=pm[t][2]^1;}
+ for(int i=0;i&lt;16;i++)pop[i]=__popcnt(i);
+ int v=1;for(int i=0;i&lt;D;i++){assert(!i||v!=1);pw[i]=ng[(-i)&amp;(D-1)]=v;v=v*3%(2*M);}assert(v==1);
+ vector&lt;int&gt; ids,rk(D*D*D,-1);
+ for(int i=0;i&lt;D*D*D;i++){
+  int e[4]={0,i/D/D,(i/D)%D,i%D},t;
+  int r=canon(e,t);
+  if(r==i){rk[i]=int(ids.size());ids.push_back(i);}
+ }
+ grid.resize(size_t(M)*M*M);
+ for(int s=1;s&lt;M;s+=2)for(int a=0;a&lt;M;a++)for(int u=0;u&lt;M;u++){
+    int y=(a+s*u)&amp;(M-1);grid[M*(M*s+a)+u]=(y&amp;1)*N+(y&gt;&gt;1);
+ }
+ data4.resize(ids.size());
+ for(int i=0;i&lt;(int)ids.size();i++){
+  auto&amp; d=data4[i]; int j=ids[i];int e[4]={0,j/D/D,(j/D)%D,j%D};
+  for(int w=0;w&lt;16;w++){
+   int f[4],a=0,t;
+   for(int k=0;k&lt;4;k++){int bit=(w&gt;&gt;k)&amp;1; f[k]=(e[k]+bit)&amp;(D-1); if(bit)a+=(k&lt;2?1:-1)*ng[f[k]];}
+   int r=rk[canon(f,t)];assert(r&gt;=0);
+   int s=(t&lt;4?1:-1)*pw[f[pm[t][0]]]; s&amp;=M-1;
+   a=((a+(pop[w]&amp;1))/2*s)&amp;(M-1); d.grid[w]=(s*M+a)*M;
+   for(int h=0;h&lt;16;h++){ int hn=0;for(int k=0;k&lt;4;k++)hn|=((h&gt;&gt;pm[t][k])&amp;1)&lt;&lt;k;
+    d.base[w][h]=(r*16+hn)*M; }
+  }
+ }
+ printf(&quot;M=%d D=%d cores=%d triples=%zu size=%zu t=%.3f\n&quot;,M,D,omp_get_max_threads(),ids.size(),ids.size()*16*M,sec());fflush(stdout);
+}
+H1NOINLINE void block(const float* __restrict V,float* __restrict W,const Desc&amp;d,const __m256* A){
+ for(int u=0;u&lt;M;u+=8){
+#include &quot;vec.inc&quot;
+ }
+}
+constexpr U CAP=U(1)&lt;&lt;27, UNIT=U(1)&lt;&lt;25;
+U ceildiv(U a,U b){
+ U hi,lo=_umul128(a,UNIT,&amp;hi),r;
+ U q=_udiv128(hi,lo,b,&amp;r);return q+(r&gt;0);
+}
+bool larger(U a,U b,U c,U d){
+ U hi1,hi2,l1=_umul128(a,d,&amp;hi1),l2=_umul128(c,b,&amp;hi2);return hi1==hi2?l1&gt;l2:hi1&gt;hi2;
+}
+void verify(vector&lt;float&gt;&amp;V,vector&lt;float&gt;&amp;W,int zn,int zd,int ln,int ld){
+ assert(zn&gt;=zd&amp;&amp;zn&lt;=2*zd&amp;&amp;ln&gt;=ld&amp;&amp;2*ln&lt;=3*ld&amp;&amp;zd*ld&lt;=15000);
+ U cc[5][5]={},den=1;
+ for(int k=0;k&lt;4;k++)den*=U(zd)*ld;
+ for(int i=0;i&lt;=4;i++)for(int j=0;j&lt;=i;j++){
+  U num=1;for(int k=0;k&lt;4;k++)num*=U(k&lt;i?zn:zd)*(k&lt;j?ln:ld);
+  cc[i][j]=ceildiv(num,den);
+ }
+ // The candidate can have arbitrary floating point provenance.
+ // Below, only these nonnegative integers enter the certificate inequality.
+ vector&lt;unsigned&gt; vi(V.size());
+ for(size_t i=0;i&lt;V.size();i++){
+   vi[i]=(unsigned)floor(V[i]*double(CAP)+0.5);
+   assert(vi[i]&lt;=CAP);
+   assert((vi[i]==0)==(i/M%16==15&amp;&amp;i%M&gt;=size_t(N)));
+ }
+ if(getenv(&quot;H1DUMP&quot;)){
+  string name=&quot;V-&quot;+to_string(M)+&quot;-&quot;+to_string(zn)+&quot;-&quot;+to_string(zd)+&quot;.bin&quot;;
+  FILE* f=fopen(name.c_str(),&quot;wb&quot;); assert(f);
+  assert(fwrite(vi.data(),sizeof(unsigned),vi.size(),f)==vi.size());fclose(f);
+ }
+ U top=0,bot=1;
+ int L=int(data4.size());
+#pragma omp parallel
+ {
+  U ptop=0,pbot=1;
+#pragma omp for schedule(static)
+  for(int ix=0;ix&lt;L;ix++){
+    auto&amp;d=data4[ix]; U temp[256][128]; int stride=M;
+    for(int w=0;w&lt;16;w++)for(int m=0;m&lt;16;m++){
+      unsigned off=d.base[w][m],g=d.grid[w];
+      U cof=cc[pop[w]][pop[m&amp;w]];
+      for(int u=0;u&lt;stride;u++)temp[(w&lt;&lt;4)+m][u]=cof*vi[off+grid[g+u]];
+    }
+    for(int s=0;s&lt;16;s++)for(int h=0;h&lt;2;h++){
+      U mx[256]={};
+      for(int eta=0;eta&lt;16;eta++) if(!(eta&amp;s)){
+         U sum[256]={};
+         for(int w=0;w&lt;16;w++)if(!(w&amp;s)&amp;&amp;((pop[w]&amp;1)==h)){
+          int m=(15-s-w)|(w&amp;eta);U*vv=temp[(w&lt;&lt;4)+m];
+          for(int u=0;u&lt;stride;u++)sum[u]+=vv[u];
+         }
+         for(int u=0;u&lt;stride;u++)mx[u]=max(mx[u],sum[u]);
+      }
+      for(int u=0;u&lt;N;u++){
+        U a=max(mx[u],mx[u+N]),b=vi[(ix*16+s)*stride+h*N+u];
+        if(!b){assert(!a);continue;}
+        if(larger(a,b,ptop,pbot)){ptop=a;pbot=b;}
+      }
+    }
+  }
+#pragma omp critical
+  {if(larger(ptop,pbot,top,bot)){top=ptop;bot=pbot;}}
+ }
+ printf(&quot;CERT M=%d z=%d/%d lambda=%d/%d cap=%llu unit=%llu top=%llu bot=%llu E=%.12f t=%.3f\n&quot;,
+   M,zn,zd,ln,ld,(unsigned long long)CAP,(unsigned long long)UNIT,(unsigned long long)top,(unsigned long long)bot,log2(double(top)/bot/UNIT)-4*log2(double(zn)/zd)/log2(3.),sec());fflush(stdout);
+}
+void run(int zn,int zd,int ln,int ld,int rounds,bool cert){
+ int L=int(data4.size());
+ size_t size=size_t(L)*16*M; vector&lt;float&gt; V(size,1),W(size,0);
+ double z=double(zn)/zd,lam=double(ln)/ld,tilt=4*log2(z)/log2(3.);
+ alignas(32) __m256 A[25];
+ for(int i=0;i&lt;=4;i++)for(int j=0;j&lt;=i;j++)A[i*5+j]=_mm256_set1_ps(float(pow(z,i)*pow(lam,j)));
+ printf(&quot;START M=%d z=%d/%d lambda=%d/%d tilt=%.9f t=%.3f\n&quot;,M,zn,zd,ln,ld,tilt,sec());fflush(stdout);
+ for(int r=1;r&lt;=rounds;r++){
+#pragma omp parallel for schedule(static)
+   for(int i=0;i&lt;L;i++)block(V.data(),W.data()+size_t(i)*16*M,data4[i],A);
+   float hi=0,lo=1.e10f,scale=0;
+   bool show=(r==rounds||r%10==0||r==1);
+#pragma omp parallel
+   {
+    float h=0,l=1e10f,m=0;
+#pragma omp for schedule(static)
+    for(int i=0;i&lt;(int)size;i++){
+      float x=W[i];m=max(m,x);
+      if(show&amp;&amp;V[i]&gt;0){float q=x/V[i]; h=max(h,q);l=min(l,q);}
+    }
+#pragma omp critical
+    {hi=max(hi,h);lo=min(lo,l);scale=max(scale,m);}
+   }
+   if(show){printf(&quot;r=%d E=%.9f lo=%.9f scale=%.9g t=%.3f\n&quot;,r,log2(hi)-tilt,log2(lo)-tilt,scale,sec());fflush(stdout);}
+   if(r==rounds){if(cert)verify(V,W,zn,zd,ln,ld);return;}
+   float sf=1/scale;
+#pragma omp parallel for schedule(static)
+   for(int i=0;i&lt;(int)size;i++)V[i]=W[i]*sf;
+ }
+}
+int main(int argc,char**argv){
+ if(argc&lt;9||((argc-3)%6))return 1;
+ assert(atoi(argv[2])&gt;0 &amp;&amp; atoi(argv[2])&lt;=3);
+ omp_set_num_threads(atoi(argv[2]));init(atoi(argv[1]));
+ for(int i=3;i&lt;argc;i+=6)run(atoi(argv[i]),atoi(argv[i+1]),atoi(argv[i+2]),atoi(argv[i+3]),atoi(argv[i+4]),atoi(argv[i+5])!=0);
+}
+
+~~~
+
+
+### gen.py
+
+~~~python
+from pathlib import Path
+def bits(n): return n.bit_count()
+def add(v): return v[0] if len(v)==1 else f&#x27;_mm256_add_ps({add(v[::2])},{add(v[1::2])})&#x27;
+def mx(v): return v[0] if len(v)==1 else f&#x27;_mm256_max_ps({mx(v[::2])},{mx(v[1::2])})&#x27;
+r=[]
+def emit(x): r.append(x)
+for s in range(16):
+    F=15-s
+    for h in range(2):
+        terms={}
+        expr=[]
+        for eta in range(16):
+            if eta&amp;s:continue
+            v=[]
+            for w in range(16):
+                if w&amp;s or bits(w)%2!=h:continue
+                m=F^w^(w&amp;eta)
+                key=(w,m)
+                if key not in terms:
+                    terms[key]=f&#x27;b{len(terms)}&#x27;
+                v.append(terms[key])
+            if v:expr.append(add(v))
+        if not expr:continue
+        emit(&#x27;{&#x27;)
+        for (w,m),b in terms.items():
+            raw=f&#x27;_mm256_i32gather_ps(V+d.base[{w}][{m}],ii{w},4)&#x27;
+            if w:raw=f&#x27;_mm256_mul_ps({raw},A[{5*bits(w)+bits(m&amp;w)}])&#x27;
+            emit(f&#x27;const auto {b}={raw};&#x27;)
+        emit(f&#x27;auto x={mx(expr)};&#x27;)
+        emit(f&#x27;float* p=W+({s*2+h})*N+(u&amp;(N-1));&#x27;)
+        emit(&#x27;_mm256_storeu_ps(p,u&lt;N?x:_mm256_max_ps(_mm256_loadu_ps(p),x));&#x27;)
+        emit(&#x27;}&#x27;)
+p=Path(__file__).with_name(&#x27;vec.inc&#x27;)
+p.write_text(&#x27;\n&#x27;.join(f&#x27;const auto ii{w}=_mm256_loadu_si256((__m256i const*)(grid.data()+d.grid[{w}]+u));&#x27; for w in range(16))+&#x27;\n&#x27;+&#x27;\n&#x27;.join(r))
+
+~~~
+
+
+### certify.py
+
+~~~python
+&quot;&quot;&quot;Generate and/or verify the two rows for either modulus. Invoke from this directory.&quot;&quot;&quot;
+from pathlib import Path
+from fractions import Fraction as Q
+from subprocess import run, Popen, PIPE
+from sys import executable
+from os import name
+import argparse, re
+rows={
+    64: [(&#x27;29/20&#x27;,4546475991833664,18253750,&#x27;1.539134&#x27;),(&#x27;163/100&#x27;,5597956137916556,16725703,&#x27;1.539360&#x27;)],
+    128:[(&#x27;16/11&#x27;,2448718158626816,9777066,&#x27;1.535736&#x27;),(&#x27;80/49&#x27;,2297080651143744,6858729,&#x27;1.534393&#x27;)]}
+lam=Q(32,25)
+cap=1&lt;&lt;27
+unit=1&lt;&lt;25
+def ln(x):
+    a=(x-1)/(x+1)
+    assert 0&lt;=a&lt;=Q(1,3)
+    f=sum(2*a**j/j for j in range(1,55,2))
+    return f,f+2*a**55/(55*(1-a*a))
+l,L=ln(Q(2))
+def lg(x):
+    x=Q(x); h=0
+    while x&gt;=2: x/=2; h+=1
+    while x&lt;1: x*=2; h-=1
+    a,b=ln(x)
+    return h+a/L,h+b/l
+alpha,Alpha=lg(3)
+def energy(z,a,b):
+    z=Q(z)
+    return lg(Q(a,b*unit))[1]-4*lg(z)[0]/Alpha
+def check(m,rows0):
+    for (z,a,b,bound),(zz,aa,bb,_) in zip(rows[m],rows0,strict=True):
+        assert Q(z)==Q(zz) and aa&gt;0 and 0&lt;bb&lt;=cap
+        x=energy(z,aa,bb)
+        assert x&lt;Q(bound), (z,float(x),bound)
+        print(&#x27;checked z&#x27;,z,&#x27;E upper&#x27;,float(x),&#x27;same top/bot&#x27;,a==aa and b==bb)
+    q=Q(rows[m][1][0])/Q(rows[m][0][0])
+    d,D=4*lg(q)[0]/Alpha,4*lg(q)[1]/alpha
+    E=max(Q(r[3]) for r in rows[m])
+    G=Q(&#x27;1.916915&#x27;)
+    beta=Q(&#x27;2.00174&#x27; if m==64 else &#x27;2.00465&#x27;)
+    R=E+G/2
+    assert lam**4 * Q(18,25)**3 &gt; 1
+    assert d&gt;Q(&#x27;.42605&#x27; if m==64 else &#x27;.42057&#x27;)
+    assert 0&lt;2*R/5-D and 6*(2*R/5-d)&lt;7*R/5
+    assert R*beta&lt;5
+    print(&#x27;M&#x27;,m,&#x27;d lower&#x27;,float(d),&#x27;R&#x27;,float(R),&#x27;R beta&#x27;,float(R*beta))
+    if m==128:
+        R=E+Q(&#x27;1.913544&#x27;)/2
+        assert 0&lt;2*R/5-D and 6*(2*R/5-d)&lt;7*R/5 and R*Q(&#x27;2.006&#x27;)&lt;5
+        print(&#x27;M 128, companion M3=2048&#x27;,&#x27;R&#x27;,float(R),&#x27;R beta&#x27;,float(R*Q(&#x27;2.006&#x27;)))
+def compile_cpp():
+    run([executable,&#x27;-B&#x27;,&#x27;gen.py&#x27;],check=True)
+    if name==&#x27;nt&#x27;:
+        run([&#x27;cl&#x27;,&#x27;/nologo&#x27;,&#x27;/std:c++17&#x27;,&#x27;/O2&#x27;,&#x27;/openmp&#x27;,&#x27;/arch:AVX2&#x27;,&#x27;/fp:precise&#x27;,&#x27;/EHsc&#x27;,
+             &#x27;/D_CRT_SECURE_NO_WARNINGS&#x27;,&#x27;/Focert.obj&#x27;,&#x27;/Fecert.exe&#x27;,&#x27;four.cpp&#x27;,&#x27;/link&#x27;,&#x27;/STACK:8388608&#x27;],check=True)
+    else:
+        run([&#x27;g++&#x27;,&#x27;-std=c++17&#x27;,&#x27;-O3&#x27;,&#x27;-mavx2&#x27;,&#x27;-ffp-contract=off&#x27;,&#x27;-fopenmp&#x27;,&#x27;four.cpp&#x27;,&#x27;-o&#x27;,&#x27;cert&#x27;],check=True)
+def reproduce(m,threads):
+    cmd=[str(Path(&#x27;cert.exe&#x27; if name==&#x27;nt&#x27; else &#x27;cert&#x27;).resolve()),str(m),str(threads)]
+    for item in rows[m]:
+        z=Q(item[0])
+        cmd.extend(map(str,[z.numerator,z.denominator,32,25,128 if m==64 else 144,1]))
+    p=Popen(cmd,stdout=PIPE,text=True)
+    actual=[]
+    with open(f&#x27;cert{m}.log&#x27;,&#x27;w&#x27;) as f:
+        for line in p.stdout:
+            print(line,end=&#x27;&#x27;,flush=True);f.write(line);f.flush()
+            if not line.startswith(&#x27;CERT &#x27;):continue
+            match=re.match(r&#x27;CERT M=(\d+) z=(\d+/\d+) lambda=32/25 cap=(\d+) unit=(\d+) top=(\d+) bot=(\d+)&#x27;,line)
+            a,z,c,u,top,bot=match.groups()
+            assert (int(a),int(c),int(u))==(m,cap,unit)
+            actual.append((z,int(top),int(bot),None))
+    assert p.wait()==0
+    check(m,actual)
+if __name__==&#x27;__main__&#x27;:
+    parser=argparse.ArgumentParser()
+    parser.add_argument(&#x27;M&#x27;,type=int,choices=(64,128))
+    parser.add_argument(&#x27;--build&#x27;,action=&#x27;store_true&#x27;)
+    parser.add_argument(&#x27;--run&#x27;,action=&#x27;store_true&#x27;)
+    parser.add_argument(&#x27;--threads&#x27;,type=int,choices=(1,2,3),default=3)
+    args=parser.parse_args()
+    check(args.M,rows[args.M])
+    if args.build:compile_cpp()
+    if args.run:reproduce(args.M,args.threads)
+
+~~~
+
+
+### Replay.cs
+
+~~~csharp
+using System;
+using System.IO;
+using System.Numerics;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Threading;
+
+public static class H1Replay {
+    // Explicit permutation order matches the candidate&#x27;s file layout.
+    static int[][] perm={
+      new int[]{0,1,2,3},new int[]{1,0,2,3},new int[]{0,1,3,2},new int[]{1,0,3,2},
+      new int[]{2,3,0,1},new int[]{3,2,0,1},new int[]{2,3,1,0},new int[]{3,2,1,0}};
+    static int Canon(int[] f,int d,out int t){
+        int key=int.MaxValue;t=-1;
+        for(int j=0;j&lt;8;j++){
+            int[] p=perm[j];int x=0;
+            for(int i=1;i&lt;4;i++)x=x*d+(d+f[p[i]]-f[p[0]])%d;
+            if(x&lt;key){key=x;t=j;}
+        }
+        return key;
+    }
+    static int Bits(int x){return BitOperations.PopCount((uint)x);}
+    public static void Run(int m,int q,int r,long top,long bot){
+        int d=m/2,n=2*m;
+        int[] pow=new int[d];int pp=1;
+        for(int i=0;i&lt;d;i++){if(i&gt;0 &amp;&amp; pp==1)throw new Exception();pow[i]=pp;pp=pp*3%n;}
+        if(pp!=1)throw new Exception();
+        var reps=new List&lt;int[]&gt;();var rank=new int[d*d*d];Array.Fill(rank,-1);
+        for(int i=0;i&lt;d*d*d;i++){
+            int[] x={0,i/d/d,i/d%d,i%d};
+            if(Canon(x,d,out int t)==i){rank[i]=reps.Count;reps.Add(x);}
+        }
+        int size=reps.Count*16*m;
+        uint[] v=new uint[size];
+        byte[] raw=File.ReadAllBytes($&quot;V-{m}-{q}-{r}.bin&quot;);
+        if(!BitConverter.IsLittleEndian || raw.Length!=4*size)throw new Exception();
+        Buffer.BlockCopy(raw,0,v,0,raw.Length);
+        long[] coeff=new long[25];
+        for(int i=0;i&lt;=4;i++)for(int j=0;j&lt;=i;j++){
+            BigInteger num=(BigInteger.One&lt;&lt;25)*BigInteger.Pow(q,i)*BigInteger.Pow(32,j);
+            BigInteger den=BigInteger.Pow(r,i)*BigInteger.Pow(25,j);
+            coeff[5*i+j]=(long)((num+den-1)/den);
+        }
+        long hits=0;
+        Parallel.For(0,3,new ParallelOptions{MaxDegreeOfParallelism=3},part=&gt;{
+            int[] f=new int[4],idx=new int[16*m],nm=new int[16*16];
+            long[] limit=new long[n],sum=new long[n];
+            long ok=0;
+            for(int j=part;j&lt;reps.Count;j+=3){
+                for(int w=0;w&lt;16;w++){
+                    for(int k=0;k&lt;4;k++)f[k]=reps[j][k]+((w&gt;&gt;k)&amp;1);
+                    int dst=rank[Canon(f,d,out int t)];if(dst&lt;0)throw new Exception();
+                    int[] p=perm[t];int a=f[p[0]],z=0;
+                    for(int k=0;k&lt;4;k++)if((w&amp;(1&lt;&lt;k))!=0)
+                        z+=(k&lt;2?1:-1)*pow[(d+a-f[k])%d];
+                    // Compute signed numerators AFTER removing the new reference exponent.
+                    for(int u=0;u&lt;m;u++){
+                        int h=2*u+Bits(w)%2,g=pow[a%d]*h+z;
+                        if((g&amp;1)!=0)throw new Exception();
+                        int c=((t&lt;4?g:-g)/2%m+m)%m;
+                        idx[w*m+u]=16*m*dst+(c%2)*d+c/2;
+                    }
+                    for(int s=0;s&lt;16;s++){
+                        int a2=0;for(int k=0;k&lt;4;k++)if((s&amp;(1&lt;&lt;p[k]))!=0)a2+=1&lt;&lt;k;
+                        nm[w*16+s]=m*a2;
+                    }
+                }
+                for(int s=0;s&lt;16;s++){
+                    for(int c=0;c&lt;m;c++){
+                        long x=v[(16*j+s)*m+(c%2)*d+c/2];
+                        if(x&gt;(1&lt;&lt;27)||(x==0)!=(s==15&amp;&amp;c%2==1))throw new Exception(&quot;support&quot;);
+                        limit[c]=limit[c+m]=(long)((Int128)x*top/bot);
+                    }
+                    int free=s^15;
+                    for(int eta=free;;eta=(eta-1)&amp;free){
+                        Array.Clear(sum,0,n);
+                        for(int w=free;;w=(w-1)&amp;free){
+                            int w1=Bits(w),o=nm[16*w+((free^w)|(eta&amp;w))];
+                            long factor=coeff[5*w1+Bits(w&amp;eta)];
+                            for(int u=0;u&lt;m;u++)
+                                sum[2*u+(w1%2)]+=factor*v[o+idx[w*m+u]];
+                            if(w==0)break;
+                        }
+                        for(int c=0;c&lt;n;c++){
+                            if(sum[c]&gt;limit[c])throw new Exception(&quot;inequality&quot;);
+                            if(sum[c]==limit[c]&amp;&amp;limit[c]&gt;0){
+                                long x=v[(16*j+s)*m+(c%2)*d+(c%m)/2];
+                                if((Int128)x*top==(Int128)sum[c]*bot)ok++;
+                            }
+                        }
+                        if(eta==0)break;
+                    }
+                }
+            }
+            Interlocked.Add(ref hits,ok);
+        });
+        if(hits&lt;1)throw new Exception(&quot;no exact maximizer&quot;);
+        Console.WriteLine($&quot;M={m} z={q}/{r} coordinates={size} equality_rows={hits} verified&quot;);
+    }
+}
+
+~~~
+
+
+### replay.ps1
+
+~~~powershell
+param([ValidateSet(64,128)] [int]$M=64,[switch]$Extra)
+$ErrorActionPreference=&#x27;Stop&#x27;
+Set-Location -LiteralPath $PSScriptRoot
+Add-Type -Path &#x27;./Replay.cs&#x27; -CompilerOptions &#x27;/optimize+&#x27;,&#x27;/checked+&#x27;
+if ($Extra) {
+    [H1Replay]::Run(128,77,50,4732203575083248,16433507)
+    [H1Replay]::Run(128,73,50,4570497866683760,18086948)
+    [H1Replay]::Run(128,41,25,2286748324262016,6747384)
+} elseif ($M -eq 64) {
+    [H1Replay]::Run(64,29,20,4546475991833664,18253750)
+    [H1Replay]::Run(64,163,100,5597956137916556,16725703)
+} else {
+    [H1Replay]::Run(128,16,11,2448718158626816,9777066)
+    [H1Replay]::Run(128,80,49,2297080651143744,6858729)
+}
+
+~~~
+
+
+### survey.py
+
+~~~python
+&quot;&quot;&quot;Check the extra rational matrix-ratio conversions used by the small z survey.&quot;&quot;&quot;
+import sys
+from pathlib import Path
+from fractions import Fraction as F
+from certify import energy,lg,Alpha
+def scan(file):
+    for s in Path(file).read_text().splitlines():
+        if s.startswith(&#x27;CERT &#x27;):
+            fields=dict(field.split(&#x27;=&#x27;) for field in s.split()[1:])
+            assert int(fields[&#x27;M&#x27;])==128 and int(fields[&#x27;unit&#x27;])==33554432
+            a,b=int(fields[&#x27;top&#x27;]),int(fields[&#x27;bot&#x27;])
+            yield F(fields[&#x27;lambda&#x27;]),F(fields[&#x27;z&#x27;]),energy(fields[&#x27;z&#x27;],a,b)
+def print_table(file,keep):
+    rows={}
+    for lam,z,E in scan(file):
+        if lam not in keep:continue
+        rows.setdefault(lam,[]).append((z,E))
+    for lam in sorted(rows):
+        z1,z2,z3=sorted(rows[lam])
+        assert z2[1]&lt;min(z1[1],z3[1])
+        d=4*lg(z3[0]/z1[0])[0]/Alpha
+        assert F(&#x27;.417&#x27;)&lt;d&lt;F(&#x27;.45&#x27;)
+        print(&#x27;lambda&#x27;,lam,&#x27;z- center z+&#x27;,*(x[0] for x in [z1,z2,z3]),&#x27;d lower&#x27;,float(d))
+        for z,e in (z1,z2,z3):
+            upper=(e*10**6).__ceil__()
+            assert e&lt;F(upper,10**6)
+            print(z,&#x27;E upper&#x27;,upper/10**6)
+records=sys.argv[1:] or [&#x27;sweep128.log&#x27;,&#x27;h1new.log&#x27;]
+assert len(records)==2
+print_table(records[0],[F(&#x27;1.25&#x27;),F(&#x27;1.30&#x27;),F(&#x27;1.35&#x27;)])
+print_table(records[1],[F(&#x27;1.28&#x27;)])
+
+~~~
+
+
+### sweep.py
+
+~~~python
+from pathlib import Path
+from fractions import Fraction as F
+from os import name as system
+import subprocess as sp
+import sys
+M=int(sys.argv[1]); rounds=int(sys.argv[2]); name=sys.argv[3]
+cmd=[str(Path(&#x27;cert.exe&#x27; if system==&#x27;nt&#x27; else &#x27;cert&#x27;).resolve()),str(M),&#x27;3&#x27;]
+params=iter(sys.argv[4:])
+for lam, zs in zip(params,params):
+    for zv in zs.split(&#x27;,&#x27;):
+        z,l=F(zv),F(lam)
+        cmd.extend(map(str,[z.numerator,z.denominator,l.numerator,l.denominator,rounds,1]))
+p=sp.Popen(cmd,stdout=sp.PIPE,text=True)
+with open(name+&#x27;.log&#x27;,&#x27;w&#x27;) as f:
+    for s in p.stdout:
+        f.write(s);f.flush()
+        if s.startswith(&#x27;CERT&#x27;):print(s,flush=True,end=&#x27;&#x27;)
+raise SystemExit(p.wait())
+
+~~~
+
+
+### cert64.log
+
+~~~text
+M=64 D=32 cores=3 triples=4377 size=4482048 t=0.009
+START M=64 z=29/20 lambda=32/25 tilt=1.352846897 t=0.017
+r=1 E=3.714732372 lo=-inf scale=33.5346222 t=0.033
+r=10 E=1.579110825 lo=1.495318377 scale=7.56297493 t=0.186
+r=20 E=1.548981869 lo=1.536983454 scale=7.4674015 t=0.374
+r=30 E=1.543452465 lo=1.537272179 scale=7.44323349 t=0.545
+r=40 E=1.541572535 lo=1.537445986 scale=7.43465233 t=0.716
+r=50 E=1.540713274 lo=1.537597620 scale=7.43060303 t=0.884
+r=60 E=1.540230477 lo=1.537725651 scale=7.42827559 t=1.061
+r=70 E=1.539914572 lo=1.537832462 scale=7.42672825 t=1.234
+r=80 E=1.539692843 lo=1.537925684 scale=7.42563534 t=1.396
+r=90 E=1.539526426 lo=1.538008654 scale=7.42480707 t=1.572
+r=100 E=1.539393627 lo=1.538086378 scale=7.42414236 t=1.740
+r=110 E=1.539284908 lo=1.538158619 scale=7.42359924 t=1.907
+r=120 E=1.539195263 lo=1.538222277 scale=7.4231472 t=2.065
+r=128 E=1.539133751 lo=1.538268053 scale=7.42283821 t=2.196
+CERT M=64 z=29/20 lambda=32/25 cap=134217728 unit=33554432 top=4546475991833664 bot=18253750 E=1.539133718927 t=2.329
+START M=64 z=163/100 lambda=32/25 tilt=1.778898779 t=2.342
+r=1 E=3.746780809 lo=-inf scale=46.0675659 t=2.356
+r=10 E=1.605306800 lo=1.470213350 scale=10.2988987 t=2.502
+r=20 E=1.563827451 lo=1.532749113 scale=10.1293993 t=2.661
+r=30 E=1.552387889 lo=1.534579214 scale=10.0583782 t=2.815
+r=40 E=1.547292169 lo=1.535234388 scale=10.0262222 t=2.966
+r=50 E=1.544574436 lo=1.535655674 scale=10.0087833 t=3.130
+r=60 E=1.542941030 lo=1.535922464 scale=9.99815369 t=3.291
+r=70 E=1.541868385 lo=1.536135610 scale=9.99111271 t=3.450
+r=80 E=1.541115221 lo=1.536266979 scale=9.98613358 t=3.614
+r=90 E=1.540563520 lo=1.536386427 scale=9.98246861 t=3.778
+r=100 E=1.540141996 lo=1.536497530 scale=9.97965145 t=3.934
+r=110 E=1.539810356 lo=1.536599573 scale=9.97741604 t=4.091
+r=120 E=1.539540704 lo=1.536691125 scale=9.97559643 t=4.250
+r=128 E=1.539359268 lo=1.536760028 scale=9.97436905 t=4.388
+CERT M=64 z=163/100 lambda=32/25 cap=134217728 unit=33554432 top=5597956137916556 bot=16725703 E=1.539359312435 t=4.523
+
+~~~
+
+
+### cert128.log
+
+~~~text
+M=128 D=64 cores=3 triples=33841 size=69306368 t=0.063
+START M=128 z=16/11 lambda=32/25 tilt=1.364242703 t=0.191
+r=1 E=3.715301842 lo=-inf scale=33.8139038 t=0.434
+r=10 E=1.581201166 lo=1.492824167 scale=7.6201539 t=2.761
+r=20 E=1.546355575 lo=1.534355015 scale=7.51202011 t=5.223
+r=30 E=1.540073246 lo=1.534586042 scale=7.48456001 t=7.748
+r=40 E=1.538069099 lo=1.534666866 scale=7.47541618 t=10.230
+r=50 E=1.537216038 lo=1.534719318 scale=7.47141552 t=12.782
+r=60 E=1.536766857 lo=1.534763426 scale=7.46925449 t=15.269
+r=70 E=1.536487907 lo=1.534804672 scale=7.46788692 t=17.837
+r=80 E=1.536293596 lo=1.534845680 scale=7.46692562 t=20.336
+r=90 E=1.536148876 lo=1.534884304 scale=7.46620274 t=22.929
+r=100 E=1.536036104 lo=1.534920305 scale=7.46563816 t=25.395
+r=110 E=1.535945267 lo=1.534953207 scale=7.4651804 t=27.749
+r=120 E=1.535870642 lo=1.534983009 scale=7.46480274 t=30.251
+r=130 E=1.535807938 lo=1.535008520 scale=7.46448517 t=32.835
+r=140 E=1.535754532 lo=1.535029262 scale=7.46421528 t=35.334
+r=144 E=1.535735220 lo=1.535036892 scale=7.464118 t=36.326
+CERT M=128 z=16/11 lambda=32/25 cap=134217728 unit=33554432 top=2448718158626816 bot=9777066 E=1.535735292533 t=38.274
+START M=128 z=80/49 lambda=32/25 tilt=1.784820147 t=38.507
+r=1 E=3.747382574 lo=-inf scale=46.276329 t=38.742
+r=10 E=1.610808544 lo=1.461488657 scale=10.3461742 t=41.000
+r=20 E=1.561865740 lo=1.528281860 scale=10.1555462 t=43.487
+r=30 E=1.549474172 lo=1.529820375 scale=10.0785236 t=46.236
+r=40 E=1.543656521 lo=1.530579977 scale=10.0416155 t=48.876
+r=50 E=1.540574722 lo=1.530935697 scale=10.0218697 t=51.523
+r=60 E=1.538722687 lo=1.531134777 scale=10.0097961 t=54.608
+r=70 E=1.537502699 lo=1.531257562 scale=10.0017767 t=57.549
+r=80 E=1.536654644 lo=1.531347208 scale=9.99615669 t=60.572
+r=90 E=1.536041193 lo=1.531421356 scale=9.99203968 t=63.574
+r=100 E=1.535571985 lo=1.531484537 scale=9.988904 t=66.519
+r=110 E=1.535204820 lo=1.531539612 scale=9.98644352 t=69.450
+r=120 E=1.534910135 lo=1.531587534 scale=9.98446274 t=72.204
+r=130 E=1.534667425 lo=1.531619720 scale=9.98283386 t=74.739
+r=140 E=1.534465246 lo=1.531640463 scale=9.9814682 t=77.421
+r=144 E=1.534393005 lo=1.531647615 scale=9.98098183 t=78.489
+CERT M=128 z=80/49 lambda=32/25 cap=134217728 unit=33554432 top=2297080651143744 bot=6858729 E=1.534392964824 t=80.428
+
+~~~
+
+
+### sweep64.log
+
+~~~text
+M=64 D=32 cores=3 triples=4377 size=4482048 t=0.012
+START M=64 z=147/100 lambda=32/25 tilt=1.402723799 t=0.019
+r=1 E=3.717340936 lo=-inf scale=34.7770767 t=0.032
+r=10 E=1.579606762 lo=1.490775814 scale=7.82670879 t=0.174
+r=20 E=1.547658911 lo=1.534486999 scale=7.72259951 t=0.311
+r=30 E=1.541635265 lo=1.534829368 scale=7.69513798 t=0.452
+r=40 E=1.539570560 lo=1.535022487 scale=7.68541336 t=0.579
+r=50 E=1.538612833 lo=1.535186043 scale=7.6807394 t=0.702
+r=60 E=1.538064708 lo=1.535325517 scale=7.6780014 t=0.852
+r=70 E=1.537713995 lo=1.535439958 scale=7.67623138 t=0.992
+r=80 E=1.537458172 lo=1.535535564 scale=7.67492533 t=1.144
+r=90 E=1.537264814 lo=1.535624256 scale=7.67392969 t=1.287
+r=100 E=1.537112465 lo=1.535705557 scale=7.67314482 t=1.430
+r=110 E=1.536989441 lo=1.535779228 scale=7.67250776 t=1.576
+r=120 E=1.536888590 lo=1.535840502 scale=7.67198515 t=1.723
+r=128 E=1.536820402 lo=1.535875311 scale=7.67163134 t=1.828
+CERT M=64 z=147/100 lambda=32/25 cap=134217728 unit=33554432 top=2438186361946112 bot=9471659 E=1.536820315296 t=1.957
+START M=64 z=33/20 lambda=32/25 tilt=1.823301243 t=1.970
+r=1 E=3.751397205 lo=-inf scale=47.6597137 t=1.982
+r=10 E=1.611061407 lo=1.467747284 scale=10.661376 t=2.106
+r=20 E=1.568549944 lo=1.534886909 scale=10.4797001 t=2.255
+r=30 E=1.556603981 lo=1.537130190 scale=10.4026566 t=2.406
+r=40 E=1.551213337 lo=1.537925792 scale=10.3675137 t=2.555
+r=50 E=1.548302246 lo=1.538391901 scale=10.3481407 t=2.694
+r=60 E=1.546520305 lo=1.538644863 scale=10.3361397 t=2.836
+r=70 E=1.545336319 lo=1.538823438 scale=10.3280945 t=2.975
+r=80 E=1.544501615 lo=1.538940979 scale=10.3223877 t=3.117
+r=90 E=1.543885303 lo=1.539043737 scale=10.3181505 t=3.244
+r=100 E=1.543415619 lo=1.539143396 scale=10.3148794 t=3.378
+r=110 E=1.543043209 lo=1.539239002 scale=10.3122807 t=3.522
+r=120 E=1.542739940 lo=1.539332224 scale=10.3101616 t=3.667
+r=128 E=1.542534662 lo=1.539400173 scale=10.3087292 t=3.801
+CERT M=64 z=33/20 lambda=32/25 cap=134217728 unit=33554432 top=2287708951326062 bot=6613530 E=1.542534609003 t=3.902
+START M=64 z=29/20 lambda=32/25 tilt=1.352846897 t=3.914
+r=1 E=3.714732372 lo=-inf scale=33.5346222 t=3.929
+r=10 E=1.579110825 lo=1.495318377 scale=7.56297493 t=4.043
+r=20 E=1.548981869 lo=1.536983454 scale=7.4674015 t=4.183
+r=30 E=1.543452465 lo=1.537272179 scale=7.44323349 t=4.312
+r=40 E=1.541572535 lo=1.537445986 scale=7.43465233 t=4.442
+r=50 E=1.540713274 lo=1.537597620 scale=7.43060303 t=4.575
+r=60 E=1.540230477 lo=1.537725651 scale=7.42827559 t=4.711
+r=70 E=1.539914572 lo=1.537832462 scale=7.42672825 t=4.861
+r=80 E=1.539692843 lo=1.537925684 scale=7.42563534 t=5.003
+r=90 E=1.539526426 lo=1.538008654 scale=7.42480707 t=5.135
+r=100 E=1.539393627 lo=1.538086378 scale=7.42414236 t=5.282
+r=110 E=1.539284908 lo=1.538158619 scale=7.42359924 t=5.430
+r=120 E=1.539195263 lo=1.538222277 scale=7.4231472 t=5.578
+r=128 E=1.539133751 lo=1.538268053 scale=7.42283821 t=5.673
+CERT M=64 z=29/20 lambda=32/25 cap=134217728 unit=33554432 top=4546475991833664 bot=18253750 E=1.539133718927 t=5.781
+START M=64 z=163/100 lambda=32/25 tilt=1.778898779 t=5.794
+r=1 E=3.746780809 lo=-inf scale=46.0675659 t=5.804
+r=10 E=1.605306800 lo=1.470213350 scale=10.2988987 t=5.928
+r=20 E=1.563827451 lo=1.532749113 scale=10.1293993 t=6.063
+r=30 E=1.552387889 lo=1.534579214 scale=10.0583782 t=6.196
+r=40 E=1.547292169 lo=1.535234388 scale=10.0262222 t=6.340
+r=50 E=1.544574436 lo=1.535655674 scale=10.0087833 t=6.471
+r=60 E=1.542941030 lo=1.535922464 scale=9.99815369 t=6.610
+r=70 E=1.541868385 lo=1.536135610 scale=9.99111271 t=6.756
+r=80 E=1.541115221 lo=1.536266979 scale=9.98613358 t=6.881
+r=90 E=1.540563520 lo=1.536386427 scale=9.98246861 t=7.009
+r=100 E=1.540141996 lo=1.536497530 scale=9.97965145 t=7.142
+r=110 E=1.539810356 lo=1.536599573 scale=9.97741604 t=7.286
+r=120 E=1.539540704 lo=1.536691125 scale=9.97559643 t=7.411
+r=128 E=1.539359268 lo=1.536760028 scale=9.97436905 t=7.518
+CERT M=64 z=163/100 lambda=32/25 cap=134217728 unit=33554432 top=5597956137916556 bot=16725703 E=1.539359312435 t=7.626
+START M=64 z=149/100 lambda=32/25 tilt=1.451926668 t=7.638
+r=1 E=3.720210115 lo=-inf scale=36.0552368 t=7.649
+r=10 E=1.583883326 lo=1.486788790 scale=8.09941673 t=7.781
+r=20 E=1.547027866 lo=1.532505552 scale=7.98609018 t=7.927
+r=30 E=1.540980856 lo=1.532916586 scale=7.95808315 t=8.060
+r=40 E=1.538454096 lo=1.533139269 scale=7.94564486 t=8.200
+r=50 E=1.537247936 lo=1.533319752 scale=7.93956089 t=8.348
+r=60 E=1.536566536 lo=1.533474009 scale=7.93605566 t=8.497
+r=70 E=1.536135714 lo=1.533594887 scale=7.93381929 t=8.645
+r=80 E=1.535836021 lo=1.533697168 scale=7.93223953 t=8.773
+r=90 E=1.535610716 lo=1.533792059 scale=7.93104553 t=8.908
+r=100 E=1.535434763 lo=1.533858101 scale=7.93010569 t=9.051
+r=110 E=1.535293142 lo=1.533920328 scale=7.92935181 t=9.195
+r=120 E=1.535177509 lo=1.533978264 scale=7.92873144 t=9.326
+r=128 E=1.535099308 lo=1.534021179 scale=7.92831087 t=9.424
+CERT M=64 z=149/100 lambda=32/25 cap=134217728 unit=33554432 top=2426751279955968 bot=9122019 E=1.535099263610 t=9.545
+START M=64 z=42/25 lambda=32/25 tilt=1.888905845 t=9.559
+r=1 E=3.758659996 lo=-inf scale=50.1287346 t=9.575
+r=10 E=1.620071091 lo=1.468575634 scale=11.227953 t=9.711
+r=20 E=1.576666989 lo=1.538754382 scale=11.0285034 t=9.866
+r=30 E=1.564325251 lo=1.542054572 scale=10.9445782 t=10.021
+r=40 E=1.558530249 lo=1.543045439 scale=10.9045687 t=10.169
+r=50 E=1.555250325 lo=1.543540158 scale=10.8815126 t=10.315
+r=60 E=1.553203978 lo=1.543814339 scale=10.8670101 t=10.464
+r=70 E=1.551836647 lo=1.543954768 scale=10.8572388 t=10.615
+r=80 E=1.550883450 lo=1.544064917 scale=10.8503628 t=10.752
+r=90 E=1.550182499 lo=1.544156231 scale=10.8452606 t=10.876
+r=100 E=1.549639859 lo=1.544246115 scale=10.8413 t=11.022
+r=110 E=1.549206652 lo=1.544338145 scale=10.8381329 t=11.159
+r=120 E=1.548851885 lo=1.544437088 scale=10.8355446 t=11.272
+r=128 E=1.548612751 lo=1.544518389 scale=10.8337994 t=11.371
+CERT M=64 z=42/25 lambda=32/25 cap=134217728 unit=33554432 top=2243508512862210 bot=6171371 E=1.548612640364 t=11.478
+START M=64 z=147/100 lambda=5/4 tilt=1.402723799 t=11.492
+r=1 E=3.626665582 lo=-inf scale=32.6585579 t=11.509
+r=10 E=1.579422703 lo=1.488204708 scale=7.82419348 t=11.646
+r=20 E=1.547222128 lo=1.533887853 scale=7.72020864 t=11.787
+r=30 E=1.541170587 lo=1.534188499 scale=7.6926074 t=11.904
+r=40 E=1.539062729 lo=1.534357300 scale=7.68270779 t=12.028
+r=50 E=1.538113346 lo=1.534511795 scale=7.67809105 t=12.185
+r=60 E=1.537579050 lo=1.534643402 scale=7.67542744 t=12.328
+r=70 E=1.537230482 lo=1.534756174 scale=7.67366219 t=12.476
+r=80 E=1.536980142 lo=1.534860601 scale=7.67238426 t=12.612
+r=90 E=1.536789884 lo=1.534953346 scale=7.67140675 t=12.742
+r=100 E=1.536639919 lo=1.535041799 scale=7.67063236 t=12.879
+r=110 E=1.536517849 lo=1.535126199 scale=7.67000055 t=13.023
+r=120 E=1.536416521 lo=1.535202493 scale=7.66947699 t=13.165
+r=128 E=1.536347856 lo=1.535258760 scale=7.66911745 t=13.268
+CERT M=64 z=147/100 lambda=5/4 cap=134217728 unit=33554432 top=4480697698522104 bot=17411934 E=1.536347898159 t=13.382
+START M=64 z=153/100 lambda=5/4 tilt=1.548381498 t=13.393
+r=1 E=3.634485075 lo=-inf scale=36.3243866 t=13.408
+r=10 E=1.585888693 lo=1.476684639 scale=8.66958809 t=13.540
+r=20 E=1.547600338 lo=1.529285976 scale=8.54259872 t=13.677
+r=30 E=1.540150473 lo=1.529774496 scale=8.50264072 t=13.803
+r=40 E=1.536957333 lo=1.530045101 scale=8.48586655 t=13.923
+r=50 E=1.535413334 lo=1.530268499 scale=8.47753334 t=14.069
+r=60 E=1.534535238 lo=1.530460426 scale=8.47272015 t=14.215
+r=70 E=1.533974955 lo=1.530615875 scale=8.46960354 t=14.349
+r=80 E=1.533582518 lo=1.530750820 scale=8.4673996 t=14.493
+r=90 E=1.533292362 lo=1.530873367 scale=8.46575737 t=14.625
+r=100 E=1.533066103 lo=1.530986139 scale=8.46447468 t=14.764
+r=110 E=1.532885859 lo=1.531060287 scale=8.46344471 t=14.900
+r=120 E=1.532738039 lo=1.531129667 scale=8.46260071 t=15.037
+r=128 E=1.532637903 lo=1.531182596 scale=8.46202755 t=15.138
+CERT M=64 z=153/100 lambda=5/4 cap=134217728 unit=33554432 top=2404284574466048 bot=8467529 E=1.532637998459 t=15.245
+START M=64 z=39/25 lambda=5/4 tilt=1.619081912 t=15.258
+r=1 E=3.639211240 lo=-inf scale=38.2740059 t=15.272
+r=10 E=1.590560498 lo=1.473583522 scale=9.12503624 t=15.396
+r=20 E=1.550931992 lo=1.528545918 scale=8.98934841 t=15.546
+r=30 E=1.541872325 lo=1.529238047 scale=8.93963528 t=15.678
+r=40 E=1.538027825 lo=1.529611649 scale=8.91829681 t=15.802
+r=50 E=1.536130013 lo=1.529912057 scale=8.90752697 t=15.938
+r=60 E=1.535036387 lo=1.530160727 scale=8.90121651 t=16.077
+r=70 E=1.534334960 lo=1.530345025 scale=8.89712143 t=16.217
+r=80 E=1.533851447 lo=1.530480924 scale=8.89428139 t=16.344
+r=90 E=1.533498111 lo=1.530596557 scale=8.89218426 t=16.478
+r=100 E=1.533224168 lo=1.530709805 scale=8.89055061 t=16.618
+r=110 E=1.533005776 lo=1.530814710 scale=8.88924503 t=16.760
+r=120 E=1.532827678 lo=1.530911269 scale=8.88817596 t=16.908
+r=128 E=1.532707276 lo=1.530982079 scale=8.88745213 t=17.023
+CERT M=64 z=39/25 lambda=5/4 cap=134217728 unit=33554432 top=2387069808672768 bot=8004463 E=1.532707080698 t=17.136
+START M=64 z=159/100 lambda=5/4 tilt=1.688435569 t=17.149
+r=1 E=3.644439683 lo=-inf scale=40.3046722 t=17.162
+r=10 E=1.596868023 lo=1.472085700 scale=9.60490608 t=17.294
+r=20 E=1.555116400 lo=1.528977856 scale=9.45804977 t=17.443
+r=30 E=1.544952616 lo=1.529852376 scale=9.39922142 t=17.594
+r=40 E=1.540517792 lo=1.530403361 scale=9.37322903 t=17.727
+r=50 E=1.538251862 lo=1.530804858 scale=9.35968781 t=17.859
+r=60 E=1.536926732 lo=1.531110272 scale=9.35164833 t=17.996
+r=70 E=1.536070332 lo=1.531277403 scale=9.34639454 t=18.135
+r=80 E=1.535473570 lo=1.531443820 scale=9.34270287 t=18.273
+r=90 E=1.535034403 lo=1.531595454 scale=9.33997154 t=18.407
+r=100 E=1.534699902 lo=1.531735882 scale=9.33787823 t=18.548
+r=110 E=1.534435019 lo=1.531867251 scale=9.33621502 t=18.698
+r=120 E=1.534219489 lo=1.531984553 scale=9.33485794 t=18.834
+r=128 E=1.534074292 lo=1.532068953 scale=9.33394241 t=18.936
+CERT M=64 z=159/100 lambda=5/4 cap=134217728 unit=33554432 top=4709781755123872 bot=15037608 E=1.534074299914 t=19.050
+START M=64 z=33/20 lambda=5/4 tilt=1.823301243 t=19.062
+r=1 E=3.656290126 lo=-inf scale=44.6191559 t=19.076
+r=10 E=1.613730980 lo=1.467424942 scale=10.646677 t=19.199
+r=20 E=1.567271305 lo=1.533109737 scale=10.4703302 t=19.337
+r=30 E=1.555357528 lo=1.535098386 scale=10.3935232 t=19.468
+r=40 E=1.549826217 lo=1.536095930 scale=10.3574867 t=19.612
+r=50 E=1.546871973 lo=1.536616398 scale=10.337883 t=19.747
+r=60 E=1.545082641 lo=1.536907983 scale=10.3258419 t=19.893
+r=70 E=1.543890072 lo=1.537158323 scale=10.3177319 t=20.040
+r=80 E=1.543039632 lo=1.537325693 scale=10.3119173 t=20.177
+r=90 E=1.542409731 lo=1.537473751 scale=10.3075867 t=20.304
+r=100 E=1.541921449 lo=1.537609649 scale=10.3042135 t=20.448
+r=110 E=1.541533542 lo=1.537733389 scale=10.3015261 t=20.600
+r=120 E=1.541219783 lo=1.537847114 scale=10.2993393 t=20.752
+r=128 E=1.541008068 lo=1.537931038 scale=10.2978592 t=20.864
+CERT M=64 z=33/20 lambda=5/4 cap=134217728 unit=33554432 top=5394310259277824 bot=15610902 E=1.541008119172 t=20.981
+START M=64 z=147/100 lambda=13/10 tilt=1.402723799 t=20.994
+r=1 E=3.777107706 lo=-inf scale=36.2480545 t=21.007
+r=10 E=1.580186119 lo=1.494273176 scale=7.82883883 t=21.148
+r=20 E=1.548064699 lo=1.534960260 scale=7.72467518 t=21.295
+r=30 E=1.542521944 lo=1.535338869 scale=7.69973946 t=21.435
+r=40 E=1.540258398 lo=1.535554638 scale=7.6889677 t=21.571
+r=50 E=1.539186468 lo=1.535726537 scale=7.68373585 t=21.723
+r=60 E=1.538580169 lo=1.535871973 scale=7.68071842 t=21.878
+r=70 E=1.538192739 lo=1.535980692 scale=7.6787653 t=22.021
+r=80 E=1.537921657 lo=1.536052217 scale=7.67738342 t=22.161
+r=90 E=1.537719478 lo=1.536120882 scale=7.67634487 t=22.295
+r=100 E=1.537563076 lo=1.536185970 scale=7.67553711 t=22.446
+r=110 E=1.537438383 lo=1.536246290 scale=7.67489433 t=22.600
+r=120 E=1.537336101 lo=1.536301365 scale=7.67436457 t=22.757
+r=128 E=1.537266722 lo=1.536341419 scale=7.6740036 t=22.868
+CERT M=64 z=147/100 lambda=13/10 cap=134217728 unit=33554432 top=2437914168393728 bot=9467672 E=1.537266663009 t=22.974
+START M=64 z=153/100 lambda=13/10 tilt=1.548381498 t=22.987
+r=1 E=3.787459681 lo=-inf scale=40.387619 t=23.000
+r=10 E=1.583562204 lo=1.486500570 scale=8.67618465 t=23.127
+r=20 E=1.550190279 lo=1.530686209 scale=8.55563927 t=23.280
+r=30 E=1.541848251 lo=1.531296083 scale=8.51251316 t=23.428
+r=40 E=1.538512775 lo=1.531650850 scale=8.49492455 t=23.556
+r=50 E=1.536882708 lo=1.531823704 scale=8.48612309 t=23.698
+r=60 E=1.535948822 lo=1.531982967 scale=8.48098755 t=23.846
+r=70 E=1.535351107 lo=1.532127687 scale=8.47766399 t=23.990
+r=80 E=1.534938643 lo=1.532258341 scale=8.47535038 t=24.127
+r=90 E=1.534637520 lo=1.532374451 scale=8.47364998 t=24.257
+r=100 E=1.534406731 lo=1.532478163 scale=8.47233963 t=24.402
+r=110 E=1.534224340 lo=1.532569954 scale=8.47130013 t=24.543
+r=120 E=1.534076283 lo=1.532650539 scale=8.47045708 t=24.689
+r=128 E=1.533977816 lo=1.532707283 scale=8.46989155 t=24.781
+CERT M=64 z=153/100 lambda=13/10 cap=134217728 unit=33554432 top=4780438628638640 bot=16820360 E=1.533977675977 t=24.883
+START M=64 z=39/25 lambda=13/10 tilt=1.619081912 t=24.895
+r=1 E=3.793418469 lo=-inf scale=42.5916939 t=24.910
+r=10 E=1.587439599 lo=1.484758201 scale=9.1330452 t=25.040
+r=20 E=1.552934470 lo=1.530272546 scale=9.00128365 t=25.186
+r=30 E=1.543645205 lo=1.531088653 scale=8.95057964 t=25.320
+r=40 E=1.539714160 lo=1.531509461 scale=8.92863369 t=25.445
+r=50 E=1.537739816 lo=1.531757655 scale=8.9174614 t=25.595
+r=60 E=1.536633077 lo=1.531966271 scale=8.91106033 t=25.747
+r=70 E=1.535917344 lo=1.532147708 scale=8.90687752 t=25.880
+r=80 E=1.535422387 lo=1.532291951 scale=8.90396118 t=26.013
+r=90 E=1.535061660 lo=1.532417359 scale=8.901824 t=26.147
+r=100 E=1.534787240 lo=1.532530131 scale=8.90018845 t=26.298
+r=110 E=1.534570994 lo=1.532630505 scale=8.89889526 t=26.438
+r=120 E=1.534396233 lo=1.532716336 scale=8.89784718 t=26.576
+r=128 E=1.534279170 lo=1.532776179 scale=8.89714527 t=26.678
+CERT M=64 z=39/25 lambda=13/10 cap=134217728 unit=33554432 top=2386062101970944 bot=7992370 E=1.534279161322 t=26.779
+START M=64 z=159/100 lambda=13/10 tilt=1.688435569 t=26.791
+r=1 E=3.799857602 lo=-inf scale=44.8890953 t=26.805
+r=10 E=1.593059048 lo=1.478896603 scale=9.61860657 t=26.939
+r=20 E=1.557119355 lo=1.530970082 scale=9.47082329 t=27.082
+r=30 E=1.546829686 lo=1.532152400 scale=9.41153526 t=27.218
+r=40 E=1.542391047 lo=1.532695994 scale=9.38537693 t=27.349
+r=50 E=1.540097222 lo=1.533021197 scale=9.37164974 t=27.484
+r=60 E=1.538759694 lo=1.533275828 scale=9.36353111 t=27.627
+r=70 E=1.537899479 lo=1.533472523 scale=9.35825253 t=27.760
+r=80 E=1.537311301 lo=1.533614382 scale=9.35461712 t=27.884
+r=90 E=1.536879048 lo=1.533732638 scale=9.3519249 t=28.007
+r=100 E=1.536549792 lo=1.533838257 scale=9.34986305 t=28.151
+r=110 E=1.536290631 lo=1.533931956 scale=9.34823704 t=28.302
+r=120 E=1.536081299 lo=1.534016118 scale=9.34691906 t=28.448
+r=128 E=1.535941109 lo=1.534076438 scale=9.3460331 t=28.592
+CERT M=64 z=159/100 lambda=13/10 cap=134217728 unit=33554432 top=4895667824667368 bot=15610900 E=1.535941149146 t=28.730
+START M=64 z=33/20 lambda=13/10 tilt=1.823301243 t=28.744
+r=1 E=3.814065052 lo=-inf scale=49.7755814 t=28.761
+r=10 E=1.610267234 lo=1.469600273 scale=10.6695108 t=28.918
+r=20 E=1.569471193 lo=1.536093784 scale=10.4864578 t=29.087
+r=30 E=1.557683063 lo=1.538469148 scale=10.4106369 t=29.225
+r=40 E=1.552355838 lo=1.539277149 scale=10.3757124 t=29.352
+r=50 E=1.549434734 lo=1.539710594 scale=10.356287 t=29.496
+r=60 E=1.547673774 lo=1.539927555 scale=10.3444271 t=29.658
+r=70 E=1.546509100 lo=1.540048195 scale=10.3365107 t=29.812
+r=80 E=1.545687986 lo=1.540146423 scale=10.3308878 t=29.969
+r=90 E=1.545086218 lo=1.540229870 scale=10.3267021 t=30.125
+r=100 E=1.544621540 lo=1.540315462 scale=10.323472 t=30.261
+r=110 E=1.544252468 lo=1.540395809 scale=10.3209 t=30.408
+r=120 E=1.543951107 lo=1.540479732 scale=10.3188057 t=30.545
+r=128 E=1.543747736 lo=1.540548158 scale=10.3173885 t=30.658
+CERT M=64 z=33/20 lambda=13/10 cap=134217728 unit=33554432 top=2392594881669090 bot=6910930 E=1.543747882427 t=30.768
+START M=64 z=147/100 lambda=27/20 tilt=1.402723799 t=30.779
+r=1 E=3.924215307 lo=-inf scale=40.1391754 t=30.793
+r=10 E=1.578264465 lo=1.502845754 scale=7.83789158 t=30.935
+r=20 E=1.551297655 lo=1.536337604 scale=7.74153757 t=31.070
+r=30 E=1.544482460 lo=1.536846628 scale=7.70989895 t=31.209
+r=40 E=1.541954746 lo=1.537121048 scale=7.69790983 t=31.349
+r=50 E=1.540784349 lo=1.537300815 scale=7.69220924 t=31.488
+r=60 E=1.540135612 lo=1.537438860 scale=7.68898296 t=31.641
+r=70 E=1.539727201 lo=1.537557354 scale=7.68692541 t=31.774
+r=80 E=1.539447059 lo=1.537658205 scale=7.68549967 t=31.916
+r=90 E=1.539242258 lo=1.537742367 scale=7.6844511 t=32.059
+r=100 E=1.539085855 lo=1.537815323 scale=7.68364716 t=32.207
+r=110 E=1.538962593 lo=1.537878742 scale=7.6830101 t=32.358
+r=120 E=1.538863172 lo=1.537932625 scale=7.68249273 t=32.492
+r=128 E=1.538796415 lo=1.537970295 scale=7.68214798 t=32.603
+CERT M=64 z=147/100 lambda=27/20 cap=134217728 unit=33554432 top=2436981355184128 bot=9454019 E=1.538796504243 t=32.717
+START M=64 z=153/100 lambda=27/20 tilt=1.548381498 t=32.731
+r=1 E=3.937012503 lo=-inf scale=44.7989731 t=32.746
+r=10 E=1.578324625 lo=1.493631908 scale=8.6900425 t=32.899
+r=20 E=1.552622149 lo=1.532337019 scale=8.56962299 t=33.050
+r=30 E=1.544025251 lo=1.533297369 scale=8.5252533 t=33.185
+r=40 E=1.540558168 lo=1.533740589 scale=8.50690746 t=33.333
+r=50 E=1.538867304 lo=1.534006426 scale=8.49777699 t=33.466
+r=60 E=1.537913868 lo=1.534199068 scale=8.49254417 t=33.613
+r=70 E=1.537317345 lo=1.534341404 scale=8.48922825 t=33.753
+r=80 E=1.536908218 lo=1.534448692 scale=8.48693466 t=33.888
+r=90 E=1.536611864 lo=1.534534761 scale=8.48525906 t=34.025
+r=100 E=1.536387512 lo=1.534609863 scale=8.4839859 t=34.165
+r=110 E=1.536212275 lo=1.534675905 scale=8.48298645 t=34.316
+r=120 E=1.536071369 lo=1.534734079 scale=8.4821825 t=34.469
+r=128 E=1.535977194 lo=1.534774849 scale=8.48164368 t=34.580
+CERT M=64 z=153/100 lambda=27/20 cap=134217728 unit=33554432 top=2402175745523712 bot=8440544 E=1.535977074724 t=34.693
+START M=64 z=39/25 lambda=27/20 tilt=1.619081912 t=34.707
+r=1 E=3.944159570 lo=-inf scale=47.2827377 t=34.720
+r=10 E=1.584266009 lo=1.485618653 scale=9.15245056 t=34.848
+r=20 E=1.555349889 lo=1.532279792 scale=9.01615143 t=34.990
+r=30 E=1.545941415 lo=1.533511701 scale=8.96485138 t=35.127
+r=40 E=1.542026820 lo=1.534058633 scale=8.94297695 t=35.255
+r=50 E=1.540061536 lo=1.534356894 scale=8.93179321 t=35.400
+r=60 E=1.538932147 lo=1.534548821 scale=8.92526531 t=35.548
+r=70 E=1.538213792 lo=1.534674706 scale=8.92106819 t=35.696
+r=80 E=1.537721457 lo=1.534762683 scale=8.91816807 t=35.855
+r=90 E=1.537365498 lo=1.534841361 scale=8.91605568 t=36.019
+r=100 E=1.537097993 lo=1.534912171 scale=8.91444874 t=36.181
+r=110 E=1.536888423 lo=1.534975591 scale=8.91318798 t=36.335
+r=120 E=1.536718907 lo=1.535035195 scale=8.91216755 t=36.483
+r=128 E=1.536605182 lo=1.535076680 scale=8.91148376 t=36.597
+CERT M=64 z=39/25 lambda=27/20 cap=134217728 unit=33554432 top=5988663099357492 bot=20027350 E=1.536605282981 t=36.724
+START M=64 z=159/100 lambda=27/20 tilt=1.688435569 t=36.737
+r=1 E=3.951765523 lo=-inf scale=49.8734818 t=36.751
+r=10 E=1.593183741 lo=1.478913293 scale=9.63860893 t=36.886
+r=20 E=1.559525952 lo=1.533589348 scale=9.48657799 t=37.045
+r=30 E=1.549340949 lo=1.535103306 scale=9.42801285 t=37.199
+r=40 E=1.545021519 lo=1.535742268 scale=9.40259457 t=37.341
+r=50 E=1.542786822 lo=1.536064372 scale=9.38916397 t=37.496
+r=60 E=1.541467652 lo=1.536246285 scale=9.38113594 t=37.648
+r=70 E=1.540619597 lo=1.536343798 scale=9.3759222 t=37.797
+r=80 E=1.540036664 lo=1.536408648 scale=9.37229824 t=37.936
+r=90 E=1.539613232 lo=1.536472067 scale=9.36964417 t=38.075
+r=100 E=1.539292082 lo=1.536536202 scale=9.36761951 t=38.227
+r=110 E=1.539038405 lo=1.536596045 scale=9.3660183 t=38.380
+r=120 E=1.538832411 lo=1.536656603 scale=9.36472225 t=38.536
+r=128 E=1.538694367 lo=1.536705002 scale=9.36384773 t=38.643
+CERT M=64 z=159/100 lambda=27/20 cap=134217728 unit=33554432 top=2767137749347972 bot=8806798 E=1.538694173118 t=38.759
+START M=64 z=33/20 lambda=27/20 tilt=1.823301243 t=38.772
+r=1 E=3.968240810 lo=-inf scale=55.3895607 t=38.788
+r=10 E=1.614087177 lo=1.471858335 scale=10.6886854 t=38.912
+r=20 E=1.572185827 lo=1.539976192 scale=10.5064764 t=39.059
+r=30 E=1.560850692 lo=1.542428566 scale=10.4338522 t=39.201
+r=40 E=1.555700374 lo=1.543047023 scale=10.3998928 t=39.335
+r=50 E=1.552846027 lo=1.543420864 scale=10.3808279 t=39.483
+r=60 E=1.551137996 lo=1.543613983 scale=10.369195 t=39.626
+r=70 E=1.550019813 lo=1.543700529 scale=10.3615379 t=39.764
+r=80 E=1.549236370 lo=1.543760372 scale=10.3561697 t=39.907
+r=90 E=1.548659158 lo=1.543808056 scale=10.3522034 t=40.035
+r=100 E=1.548216177 lo=1.543873621 scale=10.3491545 t=40.181
+r=110 E=1.547864986 lo=1.543950630 scale=10.3467302 t=40.335
+r=120 E=1.547578645 lo=1.544032169 scale=10.3447504 t=40.476
+r=128 E=1.547385050 lo=1.544098449 scale=10.3434095 t=40.594
+CERT M=64 z=33/20 lambda=27/20 cap=134217728 unit=33554432 top=2667971136328992 bot=7686942 E=1.547384886551 t=40.699
+
+~~~
+
+
+### sweep128.log
+
+~~~text
+M=128 D=64 cores=3 triples=33841 size=69306368 t=0.043
+START M=128 z=16/11 lambda=32/25 tilt=1.364242703 t=0.156
+r=1 E=3.715301842 lo=-inf scale=33.8139038 t=0.370
+r=10 E=1.581201166 lo=1.492824167 scale=7.6201539 t=2.331
+r=20 E=1.546355575 lo=1.534355015 scale=7.51202011 t=4.506
+r=30 E=1.540073246 lo=1.534586042 scale=7.48456001 t=6.742
+r=40 E=1.538069099 lo=1.534666866 scale=7.47541618 t=8.930
+r=50 E=1.537216038 lo=1.534719318 scale=7.47141552 t=11.125
+r=60 E=1.536766857 lo=1.534763426 scale=7.46925449 t=13.380
+r=70 E=1.536487907 lo=1.534804672 scale=7.46788692 t=15.753
+r=80 E=1.536293596 lo=1.534845680 scale=7.46692562 t=17.995
+r=90 E=1.536148876 lo=1.534884304 scale=7.46620274 t=20.195
+r=100 E=1.536036104 lo=1.534920305 scale=7.46563816 t=22.429
+r=110 E=1.535945267 lo=1.534953207 scale=7.4651804 t=24.774
+r=120 E=1.535870642 lo=1.534983009 scale=7.46480274 t=27.122
+r=130 E=1.535807938 lo=1.535008520 scale=7.46448517 t=29.496
+r=140 E=1.535754532 lo=1.535029262 scale=7.46421528 t=31.910
+r=144 E=1.535735220 lo=1.535036892 scale=7.464118 t=32.903
+CERT M=128 z=16/11 lambda=32/25 cap=134217728 unit=33554432 top=2448718158626816 bot=9777066 E=1.535735292533 t=34.612
+START M=128 z=80/49 lambda=32/25 tilt=1.784820147 t=34.850
+r=1 E=3.747382574 lo=-inf scale=46.276329 t=35.082
+r=10 E=1.610808544 lo=1.461488657 scale=10.3461742 t=37.235
+r=20 E=1.561865740 lo=1.528281860 scale=10.1555462 t=39.634
+r=30 E=1.549474172 lo=1.529820375 scale=10.0785236 t=42.108
+r=40 E=1.543656521 lo=1.530579977 scale=10.0416155 t=44.503
+r=50 E=1.540574722 lo=1.530935697 scale=10.0218697 t=46.854
+r=60 E=1.538722687 lo=1.531134777 scale=10.0097961 t=49.320
+r=70 E=1.537502699 lo=1.531257562 scale=10.0017767 t=51.612
+r=80 E=1.536654644 lo=1.531347208 scale=9.99615669 t=53.927
+r=90 E=1.536041193 lo=1.531421356 scale=9.99203968 t=56.198
+r=100 E=1.535571985 lo=1.531484537 scale=9.988904 t=58.741
+r=110 E=1.535204820 lo=1.531539612 scale=9.98644352 t=61.442
+r=120 E=1.534910135 lo=1.531587534 scale=9.98446274 t=64.167
+r=130 E=1.534667425 lo=1.531619720 scale=9.98283386 t=66.690
+r=140 E=1.534465246 lo=1.531640463 scale=9.9814682 t=69.230
+r=144 E=1.534393005 lo=1.531647615 scale=9.98098183 t=70.185
+CERT M=128 z=80/49 lambda=32/25 cap=134217728 unit=33554432 top=2297080651143744 bot=6858729 E=1.534392964824 t=71.878
+START M=128 z=77/50 lambda=13/10 tilt=1.572101171 t=72.132
+r=1 E=3.789390986 lo=-inf scale=41.1121216 t=72.364
+r=10 E=1.589350169 lo=1.477445071 scale=8.82240486 t=74.521
+r=20 E=1.548762982 lo=1.526844685 scale=8.68723202 t=76.815
+r=30 E=1.539190953 lo=1.527506773 scale=8.6369648 t=79.075
+r=40 E=1.535165016 lo=1.527829115 scale=8.61536026 t=81.347
+r=50 E=1.533220475 lo=1.528039877 scale=8.60476971 t=83.691
+r=60 E=1.532155697 lo=1.528210585 scale=8.59887695 t=86.029
+r=70 E=1.531507199 lo=1.528346007 scale=8.59524632 t=88.342
+r=80 E=1.531078760 lo=1.528457110 scale=8.59281731 t=91.068
+r=90 E=1.530772869 lo=1.528549855 scale=8.59107494 t=93.869
+r=100 E=1.530544703 lo=1.528624480 scale=8.5897665 t=96.525
+r=110 E=1.530368273 lo=1.528685992 scale=8.58874989 t=99.108
+r=120 E=1.530228083 lo=1.528732006 scale=8.58793831 t=101.689
+r=130 E=1.530113642 lo=1.528763954 scale=8.58727646 t=104.415
+r=140 E=1.530018751 lo=1.528789704 scale=8.58672619 t=107.084
+r=144 E=1.529985373 lo=1.528798764 scale=8.58653069 t=108.105
+CERT M=128 z=77/50 lambda=13/10 cap=134217728 unit=33554432 top=2400169190490112 bot=8330497 E=1.529985219540 t=109.899
+START M=128 z=29/20 lambda=13/10 tilt=1.352846897 t=110.121
+r=1 E=3.774157250 lo=-inf scale=34.9447594 t=110.351
+r=10 E=1.581757509 lo=1.493667566 scale=7.56295109 t=112.598
+r=20 E=1.547150099 lo=1.535293543 scale=7.45690298 t=115.194
+r=30 E=1.541246616 lo=1.535526716 scale=7.43172789 t=117.709
+r=40 E=1.539231264 lo=1.535634005 scale=7.42254353 t=120.343
+r=50 E=1.538329804 lo=1.535707199 scale=7.41832781 t=122.882
+r=60 E=1.537846291 lo=1.535769426 scale=7.41601753 t=125.444
+r=70 E=1.537548029 lo=1.535826885 scale=7.41456795 t=128.054
+r=80 E=1.537342512 lo=1.535879576 scale=7.41355848 t=130.679
+r=90 E=1.537191593 lo=1.535927498 scale=7.41281223 t=133.491
+r=100 E=1.537075007 lo=1.535970413 scale=7.4122324 t=136.106
+r=110 E=1.536982262 lo=1.536009037 scale=7.41176939 t=138.769
+r=120 E=1.536906206 lo=1.536043369 scale=7.41138983 t=141.398
+r=130 E=1.536843264 lo=1.536071503 scale=7.41107273 t=144.072
+r=140 E=1.536790096 lo=1.536094153 scale=7.4108057 t=146.588
+r=144 E=1.536771023 lo=1.536102736 scale=7.41071033 t=147.648
+CERT M=128 z=29/20 lambda=13/10 cap=134217728 unit=33554432 top=4620196517878720 bot=18580136 E=1.536771017624 t=149.564
+START M=128 z=163/100 lambda=13/10 tilt=1.778898779 t=149.795
+r=1 E=3.809141573 lo=-inf scale=48.1025085 t=150.052
+r=10 E=1.609166320 lo=1.461825784 scale=10.3075027 t=152.685
+r=20 E=1.562193807 lo=1.529056963 scale=10.1165218 t=155.677
+r=30 E=1.549967702 lo=1.530814107 scale=10.0407944 t=158.842
+r=40 E=1.544298109 lo=1.531615432 scale=10.0051165 t=162.063
+r=50 E=1.541290458 lo=1.531922039 scale=9.98579216 t=165.088
+r=60 E=1.539460119 lo=1.532087263 scale=9.97391319 t=168.269
+r=70 E=1.538271364 lo=1.532177385 scale=9.96608162 t=171.122
+r=80 E=1.537444051 lo=1.532245334 scale=9.96061134 t=174.082
+r=90 E=1.536839422 lo=1.532303270 scale=9.95661163 t=176.584
+r=100 E=1.536381658 lo=1.532354291 scale=9.95356846 t=179.159
+r=110 E=1.536023077 lo=1.532401022 scale=9.9511795 t=181.725
+r=120 E=1.535736021 lo=1.532443937 scale=9.94926167 t=184.148
+r=130 E=1.535499748 lo=1.532478984 scale=9.94768143 t=186.527
+r=140 E=1.535302099 lo=1.532497819 scale=9.94635487 t=189.027
+r=144 E=1.535231288 lo=1.532504734 scale=9.9458828 t=190.007
+CERT M=128 z=163/100 lambda=13/10 cap=134217728 unit=33554432 top=2404680223252608 bot=7205347 E=1.535231220030 t=191.713
+START M=128 z=31/20 lambda=5/4 tilt=1.595667318 t=191.943
+r=1 E=3.637578532 lo=-inf scale=37.6152496 t=192.183
+r=10 E=1.587800071 lo=1.471462533 scale=8.96667385 t=194.146
+r=20 E=1.547372386 lo=1.525510356 scale=8.82193851 t=196.246
+r=30 E=1.537767693 lo=1.525975987 scale=8.77047634 t=198.420
+r=40 E=1.533678338 lo=1.526172921 scale=8.74817467 t=200.583
+r=50 E=1.531684205 lo=1.526298329 scale=8.7371397 t=202.884
+r=60 E=1.530624911 lo=1.526405141 scale=8.73122978 t=205.037
+r=70 E=1.529979274 lo=1.526505515 scale=8.72754288 t=207.337
+r=80 E=1.529538438 lo=1.526596352 scale=8.72500229 t=209.640
+r=90 E=1.529218957 lo=1.526680037 scale=8.72314739 t=211.812
+r=100 E=1.528976247 lo=1.526756093 scale=8.72173119 t=213.866
+r=110 E=1.528785750 lo=1.526824042 scale=8.72061348 t=215.883
+r=120 E=1.528631732 lo=1.526879594 scale=8.7197113 t=217.927
+r=130 E=1.528506562 lo=1.526925370 scale=8.71897221 t=219.891
+r=140 E=1.528401181 lo=1.526965901 scale=8.71835041 t=221.773
+r=144 E=1.528363749 lo=1.526979968 scale=8.7181282 t=222.545
+CERT M=128 z=31/20 lambda=5/4 cap=134217728 unit=33554432 top=2395491702669312 bot=8188753 E=1.528363580727 t=223.830
+START M=128 z=73/50 lambda=5/4 tilt=1.377870754 t=224.006
+r=1 E=3.625588222 lo=-inf scale=32.0768127 t=224.187
+r=10 E=1.580392643 lo=1.489530369 scale=7.68944073 t=226.045
+r=20 E=1.545425936 lo=1.533079906 scale=7.57821798 t=228.370
+r=30 E=1.538983627 lo=1.533340736 scale=7.54976654 t=230.739
+r=40 E=1.536910101 lo=1.533423706 scale=7.54027987 t=233.161
+r=50 E=1.536033674 lo=1.533490940 scale=7.53613853 t=235.546
+r=60 E=1.535575672 lo=1.533548160 scale=7.53391886 t=238.092
+r=70 E=1.535292192 lo=1.533593937 scale=7.53251886 t=240.603
+r=80 E=1.535101219 lo=1.533635422 scale=7.5315671 t=242.977
+r=90 E=1.534957214 lo=1.533674522 scale=7.53084135 t=245.381
+r=100 E=1.534844204 lo=1.533709331 scale=7.53026915 t=248.020
+r=110 E=1.534752890 lo=1.533740564 scale=7.52980423 t=250.578
+r=120 E=1.534677072 lo=1.533761545 scale=7.5294199 t=253.163
+r=130 E=1.534613892 lo=1.533781095 scale=7.5290947 t=255.827
+r=140 E=1.534559055 lo=1.533797069 scale=7.52881765 t=258.282
+r=144 E=1.534539505 lo=1.533803030 scale=7.52871656 t=259.302
+CERT M=128 z=73/50 lambda=5/4 cap=134217728 unit=33554432 top=2445939314786304 bot=9682175 E=1.534539539506 t=261.011
+START M=128 z=41/25 lambda=5/4 tilt=1.801167698 t=261.200
+r=1 E=3.654192714 lo=-inf scale=43.8760071 t=261.426
+r=10 E=1.610106735 lo=1.461079626 scale=10.4629898 t=263.740
+r=20 E=1.562224655 lo=1.527662544 scale=10.2736139 t=266.206
+r=30 E=1.549568204 lo=1.528981952 scale=10.1938171 t=268.719
+r=40 E=1.543549089 lo=1.529653577 scale=10.1551266 t=271.321
+r=50 E=1.540305881 lo=1.530007629 scale=10.134059 t=273.974
+r=60 E=1.538357524 lo=1.530253439 scale=10.1212263 t=276.656
+r=70 E=1.537095098 lo=1.530416278 scale=10.1128607 t=279.307
+r=80 E=1.536210088 lo=1.530539064 scale=10.1069431 t=281.951
+r=90 E=1.535562543 lo=1.530638961 scale=10.1025848 t=284.527
+r=100 E=1.535068302 lo=1.530723362 scale=10.0992413 t=286.982
+r=110 E=1.534681110 lo=1.530795126 scale=10.0966005 t=289.356
+r=120 E=1.534369258 lo=1.530855684 scale=10.0944681 t=291.889
+r=130 E=1.534112958 lo=1.530888347 scale=10.0927124 t=294.464
+r=140 E=1.533898143 lo=1.530916242 scale=10.0912428 t=296.948
+r=144 E=1.533821373 lo=1.530926017 scale=10.0907183 t=297.955
+CERT M=128 z=41/25 lambda=5/4 cap=134217728 unit=33554432 top=2136557998465308 bot=6310053 E=1.533821513356 t=299.607
+START M=128 z=153/100 lambda=27/20 tilt=1.548381498 t=299.814
+r=1 E=3.937012503 lo=-inf scale=44.7989731 t=300.057
+r=10 E=1.582903931 lo=1.474507162 scale=8.68980503 t=302.424
+r=20 E=1.550455877 lo=1.529046127 scale=8.55583668 t=305.303
+r=30 E=1.541059086 lo=1.529903719 scale=8.50724697 t=308.309
+r=40 E=1.537167141 lo=1.530349562 scale=8.48674011 t=311.580
+r=50 E=1.535309383 lo=1.530590364 scale=8.47676659 t=315.149
+r=60 E=1.534295389 lo=1.530744860 scale=8.47124386 t=317.926
+r=70 E=1.533679554 lo=1.530850002 scale=8.46784401 t=320.841
+r=80 E=1.533271858 lo=1.530927250 scale=8.46557522 t=323.922
+r=90 E=1.532984802 lo=1.530983278 scale=8.46396351 t=327.014
+r=100 E=1.532772848 lo=1.531028339 scale=8.46276379 t=330.033
+r=110 E=1.532609293 lo=1.531065294 scale=8.46183681 t=332.852
+r=120 E=1.532478878 lo=1.531093189 scale=8.46109581 t=335.521
+r=130 E=1.532372543 lo=1.531110832 scale=8.46048832 t=338.341
+r=140 E=1.532284090 lo=1.531125614 scale=8.45998192 t=340.942
+r=144 E=1.532252857 lo=1.531130621 scale=8.45980072 t=341.952
+CERT M=128 z=153/100 lambda=27/20 cap=134217728 unit=33554432 top=2404526971682816 bot=8470644 E=1.532252806825 t=343.761
+START M=128 z=36/25 lambda=27/20 tilt=1.327649863 t=343.970
+r=1 E=3.918632238 lo=-inf scale=37.9566841 t=344.203
+r=10 E=1.580292194 lo=1.494490116 scale=7.44253635 t=346.475
+r=20 E=1.550840585 lo=1.537816017 scale=7.34681559 t=349.072
+r=30 E=1.544452398 lo=1.538146226 scale=7.31902218 t=351.742
+r=40 E=1.542151658 lo=1.538344114 scale=7.30871105 t=354.250
+r=50 E=1.541152923 lo=1.538485973 scale=7.30413246 t=356.684
+r=60 E=1.540631740 lo=1.538590162 scale=7.30168915 t=359.296
+r=70 E=1.540318935 lo=1.538676708 scale=7.30019855 t=361.882
+r=80 E=1.540110080 lo=1.538749664 scale=7.29919434 t=364.651
+r=90 E=1.539961069 lo=1.538809745 scale=7.29846954 t=367.289
+r=100 E=1.539849727 lo=1.538859336 scale=7.29792595 t=369.772
+r=110 E=1.539761989 lo=1.538899867 scale=7.29749489 t=372.566
+r=120 E=1.539691417 lo=1.538931816 scale=7.29714775 t=375.527
+r=130 E=1.539633481 lo=1.538955181 scale=7.2968626 t=378.534
+r=140 E=1.539585321 lo=1.538973300 scale=7.29662514 t=381.289
+r=144 E=1.539568155 lo=1.538980215 scale=7.29653978 t=382.418
+CERT M=128 z=36/25 lambda=27/20 cap=134217728 unit=33554432 top=2455886190608384 bot=10030895 E=1.539568266702 t=384.430
+START M=128 z=81/50 lambda=27/20 tilt=1.756492820 t=384.674
+r=1 E=3.959801469 lo=-inf scale=52.5746078 t=384.925
+r=10 E=1.603144202 lo=1.466114316 scale=10.1501198 t=387.191
+r=20 E=1.562636170 lo=1.531611237 scale=9.96448612 t=389.692
+r=30 E=1.550992045 lo=1.533609185 scale=9.89364529 t=392.348
+r=40 E=1.545777831 lo=1.534222398 scale=9.86111641 t=394.920
+r=50 E=1.542965445 lo=1.534459863 scale=9.84331512 t=397.399
+r=60 E=1.541272912 lo=1.534550938 scale=9.83251762 t=399.921
+r=70 E=1.540172849 lo=1.534589562 scale=9.82544518 t=402.353
+r=80 E=1.539416585 lo=1.534619365 scale=9.8205452 t=404.877
+r=90 E=1.538868460 lo=1.534651551 scale=9.81698322 t=407.410
+r=100 E=1.538454089 lo=1.534685168 scale=9.81428337 t=410.062
+r=110 E=1.538131270 lo=1.534721646 scale=9.81217194 t=412.812
+r=120 E=1.537872109 lo=1.534758601 scale=9.81046486 t=415.389
+r=130 E=1.537658009 lo=1.534793172 scale=9.80905533 t=417.984
+r=140 E=1.537477765 lo=1.534811530 scale=9.807868 t=420.660
+r=144 E=1.537413392 lo=1.534818444 scale=9.80744362 t=421.612
+CERT M=128 z=81/50 lambda=27/20 cap=134217728 unit=33554432 top=2693108515240440 bot=8183506 E=1.537413337555 t=423.323
+
+~~~
+
+
+### h1new.log
+
+~~~text
+M=128 D=64 cores=3 triples=33841 size=69306368 t=0.056
+START M=128 z=77/50 lambda=32/25 tilt=1.572101171 t=0.182
+r=1 E=3.728457873 lo=-inf scale=39.4118958 t=0.403
+r=10 E=1.588899319 lo=1.476550047 scale=8.81889439 t=2.409
+r=20 E=1.547843163 lo=1.526373808 scale=8.68181229 t=4.802
+r=30 E=1.538380329 lo=1.526928847 scale=8.63215923 t=7.049
+r=40 E=1.534413521 lo=1.527176087 scale=8.61090565 t=9.279
+r=50 E=1.532498782 lo=1.527356808 scale=8.60048103 t=11.779
+r=60 E=1.531449501 lo=1.527499621 scale=8.59468079 t=14.227
+r=70 E=1.530811255 lo=1.527618830 scale=8.59110546 t=16.455
+r=80 E=1.530388300 lo=1.527726595 scale=8.58871269 t=18.857
+r=90 E=1.530087416 lo=1.527817671 scale=8.58699799 t=21.098
+r=100 E=1.529863779 lo=1.527896588 scale=8.58571243 t=23.250
+r=110 E=1.529689734 lo=1.527963345 scale=8.58471298 t=25.248
+r=120 E=1.529550974 lo=1.528014366 scale=8.58391094 t=27.397
+r=130 E=1.529437487 lo=1.528055136 scale=8.58325481 t=29.433
+r=140 E=1.529343312 lo=1.528088991 scale=8.58270645 t=31.477
+r=150 E=1.529263441 lo=1.528114979 scale=8.58224106 t=33.624
+r=160 E=1.529195492 lo=1.528136675 scale=8.58184338 t=35.825
+CERT M=128 z=77/50 lambda=32/25 cap=134217728 unit=33554432 top=4732203575083248 bot=16433507 E=1.529195334211 t=37.796
+START M=128 z=73/50 lambda=32/25 tilt=1.377870754 t=38.018
+r=1 E=3.716003223 lo=-inf scale=34.151432 t=38.225
+r=10 E=1.581155106 lo=1.491543337 scale=7.69162035 t=40.187
+r=20 E=1.545941158 lo=1.533569380 scale=7.58099604 t=42.254
+r=30 E=1.539509817 lo=1.533810659 scale=7.55260277 t=44.363
+r=40 E=1.537557169 lo=1.533900543 scale=7.54364777 t=46.390
+r=50 E=1.536638304 lo=1.533956810 scale=7.53926229 t=48.456
+r=60 E=1.536138102 lo=1.534005209 scale=7.53683281 t=50.580
+r=70 E=1.535830065 lo=1.534050032 scale=7.53531265 t=52.681
+r=80 E=1.535618111 lo=1.534094377 scale=7.53425741 t=54.756
+r=90 E=1.535462423 lo=1.534136101 scale=7.53347254 t=56.870
+r=100 E=1.535342022 lo=1.534174486 scale=7.53286219 t=58.942
+r=110 E=1.535245224 lo=1.534209295 scale=7.53237343 t=60.947
+r=120 E=1.535167023 lo=1.534241243 scale=7.53197479 t=62.790
+r=130 E=1.535101219 lo=1.534267469 scale=7.5316391 t=64.732
+r=140 E=1.535045429 lo=1.534289404 scale=7.5313549 t=66.708
+r=150 E=1.534997269 lo=1.534309193 scale=7.53110933 t=68.649
+r=160 E=1.534956261 lo=1.534325167 scale=7.53089762 t=70.538
+CERT M=128 z=73/50 lambda=32/25 cap=134217728 unit=33554432 top=4570497866683760 bot=18086948 E=1.534956344680 t=71.843
+START M=128 z=41/25 lambda=32/25 tilt=1.801167698 t=72.014
+r=1 E=3.749065666 lo=-inf scale=46.858326 t=72.202
+r=10 E=1.613207607 lo=1.460092334 scale=10.47859 t=73.965
+r=20 E=1.563525705 lo=1.528919725 scale=10.2828674 t=75.988
+r=30 E=1.550965576 lo=1.530596284 scale=10.2037764 t=77.938
+r=40 E=1.545034198 lo=1.531403808 scale=10.1657314 t=79.958
+r=50 E=1.541888742 lo=1.531767873 scale=10.1452217 t=81.871
+r=60 E=1.539958982 lo=1.531964330 scale=10.1324787 t=83.795
+r=70 E=1.538693218 lo=1.532080202 scale=10.1240072 t=85.892
+r=80 E=1.537805824 lo=1.532162456 scale=10.1180496 t=87.809
+r=90 E=1.537155656 lo=1.532232074 scale=10.1136684 t=89.743
+r=100 E=1.536661892 lo=1.532292394 scale=10.1103373 t=91.758
+r=110 E=1.536276130 lo=1.532345323 scale=10.1077194 t=93.698
+r=120 E=1.535964756 lo=1.532393484 scale=10.105607 t=95.733
+r=130 E=1.535708932 lo=1.532429723 scale=10.1038656 t=97.694
+r=140 E=1.535494117 lo=1.532449989 scale=10.1024036 t=99.685
+r=150 E=1.535311489 lo=1.532467632 scale=10.1011581 t=101.718
+r=160 E=1.535154371 lo=1.532483844 scale=10.1000834 t=103.719
+CERT M=128 z=41/25 lambda=32/25 cap=134217728 unit=33554432 top=2286748324262016 bot=6747384 E=1.535154480195 t=105.039
+
+~~~
+
+
+### extra_bounds.py
+
+~~~python
+&quot;&quot;&quot;Rational interface to the final bound in the fixed-table entropy note.&quot;&quot;&quot;
+from fractions import Fraction as Q
+from certify import lg,alpha,Alpha,energy
+p=1/Alpha
+P=1/alpha
+G=Q(&#x27;1.913544&#x27;)
+assert lg(Q(1613277178863522003,2**57))[1]-6*p*lg(Q(4,3))[0]&lt;G
+assert Q(32,25)**4*Q(18,25)**3&gt;1
+z1,z2=Q(73,50),Q(41,25)
+E=Q(&#x27;1.535155&#x27;)
+assert energy(z1,4570497866683760,18086948)&lt;Q(&#x27;1.534957&#x27;)
+assert energy(z2,2286748324262016,6747384)&lt;E
+assert energy(Q(77,50),4732203575083248,16433507)&lt;Q(&#x27;1.529196&#x27;)
+R=E+G/2
+c=P*(4*lg(z1)[1]+3*lg(Q(4,3))[1])
+a=4*p*lg(z2/z1)[0]
+b=4*P*lg(z2/z1)[1]
+A=2*R/5-a
+assert Q(&quot;.42329&quot;)&lt;a&lt;b&lt;2*R/5 and R/5&gt;6*A/7
+assert c&lt;Q(&quot;2.164&quot;)
+for line in [&#x27;2 .00182 .99999 .00089&#x27;,&#x27;2.006 .00013 .999995 .000063&#x27;,
+             &#x27;2.0064 .000022 .9999999 .0000107&#x27;,&#x27;2.00645 .000008 .9999999 .0000039&#x27;]:
+    beta,delta,limit,h=map(Q,line.split())
+    assert 0&lt;delta&lt;Q(&#x27;.002&#x27;) and 2*p&gt;1+7*delta
+    assert c*(beta-Q(&#x27;.5&#x27;)+6*delta)/7&lt;Q(&#x27;.5&#x27;)
+    def F(x):
+        return R*beta/5-(R/5-6*A/7)*(beta-x)+delta*((1-R/5+3*A+(2-delta)*c/7)*(6*beta-5*x)/(5-20*delta)+c*x/7)
+    cost=(4*lg(z1)[0]+3*lg(Q(4,3))[0])*delta/7
+    print(line,float(F(0)),float(F(beta)),float(cost))
+    assert max(F(0),F(beta))&lt;limit&lt;1 and cost&gt;h
+
+~~~
+
+
+### extra160.log
+
+~~~text
+M=128 D=64 cores=3 triples=33841 size=69306368 t=0.041
+START M=128 z=77/50 lambda=32/25 tilt=1.572101171 t=0.140
+r=1 E=3.728457873 lo=-inf scale=39.4118958 t=0.297
+r=10 E=1.588899319 lo=1.476550047 scale=8.81889439 t=1.965
+r=20 E=1.547843163 lo=1.526373808 scale=8.68181229 t=3.881
+r=30 E=1.538380329 lo=1.526928847 scale=8.63215923 t=5.875
+r=40 E=1.534413521 lo=1.527176087 scale=8.61090565 t=7.883
+r=50 E=1.532498782 lo=1.527356808 scale=8.60048103 t=9.966
+r=60 E=1.531449501 lo=1.527499621 scale=8.59468079 t=12.119
+r=70 E=1.530811255 lo=1.527618830 scale=8.59110546 t=14.490
+r=80 E=1.530388300 lo=1.527726595 scale=8.58871269 t=16.729
+r=90 E=1.530087416 lo=1.527817671 scale=8.58699799 t=19.012
+r=100 E=1.529863779 lo=1.527896588 scale=8.58571243 t=20.989
+r=110 E=1.529689734 lo=1.527963345 scale=8.58471298 t=23.001
+r=120 E=1.529550974 lo=1.528014366 scale=8.58391094 t=25.220
+r=130 E=1.529437487 lo=1.528055136 scale=8.58325481 t=27.543
+r=140 E=1.529343312 lo=1.528088991 scale=8.58270645 t=29.778
+r=150 E=1.529263441 lo=1.528114979 scale=8.58224106 t=32.052
+r=160 E=1.529195492 lo=1.528136675 scale=8.58184338 t=34.322
+CERT M=128 z=77/50 lambda=32/25 cap=134217728 unit=33554432 top=4732203575083248 bot=16433507 E=1.529195334211 t=36.149
+START M=128 z=73/50 lambda=32/25 tilt=1.377870754 t=36.338
+r=1 E=3.716003223 lo=-inf scale=34.151432 t=36.563
+r=10 E=1.581155106 lo=1.491543337 scale=7.69162035 t=38.596
+r=20 E=1.545941158 lo=1.533569380 scale=7.58099604 t=40.900
+r=30 E=1.539509817 lo=1.533810659 scale=7.55260277 t=43.113
+r=40 E=1.537557169 lo=1.533900543 scale=7.54364777 t=45.237
+r=50 E=1.536638304 lo=1.533956810 scale=7.53926229 t=47.409
+r=60 E=1.536138102 lo=1.534005209 scale=7.53683281 t=49.548
+r=70 E=1.535830065 lo=1.534050032 scale=7.53531265 t=51.759
+r=80 E=1.535618111 lo=1.534094377 scale=7.53425741 t=54.122
+r=90 E=1.535462423 lo=1.534136101 scale=7.53347254 t=56.334
+r=100 E=1.535342022 lo=1.534174486 scale=7.53286219 t=58.604
+r=110 E=1.535245224 lo=1.534209295 scale=7.53237343 t=60.848
+r=120 E=1.535167023 lo=1.534241243 scale=7.53197479 t=63.148
+r=130 E=1.535101219 lo=1.534267469 scale=7.5316391 t=65.408
+r=140 E=1.535045429 lo=1.534289404 scale=7.5313549 t=67.610
+r=150 E=1.534997269 lo=1.534309193 scale=7.53110933 t=69.919
+r=160 E=1.534956261 lo=1.534325167 scale=7.53089762 t=72.122
+CERT M=128 z=73/50 lambda=32/25 cap=134217728 unit=33554432 top=4570497866683760 bot=18086948 E=1.534956344680 t=73.838
+START M=128 z=41/25 lambda=32/25 tilt=1.801167698 t=74.023
+r=1 E=3.749065666 lo=-inf scale=46.858326 t=74.225
+r=10 E=1.613207607 lo=1.460092334 scale=10.47859 t=76.258
+r=20 E=1.563525705 lo=1.528919725 scale=10.2828674 t=78.592
+r=30 E=1.550965576 lo=1.530596284 scale=10.2037764 t=80.845
+r=40 E=1.545034198 lo=1.531403808 scale=10.1657314 t=83.309
+r=50 E=1.541888742 lo=1.531767873 scale=10.1452217 t=85.628
+r=60 E=1.539958982 lo=1.531964330 scale=10.1324787 t=87.937
+r=70 E=1.538693218 lo=1.532080202 scale=10.1240072 t=90.273
+r=80 E=1.537805824 lo=1.532162456 scale=10.1180496 t=92.407
+r=90 E=1.537155656 lo=1.532232074 scale=10.1136684 t=94.667
+r=100 E=1.536661892 lo=1.532292394 scale=10.1103373 t=96.914
+r=110 E=1.536276130 lo=1.532345323 scale=10.1077194 t=99.280
+r=120 E=1.535964756 lo=1.532393484 scale=10.105607 t=101.509
+r=130 E=1.535708932 lo=1.532429723 scale=10.1038656 t=103.784
+r=140 E=1.535494117 lo=1.532449989 scale=10.1024036 t=106.016
+r=150 E=1.535311489 lo=1.532467632 scale=10.1011581 t=108.257
+r=160 E=1.535154371 lo=1.532483844 scale=10.1000834 t=110.533
+CERT M=128 z=41/25 lambda=32/25 cap=134217728 unit=33554432 top=2286748324262016 bot=6747384 E=1.535154480195 t=112.126
+
+~~~
+
+
+### replay64.log
+
+~~~text
+M=64 z=29/20 coordinates=4482048 equality_rows=4 verified
+M=64 z=163/100 coordinates=4482048 equality_rows=2 verified
+
+~~~
+
+
+### replay128.log
+
+~~~text
+M=128 z=16/11 coordinates=69306368 equality_rows=2 verified
+M=128 z=80/49 coordinates=69306368 equality_rows=1 verified
+
+~~~
+
+
+### replayextra.log
+
+~~~text
+M=128 z=77/50 coordinates=69306368 equality_rows=4 verified
+M=128 z=73/50 coordinates=69306368 equality_rows=4 verified
+M=128 z=41/25 coordinates=69306368 equality_rows=1 verified
+
+~~~</p>
+<h2>Limitations</h2><p class="plain">待进一步交叉复核，有限扫描不证明全局最优。附相应生成、核验、标量和扫描源及已有相关小型记录，不含向量或其他分支数据。 三份独立重放日志均已补齐，并附可复算入口。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">certificate · collatz · difference-energy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-four-slope-carry-energy-and-ternary-tail-barrier/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-pair-difference-third-moment-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:29:27Z">2026-12-28T13:29:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9df94323c9d3ddde661f87fb3100f235cca28e23ff2c6b018fdbb03f687aad43</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

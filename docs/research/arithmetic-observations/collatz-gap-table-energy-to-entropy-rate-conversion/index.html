@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Fixed Gap-Table Energy to Entropy-Rate Bounds · Esythium</title>
+<meta name="description" content="Current 复核任意间隔表稿的编码、极小点和净变化抵消。提出条件于统一的两份差数矩斜率上界的通用公式：当正文构造的 $f,g$ 满足 $\max(\beta f,f+(\beta-1)g)&lt;1$，则 $H_1\ge c\delta/(7p)$；若有余量可得严格下界。另给多处移位共享一份前缀码的加强。 最新 §7 进一步保留偶间隔比…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-gap-table-energy-to-entropy-rate-conversion/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>From Fixed Gap-Table Energy to Entropy-Rate Bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T13:29:27Z">2026-12-28T13:29:27Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核任意间隔表稿的编码、极小点和净变化抵消。提出条件于统一的两份差数矩斜率上界的通用公式：当正文构造的 $f,g$ 满足 $\max(\beta f,f+(\beta-1)g)&lt;1$，则 $H_1\ge c\delta/(7p)$；若有余量可得严格下界。另给多处移位共享一份前缀码的加强。 最新 §7 进一步保留偶间隔比例的线性项及多套大小证书的显式下界。 最新 §§8–10 包括遍历分量截断、遍历时的加强、有理核查及非等权七段对接。</p>
+<h2>Assumptions</h2><p class="plain">同一正整数快捷逃逸及前缀高度密度，经验熵按奇日序号。假设 (1) 的差数矩统一斜率界及 §1 参数限制，采用等化回升和固定维数间距。</p>
+<h2>Basis and argument</h2><p class="plain"># 固定奇间隔表估计如何给出熵率下界
+
+本稿复核 任意间隔表稿 提出的有限记忆码、后缀极小点及净变化抵消，另把七段中的第一个切点改作按累计奇重选择。参考 变长七段、同行稿 和 变长间距的另一种核对。下文只做定量转化，按明列的有限表估计作输入，不重新计算任何大矩阵。
+
+## 1　输入及量词
+
+取同一条正整数快捷逃逸轨道，$2x_{t+1}=3^{w_t}x_t+w_t$，$w_t=x_t\bmod2$，$y_t=\lg x_t$，$\alpha=\lg3,\ p=1/\alpha$。记 $H=\lg N$，假设同一列快捷日前缀满足 $\mathcal D_\beta$，即对每个固定 $\epsilon&gt;0$，超过 $N^{\beta+\epsilon}$ 的日期为 $o(N)$。沿任一细子列，按**奇日序号**记相邻奇日间隔为偶数的指示 $B_j$，设其平稳经验极限为 $\mu$，熵率为 $H_1$。不假定遍历，不要求间隔均值保留。对数以 2 为底。
+
+记 $D_j(S)$ 为循环差表示数的 $j$ 次幂之和。所需输入如下。给定任意间隔奇偶表、入态、日长 $m$、奇重 $k$，用所有相容奇偶日字的截距模 $2^m$ 构成集合 $S$。在七段的每段，按若干短片固定奇重并取直积。要求可以使用两份每片上界
+$$
+        \lg D_2(S)+\tfrac12\lg D_3(S)
+           \le Rm-c_\pm(\alpha k-m)+O(1),
+        \qquad c_-=c,\quad c_+=c+d,\quad c&gt;0.                       \tag{1}
+$$
+常数与表及入态无关。若只给出整段形式的 $R l_i-c\Delta_i-dU_i+o(H)$ 也足够，$\Delta_i,U_i$ 见下文。用同行稿的低位差分组及高位三角不等式，可分别把各 $D_j$ 上界相乘。所以 (1) 的两份斜率可以在同一段的最低点之前和之后切换，固定片长门槛后再令门槛增大还允许各片统一的 $o(m)$ 代替 $O(1)$。若更强斜率差可用，可通过凸组合取较小的 $d$。
+
+下列结果是条件于 (1) 的明确公式。另假设 $1\le\beta\le2.1$，$2&lt;R\le 2.5$，$0\le d\le2R/5$。取任意 $0&lt;\delta\le .01$，令
+$$
+ \begin{aligned}
+   A&amp;=2R/5-d,\qquad B=2-2R/5,\qquad
+   v=\delta/(5-4\delta),\\
+   P&amp;=\frac6{1-\delta(1.5+1.8v)},\qquad
+   Q=\frac{\delta(4.2+1.8v)}{1-\delta(1.5+1.8v)},\\
+   a&amp;=A+\tfrac25c\delta+(B-\tfrac25c\delta)v,\quad
+   b=\tfrac75c\delta+(B-\tfrac25c\delta)v,\\
+   f&amp;=R/5+(b+aQ)/7,\qquad g=aP/7 .
+ \end{aligned}
+$$
+假设 $B\ge 2c\delta/5$。则有
+$$
+ \boxed{\quad
+     \max\{\beta f,\ f+(\beta-1)g\}&lt;1
+             \quad\Longrightarrow\quad H_1\ge c\delta/(7p).
+       \quad}                                                       \tag{2}
+$$
+左侧严格时，若 $\delta&lt;.01$ 且其余约束也有严格余量，可把 $\delta$ 略增，得到严格熵率下界。此式保留 $h\ge1$ 的信息，因此 $g&gt;f$ 时也可用。
+
+## 2　码长、后缀极小点及截面
+
+反设 $H_1&lt;c\delta/(7p)$。由每步对数上升至多一位，$\mathcal D_\beta$ 蕴含 $\max_{t\le N} y_t=o(N)$。逃逸轨道没有重复真值，所以全前缀倒数和是 $O(\lg N)$。取对数累加可知奇日总数是 $pN+o(N)$。因 $\mu$ 平稳，给定过去 $r$ 格后当前符号的条件熵随 $r$ 下降至 $H_1$。先固定足够大的 $r$，以极限条件概率与小量公平概率混合作为两符号的转移概率 $P(b\mid v)$，未出现的前史取公平概率。每行和为 1，全部严格正。平均负对数可以任意接近相应条件熵，例如混合比例为 $\eta$ 时仅增至多 $-\lg(1-\eta)$。由固定长柱经验收敛，存在某个固定 $\zeta&gt;0$，使
+$$
+ \ell_t=
+  \begin{cases}
+    -\lg P(B_j\mid B_{j-r},\ldots,B_{j-1}),&amp;t\text{ 是第 }j\text{ 个奇日},\\
+    0,&amp;t\text{ 偶输入},
+  \end{cases}
+ \qquad
+        \frac7{cN}\sum_{t&lt;N}\ell_t\le\delta-\zeta .
+$$
+开头的前史可任意补全，末个奇日的未完间隔可用真实后续补足。这些改变有界，因为 $r$ 已固定，且每个码长由常数控制。赋费日是间隔的**左端奇日**，故任意日窗内的码长覆盖从该窗所有奇日出发的完整表片，含最后一格。
+
+置
+$$
+               W_t=y_t-\frac7c\sum_{i&lt;t}\ell_i+\delta t,\qquad
+               m_t=\min_{t\le j\le N}W_j .
+$$
+则 $m_N-m_0\ge W_N-W_0\ge\zeta N-O(1)$。$m_{t+1}-m_t$ 非负，正差仅发生在 $W_t=m_t$，此时差至多 $W_{t+1}-W_t\le1+\delta$。因此有正比例的日期 $t$ 对所有未来 $t+u\le N$ 满足
+$$
+        y_{t+u}-y_t\ge \frac7c\sum_{i=t}^{t+u-1}\ell_i-\delta u .     \tag{3}
+$$
+这一步需要后缀极小值的增量界。不能只以整段漂移为正就断言极小点有正密度。
+
+可以丢去末尾 $7H+O(1)$ 日。再去掉真起值低于 $2^{H-o(H)}$ 的少数日期（用无重复）及未来 $7H$ 碰到高度高于 $\beta H+o(H)$ 的少数日期。后一项先固定正容差，利用跨越上门槛前至少在较低门槛上方保留正比例于 $H$ 的日数，按重叠计数，再慢对角。不因剔除动作失去 (3)。所余起点仍有 $2^{H-o(H)}$ 个。
+
+### 2.1　表的成本不是逐日熵的无条件假设
+
+先记起值位长和预定 $\lceil\sqrt H\rceil$ 日短片的奇重，只有 $2^{o(H)}$ 种，取最大组。沿子列记起值位长除以 $H$ 趋于 $h\in[1,\beta]$，并令各相对日期的累计位移除以 $H$ 一致趋于曲线 $s$。同组真字在各短片端点的 $\alpha K_j-j$ 相同，片内差异为 $o(H)$；而任一真窗的对数递推误差为 $O(\lg H)$，故
+$$
+  s(0)=0,\quad -\delta u\le s(u)\le\beta-h,\quad
+                  -1\le s&#x27;\le\alpha-1\quad\text{几乎处处}.          \tag{4}
+$$
+可以在曲线上再定七段切口及最低点，并给新增切口旁各短片补记奇重，费用仍为 $o(H)$。设所用整数总日数为 $M=TH+O(1)$，总奇重 $K$ 已固定。每个真窗由 (3) 有
+$$
+              \sum_{i=t}^{t+M-1}\ell_i
+                     \le \tfrac c7\,(s(T)+\delta T)H+o(H) .          \tag{5}
+$$
+给定初始的 $r$ 格前史，长度 $K$ 的所有二元表片的转移概率乘积之和为 1。于是该组内实际表片数至多
+$$
+                       2^{c(s(T)+\delta T)H/7+o(H)} .
+$$
+可先取得相同的初始前史，或另乘 $2^r$。不必对随窗首变化、任意依赖真实轨道的表片使用独立抽样或典型集定理。
+
+每个短片使用的表位置由前面固定的各个片重确定。入态亦可逐片另记一个比特，总费用 $o(H)$。片尾尚未闭合的间隔通过入态与下一片衔接，允许在各片末端放宽为任意终态。随后做固定表的短片直积放宽。每个真窗的整个实际字均被覆盖，且放宽后各片内的累计势仍一致在原曲线的 $o(H)$ 带内。因此可以按 (5) 乘上固定表估计，再与真实起点数比较。
+
+
+## 3　第一段改按累计奇重选切点
+
+先核查原提议。若保持原七段等格宽，(3) 与 $T\le2h\le2\beta$ 给 $s\ge-\tau,\ \tau=2\beta\delta$。只要 $\tau$ 小于所用投影宽度的固定小比例，变长间距 §8.2 的证明直接给出间距损失至多 $\tau H+o(H)$。六段上升量至多 $6(\beta-h+\tau)$。净变化项恰与 (5) 相消，剩下 $c\delta T/7$。若 $d\ge R/6$，由 $A\le7R/30$ 得总的必要条件
+$$
+             1\le R\beta/5+(1+R/5+c/7)\,2\beta\delta .
+$$
+由此可得正熵，但把所有下跌按最长窗口计费过多。以下不再扣这份间距损失。
+
+记七个连续的段为 $[a_i,b_i]$，$a_1=0,\ b_7=T$，$l_i=b_i-a_i$。置 $m_i=\min_{[a_i,b_i]}s$，$U_i=s(b_i)-m_i$（$i\le6$），$U_7=0$。取切点使
+$$
+ \begin{array}{rl}
+       l_1+s(b_1)&amp;=\nu,\\
+       l_i+U_i&amp;=\nu,\qquad 2\le i\le6,\\
+       l_7&amp;=\nu,\qquad T=h+2\nu .
+ \end{array}                                                       \tag{6}
+$$
+前两个左侧在给定段首后对右端连续不减，分别加 $\eta l_i$ 后严格递增。先让 $\nu$ 从 0 到 1，对每个 $\nu$ 用这两种严格递增函数依次切段，最末段取长 $\nu$。首段长度不超过 $\nu/(1-\delta)$，其余至多 $\nu$，总长上界略超过 7。若需在曲线外试切，可把 $s$ 从 7 起常值延拓。每个前六段长至少 $\nu/(\alpha+\eta)$，所以 $\nu=1$ 时 $T-2\nu\ge6/(\alpha+\eta)-1&gt;2.1$。介值后令 $\eta\downarrow0$ 即得 (6)，实际 $T=h+2\nu\le4.1$，无需使用延拓部分。又 $\nu\ge h/(4+1/(1-\delta))&gt; .19$。
+
+记
+$$
+ \rho=-m_1,\quad D=\sum_{i=1}^6 U_i,\quad
+        d_1=\nu+\rho,\qquad d_i=\nu\quad(2\le i\le7).
+$$
+于是
+$$
+             5\nu=h+D-\rho,\quad T=(7h+2D-2\rho)/5,\qquad
+             0\le\rho\le\delta(\nu+\rho)\le v(h+D),               \tag{7}
+$$
+最后一项可由 $\rho\le\delta(\nu+\rho)$ 代回第一式得出，$v=\delta/(5-4\delta)$。在每段取实现最低点的时刻 $t_i$。由 $s(t_i)\ge-\delta t_i$，
+$$
+ \begin{aligned}
+    D&amp;\le6(\beta-h)+\delta\sum_{i=1}^6 t_i ,\\
+    t_i&amp;\le b_i-U_i/(\alpha-1)
+        =i\nu+\rho-\sum_{k\le i} U_k-U_i/(\alpha-1).
+ \end{aligned}
+$$
+相加时每个 $U_i$ 至少扣去 $1+1/(\alpha-1)&gt;2.70$ 次。因此
+$$
+  \sum t_i\le21\nu+6\rho-2.70D=4.2h+1.5D+1.8\rho,\qquad
+                  D\le P(\beta-h)+Qh .                             \tag{8}
+$$
+
+## 4　不等格宽的间距与同行计数
+
+七段的整数端点取最近日，末段长恰用 $n=\lfloor\nu H\rfloor$，格宽用 $n_i=\lfloor d_i H\rfloor$ 个比特。设 $u_i=b_i+s(b_i)$，$v_i=T-a_i$，于是整数端点的累计 $\alpha K$ 与剩余模指分别为 $u_iH+o(H)$ 和 $v_iH+O(1)$。完整截距多项式的次数在前六段不超过 $2^{d_iH+o(H)}$。这一点由段末相对最低点的回升量及形式直积的统一带宽得到。末段在原点格上直接用模能量。
+
+不相邻两段 $i&lt;j,\ j-i\ge2$ 满足
+$$
+       a_j-a_i\ge2\nu/\alpha&gt;\nu,\quad
+       v_i&gt;2\nu,\quad v_j\ge\nu,\quad
+       u_i\ge\nu,\quad u_j&gt;2\nu .                                  \tag{9}
+$$
+确实 $u_1=\nu$。对 $2\le k\le6$，$u_k=a_k+\nu+m_k\ge(1-\delta)(a_k+\nu)$，因为 $m_k\ge-\delta b_k$ 且 $l_k\le\nu$。对 $k=7$ 亦有 $u_7\ge(1-\delta)(a_7+\nu)$。用 $a_k\ge(k-1)\nu/\alpha$ 和 $\delta\le.01$ 即得。故投影间距中可以保留原来的 **$2\nu H-o(H)$ 位**，没有原提议中的 $2\beta\delta H$ 损失。
+
+详细地，取
+$$
+ \theta_k=(3^{-K_{{\rm end},k}}\bmod2^{M-{\rm start}_k})/2^{M-{\rm start}_k}.
+$$
+若固定 $\epsilon&gt;0$ 仍有无穷多 $0&lt;|z|\le2^{(2\nu-\epsilon)H}$ 使
+$\|z\theta_k\|\le8\cdot2^{-n_k}$ 对 $k=i,j$ 同时成立，构造整数 $X_k,Y_k=X_k-z$，$X_k$ 含第 $k$ 段末的累计 3 幂，$Y_k$ 含该段起点的剩余模指 2 幂，且
+$$
+                      |X_k|\le 2^{(u_k+v_k-d_k)H+o(H)}.
+$$
+由 (9)，$X_i,Y_j$ 均不为零。按 七段稿 §3 取包含无穷多反例的最小有理空间。在实处先选 $z$，把有限处总节省减除其他实处基型的费用，所得位数除以 $H$ 的下界如下。
+
+|空间维数和条件|下界|
+|---|---:|
+|3|$d_i+d_j$|
+|2，$X_i,X_j$ 秩一且 $Y_i,Y_j$ 秩二|$d_i+v_j$|
+|2，两对秩均一，故 $X_i=X_j,\ Y_i=Y_j$|$d_j+v_i-v_j$|
+|2，$X_i,X_j$ 秩二且 $Y_i,Y_j$ 秩一|$d_j+u_i$|
+|2，两对秩均二|至少 $d_i+d_j$|
+|1|$u_i+v_j$|
+
+秩一且另一对秩二时，用非零的 $X_i$ 或 $Y_j$ 代表秩一处，实处分别取 $z,X_i$ 或 $z,X_j$。维数二而两对秩均二，只需从 $X_i,X_j$ 中取一个与 $z$ 独立者，省去另一个的非负实处费用。维数一用 $X_i,Y_j$ 与 $z$ 成非零固定比例。所有下界均至少 $2\nu$，固定型的有限处子空间步骤排除反例，维数一用乘积公式即可。由此可同时选择 $U=2^{2\nu H-o(H)}$，使所有 $0&lt;|z|\le5U$ 满足所需投影间距，并且正核在真点仍大于 $1/2$，因为 $T=h+2\nu$。
+
+记第 $i$ 段两项差数矩对数为 $L_{i,2},L_{i,3}$。同行稿 (7) 的两项格成本分别是 $n_i$ 和 $3n_i$，只用该段自己的格宽。同行稿 (6) 中对差的候选集各至多三个，随不同差分组在第 $k$ 列各自不交，此处用的阈值是 $8\cdot2^{-n_k}$，不需要 $n_i=n_j$。在七个循环平移三元组 $(1,3,5)$ 中，各段每个角色恰用一次，总成本为
+$$
+     \frac1{14}\sum_i(4n_i+2L_{i,2}+L_{i,3})-2\nu H+o(H)
+        =\frac{2\rho H}{7}+\frac17\sum_i(L_{i,2}+L_{i,3}/2)+o(H).
+$$
+这是按每个固定间隔表的起点数对数计。比特数的增量只发生在第一段，且第一段加长会在总长中退回部分费用。
+
+## 5　合计及常数
+
+前六段在最低点之前用 $c$，之后用 $c+d$，第七段全用 $c$。对短片总重望远镜相加，(1) 给
+$$
+       \sum_i(L_{i,2}+L_{i,3}/2)
+                         \le (RT-cs(T)-dD)H+o(H).
+$$
+加上 (5) 的表成本，起点有 $2^{H-o(H)}$ 个，故
+$$
+ 1\le \frac{2\rho+RT-dD+c\delta T}{7}
+      =\frac R5h+
+       \frac{(A+2c\delta/5)D+(B-2c\delta/5)\rho+7c\delta h/5}{7}.
+$$
+此处 $-cs(T)/7$ 与码数中的 $cs(T)/7$ 完全抵消，未把一条轨道的窗口经验熵替换成无条件熵。用 (7)–(8) 即得 $1\le f h+g(\beta-h)$，与 (2) 的前件矛盾。
+
+
+这里对每张被使用的表，七段集合都非空，$D_2,D_3\ge1$。故即使在 Fejér 核分档时只得到 $\lg C\le o(H)$，也可直接将该项计入 §4 最后一式，不需要另以码长上界排除小项。
+
+## 6　多处位移共用一份前缀码
+
+可再提高常数。关键是保留六个最低点各自的**正**信息项。这些项集中在窗前部，故把后缀极小点用的码长分摊到不同的未来起点，以便窗后部也能使用它们。采用下列有限数据。
+
+$$
+  \begin{aligned}
+     z&amp;=(0,.295,.48,.71,.999,1.065,1.285),\\
+     10^4\lambda^{\rm 小}&amp;=(15802,2044,2308,2905,2377,982,1680),\\
+     10^4\lambda^{\rm 大}&amp;=(15712,2033,2296,2890,2364,977,1672).
+  \end{aligned}                                                       \tag{10}
+$$
+
+令 $\Lambda=\sum_j\lambda_j$。对于任意表稿中对应的两种参数，附加 $0&lt;\delta\le.002$，则 (2) 可加强为
+$$
+       \max\{\beta f,f+(\beta-1)g\}&lt;1
+                       \quad\Longrightarrow\quad H_1\ge\delta/(p\Lambda).
+                                                                    \tag{11}
+$$
+
+### 6.1　位移时间单调化
+
+反设 $p\Lambda H_1&lt;\delta$。取上述有限前史正概率码，记 $I_u=\sum_{i&lt;u}\ell_i$，使 $\Lambda I_N&lt;(\delta-\zeta)N$。码长在整条真轨上有定义。对 $0\le t\le N$ 定义
+$$
+ F_j(t)=\min_{t\le v\le N}\big(v+\lfloor z_j y_v\rfloor\big),\qquad
+                   W_t=y_t-\sum_j\lambda_j I_{F_j(t)}+\delta t.
+$$
+各 $F_j$ 单调不减，故 $W_{t+1}-W_t\le1+\delta$。又 $F_j(0)=O(1)$，$F_j(N)=N+o(N)$，故 $W_N-W_0\ge\zeta N-o(N)$。按 §2 选出正比例的后缀极小点。对每个这样的 $t$，所有 $0\le u\le N-t$ 均有
+$$
+  y_{t+u}-y_t+\delta u
+      \ge \sum_j\lambda_j(I_{F_j(t+u)}-I_{F_j(t)})\ge0 .
+$$
+由第二个不等式，所有 $v\ge t$（$v\le N$）有
+$v+z_j y_v\ge t+z_j y_t+(1-z_j\delta)(v-t)$。所以 $F_j(t)=t+\lfloor z_j y_t\rfloor$，且
+$$
+          F_j(t+u)\ge t+\lfloor z_j y_t+(1-z_j\delta)u\rfloor .
+$$
+这样也允许 $z_j&gt;1$。若去掉后缀最小而直接用 $t+\lfloor z_j y_t\rfloor$，其单调性在 $z_j&gt;1$ 时一般会失败。
+
+继续选最大组，除 §2 的数据外再按 $O(\sqrt H)$ 个网格点处的 $I_{t+v}-I_t$ 整数部分分组，取 $0\le v\le7H$。元数据仍为 $o(H)$ 位。因码长一致有界，沿子列取得非减 Lipschitz 极限曲线
+$$
+   L(u)=\lim (I_{t+\lfloor uH\rfloor}-I_t)/H,\qquad L(0)=0 .
+$$
+取极限时对所选组一致。记
+$$
+   L_j(u)=L(z_j h+(1-z_j\delta)u)-L(z_j h),\quad
+   J(u)=\sum_j\lambda_j L_j(u) .
+$$
+这里只在 $0\le u\le T$ 使用，最大自变量至多 $1.285\cdot2.1+4.1&lt;7$。于是 (4) 仍成立，并且
+$$
+                s(u)\ge J(u)-\delta u .                             \tag{12}
+$$
+表片数的对数除以 $H$ 至多 $L(T)+o(1)$，仍只计**一张实际表**。取得位移码的费用不需单独计入表片数，因为位移码只用于选起点并推出 (12)。
+
+### 6.2　六份额外费用
+
+令 $\sigma=1-\delta(1.5+1.8v)$，其中 $v$ 如 §1。由 (12) 得 $D\le6(\beta-h)+\delta\sum_i t_i-\sum_i J(t_i)$。故 (8) 强化为
+$$
+   D\le P(\beta-h)+Qh-\sigma^{-1}\sum_{i=1}^6 J(t_i).
+$$
+在 (1) 保留 $-cs(T)$，改用 (12) 和该式。在 (7) 处理 $\rho$ 时仍仅使用粗上界 $v(h+D)$。因 $a\ge A\ge0$，得到
+$$
+  1\le fh+g(\beta-h)+
+      \frac{7L(T)-cJ(T)-(a/\sigma)\sum_{i=1}^6 J(t_i)}7 .            \tag{13}
+$$
+
+按 $dL$ 积分，欲使分式非正，只需 $[0,T]$ 内每个位置被以下带权区间覆盖至少 7 次。
+
+* $[z_j h,z_j h+(1-z_j\delta)T]$ 权 $c\lambda_j$。
+* $[z_j h,z_j h+(1-z_j\delta)t_i]$ 权 $A\lambda_j$，$1\le i\le6$。
+
+端点无原子。第一类区间均延至 $T$，因为 $h\ge\delta T$。第二类区间只需检查相邻起点之间的最右端，以及 $T$。在各检查点，按列 $j$ 计数的下界矩阵为
+$$
+   C=\begin{pmatrix}
+ 4&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\
+ 3&amp;4&amp;0&amp;0&amp;0&amp;0&amp;0\\
+ 2&amp;3&amp;4&amp;0&amp;0&amp;0&amp;0\\
+ 1&amp;2&amp;2&amp;4&amp;0&amp;0&amp;0\\
+ 0&amp;1&amp;2&amp;3&amp;5&amp;0&amp;0\\
+ 0&amp;1&amp;1&amp;2&amp;4&amp;4&amp;0\\
+ 0&amp;0&amp;0&amp;1&amp;2&amp;3&amp;4
+   \end{pmatrix}.
+$$
+第 $k$ 行有 $k$ 个已生效的位移，第一类也仅计前 $k$ 列。给出检验方法。令 $r=\nu/h$，有 $.198&lt;r&lt;.36$，来自 (6) 的段长上下界。设 $\gamma=1.585&gt;\alpha$。因为最低点不早于段首，且第 $i$ 到第七段各长至多 $\nu$（$i\ge2$），
+$$
+  \frac{t_i}{h}\ge\max\left\{\frac{(i-1)r}{\gamma},1-(6-i)r\right\}
+  \ge\frac{i-1}{i-1+(6-i)\gamma}\qquad (2\le i\le6).
+$$
+前六行用最后的常数代入，比较 $z_j+(1-.029z_j)t_i/h$ 与下一位移。末行用最大值形式，比较同一左式与 $1+2r$，逐一检验 $.198,.36$ 两端和区间内两直线的交点。$T/h&gt;1.396$，确实大于最后位移。代入 (10) 得
+$$
+   c\sum_{j\le k}\lambda_j+A\sum_{j\le k} C_{kj}\lambda_j&gt;7
+                                       \quad(1\le k\le7).
+$$
+由 $a/\sigma\ge A$ 得 (13) 的分式非正，证毕。
+
+
+
+
+
+## 7　无遍历假设时仍保留偶间隔的扣减
+
+取主稿的 $\lambda_2=32/25,\lambda_3=18/25$（这里的下标指差数阶数，与 (10) 的权无关），再用主稿附录同一 $z_3=4/3$、$\lambda_3=3/4,\ E&#x27;_3=1.917724$ 的一行。设
+$$
+ \Gamma=4\lg(32/25)+3\lg(18/25),\quad
+ \Gamma&#x27;=4\lg(32/25)+3\lg(3/4),\quad e=(E&#x27;_3-E_3)/2 .
+$$
+有 $0&lt;\Gamma&lt;\Gamma&#x27;&lt;.18$。任取一短片 $V$，读到的表 1 数为 $b(V)$。两行均适用于这同一片，故 (1) 的右边可再扣
+$$
+            E(V)=\max\{\Gamma b(V),\,\Gamma&#x27; b(V)-e|V|\} .
+$$
+若不用附录行，只保留第一项。把 $[0,N)$ 按 $\lceil\sqrt H\rceil$ 个快捷日一片切开，末片可短。片内每日分配 $\omega_t=E(V)/|V|$，记 $G_v=\sum_{t&lt;v}\omega_t$，
+$$
+      \omega_*=\limsup G_N/(pN),\qquad
+      \pi=\mu(B_0=1),\qquad
+        \omega_*\ge \max\{\Gamma\pi,\Gamma&#x27;\pi-e/p\}.                \tag{14}
+$$
+最后一个不等式分别用每片的两项相加，再用奇日总数比趋于 $p$。若只保留第一行，则 $\omega_*=\Gamma\pi$。以下三行参数取 §9 的具体 $\delta$。主结论加强至
+$$
+              \boxed{\ H_1\ge \delta/(p\Lambda)+.15\omega_*/\Lambda\ }.       \tag{15}
+$$
+
+证明时取达到 (14) 上极限的细子列。若 (15) 失败，取与 §6 相同的正码，使 $\Lambda I_N-.15G_N\le(\delta-\zeta)N$。在 §6.1 的 $W_t$ 加上 $\xi G_t$，其中 $\xi=.15$。单步上升上界变为 $1+\delta+.18\xi$，故后缀极小点仍占正比例。任一此类点上高度下界改为 $-\bar\delta u$，$\bar\delta=\delta+.18\xi\le.029$。据此在 $L_j$ 定义中以 $\bar\delta$ 替代 $\delta$，(12) 改为
+$$
+               s(u)\ge J(u)-\delta u-\xi G(u),
+$$
+$G(u)$ 是组内 $(G_{t+\lfloor uH\rfloor}-G_t)/H$ 的一致极限，按与 $L$ 相同的办法获得，非减。§§3–4 中仅用到粗下界的地方，换用 $\bar\delta$ 仍成立。特别地，$\nu/h\ge1/(4+1/(1-\bar\delta))&gt;.198$，$(1-\bar\delta)(1+2/\alpha)&gt;2$。§6 的覆盖矩阵已经按 $.029$ 检验。
+
+每组另记起点相对于绝对分片的偏移。在这些片界、七段切口、最低点及原有短片口上取共同细分。对一份完整绝对片，其子片的 $E$ 之和至少等于该片 $E$，因为最大值满足这项不等式。窗口两端可能被截断的绝对片只损失 $O(\sqrt H)$，故 (1) 合计仍可扣 $G(T)H+o(H)$。各片的 $b(V)$ 由已给表及片重确定，在固定表放宽直积后仍可扣。分组和片数控制均不变。
+
+令 $w=5/(5-4\delta)$。由 $t_1\le\nu+\rho$，
+$$
+ \begin{aligned}
+      \rho&amp;\le v(h+D)+w\xi G(T),\\
+      D &amp;\le P(\beta-h)+Qh+
+       \sigma^{-1}\left[(6+1.8\delta w)\xi G(T)-\sum_i J(t_i)\right].
+ \end{aligned}
+$$
+第一式来自 $\rho\le\delta(\nu+\rho)+\xi G(T)$ 和 (7) 的恒等式，第二式把第一式代入 (8) 的最低点时间估计。代回 (13)，右边多出
+$$
+    \frac{G(T)}7\left[
+       \xi\left(c+(B-2c\delta/5)w+(a/\sigma)(6+1.8\delta w)\right)-1
+    \right] .
+$$
+三行参数下圆括号均小于 $6.64&lt;1/\xi$，故仍矛盾。这一步仅对 $G$ 使用**原点**，没有将可能带符号的码长套入 §6 的单调位移。
+
+特别地，(15) 给出以下不要求遍历的界。两行大表使用相同的 $\Lambda$。
+
+$$
+\begin{array}{c|c|l}
+\text{表}&amp;\beta &amp; H_1\text{ 严格大于}\\ \hline
+\text{小}&amp;2 &amp; .000307+\max(.000148\pi,\ .00958\pi-.0000343)\\
+\text{大}&amp;2 &amp; .00105+\max(.000149\pi,\ .00963\pi-.000178)\\
+\text{大}&amp;2.006 &amp; .00000203+\max(.000149\pi,\ .00963\pi-.000178)
+\end{array}
+$$
+
+若不用附录行，删除每个最大值的第二项即可。允许同一行中的表权从 (1) 全部放掉时，仍有 (11) 单独给出的常数项。
+
+
+## 8　遍历分量截断及遍历时的更高常数
+
+对 $\mu$ 作平稳遍历分解 $\mu=\int \nu\,d\tau(\nu)$。这里分解的是**奇日序号上的表**。记各分量的熵率和表 1 比例为 $h_\nu,\pi_\nu$。任取
+$$
+         (R_0,\gamma)=(R,\Gamma)\quad\text{或}\quad(R+e,\Gamma&#x27;).
+$$
+对 $b\in\mathbb R$，把 (2) 中的 $R,c,d$ 换成
+$$
+        R_b=R_0+7pb,\qquad c_b=c-7pb,\qquad d_b=d .
+$$
+若替换后的参数满足 (2) 全部条件，则
+$$
+       \int (h_\nu-\gamma\pi_\nu/7-b)_+\,d\tau(\nu)
+                      \ \ge\ \frac{c_b\delta}{7p}.                 \tag{16}
+$$
+
+为说明 (16) 的量词，先固定有限记忆 $r$ 及表块长 $n&gt;r$。对每个长 $n$ 的块 $v$，按开头 $r$ 格及其后每个长 $r$ 前史的两个后继计数分类。先在非空类别间均匀给概率，再在同类中均分，得概率 $Q_{r,n}(v)$。置 $\ell(v)=-\lg Q_{r,n}(v)$。类别数至多 $2^r(n+1)^{2^{r+1}}$，每类大小不超过各前史后继二项式的乘积，因为按出现次序记录每个前史的后继序列即可重构。因此
+$$
+   \ell(v)/n\le \widehat h_r(v)+O_r(\lg(n+1)/n).
+$$
+$\widehat h_r$ 是由块内连续 $(r+1)$ 字频率算出的条件熵，按 $n-r$ 次观察归一。设
+$$
+  X(v)=\left(\frac{\ell(v)}n-\frac{\gamma\,b(v)}{7n}-b\right)_+ ,
+$$
+$b(v)$ 在此仅记该表块中 1 的个数。对每一遍历分量，定长柱频率由遍历定理几乎处处收敛，且固定 $r$ 时以上上界一致有界。故先 $n\to\infty$ 再 $r\to\infty$，$\int X\,d\mu$ 的迭代上极限不超过 (16) 左边，最后一步用有限过去条件熵下降至熵率。
+
+若 (16) 失败，固定 $r,n$ 使 $\int X\,d\mu&lt;c_b\delta/(7p)$，在每个奇日赋费由它开始的长 $n$ 表块的 $X$，用前缀经验收敛及 §2 的后缀极小点。说明此费如何在窗口计数中使用。对长 $K$ 的实际表片，按 $n$ 种起始偏移分别切成若干完整的 $n$ 块和两端零头。某一偏移的完整块码长总和至多其偏移平均，即
+$$
+    \frac1n \sum_{j=1}^{K-n+1}\ell(v_j)
+    \le \sum_{j=1}^K X(v_j)+\gamma b(V)/7+bK+O_n(1).
+$$
+其中 $V$ 是全表片，越出末端的 $v_j$ 按真实后续取，负的 $b$ 也仅带来常数误差。完整块中每格至多被计入 $n$ 次。记录偏移及零头代价 $O_n(1)$。给定偏移，完整块的乘积概率和为 1。故右侧可用作计数对数上界，按 $b(V)$ 分组仅需 $o(H)$ 位。这样 $\gamma b(V)/7$ 由差数矩的同一项抵消，而 $bK=pb(T+s(T))H+o(H)$ 恰好把 $R_0,c$ 改为 $R_b,c_b$。按 (2) 的证明即得矛盾。这里固定码长后才令真前缀增长，不涉及以真轨的增长窗口替代定长柱收敛。
+
+对 §9 的每行，$6d&gt;5/\beta$。令 $b$ 从下方趋于 $(5/\beta-R_0)/(7p)$。此时 $R_b&lt;5/\beta\le 2.5$，且 $c_b&gt;0,\ 0&lt;2R_b/5-d$。取各自充分小的正 $\delta$，(2) 的前件成立，因为在 $\delta=0$ 有 $g=6(2R_b/5-d)/7&lt;R_b/5=f$。于是 (16) 的左边为正，推出
+$$
+     \operatorname*{ess\,sup}_{\nu\sim\tau}(h_\nu-\gamma\pi_\nu/7)
+                      \ \ge\ \frac{5/\beta-R_0}{7p}.                \tag{17}
+$$
+两套参数下达到近上界的分量未必相同。若 $\mu$ 遍历，则
+$$
+       H_1\ge\frac{5/\beta-R}{7p}
+                       +\frac17\max\{\Gamma\pi,\Gamma&#x27;\pi-e/p\}.
+$$
+例如大表 $\beta=2$ 时，$H_1&gt;\max(.001696+.000397\pi,\ .001223+.0256\pi)$。这里仍不要求日字过程遍历，也不要求逃逸轨道上的奇日间隔均值在弱收敛后保留。
+
+## 9　有理数核查和与主稿的核对
+
+主稿取 $R=2.4978175$ 或 $2.492508$，后者按大表 $E_3=1.913544$ 取值。以下均按同一输入向外取整。最后一列仅给 (17) 的第一行参数的常数项，不含 $\Gamma\pi/7$。
+
+|表|$\beta$|$\delta$|$\max(\beta f,f+(\beta-1)g)$ 小于| (2) 大于 | (11) 大于 | (17) 常数项大于 |
+|---|---:|---:|---:|---:|---:|---:|
+|小|2|.000545|.99999999|.0002638|.000307|.000494|
+|大|2|.001857|.99999999|.0009039|.00105|.001696|
+|大|2.006|.00000358|.999999999|.00000174|.00000203|.00000326|
+
+单独核对主稿 §§3–6 时，后缀极小点法、同表同片消项及长度不等式均通过。特别是首段沿原公尺少保留 $\delta n$ 的间距时，$L=y_0+(2-\delta)n+O(1)$，总损失在代入 $(5+\delta)n=y_0+U+O(1)$ 后确为 $\delta(1-R/5)n$。原稿所用 $x\ge1/2$ 可由无重复取得，检验 $F(0),F(\beta)$ 足够。该版和 §3 的简化粗算所取窗长、间距损失不同，均可独立使用。
+
+复算代码在本目录运行，导入主稿的纯有理函数及其标量断言。下式没有运行矩阵递推。所有最终判定均为分数比较。
+
+~~~python
+from fractions import Fraction as F
+from runpy import run_path
+r = run_path(&#x27;rt-odd-h1.py&#x27;)
+lo, hi = r[&#x27;lo&#x27;], r[&#x27;hi&#x27;]
+p0, p1 = 1/hi(3), 1/lo(3)
+ga=F(&#x27;1.585&#x27;)
+z=[F(x,1000) for x in (0,295,480,710,999,1065,1285)]
+d=F(&#x27;.029&#x27;)
+assert hi(3)&lt;ga and 1/(4+1/(1-d))&gt;F(&#x27;.198&#x27;) and 1/(6/ga-1)&lt;F(&#x27;.36&#x27;)
+C=[[int(x) for x in row] for row in 
+   (&#x27;4000000&#x27;,&#x27;3400000&#x27;,&#x27;2340000&#x27;,&#x27;1224000&#x27;,&#x27;0123500&#x27;,&#x27;0112440&#x27;,&#x27;0001234&#x27;)]
+for i in range(2,7):
+    mid=ga/(i-1+(6-i)*ga)
+    f=lambda x:max((i-1)*x/ga,1-(6-i)*x)
+    for k,row in enumerate(C):
+        for j in range(k+1):
+            if row[j]&lt;7-i: continue
+            if k&lt;6: assert z[j]+(1-d*z[j])*f(mid)&gt;=z[k+1],(i,k,j)
+            else:
+                for x in (F(&#x27;.198&#x27;),F(&#x27;.36&#x27;),max(F(&#x27;.198&#x27;),min(F(&#x27;.36&#x27;),mid))):
+                    assert z[j]+(1-d*z[j])*f(x)&gt;=1+2*x,(i,k,j,x)
+def case(e,z0,z1,w,rows):
+    R=F(e)
+    c0=p0*(4*lo(z0)+3*lo(F(4,3)))
+    c1=p1*(4*hi(z0)+3*hi(F(4,3)))
+    d0=4*p0*lo(z1/z0)
+    d1=4*p1*hi(z1/z0)
+    A=2*R/5-d0
+    B=2-2*R/5
+    assert B&gt;=2*c1*d/5 and A&gt;0 and 2*R/5&gt;d1
+    L = F(sum(w),10000)
+    G=F(32,25)**4*F(18,25)**3
+    G1=F(32,25)**4*F(3,4)**3
+    assert 1&lt;G&lt;G1 and hi(G1)&lt;F(&#x27;.18&#x27;)
+    if R==F(&#x27;2.492508&#x27;):
+        inc,b1,b2,b3=map(F,[&#x27;.00209&#x27;,&#x27;.000149&#x27;,&#x27;.00963&#x27;,&#x27;.000178&#x27;])
+        assert lo(G)/7&gt;F(&#x27;.000397&#x27;) and lo(G1)/7&gt;F(&#x27;.0256&#x27;)
+        assert (F(&#x27;2.5&#x27;)-R-inc)/(7*p1)&gt;F(&#x27;.001223&#x27;)
+    else:
+        inc,b1,b2,b3=map(F,[&#x27;.0004045&#x27;,&#x27;.000148&#x27;,&#x27;.00958&#x27;,&#x27;.0000343&#x27;])
+    assert F(&#x27;.15&#x27;)*lo(G)/L&gt;b1 and F(&#x27;.15&#x27;)*lo(G1)/L&gt;b2
+    assert F(&#x27;.15&#x27;)*inc/(p0*L)&lt;b3
+    for k,row in enumerate(C):
+        assert sum(w[j]*(c0+row[j]*(2*R/5-d1)) for j in range(k+1))&gt;70000
+    for row in rows:
+        be,t,u1,u2,u3,u4=map(F,row.split())
+        assert 0&lt;t&lt;F(&quot;.002&quot;)
+        v=t/(5-4*t)
+        s=1-t*(F(&#x27;1.5&#x27;)+F(&#x27;1.8&#x27;)*v)
+        P=6/s
+        Q=t*(F(&#x27;4.2&#x27;)+F(&#x27;1.8&#x27;)*v)/s
+        a=A+2*c1*t/5+(B-2*c1*t/5)*v
+        b=7*c1*t/5+(B-2*c1*t/5)*v
+        f=R/5+(b+a*Q)/7
+        g=a*P/7
+        assert c1+(B-2*c0*t/5)*5/(5-4*t)+(a/s)*(6+F(&quot;1.8&quot;)*t*5/(5-4*t))&lt;F(&quot;6.64&quot;)
+        vals=(max(be*f,f+g*(be-1)),c0*t/(7*p1),10000*t/(p1*sum(w)),(5/be-R)/(7*p1))
+        print(row)
+        assert vals[0]&lt;u1&lt;1 and vals[1]&gt;u2 and vals[2]&gt;u3 and vals[3]&gt;u4
+        assert 5/be&lt;6*d0 and 5/be-R&lt;c0
+case(&#x27;2.4978175&#x27;,F(29,20),F(163,100),(15802,2044,2308,2905,2377,982,1680),
+     [&#x27;2 .000545 .99999999 .0002638 .000307 .000494&#x27;])
+case(&#x27;2.492508&#x27;,F(16,11),F(80,49),(15712,2033,2296,2890,2364,977,1672),
+     [&#x27;2 .001857 .99999999 .0009039 .00105 .001696&#x27;,
+      &#x27;2.006 .00000358 .999999999 .00000174 .00000203 .00000326&#x27;])
+~~~
+
+## 10　接入非等权七段
+
+在 有向三元组稿 §§1–3 的输入和常数下，结论还能提高。以下 $F,\Gamma,k_*,w_i,r_i$ 均用该稿符号。沿用本稿 §§6–7 的 $z,C,L,J,G$（$G(u)$ 表示奖励曲线），改用
+$$
+  10^4\lambda=(15688,1915,2148,2673,2205,858,1465),
+  \qquad \Lambda=2.6952,\qquad \xi=1,
+$$
+并记
+$$
+ \begin{aligned}
+   D_\beta^*&amp;=\min\left(.00202,\,
+                         \frac{1/\beta-.49832666}{.82626}\right),\\
+   E(V)&amp;=\max\{.000041 b(V),\, .0238 b(V)-.000332 |V|\}.
+ \end{aligned}
+$$
+则对 $1\le\beta\le 2.00671$ 有
+$$
+    \boxed{\displaystyle
+       H_1\ \ge\ 
+       \frac{D_\beta^*}{.631\cdot 2.6952}
+                 +\max(.0000152\pi,\ .00883\pi-.000196)
+          \quad\text{在 }\mathcal D_\beta\text{ 下}.}                \tag{18}
+$$
+若不使用任意表稿附录行，可删去第二个仿射项，只取 $.0000152\pi$。四个 $\beta$ 值 $2,\ 2.006,\ 2.0067,\ 2.00671$ 对应常数项分别严格大于 $.001187,\ .000126,\ .00000279,\ .00000103$。
+
+**核对。** 各段两侧给定表 1 之合并系数均大于 $.000041$。若将三次差数行换成 $\lambda_3=3/4$，此扣减系数增加 $6B_i\lg(25/24)$，总计超过 $.0238$，每快捷日多付 $B_i(1.917724-1.913544)&lt;.000332$。所以每片可另扣 $E(V)$，这里已经乘过有向三元组的各系数。作与 §7 相同的绝对分片，仍记 $\omega_*=\limsup G_N/(pN)$，则 $\omega_*\ge\max(.000041\pi,.0238\pi-.000332/p)$。
+
+取 $0&lt;\delta&lt;D_\beta^*$。若 $p\Lambda H_1&lt;\delta+p\omega_*$，按 §§6–7 的后缀极小点及表数论证，得
+$$
+     s(u)\ge J(u)-\delta u-G(u),\qquad
+                \bar\delta=\delta+.0238&lt;.029.
+$$
+因此覆盖几何、切口与间距均不变。在有向三元组稿 (7) 中将 $\Gamma(s_7+\delta T)$ 换作 $L(T)-G(T)$，末项 $-\Gamma s_7$ 与之合并至多为
+$$
+   \Gamma\delta T+L(T)-\Gamma J(T)+(\Gamma-1)G(T).
+$$
+该稿 (9) 右端增添 $G(T)-J(\tau_i)$ 即可，$\tau_i$ 为最低点时间。首段用 $\rho\le(\delta\nu+G(T))/(1-\delta)$。据此沿用该稿 (10)，只需向其最后的上界再加
+$$
+   L(T)-\Gamma J(T)-\sum_i w_i J(\tau_i)+
+   \left[\Gamma+\sum_i w_i+
+                \frac{k_*+\delta\sum_iw_i}{1-\delta}-1\right]G(T).
+$$
+其中 $\Gamma&gt;.32625,\ w_i&gt;.0778$，且方括号小于 $-.04$。前面三项之和非正，因为本稿 §6.2 的覆盖矩阵满足
+$$
+      \sum_{j\le k}(.32625+.0778 C_{kj})\lambda_j\ge1 .
+$$
+所以仍有 $1\le(F/5+(\Gamma+1/2)\delta)\beta$，与 $\delta&lt;D_\beta^*$ 冲突。从下方趋近即得 (18)。
+
+以下标量校验接在有向三元组稿 §4 含 $F/5=.49832665207744$ 的 Python 程序之后，使用相同变量，已本机核算。此处所需 $w_i$ 下界用斜率的相反端点独立计算。对于 (10) 中 $t_i+2.70w_i+\sum_{j&gt;i}w_j&gt;1/2$ 和 $w_i+r_i&gt;0$，也应使用这一方向的下界。下方另外直接验证这两项，以免仅用上界检验正性。
+
+~~~python
+C=[[int(x) for x in row] for row in
+   (&#x27;4000000&#x27;,&#x27;3400000&#x27;,&#x27;2340000&#x27;,&#x27;1224000&#x27;,&#x27;0123500&#x27;,&#x27;0112440&#x27;,&#x27;0001234&#x27;)]
+weights=[]
+for i in range(7):
+    A=a[i]/2+b[i]/4; B=b[i]/4
+    for zc in (lo[i],hi[i]):
+        v=(4*A*mix(zc,L)+6*B*N)/ln(2)[1]
+        assert v&gt;Q(&#x27;.000041&#x27;)
+        assert v+6*B*ln(Q(25,24))[0]/ln(2)[1]&gt;Q(&#x27;.0238&#x27;)
+        assert B*(Q(&#x27;1.917724&#x27;)-G)&lt;Q(&#x27;.000332&#x27;)
+for d in [Q(0),Q(&#x27;.00202&#x27;)]:
+    w=[F/5-f[i]+l[i][0]-r[i][1]+d*s[i] for i in range(6)]
+    u=[F/5-f[i]+l[i][1]-r[i][0]+d*s[i] for i in range(6)]
+    assert min(w)&gt;Q(&#x27;.0778&#x27;)
+    for i in range(6):
+        assert s[i]+Q(&#x27;2.70&#x27;)*w[i]+sum(w[i+1:])&gt;Q(&#x27;.5&#x27;)
+        assert w[i]+l[i+1][0]-l[i][1]&gt;0
+    assert g[1]+sum(u)+(k+d*sum(u))/(1-d)&lt;Q(&#x27;.96&#x27;)
+    for i,row in enumerate(C):
+        if d==0: continue
+        cost=[Q(&#x27;.32625&#x27;)+Q(&#x27;.0778&#x27;)*row[j] for j in range(i+1)]
+        num=1-sum(q*psi for q,psi in zip(cost,weights))
+        zc=num/cost[i]
+        weights.append(Q(-(-10000*zc//1),10000))
+        assert sum(q*psi for q,psi in zip(cost,weights))&gt;=1
+Zsum=sum(weights)
+assert Zsum==Q(&#x27;2.6952&#x27;)
+assert Q(&#x27;.000041&#x27;)/Zsum&gt;Q(&#x27;.0000152&#x27;)
+assert Q(&#x27;.0238&#x27;)/Zsum&gt;Q(&#x27;.00883&#x27;)
+assert Q(&#x27;.000332&#x27;)*Q(&#x27;1.585&#x27;)/Zsum&lt;Q(&#x27;.000196&#x27;)
+for x,y in [(&#x27;2&#x27;,&#x27;.001187&#x27;),(&#x27;2.006&#x27;,&#x27;.000126&#x27;),(&#x27;2.0067&#x27;,&#x27;.00000279&#x27;),(&#x27;2.00671&#x27;,&#x27;.00000103&#x27;)]:
+    d=min(Q(&#x27;.00202&#x27;),(1/Q(x)-Q(&#x27;.49832666&#x27;))/Q(&#x27;.82626&#x27;))
+    assert d/(Q(&#x27;.631&#x27;)*Zsum)&gt;Q(y)
+print([int(q*10000) for q in weights])
+~~~</p>
+<h2>Limitations</h2><p class="plain">阶段推导待交叉复核。仅为条件公式，未重算大矩阵，不能将外部证书输入当作独立核验。未排除真实逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · difference-energy · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-gap-table-entropy-at-quadratic-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-differences-and-nonergodic-limits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-variable-length-and-ergodic-gap-limits/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-row-variable-length-and-ergodic-gap-limits/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-seven-angle-equalization-and-odd-gap-density/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T13:29:27Z">2026-12-28T13:29:27Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e5f082bc0fad835adc937c9b09ec5c3014560918b7458d15c337715ff6901e24</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
