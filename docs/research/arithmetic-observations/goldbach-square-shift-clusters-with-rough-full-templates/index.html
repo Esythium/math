@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Square-Shift Clusters with Fully Rough Templates and Reverse Sieve · Esythium</title>
+<meta name="description" content="Current 内部复查同侧素数簇的筛层选择，提出显式对数幂下界并保留完整局部因子，同时要求固定模板全部其余位置为平方自由粗数。另给反向固定旧陈氏加数后左右各找大量素数参数的同侧簇结论，可选择同一短段及奇同余类，但两侧的参数及具体真素数位置仍可以不同。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-clusters-with-rough-full-templates/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Square-Shift Clusters with Fully Rough Templates and Reverse Sieve</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T12:54:38Z">2026-12-28T12:54:38Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">内部复查同侧素数簇的筛层选择，提出显式对数幂下界并保留完整局部因子，同时要求固定模板全部其余位置为平方自由粗数。另给反向固定旧陈氏加数后左右各找大量素数参数的同侧簇结论，可选择同一短段及奇同余类，但两侧的参数及具体真素数位置仍可以不同。</p>
+<h2>Assumptions</h2><p class="plain">保留平方位移陈氏筛稿 §§1–10 的幂次谱与筛权输入、正幂余量、固定模板大小及原尺度。这里使用原分析输入而非最短固定方向半径所用的对数节省。</p>
+<h2>Basis and argument</h2><p class="plain"># 同侧素数簇的复核、全模板粗数和反向筛
+
+记 平方方向稿 为 P，追审 §10。§§1–9 见 先前复核。下文沿用 P 各处的分析输入，尤其是 (15)、(16)、(18)、(23) 的幂次余量，未重新证明其外部零点定理。下文新增推导仍待独立复核。
+
+**审查结论。** P (39)–(42) 成立，筛层可在选维数前固定。§2 可将 P (36) 的 $X^{1-o(1)}$ 下界改为包含全部局部因子的显式对数次幂，并要求同一个模板的其余位置全为平方自由粗数。§3–§5 给出反向的同侧簇。指定一枚旧加数 $p$ 后，除去稀少例外，可以用同一枚 $p$ 在两个方向各找出大量素数参数，每个参数都使相应方向的固定模板内有 $m$ 枚真素数，未要求左右参数相同。
+
+## 1　对 P §10 的逐层核查
+
+### 1.1　空间和局部矩
+
+以下 $X=M^{.948}$，$L=\log X$，$T=\lceil X^b\rceil$，$j\in[T/2,T]$，$q_i=M-p\pm6j^2+a_i^*$，模板为 P §10.1 中的 $a_i^*=i\prod_{\ell\le2k+3}\ell$。$k$ 固定后，$X$ 可任意大。因 $j\gg X^b$，负向也有 $N_i\ne M$，且 $q_i\in(X,2X]$。$0,M,N_i$ 的所有差值均非零，大小至多 $X^{O(1)}$。对 $w=L/(\log L)^2$，所有大于 $w$ 的碰撞素数的倒数和 $o_k(1)$ 确实一致。在 $w&lt;\ell\le L(\log L)^2$ 直接用 Mertens，得到 $O(\log\log L/\log L)$，其余按差积的不同素因子数 $O_k(L)$ 即可。
+
+P (38) 中的主参数为 $Z=\omega_w\log P_0$，$\omega_w=\varphi(W)/W$，$W=\prod_{\ell\le w}\ell$，$P_0=X^\lambda$。在包含排除的截点 $x=P_0^v$，固定 $v&gt;0$ 时 $W=X^{o(1)}&lt;x$。调和和给
+$$
+ \sum_{n\le x,\ (n,W)=1}\frac1n
+   =\omega_w\left(\log x+\gamma_E+
+                     \sum_{\ell\mid W}\frac{\log\ell}{\ell-1}\right)
+                +O(\tau(W)/x).
+$$
+在更短的嵌套和上，可统一用整个 $[1,P_0]$ 的 $O(Z)$ 上界。故删除碰撞素数、平方因子及将 $1/n$ 换成 $1/\varphi(n)$ 的损失均如 P 所写。在 $v=0$ 的单点质量 $1/Z=o(1)$。$y_i^2$ 展成两份第 $i$ 坐标后，两份相交的素因子也只损 $O_k(\sum_{\ell&gt;w}\ell^{-2})$ 的归一质量，故 $J_i$ 的指数确为 $k+1$。
+
+在 $\mathcal L$ 每个素数处，$h_\ell$ 在命中时为 $-1$，其余处为 $1/(\ell-1)$。若排除 $a\le3$ 个与剩余根不同的类，均值变成 $-a/((\ell-a)(\ell-1))$，二次矩从 $1/(\ell-1)$ 改变 $O(\ell^{-2})$，不同根的交叉项也为 $O(\ell^{-2})$。若固定命中一个标记，所有剩余变量只取 $1/(\ell-1)$，与对角矩阵之差的逐项绝对值和 $O_k(1/\ell)$。两份展开在各素数处各选至多一个坐标。把系数用最大模控制，展开矩阵乘积差，剩余对角乘积
+$$
+          \prod_{\ell\in\mathcal L}(1+r/(\ell-1))
+             \le \prod_{w&lt;\ell\le P_0}(1-1/\ell)^{-r}\ll_k Z^r
+$$
+给出 P (39)。此处 $r=k$ 或 $k-1$。提前要求 $p$ 或 $M-p$ 为单位只删去已标记的一类，不改变上述结论。
+
+### 1.2　加权、模数与维数
+
+对每块，先条件于 P 的标记，再对非负控制权积分。至多三个标记类，固定坐标 $i$ 时不需要把全部 $k$ 个新根都揭示。小素数 $\ell\le w$ 的全部新根已在 $E$ 中精确要求。确定这些小根均未命中后，$h_\ell(q_i)$ 在小素数上就是 $1/(\ell-1)$。即使一个块横跨 $w$，小素数部分也只添绝对有界因子。故大于 $w$ 的块上，纯截断损失确为 $O(e^{-R})$，常数不随 $k$ 增长。
+
+细说 P (39) 的累计误差。对一个允许的块包络 $H_j$，命中数 $A_j$ 的固定指数矩有绝对上界，且 $\mathbb E I_\ell e^{C_k A_j}\ll_k1/\ell$。故同块的指数增量积分 $\ll_k\sum_{\ell\in I_j,\ell&gt;w}\ell^{-2}$。乘积差可在每个局部因子上先按非负包络扩张，再使用望远镜恒等式。其余块乘积至多精确主积乘
+$$
+             \exp\left(O\Big(\sum_j2^{-2(R+j)}\Big)
+                   +O_k\Big(\sum_{\ell&gt;w}\ell^{-2}\Big)\right).
+$$
+因而所有条件对角替换的总损失是 $O_k(1/w)\|y&#x27;\|_\infty^2 Z^r$ 乘标记主概率。固定 $F$ 且 $I_k,J_i$ 正以后，相对误差才写成 $o_{k,F}(1)$。高次余项可以用所有非负包络之和作此估计，无须除以某个可能很小的高次项均值。乘 $P$ 或 $K$ 的比较要按 P (12) 在实际算术计数中保留 P (11)。
+
+P (40) 下界里，原素数序列在每个小素数处默认 $p$ 单位，反射序列默认 $M-p$ 单位，两者均以均匀的 $\ell-1$ 个类为分母。全避时允许的 $p$ 集合相同，反射禁集正确。所有 Selberg 坐标的素因子小于 $Y$，故未改变主线性筛层的密度。$p,u$ 上筛、预筛及 $K$ 误差中的有符号拆分均须保持各控制项非负。乘以 $g_X$ 时在准确全避项用下界，在绝对误差用上界即可。$p$ 或 $u$ 含大平方因子的扣费即使乘 $\sup\mathcal W_i$ 也仅 $X^{1-A+o(1)}$，因 $|B_i|\le X^{o(1)}$ 可由 P §10.4 末尾同样的 Euler 乘积看出。
+
+在同余展开中，未写入模数的素因子至少付一次 $1/(\ell-1)$，故其全部自由选择只损 $L^{O_k(1)}$。写入的素因子每处只损 $O_k(1)$，合并后按 $L^{O_k(1)}\tau(v)^{O_k(1)}$，而非按 $X^{o(1)}$ 交给 PPS 或 Lu–Cai。此点对于 P (40) 必要。此时 $W$ 也在模数上限内，因 $\log W/L\to0$，严格不等式可吸收。整个 $S_1$ 另带的那一枚中等素因子已在 $D/\ell$ 的层里扣过。切换项的缺失主项只与 $&gt;Y$ 的线性筛素数有关，原余量不变。
+
+综上先选短段的 $\tau$ 和旧上筛，随后按至多三个根的常数选 $R$，继而选 $\theta$，最后选 $\lambda&lt;\eta/100$，$\eta=\min(\kappa,\theta)$，这些都独立于 $k,F$。接着才按 P (42) 的积分比定 $k,F$，最后放大 $X$。这里使用的积分记号与 Maynard，第 5–6 页 Propositions 4.1–4.3 一致，无需从该文提取对维数一致的隐常数。P 的试验函数直接给 $\sum_iJ_i/I_k\gg\log k$。比较主项时 $Z/(L\omega_w)=\lambda$ 正好消去小素数损失。
+
+### 1.3　P (41) 可省一次模数平方
+
+令 $Q_1=W P_0^2$，$c_{v,a}(j)$ 为 $E\mathcal W_i$ 的同余展开系数。逐个 $j$ 有 $\sum_{v\le Q_1,a\bmod v}|c_{v,a}(j)|^2\le Q_1 X^{o(1)}$，因每个模数的全系数绝对值和 $\le X^{o(1)}$。先按 $v,a$ 用 Cauchy，再对每个固定的类套 (16)。各类的检验权平方和合计为 $|\mathcal C|$，故 P (41) 右边可取
+$$
+                 T X^{2-\eta/2+4\lambda+o(1)}.                     \tag{A}
+$$
+原来 $8\lambda$ 的费用已经足够。这个优化不允许把另一侧的真素数指示任意放进检验权。
+
+## 2　正向加强，所有模板位置同时粗
+
+继续取 P §10 的 $\lambda$，先让其模数费用留有固定余量。选 $k$ 使 P (42) 中的积分比有严格裕度，且选 $F$ 为非负有界 Lipschitz 函数，支撑在闭单纯形内，在斜边界 $\sum t_i=1$ 上为零。此要求不改变结论。P 的试验函数在跳跃面作单侧线性截断即在 $L^2$ 中逼近，$F\mapsto\int F\,dt_i$ 的 $L^2$ 算子范数至多 1，故 $I_k,J_i$ 均连续。取逼近足够好，使实际带权平均素数个数的下界大于 $2m$。
+
+**加强结论。** 存在固定 $\gamma&gt;0$，令 $\mathfrak S_*$ 为 $0,M,N_1,\ldots,N_k$ 的完整奇异级数。在 P (36) 原例外界以外，每个给定方向和好 $j$ 上，
+$$
+ \#\left\{p\in\mathcal C:
+ \begin{array}{l}
+       \#\{i:q_i\in\mathbb P\}\ge m,\\
+       P^-(q_i)&gt;X^\gamma,\quad \mu^2(q_i)=1\quad(1\le i\le k)
+ \end{array}\right\}
+             \asymp_{k,\gamma}\mathfrak S_*\,X/L^{k+2}.               \tag{B}
+$$
+常数也可依赖最初的固定参数。上界甚至只要求后面一行粗数条件，由 P (9) 的整段分块上筛对全部 $k+2$ 根直接给出。
+
+**删小素因子。** 只需处理 $w&lt;\ell\le X^\gamma$，$\gamma&lt;\lambda$。若 $\ell\in\mathcal L,\ \ell\mid q_i$，则 $h_\ell(q_i)=-1$，别的坐标为 $1/(\ell-1)$。把含 $\ell$ 的项与不含它的项合并，$B$ 等于在其余素数上用下列系数形成的多项式
+$$
+ F_{\ell,i}(\mathbf t)=F(\mathbf t)-F(\mathbf t+s_\ell\mathbf e_i)
+          +\frac1{\ell-1}\sum_{l\ne i}F(\mathbf t+s_\ell\mathbf e_l),
+       \qquad s_\ell=\frac{\log\ell}{\log P_0}.
+$$
+函数在正正交象限超出单纯形处取零。因而 $\|F_{\ell,i}\|_\infty\ll_{k,F}s_\ell+1/\ell$。对该模 $\ell$ 类计 P (40) 第一式的整段上筛，先精确固定 $\ell$ 后从筛和筛权中删去此素数，再对其余素数用 (39)。此处只用 $\mathcal I(y&#x27;)\ll_k\|y&#x27;\|_\infty^2 Z^k$ 的绝对界，不需要给随 $\ell$ 变化的 $F_{\ell,i}$ 作相对渐近。指定类的概率因子至多 $1/(\ell-2)$。故
+$$
+ \sum_{\substack{p\in\mathcal C\\ \ell\mid q_i}} E\mathcal W
+   \ll_{k,F}\mathcal S_X V Z^k
+        \frac{s_\ell^2+\ell^{-2}}{\ell}+O_{k,F}(X^{1/2}).
+$$
+$w&lt;\ell\le X^\gamma$ 而 $\ell\notin\mathcal L$ 时，若指定类与旧禁类冲突则无解，其余用同式但把分子改为 1。此时 $B$ 本身不含 $\ell$。这批素数倒数和 $o_k(1)$。单类误差可由原整段的每类 $O(1)$ 得出，固定额外一个素数只改变所计的整类而不增加组合数。
+
+用 $\sum_{\ell\le z}(\log\ell)^2/\ell\ll\log^2 z$，删项在带权计数中至多占基准尺度 $\mathcal S_X V Z^k$ 的 $O_{k,F}((\gamma/\lambda)^2)+o_{k,F}(1)$。即使每项乘 $k$，在 $k,F$ 固定之后缩小 $\gamma$ 也仍可吸收。平方因子按每个 $q_i\asymp X$ 位置直接计 $O(X^{1-\gamma}+\sqrt X)$，乘 $X^{o(1)}$ 可略。P (42) 的正差仍 $\gg_{k,F}\mathcal S_X V Z^k$。
+
+**除权。** 限制后 $\prod_i q_i$ 只有 $O_{k,\gamma}(1)$ 枚不同素因子。由 P §10.4 的乘积上界，未命中时各处至多 $1+k/(\ell-1)$，故 $|B|\ll_{k,F,\gamma}Z^k$。于是所求枚数 $\gg\mathcal S_X V/Z^k$。大于 $w$ 的碰撞倒数和 $o_k(1)$，其余素数归一化比值为 $1+O_k(\ell^{-2})$，故
+$$
+       \mathfrak S_*=(1+o_k(1))\,\mathfrak S(M)V/\omega_w^k .
+$$
+这正给 (B)。若只要求共同的 $m$ 个坐标标号，可以在保留的加数上再按至多 $\binom{k}{m}$ 种模式取最多者。这里 $k$ 在 $\gamma$ 之前固定，故删小素因子不产生筛层循环。
+
+## 3　反向结果，先给旧加数再找整簇
+
+**命题。** 取 $h=6$ 或 $-6$，$b,T,X,L$ 同 §1，$u\in[5X/4,7X/4]$ 且 $(u,6)=1$。给定 $m$，可固定足够大的 $k$、P §10.1 同一个模板 $a_i^*$ 以及常数 $\gamma,\xi&gt;0$。令
+$$
+ Q_i(r)=u+h r^2+a_i^*,\quad
+ b_\ell(u)=\#\{r\in\mathbb F_\ell^\times:\prod_i Q_i(r)=0\bmod\ell\},\quad
+       \Phi(u)=\prod_{\ell\le w}\left(1-\frac{b_\ell(u)}{\ell-1}\right).
+$$
+除 $O(XL^{-5})$ 个整数 $u$ 外，同时对所有 $I\subset[T/2,T]$ 区间、$|I|\ge T X^{-\xi}$、$D=2^a\le X^\xi$ 和 $(a_0,D)=1$，有
+$$
+ \#\left\{r\in I\cap\mathbb P:
+ \begin{array}{l}
+       r\equiv a_0\bmod D,\quad\#\{i: Q_i(r)\in\mathbb P\}\ge m,\\
+       P^-(Q_i(r))&gt;X^\gamma,\quad\mu^2(Q_i(r))=1\quad(\forall i)
+ \end{array}\right\}
+      \asymp \frac{|I|}{\varphi(D)L^{k+1}}\,
+                    \frac{\Phi(u)}{\omega_w^k}.                   \tag{C}
+$$
+下界的常数依赖固定参数。小模处 $b_2=b_3=0$。对 $3&lt;\ell\le2k+3$，偏移同类，故 $b_\ell\le2$，其余 $b_\ell\le2k&lt;\ell-1$。所以 $\Phi(u)\gg_k(\log w)^{-2k}$，连续取任意两侧并集无碍。
+
+令 $u=M-p$ 即可用于 P (36) 那一批旧陈氏加数，旧池大小 $\gg\mathfrak S(M)X/L^2$。所以除去至多 $O(XL^{-5})$ 枚后，**同一枚旧加数**在两侧各有整簇，可分别选择 $r_+,r_-$ 在同一短段、同一指定奇类内。两侧可得 $|r_+-r_-|\ll T X^{-\xi}$ 且 $r_+\equiv r_-\bmod D$，仍不推出 $r_+=r_-$。命题实际只用到 $u$ 的大小和模 6 条件，旧陈氏性质仅用于限定研究对象。
+
+### 3.1　为什么需要另作一次平均
+
+反向固定 $u$ 后，模 $\ell$ 上 $r$ 在单位类均匀时，$u+h r^2$ 不会在全类均匀。一般 $\mathbb E_r h_\ell(Q_i(r))$ 为 $O(1/\ell)$，平方均值也可与 $1/(\ell-1)$ 相差同阶，故不能直接引用 P (39)。下面先就每个素数对 $r$ 求单位类平均，再对 $u$ 的局部类求高次矩。除小模的 $\Phi(u)$ 外，偏离均匀的部分在一次平均后是零均值，12 次矩足以处理给定的稀疏旧池。
+
+保留 P 的 $w,W,Y,\theta,\eta,K$，令 $(4R+8)\theta\le.001$，$\lambda&lt;\eta/100$，先固定这些参数再选 $k$。此处 $\mathcal L$ 改取**全部** $w&lt;\ell\le P_0$ 的素数。因偏移之差小于 $w$，在这些素数处各根仍不同。定义 $B,B_i,y,y_i$ 及 $\mathcal I$ 同 P，将变量改为 $Q_i(r)$。P (37) 与 (38) 均保持。写 $E$ 为所有 $Q_i(r)$ 在 $\ell\le w$ 避零的指示。
+
+记 $\mathbb E^*$ 为各素数上独立取 $r$ 的均匀单位类的平均，$u$ 固定。每个 $K$ 项及权都只依赖有限多个素数。下节证明，在 $O(XL^{-5})$ 个 $u$ 之外
+$$
+ \begin{aligned}
+  \mathbb E^*(E B^2)
+    &amp;=\Phi(u)\left(\mathcal I(y)+o_{k,F}(Z^k)\right),\\
+  \mathbb E^*(E B_i^2 K(Q_i))
+    &amp;=\frac{\Phi(u)}{\omega_w}
+                   \left(\mathcal I(y_i)+o_{k,F}(Z^{k+1})\right).
+ \end{aligned}                                                       \tag{D}
+$$
+其中 $Z=\omega_w\log P_0$。这里直接平均 $K$ 的有限和，不使用 $K$ 逐点非负的错误断言。
+
+## 4　证明 (D) 及删除小因子的模型估计
+
+### 4.1　取出小素数
+
+$B,B_i$ 不使用 $\ell\le w$。在 $E=1$ 上，所有这些素数令 $h_\ell(Q_i)=1/(\ell-1)$。将 $K$ 的分母分解为 $d q$，$d\mid W,\ (q,W)=1$。则取出小模平均后，第二式的模型恰为
+$$
+ \frac{\Phi(u)}{\omega_w}\,
+       \mathbb E_{&gt;w}^*\left(B_i^2\sum_q c(q) h_q(Q_i)\right),\qquad
+      c(q)=\omega_w\sum_{\substack{d\mid W\\ dq\in\mathcal Q}}
+                                        \frac1{\varphi(d)} .
+$$
+有 $0\le c(q)\le1$，且 $c(1)=1$ 对充分大 $X$ 成立，因为 $W=X^{o(1)}&lt;Y$，P (10) 保留全部 $d\mid W$。所有 $q\le X^{.001}$。第一式只需抽出 $\Phi(u)$。
+
+### 4.2　取 $u$ 均值
+
+对两种去小模后的模型，在每个 $\ell&gt;w$ 以 $r$ 为均匀单位类求局部期望。一个局部选项从 $B$ 的两份展开中各选空或一坐标，第二式还从 $K$ 选空或 $i$。记选项对应的函数为 $f_{\ell,s}(u)$，空项为 1。非空时
+$$
+                     |f_{\ell,s}(u)|\ll_k 1/\ell .
+$$
+因为至多三个所选坐标，每个对 $r$ 至多两根，其余单位类上每个因子为 $1/(\ell-1)$。令 $a_{\ell,s}$ 为 $u$ 在模 $\ell$ 全类上的均值，$e_{\ell,s}=f_{\ell,s}-a_{\ell,s}$。$u$ 均匀时 $u+h r^2$ 恢复全类均匀。于是局部对角空项及同坐标双选分别为 $1,1/(\ell-1)$，其余各项 $O_k(\ell^{-2})$，单选均值为 0。特别，含 $K$ 非空项时其坐标 $i$ 已从 $B_i$ 消去，故即使另两项选中同一坐标，三因子均值也只有 $O_k(\ell^{-2})$。
+
+设 $d_0=k$ 或 $k-1$ 为 $B$ 或 $B_i$ 剩余坐标数。对 $\ell&gt;P_0$ 不再允许 $B$ 选项。因而
+$$
+ \sum_s|a_{\ell,s}|
+   \le 1+\frac{d_0\,1_{\ell\le P_0}}{\ell-1}+O_k(\ell^{-2}),
+ \qquad
+ \sum_s|e_{\ell,s}(u)|\ll_k1/\ell .
+$$
+将模型的每个局部期望替为 $a_{\ell,s}$，对角部分正是 $\mathcal I(y&#x27;)$，其中 $y&#x27;=y$ 或 $y_i$，第二式用 $c(1)=1$。所有非对角项的绝对值总和
+$$
+        \ll_k \|y&#x27;\|_\infty^2 Z^{d_0}
+                           \sum_{\ell&gt;w}\ell^{-2}
+$$
+由展开乘积差即得。此上界可放开各坐标截断，但计算主对角时仍保持原长度和系数。
+
+### 4.3　中心化 12 次矩
+
+写 $D(u)$ 为以上任一去小模模型，$\overline D$ 为以 $a_{\ell,s}$ 代局部期望所得的数。若 $y&#x27;$ 不恒零，令 $H_0=\|y&#x27;\|_\infty^2 Z^{d_0}$。有
+$$
+   \frac1{\#\mathcal U}\sum_{u\in\mathcal U}
+               \left|\frac{D(u)-\overline D}{H_0}\right|^{12}
+           \ll_k w^{-6}+O_k(X^{-1/2}),
+       \qquad \mathcal U=\mathbb Z\cap[5X/4,7X/4].                       \tag{E}
+$$
+首先在各素数的 $u$ 类独立均匀时计算。每份展开的局部项写作 $a+e$，减去 $\overline D$ 后每份必须至少选择一处 $e$。12 份中若某素数只选择一次 $e$，该项消失。其余项共有至少 12 次选择，可给每次 $e$ 乘 $\sqrt w$ 再将总和除以 $w^6$。取绝对值并放开长度，归一化后至多
+$$
+    \ll_k w^{-6} Z^{-12d_0}
+       \prod_{\ell&gt;w}\left[
+         \left(1+\frac{d_0\,1_{\ell\le P_0}}{\ell-1}
+                         +O_k(\ell^{-2})\right)^{12}
+                   +C_k\sum_{j=2}^{12}(\sqrt w/\ell)^j
+                       \right]\ll_k w^{-6}.
+$$
+最后一步用 $w\sum_{\ell&gt;w}\ell^{-2}\ll1$。若某份的 $e$ 全空那份已被减掉，只有提取 $w^{-6}$ 后才允许重新放宽它。
+
+转回整段平均时，还原原长度。单份由两组乘积 $\le P_0$ 的模数和一个 $q\le X^{.001}$ 决定，模数组合数及周期分别至多 $X^{.002+o(1)}$ 和 $X^{.002}$，因固定维数下把一个平方自由乘积分配到坐标的种数为 $X^{o(1)}$。单个局部乘积的模至多 1，除以 $\|y&#x27;\|_\infty^2$ 后系数模也至多 1。可直接对 12 份差的原始展开按整周期比较，损失至多 $X^{-1+24\cdot.002+o(1)}$。这证明 (E)。用阈值 $1/\log L$ 时，$w^{-6}(\log L)^{12}=o(L^{-5})$，遂有 (D)。
+
+### 4.4　坏小因子也可统一控制
+
+仍用 §2 的 Lipschitz 函数。对 $w&lt;\ell\le X^\gamma$、$i\le k$，条件 $\ell\mid Q_i$ 只使 $B$ 改成 $F_{\ell,i}$ 的多项式，删除该素数后以 $\mathbb E^*_{&gt;w}$ 对其平方取平均记作 $D_{\ell,i}(u)$。其局部均值和 (E) 的证明仍适用，常数与 $\ell,i$ 的选择无关，因为至多删除一个素数，且没有用到变化系数的积分渐近。因此
+$$
+  \mathbb E_{u\in\mathcal U}
+       \left(\frac{D_{\ell,i}(u)}
+               {Z^k(s_\ell^2+\ell^{-2})}\right)^{12}\ll_{k,F}1,
+$$
+而减去相应的独立主项再取同样的矩至多 $O_{k,F}(w^{-6}+X^{-1/2})$。对固定 $u$，$\ell$ 处的根概率至多 $2/(\ell-1)$。以 $(s_\ell^2+\ell^{-2})/(\ell-1)$ 为权对上述中心化项作归一化凸组合，再用 Jensen。由 (E) 的同一阈值，只需除去 $O(XL^{-5})$ 个 $u$，无需对 $X^\gamma$ 个素数逐个取并。于是
+$$
+ \sum_{i\le k}\sum_{w&lt;\ell\le X^\gamma}
+   \mathbb E^*\!\left(E B^2 1_{\ell\mid Q_i}\right)
+     \ll_{k,F}\Phi(u)Z^k \left((\gamma/\lambda)^2+o(1)\right).
+                                                                    \tag{F}
+$$
+这一步只给上界，根概率随 $u$ 的依赖可直接由绝对上界去掉。
+
+## 5　从模型推到真素数参数
+
+### 5.1　算术均值与伴随
+
+先在 $[T/2,T]$ 取网格，格距 $\asymp TX^{-\xi}/10$。考虑长度 $\gg TX^{-\xi}$ 的内接网格区间，以及 $D\le X^\xi$ 的全部二幂和所有奇类，共 $O(X^{3\xi})$ 个选择。$D=1$ 时不限类。取 $\xi&lt;\eta/100$，稍后可继续缩小。固定一个选择，记
+$$
+ \mathcal R=\{r\in I\cap\mathbb P:r\equiv a_0\bmod D\},\qquad
+      H_I=\frac{1}{\varphi(D)}\int_I\frac{dt}{\log t}
+          \asymp \frac{|I|}{\varphi(D)L}.
+$$
+模型 (D)、(F) 的每一项是某模 $v\le W P_0^2 X^{.001}$ 上的有界函数乘系数。总项数及系数绝对值和至多 $X^{.002+o(1)}$，已涵盖 (F) 内另加 $X^\gamma$ 项以及小素数上的 $E$。准确地，(F) 每项的模数可额外乘 $X^\gamma$，而此时没有 $K$，故仍满足上界。$[v,D]\le X^{.002}$ 对充分大 $X$ 成立。在模 $[v,D]$ 的单位类上套 P (23)，每项至多 $v$ 个类。因 $D$ 为二幂且所有函数模数平方自由，指定奇类只使 2 处取唯一单位类，其他素数仍独立均匀。所有 $r\asymp T$ 大于模数。和任一网格前缀上，这样计算的总误差至多
+$$
+       X^{.004+o(1)} T^{7/8+\epsilon}=o(H_I L^{-A&#x27;})
+$$
+对任意固定 $A&#x27;&gt;0$ 成立，因 $.004+2\xi&lt;b/8$。$g_X(Q_i(r))$ 在该区间为 $1+O(1/L)$、总变差 $O(1/L)$，对带 $K$ 的和按前缀分部求和即可。主项乘 $1+O(1/L)$，不需要先对带 $K$ 的和逐项取绝对值。
+
+接下来将 $G$ 换回真素数。对 $E B_i^2$ 直接以 $u+h r^2\bmod v$ 为自变量列出函数，模数 $v\le W P_0^2$，每个模数的逐点模至多 $X^{o(1)}$。例如固定两份坐标的模数后取它们与 $W$ 的最小公倍数，局部因子模均至多 1，每个合成模数只产生 $O_k(1)^{\omega_0(v)}$ 种坐标选择。固定 $v$ 和 $u\bmod v$ 后是只依赖 $r$ 的检验权，乘上 $1_{r\in\mathcal R}$ 后平方和至多 $TX^{o(1)}$。P (18) 中取被求和的整数位置为 $-u$，中心为 $h r^2+a_i^*$。对每个固定类使用 P (18)，输出只在该类保留。按二范数三角不等式对全部 $v,a$ 相加，给出
+$$
+ \sum_{u\in\mathcal U}
+  \left|\sum_{r\in\mathcal R}E B_i^2
+          \big(L1_{\mathbb P}(Q_i)-G(Q_i)\big)\right|^2
+       \ll T^2 X^{1-\eta/2+8\lambda+o(1)}.
+$$
+用 $H_I/L^{10}$ 为阈值，对所有选择及固定个 $i$ 取并，坏 $u$ 个数至多
+$$
+       X^{1-\eta/2+8\lambda+7\xi+o(1)}=o(XL^{-5}).
+$$
+这只用一个真素数坐标与固定的有界模检验，未在同一个 $r$ 上把两个真素数权同时换入。
+
+### 5.2　聚簇与去权
+
+由 (D)、(37) 和上节，在保留的每个 $u$ 上，
+$$
+ \begin{aligned}
+ \sum_{r\in\mathcal R} E B^2
+     &amp;=(I_k(F)+o(1)) H_I\Phi(u) Z^k,\\
+ \sum_{r\in\mathcal R} E B^2\sum_{i\le k}1_{\mathbb P}(Q_i)
+     &amp;=\left(\sum_i J_i(F)+o(1)\right)
+          \frac{H_I\Phi(u) Z^{k+1}}{L\omega_w}.
+ \end{aligned}
+$$
+先选 $F,k$ 使 $\lambda\sum J_i/I_k&gt;2m$。仍可和 §2 合用同一函数，只要两处阈值都满足。再选 $\gamma&lt;\lambda$ 使 (F) 乘 $k$ 后也只消耗固定小比例。因此只保留所有位置都 $X^\gamma$ 粗的参数时，带权正差仍 $\gg_{k,F}H_I\Phi(u) Z^k$。此时 $B^2\ll_{k,F,\gamma}Z^{2k}$，同 §2。于是至少 $\gg H_I\Phi(u)/Z^k$ 枚素数参数满足粗数和真素数个数条件。任意长区间包含长度相当的网格内接区间，所以结论对所许全部 $I$ 同时成立。
+
+对平方自由，因 $T$ 可远小于 $\sqrt X$，不能逐个固定 $u$ 用整段平方因子费用。改成固定 $r$，在 $u$ 上有至多 $O_k(X^{1-\gamma}+\sqrt X)$ 个位置使某一 $Q_i$ 有 $&gt;\!X^\gamma$ 的素数平方因子。故除 $O_k(X^{1-\gamma/2})$ 个 $u$ 外，此类参数总数 $\ll T X^{-\gamma/2}$。现取 $\xi&lt;\gamma/10$，这比 $H_I\Phi(u)/Z^k$ 小，可统一删去。此选择并不改变前面 $k,F,\gamma$ 的阈值。
+
+### 5.3　匹配上界
+
+对每个 $\ell&gt;w$，$u$ 模 $\ell$ 全类均匀时，$b_\ell(u)$ 的均值为 $k(1-1/\ell)$，因为固定单位 $r$ 后恰有 $k$ 个不同的禁用 $u$。$b_\ell\le2k$。于是
+$$
+  \sum_{w&lt;\ell\le X^\gamma}
+     \frac{b_\ell(u)-k(1-1/\ell)}{\ell-1}=O_k(1)
+$$
+在除 $O_k(XL^{-5})$ 个 $u$ 外成立。证明是展开 12 次矩，独立模型只留每个素数至少出现两次的项，得 $O_k(w^{-6})$。整周期费用 $\ll_k X^{-1+12\gamma}L^{O(1)}$。因此从 $w$ 到 $X^\gamma$ 的额外非零根避开概率，与 $(\omega_{X^\gamma}/\omega_w)^k$ 同阶。
+
+对 $r$ 直接上筛至 $X^\gamma$，在各素数禁去 0 和全部非零根。按 P §3 的分块上筛取固定截断整数 $R_0(k)$。在定 $\gamma$ 时还要求 $(4R_0+10)\gamma&lt;b/2$，故格点误差由 $T X^{-2\xi}$ 的固定幂余量吸收。模 2 若已固定奇类就略过该素数。主项至多常数乘
+$$
+       \frac{|I|}{\varphi(D)}\,
+       \omega_{X^\gamma}\Phi(u)
+          \left(\frac{\omega_{X^\gamma}}{\omega_w}\right)^k ,
+$$
+与 (C) 同阶。这完成上界。所有估计可对 $h=\pm6$ 合并。方向反转所得的参数及具体真素数位置均可不同。
+
+**范围。** 本文 (B)、(C) 仍使用 P 幂次输入。反向矩的例外 $O(XL^{-5})$ 足以覆盖原旧池，未把它写成任意负对数幂。只由 P (30) 不能直接在固定方向的最短半径套用此处的正幂筛层。未证明某个预先指定的 $u$ 必有这种素数簇，亦未证明 $M$ 本身的真素数表示。</p>
+<h2>Limitations</h2><p class="plain">§1 为内部复核，新增正反向簇推导待交叉复核。反向例外仅有正文所述对数幂范围，不能保证任何指定旧加数成功或同一对平方参数两侧全素。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">chen · goldbach · prime-clusters · sieve</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1311.4600" class="">https://arxiv.org/pdf/1311.4600 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-polynomial-shifts-without-zero-free-hypothesis/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-polynomial-shifts-without-zero-free-hypothesis/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-chen-audit-and-prime-rough-pairs/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-chen-audit-and-prime-rough-pairs/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-chen-sieve-and-fixed-addends/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-chen-sieve-and-fixed-addends/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-clusters-with-common-chen-addends/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-clusters-with-common-chen-addends/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T12:54:38Z">2026-12-28T12:54:38Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b532274a9ff820b4e71ef403c980ac3da65fcf59f7101d5f84aac93f22263533</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

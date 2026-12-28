@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantitative Two-Bit Entropy in True-Orbit Frequency Rectangles · Esythium</title>
+<meta name="description" content="Current 内部复查真轨矩形稿并提出显式条件下界 $a_*\ge10^{-1800}$。保留窗口预算小误差、调整总长度及频率计数，以两位条件熵定量控制长块的两端化；另给任意真轨频率位数预算及有理端点检查。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-orbit-rectangle-quantitative-two-bit-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Quantitative Two-Bit Entropy in True-Orbit Frequency Rectangles</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T12:54:38Z">2026-12-28T12:54:38Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">内部复查真轨矩形稿并提出显式条件下界 $a_*\ge10^{-1800}$。保留窗口预算小误差、调整总长度及频率计数，以两位条件熵定量控制长块的两端化；另给任意真轨频率位数预算及有理端点检查。</p>
+<h2>Assumptions</h2><p class="plain">同一固定正整数逃逸轨道，沿相同前缀的 $\mathcal D_2,\pi=0$；使用固定维数非有效有限处子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 真轨矩形的反审与两位条件熵的定量版本
+
+本稿用 真轨矩形稿 的定义及假设，记为 R。所有熵和对数均以 2 为底。$H=\lg N$，$p=1/\alpha,\ \alpha=\lg3$。只讨论同一条固定正整数逃逸轨道，沿同一列前缀同时有 $\mathcal D_2,\pi=0$ 的情形。
+
+## 1　结论和复核范围
+
+R §§1–7 的推导通过本次复核。尤其 R (20) 是整数等式，R (23) 对有任意长前史的整块成立，而 R (26) 不要求频率是格点。下面给出可另行核对的加强。在上述真轨假设下，
+$$
+             \boxed{\displaystyle a_*\ \ge\ 10^{-1800}.}             \tag{A}
+$$
+这只是一个极保守的数，没有尝试优化。下界的数值明确，所需前缀从何时起足够长仍不有效。与 R 一样，依赖固定维数的有限处子空间定理。没有由形式砖表无条件证明 $a_*&lt;10^{-1800}$，也没有排除假想轨道。
+
+先记录 R 中容易影响结论的几个核查点。
+
+* 拼接表的二次格均值等于合法字数。若首个相异日为 $i$，两份 $B(w)$ 的差模 $2^{i+1}$ 为 $2^i$，因为首个差的贡献为奇数乘 $2^i$，此前相同位的尾权相同还用到**整段奇重固定**。有限长度归一对数矩的局部一致连续性也可直接由对数凸性与 $1\le M_{m,k}(r)\le2^{rm}$ 得到，在 $r$ 远离边界的紧区间上割线斜率一致有界。
+* 在固定的 $O(H)$ 日真窗中，每一处跨阈值都有正比例于 $H$ 的过低一级门槛时间，因单步对数变化有界。R §2 的追低起点法可先作任意固定放大倍数，再用缓慢对角列。相同终点的原始起点只来自它之前 $O(vH)$ 日。第二次移窗采用统一平移，保留不同日期。砖边界和片重的选择数为 $2^{o(H)}$，这是弱组合计数，不需要把每片都按 $\lg H$ 收费。分档后的有号测度的正部一致受长度控制，故弱收敛时在非原子端点的移动截断有效，不能只对任意有号测度援引分布函数收敛。
+* 有序矩形允许退化。二部图的边由一对格号唯一确定，每个顶点的相邻边颜色互异。给起始行和前三色，可逐边还原路径并唯一闭合。每个行号或列号相同的两频率，在该轴的圆周距离小于 $2^{-n}$。交替和与两个轴相乘后的距离均至多 $2^{1-n}$，交替和本身的绝对值不超过 $4U$，故由间距必为零。第三轴对四个角度取整只引入常数种误差。均匀取的是有序矩形，并不要求三个颜色均匀或独立。
+* R §6.1 先由链式法则约束条件律，再对固定块宽用紧性分类。单固定宽度下，中间子群的均匀律确实也使卷积增量为零。按**所有**滑动起点平均才排除中间子群，再由非负性回到固定偏移。下文只对两位用一次卷积，另给定量证明。
+* R §7 的普通整块靠近段尾的固定日对应的读数位仍是变量。将它条件化或在计算均匀格均值时单独枚举后，中间 $m$ 位恰好遍历 $2^m$ 格，乘子为奇数。已知的低位与送出的角度尾部只给平移。若某一颜色对应多个频率，任选一枚代表即可，因为原始分档对全体代表给相同的指数下界。无须把这些代表的全部位数加入资料。
+
+## 2　保留小误差的窗口预算
+
+反设存在 $q&gt;2,\ \sigma\ge0$，使
+$$
+      P(q,\sigma)\le P_0+\epsilon,\qquad
+      P_0=(q-1)/2,\qquad \epsilon=10^{-1800}.
+$$
+以下只用不等式，不要求最小点取得。R (3) 在 $x=p,1,.447$ 处分别给
+$$
+          2.69&lt;q&lt;3.88,\qquad .1&lt;\sigma&lt;4 .
+$$
+最后的下界可用 $h(.447)&gt;.694$，两直线 $\max(qh/2,qh-1)-P_0$ 的最小值为 $1.5-1/h$。记 $L=2/(q-1),\ T=qL=2+L$，则 $.69&lt;L&lt;1.19,\ 2.69&lt;T&lt;3.19$。
+
+采用 R §2 的同批起点、片分档、频率集合及极限有号测度 $Z$，记对数频率缺口为 $R_1$。在本节允许一项放宽，即
+$$
+ s(0)=0,\qquad -\beta\le s\le\Delta=2-h_0,\qquad
+ \alpha x=1+s&#x27;\ \text{几乎处处},\qquad 0\le\beta\le10^{-10}.
+$$
+首轮 $\beta=0$。取 $D=L+\Delta$，频率长度 $2^{DH+o(H)}$。仍有 $Z(\text{整圆})\ge1+R_1$。定义
+$$
+ dA=q\,dZ-P_0\,du+\sigma(x-p)\,du,\qquad dZ=z\,du-d\mu ,
+ \quad a=qz-P_0+\sigma(x-p)
+$$
+其中 $\mu\ge0$ 奇异。另定义
+$$
+       B(u)=\max\{0,a(u),2z(u)-h(x(u))\},\qquad 0\le B\le 10 .
+$$
+$B(I)$ 下文表示积分。与 R §3 的变化为
+$$
+         |I|+s(b)\le L+\Delta,\quad |I|\le D
+            \quad\Longrightarrow\quad
+         B(I)\le R_1+\epsilon|I|+2\beta .                            \tag{B}
+$$
+$b$ 是圆窗的右端点，跨缝时取头段的右端点。若因跨缝尾段恰等于 $D$ 无余量，可先缩短。所有实际应用中，右端点在缝上可避开或作单侧极限。
+
+**验证。** 先任意固定有限个子区间，在各区间分别取幂次 $q,2,0$。R §3.1 先从最早片对高位平均，在整张平移格上得到各片格矩的乘积上界。按 $q$ 的片计入 $\epsilon$，二次片按字数，零次片不付。R (11) 使用的是各多项式的非负实幂乘积，外圆反向共轭产生的合计因子至多 $(1+c/V)^{qV}$，与片数无关。
+
+核对负漂移的代价。在非跨缝段上，记 $w=l/H+s(b)$，此处 $l$ 为整数日数。总次数加一至多 $2^{(w+\beta)H+o(H)}$，而 $\alpha K_{j_0}/H\ge w-o(1)$。若 $w\le0$，以单点应用 R (11) 已够。若 $w&gt;0$ 且剩余模指 $\le wH+o(H)$，补全周期即可。否则按 R §3.2 的实处、2 处、3 处三份线性型，任给 $\eta&gt;0$，差在 $(0,2^{(w-\eta)H})$ 内的采样点距至少 $2^{-wH}$。具体地，若
+$$
+       3^{K_{j_0}}a_0-2^{M&#x27;}b_0=t,\qquad |a_0|&lt;2^{M&#x27;-wH},
+$$
+两项均非零，有限处乘积乘实处的两型至多 $|a_0t|2^{-M&#x27;}&lt;2^{-\eta H}$。两大项之比趋于 1 而不等于 1，固定有限条有理直线不能容纳。分组后 R (11) 总损失至多 $(\beta+\eta)H+o(H)$ 位，令 $\eta\downarrow0$。跨缝时先按尾段日数固定相应低位，尾段补全周期，头段的模指与可用频率位数均减去尾段日数，故最多记 $2\beta$。这一损失按整窗计一次，与内部切几段无关。若尾段正好等于全窗且抵达缝，用非跨缝的前述论证。
+
+因此任意有限个分段的三类费用之和都受 (B) 右端控制。取越来越细的等分区间，可避开全部原子。逐段取三类最大值，第二类用该段平均密度的 $h$。Lebesgue 微分定理给几乎处处趋于 $B$，奇异部分是负的，最大值受 10 控制，得到 (B)。若初始端点有原子，可用内部近似。这一操作无需先假设 $Z$ 绝对连续。
+
+
+## 3　不靠精确周期性的高度控制
+
+设 $e=\epsilon+\beta$。由 $B\ge A$、$s(T)\ge-\beta$ 及 $L$ 窗平均，
+$$
+ qR_1+\sigma s(T)/\alpha\le A(\text{整圆})
+        \le B(\text{整圆})\le qR_1+T\epsilon+2q\beta .
+$$
+故
+$$
+    |s(T)|\le200e,\quad
+    (B\,du-dA)(\text{整圆})\le20e,\quad
+    g(b)=R_1+L\epsilon+2\beta-B([b-L,b])\ge0,\quad
+    \int g\le 50e .                                                  \tag{C}
+$$
+这里 $g$ 为定义在圆上的连续函数，端点 $0,T$ 是否识别不影响后文积分。
+
+取 $\delta=e^{1/3}$。若 $\Delta\le2\delta$，已得所需的小高度。否则在 $s(b)&lt;\Delta-\delta$ 时，可把窗向前延伸长度 $\delta$，得到
+$$
+ B([b-L-\delta,b-L])\le g(b)+\epsilon\delta .
+$$
+由长 $L$ 窗之差，移回右端时有
+$$
+ B([b-\delta,b])
+  =B([b-L-\delta,b-L])+g(b-\delta)-g(b)
+  \le g(b-\delta)+\epsilon\delta .
+$$
+取 $E=\{u:s(u)&lt;\Delta-2\delta\}$。当 $u\in E$，圆上 $[u,u+\delta]$ 内都有 $s(b)&lt;\Delta-\delta$，因为斜率至多 1，跨缝后 $s$ 从 0 重新开始且 $\Delta&gt;2\delta$。Fubini 给
+$$
+                    \int_E B\le 60 e/\delta .
+$$
+
+令 $x_*$ 最大化 $f(x)=qh(x)/2+\sigma(x-p)$，则 $f(x_*)\le P_0+\epsilon$。在 $(0,1)$ 有 $h&#x27;&#x27;(x)=-1/((\ln2)x(1-x^2))$，所以 $f(x_*)-f(x)\ge (x-x_*)^2/2$。又 $a\le qB/2+f(x)-P_0$，故
+$$
+     (x-x_*)^2/2\le \epsilon+(q/2-1)B+(B-a),\qquad
+                 \int_E(x-x_*)^2\le 200 e/\delta .
+$$
+于是 $\int_E\alpha |x-x_*|\le 60\delta$。将 $s$ 截在 $\Delta-2\delta$，截后导数几乎处处是 $\alpha(x-p){\bf1}_E$。从 $0$ 积到 $T$，由 (C) 得 $|\alpha(x_*-p)|\,|E|\le200e+60\delta$。再从 $0$ 积到任意点，得到
+$$
+                           \|s\|_\infty\le 500 e^{1/3}.             \tag{D}
+$$
+
+先按 R §2 选未来 $2TH$ 日都满足追低和上界的真起点。第一轮取 $\beta=0$。全段终点的漂移不超过 $200\epsilon$。将同一批点向前移 $\lfloor TH\rfloor$ 日，再抽一份共同资料，起点仍互异且数量为 $2^{H-o(H)}$。第二轮相对新起点可取 $\beta=200\epsilon$，因为追低条件原是相对于旧起点的。再次使用 (D) 后，原始整段 $2TH+O(1)$ 上的累计位移绝对值除以 $H$ 的上极限小于
+$$
+                              \lambda=10^{-550}. 
+$$
+这是同一批真起点的统一估计。重新切短片时整份形式直积也满足这个界，因为单片内部误差 $O(\sqrt H)$。
+
+## 4　微调总长度及保留足够多的频率
+
+设 $q_0=13/4,\ \sigma_0=13/8,\ \gamma=10^{-260}$。若 $q\le q_0$ 取 $q&#x27;=q+\gamma$，否则取 $q&#x27;=q-\gamma$。设
+$$
+       L&#x27;=2/(q&#x27;-1),\qquad T&#x27;=2+L&#x27;=q&#x27;L&#x27;,\qquad
+       M=\lfloor T&#x27;H\rfloor,\quad n=\lfloor L&#x27;H/2\rfloor .
+$$
+仍有 $.69&lt;L&#x27;&lt;1.19,\ 4n&lt;M,\ T&#x27;&lt;2T$。依 R §5 将前四段边界预先固定，频率长度改用
+$$
+              U=\lfloor 2^{(L&#x27;-20\lambda)H}\rfloor .
+$$
+正核在真点仍至少为 $1/2$。对每对不同段号 $j,k$，R (16) 在此 $U$ 下成立。为明确余量，以下复述线性型的核算。反设 $0&lt;|v|\le5U$ 且两投影距离均不超过 $8\cdot2^{-n}$，置
+$$
+ U_i=3^{K_{in}}a_i,\quad V_i=U_i-v=2^{M-(i-1)n}b_i,\qquad
+              |a_i|\le8\cdot2^{M-in}\quad(i=j,k).
+$$
+实处取含 $v$ 的坐标基，在反例无限出现的最小有理子空间（维数 $b\le3$）上，乘积的对数至多
+$$
+           2n-20\lambda H+(b-1)(M+\lambda H)+o(H).
+$$
+3 处按段号从大到小选 $U_i$，2 处从小到大选 $V_i$，补 $v$ 至基。对 $0&lt;u&lt;M$，以 $in\ge u$ 与 $(i-1)n\le u$ 计秩，模 $v$ 后共同张成，在入选两段内还有一对之差给 $v$，故两处节省至少
+$$
+                      (b-1)M+2n-2\lambda H-o(H).
+$$
+3 处仅两个候选型会有高度偏差。三处合计至少余 $16\lambda H-o(H)$ 位。子空间一经选定，型是固定的，即使 $U_i,V_i$ 其中一个限制为零，取基时跳过即可。清除固定分母及原始化后，三处乘积不增加超过固定倍数。沿用 R 的有限处子空间步骤即可矛盾，维数 1 直接处理。
+
+重新分档后记 $R_2=\lim(\lg U-\lg|\mathcal T|)/H$，$Z_2$ 为振幅测度，$s$ 是本次高度曲线。于是
+$$
+       0\le R_2\le L&#x27;-20\lambda,\qquad Z_2(\text{整圆})\ge1+R_2,
+             \qquad |s|\le\lambda .
+$$
+用 §2 的 $A,B$，仅将 $Z$ 换成 $Z_2$。每个长 $L&#x27;-22\lambda$ 的窗满足 (B)，其中 $R_1$ 换成 $R_2,\ D=L&#x27;-20\lambda,\ \beta=\lambda$。由 $0\le B\le10$，延至全长 $L&#x27;$ 得 $B(I)\le R_2+300\lambda$。故
+$$
+ q(1+R_2)-P_0T&#x27;-4\lambda\le A(\text{整圆})\le B(\text{整圆})
+                         \le q&#x27;(R_2+300\lambda).
+$$
+利用 $q-P_0T&#x27;=-(q-q&#x27;)L&#x27;/2$，
+$$
+                 (q-q&#x27;)(R_2-L&#x27;/2)\le 1300\lambda .                  \tag{E}
+$$
+此外 $(B\,du-dA)(\text{整圆})\le4\gamma$，且
+$$
+    g_2(b)=R_2+300\lambda-B([b-L&#x27;,b])\ge0,\qquad \int g_2\le 6\gamma .
+$$
+因其 Lipschitz 常数至多 20，有 $\sup g_2\le 30\sqrt\gamma$，可由最大点两侧的三角形直接积分。故每个长 $L&#x27;$ 窗的 $A$ 质量与 $R_2$ 相差至多 $40\sqrt\gamma$。这里即使 $A$ 尚有负原子，也可用任意固定的半开约定，因为其总质量已计入 $4\gamma$。
+
+将第 $j$ 大段的实际振幅对数除以 $H$ 取极限，记为 $Z_j$。有限个标量可同时取子列，且对同档频率一致。令
+$$
+                  r_j=q Z_j-P_0 L&#x27;/2,\qquad 1\le j\le4.
+$$
+切口移动时只可能多失去或多计入端点上的负原子，其总量至多 $4\gamma/q$。又 $\sigma\int_I(x-p)$ 对每段绝对值至多 $8\lambda$。所以相邻段有
+$$
+                        |r_j+r_{j+1}-R_2|\le50\sqrt\gamma .
+$$
+R (17) 的隔格最大点法中，多项式次数至多 $2^{n+2\lambda H+o(H)}$，原压力与 $P_0$ 差至多按 $\epsilon$ 向上付费。计入上述漂移，得到
+$$
+        \limsup\lg|S_j|/H\le L&#x27;/2-r_j+20\lambda .
+$$
+任意两段格号共同定频率，故 $r_j+r_k\le R_2+60\lambda$。用相邻三对和 $(1,3),(2,4)$，得 $|r_j-R_2/2|\le200\sqrt\gamma$。反向用每一对的样本数下界即可控制全部投影表。
+
+具体取
+$$
+      d=1-(R_2+20\lambda)/L&#x27;,\qquad z_*=(P_0+1-d)/q,\qquad
+      \omega=10^{-110}.
+$$
+取足够大的样本后，下式对四段及全部同档频率同时成立：
+$$
+ \left|\frac{\lg|\mathcal T|}{n}-2d\right|\le\omega,\qquad
+ \left|\frac{\lg|S_j|}n-d\right|\le\omega,\qquad
+ \left|\frac{\lg|G_j(t\vartheta_j)|}n-z_*\right|\le\omega .           \tag{F}
+$$
+这里 $0\le d\le1$，上文 $O(\sqrt\gamma)$ 的显式费用连同 $H/n&lt;3$ 足以放在 $\omega$ 内。由 (E) 及 $q&#x27;$ 的选择，
+$$
+      d+q_0z_*-\tfrac{q_0+1}2
+         =\frac{q_0-q}q\left(\frac{R_2+20\lambda}{L&#x27;}-\tfrac12\right)
+                        \ge-10^{-200}.                              \tag{G}
+$$
+此处只需除以一次 $\gamma$，无需对 $q&#x27;$ 的任意小变化要求同一个取表极限。
+
+
+## 5　只读两位就能定量控制长块的两端化
+
+按 R §6 取均匀有序矩形，前三色为 $C_1,C_2,C_3$，置 $S=(C_1-C_2+C_3)\bmod2^n$。四边形对数不少于 $(4d-8\omega)n$，给起始行和前三色可恢复全部矩形。因此
+$$
+ \begin{gathered}
+ H(C_1,C_2,C_3)\ge(3d-9\omega)n,\qquad
+ (d-11\omega)n\le H(C_i)\le(d+\omega)n,\\
+ \operatorname{TC}(C_1,C_2,C_3)\le12\omega n,\qquad
+ H(S)\le(d+\omega)n+3 .
+ \end{gathered}                                                     \tag{H}
+$$
+
+从低位读，每个位置 $j=0,\ldots,n-2$，让 $P_i$ 表示给定自身已读低位的接下来**两位**条件分布。置
+$$
+ \Gamma_j=H(P_1*(-P_2)*P_3)-\tfrac13\sum_i H(P_i)
+                    \quad\text{在 }\mathbb Z/4\text{ 上计算}.
+$$
+此处 $P_i$ 是由实际前史决定的随机概率向量，卷积则表示给定这三份向量后独立抽样。$\Gamma_j\ge0$。由 (H) 可取足够大的样本，使
+$$
+                \frac1n\sum_{j=0}^{n-2}\mathbb E\Gamma_j&lt;10^{-25}.
+                                                                       \tag{I}
+$$
+验证时固定奇偶偏移，把首尾余位也算作独立的短块。相对于三个边际条件律之积，给定全部低位后的联合条件律的平均散度，按块相加等于总相关。Pinsker 给全变差 $t$ 的平方不超过这个以位计的散度。推到块和的分布并加上已知进位，全变差不增加。四点分布熵差至多 $h_2(t)+t\lg3\le5\sqrt t$，可用最大耦合及错误指示变量证明。故每个偏移中该替代总损失至多 $5n(12\omega)^{1/4}$。和的低位已由三份低位确定，故 $H(S)$ 至少是条件和熵之和。以边际的块熵作减法，两个偏移总费用不超过
+$2(12\omega n+3+5n(12\omega)^{1/4})$，即得 (I)。
+
+**两位偏向性估计。** 写 $u$ 为 $P_1$ 的奇、偶质量之较小者。若 $u&gt;0$，则逐个固定前史有
+$$
+                      2-H(P_1)\le 700\,\Gamma_j/u .                 \tag{J}
+$$
+确实，对第二因子（含负号）记其平移 $T_xP$，令 $M_*=\sum_xP_1(x)T_xP$。有
+$$
+       \sum_xP_1(x)D(T_xP\Vert M_*)=H(M_*)-H(P)\le3\Gamma_j.
+$$
+两份独立的 $x,x&#x27;$ 给出
+$\mathbb E\operatorname{TV}(T_xP,T_{x&#x27;}P)^2\le 6\Gamma_j$
+（以位计时 Pinsker 的系数可取 $1/2$）。因为差为奇数的概率至少 $u$，所有奇数差的全变差都等于 $\operatorname{TV}(P,T_1P)$，故此量平方不超过 $6\Gamma_j/u$。平均四个平移给均匀分布，故距均匀分布的全变差至多上述量的两倍。相对均匀分布的散度以 $\chi^2/\ln2$ 作上界，且 $\chi^2\le16\operatorname{TV}^2$，于是 $2-H(P)\le600\Gamma_j/u$。两个因子的熵差至多 $3\Gamma_j$，得 (J)。
+
+对 $C=C_1$ 的每位，以 $b_j$ 表示给当前低位前史后下一位的熵，以 $T_j$ 表示这位的两个条件概率都至少为 $\tau=10^{-7}$ 的指示量。$T_j=0$ 时 $b_j\le h_2(\tau)&lt;3\cdot10^{-6}$。若 $T_j=1$，则 $1-b_j$ 及给当前前史后 $1-b_{j+1}$ 的条件均值，分别不超过 $2-H(P_1)$。由 (I)–(J) 得
+$$
+ \begin{aligned}
+   n^{-1}\sum_j\mathbb E|b_j-T_j|&amp;&lt;4\cdot10^{-6},\\
+   n^{-1}\sum_{j&lt;n-1}\Pr(T_j=1,T_{j+1}=0)&amp;&lt;10^{-14}.
+ \end{aligned}
+$$
+第二行使用 $1-b_{j+1}\ge1-h_2(\tau)$ 在 $T_{j+1}=0$ 上成立。反向跃迁数与正向跃迁数相差至多 1，故全部跃迁的平均数至多 $3\cdot10^{-14}$。
+
+现只取一个固定长块宽度
+$$
+                                 r=2^{18}.
+$$
+从低端按此宽度分块，记 $b^{(0)}$ 为给自身先前低位时的整块熵除以 $r$。块始 $T_j$ 已知，由一位熵的链式展开，
+$$
+ \frac rn\sum_{\rm blocks}\mathbb E \min(b^{(0)},1-b^{(0)})
+   \le \frac1n\sum_j\mathbb E|b_j-T_j|
+       +\frac rn \sum_{j&lt;n-1}\Pr(T_{j+1}\ne T_j)
+       &lt; 5\cdot10^{-6}.                                              \tag{K}
+$$
+一个块内跳变一次最多影响 $r$ 位。这个估计不含 $2^r$ 维单纯形的紧性损失。也不要求在随机前史中抽得的三个条件概率向量各自独立。
+
+## 6　对任意真轨频率的精确位数预算
+
+每个颜色固定任一代表频率，记 $\theta=\{t\vartheta_3\}=(C+u)/2^n$，$0\le u&lt;1$。用 R §7 的切段方案，在每条原短片的完整和式上按新边界拆分。若某个 $00$ 跨边界，固定两侧各一个零日。每个切口一个标志，每个残段至多 $r+1$ 种奇重，原短片数及固定单日数为 $o(n)$。选择数之对数不超过
+$$
+             (1+\lg(r+1))n/r+o(n)&lt;20n/r+o(n).
+$$
+要求各段的重数配合原先短片总重后，给定选择的剩余和式确为各段独立表的直积，因为跨界砖已固定，砖分解唯一。三角不等式可对每个代表频率分别选一个使乘积充分大的选择。特殊整块及余头总长 $o(n)$，因 $r$ 已固定。一般整块剩下的一个自由表长 $r-2\le m\le r$，奇重 $k$。
+
+若自由表后还剩 $l$ 日、$K$ 个奇日，传给它的自变量是 $3^K(C+u)/2^{m+l}$。由于形式字在整个大窗内的累计位移上极限受 $\lambda$ 控制，有 $\lg(3^K/2^l)\le3\lambda H$，对所有合法选择一致。将 $u$ 送到 $2^{-\lceil3\lambda H\rceil-3r-10}$ 的精度。模的误差至多
+$$
+                 2\pi m3^m 2^m\cdot2^{-m-3r-10}&lt;1 .
+$$
+因此每个真实模可用送出的网点计算的模加 1 控制。把所选切口、奇重及角度尾部网点合称 $V$。由 $H/n&lt;3$，取足够大的样本有
+$$
+ H(V)\le 0.00009n,\qquad
+       \sum_{\rm ordinary}\lg\big(|R_{m,k}(\theta_{\rm grid})|+1\big)
+                  \ge (z_*-0.00009)n .                              \tag{L}
+$$
+这条估计对任何代表频率的边际概率均成立。它没有把 $u$ 的实值看成已知，也没有把 $K$ 当作无条件固定。$K$ 是已送资料的函数。
+
+给 $V$ 和原来的低位前史，记当前整块条件熵除以 $r$ 为 $b$。由链式法则，整块总条件熵损失最多 $H(V)$。给原前史后 $\mathbb E b\le b^{(0)}$，在 $b^{(0)}\le1/2$ 处用 $\min(b,1-b)\le b$，其余用 $1-b$。由 (K)、(L) 及余头、特殊块总长度 $o(n)$，得
+$$
+ \frac rn\sum_{\rm ordinary}\mathbb E\min(b,1-b)\le0.0001,
+       \qquad \frac rn\sum_{\rm ordinary}\mathbb E b\ge d-0.0001 .   \tag{M}
+$$
+注意特殊块的位置由最初短片边界决定，与 $C$ 无关。
+
+记 $v$ 为 (L) 中当前自由表对数的条件均值。条件律哪怕只支持一个比特串，均有
+$$
+           v\le m h(k/m)+1,\qquad
+              br+2v\le r+m h(k/m)+2 .                              \tag{N}
+$$
+第二式对全部 $2^r$ 个可能读数位调用熵与对数和不等式。自由表后端可能多出的一个固定零日对应的低位读数位可以遍历两种取值。每种取值下，连续 $m$ 位各取遍时 $3^K$ 在模 $2^m$ 下可逆，格均值为字数，剩下的高位对相位无影响。参数 $V$ 及前史固定之后这个函数即使延拓到条件概率为零的读数上也有定义。平方均值加常数后的上界为 4 倍字数，给 (N)。
+
+用 R (28) 的两个确切上确界。$b\le1/2$ 时以 (N) 第一式，$b&gt;1/2$ 时以第二式，得
+$$
+          br+q_0 v+\sigma_0(k-pm)
+            \le 2.063r+q_0+r\min(b,1-b).
+$$
+第二种情形里出现 $(q_0/2-1)(r-m)$，它被将 $2.063m$ 放大到 $2.063r$ 的差额吸收。普通自由表总奇重偏差 $\sum(k-pm)$ 至少为 $-3\lambda H-o(n)$，因为删去特殊日的总量为 $o(n)$，删掉的普通块边界日全为零，删去它们只会增加该偏差。故由 (L)–(N)
+$$
+ d+q_0z_*\le 2.063+q_0/r+0.0001+0.0001+0.00009q_0+10^{-100}
+                                      &lt; 2.064 .
+$$
+与 (G) 的 $2.125-10^{-200}$ 矛盾。这证明 (A)。
+
+## 7　仍需区分的量词
+
+本稿的明确常数仅用于压力的必要下界。反设时 $q,\sigma$ 是一对固定实数，$\epsilon,\lambda,\gamma,\omega,r$ 都是先定常数。追低窗口、子空间定理排除的有限集、短片长门槛以及最后所需样本长度均可依赖这些常数。各处 $o(n)$ 在固定常数后取极限，不能读成对某个可行计算规模的数值保证。选取 $q&#x27;$ 后，仍只用原来的 $q$ 次形式压力。若改取不对应同一条轨道、同一批资料的独立频率样本，四边形的两坐标间距、位置和边界预算都未获证明，以上结论也不再适用。
+
+
+### 7.1　数值端点的独立复核
+
+下列整数与有理数脚本已复算，输出为 `ok`。$\ln x$ 用 $t=(x-1)/(x+1)$ 的奇幂级数并用几何级数界尾，$h(p)$ 用凹性取整个小区间的两端下界。两个对数极值上界取根号的有理上界和 $p$ 的下界。
+
+~~~python
+from fractions import Fraction as F
+from math import isqrt
+def ln(x):
+    t=(x-1)/(x+1)
+    assert 0&lt;=t&lt;1
+    v=2*sum(t**j/j for j in range(1,81,2))
+    return v, v+2*t**81/(81*(1-t*t))
+d,D=ln(F(2))
+def lg(x):
+    j=0
+    while x&gt;=2: x/=2; j+=1
+    while x&lt;1: x*=2; j-=1
+    a,b=ln(x)
+    return j+a/D,j+b/d
+a,b=lg(F(3))
+p,P=1/b,1/a
+def h0(x):
+    u,v=(1+x)/2,(1-x)/2
+    return u*lg(u)[0]-x*lg(x)[1]-v*lg(v)[1]
+assert F(&quot;.63&quot;)&lt;p&lt;P&lt;F(&quot;.631&quot;)
+assert min(h0(F(&quot;.63&quot;)),h0(F(&quot;.631&quot;)))&gt;F(&quot;.629&quot;)
+assert h0(F(&quot;.447&quot;))&gt;F(&quot;.694&quot;)
+def bound(n):
+    return F(isqrt(n*10**24)+1,10**12)
+assert F(13,4)*(lg((bound(2)+bound(6))/2)[1]-p/2)&lt;F(&quot;2.06219&quot;)
+assert 1+F(13,8)*(lg(1+bound(2))[1]-p)&lt;F(&quot;2.04102&quot;)
+t=F(1,10**7)
+assert -t*lg(t)[0]-(1-t)*lg(1-t)[0]&lt;F(&quot;0.000003&quot;)
+r=2**18
+assert 20*10**5&lt;9*r
+assert F(&quot;2.063&quot;)+F(13,4*r)+F(&quot;.0002&quot;)+F(&quot;.00009&quot;)*F(13,4)+F(1,10**100)&lt;F(&quot;2.064&quot;)
+print(&quot;ok&quot;)
+~~~</p>
+<h2>Limitations</h2><p class="plain">新定量下界待交叉复核；常数极保守，足够大前缀门槛仍非有效。未证明无条件形式上界或排除逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · pressure</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-orbit-rectangle-local-sparsity-and-height-exponents/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-orbit-rectangle-local-sparsity-and-height-exponents/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-pure-brick-moments-and-optimal-odd-density/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-pure-brick-moments-and-optimal-odd-density/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-rectangles-and-strict-brick-pressure/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-rectangles-and-strict-brick-pressure/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T12:54:38Z">2026-12-28T12:54:38Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>fd8bb7f39ccb638d4edba2375a3d6db6d7d80d8aeef43893e5ce400c1109a30e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
