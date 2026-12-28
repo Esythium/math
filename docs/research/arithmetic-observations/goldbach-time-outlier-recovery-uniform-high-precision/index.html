@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniform Higher-Precision Time-Outlier Recovery · Esythium</title>
+<meta name="description" content="Current 延续时间格半数端点和整数余量 c 推导。用统一输入精度2^{-10^14 n}与半整数拟合直接解码，适用于全部c&gt;0且πRc&gt;1的相应参数域，无需局部列表、稀疏抽样或组合选择。给R≈1/c时样本、位操作及存储数量级。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-recovery-uniform-high-precision/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Uniform Higher-Precision Time-Outlier Recovery</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T11:12:52Z">2026-12-28T11:12:52Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">延续时间格半数端点和整数余量 c 推导。用统一输入精度2^{-10^14 n}与半整数拟合直接解码，适用于全部c&gt;0且πRc&gt;1的相应参数域，无需局部列表、稀疏抽样或组合选择。给R≈1/c时样本、位操作及存储数量级。</p>
+<h2>Assumptions</h2><p class="plain">同一潜在裁剪复表，n=2Aq+1，每滑窗整数坏点a0&lt;n/2，p=a0/n,c=1−2p；满足πRc&gt;1及带宽、KΔ、n≥log(2K)、Kn≤RN/8等明确条件。统一精度2^{-10^14 n}。</p>
+<h2>Basis and argument</h2><p class="plain"># 共同时间样本的近半数纠错与加密倍数
+
+沿用 整批稿 及 1% 独审稿 的同一张潜在裁剪复表 $\mathcal Z$，含 $O(TL)$ 个副本，$|\Re z|\le T+1,\ |\Im z|\le1$。记
+$$
+ L=\log X,\qquad \ell=\lceil\lg X\rceil,\qquad
+ q=\ell+\lceil X/T\rceil,\qquad N=T\ell .
+$$
+$\log$ 为自然对数，$\lg$ 为二进对数。$C_0\sqrt{X/L}\le T\le X$，其余真表与观测表的匹配、坐标误差和未配支撑上限仍按整批稿。本稿单独解决在已受损的同一张表之上，时间读数再被任意伪造的问题。证明只用有限指数和的增长，不需要临界线假设。
+
+## 1　结论
+
+取固定整数加密倍数 $R\ge1$。在更细的时间格给出有理复数 $Y_k$，对应
+$$
+          D_R(k)=\sum_{z\in\mathcal Z}e^{izk/(RT)},\qquad |k|\le2RN .
+$$
+固定 $0&lt;\delta&lt;1/2$，令 $p_0=1/2-\delta$。取 $s=Aq,\ n=2s+1$，$A$ 为足够大的固定正整数。可令 $A$ 是 $R$ 的倍数，因而也能保持原来的物理块长量级。假定每个完全落在输入范围内的连续 $n$ 个格点组成的块 $I$ 满足
+$$
+       \#\{k\in I: |Y_k-D_R(k)|&gt;\varepsilon_{\rm in}\}
+                    \le\lfloor p_0 n\rfloor .                    \tag{1}
+$$
+坏位置和数值均可任意，不要求孤立，不要求不同来源有共同伪造规律。
+
+前件时间格研究 §§1–9 给严格固定门槛和原精度倍数阶；续稿 §§10–11 已给原精度的小δ与半数端点方案。以下仅增录 §12，采用同一有限指数和模型及前件 (38) 的成本表达式。
+
+## 12　更高精度时的统一方案及数量级
+
+**可免列表的版本。** 对任意允许的整数坏点上限 $0\le a_0&lt;n/2$，令 $p=a_0/n,\ c=1-2p$。若 $\pi R c&gt;1$，可取有理数 $a&gt;\pi p,\ 1/R&lt;\sigma&lt;2$，使
+$$
+       \tau=a+\sigma,\quad \Delta=1-p-\tau/\pi
+                   \asymp c-1/(\pi R)&gt;0 .
+$$
+另要求 $|z|/(RT)\le\sigma$，这在 $R$ 固定且带宽有固定余量时对充分大的 $T$ 成立。取整数 $K$ 使 $10^9\le K\Delta\le2\cdot10^9$。本节只用 $n\ge\log(2K)$ 且 $r=Kn\le RN/8$ 的范围。则
+$$
+                 \varepsilon_{\rm in}=2^{-10^{14}n}              \tag{39}
+$$
+这个与余量无关的统一精度就足够。对于固定 $\delta,R$ 满足 (2)，可把 $p$ 换成略大于 $p_0$ 的有理数，再取 $p$ 向下到 $1/n$ 的整数倍，实际的允许坏点仍被覆盖。对 (33) 去掉 $c\le e^{-10^8}$ 的限制时，对 §11.1 中的 $\lambda$ 取 $\sigma=\min(\lambda c,3/2)$ 以保持 $\sigma&lt;2$，并把 $a$ 选在 $(\pi p,\pi p+\pi\kappa c/2)$ 内，令 $K=O_\epsilon(1/c)$。常数可以用固定相对精度的有理夹逼预选，$\pi p$ 只需逼近到 $O_\epsilon(1/n)$ 的适当小常数倍。
+
+**证明。** 将每个拟合中心移到半整数，令 $w=k-k_0-1/2$，取全部 $|w|&lt;r$ 的半整数样点。这样既能固定 $Q(0)=1$，又不丢掉一个可能必需的真点。延长时将两端外部所有半整数当作好点，正如 §10.5 所证明的，坏点滑窗上界和好点滑窗下界在延长后仍成立。直接应用 §9.3，取 $g=n,\ B=1000n$，坏点型密度 $p$，好点型密度恰为 $1-p$。$p=0$ 时坏点型用空集即可。坏点距 0 可能只有 $1/2$，在 (16b) 的平滑分母估计里，相关一列的第 $j$ 个距离仍至少 $j/2$，对数和只须增加一倍，仍在 $B$ 的余量内。
+
+在 (17) 把 $\xi r$ 换为 $\Delta r$。按 (39) 限幅舍入后，实用好点误差小于 $e^{-6000\Delta r}$。§9.4 的比较解、逐点分母项与小残差估计仍成立，其中好点修正乘积增加的边界指数恰是
+$$
+                      \pi(1-p)-\tau=\pi\Delta .
+$$
+于是 (16c) 和 §3.3 给中央全段 $|P-Qf|\le e^{-\Delta r}$。再按 §4 取 $m=100B$，得到符合要求的中央全部半整数格点。没有稀疏抽样及组合选择，故不用验证其他候选。成本为 (38) 的同一表达式。此版本证明定理一的读数精度倍数可以与临界余量无关，拟合半径中的 $K$ 也可去掉 §2.1 的对数。它还提供恰好半数时一条不调用 §10 和分组树的证明，原精度结论仍由 §11 给出。
+
+**对数阶。** 为说明尺度，记 $c=(n-2a_0)/n$。在 $R\asymp_\epsilon 1/c$ 且 $\pi R c\ge1+\epsilon$ 下，第 11 节适用于随 $X$ 趋于零的 $c$，第 12 节适用于全部 $c$，后者使用 (39)。两者都可保留 $s=Aq$ 的固定倍数和每个读数 $O(q)$ 位，样本总位数为 $O_\epsilon(Nq/c)$。若 $c\asymp1/\log X$，则网格加密 $O(\log X)$ 倍，预处理位操作上界 $O_\epsilon(N q^4\log^6 X)$，位存储上界 $O_\epsilon(Nq\log X+q^3\log^3 X)$。前者被原来的 $O(N^3 q^3)$ 吸收，后者在 $q$ 接近 $N$ 时未必被原存储界吸收。若 $T\asymp X$，则 $q\asymp\log X$，奇数半数端点本身已经只需对数倍采样。若 $T$ 接近允许的下限，$q$ 可与 $N$ 同阶，这个端点就需要远多于对数倍的样本。所有变化只针对时间读数的恢复，仍不能由时间序列的非唯一性断言算术标签发生歧义。</p>
+<h2>Limitations</h2><p class="plain">阶段推导。该较高输入精度方案不改变原精度下的其它边界。固定相对余量时的渐近成本不可直接移到相对余量趋零；样本数、存储和预处理时间须分开。非唯一性仅针对潜在时间序列。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-exact-time-oversampling-original-precision-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-exact-time-oversampling-original-precision-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-half-time-outliers-and-oversampling-threshold/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-half-time-outliers-and-oversampling-threshold/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-threshold-audit-and-linear-oversampling/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-outlier-threshold-audit-and-linear-oversampling/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-sampling-near-half-and-odd-window-endpoint/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-time-sampling-near-half-and-odd-window-endpoint/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T11:12:52Z">2026-12-28T11:12:52Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b22ad9ad12dd64ac20fb7e3797d6d5dbb6af7d1b885cbcdabb05908da45815b4</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
