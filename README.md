@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Weak zero&#45;free input and full&#45;interval propagation along actual orbits](https://esythium.github.io/math/research/arithmetic-observations/goldbach-weak-zero-free-input-full-interval-orbit-propagation/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
+- [Full forward clock and reverse Goldbach neighbourhoods](https://esythium.github.io/math/research/arithmetic-observations/goldbach-full-forward-clock-and-reverse-goldbach-neighbourhoods/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
+- [First&#45;entrance comparison and sharp sparse&#45;scale obstructions](https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-entrance-and-sharp-sparse-scale-obstructions/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [First&#45;descent path avoidance from sparse exception sets](https://esythium.github.io/math/research/arithmetic-observations/goldbach-first-descent-path-avoidance-from-sparse-exception-sets/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [Exact sign&#45;autocorrelation denominators and single&#45;lag tests](https://esythium.github.io/math/research/arithmetic-observations/collatz-sign-autocorrelation-denominators-and-single-lag-tests/) · Research draft · Current · v1 · autocorrelation &#183; collatz &#183; cycle
 - [Refined global even&#45;gap frequency and 9091&#45;fold drawdowns](https://esythium.github.io/math/research/arithmetic-observations/collatz-refined-global-even-gap-frequency-and-9091-drawdowns/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Uniform central Goldbach subinterval asymptotics and input audit](https://esythium.github.io/math/research/arithmetic-observations/goldbach-central-goldbach-uniform-subintervals-and-input-audit/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [Asymmetric Collatz balls and uniform Goldbach main terms](https://esythium.github.io/math/research/arithmetic-observations/goldbach-asymmetric-collatz-ball-and-uniform-goldbach-main-terms/) · Research draft · Current · v1 · collatz &#183; exception&#45;sets &#183; goldbach
 - [Truncated reading precision and quarter&#45;span date entropy](https://esythium.github.io/math/research/arithmetic-observations/collatz-truncated-precision-and-quarter-span-date-entropy/) · Research draft · Current · v1 · collatz &#183; entropy &#183; inverse&#45;problem
-- [Paired four&#45;word energy and conditional gap&#45;entropy bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-four-word-energy-and-gap-entropy-bounds/) · Research draft · Current · v1 · collatz &#183; energy &#183; entropy
-- [Fixed&#45;layer date information and all&#45;row weighted multiplicity](https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-layer-date-information-and-weighted-multiplicity/) · Research draft · Current · v1 · collatz &#183; entropy &#183; inverse&#45;problem
-- [Anticomplementary sign autocorrelation and convexity tests](https://esythium.github.io/math/research/arithmetic-observations/collatz-anticomplementary-sign-autocorrelation-convexity/) · Research draft · Current · v1 · autocorrelation &#183; collatz &#183; cycle
 
 <!-- research:end -->
 
