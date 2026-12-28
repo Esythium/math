@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive Binary Remainders and Ternary Nonatomicity · Esythium</title>
+<meta name="description" content="Current 给真整数轨的可变二幂截断读数任意模3^h单类命中的有限计数上界及零类更强界。应用于足够晚的固定重置和移动层读数，在真实逃逸的相应经验极限中所有三进单日边际无原子。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-adaptive-binary-remainders-and-ternary-nonatomicity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Adaptive Binary Remainders and Ternary Nonatomicity</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:20:02Z">2026-12-28T10:20:02Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">给真整数轨的可变二幂截断读数任意模3^h单类命中的有限计数上界及零类更强界。应用于足够晚的固定重置和移动层读数，在真实逃逸的相应经验极限中所有三进单日边际无原子。</p>
+<h2>Assumptions</h2><p class="plain">奇输入日真值，允许逐日选择 m_i≥1 但共同层参数误差≤C；商、合格日计数及二幂整除例外按正文。一般目标无原子应用另需既有真轨数字估计及T≈N。</p>
+<h2>Basis and argument</h2><p class="plain"># 真实余数的三进分布没有重原子
+
+## 1　对象与结论
+
+在一段正整数快捷轨道上记 $2x_{t+1}=3^{w_t}x_t+w_t$，$w_t=x_t\bmod2$。只在奇输入日取数，$X_i=x_{t_i}$。取 $N$ 个连续奇日，所在快捷时间窗长为 $T$，允许在两端附加不读数的日子。令
+$$
+  X_i=2^{m_i}q_i+R_i,\qquad 0\le R_i&lt;2^{m_i},\qquad m_i\ge1 .
+$$
+允许按日期选择不同的二幂窗。先选共同的层参数 $\kappa$ 和常数 $C\ge1$，只要求参与计数的日子满足
+$$
+                    |m_i-\lg X_i+\kappa|\le C .                        \tag{1}
+$$
+$\kappa$ 可随窗口更换，$C$ 固定。某日可同时尝试所有合格的 $m_i$，计日期时只要有一次合格命中即计 1 次。记
+$$
+ \begin{aligned}
+ E_h&amp;=\#\{i : \ \text{至少一个合格 }m_i&lt;\lg h\},\\
+ V_D&amp;=\#\{i : \ \text{至少一个合格 }m_i\text{ 满足 }2^D\mid q_i\}.
+ \end{aligned}
+$$
+**$q_i=0$ 包含在 $V_D$ 中。** 以下隐常数只依赖 $C$。取 $h\to\infty$，允许任意整数 $1\le D\le\lg\lg h$，则
+$$
+ \boxed{\quad
+  \max_{z\bmod3^h}\#\{i : \ \exists m_i\text{ 合格},\
+                      R_i\equiv z\bmod3^h\}
+       \ll_C E_h+V_D+\frac{(D+1)T}{\lg\lg h}+h. \quad}                     \tag{2}
+$$
+对指定的零类，甚至不需要 $V_D$ 或 $E_h$，
+$$
+ \boxed{\qquad
+       \#\{i : \ \exists m_i\text{ 合格},\ 3^h\mid R_i\}
+               \ll_C T/\lg h+h .\qquad}                               \tag{3}
+$$
+(2)–(3) 的证明是有限计数。只需轨道上真值互异，(2) 可取消互异，(3) 中仅用于一个有限乘积上界。不预设峰值、增长指数、间隔表熵或其他轨道的分布。针对奇输入的普通前缀若 $T\asymp N$，$h$ 可以先换成 $\min(h,\lfloor\sqrt N\rfloor)$，因为更高精度不能增加单类命中数。
+
+**直接应用。** 设有一条真实逃逸轨道。对任何足够晚的固定自然重置，以及从最高位向后移动但还在真轨数字估计范围内的截断，在 $T\asymp N$ 的窗口上有
+$$
+       \max_{z\bmod3^h}\frac1N\#\{i:R_i\equiv z\bmod3^h\}
+                                \longrightarrow0                       \tag{4}
+$$
+对任意 $h=h_N\to\infty$ 成立。确切范围见 §5。故把真实余数看成 $\mathbb Z_3$ 中的整数，所有相应经验极限均无原子。此处说的是单日边际。它既不意味着 Haar 均匀，也不保证任一固定模数的时间熵率为正。
+
+## 2　相同余类出现两次时
+
+在每个命中日选一个见证位号，比较其中两个日期 $i&lt;j$。令 $l=j-i$ 为奇间隔数，$s=t_j-t_i$ 为实际快捷日数，$d=s+m_j-m_i$。则
+$$
+   2^s X_j=3^l X_i+A,\qquad
+   A=\sum_{\nu=0}^{l-1}2^{t_{i+\nu}-t_i}3^{l-1-\nu}&gt;0,\qquad
+   3^{l-1}\le A&lt; 2^s3^l .
+$$
+设
+$$
+     B=3^l-2^s,\qquad J=2^d q_j-3^l q_i,\qquad r_i=R_i/2^{m_i}.
+$$
+$B\ne0$，$J$ 可以是二进有理数。两条基本关系是
+$$
+ \begin{aligned}
+     2^{m_i}J&amp;\equiv A+Bz \pmod{3^h},\\
+      J/3^l&amp;=r_i-\frac{2^d}{3^l}r_j+\frac{A}{3^l2^{m_i}} .
+ \end{aligned}                                                       \tag{5}
+$$
+后式很重要，因为它使小间距配对的 $J$ 与整窗层号无关。由 (1)、$2^{-s}\le X_j/X_i\le2^s$ 以及正截距，
+$$
+          \alpha l-2C\le d\le2s+2C,\quad
+          |m_i-m_j|\le s+2C,\qquad \alpha=\lg3 .
+$$
+所以 $A,B,J$ 的分母均整除固定的 $2^{\lceil 2C\rceil}$，绝对值至多 $2^{O_C(s)}$。下文把这种有理数也称作有 $O_C(s)$ 位。只用固定次数的乘法或除法，约分后分子、分母仍只有这个位数。
+
+
+把整个时间段切成快捷日长至多 $L=\lfloor c h\rfloor$ 的小段，$c&gt;0$ 足够小，只依赖 $C$。最后一段可以不满。用到下面两个事实。
+
+1. 给小段内的某些命中日作标记，标记由从该日出发的一对 $(A_*,B_*,J_*)$ 组成，$J_*\ne0$，步数至多 $D&#x27;\ll\lg h$。配对终点可在小段外。相同标记的所有起日具有相同的整数 $m_i=m$。因为 (5) 给出 $2^{m_i-m_j}\equiv1\bmod 3^{h-O_C(D&#x27;)}$，而 $|m_i-m_j|\le L+2C$，所以只有指数差 0 可行。
+2. 若小段内同一标记有 $k+1$ 个起日，首尾为 $i,j$，则 $X_i$ 与这些位置的真值比在 $[2^{-2C},2^{2C}]$ 内。置 $F=A/3^l$，对首尾的配对有
+$$
+        F\ge k\,2^{-2C}/3,\qquad
+        2^s/3^l=(X_i+F)/X_j .                                        \tag{6}
+$$
+确实，每个非末位的标记起日在 $F$ 中贡献为实际日长的二幂除以相应三幂再除 3，而前两个因子的比至少为相应真值比。这里 $k$ 是这对端点间同标记起日的计数，不是时间长度。
+
+在同一 $m$ 的各对上，(5) 是关于公共未知量 $u=2^m,z$ 的两元线性同余
+$$
+                             J u-B z\equiv A .
+$$
+在下面各处，若把有限个这样的式子消元后得到一个模 $3^h$ 为零、只有 $O_C(L)$ 位的整数，就可判为精确零。理由是先清掉固定二幂分母，选段长常数 $c$ 使绝对值小于 $3^h$。标记所用短对的 $O_C(D&#x27;)$ 位代价也包含在内。
+
+## 3　任意目标，证明 (2)
+
+删去 $E_h,V_D$ 中的日期。把相邻的剩余命中日按下列规则配对。每个起日有自己的下一次命中，不把配对要求成互不相交。最后一个及下一次命中太远者不作标记。取 $D&#x27;=\lfloor c_0\lg\lg h\rfloor$，$c_0&gt;0$ 足够小，若 $s\le D&#x27;$ 且 $J\ne0$，标上该短对。
+
+若 $J=0$，则 $2^d q_j=3^l q_i$，从而 $d&lt;D$，否则 $2^D\mid q_i$。连续若干个 $J=0$ 的关系可以合并，因为它们恰好表示整数 $2^{m_i}q_i$ 之间的齐次递推。故每串连续零关系所含奇间隔数至多 $(D+2C)/\alpha$。相邻命中日相距超过 $D&#x27;$ 的对独立计，至多 $T/D&#x27;$ 对。于是若标记总数为 $W$，保留下的命中日数至多 $O_C((D+1)(1+W+T/D&#x27;))$。
+
+
+最后不足一段的尾部先整个移去，至多损失 $L$。只须证明每个完整小段有 $O_C(L/\lg\lg h)$ 个标记。每种标记分别估计，种类数为 $2^{O_C(D&#x27;)}$。再取一个中间长度 $D&#x27;&#x27;=\lfloor c_1\lg h\rfloor$，固定 $c_1$ 足够小。
+
+**第一种情形。** 在该小段内，存在两个同标记起日，距离不超过 $D&#x27;&#x27;$ 个快捷日，用这两天作一对，其 $(J,-B)$ 和标记的 $(J_*,-B_*)$ 线性无关。取这两行系数，在有理数上以克拉默法则求解，得到 $\lambda,w$，分子分母均只有 $O_C(D&#x27;&#x27;)$ 位。则对小段内任意两个同标记起日都严格有
+$$
+                             A=J\lambda-Bw.                           \tag{7}
+$$
+事实上三行增广行列式模 $3^h$ 为零，故为零整数。这里没有在模数下除行列式，允许它含 3 的因子。选 $c_1$ 使 $|\lambda|+|w|\le h^{1/3}$。因为已去掉 $E_h,V_D$，有 $X_j\ge2^m\ge h$。对同标记首尾，(5)–(6) 给出
+$$
+    |J|/3^l+|B|/3^l\ll_C 1+F/h .
+$$
+代回 (7) 得 $F\ll_C h^{1/3}(1+F/h)$，所以 $F\ll_C h^{1/3}$。由 (6)，这种标记在整个小段内至多出现 $O_C(h^{1/3})$ 次。
+
+**第二种情形。** 上述两个向量总是线性相关。把小段再切成 $D&#x27;&#x27;$ 长的小窗。在每个小窗内，同标记两端相应的增广行也必成比例，因为 $J_* A-J A_*$ 在清分母后为模 $3^h$ 的零，且只有 $O_C(D&#x27;&#x27;)$ 位。于是 $A=J A_*/J_*$，比例的绝对值至多 $2^{O_C(D&#x27;)}$。对每个小窗按 (6) 做上一步估计，得到至多 $2^{O_C(D&#x27;)}$ 个这种标记。
+
+两类一起求和，每个完整小段的标记数至多
+$$
+          2^{O_C(D&#x27;)}\left(h^{1/3}+1+\frac L{D&#x27;&#x27;}\right)
+                   \ll_C \frac L{\lg\lg h} .
+$$
+最后减小 $c_0$ 使指数因子不超过 $(\lg h)^{1/2}$ 即可。因而 (2) 成立。
+
+## 4　零目标，证明 (3)
+
+改取 $D&#x27;=\lfloor c_2\lg h\rfloor$，$c_2&gt;0$ 足够小。若相邻两个命中相隔不超过 $D&#x27;$，则 $J\ne0$，否则 (5) 要求 $3^h\mid A$，但 $0&lt;A&lt;3^h$。故无须删除 $V_D$，也无需跳过短对。对同一标记记 $\lambda=A_*/J_*$，以 (5) 消去 $2^m$，如上得首尾间 $A=J\lambda$。且 $\lambda\ne2^m$，否则标记短对给 $2^s R_j=3^l R_i$，这不可能，因为奇输入日 $R_i$ 是奇数且 $s\ge1$。
+
+由 (5) 可得
+$$
+              F(1-\lambda 2^{-m})
+                       =\lambda(r_i-2^s3^{-l} r_j).
+$$
+比值 $|\lambda/(1-\lambda 2^{-m})|$ 至多 $2^{O_C(D&#x27;)}$。当 $2^m&gt;2|\lambda|$ 时直接可见，其余情形用 $\lambda$ 的分子分母位长和不等于 $2^m$ 即可。此时不要求 $m$ 大。用真值互异与 (1)，
+$$
+ \frac{2^s}{3^l}=\frac{X_i}{X_j}\prod_{\nu=0}^{l-1}
+                     \left(1+\frac1{3X_{i+\nu}}\right)
+        \le 2^{2C}\exp\left(\tfrac13\sum_{\nu=1}^l\nu^{-1}\right)
+        \ll_C h^{1/3}.
+$$
+故每种标记的出现次数至多 $2^{O_C(D&#x27;)}h^{1/3}$。再乘标记种类，减小 $c_2$ 后每个小段至多 $O_C(h^{2/3})$ 次。其余未标记日损失 $O(1+T/D&#x27;)$，加上最后尾部，得到 (3)。
+
+
+## 5　用于指定的实际读法
+
+**固定重置。** 从同一条真逃逸轨道的某个固定日 $s$ 令 $V_s=1$，此后跟随实际奇偶分支走同一仿射递推。奇输入日取 $m_i=\lfloor\lg(12V_{t_i}+4)\rfloor$。由任意位置访问界，轨道的 $\sum 1/x_t$ 收敛。事实上长 $Y$ 区间至多有 $O(Y^{.931420})$ 个真值，按二倍带求和即可。又有
+$$
+       1/x_s\le V_t/x_t
+          \le 1/x_s+\sum_{u\ge s}\frac1{3x_u}.
+$$
+因而 $s$ 足够晚并固定后，$2^{m_i}&lt; X_i$ 在后面所有足够晚的奇日成立，且 $1\le q_i\ll_s1$。在使用 (2) 时可以只取这些实际位号的子族，$E_h,V_D$ 也只数同一子族，因为证明从头到尾只处理选定的见证。可令 $D$ 为大于 $\lg(\sup q_i)$ 的固定整数，故 $V_D=0$。$m_i&lt;\lg h$ 时 $X_i\ll_s h$，互异性给 $E_h\ll_s h$。代入 (2) 即得 (4)。这也适用于任意预定的正商有界截断，不要求按同一更新式生成。若早期重置使商可以为 0，则本项不自动适用，(3) 仍然成立。
+
+**移动层。** 取 $\kappa=\kappa_N\to\infty$，$\kappa\le d\lg N$，其中 $d&lt;1/.931420$ 固定。本项可同时试遍 (1) 中所有位号。将 $h$ 换为 $\min(h,\lfloor N^\epsilon\rfloor)$，取 $\epsilon&gt;0$ 充分小。$E_h$ 中的 $X_i\ll_C h2^\kappa$，由同一访问界得 $E_h=o(N)$。
+
+固定 $D$。令 $n_i=\lfloor\lg X_i\rfloor$。若 $2^D\mid q_i$，对 $j=n_i-m_i=\kappa+O_C(1)$ 必有
+$$
+            \big\{2^{j-D} 2^{\{\lg X_i\}}\big\}&lt;2^{-D} .
+$$
+由真轨移动数字估计 (B)，左侧对每个候选 $j$ 在整段奇日上渐近均匀。故 $\limsup V_D/N\ll_C2^{-D}$。在 (2) 中先令 $N$ 增长，再令 $D$ 增长，得 (4)。商余数同时依实际数据选择也不改变这个证明。对于自然行先删去使 (1) 失效的少量日期即可，适用前史见跨层稿 §2。
+
+**经验极限。** 若某个弱极限在 $z\in\mathbb Z_3$ 有正原子，固定每层三进圆柱的频率沿这条子列均趋于相应概率，故可再选逐渐提高精度的子列，使同一圆柱一直有固定正比例。这违反 (4)。反过来，若 (4) 失败，利用紧性同时取经验律和命中目标的子列极限，任意固定深度的极限圆柱均有同一正下界，故会产生原子。于是本稿所说的无原子与所有增长精度下的最大单类频率趋零等价。
+
+若只关心零类，任意满足 (1) 的行都由 (3) 给出。特别是取 $\kappa=0,m_i=\lfloor\lg X_i\rfloor+1$ 时，$q_i=0$ 而 $R_i=X_i$。这一读法不能从本文推得对任意目标的无原子结论。</p>
+<h2>Limitations</h2><p class="plain">阶段推导，待独立复核。q_i=0计入例外，一般目标无原子并不覆盖始终取整个真值的截断。零类界无需这些例外；无原子不意味着 Haar 均匀或固定模数时间熵率正。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-orbit-visit-and-full-residue-concentration/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-orbit-visit-and-full-residue-concentration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:20:02Z">2026-12-28T10:20:02Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>970ec992ef728b6f9363a84cdabdb57de645b44f175603928ef289752863e815</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
