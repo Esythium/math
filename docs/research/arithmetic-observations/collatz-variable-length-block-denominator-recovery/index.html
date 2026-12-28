@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Determinant descent and complete denominator recovery for variable-length substitutions · Esythium</title>
+<meta name="description" content="Current 在本原正时钟二元圈中，正反向块矩阵和可读掩码给出任意层替换的素幂整除下降；图判据和自由群本原性适用于三、四种间距。对 $X&#x27;=YX^m,Y&#x27;=YX^{m+d}$ 的任意层替换，次数差为 1 的层无损，其余每层只需再读取一个明确日偏移。初始两间距且顶层有一种块单次出现时，总和、短间距偏移及这些额外偏移恰恢复全部 $Q$，…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-variable-length-block-denominator-recovery/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Determinant descent and complete denominator recovery for variable-length substitutions</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:16:21Z">2026-12-28T01:16:21Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在本原正时钟二元圈中，正反向块矩阵和可读掩码给出任意层替换的素幂整除下降；图判据和自由群本原性适用于三、四种间距。对 $X&#x27;=YX^m,Y&#x27;=YX^{m+d}$ 的任意层替换，次数差为 1 的层无损，其余每层只需再读取一个明确日偏移。初始两间距且顶层有一种块单次出现时，总和、短间距偏移及这些额外偏移恰恢复全部 $Q$，即 $Q_1=Q$，不要求整和或次数差上界。一般初始两块保留底层子式因子 $G$。另给出变长族不能整和的条件，包括允许末次次数差任意大及窗口重量偏差无界的例子。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日圈 $s$，长 $A$、重 $K&gt;0$、$D=2^A-3^K&gt;0$。有理日轨道满足 $2y_{i+1}=3^{s_i}y_i+s_i$，共同最简分母 $Q$，反序分母 $Q^*$，总和分母 $Q_0$，偏移 $t$ 的单标签和分母 $d_t$。置 $L=\operatorname{lcm}(Q_0,d_1,d_2), g=Q/L, Q_1=\operatorname{lcm}(Q_0,d_0,\ldots,d_{A-1}),q=Q/Q_1$，前缀权 $P_i=2^{-i}3^{\sum_{j&lt;i}s_j}$，$H=\sum_{s_i=1}P_i$，$H_t=\sum_{s_i=s_{i+t}=1}P_i$。所有模数与 6 互素，整除在 $\mathbb Z[1/6]$ 内理解。 具体变长替换、交换块名、顶层单次出现以及整和所需收缩条件见各命题。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　从三位分组取两个奇位掩码
+
+设 $s$ 长 $A$，重 $K&gt;0$，$D=2^A-3^K&gt;0$，$2y_{i+1}=3^{s_i}y_i+s_i$。各日最简分母为 $Q$，逆序字的为 $Q^*$。总和分母为 $Q_0$，偏移 $t$ 的读数 $\sum_i y_i s_{i+t}$ 的分母为 $d_t$。考察
+$$
+ L=\operatorname{lcm}(Q_0,d_1,d_2),\qquad g=Q/L .
+$$
+$p\mid g$ 表示两次读数和总和合起来仍少读了至少一层 $p$。这一定义含整素幂层次，不要求 $Q$ 无平方因子。
+
+在环 $\mathcal R=\mathbb Z[1/6]$ 内写
+$$
+ P_i=2^{-i}3^{\sum_{0\le j&lt;i}s_j},\qquad
+ H=\sum_{s_i=1}P_i,\qquad H_t=\sum_{s_i=s_{i+t}=1}P_i.
+$$
+分母 $D,Q,Q^*$ 都与 6 互素。文中对 $\mathcal R$ 元素取模或谈整除均依此解释。与 $D$ 取最大公约数时可先清除 2、3 分母。
+
+**投影等式。**
+$$
+ (D,H)=D/Q^*,\qquad
+ g=(Q,H,H_1,H_2).                                                    \tag{1}
+$$
+第一式来自反字整截距 $F_{s^*}=2^{A-1}H$。第二式中 $Qy_i\equiv P_i Qy_0\bmod Q$，$Qy_0$ 是单位。置 $B_t=\sum_i P_i s_{i+t}$。在模 $Q$ 下 $P_A=1$，$2P_{i+1}=P_i+2s_iP_i$，故 $\sum_i P_i=2H$，$B_0=H$，$2B_{t-1}=B_t+2H_t$。这就证明了 (1)。
+
+设奇位依次为 $u_i$，间距为 $\ell_i=u_{i+1}-u_i$，跨圈时加 $A$。以 $P_{u_i}$ 为权，$H_1,H_2$ 分别读
+$$
+ \mathbf1_{\ell_i=1},\qquad
+ \mathbf1_{\ell_i=2}+\mathbf1_{\ell_i=\ell_{i+1}=1}.                  \tag{2}
+$$
+也可以用三位表。若 $Z(w)=\sum_{i:s[i,i+3)=w}P_i$，则 (1) 等价于模 $g$ 有
+$$
+ Z(abc)=(-1)^{a+b+c}3^{1-a}z,\qquad z=Z(101).
+$$
+这是前三位偏移研究 §4 的表，去掉了共同单位 $Qy_0$。特别地，缺任一三位因子时每个格都单独消失。下文有些论证直接使用 (2)，不需要缺因子。
+
+总和为整数等价于 $Q\mid H$，也即 $QQ^*\mid D$。只在此假设下置
+$$
+ \eta=D/(QQ^*)\in\mathbb Z_{&gt;0}.
+$$
+$\eta$ 不能默认等于 1。例如已有 24 位整和样本 $Q=259,Q^*=12545$ 有 $\eta=5$。
+
+## 2　把正向、反向及两个偏移放在同一组二阶子式里
+
+### 2.1　拼接记账
+
+给任一日块 $X$ 置 $R_X=3^{|X|_1}/2^{|X|}$。块内前缀权从 1 另起，块内奇位权和记为 $p_X$。故
+$$
+ R_{XY}=R_X R_Y,\qquad p_{XY}=p_X+R_Xp_Y .
+$$
+用两个固定块 $X,Y$ 拼出整字。把每次出现的块首在整字中的权 $P_i$，分别按两种块求和，所得列向量为 $h=(h_X,h_Y)^{\mathsf T}$。有
+$$
+ e h=1-3^K/2^A,\qquad p h=H,\qquad
+ e=(1-R_X,1-R_Y),\quad p=(p_X,p_Y).                                 \tag{3}
+$$
+第一式是望远镜相消。若 $X,Y$ 都以相同的两位开头，块内每个奇位的后两位可由本块及这个固定开头确定。令 $p_t$ 为在块内按 (2) 读出的两个分量，就有 $p_t h=H_t$。真正需要的只是每次出现同一块时，所选掩码在块内的取值相同。满足这一条件的掩码都可用，只有一项满足就只取那一行。特别可以从三位表任取与系数列 $\kappa(abc)=(-1)^{a+b+c}3^{1-a}$ 正交的整数线性组合，也可以在缺因子时取单格。
+
+记
+$$
+ C=\det\binom e p,\qquad
+ G=\gcd\{\text{所用行 } e,p,p_1,p_2,\ldots\text{ 的全部二阶子式}\}.
+$$
+只在与 6 互素的素数处理解 $G$，也可将它直接与 $D$ 取最大公约数。逆向取两个反字 $X^*,Y^*$，所得 $C$ 记为 $C^*$。逆向不需任何偏移假设。
+
+### 2.2　任意多次替换
+
+新的两个大块 $X&#x27;,Y&#x27;$ 是 $X,Y$ 拼成的。对每个大块把其中各个小块块首的权分别按 $X,Y$ 求和，得到一个二分量列。两个列构成矩阵 $M$。若整字又用这两个大块拼成，则
+$$
+ h=Mh&#x27;,\qquad e&#x27;=eM,\quad p&#x27;=pM .
+$$
+可重复任意有限次，可交换两个名字。取 $B$ 为各次 $\det M$ 的乘积，$B^*$ 为对反字作同样处理所得的乘积。反字每一步的拼接顺序要倒过来。最上层两个块的块首权和记为 $h_X^{\rm top},h_Y^{\rm top}$，置
+$$
+ J_{\rm top}=(D,h_X^{\rm top},h_Y^{\rm top}),\qquad
+ J_{\rm top}^*=(D,(h_X^{\rm top})^*,(h_Y^{\rm top})^*).
+$$
+最后两项指逆向最上层的权和。若顶层某种块只出现一次，则 $J_{\rm top}=J_{\rm top}^*=1$。更一般地，只需两个权和没有共同的 $D$ 因子。
+
+**定理 1。** 对所有上述拼接，均有
+$$
+ D/Q^*\mid C B J_{\rm top},\qquad D/Q\mid C^*B^*J_{\rm top}^*,\qquad
+ g\mid G B J_{\rm top} .                                                      \tag{4}
+$$
+若 $Q_0=1$，则前两个左端分别为 $\eta Q,\eta Q^*$，特别有
+$$
+ \eta D\mid CC^*BB^*J_{\rm top} J_{\rm top}^*,\qquad
+ D\mid L G C^* BB^* J_{\rm top} J_{\rm top}^*.                                      \tag{5}
+$$
+第一条是整和门槛。第二条给前两个偏移已经读出的分母 $L$ 设门槛。完全失察时必须能令 $L=1$，这时可以用 $G$ 取代正向的 $C$。也可以直接用 (4) 逐素数排除。
+
+**证明。** 在模 $D/Q^*$ 下，(3) 两行作用于 $h$ 都为零。写 $h=M_{\rm tot}h^{\rm top}$，左乘二阶伴随矩阵可知 $C B$ 乘两个顶层权和都消失。这给第一项。反向给第二项。模 $g$ 下所用的每一行与 $h$ 配对都为零，所以可对每对行使用同一证明，再取最大公约数。取顶层权和的最大公约数时包含 $D$，因为左端都整除 $D$。最后分别相乘，或用 $Q=Lg$，即得 (5)。证明没有除掉 $1-R_X$，在其为零因子的素幂上仍成立。$\square$
+
+这还给出一条不用猜测漏素数的检查。若 $Q_0=1$，取 $J=GC^*BB^*J_{\rm top}J_{\rm top}^*$，则
+$$
+ \frac{D}{(D,J)}\mid L .
+$$
+当两次读数都整数时，右端等于 1。若 $Q_0=1$ 但有部分漏读，右端可以大得多。
+
+### 2.3　一般字的图判据与三、四种间距
+
+把两个块放宽为一个有向图上的有限条边。沿一条闭路依次把边上的非空日块拼起来，只保留实际经过的边。每条边 $e$ 有固定倍率 $R_e$，块首权和为 $h_e$。每读一个掩码，要求该掩码的块内读数只由边决定。允许取边记录需要的后续位。对每个顶点 $v$，引入一行
+$$
+ I_v(e)=\mathbf1_{\operatorname{tail}(e)=v}
+                      -R_e\mathbf1_{\operatorname{head}(e)=v}.
+$$
+它乘列向量 $h$ 后为零模 $D$，因为在该顶点出发的权正好等于到达的权，跨圈只相差因子 $3^K/2^A\equiv1$。把这些行、奇位权和行、可读的两个偏移行堆成矩阵。设有 $r$ 条边，$G_r$ 为所有 $r$ 阶子式的公因数，取最大公约数。若全部为零或行数不够，记 $G_r=0$。同一伴随矩阵论证给出
+$$
+ g\mid G_r\, (D,(h_e)_e).                                              \tag{6a}
+$$
+这提供了一种只用局部数据的筛法。例如把连续 $k$ 个间距作顶点，实际出现的 $k+1$ 个间距作边，每次只输出首个间距对应的日块。$k\ge1$ 时 (2) 由边决定。若长 $j$ 间距因子数记为 $p(j)$，则 $p(k+1)-p(k)\le3$ 时行数已经足够，仍需实际核对秩与子式。任一边只出现一次便有 $(D,(h_e)_e)=1$。
+
+**没有唯一边时的充分条件。** 以边作为自由群的字母。若闭路的边字是自由群的一组基中的一个元素，则 $(D,(h_e)_e)=1$。这是自由群意义的本原，严格强于不能写成真幂。证明可直接在 $\mathcal R$ 上完成。把字的前缀权列向量延伸到带逆字母的词，
+$$
+ h(UV)=h(U)+R_Uh(V),\qquad h(U^{-1})=-R_U^{-1}h(U).
+$$
+单字母的向量是对应的标准基向量。相邻逆字母消去时两项相消，定义良好。任何换基 $\phi$ 的矩阵以各新基字的 $h$ 为列。对逆换基计算同一矩阵时，给每个字母改用其新基字的倍率。拼接公式说明两矩阵相乘等于单位阵，故每一列的分量生成单位理想。特别是由一个字母出发，反复作置换，或只把某个字母 $x$ 改写为 $U x V$ 而 $U,V$ 只用其余字母，所得字都满足此条件。这里无需对所有自由群元素作识别。
+
+还可先取无向生成树，只检查删去树边后留下的有向边字。以起点为根，令 $T_v$ 是树上至 $v$ 的路径，逆行用逆字母。把各非树边 $e$ 换为 $T_{\rm tail} e T_{\rm head}^{-1}$，树边不变，这是一次可逆换基。沿闭路相乘时这些树上路径逐项相消，树边自身对应的闭路是单位元。故若删树边后的字为非树字母自由群的一组基中的一个元素，则原边字也是。任一边只出现一次的初等检验则不必经过这一步。
+
+**具体子类。** 只用一个顶点，一种间距一个环边。假定间距字在上述自由群意义下本原，则：
+
+* 间距集合为 $\{1,a,b\}$，其中 $1&lt;a&lt;b$ 时，$g\mid 2^{b-a}-1$。只用第一个偏移就成立。
+* 间距集合为 $\{2,a,b\}$，其中 $2&lt;a&lt;b$ 时，同一界成立。此处需第二个偏移。
+* 间距集合为 $\{1,2,a,b\}$，其中 $2&lt;a&lt;b$，并且没有两个连续的间距 1 时，仍有 $g\mid 2^{b-a}-1$，这次两个偏移均可使用。
+
+事实上，(2) 先分别读出前面一种或两种间距的权和，剩下两种由 $p=(1,1)$ 和 $e=(1-3/2^a,1-3/2^b)$ 区分，二阶行列式与 $2^{b-a}-1$ 只差单位。三类中只要 $b-a\le2$ 就有 $g=1$。例如任意只由间距 $1,2,3$ 组成、在三字母自由群中本原的间距字，都能由总和与偏移 1 读足全部分母。
+
+第四种情形允许连续的间距 1。若每个这样的极大段均由 $t$ 个间距 1 构成，先将这整段合成一个字母。若合并后的四字母间距字在自由群中本原，则
+$$
+ g\mid (3^t-2^t)(2^{b-a}-1).                                          \tag{6b}
+$$
+确实，第一个偏移只在合并字母上有系数 $[t]_{3/2}=2^{1-t}(3^t-2^t)$，第二个偏移在该字母上有系数 $[t-1]_{3/2}$、在间距 2 上有系数 1。余下的二阶子式不变。$t=2$ 且 $b-a\le2$ 时，唯一还可能漏的是一层 5，若 $5\nmid D$ 则也排除。
+
+
+## 3　逐层替换何时完全不损失信息
+
+以 $X_0,Y_0$ 为起点。每次允许先交换两个块名，再取
+$$
+ X_{j+1}=Y_j X_j^{m_j},\qquad Y_{j+1}=Y_j X_j^{m_j+d_j&#x27;},
+ \qquad m_j\ge0,\quad d_j&#x27;\ge1.                                      \tag{6}
+$$
+这里 $d_j&#x27;$ 是次数之差，与偏移分母 $d_t$ 无关。设 $U_j=2^{|X_j|}, V_j=3^{|X_j|_1}$，令
+$$
+ W_j=\sum_{a=0}^{d_j&#x27;-1} U_j^{d_j&#x27;-1-a}V_j^a,\qquad
+ W=\prod_{j=0}^{h-1} W_j .
+$$
+经过 $h$ 次后，令整字是顶层两块的任意拼接，其中一种恰好出现一次。循环旋转无关。若顶层两种均不止一次，下述各界保留 (4) 的 $J_{\rm top},J_{\rm top}^*$ 即可。
+
+设 $[n]_r=1+r+\dots+r^{n-1}$，$[0]_r=0$。正向矩阵为
+$$
+ M_j=\begin{pmatrix} R_{Y_j}[m_j]_{R_{X_j}}&amp;
+ R_{Y_j}[m_j+d_j&#x27;]_{R_{X_j}}\\ 1&amp;1\end{pmatrix}.
+$$
+其行列式为 $-R_{Y_j}R_{X_j}^{m_j}[d_j&#x27;]_{R_{X_j}}$。反向两列是 $([n]_{R_{X_j}},R_{X_j}^n)^{\mathsf T}$，行列式为 $-R_{X_j}^{m_j}[d_j&#x27;]_{R_{X_j}}$。因此 $B,B^*$ 各自只与 $W$ 差 $\mathcal R$ 中的单位。特别是 $d_j&#x27;=1$ 时这一层对正反两个方向都**没有任何代价**。即便 $R_{X_j}=1\bmod p$，也无须增加因子 $1-R_{X_j}$。
+
+### 3.1　奇位间距恰有两种
+
+取 $X_0=10^{a-1},Y_0=10^{b-1}$，其中 $1\le a&lt;b$。它们表示两个相邻奇位之间的两种间距，记 $\lambda=2^{b-a}-1$。正向 $p=(1,1)$，反向 $p^*=(2^{1-a},2^{1-b})$，所以 $C,C^*$ 都与 $\lambda$ 只差单位。
+
+**定理 2。** 在 (6) 的顶层单次出现条件下，
+$$
+ Q_0=1\ \Longrightarrow\
+ \eta Q\mid\lambda W,\qquad \eta Q^*\mid\lambda W,\qquad
+ \eta D\mid(\lambda W)^2 .                                            \tag{7}
+$$
+还有不要求整和的两条结论：
+$$
+ \begin{array}{ll}
+ a=1\ \text{或}\ 2 &amp;\Longrightarrow g\mid W,\\ [2mm]
+ a=1,\ h\ge1,\ m_0=0 &amp;\Longrightarrow
+                  g\mid \displaystyle\prod_{j=1}^{h-1} W_j .
+ \end{array}                                                         \tag{8}
+$$
+特别地，后一类中初次的 $d_0&#x27;$ 可以任意大。只要以后每次 $d_j&#x27;=1$，所有素数的所有层次都能由总和和这两个偏移共同读出。第一层也可在两种间距交换后作 (6)。
+
+**证明。** (7) 是 (4)、(5)。若 $a=1$，则 (2) 中第一项直接读出间距 1 的权和。若 $a=2$，没有间距 1，第二项直接读出间距 2 的权和。因此两种间距的权和在模 $g$ 下都为零，作用在 $h$ 上的两行可以取单位阵。这给出 (8) 第一项。
+
+为证第二项，用 $E_{uv}$ 表示相邻间距为 $u,v$ 的起点权和，其中 $u,v\in\{1,b\}$。由 (2)，
+$$
+ H_2=E_{11}+\mathbf1_{b=2} h_b .
+$$
+所以 $E_{11}=0\bmod g$。间距 1 的权和为零给 $E_{1b}=0$。又
+$$
+ h_b=R_{1} E_{1b}+R_b E_{bb}\pmod g,\qquad R_\ell=3/2^\ell,
+$$
+得 $E_{bb}=E_{b1}=0$。当 $m_0=0$ 时，一级块分别为 $Y_0$ 与 $Y_0 X_0^{d_0&#x27;}$，它们的块首恰好由 $Y_0Y_0$ 和 $Y_0X_0$ 两种相邻对区分。故一级块的两类权和也各自为零。直接从一级开始取后续替换矩阵的行列式即可。$\square$
+
+这一步实际用了第二个偏移。若只知 $H_1=0$，则 $E_{11}$ 未必为零。反过来，当 $a=2$ 时第一个偏移在奇位上恒空，第二个偏移承担全部区分工作。若 $a\ge3$，两掩码都恒空，故 $Q_0=1$ 自动推出 $g=Q$。第 4、5 节直接检查这一类的整和假设。
+
+### 3.2　任意尾块及三个局部图样
+
+初始两个日块甚至可以包含任意多种间距。下面将一列正整数理解为各块 $10^{\ell-1}$ 的拼接。取
+$$
+ X_0=(3),\qquad
+ Y_0=(3,1,1,3,2,3,\ell_1,\ldots,\ell_r),\qquad
+ r\ge0,\quad \ell_i\ge3 .
+$$
+两种块开头相同。$X_0$ 的 $(p,p_1,p_2)$ 三个分量为 $(1,0,0)$。$Y_0$ 中 $H_1$ 读出的两处相距一天，$H_2$ 读出的两处相距五天且跨过三个奇位。因此
+$$
+ p_{1,Y_0}=\frac38\left(1+\frac32\right),\qquad
+ p_{2,Y_0}=\frac38\left(1+\frac{27}{32}\right).
+$$
+两项分别与 5 和 59 只差单位，互素。取 $p,p_1$ 和 $p,p_2$ 的两个子式，得 $G=1$。在此两块上作任意多次 (6)，只要 $d_j&#x27;=1$，顶层一种块恰出现一次，便有 $g=1$。尾部间距的种类、个数、大小和顺序均未限制。若某个 $\ell_i\ge4$，八种三位串都出现。取两个或更多 $Y_0$，每种三位串又可多次出现，故没有利用缺串及唯一串的条件。
+
+## 4　整和本身不可能的变长块族
+
+**定理 3。** 在定理 2 的拼接中，若
+$$
+ 2\le a&lt;b\le3a,\qquad
+ \text{每一层都满足 } d_j&#x27;=1\quad\text{或}\quad d_j&#x27;\le 2m_j ,
+$$
+则 $Q_0&gt;1$。此处两类顶层块都须出现，其中一类恰出现一次。没有对替换层数、总日数、间距游程数或窗口重量偏差设上界。
+
+**证明。** 用 $\mathcal D(Z)=2^{|Z|}-3^{|Z|_1}$。先有
+$$
+ \mathcal D(X_0Y_0)=2^{a+b}-9&gt;(2^{b-a}-1)^2 .
+$$
+当 $b=3a$，差为 $2^{2a+1}-10&gt;0$。当 $b&lt;3a$，$2^{a+b}\ge 2\cdot 2^{2(b-a)}$，也可直接比较，$b-a=1$ 时用 $a+b\ge5$。
+
+各块的 $R$ 均在 $(0,3/4]$ 内。按 (6) 作一步，置 $u=|X_j|,v=|Y_j|,m=m_j,d=d_j&#x27;$，则
+$$
+ \frac{\mathcal D(X_{j+1}Y_{j+1})}{\mathcal D(X_jY_j)}
+ =2^{v+(2m+d-1)u}
+   \frac{1-R_{Y_j}^2 R_{X_j}^{2m+d}}{1-R_{Y_j}R_{X_j}}
+ &gt;2^{v+(2m+d-1)u}.
+$$
+$d=1$ 时 $W_j=1$。若 $d\le2m$，则
+$$
+ W_j^2=2^{2(d-1)u}[d]_{R_{X_j}}^2
+ &lt;2^{2(d-1)u+4}\le 2^{v+(2m+d-1)u},
+$$
+因为 $u+v\ge4$。故 $\mathcal D(X_hY_h)&gt;(\lambda W)^2$。多拼任何收缩块只会增加 $\mathcal D$，所以 $D&gt;(\lambda W)^2$，与 (7) 冲突。$\square$
+
+**窗口偏差确实可以无界。** 取 $X_0=10,Y_0=100$，每层 $m_j=4,d_j&#x27;=8$，顶层为 $X_hY_h$。块长与重量的两列组成的行列式绝对值从 1 变成 $8^h$，因替换计数矩阵为
+$$
+ \begin{pmatrix}4&amp;12\\ 1&amp;1\end{pmatrix}.
+$$
+全长 $A_h=O(((5+\sqrt{57})/2)^h)$。在长 $|X_h|$ 的窗口中，$X_h$ 自身的重量与全部这类窗口的平均重量相差 $8^h/A_h$，趋向无穷。整字本原也可直接验证。最顶层的两个符号各一次，本原。每次向下展开，$Y_j$ 恰标出所有块首，任意周期平移必须保持块首及下一块首距离，因而在上层诱导同一符号周期。最后每天的 1 唯一标出间距的起点。这证明本例不依赖小窗口偏差。把初始间距换成 $3,4$ 时同样成立，此时两个奇位掩码均恒空。
+
+### 后一层的次数差可以任意大
+
+还有另一条不依赖末次 $d$ 上界的排除法。设初始间距均至少为 2，准备作最后一次 (6) 时，所用两个块为 $X,Y$。将此前的 $\lambda\prod W_j$ 除去所有 2、3 因子，记所得正整数为 $L_{\rm pre}$。若
+$$
+ L_{\rm pre}^2\le \mathcal D(X),                                       \tag{18}
+$$
+则任取最后的 $m\ge0,d\ge1$，任取顶层两种块的拼接，只要两种都出现且有一种恰好一次，仍有 $Q_0&gt;1$。这里没有要求 $b\le3a$。特别地，若初始两个间距相差 1 或 2，此前每次 $d_j&#x27;=1$，则 (18) 自动成立。
+
+证明中令 $c$ 为顶层块总数，$e$ 为较长块的出现次数。只计算总长和总重时，整字可以分成
+$$
+ M=(YX^m)^c,\qquad T=X^{de}.
+$$
+令 $W$ 仅表示最后一次替换的等比和。它整除 $\mathcal D(X^d)$，故
+$$
+ W\mid\mathcal D(T)/\mathcal D(X),\qquad
+ (D,W)\mid\mathcal D(M).
+$$
+第二项是因为模 $(D,W)$ 时 $R_T=R_M R_T=1$。这两块都收缩，故
+$$
+ (D,W^2)\le(D,W)^2\le
+ \frac{\mathcal D(M)\mathcal D(T)}{\mathcal D(X)}
+ &lt;\frac{D}{\mathcal D(X)}.
+$$
+最后一步是 $(1-R_M)(1-R_T)&lt;1-R_M R_T$。若整和，由 (7) 须 $D\mid L_{\rm pre}^2 W^2$，与 (18) 矛盾。$\square$
+
+
+
+### A1　投影与块矩阵
+
+* (1) 可直接用 \(Qy_i\equiv P_i Qy_0\pmod Q\) 检验，公共乘子为单位。模 \(Q\) 有 \(\sum P_i=2H\)，\(B_1=2H-2H_1\)，\(B_2=2B_1-2H_2\)。故最大公因数保留每一层素幂。反序截距是 \(2^{A-1}H\)。于是整和当且仅当 \(QQ^*\mid D\)。三位表同 前三位偏移研究 的左右扩展公式一致。跨周期也可按重复字取值。
+* 各行作用于块首向量的条件相当重要，尤其是偏移跨块时。共同两位开头充分。若按边记录上下文，则需每次经过同一边时所取块内读数相同。文中有此限定。取 \(e,p\) 或任意两个可用行先乘总替换矩阵，再乘伴随矩阵，所得标量为对应子式乘 \(B\)。逐素数取顶层两分量和 \(D\) 的最小赋值即得 (4)。不要求任一矩阵可逆。反向是反块、反顺序同时取。
+* (5) 第一项确用整和。**第二项及 \(D/(D,J)\mid L\) 实际无须整和**，直接将 \(g\mid GBJ_{\rm top}\) 和 \(D/Q\mid C^*B^*J_{\rm top}^*\) 相乘，再乘 \(L=Q/g\) 即可。第 7 节宜将两项区分。若去掉整和假设，只有在连总和也为整数时才可从两次读数为整数推出 \(L=1\)。
+* 图的顶点行在模 \(D\) 下正好守恒，含自环情形。取全部满列阶子式得 (6a)。自由群部分的逆换基须用新倍率计算，原文已明确。删树边判据也成立。将闭路每条边换成根至其尾、该边本身、头至根的串接，树边所得词自由约化为空，整个乘积还原闭路。非树边的对应替换固定树字母且可逆。三种小字母表的前一或两列分别由 (2) 单独读出，剩余行列式的非单位因子为 \(2^{b-a}-1\)。合并等长 1 段后第二偏移有段内贡献 \([t-1]_{3/2}\)，首偏移主元 \([t]_{3/2}\) 给 (6b)。
+
+### A2　变长替换
+
+* 正向两列相减后行列式为 \(-R_Y R_X^m[d]_{R_X}\)。反向行列式为 \(R_X^{m+d}[m]_{R_X}-R_X^m[m+d]_{R_X}=-R_X^m[d]_{R_X}\)。两者与 \(W_j\) 相伴。交换字母只带来符号或基的交换。间距基 \(p^*=(2^{1-a},2^{1-b})\) 与 \(e\) 配对后交叉的 \(3\) 项抵消。故正反的 \(C\) 去单位后均取 \(\lambda\)，(7) 成立。
+* (8) 的首层免除确实只需相邻对。已知 \(h_1,h_b,E_{11}\) 均消失，按行和与加权列和立即得四格均消失。即便首层交换 \(X,Y\)，两个一级块首仍由交换后的 \(YY,YX\) 区分。若 \(m_0&gt;0\)，这一证明不再直接适用。
+* §3.2 的两处第二偏移起点相差五日，跨三个奇位，给出的 \(5,59\) 互素。八个三位串出现这一句须理解为整字实际含 \(Y_0\) 且尾部有某个 \(\ell_i\ge4\)。若允许顶层只用一种块一次，须明说这个存在条件。
+* 定理 3 初始比较在 \(b=3a\) 的差确为 \(2^{2a+1}-10\)。当 \(b-a\ge2,\ b&lt;3a\) 时令 \(x=2^{b-a}\ge4\)，差至少 \(x^2+2x-10&gt;0\)，其余直接检查。一步增长的二进指数比 \(2(d-1)u+4\) 多 \(v+(2m-d+1)u-4\ge0\)，而几何和严格小于 4。收缩保证实际增长严格。窗口例的特征值为 \((5\pm\sqrt{57})/2\)，主值小于 8。各层 \(Y\) 标记块首，周期向上诱导，故本原性论证通过。
+* 任意末次 \(d\) 的论证只重排总长和总重。\(W\mid\mathcal D(T)/\mathcal D(X)\) 由整数幂差分解成立。置 \(\rho=(D,W)\)，则 \(\rho\mid\mathcal D(M)\)，且 \((D,W^2)\le \rho^2\)。收缩给 \(\mathcal D(M)\mathcal D(T)&lt;D\)，故 (18) 足以排除整和。下文 B1–B3 对完全漏检有更广结论，不代替这里更强的排除整和。
+
+
+## B　独立提升一　任意次数差的替换只需少数额外偏移
+
+### B1　从日偏移准确分离两个块首
+
+给定一圈拼接，由两个非空二进制日块 \(X,Y\) 构成，要求 \(XY\ne YX\)。以 \(Z(w)\) 记块字中从块因子 \(w\) 开始的各块首前缀权 \(P_i\) 之和。\(w\) 可跨圈，\(\tau(w)\) 是其总日数。以下在任一约数 \(r\mid Q\) 下计算，\(r=1\) 时结论平凡。由左右延伸分别有
+\[
+ Z(w)=\sum_{E=X,Y}Z(wE)=\sum_{C=X,Y}R_C Z(Cw).
+ \tag{B1}
+\]
+设已知 \(Z(X)=Z(Y)=0\bmod r\)。令 \(p,l\) 分别为日串 \(XY,YX\) 的最长公共前缀、后缀长度，则有形式幂级数恒等式
+\[
+ \sum_{t\ge0} H_t z^t =
+ z^{p+l+1} U(z)
+ \sum_{v\in\{X,Y\}^*} Z(YvY) z^{\tau(v)}
+ \pmod r,\qquad U(0)\text{ 为单位}.
+ \tag{B2}
+\]
+右侧包括空中串。左侧把日字周期延拓，\(H_t=\sum_{s_i=s_{i+t}=1}P_i\)。这一步的关键是普通日偏移对变长块的所有跨界贡献可同时处理。
+
+**证明。** 在每个块内从头计算 \(P_i^C=2^{-i}3^{\sum_{0\le j&lt;i}C_j}\)，定义
+\[
+ A_C(z)=\sum_{i&lt;|C|}P_i^C C_i z^{|C|-i},\qquad
+ B_C(z)=\sum_{i&lt;|C|}C_i z^i
+\]
+（块内下标从 0 开始，\(B_C\) 与日读数 \(B_t\) 由下标区分）。两个奇位落在同一块同一次出现内的全部贡献都含 \(Z(C)\)，故消失。其余贡献按左端块 \(C\)、中间完整块串 \(v\)、右端块 \(E\) 唯一分组为
+\[
+ \sum_{C,v,E}Z(CvE)A_C(z)z^{\tau(v)}B_E(z).
+ \tag{B3}
+\]
+各次系数是有限和。把 \(B_E\) 替换为
+\[
+ B&#x27;_E=B_E+(z^{|E|}-1)\frac{B_X}{1-z^{|X|}} .
+\]
+由 (B1) 右扩展，
+\(\sum_{v,E} Z(CvE) z^{\tau(v)}(z^{|E|}-1)=-Z(C)=0\)，故 (B3) 不变。再把 \(A_C\) 替换为
+\[
+ A&#x27;_C=A_C+(z^{|C|}-R_C)\frac{A_X}{R_X-z^{|X|}} .
+\]
+同理由左扩展，
+\(\sum_{C,v}Z(CvE)z^{\tau(v)}(z^{|C|}-R_C)=-Z(E)=0\)。分母常项均为单位。此时 \(A&#x27;_X=B&#x27;_X=0\)，且
+\[
+ A&#x27;_Y=\frac{A_{XY}-A_{YX}}{R_X-z^{|X|}},\qquad
+ B&#x27;_Y=\frac{B_{YX}-B_{XY}}{1-z^{|X|}} .
+\]
+后式分子的最低非零项次数为 \(p\)，系数为 \(\pm1\)。前式因两串总倍率相同，其共同后缀上每个位置的前缀权也相同。由右看首个不同位恰一边为 1，产生次数 \(l+1\) 的单位系数。故 \(A&#x27;_Y B&#x27;_Y=z^{p+l+1}U(z)\)，得到 (B2)。整个论证对合数模及素幂模都成立。 \(\square\)
+
+### B2　一层只需再读一天
+
+现设一级块为 \(X&#x27;=YX^m,\ Y&#x27;=YX^{m+d}\)，\(m\ge0,\ d\ge1\)。取
+\[
+ t=p+l+1+m|X|.
+ \tag{B4}
+\]
+任意两次 \(Y\) 间至少有 \(m\) 个 \(X\)。所以 (B2) 右侧的中串和在日数低于 \(m|X|\) 时为零，恰等于该日数时仅 \(v=X^m\) 可能贡献。即使 \(m=0\)，该项也正是间隔为零的相邻 \(Y\) 对。故
+\[
+ H_0=\cdots=H_{t-1}=0,\qquad
+ H_t=U(0)Z(YX^mY)=U(0)Z_{\rm new}(X&#x27;)\pmod r .
+\]
+此前 \(B_0=H_0=0\)，由原文递推 \(2B_{j-1}=B_j+2H_j\) 知 \(B_t=-2H_t\)。因此**只要 \(B_t=0\) 就可推出两种新块的块首权和均为零**，另一种用 \(Z_{\rm new}(X&#x27;)+Z_{\rm new}(Y&#x27;)=Z(Y)\)。若 \(d=1\)，原文的替换行列式已是单位，不必加偏移。若 (B4) 跨圈可按 \(A\) 取余。
+
+### B3　结论与读数个数
+
+在原文 (6) 的任意层数替换中，每层按交换后的当前两日块算 \(p_j,l_j\)，令
+\[
+ \mathcal T=\{p_j+l_j+1+m_j |X_j|\ :\ d&#x27;_j&gt;1\}.
+\]
+假定初始 \(X_0Y_0\ne Y_0X_0\)。不交换时若新两块可交换，约去公共左段 \(YX^m\) 后得到 \(X^dY=YX^d\)，从而 \(XY=YX\)，矛盾。这里用到若 \(Y\) 与 \(X^d\) 交换，则 \(Y\) 是 \(X^\infty\) 的前缀且 \(YX^\infty=X^\infty\)，所以 \(YX,XY\) 是此无穷字的同长前缀。交换名称不影响结论。
+
+**一般初始两块。** 用原文 §2.1 的可读行 \(e,p,p_1,p_2\) 及允许的三位表组合定义 \(G\)，设
+\[
+ L&#x27;=\operatorname{lcm}\big(L,\{d_t:t\in\mathcal T\}\big).
+\]
+若顶层一种块恰出现一次，则
+\[
+ \boxed{\ Q/L&#x27;\mid G,\qquad q\mid G.\ }
+ \tag{B5}
+\]
+事实上，令 \(s&#x27;=Q/L&#x27;\)，则模 \(s&#x27;\) 初始行均消失于块首权向量，故 \(GZ(X_0)=GZ(Y_0)=0\)。约去公因数后在模 \(r=s&#x27;/(s&#x27;,G)\) 上两个初始块首权和均为零，又每个所选 \(B_t\) 均为零。逐层用 B2，最上层单次出现的块首权是单位，迫 \(r=1\)。若顶层无单次块，同理得 \(Q/L&#x27;\mid G J_{\rm top}\)。因此原文 §3.2 的任意尾块例子也容许各层 \(d_j&#x27;\) 任意大而仍有 \(Q_1=Q\)。
+
+**初始两间距。** 若 \(X_0=10^{a-1},Y_0=10^{b-1}\)，\(1\le a&lt;b\)，顶层有一种块恰出现一次，则更直接有
+\[
+ \boxed{\quad Q=\operatorname{lcm}\big(Q_0,d_a,\{d_t:t\in\mathcal T\}\big)=Q_1 .\quad}
+ \tag{B6}
+\]
+取 \(r=Q/\operatorname{lcm}(Q_0,d_a,\{d_t:t\in\mathcal T\})\)。初始 \(H=0\)，\(1\le j&lt;a\) 时 \(H_j\) 掩码为空。由 \(B_a=0\) 推出 \(H_a=0\)，而它正好是短间距块首之和，故两个块首权和已消失。B2 逐层给 \(r=1\)。当 \(2^{b-a}-1\) 与 \(Q\) 互素时，按底层 \(e,p\) 判据还可去掉 \(d_a\)。第一层未交换时 \(p_0=a,l_0=a-1\)，所以 \(m_0=0\) 只需额外偏移 \(2a\)，与原文 \(a=1\) 的特例相符。
+
+若顶层两种块均出现，则所需额外偏移个数至多
+\[
+ \#\mathcal T\le\sum_j\log_2 d&#x27;_j
+ \le \log_2\frac{|X_h||Y_h|}{|X_0||Y_0|}
+ \le \log_2\frac{A^2}{4|X_0||Y_0|}.
+\]
+因为 \((v+mu)(v+(m+d)u)\ge d uv\)。这给出明确的对数级标签集。一般字是否存在同类界尚未证明。
+
+**对 FC6 的含义。** (B6) 直接排除了这一整族的 \(Q_1=1&lt;Q\)。当 \(a\ge2\) 且两种间距实际都出现时，原文 §5 的开区间界给 \(0&lt;t_i&lt;1\)，故 \(Q&gt;1\)，进而 \(Q_1&gt;1\)。未用到 \(Q_0=1\) 或 (7) 的大小比较。
+
+
+
+## 1　核对 B 与 C，并同时分离四种块首配对
+
+固定两块 $X,Y$，非空且 $XY\ne YX$。对由这两块拼接的给定分块，写 $Z(w)$ 为所有块因子 $w$ 起点的 $P_i$ 之和，$\tau(w)$ 为其日数，$R_C=3^{|C|_1}2^{-|C|}$。用模数 $r\mid Q$，设 $Z(X)=Z(Y)=0\bmod r$。左右延伸
+$$
+ Z(w)=\sum_E Z(wE)=\sum_C R_C Z(Cw)
+$$
+处理跨圈仍成立，因为 $P_A=1\bmod r$。令
+$$
+ D_{CE}(z)=\sum_{v\in\{X,Y\}^*} Z(CvE)z^{\tau(v)} .
+$$
+包括空中串。按末块、首块分别拆出非空串可得
+$$
+ \sum_E(z^{|E|}-1)D_{CE}=-Z(C)=0,\qquad
+ \sum_C(z^{|C|}-R_C)D_{CE}=-Z(E)=0.                     \tag{1}
+$$
+系数均为有限和，两式中每个乘子都在形式幂级数环中可逆。
+
+由日读数的递推 $2B_{t-1}=B_t+2H_t$，模 $q$ 下所有 $H_t$ 消失。在一般 $r$ 下，则使用原稿 B1 中的块内多项式 $A_C,B_E$。同一次出现内的项带 $Z(C)$，跨块项恰为 $\sum_{C,E}A_C B_E D_{CE}$。以 (1) 消去含 $X$ 的行列后，余式为
+$$
+ \sum_{t\ge0}H_t z^t=
+ \frac{(A_{XY}-A_{YX})(B_{YX}-B_{XY})}
+ {(R_X-z^{|X|})(1-z^{|X|})} D_{YY}(z).
+$$
+若 $XY,YX$ 的最长公共前、后缀长分别为 $p,l$，首个因子从 $l+1$ 次开始，因为相同后缀上可从相同终相位倒推权重。第二因子从 $p$ 次开始。两首项系数都是单位。由此得到 (B2)，在合数模数下也可消去单项式与常项为单位的级数。
+
+对 $X&#x27;=YX^m,Y&#x27;=YX^{m+d}$，日数 $m|X|$ 的中串只可能是 $X^m$，在此之前 $D_{YY}$ 没有非零系数。即使 $m=0$，空中串仍恰好选出 $X&#x27;$。故 $t=p+l+1+m|X|$ 处 $H_t$ 等于单位乘 $Z_{\rm new}(X&#x27;)$。此前 $H_j$ 消失及 $B_0=H_0$ 给 $B_t=-2H_t$。另一个新块首用 $Z(Y)=0$ 恢复。$d=1$ 时可直接用单位行列式。新块交换将推出 $X^dY=YX^d$，进而 $XY=YX$，故可逐层重复。指定额外偏移只读到 $r=Q/L&#x27;$ 时，应先按 (B5) 把模数缩小到 $r/(r,G)$ 再开始递推。两间距时，由总和与 $d_a$ 已能读出两个块首，因而 (B6) 不损失任何素幂。顶层单次块的权为单位，结论为 $Q_1=Q$。顶层两块均出现时，块长乘积每层至少放大 $d$ 倍，且末层乘积至多 $A^2/4$，对数个数界也成立。
+
+**四种配对同时消失。** 特别在 $r=q$ 时，$D_{YY}=0$，用 (1) 可推出全部四个 $D_{CE}=0$。以 $I_C(i)$ 标记第 $i$ 日是否恰为块 $C$ 的起点，则
+$$
+ \boxed{\quad\sum_i P_i I_C(i)I_E(i+t)=0\bmod q
+       \qquad(C,E\in\{X,Y\},\ t\in\mathbb Z).\quad}       \tag{2}
+$$
+对正偏移取 $D_{CE}$ 中 $t-|C|$ 次系数即可，负次数视为零。其余偏移由周期性得到。取反向偏移并把右端块首相位搬回左端，还得
+$$
+ \sum_{\tau(v)=j} R_v Z(CvE)=0\bmod q .                 \tag{3}
+$$
+
+有限复算附录。第一段保存为 fs-two.py。只运行自造参数族的整数检查。第二段为额外偏移的两批固定种子复算，分别得到 984、1470 个本原正圈，其中需要额外偏移者分别 34、38 个。
+
+```python
+&quot;&quot;&quot;Small exact checks for fc-two.md. Standard library, Python 3.11+.&quot;&quot;&quot;
+from collections import Counter
+from fractions import Fraction as F
+from itertools import product
+from math import gcd, lcm
+from random import Random
+
+assert __debug__
+counts=Counter()
+rng=Random(20261228)
+
+def gaps_to_word(a):
+    return &#x27;&#x27;.join(&#x27;1&#x27;+&#x27;0&#x27;*(v-1) for v in a)
+
+def primitive(s):
+    return s not in (s+s)[1:-1]
+
+def orbit(s):
+    A=len(s)
+    K=s.count(&#x27;1&#x27;)
+    D=(1&lt;&lt;A)-3**K
+    assert D&gt;0 and K&gt;0
+    f=sum((1&lt;&lt;i)*3**(K-j-1) for j,i in enumerate(i for i,c in enumerate(s) if c==&#x27;1&#x27;))
+    x=[f]
+    for c in s:
+        t=x[-1] if c==&#x27;0&#x27; else 3*x[-1]+D
+        assert t%2==0
+        x.append(t//2)
+    assert x.pop()==f
+    Q=D//gcd(f,D)
+    return D,Q,x
+
+def data(s):
+    D,Q,x=orbit(s)
+    A=len(s)
+    _,Qr,xr=orbit(s[::-1])
+    xr=[xr[(A-j)%A] for j in range(A)]
+    assert all(2*xr[i]==(3 if c==&#x27;1&#x27; else 1)*xr[(i+1)%A]+D*int(c) for i,c in enumerate(s))
+    i2=(D+1)//2
+    P=[1%D]
+    for c in s:
+        P.append(P[-1]*(3 if c==&#x27;1&#x27; else 1)*i2%D)
+    assert P.pop()==1%D
+    O=[i for i,c in enumerate(s) if c==&#x27;1&#x27;]
+    H=sum(P[i] for i in O)
+    assert gcd(H,D)==D//Qr
+    Ht=[sum(P[i] for i in O if s[(i+t)%A]==&#x27;1&#x27;) for t in (1,2)]
+    g=gcd(Q,H,*Ht)
+    B=[sum(x[i] for i in range(A) if s[(i+t)%A]==&#x27;1&#x27;) for t in (1,2)]
+    assert g==gcd(D,sum(x),*B)//(D//Q)
+    assert (sum(x)%D==0)==(D%(Q*Qr)==0)
+    counts[&#x27;orbits&#x27;]+=1
+    return D,Q,Qr,x,xr,g
+
+def val(q,p):
+    assert q
+    q=abs(q)
+    if p==2:
+        return (q&amp;-q).bit_length()-1
+    r=0
+    while q%p==0:
+        q//=p
+        r+=1
+    return r
+
+def pack(s):
+    D,Q,Qr,x,xr,g=data(s)
+    A=len(s)
+    cells=[(s+s+&#x27;0&#x27;)[i:i+3] for i in range(A)]
+    strata=[{c for c in cells if c[0]==&#x27;1&#x27; and c[j]==&#x27;1&#x27;} for j in (1,2)]
+    O={c for c in cells if c[0]==&#x27;1&#x27;}
+    strata += [O-u for u in strata]
+    if len(set(cells))&lt;8:
+        strata.extend([{c} for c in O])
+    masks=[frozenset(),*map(frozenset,[u for u in strata if u]),frozenset(O)]
+    masks=list(dict.fromkeys(masks))
+    J=[]
+    for E in masks:
+        block=[int(c in E) for c in cells]
+        v=0
+        pw=1
+        for a,b in zip(block,s):
+            v=2*v+a*pw
+            if b==&#x27;1&#x27;:
+                pw*=3
+        assert v%g==0
+        y=[v//g]
+        for c,t in zip(s,block):
+            num=2*y[-1]-D//g*t
+            mul=1+2*int(c)
+            assert num%mul==0
+            y.append(num//mul)
+        assert y.pop()==v//g
+        J.append(y)
+    edges=[[] for _ in s]
+    oi=[i for i,c in enumerate(s) if c==&#x27;1&#x27;]
+    for j,E in enumerate(masks):
+        for k,F0 in enumerate(masks[:j]):
+            dif=E^F0
+            pos=[i for i,c in enumerate(cells) if c in dif]
+            prev=pos[-1]-A
+            num_odd=0
+            nxt=list(reversed(pos+[pos[0]+A]))
+            first=sum(c==&#x27;1&#x27; for c in s[:nxt[-1]])
+            for i,c in enumerate(cells):
+                if i==nxt[-1]:
+                    nxt.pop()
+                    first=0
+                diff=abs(J[j][i]-J[k][i])
+                assert diff and val(diff,2)==i-prev-1 and val(diff,3)==first
+                edges[i].append(((1&lt;&lt;(i-prev-1))*3**first,j,k))
+                if c in dif:
+                    prev=i
+                    first=sum(s[j0%A]==&#x27;1&#x27; for j0 in range(i+1,nxt[-1]))
+                elif s[i]==&#x27;1&#x27;:
+                    first-=1
+                counts[&#x27;edge_checks&#x27;]+=1
+    bound=1
+    for i,ei in enumerate(edges):
+        parent=list(range(len(masks)))
+        def root(v):
+            while parent[v]!=v:
+                v=parent[v]
+            return v
+        cost=0
+        for w,j,k in sorted(ei):
+            j=root(j); k=root(k)
+            if j!=k:
+                parent[k]=j
+                cost+=w
+        assert cost&lt;=xr[i]//g
+        bound=max(bound,(Q*cost+xr[i]-1)//xr[i])
+    return bound
+
+def energy(a,b,s):
+    U=1&lt;&lt;a;V=1&lt;&lt;b; h=V//U
+    D,Q,Qr,x,xr,g=data(gaps_to_word(s))
+    points=[]
+    k=0
+    for d in s:
+        points.append(F(x[k],D))
+        k+=d
+    M=sum(points)
+    K=len(s)
+    Tb=sum(t for d,t in zip(s,points) if d==b)
+    Rb=sum(t for d,t in zip(s,points[1:]+points[:1]) if d==b)
+    delta=Rb.denominator
+    assert Rb==(K-(U-3)*M)/(V-U)
+    assert Tb.denominator==delta
+    if M.denominator==1:
+        assert gcd(h-1,Q,Qr)%delta==0
+        if a==2:assert Q//g%delta==0
+    r=sum(d==b and s[i-1]==a for i,d in enumerate(s))
+    z=delta*(Tb-Rb)/U
+    assert z.denominator==1 and z&gt;0
+    assert r*delta*(h-1)&gt;(U-3)*(V-3)*z
+    n=((U*V-9)*z-delta*(h-1)*r)/(3*U)
+    assert n.denominator==1 and 0&lt;=n&lt;(1+h-F(6,U))*z
+    J={a:F(),b:F()}
+    for i,d in enumerate(s):
+        j=(i+1)%K
+        if d==s[j]:
+            J[d]+=abs(points[j]-points[i])
+    assert n==delta*((V-3)*J[a]+(U-3)*J[b])/(U*U)
+    y=K*delta*(h-1)-(U*V-9)*z
+    assert y&gt;0 and y*y&gt;(U*U-9)*(V*V-9)*z*z
+    if K&gt;2*r:
+        assert n&gt;=1
+        assert K*delta*(h-1)&gt;2*(U*V-9)*z+U*(U-9)*n
+        if J[a]==0:
+            assert n&lt;(1-F(3,U))*z and z&gt;=2
+            assert K*delta*(h-1)&gt;2*(U*V-9)*z+U*(V-9)*n
+    counts[&#x27;two_gap_energy&#x27;]+=1
+
+def test_substitutions():
+    for trial in range(350):
+        a=rng.randrange(1,6)
+        b=rng.randrange(a+1,a+8)
+        X=gaps_to_word([a]);Y=gaps_to_word([b])
+        W=1;W1=1;free=False
+        flag=(a&gt;=2 and b&lt;=3*a)
+        for j in range(rng.randrange(5)):
+            if rng.getrandbits(1):
+                X,Y=Y,X
+            m=rng.randrange(4)
+            d=rng.randrange(1,5)
+            if 2*len(Y)+(2*m+d)*len(X)&gt;360:
+                break
+            if j==0:free=(m==0 and a==1)
+            U=1&lt;&lt;len(X)
+            V=3**X.count(&#x27;1&#x27;)
+            w=sum(U**(d-1-i)*V**i for i in range(d))
+            W*=w
+            if j:W1*=w
+            flag &amp;= (d==1 or d&lt;=2*m)
+            X,Y=Y+X*m,Y+X*(m+d)
+        t=rng.randrange(1,4)
+        s=X*t+Y
+        if (1&lt;&lt;len(s))&lt;=3**s.count(&#x27;1&#x27;):continue
+        D,Q,Qr,xx,xr,g=data(s)
+        assert primitive(s)
+        L=((1&lt;&lt;(b-a))-1)*W
+        assert L%(D//Q)==0 and L%(D//Qr)==0
+        if a&lt;=2:assert W%g==0
+        if free:
+            assert W1%g==0
+            counts[&#x27;first_pair_free&#x27;]+=1
+        if flag:
+            assert D&gt;L*L and D%(Q*Qr)!=0
+            counts[&#x27;size_barrier&#x27;]+=1
+        counts[&#x27;substitutions&#x27;]+=1
+    for trial in range(70):
+        X=gaps_to_word([3]);Y=gaps_to_word([3,1,1,3,2,3]+[rng.randint(3,9) for _ in range(rng.randrange(7))])
+        for _ in range(rng.randrange(4)):
+            if rng.getrandbits(1):
+                X,Y=Y,X
+            m=rng.randrange(3)
+            X,Y=Y+X*m,Y+X*(m+1)
+        s=X+Y
+        assert primitive(s) and data(s)[-1]==1
+        counts[&#x27;arbitrary_tail&#x27;]+=1
+
+def main():
+    test_substitutions()
+    for a,b in [(2,3),(2,4),(2,6),(3,4),(3,7),(4,11)]:
+        for k in range(2,9):
+            for s in product((a,b),repeat=k):
+                if a in s and b in s:
+                    energy(a,b,list(s))
+    print(&#x27;exact checks&#x27;,sorted(counts.items()))
+if __name__==&#x27;__main__&#x27;:main()
+```
+
+```python
+import runpy
+from math import gcd
+from random import Random
+from itertools import product
+rng=Random(2912)
+src=runpy.run_path(&#x27;fs-two.py&#x27;)
+def test(X,Y,layers,gap):
+    X0,Y0=X,Y
+    if X+Y==Y+X:return
+    steps=[]
+    a=len(X)
+    for k in range(layers):
+        if rng.getrandbits(1):X,Y=Y,X
+        m,d=rng.randrange(6),rng.randrange(1,8)
+        if len(X)*(2*m+d)+len(Y)*2&gt;1200:break
+        v,w=X+Y,Y+X
+        cmin=next(i for i,(x,y) in enumerate(zip(v,w)) if x!=y)
+        cmax=next(i for i,(x,y) in enumerate(zip(v[::-1],w[::-1])) if x!=y)
+        steps.append((X,Y,m,d,cmin+cmax+1+m*len(X)))
+        X,Y=Y+X*m,Y+X*(m+d)
+    s=X+Y*rng.randrange(1,4)
+    A=len(s);K=s.count(&#x27;1&#x27;)
+    if (1&lt;&lt;A)&lt;=3**K or K==0 or not src.get(&#x27;primitive&#x27;)(s):return
+    D,Q,x=src.get(&#x27;orbit&#x27;)(s)
+    def B(t):return sum(x[i] for i in range(A) if s[(i+t)%A]==&#x27;1&#x27;)//(D//Q)
+    q=gcd(Q,sum(x)//(D//Q))
+    if gap:
+        q=gcd(q,B(a))
+    else:
+        def ep(W):return 2**len(W)-3**W.count(&#x27;1&#x27;),sum(2**(len(W)-i)*3**W[:i].count(&#x27;1&#x27;) for i,c in enumerate(W) if c==&#x27;1&#x27;)
+        a0,b0=ep(X0);a1,b1=ep(Y0)
+        G=a0*b1-a1*b0
+    if gap:G=1
+    if q//gcd(q,G)&gt;1:counts[1]+=1
+    for X,Y,m,d,t in steps:
+        if d&gt;1:q=gcd(q,B(t))
+    q=q//gcd(q,G)
+    assert q==1,(X0,Y0,steps,q,s)
+    counts[0]+=1
+counts=[0,0]
+for i in range(1000):
+    a=rng.randint(1,7)
+    b=a+rng.randint(1,9)
+    test(&#x27;1&#x27;+&#x27;0&#x27;*(a-1),&#x27;1&#x27;+&#x27;0&#x27;*(b-1),rng.randrange(1,6),True)
+print(counts)
+counts=[0,0]
+for i in range(2000):
+    X,Y=[&#x27;&#x27;.join(rng.choices(&#x27;01&#x27;,k=rng.randrange(1,10))) for _ in range(2)]
+    test(X,Y,rng.randrange(1,6),False)
+print(counts)
+```</p>
+<h2>Limitations</h2><p class="plain">初始两块必须不交换，顶层单次块用于全恢复。一般块的初始子式因子不能略去。第 (5) 式第二项、$D/(D,J)\mid L$ 不需整和，涉及 $\eta=D/(QQ^*)$ 的整数结论须有整和。有限核验未穷尽 FC6。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-block-tag-rigidity/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-block-tag-rigidity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-integral-sum-bounded-search/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-affine-block-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-affine-block-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-full-circle-thresholds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-block-higher-rank-exclusion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-width-three-denominator-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-width-three-denominator-bounds/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:16:21Z">2026-12-28T01:16:21Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c2ec60b12e3d7011c9eb5818ab9310209d546b71ec4718e02b9b9d182447d9ea</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

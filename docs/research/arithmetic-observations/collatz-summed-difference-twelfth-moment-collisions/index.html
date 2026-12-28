@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summed true differences, twelfth moments and deeper drawdown frequencies · Esythium</title>
+<meta name="description" content="Current 在二次高度控制及次幂回撤下，沿 $N=q$ 的快捷日前缀，对任意整数 $M\ge N^{25/14-o(1)}$ 有余数碰撞对数 $N^{1+o(1)}$。该界也适用于指定起点的次幂数目高度段、固定重置前后自然余数。由真实差先合并再取绝对值，得到六因子乘法和的十二阶矩估计及固定重置熵下界。长无回撤窗口并集的比例上界及列…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-summed-difference-twelfth-moment-collisions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Summed true differences, twelfth moments and deeper drawdown frequencies</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:16:21Z">2026-12-28T01:16:21Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在二次高度控制及次幂回撤下，沿 $N=q$ 的快捷日前缀，对任意整数 $M\ge N^{25/14-o(1)}$ 有余数碰撞对数 $N^{1+o(1)}$。该界也适用于指定起点的次幂数目高度段、固定重置前后自然余数。由真实差先合并再取绝对值，得到六因子乘法和的十二阶矩估计及固定重置熵下界。长无回撤窗口并集的比例上界及列出的 213、384、418.754、456.655 倍回撤区间下指数在各自前缀和低熵条件下成立。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 轨道，$x_t=T^t(x_0)$，偶步 $T(x)=x/2$、奇步 $T(x)=(3x+1)/2$，$m_t=\min_{v\ge t}x_v$，$p=\log_3 2$、$\alpha=\lg3$。全轨推论假定逃逸。有限段互异以及高度和回撤边界按正文。$q$ 为 $p$ 的无理旋转连分数收敛分母，渐近陈述限于各自指定前缀。熵为每奇日的平稳经验极限熵率，固定重置实际余数必须分别采用奇步前或奇步后相位。 第一部分全局二次高度和次幂回撤。第二部分只假定二次高度，在无指定深回撤窗口内分段；沿用前述加权相位平方和及整数层证书。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　结论
+
+假设
+$$
+ x_t\le t^{2+o(1)},\qquad x_t/m_t\le t^{o(1)},\qquad m_t=\min_{i\ge t}x_i.
+$$
+对任意整数 $M\ge N^{25/14-o(1)}$，
+$$
+ \boxed{\quad \#\{0\le i,j&lt;N:x_i\equiv x_j\bmod M\}=N^{1+o(1)} .\quad}        \tag{1}
+$$
+此处和下文的次幂损失容许随给定的两项控制及 $M$ 下界的次幂损失而变。此前对每个整数差取绝对值再求和给出的模数指数为 $9/5$。改进来自在相同的时刻组里同时估计多个差。这里还适用于 $[0,N)$ 中任意由 $N^{o(1)}$ 段组成的日期集，只需能在每段内保证最大值除以最小值为 $N^{o(1)}$，此时右端作上界。
+
+同样的上界对固定重置时前置或后置自然余数 $R_i,R_j$ 的同余成立，两者各按自身可读日比较。奇日间隔为 $g$ 时，沿这些前缀的每一个平稳经验极限都有
+$$
+ h(g)\ge\frac{14\alpha}{25},\qquad
+ h(R\bmod3^k)\ge\frac{14\alpha}{25}
+          -\Gamma\left(\frac{\alpha-1}{2\cdot3^{k-1}}\right),
+ \quad
+ \Gamma(t)=(1+t)\lg(1+t)-t\lg t.                                        \tag{2}
+$$
+熵按每个奇日计。$14\alpha/25$ 约为 0.88758。这不是所有前缀长度上的结论。第 5 节还可只在窗口内部限制回撤，取消全局回撤上界。
+
+## 2　分组与相位平方和
+
+按 $m_t$ 的二倍箱切成 $O(\log N)$ 个连续段，每段高低比为 $N^{o(1)}$。对于第 1 节所说的日期集，直接取给定各段即可。再按到段端点的距离作二倍分组。除去最靠近端点的常数个位置，得到 $N^{o(1)}$ 组，各组可用非负权 $a_i\le1$ 覆盖，真组内 $a_i=1$，权支撑在原段内长 $O(B)$ 的区间，两端为零，差分 $O(1/B)$，$1\le B\le N$。例如距左端介于 $B$ 与 $2B$ 且左端较近的组，两侧各用 $\lfloor B/2\rfloor$ 个位置线性降至零。右端同理。剩余类内的频数平方按组作 Cauchy，代价 $N^{o(1)}$。以下只估计同一组内部，归一化始终除以 $N$。
+
+记 $H$ 为这段的最小值，$H=N^h,\ y_i=\log_3(x_i/H)$，
+$$
+ F_k=N^{-1}\sum_i a_i e(k y_i),\qquad K=\min(N,H/N).
+$$
+若有非对角碰撞，互异性给 $25/14-o(1)\le h\le2+o(1)$。由 (C2)，任一长 $\delta$ 圆弧内有 $O(1+N\delta+N^2/H)$ 个位置。理由是整段内 $y_i$ 模 1 只比步长 $-p$ 的旋转多 $O(N/H)$，而 $N$ 个旋转点的最小间距大于 $1/(2N)$。
+
+
+对任一 $U\ge N/16$ 及 $A\ge B^{-1}+U/H$，置 $\omega_k=(1+\|kp\|/A)^{-1}$。有
+$$
+ \sum_{|k|\le4U}\frac{|F_k|^2}{\omega_k^2}
+       \ll (\log(2N))\frac BN\frac UK .                                     \tag{3}
+$$
+无权部分用上面计数展开频率平方和，外层只有 $O(B)$ 个非零位置，内层每个位置按与其圆距离分组，贡献至多 $O(U(1+N^2/H)+N\log(2U))$。同支撑任意模长有界日权也有此估计。乘 $\|kp\|/A$ 的部分用
+$$
+ (1-e(-kp))F_k=\frac{e(-kp)}N\sum_i e(k y_i)
+ \big[a_{i+1}-a_i+a_{i+1}(e(k\xi_i)-1)\big],
+$$
+其中 $y_{i+1}=y_i-p+w_i+\xi_i,\ w_i\in\{0,1\},\ |\xi_i|=O(1/H)$。第一项除以 $A$ 后权有界。$U&lt;H$ 时将第二项按指数级数展开，除以 $A$ 后各阶的频率上界经 $j!$ 相除有可和的绝对上界，日权取 $a_{i+1}(H\xi_i/C)^j$，$C$ 固定充分大。$U\ge H$ 时无权部分已够。这给出 (3)。低频另有
+$$
+ |F_k|\ll \min(1,(N^{-1}+|k|/H)/\|kp\|),\quad k\ne0,                       \tag{4}
+$$
+即上式逐点用权的总变差与 $B\le N$。
+
+## 3　短乘法和怎样进入曲线积分
+
+令 $\rho=25/14,\ a=h-\rho,\ P=N^{1+a}$。边界的 $o(1)$ 量均容许吸收在次幂损失中，例如 $a&lt;0$ 时改用 $P=N$。把正差分为
+$$
+ d=M l,\qquad L\le l&lt;2L,\quad L=N^v,\qquad
+ 0\le v\le a+o(1),\quad D=ML/H\le N^{o(1)} .
+$$
+这里 $L$ 取二次幂。若 $M$ 大于门槛，$D$ 可能显著大于 $N^{v-a}$，只有
+$$
+ D\ge N^{v-a-o(1)}                                                       \tag{5}
+$$
+可直接使用。
+
+
+取非负光滑函数 $\psi$ 在 $[-1,\max y_i+1]$ 上至少为 1，支撑只外延一个单位，各固定阶导数一致有界，取非负光滑紧支 $\phi$ 在 0 处至少为 1。对每个 $l$ 令 $\tau_l=\log_3(l/L)$。在两个实变量上将
+$$
+ \psi(y-\tau_l)\,\phi\big(P(\log_3(3^y+Ml/H)-z)\big)
+$$
+逐坐标周期化。每对差恰为 $Ml$ 的真值在未作整数平移的一项已贡献至少 1。把 $y,z$ 各减去 $\tau_l$，函数就成为固定的
+$\psi(y)\phi(P(G(y)-z))$，其中 $G(y)=\log_3(3^y+D)$。因而在同一对频率 $(m,n)$ 上各差的全部变化只是 $e(-(m+n)\tau_l)$。定义
+$$
+ I(m,n)=\int\psi(y)e(-my-nG(y))\,dy,\qquad
+ Z(k)=L^{-1}\sum_{L\le l&lt;2L} e(-k\log_3(l/L)).
+$$
+若 $\mathcal M_L$ 为该组这些差的带权有序对数，合并之后取绝对值得
+$$
+ \frac{\mathcal M_L}{N^2}
+ \le \frac LP\sum_{m,n\in\mathbb Z}
+ |\widehat\phi(-n/P) F_m F_n I(m,n) Z(m+n)|.                             \tag{6}
+$$
+此处可把最后一个二倍段补足到完整区间，因为补入的是非负主函数，本身是否还有对应真值不影响上界。
+
+**十二阶矩。** 在任意长 $V\ge1$ 的连续整数区间 $\mathcal I$ 上，
+$$
+ \sum_{k\in\mathcal I}|Z(k)|^{12}\ll N^{o(1)}(1+V/L^6).                      \tag{7}
+$$
+实际只需 $V$ 为 $N$ 的固定幂以内，式中常数与区间位置无关。将 $Z^6$ 按六个指标的积 $n$ 合并，$L^6\le n&lt;(2L)^6$，每个 $n$ 的系数不超过 $d_6(n)/L^6\le N^{o(1)}L^{-6}$。后一个估计由 $d_6(n)=\prod_{p^a\Vert n}\binom{a+5}5$ 即得，对每个固定 $\epsilon&gt;0$，除有限个小素数外各因子不超过 $p^{\epsilon a}$，小素数各付一个常数。按 $\log_3(n/L^6)$ 所在的半单位区间分成常数段。每段任意两频率的圆距离至少为常数乘 $|n-n&#x27;|/L^6$。展开平方按频率间距估几何和，每行绝对和 $O(V+L^6\log(2L))$。分段用 Cauchy 得 (7)。
+
+
+## 4　把同一组余数的所有真实差相加
+
+**小频率。** 在 $|m|&gt;2|n|$ 时，$0&lt;G&#x27;&lt;1$，分部积分三次给 $I\ll N^{o(1)}|m|^{-3}$，和零频一起共花 $N^{o(1)}L/P$。在 $0&lt;|n|&lt;N/8$ 且 $|m|\le2|n|$ 的二倍带 $|n|\asymp U$ 上，由 (4) 和分母间距，$|k|\le\min(4U,N/2)$ 的 $|F_k|$ 之和不超过 $N^{o(1)}(1+NU/H)$，正负分开即可。支撑上 $G&#x27;&#x27;$ 为 $D$ 乘以上下均只差次幂因子的正量。二阶导数估计给 $|I|\le N^{o(1)}(1+UD)^{-1/2}$。用 $|Z|\le1$，这部分也只花
+$$
+ N^{o(1)}\frac LP\left(1+\frac{N^{7/2}}{H^2\sqrt D}\right)
+ \le N^{-1+o(1)}.
+$$
+确实 $7/2-2h+(a-v)/2\le7/2-2\rho+o(1)&lt;0$。
+
+**大频率。** 取 $|n|\asymp U,\ U\ge N/16,\ |m|\le2|n|$，$A=1/B+U/H$，$Y=1+UD$。写 $D_1=N^{o(1)}$ 为足够大的辅助因子。与 (C4) 同一证明给
+$$
+ |I|\ll N^{o(1)}
+ \begin{cases}
+ Y^{-1/2},&amp;|m+n|\le D_1 Y,\\
+ (1+|m+n|)^{-3},&amp;|m+n|&gt;D_1Y .
+ \end{cases}
+$$
+事实上 $G&#x27;-1$ 及所有更高固定阶导数为 $O(N^{o(1)}D)$，所以频带外可反复分部积分。任一长 $V$ 的指标区间上
+$\sum_k\omega_k^2\ll(V+N)A$，按 $N$ 个一组用分母间距。对每行固定 $n$，Hölder 和 (7) 因而给
+$$
+ \sum_{|m+n|\le D_1Y}\omega_m^2 |Z(m+n)|
+ \ll N^{o(1)}((Y+N)A)^{11/12}(1+Y/L^6)^{1/12}.                         \tag{8}
+$$
+这是把 $\omega_m^{2}$ 的 $11/12$ 次幂留在第一项，其余权不超过 1。每列同理。中心区外按 $|m+n|$ 分二倍区间使用相同估计，(8) 的右端至多随区间尺度线性增长，$|I|$ 的额外衰减足以求和。因此连同 $|I|$ 的全部加权行和、列和受 (8) 的右端乘 $Y^{-1/2}$ 控制。
+
+
+用
+$2|F_mF_n|\le |F_m/\omega_m|^2\omega_n^2+|F_n/\omega_n|^2\omega_m^2$
+及 (3)，该带在 (6) 的贡献至多
+$$
+ N^{o(1)}\frac{L}{K}\frac U P(1+U/P)^{-6}
+ \frac{[(Y+N)(N^{-1}+U/H)]^{11/12}(1+Y/L^6)^{1/12}}{\sqrt Y} .
+ \tag{9}
+$$
+这里用了 $(B/N)A^{11/12}\le(N^{-1}+U/H)^{11/12}$，不能把 $B$ 直接换成 $N$ 再重新归一化。$U/\sqrt{1+UD}$ 单调，其他因子除快速衰减外也单调，向上至多按固定幂增长。故所有二倍段可用 $U=P$ 时的量级，另付次幂损失。此时
+$$
+ N^{1+v-o(1)}\le Y\le P N^{o(1)}.
+$$
+因此 $(Y+N)^{11/12}/\sqrt Y\le N^{o(1)}P^{5/12}$。用 $K=N^{h-1+o(1)}$，(9) 合计至多
+$$
+ N^{o(1)}
+ \frac{L}{K}(N^{-1}+P/H)^{11/12}P^{5/12}(1+P/L^6)^{1/12}.
+$$
+其指数至多
+$$
+ E=v-(h-1)-\tfrac{11}{12}(\rho-1)+\tfrac5{12}(1+a)
+     +\tfrac1{12}(1+a-6v)_+ .
+$$
+$E$ 关于 $v$ 递增，故取 $v=a$。随后
+$$
+ E=-\tfrac{23}{12}(\rho-1)+\tfrac5{12}(1+a)+\tfrac1{12}(1-5a)_+ .
+$$
+在 $0\le a\le1/5$ 上为常数，在 $1/5\le a\le3/14$ 上递增。代 $\rho=25/14,\ a=3/14$ 正好得到 $-1$。所以 $\mathcal M_L\le N^{1+o(1)}$，加上对角、反向差、全部二倍段与权组，(1) 得证。
+
+**为何选六个因子。** 将 (7) 的 6 换成任意正整数 $r$ 并作同样估计，在最大高度 $h=2$ 和完整差区间 $v=a=2-\rho$ 上，所需的指数检验为
+$$
+ \tfrac52a-\tfrac12
+ \le\frac{2a-(1-(r-1)a)_+}{2r}.
+$$
+$a=3/14$ 时右端随 $r$ 至 6 为止递增，此后递减。对 $a&gt;3/14$，每个右端的增长斜率至多 1，小于左端。这解释了同一行列和估计内的门槛，没有对更强方法作最优性断言。
+
+
+## 5　只在长窗口内限制回撤，并改变前缀
+
+若自然参照从固定时刻 $s$ 置 1，逐日有 $1/x_s\le Y_t/x_t\le1$。奇步前后模数都只有 $O(\log N)$ 种值，商有只依 $s$ 的常数上界。按商和模数分组，组内的余数差就是 $x_i-x_j$，故对余数的 (1) 成立。取 $b=\lceil\rho\lg N/\alpha\rceil$，同一过去 $b$ 个奇日间隔强迫末值模 $3^b$ 相同。在 $N/\alpha+O(\log N)$ 个奇日上循环取字，人工首段至多增加 $O(N\log N)$ 对。于是字熵至少为碰撞熵 $(1-o(1))\lg N$，用固定长度再分块得到 $h(g)\ge\alpha/\rho$。固定长块的熵可传至弱极限，因为平均间隔有界，几何分布给出的截断尾熵一致趋零。由前序旋转计算
+$$
+ h(R\bmod3^k)=h(g\bmod (2\cdot3^{k-1})).
+$$
+奇步前的模数采用《同差重数与回撤的独立复核及加强》中的前置相位公式，奇步后的模数用《增长、有限剩余读数与旋转谱》。以非负整数 $\lfloor(g-1)/(2\cdot3^{k-1})\rfloor$ 的均值控制其几何熵上界，就得到 (2)。$k=2,3,4$ 的下界分别大于 $0.41284,0.67928,0.80114$。
+
+现在让 $q$ 为收敛分母，$0&lt;\gamma\le1$，取 $N=\lfloor q^{1/\gamma}\rfloor$。只要求全局 $x_t\le t^{2+o(1)}$。给定固定 $D_*&gt;1$ 和 $c&gt;0$，在前缀里取所有内部没有 $x_i&gt;D_* x_j$、$i&lt;j$ 的连续窗口，每个窗口长至少 $cq$ 个快捷日。令 $\mathcal S$ 为这些窗口的并。若 $\gamma=1$，只需考虑 $c\le1$。以下给出这个并集内的位置所满足的压缩限制。
+
+
+### 5.1　可以舍去 $o(N)$ 个位置而保留统一二阶矩
+
+可取 $O_c(N/q)$ 个原窗口覆盖 $\mathcal S$。取一个不可约覆盖，按左端点排序，右端点也严格递增。非相邻窗口不能相交，否则夹在中间的窗口可删。因此奇偶序号分开即可计数。将重叠分给一侧，得到 $O_c(N/q)$ 个互不相交的连续段，各自保持同一无大回撤条件。按段内未来最小值的二倍箱进一步切分为 $O_c((N/q)\log N)$ 段，每段有 $H\le x_t\le2D_*H$。
+
+置 $B_0=\lfloor q/(\log N)^4\rfloor$。去掉长度不足 $4B_0$ 的段并将其他段两端各削去 $B_0$ 日，共损失 $o(N)$ 个位置。记保留集为 $\mathcal S&#x27;$。每个固定 $H$ 上，把同箱各段的权合在一起，每段两侧在被削部分线性收至零。如此只跨 $O(\log N)$ 个箱用 Cauchy，避开了按 $N/q$ 个窗口分别平方的损失。
+
+令 $M\ge N^{\rho-o(1)}$，取下面的 $(\gamma,\rho,r)$，此处 $r$ 仅是 (7) 的乘积因子数。在同一箱，(3) 的归一化仍除以 $N$，右端 $B/N$ 按 1 计，
+$$
+ K=\min(q,H/q),\qquad
+ A=1/B_0+U/H .
+$$
+确实各段切成共 $O(N/q)$ 个长至多 $q$ 的块，故局部圆弧点数上界为 $O((N/q)(1+q\delta+q^2/H))$。平方和证明的端点由日权吸收，无需在局部计数的切分点收权。低频用 (4) 的分部求和，$N^{-1}$ 换成 $N^{o(1)}/q$。切分大、小频率的位置也换成 $q/8$。低频中 $N^{7/2}$ 换成 $q^{7/2}$，仍够。
+
+
+重新计算 (9)，其中 $N$ 在行列和的项 $Y+N$ 及 $N^{-1}$ 两处换为 $q$，$1/12$ 换为 $1/(2r)$，主要频率仍取 $P=N^{1+h-\rho}$。置
+$$
+ \tau=\frac1{2r},\quad k=\min(\gamma,h-\gamma),\quad b_*=\min(\gamma,\rho-1).
+$$
+此时 $P D\ge N^{1+v-o(1)}\ge qN^{-o(1)}$。故大频带总贡献的指数不超过
+$$
+ E&#x27;=v-k-(1-\tau)b_*+(\tfrac12-\tau)(1+a)+\tau(1+a-rv)_+,
+ \qquad a=h-\rho .                                                      \tag{10}
+$$
+仍关于 $v$ 递增。取 $v=a$ 后关于 $h$ 分段仿射。在 $k=h-\gamma$ 的区段，斜率为 0 或 $1/2-\tau$；在 $k=\gamma$ 的区段，斜率增加 1。因此只须检验 $h=2$。下表各行都满足 $E&#x27;\le-1$，从而 $\mathcal S&#x27;$ 内的碰撞对数至多 $N^{1+o(1)}$。
+
+|$\gamma$|$\rho$|$r$|宽度 $W$|隐藏熵上界 $b$|$\alpha/\rho-b$ 严格大于|
+|---:|---:|---:|---:|---:|---:|
+|$17/20$|$13/7$|8|7.15|$93/109$|0.00023|
+|$29/30$|$9/5$|6|8|0.8795|0.00103|
+|$197/200$|$2509/1400$|6|8.125|0.88292|0.00147|
+|$499/500$|$6253/3500$|6|8.25|0.88682|0.00033|
+|1|$25/14$|6|8.25|0.88682|0.00075|
+
+### 5.2　窗口未命中比例
+
+表中每行置 $D_*=(3/2)2^W$。沿所给的 $N$ 的任一前缀经验律收敛子列，有
+$$
+ \boxed{\displaystyle \limsup\frac{|\mathcal S|}{N}
+ \le \min\left(1,\frac{h(R\bmod3)}{\alpha/\rho-b}\right).}                  \tag{11}
+$$
+注意这里是所有未命中窗口覆盖的**日期并集**，窗口可以重叠。频率用固定重置，按每奇日计。
+
+
+**证明。** 沿子列设左端比例趋于 $\pi&gt;0$。取 $\mathcal S&#x27;$ 各段内的奇日，每段奇日数等于长度除以 $\alpha$ 加 $O(\lg N)$，故在原有奇日中所占比例仍为 $\pi+o(1)$。任意固定阶字的边界损失趋零，因此所取奇日的极限律 $\nu$ 平稳，且原奇日极限为 $\pi\nu+(1-\pi)\nu&#x27;$，其中 $\nu&#x27;$ 为相应的其余部分极限（若需要可再提子列）。各个固定字长上熵的凹性给
+$$
+ h(g\bmod2)\ge \pi h_\nu(g\bmod2).
+$$
+在所选各段中去掉起、末各 $\lceil\rho\lg N/\alpha\rceil+1$ 个奇日，损失 $o(N)$。对内部末点，同一过去间隔字必产生模 $3^{\lceil\rho\lg N/\alpha\rceil}$ 的一次碰撞。加权定理在 $\mathcal S&#x27;$ 给出的碰撞计数适用于这批内部末点。故其长字熵至少为 $(1-o(1))\lg N$。要用固定短块熵估计时，任何至多为长字长度的平移仅改变 $o(N)$ 个位置。段内 $g$ 有界，有限字母熵的连续性一致适用。于是 $h_\nu(g)\ge\alpha/\rho$。
+
+每段内部取 $y_j=\lg(X_j/m_{t_j}^{\rm seg})$，其中最小值只取到段末。段内最小值的对数总变化沿所有段合计为 $O((N/q)\log^2 N)=o(N)$。这与 $\delta_j\to0$、奇步后高度至少翻到 $3X_j/2$ 及段内回撤上界合用，给出极限中
+$$
+ 0\le y_j\le W,\qquad y_{j+1}=y_j+\alpha-g_j .
+$$
+因此可逐字使用《模 3 低熵与真轨回撤》的整数层估计，得 $h_\nu(g)\le h_\nu(g\bmod2)+b$，联用**全前缀**上的 $h(R\bmod3)=h(g\bmod2)$ 即得 (11)。未假定取出的各段条件化后自然读数的旋转熵恒等式自动保持。$\square$
+
+
+### 5.3　从未命中日期到互不相交的深回撤
+
+表中 $W=7.15,8$ 分别接续已有的 306 步证书。$W=8.125,8.25$ 只须在权向量末尾补 359 作第九层。附 下列整数复算程序 与 整数复算结果 从开切点正向逐步推，保留后缀和逐坐标极大者，对所有五行用整数或有理数验证 (10)、$b$ 和熵余量。最后两档 $D_*$ 依次大于 $418.754$ 和 $456.655$。符号 $q$ 在这里仍是收敛分母，与其他稿中用于有理斜率逼近的固定 41 或 306 不同。
+
+(11) 还可令 $c=c_N$ 满足 $0&lt;c_N\le1,\ \log(1/c_N)=o(\log N)$。这时 §5.1 取 $B_0=\lfloor c_N q/(\log N)^4\rfloor$，权的最大相邻差改为 $N^{o(1)}/q$，长不超过 $q$ 的块数变为 $N^{1-\gamma+o(1)}$。所有新增因子均为次幂，保留集损失仍为 $o(N)$。
+
+若指定子列上所有极限满足 $h(R\bmod3)\le h_0&lt;\alpha/\rho-b$，就有固定正比例的**快捷日**不属于 $\mathcal S$。将前缀分成长度 $\lceil c_N q\rceil$ 的不重叠块，每个包含这些日期的完整块都必命中。以 $J_N(D_*)$ 表示可选的两两不交闭区间 $[i,j]$ 的最大数，要求每个都满足 $x_i&gt;D_*x_j$。取 $c_N\to0$，得到
+$$
+ \liminf\frac{\log J_N(D_*)}{\log N}&gt;1-\gamma .                           \tag{12}
+$$
+确实若沿一条更细子列 $J_N\le N^{1-\gamma+o(1)}$，便可在这条子列令 $c_N=N^{-o(1)}$ 仍趋于 0 且 $c_N q J_N=o(N)$，例如取
+$1/((1+qJ_N/N)\log N)$，与完整块计数矛盾。
+
+例如同一轨道有二次高度上界，且固定重置的全部前缀极限都有 $h(R\bmod3)\le0.00014$，则下列各档分别成立。
+
+* 沿 $N=\lfloor q^{20/17}\rfloor$，超过 213 倍的回撤区间数的下指数严格大于 $3/20$。
+* 沿 $N=\lfloor q^{30/29}\rfloor$，超过 384 倍的下指数严格大于 $1/30$。
+* 沿 $N=\lfloor q^{200/197}\rfloor$，超过 418.754 倍的下指数严格大于 $3/200$。
+* 沿 $N=\lfloor q^{500/499}\rfloor$，超过 456.655 倍的下指数严格大于 $1/500$。
+
+四行前缀不同，既没有取它们的共同子列，也没有外推到每个充分大的 $N$。若根本未给出 $h(R\bmod3)$ 上界，(2) 和 (11) 本身仍是关于真轨的熵与回撤约束。
+
+附录为五行参数及八、九层宽度的整数复算，标准库 Python 3.11。
+
+```python
+&quot;&quot;&quot;Readout entropy. Forward DP with two further levels. Python 3.11.&quot;&quot;&quot;
+from functools import lru_cache, cmp_to_key
+from fractions import Fraction
+from math import lcm, log2
+import sys
+
+N = 306
+WEIGHTS = (10,23,51,93,159,209,259,309,359,409)
+BASE = lcm(*WEIGHTS)
+TABLE = ((4,1,6280),(5,1,7380),(23,4,7900),(6,1,8040),
+         (13,2,8280),(7,1,8480),(57,8,8525),(143,20,8533))
+
+
+@lru_cache(None)
+def floor_alpha(n):
+    # floor(n log_2 3), exact.
+    assert n&gt;=0
+    return (3**n).bit_length()-1
+
+
+def phase_cells(p,q,n):
+    # Represent a point by a triple (j,t,u) meaning u/q - j log_2 3
+    # with 0&lt;=u/q - j log_2 3 &lt;1, t=0 for the wrap and p%q for the height cut.
+    width,frac = divmod(p,q)
+    entries=[]
+    for j in range(n+1):
+        for t in sorted({0,frac}):
+            k = 0 if j==t==0 else 1+(floor_alpha(j*q)-t)//q
+            entries.append((j,t,t+q*k))
+    def compare(P,R):
+        i,_,u=P
+        j,_,v=R
+        if i==j:
+            return u-v
+        if i&lt;j:
+            return -compare(R,P)
+        return 1 if u-v &gt; floor_alpha((i-j)*q) else -1
+    ordered=sorted(entries,key=cmp_to_key(compare))
+    assert ordered[0]==(0,0,0)
+    rank={(j,t):s for s,(j,t,_) in enumerate(ordered)}
+    size=len(rank)
+    assert size==(n+1)*(1+int(frac!=0))
+    wraps = [rank[j,0] for j in range(n+1)]
+    lengths = [(rank[j,frac]-wraps[j])%size for j in range(n+1)]
+    for c in range(size):  # the open cell immediately following rank c
+        levels=tuple(width+int((c-a)%size&lt;b) for a,b in zip(wraps,lengths))
+        floors=tuple(floor_alpha(j)+int(j&gt;0 and c&gt;=wraps[j]) for j in range(n+1))
+        steps=tuple(v-u for u,v in zip(floors,floors[1:]))
+        assert all(d in (1,2) for d in steps)
+        yield levels,steps
+
+
+def filter_suffix(candidates):
+    # Strictly different vectors only. Test all directed pairs.
+    rows=set(candidates)
+    return tuple(sorted(x for x in rows if not any(
+        x!=y and all(u&lt;=v for u,v in zip(x,y)) for y in rows)))
+
+
+@lru_cache(60000)
+def advance(front,d,size):
+    # front contains suffix sums of endpoint counts already scaled by BASE/w_start.
+    new=[]
+    for s in front:
+        for parity in (0,1):
+            val=0
+            child=[]
+            for b in range(size-1,-1,-1):
+                first=max(0,b+1-d)
+                if b%2==parity and first&lt;len(s):
+                    val+=s[first]
+                child.append(val)
+            new.append(tuple(reversed(child)))
+    return filter_suffix(new)
+
+
+def terminal(s,w):
+    return sum((a-b)*weight for a,b,weight in zip(s,s[1:]+(0,),w))
+
+
+def strip(p,q,bits,n=N):
+    best=-1
+    max_front=0
+    for cell,(heights,steps) in enumerate(phase_cells(p,q,n)):
+        h=heights[0]
+        assert max(heights)&lt;=len(WEIGHTS)
+        state=tuple(tuple((BASE//WEIGHTS[i])*int(j&lt;=i) for j in range(h)) for i in range(h))
+        for d,size in zip(steps,heights[1:]):
+            state=advance(state,d,size)
+            max_front=max(len(state),max_front)
+        score=max(terminal(row,WEIGHTS) for row in state)
+        if score&gt;best:
+            best=score
+            winner=cell
+    ratio=Fraction(best,BASE)
+    if (p,q)==(143,20) and n==306:
+        assert ratio.numerator**109 &lt; ratio.denominator**109 * 2**(93*n)
+    assert ratio.numerator**bits.denominator &lt; (ratio.denominator**bits.denominator)*(1&lt;&lt;(bits.numerator*n))
+    print(&quot;strip&quot;,p,q,bits,&quot;cells&quot;,cell+1,&quot;peak&quot;,max_front,&quot;cell&quot;,winner,
+          &quot;ratio&quot;,ratio,&quot;rate&quot;,log2(ratio)/n,flush=True)
+    advance.cache_clear()
+    return ratio
+
+
+
+
+if __name__==&#x27;__main__&#x27;:
+    Q=Fraction
+    def ln(x):
+        a=2*sum(x**i/i for i in range(1,81,2))
+        return a,a+2*x**81/(81*(1-x*x))
+    alpha=ln(Q(1,2))[0]/ln(Q(1,3))[1]
+    table=[
+        (Q(17,20),Q(13,7),8,143,20,Q(93,109),23),
+        (Q(29,30),Q(9,5),6,8,1,Q(8795,10**4),103),
+        (Q(197,200),Q(2509,1400),6,65,8,Q(88292,10**5),147),
+        (Q(499,500),Q(6253,3500),6,33,4,Q(88682,10**5),33),
+        (Q(1),Q(25,14),6,33,4,Q(88682,10**5),75)]
+    seen=set()
+    for g,p,r,a,d,b,res in table:
+        tau=Q(1,2*r)
+        x=2-p
+        z=x-g-(1-tau)*min(g,p-1)+(Q(1,2)-tau)*(1+x)+tau*max(0,1+x-r*x)
+        assert z&lt;=-1 and alpha/p-b&gt;Q(res,10**5)
+        print(&#x27;gamma&#x27;,g,&#x27;rho&#x27;,p,&#x27;E&#x27;,z,&#x27;gap &gt;&#x27;,res*1e-5,flush=True)
+        if (a,d) not in seen:strip(a,d,b)
+        seen.add((a,d))
+```</p>
+<h2>Limitations</h2><p class="plain">本稿为解析阶段推导及算术自检，待交叉复核。不同深回撤档次对应不同收敛分母前缀，不能合并为同一子列或推广到所有充分大 N。十二阶矩路线的门槛只在本估计框架内比较，未证明最优。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · entropy · remainder collisions · return bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-difference-scale-adaptive-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-difference-scale-adaptive-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-drawdown-6445-combined-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-drawdown-6445-combined-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-windows/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-hard-endpoint-collision-and-384-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-hard-endpoint-collision-and-384-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-subpower-drawdown-remainder-collisions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-subpower-drawdown-remainder-collisions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-phase-square-sum-drawdown/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-phase-square-sum-drawdown/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:16:21Z">2026-12-28T01:16:21Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>0e9ca3378c4108e4111669e5aa6c1d90af3f33515a8aa9fc8c9ae5062517df7f</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
