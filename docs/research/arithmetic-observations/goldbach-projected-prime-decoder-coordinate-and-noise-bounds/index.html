@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projected prime-decoder coordinate and noise lower bounds · Esythium</title>
+<meta name="description" content="Current 针对固定低整数列投影、半高判决和 15 组多数的真实复根抽样方案，证明准确根时的抽样下限及可实现位移的精度必要条件，从而得到与原充分预算同阶的坐标下界和放大指数 3 的精化。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-projected-prime-decoder-coordinate-and-noise-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Projected prime-decoder coordinate and noise lower bounds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:30:17Z">2026-12-28T05:30:17Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">针对固定低整数列投影、半高判决和 15 组多数的真实复根抽样方案，证明准确根时的抽样下限及可实现位移的精度必要条件，从而得到与原充分预算同阶的坐标下界和放大指数 3 的精化。</p>
+<h2>Assumptions</h2><p class="plain">原大型素模 P≫X⁴，指定有界窗中心及原核；K、b、m 依正文预定。完整匹配重数，测量误差允许随真表和样本选取；共轭或镜像同步的区别见正文。无须临界线，但使用平均零密度及本原显式公式。</p>
+<h2>Basis and argument</h2><p class="plain"># 低整数列投影的独核和真实根扰动下的必要坐标数
+
+复核免筛复审稿的 §§5–7、11–13。下文的 (F) 编号均指该稿。没有发现影响 (F41) 的缺口。本稿另给同一算法的反向界。采用相同的非主角色平均零密度输入及本原显式公式，全篇反向界不假设临界线。
+
+## 1　反向结论与量词
+
+令 $L=\log X,\ u=\log L$，固定 $0&lt;d&lt;1/2$。标签为 $dX\le r\le2X$，$t_r=\log r/\sqrt r$，$x_r=t_r\mathbf1_{r\ {\rm prime}}$。衡量输出 $z_r$ 的误差用
+$$
+ \mathcal E(z)=\sup_{\substack{X\le N\le 2X,\ 2\mid N\\ |w_r|\le1}}
+ \frac1{B_N}\left|\sum_{dN\le r\le(1-d)N}
+ w_r(z_r z_{N-r}-x_r x_{N-r})\right|,\qquad B_N=N/\varphi(N).
+$$
+这比要求逐标签向量的平方误差趋零还弱。
+
+保留 §13 的大素模 $C_{15} L\le\mathcal L=\log P\le2C_{15}L$、预定有界中心、半轴测试、低整数投影、实部半高及 15 组多数判决 (F47)。允许事先重选每组独立均匀有放回的抽样数 $K$，窗和 $m$ 也须在抽样前确定。设
+$$
+ 1\le m\le c_{13}\sqrt{L/u},\qquad b=C_0(u+m)/L,\qquad
+ \alpha=bm,\qquad n_0=\lfloor X/L^{100}\rfloor,\qquad
+             n_0\le K\le C X.                                      \tag{1}
+$$
+$C$ 任意固定，原稿 (F40) 在此范围内。仅在 $n_0\le K&lt;n_0 L^4$ 时，多要求原稿可自由选取的固定 $C_{16}$ 足够大，使 (F42) 的均方根误差达到 $O(L^{-100})$。这里及下文常数可依赖原稿固定参数。所读的按重数计的复根坐标数以概率 $1-o(1)$ 为 $\asymp K b L$，即使把重复角色只读一次也如此。
+
+**定理。** 若对任意匹配逐根复误差 $|\Delta\rho|\le\eta$ 的最坏 $\mathcal E(z)$ 依抽样概率趋于零，则存在固定 $c_*,c_1&gt;0$ 使
+$$
+  K L\alpha/X\ge c_*u\quad\text{最终成立},\qquad
+            \eta L^2 e^{c_1 m}\longrightarrow0.                       \tag{2}
+$$
+第一条由准确真根即得。第二条的反例可只移动高度，给每个不同复根独立选位移，同一重根的各副本共用位移。其前提是以复坐标作 (F47) 读数，已知每个根的准确实部也无妨。若要求每个角色内部的水平镜像对位移后仍为镜像，可改用保持该对称的复位移。这里不把不同复根的同高位移强制绑定后再同时禁止横移。
+
+因此若 $h=\log(1/(\eta L^2))\to\infty$，其中 $\eta=0$ 记 $h=+\infty$，本方案必付
+$$
+          K b L\gg \frac{Xu}{\min(h,\sqrt{L/u})}.                     \tag{3}
+$$
+由 (F40)–(F41) 取 $m=\min(h/8,c_{13}\sqrt{L/u})$ 即同阶。特别地 $h=o(u)$（如 $\eta=L^{-2-o(1)}$ 且 $\eta L^2\to0$）时，坐标数必须是 $\omega(X)$。欲有 $o(X)$ 个坐标，必须且足以有 $h/u\to\infty$。充分方向只就可选合适的 $K,m$ 而言。必要方向的证据来自真实表上的抽样涨落及可实现位移，不能只由 (F41) 的上界反推。
+
+还能确定测试放大的指数。若 $m\to\infty$ 且 $bR\ge m/(2a_0)$，则 (2) 中 $c_1$ 可取任意固定的 $3-\epsilon$，$0&lt;\epsilon&lt;3$。这个平顶条件在 $m=o(u)$ 时自动满足，一般也可预先选 $C_9 C_{16}\ge1/(2a_0)$。原稿 (F41) 证明最后一步的充分条件实际为 $\eta L^2(1+m)e^{3m}\to0$。上下界在指数率上一致。若 $h=o(u)$ 且 $h\to\infty$，稳定方案必须有 $m\le(1/3+o(1))h$。取 $m=(h-3\log h)/3$（足够大时）配 (F40) 达到这一首项。
+
+本定理固定了测试及解码器，不涉及其它根表算法，也不覆盖随参数增长的组数、读完一表后另换测试或再做标签筛。§13.5 的小素模另有回绕问题，本文的反向论证用了 $P\gg X^4$。没有证明哥德巴赫下界。
+
+## 2　原稿输入逐项倒查
+
+* §§5–7 在临界线假设下，物理截断的两端分别对应 $n=r$ 与 $rn\equiv1\bmod P$，后者在给定支撑内不可能。补的是有限多项式的主角色值，删回后的整块二范数 $\ll Xe^R/P$。§5.2 关于是否扣除 $D_\chi$ 的一句易生歧义。(F3) 已作减法，若省掉这次减法，残余 $D_\chi$ 在全角色延拓中仅有 $\pm1$ 两个频率，非主平均才留 $O(|D_\chi|/P)$。§6 对单侧上确界逐符号收缩合法，截取最大 $s$ 项只需 $\log(2D/s)$，此处 $D$ 指列数。不能把后选位移按独立噪声处理。
+* Hiary–Zhao 定理 2 取 $\epsilon=1/8,\ \kappa=1/32$，高度界 $P^{1/8}$，长度与横距门槛乘 $\log P$ 后分别为 $55.36$ 和 $20$。长度取到 $100$ 时原式中 $2|I|\log P-1.73/\kappa$ 已有正的常数余量。除以 $P-2$ 后指数为 $-v\mathcal L/16$。函数方程再合共轭回到同一角色，故可计两侧。此处核对外部定理的调用范围，未重证其密度推导。
+* (F31) 先用整个大函数的实部只在短竖条内给正下界。外条可能有负贡献，需按 (F32) 用四次方和逐角色计数。因 $b\mathcal L\ge C_{12}\log\mathcal L$，外条费用 $\mathcal L\exp(-c_0\delta_0 b\mathcal L/8)\ll b\mathcal L$。短多项式四次平均中 $e^{16/b}&lt;P$ 确保乘积相等，同素底的例外按几何级数求和。再以 $L^1,L^4$ 插到 $L^2$ 才能保住 (F36) 的归一化。§11.4 计重的镜像配对使一次横向项抵消，代入 $v^2 e^{Dv}$ 分层得到 $\mathcal L^{-2}$ 的增益。§12 独立于 §13，其 Maples–Rodgers 定理 2.4 所列 Jutila 界 的 $0&lt;c&lt;1$ 允许 $c(2+\epsilon)&gt;2$，故抽样权 $X^{\beta-1/2}$ 有二阶矩余量。
+* (F42) 用 $C_{16}$ 压过 $e^{3m}$ 后再用 $C_0$ 保证 $2R&lt;T/2$，最后选 $c_{13}$ 保证 $\alpha u\le1$。负轴分带中的 $e^{-j/2+O(\sqrt{\alpha(101u+j)})}$ 可一致求和。截断裁剪的均方费用为 $X^{-1+o(1)}$。算法只把已知的整数角色列投影掉，不用读 $c_n$。在 (F45) 的交叉估计中，按 Tropp 定理 1.6 条件于 $I$ 后两侧方差上界分别是 $n_0\|V_I\|^2/d_0$ 和 $\sup_a\|V_I^*a\|^2/d_0$。一个角色同时决定两列向量无碍。条件上确界的并集只需 $P-1=X^{O(1)}$ 次。随机分组恰把有序异指标对计为 $1/4$，此处先取期望，无需对全部分组求并。(F45) 的证明对 $X/L\ll K\ll X$ 均有效。
+* 在 (F47) 上投影后，原稿对拼接矩阵用稀疏对偶，低端总维数 $n_0\le s$。因 $X/K\ll m(u+m)/u$，投影损失可由 $e^m$ 吸收。15 组独立的是由准确根表决定的抽样成功事件，后选位移无须独立。八组成功即足以把最终错位包含在成功组错位的并中。预算则用各组 $O(1/K)$ 的超限概率逐组取并。至此 (F41) 的归一化与量词均闭合。
+
+## 3　预算下界也按真实计重零点算
+
+先补齐上界之外的下界。任意固定有界中心附近，(F29)–(F31) 给每个长 $b$ 小段的平均根数 $O(b\mathcal L)$。对固定 $H\ge1$，令 $a=H/b$。对该段内 $\delta=\beta-1/2$，有
+$$
+   \mathbb E_\chi\sum_\rho (e^{a|\delta|}-1)=O(H)
+$$
+（和只取该段）。事实上对 $v&lt;20/\mathcal L$ 用根数上界，其余用 (F29) 分层积分，$a/\mathcal L\to0$。常数对固定后再让 $X$ 充分大的 $H$ 一致。
+
+取固定实光滑 $\psi$ 支撑于 $[-1,1]$，$\psi(0)=1$，作物理测试 $g(t)=b\psi(t/a)e^{-i\omega t}$。显式公式的导子项为 $b\log(P/\pi)$，Gamma 项为 $O(b)$，正反素幂项系数平方和 $\ll b^2 a^2=H^2$ 且 $e^a&lt;P$，故其平均绝对值 $O(H)$。因此令 $z_\rho=\gamma-i\delta$，
+$$
+    \mathbb E_\chi\sum_\rho |\widehat g(z_\rho)|
+                    \ge (1-o(1)) b\mathcal L .
+$$
+分部积分给 $|\widehat g(z_\rho)|\ll H(1+a|\gamma-\omega|)^{-4}e^{a|\delta|}$。在 $b&lt;|\gamma-\omega|\le1$ 按长 $b$ 小段累加，得 $O(H^{-3} b\mathcal L)$。更远按单位带累加，至 $P^{1/8}/2$ 用 (F29) 和逐角色单位计数得 $O(H^{-3} b^4\mathcal L)$，余下有额外的 $O(e^{a/2}P^{-3/8})$ 因子。取 $H$ 足够大再固定。窗内指数权的增量只付 $O(H)$，遂得 $\mathbb E_\chi\#\{|\gamma-\omega|\le b\}\gg b\mathcal L$。同证适用于半宽 $b/2$。由 (F31) 二矩及独立抽样，真窗内、外缓冲预算均为 $\asymp K b\mathcal L$，失败概率 $O(1/K)$。15 组合并后角色重复或共轭碰撞的概率 $O(K^2/P+K/P)=o(1)$。
+
+## 4　准确表也有抽样下限
+
+先设 $K\ge n_0 L^4$。记 $V=L/\alpha$，$f_r=f_0(\log(r/(dX)))$，$q_0=(P-2)/(P-1)$。去掉低端的准确读数按 (F42) 写成
+$$
+ H_\chi=\mathcal H_\chi+\epsilon_\chi,\qquad
+ \mathcal H_\chi=\sum_{n&gt;n_0} c_n\chi(n),\qquad
+ \mathbb E|\epsilon_\chi|^2\ll L^{-40}.
+$$
+则
+$$
+        \sum_{n&gt;n_0}|c_n|^2\asymp V,\qquad
+                \mathbb E|\mathcal H_\chi|^4\ll V^2.                  \tag{4}
+$$
+上界由 (F43) 的分带估计。下界取 $0\le y=\log(n/(dX))\le c/\alpha$，则 $by\le c/m$，$a_0^2 b^2y^2+a_0 m b y\ll c$。取小常数 $c$ 可使 $|f_0(y)|\gg1$ 且落在平顶。由素数定理，每一整长 1 的对数带内，仅素数的平方和就 $\gg L$，共有 $\asymp1/\alpha$ 带。四阶上界由扩到全角色和 $(dXe^{2R})^2&lt;P$ 得到。两种不同素底只付排列，同素底用 $|c_{p^j}|\ll(\log p)p^{-j/2}$（$n&gt;n_0$ 时半轴因子有界）及 $\sum_p(\log p)^4/p^2&lt;\infty$。
+
+取 $N=3\cdot 2^{\lceil\log_2(X/3)\rceil}$，于是 $X\le N&lt;2X$ 且 $B_N=3$。在 $|r-N/2|&lt;\epsilon_d X$ 取 $r\equiv3\bmod 6$ 的标签，删去中点及任一端为素幂的对。得 $\asymp X$ 个标签的池 $\mathcal R$，关于 $N$ 反射封闭，两端均为奇合数。$\epsilon_d$ 取小，保证池内全为中央标签且任意两标签之比严格在 $(1/2,2)$。对 $r\in\mathcal R$ 设
+$$
+ Y_r=\Re(q_0\bar\chi(r)\mathcal H_\chi/f_r).
+$$
+均值为 $O(X^{-2})$，方差 $\sigma_r^2\asymp V$，不同标签协方差 $O(X^{-1+o(1)})$。为核协方差，可先加回主角色，其代价至多 $O(X^{-2})$，因为 $\sum |c_n|\ll\sqrt X e^{R+3m}$。两种乘积只需数
+$$
+                         ns=jr,\qquad nj=rs
+$$
+中的素幂 $n,j&gt;n_0$，所有同余都是真相等。前式 $r=s$ 给完整平方和。$r\ne s$ 时同素底比值不可能，异素底则 $n\mid r,j\mid s$。后式两因子均为 $rs$ 的素幂约数。故除完整平方和外仅有 $O(L^2)$ 个解，每个模长 $\ll L^2/n_0$，从而得断言。实部方差中的完整项为 $q_0^2\sum |c_n|^2/(2|f_r|^2)$。
+
+假设 $K L\alpha/X\le c_* u$。在每一组，对任意至多四个不同的池内标签，其 $K$ 次样本平均实部同时大于
+$$
+                            2t_r+\sqrt{V/K}                             \tag{5}
+$$
+的概率等于对应独立同边际高斯尾概率的积加 $O(X^{-c_2})$，$c_2&gt;0$ 固定。简证如下。按各自标准差中心化后联合三阶绝对矩由 (4) 一致控制。对各半线用宽 $K^{-1/8}$ 的光滑上下逼近并取积，逐项换成同协方差高斯，Taylor 至二阶的前两矩抵消，总余项 $\ll K^{-1/2} K^{3/8}$，高斯边界损失 $O(K^{-1/8})$。相关系数 $O(X^{-1+o(1)})$，沿协方差线段对高斯密度微分并积分，$L^1$ 代价同阶（维数至多 4 且特征值在 $[1/2,2]$）。由 (1) 这两项都是固定幂节省。标准化门槛至多 $C_d(1+\sqrt{c_*u})$，故取 $c_*$ 足够小，每一边的高斯尾至少 $L^{-1/100}$。
+
+对池内每个无序对，要求两端在全部 15 组都满足 (5)。其概率 $\gg L^{-3/10}$，两不同对的事件协方差 $O(X^{-c_2})$，这是上面四维计算及独立分组的直接推论。故以概率 $1-o(1)$ 至少 $\gg X/L^{3/10}$ 对满足要求。
+
+尚需把 $\mathcal H$ 换回实际投影。任意互异标签列阵 $C_J=(\chi_i(r))_{1\le i\le K,\ r\in J}$（行指标 $1\le i\le K$），任意预定的角色函数 $h_\chi$ 满足
+$$
+       \mathbb E\|C_J^* h/K\|_2^2\le(2+|J|/K)\mathbb E_\chi |h_\chi|^2.  \tag{6}
+$$
+这是均值的 Parseval 及独立抽样的方差。故 $\epsilon$ 引起的全向量平方误差的期望 $\ll(1+X/K)L^{-40}$。在 (1) 的扩大范围直接用矩形 Bernstein 即得以概率 $1-o(1)$ 有
+$$
+ \|(B^* B/K)^{-1}\|\le2,\qquad
+ \|A^*B/K\|\ll\sqrt{XL/K}+\sqrt{X n_0}\,L/K\ll\sqrt{XL/K}.
+$$
+可先抽全角色再条件于全非主。又 $\mathbb E\|B^*H/K\|^2\ll n_0 V/K+L^{-30}$，由 (F44) 及方差给出。故在该矩阵事件上，投影修正的期望平方范数除以 $XV/K$ 后至多
+$$
+                     O(L n_0/K+L^{-29}/V)\ll L^{-3}.
+$$
+以上误差合并，以概率 $1-o(1)$ 各组仅 $o(X/L)$ 个标签会受超过 $\sqrt{V/K}$ 的影响，固定分母因子已吸收。因此仍有 $\gg X/L^{3/10}$ 个池内假对通过全部判决。取权为池的示性函数，真实值为零而输出 $\gg L^{17/10}$。这证明 (2) 的第一条。
+
+### 4.1　近方阵也不能靠投影绕过下限
+
+这一小节覆盖 $n_0\le K&lt;n_0L^4$。取原稿的 $C_{16}$ 足够大，使 (F42) 的 $L^{-20}$ 可换为 $L^{-100}$，这是在 (F34) 乘 $e^{3m}$ 后利用 $M\ge C_{16}(u+m)$ 得到，再相应选 $C_0$ 即可。本节不用 $B^*B$ 的条件数。逆不存在按算法记为失败，因此若能依概率恢复，则每组满列秩的概率必趋于 1。$K&lt;n_0$ 时该逆必不存在。
+
+先把 (F42) 的高端只留下普通素数。所有 $n&gt;n_0$ 中素数真幂的系数平方和 $\ll X^{-1/2+o(1)}$，由二幂分段数真幂和 $|f_0|\ll1$ 得到。合并截断误差，单角色被忽略部分的二矩 $\ll L^{-200}$。以概率 $1-o(1)$，$\|A\|^2\ll XL$，因为对 $A^*A$ 的独立行外积应用矩阵 Bernstein，单项 $O(X)$、方差和 $O(K X)$。对行读数的误差向量 $e$，只利用正交投影收缩，有
+$$
+   \|K^{-1}A^*(I-\mathcal P_B)e\|^2\ll (XL/K)\|e\|^2/K.
+$$
+因 $X/K\le 2L^{100}$，以概率 $1-o(1)$ 这项为 $o(1)$。于是对具有固定比例半高余量的标签，只会再影响 $o(X/L^2)$ 个。以下只考察精确的高端普通素数多项式。
+
+从全角色抽样，最后再条件于全非主，改动概率 $o(1)$。先取独立全角色 $\psi_i$，再取一枚独立的全角色 $\zeta_0$，同组全部行用 $\chi_i=\psi_i\zeta_0$。这样仍是独立均匀抽样。设 $a_r=(\psi_i(r))_i$，记 $U=I-\mathcal P_B$。**共同乘一枚角色只给低整数列乘以各自的单位相位，$U$ 完全不变。** 因而给定 $\psi_i$ 后，读数为
+$$
+       \frac{q_0}{K f_r}
+          \sum_{p&gt;n_0} c_p (a_r^* U a_p)\zeta_0(p)\bar\zeta_0(r).
+                                                                    \tag{6a}
+$$
+若 $r$ 为素数，$p=r$ 项恰为 $q_0 t_r a_r^* U a_r/K$。删去这一项后，实部均值零，方差是余下复系数平方和的一半，因为 $pp&#x27;=r^2$ 要求 $p=p&#x27;=r$。四次矩至多为该方差平方的 8 倍，因为素数两两乘积只有排列相等。所有乘积都小于 $P$。对这种均值零、标准差 $\sigma&gt;0$ 的实变量，正负两侧偏离至少 $c\sigma$ 都有固定正概率。确实由二、四矩插值得绝对一矩 $\gg\sigma$，两侧一矩相等，再用 Cauchy 即得。方差零时变量恒零。
+
+取 $I$ 为 $0.7X$ 附近长度 $c_d X$ 的短段，使任意两点之和落在目标块、两点皆为该和的中央标签。令 $J_1$ 为其中素数，$J_2$ 为其中 $3\bmod6$ 的奇合数。对这两个固定池，写 $D_j=|J_j|^{-1}\sum_{r\in J_j} a_r a_r^*$，则
+$$
+ \mathbb E\|D_j-I_K\|_{\rm F}^2=K(K-1)/|J_j|=o(K).
+$$
+这由任意两行独立及正交给出，$|J_1|\asymp X/L,\ |J_2|\asymp X$。因此以概率 $1-o(1)$，对任意依赖 $\psi_i$ 的正交投影 $V_0$，均有
+$\operatorname{tr}(V_0 D_j)=\operatorname{rank} V_0+o(K)$，直接用 Frobenius 对偶。满列秩时 $\operatorname{rank}U=K-n_0$。
+
+* 若 $K-n_0\le K/16$，则 $J_1$ 的至少半数标签有 $a_r^*U a_r/K\le1/4$。由 (6a) 的负侧估计或零方差，对这些素数有固定正概率读数实部 $\le t_r/4$，形成有余量的漏报。
+* 若 $K-n_0&gt;K/16$，则 $D_1$ 的特征值低于 $1/2$ 的空间维数为 $o(K)$。取其正交补与 $\operatorname{im} U$ 相交，投影记 $V_0$，秩至少 $K/20$。因 $D_1$ 是正半定，$U D_1 U\succeq V_0/2$。由 $D_2$ 的迹估计及 $\|a_r\|^2=K$，$J_2$ 内固定正比例的标签有 $\|V_0 a_r\|^2\gg K$。对这些标签，仅取 (6a) 中 $p\in J_1$ 的系数平方和即
+$$
+    \gg \frac{L^2}{X K^2}|J_1|\ a_r^* U D_1 U a_r
+                          \gg L/K\gg t_r^2 .
+$$
+这里 $(L/K)/t_r^2\to\infty$，故由正侧估计，有固定正概率实部超过 $2t_r$，形成有余量的误报。
+
+在每种情形，对相应池内标签，单组有余量的错误概率 $q_r$ 的池平均有固定正下界。15 组全部同错的期望比例为 $q_r^{15}$ 的池平均，亦有固定正下界，故以固定正概率有固定正比例的标签全部组同错。恢复略去项后仍然如此。取所有这些错标签之间的有序对，其和皆为目标偶数，按需要选权只保留这些对。无论漏报还是误报，未归一化绝对误差对 $N$ 求和至少 $\gg X$。另一方面
+$\sum_{X\le N\le 2X} B_N\ll X$ 由 $B_N=\sum_{j\mid N}\mu^2(j)/\varphi(j)$ 及 $\sum_j\mu^2(j)/(j\varphi(j))&lt;\infty$ 给出。故 $\mathcal E$ 以固定正概率有固定正下界。这排除了近方阵极限。
+
+## 5　真实角色上可实现的位移方向
+
+以下设 $K L\alpha/X\ge c_*u$。特别地 $K\gg Xu^2/L$，(F45) 适用且 $\sqrt{X/K}\ll1+m$。记
+$$
+ F(t)=f_0(t-T),\quad Q(z)=\int F(t)e^{itz}\,dt,\quad
+ J=\max_t |F(t)|,\qquad |F(t_*)|=J .
+$$
+这里 $T=\log(dX)$，$T-2R\le t_*\le D=T+2R$，故 $t_*\asymp L$。
+
+### 5.1　负端峰不可由 $W$ 消掉
+
+存在固定 $\lambda&gt;0$ 使
+$$
+             J\gg e^{\lambda m},\qquad
+                 \|F\|_1\ll (m/b) J .                                \tag{7}
+$$
+第二式因 $U_m(s)$ 除 $-m/a_0&lt;s&lt;0$ 外实轴模长至多 1，且 $J\ge1$。第一式用一个实插值论证即可。固定充分小的 $h_0&gt;0$，取 $s\in[-h_0 m,-h_0m/2]$，此段 $\Theta_R(s/b)=1$，且
+$$
+ |U_m(s)|\gg (1+m)^{-6}
+       \exp\!\left(6m\sqrt{a_0 h_0/2-a_0^2 h_0^2}\right).
+$$
+由归一化非负变换可知 $\|W^{(k)}\|_\infty\le16^{-k}$。在该段取 $k=\lceil h_0m\rceil\ge2$ 个等距点，插值到零的余项至多 $(h_0m/16)^k/k!\le(e/16)^k$。Lagrange 系数绝对和至多
+$[4(k-1)]^{k-1}/(k-1)!\le(4e)^{k-1}$，由节点间距直接算出。$W(0)=1$，故段内最大模至少 $\frac12(4e)^{-k}$。取 $h_0$ 小使根号的增益大于 $h_0\log(4e)$ 即得，有限的 $m$ 范围调整常数。下文可减小 $\lambda$。
+
+**平顶覆盖半轴峰时的加强。** 若 $m\to\infty$ 且 $bR\ge m/(2a_0)$，则 $\log J=(3+o(1))m$。上界来自原稿谱测度总变差。下界先证
+$$
+                        \int_{\mathbb R}\frac{\log^-|W(x)|}{1+x^2}\,dx&lt;\infty.
+$$
+事实上 $V_0(z)=e^{iz/16}W(z)$ 在上半平面模长至多 1，$V_0(i)\ne0$，由实轴 Fourier 表示即见。以 $z=i(1+w)/(1-w)$ 从单位圆盘映入，对 $\log |V_0(z(w))|$ 在半径 $r&lt;1$ 上取圆周平均，下界为 $\log |V_0(i)|$，由次调和平均值不等式。对负值的相反数用 Fatou 并令 $r\uparrow1$ 即得积分式。故在每个固定比例区间 $[-c_2m,-c_1m]$（此处 $0&lt;c_1&lt;c_2$ 为局部常数）上都有某点 $|W|\ge e^{-o(m)}$，否则该段的尾积分不会趋零。取 $c_2=1/(2a_0)$，$c_1$ 从左充分接近 $c_2$，段内 $\sqrt{-a_0^2s^2-a_0ms}\ge(1/2-\epsilon)m$，平顶覆盖全段。先固定 $\epsilon$ 再让它趋零，即得所需下界。因此加强情形下 (7) 的 $\lambda$ 可取任意固定的 $0&lt;\lambda&lt;3$。
+
+### 5.2　移回峰顶后的显式公式
+
+考虑整个测试
+$$
+ S_\chi=\sum_\rho Q&#x27;(z_\rho)e^{-it_* z_\rho},\qquad
+                   g(t)=i(t+t_*)F(t+t_*).
+$$
+右边 $g$ 是左边测试的物理函数，支撑在 $[-4R,4R]$。显式公式中的导子项模长为 $t_*J\log(P/\pi)\asymp L^2 J$。Gamma 项为 $o(L^2J)$。对此在 $|\xi-\omega|\le1$ 利用 Plancherel，$\|Q&#x27;\|_2\ll L^{3/2}J$。其余由 (F34) 的同一卷积界并用半径 $1/L$ 的 Cauchy 公式，得到
+$$
+ |Q&#x27;(\gamma-i\delta)|\ll L R e^{3m-M}
+           e^{D|\delta|}(1+|\gamma-\omega|)^{-4}
+             \quad (|\gamma-\omega|\ge b/3).                         \tag{8}
+$$
+这里潜在谱带仅占 $b/8$，$1/L=o(b)$。令 $C_9$ 按剩余距离至少 $b/6$ 选大即可。正反素幂项各自的二范数由 $e^{4R}&lt;P$ 及
+$\sum_{n\le e^{4R}}\Lambda(n)^2/n\ll(1+R)^2$ 得 $\ll L J(1+R)$。其非主均值至多 $O(L J e^{2R}/P)$。从而
+$$
+        |\mathbb E S_\chi|\gg L^2J,\qquad
+                        \|S_\chi\|_2\ll L^2J .                       \tag{9}
+$$
+不必假定峰值对应的导子项逐角色支配素幂项。
+
+固定 $\theta&gt;0$ 足够小，令 $v=(H_0+\theta m)/L$，$H_0$ 取足够大的固定值。只留
+$$
+ \mathcal Z_\chi=\{\rho:|\gamma-\omega|\le b/3,\ |\delta|\le v\}.
+$$
+删去外频率的绝对和均值为 $o(L^2J)$，由 (8) 及 (F32) 的分层论证，指数系数可取 $D+t_*\le2D\le c_0\mathcal L/50$。超过 $P^{1/8}/2$ 的部分用单位带及 $e^{D}P^{-3/8}$ 即足。对内频率但 $|\delta|&gt;v$，用 (7) 有 $|Q&#x27;|\ll L(m/b)J e^{D|\delta|}$。在这段直接按 (F29) 的长度 $2b/3$ 分层，故删项均值
+$$
+ \ll L(m/b)J\ b\mathcal L\, e^{-c_0 v\mathcal L/2}
+ \ll L^2 J\,m e^{-c&#x27;(H_0+\theta m)}.                                 \tag{10}
+$$
+这里需要真实短带的长度，若改成单位带会丢掉慢增 $m$ 的结论。按 $\theta$ 选 $H_0$，使 (10) 小于 (9) 第一下界的任意小固定比例。(9) 及 Cauchy 给 $|S_\chi|\gg L^2J$ 的角色至少占固定正比例，再用 Markov 令删项低于该阈值的一半。由 (F31) 和 (F42) 裁剪前四次矩，可再要求
+$$
+         \#\mathcal Z_\chi\le C&#x27; b\mathcal L,\qquad
+                       |Z_\chi-D_\chi|\le\sqrt X/2
+$$
+且仍有固定正比例。记该好集指标为 $g_\chi$，$p=\mathbb E g_\chi\ge p_0&gt;0$。此好集和下面方向在抽样前即可固定。移回因子的模长至多 $e^{t_* v}\ll e^{2\theta m}$，故在好集上
+$$
+              \sum_{\rho\in\mathcal Z_\chi}|Q&#x27;(z_\rho)|
+                          \gg L^2 J e^{-2\theta m}.                   \tag{11}
+$$
+
+### 5.3　单角色的实际一维变化
+
+对每枚好角色，在 $\mathcal Z_\chi$ 内每个不同根选 $\sigma_\rho=\pm1$，重根共享，令 $z_\rho$ 变到 $z_\rho+h\sigma_\rho$，$h$ 为一个实参数。可使 $Z_\chi$ 的一阶变化为 $h G_\chi$，
+$$
+          |G_\chi|\gg L^2 J e^{-2\theta m},\qquad
+                           d_\chi=G_\chi/|G_\chi|.
+$$
+事实上在实、虚投影中选绝对和较大的一种，再逐项对齐符号。负号谱和的负号计入 $G_\chi$。这只动高度。另一选择是在镜像双根上只用同向实变动或反向纯虚变动，所给导数方向分别为 $Q&#x27;_1+Q&#x27;_2$ 和 $i(Q&#x27;_1-Q&#x27;_2)$，取模较大者至少为两模之和的一半。临界线上的根仍只用实变动。再统一对齐符号即可保持镜像。位移仅在核的平顶内，$|\delta|\le v=o(1)$，无窗边及横向出带问题。
+
+固定任意 $0&lt;c_1&lt;\lambda$。前面选取的 $\theta$ 和另一常数 $\epsilon_1$ 取充分小的正值，使 $c_1+2\theta+\epsilon_1&lt;\lambda$ 且 $2\epsilon_1+6\theta&lt;\lambda$。若沿某子列
+$$
+                          \eta L^2 e^{c_1m}\ge\delta_*&gt;0,              \tag{12}
+$$
+则存在固定 $\rho_*&gt;0$，使每枚好角色都能给定任意实数 $a_\chi$，$|a_\chi|\le H_m=\rho_*e^{\epsilon_1m}$，产生
+$$
+              \widetilde U_\chi-U_\chi=d_\chi a_\chi+\nu_\chi,
+                    \qquad |\nu_\chi|\ll L^{-1}.                     \tag{13}
+$$
+取 $h=a_\chi/|G_\chi|$，由 (7)、(11) 使 $\rho_*$ 足够小便有 $|h|\le\eta$ 且 $|h|\ll L^{-2}$。二阶导数由 (7) 积分界得每根 $\ll L^2(m/b)J e^{2\theta m}$，故总余项
+$$
+ \ll h^2 L^3 m J e^{2\theta m}
+        \ll \frac{m |a_\chi|^2 e^{6\theta m}}{L J}\ll L^{-1}.
+$$
+因 $H_m=X^{o(1)}$，裁剪不起作用。坏角色保持原值，定义 $d_\chi=1$ 方便记号。这里得到的是每枚角色自己的实直线方向，并未把高度误差假装为任意二维噪声。
+
+## 6　让一维变化在固定反射上造成大量假对
+
+本节证明 (12) 妨碍恢复。困难是每枚角色的 $d_\chi$ 可以不同，且投影也会作用于扰动。以下始终使用上一节预定的好集和方向。记 $\ell=L/\sqrt X$。从 §4 的池 $\mathcal R$ 选关于 $N$ 对称的 $S$，大小
+$$
+         s=2\lfloor a X/(2L^2)\rfloor,\qquad s\ell^2\sim a,
+$$
+其中 $a&gt;0$ 是最后才固定的充分小常数。
+
+### 6.1　选对使两个非对角作用都小
+
+对池内标签定义
+$$
+   G_{rs}=\mathbb E_\chi g_\chi\bar\chi(r)\chi(s),\qquad
+   J_{rs}&#x27;=\mathbb E_\chi g_\chi d_\chi^2\bar\chi(r)\bar\chi(s).
+$$
+第二个下标 $s$ 在此局部指标签。两矩阵每行的平方和均 $\le2$，这是角色 Parseval。$G_{rr}=p$，$J&#x27;_{rr}$ 在全池的平方和 $O(1)$，因 $r^2&lt;P$ 且互异。同理 $\sum_r |G_{r,N-r}|^2+\sum_r |J&#x27;_{r,N-r}|^2\ll1$。前者的比值 $(N-r)/r$ 在模 $P$ 下互异，后者整数 $r(N-r)&lt;P$ 至多重复两次。随机等量抽取无序对时，同对内项入选概率 $O(s/X)$，其余项 $O(s^2/X^2)$。所以可预定 $S$ 使
+$$
+        \|G_{S,S}-p I\|_{\rm F}^2+\|J&#x27;_{S,S}\|_{\rm F}^2
+                        \ll (s+s^2)/X=o(s),                          \tag{14}
+$$
+其中下标 $\rm F$ 为 Frobenius 范数。无需假定好集几乎覆盖每个角色。
+
+### 6.2　成对符号和单角色截幅
+
+对 $S$ 内无序对取独立公平符号 $\xi_r=\xi_{N-r}$，与抽样独立。固定足够大的常数 $D_1$ 使 $D_1\ell\ge 4t_r$。令
+$$
+  v_r=D_1\ell \xi_r f_r/q_0,\qquad
+  Y_\chi=\sum_{r\in S}v_r\chi(r),\qquad
+  h_\chi^0=\frac{2}{p}g_\chi d_\chi\Re(\bar d_\chi Y_\chi).
+$$
+任意固定矩阵 $M$ 有 $\mathbb E_\xi\|Mv\|^2\ll \ell^2\|M\|_{\rm F}^2$，对 $\bar v$ 亦然，因为每个协方差块至多二阶。展开实部，得到
+$$
+    (\mathbb E_\chi\bar\chi(r)h_\chi^0)_{r\in S}
+               =p^{-1}(G_{S,S}v+J&#x27;_{S,S}\bar v).
+$$
+由 (14) 它与 $v$ 之差的平均平方范数是 $o(a)$。低端 $n\le n_0$ 的两交叉矩阵同样每行平方和 $\le2$，故
+$$
+ \mathbb E_\xi\|(\mathbb E_\chi\bar\chi(n)h_\chi^0)_{n\le n_0}\|^2
+                              \ll n_0\ell^2.                          \tag{15}
+$$
+
+将 $h_\chi^0$ 沿 $d_\chi$ 的实系数截在 $[-H_m,H_m]$，用 (13) 实施，得到真实变化 $h_\chi=\widetilde U_\chi-U_\chi$。对每枚角色，实系数是独立符号的线性和，系数平方和 $\ll s\ell^2$。展开二、四次矩可得
+$$
+ \mathbb E_\xi |h_\chi^0|^2\ll a,\qquad
+ \mathbb E_\xi |h_\chi-h_\chi^0|^2
+                 \ll a^2/H_m^2+L^{-2}.                               \tag{16}
+$$
+截幅误差用 $|h_\chi^0|^4/H_m^2$ 控制。至此对给定符号，变化已是整个角色空间上的预定函数，故即使重抽同一角色也用同一套位移。
+
+### 6.3　通过真实抽样和投影
+
+对 $J=S$ 或 $J=[1,n_0]$，写 $\mu_J(h)=(\mathbb E_\chi\bar\chi(r)h_\chi)_{r\in J}$。Parseval 给
+$\|\mu_J(h-h^0)\|^2\le2\mathbb E_\chi|h_\chi-h_\chi^0|^2$。给定符号，经验均值偏差满足
+$$
+  \mathbb E_{\rm samp}\|C_J^* h/K-\mu_J(h)\|^2
+                            \le |J|\,\mathbb E_\chi|h_\chi|^2/K .
+$$
+由 (16) 对符号平均，且
+$$
+      s/K=o(1),\qquad (1+m)^2 n_0/K=o(1),\qquad
+           (1+m)^2 n_0\ell^2=o(1),
+$$
+可用 Markov 得知，以抽样概率 $1-o(1)$，各组上述经验平方误差的符号平均均为 $o(1)$，低端即使多乘 $(1+m)^2$ 也成立。与 (F45) 取交。投影在 $S$ 上的新增项由
+$$
+  \|A_S^*\mathcal P_B h/K\|\ll(1+m)\|B^*h/K\|
+$$
+控制，其中 $A_S$ 只保留 $S$ 的列。合并 (14)–(16) 及 $\sup_m(1+m)^2/H_m^2&lt;\infty$，在此抽样事件上
+$$
+ \mathbb E_\xi
+ \left\|\left(q_0 f_r^{-1}[K^{-1}A^*(I-\mathcal P_B)h]_r
+                   -D_1\ell\xi_r\right)_{r\in S}\right\|^2
+                         \le C_{\delta_*}a^2+o(1).                    \tag{17}
+$$
+此处 $a$ 固定后才令 $X$ 增大，主常数独立于 $a$。只付 $(1+m)$ 的投影损失很关键，缓慢增长的 $m$ 不一定能吸收任何固定正幂的 $L$。
+
+最后，准确读数在 $S$ 上的均值平方误差由 (F44) 控制，未投影的方差和 $\ll s V/K\ll a/u$，投影项由 (F48) 的同一计算为 $o(1)$。因 $S$ 全是合数，故准确读数在 $S$ 上的平方范数以概率 $1-o(1)$ 是 $o(1)$。在 15 组共同好事件上加回它，(17) 只改变常数。任一组任一正号标签未通过半高，必须付 $\gg\ell^2$ 的平方误差。故全部 15 组中有至少一次失手的正号标签数的符号期望至多
+$$
+                  C&#x27;_{\delta_*}a^2/\ell^2+o(1)/\ell^2 .
+$$
+取定足够小的 $a$ 使其小于 $s/8$。正号无序对的期望为 $s/4$，故存在同一组符号，使至少 $s/8$ 个无序对在全部投票中双端通过。用权 $\mathbf1_{\mathcal R}$，真实目标为零，输出至少 $\gg s\ell^2\gg a$。这以抽样概率 $1-o(1)$ 反驳 (12) 子列上的最坏误差趋零，完成 (2)。
+
+## 7　自攻记录
+
+1. 除 §4.1 近方阵补充外，两个下界都只用一个确定的 $N$ 和一个事先可固定的合数池权。即使担心以偶标签制造假阳性，这里用的是奇合数。若算法另筛去 3 的倍数，可改为取固定有限筛集外的奇素数 $p_0$ 并取 $N=p_0 2^j$、$r\equiv p_0\bmod 2p_0$，同证可避开任意固定有限素集的排除，须再在池中删除两端碰到该有限集者。每个奇素数仍有允许类，固定 CRT 模下池仍为正密度。这只针对判决后直接删标签，未处理重建过程本身换列或换算子。
+2. 反例的高度方向允许依赖整个真表。对每个角色按同一重根同步取符号，窗边不动。若还要求不同角色共轭同步，抽样撞到共轭对或实角色的概率为 $o(1)$，在其余事件可将未读共轭角色的位移按对称延拓。没有模拟漏根。
+3. (10) 是慢增 $m$ 时的关键费用，(17) 是投影可能抵消信号的关键检查。只给单个角色很大的灵敏度，或仅把上界中的 $e^{4m}$ 当成下界，都不足以推出坐标障碍。此处把每个角色能实际达到的一条实方向传到配对标签，还计入了有限位移余项、截幅和投影。
+4. 本文是对指定方案的内部数学审查及反向证明。未数值计算实际零点，未验证上游密度论文的全部证明，未给其它解码器的信息论下界。</p>
+<h2>Limitations</h2><p class="plain">必要性针对指定测试、投影及判决规则，未覆盖其它根表算法、增组及自适应换核。未计算实际零点，未证明哥德巴赫下界。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1004.4389v7" class="">https://arxiv.org/pdf/1004.4389v7 ↗</a><a href="https://arxiv.org/pdf/1404.3080v2" class="">https://arxiv.org/pdf/1404.3080v2 ↗</a><a href="https://arxiv.org/pdf/2512.14907v2" class="">https://arxiv.org/pdf/2512.14907v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-integer-projection-and-sublinear-complex-root-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-low-integer-projection-and-sublinear-complex-root-count/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-zeta-roots-and-unconditional-narrow-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-sparse-zeta-roots-and-unconditional-narrow-windows/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-unsieved-character-sampling-and-moving-window-moments/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-unsieved-character-sampling-and-moving-window-moments/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:30:17Z">2026-12-28T05:30:17Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3b27317def24eab50a007a037aa0dc05d0cf55d87aff67b16d23c07eaaa48789</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
