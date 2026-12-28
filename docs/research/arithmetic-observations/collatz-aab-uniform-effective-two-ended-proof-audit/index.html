@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniform effective AAB bound and two-ended proof audit · Esythium</title>
+<meta name="description" content="Current 独立逆向复核首尾提升、五类粗形状、十三组二十段分支及有效参数，确认 M≥2^128 时 lg q&lt;.114M、lg Q₁&gt;.5169M 及可计算渐近遗漏系数≤lg3/14。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-uniform-effective-two-ended-proof-audit/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Uniform effective AAB bound and two-ended proof audit</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T05:47:10Z">2026-12-28T05:47:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立逆向复核首尾提升、五类粗形状、十三组二十段分支及有效参数，确认 M≥2^128 时 lg q&lt;.114M、lg Q₁&gt;.5169M 及可计算渐近遗漏系数≤lg3/14。</p>
+<h2>Assumptions</h2><p class="plain">不同 A,B 同长 M、同正重 w，3^w&lt;2^M，日字 AAB。沿原稿空标签和单标签分母、遗漏因子定义。</p>
+<h2>Basis and argument</h2><p class="plain"># AAB 全长有效界的独立逆向复核
+
+复核对象为首尾同时提升稿的第 9、10 节和它们所用的第 3–7 节。本文的式号均指该稿。设不同的二元块 $A,B$ 长度均为 $M$，重量均为 $w$，$3^w&lt;2^M$，日字为 $AAB$。$Q_1$ 合并空标签和全部单标签读数的最简分母，$q$ 是该稿第一节所定义的遗漏因子。对数均以 2 为底。
+
+**判断。** 未发现影响下式成立的缺口。
+$$
+              M\ge2^{128}\quad\Longrightarrow\quad
+              \lg q&lt;.114M,\qquad \lg Q_1&gt;.5169M.
+$$
+同一审核也支持文末的可计算渐近上界 $\limsup\sup\lg q/M\le\lg3/14$。我重跑了原程序，另以独立程序核对数值、枚举和多项式运算，输出见记录。没有枚举到 $2^{128}$ 的真实块对。证明仍须使用文内的整除、短关系、分圆和纯幂论证。本次为本地数学审读，未经形式化验证。
+
+## 1　从可能剩下的二十段分支反查
+
+### 1.1　两条都换时的模 3 矛盾
+
+先假设 (24)、(26) 和换轨判别已成立。令 $Y=X^n$，此处 $M=20n$。两个遗漏因子 $E_1$ 在模 $1-\omega$ 下可直接写成
+$$
+      \frac{1-Y^5}{1-Y}\quad\text{或}\quad
+      \frac{(1-Y^{10})(1-Y)}{(1-Y^5)(1-Y^2)}
+                     =\frac{1+Y^5}{1+Y}.
+$$
+两者均整除 $G^\circ=(1-Y^{20})/(1-Y^4)$，因其根分别是五阶、十阶的本原根。先在 $Y$ 中论证，$3\nmid20$ 保证这些因子都是平方自由的；再代入 $Y=X^n$，互素性由 Bézout 等式保持，不需要 $3\nmid n$。因此
+$$
+  \operatorname{lcm}(\overline G^\circ,\overline E_1^{\,2})
+      =\overline G^\circ\,\overline E_1
+      =(1-X^M)^2/\overline H .
+$$
+在普通色以 $J_0/(J_0,H_0)$ 补根，在第二色以 $J_1/(J_1,H_1)$ 及其系数共轭补根。归一到常数项 1 后，这些是整系数或 Eisenstein 整系数多项式，乘积 $T_0$ 的次数至多 $4k$。前者使 $T_0 S$ 被 $G^\circ$ 整除，后二者使 $T_0\varepsilon$ 被 $E_1E_1^*$ 整除。于是上式的最小公倍式整除 $\overline T_0\overline\varepsilon$。该公倍式次数正好是 $M$，被除式次数小于 $M+\deg T_0$，故 (30) 中的 $p$ 确为非零真分式，分母常数项为 1。若 $\deg T_0=0$ 则已矛盾。
+
+两条都换后，$u,v$ 的增量序列有周期 $n$。在第一段含右端点处，$\delta_i=u_i-v_i$。预测差 $\delta_n-(u_i-v_i)$ 在 $0\le i\le n+2k$ 上由斜率估计知绝对值至多 $n+12k$。实际序列每次只增减至多 1，所以只要上一位已知，就能用 (18) 提升下一位。跨过 $2n$ 的 $d$ 个位置时 $c_2=0$，不会提前引入任何右端项。即使幂差为零，指数**之差**仍确定为零，足够推进。由相邻差得 (29)，第二段开头的 $2k$ 项还用到了增量的周期性。
+
+按 (30)，$p_i=\bar\varepsilon_i$ 在 $i&lt;n$ 成立，$p_{n+i}=(c-1)p_i$ 也在这 $n$ 项成立，其中 $c=\bar c_1$。两列之差的递推阶数至多 $4k$，初始长零段使它恒等于零。因此 $p_{2n+i}=(c-1)^2p_i$。但按实际差列，$i&lt;2k$ 时又有 $p_{2n+i}=-(1+c)p_i$。两项系数之差为 $c^2-c+2$，对 $c=1,-1$ 分别为 $2,1\bmod3$。首个异位早于 $g&lt;14L&lt;2k$。这就给出矛盾，没有把模 3 递推提升成整数递推。
+
+### 1.2　只换一条的末段比较
+
+若只换一条，两条预测指数的斜率相同，可能各有不同起点或整体平移。纯幂增量的行列式估计对**任意**区间适用，故 $|\delta_i^*-\delta_n|\le6k$。于是 $\delta_i^*\ne0$，$|\delta_i^*|\le n+6k$。同上，上一项真值及实际增量界先给下一项的 $|\delta|&lt;.07M$，随后才使用 (18)。此处可从 $n+d$ 推到 $4n-1$，因为 $c_2=c_3=0$，不需要 $c_4=0$。
+
+在第 3 段和第 19 段取正文同一子区间，长度 $l&gt;.07n$。第 3 段的和为 $3\theta l+O(9k)$，此处 $O(9k)$ 的绝对值至多 $9k$。由 (19) 的交换次序，第 19 段是 $(2\theta_u+\theta_v)l$，误差同上。若 $\theta=\theta_u$，主项差系数为 $\theta_u-\theta_v$；若 $\theta=\theta_v$，则为 $2(\theta_v-\theta_u)$。最后一段两端的指数差均非零，由 $|i-n|\ge .46n$ 和斜率分离即得。两段相差 $16n$，是 $4n$ 的整倍数，故 (17) 适用，给出
+$$
+                     l/k^2\le10^5k^2+18k ,
+$$
+与端点预算矛盾。这里无须把普通色的 $4n$ 周期换成 $n$ 周期。
+
+### 1.3　为什么跳量只能对应换轨
+
+在 $B$ 侧令 $3^{t_i}=R_u(i)+\lambda_B\tilde x_i$。若 $\lambda_B\ne0$，由 (27)
+$$
+     3^{t_i-\tilde v_i}+\lambda_B
+        =3^{u_{n+i}-u_n-\tilde v_i}
+              +\lambda_B3^{\tilde u_i-\tilde v_i}.
+$$
+右侧两指数均为 $(\theta_u-\theta_v)i$ 加有界误差。若差斜率为负，右侧在实数中趋零，整数次幂 $3^{t_i-\tilde v_i}$ 趋于非零常数只能最终恒定。若差斜率为正，右侧在 3 进域中趋零，左侧的第一项最终必须与 $\lambda_B$ 有同一赋值，所以整数指数也最终恒定。两个分支都给出 $3^{t_i}+\lambda_B3^{\tilde v_i}=0$ 在充分大的所有下标成立。**先乘回** $3^{\tilde v_i}$ 才用 (8) 双向延拓。因此在 $i=0$ 得 $\lambda_B=-1$，随后 $R_u=3^{\tilde u}$，新列是 $3^{\tilde v}$。$A$ 侧交换 $u,v$ 并让系数变号，故 $\lambda_A=1$。只要有一处改变，前两小节即包含全部可能。这一步的极限沿已经构造出的双向列使用，没有引入关于块长的另一个阈值。
+
+### 1.4　边界的两条真纯幂
+
+对原来 $x_i=3^{u_i}-3^{v_i}$，只能从 $x_0=0$ 得到 $u_0=v_0$。第一个非零 $x_i$ 的下标小于 $d$，在该点两个指数等于真实指数，所以 $|u_0|\le d$。归一化要同时平移两指数，不能据此改动边界 $u_n=b_n,v_n=a_n$。后两个等式及此前 $d$ 位的等式由 $|\theta_u-\theta_v|\ge k^{-2}$ 和 $|\delta_i-(\theta_u-\theta_v)i|\le6k$ 保证。尤其 $|\delta_n|&gt;10^5k^2$。
+
+将 (25) 和 $Y&#x27;$ 取外积，乘 $6^d$ 并除去 2、3 的共同幂，坐标落为 $3^{|\delta_n|}a-b=0\bmod q_*$，$a,b$ 为至多 $40k^2$ 位的普通整数。因为 $|\delta_n|\le n=.05M$，只需一次普通整数的位数，所以等式为真。因 $|\delta_n|$ 又足够大，$a=b=0$。$Y&#x27;$ 有非零小整数坐标，排除了两个向量同时为零。若 $L_A=\gamma_A Y&#x27;$，从 (8) 扣掉原纯幂预测，先前 $d$ 位完全相同，故差的非负下标卷积恰是 $\gamma_A Y&#x27;$。因 $p_0\ne0$，前 $d$ 项差唯一等于 $\gamma_A x_i$，即 $\lambda_A\tilde x_i$，$\lambda_A=3^{u_0}\gamma_A$。另一侧同样成立。
+
+在接下来的 $4000k^2$ 项内真实差仍超过 $90000k^2$ 且小于 $.07M$。从第 $d$ 项开始 (18) 能拆出两条纯幂递推，因而 (26) 延长到这整个区间。两条预测的右边在所有整数下标满足同一可逆递推。把每条的相邻项代入 $(z_{i+1}-z_i)(z_{i+1}-3z_i)$，其阶数至多 $d^2$，所以从真值段传播到全列。初值均为 1，故所得确为整指数三幂。这才满足上一小节的换轨前提。
+
+## 2　十三组的独立分类
+
+我首先检查原程序的剪枝。按 $b$ 从小到大，已选小因子后，取当前指示值 0 或 1，会唯一确定当前系数。$\texttt{frozen[j]}$ 是没有任何后继指标可改变的位置，剪枝只在这里要求值为 0 或 1。状态按当前值分组，更新时依是否整除拆分后重新并集，不会混淆同值的不同位置。程序的约数集合由取子集最小公倍数产生，每个约数都可取恰好组成它的素幂，故无遗漏。
+
+独立程序不使用原程序的状态位掩码。令 $B=19$ 或 27，普通指标 $A=\{1,\ldots,B\}$，第二色删去 3 的倍数。设 $w_a\in\{0,1\}$ 为小指标自身的指示值。对各色分别取 $W_A=\operatorname{lcm} A$。对每个 $d\mid W_A$，先生成线性式
+$$
+ \mathcal F(d)=\sum_{\substack{b\in A\\ b\mid d}}
+          \sum_{a\mid b}\mu(b/a)w_a .
+$$
+在 $d\le B$ 时由 Möbius 反演自动为 $w_d$，其余各 $d$ 在所需变量齐备时要求 $\mathcal F(d)\in\{0,1\}$。第二色只需检查去 3 的 $W_A$ 的约数。用 $\sum u_b=1$、$\sum v_b=0$、等密度及 (13) 过滤。不交等价于
+$$
+                    \sum_{b,c}u_bv_c/\operatorname{lcm}(b,c)=0,
+$$
+因为这是两个布尔指示函数乘积的均值。最后独立用整数对表示 $a+b\omega$，分别乘除两色二项式，计算 $H_0,E_1,\mathcal H$ 并核验完整多项式恒等式
+$$
+                 E_1\mathcal H=H_0(1-\omega^2Y^h).
+$$
+
+|指标上限|普通约数数|去 3 约数数|普通候选|遗漏候选|配对|
+|---:|---:|---:|---:|---:|---:|
+|19|960|320|196|11|5|
+|27|3840|960|922|38|13|
+
+全部 13 组的最高项系数均为 $\omega$。关键低阶项如下。
+
+|$(h,\deg_Y H_0)$|组数|直接计算的低阶信息|
+|---|---:|---|
+|$(2,1)$|1|$E_1E_1^*=1-Y+Y^2$|
+|$(8,1),(14,1),(20,1),(26,1)$|4|$H_0=1-Y,\ E_1=1+\omega Y,\ (c_1,c_2)=(\omega^2,-1)$|
+|$(10,5),(14,7),(22,11),(26,13)$|4|$Y=-2$|
+|$(20,4)$|2|$H_0=1-Y^4,\ (c_1,c_2,c_3,c_4)=(\pm\omega,0,0,-1)$|
+|$(24,3),(48,15)$|2|首个非常数项为 $-Y^{h/24}$|
+
+这项复核在枚举后检验分支所需的实际系数，未把表中各个公式预先作为剪枝条件。
+
+## 3　其他分支和二十段的前提
+
+**等度分支。** 在 $\deg_Y H_0=h/2$ 时，$Z$ 首一，$V_0$ 的次数至多 $4k$，$F_*$ 的最高项为 $\pm1$。由 $F_*=\varepsilon V_0/E_c(X^n)$，因 $\deg F_*&lt;n$，头部系数界直接为 $\|V_0\|_1\le2^{4k}$。$F_*/V_0$ 为真分式，每个频率的 $M$ 次幂非平凡。$h&gt;2$ 时两列 $p_i,\ p_{i+n}-2p_i$ 的立方减自身有秩上界 $(4k)^3+4k&lt;n$，真值前缀使两者都恒在 $0,\pm1$ 内。于是 $p_{i+n}=p_i$ 在非零位成立，有限周期上的置换给出零位也相同，矛盾。
+
+两半时 $p_{i+3n}=-p_i$，由 $p_{i+2n}=p_{i+n}-p_i$ 保证某对相隔 $2n$ 的非零值，乘积列秩至多 $16k^2$ 使其在 $l\le i\le n-2$ 即有代表。两个投影取正号时 $E_c(X^{-n})=-2X^{-n}$，可直接除去。原小行列式的两行同步变号，行列式不变。两项的 2 进赋值分别为至少 4 和恰 3，或恰 2 和至少 5，故不消去。按四个向量分量的界，$|\Lambda|&lt;108\cdot2^{16k}3^{4(l+1)}$，$l+1\le4k$。第 6 节末原本只显示 $&lt;.160M$，实用时直接代入更强的 $7+16(1+\alpha)k&lt;.114M$ 即可，原程序也检查了此项。
+
+**首项有理分支。** $h=24,48$ 时，直到 $M/24+d$，$HY_0$ 的系数都是有理整数。左侧 $P_0D$ 也有理，因而可以只付一次 $\alpha i+40k^2$。令 $i_0$ 是 $Y_0$ 首个非零项的位置，$i=M/24+i_0$ 在真实提升区内，且 $(HY_0)_i=-(Y_0)_{i_0}\ne0$。用长零段论证时把 $P,JF$ 分别替换为 $P_0,HY_0$；只在这个区间内使用系数高度即可。该点与坏点消元矛盾。
+
+**纯幂和两端重叠。** 在任意段内 $jn+d\le i&lt;(j+1)n$，右侧卷积为零。除去窗口内最小的 3 幂，剩下的普通整数位数至多 $\alpha|\delta_i|+40k^2$。这给出 (18) 在 $|\delta_i|\le .07M$ 下的真等式。以首端的 $d$ 个真值和末端的 $d$ 个负下标真值分别预报，向后第一步用 $i=M-1$ 求 $M-1-d$，不存在用未知项预设精度的问题。末段交换 $a,b$ 的次序由 $\nu=1$ 决定。
+
+在单个普通类的四组中，取 $N=\lfloor.55n\rfloor$，$N\le.06875M$。二十段且普通类有四个时 $N=n=.05M$，这里 (9) 的第 $n$ 项右边因 $(Y_0)_0=0$ 也为零，故可多取端点 $n$。若首段达到 $10^4k^2$，末 $4000k^2$ 项差距至少 $6000k^2$，低侧归一后位数小于 $40k^2$，高侧仍有 $3^{6000k^2-d}$ 因子。两侧各是一条纯幂递推，可逆张量平方把相邻比例限制延至全列。
+
+取一条纯幂的最短阶 $s$，连续 $s$ 阶 Hankel 行列式 $C_i$ 全非零，因最短递推可逆，移位比为固定有理数。$C_i3^{-su_i}$ 为绝对值至多 $s!3^{2s^2}$ 的非零整数，取 3 进赋值之差得
+$$
+            |u_j-u_i-(j-i)\theta_u|\le3s,\qquad
+       \theta_u=v_3(C_{i+1}/C_i)/s\in[0,1].
+$$
+区间由每步指数增量为 0 或 1 保证。$u_0=v_0$ 及大偏差迫使斜率不同，故至少相隔 $1/k^2$。单个普通类的四组，在 $[\lceil.46n\rceil,\lfloor.54n\rfloor)$ 两端都能由非零三幂差还原两指数；末段与首段的加权和主项相差至少区间长度除以 $k^2$，误差至多 $18k$，违反 (17)。普通类有四个的二十段不能这样比较首末两段，正是第 1 节单独处理的情形。
+
+**首段小偏差的共同后果。** 首段若未达到 $10^4k^2$，取全块首次由 $10^6k^2$ 走至 $2\cdot10^6 k^2$ 的末段。它在 (18) 精度内。按段边界及半段切开至多 52 片。每片长度上限 $\lceil n/2\rceil$，加 $d-1$ 仍小于 $N$，故用 (22) 表示两条归一纯幂时，右侧调用的 $x_{i+j}$ 均为真实首段值。$x$ 的 $d$ 阶 Hankel 矩阵可逆，Cramer 的分子分母绝对值至多 $3^{3k^2}$。取 3 进赋值和实绝对值后，两列共享同一 $m_i=\min(a_i,b_i)$，任一片内指数差变化不超过 $10008k^2$，片间另付 1。$52(10008k^2+1)&lt;10^6k^2$，故全块偏差确实小。
+
+单个普通类的四组由 $S$ 段和控制 $a_{jn},b_{jn}$ 距 $jw/h$ 至多 $4\cdot10^6k^2$，$j=1,2$。消去 $r_*$ 后 $Z_1^2+\omega yZ_2=0$，其中 $Z_j,y$ 有理而 $y$ 是非零小整数，矛盾。二十段的剩余两组由每四段的总和控制 $a_{4n},b_{4n}$，使用 $r_0^5\equiv\omega/3^{w\bmod5}$，故得到 $\omega Z^5+3^{w\bmod5}y^5=0$，仍矛盾。这里的归一指数差上界加上边界各 $k$ 个位置的损失、$P_0$ 的系数及分母，仍使每个 $Z_j$ 或 $Z$ 分子分母位数小于 $3\cdot10^7k^2$。两次提升均是先清 2、3 的幂再看范数。
+
+## 4　首尾接口与有效参数
+
+**首尾接口。** $P,F$ 的域是 $\mathbb Q(\omega)$。先由 $JF=HY$ 及 $Y/P$ 的长有理前缀取新分母 $P_0$，不假定 $P$ 本身有理。$f=Y_0/P_0$ 的起始 $2d$ 个 $2^if_i$ 都是整数，绝对值不超过 $3^{2d}$。用 $d$ 阶可逆 Hankel 系统先求 $x_i$ 的递推，再代回 $f_i$，至多 $16k^2$ 位足够。由 $P_0Y=PY_0$，(5) 给 $P(P_0D-HY_0)=0\bmod q&#x27;$。逐个素位用最小多项式系数赋值的可加性，消去 $P$ 的损失由 $P(0)$ 的范数控制。
+
+在 $M+i$ 处取 $-100k^2\le i&lt;d$，只看到 $c_hY_0$。代入 $D_{M+i}=\eta 2^{-i}z_i$ 的模等式，清 $3^{100k^2+d}$ 后每个嵌入至多 $500k^2$ 位，故恢复为 (10) 的真等式。由于 $Y_0$ 有非零有理坐标，$c_h/\omega=\pm1$。再由双向递推，从 $i=d-1$ 逐个反解 $z_{i-d}$，正好得到 (11) 的负号。
+
+最后 $d$ 项至少有一项不为零，否则 $x$ 全零。若最后一项非零下标为 $u&lt;0$，则 $M+u$ 后一步两真实权重相等，故 $v_2(x_u)=1$，而其余负下标真值的赋值至少为 1 或为零项。截取负下标 $[-100k^2,-1]$ 后在 1 求和，最低赋值 $1-u$ 唯一。乘 $P_0$ 的 Laurent 多项式非负次部分为 $-Y_0$；最左边的 $d$ 项赋值至少 $100k^2-d+2$，其余负项为零。$P_0(1)\ne0$，其赋值至多 $16k^2+\lg(k+1)$。故 $Y_0(1)\ne0$，进而 $H_0(1)=0$。这一步不需要无限负向递推的 2 进有界性。
+
+**进入有限分类。** 低阶有理式先同时除去首个 $X$ 幂，长度损失至多 $k$。按分圆压缩稿的指数和抽取法，$T&gt;M/28$ 的长度够用。随后 Euler 基元长度 $l&gt;T$，同一 $l$ 的不同陪集指示函数 Fourier 支撑相同，总大小至多 $\sum_{i=1}^{83}i=3486$，含平凡频率的容器可取 3600。带号重数 $m$ 满足 $m(m-1)$ 只在至多 $d_0$ 个位置可能非零，频率数至多 $3600^2$。$d_0\,3600^2&lt;3M$ 排除一切例外。对未用色和普通色的共轭差，用支撑乘积 $d_0\cdot3\cdot3600$ 和 $2d_0\cdot6\cdot3600$ 也都满足同一严格不等式。故分色与平方自由均成立。
+
+分色后同一次数的基元以 $1,\omega^{t_b}$ 为首个非常数项的相反数，故 $b\le27$。$W=80313433200$ 无须整除 $M$，因为 $\deg H$ 只需是有理数 $M/W$ 的整数倍。与 $M$ 的距离小于 $M/W$，故 $\deg H=M$。由 (5) 在高于 $\deg(PD)$ 的位置强制 $JF$ 真零，推出 $\deg Y&lt;\deg P$。此后 $J,H$ 对称差合计至多 $2k$。若 $U,V$ 有重叠，按 $h$ 同余的整批根提供至少 $M/W-2k&gt;14L$ 个 $r_{\mathcal I}$ 位置，矛盾。由 $U(0)=1,V(0)=0$ 和两色等密度，最高项为 $\omega^{2+\sum b v_b}$，只可能等于 $\omega$，即 $\nu=1$。这样第 2 节的有限条件已全部具备。
+
+**端点核算。** $L=128$ 处独立程序用 $k\le2000L+1$ 作上界，保留比例的下界为 $14527/128000=.1134921875$。$\alpha&lt;317/200$ 且 $2\alpha\cdot .03575&lt;.11333$。局部最大乘积先看相邻两项比值首次不超过 1 的位置，分别得小于 $2^{43},2^{45}$，足以支持原 (4)。$J$ 的全程高度至多 $2(L+2)2^{L/4+12}\le B/2$；短首段按根数估算，取 $100k^2(L+8)&lt;B/4$ 覆盖短子式和残差。卷积及乘 $3^k$ 的余量也低于 $B$。坏点簇长至多 $2B$，因 $A_*\ge64B$，前置完整窗口足够作张量平方预报，末次 2 进比较仍严格。程序另用 $p_0\le2^{18}(4M)^{1/3},\ d_0\le.063\sqrt M$ 检查 $2d_0p_0,8d_0^2&lt;M/28$。
+
+所有以 $L$ 线性项的幂次同指数项比较的端点界在更大 $L$ 继续保持。可将 $k$ 换成 $2000L+1$ 后对每个正项除右端，最慢的指数衰减来自 $2d_0p_0/M$ 的 $2^{-L/6}$；多项式次数至多 4，$4/128&lt;(\ln2)/6$。$6k(2+2\lg(2k))^2&lt;10^5k^2$ 也可单独用 $2+2\lg(2k)&lt;\sqrt k$ 对 $k\ge256000$ 验证。Smith 预算的损失比例由 $(1+2/L)/2000$ 控制。原程序只在 $L=128$ 取值，推到一般实数 $L$ 仍依靠这些增长比较。
+
+最后，若只要渐近系数，$1/28&lt;c&lt;e/(2\alpha)$ 对任意 $e&gt;\alpha/14$ 均有解。取足够大的固定 $k/L$ 保证首段预算，尾段需要的 $.07\alpha$ 与 $\alpha/24$ 均严格小于 $\alpha/14$。其余规模不等式仍有有效起点。因 $Q_+/q\mid Q_1$ 且 $\lg Q_+&gt;M/\alpha$，定量版本的第二个系数确为大于 $.5169$。
+
+### fc-aab-uniform-check.py
+
+```python
+&quot;&quot;&quot;Independent finite checks for fc-aab-effective-audit.md (standard Python).&quot;&quot;&quot;
+from fractions import Fraction as Q
+from itertools import product
+from math import gcd, lcm, prod
+
+assert __debug__
+
+def primes(n):
+    ps=[]
+    for i in range(2,n+1):
+        if all(i%p for p in ps):ps.append(i)
+    return ps
+
+def arithmetic():
+    # Use local adjacent ratios, without an exponent cutoff.
+    for z,t in [(1,6),(2,4)]:
+        gain=Q(1)
+        for p in primes((z+1)**t-1):
+            a=0
+            while (1+z*(a+1))**t&gt;p*(1+z*a)**t:a+=1
+            gain*=Q((1+z*a)**t,p**a)
+        assert gain&lt;2**48
+        print(&quot;local product&quot;,z,t,&quot;&lt;2^&quot;+str((gain.numerator//gain.denominator).bit_length()))
+    L=128
+    M=1&lt;&lt;L
+    A=Q(317,200)
+    assert 3**200&lt;2**317 and 1/A&gt;Q(&quot;.6309&quot;)
+    # All linear factors are upper bounded before multiplication.
+    k=2000*L+1
+    B=1&lt;&lt;54
+    H=1&lt;&lt;60
+    W=lcm(*range(1,28))
+    assert 14*L*Q(&quot;.114&quot;)&gt;Q(3,2)*L+A
+    assert 14*L*(A+Q(L,2))&lt;M
+    q1=Q(&quot;.114&quot;)-Q(L+2,2000*L)
+    assert q1&gt;Q(&quot;.11349&quot;)
+    assert q1*M-2*B&gt;Q(&quot;.1134&quot;)*M
+    assert k+1&lt;=2**18 and L+8&lt;=256
+    assert 2*(L+2)*2**44&lt;=Q(B,2)
+    assert 100*k**2*(L+8)&lt;Q(B,4)
+    assert 2*A*Q(&quot;.03575&quot;)*M+2*B&lt;q1*M
+    assert 1000*(k**2+3*k+10)&lt;H
+    assert (H-B-1)/A-H/8-B/A&gt;H/3
+    assert 1+A*H/8+3*B&lt;7*H/8 and 3+B+L&lt;H-2*B
+    assert H+1+k&lt; Q(&quot;.063&quot;)*2**64
+    assert 8*(H+1+k)**2*28&lt;M
+    # Auxiliary prime &lt;= 2^18 (4M)^(1/3), the rounded-up bound in the text.
+    assert (2*28*Q(&quot;.063&quot;)*2**64*2**18)**3*4*M&lt;M**3
+    assert (Q(&quot;.03575&quot;)-Q(1,28))*M&gt;k+1
+    assert (H+1+k)*3600**2&lt;3*M
+    assert (H+1+3*k+14*L)*W&lt;M
+    assert (100*k**2+3*k)*W&lt;M
+    assert 1000*k**2&lt;Q(&quot;.1134&quot;)*M
+    assert 100*k**2-k+2&gt;16*k**2+18+k+1
+    assert (4*k)**3+4*k&lt;Q(M,48)
+    assert 16*k**2+4*k+2&lt;Q(M,2)
+    assert 7+16*(1+A)*k&lt;Q(&quot;.114&quot;)*M
+    assert Q(&quot;.07&quot;)*A*M+40*k**2&lt;Q(&quot;.1134&quot;)*M
+    assert Q(&quot;.07&quot;)*M&gt;Q(&quot;.55&quot;)*M/8
+    n=Q(M,48)
+    assert Q(&quot;.05&quot;)*n&gt;k+2
+    assert Q(&quot;.08&quot;)*n-2&gt;Q(&quot;.07&quot;)*n
+    assert Q(&quot;.07&quot;)*n&gt;k**2*(10**5*k**2+40*k)
+    assert 52*(10008*k*k+1)&lt;10**6*k**2
+    assert (Q(1,20)*M/k**2)-6*k&gt;100000*k**2
+    assert Q(1,20)*M+4000*k*k&lt;Q(&quot;.07&quot;)*M
+    assert 10**10*k**2&lt;Q(&quot;.1134&quot;)*M
+    assert Q(1,24)*A*M+41*k**2&lt;Q(&quot;.1134&quot;)*M
+    print(&quot;arithmetic passed, precision lower bound&quot;,q1)
+
+def mu(n):
+    out=1
+    for p in primes(n):
+        if n%(p*p)==0:return 0
+        if n%p==0:out=-out
+    return out
+
+def indicators(limit,twisted):
+    # Independently enumerate values w_a on small divisors a.
+    # All larger values are fixed linear forms in the small ones
+    # via Möbius inversion, and must also be 0 or 1.
+    allowed=[a for a in range(1,limit+1) if not twisted or a%3]
+    W=lcm(*allowed)
+    powers=[]
+    for p in primes(limit):
+        if W%p:continue
+        xs=[1]
+        while W%(xs[-1]*p)==0:xs.append(xs[-1]*p)
+        powers.append(xs)
+    ds=[prod(x) for x in product(*powers)]
+    assert len(ds)==({(27,False):3840,(27,True):960,
+                     (19,False):960,(19,True):320}[limit,twisted])
+    # dist=d -&gt; coefficients for w(d)=sum_b|d sum_a|b mu(b/a)w(a).
+    inv={b:{a:mu(b//a) for a in allowed if b%a==0} for b in allowed}
+    testing={a:[] for a in allowed}
+    for d in ds:
+        if d&lt;=limit:continue
+        coeff={a:0 for a in allowed}
+        for b in allowed:
+            if d%b:continue
+            for a,m in inv[b].items():coeff[a]+=m
+        terms=[(a,m) for a,m in coeff.items() if m]
+        assert terms
+        testing[terms[-1][0]].append(terms)
+    w={}
+    out=[]
+    def dfs(i):
+        if i==len(allowed):
+            c={b:sum(m*w[a] for a,m in inv[b].items()) for b in allowed}
+            c={b:m for b,m in c.items() if m}
+            if sum(c.values())!=1-int(twisted):return
+            if twisted and sum(m*b for b,m in c.items())%3!=2:return
+            degree=sum(m*(W//b) for b,m in c.items())
+            if degree&gt;0 and 2*degree&lt;=W:out.append((Q(degree,W),c))
+            return
+        a=allowed[i]
+        for bit in (0,1):
+            w[a]=bit
+            if all(0&lt;=sum(m*w[b] for b,m in row)&lt;=1 for row in testing[a]):
+                dfs(i+1)
+    dfs(0)
+    return out
+
+# Arithmetic in Z[w], represented by pairs c+d w.
+one=(1,0)
+z=(0,0)
+omega=(0,1)
+ob=(-1,-1)
+def add(x,y):return (x[0]+y[0],x[1]+y[1])
+def neg(x):return (-x[0],-x[1])
+def mul(x,y):
+    a,b=x;c,d=y
+    return a*c-b*d,a*d+b*c-b*d
+def conj(x):return x[0]-x[1],-x[1]
+def poly(x,y):
+    res=[z]*(len(x)+len(y)-1)
+    for i,a in enumerate(x):
+        for j,b in enumerate(y):
+            res[i+j]=add(res[i+j],mul(a,b))
+    return res
+def factorization(h,coef,twisted):
+    a,b=[one],[one]
+    for t,m in coef.items():
+        r=(ob if t%3==1 else omega) if twisted else one
+        f=[one]+[z]*(h//t-1)+[neg(r)]
+        for _ in range(abs(m)):
+            if m&gt;0:a=poly(a,f)
+            else:b=poly(b,f)
+    f=[]
+    for i in range(len(a)-len(b)+1):
+        c=a[i]
+        for j in range(1,min(len(b),i+1)):c=add(c,neg(mul(b[j],f[i-j])))
+        f.append(c)
+    assert poly(b,f)==a
+    return f
+
+def classify(limit):
+    U,V=indicators(limit,False),indicators(limit,True)
+    print(&quot;bound&quot;,limit,&quot;ordinary&quot;,len(U),&quot;twisted&quot;,len(V))
+    assert (len(U),len(V))=={19:(196,11),27:(922,38)}[limit]
+    shapes=[]
+    for r,u in U:
+        for s,v in V:
+            if r!=s:continue
+            h=lcm(*u,*v)
+            if sum(i*j*(h//lcm(b,c)) for b,i in u.items() for c,j in v.items()):continue
+            a=r*h
+            assert a.denominator==1
+            a=int(a)
+            H0=factorization(h,u,False)
+            E=factorization(h,v,True)
+            assert len(H0)==len(E)==a+1
+            known=poly(H0,[one]+[z]*(h-1)+[neg(ob)])
+            H=[]
+            for i in range(h+1):
+                c=known[i]
+                for j in range(1,min(len(E),i+1)):c=add(c,neg(mul(H[i-j],E[j])))
+                H.append(c)
+            assert poly(H,E)==known and H[0]==one and H[-1]==omega
+            if a==1:
+                assert H0==[one,neg(one)] and E==[one,omega]
+                if h&gt;2:assert H[1:3]==[ob,neg(one)]
+                else:assert poly(E,list(map(conj,E)))==[one,neg(one),one]
+            elif a*2==h:
+                assert poly(E,list(map(conj,E)))[1]==(-2,0)
+            elif h==20:
+                assert H0==[one,z,z,z,neg(one)]
+                assert H[1] in (omega,neg(omega)) and H[2:5]==[z,z,neg(one)]
+                c=sum(H[1])%3
+                assert ((c-1)**2+1+c)%3
+            else:
+                assert h in (24,48)
+                assert H[1:h//24]==[z]*(h//24-1) and H[h//24]==neg(one)
+            shapes.append((h,a,H[1]))
+    print(&quot;actual degrees and linear terms&quot;,sorted(shapes))
+    assert len(shapes)=={19:5,27:13}[limit]
+    if limit==27:
+        assert sorted((h,a) for h,a,_ in shapes)==[(2,1),(8,1),(10,5),(14,1),(14,7),
+           (20,1),(20,4),(20,4),(22,11),(24,3),(26,1),(26,13),(48,15)]
+        assert {c for h,a,c in shapes if h==20 and a==4}=={omega,neg(omega)}
+
+if __name__==&quot;__main__&quot;:
+    arithmetic()
+    classify(19)
+    classify(27)
+    print(&quot;checks passed&quot;)
+
+```</p>
+<h2>Limitations</h2><p class="plain">有限算术检验分圆形状及参数，不穷举至所述块长；结论来自纸面整除、短递推和纯幂证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cycle · cyclotomic</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-bound-via-two-ended-cyclotomic-lifting/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-bound-via-two-ended-cyclotomic-lifting/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-denominator-thresholds-256-and-512/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-denominator-thresholds-256-and-512/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-omission-point114-and-twenty-segments/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-aab-effective-omission-point114-and-twenty-segments/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-cyclotomic-factors-from-initial-rational-series/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T05:47:10Z">2026-12-28T05:47:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7a017845dddd2c3caba433457a53b70e5f599820bbdfb317d7db093493569e83</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
