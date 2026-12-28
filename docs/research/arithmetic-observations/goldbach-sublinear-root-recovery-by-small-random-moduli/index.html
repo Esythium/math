@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sublinear Root-Coordinate Recovery by Small Random Moduli · Esythium</title>
+<meta name="description" content="Current 一个模数、一段高度窗，随机 P∈[2N/G,3N/G]，先删同余冲突再半轴集中。计重谱坐标 O(NbL/G)，选择 m→∞、G=bLm/h、1≪h≪m 与足够精度后，任意后选权误差 o(1)，计重坐标 O(Nh/m)=o(N)。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-sublinear-root-recovery-by-small-random-moduli/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sublinear Root-Coordinate Recovery by Small Random Moduli</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:01:23Z">2026-12-28T04:01:23Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">一个模数、一段高度窗，随机 P∈[2N/G,3N/G]，先删同余冲突再半轴集中。计重谱坐标 O(NbL/G)，选择 m→∞、G=bLm/h、1≪h≪m 与足够精度后，任意后选权误差 o(1)，计重坐标 O(Nh/m)=o(N)。</p>
+<h2>Assumptions</h2><p class="plain">大偶数 N，中央标签，事先给有界窗中心。匹配计重实根位移可看过选模后任意相关；继承本原 Dirichlet 临界线、显式公式、素数定理和上筛。取模分布和坐标数按证明。</p>
+<h2>Basis and argument</h2><p class="plain"># 低于线性数量的谱坐标。先删同余冲突，再用半轴集中
+
+## 1　结论
+
+沿用换模稿的符号与输入。$N$ 是目标大偶数，$L=\log N,\ u=\log L,\ B_N=N/\varphi(N)$，真实读数为
+$$
+ \mathcal G_N(w)=B_N^{-1}\sum_{dN\le r\le(1-d)N}
+        w_r x_r x_{N-r},\qquad x_r=\frac{\log r}{\sqrt r}\mathbf1_{r\ {\rm prime}}.
+$$
+本文只用**一个模数，一段高度窗**。先定有界中心 $\omega$ 和数据精度，选模以后可任意后选 $|w_r|\le1$。对本原 Dirichlet 角色（含 $\zeta$）用临界线、显式公式、单位区间计根界和临界线素数定理，另用通常的上筛。没有证明真读数有正下界。
+
+固定足够大的 $C_0$，再取足够小的 $c_0&gt;0$。令
+$$
+ 1\le m\le c_0\sqrt L,\qquad b=C_0(u+m)/L,\qquad mb\le1,
+ \qquad 1\le G\le bLm .
+$$
+$m,G$ 不必是整数。只需读取半宽 $b$，更宽则在其中取子窗。从 $[2N/G,3N/G]$ 的全体整数中均匀取 $P$。读模 $P$ 的全部角色所对应的本原根表，使用匹配、计重、无漏根、实高最大偏移 $\eta\le 1/(2L)$ 的模型。允许位移在看到选模后任意相关。存在显式的逆角色求和、掩码和阈值判决，使所读出的中央有序素数对集合 $\mathcal R_P$ 与真集合 $\mathcal R$ 满足
+$$
+ \boxed{\quad \frac{L^2}{B_N N}\#(\mathcal R_P\triangle\mathcal R)
+ \ll V_P+\frac{1}{B_N}(L^{-1}+\eta L^2 e^{3m})^2,\qquad
+ \mathbb E_P V_P\ll \frac{G}{bLm} .\quad}                         \tag{1}
+$$
+$V_P$ 只依赖真表、参数与选模。用 $\mathcal R_P$ 填入真标签数值 $(\log r)/\sqrt r$ 与其反射端，对**所有**允许的权同时的绝对误差由 (1) 右侧常数倍控制。根表计重坐标不超过 $O(NbL/G)$，这使用单端稿 §6 的上界，$\log P\sim L$。
+
+取 $m\to\infty$ 且 $\eta L^2e^{3m}/\sqrt{B_N}\to0$，并取任意 $1\ll h\ll m$ 且 $h/m\to0$，$G=bLm/h$。对每个大偶数，以趋一的选模概率同时得到任意后选权 $o(1)$ 误差与 $O(Nh/m)=o(N)$ 个计重坐标。可以取下表中的参数。
+
+|绝对测量精度|可用的 $m$|所需半宽的阶|计重坐标上界|
+|---|---|---|---|
+|$\eta=o(L^{-2})$|任意充分慢趋无穷，至多 $u$|$u/L$|$o(N)$|
+|$\eta\le L^{-2-\delta}$，任意固定 $\delta&gt;0$|$c_\delta u$|$u/L$|$O_\delta(Nh/u)$|
+|$\eta\le \exp(-L^\sigma)$，固定 $0&lt;\sigma\le1/2$|$c_\sigma L^\sigma$|$L^{\sigma-1}$|$O_\sigma(Nh/L^\sigma)$|
+
+末两行 $h$ 可任意慢地趋于无穷，常数 $c_\delta,c_\sigma$ 取充分小。精确表也可用末行 $\sigma=1/2$。固定允许误差及固定失败概率时，$h$ 可取相应大常数。这些数目计的是输入坐标，未计算求零点、找角色、筛选和高精度运算的工时或比特数，更不提供每个候选的素性证书。
+
+## 2　为何可以集中在半轴
+
+先把时间原点移至 $T=\log(dN)$，令 $y_r=\log(r/(dN))$，中央标签均有 $0\le y_r\le D_0=\log((1-d)/d)$。置
+$$
+ \alpha=bm,\quad s=by,\quad
+ U_m(s)=\left(\frac{\sin\sqrt{a^2s^2+a m s}}{\sqrt{a^2s^2+a m s}}\right)^6
+$$
+以偶级数定义整函数，$a&gt;0$ 固定且小，$6a&lt;1/8$ 并保证 $U_m(by_r)\ge3/4$。这只用 $\alpha\le1$ 与 $b\le1$。$U_m$ 在实轴上的绝对值至多 $e^{3m}$。其 Fourier 支撑在 $[-6a,6a]$，因为根号内为 $(as+m/2)^2-(m/2)^2$，复数 $s$ 时平方根虚部的绝对值至多 $a|\Im s|+m/2$，用 $\sin z/z=\int_0^1\cos(tz)\,dt$ 及 Paley–Wiener 即得。也可由单端稿 §2 的双曲余弦概率测度对 $t$ 积分平移，直接得到支撑和测度总变差 $e^{3m}$。
+
+实轴上有两个不同的界，
+$$
+ \begin{aligned}
+ |U_m(by)|+|\partial_y U_m(by)|&amp;\ll (1+\alpha y)^{-3}&amp;&amp; (y\ge0),\\
+ |U_m(by)|&amp;\le \exp(6\sqrt{a\alpha |y|})&amp;&amp; (y&lt;0).
+ \end{aligned}                                                     \tag{2}
+$$
+第一行在根号参数小于一时用整函数，在其余部分用 $\partial_y\sqrt{a^2b^2y^2+a\alpha y}=O(1)$。第二行来自根号虚部。于是正半轴的平方积分为 $O(1/\alpha)$，比通常的 $1/b$ 小了 $m$ 倍。负半轴可很大，但乘 $e^{y/2}$ 后的绝对积分仍为 $O(1)$。
+
+取 $W(0)=1$ 的实偶 Schwartz 函数，Fourier 变换非负光滑，支撑在 $[-1/16,1/16]$。置
+$$
+ M=5u+5m,\quad R=16 M/b,\quad Z=e^{3R},\qquad
+ f(y)=e^{-i\omega y}W(by)\,U_m(by)
+       \frac{\cosh(M\sqrt{1-(y/R)^2})}{\cosh M}.
+$$
+$R=80L/C_0$，$Z=N^{240/C_0}$。取 $C_0$ 足够大即可使用换模稿 §§3–6，所有固定幂损失均有余量。$f$ 在中央标签的绝对值有固定正下界，Fourier 支撑的半宽小于 $b/2$，且 $\|\widehat f^{(j)}\|_1\ll_j b^{-j}e^{3m}$。后者将导数全给 $W$。正半轴的 $f$ 和一阶导数也满足 (2) 第一行的右端。
+
+读数取换模稿 (4)，只改用上述 $T,y_r,f$。证明中换为真表以及 $f_0(y)=\theta(y/R) f(y)$，$\theta$ 在 $[-1,1]$ 为一，光滑支撑于 $[-2,2]$。由格长 $\asymp1/L$ 的计根均方界，位移和截断在全体**不同单位余类**上的逆变换二范数代价合计
+$$
+                  \ll E_*= L^{-1}+\eta L^2 e^{3m}.                  \tag{3}
+$$
+这里先不除以 $f(y_r)$。截断尾部在 $y/R$ 尺度去载频后的固定阶 Schwartz 半范数至多 $(1+M)^{O(1)}e^{3m-M}$，因 $bR=16M$。即使乘上 $L$ 仍为 $O(L^{-1})$，这对 $m$ 大于 $u$ 的情况也成立。
+
+## 3　先删同余冲突
+
+设 $\kappa=1/100$，$\mathcal A_N$ 为换模稿 §1 的双端掩码，排去 $r(N-r)$ 有 $\le N^\kappa$ 素因子的标签。令 $\mathcal A_P\subset\mathcal A_N$ 只保留满足下列要求的标签。
+
+* $r,N-r$ 都是模 $P$ 单位，且不为 $\pm1\bmod P$。
+* 在 $\mathcal A_N$ 内没有任何其他 $s\equiv r\bmod P$。因反射保持 $\mathcal A_N$，另一端也自动满足此要求。
+
+未保留的标签判零。前一条在真素数对上只损 $O(G+1)$。事实上整除 $P$ 的中央素数至多 $O(1)$ 个，两个指定余类所含标签至多 $O(G+1)$。后一条对每个固定 $r\in\mathcal A_N$ 的触发概率为
+$$
+                  O(B_N G/L^2).                                    \tag{4}
+$$
+若触发，必有 $s=r+jP\in\mathcal A_N$，$0&lt;|j|\ll G$。对 $P$ 用二维上筛，线性式为 $r+jP,N-r-jP$。$p\mid j$ 时不得筛去任何类，因为 $r,N-r$ 已为小素数的单位。$p\nmid j$ 时排两类，$p\mid N$ 处只排一类。因此给定 $j$ 的比例至多 $O(B_N(j/\varphi(|j|))^2/L^2)$。此处 $P$ 的区间长度 $\asymp N/G=N^{1-o(1)}$，既定筛限可用。按 $|j|$ 求和用 $(n/\varphi(n))^2$ 的平均有界。这就证明 (4)。由于 $\#\mathcal A_N\ll B_N N/L^2$，且 $B_N\ll\log L$，由删除造成的归一化期望损失在 (1) 内。**这一步保证 (3) 在实际候选标签上不会因余类复用多乘 $\sqrt G$。**
+
+现在单独计费一件无法由掩码直接认出的坏事。对固定 $r\in\mathcal A_N$，存在某个 $j\ge1$ 使 $0&lt;n=r-jP&lt;r$ 为素数幂的概率至多
+$$
+                              O(G/L).                              \tag{5}
+$$
+只需 $j\ll G$，$(r,j)=1$。按 $n\equiv r\bmod j$ 求上界，$j\asymp G$ 的情形用整段 $n\le N$ 的素数定理得 $O(N/(\varphi(j)L))$。若 $j$ 小于 $dG/6$，则 $n\ge dN/2$，可在长度 $O(jN/G)$ 的相关子段用临界线素数定理，得 $O(jN/(G\varphi(j)L)+\sqrt N L^2)$。两区间加上每个 $j$ 至多 $O(\sqrt N L)$ 枚真高次幂，除以模数总数再求和即得 (5)。只在证明中允许这些标签统统判错，实际判读无需检验 (5)。负半轴的大值只会在这类标签上带来无法控制的同余项。
+
+## 4　只对正方向用换模二次矩
+
+置 $x=r/N,\ v=GP/N,\ A(P)=P/\varphi(P)$，
+$$
+ a_j(x,v)=\frac{f_0(\log((x+jv/G)/d))}{\sqrt{x+jv/G}},\qquad
+ Y_P(r)=\sum_{j\ge1} a_j(x,v)(\Lambda(r+jP)-A(P)).
+$$
+只需 $j\le Z$，因 $G\le L$ 且 $R\asymp L$。主极点正向积分乘 $\sqrt N/\varphi(P)$ 恰为 $A(P)\int_{-Gx/v}^{\infty}a_s\,ds$。负 $s$ 段的绝对积分由 (2) 界为 $O(G)$，别忘了换元后有 $e^{y/2}$。正 $s$ 的求积误差为 $O(1)$，因为 $\int_0^\infty |\partial_s a_s|\,ds\ll1$。支撑全在正时间，没有反向项。Gamma 项已由掩码删去，非单位素幂只用 $O(L^2)$ 项，每项二范数在不同余类上至多 $O(L e^{R+3m}/\sqrt N)$，足以略去。于是除 (5) 中的坏标签外，在 $\mathcal A_P$ 上
+$$
+ X_{P,r}-x_r=e_{P,r}+\frac{Y_P(r)+O(G A(P))}{\sqrt N f(y_r)},
+ \qquad \|\mathbf1_{\mathcal A_P} e_P\|_2\ll E_* .                   \tag{6}
+$$
+真高次幂作为中央标签的误差并入 $e_P$。
+
+**换模估计。** 除 $O(N^{1-c_1})$ 枚标签外，在 $\mathcal A_N$ 上有
+$$
+                  \mathbb E_P |Y_P(r)|^2\ll G L/\alpha.             \tag{7}
+$$
+其中 $c_1&gt;240/C_0$。使用换模稿 (8)–(10) 时把 $P$ 尺度改为 $N/G$，以 $(G/N)\sum_P \psi(GP/N)$ 作上界。为核对量词，(8) 的证明只把物理权 $F(x,P/N)$ 换成 $G F(x,GP/N)$。在实际 $x$ 截断取 $x\in[d/2,1]$，变权永远光滑，固定阶导数的额外耗费为 $L^{O(1)}$，可被 $Z^{O(1)}$ 支付。靠近 $d$ 的左侧也只有有界的负 $y$，可由整函数级数估固定阶导数。主积分仍为 $\int F(x,v)\,dv$。混合项 (9) 同理，实际除数尾对 $m&#x27;&gt;N^{1/10}$ 用 $P\ll N/G$ 的截断，不能多收 $G$ 倍的局部因子替换费用。$\sum_{p\mid r}1/p\ll L/Z^4$ 仍成立，(8) 的全部例外并集仍省固定幂。
+
+对角上 $\Lambda^2\le2L\Lambda$，在 $P$ 子段用模 $j$ 的素数定理，得均值 $\ll Lj/\varphi(j)$，因为 $j\le Z$ 且 $(j,r)=1$。写
+$$
+ A_J=\min(1,\sqrt{G/J})\,\{1+\alpha\log^+(J/G)\}^{-3}.
+$$
+对 $j\in[J,2J]$，由 (2) 得 $|a_j|+J|\partial_j a_j|\ll A_J$。故对角的总和至多 $O(L\sum_{J=2^i} JA_J^2)=O(GL/\alpha)$。非对角用短长两段消差 (10) 及分部求和，代价至多常数乘
+$$
+ \sum_{J=2^i\ge K=2^h\ge1} K A_J A_K \{1+i+(i-h)^2\}
+ \ll G\{(1+\log G)/\alpha+\alpha^{-2}\}.
+$$
+事实上 $\sqrt K A_K\le\sqrt G$，保留 $\sqrt{K/J}$ 的指数衰减，$J&lt;G$ 时另保留 $\sqrt{J/G}$，$J\ge G$ 时保留 $\{1+\alpha\log(J/G)\}^{-3}$。因 $\alpha L\ge C_0 u$，非对角费用不超过所需。例外标签用 $|Y_P(r)|\ll L\sqrt{GZ}$，固定大 $C_0$ 足够。平均 $A(P)^2$ 有界，故 (6) 中的额外 $G^2$ 费用亦在 (7) 内。
+
+## 5　完成计费
+
+对 $\mathcal A_P$ 上的中央标签，$\Re X_{P,r}\ge(\log r)/(2\sqrt r)$ 判为素数，两个标签均通过时才列入有序对集合。一次误判只会影响至多两个有序对。取 $V_P$ 为下列三项之和。
+
+1. 真对因 $\mathcal A_P$ 的删除而失去的数量，乘 $L^2/(B_N N)$。
+2. $\mathcal A_N$ 中触发 (5) 的标签数，乘同一因子。
+3. $(B_N N)^{-1}\sum_{r\in\mathcal A_N}(|Y_P(r)|^2+G^2 A(P)^2)$。
+
+第一项的期望 $\ll G L^2/N+B_N G/L^2$，第二项 $\ll G/L$，第三项 $\ll G/(L\alpha)$，用上筛后的标签总数以及 (7)。例外和小幂误差均可吸收。这些量至多为 (1) 所列。其余误判每个至少支付 $cL^2/N$ 的平方误差，由 (6) 即得 (1)。
+
+**可见与不可见的费用。** 同余冲突由标签整除性即可删去，低端同余素数的干扰只在证明里以失败概率支付。逆角色读数和掩码足以执行规定的判决，但本文没有从一次实际表中估计 $V_P$ 的证书。另一个区别是，用 $P\asymp N/G$ 的自由模数、窄子窗、筛和非线性判决，不能据此反推有限倍模同角色的双线性绝对泄漏下界失效。</p>
+<h2>Limitations</h2><p class="plain">高概率测量恢复给绝对精度及任意后选权，不证明真读数有正下界，不保证每个偶数有中央表示。新增证明尚待独立复核。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · root-conditioning · spectral-margins</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-double-label-decision-adversary/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-double-label-decision-adversary/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-prime-label-decision-and-accuracy/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-expanded-modulus-prime-label-decision-and-accuracy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-growing-single-modulus-central-vector-recovery/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-modulus-narrow-window-majority-vote/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-linear-modulus-narrow-window-majority-vote/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-single-modulus-wraparound-and-block-wide-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-single-modulus-wraparound-and-block-wide-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:01:23Z">2026-12-28T04:01:23Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>89bba54c07cb3ea38d4a11f939535b14053d0a3dee5bb8343b27fb5a82a4d0a3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

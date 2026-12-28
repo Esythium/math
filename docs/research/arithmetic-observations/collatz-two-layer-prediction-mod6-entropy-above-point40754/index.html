@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-Layer Prediction and Modulo-Six Entropy Above 0.40754 · Esythium</title>
+<meta name="description" content="Current 原 .40527 与 2.00989 通过复核。双层共同输出过去的预测提高到 10α/ν≤8h+4.66447，二次包络 h&gt;.40754；低熵 .4004 强迫前缀最大值指数&gt;2.01452，零熵 &gt;3.39794。固定费用的精确有限前缀递推，上下差 O(1/n)。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-layer-prediction-mod6-entropy-above-point40754/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Two-Layer Prediction and Modulo-Six Entropy Above 0.40754</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T04:01:23Z">2026-12-28T04:01:23Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">原 .40527 与 2.00989 通过复核。双层共同输出过去的预测提高到 10α/ν≤8h+4.66447，二次包络 h&gt;.40754；低熵 .4004 强迫前缀最大值指数&gt;2.01452，零熵 &gt;3.39794。固定费用的精确有限前缀递推，上下差 O(1/n)。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷逃逸，沿同一模6间隔经验极限，前缀 max x_j≤N^{ν+o(1)}，固定 ν≥1。熵按每奇日的比特数计。继承子空间定理与真值恢复。</p>
+<h2>Basis and argument</h2><p class="plain"># 间隔熵率的双层预测与有限前缀递推
+
+复核 相邻预测稿。全文假设存在正整数快捷 Collatz 逃逸轨道，用 $2x_{j+1}=3^{w_j}x_j+w_j$，$w_j=x_j\bmod 2$。记 $\alpha=\lg3$，$X_i$ 为第 $i$ 个奇输入日的真值，$2^{g_i}X_{i+1}=3X_i+1$。沿一列前缀 $N\to\infty$，间隔模 6 过程的经验分布收敛，极限熵率为 $h$，单位是每个奇输入日的二进位。假设 $\max_{j\le N}x_j\le N^{\nu+o(1)}$，$\nu\ge1$ 固定。
+
+**结论。** 原稿的 $.40527$ 和 $2.00989$ 成立。再让两种隐藏历史共用下一层之后的输出预测，得到
+$$
+       \boxed{\quad 10\alpha/\nu\le8h+4.66447 .\quad}                \tag{1}
+$$
+于是二次高度下 $h&gt;.40754$。若沿一列收敛前缀有 $h\le.4004$，则该列的 $\lg\max_{j\le N}x_j/\lg N$ 下极限严格超过 $2.01452$。若 $h=0$，则严格超过 $3.39794$。后两句在下极限有限时沿实现下极限的子列用 (1)，若下极限无限自然成立。这里的高度始终是前缀最大值。没有声称每一天都达到这一量级，也没有排除逃逸。
+
+第 5 节给出另一个可推广递推。固定费用后，它求的是仅有前缀预测约束时的精确最优误差，长 $n$ 的上下界差为 $O(1/n)$。没有断言当前数值已经使所有可能的费用选择最优。
+
+## 1　抽样、真值恢复和熵的核对
+
+沿用原稿记法。取最小 $k$ 使 $3^{2k}&gt;\max(N^\nu,\max_{j\le N}x_j)$。均匀抽取去掉两端各 $4k$ 个奇日后的日期指标 $i$，记 $H_0=H(i)$。从 $i-k,i,i+k$ 开始的各 $k$ 个间隔记为 $W^-,W,W&#x27;$，$H=H(W)$，$m,m&#x27;$ 为后两字的快捷长度。
+
+* 逃逸下真值两两不同，故前 $N$ 日的倒数和至多 $O(\lg N)$。对数递推给奇日数 $N/\alpha+O(\lg N)$，$k=(\nu/(2\alpha)+o(1))\lg N$，$H_0/k\to2\alpha/\nu$。每个与端点有关的间隔至多为 $O(\lg N)$，因为 $g_i\le\lg(3X_i+1)$。$k$ 个相邻间隔的总长度由 $2^mX_{i+k}\le4^kX_i$ 得 $O(k)$。对间隔序列求滑动均值，去端点只涉及 $O(k)$ 个间隔，即使用逐个 $O(\lg N)$ 的上界也得到 $\mathbb E m=\alpha k+o(k)$。固定平移 $k$ 个奇日仅改变 $O(k/N)$ 的样本质量，支撑并集至多 $2N$，熵差 $o(1)$。同一字函数若统一有界于 $O(k)$，其期望差也是 $o(1)$。
+* 令 $g=1+B+6C$，$0\le B\le5$。固定块长 $j$ 后将 $B^k$ 按长 $j$ 分块，用熵次可加性及上述端点误差，先取前缀极限再取 $j\to\infty$，得到 $\limsup H(B^k)/k\le h$。此处用有限字母的经验过程极限，不要求无界间隔的弱极限保均值。$W,W&#x27;$ 固定末值模 $3^{2k}$，末值在 $(0,3^{2k})$，故确定真实日期。
+* 由 $2^mX_{i+k}=3^k X_i+F$ 写成 $X_i=a+2^m z_0,\ X_{i+k}=b+3^k z_0$，其中 $a=X_i\bmod2^m$，$b=(3^k a+F)/2^m$。$0&lt;b&lt;3^k$ 的上界可用负起值 $a-2^m$ 的同一奇偶前缀证明，每步保持负值。由真末值上界 $0\le z_0&lt;3^k$。因此低 $m&#x27;+1$ 位上的 $D=3^{-k}X_{i+k}$、$Z=(2^{-m}a\bmod 3^k)-3^{-k}b$ 满足 $Y=D+Z\equiv(2^{-m}X_i\bmod3^k)+e3^k$，$e\in\{0,1\}$。模 $3^k$ 的代表要先取最小非负整数，再在二幂环内相加。
+* 给定 $\mathcal C=(m,\mathcal U(W&#x27;))$，$m&#x27;$ 已知。乘奇数是二进前缀树双射，同长快捷奇偶前缀也对应同长低位树双射。后者由相差 $2^j$ 的一对起值走完相同 $j$ 步后相差奇数归纳得到。故 $D$ 与 $W&#x27;$ 互相确定。所读第 0 位为当前奇位，最后一位为第 $k$ 个后续奇位，不能删掉部分位后仍直接使用这条双射。$Y$ 给定 $W^-,e,\mathcal C$ 后确定，$Z$ 给定 $W,\mathcal C$ 后确定。
+
+令 $R_0=H(i\mid W^-,W&#x27;,m)$。按低位至高位，在 $\mathcal F_j=(\mathcal C,D_{&lt;j},Z_{&lt;j})$ 下先读 $Z_j$，再读 $D_j$，条件熵之和分别记为 $P,T$，位宽由 $\mathcal C$ 确定。用 $\mathcal C$ 的熵为 $o(k)$ 和上述恢复关系，得到
+$$
+\begin{aligned}
+ P+T&amp;=H(Y\mid\mathcal C)+H(D\mid Y,\mathcal C),\\
+ T&amp;\ge H(D\mid Z,\mathcal C)\ge H(D\mid W,\mathcal C)\ge H_0-H-o(k),\\
+ H(Y\mid\mathcal C)&amp;\le H+o(k),\\
+ H(D\mid Y,\mathcal C)&amp;\ge H(D\mid W^-,e,\mathcal C)
+                      \ge H_0-H-R_0-o(k).
+\end{aligned}                                                       \tag{2}
+$$
+最后一行先用 $W^-,e,\mathcal C$ 降低条件熵，再由 $D$ 给出 $W&#x27;$。没有反向假定 $Y$ 恢复过去。因此任何能证明
+$$
+           P+5T\le 4H(Y\mid\mathcal C)+\mathbb E\Psi(W&#x27;)+o(k)         \tag{3}
+$$
+的逐位费用，都给
+$$
+            5H_0\le8H+R_0+\mathbb E\Psi(W)+o(k).                    \tag{4}
+$$
+这里 $\Psi$ 以各字自己的分段标记重算，有限组费用给 $|\Psi|=O(k)$，所以允许前述平移。
+
+### 1.1　多段选择恢复
+
+对 $W$ 先作固定 $M$ 个近等长间隔段，再从每段首个最大漂移处切开。各非空子段 $I$ 的间隔数、快捷长度、均值、最大漂移满足
+$$
+ n_I,\quad t_I,\quad \mu_I=t_I/n_I,\quad
+ G_I=(t_I-\alpha n_I)_+,\quad
+ b_I=\alpha n_I+G_I,\quad u_I=G_I/b_I .
+$$
+前半的最大点在末端，后半最大漂移为零，故等式精确。标记 $\mathcal U$ 给出这些整数长度及切口。固定 $\mathcal U$ 后，$T_I$ 表示在该条件下再均匀取 $I$ 中一个位置所得到的 $(B,C)$ 联合熵。
+
+核查原稿恢复准则时，令已知段集合为 $\mathcal A$，已知权重 $\sum_{\mathcal A} b_I\ge\sum_I G_I+\delta k$，且合并后的未知段之间至少隔 $\delta k$ 个已知快捷位。比较两日期，置 $P_*=3^k\Delta X_i,\ Q_*=2^m\Delta X_{i+k}$。两段正截距及终值上界给 $X_i&lt;2^{m+m&#x27;}$，过去、未来分别给 $3^{2k}\mid P_*$ 和 $2^{m+m&#x27;}\mid Q_*$。合并未知段的差满足
+$$
+ Q_*-P_*=\sum_J R_J,\qquad R_J=2^{a_J}3^{d_J}\Delta F_J ,
+$$
+其中 $a_J$ 为此前快捷长度，$d_J$ 为此后奇重。去掉零项后，若无余项则两起值差被 $2^{m+m&#x27;}$ 整除，已不可能。若尚有余项，以 $Q_*,(R_J)$ 作整数坐标，无穷和 3 处用 $P_*,(R_J)$，2 处用 $Q_*,(R_J)$，分别是固定基。各项的 $2^{a_J}3^{d_J}$ 三处绝对值乘积为 1。最大漂移的次可加性给型乘积上界
+$$
+       3^{-k}\prod_J |\Delta F_J|
+             \le 3^{-k}k^{2M}2^{\sum_{I\notin\mathcal A} b_I}
+             \le k^{2M}2^{-\delta k}.
+$$
+高度 $2^{O(k)}$，本原化不增大乘积。按 Evertse 讲义定理 1.1，只余有限条固定整数线性关系。每条关系的最左非零 $R_J$ 项，首个不同快捷位唯一给出 $\nu_2(\Delta F_J)&lt;t_J$，故含系数的赋值小于 $a_J+t_J+O(1)$。其后各项至少为 $a_J+t_J+\delta k$，$Q_*$ 至少为 $m+k$，不能相消。零散小段不影响这个比较，关键是未知段之间的已知距离。只剩 $Q_*$ 的关系也不可能。
+
+固定标记后给出段 $I$ 的代价至多 $n_I T_I$。分数选择 $u_I+\epsilon(1-u_I)$ 给所需权重外加 $\epsilon\alpha k$，附加费用 $O(\epsilon k)$，由 $T_I\le\lg(e\mu_I)$ 和 $m=O(k)$ 得到。按费用权重比贪心再向上取整只多给一段，代价 $O(k\lg M/M)$。撤回所有长度 $t_I&lt;\epsilon k/(4M)$ 的已知段，因 $b_I\le\alpha t_I$，损失至多 $\epsilon\alpha k/2$。故 $\delta=\epsilon/(4M)$ 可用。选择只依赖标记以及相应条件律，给定标记后无需额外按样本编码。由此
+$$
+ R_0\le \mathbb E\sum_I n_I u_I T_I+
+ O(\epsilon k+k\lg M/M)+o_{M,\epsilon}(k).
+$$
+这也解释了子空间定理应用中的顺序，先固定 $M,\epsilon$ 取前缀极限，最后再放宽两个参数。
+
+## 2　前缀预测究竟共用到哪一层
+
+对于 $j\ge1$，给定 $\mathcal F_j$ 后，把间隔结束的快捷奇位编码为 $d=0$，继续等待的零位为 $d=1$。这只把 $D_j$ 作一次确定的翻转。令 $y$ 为 $Y_j$ 在条件 $(\mathcal C,Y_{&lt;j})$ 下按多数、少数编码的位，平手固定处理。写 $q_y$ 为其预测概率，$q_1=q\le1/2$。进位由过去确定，故 $z=d\mathbin{\rm xor}y$ 也是 $Z_j$ 的固定翻转。于是在当前上下文中 $H(z)$、$H(d\mid z)$ 是 $P,T$ 所需的两项。注意预测不再以完整的 $\mathcal F_j$ 为条件。按真实频率求和后 $-\mathbb E\lg q_y$ 恰为输出链式熵。
+
+令 $a$ 为当前已过零数模 6，$a(0)=0,\ a(1)=a+1\bmod6$。在选定的费用行内，取比较概率 $\pi_{a,d}$，定义
+$$
+ t_{d,y}=\pi_{a,d}^{1/5}q_y^{4/5},\quad
+ A_z=\sum_d t_{d,d\mathbin{\rm xor}z},\quad
+ K_{a,d,y}(q)=2^{-w_{a,d}}\frac{t_{d,y} A_{d\mathbin{\rm xor}y}^4}{\pi_{a,d}} .
+$$
+若 $P_{d,y}$ 是真实条件律，则
+$$
+ H(z)+5H(d\mid z)+4\mathbb E\lg q_y-\mathbb E w_{a,d}
+          \le\mathbb E\lg(K_{a,d,y}/P_{d,y}).                       \tag{5}
+$$
+右端减左端等于给定 $z$ 后 $d$ 对 $t/A_z$ 的平均相对熵乘 4。真概率为零的分支删去即可。第 0 位的 $D_0$ 确定，$T_0=0$，$H(Z_0\mid\mathcal C)=H(Y_0\mid\mathcal C)$，可单列由输出费用覆盖。
+
+只要在每个 $Y$ 前缀 $s$ 有一组正势 $F_a(s)$，统一有正下界和有限上界，并满足
+$$
+             F_a(s)\ge\sum_{d,y} K_{a,d,y}(q_s) F_{a(d)}(sy),        \tag{6}
+$$
+就可在 (5) 使用对数和不等式，得到右端不超过 $\lg F_a(s)-\mathbb E\lg F_{a(d)}(sy)$。预测树的条件 $\mathcal C$ 固定，$s$ 在此指输出历史，$sy$ 表示再观察一个输出。按路径相加，除切换费用行时外均望远镜消去。切换至多 $2M$ 次，且末日后可任意补全预测树，故总边界损失为 $o(k)$。这即给 (3)。
+
+原稿令 $F_a(s)$ 仅依赖 $q_s$。原稿 (17) 使用同一个 $t&#x27;$ 同时控制 $d=0,1$，是因为固定输出 $y$ 之后，按 $(\mathcal C,Y_{\le j})$ 取的下一预测在两个分支上完全相同。若混入 $D,Z$ 的未公开历史，则不能如此取最大。反过来，相同输出前缀的两种隐藏历史不但要用相同的下一预测，也必须共用**整棵后续输出预测树**。下面使用这一点。
+
+## 3　多看一层的有限不等式
+
+把 $r=(q/(1-q))^{1/5}$，$R=(1+r^5)^4$。每个 $RK_{a,d,y}$ 在 $r$ 上为至多 20 次的非负系数多项式。在 $[0,1]$ 内分若干小段，取各自的 20 次 Bernstein 基。记 $t$ 同时包括小段号及基号，$R_t$ 是 $R$ 的对应系数，$\lambda_t(q)=B_t(r)R_t/R(r)$。则 $\lambda_t\ge0,\ \sum_t\lambda_t=1$。用 $k_{a,d,y,t}$ 记 $[RK_{a,d,y}]_t/R_t$ 的向上近似。故
+$$
+             K_{a,d,y}(q)\le\sum_t\lambda_t(q)\,k_{a,d,y,t}.
+$$
+所有状态和输出使用同一套 $\lambda_t$。小段端点作固定选择。
+
+**双层判据。** 若存在有限个正数 $U_{a,y,t,t&#x27;}$ 使
+$$
+ U_{a,y,t,t&#x27;}\ \ge\
+  \sum_{\eta=0}^1\max_{u}
+       \left\{\sum_{d=0}^1 k_{a,d,y,t}
+                  U_{a(d),\eta,t&#x27;,u}\right\},                        \tag{7}
+$$
+则 (3) 成立。取
+$$
+ F_a(s)=\sum_{y,t,t&#x27;}\lambda_t(q_s)\lambda_{t&#x27;}(q_{sy})\,U_{a,y,t,t&#x27;} .
+$$
+展开 (6) 的右端。固定 $y,\eta$ 后，孙节点预测 $q_{sy\eta}$ 决定同一份 $\lambda_u$，它在两个 $d$ 分支上相同，所以可以先对 $d$ 求和，再对 $u$ 取最大。代入 (7) 即不超过 $F_a(s)$。正性和统一有界性由有限个 $U$ 保证。这里的势函数可读预测树的多个节点，但不依赖实际尚未发生的输出。若路径在这一步恰好结束或切换费用行，可仍按旧行评价末端势，之后只需补一个有界的端点差。
+
+### 3.1　与段均值费用合并
+
+在 (4) 中先给 $B^k$ 和标记，再以各坐标 $B$ 缩减 $C$ 的条件，并在段内混合。条件熵的凹性和第 1 节恢复界使 $8H+R_0$ 除去 $8hk$ 后的每段、每间隔费用至多
+$$
+            (8+u)H(C\mid B)+uH(B)
+$$
+及前述小误差，$u=(1-\alpha/\mu)_+$。同一条件标记下，$\mu$ 正是段内均匀位置分布的真实平均间隔。若一行表参数为 $v,\ell,D_b,\pi_{a,0}$，$0\le a,b&lt;6$，费用为
+$$
+         w_{a,1}=\ell/6-v,\qquad w_{a,0}=D_a-a\ell/6,
+$$
+则每个间隔费用与 $v(g-\alpha)$ 的和恰为 $-(\alpha-1)v+D_B+\ell C$。总式先加 $v_0\mathbb E(m-\alpha k)=o(k)$，每段再用几何律及六点 Gibbs 律得每间隔上界
+$$
+ f(u)+(v_0-v)(\mu-\alpha),\qquad
+ f(u)=-(\alpha-1)v+\operatorname{LSE}_u(D)
+                       -(8+u)\lg(1-2^{\ell/(8+u)}).
+$$
+$\operatorname{LSE}_u(D)=u\lg\sum_b 2^{D_b/u}$，在 $u=0$ 取最大值。$u=0$ 时使用 $v=v_0$。其余行 $v&gt;v_0$，所以要在各区间上界
+$$
+                  f(u)-(v-v_0)\alpha\,u/(1-u).                      \tag{8}
+$$
+$f$ 凸，因为后两项分别是概率律给出的仿射函数的上确界。下一节按整个区间严格核算。
+
+## 4　两套数值复核
+
+原程序重跑记录 与原稿各行的迭代次数和数表相符。另写了 独立整数复算 和 双层判据证书。在同一目录、开启断言时执行
+
+    py -3.11 -I -B r405-verify.py
+    py -3.11 -I -B r405-tree.py
+
+第一个脚本只用标准库，通过语法树提取原始 参数表 中的字面量 ROWS、CUTS，不执行原核验函数。第二个脚本复用第一个的有理包络，并用 NumPy 做带界整数数组计算。独立复算记录 每行末两列为乘 $10^{10}$ 后向上取整的原费用和单层改参费用，双层记录 的末列为同样尺度的 (8) 上界。浮点只作候选搜索和展示。
+
+* 直接把 $r^m$ 在小段 $[a,a+b]$ 上改写为 $(a+bx)^m$。20 次 Bernstein 基中，第 $j$ 个系数为
+  $$
+   \sum_{k\le\min(m,j)}
+          \binom mk a^{m-k} b^k \binom jk/\binom{20}k .
+  $$
+  所有系数非负。$RK_{a,d,y}$ 的 $r^{4(i+y)}$ 项为
+  $$
+       2^{-w_{a,d}}\binom4i
+       \left(\frac{\pi_{a,z}^{4-i}\pi_{a,1-z}^{i}}{\pi_{a,d}^{4}}\right)^{1/5},
+       \qquad z=d\mathbin{\rm xor}y .
+  $$
+  这是把原稿分开的五个根式及外侧分母合成一次五次根，直接在 $2^{-112}$ 网格向上取整。指数先向上取至 $2^{-96}$ 网格，再用逐次整数平方根的上包络及整数乘积上取整。特别小的指数 $x\le-100$ 用 $2^{-100}$ 上界。
+* 对数先缩到 $1\le x\le2$，用 $t=(x-1)/(x+1)$ 的奇次幂和至 39 次，余项由 $2t^{41}/(41(1-t^2))$ 上界。$\alpha$ 夹在 $1.584962500721156$ 和 $1.584962500721157$ 之间。对每个正 $u$ 区间分 20 份，在每份以两端弦上界 $f$，对 $-u/(1-u)$ 取中点切线作上界。最右一份若结束于 1，则改用其左端切线。相加为仿射函数，只需比较两端，且不在极点取原函数值。
+* 原稿的单层条件以 $2^{-60}$ 网格向上包围各系数，全部 $168$ 个下一列号逐项重查。费用上界最大为 $4.6825489559$，严格小于 $4.6826$。所以 $h&gt;.40527$、$h\le.4004$ 时前缀最大值指数下极限 $&gt;2.00989$ 得到独立验证。保持原单层判据，若只将第 0 行改为 $v_0=-6.54221,\ell=-32.37947,D_b=.133578$，原切口 $.115$ 改为 $.1196$，可得 $4.68057$ 和 $h&gt;.40553$。这个过渡结果不参与 (1)。
+* 双层判据改用两个小段 $[0,.6],[.6,1]$，共 42 个基号。各 $k_{a,d,y,t}$ 以 $2^{-31}$ 网格向上取整，整数势 $U$ 在 $[1,2^{27}]$。每次检验 (7) 直接取全体 $42$ 个 $u$ 的最大。单个 $k$ 的整数分子小于 $4\cdot2^{31}$，右端四个整数乘积总和小于 $16\cdot2^{31}\cdot2^{27}=2^{62}$，不会发生有号 64 位溢出。归一化产生候选时允许浮点，最终验证逐项使用整数，另重算一次全部右端。
+
+双层费用仍从原表各行出发，$\pi$ 不变。取下表的 $\delta$，第 0 行取 $b=.0375$，其他行取 $b=0$。每行按
+$$
+       v\gets v+\delta+b,\qquad
+       \ell\gets\ell+6b,\qquad D_j\gets D_j-\delta
+$$
+更新，因此新 $v_0=-6.49221$。每行的 $u$ 区间与上界如下，最后一列一律向上取到 $10^{-10}$。
+
+|行|$1000u$|$\delta$|(7) 更新次数|(8) 上界|
+|---:|---:|---:|---:|---:|
+|0|0|.005|21|4.6644614177|
+|1|0–25|.0105|23|4.6525914586|
+|2|25–49|.011|22|4.6581063678|
+|3|49–68|.0112|22|4.6618472368|
+|4|68–85|.0125|22|4.6632451770|
+|5|85–111|.0143|23|4.6642509779|
+|6|111–136|.0152|23|4.6643049872|
+|7|136–141|.0158|23|4.6642030331|
+|8|141–207|.0195|21|4.6635542565|
+|9|207–275|.02|14|4.6456996250|
+|10|275–1000|.02|12|4.5884511689|
+
+故 (4) 给
+$$
+  5H_0\le 8hk+4.66447k+
+       O(\epsilon k+k\lg M/M)+o_{M,\epsilon}(k).
+$$
+先取前缀极限，再令 $M\to\infty,\ \epsilon\downarrow0$ 即得 (1)。三项数值结论直接用上述 $\alpha$ 的有理下端比较即可。
+
+## 5　固定费用时，精确到任意给定误差的前缀递推
+
+这一节不再引入 $\pi$ 或式 (5) 的散度松弛。考虑任意模数 $m\ge1$ 和固定有限费用 $w_{a,d}$，状态转移 $a(0)=0,\ a(1)=a+1\bmod m$。给定实数 $A\ge1,\ B&gt;0$，原稿取 $A=5,B=4$。从固定状态出发，在长 $n$ 的二元对 $(d_j,y_j)$ 全部联合律中取上确界，$z_j=d_j\mathbin{\rm xor}y_j$，历史 $\mathcal F_j=(d_{&lt;j},y_{&lt;j})$，目标为
+$$
+  \sum_{j&lt;n}\big[H(z_j\mid\mathcal F_j)
+       +A H(d_j\mid z_j,\mathcal F_j)-\mathbb E w_{a_j,d_j}\big]
+       -B H(y_0,\ldots,y_{n-1}).                                     \tag{9}
+$$
+真实轨道在给定侧信息及起始已读历史后是此模型中的受限过程。若分成多窗并给出完整窗口前史，窗口输出条件熵只会降低，所以用各窗 (9) 的上界仍可控制原总式。下面的最优性只针对 (9) 这个放宽模型。
+
+### 5.1　共用整棵输出树
+
+每个输出前缀 $s$ 放一份任意预测律 $q_s=(q_{s,0},q_{s,1})$。固定联合律，$-H(y^n)$ 正好是 $\sum_j\mathbb E\lg q_{y_{&lt;j},y_j}$ 对所有这些预测的最大值，等号在真输出条件律处达到。故可先固定预测树，再优化全部联合律，最后最大化预测树。允许 $q_{s,1}\in[0,1]$，不必事先按多数排序。
+
+令 $\mathcal V_0$ 只含全 1 的 $m$ 维向量。已知 $\mathcal V_n$，任取 $x^0,x^1\in\mathcal V_n$ 和一份二点概率 $q$，把下式给出的整向量收入 $\mathcal V_{n+1}$
+$$
+ \mathcal T_a(q;x^0,x^1)=
+   \left(\sum_{z=0}^1
+        \left[\sum_{d=0}^1 2^{-w_{a,d}/A}
+                 q_{d\mathbin{\rm xor}z}^{B/A}\,
+                 x^{\,d\mathbin{\rm xor}z}_{a(d)}\right]^A\right)^{1/A}.
+                                                                         \tag{10}
+$$
+这里 $x^0,x^1$ 的上标是输出分支号。两个子向量同时用于所有初始状态，不能为不同的 $d$ 分别挑选同一 $y$ 的子向量。
+
+**精确性。** 对一棵固定预测树，向量第 $a$ 项等于从状态 $a$ 出发时，带预测对数项的最优值先除以 $A$ 再以 2 为底取幂。给定 $z$ 时先优化 $d$ 的条件律，熵系数为 $A$，由 Gibbs 恒等式得到中括号的 $A$ 倍对数。再优化 $z$ 的边缘律，熵系数为 1，得到外层求和的对数。这证明 (10)。在一条正质量路径上出现零预测会使其目标为负无穷，取极大时可忽略这类分支。树固定时，联合律在不同完整历史处可以独立最大化，即使未来预测只读输出历史。由此
+$$
+        U_n=\max_{x\in\mathcal V_n}\|x\|_\infty,\qquad
+        L_n=A\lg U_n
+$$
+中的 $L_n$ 恰是 (9) 再对初始状态取最大后的最优值。集合由紧集的连续像产生，极大值确实存在。
+
+### 5.2　有误差界的上下夹逼
+
+令 $C=\max_{a,d}|w_{a,d}|$。变换 (10) 对两个子向量同时一次齐次，并且逐坐标单调。因此 $U_{i+j}\le U_i U_j$。反向可插入长度 $m$ 的固定链。设一个达到 $U_j$ 的向量在状态 $a_*$ 取最大。使输出恒为 0，先作 $m-a_*$ 次结束，再作 $a_*$ 次等待。无论链首状态如何均到达 $a_*$，且这条链在 (9) 中费用损失至多 $mC$。把其接到前 $i$ 步的每个输出叶上，再接达到 $U_j$ 的同一子树，得到
+$$
+          L_{i+j}\le L_i+L_j,\qquad L_{i+m+j}\ge L_i+L_j-mC .
+$$
+所以 $\lambda=\lim_n L_n/n$ 存在。反复拼接同长块给出
+$$
+ \boxed{\quad
+    \frac{L_n-mC}{n+m}\le\lambda\le\frac{L_n}{n},\qquad
+    \text{两端之差}\le\frac{m(1+A+2C)}{n+m}.\quad}                     \tag{11}
+$$
+最后一步用了 $L_n\le n(1+A+C)$。$\lambda$ 正是对固定费用再加多少每位常数才能使 (9) 的线性主项不为正的临界值。允许不超过固定个数的费用行切换时，每行可在自己的长段上使用这个上界，短段以有限长度常数计费。原推导中每段快捷长度 $t_I$ 已在侧信息内，边界数在前缀极限前固定。
+
+对固定 $n$，用有理网格枚举每个 $q_1$ 给下界。上界可对 $q_1\in[l,r]$ 在 (10) 分别以 $r$ 和 $1-l$ 代替 $q_1,q_0$，这是只为包络而用的两项上界。单调性给逐点包围，固定深度下由一致连续性两界之差随网格加细而趋零。对有理费用、正有理 $A,B$，各个幂均可用有理上下界逼近。因此先按 (11) 选 $n$，再细化网格和数值精度，即可得到任意给定误差的严格包围。枚举规模可能很大，(11) 没有给出多项式时间保证。
+
+还可只保留下闭凸包的极点。给定 $q$，(10) 每个坐标是非负线性像的 $\ell^A$ 范数，对子向量联合凸且单调。若一个子向量逐项不超过若干候选的凸组合，它的父向量也逐项不超过相应父候选的凸组合。两个子向量分别展开即可，故删去这样受支配的向量不改变最后的最大范数。这给出一种保持精确性的压缩。第 3 节的有限势检验则直接给出严格的充分上界，证明 (1) 时不依赖任何无限递推的数值收敛。
+
+**范围。** 以上复核和提高是对必要条件的推导。子空间定理仍未给出有效的首次适用前缀，也没有独立形式化验证。第 5 节没有把任意预测树上的最优过程声称为可由整数轨道实现。
+
+### r405-verify.py
+
+```python
+&quot;&quot;&quot;Independent integer and rational certificate. Python 3.11 standard library.&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import isqrt,factorial,comb
+from pathlib import Path
+import ast
+if not __debug__:raise RuntimeError(&#x27;Enable assertions&#x27;)
+# Import data, not code.
+inp=ast.parse(Path(__file__).with_name(&#x27;r4ca_bell.py&#x27;).read_text(encoding=&#x27;utf-8-sig&#x27;))
+data={n.targets[0].id:ast.literal_eval(n.value) for n in inp.body if
+ isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name)
+ and n.targets[0].id in (&#x27;ROWS&#x27;,&#x27;CUTS&#x27;)}
+rows=data[&#x27;ROWS&#x27;]; cuts=list(map(lambda x:F(x,1000),data[&#x27;CUTS&#x27;]))
+def ceil(x,y):return -(-x//y)
+B=1&lt;&lt;112
+R=[2*B]
+for i in range(96):R.append(1+isqrt(B*R[-1]))
+def up2(x):
+    if x&lt;=-100:return F(1,1&lt;&lt;100)
+    t=ceil(x.numerator&lt;&lt;96,x.denominator)
+    j,t=divmod(t,1&lt;&lt;96)
+    y=B
+    while t:
+        i=t.bit_length()
+        y=ceil(y*R[97-i],B)
+        t-=1&lt;&lt;(i-1)
+    return F(y,B)*F(2)**j
+def root(x):
+    t=ceil(x.numerator*B**5,x.denominator)
+    l=0;u=1&lt;&lt;ceil(t.bit_length(),5)
+    while u-l&gt;1:
+        m=(u+l)//2
+        if m**5&gt;=t:u=m
+        else:l=m
+    assert (u-1)**5&lt;t&lt;=u**5
+    return F(u,B)
+def natlog(x):
+    assert 1&lt;=x&lt;=2
+    t=(x-1)/(x+1)
+    s=sum(2*t**j/j for j in range(1,40,2))
+    return s,s+2*t**41/(41*(1-t*t))
+ll,lh=natlog(F(2))
+al=F(&#x27;1.584962500721156&#x27;);ah=F(&#x27;1.584962500721157&#x27;)
+assert 1+natlog(F(3,2))[0]/lh&gt;al and 1+natlog(F(3,2))[1]/ll&lt;ah
+def ulg(x):
+    n=x.numerator.bit_length()-x.denominator.bit_length()
+    if x&lt;F(2)**n:n-=1
+    l,h=natlog(x/F(2)**n)
+    return n+F(ceil(h.numerator*ll.denominator&lt;&lt;60,h.denominator*ll.numerator),1&lt;&lt;60)
+def grid(m):
+    return [8**(20-m)*sum(comb(m,k)*i**(m-k)*comb(j,k)*factorial(k)*factorial(20-k)
+              for k in range(min(m,j)+1)) for i in range(8) for j in range(21)]
+G=[grid(4*j) for j in range(6)]
+D=[sum(comb(4,i)*v for i,v in enumerate(z)) for z in zip(*(grid(5*k) for k in range(5)))]
+Q=1&lt;&lt;60; P=1&lt;&lt;70
+def weight(p,w0,w1):
+    out=[]
+    pi=[p,1-p]
+    for y in range(2):
+        M=[]
+        for d,w in enumerate([w0,w1]):
+            z=d^y
+            c=[Q*up2(-w)*comb(4,i)*root(pi[z]**(4-i)*pi[1-z]**i/pi[d]**4)
+                  for i in range(5)]
+            M.append([ceil(t.numerator,t.denominator*D[j]) for j in range(len(D))
+                  for t in [sum(c[i]*G[i+y][j] for i in range(5))]])
+        out.append(list(zip(*M)))
+    return out
+def apply(K,H,prune):
+    U=[]
+    for a in range(6):
+        A=list(zip(H[0],H[(a+1)%6]))
+        if prune:
+            best=0;L=[]
+            for x,y in sorted(A,reverse=True):
+                if y&gt;best:L.append((x,y));best=y
+            A=L
+        b,c=K[a]
+        U.append([max(s*x+t*y for x,y in A)+max(u*x+v*y for x,y in A)
+             for (s,t),(u,v) in zip(b,c)])
+    return U
+def validate(row):
+    v,l,ds,ps=row
+    ds,ps=list(map(F,ds.split())),list(map(F,ps.split()))
+    assert len(ds)==len(ps)==6 and all(0&lt;p&lt;1 for p in ps) and F(l)&lt;0
+    K=[weight(p,d-j*F(l)/6,F(l)/6-F(v)) for j,(p,d) in enumerate(zip(ps,ds))]
+    H=[[P]*len(D) for _ in range(6)]
+    for it in range(125):
+        A=apply(K,H,True)
+        if all(x&lt;=Q*y for a,b in zip(A,H) for x,y in zip(a,b)):
+            A=apply(K,H,False)
+            ratio=max(F(x,Q*y) for a,b in zip(A,H) for x,y in zip(a,b))
+            assert ratio&lt;=1 and min(map(min,H))&gt;0
+            return it,float(ratio)
+        m=max(map(max,A))
+        H=[[max(1,x*P//m) for x in a] for a in A]
+    raise ArithmeticError(row)
+def assess(row,v0,left,right):
+    v,l,ds,ps=row
+    v,l=F(v),F(l)
+    d=list(map(F,ds.split()))
+    def bound(t):
+        u=max(d)
+        if t&gt;0:u+=t*ulg(sum(up2((x-max(d))/t) for x in d))
+        return -(ah-1)*v+u+(8+t)*ulg(1/(1-up2(l/(8+t))))
+    if not right:
+        assert not left and v0==v
+        return bound(F(0))
+    assert 0&lt;=left&lt;right&lt;=1 and v&gt;v0
+    r=20
+    grid=[left+(right-left)*i/r for i in range(r+1)]
+    h=[bound(t) for t in grid]
+    ans=[]
+    for i in range(r):
+        mid=grid[i] if grid[i+1]==1 else (grid[i]+grid[i+1])/2
+        for j in (i,i+1):
+            b=(v0-v)*(grid[j]-mid**2)/(1-mid)**2
+            ans.append(h[j]+max(al*b,ah*b))
+    return max(ans)
+if __name__==&#x27;__main__&#x27;:
+    assert len(rows)==11 and cuts[:2]==[0,0] and cuts[-1]==1
+    v0=F(rows[0][0]);v1=F(&#x27;-6.54221&#x27;)
+    alt=(str(v1),&#x27;-32.37947&#x27;,&#x27; &#x27;.join([&#x27;.133578&#x27;]*6),rows[0][3])
+    grid=cuts[:];grid[6]=F(&#x27;.1196&#x27;)
+    low=[];high=[]
+    for j,row in enumerate(rows):
+        it,r=validate(row)
+        a=assess(row,v0,cuts[j],cuts[j+1]);low.append(a)
+        if not j:print(&#x27;alternate row&#x27;,validate(alt),flush=True)
+        b=assess(row if j else alt,v1,grid[j],grid[j+1]);high.append(b)
+        print(j,it,r,ceil(a.numerator*10**10,a.denominator),
+                       ceil(b.numerator*10**10,b.denominator),flush=True)
+    print(float(max(low)),float(max(high)),flush=True)
+    for m in (F(&#x27;4.6826&#x27;),F(&#x27;4.68057&#x27;)):
+        print(m,float((5*al-m)/8),float(10*al/(m+8*F(&#x27;.4004&#x27;))),float(10*al/m))
+    assert max(low)&lt;F(&#x27;4.6826&#x27;) and max(high)&lt;F(&#x27;4.68057&#x27;)
+    assert (5*al-F(&#x27;4.68057&#x27;))/8&gt;F(&#x27;.40553&#x27;)
+    assert 10*al/(F(&#x27;4.68057&#x27;)+8*F(&#x27;.4004&#x27;))&gt;F(&#x27;2.0104&#x27;)
+
+
+
+```
+
+### r405-tree.py
+
+```python
+&quot;&quot;&quot;Two forecast levels. Candidates use floats. Validation uses integer comparisons.&quot;&quot;&quot;
+from pathlib import Path
+import runpy
+import numpy as np
+from fractions import Fraction as F
+from math import comb,factorial
+if not __debug__:raise RuntimeError(&#x27;Enable assertions&#x27;)
+g=runpy.run_path(str(Path(__file__).with_name(&#x27;r405-verify.py&#x27;)))
+rows=g[&#x27;rows&#x27;];cuts=g[&#x27;cuts&#x27;];ceil=g[&#x27;ceil&#x27;];assess=g[&#x27;assess&#x27;]
+Q=1&lt;&lt;31
+P=1&lt;&lt;27
+def switch(parts=(0,50,100)):
+    assert parts[0]==0 and parts[-1]==100 and all(a&lt;b for a,b in zip(parts,parts[1:]))
+    def basis(m):
+        return [100**(20-m)*sum(comb(m,k)*lo**(m-k)*(hi-lo)**k*comb(j,k)*factorial(k)*factorial(20-k)
+              for k in range(min(m,j)+1)) for lo,hi in zip(parts,parts[1:]) for j in range(21)]
+    d=g[&#x27;weight&#x27;].__globals__
+    d[&#x27;Q&#x27;]=Q
+    d[&#x27;G&#x27;]=[basis(4*j) for j in range(6)]
+    d[&#x27;D&#x27;]=[sum(comb(4,i)*v for i,v in enumerate(z)) for z in zip(*(basis(5*k) for k in range(5)))]
+    global N
+    N=len(d[&#x27;D&#x27;])
+switch()
+def arrays(row):
+    v,l,ds,ps=row
+    ds,ps=list(map(F,ds.split())),list(map(F,ps.split()))
+    assert len(ds)==len(ps)==6 and all(0&lt;p&lt;1 for p in ps) and F(l)&lt;0
+    K=[(g[&#x27;weight&#x27;])(p,d-j*F(l)/6,F(l)/6-F(v)) for j,(p,d) in enumerate(zip(ps,ds))]
+    assert max(t for a in K for b in a for c in b for t in c)&lt;4*Q
+    return np.array(K,dtype=np.int64)
+def step(K,H):
+    assert 1&lt;=H.min() and H.max()&lt;=P and 0&lt;=K.min() and K.max()&lt;4*Q and 16*Q*P&lt;1&lt;&lt;63
+    U=np.zeros_like(H)
+    for a in range(6):
+        G=H[0];J=H[(a+1)%6]
+        for y in range(2):
+            w,v=K[a,y].T
+            for z in range(2):
+                U[a,y]+=(w[:,None,None]*G[z]+v[:,None,None]*J[z]).max(axis=2)
+    return U
+def run(row,lim=45):
+    K=arrays(row)
+    H=np.full((6,2,N,N),P,dtype=np.int64)
+    for j in range(lim):
+        V=step(K,H)
+        if (V&lt;=H*Q).all():
+            assert (step(K,H)&lt;=H*Q).all()
+            return True,j
+        # Rounding here serves only to search for an integer certificate.
+        H=np.maximum(1,np.ceil(P*(V/V.max()))).astype(np.int64)
+    return False,np.log2((V/(H*Q)).max())
+def shift(row,delta=&#x27;0&#x27;,t=&#x27;0&#x27;,z=&#x27;0&#x27;):
+    v,l,ds,ps=row
+    v,l=F(v),F(l);delta,t,z=map(F,(delta,t,z))
+    return (v+delta+t,l+6*t,&#x27; &#x27;.join(str(F(x)-delta-z) for x in ds.split()),ps)
+def certify():
+    switch((0,60,100))
+    ds=&#x27;.005 .0105 .011 .0112 .0125 .0143 .0152 .0158 .0195 .02 .02&#x27;.split()
+    cuts=[F(i,1000) for i in [0,0,25,49,68,85,111,136,141,207,275,1000]]
+    assert len(ds)==len(rows)==len(cuts)-1
+    data=[shift(r,d,&#x27;.0375&#x27; if i==0 else &#x27;0&#x27;) for i,(r,d) in enumerate(zip(rows,ds))]
+    top=F(0)
+    for i,r in enumerate(data):
+        good,j=run(r)
+        m=assess(r,data[0][0],cuts[i],cuts[i+1])
+        top=max(top,m)
+        print(i,good,j,ceil(m.numerator*10**10,m.denominator),flush=True)
+        assert good
+    al=g[&#x27;al&#x27;];M=F(&#x27;4.66447&#x27;)
+    print(&#x27;top&#x27;,float(top),&#x27;h&#x27;,float((5*al-M)/8),&#x27;nu&#x27;,float(10*al/(8*F(&#x27;.4004&#x27;)+M)),&#x27;null&#x27;,float(10*al/M))
+    assert top&lt;M and (5*al-M)/8&gt;F(&#x27;.40754&#x27;) and 10*al/(8*F(&#x27;.4004&#x27;)+M)&gt;F(&#x27;2.01452&#x27;) and 10*al/M&gt;F(&#x27;3.39794&#x27;)
+if __name__==&#x27;__main__&#x27;:certify()
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">新常数与双层递推为阶段自检。固定费用的最优只针对前缀预测子问题；不声称所有费用组合全局最优。高度是前缀最大值，无有效起始前缀，不排除逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · integer-compatibility</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-prediction-mod6-entropy-above-point40527/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-adjacent-prediction-mod6-entropy-above-point40527/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point394/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point394/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point4004-two-end-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point4004-two-end-counts/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T04:01:23Z">2026-12-28T04:01:23Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>0b1c5de46f8e580957ae2075d16f2f656bd4402fb90306684ca35c0681d151ac</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
