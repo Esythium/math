@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pure-Brick Moments and Optimal Odd-Step Density · Esythium</title>
+<meta name="description" content="Current 将奇间隔的统一平移检验约化为纯砖固定奇重单表的普通全圆矩；给最优倾斜的密度区间、原点格左支的指数相等、近同相振幅上界及中间振幅必要条件，以及同时优化矩阶与奇重的尾概率必要条件。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-pure-brick-moments-and-optimal-odd-density/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Pure-Brick Moments and Optimal Odd-Step Density</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T11:29:47Z">2026-12-28T11:29:47Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">将奇间隔的统一平移检验约化为纯砖固定奇重单表的普通全圆矩；给最优倾斜的密度区间、原点格左支的指数相等、近同相振幅上界及中间振幅必要条件，以及同时优化矩阶与奇重的尾概率必要条件。</p>
+<h2>Assumptions</h2><p class="plain">同一假想快捷逃逸的D2与偶间隔比例π=0；固定奇步密度完整纯砖表，矩阶、倾斜值、达到点及渐近极限按各节。四次能量使用已有整数证书。</p>
+<h2>Basis and argument</h2><p class="plain"># 全奇间隔的纯表矩与最优奇步密度
+
+这里给出两项约化与一个直接的尾概率估计。第一项把二进提升稿中对平移格的检验换成单份纯砖表的普通圆周积分。无需加单零砖、阻尼、角度上确界，也无需给相邻多片的矩作估计。代价是奇步密度超过 $p=1/\lg3$ 时有一项显式损失。第二项证明，在最优加权指数的左支，原点格、任意平移格与普通积分三者指数相等，因而粒子程序所取原点格在这一范围确有渐近意义。§7 以混合砖对的交换排除近全同相振幅，§8 把剩余障碍定位为至多三组密度和振幅的加权条件。没有用到数值粒子估计，也未证出所需的纯表矩上界。
+
+## 1　单表判据
+
+沿用二进提升稿 §§1–4 对 $\mathcal D_\beta$ 与 $\pi=0$ 的定义。$\mathcal D_\beta$ 要求同批长度 $N$ 的前缀中，对每个固定 $\epsilon&gt;0$，真值超过 $N^{\beta+\epsilon}$ 的日期为 $o(N)$。讨论的是正整数逃逸轨道，$\pi=0$ 表示相邻奇日间隔为偶数的比例趋零。二次峰值上界足以给出 $\mathcal D_2$。
+
+写 $\alpha=\lg3,\ p=1/\alpha$，全篇 $\lg$ 以 2 为底。取长度 $m$、恰有 $k$ 个 $I=1$ 和 $(m-k)/2$ 个 $O=00$ 的全部砖字，写成集合 $W_{m,k}$，只取合法下标。以日为单位从 0 编号。设
+$$
+ B(w)=\sum_{i:w_i=1}2^i3^{\sum_{j&gt;i}w_j},\qquad
+ R_{m,k}(\theta)=\sum_{w\in W_{m,k}}\exp(2\pi i B(w)\theta).
+$$
+写 $x$ 为奇步密度，定义
+$$
+\begin{aligned}
+ h(x)&amp;=\tfrac{1+x}2\lg\tfrac{1+x}2-x\lg x-\tfrac{1-x}2\lg\tfrac{1-x}2,\\
+ d(x)&amp;=(\alpha x-1)_+,\\
+ E_r(x)&amp;=\limsup_{\substack{m\to\infty\\ k/m\to x}}
+       \frac1m\lg\int_0^1 |R_{m,k}(\theta)|^r\,d\theta ,\\
+ L_r(x)&amp;=\max\left\{\tfrac r2h(x),\,r h(x)-1-d(x)\right\}.
+\end{aligned}                                                        \tag{1}
+$$
+取 $0\lg0=0$。联合上极限为先在 $|k/m-x|&lt;\eta$ 中取上极限，再令 $\eta\downarrow0$，故 $E_r$ 上半连续。下文说明 $L_r\le E_r$。
+
+**结论一。** 若 $\mathcal D_2,\pi=0$ 并存，必有 $x\in(.320,.708)$ 使
+$$
+ \boxed{\quad E_{27/8}(x)&gt;L_{27/8}(x)+.016.\quad}                      \tag{2a}
+$$
+还必有 $y\in(.320,.719)$ 满足
+$$
+ \boxed{\quad
+ \begin{cases}
+ E_{13/4}(y)&gt;L_{13/4}(y)+.030,&amp; y\le .677,\\
+ E_{15/4}(y)&gt;L_{15/4}(y)+.030,&amp; y\ge .677.
+ \end{cases}\quad}                                                    \tag{2b}
+$$
+在 $y=.677$ 处两式都成立。$x,y$ 无须相同。因而单独证明 (2a) 整个区间的反向上界，或者分两段证明 (2b) 各自的反向上界，任一条路线都足以排除所问分支。
+
+这里 $h$ 是字数指数，由 $|W_{m,k}|=\binom{(m+k)/2}{k}$ 得到。固定 $k$ 时，频率 $B(w)$ 模 $2^m$ 两两不同，因初值余类为 $-3^{-k}B(w)$，逐日反解给出双射。故全圆及任一平移格的二次矩都等于字数，从而 $E_r\ge rh/2$（$r\ge2$）。
+
+另一项下界也无需假设非偶阶矩的子集单调性。把砖数近等分为固定的 $J$ 份，按各份砖数成比例分配 $k$，误差至多一砖。每份日长至多 $2m/J+2$，这些份的自由串联共有 $2^{mh(x)+o(m)}$ 个字。各字任意前缀 $t$ 的奇重为 $xt+O(m/J)+o(m)$，于是其频率至多 $2^{m(1+d(x)+O(1/J))+o(m)}$。取整数 $D$ 超过此界两倍，以阶 $D$ 的 Fejér 核与**整表**配对。该核 Fourier 系数 $(1-|j|/D)_+$ 非负，配对值至少为以上字数的一半，核的 $L^{r/(r-1)}$ 范数至多 $D^{1/r}$。用 Hölder 后令 $J\to\infty$，得 $E_r\ge rh-1-d$。这是 (1) 的第二项。
+
+## 2　倾斜指数及其达到点
+
+定义
+$$
+ \|P\|_{m,q}=\sup_{0\le u\le1}
+       \left(2^{-m}\sum_{s&lt;2^m}|P((s+u)/2^m)|^q\right)^{1/q},
+ \qquad M_{m,k}=\|R_{m,k}\|_{m,q}.
+$$
+上标 $0$ 表示只取 $u=0$，下标 $s$ 从零开始。对固定 $q&gt;2$ 设
+$$
+ G_q(x)=\limsup_{\substack{m\to\infty\\ k/m\to x}}
+           \frac q m\lg M_{m,k},\qquad
+ P_q(\sigma)=\max_{0\le x\le1}\bigl[G_q(x)+\sigma(x-p)\bigr].          \tag{3}
+$$
+类似定义 $G_q^0,P_q^0$ 和以 $E_q$ 替代 $G_q$ 的 $P_q^{\rm circ}$。总有 $E_q,G_q^0\le G_q\le(q-1)h$，前者用平移平均，后者用二次矩及点态字数界。由紧性，$P_q$ 是
+$\max_k[q\lg M_{m,k}+\sigma(k-pm)]/m$ 的长度上极限，是凸的 1-Lipschitz 函数。
+
+**使用的真轨输入。** 二进提升稿 (1)、(2)、(5) 给出，对每个固定有理 $q&gt;2$ 和每个 $\sigma\ge0$，
+$$
+        \mathcal D_\beta,\ \pi=0\quad\Longrightarrow\quad
+                     P_q(\sigma)\ \ge\ (q-1)/\beta.                   \tag{4}
+$$
+确切换算如下。取 $a=1-b,\ 0&lt;b\le(3-\sqrt5)/2$，使
+$\sigma=q(\lg a/2-\lg b/4)$。该范围覆盖全部非负 $\sigma$。由于 $B=3^k-2^m+3A$，$3$ 在每一二进格上可逆且上确界遍历所有平移，所以该稿的 $F_{m,k}$ 具有平移格范数 $a^{k/2} b^{(m-k)/4}M_{m,k}$。将 $D_m$ 中第一行各坐标分别取最大，与 $D_m$ 比较只差多项式因子和一个 $m-1$ 的同类最大项，后者在长度上极限中不影响指数。于是
+$P_q(\sigma)=\tau+qH_b$，得 (4)。此处只使用上游对真轨的必要条件。以下估计全在形式砖字上。
+
+若 $P_q$ 在 $\sigma$ 可微，则 (3) 的最大点唯一，为 $x=p+P_q&#x27;(\sigma)$，因为每个达到点的 $x-p$ 都是次梯度。下面先固定这样的 $\sigma,x$，再由可微点逼近任意倾斜值。
+
+## 3　极值密度处的粗分段与去平移
+
+**引理。** 对 (3) 中唯一的最大点 $x$，有
+$$
+ G_q(x)\le
+ \frac q2h(x)+\frac{q-2}{r-2}
+       \left(E_r(x)-\frac r2h(x)+d(x)\right)
+               \qquad(r\ge q).                                      \tag{5}
+$$
+若 $x\le p$，还成立
+$$
+                 G_q^0(x)=E_q(x)=G_q(x).                            \tag{6}
+$$
+其中 $E_q=G_q$ 为 (5) 在 $r=q$ 的直接推论。原点格的等式另在 §5 证明。
+
+**粗分段。** 选一列 $(m,k)$ 使 $k/m\to x,\ q\lg M_{m,k}/m\to G_q(x)$。固定 $0&lt;\delta&lt;1$，再固定 $J&gt;2/\delta$。把总砖数 $(m+k)/2$ 按砖序号而非日数近等分为 $J$ 份。记录各份奇重 $k_j$，各份日长 $l_j$ 就随之确定。这样整表精确分为至多 $(m+1)^J$ 份互不相交的直积表，各因子均是完整的 $W_{l_j,k_j}$。各长度满足
+$$
+              m/(2J)-1\le l_j\le 2m/J+2 .
+$$
+
+由 $B(uv)=3^{k_v}B(u)+2^{l_u}B(v)$，固定格点编号模 $2^{l_v}$ 的低位后先平均高位，再平均低位，得每个直积表多项式的 $\|\cdot\|_{m,q}$ 至多为各 $M_{l_j,k_j}$ 的乘积。此即二进提升稿 (7)。
+
+若某个 $|k_j/l_j-x|\ge\delta$，称该表为坏表。由最大点唯一和紧性，存在 $\eta&gt;0$ 使所有足够长的坏因子满足
+$$
+        q\lg M_{l,j&#x27;}+\sigma(j&#x27;-pl)\le l(P_q(\sigma)-\eta)
+         \qquad (|j&#x27;/l-x|\ge\delta).
+$$
+否则取违反者的密度收敛子列即矛盾。所有因子都满足无 $\eta$ 的同式加 $o(l)$，一致于 $j&#x27;$。合并时倾斜项恰好相加，因此全部坏表多项式之和 $R_{\rm bad}$ 满足
+$$
+            \|R_{\rm bad}\|_{m,q}\le 2^{-c_\delta m} M_{m,k}          \tag{7}
+$$
+沿该列最终成立，$c_\delta&gt;0$ 可依赖 $J,\sigma,q$。这里用整份直积和三角不等式，没有给任意子集加相位。
+
+**低频截取。** 好表内每个前缀的奇重 $K(t)$ 满足
+$|K(t)-xt|\le\delta m+2m/J+2$。由
+$B=\sum_{i:w_i=1}2^i3^{k-K(i+1)}$，各好字的频率均不超过
+$$
+                D=\left\lceil 2^{m(1+d(x)+10\delta)}\right\rceil
+$$
+（沿该列充分大时）。写 $K_D=2\mathcal F_{2D}-\mathcal F_D$，其中 $\mathcal F_D$ 为 §1 的 Fejér 核。其 Fourier 乘子在 $[-D,D]$ 恒为 1，取值在 $[0,1]$，支撑于 $[-2D,2D]$，且 $\|K_D\|_1\le3$。令
+$$
+             R=R_{m,k},\qquad R_*=K_D*R.
+$$
+由平移格范数的平移不变性及三角不等式，
+$$
+ \|R-R_*\|_{m,q}=\|R_{\rm bad}-K_D*R_{\rm bad}\|_{m,q}
+    \le4\,2^{-c_\delta m}M_{m,k}.
+                                                                    \tag{8}
+$$
+因而 $\|R_*\|_{m,q}=(1+o(1))M_{m,k}$，且每个平移格的二次矩至多为字数。后一个断言由频率模 $2^m$ 互异和乘子不超过 1 得到。
+
+**矩的比较。** 对任一次数至多 $2D$ 的三角多项式 $V$，每个平移格上 $|V|^r$ 的平均值与全圆平均值之差至多为 $2^{-m}\int|(|V|^r)&#x27;|$。这个积分至多 $r\|V&#x27;\|_r\|V\|_r^{r-1}\ll_r D\|V\|_r^r$。这里 $V&#x27;=K_{2D}&#x27;*V$ 且 $\|K_{2D}&#x27;\|_1\ll D$。最后的核估计可由 $\mathcal F_n=n^{-1}|\sum_{j&lt;n}\exp(2\pi i j\theta)|^2$ 求导再用 Cauchy 与正交性直接得到。故
+$$
+        \|R_*\|_{m,r}^r\ll_r(1+D2^{-m})\int|R|^r .
+$$
+在同一个格上用二次矩和 $r$ 次矩按权 $1-\lambda,\lambda$ 作 Hölder，其中 $\lambda=(q-2)/(r-2)$，再取上确界。由 (8) 得
+$$
+ \frac q m\lg M_{m,k}\le
+  (1-\lambda)\frac1m\lg |W_{m,k}|
+     +\lambda\left(\frac1m\lg\int|R|^r+d(x)+10\delta\right)+o(1).
+$$
+先取沿所选列的下极限，再令 $\delta\downarrow0$，即得 (5)。实际上 (5) 在此处可用沿**这一固定列**的积分指数下极限代替 $E_r(x)$。不要求 (7) 的指数大于 $10\delta$。
+
+## 4　任意倾斜值及显式区间
+
+令 $2&lt;q\le4$，定义
+$$
+ V_q(x)=\frac{4-q}{2}h(x)+\frac{q-2}{2}
+             \big(1.526317-4\lg(25/16)(x-p)\big).
+$$
+有 $G_q(x)\le V_q(x)$。这里引用模二进位稿 §3 的全奇表整数证书，即四次模能量权 $z=25/16$、$\lg\rho-4p\lg z&lt;1.526317$。对任意平移格展开四次矩，所有留下的四元组满足模 $2^m$ 频率和相等，去掉其单位相位给出上界。固定 $k$ 的完整砖字是统一自由入态的合法子集，去权给 $O(\rho^m z^{-4k})$。与精确二次矩插值即得上述式。本文未另跑该整数证书。
+
+写
+$$
+ C_{q,r}(x)=\frac q2h(x)+\frac{q-2}{r-2}
+                 \left(E_r(x)-\frac r2h(x)+d(x)\right).
+$$
+由 §3，在每个可微点有
+$$
+ P_q(\sigma)\le\max_{x\in[0,1]}
+  \left[\sigma(x-p)+
+  \min\big\{(q-1)h(x),V_q(x),\inf_{r\ge q} C_{q,r}(x)\big\}\right].     \tag{9}
+$$
+右侧为连续的 $\sigma$ 函数，最大值因上半连续性达到，故 (9) 对全部 $\sigma$ 成立。亦可取可微点列逼近 $\sigma$，将对应唯一最大点收敛到 $x$。由 $G_q$ 上半连续，$x$ 达到 $P_q(\sigma)$，相应 $G_q$ 值也趋于 $G_q(x)$。对任意给定的有限多个 $r$，在各可微点的 §3 序列中对角抽取一个充分长的表，即可使各个 $C_{q,r}$ 中的 $E_r(x)$ 同时改为抽取列上的积分指数下极限。
+
+取 $q=13/4,\ \sigma=1.185,\ \beta=2$，(4) 所需下界为 $1.125$。在 (9) 中若 $E_r(x)\le L_r(x)+.030$，对应一项连同倾斜的上界为
+$$
+ \frac q2h(x)+\frac{q-2}{r-2}
+       \big(.030+\max\{0,\alpha x-1,rh(x)/2-1\}\big)+\sigma(x-p).
+                                                                    \tag{10}
+$$
+在 $[.320,.677]$ 用 $r=13/4$，在 $[.677,.719]$ 用 $r=15/4$，两端外分别用 $(q-1)h,V_q$ 加倾斜，各区间均小于 $1.1249$，见 §6。故给出 (9) 的达到点必在开区间内。这给出 (2b)。在交界点，前述对角抽取还保证两种异常可由同一列见证。
+
+再取 $q=27/8,\ \sigma=1.265,\ \beta=2$，(4) 下界为 $1.1875$。在 (10) 用 $r=q$，将 $.030$ 换成 $.016$，在 $[.320,.708]$ 内及两端外分别使用 (10) 与同样的两端规则，均小于 $1.1874$。这给出 (2a)。
+
+## 5　为什么左支的原点格就够了
+
+先证 (6) 的剩余部分。取 §3 中 $x\le p$ 的同一序列，故 $D/2^m\le 2^{10\delta m}+1$。将 $R_*$ 在某一平移 $u$ 下的格值视作有 $2^m$ 个坐标的向量，范数取归一 $\ell^q$。其对 $u$ 的导数范数至多
+$$
+           2^{-m}\|K_D&#x27;\|_1 M_{m,k}\ll 2^{-m}D M_{m,k},
+$$
+因为 $R_*&#x27;=K_D&#x27;*R$。取 $H=\lceil 11\delta m\rceil$，用步长 $2^{-H}$ 的平移网逼近一个最大平移，得其中某个格上的 $R_*$ 范数至少为 $(1-o(1))M_{m,k}$。由 (8)，$R$ 在**同一平移**下也有这一性质。把该格嵌入原点细格后
+$$
+          \|R_{m,k}\|^0_{m+H,q}\ge (1-o(1))2^{-H/q}M_{m,k}.           \tag{11}
+$$
+这里先在一个平移上恢复 $R$，避免了 (7) 的指数可能比 $H/m$ 小的问题。
+
+接下来要将细格换成与完整砖字日长配套的格。按末砖分解，恰有
+$$
+ R_{l,j}(\theta)=R_{l+2,j}(\theta)
+       -\exp(2\pi i\,2^{l+1}\theta)R_{l+1,j-1}(3\theta).              \tag{12}
+$$
+不合法下标写作 0。末砖为 $00$ 时截距不变，末砖为 $1$ 时旧截距乘 3 再加 $2^{l+1}$，这就证明了 (12)。在 (11) 的左边递归用 (12)，抵达长度 $m+H$ 或 $m+H+1$ 即停。叶数至多 $2^H$，每个叶项的自变量乘一个 3 的非负整数幂，仍置换细格，其他相位的模均为 1。长 $m+H+1$ 的叶项在此细格上的范数至多为其本身配套原点格范数的 $2^{1/q}$ 倍。三角不等式给出某个合法叶子 $(m&#x27;,k&#x27;)$，满足
+$$
+ \begin{gathered}
+ m+H\le m&#x27;\le m+H+1,\qquad k-H\le k&#x27;\le k,\\
+ \|R_{m&#x27;,k&#x27;}\|^0_{m&#x27;,q}
+     \ge(1-o(1))\,2^{-H-(H+1)/q} M_{m,k}.
+ \end{gathered}                                                      \tag{13}
+$$
+先沿原序列取充分大 $m$，再令 $\delta\downarrow0$ 作对角选取。新列 $k&#x27;/m&#x27;\to x$，(13) 给 $G_q^0(x)\ge G_q(x)$，因而 (6) 全证。
+
+**结论二。** 对每个 $3\le q\le4$，$P_q$ 在 $\sigma\ge0$ 的最小点集是某个非空闭区间 $[\sigma_-,\sigma_+]$，$\sigma_-&gt;0$，且
+$$
+      P_q^0(\sigma)=P_q^{\rm circ}(\sigma)=P_q(\sigma)
+              \qquad(0\le\sigma\le\sigma_+).                          \tag{14}
+$$
+更一般地，(14) 在实轴上所有 $P_q$ 左导数非正的点都成立，无须 $q\in[3,4]$。证明是从左侧取可微点列，所对应的 $x\le p$，用 (6) 再用三个凸函数的连续性即可。
+
+只需验证这里的最小点确在内部。由 $x=1$ 一项知 $P_q(\sigma)\ge\sigma(1-p)$。在 $\sigma=0$，原点格的零频格点及 $x=.447$ 给
+$P_q(0)\ge qh(.447)-1&gt;.694q-1$。而 $x\ge p$ 时，$V_q(x)\le V_q(p)\le (4-q)\cdot.630/2+(q-2)\cdot1.526317/2$，严格小于 $.694q-1$，只须比较 $q=3,4$。故 $\sigma=0$ 的全部达到点均小于 $p$，由紧性和上半连续性右导数严格为负，得证。
+
+例如取某个内部最小点 $\sigma_*$，令 $x_-=p+P&#x27;_{q,-}(\sigma_*),\ x_+=p+P&#x27;_{q,+}(\sigma_*)$。由左右可微点逼近，每个密度都达到 (3) 且满足 (5)，$x_-\le p\le x_+$，并有
+$$
+ E_q(x_-)=G_q^0(x_-)=P_q(\sigma_*)+\sigma_*(p-x_-).
+$$
+若最小点处可微，则两密度都等于 $p$，两前件并存时对有理 $q$ 必有
+$G_q^0(p)=E_q(p)\ge(q-1)/\beta$。若不可微，允许出现两个不同密度，不能只检验临界单点。原点格程序若求出该稿 $D_m$ 固定 $u=0$ 时的真正长度上极限，其指数加 $qH_b$ 正是 $P_q^0(\sigma)$，由 §2 的同一坐标比较得到。式 (14) 没有给任一指定的 $b$ 先验保证其在左支，也没有把有限次粒子平均升格为上界。
+
+## 6　区间常数的有理复核
+
+$h&#x27;(t)=\tfrac12\lg((1-t^2)/(4t^2))$ 严格递减。故在每个区间内，(10) 的三个分支各自用一个切线替代 $h$ 后，只须检查两端。下列脚本用有理数执行，已本机短测通过。对数先以 2 的幂移到 $[1,2]$，再用 $\operatorname{atanh}$ 级数，$|w|\le1/3$，省去的尾部不超过 $3^{-45}/(45(1-1/9))$。由分母 $\operatorname{atanh}(1/3)&gt;1/3$，每个对数的误差小于 $10^{-21}$。在切线、$\alpha,p,z$ 的组合中，各乘数均有界，$p=1/\alpha$ 在 $\alpha&gt;1$ 时误差不会放大，故各端点判定式的总误差远小于 $10^{-12}$。另 $h(p)$ 中自变量误差由 $|h&#x27;|&lt;2$ 在 $[.62,.64]$ 控制。代码的严格余量为 $.0001$ 相对于目标，足以吸收这些误差。
+
+~~~python
+from fractions import Fraction as R
+def lg(x):
+    x=R(x)
+    t=0
+    while x&lt;1: t-=1; x*=2
+    while x&gt;=2: t+=1; x/=2
+    def u(v):
+        w=(v-1)/(v+1)
+        return sum(w**(2*j+1)/(2*j+1) for j in range(22))
+    return t+u(x)/u(R(2))
+def h(x):
+    f=lambda t:t*lg(t)
+    return f((1+x)/2)-f(x)-f((1-x)/2)
+def H(t,y):
+    return h(t)+(y-t)*lg((1-t*t)/(4*t*t))/2
+a=lg(3); p=1/a; z=lg(R(25,16))
+q=R(13,4); s=R(1185,1000); d=R(3,100)
+A,B,C=map(lambda j:R(j,1000),[320,677,719])
+def check(L,U,f):
+    assert max(f(L),f(U))&lt;(q-1)/2-R(1,10000)
+check(0,A,lambda y:(q-1)*H(A,y)+s*(y-p))
+for L,U,r,pts in [(A,B,q,(640,677,541)),(B,C,R(15,4),(677,719,677))]:
+    for j,t in enumerate(pts):
+        def g(y):
+            v=H(R(t,1000),y)
+            return q*v/2+(q-2)/(r-2)*(d+[0,a*y-1,r*v/2-1][j])+s*(y-p)
+        check(L,U,g)
+check(C,1,lambda y:(4-q)*H(C,y)/2+
+      (q-2)/2*(R(1526317,1000000)-4*z*(y-p))+s*(y-p))
+q=R(27,8); s=R(1265,1000); d=R(16,1000); C=R(708,1000)
+check(0,A,lambda y:(q-1)*H(A,y)+s*(y-p))
+for j,t in enumerate((640,708,544)):
+    def g(y):
+        v=H(R(t,1000),y)
+        return q*v/2+d+[0,a*y-1,q*v/2-1][j]+s*(y-p)
+    check(A,C,g)
+check(C,1,lambda y:(4-q)*H(C,y)/2+
+      (q-2)/2*(R(1526317,1000000)-4*z*(y-p))+s*(y-p))
+assert R(629,1000)&lt;h(p)&lt;R(63,100) and h(R(447,1000))&gt;R(694,1000)
+print(&quot;ok&quot;)
+~~~
+
+这些数值核验只负责充分条件的常数。困难仍是为纯表普通积分证明 (2a) 或 (2b) 所需的上界。
+
+## 7　近全同相区的直接上界
+
+这一节给出不依赖上游算子证书的矩估计。它把 (2) 的全部困难进一步限到一段中间振幅。记 $N_{m,k}=|W_{m,k}|$。若 $k/m$ 落在 $(0,1)$ 的任一固定紧子区间，则对每个 $\xi&gt;0$，存在 $\epsilon&gt;0$，使全部充分大的合法 $(m,k)$ 满足
+$$
+ \begin{aligned}
+ \sup_u\Pr_{\theta=(s+u)/2^m}
+      \big\{|R_{m,k}(\theta)|\ge N_{m,k}2^{-\epsilon m}\big\}
+                  &amp;\le 2^{-m+\xi m},\\
+ \Pr_{\theta\ {\rm 圆周均匀}}
+      \big\{|R_{m,k}(\theta)|\ge N_{m,k}2^{-\epsilon m}\big\}
+                  &amp;\le 2^{-\max(m,\alpha k)+\xi m}.
+ \end{aligned}                                                       \tag{15}
+$$
+这里 $s$ 在完整格点编号中均匀取值。在 $.31\le k/m\le .72$ 上具体可取 $\xi=.010,\ \epsilon=2^{-2100}$。这个保守的 $\epsilon$ 只用于证明严格分离。
+
+### 7.1　同一份砖序的不同角度
+
+在均匀砖字上，将砖序号按 $(1,2),(3,4),\ldots$ 固定配对，最后若剩一砖则单放。只记每对无序内容及剩砖，称为记录 $A$。给定 $A$，各混合对 $IO,OI$ 的方向独立等概。若某对始于第 $l$ 日，前面已读 $j$ 个奇步，交换这对使 $B$ 的差的绝对值等于
+$$
+             3\cdot2^l3^{k-j-1}=2^l3^{k-j}.
+$$
+确实 $B(100)=1,\ B(001)=4$，而交换不动配对两侧的长和重。因而
+$$
+ \frac{|R_{m,k}(\theta)|}{N_{m,k}}
+   \le \mathbb E_A Z_A(\theta),\qquad
+ Z_A(\theta)=\prod_{\text{混合对 }(l,j)}
+             |\cos(\pi\,2^l3^{k-j}\theta)|.
+$$
+若左侧至少为 $2^{-\epsilon m}$，则至少 $\tfrac12 2^{-\epsilon m}$ 的记录概率使 $Z_A(\theta)\ge2^{-2\epsilon m}$，对充分大 $m$ 成立。
+
+把砖按 $2L$ 枚为一组，即每组 $L$ 对，取 $g=\lfloor (m+k)/(4L)\rfloor$ 个整组，尾余另放。组中有混合对时，选其第一对作为读数点。固定小 $\delta&gt;0$，再取足够大 $L$。则无读数点的整组超过 $\delta g$ 的概率为 $2^{-\Omega_{\delta,L}(m)}$。为验证此结论，可先独立抛砖，$I$ 的概率为 $r_0=2k/(m+k)$。再条件于总奇重为 $k$，代价至多为总砖数加一，因为整数均值是二项分布的众数。独立情形下，各组没有读数点的概率为 $(1-2r_0(1-r_0))^L$，在给定紧区间上一致指数小。对 $\lceil\delta g\rceil$ 个指定组再用并集界即得。
+
+去除以上少数记录，取 $0&lt;\lambda&lt;2^{-8L-1}$，然后将 $\epsilon$ 取小。若 $Z_A(\theta)\ge2^{-2\epsilon m}$，则读数点中
+$$
+                \|2^l3^{k-j}\theta\|_{\mathbb R/\mathbb Z}&gt;\lambda
+$$
+者至多 $2\epsilon m/(-\lg\cos(\pi\lambda))\le\delta g$ 个。故在除去至多 $2\delta g$ 个组后，其余各组都有预选读数点落在所需的小弧内。对每个原先的大振幅角度，能用的记录仍至少占 $\tfrac14 2^{-\epsilon m}$。这里关键在于**先对记录平均**。对所有角度积分后，只需取一份典型记录所能覆盖的角度概率上界，再乘 $4\cdot 2^{\epsilon m}$。无需枚举指数多种砖序。
+
+### 7.2　二进和三进两个方向
+
+固定一份典型记录和被除去的组。将留下的点 $(l_i,j_i)$ 按位置排序，两端附加 $(0,0),(m,k)$。置
+$$
+ v_i=2^{l_i}3^{k-j_i}\theta\bmod1,\qquad
+ d_i=l_{i+1}-l_i,\qquad c_i=j_{i+1}-j_i.
+$$
+可有重复的起端点。相邻读数满足
+$$
+                  2^{d_i}v_i=3^{c_i}v_{i+1}\pmod1.
+$$
+若两个点来自相邻整组，$d_i\le8L,\ c_i\le4L$。固定右端 $v_{i+1}$，左端至多有 $2^{d_i}$ 个解，其中满足小弧条件的至多一个，因为 $2\lambda&lt;2^{-8L}$。反过来固定左端，右端至多有 $3^{c_i}$ 个解，落入小弧的同样至多一个，因为 $3^{4L}&lt;2^{8L}$。
+
+将两端和跨过被除组的步全部按无小弧条件处理。若去掉 $b$ 组，这些步的总日长至多 $4L(3b+3)$。确实每个内部跨越要付所跨组的长度和左右两端组的长度，两个端步合计再计至多两个边组和尾余，且所有跨越合计只跨 $b$ 个被除组。用 $b\le 2\delta g,\ g\le m/(2L)$ 得总日长至多 $12\delta m+12L$，总奇重不超过此数。
+
+在任一固定平移格上，末端 $v_{\rm end}$ 已固定，从右向左推，起端 $3^k\theta\bmod1$ 区别全部格点。故满足条件的格点数至多 $2^{12\delta m+12L}$。在圆周上，这先给出同样的二进概率界。还可条件于起端 $3^k\theta\bmod1$，其 $3^k$ 个原像等概，从左向右推，末端 $2^m\theta\bmod1$ 区别这些原像，得概率至多 $3^{-k+12\delta m+12L}$。两界取小。被除组的选择至多 $2^g$ 种，合并 §7.1 的平均代价后，(15) 的指数误差不超过
+$$
+                 12\alpha\delta+\frac1{2L}+\epsilon+o(1).
+$$
+依次取小 $\delta$、大 $L$、小 $\lambda,\epsilon$ 可使其小于 $\xi$。
+
+在所述数值范围上，取 $\delta=10^{-4}, L=128,\lambda=2^{-1030}$。独立抛砖下 $2r_0(1-r_0)&gt;.26$，无读数点的概率小于 $.74^{128}&lt;2^{-50}$。故无读数点过多的概率至多
+$2^{(H_2(\delta)-50\delta+o(1))g}$，这里 $H_2$ 是二元熵，$H_2(\delta)&lt;.0015$，且 $g\ge m/512-1$。这个代价允许取 $\epsilon=2^{-2100}$。又 $-\lg\cos(\pi\lambda)\ge\lambda^2$，故读数失格的个数至多 $2^{-39}m&lt;\delta g$。最终指数误差小于 $.010$，得到 (15)。
+
+### 7.3　只剩中间振幅
+
+将 (1) 中的积分限制为
+$$
+        N_{m,k}^{1/2}2^{m/500}
+         &lt;|R_{m,k}(\theta)|&lt;N_{m,k}2^{-2^{-2100}m} .                  \tag{16}
+$$
+定义由此得到的指数 $E_r^{\rm mid}(x)$，空积分的对数取 $-\infty$。则 **(2a)、(2b) 均可将 $E_r$ 换成 $E_r^{\rm mid}$**。事实上，低振幅部分由二次矩至多贡献 $rh(x)/2+(r-2)/500$，高振幅部分由 (15) 至多贡献 $rh(x)-1-d(x)+.010$，两项都低于对应的异常阈值。类似地，平移格上的高振幅部分至多贡献 $rh(x)-1+.010$。本节只控制了接近字数的窗口，尚未把它与二次矩所控的下端接起来。
+
+## 8　同时优化阶数和奇重的尾概率必要条件
+
+还有一个不用预先指定非偶阶数的表示。它将真正的一次检验压缩到至多三组密度和振幅。给 $0\le x\le1,\ 0\le z\le h(x)$，记
+$$
+ A(x,z)=\lim_{\eta\downarrow0}\ \limsup_{m\to\infty}
+ \ \sup_{\substack{k : \,|k/m-x|&lt;\eta\\ u\in[0,1]}}
+ \frac1m\lg\Pr_{\theta=(s+u)/2^m}
+       \big\{|R_{m,k}(\theta)|\ge2^{m(z-\eta)}\big\}.
+$$
+$A^0$ 只取原点格，$A^{\rm circ}$ 取圆周均匀角度。三者都上半连续，空集和零概率的对数均按 $-\infty$ 处理。取原点格的 $s=0$ 即知 $-1\le A\le0$。
+
+**结论三。** 若 $\mathcal D_2,\pi=0$ 并存，必有至多三对 $(x_i,z_i)$ 及正权 $w_i$，使
+$$
+ \sum_i w_i=1,\qquad \sum_iw_i x_i=p,\qquad
+ \sum_i w_i z_i=\tfrac12,\qquad
+ \sum_i w_i A(x_i,z_i)\ge-\tfrac12.                                   \tag{17}
+$$
+每一对都可要求
+$$
+   A^{\rm circ}(x_i,z_i)\ge A(x_i,z_i)-d(x_i),\qquad
+   A^0(x_i,z_i)= A(x_i,z_i)\quad(x_i\le p).                           \tag{18}
+$$
+因此 (17) 最后一项内的 $A$ 还可全部换成 $A^{\rm circ}+d$，且对 $x_i\le p$ 的项可改用 $A^0$。至少一对满足
+$$
+ \begin{gathered}
+  A(x_i,z_i)+\tfrac{13}4 z_i+1.185(x_i-p)\ge1.125,\\
+  .320&lt;x_i&lt;.719,\qquad h(x_i)/2+.002&lt; z_i&lt;h(x_i)-2^{-2100}.
+ \end{gathered}                                                       \tag{19}
+$$
+
+**证明。** 对正振幅按 $\lg|R|/m$ 分段，每段宽度趋零而段数为多项式即可。振幅小于 1 的部分至多贡献 1，$A(x,0)$ 一项可按以下更直接的理由处理。对 $q&gt;2$，每个表的格矩至少为 $|W_{m,k}|^{q/2}$，故 $0&lt;x&lt;1$ 时该小振幅部分可删，$x=0,1$ 时各有单字表达到 0 指数。因此
+$$
+ P_q(\sigma)=\max_{(x,z)}
+          \big[A(x,z)+qz+\sigma(x-p)\big],\qquad q&gt;2.                 \tag{20}
+$$
+由连续性，(4) 延伸到实数 $q&gt;2$。考虑对 $q&gt;2,\sigma\ge0$ 最小化
+$P_q(\sigma)-(q-1)/2$，其值记为 $a_*$。用 $q=4,\sigma=4\lg(25/16)$ 和 §4 的四次证书得 $a_*\le .026317$。反向取 $x=p$，用二次矩和原点格零频分别给出
+$$
+ P_q(\sigma)-(q-1)/2\ge
+ \max\{(1-q(1-h(p)))/2,\ q(h(p)-1/2)-1/2\}.
+$$
+$h(p)&gt;.629$，故最小点必须有 $2.55&lt;q&lt;4.1$。又 $P_q(\sigma)\ge\sigma(1-p)$，故最小点存在。取 $\sigma=0$ 改用 $x=.447,\ h(.447)&gt;.694$，上述两条下界的最大值在所有 $q&gt;2$ 上超过 $.05$，故最小点必是内部点。这里的 $h$ 数值可用 §6 同一脚本直接验证。
+
+在一个内部最小点 $(q_*,\sigma_*)$，取 (20) 中达到最大值的点集。其凸包必含 $(p,1/2)$，否则严格分离直线给一个同时下降的方向。具体地，由紧性和上半连续性，充分接近达到的点在该方向上的斜率仍一致为负，其他点有统一的严格余量，沿此方向小移便与最小性矛盾。为确保 (18)，可只取附近可微点的唯一达到点的极限集。这个缩小后的集仍有同一凸包性质，理由如下。对任意方向 $v$，沿正步长 $t\to0$ 取偏移 $tv+o(t)$ 的可微点。这样的点稠密，因为对各坐标单独的凸函数，不可微点至多可数，用 Fubini 使两偏导同时存在即可确保达到点唯一。由最小性，沿该序列某一极限达到点满足
+$(x-p,z-1/2)\cdot v\ge0$，这是把其仿射式在两处相减所得。故无法将此极限集严格分离。由平面凸包的三点表示，得 (17) 前三式。将各点达到的等式加权相加，得到
+$\sum_i w_i A_i=a_*-1/2\ge-1/2$，最后用到 (4)。
+
+为证明 (18)，先在唯一达到对 $(x,z)$ 上工作。取 §3 达到 $G_q(x)$ 的原序列和每个表的最佳平移。由 §5 的导数界，将该平移在模 1 意义下改动至多 $2^{-m(d(x)+11\delta)}$ 时，格上的 $q$ 次矩仍是最佳值的 $(1-o(1))$ 倍。此处 (8) 一致于平移。对任意固定 $\eta&gt;0$，若将 $\lg|R|/m$ 限在 $[z-\eta,z+\eta]$ 以外，则所余格矩有一致的严格指数差。否则对正振幅分段取极限，得到另一个达到对。$x=0,1$ 的情形只有 $z=0$，可直接用单字表。因而这些近平移格上达到 $2^{m(z-\eta)}$ 的概率均至少为
+$2^{m(A(x,z)-q\eta-o(1))}$。对上述平移弧积分，再令 $\delta,\eta$ 下降到 0 得第一式。若 $x\le p$，由 (13) 取原点格对角列，因其矩也达到最优指数，同一振幅分段给出第二式。最后逼近 $(q_*,\sigma_*)$，达到值随参数连续，故达到对收敛时其 $A$ 值也收敛。由 $A^{\rm circ},A^0$ 的上半连续性传到所选各极限点，得 (18)。
+
+将 (19) 第一行左侧用 (17) 加权，至少为 $1.125$，故某对满足它。用 §4 的两端界排除区间外的 $x_i$。若 $z_i\le h(x_i)/2+.002$，用 $A\le0$ 即与 §6 第一组脚本中 (10) 的 0 分支矛盾。若 $z_i\ge h(x_i)-2^{-2100}$，在严格大于时由 (15) 得 $A\le-1+.010$，与 (10) 的 $rh/2-1$ 分支矛盾。等号时可在 §7 同一数值证明中将 $\epsilon$ 改为 $2^{-2099}$，失格个数上界只增至 $2^{-38}m$，仍有足够余量。于是 (19) 成立。
+
+若内部最小点的达到对唯一，(17)–(18) 简化为
+$A^0(p,1/2)=A^{\rm circ}(p,1/2)=A(p,1/2)\ge-1/2$。这要求在适当的临界密度序列，原点格上有至少 $2^{m/2-o(m)}$ 个点的振幅达到 $2^{m/2-o(m)}$。尚无唯一性证明，一般情形必须保留三点加权版本。</p>
+<h2>Limitations</h2><p class="plain">阶段推导，待独立复核；未证排除该分支所需的纯表矩上界。原点格仅在相应达到点与左支条件下等同全圆增长指数。极值达到对未证唯一，保留三点加权必要条件。内嵌有理参数校验。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · fourier-moments · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-carry-fourth-moment-full-density-height-and-even-gaps/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-gap-transfer-and-finite-positive-moment-criterion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-gap-transfer-and-finite-positive-moment-criterion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-coefficient-moments-and-low-window-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-coefficient-moments-and-low-window-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-continuous-moment-and-odd-gap-criterion/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-positive-continuous-moment-and-odd-gap-criterion/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T11:29:47Z">2026-12-28T11:29:47Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>98b6315c4b150c2538f53dbf107b3a0f146730873552d229432c0faf8efad4ce</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
