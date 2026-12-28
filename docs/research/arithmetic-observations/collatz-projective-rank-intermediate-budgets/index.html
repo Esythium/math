@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projective plane rank improvements and unlifted prime-power budgets · Esythium</title>
+<meta name="description" content="Current 在 $q\ge2^m$ 假设下，经改进纯平面分支、临界密度、标量递推末项计数及两重提升，先得 $\exists p:256\le d_p\le m/128$，再加强为 $256\le d_p\le m/256$；相继排除二幂字长至 32768、65536。还得到在所有长度上初始射影周期未能提升的素幂总预算下界 (17)…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-projective-rank-intermediate-budgets/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Projective plane rank improvements and unlifted prime-power budgets</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:38:10Z">2026-12-28T01:38:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在 $q\ge2^m$ 假设下，经改进纯平面分支、临界密度、标量递推末项计数及两重提升，先得 $\exists p:256\le d_p\le m/128$，再加强为 $256\le d_p\le m/256$；相继排除二幂字长至 32768、65536。还得到在所有长度上初始射影周期未能提升的素幂总预算下界 (17)、(18)，特别是平方自由时不可能 $q\ge2^m$。给定真实折叠，若半圈块数 $t\ge2\lg m$ 则同样排除，最短射影周期必须满足明确异常素数条件。</p>
+<h2>Assumptions</h2><p class="plain">本原二元日字 $s$，总日数 $n=2m$ 是二幂，重 $K&gt;0$，$D=2^n-3^K&gt;0$。正有理周期解满足 $2y_{i+1}=3^{s_i}y_i+s_i$。$Q$ 为共同最简日分母，$Q_0$ 为总和分母，$Q_1$ 为总和与全部单标签和分母的最小公倍数，$q=Q/Q_1$。取相位 $c_0=1,2c_{i+1}=3^{s_i}c_i\bmod D$，半圈差 $u_i=c_i-c_{i+m}$，错位 $e_i=s_i-s_{i+m}$，掩码 $M_i=|e_i|$，其最短周期 $D_M$。$u,e$ 以 $m$ 为反周期，前移 $T^m=-I$，$C=(e_{i+j})_{i,j&lt;m}$、$U=(u_{i+j})_{i,j&lt;m}$。对每枚 $p\mid q$，$d_p$ 是 $u$ 模 $p$ 的最短射影周期；$r_p$ 为 $U$ 模 $p$ 的秩。真折叠按前序半圈折叠研究中的整数起伏形状定义。 沿用此前 $q\ge2^m\Rightarrow\exists p\mid q,256\le d_p\le m/64$ 和 $3^{d_p}&gt;16md_p$ 的必要条件，有限检验见公开前件。</p>
+<h2>Basis and argument</h2><p class="plain">为使平面与提升的中间证明独立可核，先列出前序模素数秩引理及整批界的复核接口，然后连续列出所有增强及其纸面复核。
+
+## 2　短射影周期稿的秩与整批界复审
+
+取模 $D$ 的单位 $c_0=1,\ 2c_{i+1}=3^{s_i}c_i$。记 $u_i=c_i-c_{i+m},e_i=s_i-s_{i+m}$，均作反周期延拓，$T$ 为前移，$T^m=-I$。置
+$$
+ C=(e_{i+j})_{0\le i,j&lt;m},\quad U=(u_{i+j})_{0\le i,j&lt;m},
+ \quad L=\sum_{i&lt;m}M_i,\quad \rho=L/m .
+$$
+两个单标签偏移相差 $m$，相减即 $CU=0\bmod q$。$C$ 在有理数上可逆，因为 $e$ 非零而 $X^m+1$ 不可约。$C$ 模 2 的秩至多 $D_M$，故
+$$
+ \lg|\det C|_{\rm odd}
+ \le m(\tfrac12\lg m-1+D_M/m+\tfrac12\lg\rho), \tag{2}
+$$
+其中下标取奇部。只要 $M_i$ 有周期 $h\mid m$，则 $C_h=(T^h-I)C/2$ 为整数阵，$|\det C_h|=2^{h-m}|\det C|$，因为 $T^h$ 有 $h$ 个负循环。因此任何一枚素数所给出的这种上界都同时适用于 $q$ 的全部奇素幂。
+
+对 $p^a\parallel q$，令 $r=r_p$ 为 $U$ 的模 $p$ 秩，$d=d_p$ 为 $u$ 模 $p$ 的射影周期。$u$ 不恒零，否则 $c_i=c_{i+m}$ 使字重复。$d\mid m$。位于错位处时
+$$
+ u_{i+1}-u_i/2,\quad 3u_i/2-u_{i+1}
+$$
+分别是两个非零的有符号相位，在同位处至少一式为零，故 $D_M\mid d$。若 $r=1$，$u$ 为非零等比列，$M$ 恒为 1，互补字的二阶递推迫使 $e_ie_{i+1}$ 常值，违背 $m$ 为偶数时的反周期性。$m=1$ 单独有 $D=1$。
+
+**素幂的计数。** 在 $\mathbb Z_p$ 中对 $U$ 取整数提升，按从小到大记 Smith 对角元的赋值为 $\nu_i$，零元记为无穷，故前 $r$ 个为零。在 $CU=0\bmod p^a$ 中作相应的可逆基变换，有
+$$
+ v_p(\det C)\ge\sum_i (a-\nu_i)_+ . \tag{3}
+$$
+只用前 $r+1$ 项即得原稿的 $a(r+1)-j$，其中 $j=\min(a,\nu_{r+1})$。首 $r$ 列模 $p$ 独立，平移空间 $W$ 中的向量由其前 $r$ 个坐标确定，故左上 $r$ 阶块可逆。在模 $p^j$ 上，全部列仍由首 $r$ 列自由张成；$T^d$ 在此自由模上为标量，因为模 $p$ 时如此，且 $X^t+1$ 的根都是单根。逐层提升时一次项系数为 $t\lambda^{t-1}$，确为单位。这里 $t=m/d$。
+
+**共用子式。** 固定 $d&lt;m$，在错位处设 $\epsilon_i=e_{i+d}/e_i$。上面两个非零分量由 $u_i,u_{i+1}$ 唯一恢复，故 $\beta_i=c_i/c_{i+m}$ 满足 $\beta_{i+d}=\beta_i^{\epsilon_i}$，且同一关系经 $\beta_{i+1}=3^{e_i}\beta_i$ 一直传到下一错位。若所有 $\epsilon_i$ 相同，$t$ 为偶数使 $e_{i+m}=e_i$，矛盾。取一次改变后的首个错位 $i$ 作切口，$\beta_i^2=1$，奇素幂环中即 $\beta_i=\pm1$，沿 $i+vd$ 符号固定。切口可只按字与 $d$ 选定。正号类由 $u_{i+1}=e_i c_i$，在每块起点有 $2^d\lambda=\epsilon_{i+vd}3^{w_v}$；取固定一对异号的 $\epsilon$，全部正号素数的稳定幂 $p^j$ 之积整除同一个 $3^{|w_v-w_{v&#x27;}|}+1$。负号类在切口有 $u_i=2c_i$，故 $2^d\lambda=3^{w_0}$。设两个前缀的重量为 $w(k),w&#x27;(k)$，取
+$$
+ z_k=3^{w(k)}+3^{w&#x27;(k)}\quad(0\le k&lt;d),\qquad z_{k+d}=3^{w_0}z_k .
+$$
+在相应素幂上 $z_k=2^k u_{i+k}/c_i$。若负号类非空，则有理序列的射影周期恰为 $d$，因为 $z_0=2$ 与扭转因子都是单位。其平移特征根之比中必有一个本原 $d$ 次单位根，否则 $T^{d/2}$ 为标量。共轭给出至少 $d/2$ 个不同的有序异根对。故 $r(r-1)&lt;d/2$ 时，有理秩至少为 $r+1$。特例 $r=2,d=4$ 若只有两个根，二者之比为 $\pm i$，迹为非零有理数 $s$，则根的四次方为 $-s^4/4$，违反正扭转。
+
+取前 $r+1$ 列和前 $r$ 行，另加一行下标小于 $d$，能选到非零子式。从 $z_k\le 2\cdot3^k$ 和行列下标和得到
+$$
+ E_{r,d}:=\prod_{r_p=r,d_p=d}p^j
+ \le (3^d+1)(r+1)!\,2^{r+1}3^{d-1+r^2}. \tag{4}
+$$
+此处 $d&lt;m$ 的限制不可从切口证明中删去。在 $d=m$ 若也要陈述该界，可直接用错位掩码稿中 $d\ge m/8$ 的整批界。后面的推导只在 $d&lt;m$ 用 (4)。
+
+**平面与掩码计数。** 设 $\ell=r-1$，对 $d$ 个不同方向记录长 $\ell$ 的无序双字。同串记录至多一个方向。不同串记录在首 $r$ 个坐标上给出两个非比例的纯倍率列。若有六个方向同记录，则该平面上两列可延拓到全程。复核要点为，任一位置至多一个方向的当前值为零，其余至少五个方向分别采用四种线性型之一，重复的一对确定整个平面的下一项。在非零处另一种给同一和的配法只能交换相等的两项，在零后首次非零处两项无序对由新值 $x$ 唯一给出为 $\{3x/2,-x/2\}$。连续零处只保留共用倍率产生的两项，不能声称中途等于真实项。平面中纯方向恰为两条，因为首次倍率不同时，二者非平凡组合不可能按任一种倍率前进。
+
+设平面的最短平移周期为 $h$。所有平移平面的两条纯列的前 $\ell$ 个倍率都必须不同串，否则首 $r$ 个坐标维数不足。因此
+$$
+ h\mid m,\qquad h\le(4^\ell-2^\ell)/2,\qquad D_M\mid h . \tag{5}
+$$
+末式在两纯方向被交换时也成立。分别保持且 $h&lt;d$ 时，$T^h$ 两特征值之比的阶为 $d/h$。至少一列倍率有最短周期 $h$，纯列秩 $R$ 必满足 $h\le2^{R-1}$，因为连续 $R$ 个值的归一化前缀已确定整条归一化列。两个平移空间归属不同特征值，得 $r\ge2+\lg h$。若 $T^h$ 交换两方向且 $h&lt;d$，则 $d=2h$，两列倍率各有最短周期 $d$，故 $r\ge1+\lg d$。
+
+没有六重记录时有
+$$
+ d\le 2^\ell+\tfrac52(4^\ell-2^\ell)&lt;4^r. \tag{6}
+$$
+每个非零长 $\ell$ 掩码模式至多有 $5\cdot 2^{\ell-1}$ 次。按重量求和，$d\ge2\cdot4^\ell$ 给 $\rho\le5/8$。当 $2\le k\le\ell,\ d\ge 4^\ell/2^{k-2}$ 时，任意固定连续 $k$ 位全 1 的频率至多 $2^{\ell-k}5\cdot2^{\ell-1}/d\le5/8$，故
+$$
+ \rho\le1-\frac{3}{8k} . \tag{7}
+$$
+
+**整批界的逐档检查。** 先看 $t\le8$ 的批次。若最低秩满足 $r\le\frac12\lg d$，(6) 强制有六重记录且 $h&lt;d/2$，逐模 $h$ 类至多 $2t$ 个比值等于 $\pm1$ 的例外，故 $C_h$ 行范数至多 $\sqrt{2t}h\le4h\le2^r$。否则以 (2) 代 $D_M/m\le1/t$ 即足够，唯一临界是 $\lg m$ 偶、$t=8,r=(\lg m)/2-1$，此时 $d=2\cdot4^\ell$，仍可用平面或 $\rho\le5/8$。
+
+在 $t\le32$ 的批次中，分别保持且 $r\ge3+\lg h$ 仍有 $\sqrt{2t}h\le8h\le2^r$。$r=2+\lg h$ 且 $h\ge2$ 时一列恒倍率，另一列遍历全部长 $\lg h$ 模式，故每 $h$ 日错位恰 $h/2$ 次，两个纯分量的比按错位每次乘固定 $3^{\pm1}$，其阶为 $d/2$。例外中只需统计错位本身，至多 $2t$ 个，每个至多影响 $h/2$ 个错位起点，故 $C_h$ 行范数至多 $\sqrt{th}\le4h$。$h=1$ 为互补情形，原稿的重复因子证明成立。交换情形 $d\ge4^\ell/2$ 时若 $\ell\ge2$ 便有 $r\ge2\ell&gt;\ell+1$。$d=2,D_M=1$ 时，$\operatorname{ord}_p3&gt;2$ 使互补字的平衡切口成对，逆向带符号和的绝对值在 $1$ 至 $4^{m/2}-3^{m/2}$ 间，故 $Q/Q_0&lt;2^m$。$d=8,r=3,D_M=1$ 由互补字分类给 $h\le2$，交替倍率的乘积相同，故只剩 $h=1$。
+
+其余情形以 $x=\lg m$ 计入 (2)–(4)。当 $D_M\ge m/8$ 已由第一批解决，$D_M=m/16$ 或 $m/32$ 时计全部素因子，$D_M&lt;m/32$ 时只计 $d_p\ge m/32$ 的整份素幂。令 $r$ 为所计素因子的最低秩。
+
+* $x=2b+1$ 时 $r\ge b-1$，不足 $b$ 的素数只能有 $d=d_0,2d_0$，其中 $d_0=m/32=4^{b-2}$。$d_0=4$ 时 (4) 两档乘积至多 $2^{12}3^{30}&lt;2^{60}$，若 $D_M=m/16$ 只留第二档，至多 $2^6 3^{19}&lt;2^{56}$。$d_0\ge16$ 时 $(r+1)^2\le d_0,\ r^2\le9d_0/16$，两档合计开销小于 $14d_0$ 位，足够补到秩 $b$。
+* $x=2b$ 时 $r\ge b-2$。取等时 $d=m/32=2\cdot4^\ell,\ \rho\le5/8$，(4) 小于 $2^{6d}$，$\tfrac12\lg(5/8)+1/32+6/32&lt;0$。若 $r=b-1$，$d\ge4^\ell/2$，$\ell\ge3$ 时 (7) 给 $\rho\le7/8$，$\tfrac12\lg(7/8)+1/16&lt;0$。$\ell=1,2$ 时非恒掩码由最短周期或双 1 频率给同样足够的上界。恒定情形由上段的互补字小周期分类解决。$b\le2$ 直接使用 $r\ge2$ 或第一批。
+
+因此短射影周期稿的 $\prod_{d_p\ge m/32}p^{v_p(q)}&lt;2^m$ 可以作为第 1 节的输入。上面的单个最低秩素数只负责选整数矩阵或提供密度上界。需要补足赋值时，(4) 按达到该秩的全部素数计入。
+
+
+## 3　改进平面分支，消去一次多计的变号
+
+以下反设 $q\ge2^m$ 且全部 $d_p\ge m/64$。由第 1、2 节已知
+$$
+ x=\lg m\ge14,\quad D_M\le m/64,\quad d_p\ge256,\quad t\le64 .
+$$
+设 $r_0=\min_{p\mid q}r_p$。选一枚 $p$，沿用 $r,d,t,\ell$ 的记号。本节证明在以下条件下没有六重记录：
+$$
+ d\ge4^\ell/4,\qquad
+ \text{且}\quad r=r_0\quad\text{或}\quad(r=r_0+1,\ t\le8).
+ \tag{8}
+$$
+此处第一项对两种秩都要求。
+
+若有六重记录，由 (5) 得 $h&lt;2d$，所以 $h\le d$。若 $h=d$，因 $T^d$ 已是 $W$ 上的标量，两条纯方向都保持，其中至少一列的倍率有最短周期 $d$。若 $h&lt;d$ 且交换两方向，也有此结论。这两种情形均给 $r\ge1+\lg d$，与 $d\ge256,\ d\ge4^\ell/4$ 矛盾。因此 $h&lt;d$，两方向分别保持。置 $k=\lg h$，$r\ge k+2$。
+
+如 $r\ge k+4$，直接用原稿的 $C_h$ 行范数 $\sqrt{2t}h\le 2^{r_0}$ 即可，在第二种秩时用 $t\le8$。这与 $2^{mr_0}&lt;q^{r_0}\mid\det C_h$ 矛盾，严格号因为 $q$ 奇。以下只需处理 $r=k+3$ 与 $r=k+2$。
+
+### 3.1　相邻错位之间究竟何时可以换序
+
+将平面给出的两条有符号纯分量写为 $A_i,B_i$，故 $u_i=A_i+B_i$。在每个错位日，按使用哪一个倍率把真实有符号分量 $c_i,-c_{i+m}$ 与 $A_i,B_i$ 对齐。因为已知 $u_i,u_{i+1}$，这种带倍率的对齐即使 $u_i=0$ 仍然成立，且经过这一步仍然对齐。给这次对齐记一个排列，指明真实第一列使用的是哪条纯列的倍率。
+
+设 $i,j$ 为相邻两次错位，中间有 $b=j-i-1\le h-1$ 个同位日。在这些日子，两条真实分量共享同一串倍率，两条纯分量也共享同一串倍率。两串总乘积之比为 $3^\delta$，$|\delta|\le b$。若在 $j$ 处排列改变，就有
+$$
+ 3^\delta A_j=B_j,\qquad 3^\delta B_j=A_j. \tag{9}
+$$
+所以只有 $A_j=B_j$ 或 $A_j=-B_j$ 两种可能。后一种要求 $3^\delta=-1$。设 $o=\operatorname{ord}_p3$。因 $T^h$ 两特征值之比是 3 的幂且阶为 $d/h$，有 $o\ge d/h$。于是只要
+$$
+ d\ge 2h^2 ,
+$$
+就有 $|\delta|&lt;o/2$，排除后一种。在 $r=k+3$ 时 (8) 给 $d\ge4h^2$，所以换序只能出现在 $A_j=B_j$。每个模 $h$ 类的比值乘子阶为 $d/h$，在 $m$ 日中至多 $t$ 个位置比值为 1。若 $e_i\ne e_{i+h}$ 则 $i$ 必为错位且 $(i,i+h]$ 内至少有一次换序，故 $C_h$ 每行至多 $th^2$ 个非零单位。于是行范数 $\le\sqrt{t}h\le2^{r_0}$，两种秩均给矛盾。
+
+这个论证只比较相邻两次错位处的真实排列，允许中间经过任意多个连续零。其作用是将原来的 $2th^2$ 改成 $th^2$。
+
+### 3.2　最低纯秩与粗字
+
+若 $r=k+2$ 且 $h\ge2$，两条纯列的秩恰为 $k+1$ 与 1，长周期纯列的长 $k$ 倍率串各出现一次。此时必有 $k=1$。为便于核验，重述短射影周期复核第 3 节的论证。设倍率为 $a_i$，纯列满足
+$$
+ A_{i+k+1}=\sum_{\nu=0}^k b_\nu A_{i+\nu},\qquad b_0\ne0 .
+$$
+取首倍率 $1/2,3/2$ 而其余 $k-1$ 倍率相同的两个长 $k$ 串，递推分别除以第二个值后相减，有
+$$
+ \left(\prod_{\nu=1}^{k-1}a_{i+\nu}\right)(a_{i+k}-a_{i&#x27;+k})
+ =b_0(2-2/3)\ne0 .
+$$
+所以全部后缀乘积只能差符号。若 $k\ge2$，两种后缀乘积差 3 倍，在 $p\ge5$ 下矛盾。
+
+因此只余 $h=1,2$。$h=1$ 时处处错位且两条倍率各自恒定。$h=2$ 时隔日错位，一条倍率恒定、另一条交替。在两种情形中，沿错位次序比值每次乘同一 $3^{\pm1}$，阶恰为 $d/h$，且 $d\ge256$ 保证 (9) 中的负号不可能。每次换序只能位于同一个模 $d$ 的日类中。又因错位处两纯倍率的次序固定，可旋转使 $e$ 的系数多项式为
+$$
+ E(X)=\left(\sum_{j=0}^{d/h-1}X^{hj}\right)F(X^d),
+ \qquad F(Z)=\sum_{j=0}^{t-1} f_jZ^j,\quad f_j=\pm1 .
+$$
+在 $X^m=-1$ 的环中，几何因子在全部奇素数处可逆，因为 $X^d-1$ 与 $X^h-1$ 均在这些素数处可逆。对任意 $p&#x27;^a\parallel q$，$CU=0$ 即 $E(T)u=0\bmod p&#x27;^a$ 及其平移，旋转不影响该式。于是 $F(T^d)u=0$。至少一个模 $d$ 类上的 $u$ 有单位坐标，用该类长 $t$ 的负循环矩阵的伴随矩阵即得 $p&#x27;^a\mid\det F(T_t)$，其中 $T_t^t=-I$。有理数上该行列式非零，因 $X^t+1$ 不可约。故
+$$
+ q\le |\det F(T_t)|\le t^{t/2}\le 2^{192}&lt;2^m .
+$$
+至此证毕 (8)。
+
+
+## 4　临界密度下把标量关系再提升一档
+
+下面只处理 $d=2\cdot4^\ell,\ \ell\ge3,\ d&lt;m$，且没有六重记录的情形。沿用 (3) 的记号，置
+$$
+ j=\min(a,\nu_{r+1}),\qquad k=\min(a,\nu_{r+2}).
+$$
+则 $j\le k$ 且
+$$
+ v_p(\det C)\ge a(r+2)-j-k . \tag{10}
+$$
+关键是此时 $T^d u=\lambda u$ 可提升到模 $p^k$，即使 $j&lt;k$。
+
+**证明。** 先将模 $p$ 的 $\lambda$ 唯一提升为 $\mathbb Z_p$ 中 $X^t+1$ 的根。取 $u$ 的任意反周期整数提升，$U$ 按它的平移构成。若 $(T^d-\lambda)u$ 最小坐标赋值为 $s&lt;k$，则
+$$
+ w=p^{-s}(T^d-\lambda)u\bmod p
+$$
+非零。$W$ 与 $w$ 的全部平移共同张成至多 $r+1$ 维的空间。事实上，取 $U$ 的 Smith 基，原列模中任意被 $p^s$ 除尽的向量，除后模 $p$ 只会在 $\nu_i\le s$ 的基向量上有分量，这样的基向量至多 $r+1$ 个。另一方面投影
+$$
+ P=t^{-1}\sum_{v=0}^{t-1}\lambda^{-v}T^{vd}
+$$
+在 $W$ 上为恒等，在 $w$ 及其平移上为零。后者可在整环中先用 $P(T^d-\lambda)=0$ 再除以 $p^s$。所以 $w$ 的平移秩为 1，是处处非零的等比列。
+
+若 $M_i=0,\ u_i\ne0\bmod p$，则 $i$ 和 $i+d$ 均同位，且两处倍率相同，因为模 $p$ 的标量关系和两种倍率互异。这是关于真实二元字的相等，在模 $p^k$ 上也成立。因此 $w_{i+1}/w_i$ 等于这同位倍率。因 $w$ 只有一个固定倍率，至少有一种同位字母对 $00$ 或 $11$ 只能出现在 $u_i=0\bmod p$ 处，固定其中一个称为受限字母对。
+
+含受限字母对的任一长 $\ell$ 无序双串至多容许一个射影方向。若两串不同，取其中一次受限字母对位置，首 $r$ 项上两纯列的该坐标都非零，故对应坐标等于零是平面上的一条直线条件。两串相同的记录本来就只有一个方向。所有无序双串共有 $(4^\ell+2^\ell)/2$ 种，不含受限字母对的有 $(3^\ell+1)/2$ 种，各至多五个方向。故
+$$
+ d\le(4^\ell+2^\ell)/2+2(3^\ell+1)&lt;2\cdot4^\ell .
+$$
+末式在 $\ell=3$ 即严格成立，除以 $4^\ell$ 后左侧递减，矛盾。这就证明所称提升。
+
+**两档的同一整数子式。** 设 $r(r+1)&lt;d/2$。第 2 节的负号类构造此时在模 $p^k$ 上成立，有理秩至少 $r+2$。取前 $r+2$ 列和前 $r$ 行，另取两行下标至多 $d-1$ 得到非零子式。模 $p^k$ 时该子阵由 $U$ 的子阵经过行列乘单位得到。它的整数行列式实际被 $p^{j+k}$ 整除。为避免把模 $p^k$ 的同余直接误升到模 $p^{j+k}$，可把子阵写成一个精确取自 $U$ 并乘单位的子阵加上 $p^k$ 倍的误差阵。原阵的 $r+2$ 阶子式均含 $p^{j+k}$，$r+1$ 阶子式均含 $p^j$，按误差列数展开，含两列及以上误差的项均含 $p^{2k}$。这就得到所需整除性。若出现移过半圈的行，由反周期折回只改变符号。
+
+正号类的 $p^k$ 均整除同一 $3^{b_0}+1$，故 $p^{j+k}$ 可由其平方容纳。负号类的子式行列下标总和至多 $2d+r^2+r-1$。因此
+$$
+ \prod_{r_p=r,d_p=d}p^{j+k}
+ \le (3^d+1)^2(r+2)!\,2^{r+2}3^{2d+r^2+r-1}. \tag{11}
+$$
+在此式中要求该档所有素数均满足本节的无六重记录条件。
+
+## 5　合并两种提升，证明 (1)
+
+置 $d_0=m/64$，仍反设 $q\ge2^m$ 且每枚 $d_p\ge d_0$。由 (6)、(8)，全部最低秩素数都有 $d&lt;4^r$，即 $r_0&gt;\tfrac12\lg d_0$。以下各次按 (4) 补一档时都有 $d\ge d_0\ge256$，$r\le1+\frac12\lg d_0$，或 $r\le\frac32+\frac12\lg d_0$，从而 $r(r-1)&lt;d/2$，且
+$$
+ \lg E_{r,d}\le (r+1)^2+1+(2d+r^2-1)\lg3&lt;4d . \tag{12}
+$$
+可用 $r\le2+\frac12\lg d,\ \lg3&lt;8/5$，在 $d=256$ 时验证，$d$ 每次翻倍，上界中各二次项除以 $d$ 均下降。(11) 只在 $d\ge512,\ r=(1+\lg d)/2$ 用到，此时 $r(r+1)&lt;d/2$，同样有
+$$
+ \lg\prod p^{j+k}\le (r+2)^2+2+(4d+r^2+r-1)\lg3&lt;7d . \tag{13}
+$$
+
+**$x=2b$。** 此时 $d_0=4^{b-3},\ r_0\ge b-2$。$r_0\ge b$ 时 (2) 足够。若 $r_0=b-1$，有 $d\ge4^\ell/4$，(8) 排除六重记录，$\ell=b-2\ge5$，故 (7) 给 $\rho\le29/32$，$\tfrac12\lg(29/32)+1/64&lt;0$。
+
+若 $r_0=b-2$，达到最低秩者只能有 $d=d_0,2d_0$，由 (3) 将该秩补到 $b-1$。若存在 $d=2d_0$ 的最低秩素数，则 $\rho\le5/8$，由 (12) 补秩的开销小于 $12d_0$ 位。否则 $d=d_0=4^\ell$，(7) 给 $\rho\le13/16$，开销小于 $4d_0$ 位。分别有
+$$
+ \tfrac12\lg(5/8)+(1+12)/64&lt;0,\qquad
+ \tfrac12\lg(13/16)+(1+4)/64&lt;0 .
+$$
+配合 (2) 得 $(b-1)\lg q&lt;(b-1)m$，矛盾。
+
+**$x=2b+1$。** 此时 $d_0=2\cdot4^{b-3},\ r_0\ge b-2$。$r_0\ge b$ 时 (2) 足够。若 $r_0=b-1$，因 $d&lt;4^r=8d_0$，达到最低秩者只可能有 $d=d_0,2d_0,4d_0$，由 (12) 补到 $b$ 的开销小于 $28d_0$ 位，且 $28/64+1/64&lt;1/2$。
+
+若 $r_0=b-2$，最低秩全在 $d=d_0=2\cdot4^\ell$，无六重记录，$\rho\le5/8$。按 (10)、(13) 直接补到 $b$，开销低于 $7d_0$ 位。对 $r=b-1$ 的素数，若 $d\ge8d_0=m/8=4^r$，则 $t\le8$，(8) 和 (6) 矛盾。因此这一秩也只有 $d=d_0,2d_0,4d_0$，开销低于 $28d_0$ 位。合计
+$$
+ b\lg q\le m\big(b-\tfrac12+1/64+\tfrac12\lg(5/8)\big)+35d_0&lt;bm .
+$$
+矛盾。因各 $d_p$ 是二幂，必有 $d_p\le m/128$。这就证明 (1)。又因 $D_M\mid d_p$，得到相应的掩码限制。
+
+
+## 6　用递推末项筛去记录，将上限再降一半
+
+本节证明更强的结论
+$$
+ \boxed{\qquad q\ge2^m\quad\Longrightarrow\quad
+ \exists\,p\mid q,\quad 256\le d_p\le m/256.\qquad} \tag{14}
+$$
+所以全部二幂字长 $n\le65536$ 均有 $q&lt;2^{n/2}$，对不限制大小的二幂字长，$D_M\ge m/128$ 也足够。以下反设 $q\ge2^m$ 且每个 $d_p\ge m/128$，由 (1) 得
+$$
+ x=\lg m\ge15,\qquad D_M\le m/128,\qquad d_p\ge256 .
+$$
+
+### 6.1　对同一条标量递推计数
+
+取 $W$ 的阶 $r$ 可逆标量递推
+$$
+ u_{i+r}=\sum_{\nu=0}^{r-1}b_\nu u_{i+\nu},\qquad b_0\ne0.
+$$
+对长 $\ell=r-1$ 二元串 $A$ 与后继字母 $c$，令 $R(A,c)$ 为首项 1、依串 $Ac$ 乘倍率所得的长 $r+1$ 纯列，在上式左边减右边的残差。$R(A,0)$ 与 $R(A,1)$ 之差是非零的前缀乘积。若有一个为零，则称 $A$ 可延拓。若一条双串记录为 $A,B$ 且 $A\ne B$，真实分量系数 $a,b$ 均非零，必有
+$$
+ aR(A,c)+bR(B,c&#x27;)=0.
+$$
+若两串均不可延拓，四种后继至多给四个方向。若只有一串可延拓，至多给两个方向。若两串均可延拓而全体没有六重记录，至多五个方向。同串仍至多一个方向。
+
+当 $\ell\ge2$ 时，可延拓串的比例 $g\le3/4$。事实上对同一长 $\ell-1$ 后缀 $Z$，若 $0Z$ 与 $1Z$ 均可延拓，按第 3.2 节相同的递推相减，后缀倍率乘积在所有这样的 $Z$ 上只能差符号。固定后缀除一位外的全部字母，两种乘积差 3 倍，故至多半数后缀满足。其余每个后缀至多给一条可延拓串，得到 $g\le3/4$。
+
+设没有六重记录。上述上界按有序对求和除以 2，同串的精确贡献 1 严格小于用 4 或 5 再除以 2，故
+$$
+ d&lt;\tfrac12\,4^\ell\big(4(1-g)^2+4g(1-g)+5g^2\big)
+ =\tfrac12\,4^\ell(4-4g+5g^2)
+ \le2\cdot4^\ell . \tag{15}
+$$
+由二幂性即得 $d\le4^\ell$。这也给第 5 节中 $d=2\cdot4^\ell$ 的临界档一个较短的直接排除法。下面需要第 4 节的提升方法处理低一档的 $d=4^\ell$。
+
+### 6.2　扩大平面分支
+
+本节将 (8) 扩大为
+$$
+ d\ge4^\ell/8,\qquad
+ \text{且}\quad r=r_0\quad\text{或}\quad(r=r_0+1,\ t\le16).
+ \tag{16}
+$$
+仍证明这些条件下没有六重记录。实际上 $T^d$ 在整个 $W$ 上是标量，故平面周期总有 $h\mid d$。$h=d$ 或交换分支给 $r\ge1+\lg d$，在 $d\ge256,\ d\ge4^\ell/8$ 下不成立。故 $h&lt;d$ 且分别保持，记 $k=\lg h$。当 $r\ge k+4$ 时 $\sqrt{2t}h\le 2^{r_0}$ 仍成立，$r=k+2$ 仍归于 $h=1,2$ 并可用 $t^{t/2}\le2^{448}$ 排除。
+
+余下 $r=k+3$，此时 $d\ge2h^2$，第 3.1 节的换序只能发生在 $A_j=B_j$ 处。若 $t\le64$，或 $r=r_0+1,t\le16$，有 $\sqrt{t}h\le2^{r_0}$。只需考虑 $r=r_0=k+3,\ t=128$。$h=1$ 时直接用第 3.2 节的粗字。若 $h\ge2$，两条纯倍率列中必有一条恒定。否则长周期列与另一列秩至少 $k+1$ 及 2，取等迫使 $h=2$，此时两列都交替，$T^h$ 特征值相等，矛盾。
+
+设每 $h$ 日有 $J$ 个错位，$o=\operatorname{ord}_p3$，$g&#x27;=\gcd(o,J)$。两列比值在每次错位乘固定的 $3^{\pm1}$，故 $o/g&#x27;=d/h$。沿 $m$ 日所有错位中，$A_j=B_j$ 至多发生 $tJ/g&#x27;$ 次，每次所影响的前 $h$ 日中至多有 $J$ 个错位起点。因此 $C_h$ 行平方范数至多
+$$
+ tJ^2/g&#x27; .
+$$
+若 $g&#x27;\ge2$ 或 $J/h\le1/\sqrt2$ 则已不超过 $64h^2=2^{2r}$。特别地 $J$ 偶时 $g&#x27;\ge2$，因为 $o$ 偶。$h=2$ 时 $J=1$。
+
+若 $h\ge8$，非恒定的纯列秩至多 $k+2$，故从不同起点取长 $k+1$ 倍率串，恰有 $h$ 个不同串，占全部可能的一半。按与恒定倍率不同的位数计，平均为 $(k+1)J/h$。均匀全体二元串的相应计数均值为 $(k+1)/2$，标准差为 $\sqrt{k+1}/2$。由柯西不等式，取其中一半其均值至多增大一个标准差。故 $k\ge5$ 时 $J/h\le 1/2+1/(2\sqrt{k+1})&lt;1/\sqrt2$。$k=3,4$ 时分别取最重的 8 个四位串或 16 个五位串，比例上界同为 $11/16$。
+
+只余 $h=4,\ J=3,\ g&#x27;=1$。错位上的真实符号只在纯分量换序时变化。设 $m$ 日中有 $F$ 次真正换序，反周期性使 $F$ 为奇数，故 $F\le128\cdot3-1=383$。相邻换序至少相距 $o=d/4\ge64$ 个错位。每次换序使 $C_4$ 的行向量在该日之前四日中的三个错位上各有一个同号的非零项。这三项中至少有一对相邻，且不同组彼此隔开。反周期延拓下这一计数在边界也成立。因此每行平方范数为 $3F$，相邻两行内积至少为 $F$。将每个后行对其前一原行作正交投影即可上界 Gram 行列式：
+$$
+ |\det C_4|^2\le (3F)^m(8/9)^{m-1}
+ \le1024^m(383/384)^m\cdot9/8&lt;1024^m .
+$$
+末式由 $m\ge32768$ 即得。这里 $2^{2r}=1024$，仍得矛盾。证毕 (16)。
+
+### 6.3　$4^\ell$ 档的两重提升
+
+在 $d=4^\ell,\ t=128,\ \ell\ge4$ 且没有六重记录时，第 4 节的证明仍可将 $T^d u=\lambda u$ 提升至模 $p^k$，其中 $k=\min(a,\nu_{r+2})$。事实上，$\ell\ge5$ 时该节的记录上界
+$$
+ (4^\ell+2^\ell)/2+2(3^\ell+1)&lt;4^\ell
+$$
+已经足够。
+
+$\ell=4$ 时 $d=256,\ 257\le p$。按第 4 节假设存在一个受限字母对。通过对记录中的 0、1 同时取反，可以把这个字母对记作 $11$，相应地给每个串的可延拓性重新编号。首字母不同而三位后缀相同的两条可延拓串要求该后缀的倍率乘积只差符号。因 $p\ge257$，$1,3,9,27$ 两两不等且不互为负值，故所有这样的三位后缀重量都相同，取反也保留重量相等关系。若一条记录中有两个受限字母对，则对应两处 $u=0$，两列从前一处到后一处的重量差给出 $3^v=1\bmod p$，$|v|\le3$，只能 $v=0$。所以所有这些位置上的两列前缀重量差均相等。
+
+以下小表穷举 $16$ 个串的可延拓性子集，并按上述必要条件求最大数，未对字或素数作随机抽样。二元串以最高位为首字母，前缀重量差可计入当前位，因为该位两列相同。
+
+```python
+allowed = []
+for mask in range(1 &lt;&lt; 16):
+    twins = (mask &gt;&gt; 8) &amp; mask &amp; 255
+    if len({j.bit_count() for j in range(8) if (twins &gt;&gt; j) &amp; 1}) &lt;= 1:
+        allowed.append(mask)
+pairs = [(a,b) for a in range(16) for b in range(a) if not (a &amp; b)]
+best = max(1 + sum((4,2,5)[((mask&gt;&gt;a)&amp;1) + ((mask&gt;&gt;b)&amp;1)]
+                   for a,b in pairs) for mask in allowed)
+other = 0
+for a in range(16):
+    for b in range(a+1):
+        heights = {(a&gt;&gt;i).bit_count() - (b&gt;&gt;i).bit_count()
+                   for i in range(4) if ((a &amp; b)&gt;&gt;i) &amp; 1}
+        other += len(heights)==1
+assert (len(allowed), len(pairs), best, other) == (28917, 40, 161, 84)
+```
+
+这里不含受限字母对且两串相同的仅全 0 一种，对应加 1。含受限字母对的记录至多给一个方向。实跑得到总上界 $161+84=245&lt;256$，矛盾。于是本档亦可用 (10)、(11)。此时 $r=1+\frac12\lg d,\ d\ge256$，以 $d=256,r=5$ 起验，有 $r(r+1)&lt;d/2$ 且 (13) 的 $7d$ 上界仍成立。
+
+### 6.4　合并
+
+记 $d_0=m/128$。对所有最低秩素数，若 $d&gt;4^\ell$ 便由 (16)、(15) 得矛盾，$\ell=1$ 直接由 (6) 不可能。因此 $r_0\ge1+\frac12\lg d_0$。式 (2) 中 $D_M/m\le1/128$。
+
+* 若 $x=2b$，则 $d_0=2\cdot4^{b-4}$，$r_0\ge b-2$。$r_0\ge b$ 直接结束。$r_0=b-1$ 时 $d\ge4^\ell/8$，由 (16)、(7) 得 $\rho\le37/40$，足够。$r_0=b-2$ 时该秩只有 $d=d_0,2d_0$。若存在后一档，则 $\rho\le13/16$，补至 $b-1$ 开销低于 $12d_0$ 位。若只存在前一档，$\rho\le7/8$，开销低于 $4d_0$ 位。分别有 $\tfrac12\lg(13/16)+13/128&lt;0$ 和 $\tfrac12\lg(7/8)+5/128&lt;0$，均得矛盾。
+* 若 $x=2b+1$，则 $d_0=4^{b-3}$，$r_0\ge b-2$。$r_0\ge b$ 直接结束。$r_0=b-1$ 时该秩只有 $d=d_0,2d_0,4d_0$，按 (12) 补到 $b$ 的开销低于 $28d_0$ 位。$r_0=b-2$ 时最低秩全为 $d=d_0=4^\ell$，由第 6.3 节直接补到 $b$，开销低于 $7d_0$ 位。对 $r=b-1$ 的素数，若 $d\ge8d_0=m/16$ 则由 (16)、(15) 矛盾，因而也只需在 $d=d_0,2d_0,4d_0$ 上花费不到 $28d_0$ 位。两种情形均有 $b\lg q&lt;m(b-\tfrac12+36/128)&lt;bm$。
+
+故必有 $d_p\le m/256$，这就证明 (14)。结合补证 (D)，任何假设中的反例必须有
+$$
+ 256\le d_p\le m/256,\qquad 3^{d_p}&gt;16md_p
+$$
+的一枚素因子。第 3–6 节为此次复审另推，未经过外部同行审查或形式化验证。
+
+
+## 7　一般长度的必要条件，失察必须含大量未能提升的素幂
+
+本节不再给字长设上限。设对 $p^a\parallel q$，$k_p$ 是使 $T^{d_p}u$ 与 $u$ 仍成单位比例的最大模 $p^{k_p}$ 层数，限 $1\le k_p\le a$。这是按射影关系定义的层数，可以大于第 2 节的稳定秩层数 $j$。若 $d_p=m$ 则 $k_p=a$。置
+$$
+ x=\lg m,\quad y_p=\lg(m/d_p),\quad
+ B_*=\min\left\{\frac x2-1,\ \min_{p\mid q}(r_p+y_p/2-2)\right\},
+ \quad R=\lfloor B_*+1/2\rfloor+1.
+$$
+在 $q\ge2^m$ 的假设下有
+$$
+ \boxed{\qquad
+ \sum_{p^a\parallel q}(a-k_p)(R-r_p-1)_+\,\lg p
+ &gt;\frac{2m}5 .\qquad} \tag{17}
+$$
+因此以下各项均是所有二幂字长上的结论。
+
+* 若 $q$ 平方自由，或全部 $p\mid q$ 的射影周期均能提升到 $q$ 中相应的整份素幂，则有 $q&lt;2^m$。
+* 更定量地，若 $q\ge2^m$，则
+$$
+ \frac{D}{\operatorname{rad}D}\ \ge\
+ \frac{q}{\operatorname{rad}q}\ \ge\
+ \prod_{p^a\parallel q}p^{a-k_p}
+ &gt;2^{4m/(5(\lg m+1))} . \tag{18}
+$$
+* (17) 中有正贡献的每枚素数都满足 $p^2\mid q,\ d_p\le m/32$，且有某个 $1\le v\le d_p$ 使 $p\mid 3^v\pm1$。最后一个条件指两种符号至少有一种成立。
+
+### 7.1　所有射影周期共用的秩门槛
+
+由 (14) 与第 1 节，$q\ge2^m$ 使 $D_M/m\le1/256$ 且每个 $d_p\ge256$。有
+$$
+ \lg|\det C|_{\rm odd}\le m(B_*+1/256). \tag{19}
+$$
+事实上 (2) 已给第一项。对任意 $p$，若没有六重记录，则 (15) 给 $r_p\ge1+\frac12\lg d_p$，$\ell=1$ 与 $d_p\ge256$ 不容。若有六重记录且 $h=d_p$ 或交换两方向，$r_p\ge1+\lg d_p$ 也足够。若分别保持且 $d_p&lt;2h^2$，则 $r_p\ge2+\lg h&gt;1+\frac12\lg d_p$。余下 $d_p\ge2h^2$，可用第 3.1 节的换序估计，得
+$$
+ \lg|\det C|_{\rm odd}\le m(\lg h+y_p/2)\le m(r_p+y_p/2-2).
+$$
+这是将各素数得出的上界取最小值，无需它们共用一个平面。
+
+令 $\delta=R-B_*\in\{1,3/2\}$，固定一档 $d=m/2^y$，记
+$$
+ \eta_y=\lfloor(\delta+y/2-2)_+\rfloor .
+$$
+该档每个素数均有 $(R-r_p)_+\le\eta_y$。若 $\eta_y=0$，仅用初始秩已能在 (3) 中计入 $aR$。以下只需 $y\ge3$ 时的真射影周期。
+
+### 7.2　同一 $d$ 的全部可提升层数
+
+对模 $p^{k_p}$ 的 $U$，定义在秩 $R$ 以内尚缺的赋值
+$$
+ H_p=\sum_{i=1}^R\min(k_p,\nu_i).
+$$
+此处每个 $p$ 的 $\nu_i$ 由该处的 Smith 形式给出。显然 $H_p\le k_p(R-r_p)_+$。我们证明
+$$
+ \sum_{p\mid q,\ d_p=d} H_p\lg p
+ \le \frac{16}5\,\eta_y d,\qquad \eta_y&gt;0 . \tag{20}
+$$
+
+按第 2 节固定切口，正号类的全部 $p^{k_p}$ 之积至多 $3^d+1&lt;2^{8d/5}$，故只用 $\tfrac85\eta_y d$。负号类亦可用同一估计，除非在整数上已形成折叠结构。具体地，以下任一处失败都提供一个对所有负号素数通用的非零整数。
+
+1. 若块重不等，选两块，取 $3^{|w_i-w_j|}-1$。
+2. 块重均等，但某个同位字母与移一块后的字母不同，则该处 $u=0\bmod p^{k_p}$。由负号切口得 $3^{|a-b|}+1$，其中 $a,b$ 是对应两列的前缀重量。
+3. 块重均等，但某一错位上的前缀差不遵守整数的保持或取负关系，则两边之差 $v$ 非零，取 $3^{|v|}-1$。这里不必对模素幂的平方根另分正负类。两列等重时，长度 $j$ 的前缀重量差绝对值至多 $\min(j,d-j)$，故 $|v|\le d$。
+
+以上每个整数都被该类全部 $p^{k_p}$ 之积整除，且至多 $3^d+1$。如果均不失败，则每个零高度到下一次回零之间的错位方向整体确定，同位字母也固定，正是半圈折叠研究第 1 节的结构。
+
+**折叠时的有理秩。** 假设负号类非空，取第 2 节的有理序列 $z$。其有理射影周期为 $d$，扭转 $3^w&gt;0$。此时其有理秩至少为 $d/2$。证明如下。令 $g=\gcd(d,w),\ h=d/g$。任一平移特征根 $\xi$ 有 $\xi^h=3^{w/g}\zeta,\ \zeta^g=1$。若 $g\ge2$ 且所有这样的 $\zeta$ 的阶都整除 $g/2$，则 $T^{d/2}$ 是标量，矛盾。故存在一根的 $\zeta$ 阶为 $g$，其中 $g=1$ 时这一点自动成立。
+
+在 $K_0=\mathbb Q(\zeta)$ 上该 $\xi$ 的次数恰为 $h$。当 $h=1$ 已然。若 $h&gt;1$，设次数为 $b$。取所有 $K_0$ 共轭的乘积 $A\in K_0$，得
+$$
+ A^h=3^{bw/g}\zeta^b .
+$$
+在 $\mathbb Z_{(3)}[\zeta]$ 的幂基下写 $A=3^a V$，$a\in\mathbb Z$，$V$ 模 3 非零。该环模 3 没有非零幂零元，因为 $\Phi_g(X)$ 模 3 整除无重根的 $X^g-1$。故 $V^h$ 模 3 也非零，得到 $ah=bw/g$。由 $h$ 与 $w/g$ 互素，$h\mid b$。又 $b\le h$，故 $b=h$。因此 $\xi$ 的有理次数为 $h\varphi(g)\ge d/2$，平移秩至少如此。
+
+折叠时由补证 (A) 与 $q\ge2^m$ 得
+$$
+ 2^{3y}&lt;6\cdot 2^{(2-1/\lg3)d}.
+$$
+因 $d\ge256$，这给 $y&lt;d/2$，故 $R\le (x+1)/2&lt;d/2$。若负号类最低秩 $r_-\ge R$ 则无开销。否则取前 $R$ 列及前 $r_-$ 行，补入 $R-r_-$ 行下标小于 $d$，得到非零 $R$ 阶整数子式。首 $r_-$ 行独立由该最低秩素数的首块可逆性保证。此子式对每枚负号素数均被 $p^{H_p}$ 整除。确切地，模 $p^{k_p}$ 下该子阵来自 $U$ 的子阵并乘以行列单位。若误差列有 $b$ 个，则展开时至少含
+$$
+ b k_p+\sum_{i=1}^{R-b}\nu_i\ \ge\ H_p
+$$
+份 $p$ 的赋值。该不等式无需把单个模 $p^{k_p}$ 同余直接提升到更高幂。
+
+由行列下标和，子式绝对值至多
+$$
+ R!\,2^R\,3^{(R-r_-)d+R^2}.
+$$
+其二进对数至多 $\tfrac85\eta_y d+\tfrac{13}5R^2$。在当前折叠分支，所有块等重，故正号类为空。为证 (20)，只需核对 $\tfrac{13}5 R^2/d\le\tfrac85\eta_y$。
+
+当 $y\le9$，由 $d\ge256$ 和 $R\le(y+\lg d+1)/2$，
+$$
+ \frac{13}5\frac{R^2}{d}\le\frac{13}{5120}(y+9)^2&lt;1.6.
+$$
+当 $y\ge10$，由 $y&lt;d/2$、$(\lg d+1)/d\le9/256$、$(\lg d+1)^2/d\le81/256$ 得
+$$
+ \frac{13}5\frac{R^2}{d}
+ \le \frac{13}{20}\left(\frac y2+\frac{18y+81}{256}\right)
+ &lt;\frac85\left(\frac y2-\frac32\right)\le\frac85\eta_y .
+$$
+证得 (20)。
+
+### 7.3　把所有档相加
+
+由 (20)
+$$
+ \frac1m\sum H_p\lg p
+ \le\frac{16}5\sum_{\eta_y&gt;0} 2^{-y}\eta_y.
+$$
+$\eta_y$ 的正值依次为 $1,1,2,2,\ldots$。用 $\sum_{k\ge1}k\,4^{-k}=4/9$ 给出下表。
+
+| $\delta$ | 从 $y$ 开始 | $\sum 2^{-y}\eta_y$ | 右端 |
+|---:|---:|---:|---:|
+| $1$ | 4 | $1/6$ | $8/15$ |
+| $3/2$ | 3 | $1/3$ | $16/15$ |
+
+当 $k_p&lt;a$ 时，由第 2 节的稳定秩提升，$\nu_{r_p+1}\le k_p$。所以在 $k_p$ 以上每一层，至少已有 $r_p+1$ 份秩可计。结合 (3) 得
+$$
+ R\lg q\le
+ \lg|\det C|_{\rm odd}+\sum H_p\lg p
+ +\sum(a-k_p)(R-r_p-1)_+\lg p .
+$$
+用 (19) 和上表，两种剩余分别为 $1-1/256-8/15&gt;2/5$ 和 $3/2-1/256-16/15&gt;2/5$。这就证明 (17)。再用 $R\le(\lg m+1)/2$ 以及 $q\mid D$ 得 (18)。
+
+若某项正贡献，$r_p\le R-2$，故 $\delta+y_p/2-2\ge2$，从而 $y_p\ge5$，即 $d_p\le m/32$。若 $p$ 不整除任何 $3^v\pm1,\ 1\le v\le d_p$，则由第 1 节产生真实折叠，且 $p\mid D_+$。由 $(D_+,D_-)=1$ 得 $p^a\mid D_+$。沿每块两列先后顺序虽可交换，两个前缀相位之和却不变，且半圈边界比值为 $-1\bmod p^a$。因此 $T^{d_p}u=(3^w/2^{d_p})u\bmod p^a$，与 $k_p&lt;a$ 矛盾。故正贡献素数必满足所述例外条件。
+
+这是对未提升素幂的定量限制。它没有证明这些素幂一定不足，也没有解决 $Q&lt;2^m$ 时的完全失察。
+
+
+## 8　任意二幂字长的真实折叠排除
+
+在半圈折叠研究第 1 节的真实折叠结构中，设已知一种折叠有 $2t$ 个块，每块长 $d=m/t$。不预设存在任何素数产生该折叠。则
+$$
+ \boxed{\qquad t\ge 2\lg m\quad\Longrightarrow\quad q&lt;2^m .\qquad} \tag{21}
+$$
+更精确地，若 $q\ge2^m$，记 $d_{\min}=\min_{p\mid q}d_p,\ Y=\lg(m/d_{\min})$，则**每一种**真实折叠都必须满足 $t&lt;2Y$。由此还得到
+$$
+ \boxed{\quad q\ge2^m,\quad d_p=d_{\min}\quad
+ \Longrightarrow\quad \exists\,1\le v\le d_p,\qquad p\mid3^v\pm1 .\quad} \tag{22}
+$$
+式 (22) 不要求 $p^2\mid q$。
+
+**把给定折叠化到最短长度。** 从折叠切口开始记两半的累计重量为 $a_i,b_i$，置 $z_i=3^{a_i}+3^{b_i}$。折叠给 $z_{i+d}=3^w z_i$。若有理射影周期更短，为 $d&#x27;\mid d$，则其正比例常数 $\gamma$ 满足 $\gamma^{d/d&#x27;}=3^w$，故 $\gamma=3^{w&#x27;}$，$w&#x27;$ 为整数。由
+$$
+ 3^{a_{jd&#x27;}}+3^{b_{jd&#x27;}}=2\cdot 3^{jw&#x27;}
+$$
+知 $a_{jd&#x27;}=b_{jd&#x27;}=jw&#x27;$。这里两项的指数无序对由整数和唯一决定，可用三进制位或 3 进赋值直接读回。同理，各块任一前缀的两列重量无序对都相同。连续前缀重量只增 0 或 1，在差非零时不能跨越零交换次序。因此得到长度 $d&#x27;$ 的真实折叠。替换后 $t$ 只增不减，下文仍写 $d,t$，此时有理射影周期恰为 $d$。
+
+**共用有理序列。** 反设 $q\ge2^m$ 且 $t\ge2Y$，由 (14) 有 $Y\ge8$。把 $q$ 分解为 $q_-,q_+$。$q_-\le 2^d-3^w&lt;2^d$，故 $q_+&gt;1$。对 $p^a\parallel q_+$，块切口有 $c_m/c_0=-1\bmod p^a$。因各块等重，相距半圈的两列在每个块起点相位相反，故 $z_i=2^i u_i/c_0\bmod p^a$。特别地 $d_p\mid d$，从而 $d\ge d_{\min}\ge256,\ y=\lg t\le Y$。对上述全部素数，使用同一个 $z$ 一直到完整幂 $p^a$，无须假设较短的 $d_p$ 自己可提升至 $p^a$。第 7.2 节的有理秩证明及 $y&lt;d/2$ 仍适用。
+
+记 $\kappa=(Y-1)/2$，则所有素数均有 $R-r_p\le\delta+Y/2-2\le\kappa$。相对 $aR$ 计缺额，$q_-$ 部分总计至多 $\kappa d$ 位。$q_+$ 部分按第 7.2 节的同一个 $R$ 阶子式估计，取此部分最低秩为首块大小，总计至多 $\tfrac85\kappa d+\tfrac{13}5R^2$ 位。若该最低秩不小于 $R$ 则缺额为零。故
+$$
+ (\delta-1/256)m\le \tfrac{13}5\kappa d+\tfrac{13}5R^2 .
+$$
+然而
+$$
+ \frac{13}5\kappa+\frac{13}5\frac{R^2}{d}
+ \le \frac{13}{10}(Y-1)+
+ \frac{13}{20}\left(\frac Y2+\frac{18Y+81}{256}\right)
+ &lt;1.68Y
+ &lt;(1-1/256)t .
+$$
+使用的只有 $y\le Y,\ y&lt;d/2,\ d\ge256$ 及 $t\ge2Y$。矛盾，证明 (21) 及其精确版。
+
+若最短射影周期对应某枚非例外素数，由第 1 节在 $d_{\min}$ 上就能真实折叠，但此时 $t=2^Y\ge2Y$，矛盾，得到 (22)。事实上对任意 $p\mid q$，只要 $m/d_p\ge2Y$，同样必须有该例外条件。
+
+**范围。** 第 7、8 节不以第 6 节的长度上限为前提，所用的是若反例存在则每枚 $d_p\ge256$、且 $d_{\min}\le m/256$ 的必要条件。它们没有将所有异常素数或未提升幂次排尽，更没有排除小分母的完全失察。加强部分尚待独立复审。
+
+
+
+## 8　对前稿 §§6–8 的逐项复核
+
+以下复核仍按原先各节的输入进行，不以 (F) 倒推待查命题。
+
+### 8.1　扩大平面分支与临界密度
+
+前稿 §6.1 的末项计数正确。式 (15) 是严格号，因同串记录的实际贡献 1 小于虚计的 2 或 $5/2$。§6.2 中当 $r=k+3$ 且两纯列均不恒定，至少一列周期 $h=2^k$，其秩和另一列的秩至少为 $k+1,2$，取等时长 $k$ 串全部出现。按 §3.2 比较同一后缀即得 $k=1$，这时两列交替且两步乘积相同，矛盾。故一列恒定。非恒定列的长 $k+1$ 倍率串彼此不同，因为 $k+2$ 项归一值已定整条纯列。取最重的一半，四位和五位时平均权重分别为 $22/8,55/16$，除以长度均得 $11/16$。一般情形的条件均值偏差不大于标准差，可直接对中心化计数和取值 $\pm1$ 的等分指示函数使用 Cauchy 不等式。
+
+最后的 $h=4,J=3,g&#x27;=1$ 档，真正交换次数 $F$ 为奇数，且不超过 383。相邻交换间隔至少 64 个错位。每组贡献三个同号单位且至少一对相邻，异组不相邻。反周期接缝的负号已经由最后一项与首项的反周期延拓计入，不会反转组内的内积贡献。因此逐行按前一原行投影给 $(3F)^m(8/9)^{m-1}$ 的 Gram 上界，取 $m\ge32768$ 足够。
+
+§6.3 的投影 $P$ 在模 $p$ 的平移空间恒等，在归一化偏差及其平移上为零，因为可先在 $\mathbb Z_p$ 中消去再除 $p^s$。若偏差只有一维，它是处处非零的等比列，故必有一种同位字母对只在 $u_i=0\bmod p$ 处出现。此时两列不等的记录只容许一个方向。$\ell=4$ 的特殊计数中，排除受限字母对的不同串对共有 $(3^4-1)/2=40$ 个，另有全零同串。对两处受限位置，重量差之差绝对值至多 3，$p\ge257$ 足以使其为零。逐项复算得到可延拓集合数 28917，无受限位置的方向上界 161，含受限位置另有 84，共 $245&lt;256$。在此范围，切口子式的赋值可按 (14) 中误差列法计算，无须假设行列式与某个整数在更高幂上直接同余。
+
+§6.4 两个奇偶分支采用 $d_0=m/128$。$x=2b$ 时最低秩 $b-2$ 只有 $d=d_0,2d_0$ 两档，掩码上界分别用 $k=3,2$，只出现前一档时开销小于 $4d_0$，两档合计小于 $12d_0$。最低秩 $b-1$ 时 $k=5$ 可用。$x=2b+1$ 时最低秩 $b-2$ 只有 $d=d_0$，两重提升花费小于 $7d_0$。秩 $b-1$ 的三档合计小于 $28d_0$，下一档起 $t\le16$，正落入扩大后的平面分支。均符合原稿数值界。式 (14) 推出的长度上限只在二幂字长下解释。
+
+### 8.2　未提升部分和真实折叠
+
+§7 中 $k_p$ 的含义是**初始射影周期**能保持到的最后一层，允许大于初始秩保持的最后一层。若 $k_p&lt;a$，由 §2 开头的自由列模论证，后续每一层的有效秩至少为 $r_p+1$。§7.2 的正负分组、共用子式与有理秩下界分别对应本文 §§5.1、5.2。原稿只统计初始周期的层时，首块用模 $p$ 非奇异即足够。$\delta=1,3/2$ 两档去掉原稿 $1/256$ 和 $8/15,16/15$ 后余量都大于 $2/5$。因此原稿 (17)、(18) 的必要条件成立。§§2–5 的新论证将该必要条件中未使用完整层秩的那部分重新计入。
+
+§8 中若存在某种真实折叠，整数和 $3^{a_i}+3^{b_i}$ 唯一给出无序指数对，含重数二的情形也无进位。若其射影周期更短，则每个新块起点的两列重量相等，块内前缀无序对相同。两列重量每步只增 0 或 1，顺序必须经相等才能交换，因此缩短后的分块仍是真实折叠。切口的负号比值在 $q_+$ 的全部素幂上保持，相同整数序列可用于全部这些幂，尽管各素数自己的最短周期可能更短。对 $q_-$ 用 $q_-\le2^d-3^w$ 即可。最后比较中 $Y\ge8$，右边的一次项系数为 $13/10+(13/20)(1/2+18/256)&lt;1.68$，常数项为负，故与 $t\ge2Y$ 矛盾。原稿开头的“块数至少 $4\lg m$”按全部 $2t$ 块计，正文 $t\ge2\lg m$ 与之相符。</p>
+<h2>Limitations</h2><p class="plain">长度门槛及各初始周期预算使用此前的 8192、16384 数值证书与整批界。这些都是明确分母门槛下的过渡结果。该记录不依赖后续全长定理倒推中间结论；不能排除小分母的完全失察。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery · rank · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-complementary-half-rank/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-complementary-half-rank/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-folded-table-counting-and-short-relations/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-half-circle-folding-8192/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-projective-period-16384/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-projective-period-16384/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:38:10Z">2026-12-28T01:38:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>399da7514eee7548c39b54156e1a1d4f55a6dfe8b72db076ff86eb5e8b076e10</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

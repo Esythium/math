@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short-window drawdowns without readout entropy and common invariant submeasures · Esythium</title>
+<meta name="description" content="Current 二次高度逃逸前提下，不加余数熵条件，每个充分长前缀内长 $\lceil80\lg N\rceil$ 的快捷日窗除至多 $N^{.997623}$ 个起点外均有超过 5.005 倍回撤；长 $\lceil3420\lg N\rceil$ 的窗超过 5.721 倍的例外至多 $N^{.9998}$。对原六行用同一平稳子测度…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-window-without-readout-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Short-window drawdowns without readout entropy and common invariant submeasures</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:38:10Z">2026-12-28T01:38:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">二次高度逃逸前提下，不加余数熵条件，每个充分长前缀内长 $\lceil80\lg N\rceil$ 的快捷日窗除至多 $N^{.997623}$ 个起点外均有超过 5.005 倍回撤；长 $\lceil3420\lg N\rceil$ 的窗超过 5.721 倍的例外至多 $N^{.9998}$。对原六行用同一平稳子测度处理模 3 和模 9 条件；80.088 倍在指定读数遍历熵门槛下给命中比例趋一。完整间隔律另有遍历性时，模 3 低熵门槛可缩短至 88lg N，模 9 所列门槛可用任意发散且次线性窗长。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 轨道 $x_t=T^t(x_0)$，偶步除以 2、奇步取 $(3x+1)/2$，$m_t=\min_{v\ge t}x_v$，$\alpha=\lg3,p=\log_3 2$。全轨结论假设逃逸，二次高度控制或更一般高度控制按各命题。$q$ 为 $p$ 的收敛分母（窗口证书的固定整数分母另按其定义），$N$ 为快捷日数。每个奇位间隔为 $g_j=t_{j+1}-t_j$。固定重置模 3、模 9 的读数在对应真实奇步前或后形成，平稳经验极限均按相配快捷日前缀的奇日取样，每奇日熵单位为位。 本篇的 q 作为固定整数状态分母与收敛分母另分。保留原两套正向量参数、状态反射及逐步重置读数的熵恒等式。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　原六行的独立复核
+
+记 $t_j$ 为奇输入日，$X_j=x_{t_j}$，$g_j=t_{j+1}-t_j$，$\delta_j=\lg(1+1/(3X_j))$。给定整数 $q,K$，令 $p=\lceil q\alpha\rceil$，$R=R_{q,K}=(3/2)2^{(K+1)/q}$。足够晚的未命中窗内，任何完全含在窗中的奇日子弧满足
+\[
+ \sum_{j=u}^{v-1}(qg_j-p)&lt;K+1.
+\]
+事实上 $x_{t_u+1}&gt;\tfrac32 X_u$ 且 $x_{t_u+1}\le R X_v$，而 $\delta_j&lt;p/q-\alpha$ 最终成立。于是反射状态 $z&#x27;= (z+qg-p)_+$ 至多 $K$。反射量 $d=(p-z-qg)_+$ 的正确权是 $2^{-\lambda d/q}$。由状态递推和真轨逐步乘积，在任一段 $n$ 个间隔上
+\[
+ \sum d/q=z_n/q+n(p/q-\alpha)+\lg(X_{\rm end}/X_{\rm start})-\sum\delta_j ,
+ \qquad z_0=0.                                                          \tag{W1}
+\]
+按间隔奇偶分支的转移记为 $T_e$。从四组逐坐标比较 $T_e v_f\le 2^b v_e$ 出发，给定奇偶串后倒序应用，在最右端任选一个向量即可。最右端至多造成固定常数因子，未多付逐字的选择熵。因而原式 $B=b+\lambda(p/q-\alpha)$ 方向正确。用权归一化后作相对熵比较，即得单段的条件熵上界。若改用 $T_0+T_1$ 的一个正向量，则同一论证给出不以奇偶串为条件的上界。
+
+独立脚本 双向量核验程序 只从同目录的 前期双向量程序 读入六行参数字面量。另用步长 $2q$ 的列累加找向量，再逐个整数状态枚举全部允许正间隔。取 $D=2^{46}$ 和 $s=20\lambda$，核对 $a^{20q}2^s\ge D^{20q}$。从 $c_0=D$ 作 $c_{d+1}=\lceil ac_d/D\rceil$，得 $c_d/D\ge 2^{-\lambda d/q}$。分别对两个输入和两个目标向量，按整数交叉相乘取最大比，再用 10000 次整数幂比较。原六行及末段余量均通过，见有限核验结果。候选向量的浮点生成不参与最终判定。
+
+**共同换算。** 设 $\tau\ge0$，取
+\[
+ T=\lfloor (2-\tau)H/\alpha-H^{3/4}\rfloor,\qquad
+ L=mT,\qquad W_N=\lceil m(2-\tau)H\rceil,\qquad w=\lfloor\sqrt H\rfloor .
+\]
+只讨论下文用到的 $0\le\tau&lt;1$。未命中快捷日窗的奇日数 $k$ 满足 $W_N-1\le\alpha k+\lg R+O(\lg(W_N+1))$，因为轨上整数互异，任意 $W_N$ 日的仿射对数误差之和为 $O(\lg(W_N+1))$。故其中前 $w$ 个奇日均可作一个含 $L$ 个间隔的未命中奇日窗的起点。给定被选的奇日，从选到它的最早快捷日起点到该奇日，至多有 $w$ 个奇日，原长度估计给出至多 $(\alpha+o(1))w$ 个可能起点。设未命中起点数为 $U_{\rm 快},U_{\rm 奇}$，则
+\[
+                 U_{\rm 快}\le(\alpha+o(1)) U_{\rm 奇}.
+\]
+两个样本池分别长 $N+O(\lg N)$ 与 $N/\alpha+O(\lg N)$。故无论按上极限比例还是按 $\log_N$ 计数指数，都可直接用奇日的上界。删去固定初段只损失 $O(1)$ 个起点。取经验极限时，奇日下标必须与同一批快捷日前缀相配。
+
+**各段共用的网格。** 在足够晚的全部未命中奇日起点中均匀取 $j$。置 $J_i=j+L-iT$，$0\le i\le m$，$y_i=\mathbb E\lg X_{J_i}/H$，沿子列取其极限仍记作 $y_i$。令
+\[
+ n_i=\min(T,\lceil\log_3(1+X_{J_i})\rceil).
+\]
+同一长度、同一过去字使末值模 $3^{n_i}$ 相同。若 $n_i&lt;T$，末值唯一。否则最多有 $1+\max_{t&lt;N}x_t/3^T\le N^{\tau+o(1)}$ 个可能末值。每个末值只来自一个 $j$，因为 $J_i$ 是固定平移。令 $\zeta=\lim\log_N U_{\rm 奇}$，只须处理正极限。则该长度和过去字的联合熵至少是 $(\zeta-\tau-o(1))H$。长度本身至多花 $O(\lg H)$ 位。又 $\mathbb E n_i/H\le y_i/\alpha+o(1)$。由于 $J_{i+1}\le J_i-n_i$，未命中给 $X_{J_{i+1}}\le R X_{J_i-n_i}$，所以 (W1) 的对数升幅在平均后除以 $H$ 至多给 $y_i-y_{i+1}$。
+
+## 2　合并奇偶支，完全去掉余数熵假设
+
+在本节用一个正向量直接核验
+\[
+                    (T_0+T_1)v\le 2^b v .                                 \tag{W2}
+\]
+设 $\tau=0$，第 $i$ 段采用已核验的 $(s_i,b_i&#x27;)$，$\lambda_i=s_i/20,\ b_i=b_i&#x27;/10000$。令 $a_0=1.584962500721156181&lt;\alpha$，并记
+\[
+ C_i=\big[b_i+\lambda_i(p/q-a_0)\big]/a_0 .
+\]
+这里 $B_i\ge0$。由第 1 节的无条件熵上界和网格下界，在极限有
+\[
+       \zeta\le(C_i+\lambda_i)y_i-\lambda_i y_{i+1},\qquad 0\le y_i\le2.      \tag{W3}
+\]
+取最后 $\lambda_{m-1}=0$，此前所有 $\lambda_i&gt;0$。定义正权
+\[
+ d_{m-1}=1,\qquad d_{i-1}=d_i(\lambda_i+C_i)/\lambda_{i-1},\qquad
+ E=\frac{2d_0(\lambda_0+C_0)}{\sum_{i=0}^{m-1}d_i}.
+\]
+加权求和恰好消去 $y_1,\ldots,y_{m-1}$，得到 $\zeta\le E$。等价地，要证 $E&lt;c$，可从 $Y_0=2$ 开始，迭代
+\[
+ Y_{i+1}=Y_i-(c-C_iY_i)/\lambda_i\quad (0\le i&lt;m-1).
+\]
+若 $c-C_{m-1}Y_{m-1}&gt;0$ 即可，因为这个差等于 $(c-E)\sum_i d_i$。逐次向上取整仍然安全，更新对 $Y_i$ 单调递增。
+
+下表最后一列是 $E$ 的严格上界，故也是足够大 $N$ 时 $U_{\rm 快}$ 的幂指数上界。回撤倍数只列向下取整值，第一行恰为 3。若使用更小倍数，未命中窗只会更少。
+
+| $q$ | $K$ | 至少达到的门槛 $R$ | $m$ | 窗长 $\lceil C\lg N\rceil$ 的 $C$ | $E$ 严格小于 |
+|---:|---:|---:|---:|---:|---:|
+|41|40|3|2|4|.994637|
+|41|54|3.801|5|10|.982357|
+|41|58|4.067|10|20|.992979|
+|41|64|4.501|17|34|.994029|
+|306|531|5.005|40|80|.997623|
+|306|573|5.505|141|282|.998951|
+|306|590|5.721|1710|3420|.999800|
+
+合并奇偶支整数核验 明列以上每一段的 $(s,b&#x27;,\text{重复数})$，这里“无条件”仅指不另设熵率假设。取 $D=2^{48}$，按第 1 节的整数幂检验与上取整生成权。最终的分子是所有允许间隔的加权和。试验 $c$ 时把每一步 $Y_i$ 向上取至 $10^{-18}$ 的倍数。用整数二分找到比表中上界还小的可用 $c$，详见整数核验结果。此表是充分条件，没有优化最短窗长。
+
+## 3　两种余数在同一子测度上的限制
+
+现在回到原六行的两个向量。以 $r^{(3)},r^{(9)}$ 表示固定重置的模 3、模 9 读数。两者可以用同一重置，也可以各用一个固定重置。可取原稿奇步后的模数，或其奇步前的版本。取前 $N$ 快捷日内的奇日观测沿某子列的联合经验极限 $\mu$。若只给某一边际，先在相应子列取进一步的联合极限即可。记 $h_3,h_9$ 为两个边际的每奇日熵率。
+
+**结论。** 给定下表一行，先取 $\tau=0$。若 $\lceil2m\lg N\rceil$ 快捷日窗的未命中比例上极限为 $\pi&gt;0$，则存在一个平稳概率律 $\nu$ 满足
+\[
+        \pi\nu\le\mu,\qquad h_3(\nu)&gt;\eta_*,\qquad h_9(\nu)&gt;\xi_* .          \tag{W4}
+\]
+测度比较是对所有可测集的比较。两种熵门槛约束同一子测度。
+
+| $q,K$ | $R$ 严格大于 | $2m$ | 原 $\eta$ | $\eta_*$ | $\xi_*$ |
+|---|---:|---:|---:|---:|---:|
+|41,205|48.818|16|.010|.0112675|.792481|
+|41,213|55.888|20|.003|.0039323|.792481|
+|41,217|59.798|24|.0015|.0019864|.792481|
+|306,1652|63.422|32|.0008|.0011944|.792481|
+|306,1698|70.387|66|.002|.0021635|.548475|
+|306,1755|80.088|390|.0008|.0008039|.532465|
+
+若 $0\le\tau\le2\eta_*/\alpha$，窗长改为 $\lceil m(2-\tau)\lg N\rceil$，则两个门槛可分别改为
+\[
+ \frac{2\eta_*-\alpha\tau}{2-\tau},\qquad
+ \xi_*-\frac{\alpha\tau}{2(2-\tau)}.                                      \tag{W5}
+\]
+
+### 3.1　整段平移平均
+
+沿比例趋于 $\pi$ 的进一步子列，未命中奇日比例可设趋于 $\chi\ge\pi$。在各个固定网格段 $[J_{i+1},J_i)$ 内，再均匀选一个偏移。把这些位置作为观察原点，取联合过程的极限 $\nu_i$，暂保留间隔、两种余数及下文的有限辅助序列。在每个固定偏移下，位置是所抽 $j$ 的固定平移，所以在奇日全体前缀中不重取。平均平移后，每个有限柱集仍有 $\chi\nu_i\le\mu$，此处只看余数边际。长度为 $T$ 的平移平均使边界比例至多 $2/T$，故 $\nu_i$ 平稳。原未平滑的起点子集无需平稳。
+
+记 $Z$ 是 $g$ 或 $g\bmod2$，在本段实际样本上均只有有限个取值，因未命中给 $g\le\lfloor(K+p)/q\rfloor$。固定 $b$，把 $T$ 长字按 $b$ 种开头偏移分别分为不相交的 $b$ 长块和两端。次可加后平均，利用熵的凹性，整段字熵除以 $T$ 的上极限至多为 $H_{\nu_i}(Z^b)/b$。只取完全落在段内的短块，固定 $b$ 时丢掉的比例趋于零。令 $b$ 趋于无穷得到 $h_{\nu_i}(Z)$ 上界。这一步保留了同一个段的取样律，没有把有偏起点直接当作全前缀均匀分布。
+
+沿固定重置的辅助相位，$Y_t/x_t$ 在偶步不变、奇步不减，且夹在 $1/x_s$ 与 1 之间。故其极限严格为正。相位 $t_j+1+\lg Y_{t_j+1}$ 在模 $2$ 或模 $6$ 的圆上每步增量趋于 $\alpha$，前置版把两个下标各提前一步。对上述平移平均，极限仍是对无理转角 $\alpha$ 不变的均匀律。商位与 $p_j=t_j+\lg M_j$ 的相应剩余由有限切点编码，取整切点概率为零。故辅助序列 $a_j=2^{p_j}\lfloor X_j/M_j\rfloor$ 模 3 或模 9 熵率均为零。用 $u_j=2^{t_j}$ 的相应剩余，有
+\[
+ (1+3r_j)u_j=r_{j+1}u_{j+1}+a_{j+1}-3a_j .
+\]
+因为 $1+3r_j$ 可逆，给定读数块和辅助块，只需最右一个 $u$ 即能恢复此前各 $u$。反向给定间隔相应模值、首个 $u,X$ 的剩余和辅助块即可恢复读数。$2$ 在模 3、模 9 下的阶为 2 和 6，故分别有
+\[
+ h_3(\nu_i)=h_{\nu_i}(g\bmod2),\qquad h_9(\nu_i)=h_{\nu_i}(g\bmod6).        \tag{W6}
+\]
+这种论证对后面第 4 节的完整联合前缀极限也成立。
+
+### 3.2　模 3 费用与模 9 歧义
+
+按第 1 节，长度 $T$ 的整段间隔字也至少有 $(1-\tau-o(1))H$ 位熵，因其末段连同 $n_i$ 有此下界，$n_i$ 只花 $O(\lg H)$ 位。故
+\[
+ h_{\nu_i}(g)\ge\alpha(1-\tau)/(2-\tau).
+\]
+给定 $n_i$ 时，末段奇偶字的熵不超过整段奇偶字的熵。用双向量费用界、(W6) 及平移平均上界，得到
+\[
+ 1-\tau\le \frac{2-\tau}{a_0}h_3(\nu_i)
+              +(C_i+\lambda_i)y_i-\lambda_i y_{i+1}.
+\]
+同第 2 节取 $d_i,E$，用 $\nu=\sum_i d_i\nu_i/\sum_i d_i$ 的余数边际。此时 $\pi\nu\le\mu$。有限混合的熵率等于各熵率的加权平均，因为指定混合标签至多花常数位。故
+\[
+ h_3(\nu)\ge a_0(1-\tau-E)/(2-\tau).
+\]
+脚本以有理数核对六次 $a_0(1-E)/2&gt;\eta_*$，并与原末段递推核对一致。因此第一项满足 (W4)、(W5)。
+
+前四行 $g\in\{1,\ldots,6\}$，模 6 已唯一恢复。后两行 $g\in\{1,\ldots,7\}$，只须另记等于 7 的位置。如果两次 7 相隔 $D$ 个下标，则包括两端的子弧给出
+\[
+                2(7q-p)-(D-1)(p-q)\le K .
+\]
+所以第 5、6 行分别有 $D\ge11,10$。最小间距为 $D_0$ 的二进掩码数 $F_n$ 在 $n\ge D_0$ 满足 $F_n=F_{n-1}+F_{n-D_0}$，按首位为零或一分解即可。取 $z^{D_0}&gt;z^{D_0-1}+1$，则 $F_n\ll z^n$。两行分别可用 $z=1.1842764,1.1974915$，故隐藏的每位熵损失小于 $.244006,.260016$。该限制对整个未命中段内的子弧成立，固定长度取极限后也保持。因此 $h_9(\nu_i)$ 都超过表中相应门槛加上 (W5) 的改变量，混合后结论相同。
+
+### 3.3　怎样使用共同子测度
+
+* 不假定遍历时，按单个边际用熵的凹性可取 $\pi\le\min(1,h_3(\mu)/\eta_*,h_9(\mu)/\xi_*)$，这里取 $\tau=0$。若任一边际遍历，受其常数倍支配的平稳边际必与它相等。于是遍历的那个边际只要熵率不超过其门槛，即有 $\pi=0$，无需熵率为零。
+* 还可用联合经验律的遍历分解。若存在 $A,B\ge0,\ A+B&gt;0$，使几乎每个联合遍历分支 $\mu_\omega$ 都有
+\[
+        A h_3(\mu_\omega)+B h_9(\mu_\omega)\le A\eta_*+B\xi_* ,
+\]
+则 $\pi=0$。事实上 $\nu$ 对 $\mu$ 的密度平移不变，只能给各分支重新加权，两个有限字母因子的熵率按分支积分。该条件允许不同分支在不同读数上超过单项门槛。比如第 6 行若几乎每个分支上 $h_3+h_9\le .5332$，便够用。这里未主张仅靠两个**总体**熵率之和小于此数便能推出同一结论。
+* 单用模 9 和整段熵的论证只需 **一段**。因此相应的模 9 必要条件在 $\lceil2\lg N\rceil$ 天已经成立。特别地，若模 9 边际遍历且 $h_9\le.792481$，这个长度就能以比例 $1-o(1)$ 检测超过 63.422 倍的回撤。更一般地，任意固定 $R&lt;64$ 都可以，因为 $x_{t_j+1}=2^{g_j-1}X_{j+1}$ 直接排除 $g_j\ge7$。此处不能把严格小于 64 改成小于等于 64。
+
+## 4　若完整间隔律遍历，窗口还能缩短
+
+沿相配前缀子列假设完整正整数间隔 $g$ 的经验极限 $\mu_g$ 遍历。此处要求的遍历性强于仅有某一读数边际遍历。记 $h=h_{\mu_g}(g)$，$\beta=\mathbb E_{\mu_g}g$。逐步乘积给原前缀的平均间隔趋于 $\alpha$，末个跨界间隔为 $O(\lg N)$。只能直接推出 $\beta\le\alpha$，不假设等号。读数熵率按 (W6) 在相配子列上理解。
+
+### 4.1　正比例取样的高度下限
+
+对每个 $0&lt;b&lt;\alpha/h$，高度 $X_j\le N^b$ 的奇日比例趋零，且 $h\ge\alpha/2$。证明时先不除以 $h$。若比例有正的上极限，抽取这些末日，去掉最初 $T&#x27;=\lceil bH/\alpha\rceil+1$ 个位置。同一过去 $T&#x27;$ 个间隔给出同一模 $3^{T&#x27;}$ 的剩余，所以字全异，熵至少为 $H+O(1)$。如第 3.1 节在这些过去块上作平移平均，极限为被常数倍 $\mu_g$ 支配的平稳律，故恰为 $\mu_g$。固定块的熵在此可数值情形仍能传递。每个偏移的样本都以正比例取自全前缀，所以各坐标的一阶矩一致有界。以正比于 $e^{-\sqrt j}$ 的参考分布作相对熵比较，截去 $j&gt;M$ 后的熵损失由尾事件熵加 $O(1/\sqrt M)$ 控制，对固定块按坐标求和即得。于是 $1\le bh/\alpha$。先用 $b&gt;2$ 再令 $b\downarrow2$ 得 $h\ge\alpha/2$，再得所列高度下限。
+
+### 4.2　正漂移的代价
+
+若 $\lceil CH\rceil$ 的未命中比例上极限为正，取其中的 $L=\lfloor CH/\alpha-H^{3/4}\rfloor$ 个间隔。第 1 节保证有正比例的这样的奇日起点。平移平均后仍得 $\mu_g$，而段内间隔有界，故这些段内平均间隔趋于 $\beta$。子弧约束对所有固定长度传入 $\mu_g$。由逐步乘积，平均对数升幅除以 $H$ 趋于 $C(\alpha-\beta)/\alpha$。首日按第 4.1 节有下限 $\alpha/h$，末日有上限 2。因此
+\[
+ \alpha/h+C(\alpha-\beta)/\alpha\le2 .
+\]
+另一方面，把 (W1) 中 $\sum d/q=z_n/q+n p/q-\sum g$ 代入平稳间隔律的有限块熵估计，给出每个已验 $(\lambda,B)$ 下
+\[
+ h\le h_3+B+\lambda(\alpha-\beta).
+\]
+令 $x=\alpha-\beta\ge0$，利用 $1/(2-y)\ge1/2+y/4$（$0\le y&lt;2$），合并得到
+\[
+       h_3\ge\alpha/2-B+(C/4-\lambda)x .                                   \tag{W7}
+\]
+故只要 $C\ge4\lambda$ 就不再需要控制可能损失的均值。下表每行列出一个已验参数。若 $h_3$ 不超过倒数第二列，长 $\lceil C\lg N\rceil$ 的快捷日窗即以比例 $1-o(1)$ 命中。
+
+| $R$ 严格大于 | $s$ | $b&#x27;$ | $C=s/5$ | $h_3$ 充分上界 | 若另有 $\beta=\alpha$ 的充分上界 |
+|---:|---:|---:|---:|---:|---:|
+|48.818|25|7818|5|.010177|.028171|
+|55.888|30|7893|6|.002576|.019667|
+|59.798|40|7891|8|.002574|.013467|
+|63.422|50|7917|10|.000769|.011157|
+|70.387|100|7901|20|.002357|.007937|
+|80.088|440|7918|88|.000575|.001864|
+
+**任意发散窗长。** 设窗长趋于无穷且为 $o(N)$。若未命中比例有正上极限，仍能取正比例奇日起点及趋于无穷的完整间隔段。在第 1 节的转换中取 $L=\lfloor W_N/\alpha-W_N^{3/4}\rfloor$，并把 $w$ 换成 $\lfloor\sqrt{W_N}\rfloor$。因此 $\mu_g$ 在每个固定长度上都满足相同子弧限制。由 $h\ge\alpha/2$，第 3.2 节的模 9 门槛仍然必要，故 $h_9\le\xi_*$ 即可保证命中比例趋于 1。若另有 $\beta=\alpha$，还可用 $h_3\ge\alpha/2-\min B$，最小值取遍原行已经核验的向量参数。这给上表最后一列的充分条件，同样只需任意发散窗长。若不检查均值传递，就不能用最后一列替代 (W7)。
+
+这些比例结论允许少数例外起点。第 2 节不要求任何经验极限或遍历假设，第 3 节与第 4 节的额外条件各自独立标明。以上均在假想二次增长逃逸前提下成立。
+
+整数核验附录。双向量的六行参数直接嵌入，合并奇偶支的证书另列。Python 3.11、NumPy；浮点只找候选，最末比较为整数。
+
+```python
+&quot;&quot;&quot;Independent audit for the six two-vector schedules in rw-independent.py.
+
+Only literal schedule parameters are read. Numerical iterations find candidates.
+The final rational vector tests and height bounds use integer arithmetic.
+Python 3.11+, NumPy, assertions enabled.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import ceil
+import numpy as np
+
+if not __debug__:
+    raise RuntimeError(&quot;Run without -O&quot;)
+schedules=[(41, 205, 48818, 1000, 8, 1176402, [(60, 7631, 1), (50, 7667, 2), (40, 7715, 1), (30, 7778, 1), (25, 7818, 1), (12, 7966, 1), (0, 8208, 1)]), (41, 213, 55888, 300, 10, 1533656, [(80, 7712, 1), (60, 7760, 2), (50, 7793, 2), (40, 7835, 1), (30, 7893, 1), (20, 7973, 1), (8, 8125, 1), (0, 8288, 1)]), (41, 217, 59798, 150, 12, 744095, [(80, 7774, 3), (60, 7819, 2), (50, 7850, 2), (40, 7891, 1), (35, 7916, 1), (25, 7980, 1), (12, 8109, 1), (0, 8322, 1)]), (306, 1652, 63422, 80, 16, 977266, [(100, 7813, 4), (80, 7843, 3), (65, 7874, 2), (50, 7917, 2), (40, 7956, 1), (30, 8008, 1), (20, 8082, 1), (12, 8166, 1), (0, 8370, 1)]), (306, 1698, 70387, 200, 33, 1204174, [(180, 7845, 9), (140, 7866, 7), (100, 7901, 5), (80, 7929, 3), (65, 7958, 2), (50, 7998, 2), (40, 8034, 1), (30, 8083, 1), (20, 8152, 1), (12, 8231, 1), (0, 8425, 1)]), (306, 1755, 80088, 80, 195, 748899, [(900, 7904, 44), (620, 7910, 49), (440, 7918, 37), (320, 7930, 19), (240, 7944, 13), (180, 7962, 9), (140, 7982, 8), (100, 8016, 4), (80, 8042, 3), (65, 8070, 2), (50, 8108, 2), (40, 8143, 1), (30, 8189, 1), (20, 8254, 1), (12, 8329, 1), (0, 8511, 1)])]
+assert len(schedules)==6
+
+def log_interval(z):
+    t=(F(z)-1)/(F(z)+1)
+    n=40
+    s=2*sum(t**k/k for k in range(1,2*n,2))
+    return s,s+2*t**(2*n+1)/(2*n+1)/(1-t*t)
+l,L=log_interval(2)
+h,H=log_interval(F(3,2))
+a=F(1584962500721156181,10**18)
+ap=a+F(1,10**18)
+assert a&lt;1+h/L&lt;=1+H/l&lt;ap
+
+def candidates(q,p,K,s,n):
+    # Reverse partial sums of stride 2q over each of two test vectors.
+    # State indexing and scaling are independent of the source script.
+    stride=2*q
+    padded=((K+stride)//stride+1)*stride
+    v=np.ones((2,K+1))
+    tmp=np.zeros((2,padded))
+    x0=np.arange(K+1)+q-p
+    x1=x0+q
+    negative=p-q
+    w=np.exp2(x0[:negative]*(s/(20*q)))
+    for i in range(n):
+        tmp[:,:K+1]=v
+        sums=np.cumsum(tmp.reshape(2,-1,stride)[:,::-1,:],axis=1)[:,::-1,:].reshape(2,padded)
+        odd=sums[:,np.where(x0&lt;0,x0+stride,x0)]
+        odd[:,:negative]+=v[:,0,None]*w
+        even=sums[:,x1]
+        op=np.stack([np.maximum(odd[0],odd[1]),np.maximum(even[0],even[1])])
+        v=op+FREL*v
+        v=v/v.max()
+    return [[max(1,round(float(x)*2**56)) for x in row] for row in v]
+
+FREL=1.85
+def certify(q,p,K,s,b):
+    D=2**46
+    root=min(D,ceil(D*2**(-s/(20*q)))+3)
+    assert 0&lt;root&lt;=D and root**(20*q)*2**s &gt;= D**(20*q)
+    weight=[D]
+    for d in range(1,p-q+1):
+        weight.append((root*weight[-1]+D-1)//D)
+    for n in (800,1700,3500):
+        v=candidates(q,p,K,s,n)
+        assert all(len(row)==K+1 and min(row)&gt;=1 for row in v)
+        top,bot=0,1
+        for j in range(2):
+            for parity in range(2):
+                start=1+parity
+                for z in range(K+1):
+                    t=0
+                    for g in range(start,(K+p-z)//q+1,2):
+                        u=z+q*g-p
+                        t+=weight[max(0,-u)]*v[j][max(0,u)]
+                    if t*bot&gt;top*v[parity][z]:
+                        top,bot=t,v[parity][z]
+        if top**10000 &lt; (D*bot)**10000*2**b:
+            return n
+    raise ArithmeticError((q,p,K,s,b))
+
+def B(q,p,s,b):
+    value=F(b,10000)+F(s,20)*(F(p,q)-a)
+    assert value&gt;0
+    return value
+
+def margin(q,p,seq,h):
+    y=F(2)
+    c=1-2*h/a
+    for i,(s,b) in enumerate(seq):
+        e=c-B(q,p,s,b)*y/a
+        if i==len(seq)-1:
+            assert s==0
+            return e
+        assert s&gt;0
+        y-=20*e/s
+
+def check():
+    for j,(q,K,R,k,m,last,steps) in enumerate(schedules,1):
+        p=ceil(q*a)
+        assert q&lt;p&lt;2*q and 2**(p-1)&lt;3**q&lt;2**p
+        r=F(3,2)**q*2**(K+1)
+        assert F(R,1000)**q&lt;r&lt;F(R+1,1000)**q
+        seq=[(s,b) for s,b,n in steps for _ in range(n)]
+        assert len(seq)==m and all(n&gt;0 for _,_,n in steps)
+        iters=max(certify(q,p,K,s,b) for s,b,_ in steps)
+        orig=margin(q,p,seq,F(k,100000))
+        assert orig&gt;F(last,10**8)
+        # Eliminate Y_1,...,Y_(m-1) by multiplying inequalities backward.
+        # One may allow a negative trial y as long as all multipliers are positive.
+        lam=[F(s,20) for s,b in seq]
+        b=[B(q,p,s,c) for s,c in seq]
+        weights=[F(1)]
+        for i in range(m-1,0,-1):
+            weights.append(weights[-1]*(lam[i]+b[i]/a)/lam[i-1])
+        weights.reverse()
+        assert all(d&gt;0 for d in weights)
+        bound=2*weights[0]*(lam[0]+b[0]/a)
+        cutoff=a/2*(1-bound/sum(weights))
+        assert orig==sum(weights)*(1-2*F(k,100000)/a)-bound
+        eta=F(ceil(cutoff*10**7)-1,10**7)
+        assert eta&gt;F(k,100000) and margin(q,p,seq,eta)&gt;0
+        peak=(K+p)//q
+        assert peak in (6,7)
+        if peak==6:
+            beta=F(0)
+        else:
+            D=1+ceil(F(2*(7*q-p)-K,p-q))
+            assert D in (10,11)
+            assert 2*(7*q-p)-(D-2)*(p-q)&gt;K
+            z=F(&quot;1.1974915&quot; if D==10 else &quot;1.1842764&quot;)
+            assert z**D &gt; 1+z**(D-1)
+            beta=F(&quot;0.260016&quot; if D==10 else &quot;0.244006&quot;)
+            assert log_interval(z)[1]&lt;beta*l
+        nine=F(ceil((a/2-beta)*10**6)-1,10**6)
+        one=F(ceil((a/2-min(b))*10**6)-1,10**6)
+        early=[25,30,40,50,100,440][j-1]
+        b_early,={d for s,d in seq if s==early}
+        early_bound=a/2-B(q,p,early,b_early)
+        assert early_bound&gt;0
+        print(j,q,K,&quot;R&gt;&quot;,R/1000,&quot;m&quot;,m,&quot;iterations&quot;,iters,
+              &quot;margin&gt;&quot;,(ceil(orig*10**8)-1)/10**8,
+              &quot;eta&gt;&quot;,float(eta),&quot;H9&gt;&quot;,float(nine),&quot;H3(mean=a)&gt;&quot;,float(one),&quot;early C&quot;,early/5,&quot;bound&gt;&quot;,(ceil(early_bound*10**6)-1)/10**6,flush=True)
+if __name__==&quot;__main__&quot;:
+    check()
+```
+
+```python
+&quot;&quot;&quot;All positive gaps allowed: no entropy-rate hypothesis.
+NumPy proposes vectors. Integer arithmetic checks them and all reported constants.
+Python 3.11+, do not use -O.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+from math import ceil
+import numpy as np
+if not __debug__:
+    raise RuntimeError(&quot;Run without -O&quot;)
+a=F(1584962500721156181,10**18)
+def log_bounds(x):
+    s=2*sum(x**k/k for k in range(1,82,2))
+    return s,s+2*x**83/(83*(1-x*x))
+l,L=log_bounds(F(1,3))
+m,M=log_bounds(F(1,2))
+assert m/L&gt;a and M/l&lt;a+F(1,10**18)
+
+# q, K, R lower in thousandths, E upper in ten-thousandths, m,
+#   (s, b numerator, number of consecutive uses).
+ROWS=[
+(41,40,3000,9970,2,[(30,5943,1),(0,8580,1)]),
+(41,54,3801,9950,5,[(60,6274,1),(50,6550,1),(30,7292,1),(16,8037,1),(0,9244,1)]),
+(41,58,4067,9950,10,[(100,6571,3),(80,6908,2),(60,7356,2),(40,7975,2),(0,10197,1)]),
+(41,64,4501,9980,17,[(160,6899,2),(120,7181,6),(80,7634,3),(60,7982,2),(40,8475,2),
+                        (20,9215,1),(0,10389,1)]),
+(306,531,5005,9990,40,[(320,7361,5),(250,7499,9),(200,7642,7),(150,7853,7),(100,8197,6),
+                           (60,8691,3),(30,9368,2),(0,10720,1)]),
+(306,573,5505,9990,141,[(800,7743,31),(620,7800,27),(500,7859,20),(400,7932,18),
+                            (300,8048,14),(220,8203,12),(150,8443,8),(100,8758,6),
+                            (50,9396,4),(0,11130,1)]),
+(306,590,5721,9998,1710,[(5100,7904,583),(4200,7910,425),(3000,7927,255),(2000,7957,203),
+                             (1100,8029,124),(600,8154,67),(300,8392,31),(150,8772,13),
+                             (80,9249,6),(40,9847,2),(0,11253,1)])]
+
+def certify(q,p,K,s,b):
+    state=np.arange(K+1)[None,:]+q*np.arange(1,(K+p)//q+1)[:,None]-p
+    w=np.exp2(s*np.minimum(state,0)/(20*q))*(state&lt;=K)
+    target=np.clip(state,0,K)
+    v=np.ones(K+1)
+    for _ in range(700 if K&lt;=531 else 4000):
+        v=v+np.sum(v[target]*w,axis=0)
+        v=v/v.max()
+    D=1&lt;&lt;48
+    v=[max(1,round(float(x)*D)) for x in v]
+    assert min(v)&gt;0
+    root=min(D,ceil(D*2**(-s/(20*q)))+4)
+    assert 0&lt;root&lt;=D and root**(20*q)*2**s&gt;=D**(20*q)
+    c=[D]
+    for d in range(1,p-q+1):
+        c.append((root*c[-1]+D-1)//D)
+    top,bot=0,1
+    for z in range(K+1):
+        t=0
+        for gap in range(1,(K+p-z)//q+1):
+            u=z+q*gap-p
+            t+=v[max(0,u)]*c[max(0,-u)]
+        if t*bot&gt;top*v[z]:
+            top,bot=t,v[z]
+    assert top**10000 &lt; (D*bot)**10000*2**b,(q,K,s,b)
+
+def check():
+    for q,K,R,k,m,blocks in ROWS:
+        p=ceil(a*q)
+        assert q&lt;p&lt;2*q and 2**(p-1)&lt;3**q&lt;2**p
+        assert F(R,1000)**q&lt;=F(3,2)**q*2**(K+1)&lt;F(R+1,1000)**q
+        assert all(n&gt;=1 for s,b,n in blocks) and m==sum(n for s,b,n in blocks)
+        assert all(s&gt;0 for s,b,n in blocks[:-1])
+        assert blocks[-1][::2]==(0,1)
+        for s,b,_ in blocks:
+            certify(q,p,K,s,b)
+        def margin(k):
+            C=F(k,10**8)
+            Y=F(2)
+            for s,b,n in blocks:
+                B=F(b,10000)+F(s,20)*(F(p,q)-a)
+                assert B&gt;0
+                for _ in range(n):
+                    e=C-B*Y/a
+                    if not s:
+                        return e
+                    Y=F(ceil((Y-e*F(20,s))*10**18),10**18)
+        e=margin(k*10**4)
+        assert e&gt;0,(q,K,e)
+        lo,hi=0,k*10**4
+        while hi-lo&gt;1:
+            mid=(lo+hi)//2
+            if margin(mid)&gt;0:
+                hi=mid
+            else:
+                lo=mid
+        print(&quot;all&quot;,q,K,&quot;R &gt;=&quot;,R/1000,&quot;coefficient&quot;,2*m,&quot;E &lt;&quot;,k/10000,
+              &quot;margin &gt;&quot;,(ceil(e*10**9)-1)/10**9,&quot;refined E &lt;=&quot;,hi/10**8,flush=True)
+if __name__==&quot;__main__&quot;:
+    check()
+```</p>
+<h2>Limitations</h2><p class="plain">不加熵条件的单次命中结论适用每个充分大前缀。共同子测度与遍历结果只适用于相配子列，读数边际遍历和完整间隔律遍历是不同条件，不可交换。均值传递若未证明，不使用需要它的更强列。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · entropy · real trajectory · return bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-difference-scale-adaptive-energy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-difference-scale-adaptive-energy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-drawdown-windows/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-hard-endpoint-collision-and-384-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-hard-endpoint-collision-and-384-drawdowns/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entropy-multi-reset-constraints/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entropy-multi-reset-constraints/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-averaged-deep-drawdown-423/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-averaged-deep-drawdown-423/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-same-difference-return-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-subpower-drawdown-remainder-collisions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-subpower-drawdown-remainder-collisions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-summed-difference-twelfth-moment-collisions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-summed-difference-twelfth-moment-collisions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-phase-square-sum-drawdown/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-phase-square-sum-drawdown/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:38:10Z">2026-12-28T01:38:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e6b3657b2aed7b4d48ffbbd73a5d7d665f74e49a7c8149282409c2a2ad387c3c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

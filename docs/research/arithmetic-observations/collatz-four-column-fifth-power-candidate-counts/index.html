@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fifth-power candidate counting by compressed four-column phase recurrence · Esythium</title>
+<meta name="description" content="Current 对二幂字长 $A\to\infty$，不规定重量，且任意 $B(A)\ge1,\lg B=o(A)$，满足 $Q_1\le B$ 的标记本原正时钟有理周期字候选数不超过 $2^{A/5+o(A)}$。固定重量时与行差界取小，指数为 $A\min(1/5,H_2(K/A)/4)+o(A)$。证明由逐素幂层秩保留大模数并压…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-column-fifth-power-candidate-counts/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Fifth-power candidate counting by compressed four-column phase recurrence</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T01:38:10Z">2026-12-28T01:38:10Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对二幂字长 $A\to\infty$，不规定重量，且任意 $B(A)\ge1,\lg B=o(A)$，满足 $Q_1\le B$ 的标记本原正时钟有理周期字候选数不超过 $2^{A/5+o(A)}$。固定重量时与行差界取小，指数为 $A\min(1/5,H_2(K/A)/4)+o(A)$。证明由逐素幂层秩保留大模数并压缩真实差，再按四列自由行与总和整性两类约束作计数。</p>
+<h2>Assumptions</h2><p class="plain">本原且有标记起点的二元字 $s$，长度 $A$、重量 $0&lt;K$、$D=2^A-3^K&gt;0$，正有理周期日值满足 $2y_{i+1}=3^{s_i}y_i+s_i$。$Q$ 为每日共同最简分母，$Q_1$ 为总和与所有单标签和分母的最小公倍数，$q=Q/Q_1$，$x_i=Qy_i$ 为正整数。全部熵与计数以 2 为底。候选数包括 $Q=1$ 的整数周期字；估计对象为字而非独立实际圈。 二幂字长 $A=2m=4r$；$\lg B=o(A)$。用前篇行差计数和实际正分子递推、最低值界。</p>
+<h2>Basis and argument</h2><p class="plain">## 1　结论
+
+令 $A=2m=4r$ 为 2 的幂，$A\to\infty$，$s$ 是有指定起点、无真周期的二元字，$0&lt;K=\sum s_i$，$D=2^A-3^K&gt;0$。正有理周期解满足
+$$
+ 2y_{i+1}=3^{s_i}y_i+s_i,\qquad x_i=Qy_i\in\mathbb N
+$$
+其中 $Q$ 是共同最简分母。令 $Q_1$ 为总和及全部单标签 $\sum_i s_{i+t}y_i$ 的分母最小公倍数，$q=Q/Q_1$，$\alpha=\lg3$。
+
+**定理。** 对任何 $B=B(A)\ge1$ 满足 $\lg B=o(A)$，有
+$$
+ \boxed{\quad\#\{s:Q_1\le B\}\le 2^{A/5+o(A)} .\quad}                    \tag{1}
+$$
+即使不规定重量也成立。固定 $K$ 时可同前稿取小，指数为 $A\min\{1/5,H_2(K/A)/4\}+o(A)$。取 $B=1$ 包括全部完全失察的反例候选，也包括 $Q=1$ 的整数圈。没有排尽这些例外。证明不依赖另稿关于 $q&lt;2^m$ 的研究。
+
+以下按 $K$ 分类。$q&lt;2^{2m/5}$ 时由前稿小分母计数，$Q\le B2^{2m/5}$ 已够。故设
+$$
+ q\ge2^{2m/5},\qquad Q_1\le B.                                            \tag{2}
+$$
+令 $S=\sum_{i&lt;A}s_i X^i$。本原性给 $X^m+1=\Phi_A\nmid S$。若 $X^r+1=\Phi_m\nmid S$，则 $\gcd(S,(X^A-1)/(X-1))$ 整除 $X^r-1$，前稿按四列直接给 $2^{r/2+o(m)}$。余下设 $\Phi_m\mid S$。将 $S$ 先模 $X^m-1$，再模 $X^r+1$，得到
+$$
+ s_i+s_{i+2r}=s_{i+r}+s_{i+3r}\qquad(\forall i).                         \tag{3}
+$$
+按 $i\bmod r$ 称为四列的一行。每行或者全相同，或者两对对面字位都不同。特别地 $K$ 为偶数，任意 $i$ 起连续 $r$ 位的重量加上从 $i+2r$ 起连续 $r$ 位的重量都是 $K/2$。
+
+## 2　只花次线性位数给出一份大模数上的全部差
+
+写
+$$
+ c_i=3^{w_i}2^{-i}\pmod q,\qquad w_i=\sum_{j&lt;i}s_j,\qquad
+ u_i=c_{i+m}-c_i .
+$$
+所有 $c_i$ 是单位且 $c_i\equiv x_i/x_0\bmod q$。由遗漏的定义，
+$$
+ \sum_{i&lt;A} c_i=\sum_{i&lt;A} c_i s_{i+t}=0\pmod q
+ \qquad(\forall t).
+$$
+
+置 $f_i=s_i-s_{i+m}$，按反周期延拓 $f,u$。两个 $m$ 阶矩阵 $C=(f_{i+j}),\,V=(u_{i+j})$ 满足 $CV=0\bmod q$，因为每项是全圈相应差相关和的一半。$C$ 在有理数上可逆，因 $f\ne0$ 且 $X^m+1$ 不可约。因此 $0&lt;|\det C|\le m^{m/2}$。对 $p^v\parallel q$，取 $V$ 的整数提升在 $\mathbb Z_p$ 上的 Smith 指数 $\nu_i$，零对角记作无穷。设 $r_{p,j}=\#\{i : \nu_i&lt;j\}$。由 $CV=0$ 逐列取赋值有
+$$
+ \sum_{p^v\parallel q}\sum_{j=1}^v r_{p,j}\lg p
+ =\sum_{p^v\parallel q}\sum_i(v-\nu_i)_+\lg p
+ \le\lg|\det C| .                                                         \tag{4}
+$$
+
+取 $T=\lceil(\lg m)^2\rceil$，在每枚 $p^v$ 只保留满足 $r_{p,j}\le T$ 的连续最底各层，令所有保留幂的乘积为 $b$。由 (2)、(4)，
+$$
+ b\mid q,\qquad \lg(Q/b)=o(m),\qquad \lg b\ge(2/5-o(1))m .                    \tag{5}
+$$
+以下只使用这一模数。不把模 $p$ 的射影周期直接提升。
+
+在每枚保留的 $p^j\parallel b$ 上，$V$ 的像 $W$ 由 $u$ 的所有反周期移位生成。按 Smith 形，$W/pW$ 的维数为 $r_{p,j}$，这里先取像再模 $pW$。由于它由同一个向量及其平移生成，前 $r_{p,j}$ 个移位就生成这一商。它们也生成 $W$，确实所余商 $M$ 若满足 $M=pM$，则 $M=p^jM=0$。故下一移位是前面各列的组合，$u$ 在模 $p^j$ 上有次数不超过 $T$ 的首一湮灭式。在各素幂上分别补至同次再由中国剩余定理合并，在模 $b$ 上仍有同样结论。
+
+不需要把这些递推系数写进记录。两份候选的湮灭式相乘，次数至多 $2T$，湮灭两份差。若前 $2T$ 项相同则整列相同。因此记录 $b,Q$（都是 $D$ 的约数）、$w_m$ 及从 $0,m$ 两处起各 $2T$ 位，即只花 $o(m)$ 位就唯一给出 $u\bmod b$。后续旋转字时亦可重新给出这种记录，转动本身只花 $O(\lg m)$ 位。以下对同一记录的字计数。
+
+## 3　两类选择不能同时密集
+
+在前半的 $m$ 个日期上称 $s_i\ne s_{i+m}$ 为错位，其余为同位。错位由 $u$ 确定，因为
+$$
+ u_{i+1}-u_i/2=s_{i+m}c_{i+m}-s_i c_i,\qquad
+ 3u_i/2-u_{i+1}=(1-s_{i+m})c_{i+m}-(1-s_i)c_i .
+$$
+错位时两式右端都是单位，同位时至少一项为零。同位且 $u_i\ne0$ 则哪一项为零决定共同字位。在 (3) 下，两对同位中只要有一对如此，整行已知。令
+$$
+ \mathcal G=\{0\le i&lt;r : i\text{ 为同位},\ u_i=u_{i+r}=0\bmod b\},
+ \qquad g_0=|\mathcal G|,\quad G=r-g_0.
+$$
+每一行 $\mathcal G$ 至多还要一位。已知 $c_i,c_{i+m}$ 时，错位有两个选法的充要条件为 $c_{i+m}=-c_i$。称这种实际位置为负号位置，前半的个数记作 $z$。所有负号位置均要求错位。除这些选择和 $\mathcal G$ 的选择外，按时间自左至右重建时没有自由度。固定 $z$ 计数至多 $2^{g_0+z}$，因为给出按实际发生顺序的选择串即可，无须另给负号位置表。
+
+置 $w(i,j)=\sum_{t=0}^{j-1}s_{i+t}$。相位比
+$$
+ v_i=c_{i+m}/c_i=3^{w(i,m)}/2^m
+$$
+只在错位时变化，一次乘 $3$ 或 $1/3$。两个负号位置之间（含前不含后）至少有两个错位，因为 $3\not\equiv1\bmod b$。绕过半圈时 $v$ 换为倒数，不改变正、负号判别。
+
+若 $z,g_0$ 都正，从某个负号位置到下一个负号位置的区间内经过了 $\mathcal G$ 的日期。这个区间至少有 $\log_3(b-1)$ 个错位，因为从 $-1$ 变成 $1$ 要有 $b\mid 3^h+1$，其中 $h$ 不超过经过的错位数。因此
+$$
+ 2g_0+2(z-1)+\log_3(b-1)\le m,\qquad
+ g_0+z\le(1/2-1/(5\alpha)+o(1))m &lt;2m/5 .
+$$
+
+**若 $g_0=0$**，由模 $b$ 的总和以及 $u$ 可知
+$$
+ 2\sum_{i&lt;m}c_i=-\sum_{i&lt;m}u_i\pmod b .                                    \tag{6}
+$$
+取 $L=\lfloor m/4\rfloor$，只重建前 $m-L$ 对。所有同位已知，负号位置不能相邻，所花位数至多 $(m-L)/2+O(1)$。末 $L$ 位的首、尾相位已知（尾为 $c_m$），总重量也由 $w_m$ 已知。在任一这样的长 $L$ 的段内，以首相位归一，记作 $p_i=3^{w_i^{\rm seg}}2^{-i}$，则
+$$
+ 2^{L-1}\sum_{i&lt;L}p_i
+   =2F^*_{\rm seg}-2^L(p_L-1),\qquad
+ F^*_{\rm seg}=\sum_{i&lt;L}s_i^{\rm seg}2^{L-1-i}3^{w_i^{\rm seg}}.              \tag{7}
+$$
+由相邻递推求和即得。$F^*_{\rm seg}$ 是逆序字的截距。左端为正整数，不超过 $3^L-2^L&lt;b$，最后一步用 $\alpha/4&lt;2/5$。所以 (6) 决定其真值，(7) 决定截距。
+
+截距 $F=\sum s_i2^i3^{\sum_{j&gt;i}s_j}$ 的最低不同位不能抵消：若两字的首个不同处为 $i$ 且总重量相同，更低位置的贡献相同，$i$ 位差为奇数乘 $2^i$。故逆序字唯一。已知前半全部 $s_i$ 和错位表即得后半。此支只费 $(3/8+o(1))m$ 位。
+
+余下 $z=0$，若 $g_0\le2m/5$ 已够。从现在起只处理
+$$
+ z=0,\qquad 0\le G&lt;m/10 .                                                 \tag{8}
+$$
+这表示绝大多数四列行是相同位，且相隔半圈的相位也相等。必须防止这些位在小模数上完全消失。
+
+## 4　已知非共同位与各段总重
+
+$$
+ k_*=K/4,\qquad W_i=w(i,r).
+$$
+记住 $k_*$ 暂可为半整数。由 (3)，$W_i+W_{i+2r}=2k_*$。任意长度 $r$ 的连续区间中至多 $G$ 处不属于 $\mathcal G$，所以对所有 $i$，
+$$
+ |W_i-k_*|\le G/2,\qquad |w(i,m)-2k_*|\le G .
+$$
+任选一处属于 $\mathcal G$ 的日期 $i$，有 $3^{w(i,m)}=2^m\bmod b$。又 $2^{2m}=3^K\bmod b$，所以若 $2w(i,m)\ne K$，则 $b\le3^{2G}-1$，与 (5)、(8) 矛盾。由此
+$$
+ 2^m=3^{K/2}\pmod b .                                                     \tag{9}
+$$
+
+再给出常数个检查点的 $w_i$，含四个四分之一圈的端点，相邻检查点间距至多 $m/20$。同记录两字在同一处的前缀重量相差至多 $m/20$。在错位 $i$，若第一字的 $s_i=1$、第二字的 $s_i&#x27;=0$，由 $u_{i+1}-u_i/2$ 相同有 $-c_i=c&#x27;_{i+m}$。于是
+$$
+ 3^{w&#x27;_i-w_i+w&#x27;(i,m)-K/2}=-1\pmod b .
+$$
+指数绝对值至多 $m/20+G$，与 (5) 矛盾。相反情况同理。因此每个错位的两个字位相同，且由两条差式知相应的 $c_i,c_{i+m}$ 也都相同。于是两字在每个错位之前的前缀重量相同，否则 $b\le3^{m/20}-1$。
+
+**此后只须编码 $\mathcal G$ 上的共同位。** 每个四分之一圈里，其余位已确定。每个连续 $\mathcal G$ 段的重量也确定。确实在连续同位段内，$u_i,u_{i+r}$ 是否同时为零的状态保持不变，因每对只乘一个单位。因此 $\mathcal G$ 段只能被错位或人为切点隔开，其边界的前缀重量都已知。在任意新增的常数个切点再给出前缀重量仍只花 $O(\lg m)$ 位。
+
+### 4.1　两个截距的正权和
+
+在任意两列的相同连续区间上，考察截距 $F_0,F_1$ 或逆序截距 $F_0^*,F_1^*$。对任意固定非负整数 $a_0,a_1$，
+$$
+ 3^{a_0}F_0+3^{a_1}F_1\quad\text{或}\quad
+ 3^{a_0}F_0^*+3^{a_1}F_1^*                                                \tag{10}
+$$
+单独决定全部共同自由位。这里两端的前缀重量已给出。
+
+以正序为例。在 $\mathcal G$ 外各项完全相同，因为共同自由段的重量已定。在一个自由段内，两列的后续重量之差固定，每个 1 因而贡献 $2^i(3^{d_i}+3^{e_i})$，$d_i-e_i$ 固定。括号的二进赋值在差为偶时是 1，奇时是 2，由模 8 计算。取两填法的第一个不同位 $i$，之前各项相同，该位差恰有 $i+1$ 或 $i+2$ 份 2。同段稍后项有更多的 2。下一自由段至少隔着一个已定位，故其中各项至少含 $i+3$ 份 2，也无法抵消。反序从另一端作同样比较。单列时沿用第 3 节的截距唯一性即可。
+
+## 5　用总和抹去一段，或得到一个大整除因子
+
+取
+$$
+ L=\left\lceil \tfrac54(m/10-G)\right\rceil .
+$$
+在周期 $r$ 中取长 $L$ 的窗口，含至少 $(1-2G/m)L$ 个 $\mathcal G$ 位置。这样的窗口由平移平均必有，可把它放在开头。此时可重新记录第 2、4 节资料，还给 $L,r+L,2r+L,3r+L$ 的前缀重量。额外给出窗口外全部 $\mathcal G$ 字位，只花
+$$
+ r-G-(1-2G/m)L\le2m/5                                                     \tag{11}
+$$
+位，因 $1-2G/m\ge4/5$。
+
+比较同一记录下两份不同填法。首半圈在窗口及其 $r$ 平移之外的 $c$ 全部相同。记 $U,V$ 分别为两填法在第一、第二列小窗的式 (7) 左端之差。两列首相位为 $1,\lambda=3^{W_0}/2^r\bmod b$。由 (6)、(9)，
+$$
+ U+\lambda V=0\bmod b,\qquad
+ \lambda^2=3^d\bmod b,\qquad d=2W_0-K/2,\qquad |d|\le G.                    \tag{12}
+$$
+两差均非零，且绝对值小于 $3^L$，因 (7) 和单列唯一性成立。于是 $b$ 整除 $3^{(-d)_+}U^2-3^{d_+}V^2$。此数的绝对值小于 $3^{2L+G}$，而
+$$
+ \alpha(2L+G)\le(\alpha/4)m+O(1)&lt;\lg b
+$$
+对充分大的 $m$ 成立。故两项真的相等，$d$ 为偶数，$k_*=K/4$ 为整数，$U=\pm3^{d/2}V$。
+
+负号会使 (7) 的两个逆序截距在权比 $3^{d/2}$ 下的正权和相同，与 (10) 矛盾，必要时先乘 3 的幂清分母。因此 $U=3^{d/2}V$。代入 (12)，用 $d/2=W_0-k_*$，可知 $b\mid(2^r+3^{k_*})V$，所以
+$$
+ b_+=\gcd(b,2^r+3^{k_*}),\qquad b/b_+ &lt; 3^L .                             \tag{13}
+$$
+
+至此所有 $k_*$ 非整数或 (13) 失败的字都由 (11) 唯一计数。对其余的字另给一套记录，不再付 (11)。$G$ 和 $b_+$ 在旋转下不变，$u$ 会平移并重新归一，但在新位置只须重新付第 2、4 节的 $o(m)$ 费用。
+
+## 6　用最低点两侧的正整数和
+
+把最低位置转到 0。由小分母计数所用的同一个对数线性形式界，$y_0\le A^{O(1)}$。令
+$$
+ Z_i=1+2y_i,\qquad D_i=W_i-k_*,\qquad |D_i|\le G/2 .
+$$
+注意 $D_i$ 只是长度 $r$ 的重量偏差。$2Z_{i+1}=3^{s_i}Z_i+1$，向过去展开收敛的正级数得
+$$
+ Z_i=\sum_{j\ge0}2^{-j-1}3^{w(i-j,j)} .
+$$
+由 $w(i+r-j,j)-w(i-j,j)=W_i-W_{i-j}$，逐项比较有
+$$
+ 3^{D_i-G/2}Z_i\le Z_{i+r}\le3^{D_i+G/2}Z_i .
+$$
+
+对 $i=-r,0$ 记
+$$
+ T_i=3^{D_i}x_i+x_{i+r},\qquad B_i=3^{(-D_i)_+}T_i .
+$$
+$B_i$ 是正整数。由于 $2^r\equiv-3^{k_*}\bmod b_+$ 及真实递推，$b_+\mid B_i$。又
+$$
+ B_i\le Q\,3^G A^{O(1)}\qquad(i=-r,0).
+$$
+确实 $i=0$ 时，若 $D_0\ge0$ 则 $Z_r\le3^G Z_0$ 且首项系数至多 $3^{G/2}$。若 $D_0&lt;0$ 则 $3^{-D_0}Z_r\le3^{G/2}Z_0$。对 $i=-r$ 用反方向的 $Z_{-r}\le3^{-D_{-r}+G/2} Z_0$ 即可。
+
+于是由 (5)、(13)，仅记录 $B_{-r}/b_+$、$B_0/b_+$，花
+$$
+ 2\lg(Q/b_+)+2\alpha G+O(\lg A)
+ \le 2\alpha(L+G)+o(m)
+ \le (\alpha/4)m+o(m)&lt;2m/5                                               \tag{14}
+$$
+位。用 $F_i$ 记从 $i$ 开始长 $r$ 的正序仿射截距，递推相加精确给
+$$
+ 2^r T_0=3^{W_0}T_{-r}+Q(3^{D_0}F_{-r}+F_0).
+$$
+两份记录决定右端的截距正权和，清分母后按 (10) 唯一恢复所有自由位。这里必须使用实际的 $x_i$、正性和 $Q/b$ 的上界，只知道一枚素数漏过无法支付 (14)。
+
+结合 (11)、(14) 和此前各分支，字数至多 $2^{2m/5+o(m)}$，即 (1)。$\square$
+
+## 1　原稿核验
+
+* 取 $A=2m=4r$。本原性排除 $\Phi_A\mid S$。若 $\Phi_m\nmid S$，则所有有理消失的非平凡根都落在 $r$ 次单位根内，在前稿用行数 $r$、列数 4、$e=0$ 就得 $rh/2+o(A)$。若 $\Phi_m\mid S$，先合半圈再模 $X^r+1$ 正好给原式 (3)。每一四列行或全等，或两对对面各异。任意相邻 $r$ 日都各取一行，和对面相加必得 $K/2$。
+* 在每个模 $p^v$ 上，若 $V=P\operatorname{diag}(p^{\nu_i})L$ 是 Smith 分解，则 $CP$ 第 $i$ 列被 $p^{(v-\nu_i)_+}$ 整除。模 $p^j$ 的像除以自身的 $p$ 倍时，每个 $\nu_i&lt;j$ 的坐标恰贡献一维。循环移位作用保持像，前 $r_{p,j}$ 个移位生成这个商，从而生成原像。反周期延拓保证所得首一关系在所有下标上成立，常数项是否可逆不影响从左往右的唯一性。删掉层秩大于 $T$ 的部分恰损失至多 $m\lg m/(2T)$ 位。旋转时列移位叠加单位倍，重新记录起点和前缀即可。
+* 同位时如果 $u_i\ne0$，两条差式恰一条为零。错位时两条都是单位，给定相位后二选一当且仅当比值为 $-1$。此判别只依赖已恢复的两列前缀和已知的下一项差。原稿的“负号位置”应读成**错位且**比值为 $-1$，单独的相位负号可以在同位时保持。绕过半圈，原始日期可继续沿圆周逐日行走，只有把日期折回前半时才改写成倒数，$\pm1$ 判别不变。含一次负号的闭合段至少有两次错位。负、正号都出现时，负号到正号及正号回负号两程其实都至少要 $\log_3(b-1)$ 次错位。原稿只算单程也足够。
+* 式 (7) 的左边是 $\sum_{i&lt;L}2^{L-1-i}3^{w_i^{\rm seg}}$，上界为 $\sum_{i&lt;L}2^{L-1-i}3^i=3^L-2^L$。同重使右侧端点项在作差时完全抵消。逆序截距按反序比较首个不同位，其余较低位的后续重量因总重相等而一致，故不能抵消。
+* §4 在四列中，任意长 $r$ 窗口和其对面的重量之差至多 $G$，半圈重量偏差至多 $G$。原范围 $G&lt;m/10$ 给 $2G\lg3&lt;2m/5$，能从一个正号确定 (9)。错位交换时出现的指数绝对值至多 $G+m/20$，无论正负都矛盾，指数为零时亦然。对一段连续同位，$u_i,u_{i+r}$ 各乘单位，故自由段靠近错位的两端都能由错位前缀重量和该位取值定重。人为切口只需额外给前缀重量。
+* 两列正权和的第一个不同位 $i$，对应系数是两个 3 幂之和。其 2 进赋值在幂次同奇偶时为 1，在幂次异奇偶时为 2。此赋值在整个共同自由段内固定。同段后项多含至少一个 2，下一自由段若存在，起点至少 $i+2$，加上系数自带的一份 2 也已足够。共同段以外的项在两填法间完全相同。逆序只须将整个区间反过来并保留各自由段总重。此证明同时给出更精细的同余唯一性，见第 5 节。
+* §5 平移窗口后，需把原标记随旋转量保留。两窗口外的相位相同，由窗口端点前缀相同即可保证。平方消去 $\lambda$ 后两项均非负，故绝对差小于 $3^{2L+G}$，无须多付一倍。精确等式给 $d$ 偶，此时 $d/2=W_0-K/4$。若 $U=-3^{d/2}V$，则 (7) 给两个逆序截距差的正权和为零，违反 §4.1。剩下的正号给 $b\mid(2^r+3^{K/4})V$，从而得到 (13)，即使素幂有重复也成立。
+* §6 的正级数逐项相除时，指数差为 $W_i-W_{i-j}$。$i=-r$ 用反向不等式控制即可。把两列递推分别乘 $3^{D_0}$ 和 $1$，首端第一列系数是 $3^{D_0+W_{-r}}=3^{W_0+D_{-r}}$，故原末式下标无误。费用界中 $2L+G\le m/4-3G/2+2$，$2(L+G)\le m/4-G/2+2$，而 $(\lg3)/4&lt;2/5$。前面分支也满足 $1/2-1/(5\lg3)&lt;2/5$ 和 $3/8&lt;2/5$。</p>
+<h2>Limitations</h2><p class="plain">该结果不需要全长度遗漏分母平方界，也不调用 Corvaja–Zannier 的 S 单位公因数定理。与前篇一样，小分母及最低日值使用 Baker–Wüstholz 外部下界。计数允许整数圈，未排除候选。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · candidate counts · denominator recovery · entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-column-phase-entropy-candidate-counts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-lost-prime-powers/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reverse-tag-denominator-gap/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-short-projective-prime-powers/ ↗</a><a href="https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf" class="">https://me.aau.at/~cheuberg/publications/pdf/nt98.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T01:38:10Z">2026-12-28T01:38:10Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>fa0a62ca6008613138f33d8ad65d7afbe466a6a456cc2945a2b28abb8382e3d0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
