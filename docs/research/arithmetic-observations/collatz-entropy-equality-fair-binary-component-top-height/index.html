@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entropy Equality Forces a Fair Binary Component at Top Height · Esythium</title>
+<meta name="description" content="Current 计数熵率 hμ=1/a 时必有 μ=rB+(1−r)ν，B 为公平独立二元律，ν 零熵。两份加强去掉原二择，并有联合高度极限 ρ≥r δ₁⊗B、顶层比例下界、固定读数熵率等式、局部字信息量集中与统一严格缺口。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-equality-fair-binary-component-top-height/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Entropy Equality Forces a Fair Binary Component at Top Height</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:09:43Z">2026-12-28T03:09:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">计数熵率 hμ=1/a 时必有 μ=rB+(1−r)ν，B 为公平独立二元律，ν 零熵。两份加强去掉原二择，并有联合高度极限 ρ≥r δ₁⊗B、顶层比例下界、固定读数熵率等式、局部字信息量集中与统一严格缺口。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 逃逸或互异真日期前缀，沿同一子列 max_{j≤N}x_j≤N^{a+o(1)}，固定 a&lt;∞，r=1/a。经验极限允许非遍历。日历熵按快捷日计，固定读数熵按奇日计。使用外部 Schlickewei 子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain">后续两份补证已去掉原稿的二择：取等必含至少 r 的公平独立字成分，且并行证明将该成分定位于归一高度顶层。可变中段证明还排除其原来所列大落差情形，给出局部信息量结论及定量缺口；另一补证给出固定读数熵率等式和有限柱缺口的统一间隙。下列原证明中的二择保留作推导前件。
+
+# 真逃逸若把日历熵压到计数下界，就必须出现公平二元成分或对数窗内的幂次落差
+
+## 1　结论
+
+取正整数快捷 Collatz 逃逸轨道 $2x_{i+1}=3^{w_i}x_i+w_i$，$w_i=x_i\bmod2$。记 $\alpha=\lg3$，$p=1/\alpha$。假设
+$$
+    x_i\le i^{a+o(1)},\quad a&lt;\infty,\qquad r=1/a .
+$$
+沿快捷日前缀 $[0,N)$ 取二元字的任一平稳经验极限 $\mu$。有 $\mu[1]=p$ 和 $h_\mu(w)\ge r$。这里熵按每个快捷日计。记 $\mathcal B$ 为独立公平二元过程。
+
+**定理。** 设 $h_\mu(w)=r$。下列至少一项成立。
+
+* $\mu$ 包含权重至少 $r$ 的公平成分，即对所有有限二元字 $b$ 同时有
+$$
+                  \mu[b]\ge r\,2^{-|b|}.                                \tag{1}
+$$
+  此时 $\mu=r\mathcal B+(1-r)\nu$，其中 $\nu$ 是零熵平稳律。
+* 存在 $c,\delta&gt;0$，对沿该子列的每个充分大 $N$，至少 $cN$ 个快捷日起点，其长 $\lfloor(a/2)\lg N\rfloor$ 的窗口内有两个真值，较大者超过较小者的 $N^\delta$ 倍。还可取 $\,\gg N/\lg N$ 个两两不交的这种窗口。在适当缩小常数后，可要求高日在前；也可另外要求低日在前。
+
+特别地，如果 $\mu$ 的几乎所有遍历成分的奇日频率都等于 $p$，则
+$$
+                             h_\mu(w)&gt;1/a .                             \tag{2}
+$$
+故任何遍历的二元经验极限都不能在计数下界处取等。这个严格性暂未给出只依赖 $a$ 的统一缺口。
+
+**对真实读数的影响。** 若第一项成立，则按奇日计的固定重置读数满足
+$$
+          h(R\bmod 3^j)\ge
+             \frac{r\alpha}{2}\left(2-\Gamma\left(
+                     \frac1{2^{\,2\cdot3^{j-1}}-1}\right)\right),\qquad
+ \Gamma(x)=(1+x)\lg(1+x)-x\lg x .                                      \tag{3}
+$$
+$a=2$ 时模 3、模 9 分别超过 $.3638,.745$ 位每奇日。另一个不相容条件是 $r&gt;2(1-p)$。无论是否取等，都不能把这个定理理解为所有二次高度下的真轨已经被排除。
+
+## 2　来自真实日值的三份加法数据
+
+取 $s=\lceil\max(a\lg N,\max_{j\le N}\lg x_j)/2\rceil+1$，故 $s\sim(a/2)\lg N$，$x_j&lt;2^{2s}$。均匀选取满足 $[i-s,i+2s]\subset[0,N)$ 的快捷日 $i$。每个长 $2s$ 的奇偶字确定初值模 $2^{2s}$，在这些日子上确定初值、从而确定日期。其熵为 $\lg N+o(1)=2rs+o(s)$。对任意固定长度的经验熵，先把长字分割成相应长度的块再取极限，用平移 $O(s)$ 后总变差 $O(s/N)$，就得到 $h_\mu(w)\ge r$，并且在取等时，过去、中间、未来三段长 $s$ 的字各有熵至多 $rs+o(s)$。各段是从 $i-s,i,i+s$ 开始的字。又 $x_t$ 互异使得 $\sum_{t&lt;N}1/x_t=O(\lg N)$，故奇日比例趋于 $p$。
+
+定义
+$$
+  E_i=\max_{0\le u\le s}\left|
+      \alpha\sum_{v=0}^{u-1}w_{i+v}-u\right| .
+$$
+先假设沿更细子列 $\mathbb E E_i=o(s)$。由起点平移，过去、未来两段也有相同估计。以下假设 $h_\mu(w)=r$，证明 (1)。
+
+中间字记为 $W$，含 $k$ 个奇步，按下标递增位置为 $j_0,\ldots,j_{k-1}$。置
+$$
+  h=\lceil s/\alpha\rceil,\qquad
+  F=\sum_{b=0}^{k-1}2^{j_b}3^{k-1-b},\quad
+  2^s x_{i+s}=3^k x_i+F .
+$$
+选 $0\le a_0&lt;2^s$ 和整数 $b_0$ 使 $3^ka_0+F=2^s b_0$。则 $x_i=a_0+2^s z$、$x_{i+s}=b_0+3^k z$，其中 $0\le z&lt;2^s$。
+
+如中间窗法一样，置
+$$
+   u=2^{-s}a_0\bmod3^h,\quad v=3^{-k}b_0\bmod2^s,\quad
+   Z=(u-v)\bmod2^s,\quad D=3^{-k}x_{i+s}\bmod2^s,\quad
+   Y=(D+Z)\bmod2^s .
+$$
+过去字若含 $l$ 个奇步，就决定 $x_i\bmod3^{\min(l,h)}$，只须补 $\alpha(h-l)_+$ 位信息就能决定 $2^{-s}x_i\bmod3^h$。这是条件熵上界，不涉及变长码的取整。该代价期望为 $o(s)$。再补一位 $u+z$ 除以 $3^h$ 的进位，就能恢复 $Y$。未来字和 $k$ 决定 $D$，中间字决定 $Z$。故
+$$
+          H(Y),H(D),H(Z)\le rs+o(s).
+$$
+
+这里 $H(W\mid Z,k)=o(s)$。确实，除 $o(1)$ 的质量外可取 $E_i=o(s)$ 一致成立，因而 $\alpha k=s+o(s)$，$F\le2^{s+o(s)}$，因为 $j_b-\alpha b\le E_i$。固定 $k,Z$ 后，
+$$
+          3^k2^s Z=-F+3^{k+h}c-2^{2s} f,\qquad
+          c=(2^s u-a_0)/3^h,\quad |c|\le2^s .
+$$
+若同组两字不同，$F$ 必不同（逐次剥去二进赋值最小项）。于是 $\Delta c\ne0$。若 $|\Delta c|&lt;2^{(1-\delta)s}$，取 $X=3^{k+h}\Delta c$，$Y&#x27;=2^{2s}\Delta f$。有 $Y&#x27;/X\to1$，而
+$$
+    |X|\,|X-Y&#x27;|\ 2^{-2s}3^{-k-h}\le2^{-\delta s+o(s)}.
+$$
+
+用Schlickewei 子空间定理，同中间窗法 §5，无穷处取 $X,X-Y&#x27;$，2 和 3 处取坐标本身，约去公因子保留负幂不等式。高度至多 $2^{O(s)}$，故固定 $\delta&gt;0$ 后只能有有限个斜率，矛盾。每组只有 $2^{o(s)}$ 个好字。坏字总质量趋零，最多每字 $s$ 位，得所需熵界。
+
+给定 $D,W$ 可唯一恢复 $z$，故恢复日期。于是
+$$
+                 H(D,Z\mid k)=2rs+o(s).
+$$
+$D,Y,Z$ 中任意两项都能求出第三项，因此三种配对的联合熵相同，每一项的条件熵均为 $rs+o(s)$。
+
+## 3　逐块取等只能给同一子群
+
+固定正整数 $b$，按低位到高位读长 $b$ 的块。允许在最前、最后丢掉不满 $b$ 位的尾段。对每个块给出条件 $C$，包括 $k$ 和更低的全部 $D,Z$ 位。于是块内 $Y=D+Z+\text{进位}$ 是模 $2^b$ 的加法，进位已经给定。以下 $D&#x27;,Y&#x27;,Z&#x27;$ 表示相应的块。
+
+对任一方 $V=D,Y,Z$，所有完整块的 $H(V&#x27;\mid C)$ 之和不超过 $H(V\mid k)$。任一对的条件联合熵之和等于 $2rs+o(s)$，因为知道一对全部的更低位就知道另外一方的更低位。因此每一方的块条件熵之和为 $rs+o(s)$，三种配对的条件互信息之和均为 $o(s)$。对 $b$ 种取块起点偏移都成立。
+
+取一个随机完整块，连同其上下文和已知的进位，观察上下文给定时三块的条件联合分布。固定 $b$ 时这些概率向量在紧单纯形上，每个弱极限几乎处处满足两两独立，因为三份互信息都非负且连续，平均趋零。又三个块由加法相连。
+
+这时每个边际必为同一子群的某个陪集上的均匀律。证明如下。令 $P,Q$ 分别为 $D&#x27;,Z&#x27;$ 的支撑，$H_P,H_Q$ 为各自支撑差生成的子群。由 $Y&#x27;$ 和 $D&#x27;$ 独立，$Z&#x27;$ 的分布在 $H_P$ 的平移下不变，故 $H_P\subset H_Q$。对称得相等。每个支撑包含在该群的一个陪集内，又对该群的平移不变，即为均匀律。$Y&#x27;$ 亦然。
+
+在 $\mathbb Z/2^b$ 上，这意味着低端若干位固定，其余 $a&#x27;$ 位完全公平独立，没有其他形式。$a&#x27;$ 的均值为 $rb$。给定 $k$ 和 $D$ 的低位，恢复对应快捷奇偶块是保持低端前缀的树双射，所以末端 $a&#x27;$ 位仍均匀独立。严谨起见，可在紧性步骤中一起保留这个固定 $b$ 下只有有限种选择的双射。
+
+任选长度 $l\le b$ 的字 $v$。在上述条件律极限中，末端 $l$ 位等于 $v$ 的概率至少是
+$$
+                        2^{-l}\Pr(a&#x27;\ge l)\ge 2^{-l}(r-l/b).
+$$
+把所有 $b$ 种起点偏移平均，末端 $l$ 位正是未来快捷字的平移取样。边界只有 $O(b)$ 位；各位置分布因 $i$ 均匀而与原 $l$ 字经验律相差 $o(1)$。故 $\mu[v]\ge2^{-l}(r-l/b)$。先按固定 $b$ 取极限，再令 $b\to\infty$，得 (1)。
+
+## 4　窗口、遍历性与固定读数
+
+如果 (1) 不成立，则 $\liminf \mathbb E E_i/s&gt;0$。在 $[0,s]$ 上用足够细的固定比例网格取端点，累积量每步绝对变化至多 1，故对每个充分大的所取 $N$，有某个网格端点 $j$ 使得
+$$
+           \mathbb E\left|\alpha\sum_{0\le v&lt;j} w_{i+v}-j\right|\gg s .
+$$
+端点可限于 $0\le j\le\lfloor(a/2)\lg N\rfloor-1$，长度只相差 $o(s)$。有符号均值为 $o(s)$，因为前缀奇日比例趋于 $p$，全部这些平移只改变 $o(1)$ 的质量。因此两个符号各有正比例的起点达到固定正倍数的 $s$。真值的对数差与该有符号量相差 $O(\lg s)$，因长 $s$ 窗中至多 $s$ 个互异正整数的倒数和为 $O(\lg s)$。这便是第二项，不交性由起点按窗长取同余类得到。
+
+如几乎所有遍历成分的奇日频率同为 $p$，则对固定长度 $l$ 的块，用平稳均值遍历定理有
+$$
+      \lim_{l\to\infty}\frac1l\int\left|\sum_{0\le j&lt;l}(\alpha w_j-1)\right|\,d\mu=0.
+$$
+将长度 $s$ 的窗分割成 $l$ 块，最大部分和的绝对值不超过各块和的绝对值之和再加 $l$。先令 $N\to\infty$ 再令 $l\to\infty$，得 $\mathbb E E_i=o(s)$。这排除第二项，而公平过程以概率 1 有频率 $1/2\ne p$，排除第一项，故 (2) 成立。
+
+若 (1) 成立，柱集上的同时不等式给出平稳分解。混合熵率等于两成分熵率的加权和（任何有限块只需另付一位成分标记）。由 $h_\mu=r$ 且 $p\ne1/2$，得 $r&lt;1$ 及 $h_\nu=0$。由 $\mu[0]=1-p$ 有 $r\le2(1-p)$。按奇日取样时，公平过程的混合权重成为 $r/(2p)$。具体地，任意指定的有限间隔字等价于从奇日开始的一段有限奇偶字，条件到首日为奇即可；由定常回返性几乎处处有无穷个后续奇日。公平成分的间隔独立且 $\Pr(g=m)=2^{-m}$，$m\ge1$。其总熵为 2，模 $q$ 后除去独立的 $\lfloor(g-1)/q\rfloor$，损失 $\Gamma(1/(2^q-1))$。再用固定重置熵率等式并取 $q=2\cdot 3^{j-1}$，证明 (3)。$\square$
+
+**读法。** 这不是对所有长前缀宣称统一的正间隙。特别地，超出取等情形时未得同一混合分解。证明刻意使用接近等熵的三段和连续进位，单独知道某一位的平均偏置不足以得到 (1)。
+
+
+# 取等熵的反审与加强：可变长度中段排除幂次落差
+
+沿用 公平成分稿 的正整数快捷逃逸、$w_i=x_i\bmod2$、$\alpha=\lg3$、$p=1/\alpha$ 和前缀极限 $\mu$。设沿所考察的子列
+$$
+\max_{0\le j\le N}x_j\le N^{a+o(1)},\qquad
+0&lt;a&lt;\infty,\quad r=1/a.
+$$
+逐日包络 $x_j\le j^{a+o(1)}$ 充分。取原稿的 $s$，置 $L=2s\sim a\lg N$，故 $1\le x_j&lt;2^L$。
+
+## 1　结论
+
+原稿第 1–4 节未见阻断性漏洞。可以排除其二择中的第二项。若 $h_\mu(w)=r$，则对任一固定 $C,\delta&gt;0$，
+$$
+\#\{i\in[0,N):\ \exists j\in[0,N],\ |j-i|\le C\lg N,\ x_j&lt;N^{a-\delta}\}=o(N).
+\tag{1}
+$$
+于是必有
+$$
+\mu=r\mathcal B+(1-r)\nu,\qquad h_\nu=0,\qquad
+\nu[1]=\frac{p-r/2}{1-r}.
+\tag{2}
+$$
+这里 $\mathcal B$ 是公平独立二元律。**每个不能写成 (2) 的经验极限均有 $h_\mu(w)&gt;1/a$**。尤其在
+$$
+a&lt;\frac{1}{2(1-1/\lg3)}
+$$
+时取等一概不可能。原稿的固定读数下界在任何取等情形都成立。
+
+还有一个局部信息结论。取均匀内部日 $i$，对任一固定 $0&lt;t\le1$，从该前缀统计长 $\lfloor tL\rfloor$ 的字频。真实所见的字 $W$ 满足
+$$
+-\lg\Pr(W)=rtL+o_{\Pr}(L).
+\tag{3}
+$$
+概率指在该前缀内抽取日期。式 (3) 的局部信息量按对数窗长度分布，不能由固定长度字的经验收敛直接得到。
+
+## 2　原稿复核
+
+初值的奇偶前缀双射使长 $L$ 字在抽样起点间无重复。固定长度块分割再取极限给 $h_\mu\ge r$，取等时同样给所有正比例短段的熵上界。对数漂移的误差在任一长 $O(L)$ 窗中为 $O(\lg L)$，因为这些时刻对应的正整数互异。子列上的前缀最大值包络已足以保证 $\mu[1]=p$。
+
+在原稿的 $\mathbb E E_i=o(s)$ 分支，中间商 $z&lt;2^s$ 由**初值**界推出。$h=\lceil s/\alpha\rceil$ 保证 $3^h\ge2^s$，故 $u+z$ 至多一次三进进位。过去字决定 $\min(l,h)$ 个低三进位，需补费用的期望为 $o(s)$。未来字加上中间奇步数 $k$ 决定 $D$，$(D,W)$ 恢复真日期。原稿的重数证明对好字一致成立，剔除坏字后只需另付指示量一位和坏字概率乘 $s$。$F=0$ 只对应零奇步，不能在同一 $k$ 组内构造反例。对 $S$ 子空间定理的本原向量处理见 中段独审 §3。
+
+块条件 $C$ 必须含所有更低位，包括舍弃的开头短段。按原稿定义已包含。联合熵下界与三个单项上界同时取等，故对每个固定块长和起始偏移，三种条件互信息的块均值都趋零。取极限时保留进位和前缀双射，条件分布向量在有限维紧单纯形上，两两独立成立于几乎所有上下文的极限分布。独立加法使各边际为同一子群的陪集均匀律。低端固定、高端均匀的结构在给定更低位后的树双射下保持。每个固定块长 $b$ 上，均匀高位数 $a&#x27;$ 的均值为 $rb$，故 $\Pr(a&#x27;\ge l)\ge r-l/b$。这给每个柱集同时成立的下界。柱集的有限不交并形成代数，可用单调类延拓到全部可测集，因而分解 (2) 合法。
+
+若无 $\mathbb E E_i=o(s)$ 子列，原稿的固定网格和两个符号分开取样均有效。选出的端点可随 $N$ 变化，网格大小固定，有符号均值的 $o(s)$ 一致。要求两种次序可分别取得正密度，不要求同一批窗口兼有两种次序。遍历成分频率一致时，固定块均值遍历再分割长窗的论证也成立。按奇日条件化后公平成分比例为 $r/(2p)$，公平间隔的余数与整数商独立。固定重置下用 熵率恒等式 即得原稿 (3)，不必假定零熵成分遍历。
+
+以下证明如何去掉原稿的 $\mathbb E E_i=o(s)$ 先验。
+
+## 3　对数时间尺度上的信息和高度
+
+从所有距边界至少 $L^2$ 的起点均匀抽取 $i$，边界损失 $o(N)$。对有理数 $u&lt;v$ 且 $v-u\le1$，取字
+$$
+W_{uv}=w_{[i+\lfloor uL\rfloor,\ i+\lfloor vL\rfloor)},\qquad
+S_{uv}=-L^{-1}\lg P_{uv}(W_{uv}),
+$$
+其中 $P_{uv}$ 是实际取样律。任何固定有理端点对最终都留在前缀内。长 $L$ 字单射，故 $S_{u,u+1}=r+o(1)$。固定长度分割给 $H(W_{uv})\le r(v-u)L+o(L)$，在 $[u,u+1)$ 中用互补段的上界反推下界，即
+$$
+H(W_{uv})=r(v-u)L+o(L).
+\tag{4}
+$$
+
+所有 $S_{uv}$ 介于 0 和 $\lg N/L$ 之间。对固定分割 $u&lt;v&lt;t$、$t-u\le1$，有
+$$
+S_{uv}+S_{vt}-S_{ut}=o_{L^1}(1).
+$$
+确实左侧乘 $L$ 是逐点互信息 $\lg(P_{AB}/P_AP_B)$，期望由 (4) 为 $o(L)$。取值小于 $-z$ 的概率至多 $2^{-z}$，所以负部期望有界。此外按字数计，$\Pr(S_{uv}&gt;v-u+\eta)\le 2^{1-\eta L}$。
+
+同步记录分段线性插值后的高度
+$$
+X_N(j/L)=L^{-1}\lg x_{i+j}.
+$$
+在每个固定紧区间上，其值属于 $[0,1]$，斜率绝对值至多 1。沿任意子列再抽取联合弱极限，保留所有有理端点对的信息量。由上面的可数个关系，几乎处处得到两个连续函数 $X,K$，其中 $0\le X\le1$，$K(0)=0$，$K$ 不减，均为 1-Lipschitz，且
+$$
+ S_{uv}\ \text{的极限坐标}=K(v)-K(u),\qquad
+ K(u+1)-K(u)=r .
+\tag{5}
+$$
+构造 $K$ 时先在有理点按单位区间分段拼接，更短区间的可加性保证一致，再连续延拓。特别地 $dK$ 是总质量每周期为 $r&gt;0$ 的周期测度。下文的断言均在任意此类极限中证明。
+
+**信息只能落在顶高处。** 几乎处处有
+$$
+\operatorname{supp}(dK)\subseteq\{X=1\}.
+\tag{6}
+$$
+固定有理起点 $u$ 和有理 $0&lt;d&lt;1$。在 $X_N(\lfloor uL\rfloor/L)&lt;1-d-\eta$ 的样本上，长约 $(1-d)L$ 的字可由二进前缀反推初值，故在该子样本内不重复。全样本中概率超过 $2^{-(r-\eta&#x27;)L}$ 的字至多 $2^{(r-\eta&#x27;)L}$ 个。因此上述低值样本与 $S_{u,u+1-d}&lt;r-\eta&#x27;$ 同时发生的概率趋零。用开集极限及正有理 $\eta,\eta&#x27;$，得到 $X(u)&lt;1-d$ 时 $K(u+1-d)-K(u)=r$。由 (5)，$K$ 在 $[u-d,u]$ 上常值。这样的有理区间内部覆盖开集 $\{X&lt;1\}$，得 (6)。这里没有把全样本内的字误当成在低值子样本外也必不重复。
+
+## 4　可变中段的低位比较
+
+要证明对每个联合极限中的几乎所有路径，若 $a_0&lt;b_0$，$\theta=b_0-a_0&lt;1/4$ 且
+$$
+ X(a_0)&gt;3/4,\qquad X(b_0)=\min_{a_0\le t\le b_0}X(t),
+$$
+则
+$$
+ K(b_0)-K(a_0)\le K(b_0+\theta)-K(b_0).
+\tag{7}
+$$
+此处 $a_0,b_0$ 是连续时间端点，与原稿的两个整数代表无关。
+
+### 4.1　先保留完整未来，再截短
+
+先取有理 $u&lt;v$，$\theta=v-u&lt;1/4$。令 $n=i+\lfloor uL\rfloor$，$m=\lfloor vL\rfloor-\lfloor uL\rfloor$，$l=L-m$。过去取 $[n-l,n)$，中间 $W$ 取 $[n,n+m)$，未来取 $[n+m,n+L)$。令过去、中间的奇步数分别为 $h,k$。这里 $h$ 随过去字变化。置
+$$
+ 2^m x_{n+m}=3^k x_n+F,\qquad
+ 2^m b=3^k a+F,\quad 0\le a&lt;2^m,\qquad
+ x_n=a+2^m z,\quad x_{n+m}=b+3^k z.
+$$
+本节 $a$ 只用作初值代表。必有 $0\le z&lt;2^l$。过去的仿射常数 $F_-$ 满足 $0\le F_-&lt;3^h2^l$，直接对奇步位置按 $2^j$ 求和即可。所以
+$$
+x_n=2^{-l}(3^h x_{n-l}+F_-)&lt;3^h(2^m+1),
+\qquad z&lt;2\cdot3^h.
+$$
+取最小非负代表
+$$
+ U=2^{-m}a\bmod 3^h,\quad V=3^{-k}b\bmod2^l,\quad
+ Z=(U-V)\bmod 2^l,\quad D=3^{-k}x_{n+m}\bmod2^l,\quad
+ Y=(D+Z)\bmod2^l .
+$$
+模 1 的代表约定为零。过去字决定 $2^{-m}x_n\bmod3^h$，它和 $U+z$ 只差 $0,3^h,2\cdot3^h$ 三种进位。因此 $H(Y)\le rl+o(L)$。$D$ 由未来字和 $k$ 决定，$H(D)\le rl+o(L)$。又 $D,W$ 唯一恢复 $z$ 及日期，故
+$$
+ H(D\mid W,h)\ge rL-H(W)-H(h)-o(L)=rl-o(L).
+$$
+$Z$ 是 $(W,h)$ 的函数，故 $H(Y\mid W,h)=H(D\mid W,h)$，于是
+$$
+ I(D;W,h)+I(Y;W,h)=o(L).
+\tag{8}
+$$
+$h$ 的熵只需 $O(\lg L)$。这一步不要求过去字与中间字独立。
+
+任选概率有固定正下界的事件 $A_N$，以 $H_A,I_A$ 表示在该事件下计算。式 (8) 仍成立，因为用一位标志分条件后加权平均互信息至多增加一位。对任意 $1\le j\le l$，用下标 $j$ 表示低 $j$ 位。给定 $(W,h)$ 后 $Y_j$ 是 $D_j$ 的可逆平移，故
+$$
+ H_A(Y_j)=H_A(D_j)+o(L),\qquad
+ H_A(Z_j)\le H_A(Y_j)+o(L).
+\tag{9}
+$$
+第二个不等式来自 $I_A(D_j;Z_j)=o(L)$ 和 $H_A(Z_j\mid D_j)=H_A(Y_j\mid D_j)$。**完整未来的取等先给出 (8)，才可把加法降到任意低位长度。** 若一开始只给未来 $j$ 位，则通常没有日期单射。
+
+### 4.2　下降到局部低点时，短偏移仍保留整个中段
+
+固定小有理数 $\xi&gt;0$，$\theta+\xi&lt;1/2$，取 $j=\lfloor(v+\theta+\xi)L\rfloor-\lfloor vL\rfloor=m+\xi L+O(1)$。考虑事件 $A_N$ 上一致有
+$$
+ L^{-1}\lg x_n&gt;3/4,\qquad
+ L^{-1}\left(\lg x_{n+m}-\min_{0\le t\le m}\lg x_{n+t}\right)&lt;\xi/2.
+\tag{10}
+$$
+由 $x_n&lt;3^h(2^m+1)$ 得 $\alpha h&gt;(3/4-\theta)L-O(1)$。任一中间奇步在位置 $t$，之前恰有 $b_t$ 个奇步，则
+$$
+\alpha(k-b_t)-(m-t)\le \lg(x_{n+m}/x_{n+t}),
+$$
+故该项 $2^t3^{k-1-b_t}\le2^{m+\xi L/2}$。从而 $0\le F\le L\,2^{m+\xi L/2}$。这一步用末值相对全段最低值的落差，允许中段起点高于末值很多。
+
+固定 $h,k,Z_j$。如中段原稿，存在整数 $c=(2^m U-a)/3^h$、$|c|\le2^m$ 及 $f$ 使
+$$
+3^k2^m Z_j=-F+3^{k+h}c-2^{m+j}f.
+$$
+两字不同则 $\Delta F\ne0$，因固定 $k$ 后可依次剥去最低二进幂项。$|\Delta F|&lt;2^{m+j}$ 故 $\Delta c\ne0$。置 $P=3^{k+h}\Delta c,Q=2^{m+j}\Delta f$，则 $Q/P\to1$ 一致成立，因为 $\alpha h&gt;(3/4-\theta)L-O(1)&gt;(\theta+\xi/2)L+\Omega(L)$。且
+$$
+ |P|\,|P-Q|\,2^{-m-j}3^{-k-h}
+ \le 2L\,2^{m-j+\xi L/2}=2^{-\xi L/2+O(\lg L)}.
+$$
+高度至多 $2^{O(L)}$。使用原稿同一组固定线性型和 Schlickewei 定理，先约去公因子，所有这种有理斜率只有有限种。最终只能为 1，矛盾。因此在 (10) 下，**固定正余量 $\xi$ 后，对充分大的 $N$，$(h,k,Z_j)$ 在事件内唯一确定 $W$**。
+
+综上由 (9)，
+$$
+ H_A(W_{uv})\le H_A(Z_j)+O(\lg L)\le H_A(D_j)+o(L)
+ \le H_A(W_{v,v+\theta+\xi})+o(L).
+\tag{11}
+$$
+最后一步只需未来 $j$ 位奇偶字和 $k$。各项都在同一条件样本上。
+
+### 4.3　从有正概率的事件到路径
+
+任一日期事件 $A_N$ 的概率至少为 $c&gt;0$ 时，
+$$
+ 0\le L\mathbb E_A S_{uv}-H_A(W_{uv})
+ =D_2(P_{uv\mid A}\Vert P_{uv})\le\lg(1/c).
+$$
+所以 (11) 意味着在联合极限中，只要 $X(u)&gt;3/4$ 且 $X(v)-\min_{[u,v]}X&lt;\xi/2$，
+$$
+ K(v)-K(u)\le K(v+\theta+\xi)-K(v)
+\tag{12}
+$$
+几乎处处成立。否则取两项高度条件和反向信息差都有固定正余量的开事件，按弱收敛在有限样本中概率有固定正下界，式 (11) 即矛盾。插值与取整的高度差至多 $O(1/L)$。由可数性，所有这样的有理 $u,v,\xi$ 可同时使用。对任意满足 (7) 假设的实端点，先选 $\xi\downarrow0$，每次把端点用有理数逼近到 $o(\xi)$，由连续性和 Lipschitz 界可用 (12)，再取极限得 (7)。
+
+## 5　信息支撑不能有缺口
+
+固定一条同时满足以上关系的连续路径，记 $S=\operatorname{supp}(dK)$。由 (5)，$S$ 非空、闭且周期为 1。若 $S\ne\mathbb R$，取补集一个连通区间 $(c,d)$，两个端点都在 $S$，且 $X(c)=1$。
+
+取 $0&lt;\eta&lt;\min(1/20,(d-c)/10)$，在 (12) 中取
+$$
+ u=c-\eta,\qquad v=c+\eta,\qquad \theta=2\eta,\qquad \xi=5\eta.
+$$
+严格不等式下 (12) 也可由有理逼近用于实端点。由于 $X$ 是 1-Lipschitz，
+$$
+ X(u)\ge1-\eta&gt;3/4,\qquad X(v)-\min_{[u,v]}X\le2\eta&lt;\xi/2.
+$$
+故
+$$
+K(c+\eta)-K(c-\eta)\le K(c+8\eta)-K(c+\eta)=0,
+$$
+这与 $c$ 为支撑点矛盾。这里额外保留的 $\xi L$ 个低位足以吸收中段的任意有界斜率漂移。
+
+故 $S=\mathbb R$，再由 (6) 得 $X\equiv1$。式 (7) 给所有长度小于 $1/4$ 的相邻等长区间上 $K$ 的增量不减。特别取 $\theta=1/q$、$q\ge5$ 为整数，迭代 $q$ 次后由 (5) 回到原增量，所以每次必等于 $r/q$。由连续性 $K(t)=rt$。
+
+因任意联合极限都是这一对确定函数，沿整个给定子列，在每个固定紧区间上 $X_N$ 一致依概率趋于 1，各固定比例字的归一化信息依概率趋于对应的线性增量。无理端点的 (3) 可由同起点字的前缀信息单调性夹在相近有理长度之间得到。这证明 (1)、(3)。精确对数漂移与 $\alpha$ 乘奇日数再减天数的误差为 $O(\lg L)$，故 $\mathbb E E_i=o(s)$，原稿公平性论证给 (2)。$\square$
+
+
+## 6　定量版：低值频率给出正熵缺口
+
+这里另给一条不经路径极限的证明，同时适用于非取等的情况。令 $\kappa=h_\mu-r\ge0$。对任意固定 $0&lt;d\le1/2$，置
+$$
+ q=\left\lceil\log_{8/5}\frac1{2d}\right\rceil .
+$$
+则
+$$
+\boxed{\quad
+ \limsup\frac{\#\{0\le i&lt;N:x_i\le 2^{(1-d)L}\}}N
+ \le (12\cdot2^q-2)\,\frac{\kappa}{r}.
+ \quad}
+\tag{13}
+$$
+上极限沿所定子列取。因而在任何固定的幂次落差下，低值正频率给出明确的熵缺口，系数损失随 $1/d$ 至多为 $O(d^{-\lg2/\lg(8/5)})$。下文省去 $o(N)$ 边部，所有长度的有界取整误差计入 $o(L)$。
+
+### 6.1　左段信息由其右邻域控制
+
+以任意固定 $O(L)$ 平移位置 $n$ 为起点，按第 4.1 节取中间字 $W$ 长 $m$，两侧各长 $l=L-m$，令 $P,U_+$ 为过去、未来字。这里 $m/L$ 趋于 $(0,.3]$ 中的固定值。置 $j=\lceil1.6m\rceil$，$U_j$ 为未来字的前 $j$ 位。对任意日期事件 $A$，记 $p_A=\Pr(A)$。断言
+$$
+p_A H_A(W)\le p_A H_A(U_j)+2\kappa L+o(L).
+\tag{14}
+$$
+
+仍用第 4.1 节的 $Y,D,h,k$。$H(Y)\le H(P)+O(1)$，且 $H(Y\mid W,h)=H(D\mid W,h)$。因 $D,W$ 恢复日期，$H(D\mid W,h)\ge rL-H(W)-o(L)$。两段总长 $L$ 的字熵上界与单射性给
+$$
+ I(Y;W,h)\le\kappa L+o(L),\qquad
+ I(U_+;W)\le\kappa L+o(L).
+\tag{15}
+$$
+不可先把这些误差除以小概率。下文所有条件熵均按事件概率加权。
+
+按 $G=\{x_{n+m}&gt;2^l\}$ 再分两类。在 $G^c$ 内，$U_+$ 的二进前缀确定真值及日期，包括等于 $2^l$ 时取剩余零的情形，故
+$$
+H_{A\cap G^c}(W)=I_{A\cap G^c}(U_+;W).
+$$
+在 $G$ 上，有 $\alpha(h+k)\ge l-O(\lg L)$，因为过去与中间共长 $L$，起点 $x_{n-l}&lt;2^L$，真对数误差为 $O(\lg L)$。又对任一中间字，
+$$
+ F\le\sum_{t=0}^{m-1}2^t3^{m-1-t}=3^m-2^m .
+$$
+因此第 4.2 节分离论证仍给 $(h,k,Z_j)$ 在 $G$ 上唯一确定 $W$。具体地，$|\Delta F|/3^{k+h}\le2^{\alpha m-l+O(\lg L)}\to0$，而三处乘积至多 $2^{1+\alpha m-j}$，按 $L$ 指数衰减。这里使用 $m/L\le.3+o(1)$、$\alpha&lt;1.6$ 且 $m/L$ 的极限为正。
+
+在 $A\cap G$ 上计算，下式暂略条件下标。
+$$
+\begin{aligned}
+ H(W)&amp;\le H(Z_j)+O(\lg L)\\
+ &amp;\le H(Y_j)+I(D_j;Z_j)+O(\lg L)\\
+ &amp;\le H(D_j)+I(Y_j;W,h)+O(\lg L)\\
+ &amp;\le H(U_j)+I(Y;W,h)+O(\lg L).
+\end{aligned}
+$$
+第三行用 $H(Y_j\mid W,h)=H(D_j\mid W,h)$，再用 $I(D_j;Z_j)\le I(D_j;W,h)$ 抵消。把两类分别乘回概率后，每项互信息至多为 (15) 对应的全样本互信息加两位标志费，因为按 $(1_A,1_G)$ 条件化后平均增量至多 2。再把 $U_j$ 的条件熵合并，得 (14)。零概率类略去。
+
+### 6.2　从右端开始逐段扩大
+
+取 $A=\{x_i\le 2^{(1-d)L}\}$。令
+$$
+ E(T)=p_A H_A(w_{[i-\lfloor TL\rfloor,i)})/L .
+$$
+从 $i$ 开始的 $L-\lfloor dL\rfloor$ 位已在 $A$ 上确定日期，故前面长 $\lfloor dL\rfloor$ 的字在 $A$ 上的熵就是与这段后续字的互信息。全样本中两者互信息至多 $\kappa L+o(L)$，所以 $E(d)\le\kappa+o(1)$。给定已经覆盖的长度比例 $T$，若 $0&lt;t\le .3$，$1.6t\le T$，则对更前面的 $tL$ 段使用 (14)，有
+$$
+E(T+t)\le 2E(T)+2\kappa+o(1).
+$$
+先用 $t=.6T$ 扩大 $q$ 次，至 $T\ge.5$。再用 $t=.25$ 两次，至 $T\ge1$。故 $E(1)\le (3\cdot2^{q+2}-2)\kappa+o(1)$。最后，长 $L$ 字在全样本中不重复，故 $E(1)=p_A r+o(1)$，其中 $p_A\lg p_A=O(1)$。这就是 (13)。
+
+当 $\kappa=0$ 时，(13) 直接排除正密度低日。由 $\lg x$ 的单步变化绝对值至多 1，在任意固定 $O(L)$ 窗内，用间距不超过 $dL/2$ 的常数个网格点即可将命中 $2^{(1-d)L}$ 以下的事件归约到某个网格点不超过 $2^{(1-d/2)L}$ 的事件，得到 (1)。非取等时也可用同样方法给窗命中率上界。该证明不要求低日起点事件对平移稳定，扩大覆盖段时条件事件 $A$ 始终保持不变。
+
+## 7　公平权重超过零日预算时的显式熵间隙
+
+若 $\Delta=r-2(1-p)&gt;0$，则
+$$
+\boxed{\quad h_\mu&gt;r+10^{-6}\Delta^{7/2} .\quad}
+\tag{16}
+$$
+此处给出的系数只求便于复核。与第 6 节一样，间隙数值明确，但首次适用的前缀仍未有效计算。
+
+取 $\epsilon=\Delta/12$。由 $1/4&lt;1-p&lt;3/8$ 及 $r\le h_\mu\le1$，有 $0&lt;\epsilon&lt;1/24$，实际 $r&gt;2(1-p)&gt;.73$。取 $m=\lfloor L/4\rfloor$，$j=m+\lfloor\epsilon L\rfloor$，$l=L-m$。用第 4.1 节的中间字及加法变量，另记 $C=(k,h)$。称中段坏，若有 $0\le t\le m$ 使 $\lg x_{n+t}&lt;(1-\epsilon/4)L$。记其概率为 $b_N$。以间距 $\lfloor\epsilon L/8\rfloor$ 在中段取网格点，至多需 $4/\epsilon$ 个。因单步对数变化至多 1，必有网格点低于 $(1-\epsilon/8)L$。用 (13) 及 $\log_{8/5}2&lt;3/2$，得
+$$
+ \limsup b_N
+ \le \frac4\epsilon\cdot24(4/\epsilon)^{3/2}\frac{\kappa}r
+ \le 1100\,\epsilon^{-5/2}\kappa.
+\tag{17}
+$$
+
+好段上第 4.2 节的分离证明仍成立。此时 $\alpha h\ge (1-\epsilon/4)L-m-O(1)$，$F\le L2^{m+\epsilon L/4}$，而 $j-m=\epsilon L+O(1)$，故 $W$ 由 $(Z_j,C)$ 恢复。坏段上至多损失 $m$ 位。因此
+$$
+ H(Z_j\mid C)\ge rm-\kappa L-b_Nm-o(L)
+$$
+用到了 $H(W)\ge rL-H(U_+)-o(L)\ge rm-\kappa L-o(L)$。由 (15) 和给定 $C$ 时 $D$ 是未来字的函数、$Z$ 是 $W$ 的函数，
+$$
+ I(Y;Z\mid C),\ I(D;Z\mid C)\ \le\ \kappa L+o(L).
+$$
+这里条件化的额外费用至多 $H(C)=O(\lg L)$。
+
+低 $j$ 位中，从低到高逐位给出 $C$ 和 $D,Z$ 的所有更低位。在每一上下文中，记当前 $Z$ 位取 1 的概率为 $v$，当前 $D$ 位取 1 的概率为 $q$，按 $Z$ 位为 0、1 分别为 $q_0,q_1$。当前两对位的互信息分别记作 $i_{YZ},i_{DZ}$。给定更低位后，当前 $Y$ 位是 $D,Z$ 当前位的异或，至多另作确定翻转。二元熵的强凹性给
+$$
+\begin{aligned}
+ v(1-v)(1-q_0-q_1)^2&amp;\le(\ln2)i_{YZ}/2,\\
+ v(1-v)(q_1-q_0)^2&amp;\le(\ln2)i_{DZ}/2 .
+\end{aligned}
+$$
+设 $e$ 为该位对应未来快捷日为偶的条件概率。前缀双射给 $e=q$ 或 $1-q$。又 $h_2(v)\le\lg(1+2\sqrt{v(1-v)})\le3\sqrt{v(1-v)}$，第一式由相对熵相对于权重 $\sqrt v,\sqrt{1-v}$ 归一化所得分布的非负性得出。故
+$$
+\begin{aligned}
+ h_2(v)
+ &amp;\le 2e+3\sqrt{v(1-v)}\,|1-2q|\\
+ &amp;\le 2e+3\sqrt{\ln2/2}\,(\sqrt{i_{YZ}}+\sqrt{i_{DZ}}).
+\end{aligned}
+$$
+最后使用 $|1-2q|\le |1-q_0-q_1|+|q_0-q_1|$。
+
+对上下文取平均再对 $j$ 位求和。因任意一对的更低位给出全部更低位，各对位互信息的总和不超过对应整对的互信息。左侧总和至少是 $H(Z_j\mid D_j,C)$，其中下标 $j$ 仍指整段低 $j$ 位。由 Cauchy 不等式，
+$$
+ rm-2\kappa L-b_Nm-o(L)
+ \le 2(1-p)j+6\sqrt{(\ln2)j\kappa L/2}+o(L).
+$$
+除以 $m$ 取极限，应用 (17)、$8(1-p)&lt;3$ 和 $1+4\epsilon&lt;7/6$，得
+$$
+ \Delta\le 3\epsilon+8\kappa+
+       1100\,\epsilon^{-5/2}\kappa+9\sqrt{\kappa}.
+$$
+若 $\kappa\le10^{-6}\Delta^{7/2}$，右侧至多
+$$
+ \big(1/4+8\cdot10^{-6}
+      +1100\cdot12^{5/2}\cdot10^{-6}+.009\big)\Delta&lt;\Delta,
+$$
+矛盾。$\square$
+
+**余下范围。** 当 $r\le2(1-p)$，抽象平稳律 $r\mathcal B+(p-r/2)\delta_{\mathbf1}+(1-p-r/2)\delta_{\mathbf0}$ 有给定频率与熵率。它没有给出任何真整数轨道。第 3–5 节说明取等时归一化高度和对数长度的字信息都必须在典型起点附近均匀，仍允许更短尺度的交替，未证明全部取等皆不可能。固定重置模熵在 (2) 下的精确等式还可参见 平行独审 §7。
+
+
+
+# 计数取等时公平成分必居高度顶层
+
+沿用公平二元稿的快捷正整数轨道、$\alpha=\lg3,\ p=1/\alpha$ 和 $r=1/a$，$\mathcal B$ 表示公平独立二元律。复核未见原稿定理的实质缺口。以下进一步去掉对数窗落差这个备选条件，允许经验极限非遍历。重置读数的下界也可改成等式。
+
+## 1　结论
+
+只须沿所取的前缀子列有 $x_0,\ldots,x_N$ 互异且 $\max_{j\le N} x_j\le N^{a+o(1)}$，其中 $a$ 固定且有限。置
+$$
+ A=1+\left\lceil\max\left(a\lg N,\max_{j\le N}\lg x_j\right)\right\rceil ,
+ \qquad L_i=\lg x_i,\qquad H_i=L_i/A .
+$$
+沿均匀快捷日取 $(H_i,(w_{i+j})_{j\in\mathbb Z})$ 的任一联合经验极限 $\rho$，边界不足的位任意补齐。记字边际为 $\mu$，$H$ 为高度坐标。日历熵 $h_\mu$ 以每快捷日的位数计。总有 $h_\mu\ge r$。若 $h_\mu=r$，则
+$$
+ \boxed{\qquad \rho\ \ge\ r\,\delta_1\otimes\mathcal B,\qquad
+             \rho(H=1)\ \ge\ \frac{r}{2(1-p)} .\qquad} \tag{A}
+$$
+第一式是正测度意义的不等式，特别对所有有限奇偶字同时成立。于是每个这样的字极限必为
+$$
+                   \mu=r\mathcal B+(1-r)\nu,\qquad h_\nu=0 . \tag{B}
+$$
+因此即便容许沿同一子列出现大量有幂次高低差的对数窗，只要缺少权重 $r$ 的公平独立成分，仍有 $h_\mu&gt;r$。若 $r&gt;2(1-p)$，任何极限都严格大于计数下界。二次高度 $a=2$ 时，取等要求至少 $1/[4(1-p)]&gt;0.677$ 的日子在归一高度顶层。这里高度顶层指每个固定 $\varepsilon&gt;0$ 下的 $x_i\ge N^{a-\varepsilon}$，没有要求 $x_i/N^a$ 有正下界。
+
+下文的关键是令中间字占全长编码的一小段。中间字终点较低时，后续一段足以单独恢复日期，故这份中间字不能携带正比例熵。终点较高且中间漂移较大时，在适当选取的固定比例尺度上，这些日期只占很小部分。对余下的日期，保留偏移的低位即可用子空间定理控制重数。
+
+## 2　日期编码和条件熵
+
+任意长 $A$ 的奇偶字决定入口模 $2^A$。由于 $1\le x_j&lt;2^A$ 且互异，每个内部出现的这样的字决定日期。取 $i$ 在 $[A,N-2A)$ 内均匀。位置移动 $O(A)$ 的字分布在总变差下相差 $O(A/N)$。若长度 $\ell\le A$，把它分成固定长度 $b$ 的小块和不足 $b$ 的余段，次可加性给其熵上界
+$$
+    \ell\, H_\mu(w_0,\ldots,w_{b-1})/b+o_b(A)+O(b).
+$$
+全长熵为 $\lg(N-3A)=rA+o(A)$，先固定 $b$ 取极限再增大 $b$，得 $h_\mu\ge r$。以下取等。把任意一段补成总长 $A$，对其和补段分别用此上界，则每段熵恰为 $r\ell+o(A)$，误差对所有 $\ell\le A$ 及所用平移一致。故任意两个相邻、合长至多 $A$ 的段的互信息均为 $o(A)$。
+
+固定 $0&lt;\tau&lt;1/10$，置 $t=\lfloor\tau A\rfloor,\ n=A-t$。令 $P,W,U$ 依次为 $i$ 前的 $n$ 位、中间从 $i$ 开始的 $t$ 位、其后的 $n$ 位。引入终点事件
+$$
+                   G=\{x_{i+t}&gt;2^{A-t}\}.
+$$
+在 $G^c$ 上，$U$ 恢复 $x_{i+t}\in[1,2^n]$，并恢复日期。这包括恰等于 $2^n$ 的情形。因此
+$$
+ \Pr(G^c)H(W\mid G^c)
+ \le I(W;U\mid 1_G)\le I(W;U)+1=o(A). \tag{1}
+$$
+此处只对加权的条件熵作估计，不需要事件概率有正下界。下文可给出额外 $O(\lg A)$ 位的侧信息 $C$，只要 $C$ 包含 $1_G$，仍有
+$$
+ H(W\mid C)=rt+o(A),\quad
+ I(W;P\mid C)+I(W;U\mid C)=o(A).
+ \tag{2}
+$$
+
+## 3　长两侧、短中间和可变三进模
+
+令 $k$ 为 $W$ 的奇重，$j_0&lt;\cdots&lt;j_{k-1}$ 为奇位置。按真实迭代，
+$$
+ F=\sum_{b=0}^{k-1}2^{j_b}3^{k-1-b},\qquad
+ 2^t x_{i+t}=3^k x_i+F.
+$$
+取 $0\le a_0&lt;2^t$ 及 $b_0$ 使 $3^ka_0+F=2^t b_0$。于是 $x_i=a_0+2^t z_0,\ x_{i+t}=b_0+3^k z_0$。令
+$$
+ h=\max(0,\lceil(L_i-t)/\alpha\rceil),\qquad C=(k,h,1_G).
+$$
+则 $0\le z_0\le 3^h$，$C$ 的熵为 $O(\lg A)$。以下同余代表均取从零开始的最小非负剩余，模 1 取零。定义
+$$
+ u=2^{-t}a_0\bmod 3^h,\qquad v=3^{-k}b_0\bmod2^t,\qquad
+ Z=(u-v)\bmod 2^t,\quad D=3^{-k}x_{i+t}\bmod2^t,\quad Y=(D+Z)\bmod2^t.
+$$
+因此 $D=(v+z_0)\bmod2^t,\ Y=(u+z_0)\bmod2^t$。只取低 $t$ 位，并不要求 $D,W$ 在这个短尺度上就确定日期。
+
+未来 $U$ 的头 $t$ 位和 $k$ 决定 $D$，反向亦然。中间 $W$ 和 $C$ 决定 $Z$。设过去 $P$ 的奇重为 $l$，它决定 $x_i\bmod 3^l$。由真实对数增量
+$$
+ L_i=L_{i-n}+\alpha l-n+O(\lg A)\ \le\ t+\alpha l+O(\lg A)
+$$
+得到 $\alpha(h-l)_+=O(\lg A)$。误差对所有样本成立，因为在任一长至多 $A$ 的窗口中，互异正整数倒数和为 $O(\lg A)$。所以给定 $P,C$ 后只须 $O(\lg A)$ 位决定 $2^{-t}x_i\bmod3^h$，再补 $u+z_0$ 除以 $3^h$ 的一位进位即得 $Y$。综合 (2) 有
+$$
+ \begin{aligned}
+ H(D\mid C)&amp;=rt+o(A),\\
+ I(D;Z\mid C)&amp;\le I(U;W\mid C)=o(A),\\
+ I(Y;Z\mid C)&amp;\le I(P;W\mid C)+H(Y\mid P,C)=o(A).
+ \end{aligned} \tag{3}
+$$
+特别地 $H(Y\mid Z,C)=H(D\mid Z,C)$，故 $H(Y\mid C)=rt+o(A)$。此步没有把三进剩余截成二进低位当作保持熵的置换。
+
+## 4　选取尺度使坏漂移不携带大量熵
+
+定义 $E_i=\max_{0\le j\le t}|\alpha\sum_{v=0}^{j-1} w_{i+v}-j|$。对任意固定 $0&lt;\varepsilon&lt;1/20$，可选有限多个固定 $\tau$，都在 $(0,\varepsilon)$ 内，使每个充分大的 $N$ 至少有其中一个满足
+$$
+                 \Pr(G,\ E_i&gt;\varepsilon t)\le\varepsilon. \tag{4}
+$$
+确实，$|L_{j+1}-L_j|\le1$。若 $G$ 发生，整段 $[i,i+t]$ 高度都大于 $A-2t$。若又有上述坏漂移，该段真高度的极差至少 $\varepsilon t-O(\lg A)\ge\varepsilon t/2$，故至少 $\varepsilon t/8$ 个日期落入
+$$
+                    [A-3t,\ A-\varepsilon t/8].
+$$
+例如在最低点向较长的一侧走 $\lfloor\varepsilon t/4\rfloor$ 步即可。对每个 $\tau$，这种坏窗口概率至多为相应高度带在全前缀中占比的 $32/\varepsilon$ 倍，每日最多被 $t+1$ 个窗口使用。取超过 $32/\varepsilon^2$ 个比例，首项小于 $\varepsilon$，公比 $\varepsilon/64$。当 $N$ 足够大，各高度带两两不交，故有一项满足 (4)。
+
+固定 $\varepsilon$ 时，$t/A$ 始终有一个依赖 $\varepsilon$ 的正下界。所以上述所有 $o(A)$ 都是 $o_\varepsilon(t)$。以下先按有限比例组完成 $N\to\infty$ 的估计，再让 $\varepsilon\to0$，不在没有误差控制时把固定比例偷换成任意小的移动尺度。
+
+## 5　偏移低位的重数
+
+在 $G$ 且 $E_i\le\varepsilon t$ 的好样本上，$|\alpha k-t|\le\varepsilon t$ 且 $j_b-\alpha b\le\varepsilon t$。故
+$$
+ 0\le F\le t\,2^{(1+2\varepsilon)t},\qquad \alpha h&gt;A-3t .
+$$
+后式用 $L_i&gt;A-2t$。组内固定 $C,Z$，置
+$$
+ c=(2^t u-a_0)/3^h,\qquad
+ f_* =3^k (u-v-Z)/2^t+(3^k v-b_0)/2^t .
+$$
+由两条剩余定义及 $3^ka_0+F=2^t b_0$ 精确得到
+$$
+ 3^k2^t Z=-F+3^{k+h}c-2^{2t} f_*,
+                 \qquad |c|\le2^t . \tag{5}
+$$
+若同组两字不同，则 $F$ 不同。对固定 $k$，$F$ 的二进赋值先给 $j_0$，减掉 $2^{j_0}3^{k-1}$ 后继续即可。差 $\Delta c$ 也非零，否则非零 $\Delta F$ 为 $2^{2t}$ 的倍数，超出上界。
+
+若有 $0&lt;|\Delta c|&lt;2^{(1-4\varepsilon)t}$，取
+$$
+                     X=3^{k+h}\Delta c,\qquad Y&#x27;=2^{2t}\Delta f_* .
+$$
+则 $X-Y&#x27;=\Delta F$，$|X|\ge2^{A-3t}$，故 $Y&#x27;/X\to1$。无穷处取线性型 $X,X-Y&#x27;$，2 和 3 处各取坐标型 $X,Y&#x27;$，三处型的乘积上界为
+$$
+ |X|\,|X-Y&#x27;|\,2^{-2t}3^{-k-h}
+          \le t\,2^{-2\varepsilon t}. \tag{6}
+$$
+这里两处有限赋值只需 $2^{2t}\mid Y&#x27;$ 和 $3^{k+h}\mid X$，不要求两坐标互素。若公因子是 $g$，除去公因子后乘积再除以 $(g|g|_2|g|_3)^2\ge1$。由于 $\max(|X|,|Y&#x27;|)\le 2^{O(A)}$，固定 $\varepsilon$ 和上述有限比例表后，右侧小于本原高度的某个固定负幂。三处各自的两型均线性无关，故 Schlickewei 子空间定理，Evertse 讲义定理 1.1 只容许有限条有理直线。既然斜率趋于 1，最终必有 $Y&#x27;=X$，与 $\Delta F\ne0$ 矛盾。此处没有得到有效的首个适用前缀。
+
+所以好样本组内 $c$ 的间距至少 $2^{(1-4\varepsilon)t}$，每组至多 $1+2^{1+4\varepsilon t}$ 个好字。对 $G^c$ 用 (1)，对 $G$ 上坏样本用 (4) 及每字至多 $t$ 位，另付一位好坏标记。于是
+$$
+ H(W\mid Z,C)\le5\varepsilon t+o_\varepsilon(t),\qquad
+ (r-5\varepsilon)t-o_\varepsilon(t)
+ \le H(Z\mid C)\le rt+o_\varepsilon(t). \tag{7}
+$$
+特别地由 (3) 得
+$$
+ I(D;Y\mid C)=H(Y\mid C)-H(Z\mid D,C)
+                    \le5\varepsilon t+o_\varepsilon(t).
+$$
+
+## 6　从三份条件熵到顶层的公平字
+
+令 $\varepsilon\downarrow0$，在趋向指定联合极限 $\rho$ 的前缀子列中，每次取充分大的 $N$，按 §4 选比例，使 (1)–(7) 的相对误差均趋零，且 $t\to\infty$。沿这条对角子列，三份低 $t$ 位 $D,Z,Y$ 条件于 $C$ 后各有熵 $rt+o(t)$，任两份联合熵 $2rt+o(t)$。还保留
+$$
+ \Pr(G^c)H(Z\mid C,G^c)=o(t),\qquad t/A\longrightarrow0. \tag{8}
+$$
+上式的条件熵表示限制到 $G^c$ 后再按 $C$ 平均，由 $Z$ 是 $W,C$ 的函数及 (1) 得到。
+
+固定 $b$，从低端往高端分成 $b$ 位块，起点偏移取 $0,\dots,b-1$ 之一。每块给出 $C$ 及全部更低的 $D,Z$ 位为上下文，因而已知进位。任意两项的低位就能恢复第三项的低位，故每种配对的条件块联合熵之和为 $2rt+o(t)$，两端不完整块总损失至多 $4b$。每一项的条件块熵之和至多 $rt+o(t)$，由联合熵上界反推各自也至少 $rt-o(t)$。三种配对的条件互信息之和均为 $o(t)$。对 $Z$ 在 $G^c$ 上单独求和，用 (8) 得加权总量为 $o(t)$。
+
+均匀取偏移和完整块，在上下文给定后记录三块的条件联合律、进位、事件 $G$ 的值及从 $D$ 块到未来奇偶字块的树双射。最后一项存在，因为给出 $k$ 及较低位，先乘奇数 $3^k$，再把整数低位转换为奇偶前缀，二者都是保持低端前缀的双射。固定 $b$ 时这些双射与进位仅有有限种可能。紧性和熵的连续性说明，条件律的任一极限都几乎处处满足两两独立，且 $G^c$ 上 $Z$ 块熵为零。
+
+在模 $2^b$ 加法中，设 $D,Z$ 两支撑的差生成子群分别为 $K_D,K_Z$。由 $D,Z$ 独立以及 $D,Y$ 独立，$Z$ 律在 $K_D$ 平移下不变。交换 $D,Z$ 得两群相等。支撑位于同一群的各自陪集，且各自为均匀律，$Y$ 亦然。故低端若干位固定，剩下的 $q$ 个高位独立公平。极限中 $\mathbb E q=rb$，且 $q=0$ 于 $G^c$。上述树双射把这一低端前缀柱映成相同深度的前缀柱，保留其余各位的公平律。
+
+给定长 $l\le b$ 的字 $v_0$。块末 $l$ 位为 $v_0$ 且 $G$ 发生的极限概率至少为
+$$
+      2^{-l}\Pr(q\ge l)\ \ge\ 2^{-l}(r-l/b).
+$$
+这些是从 $i+t$ 起的未来 $t$ 日内的真实奇偶位。若 $G$ 成立，所取字的起点高度至少为 $1-2t/A$。每个固定偏移下取样位置是均匀日期的一个 $O(A)$ 平移，和全前缀经验律相差 $O(A/N)$，即使混合不同块位置仍如此。故对任意固定 $\delta&gt;0$，闭集 $\{H\ge1-\delta,\ w\in[v_0]\}$ 的 $\rho$ 质量至少为上述下界。先令 $\delta\downarrow0$，再令 $b\to\infty$，得 $\rho(H=1,[v_0])\ge r2^{-l}$。由平移不变性及柱集生成性即得 (A) 第一式。
+
+## 7　各层奇频率和固定重置熵
+
+高度一步变化至多 $1/A$，所以联合极限在保持 $H$ 不动、平移奇偶字的变换下不变。对任意 Lipschitz 函数 $f$ 取原函数 $J$。由
+$$
+ A\big(J(H_{i+1})-J(H_i)\big)
+       = f(H_i)(\alpha w_i-1)+O_f(1/x_i+1/A)
+$$
+在前缀上平均，望远镜项 $O_f(A/N)$，互异性使倒数平均为 $O(\lg N/N)$。故各高度层条件奇频率等于 $p$，即 $\rho(H\in E,w_0=1)=p\rho(H\in E)$ 对每个 Borel 集 $E$ 成立。用 $E=\{1\}$ 数零日，得 $(1-p)\rho(H=1)\ge r/2$，即 (A) 第二式。
+
+从字边际减去 $r\mathcal B$，余下非负平稳测度的质量为 $1-r&gt;0$。有限混合只须额外至多一位标记，熵率按权相加，故其归一化律 $\nu$ 满足 $h_\nu=0$。公平独立律的权重恰为 $r$，否则熵率会超过 $r$。
+
+固定 $j\ge1,\ Q=2\cdot3^{j-1}$。在与该快捷日前缀对应的奇日上，固定重置的余数满足
+$$
+ \boxed{\displaystyle h(R\bmod3^j)=
+ \frac{r\alpha}2\left(2-\Gamma\!\left(\frac1{2^Q-1}\right)\right),\qquad
+ \Gamma(x)=(1+x)\lg(1+x)-x\lg x .} \tag{9}
+$$
+事实上条件到首日为奇，(B) 中公平权重变成 $r/(2p)$。任意有限个指定的完整奇间隔由有限前缀事件描述。平稳二元律在首日为奇的条件下几乎必有无穷次后续回访，故这些有限事件就确定了间隔极限及其有限模因子。公平成分产生独立的几何间隔 $\Pr(g=m)=2^{-m}$，$m\ge1$。其熵为 2，将 $g-1$ 除以 $Q$ 后，商与余数独立，商的熵为 $\Gamma(1/(2^Q-1))$。
+
+还需检查 $\nu$ 的贡献确为零。记 $d=\nu[1]&gt;0$。在首日为奇的条件下，首次间隔的均值至多 $1/d$，因为以各奇日起始、截至下一个奇日之前的塔层两两不交。下一奇日平移保持此条件律，由前一奇日的唯一性把首日为奇的柱按回返时间分解即得。故前 $n$ 个间隔总长超过 $Bn$ 的概率至多 $1/(Bd)$。否则这 $n$ 个模 $Q$ 读数由长度 $\lceil Bn\rceil+1$ 的二元前缀决定。给出首日为奇后的前缀熵不超过无条件前缀熵除以 $d$，所以固定 $B$ 时为 $o(n)$。再付一位超长标记及至多 $n\lg Q/(Bd)$ 位平均超长费用。除以 $n$ 后令 $B\to\infty$，该分量的模间隔熵率为零。用固定重置的熵率恒等式 (5) 即得 (9)。这里没有交换重置趋晚与观察长度趋长的次序。
+
+## 8　固定有限缺口给出统一熵间隙
+
+上面还有一个关于不同轨道或不同极限的量词加强。固定 $a$。设一列符合 §1 条件的联合极限 $\rho_j$ 的字边际熵率趋于 $r$，每个极限可来自不同的前缀子列。则 $\rho_j$ 的**每个**弱极限都满足 (A)。这里不需要假设熵率关于弱收敛连续。
+
+确实，对第 $j$ 份极限先选一个固定块长 $b_j$，使字块熵除以 $b_j$ 不超过该律熵率加 $1/j$。再到产生这份极限的前缀子列中，选得 $N_j$ 充分大，使联合经验律在弱拓扑的某个相容距离下与 $\rho_j$ 相差至多 $1/j$，且 $A_j/\lg N_j\to a,\ b_j/A_j\to0$，所用 $O(A_j)$ 平移后的 $b_j$ 块熵除以 $b_j$ 都与极限值相差至多 $1/j$。这可以做到，因为选前缀时 $b_j$ 已固定。§2 的分块上界现为 $r\ell+o(A_j)$，对所有 $\ell\le A_j$ 一致。长 $A_j$ 字仍唯一决定日期，故 (1)–(8) 的全部有限前缀论证继续适用，给所取弱极限的 (A)。不能随之推断弱极限的剩余分量仍是零熵。
+
+因此当 $r&gt;2(1-p)$，存在只依赖 $a$ 的正间隙，使所有符合条件的字极限都有 $h_\mu\ge r+\delta_a$。更一般地，规定一个有限字 $v$ 和 $\epsilon&gt;0$，若 $\mu[v]\le r2^{-|v|}-\epsilon$，也有只依赖 $a,v,\epsilon$ 的统一正间隙。否则取趋近下界的一列，利用紧性即违反 (A)。这不提供有效的数值间隙，也没有把遍历律全体当成弱闭集。
+
+## 9　原稿核验与未闭合的情形
+
+原稿 §2 的恒等式是 (5) 中取 $t=s$、三进指数固定为 $\lceil s/\alpha\rceil$ 的情形。原稿在小平均漂移假设下有 $3^{k+h}=2^{2s+o(s)}$ 和 $F\le2^{s+o(s)}$，故 (6) 的负幂和斜率论证有效。原稿 §3 在给两项低位的条件下对每一对都能用链式法则，边缘单项只取上界，这个方向正确。原稿 §4 从大漂移到两个方向的真落差，用固定比例网格、真实倒数和与有符号均值即可，网格端点可随 $N$ 改变，两个方向不要求同一窗口。本文使用的不交高度带选择允许取等时仍存在这种落差。
+
+当 $r\le2(1-p)$，单独的平稳分解条件仍有抽象模型。例如全部质量置于高度 1，赋予公平律权重 $r$，常一律权重 $p-r/2$，常零律权重 $1-p-r/2$。它有指定熵率和奇频率。这一例子没有实现真实整数日期。上述证明排除了取等时其余正熵成分及公平权重不足的情形，尚未排除所有满足 (A)–(B) 的真轨道极限。</p>
+<h2>Limitations</h2><p class="plain">证明针对计数下界取等及近取等情形。没有有效首次适用前缀；抽象平稳混合律不构造真实逃逸。保留两种独立加强的各自量词，不推出全部取等都不可能。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · integer-compatibility</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:09:43Z">2026-12-28T03:09:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>4d0f4b803d5aa870197c67996475a49961728e30b66f142f3eaef815c464dbc4</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

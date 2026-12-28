@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small-Window Information, Fair Weights and Relative Independence · Esythium</title>
+<meta name="description" content="Current 固定有限段总长 B→∞ 的联合熵精确到 o(B)，放宽观察点距离为发散即可；m→∞ 且 m=o(L) 的窗内归一自信息等于局部公平权重，沿可选窗尺度其方差遍历整个区间 [0,r(1−r)]。混合进位缩尺度须保留各自身误差。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-small-window-information-and-relative-independence/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Small-Window Information, Fair Weights and Relative Independence</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:09:43Z">2026-12-28T03:09:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定有限段总长 B→∞ 的联合熵精确到 o(B)，放宽观察点距离为发散即可；m→∞ 且 m=o(L) 的窗内归一自信息等于局部公平权重，沿可选窗尺度其方差遍历整个区间 [0,r(1−r)]。混合进位缩尺度须保留各自身误差。</p>
+<h2>Assumptions</h2><p class="plain">沿互异真整数快捷 Collatz 前缀，最高值 ≤N^{a+o(1)}，L∼a lg N，取等 hμ=r=1/a；所有观察区间预先指定，前缀经验极限允许非遍历。定量非取等估计另以 κ=hμ−r≥0 给出。外部子空间定理，维数固定。</p>
+<h2>Basis and argument</h2><p class="plain">混合进位的逐块结论原以 o(L) 计误差，固定正比例二进/三进位长时可用；推广到较短位段时必须分别有误差 o(u) 与 o(αv)，即每段位长远大于一致误差 ε_N L，不能仅凭 o(L) 推出逐块取等。单一未来二进余数的 u/ lg L→∞ 是另一个较强但单项结论。
+
+## 2　从总长误差到采样长度误差
+
+设 $S=S_N\ne\varnothing$ 位于 $[-CL,CL]$ 中，可被至多 $d$ 个整数区间覆盖，这些区间的长度之和至多 $(1-\gamma)L$，其中 $C,d,\gamma&gt;0$ 固定。每个区间向右增加 $T=\lfloor\gamma L/(2d)\rfloor$ 位，合并相交区间，所得并集记为 $E$。于是 $S+j\subset E$ 对 $0\le j\le T$ 同时成立，$|E|\le(1-\gamma/2)L$。由原稿 §2，
+$$
+                H(V_E)=r|E|+o(L).
+$$
+按自然时间排序，对 $u\in E$ 置
+$$
+           h_u=H\left(w_{i+u}\mid w_{i+v},\ v\in E,\ v&lt;u\right).
+$$
+有
+$$
+   \sum_{u\in E}(h_u-r)_+=o(L),\qquad
+   \sum_{u\in E}(r-h_u)_+=o(L). \tag{4}
+$$
+确实，除每条连通段开头的 $b$ 位外，其余点的 $h_u$ 至多为只给之前 $b$ 位时的条件熵。$b$ 固定时，所有这些平移的条件熵统一趋于 $H_\mu(w_0\mid w_{-b},\ldots,w_{-1})$，因为平移总量 $O(L)$，边部质量 $O(L/N)$。令 $b\to\infty$ 即得第一式。再用链式法则及上面的总熵等式得到第二式。
+
+对每个平移，少给条件只会增大熵，故
+$$
+               H(V_{S+j})\ge r|S|-\sum_{u\in S+j}(r-h_u)_+.
+$$
+在 $0\le j\le T$ 上平均，每个 $u$ 至多出现 $|S|$ 次。因此右边至少为 $r|S|-|S|\,o(L)/(T+1)=r|S|-o(|S|)$。左边各项和 $H(V_S)$ 相差 $o(|S|)$，因为抽样日期只移动 $O(L)$，在边部另付一位二元指示量的熵及至多 $O(L/N)|S|$ 位平均费用。于是
+$$
+                       H(V_S)\ge r|S|-o(|S|). \tag{5}
+$$
+误差相对采样量成立，且与 $S$ 内的间隙数无关。
+
+若 $S$ 的连通段数 $c_N=o(|S|)$，则只给每段内过去的固定 $b$ 位作条件，至多损失 $b c_N$ 位。同样先固定 $b$ 再增大即得 $H(V_S)\le r|S|+o(|S|)$。特别是固定有限段、$B=|S|\to\infty$ 且 $B\le L/2$ 时直接成立。$B&gt;L/2$ 用原稿 (1)，即得 (A)。两个极长条带之间的空隙仍可为 $O(L)$，不要求其并集落在同一个长度 $L$ 的区间内。
+
+还有一个条件版本。若 $S_1,\dots,S_k$ 互不相交，每一份的段数都是自身长度的 $o(1)$ 比例，且其并集满足覆盖条件，则
+$$
+             \sum_j H(V_{S_j})-H(V_{\cup_j S_j})=o\left(\sum_j |S_j|\right)
+$$
+对固定 $k$ 成立。若各份长度同阶，每一份给出其余各份后的条件熵仍为本份长度乘 $r$ 加本份长度的低阶项。
+
+## 3　只有发散间距时的相对独立
+
+取固定 $d\ge2$，给定整数平移 $a_1,\ldots,a_d$，$|a_j|\le CL$，最小间距 $g_N=\min_{j\ne k}|a_j-a_k|\to\infty$。记
+$$
+                B_\ell=(w_{i+a_1+\ell},\ldots,w_{i+a_d+\ell}) .
+$$
+任意联合极限 $\xi$ 平稳，各边际均为 $\mu$。取 $m=\min(\lfloor g_N/2\rfloor,\lfloor L/(2d)\rfloor)$，则 $m\to\infty$ 且这 $d$ 段没有重叠。由 (A)
+$$
+               H(B_{[0,m)})=rdm+o(m).
+$$
+固定 $b$ 分割上述长字，每一小块的熵统一趋于 $H_\xi(B_{[0,b)})$。故 $h_\xi\ge rd$，边际次可加性给 $h_\xi=rd$。
+
+令 $\mathcal F$ 是每个有限字的向前频率均为公平律相应概率的平移不变集。对任何平稳律，限制到 $\mathcal F$ 后若有正质量，归一化就给出 $\mathcal B$，这是用频率平均及有界收敛对逐个柱集得到的。$\mathcal B(\mathcal F)=1$，而 $\nu(\mathcal F)=0$，否则 $\nu$ 的熵率为正。因此随机清单 $J=\{j:B^{(j)}\in\mathcal F\}$ 满足 $\mathbb E|J|=rd$。
+
+给出 $J$ 以及任意额外有限值平移不变标记后，每个正概率分支上的非公平坐标合成零熵过程 $V$，公平坐标合成过程 $U$。前者因每个非公平条件边际是零熵律 $\nu$ 的正权分量，后者每时刻最多有 $|J|$ 位。因此 $h(U,V)\le|J|$。有限分支标记不改变平均熵率，取平均后已达上界，故每个正概率分支必达上界。正如 §1.3，
+$$
+           H(U_0\mid U_{&lt;0},V_{\mathbb Z})=|J|.
+$$
+所以给出 $J$ 和整个非公平过程后，所有公平坐标在各时刻都是相互独立的公平位。这对所附带的每一有限不变标记都成立。
+
+**任意发散局部窗。** 可以附带任意固定多个随样本产生的局部经验律，窗长只需趋于无穷且窗仍在所考察前缀内，例如在观察点附近取长 $o(L)$ 的窗口。每个经验律在起点移动一天时的总变差趋零，由此在联合极限内成为不变变量。对这些变量的有限可测划分应用上段，再用逐渐加细的划分，得附加给出这些律后仍然条件独立。
+
+若还要把结论用于随机的**局部联合经验律** $\Lambda$ 自身，只需核实它平稳且重心为 $\xi$。这对从 $i$ 附近以任意固定 $O(L)$ 平移开始、长度发散且 $O(L)$ 的窗成立，即使各坐标的时间区间重叠。先按 $\Lambda$ 取样一条联合过程，所得无条件律为 $\xi$，且 $\Lambda$ 是不变变量。上一段可给出 $\Lambda$，故对几乎每个局部联合律都有同样的条件独立结论。每个局部律中的公平清单分布可能不同。这里没有对子段重叠时的有限联合字直接套用不重叠熵公式。
+
+更一般地，还能给出任何有限字母表的联合平稳零熵辅助过程的整条路径。它可与非公平过程并入 $V$，不影响分支熵率上界和下界。
+
+## 4　小窗自信息由随机局部公平权重决定
+
+令 $m=m_N\to\infty,\ m\le L$，记
+$$
+ W_m=w_{[i,i+m)},\qquad S_m=-\frac1m\lg P_m(W_m),
+$$
+其中 $P_m$ 是同一前缀的内部均匀抽样律。令 $\lambda_m$ 是从 $i$ 开始连续 $m$ 个位置的局部二元经验律，按双边移位记，边部的任意处理对固定柱集影响趋零。则任意联合分布极限 $(S,\lambda)$ 都满足
+$$
+ \boxed{\quad S=h_\lambda=\lambda(\mathcal F)=:q,\qquad
+             0\le q\le1,\quad\mathbb E q=r .\quad} \tag{6}
+$$
+而且几乎处处
+$$
+  \lambda=q\mathcal B+(1-q)\nu_\lambda,\qquad
+  h_{\nu_\lambda}=0\quad(q&lt;1),\qquad
+  \mathbb E[(1-q)\nu_\lambda]=(1-r)\nu .
+$$
+
+**证明。** 字数计数给 $\Pr(S_m&gt;1+y)\le2^{-my}$，$y&gt;0$。所以 $S_m$ 的任一固定阶矩一致可积，极限支撑于 $[0,1]$，且由 (A) 得 $\mathbb E S=r$。局部律平稳且重心为 $\mu$。
+
+先证几乎处处 $S\le H_b(\lambda)/b$，其中 $H_b$ 为 $b$ 位边际熵，$b$ 任意固定。否则可在 $b$ 位边际单纯形内选一凸开球和一个数 $z$，使事件「边际落入球且 $S&gt;z$」有正概率，而球闭包内 $H_b/b\le z-\delta$，$\delta&gt;0$。这是由连续性及可数基得到的。按弱收敛，对应有限样本事件 $A_N$ 的概率有固定正下界。在这个事件内
+$$
+ H_{A_N}(W_m)=m\mathbb E_{A_N}S_m-
+        D_2(P_{m\mid A_N}\Vert P_m)
+              \ge mz-O(1),
+$$
+因为相对熵至多 $\lg(1/\Pr(A_N))$。但对 $b$ 种分块起点作平均，用次可加性及熵凹性，得到
+$$
+ H_{A_N}(W_m)\le \frac mb H_b(\mathbb E_{A_N}\lambda_m)+o_b(m)
+            \le m(z-\delta)+o_b(m).
+$$
+确实每种分块只舍掉 $O(b)$ 位，平均所有完整块的边际与局部 $b$ 块分布的条件均值只差 $O(b/m)$。这给出矛盾。对所有 $b$ 同时取交，得到 $S\le h_\lambda$。
+
+由熵凹性及重心条件，$\mathbb E h_\lambda\le h_\mu=r$。既然 $\mathbb E S=r$，必有 $S=h_\lambda$。再将 $\lambda$ 限制到 $\mathcal F$ 及补集，前者归一化为公平律，后者按质量加权的重心为 $(1-r)\nu$。对后者用熵凹性，归一化剩余分量几乎必然零熵。于是 $h_\lambda=q$，证毕。
+
+同样，对任意固定数目互不相交的段，若各段长度 $m_j\to\infty$ 且 $B=\sum m_j\le L$，由 (A) 其联合自信息与各自自信息之和相差 $o_{\Pr}(B)$。证明是逐点对数似然比 $\lg(P_{\rm joint}/\prod_j P_j)$ 期望为 $o(B)$，负尾在 $-z$ 以下的概率至多 $2^{-z}$。沿 $m_j/B\to\theta_j$ 的子列，联合自信息除以 $B$ 的极限因此为 $\sum_j\theta_j q_j$，其中 $q_j$ 是各自局部律的公平权重。此式不要求各 $q_j$ 独立。
+
+## 5　从近确定到两极分化的全部方差
+
+下面只讨论假定存在的同一条取等前缀子列。所有长度选择均在均匀抽日期之前进行。
+
+**慢增窗口。** 对固定 $m$ 先令 $N\to\infty$，$W_m$ 的分布趋于 $\mu$ 的 $m$ 位边际，$S_m$ 的前两矩收敛，因为 $x(\lg x)^j$ 在零点有连续延拓。再令 $m\to\infty$，在 $\mu$ 中按公平分量抽字时
+$$
+       -\lg\mu[W_m]\le m-\lg r,\qquad
+       \mathbb E_{\mathcal B}[-\lg\mu[W_m]]\ge m,
+$$
+后式由相对熵非负。故在这部分归一化自信息趋于 1。在 $\nu$ 部分，期望至多 $H_\nu(W_m)-\lg(1-r)=o(m)$，归一化自信息趋于零。字数尾界也保证二阶矩收敛。由对角化可选确定的慢增长度 $s_N\to\infty,\ s_N=o(L)$，使 $S_{s_N}$ 趋于取一概率为 $r$ 的二点律，方差趋于 $r(1-r)$。
+
+**快增窗口。** 对固定整数 $j\ge2$，先取 $\lfloor L/j\rfloor$，原稿 (1) 的自信息结论给 $S_{\lfloor L/j\rfloor}\to r$ 依概率成立。字数尾界保证方差趋零。可取 $j=j_N\to\infty$ 充分慢使 $f_N=\lfloor L/j_N\rfloor\to\infty,\ f_N=o(L)$，且 $\operatorname{Var} S_{f_N}\to0$。前两种对角化可以同时进行，例如在第 $j$ 级固定 $s_N=j,\ f_N=\lfloor L/j\rfloor$，等两项误差都足够小且 $L\ge j^3$ 才过渡到下一级。
+
+**中间方差。** 在相同内部起点样本上，
+$$
+ (m+1) S_{m+1}=m S_m+Z_m,\qquad
+ Z_m=-\lg\Pr(w_{i+m}\mid W_m).
+$$
+条件到任意前缀后，$\Pr(Z_m&gt;z\mid W_m)\le2^{1-z}$，故 $\|Z_m\|_2$ 一致有界。$S_m$ 也有一致二阶矩界，于是
+$$
+ \|S_{m+1}-S_m\|_2\ll 1/m,\qquad
+ |\operatorname{Var}S_{m+1}-\operatorname{Var}S_m|\ll1/m .
+$$
+对任意 $0&lt;v&lt;r(1-r)$，取 $[s_N,f_N]$ 中方差首次降至 $v$ 以下的长度即可，完全不需要方差单调。所得长度发散且为 $o(L)$，方差趋于 $v$。端点由前两种窗口给出。结合 (6)，这些长度下的每个局部律极限中公平权重的方差恰为所选的 $v$。
+
+还有一个日值含义。长度 $m$ 的真实对数增量除以 $m$ 等于 $\alpha\lambda_m[1]-1+O((\lg m)/m)$，因为互异正整数倒数和至多 $O(\lg m)$。所以在慢增窗口的任一联合极限中，至少 $r$ 的质量具有固定的负斜率 $\alpha/2-1$。这与固定比例的对数窗上斜率趋于零相容。在边界 $r=2(1-p)$ 处，还必有 $\nu=\delta_{\mathbf1}$，每个小窗极限中的该斜率都等于 $\alpha(r-q)/2$，故斜率方差也能取得 $[0,\alpha^2 r(1-r)/4]$ 中的每个值。
+
+## 6　进位结论能缩到的尺度
+
+原稿 (10)–(11) 的误差可在固定有限个缺段、$cL\le m\le L/2$ 的范围内取共同上界 $\epsilon_N L$，其中 $c&gt;0$ 固定，$\epsilon_N\to0$。否则选出违反一致性的参数列，再抽子列令所有长度比收敛，原稿的任意预设段证明即给矛盾。对各进制的单独余数也纳入此上界。于是当 $u,\alpha v$ 各自均远大于 $\epsilon_N L$ 时，哪怕它们是 $o(L)$，按原稿 §3.3 的进位和条件块证明仍能逐个进制得到陪集均匀结论。可将另一进制的全部低位一起作为上下文，因任一对变量在两进制间的互信息由 (11) 至多为 $O(\epsilon_N L)$。这给出可随样本列选择的一类小尺度，没有给出有效通用的最短位数。
+
+单个未来二进剩余有更直接的界。若 $u\le n=L-m$，则 $D\bmod2^u$ 与未来 $u$ 日字在已知中段奇重 $k$ 后互相确定，熵差至多 $H(k)\le\lg(m+1)$。故当 $u/\lg L\to\infty$ 时，由 (A) 得 $H(D\bmod2^u)=ru+o(u)$。这一步只处理单个剩余，不能据此把全部混合进位结论下推到同一尺度。
+
+以上结论均是取等条件下的必要结构。相对独立无法反推公平标签独立，方差过渡也没有构造真实逃逸或排除全部取等情形。</p>
+<h2>Limitations</h2><p class="plain">仅真日期取等或近取等的必要结构，公平标签本身未证独立；无有效首次适用前缀。无穷子列量词及小尺度误差必须按正文各项分别使用，未构造真逃逸或排除全部取等。混合进位的逐块结论原以 o(L) 计误差，固定正比例二进/三进位长时可用；推广到较短位段时必须分别有误差 o(u) 与 o(αv)，即每段位长远大于一致误差 ε_N L，不能仅凭 o(L) 推出逐块取等。单一未来二进余数的 u/ lg L→∞ 是另一个较强但单项结论。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · integer-compatibility</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-equality-fair-binary-component-top-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-equality-fair-binary-component-top-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-segmented-entropy-and-mixed-radix-carries/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-segmented-entropy-and-mixed-radix-carries/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:09:43Z">2026-12-28T03:09:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>5f868c7ddeef7a14c16416a35533b2f1737813c4db549613a2c521890998ca67</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-End Integer Counts and the Proposed Modulo-Six Entropy Bound 0.4004 · Esythium</title>
+<meta name="description" content="Current 纸面加强给出 h(g mod6)&gt;.4004；保留未来完整奇偶位，中段前缀支付漂移，两端真值差分别有强 3 及 2 因子，消去独立漂移与短截补位费用。新结论尚待完成复核。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point4004-two-end-counts/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Two-End Integer Counts and the Proposed Modulo-Six Entropy Bound 0.4004</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T03:09:43Z">2026-12-28T03:09:43Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">纸面加强给出 h(g mod6)&gt;.4004；保留未来完整奇偶位，中段前缀支付漂移，两端真值差分别有强 3 及 2 因子，消去独立漂移与短截补位费用。新结论尚待完成复核。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷 Collatz 逃逸，沿同一前缀子列 max_{j≤N}x_j≤N^{2+o(1)}，奇日间隔模6过程经验极限存在。所有熵按每奇输入日计，固定自然重置前置或后置读数继承间隔熵率恒等式。中间段重数依赖 Schlickewei 子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain">本阶段 .4004 是新增纸面加强，尚在复核；已有 .394 版本已复核通过。以下对旧低熵前提 .395 的排除须以 .4004 新主证明核查通过为条件。
+
+# 模 6 间隔熵率的独审与两端真值计数
+
+沿用中间窗反审稿的快捷正整数逃逸和前缀取样。假设一列 $N\to\infty$ 满足 $\max_{j\le N}x_j\le N^{2+o(1)}$，并且奇日间隔模 6 的经验过程沿该列有极限。本文独立核对了该稿的 $.394$ 证明，另得到严格下界
+$$
+                         \boxed{h(g\bmod6)&gt;.4004.}                \tag{1}
+$$
+所有对数、熵以 2 为底，熵率按每个奇输入日计。由固定自然重置的读数恒等式及前置和后置版本，在相应假设下，每个固定自然重置的真实模 9 读数也满足 (1)。只有读数极限时沿原子列再取联合极限。特别是回撤稿 §1.1中以该读数熵率 $\le .395$ 为前提的二次高度分支已被排除。本结论没有排除逃逸。
+
+主要改动是保留未来段的全部奇偶位，向过去一侧补给足以支付漂移的中段前缀。在相同过去和未来下，真实起点之差带有大的 3 因子，真实终点之差带有大的 2 因子。给定少量前缀后，仿射常数之差也带有可用的 2 因子。分片稿 §2和顶层稿 §3中分片的三处权重消去，在这里取一个待定连续段就足够。子空间定理只需二维形式。我们消去了独立的 $\mathbb E G$ 和短截补位两项，仍须为给出的前缀支付其真实熵。
+
+## 1　原 $.394$ 版本的核验
+
+取 $\alpha=\lg3,\ S=\alpha-1$，奇输入日的真值为 $X_i$，间隔 $g_i$ 满足 $2^{g_i}X_{i+1}=3X_i+1$。取最小正整数 $k$ 使 $3^{2k}&gt;\max(N^2,\max_{j\le N}x_j)$，置 $s=\lceil\alpha k\rceil$。均匀抽取剔除两端各 $4k$ 个奇日后的起点 $i$，记 $H_0$ 为其熵，$W^-,W,W&#x27;$ 为从 $i-k,i,i+k$ 开始的三个 $k$ 间隔字。记 $H=H(W)$。对 $W$ 记 $m_j=\sum_{r=1}^jg_r$，按字内位置编号，$m=m_k$，$G=\max_j(m_j-\alpha j)$，$J$ 为首个最大点。对 $W&#x27;$ 用相应的撇号。
+
+* 真轨各日互异，倒数和为 $O(\lg N)$，所以奇日数为 $N/\alpha+O(\lg N)$，$H_0=s+o(s)$。每个间隔为 $O(\lg N)$，含末个跨界间隔。每个 $k$ 字总天数为 $O(s)$，因 $2^m X_{i+k}\le4^k X_i$。这些字的平均总天数为 $\alpha k+o(s)$，平移 $O(k)$ 个奇日只改变 $O(k/N)$ 质量。每个经验律支撑至多 $N$ 点，平移前后熵差 $o(1)$。$H(W,W&#x27;)=H_0$ 来自两段确定末值模 $3^{2k}$ 及真末值的上界。写 $g=1+B+6C$，$0\le B&lt;6$，由固定长度分块、次可加性再取块长极限，有 $H(B^k)\le hk+o(s)$，$h=h(g\bmod6)$。没有假设间隔极限保持无界变量的平均值。
+* 原稿的 $b_0&lt;3^k$ 论证成立。对负整数 $a-2^m$ 用相同的快捷迭代，奇偶前缀相同且保持负性。原 §1 的重数证明中 $J_0\ge s-\sqrt{s}$ 用计数，其余情形在固定任意 $\delta&gt;0$ 后用两维子空间定理，约去公因子不增加三处乘积。原 §3 停在第 $k$ 个后续奇位或位宽上限，包含触发停止的位，停止可由过去决定。短段由 $3^k X_{i+k}&lt;2^{m&#x27;}3^{2k}$ 恢复普通商。给出 $J&#x27;$ 的熵和补给长度的熵都是 $O(\lg s)$。
+* 由原 (9) 有 $P-I\ge H_0-R-H-o(s)$ 及 $I\le2H-H_0+o(s)$。代入 $P\le5.25 I-1.75 T+\mathbb E\Psi$ 给 $7H_0\le11.25H+\mathbb E\Psi+R+o(s)$。再加 $.125(H+H(D_*)-H_0)$ 作松弛，得到原 (10) 的系数。比较概率可依上下文选择。给出最大点和切口后对每个 $C$ 的条件律单独估熵，没有要求各段独立。原 (12) 用的是 $t=.575&lt;1$ 以及 $\mathbb E(s-m&#x27;)_+=\mathbb E(m&#x27;-s)_++o(s)$。跨界的单个间隔没有被直接丢弃，其读到和未读到的两段长度分别乘以非正的系数，另付 $O(\lg s)$ 条件熵，方向正确。
+* 复跑 rt373-verify.py，阈值 $6.7618578176382$，两个已读上界约 $6.7596402279270,6.7597621785585$，未读上界约 $6.3854956414303,6.7600854698183$。按有理区间均小于 $6.761$。比较概率的四次方分母用四次幂清除后得到次数 84 的多项式，Bernstein 分割覆盖含端点的全区间。三批有限检查保留 289、2608、24190 个起点。有限计算验证的是指定恒等式和数值，不替代渐近证明。
+
+## 2　只给过去、未来和中段的短前缀
+
+定义
+$$
+ q=\max\{j:m_j\le G\},\qquad V(W)=(g_1,\ldots,g_q).
+$$
+允许空字。若 $J&gt;0$ 则 $m_J=G+\alpha J&gt;G$，所以 $q&lt;J$。若 $J=0$ 则 $q=0$。又 $m-G=m-m_J+\alpha J\ge k$，所以总有 $q&lt;k$。
+
+**恢复引理。**
+$$
+                    H(i\mid W^-,W&#x27;,m)\le H(V(W))+o(s).             \tag{2}
+$$
+
+固定 $0&lt;\epsilon&lt;1/(3\alpha)$。给出 $V(W)$ 和下一间隔 $g_{q+1}$、整数 $\lceil G\rceil$，再补至多 $\lceil\epsilon s\rceil$ 个快捷奇偶位，便知道从 $X_i$ 起的前 $b=\lceil G\rceil+\lceil\epsilon s\rceil$ 个奇偶位。因为 $m_{q+1}&gt;G$，且充分大时 $b\le m$，截口在一个极长零串中也成立。除 $V$ 外，费用至多 $\epsilon s+O(\lg s)$。
+
+比较所有这些信息相同且 $W^-,W&#x27;,m$ 相同的两个不同日期。令
+$$
+ F=\sum_{j=0}^{k-1}2^{m_j}3^{k-1-j},\qquad
+ P=3^k\Delta X_i,\qquad Q=2^m\Delta X_{i+k}.
+$$
+有
+$$
+ Q-P=\Delta F,\qquad 3^{2k}\mid P,\qquad
+ 2^{m+m&#x27;}\mid Q,\qquad 2^b\mid\Delta F .                           \tag{3}
+$$
+过去字使 $X_i$ 固定模 $3^k$，未来字使 $X_{i+k}$ 固定模 $2^{m&#x27;}$。中段奇数步总数固定，前 $b$ 位共同，所以相应仿射常数模 $2^b$ 相同。真值互异使 $P,Q$ 均非零。若 $\Delta F=0$，则逐次取二进赋值并去首项，结合总长 $m$ 即知 $W$ 相同，与 $(W,W&#x27;)$ 恢复日期冲突。
+
+两段的正截距和终值上界给
+$$
+           3^{2k}X_i&lt;2^{m+m&#x27;}X_{i+2k}&lt;2^{m+m&#x27;}3^{2k}.
+$$
+故 $|\Delta X_i|&lt;2^{m+m&#x27;}$，同时 $|\Delta F|\le k\,3^k 2^{\lceil G\rceil}$。无穷处取 $P,Q-P$，2 处取 $Q,Q-P$，3 处取 $P,Q$。每处两型无关，三处乘积小于
+$$
+ 3^k 2^{m+m&#x27;}\cdot k3^k 2^{\lceil G\rceil}
+       \cdot 2^{-m-m&#x27;-b}3^{-2k}
+ \le k2^{-\epsilon s}.                                             \tag{4}
+$$
+向量高度至多 $2^{O(s)}$。除公因子 $d$ 后乘积除以 $(d|d|_2|d|_3)^2\ge1$，高度不增。由原稿 §1 所引的子空间定理，充分大时只余固定有限条有理直线。对任一条 $uP=vQ$，取非零固定整数 $u,v$。由 (3) 得 $2^{m+m&#x27;}3^k\mid u\Delta X_i$，这和 $0&lt;|\Delta X_i|&lt;2^{m+m&#x27;}$ 矛盾。这里无需假定 $G&lt;s$ 或两真值之比趋于 1。由此共同信息唯一恢复日期，令 $\epsilon\downarrow0$ 得 (2)。
+
+这一引理在两个方面节省了费用。其一，用 $W^-$ 作条件可直接使用真实的 3 幂整除。其二，$X_i&lt;2^{m+m&#x27;}$ 抵消了未来实际长度，因而连 $m&#x27;$ 偏短时也不用补位。
+
+## 3　按未来真实长度作逐位比较
+
+用 $2^m X_{i+k}=3^kX_i+F$。令 $a=X_i\bmod2^m,\ b_0=(3^ka+F)/2^m$，则 $X_i=a+2^mz_0,\ X_{i+k}=b_0+3^kz_0,\ 0\le z_0&lt;3^k$。$a,b_0$ 都由 $W$ 决定。令 **$l=m&#x27;+1$**，各同余代表均取最小非负值，置
+$$
+ \begin{array}{lll}
+ u=2^{-m}a\bmod3^k,&amp; v=3^{-k}b_0\bmod2^l,&amp; Z=(u-v)\bmod 2^l,\\
+ A=2^{-m}X_i\bmod3^k,&amp;D=3^{-k}X_{i+k}\bmod2^l,&amp;Y=(D+Z)\bmod2^l .
+ \end{array}
+$$
+有 $Y=(A+e3^k)\bmod2^l$，$e\in\{0,1\}$，因为 $u+z_0&lt;2\cdot3^k$。令 $\mathcal C=(m,m&#x27;,J&#x27;,q&#x27;)$，其熵 $O(\lg s)$。给出 $\mathcal C$ 时，$Y$ 由 $W^-$ 和一位进位确定，$Z$ 由 $W$ 确定，$D$ 与 $W&#x27;$ 互相确定。末项来自乘奇单位及奇偶前缀树双射，所读位置从第 0 位经最后一个后续奇位。因而
+$$
+ \begin{aligned}
+ H(D\mid Y,\mathcal C)
+ &amp;\ge H(D\mid W^-,e,\mathcal C)\\
+ &amp;\ge H_0-H-H(V(W))-o(s),\\
+ H(Y\mid\mathcal C)&amp;\le H+o(s),\qquad H(D\mid W,\mathcal C)\ge H_0-H-o(s).
+ \end{aligned}                                                       \tag{5}
+$$
+第二行用 (2) 与 $H(i\mid W^-,e,\mathcal C)\ge H_0-H-o(s)$。第一行只要求 $Y$ 能由过去和进位得到，无须从较短的 $Y$ 反求过去。
+
+给定 $\mathcal C$ 后位宽为定值。统一补专用符号到确定性上界，按 $\mathcal F_j=(\mathcal C,D_{&lt;j},Z_{&lt;j})$ 读位。记 $P,T,I$ 分别为 $H(Z_j\mid\mathcal F_j)$、$H(D_j\mid\mathcal F_j,Z_j)$ 和 $I(Y_j;Z_j\mid\mathcal F_j)$ 对位号的和。因进位已知，有
+$$
+ P+T=H(D,Z\mid\mathcal C),\quad I+T\le H(Y\mid\mathcal C),\quad
+ T\ge H(D\mid W,\mathcal C).
+$$
+给定 $D$ 时 $Y,Z$ 互换，故
+$$
+ P-I\ge H(D\mid Y,\mathcal C),\qquad I\le 2H-H_0+o(s).              \tag{6}
+$$
+
+将未来的每个间隔 $r$ 分为下列三类，用相应一行比较概率。
+$$
+ \begin{array}{c|ccc}
+ \text{类}&amp;+&amp;-&amp;*\\ \hline
+ \text{范围}&amp;q&#x27;&lt;r\le J&#x27;&amp;J&#x27;&lt;r\le k&amp;1\le r\le q&#x27;
+ \end{array}
+$$
+每类按已过零数模 6 的值 $a$ 取下一快捷奇位的比较概率 $\pi_{\sigma,a}$，其值见 §5。转到 $D_j$ 时按已知低位作必要翻转为 $\beta$。当前的间隔号和已过零数都由 $D$ 前缀确定，$J&#x27;,q&#x27;$ 已在 $\mathcal C$ 中。不要求 $\pi_{\sigma,a}$ 来自给定这些信息的参考条件律。
+
+取原稿 (6) 的 $a_1=4,b_1=1$。具体地，给定有效位上下文，令 $p=\Pr(Z_j=1)$，$u_b=\Pr(D_j=1\mid Z_j=b)$，$x=\Pr(D_j\mathbin{\mathrm{xor}} Z_j=1)$。记该上下文中的互信息为 $i_j$，且令 $k_j=(1-p)D_2(u_0\Vert\beta)+pD_2(u_1\Vert\beta)$。取
+$$
+ A_\beta(x)=\beta^{1/5}x^{4/5}+(1-\beta)^{1/5}(1-x)^{4/5}.
+$$
+对 $b=0,1$ 分别取 $x_b=x,1-x$，由 $4D_2(u_b\Vert x_b)+D_2(u_b\Vert\beta)\ge-5\lg A_\beta(x_b)$ 和权重 $1-p,p$ 的相对熵非负可知
+$$
+ h_2(p)\le 4i_j+k_j+\lg c_{\sigma,a}
+ \quad\text{若}\quad
+ \sup_{0\le x\le1}\big(A_\beta(x)^5+A_\beta(1-x)^5\big)\le c_{\sigma,a}.
+$$
+第 0 位另用 $h_2(p)=i_0$。对第 1 至 $m&#x27;$ 位，真实快捷位 $w$ 的费用为
+$$
+ \psi_{\sigma,a}(w)=\lg c_{\sigma,a}
+       -\lg\!\left(\pi_{\sigma,a}^{\,w}(1-\pi_{\sigma,a})^{1-w}\right).
+$$
+对 $W&#x27;$ 将费用相加得 $\Psi(W&#x27;)$。交叉熵同时翻转比较概率和实际位，费用不变。逐位平均即得 $P\le 4I-T+\mathbb E\Psi(W&#x27;)$。代入 (5)–(6) 后为
+$$
+                  5H_0\le8H+\mathbb E\Psi(W)+H(V(W))+o(s).         \tag{7}
+$$
+这里最后一步只对总费用利用 $W&#x27;$ 和 $W$ 的平移，因全字费用一致为 $O(s)$。
+
+## 4　把前缀熵和逐位费用放在一起
+
+以下全用 $W$ 的位置和标记。给出 $\mathcal U=(J,q)$，代价 $O(\lg s)$。条件于 $\mathcal U=u$，记 $H_u(B_r)$ 和 $H_u(C_r\mid B_r)$ 为第 $r$ 个间隔的对应熵。按次可加性，
+$$
+ 8H+H(V(W))\le 8hk+
+ \mathbb E\sum_{r=1}^k\left[
+ (8+\mathbf1_{r\le q})H_{\mathcal U}(C_r\mid B_r)
+             +\mathbf1_{r\le q}H_{\mathcal U}(B_r)\right]+o(s).       \tag{8}
+$$
+对于 $H$ 先给 $B^k$ 和 $\mathcal U$，再把每个 $C_r$ 的条件缩减到 $B_r,\mathcal U$。对于 $V$ 则给 $\mathcal U$ 后只加前 $q$ 个位置的联合熵。两处均可用同一组单位置条件分布。
+
+取
+$$
+ v_+=-5.812797,\quad v_- =v_*=-6.585233,\quad d=v_+-v_-=.772436.
+$$
+有逐字恒等式
+$$
+ \sum_r \left[v_{\sigma_r}(g_r-\alpha)-d\alpha\mathbf1_{r\le q}\right]
+       =v_-(m-\alpha k)+d(G-m_q).                                 \tag{9}
+$$
+因 $m_q\le G$，右边平均至少为 $-o(s)$。故在 (7) 的右端添加左边的平均仍是有效上界。选择给出的是**在漂移长度以内读完**的间隔，跨界的一个额外间隔只付其整数字符 $O(\lg s)$ 位，故没有把 $m_q$ 无理由替换为 $G$。
+
+每类定义
+$$
+ L_\sigma=\sum_{a=0}^5\psi_{\sigma,a}(0),\qquad
+ E_{\sigma,B}=\sum_{a&lt;B}\psi_{\sigma,a}(0)+\psi_{\sigma,B}(1).
+$$
+每个完整间隔的费用恰为 $E_{\sigma,B}+L_\sigma C$。令 $r_\sigma=8+\mathbf1_{\sigma=*}$，定义
+$$
+ A_\sigma=
+ \begin{cases}
+  \max_B(E_{\sigma,B}+v_\sigma B),&amp;\sigma=+,-,\\
+  \lg\sum_B2^{E_{\sigma,B}+v_\sigma B},&amp;\sigma=*.
+ \end{cases}
+$$
+各行 $L_\sigma+6v_\sigma&lt;0$。将 (8)、(9) 和逐位费用相加，对给定 $B_r$ 的 $C_r$ 用几何律的相对熵非负。对 $*$ 类再对 $B_r$ 用正比于 $2^{E_{\sigma,B}+v_\sigma B}$ 的六点律，其余两类直接取最大值。则每个间隔在 $8hk$ 之外的期望费用上界为
+$$
+ M_\sigma=-Sv_\sigma+A_\sigma
+ -r_\sigma\lg\left(1-2^{(L_\sigma+6v_\sigma)/r_\sigma}\right)
+ -d\alpha \mathbf1_{\sigma=*}.
+$$
+除以 $k$ 并取极限，得
+$$
+                    5\alpha\le 8h+\max_\sigma M_\sigma.              \tag{10}
+$$
+三行均给 $(5\alpha-M_\sigma)/8&gt;.4004$，证得 (1)。若高度指数改成固定 $\nu\ge1$，以 $N^\nu$ 替换 $k$ 定义里的 $N^2$，则同理有 $10\alpha/\nu\le 8h+\max_\sigma M_\sigma$。所有精度与子空间定理的参数均在前缀极限前固定，未给出可计算的首次适用高度。
+
+## 5　有理复算
+
+将下面的代码接在 rt373-verify.py 文件开头至 $S=al-1$ 的定义段后运行。每行给 $v_\sigma$、从 $a=0$ 到 5 的六个 $\pi_{\sigma,a}$ 和六个 $c_{\sigma,a}$，顺序为 $+,-,*$。本次 $m_0=5,j_0=4,n_1=5$，故原稿 §5 的多项式次数为 20，幂次 $e=1$。这一步核验全部二元参数区间，之后的对数、指数均以有理数向外包围。程序仅在显示结果时转浮点。
+```python
+data=[
+ (&#x27;-5.812797&#x27;,&#x27;.948726805 .637902222 .033322656 .000613641 .0000413757 .00000395362&#x27;,
+  &#x27;1.120695 1.937893 1.063256 1.000651 1.000042 1.000004&#x27;),
+ (&#x27;-6.585233&#x27;,&#x27;.963975093 .554689927 .013218431 .000139531 .0000105896 .00000028201&#x27;,
+  &#x27;1.070719 1.990400 1.018932 1.000143 1.000011 1.000001&#x27;),
+ (&#x27;-6.585233&#x27;,&#x27;.929064831 .757683213 .152468575 .021422383 .002635825 .000349782&#x27;,
+  &#x27;1.209546 1.770419 1.547108 1.034751 1.003023 1.000365&#x27;)]
+for a,(v,ps,cs) in enumerate(data):
+    v=F(v)
+    ends=[]
+    L=I(0)
+    for j,(p,c) in enumerate(zip(map(F,ps.split()),map(F,cs.split()))):
+        chi=cert(p,c,5,4,5)
+        ends.append(L+chi-lg(p)+v*j)
+        L+=chi-lg(1-p)
+    assert (L+6*v).h&lt;0
+    r=8 if a&lt;2 else 9
+    C=I(max(x.l for x in ends),max(x.h for x in ends)) if a&lt;2 else lg(sum(ex(x) for x in ends))
+    M=-S*v+C-r*lg(1-ex((L+6*v)/r))-(0 if a&lt;2 else F(&#x27;.772436&#x27;)*al)
+    H=(5*al-M)/8
+    print(float(L.h),float(C.h),float(M.h),float(H.l))
+    assert H.l&gt;F(&#x27;.4004&#x27;)
+```
+
+|类|$L_\sigma$|$A_\sigma$|$M_\sigma$|$(5\alpha-M_\sigma)/8$|
+|---|---:|---:|---:|---:|
+|$+$|7.009421654|.240330826|4.721610887|.400400202|
+|$-$|7.100313333|.151514653|4.721612282|.400400028|
+|$*$|7.918899530|.901133790|4.721611071|.400400179|
+
+表中是展示近似，最窄一行距门槛约 $2.78\cdot10^{-8}$，由最后一条有理断言完成严格比较。该证书不检验子空间定理及各熵不等式，未作常数最优性判断。</p>
+<h2>Limitations</h2><p class="plain">结论只排除二次高度与所列低熵并存；没有有效首次适用前缀，也未排除逃逸。旧 .378 及 .394 是相继阶段性界限。本阶段 .4004 是新增纸面加强，尚在复核；已有 .394 版本已复核通过。以下对旧低熵前提 .395 的排除须以 .4004 新主证明核查通过为条件。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · integer-compatibility</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-common-gap-length-entropy-budget/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-equality-fair-binary-component-top-height/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-equality-fair-binary-component-top-height/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-escape-entropy-rotation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-fixed-reset-mod9-entropy-above-point378/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-graded-residue-entropy-and-prefix-growth-106934/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point394/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mod6-entropy-above-point394/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reciprocal-average-two-sided-drawdowns/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reciprocal-average-two-sided-drawdowns/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T03:09:43Z">2026-12-28T03:09:43Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3e5fc0047b416a76ffb53b1470916b5819a8a23a5dea8a62a9029e3c089df13f</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
