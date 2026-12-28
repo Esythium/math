@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correcting Outliers, Missing Points and Multiplicities in Zeta Tables · Esythium</title>
+<meta name="description" content="Current 仅从允许固定正比例未配支撑、任意替换、重数错报及其余坐标小误差的真实低高 ζ 根表恢复全部 2 至 2X 的素性标签。新增按实际错误预算缩短首段的方案，k≤cT log log X 时有多项式时间实现。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Correcting Outliers, Missing Points and Multiplicities in Zeta Tables</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:19:00Z">2026-12-28T08:19:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">仅从允许固定正比例未配支撑、任意替换、重数错报及其余坐标小误差的真实低高 ζ 根表恢复全部 2 至 2X 的素性标签。新增按实际错误预算缩短首段的方案，k≤cT log log X 时有多项式时间实现。</p>
+<h2>Assumptions</h2><p class="plain">真表为计重复低根，T 在 C√(X/log X) 至 X 范围，存在部分匹配与给定误差预算、未配支撑上限和总副本数上限；量化输入的多项式复杂度另有正文条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 真实 ζ 表的纠错。允许正比例坐标缺失、替换和重数错误
+
+逐整数稿以完整的计重根表为输入。若漏掉一枚根，它在不同时间上的误差很大，却始终是一项指数函数。本文利用这种相关性。对早期标签，把显式公式的平移样本写成矩阵，在错误读数中容许一块未知的低秩矩阵。对后期标签，从已经译出的前缀中提取错误的时间序列，再向前预测。两个步骤都不需要分离相近零点，也不必判明哪些根错了。
+
+## 1　模型和结论
+
+取充分大的 $X$，$L=\log X$，对数均为自然对数，$z_\rho=(\rho-1/2)/i$。真表为 $\zeta$ 的非平凡根坐标 $z_\rho$，$|\Re z_\rho|\le T$，计重。输入为一份复数多重表。先删去 $|\Re z|&gt;T+1$ 或 $|\Im z|&gt;1$ 的数据。这不伤及下述正确匹配。误差模型为
+
+* 存在真表与输入表的一个部分匹配，每对距离至多 $\eta$。
+* 未匹配真点和未匹配输入点分别合并同坐标副本后，两个支撑大小之和至多 $k$。普通的一枚替换至多占两个名额，漏掉一枚至多占一个。允许重数错报，错报量无需有单位上界。约定输入表的总重数为 $O(TL)$，只为限制输入长度和数值范围。
+
+匹配、坏点支撑和重数差均不提供给算法。表中可有任意相关的扰动，无需保留对称性。$k$ 是事先给的上界。
+
+**定理。** 有绝对常数 $C_0,C_1,c&gt;0$，在
+$$
+ C_0\sqrt{X/L}\le T\le X,\qquad
+ 0\le k\le cTL,\qquad
+ \eta\le \exp[-C_1(L+X/T+k)]                              \tag{1}
+$$
+下，存在确定性有限解码器，仅由这张表恢复所有 $2\le n\le2X$ 的准确素数指示。因而整块的每个偶数及任何后选子区间上的真实有序素数对均可无误差列出。没有用任意偶数均可表示的前提，也不由此证明该命题。
+
+定理适用于真实复零点，无需临界线假设。若假设所有真点在临界线上，则只给出计重实高度即可。若无此假设，只给高度的适用范围见 §6。
+
+由通常的双侧计重零点数 $\asymp T\log T$，允许的 $k$ 是真表长度的一个固定正比例。最短高度端，坐标数和每坐标所需位数均可取 $O(\sqrt{X\log X})$，总输入 $O(X\log X)$ 位。较高 $T$ 时，若坏点多，(1) 会比完整表多要求 $O(k)$ 位。未证明这项精度最优。这里约定误差包含存储舍入。对固定正比例的坏点，首段的有限搜索可能很贵。§7 证明当 $k\le c_5T\log\log X$ 时可在 $X$ 的多项式时间内完成，而 $k\le c_4T$ 时无需首段。算法不调用已知素数表、不验素、不逐个试除，也不重算零点。它会检验一份候选标签表内的两两乘积等式，故解码器确实使用了素数标签的结构。
+
+## 2　通用的平移观测
+
+对光滑紧支测试 $F$，令 $\widehat F(z)=\int F(t)e^{izt}\,dt$，并置
+$$
+ \begin{aligned}
+ B(F)&amp;=\sum_{j\ge2}\frac{\Lambda(j)}{\sqrt j}
+                      \left(F(\log j)+F(-\log j)\right),\\
+ M(F)&amp;=\int F(t)(e^{t/2}+e^{-t/2})\,dt-(\log\pi)F(0)\\
+ &amp;\quad+\frac1{2\pi}\int_{\mathbb R}\widehat F(u)
+                 \Re\psi(1/4+iu/2)\,du,\qquad \psi=\Gamma&#x27;/\Gamma .
+ \end{aligned}
+$$
+据 Guinand–Weil 公式，Lemma 4，
+$$
+             B(F)=M(F)-\sum_\rho \widehat F(z_\rho).
+$$
+可将该引理对实轴实值的整函数按实部和虚部分解作复线性延拓。也可以只用偶部，因为真表在 $z\mapsto-z$ 下成对。观测表无须对称，以下始终保留复读数。小标签的平移窗会跨过零时刻，所以这里使用了完整的 Gamma 项。
+
+令 $F_u(t)=G(t-u)$，用输入表构造
+$\widetilde B(F_u)=M(F_u)-\sum_{\widetilde z}\widehat F_u(\widetilde z)$。
+对同一个 $G$ 和任意多次平移，
+$$
+ \widetilde B(F_u)-B(F_u)=
+       \sum_{\nu=1}^{k&#x27;} b_\nu \widehat G(z_\nu)e^{iz_\nu u}
+                    +e_G(u),\qquad k&#x27;\le k.                     \tag{2}
+$$
+这里 $b_\nu$ 是漏掉和多列出的整数重数差，$|\Im z_\nu|\le1$。$e_G$ 只含匹配小位移与真表在高度 $T$ 外的尾。特别地，取 $u=u_0+(i-j)/T$ 时，(2) 的显式和是至多 $k$ 个秩一矩阵之和。
+
+固定一个满足 $0\le\theta\le1$ 的实偶截断 $\theta$，在 $[-1/2,1/2]$ 恒为 1，在 $[-1,1]$ 外为零，取 $C^3$ 分段多项式也可。我们使用
+$$
+ G(y)=\theta(y/w)e^{-Ty^2/w}\int_{-T/4}^{T/4}e^{i\lambda y}\,d\mu(\lambda),
+           \qquad \|\mu\|_{\rm TV}\le e^A .
+$$
+
+对于 $w\asymp L,\ |u|\le2L$，真零点的单位带计重上界及逐整数稿 §§3–4给
+$$
+            |e_G(u)|\le X^C e^A(\eta+e^{-c_2 TL}).              \tag{3}
+$$
+所有这里及下文的绝对常数允许依赖已固定的窗宽比例。确实，完整高斯的变换是 $\sqrt{\pi w/T}\exp(-wz^2/(4T))$。截掉的部分及两阶导数乘 $e^{|y|}$ 的积分至多 $X^C e^{-cTw}$。在 $|\Re z|&gt;T$ 将带宽 $T/4$ 的测度移入，先取 Gaussian 的指数尾，再用分部积分的平方衰减控制截断余尾。单位带计数求和后即为 (3) 的尾项。匹配段的导数直接由 $\int |t F_u(t)|e^{|t|}\,dt\ll X^Ce^A$ 控制，所有坐标数仍是 $X$ 的固定幂。后面只需要很粗的多项式前因子。
+
+## 3　小标签的候选和低秩判据
+
+取
+$$
+ \delta=1/1000,\quad D=\delta L,\quad Y=\lfloor X^{3\delta}\rfloor,\quad
+ N=\lfloor TD\rfloor,\qquad q=100 .
+$$
+此处的 $N$ 为矩阵边长。小标签指 $2\le n\le X^\delta$。取
+$$
+ G(y)=\theta(y/D)e^{-Ty^2/D}\operatorname{sinc}^{2q}(Ty/(16q)),
+       \qquad\operatorname{sinc}(x)=\sin(x)/x .
+$$
+它符合 §2，取 $w=D,A=0$，因为各 sinc 对应区间均匀概率。取整数 $0\le i,j&lt;N$ 和
+$$
+                    u_{ij}=\log n+(i-j)/T .
+$$
+$|u_{ij}|\le2D$，故只用到 $Y$ 以内的算术量。随 $n$ 另外起一张矩阵，谱坐标始终复用同一张表。
+
+枚举 $S\subset\{2,\ldots,Y\}$，只要求它满足乘法 Sidon 条件
+$$
+      a b=c d,\quad a,b,c,d\in S
+          \quad\Longrightarrow\quad \{a,b\}=\{c,d\}
+              \text{（计重）}.                                  \tag{4}
+$$
+真素数集合必在其中。不要求候选中任意两数互素。令
+$$
+ B_S(F)=\sum_{a\in S,\ m\ge1,\ a^m\le Y}
+       \frac{\log a}{a^{m/2}}\left(F(m\log a)+F(-m\log a)\right).
+$$
+候选内部即便有幂次重合，也按和计。对每个小标签 $n$，将矩阵
+$$
+                   (\widetilde B(F_{u_{ij}})-B_S(F_{u_{ij}}))_{ij}
+$$
+按每个复数元素绝对误差至多 $X^{-20}$ 制成有理矩阵。若每张矩阵都至多有 $k$ 个奇异值大于 $X^{-5}$，则接受这份 $S$。此比较可用有理 Hermitian 矩阵减 $X^{-10}I$ 后的正惯性指数执行。由 (2)、(3)，取 (1) 的常数充分大，真集合一定通过。
+
+
+若有两个通过的集合 $S,S&#x27;$ 在小标签中不同，取最小差异 $n$。奇异值截断及数值误差给出
+$$
+          \mathcal M=((B_S-B_{S&#x27;})(F_{u_{ij}}))_{ij}
+$$
+与一个秩至多 $2k$ 的矩阵算子范数距离至多 $3X^{-5}$。下面排除这个可能。
+
+## 4　小标签差异必有正比例大奇异值
+
+### 4.1　中心及截断
+
+先删去两者中共同的底，余下的底均不小于 $n$。记 $c_r$ 为两边在 $r$ 处的系数之差，已包含 $r^{-1/2}$。有
+$$
+       d=|c_n|^2=(\log n)^2/n\gg X^{-\delta},
+       \qquad |c_r|\ll L^2 .
+$$
+后一个粗界来自每种幂次在每侧至多一个底。对每个 $r$，将两侧系数逐份抵消至一侧清空，保留各剩余分量所属的底和幂次。每份剩余量的绝对值既不超过原来一份的绝对值，也不超过 $|c_r|$。
+
+每个 $c_r\ne0$ 对应两个标签 $\alpha=(r,\sigma)$，$\sigma=\pm1$。记
+$$
+     c_\alpha=c_r,\qquad
+     x_\alpha=T(\sigma\log r-\log n),\qquad
+     t_\alpha=\lfloor x_\alpha+1/2\rfloor .
+$$
+于是 $\mathcal M_{ij}=\sum_\alpha c_\alpha G((x_\alpha-i+j)/T)$。令 $R=\lfloor T^{1/10}\rfloor$。不同中心相距 $\gg T/Y\gg R$。对四个同号中心，若
+$$
+     |x_\alpha-x_\beta+x_\gamma-x_\lambda|\le10R,
+$$
+则 $r_\alpha r_\gamma=r_\beta r_\lambda$，因为不同的两个乘积的对数差至少 $1/Y^2$，且 $T/Y^2\gg R$，这里两处间距与 $R$ 的比都趋于无穷。
+
+仅保留 $|i-j-t_\alpha|\le R$ 的项得到 $M^0$。每格至多一个标签。由
+$|G(y)|\ll (1+T|y|)^{-200}$，每行每列被删的绝对和 $\ll YL^2R^{-199}=o(X^{-8})$，故算子范数误差也是 $o(X^{-8})$。
+
+### 4.2　只缩小的行列平衡
+
+考虑所有最近整数对角线组成的非负 Toeplitz 矩阵
+$$
+                  A_{ij}=\sum_{i-j=t_\alpha}|c_\alpha|^2 .
+$$
+特别地 $A_{ii}=d$，行列和都在 $X$ 的某固定幂以内。取充分大的常数 $C$，$B=CL$。在 $u_i,v_j\in[-B,0]$ 上最小化
+$$
+       \sum_{i,j} A_{ij}e^{u_i+v_j}
+                       -d\sum_i (u_i+v_i).
+$$
+若某个变量取到下端，对该变量偏导严格为负，故极小点没有变量取到下端。令 $a_{ij}=A_{ij}e^{u_i+v_j}$。因此每个行和 $r_i$ 和列和 $s_j$ 均至多 $d$，相应变量小于 0 时恰为 $d$。对每个 $i$，若 $u_i=v_i=0$ 则仅对角元已达 $d$，故总有 $r_i+s_i\ge d$。总质量至少 $Nd/2$。
+
+为照顾核的其余偏移，取 $m=\lfloor\sqrt T\rfloor$，
+$I^+=\{0,\ldots,N-m\}$，$I=\{m,\ldots,N-2m\}$，在 $I^+$ 定义
+$$
+ U_i=m^{-1}\sum_{\ell=0}^{m-1}u_{i+\ell},
+ \qquad V_j=m^{-1}\sum_{\ell=0}^{m-1}v_{j+\ell}.
+$$
+在 $I^+\times I^+$ 上，$A_{ij}e^{U_i+V_j}$ 仍有行列和至多 $d$，因为是 $a_{i+\ell,j+\ell}$ 的几何平均，用算术平均控制即可。且对 $|s|\le R$，平移后的权指数改变量至多 $RB/m=o(1)$。
+
+重新平均后，在 $I\times I$ 仍有
+$$
+                   \sum_{i,j\in I} A_{ij}e^{U_i+V_j}\ge Nd/3.        \tag{5}
+$$
+确实，原矩阵 $a$ 删去边缘行列仅损失 $O(md)$。用 $e^x\ge1+x$ 下估新质量，线性项为
+$$
+ \sum_{i\in I} r_i(U_i-u_i)+\sum_{j\in I} s_j(V_j-v_j)+O(md B).
+$$
+误差来自以全行、全列替换局部和。第一项至少为 $d\sum_{i\in I}(U_i-u_i)$，因为只有在 $u_i=0$ 时行和可能小于 $d$，此时 $U_i-u_i\le0$。移位求和仅剩边界，故第一项至少 $-O(dm B)$，第二项同理。由 $mB=o(N)$ 得 (5)。
+
+### 4.3　二次矩和四次矩
+
+在 $I\times I$ 上令
+$$
+       W_{ij}=e^{(U_i+V_j)/2}M^0_{ij}.
+$$
+每条最近整数对角线上，$|x_\alpha-i+j|\le1/2$，核值一致大于某绝对正数。各标签的截断没有重叠，故 (5) 给出
+$$
+     \|W\|_{S_2}^2\gg Nd,\qquad
+     \|W\|_{S_4}^4\ll Nd^2 .                                      \tag{6}
+$$
+这里 $\|W\|_{S_p}^p$ 为奇异值的 $p$ 次幂和。第二个不等式证明如下。
+
+先收集 §4.1 中三次及以上的幂分量。每个中心的核轮廓在任一行或列的绝对和有统一常数上界，行列权只会缩小。故该部分的每行、每列绝对和及算子范数均
+$$
+       \ll\sum_{a\ge n}\sum_{\ell\ge3}(\log a)a^{-\ell/2}
+       \ll(\log n)/\sqrt n =\sqrt d .
+$$
+由此四次矩 $\ll Nd^2$。这里求和放宽到了所有整数底。
+
+对一次、二次幂分量，按来源 $S$ 或 $S&#x27;$、正负时间 $\sigma$ 和次数 $\ell=1,2$ 分八组。再固定偏移 $s=i-j-t_\alpha$，$|s|\le R$，考察该组该偏移矩阵 $W_s$。其中每行和每列的模方和至多
+$$
+                          C d(1+|s|)^{-400}.                       \tag{7}
+$$
+例如固定行，把列 $j$ 换成 $j+s\in I^+$，就落到最近整数对角线，并且 $e^{V_j-V_{j+s}}\ll1$。该处的剩余分量至多 $|c_\alpha|$，应用 §4.2 的行和界得证。列的情形换行到 $i-s$。
+
+展开 $\operatorname{tr}((W_sW_s^*)^2)$。若 $(i,j),(i&#x27;,j),(i&#x27;,j&#x27;),(i,j&#x27;)$ 四个角都非零，对应的 $t_\alpha-t_\beta+t_\gamma-t_\lambda=0$。由 §4.1 得精确乘积等式，去掉共同幂次后由 (4) 得两对底相同，计重且允许交换。因此必有 $i=i&#x27;$ 或 $j=j&#x27;$，这里使用了四角的 $s$ 相同。
+
+所以四次矩至多是各行模方和的平方和加各列模方和的平方和，由 (7) 至多 $CNd^2(1+|s|)^{-800}$。开四次方后对偏移求和仍收敛，按 Schatten 四范数三角不等式合并各组得到 (6)。
+
+若 §3 的两个集合都通过，因取子矩阵和施行上述两侧对角缩放都是压缩，$W$ 与秩至多 $2k$ 的矩阵算子范数相差至多 $4X^{-5}$。对前 $2k$ 个奇异值用 Cauchy 不等式，余下用此上界，得到
+$$
+ c_3 Nd\le\|W\|_{S_2}^2
+       \le\sqrt{2k}\,\|W\|_{S_4}^2+16NX^{-10}.
+$$
+这迫使 $2k\gg N$。而 $N\sim \delta TL$，取 (1) 中 $c$ 充分小即矛盾。因此任何通过的候选都给出准确的小标签。
+
+## 5　大标签用已知前缀预测坏根信号
+
+依次判定 $X^\delta&lt;n\le2X$。设此前判决都准确，已将判出的素数及其各次幂登记。取 $h=\log n$，$w=h/16$，$a=T/24$，用
+$$
+ G_n(y)=\theta(y/w)e^{-Ty^2/w}
+       \left(\frac{\sin\sqrt{a^2 y^2+16ny}}{\sqrt{a^2 y^2+16ny}}\right)^6 .
+$$
+正弦比按偶幂级数取值。按逐整数稿 §3.1，六次幂因子有 §2 所用的谱测度，$A=1152n/T$。简言之，把根号下写成 $(ay+8n/a)^2-(8n/a)^2$。单份正弦比是从 0 至 1 对
+$$
+ \frac12\operatorname{tr}\exp\left(
+ t\begin{pmatrix} i(ay+8n/a)&amp;8n/a\\ 8n/a&amp;-i(ay+8n/a)\end{pmatrix}\right)
+$$
+的积分。展开非对角项，各段对角相位的总时长为 $t$，故谱支撑在 $[-a,a]$，绝对权之和至多 $e^{8n/a}$。取六次幂即得。
+
+### 5.1　已知的校准读数
+
+令 $K=\max(1,k)$，取
+$$
+               q_t=h/2+th/(8K),\quad 0\le t\le4K .
+$$
+此处 $F_u=G_n(\cdot-u)$。当 $0\le t&lt;3K$ 时，$F_{q_t}$ 支撑在 $[7h/16,15h/16]$ 内，$B(F_{q_t})$ 因而可由已知前缀准确给出。目标位置是 $q_{4K}=h$。
+
+记 $B_0=2^{10K}\lceil X\rceil^2$，$\epsilon=B_0^{-6}$。校准处的
+$\widetilde B(F_{q_t})-B(F_{q_t})$ 算成有理复数 $R_t$，绝对数值误差至多 $\epsilon/2$。由 (2)
+$$
+  |R_t-S_t|\le\epsilon,\qquad
+  S_t=\sum_{\nu=1}^{k&#x27;} c_\nu&#x27;\lambda_\nu^t,\qquad
+  \lambda_\nu=e^{iz_\nu h/(8K)},\quad
+  |\lambda_\nu|\le R=e^{h/(8K)} .
+                                                                \tag{8}
+$$
+其中 $c_\nu&#x27;=b_\nu\widehat G_n(z_\nu)e^{iz_\nu h/2}$。这里以及目标位置的 (3) 均可压在 $\epsilon/2$ 以内。理由是 $A\le2304X/T$，$X/T\le C_0^{-2}TL$，$\log(1/\epsilon)\ll L+k$。先使 $C_0$ 充分大、$c$ 充分小，以便指数尾容纳 $A+\log(1/\epsilon)+O(L)$，再使 $C_1$ 充分大控制位移误差。
+
+### 5.2　无需估计各根的线性预测
+
+对任意以 (8) 中同一批底生成的复数序列 $s_t$，有一组只依赖这些底的系数 $b_j^*$，使
+$$
+ s_{2K+t}=\sum_{j=0}^{K-1}b_j^* s_{j+t}\quad(t\ge0),\qquad
+ \sum_{j&lt;K}(|\Re b_j^*|+|\Im b_j^*|)\le B_0 .                   \tag{9}
+$$
+
+确实，固定 $t$，形式级数 $\sum_{m\ge0}s_{t+m}R^{-m}z^m$ 乘上
+$P(z)=\prod_{\nu\le k&#x27;}(1-\lambda_\nu z/R)$，得到次数小于 $K$ 的多项式。其系数由前 $K$ 项线性给出，系数矩阵所有元素绝对值之和至多 $K2^K$。而 $1/P(z)$ 到 $2K$ 次的每个系数绝对值至多 $\binom{3K}{K}$。取回第 $2K$ 项再乘 $R^{2K}=n^{1/4}$，给出的线性组合的实虚绝对值之和至多 $2K2^K\binom{3K}{K}n^{1/4}\le B_0$，与 $t$ 无关。空底时全取零。
+
+在 $b_j$ 的实虚部上作有理线性可行性判定，要求其绝对值总和不超过 $B_0$，且
+$$
+                   R_{2K+t}-\sum_{j&lt;K} b_j R_{j+t}
+$$
+的实部和虚部分别在 $[-2B_0\epsilon,2B_0\epsilon]$ 内，$0\le t&lt;K$。由 (8)、(9)，真系数可行，故能取到有理解。任取一解，置
+$$
+                D_t=S_{2K+t}-\sum_{j&lt;K} b_j S_{j+t} .
+$$
+此序列仍由相同的底生成，前 $K$ 项模至多 $5B_0\epsilon$。对它用 (9)，即得 $|D_{2K}|\le5B_0^2\epsilon$。因此
+$$
+        \left|S_{4K}-\sum_{j&lt;K} b_j R_{2K+j}\right|
+                              \le6B_0^2\epsilon .                 \tag{10}
+$$
+
+没有估计 Vandermonde 矩阵的逆。重复的底、极其靠近的底甚至离散取样后的混叠，对这个同格点预测都无妨。
+
+### 5.3　扣除前缀及判决
+
+取以下量的实部
+$$
+ \frac{\sqrt n}{\log n}
+ \left(\widetilde B(F_h)-\sum_{j&lt;K}b_jR_{2K+j}
+       -\sum_{2\le l&lt;n}\frac{\Lambda_{\rm dec}(l)}{\sqrt l}
+                                G_n(\log(l/n))\right).
+$$
+括号中第一项与最后的前缀和各算至 $\epsilon/2$ 误差。由 (2)、(3)、(10)，相对扣掉前缀的真读数，绝对误差 $\ll \sqrt n\, B_0^2\epsilon=o(1)$。
+
+这里取 $0\le\theta\le1$。对 $n&lt;l&lt;2n$，$|G_n(\log(l/n))|\le(8(l-n))^{-3}$，乘上 $\sqrt{n/l}\,\Lambda(l)/\log n\le2$ 求和小于 $1/128$。对 $2n\le l\le n^{17/16}$，模至多 $(16n\log 2)^{-3}$，总贡献 $o(1)$。再远的均不在窗内。故剩余量与 $\Lambda(n)/\log n$ 相差小于 $1/16$。以 $3/4$ 为阈值即可判出当前素数，续作归纳。特别是 $n$ 靠近右端时不需要先知道 $2X$ 以后还有什么素数。
+
+### 5.4　数值可实施性
+
+§2 的 $M$ 中除首个积分以外的部分，亦可写成
+$$
+ (\psi(1/4)-\log\pi)F(0)
+ +\int_0^\infty
+ \frac{e^{-t/2}}{1-e^{-2t}}\left(2F(0)-F(t)-F(-t)\right)\,dt.
+$$
+这是 digamma 差值积分取实部再用 Fourier 反演的结果，$t=0$ 的括号为 $O(t^2)$。即使 $F$ 紧支也须保留 $2F(0)$ 的无穷尾，该尾有显式指数上界。常数 $\psi(1/4)=-\gamma_{\rm E}-\pi/2-3\log 2$ 可直接求值。由此所有读数都可按固定的分片多项式截断和幂级数、带误差界的积分算至上述绝对精度。也可参见逐整数稿 §5。首段的接受判据与此后的线性约束直接在有理近似上执行。输入 $X,T$ 可取大整数。若按实标尺陈述，可把 $X$ 向上取整，并使用 $T$ 的常数因子内向下取整尺度设计测试，余下的谱表仍全部参与观测。在 (3) 中以真实截断高度以外的尾为准，常数调整即可。没有把坐标的存储位数等同于所有中间量的工作位数。
+
+## 6　实部未知、计重错误和适用边界
+
+**只给高度的一条充分条件。** 真表先投影为计重的实高度表 $\gamma=\Im\rho$，再按 §1 的模型读入，匹配误差上界为 $\eta_{\rm h}$，两侧未匹配支撑数之和至多 $k_0$。取 $0\le\Delta\le1/2$。记 $E$ 为真表中 $|\Re\rho-1/2|&gt;\Delta$ 的不同复根坐标集合，$H$ 为它的不同实高度集合。若
+$$
+ k_0+|E|+|H|\le k,\qquad
+ \eta_{\rm h}+\Delta^2\le \exp[-C_1(L+X/T+k)]                    \tag{11}
+$$
+并满足 (1) 的 $T,k$ 条件，则只给高度仍能逐位准确恢复，无需告知 $E,H$。
+
+确实，先将输入与精确的投影表比较，匹配误差仍按 (3)，多列和漏列的支撑消耗至多 $k_0$ 项。再将精确投影与真表比较。$E$ 部分及其投影之差是至多 $|E|+|H|$ 项的指数和，合并计重时无须把同高度的独立测量先并成一个数。其余部分按同高度的 $\beta$ 与 $1-\beta$ 成对，重数相同。对 $z\mapsto\widehat F_u(z)$ 作二阶 Taylor 展开，一阶项消失，二阶导数由 $\int |t|^2|F_u(t)| e^{|t|}\,dt\ll X^Ce^A$ 控制。因此 (3) 的误差中 $\eta$ 只需换成 $\eta_{\rm h}+\Delta^2$。两步比较在精确的投影表上进行，故不要求坏坐标按对称轨道出现。
+
+尤其取 $\Delta=0$，只要偏离临界线的不同根及高度足够稀疏，就可容许其偏离量完全未知。本文没有证明真实 ζ 表无条件满足这一稀疏性，亦未证明所有实部均未知时高度表足够。对于只遗漏重数的输入，若同一精确复坐标只报一次，可按漏列支撑计费。若有近似表，每一枚不同真点各有一个正确近似，缺的副本按对应真点计即可。多个假副本分别被改成不同坐标时，须按实际支撑计费，不能默认合并。
+
+**结论的边界。** 这里允许每枚好坐标有小位移，另有一个固定正比例的支撑可任意缺失或出错。关键在于对每个平移窗重复使用同一张受损表。若不同读数各自任意漏根，(2) 无统一支撑，这个证明不适用。§4 排除的是两份算术候选都能适配同一张表的情形。§5 所有指数和的比较只用于外推误差，没有假定任一虚构零点集合也对应某个真实算术世界。结论不给出任意解码器的必要位数或最优容错率，也不从固定读数器的扰动下界推出这类必要性。
+
+## 7　按实际错误预算缩短首段
+
+在 (1) 的允许范围内，可把首段需枚举的候选数降到
+$$
+                         2^{\exp(O(1+k/T))}.                     \tag{12}
+$$
+特别地，存在常数 $c_4,c_5&gt;0$，当 $k\le c_4 T$ 时可完全免去首段，连 (4) 也不用。当 $k\le c_5 T\log\log X$ 时有关于 $X$ 的多项式时间实现，指有理坐标以 §1 的预算给出，且 $X,T$ 为整数。这里的多项式允许很大的固定次数。
+
+先记录宽度可调时的统一尾界。对 $w$ 在一个正常数至 $L$ 的范围，§2 的同一估计给
+$$
+                |e_G(u)|\le X^Ce^A(\eta+e^{-c_6 Tw}).
+$$
+在 §5，取 $w=h/16$，只要 $k\le c_7 Th$，(8) 至 (10) 仍足够准确。确实，
+$$
+ \frac{1152 n/T}{Th}\le \frac{3456 X}{T^2 L}
+                 \le3456 C_0^{-2},\qquad L=o(T\log 2).
+$$
+取 $C_0$ 充分大，$c_7$ 充分小即得。§5.3 的较远未来项即使对所有 $n\ge2$ 也至多 $2 n^{17/16}(16 n\log 2)^{-3}&lt;1/512$。因此当 $k\le c_7 T\log 2$，可从 $n=2$ 直接开始 §5，校准区间最初的算术读数全为零。
+
+其余情形，固定足够大的正整数 $A_0$，令
+$$
+      m_0=\lceil A_0 k/T\rceil,\quad
+      D=m_0\log 2,\quad Y=2^{3m_0},\quad N=\lfloor Tm_0/2\rfloor .
+$$
+缩小 (1) 的 $c$，保证 $D\le\delta L$。按 §§3–4 判 $n\le 2^{m_0}$。此时 $N\le TD$，$k/N\le 3/A_0$，分离、误差、平衡和矩估计均保持，首段所需的谱尾仅须小于固定负幂。随后 $h&gt;D$ 即满足 $k\le c_7 Th$。这证明 (12)。特别是 $k\le c_5 T\log\log X$ 时，选 $c_5$ 使 $3 A_0 c_5\log 2&lt;1$，便有 $Y=O(\log X)$，枚举量在 $X$ 的多项式内。
+
+说明多项式位操作上界。各读数只须计算多项式个，维度和所需绝对误差的负对数均为 $X^{O(1)}$。§3 的有理 Hermitian 惯性可用合同消元计算，必要时以非零二阶块为主元，Schur 补的元素是子式之比，位数保持多项式。§5 的有理可行解可由有理线性规划的多项式算法得到。
+
+首段只需固定负幂的绝对误差。实轴核及其前三阶导数至多 $X^{O(1)}$，§5.4 的积分在零附近的商延拓后也有此量级的一阶导数界。取到 $C\log X$ 后截尾，用固定负幂的步长求积即可。$\gamma_{\rm E}$ 用调和数减对数逼近，取多项式项足够。
+
+后段要求更小的误差，但支撑始终与零保持固定距离。在 §5.4 中 $F(0)=0$，以 $O(X^3)$ 项几何级数展开 $(1-e^{-2t})^{-1}$，余尾即使乘上 $\exp(O(X/T+L))$ 也可忽略。每个解析片上，余下积分仅涉及多项式、指数和整个正弦比。各指数自变量及正弦比的根号内参数均为 $X^{O(1)}$，把各级数取到足够大的固定幂次，用阶乘余项界，能在实积分区间上一致做到 $\exp(-X^2)$ 绝对误差，乘入其余因子和求和以后仍足够。每片由有理近似的端点仿射到 $[0,1]$ 后，截断多项式可精确积分。展开中各单项绝对值和及参数一阶导数至多 $\exp(X^{O(1)})$，故端点、对数等初等常数取多项式位足够，均可由范围约化及收敛级数算出。截断函数在接缝处连续，点值若仅知在接缝的很小邻域，直接用一阶导数界控制。次数、多项式个数及有理数位数全在多项式内。此实现只为说明复杂度边界，实践中不必做这样的全片幂级数展开。</p>
+<h2>Limitations</h2><p class="plain">仅恢复实际标签，不要求算法识别坏点或判断承诺是否成立；全部平移读数须使用同一受损表。只给实高度另需临界线或偏离、异常支撑条件。未证明位数或容错率最优，也未证明一般哥德巴赫猜想。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">error-correction · goldbach · zeta-zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1702.04099" class="">https://arxiv.org/pdf/1702.04099 ↗</a><a href="https://courses.csail.mit.edu/6.854/19/Notes/n14-LP_algorithms.html" class="">https://courses.csail.mit.edu/6.854/19/Notes/n14-LP_algorithms.html ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-height-character-integer-prime-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-height-character-integer-prime-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-decoder-precedents-and-improved-constants/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-outlier-decoder-audit-and-cluster-errors/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-outlier-decoder-audit-and-cluster-errors/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-zero-sequential-prime-label-recovery/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:19:00Z">2026-12-28T08:19:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bac55c59493c90613374c495dedf1d0063e2827a9ae22dc1b5bbdcf5e18c95d6</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
