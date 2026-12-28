@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growing Ternary Words and Cross-Layer Entropy · Esythium</title>
+<meta name="description" content="Current 对任意共同资料的模3商余数词，建立长词跨层的信息收费，系数 h lg3+O(√h)，并给只用已走过日子的成批自然重置构造与完整余数表的最小熵下界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Growing Ternary Words and Cross-Layer Entropy</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对任意共同资料的模3商余数词，建立长词跨层的信息收费，系数 h lg3+O(√h)，并给只用已走过日子的成批自然重置构造与完整余数表的最小熵下界。</p>
+<h2>Assumptions</h2><p class="plain">单条快捷真整数轨中 N 个互异奇输入，短带 a lg N 至 d lg N，0&lt;a&lt;d&lt;1/.931420，h及层跨度 ≤c lg N；自然重置须从已知低日开始搜索。</p>
+<h2>Basis and argument</h2><p class="plain"># 沿真轨偶尔重置。长三元词的跨层信息上界
+
+从 $N$ 个互异的奇输入日中取均匀起点。问题是，当同一份资料可以帮助预测很多行的模 3 余数时，这些行一共能损失多少信息？这里给出一个允许词长增长的估计，并构造只依赖已走过的真轨的读法。所有频率均来自单条轨道。
+
+## 1　可以检验的行和结论
+
+取快捷 Collatz 整数轨道 $x_t$，连续奇输入日 $t_i$，记
+$$
+ X_i=x_{t_i},\quad g_i=t_{i+1}-t_i,\quad
+ 2^{g_i}X_{i+1}=3X_i+1,\quad
+ n_i=\lfloor\lg X_i\rfloor,\quad \alpha=\lg3 .
+$$
+$\lg$ 以 2 为底，熵以位计。以下 $b=.931420$。只用任意平移的访问界和移动数字稿 §§3–7 中的计数与近似，因而常数不一定有效。正整数真轨有 $N$ 个连续互异奇输入 $X_1,\ldots,X_N$ 即可。没有要求整段都高，也没有把真轨本身随机化。
+
+选定 $0&lt;a&lt;d&lt;1/b$。层号为
+$$
+                 a\lg N\le k\le d\lg N,\qquad k\in\mathbb Z .
+$$
+每层使用以下两类读法之一。
+
+1. 直接截断。$M_{k,i}=2^{n_i-k}$，$n_i&lt;k$ 时任意约定为 1。
+2. 自然重置。重置日 $s$ 将辅助量置成 $V_s^{(s)}=1$，之后跟随真轨的分支做同一仿射更新。读数时 $V=V_{t_i}^{(s)}$，$B=X_i/V$，$M_{k,i}=2^{\lfloor\lg(12V+4)\rfloor}$。在第 2 节的构造中，需有一处够低的可用前史。有了此前史，除低处以外总有 $2^{k-1}\le B&lt;2^{k+1}$。第 $k$ 行共用 $O(2^{bk})$ 段连续的重置日，任意时刻的选择只用当时及更早的真值。同一行从头到尾固定某个自然重置且满足上述比值范围，也是允许的。上下界乘任意固定正常数，结论仅改变隐含常数。
+
+取 $q_{k,i}=\lfloor X_i/M_{k,i}\rfloor\bmod3$，$r_{k,i}=(X_i\bmod M_{k,i})\bmod3$。实际奇日 $i$ 为起点的长 $h$ 词写成 $q_k^{[h]}, r_k^{[h]}$。在 $2\le i\le N-h+1$ 中等概率抽取 $i$。$Z$ 是所有行共用的任意资料，可在看完全轨后按起点取值。另记
+$$
+         A=\big(n_i\bmod2,\ (g_{i+j-1}\bmod2)_{0\le j&lt;h}\big).
+$$
+这个变量至多 $h+1$ 位。令 $H$ 表示上述经验样本的 Shannon 熵，记熵缺口
+$$
+       \Delta_k(U\mid Z)=\alpha h-H(U_k^{[h]}\mid Z).
+$$
+于是任意预测器可用的全部共同资料，包括给它额外提供的真奇偶串，都能计入熵账中。
+
+**定理 1。** 有 $c,\delta&gt;0$，只依赖固定的 $a,d$ 及读法中的固定常数。取 $1\le h\le c\lg N$。任取层号跨度至多 $c\lg N$ 的一个子集 $K$。令
+$$
+              L_h=\alpha h+C\sqrt{h+1}.
+$$
+$C$ 为充分大的固定常数。则
+$$
+ \begin{aligned}
+ \sum_{k\in K}\Delta_k(q\mid Z)
+          &amp;\le L_h H(Z)+O(N^{-\delta}),\\
+ \sum_{k\in K}\Delta_k(r\mid Z)
+          &amp;\le L_h H(Z,A)+O(N^{-\delta}).                     \tag{1}
+ \end{aligned}
+$$
+此外在第二式左端也可以按 $(Z,A)$ 条件化。右端可把 $L_h$ 换成
+$$
+ \left(1+\frac{C&#x27;}{h+1}\right)
+ \max_{x\in\mathbb R}\#\big(K\cap [x,x+L_h]\big)                  \tag{2}
+$$
+（增大 $C,C&#x27;$ 即可）。整个 $[a\lg N,d\lg N]$ 可分成常数个上述短带，求和时多付常数倍。组间没有假定独立。
+
+同时移动稿 §7 给出固定词长的共同资料界。相邻层稿以二进位的精确独立处理三个相邻读数。式 (1) 直接作用于每一条三元商或余数行，对增长词长也给出近乎准确的每位资料的跨层代价。特别是 $Z$ 为空且不看奇偶时，模 3 商的全部行的总熵缺口为幂小量，但模 3 余数要多付一份 $A$ 的代价。
+
+## 2　怎样只用已经看到的真值
+
+固定 $k$。从当前读数窗的第一奇日起，每层取一处满足 $x_{t_*}\le2^k$ 的前史起点 $t_*\le t_1$，所有越线搜索都从这个低值日开始。若只给出一段不含此前史的轨道，改在首次满足该前史条件时才开始使用自然重置，并将该低值日作为搜索起点。若 $X_i&lt;2^k$，该日可用当日重置，标为低日。遇到 $X_i\ge 2^k$，若已有在用重置且 $B\ge2^{k-1}$，继续用它。否则在 $t_*\le s\le t_i$ 里找首个 $X_i/V^{(s)}_{t_i}\ge2^k$ 的日子。若第一奇日已大于门槛，从这一日才开始搜索可能找不到比值够小的重置，故需下面的约定。
+
+**起始条件。** 在纯自然重置版本，要求在第一个需新选重置的高日已经看过一个不大于 $2^k$ 的真值。必须从一处这样的低值日开始搜索。若从任意更早的高值日开始，第一步比值就可能超过上界。对从某个固定正整数出发的逃逸轨，$N$ 充分大后对全部层自动成立，任意移动观察窗均可。若从任意巨大的整数仅给一条短轨且不提供这样的前史，仍有直接截断版本。也可在第一次看到不大于 $2^k$ 的值以前使用直接截断，以后再改为自然重置。
+
+确实，对任何 $s$，$C^{(s)}_t=V^{(s)}_t/x_t$ 在偶日不变，在奇日满足
+$$
+ 0\le C^{(s)}_{t+1}-C^{(s)}_t
+        =\frac{1-C^{(s)}_t}{3x_t+1}\le\frac1{3x_t}.
+$$
+所选前史某日若 $x_s\le2^k$，则在目标日的 $B$ 也不超过 $2^k$。当日重置给 $B=X_i$。相邻两种重置从同一时刻向后仅差初始值 $1$ 与 $1/2$ 或 $2$，后续斜率正、截距非负，故目标日比值之比在 $[1/2,2]$ 内。首次越线必落在 $[2^k,2^{k+1})$。等于起点门槛时直接采用起点即可。每次继续用旧行时 $B$ 只能减小。
+
+低日有 $O(2^{bk})$ 个，这由访问界按不同真值计得。两个低日之间，每次因 $B$ 跌破 $2^{k-1}$ 而更新，都花掉了至少 $2^{-k}$ 的 $C$ 增量。按二倍带求和，
+$$
+     2^k\sum_{i:X_i\ge2^k}1/X_i
+         \ll 2^k\sum_{m\ge k}2^{(b-1)m}
+         \ll 2^{bk}.
+$$
+因此一层至多用 $O(2^{bk})$ 段，全部层合计只有 $O(N^{bd})$ 个低日或更换端点。在长度不超过 $N^\tau$ 的任意向前窗口中，所有行同时不跨端点的起点比例为 $1-O(N^{bd+\tau-1})$，其中 $0&lt;\tau&lt;1-bd$。这一步说明可让整批行在一段真时间上各自用固定的重置，且多数短窗口不需混用不同重置的读数。
+
+
+## 3　固定三元词的原像有多少段
+
+固定任意 $z_j=\lfloor u+j\alpha+\lambda\rfloor$，$0\le j&lt;h$。它可以换成任何整数列，只要 $z_{j+1}-z_j\in\{1,2\}$ 且 $|z_j-z_l-(j-l)\alpha|\le1$。在 $y\in[0,1)$ 上置
+$$
+  f_z(y)_j=\lfloor3^{j+1}2^{z_{h-1}-z_j}y\rfloor\bmod3 .
+$$
+
+**引理 2。** 对每个词 $w\in\{0,1,2\}^h$，它的原像测度为 $3^{-h}$，且由至多 $2^{C_0\sqrt{h+1}}$ 个区间组成。在任意平移的 $2^l$ 点等距格上，该词的经验概率与 $3^{-h}$ 之差至多 $2^{C_0\sqrt{h+1}-l}$。
+
+写 $3^h y=A_0+\xi$，$0\le A_0&lt;3^h$ 为整数，$0\le\xi&lt;1$。给定 $\xi$，由末日往前读，每个符号恰给出 $A_0$ 的一个新三进位。确实，向前退 $m$ 日用的是
+$$
+ \lfloor 2^{z_{h-1}-z_{h-1-m}}(A_0+\xi)/3^m\rfloor\bmod3 ,
+$$
+第 $m$ 位的系数是二幂，在模 3 下可逆。于是每个 $\xi$ 恰有一个 $A_0$ 给定词，测度结论成立。
+
+为了数区间，要控制 $A_0(\xi)$ 变化多少次。给定后一日符号 $w_{j+1}$ 和它的真小数部分 $v_{j+1}$，前一天的小数部分为
+$$
+ v_j=\{2^{c_j}(w_{j+1}+v_{j+1})/3\},\qquad
+ c_j=z_{j+1}-z_j,\quad v_{h-1}=\xi .                            \tag{3}
+$$
+若后一日的整数部分为 $3a+w_{j+1}$，前一日整数部分就是 $2^{c_j}a+\lfloor 2^{c_j}(w_{j+1}+v_{j+1})/3\rfloor$。两组具有相同取整分支和指定符号的解，末日整数部分之差因此逐步被 $3,3^2,\ldots,3^h$ 整除。所以固定所有取整分支后，$A_0(\xi)$ 恒定。
+
+每个长度至多 $L$ 的连续复合，除去分界点，均为
+$$
+           v\longmapsto(2^D v+m)/3^l,\quad
+           l\le L,\quad D\le2L,\quad m\in\mathbb Z ,
+$$
+其中 $D$ 是这几步的 $c_j$ 之和。因而输入区间内的全部取整分界点都在 $2^{-2L}\mathbb Z$ 上。且沿任意不间断的分支，从原始 $\xi$ 算的累积斜率至多 2，直接用 $z$ 的增量条件即可。
+
+先把 $\xi$ 切成 $2^{2L+2}$ 个等长半开区间。每个尚未分裂的分支在任何时刻的像长至多 $2^{-2L-1}$。每一组 $L$ 步内，这样的像最多遇到一枚分界点，因此至多分成两段，组末递推。共至多
+$$
+                   2^{2L+2+\lceil h/L\rceil}
+$$
+个半开区间。取 $L=\lceil\sqrt h\rceil$ 即可。所有仿射分支斜率为正，按左闭右开处理，不必漏掉任何有理端点。固定 $A_0$ 后从 $\xi$ 到 $y$ 只是正仿射。格点概率结论由逐区间误差至多一个格点得到。$\square$
+
+这个论证的关键是用累计斜率约束整个历史。只按每次乘 $4/3$ 来计分支，会给出指数级的浪费。
+
+
+## 4　任意共同资料的跨层代价
+
+令 $Y$ 在 $[0,1)$ 上均匀。$Z$ 可以与 $Y$ 任意相关，取有限值。整数 $D_k\ge0$ 满足 $|D_k-(k+D_*)|\le C_1$，其中 $D_*$ 可任意，$C_1$ 固定。每行用任意一个符合引理 2 的 $z(k)$。令
+$$
+        W_k=f_{z(k)}(\{2^{D_k}Y\}),\quad U=\mathrm{Unif}(\{0,1,2\}^h).
+$$
+
+**引理 3。** 对这些行的 $\sum_k I(Z;W_k)$ 有定理 1 第一式和式 (2) 的上界，不需误差项。这里 $I$ 表示互信息，所有 $W_k$ 的边际分布都是 $U$。
+
+以下 $D(P\|Q)$ 为以位计的相对熵。给定 $Z=z$ 的一个正概率原子，用 $P$ 表示 $Y$ 的条件律。记 $\mathcal F_m$ 为 $T_m=\{2^mY\}$ 所生成的递减信息。$Y$ 二进点的双表示取终止版本，它们是零测集。定义
+$$
+ d_m=\mathbb E_P D\left(P(\lfloor2T_m\rfloor\in\cdot\mid T_{m+1})\|
+                          \mathrm{Unif}(\{0,1\})\right).
+$$
+由逐位链式法则，$\sum_{m\ge0}d_m\le D(P\|\mathrm{Leb})$。这只需对有限个初始位与其后的整个尾部作分解，再让位数增大。对 $z$ 平均后右边是 $I(Z;Y)\le H(Z)$。
+
+固定一行，写 $p=D_k$。在 Lebesgue 律下，给定 $\mathcal F_{p+l}$，该行的输出条件分布为
+$$
+ K_l(t)=2^{-l}\sum_{0\le u&lt;2^l}
+             \delta_{f_{z(k)}((u+t)/2^l)},\qquad t=T_{p+l}.
+$$
+引理 2 给一致估计
+$$
+        \|K_l/U-1\|_\infty\le\beta_l=2^{\alpha h+C_0\sqrt{h+1}-l}.
+$$
+令 $Q_l=\mathbb E_P K_l(T_{p+l})$，$P_k$ 为 $W_k$ 在 $P$ 下的分布。若用独立公平的 $l$ 个二进位替换 $T_p$ 的前 $l$ 位，保留它们之后的尾部，则输出律为 $Q_l$。相对熵在取函数时不增，故
+$$
+                  D(P_k\|Q_l)\le\sum_{j=0}^{l-1}d_{p+j}.       \tag{4}
+$$
+
+$K_{j+1}(t)$ 是 $K_j(t/2)$ 与 $K_j((1+t)/2)$ 的等权平均。若改用条件律 $P$，该位的权重偏差的平均由 Pinsker 不等式至多为 $\sqrt{(\ln2)d_{p+j}/2}$。因两项相对于 $U$ 的偏差均不超过 $\beta_j$，望远镜相加得
+$$
+      \|Q_l/U-1\|_\infty
+           \le C_2\sum_{j\ge l}\beta_j\sqrt{d_{p+j}}.            \tag{5}
+$$
+这里 $Q_j\to U$ 一致，故无末项。这个估计保留实际使用的资料量。若逐行只加网格误差，短词长时会白白多付与行数成正比的代价。
+
+取 $\epsilon=1/(h+1)$，
+$$
+        l=\lceil\alpha h+C_0\sqrt{h+1}+3\lg(h+1)+10\rceil .
+$$
+写 $P&#x27;=P_k,\ Q=Q_l$。只要 $\|Q/U-1\|_\infty\le1/2$，就有
+$$
+ D(P&#x27;\|U)\le(1+\epsilon)D(P&#x27;\|Q)
+                   +C_3\epsilon^{-1}\|Q/U-1\|_\infty^2 .        \tag{6}
+$$
+直接把剩余项 $\sum P&#x27;\lg(Q/U)$ 拆成 $D(Q\|U)$ 与 $\sum(P&#x27;-Q)\lg(Q/U)$。第一项用相对二次偏差控制，第二项用 Pinsker、对数在 $[1/2,3/2]$ 的导数界和二次不等式即得。
+
+合并 (4)–(6)，用几何级数的 Cauchy 不等式，
+$$
+ D(P_k\|U)\le(1+\epsilon)\sum_{j=0}^{l-1}d_{p+j}
+       +C_4\epsilon^{-1}\beta_l^2\sum_{j\ge l}2^{l-j}d_{p+j}.
+$$
+在所有行相加，首项每一位最多被长 $l+2C_1$ 的层号区间内所有行收费。第二项用每个 $p$ 只有 $O(1)$ 重，费用至多 $O((h+1)^{-5})\sum_m d_m$。再对 $Z$ 平均即得式 (2)，也得到系数 $\alpha h+O(\sqrt{h+1})$。$\square$
+
+
+## 5　把引理放回同一批真轨样本
+
+把移动数字稿每个保留块上的盒计数统一到许多行。选 $\rho,\eta&gt;0$ 满足
+$$
+ b(d+\rho)&lt;1,\qquad
+ 0&lt;\eta&lt;\min\{a/20,\rho/4,(1-b(d+\rho))/4\}.
+$$
+按该稿 §4，分母上限取 $\lfloor N^\eta\rfloor$，得到 $r,l,\theta$，使
+$$
+ N^{\kappa}\le r\le N^\eta,\quad
+ 1\le l\le r/2,\quad l\alpha\equiv\theta\pmod1,\quad
+ (2r)^{-1}\le|\theta|\le2/r .
+$$
+其中 $\kappa&gt;0$ 固定。以 $lr$ 日作整块。删去不足整块的尾端、触及第 2 节任一更换端点或低日的块，以及有真值小于 $N^{d+\rho}$ 的块。删日总数不超过
+$$
+                 O\left(N^{2\eta}(1+N^{b(d+\rho)})\right).
+$$
+每块再去掉末端 $h$ 日，这些损失的比例都是幂小量。
+
+对于一个短带，记 $k_0=\min K$，$D=4h+C_5$，$C_5$ 为充分大的固定整数。置
+$$
+ u_i=\{\lg X_i\},\quad Y_i=\{2^{k_0-D}2^{u_i}/3\}.
+$$
+每个保留块内，$(u_i,Y_i)$ 的矩形频率与面积之差为 $O(N^{-\delta_0})$，$\delta_0&gt;0$ 可不依赖充分小的 $c$。核对参数如下。块上对数相位的累计非线性误差为 $O(N^{2\eta-d-\rho})$，即使乘 $2^{k_0}N^{\rho/4}$ 仍然幂小。限制 $u_i$ 在某弧上，沿步长 $l$ 每行只需常数段。取 $1\le v\le N^{\rho/4}$，则 $v2^{k_0-D}/3$ 介于 $r^2$ 与 $r^P$ 之间，$P$ 为固定的充分大常数，取 $4c&lt;a/2$ 即可。于是能用该稿 §3 的指数曲线和及 §6 式 (O) 的证明。取相位边际时仍在连续 $r$ 日中用有理网格。去掉块末的影响是 $O(h/r)$。
+
+自然重置行在块的首日 $i_*$ 固定
+$$
+ \lambda_k=\lg(12\cdot2^k V_{t_{i_*}}^{(s)}/X_{i_*}),
+$$
+它有一致常数界。真轨的 $V/X$ 在块上变化 $O(N^{2\eta-d-\rho})$，且 $1/V\ll N^{-\rho}$。所以自然行有
+$$
+      \lg(12V+4)=\lg X-k+\lambda_k+O(N^{2\eta-\rho}).
+$$
+直接截断行令 $\lambda_k=0$ 即可。按 $u\in[0,1)$ 上的全部取整点分片，使
+$$
+        z_{k,j}=\lfloor u+j\alpha+\lambda_k\rfloor,\quad
+        0\le j&lt;h,\quad k\in K
+$$
+在每片上固定。片数 $O(1+|K|h)$。用矩形误差，去掉所有分界点的 $O(N^{2\eta-\rho})$ 邻域只损失幂小比例。在其余点上有
+$$
+ \lg M_{k,i+j}= n_i-k-\sum_{v=0}^{j-1}g_{i+v}+z_{k,j}.
+$$
+故真商取整前的值为 $2^{k+u_i+j\alpha-z_{k,j}}+O(hN^{-\rho})$。注意这里只放大真值的对数误差，辅助量只用来决定整数层。
+
+
+给定分片，令 $D_k=D+k-k_0-z_{k,h-1}\ge0$。主项取整后模 3 就是
+$$
+    \lfloor 3^{j+1}2^{D+k-k_0-z_{k,j}}Y_i\rfloor\bmod3 ,
+$$
+即引理 3 中的 $W_k$。$|D_k-(D-k_0-(h-1)\alpha+k)|=O(1)$。该片内的全部行在 $Y$ 方向总共只有
+$$
+        O\big(|K|h\,3^h2^{D+\max K-k_0+O(1)}\big)
+$$
+个取整点。把每格可能受 $O(hN^{-\rho})$ 改动的邻域端点也分出，仍是同阶。对均匀的 $Y$，每格的这些邻域总长 $O(hN^{-\rho})$。先固定 $\rho,\eta,\kappa,\delta_0$，再让 $c$ 充分小，使所有的片数和点数乘上矩形误差还有幂节余。
+
+因此真样本的商词表、块号、分片号可以同下列模型耦合，失败概率为 $O(N^{-\delta_1})$。按保留的块长选块，按片长选片，再取共同的均匀 $Y$，读出 $W_k$。不计入模型的少数日期可全部作为失败。这个结论对整张表同时成立。它并没有假设给定真奇偶串后 $Y$ 仍均匀。
+
+沿这一耦合保留真资料 $Z,A$。在模型的块号、分片号条件下应用引理 3，再取平均。成功耦合时，$q_k^{[h]}=W_k$，而 $r_k^{[h]}$ 由 $W_k$ 按一个给定 $A$、块号和分片号就知道的逐位双射得到，因为
+$$
+  r_{k,i+j}\equiv(-1)^{g_{i+j-1}}-(-1)^{\lg M_{k,i+j}}q_{k,i+j}
+                                      \pmod3.
+$$
+在所有模型结果上都按此规则定义双射，失败样本也可这样定义。对同一条件变量下出错概率为 $e$ 的两个三元词，条件熵相差不超过 $h_2(e)+e h\alpha$，其中 $h_2$ 是二元熵。这可先给出出错标志，再在出错时给整个词。因此跨全部行仍只损失幂小量，与 $Z$ 的字母表大小无关。去掉块号、分片号条件会提高左边所减的熵，并使右边资料量的上界变大。得到定理 1。$\square$
+
+
+## 6　系数、预测和确实能读到的联合表
+
+### 6.1　信息系数的首项不可缩小
+
+固定直接截断的连续 $J$ 层，$J,h\le c\lg N$。在 §5 中 $\lambda_k=0$，相位只有 $O(h+1)$ 片，且各块的模型完全相同。固定片后，使用 $p=\min D_k$，将 $\{2^pY\}$ 看作共同圆周变量。每层每个词位的取整次数至多 $O(3^h2^{k-k_0})$。总支撑因此只有 $O((h+1)^2 3^h2^J)$ 种。回到真表，在耦合失败时按全表 $Jh$ 个三元符号计数，仍有
+$$
+       H((q_k^{[h]})_{k\in K})\le J+\alpha h+O(\lg(h+2)).
+$$
+取 $Z$ 就是这张表，则 (1) 第一行左边为 $J\alpha h$。取 $h\to\infty,\ h=o(J)$，系数首项至少 $\alpha h$。对余数，用相同的 $Z$ 再给 $A$ 和实际所属的相位片（稀少错误时直接给答案），多花 $O(h+\lg(h+2))$ 位即可，(1) 第二行同样达到首项。这里检验的是对所有资料的最坏情形。
+
+### 6.2　预测成功率
+
+对模 3 余数，若给定的每行预测器可因 $Z,A$ 而异，则对 $J$ 行平均的整词命中率至多
+$$
+      3^{-h}+\sqrt{\frac{(\ln2)L_h H(Z,A)}{2J}}+O(N^{-\delta/2}).
+$$
+这是逐原子的 Pinsker 界、Cauchy 和 (1)。固定窄带 $J\asymp\lg N$，若 $h=o(\sqrt{\lg N})$，$H(Z)=O(h)$，则除 $o(J)$ 行外，给出 $(Z,A)$ 后的词分布到均匀律的**平均条件总变差**为 $o(1)$。当 $h=o(\lg N)$ 时仍有除 $o(J)$ 行外的每符号条件熵为 $\alpha-o(1)$。允许 $h$ 为可用范围内的固定正比例对数时，若 $H(Z,A)=o(h)$，每符号版本也成立。所有行使用相同样本。条件总变差的平均以资料的真实经验律为权，不对稀有原子逐个保证。
+
+还有对长词更合适的版本。给每行、每种资料开出至多 $2^{(\alpha-\xi)h}$ 个候选词，$\xi&gt;0$。命中率为 $p_k$ 时，先给命中标志再给词，得
+$$
+    J^{-1}\sum p_k\le \frac{1}{\xi h}
+             +\frac{L_h H(Z,A)+O(N^{-\delta})}{\xi h J}.
+$$
+因此当 $h\to\infty,\ h+H(Z)=o(\lg N)$，上述规模的个性化字典平均也只命中 $o(1)$ 的起点。若使用商词，三个结论均可去掉 $A$ 的费用。
+
+### 6.3　不用奇偶信息的整表小概率界
+
+**定理 4。** 取 $3\le J\le c\lg N$ 个连续层，从 $k$ 至 $k+J-1$，$1\le h\le c\lg N$。给出这 $J$ 层全部 $h$ 日的直接截断模 3 余数，不给出商和奇偶信息。则任一指定整表的出现概率至多
+$$
+                     12\cdot 2^{-J}3^{-h}+O(N^{-\delta_2}).       \tag{7}
+$$
+还可以只给 $O(J)$ 条自然重置行的模 3 余数。可按第 2 节同样的前史条件，在已走过的日子里选择这些行，每批整行同时替换不超过 $O(2^{b(k+J)})$ 次，仍有 (7)。可将 $c$ 缩小使余项统一为 $o(2^{-J}3^{-h})$。这给出约 $J+h\lg3$ 位的最小熵。没有假定各行函数独立。
+
+**直接层证明。** 连续两层余数的差在模 3 下是否非零，准确给出两层之间的一个二进位。写 $U_{i,j,d}$ 为第 $i+j$ 日前导 1 之后的第 $k+d$ 位，$1\le d\le J-1$。在 §5 的整表模型中，同时读取模 6 即可处理这些位，因为缩小 $c$ 并增大 $D$ 中的常数后，全部取整系数均为 6 的倍数。给定片，$U_{i,j,d}$ 对应于
+$$
+           \lfloor 3^{j+1}2^{D+d-z_j}Y\rfloor\bmod2,\quad
+           z_j=\lfloor u+j\alpha\rfloor .
+$$
+凡位号 $D+d-z_j$ 不同，取出的这些二进位独立公平。确实每个值是对应的原二进位加上由更低位决定的一项，因 $3^{j+1}$ 为奇数。从最深位向前条件化即可。由于 $J-1\ge2$，相邻日期的位号范围相接或相交，故整表至少指定了
+$$
+                  J-1+z_{h-1}-z_0\ge J-2+(h-1)\alpha
+$$
+枚不同的公平位。给定任何相位片，小概率界相同。平均并加耦合误差得到 (7)。
+
+
+**自然版本。** 若 $X_i&lt;2^{k+J+6}$，标为低日。否则在需要选新批时，从上述满足 $x_{t_*}\le2^k$ 的低值日开始，沿其后可用的过去重置日取 $B$ 的递增记录（包括该日），从首次达到 $2^k$ 到首次达到 $2^{k+J+6}$。两端的 $\lg B$ 分别在 $[k,k+1)$ 与 $[k+J+6,k+J+7)$。记录间距至多 1。从首端出发，每步选 $\lg B$ 不超过当前值加 1 的最远记录，直到末端。相邻仍相距至多 1，每两步合计严格超过 1，故只需 $O(J)$ 行。按顺序编号，若批的行数不同，可重复末行补到固定行数。
+
+以后用同一批，直到低日或最大 $B$ 首次跌到 $2^{k+J+5}$ 以下再换。任两条辅助量在同一真仿射支下始终保序，且比值不会变得更分离。所以整个使用期 $\lg B$ 仍单调排列，相邻间隔至多 1。期间每条行的 $B$ 缩小倍数不超过最大 $B$ 行的缩小倍数，故所有行的 $\lg B$ 下降都至多 2。更换次数按第 2 节的倒数和，以 $k+J+5$ 为尺度计得 $O(2^{b(k+J)})$。单个低日亦可单计。
+
+使用期每天最小 $B$ 至多 $2^{k+1}$，相应的 $12V+4$ 至少为 $6\cdot 2^{n_i-k}$。最大 $B$ 处则有
+$$
+  12V+4\le (24/32)2^{n_i-k-J}+4 &lt;2^{n_i-k-J}.
+$$
+因此这批行的模数指数跨越全部指定的直接层，且相邻变化至多 1，逐日必有行精确命中每一个所需模数。
+
+
+要把此点用于小概率界，不能逐样本任意挑行。在 §5 的保留块内，每条行以该块首日的 $\lfloor\lg B\rfloor$ 为层号冻结，纳入全部 $O(J)$ 条行的分片边界，同时纳入直接层。向上下多放固定几层，只须预先在 $a,d$ 两端略留余量。块内以 $k-O(1)$ 为共同最小层号。所有层号与片上取整值都已固定，故每个直接层在每一天由哪一行给出仅依赖块、相位片和日内位置 $j$。若有相等取第一行即可。仅含失败样本的空片可随意处理。在耦合成功的样本上，一张指定的自然余数表在每个片内因此都强制一张指定的直接余数表。上面的公平位计数逐片适用，不产生选择器数量的损失。$\square$
+
+**边界。** (7) 允许逐批更换过去的重置日，行号和真值高度一起变化。第 2 节的选择可以在当天完成，它可能需要回看过去的真值。没有断言在线存储量很小。最小熵随带宽和词长增加，这与一个预先固定的重置在无限时间下可能有零熵率相容。用这些结论排除逃逸，还需从同一条真整数轨道推出更强的上界或证明某类强制重现，不能直接把行间信息相加。</p>
+<h2>Limitations</h2><p class="plain">直接截断和有足够低前史的自然重置分开适用。经验抽样起点并非把轨道随机化。可用资料跨越整个观察窗，重置选择本身只需过去，未给小内存算法或排除逃逸结论。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-mobile-window-and-arbitrary-modulus-word-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-mobile-window-and-arbitrary-modulus-word-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-reset-information/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-adjacent-truncations-and-reset-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-adjacent-truncations-and-reset-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-orbit-visit-and-full-residue-concentration/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-orbit-visit-and-full-residue-concentration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>92b1464b4cb86308b19ae3d998873e34c8c145d12207befc315f4b4d687549e0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

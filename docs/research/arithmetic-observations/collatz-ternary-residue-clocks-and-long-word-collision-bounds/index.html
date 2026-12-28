@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ternary Residue Clocks, Collisions and Long-Word Recovery · Esythium</title>
+<meta name="description" content="Current 复核低日搜索起点与跨层界；从三层或原始自然重置头11行余数恢复间隔奇偶，界定平均错位、联合条件熵、碰撞率、字典命中和过程极限，并给仅相邻行是否相同的简化读法。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-residue-clocks-and-long-word-collision-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Ternary Residue Clocks, Collisions and Long-Word Recovery</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核低日搜索起点与跨层界；从三层或原始自然重置头11行余数恢复间隔奇偶，界定平均错位、联合条件熵、碰撞率、字典命中和过程极限，并给仅相邻行是否相同的简化读法。</p>
+<h2>Assumptions</h2><p class="plain">同一真整数轨、增长词长、短带和低日条件沿前稿。五日局部证书及自然行、直接层、给符号与不给符号的输入分别按正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 短带稿独审与补强　从真余数表读回时钟和奇偶
+
+核对对象是短带稿 §§1–6。下文 $X_i,g_i,n_i,\alpha=\lg3,b=.931420$，短带、$N,h,J$ 和抽样均沿用该稿。所有概率都从同一条整数轨上取起点，$2\le i\le N-h+1$。所用访问界和指数和界沿用全高稿、移动数字稿，这里核对它们的接口。结论同样没有要求 $X_1$ 固定或整段具有多项式高度。
+
+审查结论为 (1)、(2)、(7) 的主要论证成立。原稿 §2 现已明确要求从已知低值开始搜索，原先若允许从更早的任意高处取首个越线，确有反例。§1–2 核对这项修正和全稿接口。§3–11 是另证和加强。
+
+* 只给三个连续直接层，或只给 §6.3 那批自然重置的头 11 行原始余数，不给商、重置日、模数指数、挑行表或相位片，就有同一个有限算法恢复本窗内部 $h-1$ 个间隔的奇偶。平均错位数有一致常数上界，且误差有指数尾加幂小余项。恢复全窗奇偶和第一行相位片的联合条件熵也有一致常数上界。对第一枚间隔只用当前和未来资料，错误率趋零。这里自然行顺序按原稿保留，行数不足按原稿复制。
+* 对整批原始表或 $J$ 个直接层，令 $\pi_h$ 是 $[0,1)$ 由 $-j\alpha\bmod1$，$0\le j&lt;h$，切出的 $h$ 段长度。取 $B_*=2^{-J}3^{-h}$。表的碰撞率至多 $O(B_* \sum\pi_h^2)+O(N^{-\delta})$，Shannon 熵至少 $J+\alpha h+H(\pi_h)-O(1)$。因此一个只含 $O(2^J3^h)$ 个候选表的固定字典，命中率随 $h$ 发散趋零。相反，对单个最重的原子，一般不能在 (7) 的主项上再乘 $o(1)$。
+* 连非零差的符号也可省去。仅给相邻行是否相同的二元表，仍有上述相位、碰撞与字典结论，并能用同一个局部函数检验长滞后相关。保留余数本身时，任意同时移动的过程极限都包含独立的均匀圆周旋转与三元公平序列。
+* 与相邻层稿的联系是，后者已有三层、相位字、倒读和块熵方法。这里把三层的奇偶恢复由对数级辅助信息降到有界信息，给出逐位错误率，并把相同结论推到没有选择器标签的原始自然行。
+
+## 1　单向构造和边界
+
+**前史的量词。** 在首次需要重选的高日以前或当天，找一处已知的 $x_{s_0}\le 2^k$，固定从 $s_0$ 开始搜。成批读数取最小的那个 $k$。若 $s_0$ 处就在目标日满足等号，则可取该行。如此 $V^{(s_0)}_t/x_t$ 的单调性给出搜索首端的 $B\le 2^k$。右端 $s=t_i$ 给出 $B=X_i$。两相邻重置的比值在 $[1/2,2]$，因为较早行经过一步为 $1/2$ 或 $2$，与新行 $1$ 以后的仿射变化斜率正、截距非负。记录首次越过 $2^k$ 时 $B&lt;2^{k+1}$。搜索只要过去与当日值。低日可另用当日重置，保守的记账方式是使低日中止旧段。
+
+若把“从更早的已知日开始搜索”理解为能在任何前史首日就取首个越线，这一步会失败。取 $k=2$，轨道
+$$
+48,\ 24,\ 12,\ 6,\ 3,\ 5.
+$$
+在末日读数，虽已见到 $3\le4$，首日重置却给 $V=19/32$，$B=160/19&gt;8$。从 $3$ 那天开始搜索就符合要求。若根本没有这样的前史，只能保证直接读法或原稿所说的先直接、后自然的混合版本。对来自同一固定种子的逃逸轨，$N$ 足够大时可统一用种子时刻作低端。
+
+**更换数。** 写 $C=1/B$。奇步花费
+$$
+ C_{t+1}-C_t=(1-C_t)/(3x_t+1),
+$$
+偶步不变。由 $0&lt;C_t\le1$，任一高日新选后 $C\le2^{-k}$，若同一连续高段内因 $B&lt;2^{k-1}$ 而重选，已花去至少 $2^{-k}$。各次被计的时间区间互不相交。低日个数 $O(2^{bk})$，高日倒数和乘 $2^k$ 后由逐二倍带访问界也为 $O(2^{bk})$。对所有层求和是几何级数，故原稿的总数和向前窗口并界成立。窗口长度若按快捷日计，同样成立，因为它含的奇日数只会更少。
+
+**成批行。** 从同一低端起作递增记录，再按最远可达记录稀疏化。相邻记录最多差一个二进指数，每两步严格前进超过一个指数，末端不足两步不计。若原批 $C_r$ 与 $C_{r&#x27;}$ 之后共同更新成 $aC_r+c,aC_{r&#x27;}+c$，其中 $a&gt;0,c\ge0$，则次序保持，$B$ 比值朝 1 收缩。对初始 $B$ 更大的行，$B_{\rm old}/B_{\rm new}=a+cB_{\rm old}$ 更大。使用期间最大行下降不足两个指数，其他行也满足。重选按最大行从至少 $2^{k+J+6}$ 跌至 $2^{k+J+5}$ 以下计费，与单行论证相同。
+
+高日 $n_i\ge k+J+6$。最小 $B$ 对应 $12V+4\ge6\cdot2^{n_i-k}$，最大 $B$ 对应 $12V+4\le(24/32)2^{n_i-k-J}+4&lt;2^{n_i-k-J}$，相邻指数差 0 或 1。因而每日确实命中全部直接层，选第一条命中者可在线执行。这里只许回看已知真值，包括当前值。它没有保证只看过去的余数就能完成那次重置选择。
+
+另记一个后面用的事实。头 11 行每日就足以从第一行相对向下覆盖两个指数。若第 11 行已到末端，结论显然。否则初选时第 11 行 $B$ 比首行大 32 倍以上，使用中仍大 8 倍以上。又首行 $V&gt;2$，故首行 $12V+4$ 严格大于第 11 行对应值的 4 倍。这里头 11 行不足时可复制末行。
+
+## 2　解析和信息步骤的逐项核验
+
+**引理 2。** 给定 $3^h y=A_0+\xi$ 的 $\xi$，从末日至初日的第 $m$ 次读取先模去已知 $3^m$ 低位，再乘可逆二幂模 3，恰定下一位。每个词原像长度 $3^{-h}$。固定取整分支后，末日整数的两个可行值之差先被 3 整除，每向前一天又多被 3 整除一次，所以在 $[0,3^h)$ 只余一个值。长度 $l\le L$ 的每个连续复合，其每次切点均落于输入格 $2^{-2L}\mathbb Z$，因为各仿射分支是 $(2^D v+m)/3^l$ 且 $D\le2L$。累计斜率按 $2^{z_{h-1}-z_j}/3^{h-1-j}\le2$ 控制。起初先切 $2^{2L+2}$ 段，则每 $L$ 步每段至多分成两段，不能在同一组中把各步分界点数相乘。取 $L=\lceil\sqrt h\rceil$ 得到所需 $2^{O(\sqrt h)}$。左闭右开保证即使网格移到端点仍可按每段一个格点误差计。
+
+**引理 3。** 给定 $Z$ 的每个正质量原子，条件律 $P$ 对 Lebesgue 律绝对连续。记第 $m+1$ 位给定所有后位相对公平位的条件相对熵为 $d_m$。反序展开前 $l$ 位，余项为尾部的相对熵，故 $\sum d_m\le D(P\|\mathrm{Leb})$。固定行起位 $p$，保留 $T_{p+l}$ 而把它之前这 $l$ 位换成独立公平位，用取函数后的相对熵单调性恰得原稿 (4)。在两相邻 $Q_j$ 之间只差一枚位的条件概率。两个核各自对均匀律有相对误差 $\beta_j$，乘该位偏差并对 $P$ 平均给出 $O(\beta_j\sqrt{d_{p+j}})$。$Q_j$ 一致趋于均匀，(5) 因而成立。
+
+在 (6) 中，令 $u=\|Q/U-1\|_\infty\le1/2$，有 $D(Q\|U)\ll u^2$ 和 $|\langle P&#x27;-Q,\lg(Q/U)\rangle|\ll u\sqrt{D(P&#x27;\|Q)}$。二次不等式给出 (6)。选定的 $l$ 使 $\epsilon^{-1}\beta_l^2=O((h+1)^{-5})$，且每个起位的重数有常数界。尾项只需付 $O((h+1)^{-5})\sum_m d_m$，主项的拥挤度用长 $l+2C_1$ 的区间。$K$ 非空时最大局部层数至少为一，空集时结论直接。把 $3\lg(h+1)$、常数和 $1/(h+1)$ 的乘法余量吸入 $C\sqrt{h+1}$，得到 (1)、(2)。
+
+**转移。** $\rho,\eta$ 的选择使被整块删除的比例 $O(N^{2\eta+b(d+\rho)-1})$ 及块尾比例 $O(hN^{-\kappa})$ 均幂小。每块以 $r$ 个连续日控制边际，沿步长 $l$ 的行控制联合高频。$2^{k_0-D}/3$ 的下界超过 $r^2$，乘 $N^{\rho/4}$ 后仍小于某个固定 $r^P$，且 $N^{2\eta-d-\rho}$ 的真相位误差乘 $2^{k_0}N^{\rho/4}$ 后仍为幂小量。这些条件正是移动数字稿 §§3–6 在每个保留块里的使用范围。成批行可把 $a,d$ 两端外放一个小固定量再选参数，冻结时以该块自己的整数层号入式。
+
+在自然行中先把 $V/X$ 冻结。其变化 $O(N^{2\eta-d-\rho})$，乘 $O(2^k)$ 后仍为 $O(N^{2\eta-\rho})$，常数项 $4$ 的相对影响为 $O(N^{-\rho})$。这个误差只用于确定模数指数。固定指数以后，商的实误差只有 $O(hN^{-\rho})$，源于真相位在本窗的累积误差，不能再把前一个冻结误差乘一次 $2^k$。对每个相位片数完共同 $Y$ 轴的格点后，取 $c$ 足够小，使片数乘格点数乘矩形误差仍幂小。在同一耦合中保留原来 $Z,A$ 的真实联合分布，模型只要求给定块片时 $Y$ 均匀。沿用实际 $A$ 作逐位置换是合法的，不能写成给定 $A$ 后同样均匀。
+
+每个真奇日 $i\ge2$，由 $2^{g_{i-1}}X_i=3X_{i-1}+1$ 得 $X_i\bmod3=(-1)^{g_{i-1}}$。因此实际读数满足
+$$
+ r_{k,i}=(-1)^{g_{i-1}}-(-1)^{\lg M_{k,i}}q_{k,i}\pmod3.
+$$
+自然行的 $12V+4$ 正是后置 $8V_{t_i+1}$，含奇步那次加一。给块片和 $A$ 后，所有格的置换都确定。条件熵转移只需支付错误标记及失败时的三元词，与外部资料字母表大小无关。去掉块片条件只会增大被减掉的熵。整批行若均按直接层标记，在模型中相位片只有 $O(h)$ 个，每片支撑 $O(h2^J3^h)$。取整表作资料，$h=o(J)$ 时原稿首项检验通过。Pinsker 平均与先传成功标志的字典估计也按相同样本计算。
+
+**(7) 和选择器。** 给定块片和成功耦合，直接层相邻两余数的非零差标记一枚真二进位。不同位号的代表独立公平，因为给定更低有效位后，乘奇数只翻转当前位。$J\ge3$ 时每日期间的位号区间宽至少 2，相邻时间移动 1 或 2，合起来有 $J-1+z_{h-1}-z_0\ge J-2+(h-1)\alpha$ 个位号，逆数界为 $12 B_*$。自然批次要在保留块的所有行及直接层一同切相位片，成功时每一格挑哪一行在块片内固定。对仅有失败样本的块片无需指定有效挑行表。给定块片后，应估计“命中指定表且成功”的概率，不能再在成功条件下直接声称均匀。这样没有选择器代价。以下也始终使用这种子概率界。
+
+## 3　只给余数时的精确三层倒读
+
+从此取 $J\ge3$。直接版先用 3 行，成批自然版先用头 11 行。分别记行数为 $p=3,11$，由粗到细编号 $r=0,\ldots,p-1$。$j$ 是本窗日号 $0\le j&lt;h$，$m_{r,j}$ 为该行模数指数。定义
+$$
+ d_{r,j}=m_{r,j}-m_{r+1,j}\in\{0,1\},\qquad
+ c_{r,j}=m_{r,j+1}-m_{r,j}+g_{i+j}.
+$$
+最后一个 $c$ 的日号为 $h-2$。在成功耦合上 $c_{r,j}\in\{1,2\}$，每列 $\sum_r d_{r,j}\ge2$。为方便，把 $G=(d,c_0)$ 叫作“指数资料”，这里 $c_0$ 表示第一整行的增量字。$G$ 中不含实际 $m$ 或 $g$。
+
+先假定给出 $G$。按相对指数 $m_j=m_{0,j},m_j-1,m_j-2$ 取最先命中的余数 $R^0_j,R^1_j,R^2_j$。真表的两枚低读数为
+$$
+ T_j=\left\lfloor X_{i+j}/2^{m_j-2}\right\rfloor,\qquad
+ b_j=T_j\bmod4=2\mathbf1_{R^0_j\ne R^1_j}+\mathbf1_{R^1_j\ne R^2_j}.
+$$
+写 $e_j=(-1)^{m_j}$。若 $b_j\ne0$，任一不等的相邻对就给出
+$$
+ R^{u+1}_j-R^u_j=(-1)^u e_j\pmod3,\qquad u=0\ \text{或}\ 1.       \tag{A}
+$$
+若 $b_j=0$，则还有一条确定下一日商的精确规则，
+$$
+       T_{j+1}\bmod3=
+       \begin{cases}
+          b_{j+1}\bmod2,&amp; c_{0,j}=1,\\
+          0,&amp; c_{0,j}=2 .
+       \end{cases}                                               \tag{B}
+$$
+确实，令 $L=2^{m_j-2}$，$X_{i+j}/L=T_j+\xi$。真整数性给 $0\le \xi\le 1-1/L$，故 $0\le3\xi+1/L&lt;3$。若 $T_j=4a$，
+$$
+       T_{j+1}=3\cdot2^{2-c_{0,j}}a+
+                   \lfloor (3\xi+1/L)/2^{c_{0,j}}\rfloor .
+$$
+$c=2$ 末项为 0，$c=1$ 末项为 0 或 1 且首项为偶。这一步保留了真整数递推的加一，没有使用实相位近似。
+
+从右向左给一枚末端 $e_{h-1}$，遇到 $b_j\ne0$ 即用 (A) 确定 $e_j$，再由
+$$
+ (-1)^{g_{i+j}}=(-1)^{c_{0,j}}e_j e_{j+1}
+$$
+读出间隔奇偶。若 $b_j=0$，用 (B) 及
+$$
+ (-1)^{g_{i+j}}=R^2_{j+1}+e_{j+1}(T_{j+1}\bmod3)\pmod3
+$$
+先读间隔，再反推 $e_j$。全过程只要一枚末端位。给出 $G$ 时，$A$ 还只缺 $g_{i-1}$ 的奇偶及 $n_i$ 的奇偶两枚边界位。
+
+## 4　相位片数和五日检验
+
+### 4.1　哪些指数资料可以作为候选
+
+记
+$$
+ z_j(w)=\lfloor w+j\alpha\rfloor,\qquad 0\le w&lt;1,\quad 0\le j&lt;h .
+$$
+令 $\mathcal P_h$ 为相位切点 $-j\alpha\bmod1$ 切出的半开区间，按圆周顺序编号，长度向量为 $\pi_h$。由短带稿 §5，成功耦合中
+$$
+ m_{r,j}=m_{r,0}-\sum_{\ell&lt;j}g_{i+\ell}+z_j(w_r),\qquad
+ w_r=\{u+\lambda_r\}.
+$$
+在理想模型中给定时间块，$u$ 均匀，$\lambda_r$ 是该块首日冻结的常数，故每行的 $w_r$ 边际均匀。给定包括所有行的时间块、相位片后，辅助变量 $Y$ 均匀。以下称这个条件为“给定细片”。实际不需知道这些参数。
+
+枚举 $p$ 个相位的区间编号和 $p-1$ 个初始 $d_{r,0}\in\{0,1\}$，由
+$$
+ c_{r,j}=z_{j+1}(w_r)-z_j(w_r),\qquad
+ d_{r,j}=d_{r,0}+z_j(w_r)-z_j(w_{r+1})                         \tag{C}
+$$
+生成所有候选 $G$，淘汰 $d$ 越界或某日总跨度小于 2 的情况。直接情形可只用所有 $d=1$。这个枚举是 $h$ 的固定次多项式。
+
+定义两个候选的距离
+$$
+ D(G,G&#x27;)=\#\{(r,j):d_{r,j}\ne d&#x27;_{r,j}\}
+                +\#\{j:c_{0,j}\ne c&#x27;_{0,j}\}=D_d+D_c .
+$$
+给定一行的两个相位编号，若它们在圆周编号上的距离为 $v$，相应增量字的 Hamming 距离为 $s$，则
+$$
+                           v\le s+2.                             \tag{D}
+$$
+取两相位间较短的几何弧。沿 $-j\alpha$ 的轨道写落入此弧的指示字，指示变动次数就是 $s$，跨越 0 时不过取了补字。取代表在片内即可避开端点。连续三个点不可能同落在半圆内，因为 $0,\{\alpha\},\{2\alpha\}$ 的最大循环空隙严格小于 $1/2$。故所有 1 串长至多 2，落入弧内的点数不超过 $s+2$，且至少为 $v$。由 (C)，任一行的增量 Hamming 距离至多 $D_c+2D_d$，故每一行的编号距离至多 $2D+2$。于是对每个真候选，距离 $\le m$ 的候选数至多
+$$
+                      C_p(m+1)^p .                               \tag{E}
+$$
+尤其，$D$ 的局部计数不随 $h$ 变大。增量字本身唯一确定编号，因为 $z_0=0$ 且每过一个切点恰有一个 $z_j$ 改变。
+
+### 4.2　一个能区别两种时钟的有限证书
+
+给定细片，模型中的 $b_j$ 可以同时写为
+$$
+          b_j=\lfloor 3^{j+1}2^{P-z_j(w_0)}Y\rfloor\bmod4,        \tag{F}
+$$
+$P$ 为足够大的整数。实际就是粗行相对向下两层。用原稿的共同最小层和 $D=4h+C_5$，把首行冻结层号、$z_{0,0}$ 和相对偏移 2 并入 $P$ 即可。读模 6 的两枚相邻奇偶位等价于 (F)。需要所有行时，相对向下 $\ell$ 层把 $P$ 换成 $P+\ell-2$。所有出现的二进位号均可取正。
+
+对一个四步增量串 $p_*=(p_0,p_1,p_2,p_3)$，令 $s_0=0,\ s_\nu=\sum_{j&lt;\nu}p_j$。可能的连续五日词按下式生成，
+$$
+ \mathcal T(p_*,x)=
+ \left\{\left(
+ \left\lfloor \frac{81a+x}{3^{4-\nu}2^{s_\nu}}\right\rfloor\bmod4
+                  \right)_{\nu=0}^4:\quad 0\le a&lt;4\cdot2^{s_4}\right\},
+ \quad 0\le x&lt;81.
+$$
+$x,a$ 为整数。设 $\mathcal W(p_*)=\bigcup_{0\le x&lt;81}\mathcal T(p_*,x)$。这是完整的连续参数支撑，因为起日实数 $a+\xi$ 的取整只在 $81\xi$ 经过整数时可能改变，整数部分只需保留模 $4\cdot2^{s_4}$。由 $\alpha$ 的转动只可能有 $1212,1221,2121,2122,2212$ 五种四步串。下表每个内项是 $\min_x|\mathcal T(p_*,x)\setminus\mathcal W(f)|$。
+
+|假串 $f$|支撑数|真串 $1212$|真串 $2122$|真串 $2212$|
+|---|---:|---:|---:|---:|
+|$1221$|904|12|56|60|
+|$2121$|864|36|40|76|
+
+小型整数证书只枚举上式。用 $2^w\in[1,2)$ 和有理切点 $2^{\lceil j\alpha\rceil}/3^j$ 枚举增量串，所有格点取整都用整数除法。还验证每个 $\mathcal T$ 恰有 $4\cdot 2^{s_4}$ 个不同词。第三至五列的意义是，若真末步为 2、假末步为 1，即使先固定起日的全部小数部分，仍有至少 $12/512=3/128$ 的均匀整数部分会使假串不可能。
+
+为核对均匀性，设这五日从 $m$ 开始，$L=P-z_m(w_0)$。给定 $Y$ 的二进位号 $&gt;L$ 的所有位，$\{3^{m+1}2^L Y\}$ 已定。整数部分模 $4\cdot2^{s_4}$ 是第 $L-s_4-1$ 位至第 $L$ 位共 $s_4+2$ 个公平位组成的整数，乘奇数再加一个尾部已知数，故条件均匀。若两次检验的末步号相距至少 6，前一检验的末日与后一检验的起日相距至少 2，故所用位段互不相交。按日期从小到大做检验，上一次事件已由本次位段以后的位决定。因此连做 $l$ 次全通过的概率至多 $(1-3/128)^l$。这里用的是逐步条件估计，无需假定五日词彼此独立。
+
+## 5　从原始余数表自行挑行
+
+对每个候选 $G&#x27;$ 检查以下两项。
+
+1. $d&#x27;_{r,j}=0$ 时，该日相邻两行的原始余数必须相同。
+2. 按 $G&#x27;$ 选三层，按 §3 的非零差读出 $b&#x27;_j$。在每个五日窗上，所得词必须属于 §4.2 中由 $c&#x27;_0$ 相应四步确定的 $\mathcal W$。
+
+在通过者中取 $\sum_{r,j}d&#x27;_{r,j}$ 最小者，平局按固定顺序取第一名，记 $\widehat G$。无通过者时任填一个候选。只要耦合成功，真 $G$ 一定通过。特别是用最小总跨度的规则排除了“把所有重行都解释成真新位”的做法。
+
+**估计。** 有绝对正数 $C,\gamma$，使对每个存在成功样本的细片
+$$
+ \Pr\big(\text{成功且 }D(G,\widehat G)\ge m\mid\text{细片}\big)
+                       \le C e^{-\gamma m}.                       \tag{G}
+$$
+这里细片固定了 $G$，并没有输入给估计器。
+
+先固定一个可能胜出的 $G&#x27;$。在 $D_d$ 个 $d$ 不同的位置中，至少一半是真 1 假 0，否则假候选总跨度更大。每一个真 1 假 0 迫使一枚实际的相对位为 0。其位号为
+$$
+          P+\ell-2-z_j(w_0),\qquad 1\le\ell\le p-1 .
+$$
+同一日期真有下降的不同位置对应不同 $\ell$，而 $z_j$ 严格递增，所以每一位号重复至多 $p-1$ 次。根据 (F) 的奇乘数三角关系，胜出且成功的概率至多 $2^{-D_d/(2(p-1))}$。
+
+再看 $D_c$。两个第一行增量字的总和相差至多 1，故至少 $(D_c-1)/2$ 处是真 2 假 1。末步号记作 $j$，去掉 $j&lt;3$ 的情形，再去掉 $j-3,\ldots,j+1$ 中有任一 $d$ 不同的情形，最多另去 $5D_d$ 个。余下的五日里挑行表完全相同，故 $b&#x27;=b$。按末步号模 6 取最大一类，§4.2 给出通过率上界
+$$
+             (1-3/128)^{((D_c-1)/2-3-5D_d)_+/6}.
+$$
+当 $D_c$ 比 $D_d$ 大很多时用此式，其余情况用上一个二进位估计，合得 $C e^{-\gamma_0(D_c+D_d)}$。最后按 (E) 逐距离求和即为 (G)。这些检验只在成功事件上从真表推到模型，均匀位界施于包含它的模型事件。
+
+把失败样本处的 $G$ 改填一个固定候选，记整表为 $R$。由于 $D=O(h)$、失败率 $O(N^{-\delta})$，(G) 给出 $\mathbb E D=O(1)$。给出 $\widehat G$ 后，先用一元码传 $D$，再按 (E) 传球内序号，故
+$$
+           H(G\mid R)=O(1),\qquad
+           H(G,A\mid R)=O(1).                                    \tag{H}
+$$
+第二式用 §3 的一枚末端和两枚边界位，失败样本另传错误标志及全字。给定实际 $G$、末端和首枚前驱奇偶，有了 $R$ 还可由真余数公式补齐头 $p$ 行的全部商模 3。故它们一并放到 (H) 左边也成立。直接情形所有相邻指数差已知，可放入全部 $J$ 行的商。若另给任意共同资料 $Z$，条件熵只会下降，故 $I(R;Z)\ge I(A;Z)-O(1)$。这里没有假设 $Z$ 与模型位独立。
+
+## 6　错误发生在哪些日期
+
+### 6.1　整窗平均错误位数有界
+
+用 $\widehat G$ 挑三层，按 §3 倒读。末端非零差能定符号时用 (A)，否则取 $+1$。假候选若在倒读中产生不合法符号便任取合法值，遇到非零差仍强制按 (A) 重置符号，若两个差矛盾就取第一个。记最终间隔奇偶估计为 $\widehat B_j$。
+
+一条边 $j\to j+1$ 称为有误，当该处 $c_0$ 不同或两端任一列的 $d$ 有不同。共至多 $2D$ 条有误边。其余边上，若 $b_j=b_{j+1}=0$，则 (B) 给 $T_{j+1}\bmod3=0$，间隔读法不依赖任何端点符号。若 $b_{j+1}\ne0$，右端由 (A) 正确重置，间隔也必读对。只剩 $b_j\ne0,b_{j+1}=0$ 时，右端的错误才可能导致读错，而左端立刻正确重置。因此每串连续无误边上至多错一次。于是在成功事件上
+$$
+    \#\{0\le j&lt;h-1:\widehat B_j\ne g_{i+j}\bmod2\}\le4D+1.          \tag{I}
+$$
+由 (G)，错误个数超过 $t$ 的概率至多 $C e^{-\gamma&#x27; t}+O(N^{-\delta})$，期望有一致常数上界。
+
+### 6.2　第一枚间隔只用未来即可恢复
+
+记 $\pi_{\max}=\max \pi_h$。有更局部的界
+$$
+ \Pr(\widehat B_j\ne g_{i+j}\bmod2)
+  \ \ll\ \pi_{\max}+2^{-(h-1-j)/2}+N^{-\delta},
+              \qquad 0\le j&lt;h-1.                               \tag{J}
+$$
+
+先证一处有误边的相位限制。设 $D=m$，由 (D) 各行估计编号离真编号至多 $2m+2$。把估计相位加适当整数 $L_r$ 展开到真相位旁，沿途至多越过 $2m+2$ 个分片端点。于是
+$$
+ f_{r,j}=\lfloor \widehat w_r+L_r+j\alpha\rfloor-z_j(w_r)
+$$
+每行非零处至多 $2m+2$ 个。每个非零处都迫使真编号离切点 $-j\alpha$ 的循环编号至多 $2m+3$。由 (C)，$\widehat d_{r,j}-d_{r,j}$ 是一个与 $j$ 无关的整数加 $f_{r,j}-f_{r+1,j}$。若 $5m+4&lt;h$，至少有一日这两个 $f$ 和 $d$ 差全为零，故此整数必为零。第一行增量差就是 $f_{0,j+1}-f_{0,j}$。综上，某指定边有误且 $D=m$，要求细片中至少一行的真相位编号在该边两个端点之一的 $O(m+1)$ 邻域。按块平均，这些细片的总权重至多 $O_p((m+1)\pi_{\max})$。$5m+4\ge h$ 时此界也平凡成立，因为 $\pi_{\max}\ge1/h$。
+
+若边 $j$ 读错，令 $j+t$ 为 $j$ 及以后第一条有误边。中间的 $t-1$ 个内点若出现非零 $b$ 就会正确重置，因此必须全零。给定细片，每个内点只取 $b$ 的一枚固定位，位号随 $z$ 严格移动，概率至多 $2^{-(t-1)_+}$。与 (G) 取两上界的几何平均，得到给定细片、$D=m$、成功且首条有误边在 $j+t$ 时读错的子概率上界 $C e^{-\gamma m/2}2^{-t/2}$。乘上前一段限制的细片权重，按 $m,t$ 求和得 $O(\pi_{\max})$。若右边再没有有误边，则要从 $j+1$ 到末日的全部 $b$ 都为零，概率至多 $2^{-(h-1-j)}$。加上失败概率即得 (J)。
+
+取 $j=0$，上述算法仅看本日及之后 $h-1$ 日的实际余数。由无理旋转 $\pi_{\max}\to0$。更定量地，按移动数字稿 §4中的对数下界，取分母上限 $h$，存在互素 $a,q$ 满足 $h^\beta\le q\le h,\ |q\alpha-a|\le 1/h$，$\beta&gt;0$ 固定。前 $q$ 个切点离均匀 $q$ 格各至多 $1/h$，故 $\pi_{\max}\ll h^{-\beta}$。沿收敛分数分母 $h$ 还可取 $\pi_{\max}\le3/h$。
+
+这给出一个无附加相位资料的极限结论。沿任意共同过程极限，先对每个固定 $h$ 取极限，再送 $h$ 增大，第一枚真间隔奇偶是本日及以后原始余数过程的可测函数。证明可取错误率可和的 $h$ 子列，对所有整数平移再取可数交。对直接行只需三层，对自然行只需上述固定行数，允许每个 $N$ 的批次依原稿规则更换。这个恢复使用未来，不能解读成只用过去余数预测下一间隔。
+
+## 7　比单原子界更强的碰撞和字典界
+
+本节 $R$ 用所有 $J$ 个直接层或原稿的全部自然批次行。令 $S$ 为第一行相位片编号，$\widehat S$ 从 $\widehat G$ 读出。理想细片下 $S$ 边际为 $\pi_h$，且 $\operatorname{dist}(S,\widehat S)\le D+2$。所以 (G) 同时给出循环编号误差的指数尾。
+
+**Shannon 熵。** 由 (H)，$H(S\mid R)=O(1)$，失败时另付 $O(N^{-\delta}\lg(h+2))$ 即可保留原理想 $S$。对每一细片 $F$，令 $p_F$ 为成功概率。原稿 (7) 的逐片证明给任一表 $u$ 的条件子概率 $\Pr(R=u,\text{成功}\mid F)\le12 B_*$。故给细片和成功标志后的平均条件熵至少
+$$
+          \mathbb E_F\,p_F\lg\!\left(\frac{p_F}{12 B_*}\right)
+                             \ge J+\alpha h-O(1).
+$$
+$S$ 是细片的函数，因而
+$$
+              H(R)\ge J+\alpha h+H(\pi_h)-O(1).                 \tag{K}
+$$
+这里 $H(\pi_h)\ge\lg(1/\pi_{\max})\gg\lg h$，沿收敛分母为 $\lg h+O(1)$。
+
+**碰撞。** 独立抽两次起点并分别耦合，给定两细片，其第一行编号距离记 $v$。若两张表相同，则两次估计编号相同，至少一边离真编号 $\ge v/2$。在偏差大的一边用 (G)，另一边按指定表用 $12 B_*$ 的成功子概率界。因此
+$$
+ \begin{aligned}
+ \sum_u\Pr(R=u)^2
+   &amp;\ll B_* \sum_{s,t}\pi_h(s)\pi_h(t)
+                 e^{-\gamma&#x27;&#x27;\operatorname{dist}(s,t)}+O(N^{-\delta})\\
+   &amp;\ll B_*\sum_s\pi_h(s)^2+O(N^{-\delta}).                     \tag{L}
+ \end{aligned}
+$$
+末行可逐距离用 Cauchy。取 $c$ 再小一些后，幂小量也为 $o(B_*/h)$。沿收敛分母，碰撞上界因此比 (7) 多出一个 $1/h$ 的因子。
+
+**字典。** 对任一预先固定的候选表集 $\mathcal L$，即使它按这条样本的全部频率选取，只要每个起点用同一份表集，Cauchy 与 (L) 就给
+$$
+ \Pr(R\in\mathcal L)
+   \ll \sqrt{|\mathcal L|B_*\sum_s\pi_h(s)^2}+O(N^{-\delta}).
+$$
+此处先对成功子概率用 (L) 的无余项版，再另加失败率。也可按估计编号离真编号至多 $m$ 来截断，得到
+$$
+ \Pr(R\in\mathcal L)
+  \ll e^{-\gamma&#x27;&#x27;m}+(2m+1)\pi_{\max}B_*|\mathcal L|+O(N^{-\delta}).
+                                                                    \tag{M}
+$$
+确实每张固定表最多对应 $2m+1$ 个可能真编号，每个编号再用逐细片的子概率界。特别是 $h\to\infty$ 时，$|\mathcal L|=O(2^J3^h)$ 已不足以覆盖任何固定正比例的样本。
+
+## 8　不能一致改善最重原子
+
+取相邻层稿 §7.1的真轨段
+$$
+ X_i=3^{i-1}2^{2N+16-(i-1)}-1,\qquad 1\le i\le N .
+$$
+所有奇间隔均为 1，$i\ge2$ 时 $X_i\bmod3=2$。取连续 $J$ 个直接层。给定相位片，原稿 §5 的模 3 模型以 $Y_*=\{2^{D-z_{h-1}}Y\}$ 为均匀变量，取整系数是
+$$
+      3^{j+1}2^{z_{h-1}-z_j+d}\le 2^J3^h,\qquad 0\le d&lt;J .
+$$
+去掉整数部分不改变模 3。故 $0\le Y_*&lt;B_*$ 时所有商模 3 均为 0，实际整张余数表全为 2，扣掉失败率后有
+$$
+                \Pr(R\equiv2)\ge B_*-O(N^{-\delta}).
+$$
+因此 (K)–(M) 的改进确实属于熵、碰撞和多词命中问题，最重单原子的量级仍可达到原稿 (7)。这个反例的起值随 $N$ 变化，且不满足二次峰值条件。它不能用作固定种子逃逸实例。
+
+
+## 9　从同一批余数得到的长滞后检验
+
+相位编号还有直接的真轨用途。给 $\widehat S$ 取对应区间的中点 $\widehat w$，记 $\mathrm e(x)=\exp(2\pi\mathrm i x)$，
+$$
+      F_i=\mathrm e(\widehat w(R_i^{[h]})),\qquad
+      \omega_i=
+        \begin{cases}
+          \{\lg X_i\},&amp;\text{直接层},\\
+          \{\lg(12V_{t_i}+4)\},&amp;\text{自然批次首行}.
+        \end{cases}
+$$
+$F_i$ 的输入仍只有三行或头 11 行的原始余数。低日若没有自然行可用，约定 $\omega_i=0$。令 $L=N-h$。一致有
+$$
+ \frac1L\sum_{i=2}^{N-h+1}|F_i-\mathrm e(\omega_i)|
+       +\left|\frac1L\sum_{i=2}^{N-h+1}F_i\right|
+              \ll \pi_{\max}+N^{-\delta}.                       \tag{N}
+$$
+事实上，成功耦合保留相同时间块和相位片，第一行真相位与理想 $w_0$ 在同一个 $\mathcal P_h$ 区间内，至多另有冻结误差 $O(N^{2\eta-\rho})$。由 (D)、(G)，估计中点到这个区间的平均圆周距离为 $O(\pi_{\max})$。理想相位均匀，故 (N) 两项同时成立，必要时缩小 $\delta$。
+
+令 $T=1$ 用于直接行，$T=2^{b(k+J)}$ 用于自然批次。则**一个固定的局部余数函数同时满足所有滞后** $0\le t\le L/2$ 上的估计
+$$
+ \left|\frac{1}{L-t}\sum_{i=2}^{N-h+1-t}
+          \overline{F_i}F_{i+t}-\mathrm e(t\alpha)\right|
+           \ll \pi_{\max}+N^{-\delta}+\frac{tT}{N}.               \tag{O}
+$$
+证明只需核对
+$$
+             \sum_{i=1}^{N-1}\|\omega_{i+1}-\omega_i-\alpha\|
+                     \ll T ,
+$$
+其中 $\|\cdot\|$ 表示到最近整数的距离。直接层每步误差至多 $\lg(1+1/(3X_i))$，按访问界逐二倍带求和有 $\sum_i1/X_i\ll1$。自然批次若同一重置沿用，写 $V_i=V_{t_i}$，则
+$$
+        12V_{i+1}+4=3(12V_i+4)/2^{g_i}+4 .
+$$
+故单步误差至多 $\lg(1+1/(3V_{i+1}))\ll 2^k/X_{i+1}$。高日 $X_{i+1}\ge2^{k+J+6}$，按访问界相加至多 $O(2^k2^{(b-1)(k+J)})$。低日及换批端点合计 $O(T)$。这就证明了总误差界。任意一个单步在滞后 $t$ 的和中最多出现 $t$ 次，再用 (N) 替换两个端点即得 (O)。
+
+直接层可令 $t$ 达到任意 $o(N)$，自然批次可统一达到 $o(N^{1-bd})$。当 $h$ 发散且 $t\gg h$ 时，这些彼此不交的短余数窗仍有接近 1 的复相关模长，且相关相位跟随 $t\alpha$。这里相关的是明确列出的多行函数，单行可以保持三元独立均匀的有限维极限。
+
+## 10　任意同时移动的过程极限都包含两个独立过程
+
+设沿任意子列取直接三层或自然批次头 11 行的共同平稳过程极限。用 $R$ 表示这个向量过程，$B_i=g_i\bmod2$，$Q_i$ 为第一行真商模 3，$c_i$ 为第一行增量。若只给了 $R$ 的极限，可再细取有限字母的 $B,Q,c,d,e$ 联合极限。无效格填固定符号，比例趋零。
+
+**结论。** 从 $R$ 的当前及未来值可读出
+$$
+      \left(w_0,\ (Q_{j+1})_{j\ge0}\right).
+$$
+其分布是均匀圆周与独立公平三元序列的乘积，时间移动为 $w_0\mapsto\{w_0+\alpha\}$ 与三元左移的乘积。因此 $R$ 有特征值 $\mathrm e(\alpha)$，绝不可能是弱混合过程。对这些联合极限还有准确的熵率关系
+$$
+                    h(R)=h(B,Q).                                 \tag{P}
+$$
+特别地，$H_1=h(B)=0$ 时，$h(R)=\alpha$，且每一单行余数都必须有独立均匀的三元分布。
+
+**恢复和独立性。** 由 §6.2 对指定边的估计，$c_j,d_{r,j}$ 的错误率为 $O(\pi_{\max}+N^{-\delta})$。对每个固定 $h$ 先过经验极限，再沿可和误差的 $h$ 子列恢复这些符号和 $B_j$，最后对所有非负日号取可数交。因此 $R$ 的未来给出整个未来 $c,d,B$。第一行增量满足 $c_j=z_{j+1}(w_0)-z_j(w_0)$，$w_0$ 均匀，所有未来增量唯一给出 $w_0$，因为分片最大长度趋零。
+
+由 $d$ 读出真实相对三层和 $b_j$。任一指定起日往后的 $l$ 枚 $b$ 全零的概率至多 $2^{-l}$，用 (F) 的不同位号即可。因此几乎处处往后有限步即有非零 $b$，由 (A) 读出相应的 $e$，沿已得 $c,B$ 反推回当前的 $e$。由真余数等式
+$$
+      Q_{j+1}=e_{j+1}\big((-1)^{B_j}-R^0_{j+1}\big)\pmod3
+$$
+可恢复从下一日开始的第一行商。按原稿引理 2 和 §5，对任意固定词长，给定细片第一行商词仍严格均匀于模型三元词，失败项在极限消失。把观察长度延长到同时覆盖任一给定增量词和商词，便得全部 $Q$ 独立均匀且独立于所有 $c$，因而独立于 $w_0$。这证明了所述乘积因子。此处从下一日商开始，避开首日等式中的窗外前驱间隔。
+
+**熵率。** 取双侧平稳扩张，因上述恢复有 $h(R)\ge h(B,Q)$。反向，给定固定行数 $p$，指数资料 $G$ 只有 $O_p(h^p)$ 种。令 $\ell_{r,j}=m_{0,j}-m_{r,j}$，$0\le\ell_{r,j}\le p-1$。将 (F) 的 $Y$ 化为 $\{2^{P-2-z_{h-1}(w_0)}Y\}$ 后，所有行模 3 商的一组共同取整系数为
+$$
+            3^{j+1}2^{z_{h-1}(w_0)-z_j(w_0)+\ell_{r,j}}
+                         \ll_p3^h .
+$$
+给定 $G$ 它们都固定，去掉整数部分不改变商模 3。故全体商词联合支撑至多 $O_p(h3^h)$，第一行商给定 $G$ 的熵已为 $\alpha h$。在第一行商和 $G$ 以外补齐全部商只须 $O_p(\lg(h+2))$ 位条件熵。给 $B,Q$、这些补充资料及两枚边界位，由真余数等式可还原 $R$，即得 (P)。同一证明也适用于任意固定 $J$ 的完整直接表或行数固定的完整自然批次。
+
+若 $h(B)=0$，各行的模指奇偶、增量和 $B$ 联合仍为零熵率，因为给定 $B$ 后，前两项只需给增量字和每行一枚端点。每一行商过程均独立公平，它与任一联合平稳的零熵过程独立。初等证明是固定一对有限子块，设互信息为 $\epsilon$，把商块取 $n$ 个不相交平移。因商块相互独立，$n\epsilon$ 至多为这些对应零熵块的联合熵，而后者是 $o(n)$。遂 $\epsilon=0$。最后由逐日置换公式，每行余数也为独立公平三元过程。多行联合过程仍保留上面的无理旋转特征值。
+
+
+## 11　相位和碰撞结论只需相邻两行相等与否
+
+把每一日所有相邻行的读数换成
+$$
+             E_{r,j}=\mathbf1\{R_{r,j}\ne R_{r+1,j}\}.
+$$
+这是二元表，连非零差的正负号都丢弃。§5 的候选检验和估计 $\widehat G$ 只用 $E$。确实，候选中每个重行处须有 $E=0$，每个相对层之间的位从对应唯一下降处的 $E$ 读取即可。因而 (G)、$H(G\mid E)=O(1)$、(N)、(O) 对 $E$ 都成立。这里不再由 $E$ 声称恢复 $A$，倒读奇偶使用了差的符号和余数本身。
+
+对所有直接层或自然批次的全部相邻行，(7) 的逐片证明同样只需指定 $E$。给定细片，相邻两个直接指数之间对应的唯一下降行已知，故指定 $E$ 强制那些直接位。§7 的 (K)–(M) 因此全部原样适用，$J$ 层的下界只用 $J-1$ 个直接二进位或成批行的比较表。
+
+对固定 $p$，还有 $H(E)\le \alpha h+O_p(\lg(h+2))$。先给 $G$，再按 §10 的共同系数支撑数，所有二进位只需把共同基准的二进指数再减 1，使每个取整系数为偶数。支撑仍至多 $O_p(h3^h)$，失败样本单计。特别地，对三个直接层的两条比较序列 $E_0,E_1$，各自的 $h$ 词在实测中到独立公平律的总变差均为幂小量，因为 (F) 的任一单独位号沿日期严格单调。同日两位也独立公平到这一精度。但两条长词满足
+$$
+ \begin{aligned}
+  I(E_0;E_1)&amp;=(2-\alpha)h+O(\lg(h+2)),\\
+  I(E_0;E_1)&amp;\le(2-\alpha)h-H(\pi_h)+O(1).
+ \end{aligned}
+$$
+两条单独的极限过程都是公平比特流。它们的联合极限既有熵率 $\alpha$，也包含无理旋转因子。这个结论完全不需要 $H_1=0$。
+
+## 核验状态
+
+随附的本地核验脚本以 Python 3.11 运行通过。两行五日检验数据分别为 $(904,12,56,60)$ 与 $(864,36,40,76)$。额外逐项检查 401418 个实际单步与合法指数的组合，以及 §1 的搜索首端反例。五日支撑数使用有限穷举，单步等式另有 §3 的一般证明。渐近论证仍依赖原有访问和指数和输入，尚未形式化。
+
+有界误差恢复给出从移动自然行到真间隔奇偶的必要联系。若真奇偶熵率为零，表的新增相位信息仍可满足 (K)，所以这些结果本身没有排除该分支，也没有排除真实逃逸。
+
+### rtvx-band-check.py
+
+```python
+&quot;&quot;&quot;Finite certificate for rt-local-band-check.md. Run locally with Python 3.11+.&quot;&quot;&quot;
+from fractions import Fraction
+
+
+def mechanical_patterns(L):
+    cuts = {Fraction(1)}
+    for j in range(1, L + 1):
+        cuts.add(Fraction(2 ** ((3**j).bit_length()), 3**j))
+    patterns = set()
+    for y in sorted(cuts):
+        z = [(int(y * 3**j)).bit_length() - 1 for j in range(L + 1)]
+        patterns.add(tuple(b - a for a, b in zip(z, z[1:])))
+    return sorted(patterns)
+
+
+def tables(p):
+    L = len(p)
+    z = [sum(p[:j]) for j in range(L + 1)]
+    R = 3**L
+    out = []
+    for x in range(R):
+        # xi in [x/R, (x+1)/R), all floors at its left endpoint.
+        words = {
+            tuple(((a * R + x) // (3 ** (L - j) * 2**z[j])) % 4
+                  for j in range(L + 1))
+            for a in range(4 &lt;&lt; z[-1])
+        }
+        assert len(words) == (4 &lt;&lt; z[-1])
+        out.append(words)
+    return out
+
+
+def witness():
+    pats = mechanical_patterns(4)
+    assert [&quot;&quot;.join(map(str, p)) for p in pats] == [
+        &quot;1212&quot;, &quot;1221&quot;, &quot;2121&quot;, &quot;2122&quot;, &quot;2212&quot;]
+    tabs = {p: tables(p) for p in pats}
+    summary = []
+    trues = [p for p in pats if p[-1] == 2]
+    for f in pats:
+        if f[-1] == 1:
+            allowed = set.union(*tabs[f])
+            row = [len(allowed)]
+            for p in trues:
+                row.append(min(len(S - allowed) for S in tabs[p]))
+            print(&quot;false&quot;, f, &quot;support and omissions&quot;, row)
+            summary.append(row)
+    assert summary == [[904, 12, 56, 60], [864, 36, 40, 76]]
+
+
+def parity_check():
+    count = 0
+    for x in range(1, 1 &lt;&lt; 15, 2):
+        y = 3*x + 1
+        g = (y &amp; -y).bit_length() - 1
+        y &gt;&gt;= g
+        for m in range(2, x.bit_length() + 1):
+            u = [(x % (1 &lt;&lt; (m-d))) % 3 for d in range(3)]
+            b = (2 * (u[0] != u[1]) + (u[1] != u[2]))
+            assert b == ((x &gt;&gt; (m-2)) % 4)
+            if b:
+                d = 0 if b &gt;= 2 else 1
+                assert (u[d+1] - u[d] - (-1)**(m-d)) % 3 == 0
+            for c in [1, 2]:
+                m2 = m - g + c
+                if m2 &lt; 2:
+                    continue
+                q2 = y &gt;&gt; (m2-2)
+                if b == 0:
+                    a = (q2 % 2) if c == 1 else 0
+                    assert q2 % 3 == a
+                    r2 = (y % (1 &lt;&lt; (m2-2))) % 3
+                    assert (r2 + (-1)**m2*a - (-1)**g) % 3 == 0
+                else:
+                    assert (m-m2+c-g) % 2 == 0
+                count += 1
+    print(&quot;true one-step checks&quot;, count)
+
+
+def start_check():
+    x = 48
+    v = Fraction(1)
+    for _ in range(5):
+        e = x % 2
+        x = ((1+2*e)*x+e)//2
+        v = ((1+2*e)*v+e)/2
+    assert x == 5 and x/v == Fraction(160, 19)
+    print(&quot;start-day example&quot;, x/v)
+
+
+if __name__ == &quot;__main__&quot;:
+    witness()
+    parity_check()
+    start_check()
+
+```</p>
+<h2>Limitations</h2><p class="plain">内部独立复核及加强。五日有限表不替代渐近访问与指数和输入；最重单原子一般不能一致加小量因子。附原整数证书，解析证明未形式化。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-adjacent-truncations-and-reset-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-adjacent-truncations-and-reset-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-orbit-visit-and-full-residue-concentration/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-orbit-visit-and-full-residue-concentration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>140ca76f1a072d47d2cbadcc675f671777af17aee3d06a2dd5256ef4267fd2ac</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

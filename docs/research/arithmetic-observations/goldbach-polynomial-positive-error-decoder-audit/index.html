@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit of Polynomial Decoding at a Positive Error Fraction · Esythium</title>
+<meta name="description" content="Current 独立复核正比例误差解码的两次缩放、通过者存在性、每个通过者指向真标签的方向检验、明确常数与多项式位操作。另允许第一段归一化矩阵的 Frobenius 非结构误差 ε√N（ε=2^-640）。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-positive-error-decoder-audit/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Audit of Polynomial Decoding at a Positive Error Fraction</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立复核正比例误差解码的两次缩放、通过者存在性、每个通过者指向真标签的方向检验、明确常数与多项式位操作。另允许第一段归一化矩阵的 Frobenius 非结构误差 ε√N（ε=2^-640）。</p>
+<h2>Assumptions</h2><p class="plain">采用正比例受损复表的全部输入条件及原阶梯权、共用核、二元标签；额外误差余量仅指首段归一化矩阵。</p>
+<h2>Basis and argument</h2><p class="plain"># 正比例受损 ζ 表的多项式解码独审
+
+对照 多项式判决稿 §§6.1–6.7、缩放族稿 §§1–4、受损谱表稿 §§1–2、5–7。**本次逐步复核未发现破坏结论的漏洞。** 下面给出独立的常数选择、两个缩放问题的极值条件、可观测门槛和方向检验。审查范围是理论位复杂度，没有运行大规模数值实验。
+
+此证明比只知道“某个权把错误候选的核范数推高”多做了一步。它给出的迭代只比较当前有理矩阵与已知阈值。未知真表只用于证明两条蕴含。
+
+1. 当前位舍错时，列出的权中至少有一个通过两项检验。
+2. 每一个通过两项检验的权都给出朝向真向量的修正，即使当前位本身已经舍对。
+
+下面的第二次缩放只服务于第 2 条，算法无需知道该缩放，更不用求真表的核范数。
+
+## 1　显式参数、支撑和截断
+
+取缩放族稿的 $D,H,M,N=2M+1,Y,R$。数值实现可用 $D=\lfloor(\log_2 X)/1000\rfloor\log 2$，取 $M\le4TD$ 且相差至多 2，$Y=e^{9D}$。令 $L=\log X$。对充分大 $X$，$N\sim 0.008TL$。矩阵偏移 $(i-j)/T$ 的绝对值至多 $8D$，再加脉冲半宽 $D$，所需正负时间的整数原子确实都在 $Y$ 以内。
+
+为展示各个常数可以同时选定，第一段可采用以下一组保守参数
+$$
+ C_1&#x27;=2^{16},\qquad \nu=2^{-256},\qquad \beta=2^{-18},
+ \qquad k/N\le2^{-640}.
+ \tag{A}
+$$
+于是 $\lambda=C_1&#x27;\nu^2=2^{-496}$，$\alpha=\lambda^{2/3}=2^{-992/3}$，$h=\beta\nu^2/4=2^{-532}$。$\alpha$ 只在证明里出现。$k\le2^{-648}TL$ 对充分大的 $X$ 保证 (A)，再与上游长窗允许的常数取小。这里没有显式算出可开始适用的 $X$ 下限，也不主张这些数适合实际计算。
+
+贪心支撑同时要求乘法 Sidon 和 $Y$ 内不同底的正幂不相等。按整数递增添加时，任何新素数 $p$ 都不会触发拒绝。若 $p$ 只在一个乘积中出现，则另一边两个更小整数之积不含素因子 $p$。两边均含时可以约去。若某个更小的底有幂等于 $p^a$，其本身就必须被 $p$ 整除，也不可能。即使算法实际上也筛去若干合数，这仍是对候选支撑的有限乘积检验，不需事先知道素数。**两条件用途不同**，前者消除四次矩中的非平凡矩形，后者让同一格的能量只能归给一个底。
+
+固定当前 $n$，更小的底已定并保持精确。记 $l_n=(\log n)/\sqrt n$，取 $l_n\le s_n\le4l_n$ 的二幂。未知部分舍入为 $b$，定义
+$$
+ B=\frac{\nu}{s_n}(\mathcal A(x^*)-\mathcal A(b)).
+$$
+计算 $Z_b$ 的符号应为观测算术读数减候选算术读数，再乘 $\nu/s_n$。理论分解是
+$$
+ Z_b=B^0+E+F,\qquad \operatorname{rank}E\le k,\qquad \|F\|_F\le X^{-4}.
+ \tag{B}
+$$
+$B^0$ 保留每条峰线两侧至多 $R$ 个偏移，允许峰在矩阵外但截断带伸进来的情况。这里要求 $B^0$ 是实对称 Toeplitz 矩阵，实际有理的 $Z_b$ 不需要对称。每个正中心取一个误差不超过 $3/5$ 格的整数，对负中心严格镜像，便保持对称。正负峰之间及不同整数峰之间的间距 $\gg T/Y$，远大于 $2R+2$。格归属集合 $\Omega_a$ 由这些**计算所得的**中心给出，不遗漏边缘带。
+
+检验 (B) 的数量级。令
+$$
+ K_s=\min\left(1,\left(\frac{3200}{1+|s|}\right)^{200}\right),
+ \qquad \sum_{s\in\mathbb Z}K_s&lt;2^{13}.
+$$
+由正弦比及 $3/5$ 格舍入误差有 $|G|\le K_s$，最近整数线上 $G\ge1/2$，对充分大 $X$ 成立。未归一化的截断尾每行每列绝对和 $\ll Y L^2R^{-199}=X^{-9.941+o(1)}$ 或更小，因 $T\ge C_0\sqrt{X/L}$。再乘 $O(X^{0.0005})$ 和 $\sqrt N&lt;X$ 后仍远小于 $X^{-4}$。谱误差项中的未匹配坐标按两侧支撑计秩，良配对、带外真根和数值误差按格计入 $F$。上游 §2 允许第一段误差逐格压到 $X^{-12}$，足够。若显式公式被改为只保留实部，低秩预算一般要改动，因为一个复秩一项取实部后可有实秩二。原算法保留了复矩阵。
+
+## 2　第一次缩放与通过者的存在
+
+重新检查缩放族稿 §2。设非负对称 Toeplitz 矩阵为 $D_{ij}=a_{|i-j|}$，最大行和 $\le X^{10}$，某条 $t_0\le M/3$ 的系数至少为 1。令 $z_i=e^{u_{|i|}}$，区间外补零，取单调约束 $0\ge u_0\ge\cdots\ge u_M\ge-20L$。目标
+$$
+ \sum_{i,j}D_{ij}z_i z_j-2\sum_i u_{|i|}
+$$
+在半径集合同时上升时，方向导数为 $2\sum_i(r_i-1)$，$r_i=z_i\sum_jD_{ij}z_j$，该和包含所涉及的正负行。所有到达下界的变量同时上升可行且会下降目标，故极小值没有触底。每个常值段最后一格 $s$ 可单独降低，故 $r_s\le1$。每个严格负的常值段可整体上升，故该段行和总计至少等于行数。顶端零值段若长到半径 $t_0$，每行可找到同段、相距 $t_0$ 的一列，否则损失至多 $2t_0$ 行。总计 $\sum r_i\ge N-2t_0$。
+
+令 $s$ 为含**半径 0** 的段末端，这一段的数值未必为零。由 $z_{|t-s|}\ge z_t$ 和 $z_s=z_0$ 得 $r_0\le2r_s\le2$。对任一 $i\ge0$ 所在段的末端 $s$，偏移 $t\le s$ 时，$z_i=z_s\le z_t$，这部分总贡献至多 $r_0$。$t&gt;s$ 时 $z_{t+i}\le z_{|t-i|}\le z_{|t-s|}$，这部分至多 $2r_s$。所以每行 $r_i\le4$。该推导用到零中心及双侧时间，不能未经改动移至单侧窗口。
+
+按缩放族稿 §3 枚举逐桶非增的二进权。$J=\lceil20\log_2 X\rceil$，桶长 $\ell=\lfloor N/(1000(J+1))\rfloor$，$R=o(\ell)$。取 $z_i^{1/2}$ 向下舍入、桶内取右端、再向外移 $R$ 格得到的一组权 $W$，则 $W_{ii}^2\le z_i$。丢去跳变和外沿影响的行列损失至多 $16(J+1)(\ell+R)\le N/10$。其余位置 $W_{ii}^2\ge z_i/4$，所以
+$$
+ \sum_{ij}D_{ij}W_{ii}^2W_{jj}^2\ge (N-2t_0-N/10)/16\ge N/32 .
+$$
+把偏移 $s$ 移回最近主线时，以 $j+s$ 代替 $j$，由 $|j+s|\le|j|+R$ 知 $W_{jj}^2\le z_{j+s}$。越界列有 $W_{jj}=2^{-J}$，其余系数仅多项式大，所以各行、列移位后的总和仍 $\le5$。
+
+当 $b_n\ne x_n^*$，用每个有符号原子的未归一化差系数 $c_r$，取 $a_{t_r}=|c_r|^2/d$，$d=l_n^2/4$，只计 $t_r\le2M$。$t_n\le M/3$，且 $a_{t_n}=4$，故上段适用。写 $A=WB^0W$。最近主线上的模方至少贡献
+$$
+ \frac{\nu^2 d}{4s_n^2}\,\frac{N}{32}\ge2^{-13}\nu^2 N .
+$$
+每个偏移 $s$ 的行列模方和至多 $5\nu^2 K_s^2/4$ 加边界项。主线在外但带伸入者两侧权都等于 $2^{-J}$，其贡献小于 $\nu^2 K_s^2/4$。故可统一用 $2\nu^2 K_s^2$，总和低于 $\lambda$。
+
+同时有 $\|A\|_{S_4}^4\le2^{84}\nu^4N$。具体地，一次、二次幂按符号及次数分四组，再按偏移分层。每层任意非零矩形必退化，因为四个中心的取整误差之和不超过 $12/5&lt;3$，而 $T/Y^2\to\infty$，故乘积相等，去掉共同次数后由 Sidon 性得同行或同列。展开四次迹，每层四次矩不超过 $2N(2\nu^2 K_s^2)^2$。对层与组合并四范数，至多 $2^{16}\nu N^{1/4}$。三次及以上有
+$$
+ \sum_{a\ge n}\sum_{j\ge3}\frac{\log a}{a^{j/2}}
+ \le4\left(\frac{\log n}{n^{3/2}}+\frac{2\log n+4}{\sqrt n}\right)
+ \le64l_n .
+$$
+两符号和偏移绝对和给算子范数 $\le2^{20}\nu$。合并即得上述四次矩界。
+
+## 3　有理滤波与可见门槛
+
+令 $\mathscr L(H)=I-(I+HH^*)^{-1}$，$P(H)=H(I+H^*H)^{-1}$。以下推导对复矩阵也有效。
+
+1. $0\le\mathscr L\le I$，$\|P\|_{\rm op}\le1/2$。若 $H-K$ 秩至多 $r$，则块矩阵
+$$
+ U(H)=\begin{pmatrix}I&amp;H\\ -H^*&amp;I\end{pmatrix}
+$$
+与 $U(K)$ 之差秩至多 $2r$，两逆矩阵的差也如此。逆的左上块为 $I-\mathscr L(H)$，右上块为 $-P(H)$。因此 $\|\mathscr L(H)-\mathscr L(K)\|_*\le2r$，$\|P(H)-P(K)\|_F^2\le2r$。原稿的 $3r$ 有余量。
+2. 两个映射的 Frobenius Lipschitz 常数可取 1。此处宜补一步，直接对整体逆作 Frobenius 估计首先只有 $\sqrt2\|H-K\|_F$。逆矩阵算子范数至多 1，且两非对角块互为负共轭转置，所以任一非对角块的差至多 $\|H-K\|_F$。对左上块另取 $Q=(I+HH^*)^{-1}$，由
+$$
+ d\mathscr L(H)[V]=QVH^*Q+QHV^*Q,\qquad
+ \|Q\|_{\rm op}\le1,\quad \|QH\|_{\rm op}\le1/2
+$$
+沿线段积分即得。即使用 $\sqrt2$ 也不改变后续渐近结论。
+3. 右乘对角收缩时 $HH^*$ 减小，因此 $\mathscr L$ 减小。若左乘收缩只改行集 $S$，令 $C=H_S^*H_S,D&#x27;=I+H_{S^c}^*H_{S^c}$。则该组行的杠杆量总和为 $\operatorname{tr}I-\operatorname{tr}(D&#x27;(C+D&#x27;)^{-1})$，随 $C$ 减小而减小。这不要求每个单行杠杆量都变小。
+
+取 $A_{\rm obs}=WZ_bW$。由 (B)，对 $A=WB^0W$，
+$$
+ \|\mathscr L(A_{\rm obs})-\mathscr L(A)\|_*
+       \le 2k+\sqrt N X^{-4},\qquad
+ \|P(A_{\rm obs})-P(A)\|_F\le\sqrt{2k}+X^{-4}.
+ \tag{C}
+$$
+Hermitian 差的绝对对角和至多核范数（对角符号矩阵配对）。当当前位舍错，§2 构造的权有 $\mathscr L(A)_{ii}\le(AA^*)_{ii}\le\lambda$，因此通过原稿 (8)。对任意奇异值 $s\ge0$，
+$$
+ s^2-\frac{s^2}{1+s^2}\le s^4,\qquad
+ \left(s-\frac{s}{1+s^2}\right)^2\le s^4.
+$$
+故此权还满足
+$$
+ \|P(A_{\rm obs})\|_F
+ \ge 2^{-13/2}\nu\sqrt N-2^{42}\nu^2\sqrt N
+            -\sqrt{2k}-X^{-4}\ge\sqrt\beta\,\nu\sqrt N .
+$$
+这证明存在通过两项的权。其逆否命题正是“无人通过时立即提交这一位”，并未假设每个通过者都是 §2 特定的权。
+
+## 4　任意通过者的二次缩放
+
+本节不再假设 $b_n$ 错，也不假设当前权使 $A$ 各行模方和有界。由原稿 (8) 与 (C) 得到对任意 $S$
+$$
+ \ell_S(A):=\sum_{i\in S}\mathscr L(A)_{ii}
+        \le\lambda|S|+4k+2 .                                      \tag{D}
+$$
+在 $[-100L,0]^N$ 最小化
+$$
+ \sum_{i,j}|A_{ij}|^2e^{u_i+u_j}-2\alpha\sum_i u_i.
+$$
+这里 $A$ 是实对称的未知信号部分，实际 $A_{\rm obs}$ 不参与极小化。写 $V_{ii}=e^{u_i/2}$，$A&#x27;=VAV$，每行模方和 $r_i$。偏导为 $2(r_i-\alpha)$，包含对角项的两次贡献。原行能量远低于 $X^{100}$，下端点不可能最优。上端点只允许向下变动，故 $r_i\le\alpha$，在 $S=\{i:u_i&lt;0\}$ 上有等号。此处无需单调约束。
+
+### 4.1　截断脉冲和缩放的次序
+
+不能直接断言 $A&#x27;$ 的每层模方相对于主线还按 $K_s^2$ 下降。置 $w_i=\log W_{ii}^2,\ v_i=w_i+u_i$。权族给 $\|w\|_\infty+\operatorname{TV}(w)=O(L)$，不对 $u$ 要求变差小。令 $m=\lfloor\sqrt T\rfloor$，在 $I^+=\{-M,\ldots,M-m+1\}$ 上作向前 $m$ 项均值，记为横杠。定义
+$$
+ H_{ij}=B^0_{ij}e^{(\bar v_i+\bar v_j)/2}
+$$
+并在 $I^+\times I^+$ 外置零。由于 $B^0_{ij}$ 只依赖 $i-j$，$|H_{ij}|^2$ 是平移的 $|A&#x27;_{i+t,j+t}|^2$ 的几何平均，零项也保持为零。算术平均给出每行列模方和至多 $\alpha$，并有 $\|H\|_F^2\le\|A&#x27;\|_F^2$。
+
+以下给出常易漏掉的反向比较。在实内积中用 $e^x\ge1+x$，利用对称性合并两端的半系数，得
+$$
+ \langle A&#x27;,H\rangle\ge \|A&#x27;\|_F^2+
+     \sum_{i\in I^+}r_i(\bar v_i-v_i)-O(\alpha mL).
+$$
+删去的行列仅 $O(m)$，其原能量 $O(\alpha m)$，乘变化的最大模 $O(L)$ 仍可吸收。$w$ 的部分以 $\sum|\bar w_i-w_i|\le m\,\operatorname{TV}(w)$ 控制。若 $r_i&lt;\alpha$，必有 $u_i=0$，从而 $\bar u_i-u_i\le0$。因此
+$$
+ \sum_{i\in I^+}r_i(\bar u_i-u_i)
+ \ge\alpha\sum_{i\in I^+}(\bar u_i-u_i)
+ \ge -O(\alpha mL).
+$$
+末式是每个平移只余两端至多 $m$ 项。于是 $\|H-A&#x27;\|_F^2=O(\alpha mL)=o(N)$。
+
+再各删两端 $R$ 行和列得到 $H_1$，新增误差平方 $\le4R\alpha$。对其中固定偏移 $s=i-j-t$，换到 $H$ 的 $j+s$ 列，即回到最近整数斜线，且 $j+s$ 仍在 $I^+$。列估计改用 $i-s$。权指数之差 $O(RL/m)=o(1)$，最近主线上的核值至少 $1/2$，故每层模方行列和至多 $8\alpha K_s^2$。这一推导也覆盖主线原在矩阵外的情形，因为删边后凡仍能出现非零项，平移后主线必在 $I^+$。同一行或列的不同中心在回移后不重合。
+
+按 §2 矩形计算，各层四次根至多 $4\sqrt\alpha N^{1/4}K_s$，一次、二次合计至多 $2^{17}\sqrt\alpha N^{1/4}$。高次合计算子范数仍至多 $2^{20}\nu$。因 $\nu\le\sqrt\alpha$，得 $\|H_1\|_{S_4}^4\le 2^{84}\alpha^2 N$。最后**把滤波后的估计传回**，无需声称 $A&#x27;$ 自身有同样的四次矩。由 $\|H_1-A&#x27;\|_F=o(\sqrt N)$ 与 §3 的 Lipschitz 性，
+$$
+ \begin{split}
+ \|A&#x27;\|_F^2-\operatorname{tr}\mathscr L(A&#x27;)&amp;\le 2^{84}\alpha^2N+o(N),\\
+ \|P(A&#x27;)-A&#x27;\|_F^2&amp;\le 2^{84}\alpha^2N+o(N).
+ \end{split}                                                       \tag{E}
+$$
+第一行的迹差至多 $\sqrt N\|H_1-A&#x27;\|_F$。第二行先对范数用三角不等式，再平方。原稿 §6.7 的一般权条件正好足够，边界误差改为 $O(\alpha m(L+\operatorname{TV}w))$。
+
+### 4.2　被缩小的行以及删除代价
+
+因为每行的 $A&#x27;A&#x27;^*-\mathscr L(A&#x27;)$ 对角元非负，(E) 可以限制到 $S$。先右缩再左缩得 $\ell_S(A&#x27;)\le\ell_S(A)$。于是
+$$
+ (\alpha-\lambda)|S|\le 2^{84}\alpha^2N+4k+2+o(N).
+$$
+由 $\alpha-\lambda\ge\alpha/2$ 及 (D)，有
+$$
+ \ell_S(A)\le 2^{85}\lambda\alpha N+12k+o(N).
+ \tag{F}
+$$
+这里固定 (A) 的常数之后再取 $X\to\infty$，所以 $o(N)/\alpha$ 也是 $o(N)$。
+
+删除引理可复核如下。把 $H$ 的 $S$ 行置零得 $H_0$，记 $G=I+H^*H$，$G_0=I+H_0^*H_0$。$Q=I-G_0^{1/2}G^{-1}G_0^{1/2}$ 在 0 和 $I$ 之间，且
+$$
+ \operatorname{tr}Q=\operatorname{tr}((G-G_0)G^{-1})=\ell_S(H).
+$$
+在删除行，$P(H)P(H)^*\le\mathscr L(H)$ 给模方和上界 $\ell_S(H)$。保留行的变化为 $-H_0G_0^{-1/2}QG_0^{-1/2}$，左右都是收缩，故模方和至多 $\operatorname{tr}Q^2\le\operatorname{tr}Q$。这证明原稿 (13)。
+
+对 $A,A&#x27;$ 各删 $S$ 行后再删 $S$ 列，终矩阵相同。转置使用上述引理时，之前的删行只会降低列杠杆量。原矩阵实对称，故四次操作每次的滤波差至多 $\sqrt{2\ell_S(A)}$。总计 $\|P(A)-P(A&#x27;)\|_F^2\le32\ell_S(A)$。由 (C)、(E)、(F) 和三项和平方界，
+$$
+ \|P(A_{\rm obs})-A&#x27;\|_F^2
+ \le 2^{93}\alpha^2N+2^{11}k+o(N)
+ \le \tfrac1{10}\beta\nu^2 N .
+ \tag{G}
+$$
+最后一式直接代入 (A)，$2^{93}\alpha^2=2^{93-1984/3}$，$2^{11}k/N\le2^{-629}$，而 $\beta\nu^2=2^{-530}$。这给出任一通过者的统一余量。
+
+## 5　从可见分数到标签
+
+所有 $\Omega_a$ 都能先算，彼此不交。$A&#x27;$ 的非零位置只落在舍错底的集合中。故 (G) 给舍对底和所有未计分位置的**合计**能量至多 $\beta\nu^2 N/10$，不需每格滤波值保持符号。第二项通过条件给总能量至少 $\beta\nu^2 N$，因此错底得分至少 $9\beta\nu^2N/10$。
+
+固定平局舍入规则。若 $b_a=0$，候选 $y_a\le1/2$，若 $b_a=1$ 则 $y_a\ge1/2$。于是乘 $(1-2b_a)$ 后，错位的 $x_a^*-y_a$ 至少为 $1/2$，对位至少为 $-1/2$，平局不例外。按原稿令 $q_a$ 为该底的能量，$g_a=(1-2b_a)q_a$，得
+$$
+ \langle g,x^*-y\rangle\ge(2/5)\beta\nu^2N,\qquad
+ \|g\|_2\le\|g\|_1\le N/4 .
+$$
+末式用 $P$ 每个奇异值至多 $1/2$ 和格集合不交。因此按 $y+h g/N$ 投影到盒，平方距离降低至少
+$$
+ 2h(2/5)\beta\nu^2-h^2/16=(16/5-1/16)h^2&gt;h^2.
+$$
+修正号是加号。即使 $b_n$ 本身已经正确，也可在其他舍错位置产生进展。平方距离最初至多为变量数 $p$，至多 $\lceil p/h^2\rceil+1$ 次检验必遇到无通过权。由 §3 的逆否命题，此时 $b_n$ 正确。只提交这一位，下一轮重新初始化也可。若某个底所有幂都超出有效脉冲，它的分数可以一直是零，不妨碍当前目标的停机论证。
+
+## 6　位复杂度与后段接口
+
+- 带幂支撑仅按整数乘积与比较生成，最多 $Y$ 个候选底和每底 $O(\log Y)$ 个幂。$\lfloor(\log_2 X)/1000\rfloor$ 可从整数位长求，$J$ 可用 $X^{20}$ 的位长及二幂判别。用 $O(\log X)$ 位精度即可得 $T\log r$ 绝对误差小于 $1/10$。选 $s_n$ 时先取 $l_n$ 一个已认证的正上界、不超过 $2l_n$，再取不小于它的最小二幂。无需判定某个无理值是否恰落在舍入边界。
+- 桶数 $O(J)$，阶梯权组数至多 $2^{O(J)}=X^{O(1)}$。某些权的枚举次序对证明无影响，可固定字典序选首个通过者。$\lambda,\beta,\nu,h$ 都是固定有理数，$\alpha$、极小点和未知支撑无需输入。读数采用有理系数的分段截断，保留完整跨零 Gamma 项。沿用 上游 §7 的多项式步数求积，第一段只需固定负幂精度。各常数与标签系数可预先量化为统一二进格，留出 $O(Y)$ 项叠加余量。所有轮次的 (B) 一致有效。
+- $I+AA^*$ 和 $I+A^*A$ 均正定。对有理复输入同时清分母后，逆矩阵元素是子式之比。由行列式界，每个子式的位数至多是矩阵边长乘以单项位数和对数边长之和的量级。可用分数消元并及时约分，或用无分数消元保持多项式位长。两个通过条件中的正部、阈值和平方模都作有理比较，不存在机器必须判定真实奇异值恰好压线的问题。数值偏差早已由 (B) 支付。
+- 每轮分数完全来自二元 $b$ 与选定的有理权，不以连续 $y$ 为矩阵反演输入。$y$ 的分母至多是多项式多个此类更新分母的乘积，其**位数**仍为多项式。即使按 (A)，上界 $p\,2^{1064}+O(1)$ 也是关于 $X$ 的多项式。枚举权、所有初始标签和所有求逆相乘只放大固定次数，不能据此声称实用。
+- 初段结束时所有 $n\le e^D$ 已知，$D\sim0.001L$。随后 $k/(T\log n)\le (1+o(1))1000k/(TL)$。将允许常数与 受损谱表稿 §5 的长窗常数取小，$X/T\le C_0^{-2}TL$ 仍可吸收截断尾。校准在已知正时间前缀内，预测误差 $\le 6B_0^2\epsilon$ 源于同底生成函数的两次直接传递，无分离度损失。此后的有理线性规划、正时间积分和位数均由上游 §7 覆盖，舍入后的 $D$ 与 $\delta L$ 可能差一个常数不影响这一接口。
+
+因此定理在相同有理输入口径上成立。正比例以**双符号真表长度**及未配对支撑数衡量，普通替换至多占两个名额。在临界线外只给实高度时仍需上游额外前提。此证明没有核实真实 ζ 谱满足那些只给高度的条件。
+
+## 7　第一段的附加误差余量
+
+若只看第一段，上述证明可直接容许更强的非结构余项。把 (B) 中的 $X^{-4}$ 换成 $\varepsilon\sqrt N$，取 $\varepsilon=2^{-640}$，并把 (8) 右端增加 $\varepsilon N$。则 (C) 的两个误差项相应改为 $\varepsilon N$ 和 $\varepsilon\sqrt N$，存在性仍成立。(D) 的右端多 $2\varepsilon N$，(F) 多至多 $6\varepsilon N$，(G) 多至多 $2^{11}\varepsilon N$，仍小于其最终阈值。这份余量是**归一化矩阵的 Frobenius 误差**，不要求条目独立。它没有放宽后段的根表精度，因为长窗外推另有指数级条件。</p>
+<h2>Limitations</h2><p class="plain">内部独立理论复核，无大规模实验；附加矩阵误差余量不改变后段所需指数精度。双符号真表预算按两侧不同未配对支撑计，普通替换可占两份。未核实仅实高度条件是否满足。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-weighted-polynomial-zeta-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-gaussian-weighted-polynomial-zeta-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-spectrum-decoding-positive-error-fraction/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-quasipolynomial-zeta-error-decoder/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-quasipolynomial-zeta-error-decoder/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-radial-scaling-family-spectral-error-separation/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-radial-scaling-family-spectral-error-separation/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-zeta-table-outlier-error-correction/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1070850fbb2fa39ccd01ac280c31fd341a8e2dffb289a7183076481f332739fa</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

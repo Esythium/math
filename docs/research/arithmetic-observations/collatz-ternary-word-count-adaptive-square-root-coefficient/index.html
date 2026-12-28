@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive Ternary Word Segmentation and Sharper Entropy Coefficients · Esythium</title>
+<meta name="description" content="Current 改进对真实机械三元词的最坏段数至 $\lg r_w\le6+\sqrt{9+2\alpha(h-1)}$。继而将无条件跨层信息系数改为 $E+\sqrt{2\alpha h}+\tfrac14\lg(h+1)+O(1)$，并保持真轨的幂小误差与相应稀疏层版本。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-word-count-adaptive-square-root-coefficient/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Adaptive Ternary Word Segmentation and Sharper Entropy Coefficients</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">改进对真实机械三元词的最坏段数至 $\lg r_w\le6+\sqrt{9+2\alpha(h-1)}$。继而将无条件跨层信息系数改为 $E+\sqrt{2\alpha h}+\tfrac14\lg(h+1)+O(1)$，并保持真轨的幂小误差与相应稀疏层版本。</p>
+<h2>Assumptions</h2><p class="plain">均匀圆周模型、真实机械增量、有限共同资料与前件的跨层熵分解。真轨转移使用原短带、低日和指数和输入。</p>
+<h2>Basis and argument</h2><p class="plain"># 三元词的分段复核与按实际信息量计费
+
+对象为 长三元词稿 §§3–4、6.1。以下 $\lg=\log_2,\ \alpha=\lg3,\ M=3^h,\ E=\lg M$。先用圆周模型，$Y$ 均匀于 $[0,1)$，所有资料 $Z$ 任意依赖于 $Y$，取有限值。$T_p=\{2^pY\}$，$B_p=\lfloor2T_p\rfloor$。第 $k$ 行令 $p=D_k\ge0$，$|D_k-(k+D_*)|\le C_1$，使用
+$$
+   W_k=f_{z(k)}(T_p),\qquad
+   f_z(y)_j=\lfloor 3^{j+1}2^{z_{h-1}-z_j}y\rfloor\bmod 3
+           \quad(0\le j&lt;h).
+$$
+$z$ 满足原稿引理 2 的整数和增量条件，不同行可以不同。记 $U$ 为 $M$ 个词上的均匀律。
+
+**主要结论。** 原稿所审各节的证明通过。本文的无条件改进见 §§9–10。单词段数的二进对数至多 $6+\sqrt{9+2\alpha(h-1)}$，总互信息的系数至多 $\alpha h+\sqrt{2\alpha h}+\frac14\lg(h+1)+O(1)$。按资料分布进一步改善的判据见 §§3–5 和式 (22)，其中 (12) 可直接用于真轨。§§6–8 证明仅靠小数纤维置换和分段界仍有平方根级反例，并展示真正的三元读法为何能避开其中一类资料。指定 $f_z$ 对任意资料的无条件对数余项尚未得到。
+
+
+前置 §§1–8 已载于三元词信息收费及平方根障碍记录。以下为新增部分。
+
+## 9　无条件改进逐词最大段数
+
+按已经形成的分支宽度选择下一组步数，可以改进 §1.1 的常数。对原稿指定读法，任意一个词的原像段数满足
+$$
+               \boxed{\ \lg r_w\le 6+\sqrt{9+2\alpha(h-1)}.\ }         \tag{20}
+$$
+这里不需要任何资料条件。
+
+在原始 $\xi$ 区间上追踪每个未分裂分支。记它的**原始长度**为 $x\le 2^{-8}$，尚余 $t$ 次反向复合，令
+$$
+        r=-\lg x-5\ge3,\qquad
+        k=\left\lceil(r+1/2)/\alpha\right\rceil,\qquad
+        G_t(x)=2^{\sqrt{r^2+2\alpha t}-r}.
+$$
+该分支在当前小数部分上的像长至多 $2x$。自此起至多 $k$ 步的全部分界点都在 $2^{-D}\mathbb Z$ 上，$D\le\alpha k+1$。因为
+$$
+              D\le r+3/2+\alpha &lt; r+4,\qquad 2x=2^{-r-4},
+$$
+当前像内至多有一个分界点。故下一组 $\min(k,t)$ 步把此分支分成至多两个正长度子区间。
+
+对每个 $t\ge0$，$G_t$ 在 $(0,2^{-8}]$ 上递增或不变且凹。确实置 $u=\sqrt{r^2+2\alpha t}$，$xG_t&#x27;/G_t=1-r/u$，从而
+$$
+            \frac{x^2G_t&#x27;&#x27;}{G_t}
+            =-\frac{r(u-r)}{u^2}+\frac{u^2-r^2}{(\ln2)u^3}
+            =\frac{u-r}{u^2}
+                   \left(-r+\frac{1+r/u}{\ln2}\right)\le0,
+$$
+最后用 $r\ge3&gt;2/\ln2$。$x\downarrow0$ 时可按极限 $G_t(0)=1$ 延拓。
+
+用 $t$ 归纳，证明终端分支数至多 $2G_t(x)$。若 $t&lt;k$，本来就至多两段。否则令两子区间原始长度为 $x_1,x_2$，未分裂时可补一项 $x_2=0$ 作上界。用归纳、凹性和 $2\alpha k\ge2r+1$，
+$$
+ \begin{aligned}
+        \#\text{终端分支}
+           &amp;\le 2G_{t-k}(x_1)+2G_{t-k}(x_2)\\
+           &amp;\le4G_{t-k}(x/2)\\
+           &amp;=4\cdot 2^{\sqrt{(r+1)^2+2\alpha(t-k)}-(r+1)}
+             \le 2G_t(x).
+ \end{aligned}
+$$
+这样即使一个子区间极短也没有额外损失。开始时将 $\xi$ 均分成 $2^8$ 份，取 $r=3,t=h-1$，得到 (20)。每个终端分支只有一个整数 $A$，按 §1.1 对应一个原像区间。
+
+把 (20) 代入原稿 §4 的 $\beta_l$ 即得
+$$
+          \sum_k I(Z;W_k)
+           \le\left(E+\sqrt{2\alpha h}+O(\lg(h+1))\right)I(Z;Y).     \tag{21}
+$$
+同样改进原稿定理 1 中两种真轨代价和带内局部层数版本，幂小余项不变。式 (9) 中按原子取小的平方根项也可相应改为 $\sqrt{2\alpha h}+O(\lg(h+1))$。
+
+## 10　只看输出离差与各词段数的检验
+
+对 §4 的原子 $P$，记 $D&#x27;_k=D(P_{W_k}\Vert U)$，$S_P=\sum_k D&#x27;_k$。第 $k$ 行的词 $w$ 的段数写成 $r_{k,w}$。定义
+$$
+       V_k(P)=\sum_w r_{k,w}|P_{W_k}(w)-U(w)|,\qquad
+       V_P^2=\sum_k V_k(P)^2 .
+$$
+给定模型输入读法，$V_P$ 只看条件输出分布。对任意正整数 $l$ 有
+$$
+        S_P\le(l+2C_1)D_P+C\,2^{E-l} V_P\sqrt{D_P}.                  \tag{22}
+$$
+因为逐区间计数直接给出
+$$
+      |\langle g,K^0-K^1\rangle|
+           \le 2\cdot 2^{E-j}V_k(P).
+$$
+同 (7) 后的逐位条件权重比较，只需把此一致界乘 $C\sqrt{d_{p+j}(P)}$。对 $j\ge l$ 作几何加权求和，再对所有行用 Cauchy 和每个位置的重数界，即得 (22)。若只需局部层数，首项系数仍可改为 $\max_x\#(K\cap[x,x+l+2C_1])$。
+
+于是当 $\mathbb E_{z} V_{P_z}^2\le(h+1)^B D$ 时，取 $l=\lceil E+(B/2)\lg(h+1)\rceil$，先对 (22) 平均，再用 Cauchy，得到
+$$
+       \sum_k I(Z;W_k)\le
+                 \big(E+(B/2)\lg(h+1)+O(1)\big)D.
+$$
+这里 $B\ge0$ 固定。只要每行 $V_k(P)^2\le(h+1)^{B&#x27;}D&#x27;_k$，也可由 (21) 取 $B=B&#x27;+1+O(1/\lg(h+1))$。这个充分条件允许某些词有巨大原像段数，只要求实际离差没有过多集中在这些词上。模型有块和片时，可先按块、片及资料联合平均 $V_P^2$，并用对应的 $I(L;Y\mid C)$ 作 $D$，但不能未经核验就将其换成不分块片的输出离差。
+
+### 10.1　无条件把对数次项压到四分之一
+
+置 $R=2^{6+\sqrt{9+2\alpha(h-1)}}$，则 $r_{k,w}\le R$ 且 $\sum_w U(w)r_{k,w}\le1+2h$。这些足以证明
+$$
+                    V_k(P)^2\le C\frac{R^2}{\lg R}\,D&#x27;_k.             \tag{23}
+$$
+确实置 $x_w=P_{W_k}(w)/U(w)$，用 $\psi(x)=x\ln x-x+1$。在 $x_w\le\sqrt R$ 上，$(x_w-1)^2\le2\sqrt R\,\psi(x_w)$。故这部分的加权绝对值和的平方由 Cauchy 至多
+$$
+        \left(\sum_w U(w)r_{k,w}^2\right)2\sqrt R(\ln2)D&#x27;_k
+                     \le C(h+1)R^{3/2}D&#x27;_k.
+$$
+在 $x_w&gt;\sqrt R$ 上，$\psi(x_w)\ge c(\lg R)x_w$。该部分的加权绝对值和至多 $R\min(1,CD&#x27;_k/\lg R)$，平方至多 $CR^2D&#x27;_k/\lg R$。由于 $(h+1)\lg R=O(\sqrt R)$，合并即得 (23)。
+
+把 (23) 代入 (22)，取
+$$
+                l=\lceil E+\lg R+\tfrac14\lg(h+1)\rceil .
+$$
+由于 $\lg R\asymp\sqrt{h+1}$，尾项为 $O((h+1)^{-1/2}\sqrt{S_P D_P})$。如 (8) 解二次式，再对原子平均，得到无条件估计
+$$
+ \boxed{\ \sum_k I(Z;W_k)
+     \le\left(E+\sqrt{2\alpha h}+\tfrac14\lg(h+1)+O(1)\right)I(Z;Y).\ } \tag{24}
+$$
+此式同样传回原稿真轨定理 1 的两条总和界，另加原有幂小误差。若在稀疏层集上还要保持 (2) 的相对误差 $1+O(1/h)$，应把这里的 $l$ 再增加 $\tfrac12\lg(h+1)$，使尾部系数为 $O((h+1)^{-1})$。此时局部层数非零即至少为 1，足够吸收尾项。</p>
+<h2>Limitations</h2><p class="plain">增录 §§9–10。对真实机械读法的平方根常数改进为充分上界，未证最佳，未解决无条件对数余项问题。附不同局部层数尾项所需窗口。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · entropy · trajectory-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-growing-ternary-words-and-cross-layer-entropy/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-information-charges-and-square-root-obstructions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-information-charges-and-square-root-obstructions/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-residue-clocks-and-long-word-collision-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-ternary-residue-clocks-and-long-word-collision-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-translated-visit-audit-and-moving-binary-digit-windows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T09:02:13Z">2026-12-28T09:02:13Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9adbf219182b2c1d3717075f88da9289ffcce99f351a63bb3940b264c489fee3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
