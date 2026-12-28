@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Near&#45;Half Time&#45;Sample Outliers and Oversampling Thresholds](https://esythium.github.io/math/research/arithmetic-observations/goldbach-near-half-time-outliers-and-oversampling-threshold/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Square&#45;Shift Density Audit and Stronger Direction Ranges](https://esythium.github.io/math/research/arithmetic-observations/goldbach-square-shift-density-audit-and-universal-directions/) · Research draft · Current · v1 · additive&#45;combinatorics &#183; goldbach &#183; sparse&#45;exceptions
 - [Short&#45;Interval Critical&#45;Zero Separation and Height&#45;Only Precision](https://esythium.github.io/math/research/arithmetic-observations/goldbach-short-critical-zero-separation-and-height-precision/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [End&#45;to&#45;End Spectrum Decoder Audit and Fast Division](https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoder-audit-and-fast-division/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Batch Decoder Audit and Local Time&#45;Sample Outliers](https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/) · Research draft · Current · v1 · goldbach &#183; spectral&#45;reconstruction &#183; zeta&#45;zeroes
 - [Four&#45;Segment Pairing for Low&#45;Modulus Entropy Refinement](https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-four-segment-low-modulus-entropy-refinement/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
 - [Multiple Ternary Readings and Hidden&#45;State Barriers](https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-ternary-readings-and-hidden-state-barriers/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
-- [Lagged Residue Readings and Low&#45;Modulus Entropy Tests](https://esythium.github.io/math/research/arithmetic-observations/collatz-lagged-residue-readings-and-low-modulus-entropy-tests/) · Research draft · Current · v1 · collatz &#183; entropy &#183; trajectory&#45;bounds
 
 <!-- research:end -->
 
