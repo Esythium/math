@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hardy Average Moments with Mixed Short Weights and Spanning Forests · Esythium</title>
+<meta name="description" content="Current 内部复查实二、四次矩渐近，并将不同短权截断函数纳入联合矩。无短权且 $b$ 为对数幂时，四次矩有明确附加项 $24\pi(L/b)\int\psi^4$。独立生成森林估计取得 $r=321/400$ 时 $\sum_i g_i^\mu\ll_{\mu,\epsilon}YL^{-1+(1-r)(\mu-2)+\epsi…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-hardy-averages-mixed-short-weights-and-forest-moments/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Hardy Average Moments with Mixed Short Weights and Spanning Forests</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T12:20:40Z">2026-12-28T12:20:40Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">内部复查实二、四次矩渐近，并将不同短权截断函数纳入联合矩。无短权且 $b$ 为对数幂时，四次矩有明确附加项 $24\pi(L/b)\int\psi^4$。独立生成森林估计取得 $r=321/400$ 时 $\sum_i g_i^\mu\ll_{\mu,\epsilon}YL^{-1+(1-r)(\mu-2)+\epsilon}$，$2\le\mu\le3$；较简方案用 $r=4/5$。</p>
+<h2>Assumptions</h2><p class="plain">采用降幂稿、其矩渐近复核稿与分离测试稿的定义和外部输入。截断函数、长档、无短权档和森林参数分别按各节，间隔按不同奇数重临界线零点高度切分。</p>
+<h2>Basis and argument</h2><p class="plain"># Hardy 实平均的联合矩和变号间隔的生成森林估计
+
+沿用 X、X 的复核稿 R 和 分离测试稿 D 的符号。$L=\log Y$，$g_i$ 为 $[Y,2Y]$ 内按不同奇数重临界线高度切得的段长，两端余段也计入。以下新推导待交叉核验。
+
+**结果。** R §6 的实二、四次矩渐近成立。允许短权的截断函数也不同，协方差出现两种积分算子的内积。无短权、$b$ 仅为对数幂时，四次矩另有明确的 $24\pi (L/b)\int\psi^4$，见 §4。这个附加项正是分离测试可以消去的部分。
+
+另用频率比图的最大生成森林，得到
+$$
+ \boxed{\displaystyle
+  \sum_i g_i^\mu \ll_{\epsilon,\mu}
+   Y L^{-1+(1-r)(\mu-2)+\epsilon},\qquad
+   2\le\mu\le3,\quad r=321/400.}
+ \tag{1}
+$$
+特别，三次矩为 $O_\epsilon(YL^{-0.8025+\epsilon})$，因而也为 $O(YL^{-4/5})$。这里用十四次矩。较简方案只用十二次矩，得 $r=4/5$ 的 (1)。本稿没有达到 $O(Y/L)$。式 (1) 只需 D 的混合上界及 X 的长档上界，不需要新渐近式。
+
+## 1　图上的逐层求和
+
+取 $k=7,\ r=321/400,\ \nu=r/2,\ a=\nu^2,\ H=1/(1-r)=400/79$。另一组可用参数为 $k=6,\ r=4/5,\ H=5$，其余定义不变。取
+$$
+ A(t)=\sum_{m\le N}d_\nu(m)m^{-1/2-\delta-it},\quad
+ D_0=\sum_{m\le N}d_\nu(m)^2m^{-1-2\delta},\quad
+ \langle F\rangle_t=\int\psi(x)F(t+bx)dx,
+$$
+其中 $d_\nu$ 为 $\zeta^\nu$ 的系数，$\psi$ 为固定光滑紧支撑概率密度。假定 $0&lt;\delta\le1/4$，$\delta\log N$ 大于充分大常数，$\log N\le b^H$。将证明对任意有限区间 $I$、固定 $\sigma&gt;0$，
+$$
+ |\{t\in I : \langle|A|^2\rangle_t&lt;D_0/4\}|
+   \ll_{\sigma,\psi} |I| b^{-1-H+\sigma}+N^{4k}. \tag{2}
+$$
+
+### 1.1　频率系数与标记
+
+取很小的固定 $\eta&gt;0$，保留所有在 $s=0,\eta,\ldots,\ s\le H$ 每档均满足
+$$
+ \Omega_{\exp(b^{s+\eta})}(m)
+   \le [a(s+\eta)+\eta]\log b
+$$
+的指标，所得多项式为 $B$，对角和为 $D_B$。$\Omega_z$ 按重数计至 $z$ 的素因子。对无限乘积权 $d_\nu(m)^2m^{-1-2\delta}/D_\infty$，素数赋值独立，均值和方差均为 $ap^{-1-2\delta}+O(p^{-2})$。素数倒数和与 Chebyshev 给出各档剔除的概率为 $O_\eta(1/\log b)$。又 $D_\infty\asymp\delta^{-a}$，去掉 $m&gt;N$ 只损失 $O(N^{-\delta}\delta^{-a})$。故 $D_B\ge .9D_0$。
+
+分别看
+$$
+ X=(\langle A\overline B\rangle_t-D_B)/D_0,\qquad
+ X&#x27;=(\langle B\overline B\rangle_t-D_B)/D_0 .
+$$
+若二者模都不超过 $1/6$，由 $|A|^2\ge2\Re(A\bar B)-|B|^2$，不在 (2) 的坏集内。两者的 $2k$ 次矩可同法处理。每个既约频率比 $p/q\ne1$ 的系数模至多
+$$
+ C_J (pq)^{-1/2} f_\nu(p)f_\nu(q)(1+b|\log(p/q)|)^{-J},
+ \qquad f_\nu(p)=\prod_{\ell\mid p,\ \ell\ {\rm prime}}
+              (\nu+(1-\nu)/\ell).
+$$
+这是因为公共倍数指标 $m$ 不被 $\ell$ 整除时，$d_\nu(mp)d_\nu(mq)$ 相对 $d_\nu(m)^2$ 至少收取一次 $\nu$ 因子。被 $\ell$ 整除时相对因子至多 1，而该事件概率至多 $1/\ell$，由 $d_\nu(\ell m)\le d_\nu(m)$ 得出。$p,q$ 中至少一端继承 $B$ 的所有限制，按展开时 $B$ 所在位置标记这一端。积分中总频率比不为 1 的项由频率间隔 $\gg N^{-2k}$、单份系数一范数 $O(N)$ 合计 $O(N^{4k})$。
+
+总频率比为 1 时，逐素数把 $p_i$ 与 $q_j$ 的赋值配对，得到无自环的有向边 $x_{ij}$，$p_i=\prod_j x_{ij},\ q_j=\prod_l x_{li}$，$1\le i,j\le 2k$。调和权为 $\prod x_{ij}^{-1}$。计入所有这样的表示即可求上界。若有一行 $|\log(p_i/q_i)|&gt;b^{-1+\eta}$，任取大的 $J$ 即可吸收全部至多 $(1+\log N)^{2k(2k-1)}$ 的调和费用。以下只留
+$$
+ |R_i|\le b^{-1+\eta},\quad R_i=\log p_i-\log q_i,\quad
+ p_i,q_i\gg b^{1-\eta}. \tag{3}
+$$
+
+### 1.2　先以生成森林消去大边
+
+称 $x&gt;b^4$ 的边为大边，给大边分档 $b^s\le\log x&lt;b^{s+\eta}$，顶点 $i$ 的最大相邻大边档号为 $S_i$，无大边时为 0。取 $\rho=1/k$，边 $e$ 两端中标记落在该边上的个数为 $m_e\in\{0,1,2\}$，$\lambda_e=\rho^{m_e}$。每点标记一侧的大边的素因子总数不超过 $[a(S_i+\eta)+\eta]\log b$。因此可在上界中插入
+$$
+ \prod_i\rho^{-[a(S_i+\eta)+\eta]\log b}
+       \prod_{e\ {\rm 大}}\lambda_e^{\Omega(x_e)}\ge1 .
+$$
+
+忽略方向，对全部大边按 $s_e$ 从大到小依次加入不成圈的边，逆向平行边也不能同时取。得到森林 $\mathcal T$，包含档号为 0 的大边所需的连接。每树定根，由叶向根消去树边。具体地，对每条通往父亲的树边 $e$，记其子树顶点集为 $C_e$。由 (3) 保留
+$$
+ \left|\sum_{i\in C_e}R_i\right|\le2k b^{-1+\eta}.
+ \tag{4}
+$$
+所有子树内部边自动消去。给定其余非树边时，(4) 仅含一条树边 $e$，其对数系数为 $1$ 或 $-1$。这一整组必要条件可同时替换各大边所接触顶点的 (3)。没有大边的顶点仍保留原 (3)。这一步避免直接用叶子方程消元时误删父顶点的约束。
+
+每次消一条大边时，令 $Q$ 为其后才消去的边的乘积，小边可全算在内。每个素数在全图最后一条含该素数的边上收取两次 $f_\nu$ 的素数因子，其余出现都舍去，只会放大。若最后一条是小边，可连这两次也舍去。故大边的乘性权可用
+$$
+ \lambda_e^{\Omega(x)}\prod_{\ell\mid x,\ \ell\nmid Q,\ \ell\ {\rm prime}}
+          (\nu+(1-\nu)/\ell)^2 .
+$$
+先求全部树边，再求非树大边，最后求小边。权处于 $[0,1]$，在 $\ell\nmid Q$ 的素数上为 $a\lambda_e+O(1/\ell)$。由 Shiu 不等式的 Theorem A 版本，取模数 1 和区间参数 $1/4$，每条边带调和权的费用为
+$$
+ b^{a\lambda_e s_e+O_k(\eta)}
+   \times
+ \begin{cases}
+ b^{-1-s_e},&amp; e\in\mathcal T,\\
+ 1,&amp;e\notin\mathcal T.
+ \end{cases} \tag{5}
+$$
+确实 $\log Q\ll_k b^H$，分割于素数 $b^{H+1}$ 给 $\exp(\sum_{\ell\mid Q}1/\ell)\ll_H\log(2b)$。满档按二倍区间加总。树边由 (4) 只在一段长 $O_k(b^{-1+\eta})$ 的对数区间中，若非空可围绕其中一点 $x&gt;b^4$ 放宽到长 $\asymp_k xb^{-1+\eta}$ 的区间，超过 $x^{1/3}$。Shiu 给的调和费用为 $O_k(b^{-1+\eta}(\log x)^{a\lambda_e-1}\log(2b))$，即 (5)。
+
+### 1.3　逐层分量费用
+
+对 $0&lt;y\le H$，只保留 $s_e\ge y$ 的大边及其端点。森林在每个连通分量上都已连接全部顶点，因为取边时按档号递减。在 $v$ 点分量内，设有 $p$ 点标记出边，$q=v-p$ 点标记入边。同组两点间的有向边带一次标记，跨组的两种方向分别带零次、两次标记。故
+$$
+ \sum_{e\ {\rm 在分量内}}\lambda_e
+   \le \rho[p(p-1)+q(q-1)]+(1+\rho^2)pq
+   \le v[(1+\rho)^2v/4-\rho].
+$$
+将 (5) 的 $s_e$ 及外因子的 $S_i$ 都写成从 0 开始的层积分。每层每点的净节省至少
+$$
+ F(v)=1-\frac1v-a\left[\log k+\frac{(1+\rho)^2v}{4}-\rho\right].
+$$
+这里第一项和第二项的和来自 $v-1$ 条森林边。设该点在全部大边图的分量大小为 $w$，则 $2\le v\le w\le2k$。因 $F&#x27;&#x27;(v)&lt;0$，层节省下界为 $\min(F(2),F(w))$。加上每条入选树边的固定节省 1，每点至少省
+$$
+ G(w)=1-\frac1w+H\min(0,F(2),F(w)).
+$$
+$G$ 为凹函数，故仍只须查端点。两组参数都有 $F(2)&gt;0$。用 $\log 7&lt;1.946,\ \log 6&lt;1.792$（将指数函数 Taylor 展开至十次即可）得到
+$$
+ \begin{array}{c|c|c|c}
+ k&amp;G(2)&amp;2kG(2k)\text{ 的下界}&amp;1+H\\ \hline
+ 7&amp;1/2&amp;6.071&amp;479/79&lt;6.064\\
+ 6&amp;1/2&amp;11&amp;6
+ \end{array}
+$$
+可直接复算 $F(2k)=1-1/(2k)-a(\log k+k/2+1-1/(2k))$。因此大边接触的每个顶点在分量平均意义下至少省 $(1+H)/(2k)$，未计可任意缩小的网格损失。
+
+### 1.4　没有大边的顶点
+
+设这些顶点组成集合 $J$。在 $J$ 上随机取全序，把其余顶点放在 $J$ 之后。对 $i\in J$ 取指向后方的所有出边为自由边，其乘积记为 $m_i$。对给定表示，$\log m_i/\log p_i$ 的期望至少 $1/2$，因为每条出边至少有一半概率被选中。选一个顺序使这些份额总和至少 $|J|/2$，各份额向下取到 $\eta$ 网格，记为 $\theta_i$。按顺序和网格值有限分类。
+
+求完所有大边后，倒序逐行消这些自由小边。处理第 $i$ 行时，分母各边及非自由出边仍在，故 $m_i$ 的对数被 (3) 限制在长 $2b^{-1+\eta}$ 的一段内。又 $m_i\gg b^{(1-\eta)\theta_i}$，$m_i\le b^{4(2k-1)}$，重数至多 $\tau_{2k-1}(m_i)\ll_{\eta,k} b^\eta$。短段调和和加一项端点倒数，费用至多 $b^{-\theta_i+O_k(\eta)}$。未选的小边均仅付 $O(\log b)$。若 $J$ 为空则无需此步。全部分类只依赖 $\eta,k$，在各类中解除其余限制时保留已用的短段、份额下界和大小范围即可。合计净省 $1+H-O_k(\eta)$。先取 $\eta$ 足够小再用 Markov 即得 (2)。
+
+## 2　拼接
+
+在 $L^{1-r}\le b\le L^{1000}$ 内，令 $\delta=L^{-1+\sigma}$，$N=\lfloor\exp(L^{1-\sigma/2})\rfloor$。有 $\log N\le b^H$ 且 $N^{4k}=Y^{o(1)}$。写 $\nu=u/v$ 为正有理数，$Z_N(t)=\sum_{m\le N} m^{-1/2-\delta-it}$。$A^v,Z_N^u$ 的系数在 $m\le N$ 一致，均由 $d_u$ 控制。因 $u,v$ 固定，D §4 的证明给出
+$$
+ Y^{-1}\int_{Y/3}^{4Y}|A^v-Z_N^u|^2
+  \ll_{u,v} N^{-\delta}\delta^{-u^2}+Y^{-1+o(1)}.
+$$
+这里对角尾用 $d_u^2$ 的 Euler 乘积，非对角可直接用 $N^{-v}$ 量级的最小频距及系数一范数。右移线上 $\zeta-Z_N$ 的归一均方由 D §4 等长近似函数方程为任意 $O_{K,\sigma}(L^{-K})$。先取 $2/v$ 次幂再用 $2\nu&lt;1$ 即得 $|A|^2$ 与 $|\zeta(1/2+\delta+it)|^{2\nu}$ 的归一平均绝对差也为任意 $O_{K,\sigma}(L^{-K})$。
+
+D 的两份分离非负内窗各再取一份紧含于其严格正区间的概率测试。由 (2)、Fubini、幂平均，除去 $O_\sigma(Y b^{-1-H+\sigma})$ 的起点，两份内窗的右移绝对均值均 $\gg D_0^{1/(2\nu)}\gg\delta^{-\nu/2}$。按 D §4 的差分 Cauchy 核移回临界线，左右竖边的费用分别由有界一范数及 $O(1)$ 控制，横边的 $O(Ye^{-c b^2}L)$ 例外量仍可吸收，因为 $b\ge L^{79/400}$。所以临界线的两份绝对均值也都 $\gg L^{(1-\sigma)\nu/2}$。无变号起点上它们等于有符号平均的模。D (A3) 因此给出本档三次费用
+$$
+ \ll_\sigma Y(b^{1-H+\sigma}+L^{-r(1-\sigma)})
+ \ll_\sigma YL^{-r+O(\sigma)} .
+$$
+中档只有 $O(\log L)$ 个二倍档，转成 $\mu$ 次再乘 $L^{(1-r)(\mu-3)}$。小于 $64L^{1-r}$ 的部分用 Heath-Brown 1993 首页定理 的固定 $2-\sigma$ 次矩，付 $O_\sigma(Y L^{-1+\sigma+(1-r)(\mu-2+\sigma)})$。更长部分按 X (22) 及 §8 仅付 $O(Y\log L/L)$ 的三次费用。取 $\sigma$ 充分小得 (1)。若只要求三次矩 $O(YL^{-4/5})$，可在十四次方案中固定 $\epsilon=1/400$。
+
+## 3　长档两个不同短权的联合矩
+
+设 $L^{1000}\le b\le Y^{1/6}$，$\gamma\in(0,10^{-6}]$ 固定，$Z=b^\gamma,\ \ell=\log Z$。取固定有限族实 $\psi_i,f_i$ 满足 R §6 的条件。用 X 的短权多项式 $\mathscr M_i$，即截断函数改为 $f_i$，置
+$$
+ U_i(t)=\int\psi_i(v) Z_H(t+bv)|\mathscr M_i(1/2+i(t+bv))|^2\,dv,
+ \quad T_i=\sqrt{b\ell}\,U_i,\quad A_{ij}=2\pi\int\psi_i\psi_j .
+$$
+$Z_H$ 为实 Hardy 函数。用 R (D) 中的
+$$
+ d\mu(x)=x^{-3/4}dx/\Gamma(1/4),\qquad
+ G_i(y)=-\pi^{-1/2}\int_0^\infty f_i&#x27;(y+x)x^{-1/2}dx
+$$
+定义 $L^2((0,\infty),d\mu)$ 上以 $G_i(x+y)$ 为核的实自伴 Hilbert–Schmidt 算子 $H_i$。令
+$$
+ c_{ij}=\operatorname{tr}(H_i^2H_j^2)
+       =\langle H_i^2,H_j^2\rangle_{HS},\qquad C_{ij}=A_{ij}c_{ij}.
+$$
+以 $[Y,2Y]$ 上均匀概率为平均，则
+$$
+ \begin{aligned}
+ \mathbb E T_i &amp;=o(1),&amp;
+ \mathbb E T_iT_j &amp;=C_{ij}+o(1),\\
+ \mathbb E T_iT_jT_kT_l
+    &amp;= C_{ij}C_{kl}+C_{ik}C_{jl}+C_{il}C_{jk}+o(1),&amp;
+ {\rm Cov}(T_i^2,T_j^2)&amp;=2C_{ij}^2+o(1).
+ \end{aligned} \tag{6}
+$$
+特别同一 $f$ 时 $c_{ii}=c_f&gt;0$，收回 R (A)。当 $f_i$ 不同，仅对单测试极化并不足够。
+
+**算术核验。** 用 X (4) 的四权和，前两权取 $i$，后两权取 $j$，记为 $\mathscr S_{ij}$。其 Euler 因子的两组为 $(a,c&#x27;)$ 和 $(a&#x27;,c)$。局部指数 $\max(v_p(ac&#x27;),v_p(a&#x27;c))$ 的一次项给四个负半次因子及四条跨组边的正四分之一次因子。在 $z=0$，$\alpha*\alpha=\mu_{\rm Möbius}$ 确给原局部因子 $1-2/p+1/p=1-1/p$，与抽出因子一致。故 $1+O(p^{-2})$ 的余项乘积趋于 1。分别插入四个 $f_i,f_i,f_j,f_j$ 的光滑反演，按 R §6.1 近区 $|t_l|\le\sqrt\ell$ 用 Laurent 展开及可积支配，远区用 $\ell^4$ 乘速降。沿四边形 $a,a&#x27;,c&#x27;,c$ 排列，顶点权是 $i,j,j,i$。四条边各以 $d\mu$ 作 Laplace 反演，得到 $\ell\mathscr S_{ij}\to \operatorname{tr}(H_iH_jH_jH_i)=c_{ij}$。$c_{ii}&gt;0$ 因为 Abel 反演给 $f_i(y)=\pi^{-1/2}\int_0^\infty G_i(y+x)x^{-1/2}dx$，所以 $H_i$ 不为零。
+
+**积分核验。** 采用 R (B) 的单和。该式可由不等长近似函数方程 (25.20) 取长度 $eP_{t+bv}/h,e^{-1}P_{t+bv}h$ 得到。对偶端与中心隔开固定比例，主端距截点同样有固定裕度，故可用 $K=1$，误差 $O(Y^{-1/5})$ 在归一后为 $o(1)$。均值用 $\vartheta&#x27;&#x27;(t)\asymp Y^{-1}$ 的二阶导数积分界，振幅的上界与总变差皆 $O(1)$，频率绝对权和 $\ll Z^3\sqrt P$，故归一均值 $\ll \sqrt{b\ell}Z^3Y^{-1/4}+o(1)$。二次矩将一项取共轭，四次矩将末两项取共轭，因为原平均为实。先用 $\omega(t/Y)$ 光滑权，$I_\omega=\int\omega$。二次矩同频求积给 $I_\omega\ell\mathscr S_{ij}A_{ij}$，异频有 $|\lambda-\lambda&#x27;|\ge Z^{-2}$，按 R §6.2 四次分部后归一为 $o(1)$。四次矩两种平凡配对给 $(i,k)(j,l)$、$(i,l)(j,k)$，四频全等部分按最大单项的平方 $O(Z^4/P)$ 及 Cauchy 控制。
+
+非平凡配对沿用 X (8)，四个位置分别使用各自的 $W_i,W_j,\overline W_k,\overline W_l$，$W_i(u)=\int \psi_i(x)e^{ixu}dx$。X 的估计只用各权衰减和导数，误差归一后仍为 $O(\ell^2 Z^{40}b^{-1/500})$。每对 $h=a/c,\ h&#x27;=a&#x27;/c&#x27;$ 的相位分母贡献 $(aa&#x27;,cc&#x27;)/(ac a&#x27;c&#x27;)$ 乘四权，交换 $a&#x27;,c&#x27;$ 恰为 $\mathscr S_{ij}$ 的和式，另一对给 $\mathscr S_{kl}$。连续积分中先积 $w$，再对 $R$ Fourier 反演，R §6.3 的 $w=(D+V)/2$ 及 $X/2$ 因子均正确。令 $u=(V-D)/(2X),\ v=(D+V)/(2X)$，则四权为
+$$
+ W_i(u)W_j(-u)\overline{W_k(v)W_l(-v)},\qquad
+ |dD\,dV|=2X^2 |du\,dv|.
+$$
+乘上 R (C) 的 $1/X$、$4\pi/X$ 及反演因子，余下 $4\pi X\omega(2\pi X^2)dX$，故连续主积分为 $I_\omega A_{ij}A_{kl}$。这里先积 $w$ 后对 $R$ 速降，换序无需对平面波直接取绝对值。于是第三项确为 $(i,j)(k,l)$。从单和转回实平均使用四范数，取各自自矩后可对混合项用 Hölder。最后用各边界小区间上的单项四次矩大权及 Hölder 处理锐截，得 (6)。不据此推断极限分布。
+
+## 4　无短权的附加四阶项
+
+去掉 $\mathscr M$，令
+$$
+ U_i(t)=\int\psi_i(x)Z_H(t+bx)dx,\quad T_i=\sqrt b\,U_i,\qquad
+ L^\alpha\le b\le L^\beta,\quad 0&lt;\alpha&lt;\beta&lt;\infty
+$$
+其中实测试为固定光滑紧支撑函数。对 $[Y,2Y]$ 上的均匀平均，有
+$$
+ \begin{aligned}
+ \mathbb E T_i&amp;=o(1),\qquad \mathbb E T_iT_j=A_{ij}+o(1),\\
+ \mathbb E T_iT_jT_kT_l
+ &amp;=A_{ij}A_{kl}+A_{ik}A_{jl}+A_{il}A_{jk}
+   +24\pi\frac{L}{b}\int\psi_i\psi_j\psi_k\psi_l+o(1).
+ \end{aligned} \tag{7}
+$$
+因而平方协方差为 $2A_{ij}^2+24\pi(L/b)\int\psi_i^2\psi_j^2+o(1)$。若 $\psi_i\psi_j=0$，则即使 $b=o(L)$ 也有 $\mathbb E T_i^2T_j^2=A_{ii}A_{jj}+o(1)$。下文先用固定光滑时间权证明 (7)，各主项同乘 $I_\omega$。最后另证锐截的加法 $o(1)$，以免 $L/b$ 无界时简单上下逼近丢失精度。只须证明同一 $\psi$ 的结论，混合式由实极化得到。
+
+### 4.1　单和与行列式非零处
+
+按 §3 取偏向一侧的近似函数方程，此时 $h=1$。令
+$$
+ S(t)=\sum_n n^{-1/2-it} F_t(n),\quad
+ F_t(x)=\chi(x/P)W(b\log(P_t/x)),\quad P=\sqrt Y,\quad P_t=\sqrt{t/(2\pi)} .
+$$
+则 $U=e^{i\vartheta(t)}S(t)+E(t)$，$Y^{-1}\int_{Y/2}^{3Y}|E|^4\ll_K b^{-K}$ 对每个固定 $K$ 成立。这里对偶和及主和与 $S$ 的差只涉及远离 $P_t$ 固定比例的项。各项除去 $n^{-1/2\pm it}$ 及共同相位后，上界和总变差均为任意 $O_J(b^{-J})$，因移动截点对每项至多跳一次，$W,W&#x27;$ 在远处速降。故 D (A4) 的平方卷积、一次分部积分及 $\sum_{n\ll Y}\tau(n)^2/n\ll L^4$ 给出所需误差，同时 $Y^{-1}\int|S|^4\ll L^5$。取 $J$ 依赖 $\alpha,K$ 即可，锐截和有界时间权均适用。一次、二次矩按 §3 或直接对角求积成立。锐截二次矩可用平滑逼近，因为主项有界。
+
+写 $A_\psi=2\pi\int\psi^2$。在 $S^2\overline S^2$ 中令
+$$
+ n_1=m+d,\quad n_2=m+v,\quad n_3=m,\quad n_4=m+d+v+j,\quad
+ r&#x27;=dv-jm .
+$$
+本小节只看 $r&#x27;\ne0$。沿 X §§3–5 取 $q=1,\ K=1$，$M=P/b,\ J_1=P/b^2,\ T=b^{1/500},\ G=b^{1/4}$。说明为何 X 需要的 $L\le b^{1/1000}$ 可取消。在 $|d|,|v|\le BM,\ 0&lt;|r&#x27;|\le Bb$ 下，$dj\ne0$ 时 $g=(|d|,|j|)$，$r&#x27;$ 是 $g$ 的非零倍数，故固定 $d,j$ 只付 $O(P Bb/|d|)$，消去 X (12) 的 $g$ 项。每个 $d$ 上 $|j|\ll B|d|/b$，故总数 $O(PMB^3)$。$d=0$ 在截断内不可能，$j=0$ 时 $dv\ne0$ 仅付 $O(PBb L)$。截断外用 X (10) 及上述计数，$d=0$ 部分可用 $O(PBM(1+Bb/P))$。小 $D$ 切除照 X 在 $V,R$ 上先作二倍分档。大公因子 $g&gt;G$ 只需矩形内 $O(MJ_1T^3/G)$ 对，乘固定对的 $O(b^2 T^2)$ 上界足够。
+
+在 $g\le G$ 的二维求积，$R=r&#x27;/b$ 网格缺少 $R=0$。每次先对 $X=m/P$ 求积，再对 $R$ 求积时，补入或删去连续函数在 0 的一项仅损失 $O(T^9g/b)$，已在 X (15) 内。其余求积及截断误差同 X，除以 $Y/b^2$ 后为 $o(1)$。连续极限与 §3 对应同一积分，故 $r&#x27;\ne0$ 贡献恰为 $I_\omega A_\psi^2+o(1)$。
+
+### 4.2　行列式为零处
+
+按 D (A5)，固定 $t$ 贡献为
+$$
+ \sum_{(h,c)=1}\frac1{hc}
+ \left|\sum_k F_t(hk)\overline{F_t(ck)}/k\right|^2 .
+ \tag{8}
+$$
+先取 $h\le P/b$。支撑给 $h\asymp c$。记 $\Delta=b\log(h/c)$，
+$$
+ R_\psi(z)=\int W(u)\overline{W(u+z)}du
+          =2\pi\int \psi(x)^2 e^{-ixz}dx.
+$$
+D §2.3 的求积给内和
+$$
+ b^{-1}R_\psi(\Delta)+O_J\!\left((h/P)(1+|\Delta|)^{-J}+b^{-J}\right).
+$$
+若 $h,c$ 比例超出支撑，可把主项按速降补齐。平方后求和，第一类误差的平方及交叉项合计
+$$
+ \ll\sum_{h\le P/b}\frac{1+h/b}{h^2}
+        \left(\frac{h^2}{P^2}+\frac h{bP}\right)
+ \ll b^{-3}+L/(bP).
+$$
+第二类误差取足够大的 $J$ 即可。主项乘 $b^2$ 后，$h\le b$ 的 $c=h$ 仅有 $h=c=1$，给 $A_\psi^2$。其余用 $\sum_{c\asymp h,c\ne h}(1+|\Delta|)^{-J}\ll_J(h/b)^J$，共付 $O(1/b)$。对 $h&gt;b$，Möbius 反演及总变差给
+$$
+ \sum_{(h,c)=1}\frac{|R_\psi(b\log(h/c))|^2}{c}
+   =\frac{\phi(h)}{hb}\int|R_\psi(z)|^2dz+O(\tau(h)/h)+O_J(b^{-J}).
+$$
+严格说这里 $c\asymp h$，可插入固定光滑比例截断，在 1 附近等于 1，积分放宽给末项。因 $\sum_{h&gt;b}\tau(h)/h^2\ll(\log b)/b$，$\sum_{b&lt;h\le P/b}\phi(h)/h^2=(\log P)/\zeta(2)+O(\log b)$，归一贡献另有
+$$
+ \frac{\log P}{b\zeta(2)}(2\pi)^3\int\psi^4
+   =24\pi (L/b)\int\psi^4 .
+$$
+
+再取 $h&gt;P/b$，内和平方的指标 $k,l\ll b$。若 $k\ne l$，D §2.3 的绝对值估计可提高为
+$$
+ \ll_J b^{-2}\sum_{\substack{k,l\ll b\\ k\ne l}}
+    \frac{(1+b|\log(k/l)|)^{-J}}{kl}\ll_J b^{-3}
+$$
+因为 $k\asymp l$ 时，固定 $k$ 的内层无权和 $\ll (k/b)^J$，其余快速衰减。若 $k=l$，放回全部 $h$ 恰为 $(\sum_n |F_t(n)|^2/n)^2=A_\psi^2/b^2+o(b^{-2})$，由 $\gcd(n_1,n_2)=k$ 唯一性可见。多计的 $h\le P/b$ 部分，$k\asymp P/h$，$k$ 和的有效项数 $O(1+P/(hb))$，故至多
+$$
+ \ll\sum_{h\le P/b}\frac{1+h/b}{h^2}\frac{h}{Pb}
+    \ll L/(bP)+b^{-3}.
+$$
+因此 (8) 乘 $b^2$ 得两份 $A_\psi^2$ 及上面的附加项，误差一致为 $o(1)$。整个计算逐个 $t$ 成立。
+
+### 4.3　锐截的端点控制
+
+固定充分大 $D&gt;10+10/\alpha$，置 $z=b^{-D}$。用 $0\le\omega_z^-\le {\bf1}_{[1,2]}\le\omega_z^+\le1$ 的平滑权，仅在距两个端点 $z$ 内改变，$j$ 阶导数为 $O_j(z^{-j})$。式 (8) 的主项乘 $I_{\omega_z^\pm}=1+O(z)$，只改变 $o(1)$。故只需证明非零行列式对这两种权仍给 $A_\psi^2+o(1)$，然后对完整的非负四次矩夹逼。
+
+取固定小 $0&lt;\xi&lt;1/10$，令 $\Omega=\omega_z^\pm-\omega_\xi^\pm$。归一化始终乘 $b^2/Y=M^{-2}$。对 $|r&#x27;|&gt;b^{2D}$，两次分部积分给单项 $O(b^D/|r&#x27;|^2)$。确实四权的 $j$ 阶导数在有效区间付 $(b/Y)^j$，积分长 $O(Y/b)$，时间截断的二阶导数一范数 $\ll 1/(Yz)$，另有四个平方根分母共付 $1/Y$。固定 $r&#x27;$ 的四元组数由 Cauchy 至多 $\sum_{n\ll Y}\tau(n)^2\ll YL^3$，故此尾归一后 $\ll b^{2-D}L^3=o(1)$。
+
+对 $0&lt;|r&#x27;|\le b^{2D}$，下述局部计数足够。若 $|d|,|v|\le BM$，$m$ 限于总长 $O(wP)$ 的固定个数区间，$0&lt;|r&#x27;|\le R_0\le 2b^{2D}$，$B\ge1$，则 $dj\ne0$ 的数目
+$$
+ \ll M^2 R_0 B^2 (w+B/b). \tag{9}
+$$
+因为 $|j|\ll B|d|/b$，固定 $d,j$ 只有 $O(R_0/g)$ 个 $r&#x27;$，每个在 $m$ 上付 $O(1+wPg/|d|)$，累加即得。$d=0$ 不可能，$j=0$ 时总共 $O(P b^{2D} L)$ 项，按单项至多 $O(1/b)$ 估算足够。
+
+将单项中四权及平方根分母的乘积记作 $a(t)$。若 $t/Y$ 在距端点 $u$ 内，按二倍 $B$ 计 $1+(|d|+|v|)/M$ 及 $m$ 到该时间区域所对应的 $P_t$ 区间的距离除以 $M$，则 (9) 可取 $w\ll u+B/b$。每个 $j\le2$ 有
+$$
+ \sup |a^{(j)}(t)|\ll_J Y^{-1}(b/Y)^j B^{-J},\qquad
+ \int |a^{(j)}(t)|dt\ll_J b^{-1}(b/Y)^j B^{-J}
+$$
+其中上下界及积分均在该区域，积分另用 $W(b\log(P_t/m))$ 或其导数的一份速降。各处 $B$ 可单独分档，无须对所有求导项共用同一档。
+
+在 $0&lt;|r&#x27;|\le b$ 上，直接用 $u=\xi$、积分界 $O_J(B^{-J}/b)$ 及 (9)，归一后为 $O(\xi+1/b)$。在 $b&lt;|r&#x27;|\le b^{2D}$ 一次分部后有两类项。
+
+* 导数落在 $a$ 上时，再分部一次。这一项单项 $\ll_J B^{-J}b/|r&#x27;|^2$，因 $\Omega(t/Y)$ 的总变差有界。取 $u=\xi$，对 $|r&#x27;|$ 作二倍分档，(9) 给合计 $O(\xi+1/b)$。
+* 导数落在时间截断上，分别对 $u=z,\xi$ 估计。单项 $\ll_J B^{-J}|r&#x27;|^{-1}\min(1,1/(bu))$，由截断的一阶导数一范数及上确界两种估计取小。每个二倍档按 (9) 归一后至多 $O((u+1/b)\min(1,1/(bu)))=O(1/b)$，总计 $O_D((\log b)/b)$。
+
+上述 $O(\xi)$ 的常数均独立于 $\xi$。故非零行列式在 $\omega_z^\pm$ 与固定 $\omega_\xi^\pm$ 下的差至多 $O(\xi)+o(1)$。先令 $Y$ 趋于无穷，再令 $\xi\downarrow0$，即得锐截 (7)。
+
+## 5　进一步降幂的边界
+
+在本稿的参数族中，取 $2k$ 个顶点全部形成一个满分量，逐层需付 $a(\log k+k/2+1-1/(2k))$。仅改变统一标记权 $\rho$ 无法降低该数值，因 $\log(1/\rho)+(1+\rho)^2k/2-\rho$ 在 $\rho=1/k$ 最小。当 $r\to1$ 且需要 $k\ge1+H\to\infty$ 时，此笔代价超过每点可用的层节省。因此只增加矩阶不能在这组估计中逼近 $r=1$。这只是该证明中正权求和的限制。即便另行解决过渡段，X 的长档按 $1/\log b$ 作二倍和仍付 $\log L$，而 (6) 只给固定测试族的二、四次数据，不能直接充当增长中的多尺度偏差界。</p>
+<h2>Limitations</h2><p class="plain">新增推导待交叉复核，保留独立生成森林路线；该三次矩指数没有声称强于另一阶段稿的 $-9/11$。有限测试矩信息不推出分布独立性，无法直接作为增长多尺度偏差界；未达到 $O(Y/L)$。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">critical-line · moments · sign-gap · zeta-function</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-sign-gap-separated-tests-and-tenth-moment/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-sign-gap-separated-tests-and-tenth-moment/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-sign-gap-third-moment-sublinear/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-sign-gap-third-moment-sublinear/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-signed-average-second-fourth-moments/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-signed-average-second-fourth-moments/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-sign-gap-forest-fourteenth-moment/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-sign-gap-forest-fourteenth-moment/ ↗</a><a href="https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf" class="">https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf ↗</a><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/355E4DB7E1BE850605003882F06A130A/S0017089519000041a.pdf/nonnegative_multiplicative_functions_on_sifted_sets_and_the_square_roots_of_1_modulo_shifted_primes.pdf" class="">https://www.cambridge.org/core/services/aop-cambridge-core/content/view/355E4DB7E1BE850605003882F06A130A/S0017089519000041a.pdf/nonnegative_multiplicative_functions_on_sifted_sets_and_the_square_roots_of_1_modulo_shifted_primes.pdf ↗</a><a href="https://www.researchgate.net/publication/225775523_Zeros_of_the_Riemann_Zeta-function_on_the_critical_line" class="">https://www.researchgate.net/publication/225775523_Zeros_of_the_Riemann_Zeta-function_on_the_critical_line ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T12:20:40Z">2026-12-28T12:20:40Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bfa42bc9ff38551b2d1b407598e6f3ec2b307951a432a6972a8382a7919efa8c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
