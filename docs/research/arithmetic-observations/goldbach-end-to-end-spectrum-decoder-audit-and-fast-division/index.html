@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>End-to-End Spectrum Decoder Audit and Fast Division · Esythium</title>
+<meta name="description" content="Current 复核从2起的总位量，将首段备妥共同时间格后的成本改进至 O(N^{2.826})，且短期求积标量也只需 O(L) 位；在快速整数乘法下进一步省一个对数得 O(N³q²log(2q)) 总位操作和 O(N²q) 存储。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoder-audit-and-fast-division/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>End-to-End Spectrum Decoder Audit and Fast Division</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T10:36:58Z">2026-12-28T10:36:58Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">复核从2起的总位量，将首段备妥共同时间格后的成本改进至 O(N^{2.826})，且短期求积标量也只需 O(L) 位；在快速整数乘法下进一步省一个对数得 O(N³q²log(2q)) 总位操作和 O(N²q) 存储。</p>
+<h2>Assumptions</h2><p class="plain">原总量稿的同一受损真复谱表、匹配误差、两侧未配支撑数及有界输入位数条件；局部污染时间格采用前件容错，N、q 按总量稿。快速乘除用倍增长度的有理倒数算法。</p>
+<h2>Basis and argument</h2><p class="plain"># 受损复谱整段解码的独审与若干精度改进
+
+## 1　结论和口径
+
+复核 总量稿 以及它实际调用的 首段复核稿 §§3.1、6、整批稿 §§2–5、共同时间格稿 §§4–5、局部纠错稿 §§3–5。沿用这些稿件的显式公式、解析估计和定精度输入承诺。下面的工作是复杂度与数值衔接复核，没有实算一张大型受损根表。
+
+* 总量稿 (1)、(2) 的上界均通过。应将首段的 $O(L)$ 位理解为矩阵、外层迭代和结果表中的单个标量，原稿 §4 还用到了 $L^5$ 位的短期工作精度。本文 §4 另给连求积也只用单个 $O_h(L)$ 位标量的做法。
+* 首段可在判定一个底后保留其余连续坐标，故全部猜测仅 $O(Y+U)$ 次。沿原参数，首段在共同时间序列备妥后只需 $O(N^{2.826})$ 位操作，峰值存储仍为 $O(N^2L)$。
+* 在总量稿所用的 $O(b\log(2b))$ 位整数乘法假设下，除法采用逐轮倍增精度可省掉一个对数，得到
+$$
+       \boxed{\quad O(N^3q^2\log(2q))\ \text{位操作},\qquad
+                       O(N^2q)\ \text{位存储}.\quad}                 \tag{A}
+$$
+最低允许高度的固定倍数下为 $O(X^{5/2}L^{7/2})$ 位操作。原位模型计入标量读写及地址开销。这里按 $O(q)$ 位整数计算下标，连续传送一份 $O(q)$ 位标量可以顺序读写，不为每一比特另作一遍完整标量寻址。
+
+所有结论要求同一双侧复坐标表，或满足局部纠错稿 (19) 的统一有理时间格。后者的原始时间样本也按每项 $O(q)$ 位，任意长编码另计读入费用。算法输出全部标签，不验证输入承诺，也不保证任一特定偶数的表示数为正。
+
+## 2　首段与后段能否使用同一份输入
+
+记 $L=\log X$，$\ell=\lceil\lg X\rceil$，$N=T\ell$，$q=\ell+\lceil X/T\rceil$。由 $T\ge C_0\sqrt{X/L}$，
+$$
+ N\gg\sqrt{XL},\qquad \ell\le q\ll N,\qquad
+ X\le Nq,\qquad \log N=O(L).
+$$
+裁去 $|\Re z|&gt;T+1$ 或 $|\Im z|&gt;1$ 的观测项后，所有好匹配仍在，坏支撑不增。先形成并固定
+$$
+                     d_j=\sum_{\tilde z}e^{i\tilde z j/T},\quad |j|\le2N .
+$$
+每个有理复坐标按副本计，匹配误差由潜在精确表与这份输入之间的位移控制。对同一坏坐标，未舍入时它的全部平移贡献为一个外积。用共同序列时，另生的求积和量化误差统一入小误差矩阵，无需声称舍入后仍有精确的指数秩。
+
+**旧稿的 $k$ 依赖。** 行列平衡稿 原整段定理的位移指数带 $k$，那部分来自早期的后段外推。这里只取其首段及首段复核稿的直接总分变体。由 显式公式复核稿 (1)–(3)，首段匹配和尾误差为 $X^{O(1)}(\eta+e^{-c&#x27;TD})$，除以 $s_n\asymp(\log n)/\sqrt n$、乘矩阵边长及常数仍只扩大固定次幂。因 $D=\lfloor(\lg X)/1000\rfloor\log2\asymp L$，$C_1$ 取得充分大即可得到首段所需的固定负幂误差，不要求 $\eta$ 另含 $e^{-Ck}$。首段矩阵边长 $n_0\sim 8TD$，与 $N$ 之比是固定正常数；$k\le cTL$ 可同时满足 $k/n_0$ 小及整批稿的坏段比例小。$4TD$ 取下近似再向下取整即可，不须决定其与某整数的精确距离。
+
+**同一时间格。** 首段最大支撑端点不超过 $9D$。后段 $w=\ell/10^6$，训练支撑在 $[7w,12w]$，首个未译时刻 $\log n_0&#x27;\ge L/2000\ge250w$，末个目标 $\log(2X)\le\ell$ 对充分大 $X$ 成立。三者都只用 $|j|\le3N/2$。首段用跨原点的完整几何侧，后段才将正时间密度填入格权。后段扣除的是已判定的素底及其实际幂，未将首段猜测当成无条件输入。前缀插值权在更外的格上也可有更新，但目标及训练窗在这些位置均为零。纠错版若只恢复中间格，外格置零即可。
+
+**常数顺序。** 固定首段门槛、$\nu$ 与 $\lambda=\nu^2$ 并使 $k/n_0$ 足够小。后段先固定字典、训练参数和目标误差常数，再增大窗阶常数、原始格所需精度常数、局部纠错块长倍数，最后增大 $C_0,C_1$，缩小 $c$。后段的训练与校准常数不需由首段求出的标签值确定。格的 $O(q)$ 位精度还可多给固定倍，首段只需从它一次性舍入到固定负幂精度。直接给时间格时，(19) 的精度要针对同一潜在表，这不能从逐次容许各换一枚坏根的承诺推出。
+
+## 3　外层次数、平滑权与矩阵位数
+
+首段候选集来自整数乘法等式。新真素数若与旧底构成非平凡乘法冲突，约去共有因子后将整除更小的旧底，矛盾。不同底的幂相撞也不可能排除真素数。$U=e^D,\ Y=e^{9D}$，可从 $X$ 的二进位数直接得到两个二幂。即使每加入一项重查所有四元组及幂次对，$O(Y^5L^{O(1)})$ 足够。并不必把所有冲突同时存下。
+
+### 3.1　投影下降只对平滑后的点作比较
+
+首段每个 $i-j$ 使用同一份有理值，故残差严格 Toeplitz。实际舍入后可参与秩差论证的是这份残差，取逆时临时产生的近似 Gram 矩阵不要求 Toeplitz。盒投影前的目标为
+$$
+ f(w)=\log\det(I+BB^*)-\lambda\sum_i w_i,\qquad
+ B=\operatorname{diag}(e^{u_i/2})R\operatorname{diag}(e^{v_i/2}),
+ \quad w=(u,v).
+$$
+其 Hessian 行绝对和为 $2P_{ii}(1-P_{ii})$ 或列侧同式，至多 $1/2$。令 $d=\operatorname{proj}(w-\nabla f(w))-w$，则目标下降至少 $3\|d\|_2^2/4$。在盒下沿还差 1 以内时对应杠杆率小于 $\lambda$，所以超过预算的坐标都可完整下移；在 $-1$ 以下的亏损坐标也可完整上移。于是所需预算违背之和至多 $\sqrt{2n_0}\|d\|_2$。
+
+每轮以已平滑的 $w$ 为起点，先将投影点近似到逐项 $X^{-5}$ 以内并限幅，若需继续，再对该近似点作精确的同步循环平均。对平均前点而言，总目标增量至多 $O(\lfloor\sqrt T\rfloor L)$，因为同时移位 $a$ 的残差改动秩至多 $2a$；舍入另付 $O(n_0 X^{-5})$。二者均为 $o(n_0)$。取固定 $\epsilon\ll\lambda^2$，只在近似位移大于 $\epsilon\sqrt{n_0}$ 时继续，余量仍给单轮下降 $\gg_\epsilon n_0$。否则停在当前已平滑的 $w$，误差预算为 $O(\lambda^2 n_0)$。目标非负且初值 $O(n_0 L)$，共 $O(L)$ 轮。每次精确平均的分母只比固定网格多 $\lfloor\sqrt T\rfloor$ 这一个因子，下一次先重新量化投影点即可。不要在开始新一轮时用不保持相邻差的粗舍入替换已平滑的点。未知真差的第二轮权仅作证明。
+
+### 3.2　外层的势函数可以跨整数沿用
+
+直接验总分版本保证真实第 $n$ 个底猜错时总分至少 $4\beta\lambda n_0$，猜对底的总贡献至多 $\beta\lambda n_0/8$。近似总分误差至多 $\beta\lambda n_0/4$ 时，阈值 $2\beta\lambda n_0$ 通过即能确认当前底，失败时有
+$$
+    \langle g,b^*-z\rangle\ge 3\beta\lambda/4,\qquad
+                   \|g\|\le\sum_a e_a/n_0\le1/4 .
+$$
+后式用各底的带互不相交、滤波器算子范数至多 $1/2$。选固定二幂步长 $\mu$ 足够小，实际方向逐项误差取至多 $\mu/(2p)$，其中 $p$ 是当前未确认底数，则与直径 $\sqrt p$ 的盒作内积仍保留至少 $\mu$，实际方向范数不超过 1。移动 $\mu$ 后逐项截回使到真向量的距离平方至少下降 $\mu^2$。固定负幂误差足够，因为 $p\le Y$。可把方向取在固定二幂网格上，连续点的网格再乘 $\mu$，从而移动及截回全为精确。
+
+总量稿逐底重启时至多 $O(U(1+Y))$ 次，这个上界成立。还可以只初始化一次 $z_a=1/2$，每次通过后删去已确认坐标，**其余坐标原样保留**。这是同一个候选集，未确认底的真实二元标签不会因待判整数增加而改变，重算残差时仅需固定所有已确认项并换当前尺度 $s_n$。上面的失败下界只要求 $z$ 在盒内，不要求起点是中心。于是
+$$
+      \Phi=\sum_{a\ \mathrm{未确认}}|z_a-b_a^*|^2
+$$
+初始至多 $Y/4$，失败时至少下降 $\mu^2$，通过删项时不增加。全部失败共 $O(Y)$ 次，通过至多 $U$ 次。这个跨底计数不把已通过的其他猜测一并认作真实标签。
+
+### 3.3　逆矩阵及首段指数
+
+输入 $B$ 取公共二进分母后精确形成 $A=I+B^*B$，有 $I\preceq A\preceq aI$，$2\le a=X^{O(1)}$ 可取二幂。对总量稿的舍入 Newton 逆迭代，
+$$
+ r_0\le1-1/a,\qquad r_{j+1}\le r_j^2+\delta,\qquad
+ r_j=\|I-AZ_j\|_{\rm op},\quad
+ \delta=2a n_0 2^{-b}\le\min(1/(8a),X^{-h}/10).
+$$
+恒等式 $I-AZ(2I-AZ)=(I-AZ)^2$ 不依赖 $Z$ 与 $A$ 交换。$r_j\in[1/2,1-1/a]$ 时
+$$
+    1-r_{j+1}\ge(1+r_j)(1-r_j)-\delta\ge(11/8)(1-r_j).
+$$
+其后残差至多减半再加 $\delta$，并始终低于 $1/2$，故固定 $O_h(L)$ 步足够。$\|Z_j\|\le1+r_j\le2$，输入的先前舍入由 $\|A^{-1}\|\le1$ 及逆之差公式控制。所有矩阵中间量只须 $O_h(L)$ 位。每轮平滑与最终能量检验中，先固定所需的输出绝对误差，再为 $I+B^*B$、另一侧 Gram、矩阵乘与权指数各给足固定负幂。逆迭代和平滑迭代的误差已分别受控，不需把每个迭代步骤看成可能放大 $X^{O(1)}$ 的未知黑箱。
+
+按总量稿引用的 Strassen 七乘法，提出公共分母，子块递归高度 $O(\log n_0)$，每下一层只将输入幅值增加固定倍。叶上的整数只做一次乘法，回程再有固定倍逐层放大。累积位长仍为 $O(L)$。用普通乘除，单个矩阵乘法时间 $O(N^{\lg7}L^2)$，深度优先沿路径存储 $O(N^2L)$ 位。
+
+由 §3.2，总量稿 (3) 可换成
+$$
+      O\left((Y^5+(U+Y)N^{\lg7}+(U+Y)YN^2+N^2)L^{O(1)}\right).
+$$
+其中按每底每幂遍历全矩阵已包含在第三项。因 $X=O(N^2)$，$\lg7+.018&lt;2.826$，故为 $O(N^{2.826})$ 位操作。原稿逐底重启时 $\lg7+.020&lt;2.84$，也正确。两式均另外假设共同时间序列已备好，其制备成本在后段合计时加入一次。
+
+## 4　求积误差与首段临时精度
+
+### 4.1　核的使用范围
+
+共同时间格稿 §4 的 Poisson 估计仅用于 $G(s-u)D_{\rm obs}(s)$。非零格频移位后的实部距离至少 $4|b|T$，再扣去 sinc 测度半宽 $T/8$ 仍为 $\gg|b|T$，完整 Gaussian 贡献按 $e^{-c b^2TD}$ 求和。截断余核支撑于 $|y|\ge D/2$，含二阶导数的加权积分有 $X^{O(1)}e^{-cTD}$ 上界，另作两次分部积分即可绝对求和。对应每个平移只需 $O(N)$ 个样本。格权开销与 $O(N)$ 个平移合并成 $O(N^2 L^{O(1)})$。谱项和整数项中的核，离中心超过 $D/2$ 时可以舍弃到固定负幂精度。实际使用近似距离时可在 $D/3$ 与 $D/2$ 间留一固定比例缓冲。中心带编号按 $T l\log a$ 的有理近似取整，镜像按相反号；每次偏差只需小于一格，后续绝对间距估计不受影响。
+
+几何项对应
+$$
+ \int_{\mathbb R}F(t)(e^{t/2}+e^{-t/2})\,dt+
+ (\psi(1/4)-\log\pi)F(0)+
+ \int_0^\infty\frac{e^{-t/2}}{1-e^{-2t}}\big(2F(0)-F(t)-F(-t)\big)\,dt .
+$$
+必须先对真紧支核在 $B_0&gt;10D$ 的整数处截尾，末项 $2F(0)$ 的尾为 $O(e^{-B_0/2})$。随后在保留区间去掉 $\theta$，误差含一阶及二阶导数仍为 $X^{O_h(1)}e^{-TD/4}$。在 $0&lt;t\le1$ 中心二阶差给 $O(t^2)$，与分母的 $1/t$ 相乘仍可积。对于 $\psi(1/4)$，按原稿引用的 DLMF §5.11 正实余项输入，递推移至 $T+1/4$，固定项数可随 $h$ 增大；$T$ 个分式逐项在共同网格舍入再累加即可，不形成全部分母的乘积。
+
+实区间分成长度 $1/(64T)$ 的整段。中点半径 $1/(8T)$ 的复圆盘上，Gaussian 模至多 $e^{1/(64TD)}$，sinc 由余弦积分有界，跨 0 的第二被积式可去奇点，其他极点在盘外。对 $|t|\le1/T$ 取二阶差，对 $|t|&gt;1/T$ 取分母倒数 $O(T)$，被积式上界为 $X^{O_h(1)}$。换 $w=64T(t-t_0)$ 后圆盘半径为 8，实段只到 $|w|=1/2$，故 $m=O_h(L)$ 阶的 Cauchy 余量为 $X^{O_h(1)}16^{-m}$。将分段积分误差加总只需再乘区间总长 $O_h(L)$。这确认原稿没有因跨零项漏算高精度采样。
+
+### 4.2　局部级数也只须线性于 $L$ 的标量位数
+
+总量稿的 $L^5$ 位余量不妨碍原结论，但可以省去。关键是先按常数项归一每个正式分母，并使用局部变量 $w$。以下只须固定 $h$ 的误差 $X^{-h}$。
+
+* 中点到 $0,\pm u$ 的距离至少 $1/(128T)$，因 $Tu$ 为整数。sinc 的分母为 $a+bw$，有 $|a|\ge1/204800$、$|b/a|\le2$。$F(0)$ 另算，$u=0$ 时 sinc 直接置 1。
+* 对正中点的另一个分母
+$$
+ D(w)=1-e^{-2t_0}e^{-w/(32T)},\qquad
+ D(0)\gg1/T,\qquad
+ \sum_{j\ge1}\frac{|[w^j]D|}{D(0)}
+    =\frac{e^{1/(32T)}-1}{e^{2t_0}-1}\le4 .
+$$
+最后一步利用 $t_0\ge1/(128T)$。因此分母即使逼近零，其非恒定部分在同一尺度下也小。对两个分母，预先归一化引入的绝对误差放大至多 $X^{O_h(1)}$ 一次。
+* Gaussian 指数拆出常数后，一次系数模为 $|t_0\mp u|/(32D)=O_h(1)$，二次系数模为 $1/(4096TD)$。其余指数及三角的非常数系数同样有界。$e^{aw+bw^2}$ 的系数由 $j c_j=a c_{j-1}+2b c_{j-2}$ 生成，三角用复指数亦可。递推至 $m=O_h(L)$ 时中间量与累计误差放大至多固定常数的 $O_h(m)$ 次方，即 $X^{O_h(1)}$。中心的负实指数很大时，先把实部除以二幂至 $[-1,0]$，算完再反复平方。允许每次限幅到 $[0,1]$，误差每步至多翻倍另加舍入，$O_h(L)$ 步仍足够。正实指数最多为 $O_h(L)$，可按整数部分和余数分开计算；整数部分用 $O_h(L)$ 次乘同一固定量。相位归约取近邻倍数的 $2\pi$ 并多给 $O(L)$ 位。所有中心常数可用单个 $O_h(L)$ 位标量实现，无须判断某个指数是否恰在截零门槛。
+* 形式除法归一后是
+$$
+ c_j=a_j-\sum_{i=1}^j d_i c_{j-i},\qquad \sum_{i=1}^m|d_i|\le4 .
+$$
+近似 $d_i$ 可使对应总和至多 5。因此精确 $c_j$ 至多按常数的 $m$ 次方乘输入上界增长；差递推每步只将既有最大误差乘至多 5，再加分子误差、分母误差乘已知系数及 $O(m)$ 份舍入误差。即使中点附近的 0/0 消去造成局部系数抵消，总绝对误差放大仍是 $X^{O_h(1)}$。再作固定次截断多项式乘法、逐项积分与各小段的求和也只增加固定次幂。
+
+综上先定 Taylor 次数、再定足够大倍数的 $L$ 位网格即足够。每小段只需 $L^{O(1)}$ 次位操作，存储若干多项式需 $O_h(L^2)$ 位，和整张矩阵的 $O(N^2L)$ 位可同时满足。这里的 $O_h(L)$ 位是单个标量的精度。
+
+## 5　后段的整批计数与精确舍入
+
+### 5.1　局部训练和判决
+
+1. 整批稿 $m=Mq,\ w=\ell/10^6,\ r\in[16m/w,32m/w]$，有 $O(N/q)$ 段，每段 $p_0=O(q)$ 个节点。坏段只依赖同一张表的未匹配支撑及固定分段，与当前目标无关。因此近点拟合即使某次出现某系数为零，也仍可把所有序列看成由同一组底生成。固定大整数 $J_0=4096M$ 个起点，全部训练只有 $3J_0q$ 个时刻，步长是组内 $w/q$，最后调制后的交织细格步长为 $w/(qJ_0)$。这两步不能互换。
+2. 训练式预测 $a+2q$ 只读 $a$ 至 $a+q-1$。按长 $q$ 的整块推进到 $K_0q$ 格，传播只经历固定 $K_0+1$ 层。整批稿 (6) 的真差外推与 $e^{13q}$ 的组内系数界相乘，代价至多 $e^{(20K_0+100)q}$，输入 $2^{-Eq}$ 留有严格余量。坏段在系数截断后同样有 $2^{O(q)}$ 幅度界。目标处先将相位按段调制，再作 $100Dq$ 点的前向插值，有 $(2r+1)w/(qJ_0)\le1/32$，插值权和至多 $2^{100Dq}$。$E&gt;1000(K_0+D)$ 足以兼顾预测及插值误差。每个目标位于同一可用插值域，未逐目标重新选坏段。
+3. 局部正规式用滑动和形成。固定一条训练序列 $R$，同一差 $j-i$ 的 Gram 项 $\sum_{a&lt;q}\overline{R_{a+i}}R_{a+j}$ 相邻只增删一个端点，故是 $O(q^2)$ 而非 $O(q^3)$ 次标量操作。右端直接累积 $O(q^2)$。同段 $O(q)$ 个节点、固定多个起点，组装、求解与预测均在每段 $O(q^3)$ 内。正规式乘 $\epsilon^{-2}$ 及必要的样本数后主矩阵下界为 $I$。
+4. 大型正定问题用同一份 $\widetilde P,\widetilde R,\tilde u$，多右端只做一次消元。首先是共同未配支撑产生同一比较函数 $A_0$，随后字典线性压缩及中心归一化均不依赖目标，故量词确为 $\exists a_*\ \forall n\ \exists b_n$。实际映射与伴随必须都用存下来的那一套近似矩阵。这样正则化的精确最优解先受比较向量控制，矩阵精度再取 $2^{-Cq}$ 即可支付固定层 $2^{O(q)}$ 的放大。每次 Schur 尾块舍入等同于给原系统未消去的尾块增加同样扰动，后加扰动不碰已经保存的主元行。累计范数 $O(N^2 2^{-Cq})$，只需 $O(q)$ 位即可做统一预算。
+
+### 5.2　全程失败次数
+
+令 $d=O(N)$ 为共用乘子的维数。固定可行 $a_\circ$ 后，真实执行中每个错误方向 $v$ 都有
+$$
+       |v^*a_\circ|\le C,\qquad |v^*a|&gt;K/2,\qquad \|v\|\le 2^{O(q)} .
+$$
+这里 $a=Bu/(u^*Bu)$。以 $M=B^{-1}$ 为证明中的理想量，若 $f=u^*Bu\ge1/(2C^2)$，$x=1+v^*Bv/d$，未舍入更新对 $\log\det M-d\log f$ 的增量至少
+$$
+                  -2+\log x+K^2/(8C^2x)\ge\log(8192)-1&gt;8.
+$$
+第一个不等式中的分母 $x$ 来自 $d+v^*Bv$，没有漏乘维数。舍入只须保留至少 3 的增量。
+
+
+可按整批稿 (17)–(18) 的先后次序固定常数。对真实执行中产生的 $v$，只在证明中设
+$$
+ G_0=I,\qquad G_{j+1}=\frac{dG_j+vv^*}{d+1}.
+$$
+在 $j\le m_0=\lceil C_3dq\rceil$ 内，
+$$
+ G_j\succeq e^{-C_3q-1}I,\qquad
+ \|G_j\|\le 2^{O(q)},\qquad a_\circ^*G_j a_\circ\le C^2 .
+$$
+范数上界的指数常数与 $C_3$ 无关。计算只存二进网格上的 Hermitian 矩阵 $B_j$。若 $M_j=B_j^{-1}$，由
+$$
+ B^+=(1+1/d)\left(B_j-\frac{(B_jv)(B_jv)^*}{d+v^*B_jv}\right)
+$$
+精确得 $(M^+)^{-1}$，其中 $M^+=(dM_j+vv^*)/(d+1)$。以 $\delta=2^{-C_4q}$ 为网距把 $B^+$ 舍入为 $B_{j+1}=B^++E_j$，则 $\|E_j\|\le2d\delta$。写 $\theta=\|M^+\|\,\|E_j\|$。当 $\theta&lt;1/2$ 时，舍入后仍正定，逆扰动至多 $2\|M^+\|^2\|E_j\|$。因未舍入步把 $M_j-G_j$ 乘 $d/(d+1)$，取 $C_4$ 相对 $C_3$ 充分大，归纳就有
+$$
+        \|M_j-G_j\|\le j2^{-C_5q}\le e^{-C_3q-1}/4\qquad(j\le m_0).
+$$
+故 $a_\circ^* M_j a_\circ\le 2C^2$，从 $|u^*a_\circ|=1$ 推出 $f\ge1/(2C^2)$，又有 $\|B_j\|\le e^{C_3q+2}$。按矩阵序比较 $(1\pm\theta)B^+$，势的舍入损失至多 $4d\theta&lt;1$。初始化势的下界和势的上界分别为 $-O(dq)$ 与 $O(dq)$，常数独立于 $C_3$。可先使 $3m_0$ 超过允许增量，再依次定 $C_5,C_4$，避免以尚未证明的停止时刻确定精度。由此**全程**至多 $O(dq)$ 次失败。
+
+$B_j,\tilde u,\widetilde R,\widetilde P,\mathcal Y_n$ 为公共二进网格上的数据。$a$ 共用同一个实分母 $f$，计算 $v$ 仅再除以二幂 $\sigma$，最后更新只多出共用的 $d+v^*B_jv$ 及 $d$。矩阵层数固定，每次点积增加的位数为 $O(\log X)$。所以一次秩一更新内部可保持精确有理数，在末步才对称舍入，范数比较及二幂选择可比较平方。公共分母不会随失败次数累乘。对真实标签定义共同比较向量，当前有准确前缀即保证算法使用的算子正是该步应得的算子，成功后下一标签也准确。这里的归纳不要求算法预读真标签。
+
+### 5.3　合并各项
+
+以下各行按一次 $O(q)$ 位标量运算计数。$m/(Tw)$ 可由固定 $C_0$ 选到充分小，最低允许高度时未用到 $q=o(N)$。
+
+| 环节 | 全程次数上界 |
+|---|---:|
+| 共同时间序列及后段几何项 | $O(N^2+Nq)$ |
+| 全部算术原子的格权登记 | $O(Xq^2)$ |
+| 固定节点、字典、相位矩阵及全部训练读数 | $O(N^2q)$ |
+| 全部局部拟合及外推 | $O(Nq^2)$ |
+| 固定稠密系统、多右端 | $O(N^3)$ |
+| 目标读数、校准和成功检验 | $O(XN^2)$ |
+| 全部失败检验及更新 | $O(N^3q)$ |
+| 可选的局部受损时间格还原 | $O(Nq^2)$ |
+
+时间序列部分逐根先算步进相位再连乘，累计幅度和误差放大为 $X^{O(1)}$。全部训练读数是 $O(q)$ 次矩阵向量乘，每次另有 $O(Nq)$ 次制窗与相位操作。每个目标共用一组 $O(q^2)$ 成本的插值权，所有节点结合需要 $O(Nq)$ 次，放入 $O(N^2)$ 的本次预算。插值先后相乘时，任意一段的部分积都受 $\prod_{j=1}^p(1+p/j)^2\le 2^{4p}$ 控制，故各次舍入误差不随 $q$ 多出一个阶乘。可选的纠错对 $O(N/s)$ 块各作 $O(s^3)$ 次，$s=Aq$，顺次释放时存储 $O(Nq+q^3)$ 位。恢复格和首段读取这份格的成本没有按后续训练次数再乘。
+
+$X\le Nq,\ q=O(N)$，表中各项共 $O(N^3q)$。保存常数个 $O(N^2)$ 元素的矩阵、$O(Nq)$ 项训练表和 $O(X)$ 项标签及幂次记录，合计 $O(N^2q)$ 位。普通整数乘除时为 $O(N^3q^3)$ 位操作，包含首段另用的 $O(N^{2.826})$。
+
+## 6　逐轮倍增精度的整数除法
+
+总量稿 (2) 的固定全精度倒数法可用。其余差 $r_j\le 2^{-2^j}+4\varepsilon$ 从 $j=1$ 起归纳，有 $2^{-2^j}\le 1/4$，故平方再加 $\varepsilon$ 仍在下一步上界内。下面给出 (A) 少一个对数的证明。唯一的快速算术输入仍为总量稿所引的 Harvey–van der Hoeven 整数乘法，$b$ 位乘法用 $O(b\log(2b))$ 位操作。
+
+取整数 $0\le x&lt;2^b,\ 0&lt;D&lt;2^b$，$\kappa$ 为除数 $D$ 的位数，$a=D2^{-\kappa}\in[1/2,1)$。在第 $m$ 阶保持
+$$
+                   |1-az|\le 2^{-m-2}.
+$$
+初始 $m=2$，令 $a_0=2^{-6}\lfloor2^6a\rfloor$，$z=2^{-6}\lfloor2^6/a_0\rfloor$。用固定小表即可，误差不超过 $3/64&lt;1/16$。下一阶 $m&#x27;=\min(2m,b+3)$。把 $a$ 截为 $m&#x27;+8$ 位小数 $a&#x27;$，精确算 $z(2-a&#x27;z)$，再舍入至 $m&#x27;+8$ 位小数 $z&#x27;$。由 $|z|\le3$，
+$$
+ |1-az&#x27;|\le |1-az|^2+10\cdot 2^{-m&#x27;-8}
+       \le \left(\frac1{16}+\frac{10}{256}\right)2^{-m&#x27;}
+       &lt; 2^{-m&#x27;-2} .
+$$
+终止时 $m=b+3$，$xz2^{-\kappa}$ 与 $x/D$ 相差小于 $1/32$。向下取整后用精确回乘比较修正至多 1，精确商和余数均得。符号及向最近网格舍入只需再比较余数。定点除法可先把待移位数计入 $b$，复除法先乘共轭，增加固定倍数即可。
+
+第 $m&#x27;$ 阶只用固定次 $O(m&#x27;)$ 位乘法，因各阶段长度按二倍递增，总代价是 $O(b\log(2b))$。即使每轮先从头读完 $b$ 位除数再取前缀，总读入也只要这个量级。调用时可将短标量补到统一 $b=\Theta(q)$，每轮的额外标量寻址至多花 $O(q)$ 位操作，乘法内部用连续工作带。临时位存储即使按时间上界 $O(q\log(2q))$ 估算也被 $O(N^2q)$ 吸收。将表中标量成本换为 $O(q\log(2q))$ 即为 (A)。
+
+**最低高度的换算。** $T=\Theta(\sqrt{X/L})$ 时 $N,q=\Theta(\sqrt{XL})$。式 (1)、(2)、(A) 的时间依次为
+$$
+ O(X^3L^3),\qquad O(X^{5/2}L^{9/2}),\qquad O(X^{5/2}L^{7/2}),
+$$
+共同存储 $O((XL)^{3/2})$，表输入 $O(XL)$ 位。别的高度仍按含 $N,q$ 的原式。
+
+**全部有序表示数。** 若还需统计素数对，置 $r=\lceil\lg(2X+1)\rceil$，按顺序写入位段制成整数 $Z=\sum_{m=2}^{2X}b_m2^{rm}$，其中 $b_m$ 是准确二元标签。$Z^2$ 的每个 $r$ 位段就是一个有序卷积系数，至多 $2X-1$，不存在进位。对所有不超过 $2X$ 的中心，这给出完整表示数。避免反复扩长整数作加法，连续写入、一次平方、连续读出，快速时 $O(XL^2)$ 位操作，普通时 $O(X^2L^2)$ 位操作，均被前述时间及存储吸收。对超过 $2X$ 的中心只计两个加数都在已译范围内的对。这个计数本身没有推出正性。</p>
+<h2>Limitations</h2><p class="plain">内部独立理论复核，未运行大规模受损根表。最低高度的次数依最低高度参数，全部素数对的有序卷积计数不推出正性。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">goldbach · spectral-reconstruction · zeta-zeroes</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://annals.math.princeton.edu/2021/193-2/p04" class="">https://annals.math.princeton.edu/2021/193-2/p04 ↗</a><a href="https://dlmf.nist.gov/5.11" class="">https://dlmf.nist.gov/5.11 ↗</a><a href="https://doi.org/10.1007/BF02165411" class="">https://doi.org/10.1007/BF02165411 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-decoder-audit-and-local-time-outlier-tolerance/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-batch-spectrum-decoding-and-shared-calibration/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoding-bit-complexity/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-end-to-end-spectrum-decoding-bit-complexity/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-decoder-audit-and-direct-scores/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-matrix-balancing-finite-endpoint-and-cost-certificate/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-shared-moment-grid-decoder-complexity-refinement/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T10:36:58Z">2026-12-28T10:36:58Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f28d53cdb34a50530648eddbea122759f00bbc242f0249570c065d734976f687</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
