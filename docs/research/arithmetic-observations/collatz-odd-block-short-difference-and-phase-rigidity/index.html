@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odd Block Phases and Short-Difference Denominator Rigidity · Esythium</title>
+<meta name="description" content="Current 短差异区间内，任意奇素数块数 t 的外相位分母全部取回，q≤(t+1)/4 且 Q1≥U/B&gt;1；任意奇 t 有统一分母下界，两处错位则全分母恢复。另复核之前的双变量插值、奇次矩修订与完整高度证书。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-short-difference-and-phase-rigidity/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Odd Block Phases and Short-Difference Denominator Rigidity</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-28T08:35:50Z">2026-12-28T08:35:50Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">短差异区间内，任意奇素数块数 t 的外相位分母全部取回，q≤(t+1)/4 且 Q1≥U/B&gt;1；任意奇 t 有统一分母下界，两处错位则全分母恢复。另复核之前的双变量插值、奇次矩修订与完整高度证书。</p>
+<h2>Assumptions</h2><p class="plain">正有理日字，t≥3 奇数，长M同重各块不全相同，允许重复块及非本原；变化区间 2L−3&lt;M。局部错位和素数块数条件各自采用。</p>
+<h2>Basis and argument</h2><p class="plain"># 奇块分相、首个变化列与完全失察
+
+本文先给新的限定性结果，再复核 三块稿 §§15–16 与奇次矩复核稿 中的删项和全长度 52.6% 证书。下文 $\lg=\log_2,\ \alpha=\lg3$。所有结论都针对真实二元日字的共同分母和一阶读数。
+
+## 1　短差异区间内的奇数分块
+
+取 $t\ge3$ 个长 $M$ 同重 $w&gt;0$ 的块，$t$ 奇，$U=2^M&gt;V=3^w$。要求块不全相同，允许重复块，允许日字有真周期。所有不全相同的行都落在一个线性区间，取首次至末次的最小区间，长度为 $L$，每块在区间内的重量为 $v$。设
+$$
+             2L-3&lt;M,\qquad
+             B=(2^{L-v}-1)(3^v-2^v),\qquad \rho=U/V\bmod q.
+$$
+记 $H_j$ 为第 $j$ 块在**首个不全相同的行**的日符号，$H(Y)=\sum_{j&lt;t}H_jY^j$。下标按块号模 $t$ 循环。$Q$ 为每日最简分母，$Q_1$ 为总和与全体单标签分母的最小公倍数，$q=Q/Q_1$。
+
+主要结论如下。
+
+1. **任意奇素数块数 $t$，一致有**
+$$
+            \boxed{q\mid U-V,\qquad q\le(t+1)/4,\qquad
+                              Q_1\ge U/B&gt;1.}                            \tag{1}
+$$
+从而全部不平凡块相位的分母都被取回。特别是 $3\le t\le17$ 的奇素数有 $Q_1=Q$。没有对块数相对于 $M$ 的增长作限制。
+2. 对任意奇 $t$，若有一步块移使 $H$ 与移位后恰在两处不同，则 $Q_1=Q$，亦有 $Q_1\ge U/B&gt;1$。例如 $H$ 的 1 沿某个与 $t$ 互素的步长占据任意非空真连续段即可，不要求这段的长度与 $t$ 互素。还有一般的模秩必要条件，见 §3。
+3. 令 $D$ 为各步移位之后的最小**正**错位数。对所有奇 $t$，
+$$
+             \boxed{Q_1\ge \frac{2U}{D^2 B}\ge\frac{9U}{2t^2 B}.}       \tag{2}
+$$
+若完全失察，则必有 $D^2\ge 2U/B$，从而
+$$
+                 \lg t\ge \tfrac12(1-\alpha/2)M-O(1).
+$$
+结论适用于区间外任意共同日字，允许大量共同奇位。与公共空白稿的条件不同，那里全部奇位集中时有更强的块数代价。本稿不将 (2) 当成那个特殊情形的改进。
+
+先说明 $B&lt;U$。$1\le v&lt;L$，$B&lt;(2/3)3^L$，$L\le(M+2)/2$，于是 $M\ge5$ 时 $B&lt;2\cdot3^{M/2}&lt;2^M$。$M=2,3$ 时 $L=2,B=1$，$M=4$ 时 $B\le5$。这里首次和末次不全相同不能是同一行，因为各块等重。
+
+## 2　短区间使两份块投影可以逐系数配对
+
+令 $s_i(j)$ 为第 $j$ 块的第 $i$ 位，$c_i(j)=3^{\sum_{l&lt;i}s_l(j)}$，按块号作多项式 $s_i(Y), c_i(Y)$。可将原来的公共后缀移到全圈开头再重切，使差异区间居于每块末端。块的对应关系及重量都不变，记 $p=M-L$。这次旋转保留 $Q,Q_1$，所有块从第 0 位至第 $p-1$ 位相同。
+
+设 $\gamma^t=1$，$\eta=(\rho\gamma)^{-1}$。取值可在任一模 $q$ 的交换代数中进行，或在模 $q$ 的约数上进行。由块内多项式稿 §1 的分相恒等式，亦可直接由全部单标签的移位同余得到
+$$
+      \left(\sum_{i&lt;M}s_i(\gamma) X^i\right)
+      \left(\sum_{i&lt;M}c_i(\eta)(2X)^{-i}\right)=0\pmod{X^M-\gamma}.
+$$
+确实 $Q y_{jM+i}\equiv Qy_0\,\rho^{-j}2^{-i}c_i(j)\bmod q$，$Qy_0$ 是单位。整圈标签多项式乘以日权的反向多项式再代入 $X^M=\gamma$ 即得。若 $q=1$，以下模整除结论直接视为成立。
+
+对任意步长 $a$，分别把两括号乘 $1-\gamma^a,\ 1-\eta^a$。令 $T(Y)=(1-Y^a)H(Y)\bmod(Y^t-1)$。乘后，常值列消失，两括号的日下标各在 $[p,M-1]$ 和 $[p+1,M-1]$ 中，故乘积幂次宽度至多 $2L-3&lt;M$。所以是普通 Laurent 多项式的零乘积。两括号在日下标 $p,p+1$ 处的系数分别为
+$$
+               T(\gamma),\qquad \text{单位}\cdot T(\eta).
+$$
+第二式因为累计权在第一个变化日后乘了 $1+2H_j$。若 $\gamma,\eta$ 本身均使常值列消失，也可不乘差分因子，直接得到 $H(\gamma)$ 和单位乘 $H(\eta)$。
+
+用到如下初等事实。在域的多项式环按某一不可约式的幂取商，或在 $\mathbb Z/\ell^\nu$ 中，两个普通多项式的乘积为零，则任意两项系数的乘积均为零。因为分别取最小赋值，若其和低于模幂，去掉这两份赋值后在剩余域上便有两个非零多项式之积为零。Laurent 多项式先平移即可。在若干这类环的直积上结论逐分量成立。**对一般复合模数上的重根代数并不直接使用此断言。**
+
+## 3　模素数的秩限制和两处错位
+
+设素数 $\ell\mid q$。在 $\mathbb F_\ell[Y]/(Y^t-1)$ 中取 $\gamma=Y$。按不可约因子的完整幂分解后是 §2 所述的直积，即使 $\ell\mid t$ 也适用。于是
+$$
+                  T(Y) T(\rho^{-1}Y^{-1})=0 .                        \tag{3}
+$$
+若用 $T$ 的全部循环平移作列，组成矩阵 $C_T$，则
+$$
+                     \operatorname{rank}_{\mathbb F_\ell} C_T
+                                     \le\lfloor t/2\rfloor .          \tag{4}
+$$
+因为两个乘法算子的乘积为零，且 $Y\mapsto\rho^{-1}Y^{-1}$ 是自同构，故两者秩相同。对每个步长 $a$ 都要满足此式。若 $\ell\mid t$ 且欲保留 $H$ 本身，在非约化环中不能直接把 $Y$ 处的常值列和当零；(3) 的差分因子已经消除了这一问题。
+
+若仅两处错位，则 $T$ 只有两项，系数分别是 $1,-1$。式 (3) 的常数系数为 $\rho^{-i}+\rho^{-j}$，其中 $i,j$ 为两处位置。$\rho^t=1$，$t$ 奇且 $\ell\ne2$，故不可能为零。于是 $q=1$。式 (4) 也给出实际筛法，任一步的循环秩若对所有可能素数均大于 $t/2$，就已完整恢复分母。
+
+## 4　素数块数自动保留全部外相位
+
+本节 $t$ 为奇素数。若 $\ell=t$ 整除 $q$，模 $t$ 下 $\rho^t=1$ 给 $\rho=1$。在域 $\mathbb F_t$ 中取 $\gamma=\eta=1$，常值列本身消失，$H(1)$ 在 $1,\ldots,t-1$ 中，故 §2 的普通零乘积不可能。因而 $(q,t)=1$。
+
+设 $\ell\mid q$，用 (4) 取 $a=1$。在 $\overline{\mathbb F}_\ell$ 上 $Y^t-1$ 可分，故 $H$ 在非平凡 $t$ 次根中至少有 $(t-1)/2$ 个零点。令
+$$
+              N_H=\prod_{\zeta^t=1,\ \zeta\ne1}H(\zeta)
+$$
+为复数域上的积。它等于在 $\mathbb Z[Y]/\Phi_t$ 上乘 $H$ 的整行列式，且非零，否则由 $\deg H\le t-1$ 和素数阶分圆多项式不可约知 $H$ 常值。此矩阵在模 $\ell$ 下秩亏至少 $(t-1)/2$，故 $\ell^{(t-1)/2}\mid N_H$。写 $k=H(1)$。由 Parseval 和几何平均不超过均方根，
+$$
+       \ell\le |N_H|^{2/(t-1)}
+           \le \frac{tk-k^2}{t-1}\le \frac{t+1}{4}&lt;t .
+$$
+所以 $\rho\bmod\ell$ 的阶不可能是 $t$，只能是 1。又 $\ell\nmid t$，$\rho^t=1\bmod q$，在每个 $\ell^\nu\parallel q$ 下 $1+\rho+\cdots+\rho^{t-1}\equiv t\bmod\ell$ 为单位，故 $\rho=1\bmod q$，即 $q\mid U-V$。
+
+为控制整个 $q$，对每个 $\ell^\nu\parallel q$ 在
+$$
+              R_\ell=(\mathbb Z/\ell^\nu)[Y]/\Phi_t(Y)
+$$
+取 $\gamma=Y,\eta=Y^{-1}$，两处常值和本身为零。此环是有限局部主理想环的直积。简证如下：模 $\ell$ 下 $\Phi_t$ 无重因子，局部化在任一极大理想 $(\ell,f)$ 后，将 $\Phi_t\bmod\ell=f g$ 的两个因子任意提升，$g$ 是局部单位，$f g\in(\ell)$，故极大理想由 $\ell$ 生成。有限环可按其极大理想的足够高次幂作中国剩余分解。此处还可直接取 $\nu$ 次幂，因为不同极大理想之交为 $(\ell)$，且 $(\ell)^\nu=0$。因此 §2 的最小赋值证明适用，$H(Y)H(Y^{-1})=0$ 于此环。合并所有素幂，按 $Y^t=1$ 取次数小于 $t$ 的循环代表后，该代表必为常数乘 $\Phi_t$ 模 $q$，于是
+$$
+           q\mid k-\sum_{j&lt;t}H_jH_{j+a}
+             =\tfrac12\#\{j:H_j\ne H_{j+a}\}\qquad(1\le a&lt;t).
+$$
+右端全为正，因为 $t$ 为素数且 $H$ 不常值。按 $a$ 求平均得 $q\le k(t-k)/(t-1)\le(t+1)/4$。若 $t\le17$ 则 $q&lt;5$，故 $q=1$。
+
+## 5　把模关系变成真实日分母的下界
+
+先记一个一般的整数过零判据。设 $W(Y)=\sum_{j&lt;t} W_jY^j$ 为整列，满足
+$$
+                   W(1)=0,\qquad W(\rho)=0\bmod q .
+$$
+设 $Y_j=y_{jM}$ 为旋转后块首真值，$F_j$ 为整块截距，$F&#x27;_j$ 为长度 $L$ 的变化区间截距。则
+$$
+        UY_{j+1}=VY_j+F_j,\qquad F_j=C+2^pF&#x27;_j
+$$
+其中 $C$ 为常数。区间截距的极差至多 $B$，因为同重 $v$ 的最小、最大截距分别为 $3^v-2^v$ 和 $2^{L-v}(3^v-2^v)$。
+
+定义
+$$
+             z_j=2^{-p}Q_1\sum_i W_iY_{j-i}.
+$$
+它是整数。先用 $QY_{j-i}\equiv QY_j\rho^i\bmod q$ 证明不乘 $2^{-p}$ 时为整数，再由前 $p$ 枚日字相同知所有 $Y_j-Y_l$ 在 2 进处被 $2^p$ 整除。后一点由迭代 $p$ 步后差值为原差乘 $3^{w-v}/2^p$ 且两端分母均奇得到。由 $W(1)=0$ 得所称整性及 $\sum z_j=0$。并且
+$$
+        U z_{j+1}=V z_j+Q_1 \sum_i W_i F&#x27;_{j-i}.
+$$
+若 $z$ 不恒零，则必有一步 $z_j\le0&lt;z_{j+1}$。在该步有
+$$
+       U\le Q_1\sum_i W_iF&#x27;_{j-i}\le Q_1 B\,\|W\|_1/2.                 \tag{5}
+$$
+$z$ 不恒零等价于 $W$ 与 $F&#x27;(Y)=\sum F&#x27;_jY^j$ 在某个复 $t$ 次根处同时非零，因为截距卷积与 $z$ 由上述可逆递推联系。
+
+若 $\rho=1\bmod q$，取 $W=1-Y$ 即可。$F&#x27;$ 非常值，由首个变化行的符号恰是对应 $F&#x27;_j$ 的奇偶性可见。故 $Q_1\ge U/B$。这完成 (1) 及两处错位情形的证明。更一般地，若 $d$ 是 $\rho$ 模 $q$ 的阶（$q=1$ 时取 1），则可取 $W=1-Y^d$ 按 $Y^t=1$ 约化。因此
+$$
+       Q_1&lt;U/B\quad\Longrightarrow\quad
+           \text{按块号移 }d\text{ 步后所有块不变}.                    \tag{6}
+$$
+这里还用到同长同重的截距编码单射，首次不同的位置给出截距差的精确 2 进赋值。式 (6) 本身无须奇数块数，也无须 $2L-3&lt;M$；只用等重与差异区间。对于块号上无真周期的表，$Q_1&lt;U/B$ 迫使模 $q$ 的阶为全长 $t$。
+
+## 6　奇数块数允许将同一首列平方
+
+取取得 $D$ 的一步 $a$，仍用 §2 的 $T=(1-Y^a)H$，则 $\|T\|_1=D$。在 $\mathbb Z/q$ 上取
+$$
+              b=(t-1)/2,\qquad \gamma=\rho^b,\qquad
+                      \eta=(\rho\gamma)^{-1}=\gamma .
+$$
+此时直接是普通整数模数上的零乘积，可逐素幂用 §2 的最小赋值证明，得到 $T(\rho^b)^2=0\bmod q$。故取
+$$
+                W(Y)=T(Y^b)^2\bmod(Y^t-1)
+$$
+满足 §5 的两个同余条件，并且 $\|W\|_1\le D^2$。关键是
+$$
+       W(Y)\equiv T(Y^{-1})\pmod {2,Y^t-1},\qquad
+       F&#x27;(Y)\equiv H(Y)\pmod 2 .
+$$
+前式来自平方在特征 2 下的可加性和 $2b\equiv-1\bmod t$。
+
+因为 $T\bmod2$ 非零，$t$ 奇使 $Y^t-1$ 在特征 2 下无重根。可取 $\lambda\in\overline{\mathbb F}_2$ 满足 $\lambda^t=1$、$T(\lambda)\ne0$。设其阶为 $d&gt;1$。则 $H(\lambda)\ne0$，且 $W(\lambda^{-1})\ne0$。因此两个整多项式 $F&#x27;,W$ 均不被 $\Phi_d$ 整除：各自的模 2 非零值已经排除整除，因为 $\lambda,\lambda^{-1}$ 都是模 2 本原 $d$ 次根。回到特征零，两者在每个本原 $d$ 次根上同时非零。这里不需要 $\lambda$ 与 $\lambda^{-1}$ 在同一个特征 2 共轭类内。应用 (5) 即得 (2) 首式。
+
+最后设 $H$ 的最小块周期为 $r\mid t$，一个周期内重 $k$。对非平凡的 $r-1$ 个移位，平均错位数为 $(t/r)\,2k(r-k)/(r-1)$，至多 $t(r+1)/(2r)\le2t/3$，因为 $r\ge3$ 为奇数。故 $D\le2t/3$，完成 (2)。最后的增长下界由 $B&lt;(2/3)3^L,\ L\le(M+2)/2$ 直接得到。
+
+## 7　对三块稿 §§15–16 的独立复核
+
+这两节使用 §5 的一般日字记号，$n=tM,\ g=(n,K),\ h=n/g,\ a=K/g$，不继承前六节的同重或短区间条件。
+
+**§15 双变量插值通过。** 节点数为 $\sum_{j=1}^b2j=b(b+1)$，恰好等于双次数不超过 $(b-1,b)$ 的空间维数。固定第二坐标的指数为 1 或 2，第一坐标分别取 $2,4,\ldots,2b$ 与 $1,3,\ldots,2b-1$，各有 $b$ 点，足以整列消失。除去两行因子后，代 $X=Y&#x27;,Y=9X&#x27;$，双次数变为 $(b-2,b-1)$，指标和上界减 2，奇偶性不变。$b=1$ 时两行消失已够。故求值映射是同构，按单项式转置确实得到总次数至多 $2b+1$、每项含两变量的奇插值式。
+
+对于 $Z=D$，已有 $t\mid K$，所以 $M/h=g/t$ 为整数。$Y$ 所取指数等于 $H_{i+(j+g/t)h}-(j+g/t)a$，与 $X$ 落在同一类，最小值完全相同。每个 $j$ 次日上升 0 或 1，故每类最小值也只变 0 或 1。若不变，取 1 者的权次日升一位，今天不得取最高位；若升 1，取 0 者的权今天不得取最低位。后一情形先把取 0 者的权除以 3，再交换两变量。错位时 $(A,-B)$ 的共同符号在 $(0,1)$ 情形为正，在 $(1,0)$ 情形为负。同位时至少一坐标为零。故只用两个差列就能插值，归一因子仅依赖剩余类，频率的乘积计数合法。$G=0$ 的支路用原单变量插值，两支均允许取该节的 $d$。
+
+**§16 非平凡相位通过。** 反设 $\lg q_{\rm out}&gt;1000T$ 蕴含 $\lg q&gt;1000T$，到 (7) 前无额外的 $k$ 限制。若 $t\nmid K$，实比例 $3^{K/t}/2^M$ 无理，迫使整个 $G$ 为零。否则用 (7) 减去模关系后消去 $2^{-\deg F} f_i$，有 $q\mid(2^M-3^{K/t})L_i$，所以 $q_{\rm out}\mid L_i$。无需两个因子互素。此时 $|L_i|&lt;2^{4T}$，全部 $L_i$ 都为零。故确可只用 $Z=z$。
+
+设 $N=\lg g,\ \ell=\lg N,\ R=\lg(2k/h)$。原稿选取 $s$ 而非日字差的支撑是允许的，因为前者至少包含后者全部频率。对 $p\mid g$ 的平移 $n/p$，一枚频率 $\zeta$ 真正涉及这个变量等价于 $\zeta^h$ 的阶含完整素幂 $p^{v_p(g)}$。故单项式权重受 $\lg\varphi(r)$ 控制，所有 Fourier 项逐个受 $R$ 控制。选支撑上的高权频率时，缺权期望至多 $R(1+\ln(v+1))=o(N)$，$v$ 是素因子个数。所选网格有 $W=(1-o(1))N$，$s$ 的全阶差分非零。$F=(X&#x27;-X)/2=sX$ 非零时为正的单个 3 幂，可用全部正整数次矩。平移 Laurent 多项式到常数项非零后，常数项整除给
+$$
+ \alpha r_0(r_0+1)/2\le |I|,\qquad W\le (1+\sqrt{2v/\alpha})R.
+$$
+故 $R\ge(\sqrt{\alpha/2}-o(1))\sqrt{N\ell}$。这些步骤对全 $q$ 的适用条件是 $t\nmid K$，或另外已知 $G=0$。一般 $t\mid K$ 下本节强常数只给 $q_{\rm out}$。
+
+## 8　对奇次矩复核稿修订版和 52.6% 证书的核验
+
+**删小权项。** 原先按底素数小直接删项不能控制完整素幂的损失，底素数很小的幂也可能贡献很大。现行 §2 已在原稿修复，改为只删 $w_p&lt;\ell-2\lg\ell-1$。因 $\varphi(p^{v_p(g)})\ge p/2$，被删的底素数小于 $N/\ell^2$，每项代价小于 $\ell$，总损失至多 $N/\ell=o(N)$。因此 (B) 的总权和单项下界可同时使用。§3 的 $E_*^j=E_*$ 使二次式检错只收费一次，代入归一参数后 $8x^2+2x\ge1-o(1)$，正根 $1/4$ 无误。
+
+**反向截止。** 记 $j=L-v$。此处回到原稿的三个不同等重块，$c=2L-3-M$。每条长 $b+1$ 的后缀的零位数在 $0$ 至 $\min(b+1,j)$ 之间，所以两个后缀重量的差也受该数控制。以
+$$
+ R_-=c+2+\lfloor\lg\min(c+1,j)\rfloor
+$$
+回推，非零项上界 $b+1+\lg\min(b+1,j)$ 严格小于 $R_--d$，包括对数恰为整数的端点。空隙长度由正向 $R_+=2c+4$ 保障，未因缩短反向而改变。抵去 (E) 中的零位收益后，第二项预算中的一元最大值在 $j=8$ 取得。展开为 $2(1+\alpha)c+26-4\alpha$，较 $4\alpha(c+3)$ 至少小 $18\alpha-28&gt;0$。故小模数分支的系数为 $2-(10\beta-4)\alpha$；$\beta=0.526$ 时用 $\alpha&lt;1.585$ 确得严格大于 $0.0029$。
+
+**大模数分支。** 共同放宽到 $0.527M$ 时 $c\ge1$ 推出 $M\ge75$，再用两端等长给 $M=2m\ge76$，$l\le0.054m$。此时 $2l-3&lt;m$ 与 $l&lt;m-1$ 均足够，无中段变化支路的小模数界在 $m=38$ 已强于 $0.2m$，余量随后递增。两半重不同一支的系数 $2/\alpha-1-0.108\alpha$ 大于 $0.09$。两端内部重量不同的分支 $2-(2+\alpha)0.527&gt;0.1$。若需要四高度，按 $4000/M$ 缩放，端长上界 $108$，常数 1 变成 $B&#x27;=4000/M$。由 $2B&#x27;\le l$ 和 $B&#x27;\le a\le l-B&#x27;$ 得三变量四面体的四个顶点。其余三变量构成横截单纯形，顶点随着 $2000-l-2B&#x27;$ 仿射变化，故 16 点的检验确覆盖全域。
+
+本机重跑 fcabco-height.py，五组证书的剩余数全为 0。各组共 432 项，以权和 $1,\ldots,7$ 分类为
+
+|归一长度、顶点数、上界|1|2|3|4|5|6|7|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|400，12，79300|144|196|65|0|23|0|4|
+|400，8，78800|144|200|73|2|13|0|0|
+|4000，16，796000|144|200|67|0|21|0|0|
+|4000，16，792500|144|196|65|0|23|0|4|
+|4000，16，796000，端长 108|144|196|71|0|21|0|0|
+
+每一行的分组枚举对四个高度各选一个仿射项，所得权重在全部顶点同时有效。最后两行给 $2(1-792500/800000)=0.01875$ 与 $2(1-796000/800000)=0.01$。结合小模数支路，修订稿的全长度 (G) 通过。本稿新增的 §§1–6 不依赖这些有限证书。
+
+另在本机作了 2958 张短表的直接算术交叉检查。取 $t=3,5,7$ 时 $(M,L,v)=(2,2,1),(4,3,2)$，另取 $t=9$ 时 $(2,2,1)$。公共前缀全零，变化区间枚举定重串，保留首列非常值的表。由总截距及 $2^{tM}-3^{tv}$ 得到真值，逐日递推计算全部单标签的共同分母。检查了 (2)、两处错位的 $q=1$ 及适用时的 (1)。这组小例只检查算术衔接。
+
+### fcabco-height.py
+
+```python
+&quot;&quot;&quot;Local exact height checks for fc-abc-odd-check; no reliance on other programs.&quot;&quot;&quot;
+from itertools import product,combinations_with_replacement
+from collections import Counter
+
+assert 3**200&lt;2**317
+def assemble(M,pt):
+    B,l,a=pt;m=M//2
+    n=m-l-2*B
+    assert n&gt;0 and n%2==0
+    for t,b,y0 in [(0,0,n),(0,0,0),(n//2,n//2,0),(n//2,0,0)]:
+        r=t+l;u=b+a;v=2*u+y0+B
+        k=200*(m+l+B)+117*v
+        row=[]
+        for j in (0,2,3,4):
+            x,z=(m-j*r,v-a-j*u) if j else (r,u)
+            values=[0,200*x,317*z]
+            row.append([k+values[i]-values[h] for i,h in ((1,0),(2,0),(1,2),(2,1),(0,1),(0,2))])
+        yield row
+def check(M,pts,bound,weightlimit=7):
+    V=[col for p in pts for col in assemble(M,p)]
+    rows=[list(zip(*group)) for group in zip(*V)]
+    for row in rows:
+        reduced=[x for x in row if not any(y!=x and min(a-b for a,b in zip(y,x))&gt;=0 for y in row)]
+        assert len(reduced) in [2,6]
+        row[:]=reduced
+    assert list(map(len,rows))==[2,6,6,6]
+    cover=list(product(*rows))
+    counts=Counter()
+    for size in range(1,weightlimit+1):
+        for w in combinations_with_replacement(range(4),size):
+            def needs(x):
+                for z in zip(*(x[j] for j in w)):
+                    if sum(z)&gt;size*bound:return True
+                return False
+            rest=list(filter(needs,cover))
+            counts[size]+=len(cover)-len(rest)
+            cover=rest
+        if not cover:break
+    print(M,len(V),bound,dict(counts),len(cover))
+    assert not cover
+if __name__==&#x27;__main__&#x27;:
+    check(400,[(0,0,0),(0,10,0),(0,10,10)],79300)
+    check(400,[(0,0,0),(0,10,5)],78800)
+    check(4000,[(0,0,0),(0,100,0),(0,100,100),(50,100,50)],796000)
+    check(4000,[(0,0,0),(0,100,0),(0,100,100),(50,100,50)],792500)
+    check(4000,[(0,0,0),(0,108,0),(0,108,108),(54,108,54)],796000)
+
+
+```</p>
+<h2>Limitations</h2><p class="plain">内部核验及新限定性命题，不排除任意奇块数的完全失察；2958 张小表只查算术衔接。五组高度证书见更新版程序。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cyclotomic-projections · denominator-bounds</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-weight-aab-all-length-denominator-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-weight-aab-all-length-denominator-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-bivariate-interpolation-and-outer-phase-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-block-bivariate-interpolation-and-outer-phase-loss/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-moment-audit-and-sharper-abc-range/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-odd-moment-audit-and-sharper-abc-range/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-all-length-525-and-odd-moments/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-all-length-525-and-odd-moments/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-all-length-525-range-audit/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-all-length-525-range-audit/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-and-odd-block-denominator-loss/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-three-distinct-blocks-and-odd-block-denominator-loss/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-28T08:35:50Z">2026-12-28T08:35:50Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>fdd2e1032356fd6d1d4d0c1985eefee4a13d7ad2c9df4f0568693bbd89cb1a43</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
