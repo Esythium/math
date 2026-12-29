@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collatz first-drop corrections and spacing of short returns · Esythium</title>
+<meta name="description" content="Current 正整数本原快捷圈的最低点仅给 m≤K^{p+o(1)} 即有随 p 变化的倒数和界。带峰 2^{K/10−o(K)}、修正量下极限至少 0.2 时，最低点至少 K^{1.671324−o(1)}。借外部 CP2，宽 O(K) 的任意区间至多来访 K^{0.328676+o(1)} 次。真首降弧奇输入互异、端差 d 非负…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-drop-correction-and-short-returns/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Collatz first-drop corrections and spacing of short returns</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:10:38Z">2026-12-29T18:10:38Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">正整数本原快捷圈的最低点仅给 m≤K^{p+o(1)} 即有随 p 变化的倒数和界。带峰 2^{K/10−o(K)}、修正量下极限至少 0.2 时，最低点至少 K^{1.671324−o(1)}。借外部 CP2，宽 O(K) 的任意区间至多来访 K^{0.328676+o(1)} 次。真首降弧奇输入互异、端差 d 非负且乘子 2^(−δ)&lt;1 时，d+xδ ln 2≤0.186313835 j+o(j)，j 为奇输入数。</p>
+<h2>Assumptions</h2><p class="plain">使用所列两路估计与十位整数证书、有限赋值子空间定理。CP2 表示对任意 ε&gt;0 存在 c(ε)&gt;0 使 ‖q log₂ 3‖≥c(ε)q^{−1−ε}。首降推论也可用给定的 x≤j^{2+o(1)} 取代 CP2。一般短返同斜率条件及峰条件分列。</p>
+<h2>Basis and argument</h2><p class="plain">从平方高度到任意本原圈，兼论短回返和窗数
+
+本文沿用真整数两路条件计数和十位证书。先说明只要高度有上界就能作的推论，再单列外部输入 CP2。这里的“所有本原圈”始终指对任意假设存在的 \(K\to\infty\) 的正整数本原圈序列一致成立，不是逐个有限 \(K\) 已验。
+
+1 只限制最小值的上端
+
+沿快捷映射 \(x\mapsto x/2\)（偶）、\(x\mapsto(3x+1)/2\)（奇）。\(K\) 为奇输入数，\(A\) 为总日数，\(M\) 为最高状态，\(m\) 为最低状态。记
+\[
+ \alpha=\lg3,\quad\gamma=\alpha-1,\quad\Delta=A-\alpha K,\quad
+ \mu=m\Delta/K,\quad Q=3721/3400,\quad \tau=153/100 .
+\]
+各状态互异，故 \(m\to\infty\)。否则无界子列重复某个最小值，确定性将迫使同一本原圈重复。此处 \(Q\) 只记能量指数。
+
+上端引理。 固定 \(1\le p\le2\)，假定 \(m\le K^{p+o(1)}\)。记
+\[
+ C_p=\frac{3\alpha}{4\tau}\left(Q-\frac{3}{4p}\right),\qquad
+ c_p=\frac{C_p}{3\ln2}.
+\]
+对任意单段 \(I\) 或 \(o(K/\lg K)\) 个不交的奇输入段之并，\(|I|\) 为所含奇输入数，\(H_I\) 为其中 \(x_i&gt;K^4\) 的个数。有
+\[
+         \sum_{i\in I}m/x_i\le C_p(|I|-H_I)+o(K).                \tag{1}
+\]
+同样适用于总段数为 \(o(K/\lg K)\) 的真整数弧，若总奇输入数至多 \(K\)，全部不低于 \(m\)，其中 \([m,4m)\) 内的每个整数重数均为 \(K^{o(1)}\) 且 \(m\to\infty\)。这里和下文均以奇输入计左侧。
+
+证明。 在两路计数 §§5–6 中取 \(s=4\lceil\lg(4m)/3\rceil\)，仍有 \(s\to\infty,\ s=O(\lg K)\)。短频率分离、四次矩和加权源数 \(2^{Qs+o(s)}\) 以 \(m\) 为自身尺度，直到选择异常源门槛均无须知道 \(K\)。取 \(\xi=3/(4p)\)。对任意固定小 \(\eta&gt;0\)，使
+\[
+                  \tau\sum_{j&lt;s}m/y_j&gt;(Q-\xi+\eta)s
+\]
+成立的真源有至多 \(2^{(\xi-\eta+o(1))s}\le K^{1-4p\eta/3+o(1)}\) 枚。这里对全部快捷日求和。起点重数及每窗长度仍只付 \(K^{o(1)}\)。其余完整窗从 \(y_0&lt;4m\) 起，窗末不低于 \(m\)，若含 \(k\) 个奇输入则 \(s\le\alpha k+2+O(s/m)\)，窗内状态至多 \((4m+1)(3/2)^s\le K^{2+8\gamma/3+o(1)}&lt;K^4\)。倒数望远镜仍给奇输入和等于全部日和的 \(3/4\) 加 \(O(1+s/m)\)。完整窗数 \(O(K/s)\)，这些误差合计 \(o(K)\)。尾部最多付每段 \(s\) 项。未覆盖且非尾部的奇输入逐项可付 \(1/4\)，因为 \(C_p\ge C_1&gt;0.2675&gt;1/4\)，超过 \(K^4\) 的项总和另为 \(o(K)\)。让 \(\eta\downarrow0\) 即得 (1)。
+
+由闭合乘积
+\[
+   0&lt;\Delta\ln2=\sum_{x_i\ {\rm 奇}}\ln(1+1/(3x_i))
+                      \le K/(3m)
+\]
+和峰前最后上坡，若 \(M\ge 2^{aK-o(K)}\)，\(0\le a\le\gamma\)，则
+\[
+                \limsup\mu\le c_p(1-a/\gamma).                   \tag{2}
+\]
+因为超过 \(K^4\) 后每个奇步最多把 \(x+1\) 乘 \(3/2\)，该段必付 \(aK/\gamma-o(K)\) 枚高奇输入。
+
+2 从修正量反推出必须有多大的最小值
+
+取 \(a=1/10\)，\(h=1/(10\gamma)\)。若 \(\liminf\mu\ge u\)，定义
+\[
+             p_*(u)=\frac{3/4}
+                {Q-4\tau(\ln2)u/(\alpha(1-h))} .                  \tag{3}
+\]
+当 \(1&lt;p_*(u)\le2\)，必有
+\[
+                     \liminf\frac{\lg m}{\lg K}\ge p_*(u) .
+\]
+否则取 \(1\le p&lt;p_*(u)\) 使无穷子列上 \(m\le K^p\)，在这条子列上 (2) 给出的上端严格小于 \(u\)。这里没有使用 CP2，也不需先假设 \(m\) 是多项式。 只使用十位证书与其所依赖的普通有限赋值子空间定理。本轮的改善来自保留两路和的条件余类，以及向下覆盖全部更小的 \(m\)。
+
+3 外部输入 CP2
+
+此处仅须下面一句，对每个固定 \(\epsilon&gt;0\)，存在 \(c(\epsilon)&gt;0\)，使所有 \(q\ge1\) 满足
+\[
+                     \|q\lg3\|\ge c(\epsilon)q^{-1-\epsilon}.   \tag{4}
+\]
+它不提供 \(q\|q\lg3\|\) 的固定正下界。参照 OpenAI 对实曲线周期的声明，第 13–28、53–58 行和 MIT 检验记录。在光滑曲线 \(z\ne0\) 上，对 \(s=2,3\) 沿 1 至 \(s\) 的线段积分 \(dz/z\) ，得到 \(\ln s\)。端点代数，曲线周期域对商封闭，故包含 \(\ln3/\ln2\)，它由素分解知无理。该声明给实无理曲线周期数的无理性指数 2，取 \(2+\epsilon\) 并吸收有限多个小分母得到 (4)。另见 Huang 对双素数的代入。本轮未在本机重编这些外部证明，也未形式化此处推论。
+
+4 不再预给最低点的增长型
+
+记 \(g=(A,K)\)，\(q=K/g\)。由 (4) 与闭合乘积有
+\[
+       c(\epsilon)gq^{-1-\epsilon}\le\Delta\le K/(3m\ln2),
+       \qquad m\ll_\epsilon q^{2+\epsilon}.                     \tag{5}
+\]
+故 \(m\le K^{2+o(1)}\)。由 (1) 取 \(p=2\) 得任意本原圈列的共同估计。下表均为上极限的向上舍入，峰条件是 \(M\ge2^{K/10-o(K)}\)。
+
+| 对同一圈序列的要求 | \(\limsup \mu\) 至多 |
+|---|---:|
+| 无峰条件 | 0.268794046 |
+| 有峰 | 0.222843401 |
+| 有峰，存在 \(t/A=j/K\in[1/3,2/3]\) 且 \(x_t-m=o(K)\) 的切口 | 0.199868078 |
+| 同上，比例为 \(1/2\) | 0.176892755 |
+
+从最低点出发，\(j\) 为日 \(t\) 以前的奇步数。后两行用十位证书 §2–3中相邻两段的精确乘积及 (1)。两切点都低于 \(K^4\)，含峰段的奇输入份额 \(\rho\ge h-o(1)\) 必满足 \(\rho\mu\le c_2(\rho-h)+o(1)\)。这给出表中两行。只用到 \(0\le(m/K)\lg(1+(x_t-m)/m)\le(x_t-m)/(K\ln2)\) 和 \(m\le K^{2+o(1)}\)，无须下端。对同一理由，该稿 §3 的非零 \(N=tK-Aj\) 的方向及比例 \(4.36084252750\ldots\)、§4 的 \(|N|m/K^2\) 上界（条件为 \(N&gt;0\) 或 \(N&lt;0\) 且 \(d=o(K)\)），以及 §5 的爬升限制，也都可去掉平方下端。若用 \(N=0\) 的端差下界，保留该稿的 \(d=O(K)\) 或先在 \(d/K\) 有界子列上论证。
+
+若 \(\omega=\liminf\lg g/\lg K\in[0,1/2]\)，(5) 还允许用 \(p=2(1-\omega)\) 重做 (1)–(2)。若 \(\omega&gt;1/2\)，\(m=o(K)\)，单由互异知 \(\sum_{\rm 奇}m/x_i\le 1+m\ln(1+K/m)=o(K)\)，即 \(\mu\to0\)。当 \(M\ge2^{K/10-o(K)}\) 且 \(u\) 如 (3)，有
+\[
+ \limsup\frac{\lg g}{\lg K}\le 1-p_*(u)/2 .
+\]
+这是由对每个子列有效的 (5) 直接与最低点下界比较所得。
+
+5 同一条真圈上，所有相近状态之间必须隔开多久
+
+固定 \(M\ge2^{K/10-o(K)}\) 和 \(\liminf\mu\ge u\)，令 \(p_*=p_*(u)&gt;1\) 如 (3)。给定 \(0\le\nu\le1\)，在任意位置取宽 \(D\le K^{\nu+o(1)}\) 的状态区间，比较两个不同来访日。沿任一圆周方向，其间若有 \(j\) 次奇输入、\(t\) 个快捷日，起终状态 \(x,y\)，则
+\[
+ c(\epsilon)j^{-1-\epsilon}\le |t-\alpha j|
+ \le \frac{j/3+D}{m\ln2}.                                      \tag{6}
+\]
+确实 \(D=o(m)\)，当 \(j=0\) 连一次除二也不可能，故 \(j&gt;0\)。左端由 (4)，右端由分段乘积和 \(|\ln x-\ln y|\le |x-y|/m\)。因此令 \(\sigma=\min(p_*/2,p_*-\nu)\)，必有
+\[
+             j\ge K^{\sigma-o(1)},\qquad
+ \#\{\text{该区间的来访日}\}\le 1+K^{1-\sigma+o(1)} .             \tag{7}
+\]
+将 \(j\ge D\) 和 \(j&lt;D\) 两种情形分别代入 (6)，再让固定的 \(\epsilon\) 趋零，便得第一式。对相邻来访弧求和得第二式。常数与所选区间位置无关。并未假设各次来访独立。
+
+| \(u\) | \(\lg m/\lg K\) 下界 | \(\lg g/\lg K\) 上界 | 宽 \(O(K)\) 来访数指数上界 | 同宽间隔指数下界 |
+|---:|---:|---:|---:|---:|
+| 0.200 | 1.671324 | 0.164338 | 0.328676 | 0.671324 |
+| 0.210 | 1.800881 | 0.099560 | 0.199119 | 0.800881 |
+| 0.215 | 1.873496 | 0.063252 | 0.126504 | 0.873496 |
+| 0.220 | 1.952212 | 0.023894 | 0.047788 | 0.952212 |
+| 0.222 | 1.985583 | 0.007209 | 0.014417 | 0.985583 |
+
+各列按下极限和上极限理解。特别是 \(u=0.2\) 时，宽至多 \(K^{0.8356}\) 的任一区间，两次来访至少相隔 \(K^{0.835662-o(1)}\) 个奇输入。又因为从全圈最低点出发，提前首降时有 \(0&lt;d&lt;j/3\)，式 (6) 对首降回返可直接用 \(j/3+D&lt;2j/3\)，即使没有固定小端差也成立。这样，若有提前首降，其奇重必须至少为 \(K^{p_*/2-o(1)}\)。最低点下界依赖十位计数。把它换成间隔下界用了 CP2。指数可用下述对数级数夹逼。
+计算时对 x=2,3 取 z=(x−1)/(x+1)，用 2∑_{i&lt;100}z^{2i+1}/(2i+1) 夹逼 ln x，余项不超过 2z^201/(201(1−z²))。
+
+即使先抽去 (4)，仍有一个可核对的限制。若有两段近返的参数 \((t_1,j_1),(t_2,j_2)\)，\(j_i\ge1,\ D_i=|x_i-y_i|\)，则
+\[
+        |t_1j_2-t_2j_1|\le
+        (2j_1j_2/3+D_1j_2+D_2j_1)/(m\ln2) .
+\]
+右端若小于 1，则两个时钟比例必须相同。取任一 \(\zeta&gt;0\)，所有 \(D_i,j_i\le K^{p_*/2-\zeta}\) 的这种回返只能共享一个既约比例。单独这个整数行列式论证没有排除那一个比例。
+
+6 对基本菜单的含义
+
+回到未知共同起点定理。正有理解，分母大于 1，给定固定 \(d\ge0\)，\(\alpha&lt;A/K\le2\)，不假设实际存在整数圈。令 \(B=K/3,\ U=B/(1-2^{-\Delta})\)。以下结论只需 (4)，不依赖十位证书。
+
+1. 固定附加位数，至多三窗。 任取固定 \(\Lambda&gt;28\)，令 \(\ell=\lceil\lg(\Lambda B)\rceil\)。对充分大 \(K\)，基本定理至多用三窗。若 \(q\to\infty\)，由 (4) 取 \(\epsilon=1/2\)，有 \(q^2\Delta\gg g\sqrt q\ge\sqrt K\)。故 \(z=2^{1/q}\) 时 \((1+z)^2+(U/B)(z-1)^2=4+o(1)\)，基本定理二阶条件成立。若 \(q\) 有界，\(\Delta\to\infty,\ U/B\to1\)，直接用一阶，\((1+z)+(U/B)(z-1)\le4+o(1)\)。第二个方向 \(z=1\) 始终只用一阶。按子列即得统一结论。所列另一研究记录中的三窗例在 \(\Lambda=28.01\) 的规则下确实需要三窗。这个单例不判断能否最终一律用两窗。
+2. 允许次对数附加位，至多两窗。 在每只钟上取 \(2^\ell\) 为严格越过两个一阶阈值的最小二幂，省掉不需要的方向。因 \(U/B\ll1+1/\Delta,\ 2^{1/q}-1\le1/q\)，有 \(2^\ell\ll_d K(1+1/(q\Delta))\)。由 (4) 对任意 \(\epsilon&gt;0\)，\(1/(q\Delta)\ll_\epsilon q^\epsilon/g\)。故 \(\ell=\lg K+o(\lg K)\)，至多两窗。若 \(\Delta\to0\)，则 \(q\to\infty,\ 2^\ell/U\ll_d\Delta+1/q\to0\)，所有单窗最终可行，故最小值恰为 2。
+
+以上 \(\ell\) 是基本位宽。实际每窗要另付 \(e_i=\lceil iA/K+b\rceil-t_i\)，它可能与 \(K\) 同阶。已知 \(q\Delta\) 有固定正下界的两窗定理、每只钟的直接阈值和两只钟的精确三窗反例都不需要 CP2。抽去 CP2 后，本稿 §§1–2 和 §5 最后一个行列式估计保留，§4 的数值表在另给 \(m\le K^{2+o(1)}\) 时保留。这里没有得到任一圈必须具有 \(\mu\) 正下界、指定峰或指定切口的结论。
+
+附录，两条与短回返和首降相关的推论，式号沿用前文。C₂ 表示上述 p=2 时的 C_p。
+2 无需 CP2，短回返比例相同可取到平方根尺度
+
+固定 \(L&gt;0\)。同一真本原圈中任取两段，奇输入数 \(1\le j_i\le L\sqrt m\)，快捷日数 \(t_i\)，端点 \(x_i,y_i\)，记
+\[
+ B_i=t_i-\alpha j_i+\lg(y_i/x_i).
+\]
+它是该段各奇输入的非负对数修正和。则一致有
+\[
+ 0\le mB_i\le c_2j_i+o(\sqrt m).
+\]
+若 \(j_i=o(\sqrt m)\)，逐项界足够。若 \(j_i\asymp\sqrt m\)，就在 (1) 中把规模参数取成 \(j_i\)，此时 \(m=j_i^{2+o(1)}\)。任意子列再取 \(j_i/\sqrt m\) 收敛的子列，故误差一致。两个非负数作差得
+\[
+ \left| t_1j_2-t_2j_1+j_2\lg(y_1/x_1)-j_1\lg(y_2/x_2)\right|
+ \le c_2 j_1j_2/m+o(1).
+\]
+因此对每个固定 \(L&lt;c_2^{-1/2}=1.928813\ldots\)，所有 \(j\le L\sqrt m,\ |x-y|=o(\sqrt m)\) 的回返都共用一个既约比例 \(t/j\)。这里小阶窗口须一致。若两段都满足 \(t-\alpha j\ge0,\ y\ge x\)，直接用 \(0\le t-\alpha j\le B_i\) 得同一结论，无需限制端差。更一般，比例不同则 \(j_1j_2/m\ge3.7203205\ldots-o(1)\)，仍假定两段均为 \(O(\sqrt m)\) 长并满足上述任一组端点条件。此处不要求峰、\(\mu\) 下界或 CP2，也没有排除那个共同的比例。
+
+再取 \(L&lt;(2c_2)^{-1/2}=1.3638769\ldots\)。以上任一种端点条件都给
+\[
+ j\,|t-\alpha j|\le c_2 L^2+o(1)&lt;1/2 .
+\]
+故约分后的 \(t/j=a/q\) 必是 \(\alpha\) 的连分数收敛子。确实 \(|\alpha-a/q|&lt;1/(2q^2)\)，而 \(a/q\) 的两种有限连分数展开给出分居其两侧的延伸区间。各自另一端为与前一收敛子 \(b/r\) 的中项 \((a+b)/(q+r)\)，距离 \(1/(q(q+r))&gt;1/(2q^2)\)，故 \(\alpha\) 落在其中一边。这里 \(q&gt;1\) 最终成立，因 \(t/j\to\alpha\) 无理。若 \(t-\alpha j&gt;0\)，只能取上侧收敛子。没有声称 \(j=q\)。
+
+3 首降字的归一截距及端差上界
+
+单取一段真整数轨道，从 \(x\) 起，历 \(t\) 日，含 \(j\to\infty\) 个互异奇输入 \(X_i\)，最后为 \(x+d\)。第 \(i\) 个奇输入日在 \(t_i\)，编号从 0 开始。设 \(P_i=3^i2^{-t_i}\ge1\) 对 \(i&lt;j\) 成立，记 \(\delta=t-\alpha j\)。齐次乘子首次低于一的真弧满足此前缀条件。固定 \(1\le p\le2\)，只要求 \(x\le j^{p+o(1)}\)，令 \(H\) 数 \(X_i&gt;j^4\)。则
+\[
+ \boxed{\quad
+  2^\delta(x+d)-x=\frac13\sum_{i&lt;j}P_i^{-1}
+       \le \frac{C_p}{3}(j-H)+o(j).\quad}                 \tag{A}
+\]
+无需预设 \(x\gg j\)，也无需先给峰。这是对真整数轨道所能实现的首降字的限制。
+
+证明。 取逐步增长的下墙
+\[
+ W_i=x+\tfrac13\sum_{r&lt;i}P_r^{-1}.
+\]
+直接仿射合成给 \(X_i=P_iW_i\ge W_i,\ W_j=2^\delta(x+d)\)。下墙每步增加至多 \(1/3\)。按奇输入等分为 \(\lceil(\lg j)^2\rceil\) 块，各块长度 \(n\asymp j/(\lg j)^2\)。块首下墙记作 \(w\)。若 \(w\ge\sqrt j\)，则 \(w\le x+j/3\le n^{p+o(1)}\)。以 \(n,w\) 代入 (1)，每块
+\[
+ \sum_{\rm 块}w/X_i\le C_p(n-\#\{X_i&gt;j^4\})+o(n),
+\]
+因为 \(n^4\le j^4\)。误差对所有这些块一致，否则取违规块序列即与 (1) 矛盾。其余块的常下墙总贡献至多 \(\sqrt j(1+\ln j)=o(j)\)，用到 \(X_i\) 互异。所有块恢复真实 \(W_i\) 的总误差至多 \((\max n)(1+\ln j)/3=o(j)\)。于是 \(\sum P_i^{-1}=\sum W_i/X_i\) 满足 (A)。
+
+给定 CP2 后。 若 \(\delta&gt;0,\ d\ge0\)，先用逐项界
+\[
+ x\delta\ln2\le 2^\delta(x+d)-x\le j/3 .
+\]
+CP2 给 \(\delta\gg_\epsilon j^{-1-\epsilon}\)，故 \(x\le j^{2+o(1)}\) 自动成立。此时
+\[
+ d+x\delta\ln2\le 2^\delta(x+d)-x
+ \le 0.186313835\,(j-H)+o(j).
+\]
+若峰至少 \(2^{j/10-o(j)}\)，同前文最后上坡的计数，右端可取 \(0.154463275\,j+o(j)\)。若另有 \(x\le j^{1+o(1)}\)，不借 CP2 即可取 \(C_1/3&lt;0.089196035\)。这些系数可由正文的有理对数界核算。对本原圈上长度不超过一周的弧，互异性自动成立。对任意形式字或可重复许多次的有理轨道，没有这一保证。</p>
+<h2>Limitations</h2><p class="plain">仅对假设存在的序列给出必要条件，未证明周期有限或有效截止。CP2 按外部声明代入，未在本机复核外部证明。没有证明指定的峰、切口或正下界会发生。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Diophantine approximation · first drop · primitive cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/2612.29229" class="">https://arxiv.org/pdf/2612.29229 ↗</a><a href="https://github.com/Esythium/math/blob/566ce39ea670bd36f4cb7785cccddba2da00521a/docs/research/arithmetic-observations/collatz-three-windows-sharp-for-all-pairs/record.json" class="">https://github.com/Esythium/math/blob/566ce39ea670bd36f4cb7785cccddba2da00521a/docs/research/arithmetic-observations/collatz-three-windows-sharp-for-all-pairs/record.json ↗</a><a href="https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/record.json" class="">https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/record.json ↗</a><a href="https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-window-certificates-with-independent-centres/record.json" class="">https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-window-certificates-with-independent-centres/record.json ↗</a><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean" class="">https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean ↗</a><a href="https://math.mit.edu/~drew/leopoldt/" class="">https://math.mit.edu/~drew/leopoldt/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:10:38Z">2026-12-29T18:10:38Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bd786cd4de6f57ed1f6cbfc07a02d8d03e4fd3045b4213f6538348e58ed626af</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

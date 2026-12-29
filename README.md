@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Collatz first&#45;drop corrections and spacing of short returns](https://esythium.github.io/math/research/arithmetic-observations/collatz-first-drop-correction-and-short-returns/) · Research draft · Current · v1 · Collatz &#183; Diophantine approximation &#183; first drop &#183; primitive cycles
 - [全时钟允许任取两处的三窗最小矛盾证书](https://esythium.github.io/math/research/arithmetic-observations/collatz-three-windows-sharp-for-all-pairs/) · Research draft · Current · v1 · Collatz &#183; Diophantine approximation &#183; minimal inconsistent subsystems &#183; odd parity words
 - [在整段正整数上用分离的奇偶窗口得到条件人数&#12289;单例与最小空交](https://esythium.github.io/math/research/arithmetic-observations/collatz-whole-interval-conditional-counts-and-minimal-windows/) · Research draft · Current · v1 · Collatz &#183; conditional counting &#183; integer witnesses &#183; minimal inconsistent subsystems &#183; sparse observations
 - [Collatz conditional probabilities&#44; reverse&#45;bit errors and a polynomial online predictor](https://esythium.github.io/math/research/arithmetic-observations/collatz-one-bit-posterior-and-polynomial-online-forecast/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Transition Windows and Intermediate Short&#45;Gap Cubic Sums](https://esythium.github.io/math/research/arithmetic-observations/goldbach-critical-line-intermediate-short-gap-cubic-sums/) · Research draft · Current · v1 · moments &#183; sign&#45;gap &#183; zeta&#45;function
 - [Conditional Spectral Reduction for Chen Sieve Limit 133&#47;500](https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-sieve-133-500-conditional-spectral-reduction/) · Research draft · Current · v1 · chen &#183; goldbach &#183; sieve
 - [Unrestricted Fractional Differences and True&#45;Orbit Visit Bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-fractional-differences-and-visit-bounds/) · Research draft · Current · v1 · collatz &#183; fractional&#45;moment &#183; visits
-- [Mixed&#45;Resolution Diagnostics for Six&#45;Word Difference Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-mixed-resolution-diagnostics/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; numerical
 
 <!-- research:end -->
 
