@@ -70,18 +70,18 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [真整数弧调和权下的高度越界与上穿频率](https://esythium.github.io/math/research/collatz/true-arc-reciprocal-crossings/) · Research draft · Current · v1 · Collatz &#183; 上穿 &#183; 倒数和 &#183; 四标签能量 &#183; 真整数弧 &#183; 高度越界
+- [极差带宽与近临界时钟的谷数限制](https://esythium.github.io/math/research/collatz/shifted-peak-range-and-valley-counts/) · Research draft · Current · v1 · Collatz &#183; 四次能量 &#183; 时钟 &#183; 极差 &#183; 谷数 &#183; 近临界
+- [低谷高度下的赋值秩碰撞与幂次分散](https://esythium.github.io/math/research/collatz/power-scattering-and-denominator-rank/) · Research draft · Current · v1 · 29次幂类 &#183; Collatz &#183; 低谷 &#183; 幂次分散 &#183; 素数删减 &#183; 赋值秩
+- [相位格费用与精确等和的临界带宽](https://esythium.github.io/math/research/collatz/phase-carry-cost-and-equal-sum-width/) · Research draft · Current · v1 · Collatz &#183; 临界带宽 &#183; 正整数圈 &#183; 相位格 &#183; 精确等和 &#183; 进位
+- [近临界圈的局部高度带与低点窗口分离](https://esythium.github.io/math/research/collatz/local-spacings-and-low-window-counts/) · Research draft · Current · v1 · Collatz &#183; 低点窗口 &#183; 局部高度带 &#183; 有理圈 &#183; 模板距离 &#183; 近临界
+- [闭圈标记联合秩与低点等差数列覆盖界](https://esythium.github.io/math/research/collatz/joint-rank-and-low-point-progressions/) · Research draft · Current · v1 · Collatz &#183; 低点覆盖 &#183; 正有理圈 &#183; 私有赋值 &#183; 等差数列 &#183; 联合秩
+- [本原圈近返分层与精确差四正有理圈](https://esythium.github.io/math/research/collatz/integer-near-returns-rational-cycles/) · Research draft · Current · v1 · Collatz &#183; 整数窗口 &#183; 有理周期 &#183; 正整数圈 &#183; 精确差四 &#183; 近返
 - [固定深度保护率与受保护真源的三进读数](https://esythium.github.io/math/research/collatz/protected-source-depth-and-low-odd-weight/) · Research draft · Current · v1 · Collatz &#183; 三进低位 &#183; 保护盆地 &#183; 源高度 &#183; 逆树 &#183; 首达
 - [保护门槛下的大盆地访客与尾常数变化](https://esythium.github.io/math/research/collatz/protected-basin-visitors-and-threshold-tails/) · Research draft · Current · v1 · Collatz &#183; 保护门槛 &#183; 同步性 &#183; 尾常数 &#183; 有限证书 &#183; 访客计数
 - [指定奇偶前缀后的算术筛与反例三分](https://esythium.github.io/math/research/collatz/prefix-sieve-attractor-trichotomy/) · Research draft · Current · v1 · Collatz &#183; 三分判据 &#183; 吸引域密度 &#183; 奇偶前缀 &#183; 总奇重 &#183; 算术筛
 - [固定有限枚源的首次全体相遇与完整合流树](https://esythium.github.io/math/research/collatz/finite-source-first-total-meeting/) · Research draft · Current · v1 · Collatz &#183; 合流树 &#183; 多源 &#183; 密度测度 &#183; 平方自由筛 &#183; 首次相遇
 - [汇合类的全实频率衰减与指定加法和](https://esythium.github.io/math/research/collatz/confluence-class-moving-spectra/) · Research draft · Current · v1 · Collatz &#183; 双钟 &#183; 指定加法和 &#183; 汇合类 &#183; 频率估计 &#183; 首达标签
-- [两枚粗糙起点的真相遇检验与多源识别](https://esythium.github.io/math/research/collatz/coarse-witness-first-meeting/) · Research draft · Current · v1 · Collatz &#183; 合流树 &#183; 多源 &#183; 粗糙数 &#183; 逃逸 &#183; 首次相遇
-- [平衡格读数分离到达一&#12289;周期与逃逸](https://esythium.github.io/math/research/collatz/balanced-ticks-attractor-trichotomy/) · Research draft · Current · v1 · Collatz &#183; 圈分类 &#183; 平衡格 &#183; 日期窗 &#183; 自然密度 &#183; 逃逸轨道
-- [真整数窗口与不精确前史的同余对&#12289;共同平移及断步下界](https://esythium.github.io/math/research/arithmetic-observations/collatz-exact-local-windows-and-inexact-history-pairs/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [Sparse Collatz preimages in individual residue classes&#44; including long binary prefixes](https://esythium.github.io/math/research/collatz/sparse-preimage-mixed-moduli/) · Research draft · Current · v1 · Collatz &#183; Fourier coefficients &#183; binary prefixes &#183; first hitting &#183; inverse tree &#183; uniform distribution
-- [Power sums and the heaviest label at off&#45;centre cuts of sparse Collatz fibres](https://esythium.github.io/math/research/collatz/power-sums-at-off-centre-cuts/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; maximum atom &#183; power sums &#183; sparse inverse trees
-- [Bounded path coupling and a Gumbel law for the largest local growth ratio before the first visit to 1](https://esythium.github.io/math/research/collatz/path-coupling-maximal-ratio/) · Research draft · Current · v1 · Collatz &#183; coupling &#183; extreme value &#183; first hitting &#183; inverse tree &#183; maximal segmental score
-- [谷标签换边与周期分母类数下界](https://esythium.github.io/math/research/collatz/valley-switching-denominator-bounds/) · Research draft · Current · v1 · Collatz &#183; 分母类数 &#183; 换边计数 &#183; 有限真弧 &#183; 本原圈 &#183; 谷标签
 
 <!-- research:end -->
 
