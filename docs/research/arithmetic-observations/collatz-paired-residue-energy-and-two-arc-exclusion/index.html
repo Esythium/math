@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collatz 轨道的两路条件计数、近底权与高峰两段限制 · Esythium</title>
+<meta name="description" content="Current 真整数奇输入弧上得到近底费用系数 0.558941505。对假设的本原正整数快捷圈，K 为奇输入数，A 为总日数，m 为最小值，μ=m(A−K log₂3)/K。若最小值为 K^{2+o(1)}，峰至少 2^{K/10}，则 limsup μ≤0.222843401。若另有一个内部切口的日数占比和奇输入占比相同且在 […">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Collatz 轨道的两路条件计数、近底权与高峰两段限制</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T16:22:53Z">2026-12-29T16:22:53Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">真整数奇输入弧上得到近底费用系数 0.558941505。对假设的本原正整数快捷圈，K 为奇输入数，A 为总日数，m 为最小值，μ=m(A−K log₂3)/K。若最小值为 K^{2+o(1)}，峰至少 2^{K/10}，则 limsup μ≤0.222843401。若另有一个内部切口的日数占比和奇输入占比相同且在 [1/3,2/3] 内，切口高度与 m 之差为 o(K)，则 limsup μ≤0.199868078。</p>
+<h2>Assumptions</h2><p class="plain">K 趋于无穷。一般弧的低区重数和段数要求见证明。采用有限赋值子空间定理及有限整数上包证书。</p>
+<h2>Basis and argument</h2><p class="plain">记 T 为正偶数减半、正奇数取 (3x+1)/2 的快捷映射，α=log₂3，γ=α−1，p=1/α。记 m=K^{2+o(1)}，I 是若干真轨道上 o(K/log K) 个不交的连续奇输入区间的并，总长至多 K，所有奇输入 x_i≥m，同一整数出现在 [m,4m) 内的重数一致为 K^{o(1)}。H_I 计数 x_i&gt;K⁴ 的输入。下面在四块整数源分离法中加入双路径的条件余数，得到
+∑_{i∈I} m/x_i ≤ C (|I|−H_I)+o(K)。
+取 τ=153/100，Q=3721/3400，C=(3α/4)(Q−3/8)/τ。
+2 两条路保留怎样的条件
+
+一条长 \(n\) 二进字，奇位为 1。记 \(J_t\) 为 \(t\) 前奇位数，起始高度 \(z=k+\phi\)，\(k\ge0\) 为整数，\(0\le\phi&lt;1\)。只许 \(z_t=z+J_t-tp\ge0\)（含终点）。允许任意末奇重。位权及总权为
+\[
+ a_{t,i}=2^{\tau 3^{-z_t}}(3^i/2)^{c_t},\quad
+ w=\prod_{t&lt;n} a_{t,\omega_t},\quad c_t\in\{0,1/4\}.
+\]
+倾斜 \(c_t\) 按统一时刻至多切换一次，先 0 后 \(1/4\)。对这一条路记
+\[
+ F_k(\omega)=3^{-k}\sum_{t&lt;n}\omega_t 2^t3^{-J_{t+1}} .
+\]
+它是奇分母有理数。在起始高度及末奇重固定时，与通常的仿射整数截距只差一个公共三幂因子。
+
+同一相位下给两条路起层 \(k,l\)，允许层不同。给精度 \(b&#x27;\) 和模 \(2^{b&#x27;}\) 余类 \(r\)，令
+\[
+ H_{k,l}(r)=\left(\sum_{v\equiv r\bmod 2^{b&#x27;}}
+      \left(\sum_{F_k(\omega)+F_l(\nu)=v}w(\omega)w(\nu)\right)^2\right)^{1/2}.
+\]
+内层按精确有理和计，外层才取模。若两路起层相同，\(\sum_r H_{k,k}(r)^2\) 就是加权四字等和。额外固定各路的末奇重、区间最小值等条件只会减少这个非负量。保留的 \(r\) 是两路之和的投影，不能将它拆成两个独立随机余数。
+
+令 \(d={\bf1}_{\phi&lt;p}\)，子相位为 \(\psi=\{\phi-p\}\)。首位 \(i,j\in\{0,1\}\) 给 \(k&#x27;=k+i-d,\ l&#x27;=l+j-d\)。有负层的分支删除。对两个后缀的和 \(v&#x27;\) 有
+\[
+ v=i3^{-k-1}+j3^{-l-1}+2\cdot 3^{-d}v&#x27;.                     \tag{1}
+\]
+取 \(D=\max(1,b&#x27;)\)。要保留 \(v\equiv r\bmod 2^D\)，必须有 \(i+j\equiv r\bmod 2\)。在此分支，后缀必须满足
+\[
+ v&#x27;\equiv t_{ij}(r)=3^d(r-i3^{-k-1}-j3^{-l-1})/2\bmod 2^{D-1}. \tag{2}
+\]
+若子精度 \(b&#x27;&#x27;\ge D-1\)，把后缀的各份 \(H&#x27;\) 按 (2) 取平方和再开方，记为 \(G_{ij}(r)\)。对固定 \(i,j\)，(1) 是单射，故这正是本分支去掉首位权后的二范数。对同一 \(r\) 取二范数三角不等式，得
+\[
+        U(r)=\sum_{i+j\equiv r\bmod 2}a_{0,i}(k+\phi)a_{0,j}(l+\phi)G_{ij}(r).
+                                                               \tag{3}
+\]
+这里的求和只取未删除分支。若 \(b&#x27;\ge1\)，有 \(H(r)\le U(r)\)。若 \(b&#x27;=0\)，有 \(H(0)\le\sqrt{U(0)^2+U(1)^2}\)，因新分开的两份余类不交。以上不等式在任意已固定的历史和目标余类下使用。保留信息时用精确分割，只有合并不同首位对时用了三角上界。
+
+3 有限状态与全部实相位
+
+取 \(b=M=10\)。用 \(\bar k=\min(k,M),\ \bar l=\min(l,M)\) 排成降序，保留
+\[
+          b&#x27;=\min(b,M-\max(\bar k,\bar l)).
+\]
+首位使最大层至多升 1，故 \(b&#x27;&#x27;\ge\max(0,b&#x27;-1)\)，符合 (2)。每对层有 \(2^{b&#x27;}\) 个坐标，总共 4083 个。层等于 \(M\) 的格代表全部更高层。枚举恰为 \(M\) 及严格大于 \(M\) 两种情况，后者的子层截断后仍等于 \(M\)。取各案最大值，位权用 \(M\) 上包。由于此时 \(b&#x27;=0\)，式 (2) 只需模 1，不需要知道高层真正的 \(3^{-k}\)。两层置换不影响和。得到一个非负向量上的保序、正齐次映射 \(A_{\phi,c}\)。终端全 1 向量上包空字，按日期从后向前迭代即得整个 \(H\) 的上包。
+
+相位在前进方向按 \(\phi\mapsto\{\phi-p\}\) 旋转。令
+\[
+       \delta=\{485p\},\qquad \xi=\{1539p\}.
+\]
+从 \([0,\delta)\) 到同一区间的首次回访仅有两种。
+\[
+      [0,\xi)\ \longrightarrow\ 1054\ {\rm 步},\qquad
+      [\xi,\delta)\ \longrightarrow\ 1539\ {\rm 步}.
+\]
+直接逐日验证。对 \(1\le j\le1539\)，只有 \(1539\) 满足 \(\{jp\}&lt;\delta\)，只有 \(1054\) 满足 \(\{jp\}&gt;1-\delta\)。还有 \(\xi=\delta+\{1054p\}-1\)。这些比较等价于比较 \(3^{\lfloor jp\rfloor}/2^j\) 的有理数。两个半开区间内，整段所有 \(d\) 相同，因日 \(t\) 的变点只可能在 \(\{tp\},\{(t+1)p\}\)。每个位置的相位随起始相位增加而增加，位权不增。故两种块各只须在左端作一次上包。任意起点的首个回访前余段长度一致有界，例如每 1054 步向右旋转 \(1-\{1054p\}\in(0,\delta)\)，至多绕一周即会进入。末余段亦然。
+
+写 \(B_{x,n,c}=A_{x,c}A_{\{x-p\},c}\cdots A_{\{x-(n-1)p\},c}\)，右端先作用。以下用整数上包检查对 \(c=0,1/4\) 各有一个非负向量 \(V_c\)，使
+\[
+ B_{x,n,c} V_c\le 2^{2Qn} V_c
+ \quad ((x,n)=(0,1054),(\xi,1539)).                         \tag{4}
+\]
+\(V_c\) 的支撑覆盖 \(B_{0,80,c}{\bf1}\) 的支撑。两个回访块起头的 80 步均可由此向量的常数倍上包，因最初 80 步内无相位分界落在 \((0,\delta)\)。所以零坐标不会造成从全 1 向量开始的遗漏。将最末完整回访块及左右余段收入常数，其余各块反复用 (4)，得到 \(H(r)\ll 2^{2Qn}\)。有一次倾斜切换时分为两段，使用各段从全 1 出发的界及正齐次性。最终得到四字能量 \(E^{1/4}\ll 2^{Qn}\)。常数与起层、相位及长度无关。
+
+4 整数上包
+
+采用 \(S=2^{88}\)，所有根号以整数平方根向上取整，单步二路的共同权重为
+\[
+ 2^{\tau 3^{-\phi}(3^{-k}+3^{-l})}\big(3^{i+j}/4\big)^c .
+\]
+两层各自的指数权以 \(S\) 定标上包。令 \(r=1/3\)，取 \(2\sum_{j&lt;25}r^{2j+1}/(2j+1)\) 加 \(2r^{51}/(51(1-r^2))\) 验得 \(\ln2&lt;0.69314718056\)。对 \(0\le x&lt;3\) 用 \(\exp(x)\le(1-2^{-42}x)^{-2^{42}}\)，起始取倒数后再做 42 次向上取整平方。\(3^{-\phi}\) 在所用相位是精确有理数。倾斜用四次根上包。每步将最大分量的位长重置到约 88 位，右移向上取整，记录抵消缩放的总指数 \(s\)。从全 1 做 80 步得到 \(V_c\) 的整数版本，正支撑均为 3077 项，不要把总体倍率带入 (4)。
+
+令 \(W\) 为回访块作用到 \(V_c\) 后缩放得到的向量。程序核对零坐标并求 \(R=\max_{V_j&gt;0}W_j/V_j\)。四次比较按 (c,n)=(0,1054),(0,1539),(1/4,1054),(1/4,1539) 排列，总移位分别为 2307,3367,2307,3367。以千分之一位向上取整，即找整数 u 使 R^{1000}≤2^u。由 (1000s+u)/(2000n) 得两种倾斜的上界皆按长度依次为 3721/3400 和 3367231/3078000。第二套整数实现改用连续开平方上包二进分数指数，并直接验 R^{1700}≤2^{3721n−1700s}。
+
+5 把四份副本的条件计数接回整数源
+
+取 \(4\le D=m^{o(1)}\)，令 \(n=\lceil\log_2(Dm)/3\rceil,\ s=4n,\ Y=2^{3n}\)。真实整数源 \(y_0\in[m,Dm]\)，快捷状态 \(y_j=T^j y_0\ge m\) 直到 \(s\) 日，含终点。设
+\[
+ R_j=\alpha J_j-j,\qquad z_j=(R_j-\min_{0\le i\le s}R_i)/\alpha.
+\]
+乘积式给 \(R_j\ge-\log_2 D-O(s/m)=-o(n)\)，并有 \(m/y_j\le3^{-z_j}+O(s/m)\)。以下证明
+\[
+ \sum_{\text{整数源}} 2^{\tau\sum_{j&lt;s}3^{-z_j}}\le 2^{Qs+o(s)}.       \tag{5}
+\]
+分成四个相邻的长 \(n\) 块。固定全局最低位置及该处奇重，每块 \([u,v)\) 的两端奇重、闭块内首个最低位置 \(\sigma\) 和该处奇重。类别总数 \(s^{O(1)}\)。只考察有真实源的类别。给每个块的各字按该类别确定的起始高度计权，暂不加倾斜。令
+\[
+ B(\omega)=\sum_{u\le j&lt;v}\omega_j2^{j-u}3^{J_v-J_{j+1}},
+ \qquad 0\le B\le n2^{n+R_v-R_\sigma}.
+\]
+全字满足 \(y_0\equiv-\sum_{\rm 块}2^u3^{-J_v}B\bmod 2^s\)，故一个全字至多一个源。四块候选可放大到笛卡尔积。这里仅放大非负和，未用概率独立性。
+
+短频率分离。 对固定小的 \(\varepsilon&gt;0\)，若 \(0&lt;|h|\le2^{(1-\varepsilon)n}\)，则对充分大 \(n\)，\(2^u3^{-J_v}h\bmod 2^s\) 不可能有绝对值至多 \(100Y\) 的代表。否则写为 \(2^u w\)，其中 \(w\ne0\)，因 \(s-u\ge n\)。令 \(P=3^{J_v}w\)，则 \(2^{s-u}\mid P-h\)，且 \(3^{J_v}=2^{v+R_v}\ge2^{n-o(n)}\)，故 \(|P/h|\to\infty\)。在实处、三进处用两坐标，在二进处用 \(P-h,h\)。六个线性形式绝对值之积不超过
+\[
+ |Ph|3^{-J_v}2^{u-s}\le100Y|h|2^{-s}\le100\,2^{-\varepsilon n}.
+\]
+整数向量高度至多 \(2^{O(n)}\)，每处形式固定且独立。由有限赋值子空间定理，Evertse 定理 11.1.2只能落在有限条有理直线上，与比值趋于无穷不相容。这个步骤不提供有效生效点。
+
+四次矩。 记 \(L=\lfloor2^s/(8Y)\rfloor\)，\(e(x)=\exp(2\pi i x)\)。Fejér 核 \(L^{-1}|\sum_{0\le j&lt;L}e(jx)|^2\) 在 \(\|x\|\le Y/2^s\) 时至少 \(L/4\)。将权和用核放大，再扩到各块笛卡尔积，展开取绝对值并用四次 Hölder。令 \(F(a)=\sum_\omega w_0(\omega)e(a2^u3^{-J_v}B(\omega)/2^s)\)，其中 \(3^{-J_v}\) 在指数中指模逆，\(w_0\) 为未倾斜的块权。所需上界为常数乘各块
+\[
+ \Big(L^{-1}\sum_{|a|&lt;L}|F(a)|^4\Big)^{1/4}
+\]
+的积。展开 \(F^2\) 后按整数标签和合并。总系数平方和即精确四字等和能量 \(E\)。分入 \(O(n)2^{R_v-R_\sigma+\varepsilon n}\) 个宽度至多 \(2^{(1-\varepsilon)n}\) 的箱。单箱不同标签和的相位间隔超过 \(1/L\)。展开均方，用几何和界 \(O(\min(L,\|x\|^{-1}))\)，按环形距离从近到远求和，并用 \(2ab\le a^2+b^2\)，得单箱的归一均方至多 \(O(1+\ln L)\) 乘该箱系数平方和。箱间用 Cauchy。故每块的代价至多
+\[
+          s^{O(1)} 2^{(R_v-R_\sigma+\varepsilon n)/4} E^{1/4}.
+\]
+先在本类别内将 \(B=3^{J_v-J_u+k} F_k\) 代入精确等和，\(k=\lfloor z_u\rfloor\) 是公共起层。再把 \(\sigma\) 以前权的 \(c\) 取 0，从 \(\sigma\) 开始取 \(1/4\)，每路恰多出 \(2^{(R_v-R_\sigma)/4}\)。完成共同缩放以后才放开末奇重、最低位置等条件。由 §§2–4 得 \(2^{(R_v-R_\sigma)/4}E^{1/4}\ll 2^{Qn}\)。四块相乘、类别求和，先固定 \(\varepsilon\) 令 \(n\to\infty\)，再令 \(\varepsilon\downarrow0\)，得 (5)。
+
+因此对任一固定小 \(\eta&gt;0\)，使
+\[
+            \tau\sum_{j&lt;s}m/y_j&gt;(Q-3/8+\eta)s                     \tag{6}
+\]
+成立的源至多 \(2^{(3/8-\eta+o(1))s}=K^{1-8\eta/3+o(1)}\) 个。这里用 \(s=(8/3+o(1))\log_2 K\)。任意 \(D\) 下的这个结论只数起点，不声称长轨道中每一窗都好。
+
+6 真实整数弧与周期
+
+回到 开头的设定 取 \(D=4\)。每个区间从第一枚未覆盖且小于 \(4m\) 的奇输入起，完整取 \(s\) 个快捷日，右端不计，要求终状态不晚于区间最后一个已知奇输入。若长度不足，付至多 \(s\) 枚尾项后停止本区间。相邻奇输入之间的偶状态都不低于后一奇输入。完整窗若有 \(k\) 个奇输入，则 \(s\le\alpha k+2+O(s/m)\)，故窗数 \(O(K/s)\)。尾项合计 \(o(K)\)。由 (6) 和低区重数条件，异常窗覆盖 \(o(K)\) 日。
+
+偶步的 \(m/y\) 增量为 \(m/y\)，奇步为 \(-m/(3y)+O(1/m)\)。望远镜相加得
+\[
+ \sum_{\rm 奇} m/y_j=\tfrac34\sum_{\rm 全}m/y_j+O(1+s/m).
+\]
+一个好窗的奇输入费用至多 \((3\alpha/4)(Q-3/8+\eta)k/\tau+O(1+s/m)\)。\(y_j+1\) 每步至多乘 \(3/2\)，故窗内所有状态不超过 \(K^{2+8\gamma/3+o(1)}&lt;K^4\)。未覆盖且非尾部者至少为 \(4m\)，逐项可付 \(1/4\)，其中超过 \(K^4\) 者合计 \(o(K)\)。先固定 \(\eta\) 取上极限，再让它趋零，得到
+\[
+ \boxed{\ \sum_{i\in I}m/x_i\le C(|I|-H_I)+o(K),\qquad
+ C=\frac{3\alpha}{4}\frac{Q-3/8}{\tau}=0.558941504723\ldots\ }.       \tag{7}
+\]
+也可把高门槛换成 \(K^{2+8\gamma/3+\epsilon_0}\)，其中 \(\epsilon_0&gt;0\) 固定。
+
+若有正整数本原快捷周期，奇输入数 \(K\)，总日数 \(A\)，最小值 \(m=K^{2+o(1)}\)，则所有状态互异。记 \(\Delta=A-\alpha K,\ \mu=m\Delta/K,\ c_*=C/(3\ln 2)\)。由闭合乘积式
+\[
+ 3m\Delta\ln2=3m\sum_{i\ {\rm 奇}}\ln(1+1/(3x_i))\le\sum_{i\ {\rm 奇}}m/x_i .
+\]
+若快捷峰至少 \(2^{aK}\)，从最后越过 \(K^4\) 到峰至少有 \(aK/\gamma-O(\log K)\) 个高奇输入。故
+\[
+ \mu\le c_*(1-a/\gamma)+o(1),\qquad
+ c_*=0.268794045670\ldots,\qquad
+ c_*(1-0.1/\gamma)=0.222843400058\ldots.                            \tag{8}
+\]
+
+7  同一切口上的方向限制
+
+设峰至少为 2^{K/10}，h=1/(10γ)。在离开最小值 t 日、遇 j 枚奇输入后切开，令 θ=j/K，d=x_t−m=O(K)，L=tK−Aj，z=m/K²，E=(m/K)log₂(1+d/m)。则两段的以 2 为底的奇步校正和分别乘 m/K 后，恰好是 θμ+Lz+E 和 (1−θ)μ−Lz−E。设含峰段奇输入占比 ρ，峰在首段取 σ=1，在补段取 σ=−1。两端均为多项式高度，峰段至少含 hK−O(log K) 个高奇输入。分别对两段用 (7)，得到
+−(1−ρ)(c_*−μ)−o(1) ≤ σ(Lz+E) ≤ ρ(c_*−μ)−c_*h+o(1)。
+在 1/3≤θ≤2/3、L=0、d=o(K) 下，ρ≤2/3，故 limsup μ≤c_*(1−3h/2)&lt;0.199868078。若撤去 L=0，但给定 liminf μ≥1/5，则右端至多 −0.00008794+o(1)，所以上述小端差下 σL 必为负。由另一侧和 z=μ/(KΔ)，liminf KΔ/|L| 至少为 0.3/(c_*−1/5)&gt;4.36084。</p>
+<h2>Limitations</h2><p class="plain">不提供生效截止或 μ 的正向下界。只排除满足所列额外参数的无界序列，没有证明本原正整数圈有限。两套整数复算核验的是计数算子，其他步骤为普通数学推导，无外部审稿或形式核验。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · additive energy · conditional counting · near-minimum visits · subspace theorem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T16:22:53Z">2026-12-29T16:22:53Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8e4a19556ee68385c5887754ef345310cd10b7d3fe63746305a14ab954790d1c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
