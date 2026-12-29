@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Benford bases and singular exceptions in exact first&#45;hit layers of the Collatz map](https://esythium.github.io/math/research/collatz/first-hit-benford-bases/) · Research draft · Current · v1 · A005186 &#183; Benford law &#183; Collatz &#183; first hitting &#183; singular measure
 - [A twelve&#45;bit additive energy bound for square&#45;scale valleys of integer Collatz cycles](https://esythium.github.io/math/research/collatz/twelve-bit-energy-and-square-scale-valleys/) · Research draft · Current · v1 · Collatz &#183; Fourier analysis &#183; additive energy &#183; certificate &#183; cycles &#183; subspace theorem
 - [Truncated excess valuations near low endpoints and counts on binary Collatz arcs](https://esythium.github.io/math/research/collatz/truncated-valuations-near-low-odd-endpoints/) · Research draft · Current · v1 · Collatz &#183; odd arcs &#183; subspace theorem &#183; ternary moments &#183; valuations
 - [From finite&#45;time descent counts to a narrower frequency test for bounded periodic points](https://esythium.github.io/math/research/collatz/single-frequency-tests-from-finite-descent/) · Research draft · Current · v1 · Collatz &#183; Fourier analysis &#183; conditional bound &#183; descent &#183; periodic points
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Original Collatz hitting times &#8212; error term and local Gaussian law of the number of odd operations](https://esythium.github.io/math/research/collatz/first-hit-original-clock-error/) · Research draft · Current · v1 · A005186 &#183; A176014 &#183; Collatz &#183; local limit &#183; renewal &#183; total stopping time
 - [Log&#45;periodic oscillations in the height of the central first&#45;hit layer of a Collatz inverse tree](https://esythium.github.io/math/research/collatz/first-hit-height-oscillations/) · Research draft · Current · v1 · Collatz &#183; exact dimension &#183; first hitting &#183; inverse tree &#183; log periodic
 - [Cycle height from the parity of genuine first entries and a sparse&#45;date criterion for finite Collatz cycles](https://esythium.github.io/math/research/collatz/first-entry-highest-cycle-layer/) · Research draft · Current · v1 · Collatz &#183; cycles &#183; first entry &#183; height &#183; odd steps
-- [An elementary height&#45;path bound for square&#45;scale Collatz valleys with exponential peaks](https://esythium.github.io/math/research/collatz/elementary-height-paths-for-square-scale-valleys/) · Research draft · Current · v1 · Collatz &#183; height &#183; integer certificate &#183; odd orbits &#183; rotation
 
 <!-- research:end -->
 
