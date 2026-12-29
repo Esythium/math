@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>允许增长空档和附加计数的逐历史真整数续字等概定理 · Esythium</title>
+<meta name="description" content="Current 连续 2^N 个正整数上，若某段至少 δN 日的日历中，每个长 L=o(√N) 的窗口都留有至少 δL 个空白，则对每种已读历史，全部相容整数对第 N 日起任一固定 k 位续字的实际比例为 2^(−k)+o(1)。允许额外指定有限类的精确奇重和固定有限群上的线性读数。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-all-histories-continuations-with-growing-gaps/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>允许增长空档和附加计数的逐历史真整数续字等概定理</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T20:41:03Z">2026-12-29T20:41:03Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">连续 2^N 个正整数上，若某段至少 δN 日的日历中，每个长 L=o(√N) 的窗口都留有至少 δL 个空白，则对每种已读历史，全部相容整数对第 N 日起任一固定 k 位续字的实际比例为 2^(−k)+o(1)。允许额外指定有限类的精确奇重和固定有限群上的线性读数。</p>
+<h2>Assumptions</h2><p class="plain">快捷奇偶递推，历史只涉及前 N 日。固定 δ&gt;0、k 及额外读数类型。各类给定奇重时，奇偶各占固定正比例，额外条件须相容。使用有限赋值子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain">允许增长空档的全体历史等概定理
+
+已有有界间隔版本要求一条有界间距的长链。本篇允许每两段短链之间都有越来越长的空档。若某个频率仍然显著，同一段内的所有短配对在许多种早期累计奇重下都要给出小相位。这会迫使一个整数额外含有平方根量级的 3 因子，足以连接相隔很远的日期。
+
+1 结论
+
+\(T(x)\) 在偶数上除二，在奇数上先乘三加一再除二。\(I\) 为任意连续 \(2^N\) 个正整数。读前 \(N\) 日中任意若干日的奇偶，任给答案，另有 \(m\) 日空白。取固定 \(k\ge1\) 和固定 \(\delta&gt;0\)。假定有一段至少 \(\delta N\) 日的日历，其中每个连续 \(L\) 日都至少有 \(\delta L\) 个空白，\(1\le L=o(\sqrt N)\)。那么在符合已读历史的全部 \(2^m\) 枚整数上等概取样，有
+\[
+ \Pr\{(T^{N+i}x\bmod 2)_{i=0}^{k-1}=\sigma\mid\text{已给历史}\}
+             =2^{-k}+o(1) .                                       \tag{1}
+\]
+对固定 \(\delta,k\) 和 \(L\) 的任一给定 \(o(\sqrt N)\) 上界，误差在所有允许的区间平移、空白布局、答案和续字上一致。不声称有效起算点或误差率。可在末 \(k\) 日先读任意一部分，再读一枚未读位，其条件概率为 \(1/2+o(1)\)。
+
+例如按长度 \(2\lfloor N^{2/5}\rfloor\) 分块，每块前一半空白、后一半全读。指定的那些答案可以任意稀有。最长有界间距的空白链只含 \(O(N^{2/5})\) 个日期，这里仍给所有已知历史下的全体等概。只给 \(m\ge\delta N\) 而不要求上述分布时，仍可用任意散选定理的共同大子集和 \(2^{m-o(N)}\) 下界。
+
+先给不指定总奇重的证明，再说明怎样额外固定若干类的奇重和同余读数。
+
+2 用前后两组空白调节中间的累计奇重
+
+按奇偶字与起点模 \(2^N\) 的双射，空白日的位相互独立且等概。在指定续字 \(\sigma\) 后，每份前字 \(w\) 给出唯一起点余数
+\[
+ r(w,\sigma)\equiv
+   -\sum_{t&lt;N} w_t2^t3^{-J_{t+1}}+2^N3^{-J_N}a_\sigma
+                 \pmod {2^{N+k}},\qquad J_t=\sum_{i&lt;t}w_i .
+\]
+其中 \(a_\sigma\) 为 \(\sigma\) 对应的模 \(2^k\) 余数。由所引任意散选记录的半开弧检验及三角多项式逼近，只需证明 \(r(w,\sigma)/2^{N+k}\) 在任一固定非零整数频率 \(h\) 的系数趋零。反设某无穷子列上系数模至少为 \(\epsilon&gt;0\)。
+
+可把 \(L\) 放大为不低于 \(\lceil(\lg N)^2\rceil\) 的最小正整倍数，仍为 \(o(\sqrt N)\)，每个新窗口仍有原来的空白比例。截取所给日历段的前半，保证其中 \(N-j\gg_\delta N\)。再等分成 \(P\) 个长段，余数丢掉。\(P\) 是稍后选定的固定大整数。
+
+每个长段分三部分，长度相差至多 1。前、后两部分各有 \(\gg_\delta N/P\) 个空白，两边各取相同数量，一一组成跨过中部的调节对。中部按长度 \(L\) 切为完整块。各块的空白按先后两两配对，舍去跨度超过 \(D=\lceil 8/\delta\rceil\) 的对。因跨度之和至多 \(L\)，每块至少保留 \(\delta L/4\) 个短对。短对的时间区间互不相交。调节对只在两端使用空白，整段跨度不受此限制。
+
+显露全部未配位和各对的两端和。称两端和为 1 的对为活动对。给定这些资料，各活动对的 01、10 次序仍相互独立且等概。以概率 \(1-o(1)\)，每段活动调节对数 \(M\gg_\delta N/P\)，每块活动短对至少 \(\delta L/16\)。确因每对活动概率为 \(1/2\)，逐块的下尾概率为 \(\exp(-\Omega_\delta(L))\)，可在全部块上求和。
+
+暂时再固定调节对次序。对中部活动短对，记其起日为 \(j\)，\(q_j=N+k-j\)，用两日交换公式得到该对的频率相位差
+\[
+    \theta_j=\frac{[h c_j3^{-J_j-\ell_j}]_{2^{q_j}}}{2^{q_j}} .
+\]
+其中 \(c_j\) 为两种局部字的整数截距之差，非零且为奇数，\(\ell_j\) 为局部奇重。对内其他日期已固定。固定调节对后，短对损失的乘积是条件频率系数的模。每段中部的 \(J_j=H_j+r\)，其中 \(r\) 为本段活动调节对中早端取奇的个数，\(H_j\) 与所有活动对的次序无关。其他长段的调节对不会改变这里的奇重。对中部任意两个活动短对起日 \(j&lt;j&#x27;\) 有
+\[
+                  1\le H_{j&#x27;}-H_j\le j&#x27;-j .                       \tag{2}
+\]
+左侧用到每个活动短对恰有一个奇输入。
+
+3 所有活动短对共用一批早期奇重
+
+解除调节对的次序。按三角不等式，给定已显露资料的频率系数模至多为各长段的
+\[
+          F=\mathbb E_{r\sim{\rm Bin}(M,1/2)}
+                 \prod_{j}|\cos(\pi\theta_j(r))|
+\]
+之积，其中乘积取本段的全部活动短对。求上界时已可舍去随调节对变化的共同相位。分段乘积只用各段的 \(r\) 相互独立，未把同段各 \(\theta_j\) 当成独立量。
+
+因此可固定一份符合上节数量要求的显露结果，使各段 \(F\) 的乘积至少 \(\epsilon/2\)。否则加上不符合数量要求的 \(o(1)\) 后不足 \(\epsilon\)。取其中 \(F\ge(\epsilon/2)^{1/P}\) 的一段。
+
+取正整数 \(C\) 为所有可能的 \(|h c_j|\) 的公倍数，固定 \(D,h\) 后与其余参数无关。令
+\[
+ z_j(r)\equiv C3^{-H_j-r}\pmod {2^{q_j}},\quad
+ -2^{q_j-1}\le z_j(r)&lt;2^{q_j-1},\qquad
+ X_j(r)=3^{H_j+r} z_j(r).
+\]
+由于 \(C3^{\ell_j}/(hc_j)\) 是有界整数，\(|z_j(r)|/2^{q_j}\le C_1\|\theta_j(r)\|\)，\(\|u\|\) 为距最近整数的距离，\(C_1\) 只依赖 \(D,h\)。若有任何活动短对使 \(|z_j(r)|/2^{q_j}&gt;1/16\)，乘积至多为 \(1-\kappa\)，其中可取 \(\kappa=2/(16C_1)^2\)。故这样的 \(r\) 总概率至多 \((1-(\epsilon/2)^{1/P})/\kappa\)。
+
+记 \(\mathcal R=\{r\in\mathbb Z:|r-M/2|\le\sqrt M\}\)。中心区间中每个整数的二项概率至少 \(c_0/\sqrt M\)，其中 \(c_0&gt;0\) 绝对。这可由中央二项系数的 Stirling 估计及相邻项比值直接得出。由此对任意预先固定的 \(\zeta&gt;0\)，只需先取 \(P\) 充分大，再取 \(N\to\infty\)，便能在这同一长段得到
+\[
+ \begin{split}
+ &amp;E\subset\mathcal R,\qquad |E|\ge (1-\zeta)|\mathcal R|,\\
+ &amp;X_j(r)\equiv C\pmod {2^{q_j}},\qquad 3^{H_j+r}\mid X_j(r),\\
+ &amp;|X_j(r)|\le 2^{q_j}3^{H_j+r}/16\quad
+             \text{对中部每个活动短对和每个 }r\in E.              \tag{3}
+ \end{split}
+\]
+有 \(X_j(r)\ne0\)，因为 \(q_j\gg N\) 而 \(C\) 固定。\(P\) 可极大，但在选定后仍有 \(|\mathcal R|\asymp\sqrt N\)。这就是采用 \(L=o(\sqrt N)\) 的地方。
+
+4 多出的三进整除度
+
+以下只用 (2)、(3) 及活动短对的局部密度。记 \(F_0\) 为中部活动短对起日的集合，每个完整 \(L\) 日块至少有 \(pL\) 枚，\(p=\delta/16\)。取 \(W=\lfloor|\mathcal R|/10\rfloor\)。
+
+选择日期。 每个完整块能取一枚 \(a\in F_0\)，从它到块末的每个非空前缀中，\(F_0\) 比例都大于 \(p/2\)。对指示数减 \(p/2\) 取部分和，选最后一个最低点的下一日即可。后续整块可以继续接上。对中部前一半的这些 \(a\)，在充分大的 \(N\) 上有
+\[
+ \#(F_0\cap[a,a+s))\ge\lambda s,\qquad
+              1\le s\le 2W,\qquad \lambda=p^2/8.                  \tag{4}
+\]
+事实上，在最后达到全块最低值的切点，其后净增量至少 \(pL/2\)，故余长至少 \(pL/2\)。若 \(s&lt;2L\) 且走过块末，已读部分至少有 \(p^2 L/4\) 枚。若 \(s\ge2L\)，从末端最多舍去不足 \(L\) 日，其余部分密度至少 \(p/2\)。这证明 (4)。保留的这些 \(a\) 首尾相距 \(\gg N\)，相邻间距至多 \(2L\)。
+
+选择调节奇重。 取 \(\eta=\lambda/8\)，让 (3) 中 \(\zeta&lt;\eta/4\)。对 \({\bf1}_{E}-1+\eta\) 在 \(\mathcal R\) 上仍取最后达到最低值的切点。其后余长至少 \(3|\mathcal R|/4\)，因为总增量至少 \(3\eta|\mathcal R|/4\)，每步至多 \(\eta\)。记随后第一枚为 \(r_0\)，则 \(r_0\in E\)，且
+\[
+       \#([r_0,r_0+s)\setminus E)&lt;\eta s,\qquad 1\le s\le 2W+2,    \tag{5}
+\]
+其中只计整数。
+
+整除度。 对每个所选 \(a\)，将 \(\pi=v_3(X_a(r_0))\) 写成 \(H_a+r_0+u\)，其中 \(u\ge0\)。断言
+\[
+                          u\ge W.                                 \tag{6}
+\]
+反设 \(u&lt;W\)。在 \(a\le j\le a+\lfloor u/2\rfloor\) 的每个 \(j\in F_0\) 上，考察调节奇重
+\[
+                     r_j=r_0+u+1-(H_j-H_a).
+\]
+它们都是 \([r_0,r_0+u+2)\) 内互不相同的整数，由 (2) 得到。由 (4) 至少有 \(\lambda(\lfloor u/2\rfloor+1)&gt;\eta(u+2)\) 个，故按 (5) 至少一个 \(r_j\in E\)，包括 \(u=0\) 的情况。此时 \(H_j+r_j=\pi+1\)。差 \(X_j(r_j)-X_a(r_0)\) 被 \(2^{q_j}3^\pi\) 整除，由 (3) 有
+\[
+ \frac{|X_j(r_j)-X_a(r_0)|}{2^{q_j}3^\pi}
+     \le\frac{3+2^{j-a}3^{-u}}{16}
+     \le\frac{3+2^{u/2}3^{-u}}{16}&lt;1 .
+\]
+所以二者相等。前者含有因子 \(3^{\pi+1}\)，后者的 3 进阶恰为 \(\pi\)，矛盾。
+
+5 连接日期并排除共同整数
+
+相邻两枚所选日期 \(a&lt;a&#x27;\) 相距至多 \(2L=o(W)\)。用 (6) 和 \(H_{a&#x27;}\ge H_a\)，差 \(X_{a&#x27;}(r_0)-X_a(r_0)\) 被 \(2^{q_{a&#x27;}}3^{H_a+r_0+W}\) 整除，绝对值与该整除量之比至多
+\[
+           \frac{3^{2L}+2^{2L}}{16\cdot 3^W}&lt;1 .
+\]
+于是全部所选日期共用同一整数 \(X\)。令 \(a,b\) 为首末两枚，\(b-a\gg N\)。有
+\[
+ X\equiv C\pmod {2^{q_a}},\qquad
+ 3^{H_b+r_0}\mid X,\qquad |X|\le 2^{q_b}3^{H_b+r_0}/16 .
+\]
+在实处和三进处对 \((X,C)\) 取坐标，二进处取 \(X-C,C\)，各绝对值之积至多 \(|C|2^{q_b-q_a}\)，高度至多 \(2^{O(N)}\)。由Evertse 讲义定理 11.1.2 的有限赋值子空间定理，沿无穷子列应有固定非平凡有理线性关系。可是 \(C\) 非零固定，而 \(|X|\ge3^{r_0}\to\infty\)，矛盾。于是每个固定非零频率趋零，得到 (1)。
+
+6 额外的奇重和同余读数
+
+还可加入下列任意一类或两类条件。
+
+* 空白任意分至多 \(b\) 色。第 \(c\) 色共 \(m_c\) 位，恰有 \(s_c\) 个奇位，\(\epsilon m_c\le s_c\le(1-\epsilon)m_c\)，其中 \(0&lt;\epsilon\le1/2\) 固定。
+* 固定有限阿贝尔群 \(G\)，每个空白位任定一列 \(g_t\in G\)，要求 \(\sum g_tw_t=g\)。取 \(G=(\mathbb Z/Q\mathbb Z)^r\) 即含任意固定维、固定模数的线性同余。只要求指定读数相容。
+
+对任意固定 \(k\)，每个第 \(N\) 日起的 \(k\) 位续字在全部相容候选上的比例均为 \(2^{-k}+o(1)\)。\(b,G,k,\delta,\epsilon\) 先固定，误差对位置、平移、答案、颜色和列一致。对 \(L\) 的表述按任意满足 \(L/\sqrt N\to0\) 的序列理解，等价地可预给任意 \(o(\sqrt N)\) 上包再取一致极限。
+
+只把颜色及列均相同的位置相配。这样的类型最多 \(B=b|G|\) 种，缺省颜色或同余视为平凡的一类。把第 2 节每个长段改为切成 \(2B+1\) 个等长部分。每部分空白最多的类型至少出现 \(\gg_{\delta,B,P}N\) 次。某一类型至少在三个部分被选为最多者。由早至晚取其中三个部分。
+
+* 在首尾两部分中把该类型位置一一相配，配至较少一端用尽，得到 \(\gg_{\delta,B,P}N\) 个调节对，每对横跨中间部分。
+* 在中间部分按日期排满整齐的 \(L\) 日块。每块内把空白顺次每 \(B+1\) 枚分组，每组取一对同类型端点。各对的时间区间不交，故跨度和至多 \(L\)。去掉跨度大于 \(D=\lceil4(B+1)/\delta\rceil\) 的对，仍至少有 \(\delta L/(4(B+1))\) 对，称为短对。
+
+一对恰有一奇时称活动。除概率 \(o(1)\) 外，每个长段的活动调节对数 \(M\asymp N\)，而每个 \(L\) 日块都有至少 \(\kappa_0 L\) 个活动短对，其中 \(\kappa_0&gt;0\) 可独立于 \(P\) 固定。证明如下。
+
+先把各色按参数 \(s_c/m_c\) 独立生成，未给分色奇重时取 \(1/2\)。各对端点互不重复，故活动性独立，每对活动概率至少 \(\epsilon\)。直接对负指数取期望，\(n\) 对里少于 \(\epsilon n/2\) 对活动的概率至多 \(\exp[-(1/2-e^{-1})\epsilon n]\)。对所有块取并仍小于任意固定负幂。给定所有精确奇重只付 \((N+1)^b\)，因为各色所取总数都是对应二项分布的众数。
+
+再给同余也至多损失固定多项式。取一个相容证人。从任意同奇重字到证人可拆成同色内若干互不相交的 01、10 互换。它们对群和的增量合计是所需改变量。若至少有 \(|G|\) 个增量，则部分和重复，可删去非空零和子列。重复至只剩至多 \(|G|-1\) 项，执行剩余交换即得到一个相容字。于是每个同奇重字距相容集的汉明距离至多 \(2(|G|-1)\)，所需计数比至多 \(\sum_{i\le2(|G|-1)}\binom Ni\)。未指定奇重时用单个位翻转代替交换即可。这一估计足以转移上面的高概率事件。
+
+给定各对的和及全部未配位，交换次序保持所有额外资料，所以各活动对仍相互独立且次序等概。将第 4 节的 \(p\) 换为上面的活动短对密度下界，其余证明不变。
+
+其他加强。 允许第 2 节中 \(h=h_N\ne0,\ \lg |h|=o(N)\)，取 \(C=|h|\) 乘以只依赖 \(D\) 的公倍数，\(C_1\) 和 \(\kappa\) 不需要随 \(h\) 改变。末步的高度仍为 \(2^{O(N)}\)，\(|X/C|\to\infty\)。因而这是单频一致结论。要对增长的续字长度取得相对误差，还缺足够的误差率。
+
+量词边界。 前面先定精度和频率反例下界，再切成固定多段，最后送 \(N\) 到无穷。若空档与 \(\sqrt N\) 同阶，不能保证相邻 \(a\) 的间距小于 \(W\)。完整区间的奇偶字分布、在一类固定统计量下的分布和周期条件下的分布各有不同的总体。没有从 (1) 或其扩展推出指定起点高位全零、周期闭合或本原性的条件比例。
+
+固定奇模数。 固定正奇数 \(m_0\)，按完成字 \(w\) 从独立均匀模起点 \(v\) 作 \(z_{t+1}=(3^{w_t}z_t+w_t)/2\bmod m_0\)。在固定个给定时刻 \(t\le N\) 上测试模读数事件 \(E\)，则真实轨道同时满足 \(E,\sigma\) 的概率等于 \(2^{-k}\) 倍虚拟模事件概率再加 \(o(1)\)。
+
+确实，固定 \(v\) 后，圆上逆余数换为 \(m_0^{-1}(r(w,\sigma)-v)\bmod2^{N+k}\)，相应弧长为 \(1/(m_0 2^k)+O(2^{-N})\)。揭示调节方向后再揭示跨所问切口的至多固定个短对方向，活动短对起日集合的密度下界至多减半。因为每个完整短对的斜率与方向无关，各模读数对其他活动短对方向都是仿射函数。展开 \(E\) 的有限群字符时，所得相位差 \(\vartheta_j\) 满足 \(m_0\vartheta_j\equiv\theta_j\bmod1\)。用 \(\|\vartheta_j\|\ge (|z_j(r)|/2^{q_j})/(m_0C_1)\) 即回到 §3，余证相同。因此这类模读数通过率有固定正下界时，条件续字仍渐近等概。没有声称同一模数的不同日读数独立。</p>
+<h2>Limitations</h2><p class="plain">没有有效误差率。没有推到所有任意散选的正密度空白，未处理与平方根同阶的空档或任意周期条件。对固定奇模数的额外测试再作条件化，需要通过概率有正的下界。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · arithmetic observations</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/40f9257f2f9b300f81287e04923e97013c9ae638/docs/research/arithmetic-observations/collatz-whole-interval-conditional-counts-and-minimal-windows/record.json" class="">https://github.com/Esythium/math/blob/40f9257f2f9b300f81287e04923e97013c9ae638/docs/research/arithmetic-observations/collatz-whole-interval-conditional-counts-and-minimal-windows/record.json ↗</a><a href="https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-arbitrary-histories-and-essential-parity-queries/record.json" class="">https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-arbitrary-histories-and-essential-parity-queries/record.json ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T20:41:03Z">2026-12-29T20:41:03Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>85d1f8e57ecfd83d2a19752e7ed4a13b07ae31ae71296db305f4fdd28ca80562</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

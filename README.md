@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [A uniform single&#45;terminal equivalent for Collatz cut collisions at quadratic times](https://esythium.github.io/math/research/collatz/quadratic-time-single-terminal-collision/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; inverse tree &#183; lifts &#183; local entropy &#183; second moment
+- [Two first&#45;entry counts determine the leading number of Collatz cut collisions](https://esythium.github.io/math/research/collatz/first-entry-two-census-collision/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; cycles &#183; first entry &#183; height
+- [允许增长空档和附加计数的逐历史真整数续字等概定理](https://esythium.github.io/math/research/arithmetic-observations/collatz-all-histories-continuations-with-growing-gaps/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [保留总奇重与真整数后史的双尺度同余筛界](https://esythium.github.io/math/research/collatz/late-event-two-scale-sieve/) · Research draft · Current · v1 · Collatz &#183; 加权线性筛 &#183; 双尺度 &#183; 同余筛 &#183; 真整数后史 &#183; 素数上界
 - [双时钟下两条逃逸轨道第一次真相遇的极限律](https://esythium.github.io/math/research/collatz/first-meeting-two-clocks/) · Research draft · Current · v1 · Collatz &#183; 两时钟 &#183; 条件结果 &#183; 极限分布 &#183; 第一次相遇 &#183; 逃逸轨道
 - [从长前缀超额到不同真整数的普通同余对](https://esythium.github.io/math/research/arithmetic-observations/collatz-unweighted-pairs-after-a-common-history-test/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [A daily integer carry graph and two certified ranges for geometric Collatz fourth moments](https://esythium.github.io/math/research/collatz/fourth-moment-calendar-graph/) · Research draft · Current · v1 · Collatz &#183; additive energy &#183; carry graph &#183; fourth moment &#183; geometric waiting times
 - [A common nonzero exit frequency and uniform odd&#45;modulus estimates at individual Collatz targets](https://esythium.github.io/math/research/collatz/inverse-nonzero-frequency/) · Research draft · Current · v1 · Collatz &#183; exponential sums &#183; first hitting &#183; inverse tree &#183; odd moduli
 - [Parity limits&#44; joint residues and small prime factors in exact Collatz first&#45;hit layers](https://esythium.github.io/math/research/collatz/first-hit-arithmetic/) · Research draft · Current · v1 · A090458 &#183; A176866 &#183; Benford law &#183; Collatz &#183; first hit &#183; parity &#183; sieve
-- [A Gaussian transition in the maximal density of a specified Collatz fibre in short intervals](https://esythium.github.io/math/research/collatz/inverse-window-transition/) · Research draft · Current · v1 · Collatz &#183; Collatz fibres &#183; Gaussian transition &#183; odd steps &#183; short intervals &#183; synchronization
-- [Prefix&#45;restricted Syracuse concentration and sharp subcritical exponents for Collatz windows](https://esythium.github.io/math/research/collatz/inverse-window-exponents/) · Research draft · Current · v1 · Collatz &#183; Syracuse &#183; convolution &#183; first crossing &#183; inverse tree &#183; short intervals
-- [Short&#45;period window density from first&#45;entry parity and stronger criteria for finitely many positive Collatz cycles](https://esythium.github.io/math/research/collatz/cycle-window-parity-profile/) · Research draft · Current · v1 · Collatz &#183; criterion &#183; cycles &#183; first entry &#183; inverse windows &#183; sparsity
 
 <!-- research:end -->
 
