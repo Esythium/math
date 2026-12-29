@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [A Gaussian transition in the maximal density of a specified Collatz fibre in short intervals](https://esythium.github.io/math/research/collatz/inverse-window-transition/) · Research draft · Current · v1 · Collatz &#183; Collatz fibres &#183; Gaussian transition &#183; odd steps &#183; short intervals &#183; synchronization
+- [Prefix&#45;restricted Syracuse concentration and sharp subcritical exponents for Collatz windows](https://esythium.github.io/math/research/collatz/inverse-window-exponents/) · Research draft · Current · v1 · Collatz &#183; Syracuse &#183; convolution &#183; first crossing &#183; inverse tree &#183; short intervals
+- [Short&#45;period window density from first&#45;entry parity and stronger criteria for finitely many positive Collatz cycles](https://esythium.github.io/math/research/collatz/cycle-window-parity-profile/) · Research draft · Current · v1 · Collatz &#183; criterion &#183; cycles &#183; first entry &#183; inverse windows &#183; sparsity
 - [真整数起点的最少调和权检验次数与最早联合排除](https://esythium.github.io/math/research/arithmetic-observations/collatz-finite-minimum-harmonic-tests/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [全前缀高调和权形式字的熵下界与未中心化二范数的限制](https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-of-every-high-prefix-and-a-second-moment-limit/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [真整数两段高调和权的相位分离与条件碰撞检验](https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-separation-and-conditional-collisions/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Uniform local limits and the effective number of first&#45;hit dates in natural Collatz basins](https://esythium.github.io/math/research/collatz/first-hit-natural-date-energy/) · Research draft · Current · v1 · Collatz &#183; collision probability &#183; effective number &#183; first hitting &#183; inverse tree &#183; local limit &#183; singular measure
 - [A twelve&#45;bit additive energy bound for square&#45;scale valleys of integer Collatz cycles](https://esythium.github.io/math/research/collatz/twelve-bit-energy-and-square-scale-valleys/) · Research draft · Current · v2 · Collatz &#183; Fourier analysis &#183; additive energy &#183; certificate &#183; cycles &#183; subspace theorem
 - [Truncated excess valuations near low endpoints and counts on binary Collatz arcs](https://esythium.github.io/math/research/collatz/truncated-valuations-near-low-odd-endpoints/) · Research draft · Current · v2 · Collatz &#183; odd arcs &#183; subspace theorem &#183; ternary moments &#183; valuations
-- [From finite&#45;time descent counts to a narrower frequency test for bounded periodic points](https://esythium.github.io/math/research/collatz/single-frequency-tests-from-finite-descent/) · Research draft · Current · v2 · Collatz &#183; Fourier analysis &#183; conditional bound &#183; descent &#183; periodic points
-- [A single&#45;frequency criterion for bounded positive Collatz cycles via a localized quadratic lower bound](https://esythium.github.io/math/research/collatz/single-frequency-criterion-for-periodic-points/) · Research draft · Current · v2 · Collatz &#183; Fejer kernel &#183; near permutation &#183; periodic points &#183; resonance
-- [A short&#45;suffix test ruling out reduced geometric Syracuse energy witnesses through length 2182](https://esythium.github.io/math/research/collatz/short-suffix-exclusion-for-geometric-fourth-moments/) · Research draft · Current · v1 · Collatz &#183; Syracuse &#183; additive energy &#183; finite certificate &#183; fourth moment
 
 <!-- research:end -->
 
