@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [在整段正整数上用分离的奇偶窗口得到条件人数&#12289;单例与最小空交](https://esythium.github.io/math/research/arithmetic-observations/collatz-whole-interval-conditional-counts-and-minimal-windows/) · Research draft · Current · v1 · Collatz &#183; conditional counting &#183; integer witnesses &#183; minimal inconsistent subsystems &#183; sparse observations
 - [Collatz conditional probabilities&#44; reverse&#45;bit errors and a polynomial online predictor](https://esythium.github.io/math/research/arithmetic-observations/collatz-one-bit-posterior-and-polynomial-online-forecast/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [Collatz sparse histories&#44; conditional counts and linear&#45;size certificates on true integer paths](https://esythium.github.io/math/research/arithmetic-observations/collatz-counts-for-sparse-histories-and-true-path-witnesses/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [有界整数候选集中格陪集矛盾证书的尖锐长度](https://esythium.github.io/math/research/arithmetic-observations/integer-box-coset-certificate-length/) · Research draft · Current · v1 · Helly number &#183; arithmetic observations &#183; cosets &#183; lattice
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Unrestricted Fractional Differences and True&#45;Orbit Visit Bounds](https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-fractional-differences-and-visit-bounds/) · Research draft · Current · v1 · collatz &#183; fractional&#45;moment &#183; visits
 - [Mixed&#45;Resolution Diagnostics for Six&#45;Word Difference Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-word-mixed-resolution-diagnostics/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; numerical
 - [Small Pair Certificates for Six&#45;Segment Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-small-pair-certificates/) · Research draft · Current · v1 · certificate &#183; collatz &#183; difference&#45;energy
-- [Six&#45;Segment Audit&#44; Variable Grids and Entropy](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-audit-variable-grid-and-entropy/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
 
 <!-- research:end -->
 
