@@ -70,6 +70,11 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [谷标签换边与周期分母类数下界](https://esythium.github.io/math/research/collatz/valley-switching-denominator-bounds/) · Research draft · Current · v1 · Collatz &#183; 分母类数 &#183; 换边计数 &#183; 有限真弧 &#183; 本原圈 &#183; 谷标签
+- [互补反号字的双标签检测与分母乘法阶](https://esythium.github.io/math/research/collatz/two-label-denominator-orders/) · Research draft · Current · v1 · Collatz &#183; 乘法阶 &#183; 分圆多项式 &#183; 分母检测 &#183; 双标签 &#183; 反号字
+- [逃逸轨道上的稀疏门首返与短区间占用界](https://esythium.github.io/math/research/collatz/sparse-gates-return-occupancy/) · Research draft · Current · v1 · Collatz &#183; 假想逃逸 &#183; 条件界 &#183; 稀疏门 &#183; 轨道占用 &#183; 首返
+- [几何等待模型的四阶和界与变精度进位障碍](https://esythium.github.io/math/research/collatz/geometric-wait-carry-obstructions/) · Research draft · Current · v1 · Collatz &#183; 三进单位群 &#183; 几何等待 &#183; 四阶矩 &#183; 进位模型 &#183; 钟差
+- [近临界时钟的总和分母下界与双标签读数](https://esythium.github.io/math/research/collatz/clock-denominator-visibility/) · Research draft · Current · v1 · Collatz &#183; 乘法阶 &#183; 分母下界 &#183; 双标签 &#183; 时钟 &#183; 近临界
 - [A uniform single&#45;terminal equivalent for Collatz cut collisions at quadratic times](https://esythium.github.io/math/research/collatz/quadratic-time-single-terminal-collision/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; inverse tree &#183; lifts &#183; local entropy &#183; second moment
 - [Two first&#45;entry counts determine the leading number of Collatz cut collisions](https://esythium.github.io/math/research/collatz/first-entry-two-census-collision/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; cycles &#183; first entry &#183; height
 - [允许增长空档和附加计数的逐历史真整数续字等概定理](https://esythium.github.io/math/research/arithmetic-observations/collatz-all-histories-continuations-with-growing-gaps/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
@@ -77,11 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [双时钟下两条逃逸轨道第一次真相遇的极限律](https://esythium.github.io/math/research/collatz/first-meeting-two-clocks/) · Research draft · Current · v1 · Collatz &#183; 两时钟 &#183; 条件结果 &#183; 极限分布 &#183; 第一次相遇 &#183; 逃逸轨道
 - [从长前缀超额到不同真整数的普通同余对](https://esythium.github.io/math/research/arithmetic-observations/collatz-unweighted-pairs-after-a-common-history-test/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [平方尺度整数弧的两次读数&#12289;时差恢复与相位证书](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-state-clock-recovery-and-phase-certificates/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [带峰周期在同一批起点上强迫的多组重复平移](https://esythium.github.io/math/research/arithmetic-observations/collatz-repeated-translations-for-many-history-lengths/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [两路条件计数保留十六位余类后的真整数弧与带峰周期界](https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-residues-sixteen-bits-and-peak-bound/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [A daily integer carry graph and two certified ranges for geometric Collatz fourth moments](https://esythium.github.io/math/research/collatz/fourth-moment-calendar-graph/) · Research draft · Current · v1 · Collatz &#183; additive energy &#183; carry graph &#183; fourth moment &#183; geometric waiting times
-- [A common nonzero exit frequency and uniform odd&#45;modulus estimates at individual Collatz targets](https://esythium.github.io/math/research/collatz/inverse-nonzero-frequency/) · Research draft · Current · v1 · Collatz &#183; exponential sums &#183; first hitting &#183; inverse tree &#183; odd moduli
-- [Parity limits&#44; joint residues and small prime factors in exact Collatz first&#45;hit layers](https://esythium.github.io/math/research/collatz/first-hit-arithmetic/) · Research draft · Current · v1 · A090458 &#183; A176866 &#183; Benford law &#183; Collatz &#183; first hit &#183; parity &#183; sieve
 
 <!-- research:end -->
 

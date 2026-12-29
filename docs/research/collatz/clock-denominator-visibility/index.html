@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>近临界时钟的总和分母下界与双标签读数 · Esythium</title>
+<meta name="description" content="Current 对满足文中本原性、正有理周期和时钟条件的二进字，建立奇日极差与相邻交换结构之间的联系，并给出总和分母的有限下界、近临界时钟下对数分母增长及其占共同分母位数的比例。另在指定互素或素数因子时钟、混合相位条件下证明双标签读数结论，并列出若干精确分母情形。 例如 S≤1+1/(100 lg M) 时充分大后总和分母至少有 M/…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/clock-denominator-visibility/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>近临界时钟的总和分母下界与双标签读数</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T20:49:41Z">2026-12-29T20:49:41Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对满足文中本原性、正有理周期和时钟条件的二进字，建立奇日极差与相邻交换结构之间的联系，并给出总和分母的有限下界、近临界时钟下对数分母增长及其占共同分母位数的比例。另在指定互素或素数因子时钟、混合相位条件下证明双标签读数结论，并列出若干精确分母情形。 例如 S≤1+1/(100 lg M) 时充分大后总和分母至少有 M/6 个二进位，其中 M=n/gcd(n,K)。</p>
+<h2>Assumptions</h2><p class="plain">各节的字长 n、奇重 K、gcd 分解、共同正有理周期、共同约分母、时钟比及极差 S 均按对应命题分别限定。有限下界只要求本原块选择、两类块均出现、U&gt;V。近临界渐近式要求 0&lt;n-K log_2(3)≤c/K 且 K→∞。更强的 (3) 另依赖所引 Rhin 对数线性形式界。后续双标签命题各有关于 gcd、素数因子、乘法阶和混合相位的额外条件。</p>
+<h2>Basis and argument</h2><p class="plain"># 最小奇日极差下，总和本身必须读出多少分母
+
+**研究稿 F5。** F3 第 7、8 节给出近临界时钟上奇日极差恰为 1、仍需任意多枚标签才能读足分母的例子。下面给出同一条件下的另一面。**所有**这类本原字，仅空标签就必须读出大量分母。两件事可以同时成立。
+
+任意两块拼接稿结论二已给相邻交换块的总和整性障碍，结合下面的时钟归约也足以排除充分大的近临界 $S=1$ 整和字。本文新增的是总和分母的定量下界及它在全分母中占的位数比例，方法借用该稿第 7.2 节的正逆两点取值，改为同时收集全部非平凡活跃阶。
+
+## 1　结论
+
+二进字 $s$ 长 $n$、奇重 $K&gt;0$，本原且 $2^n&gt;3^K$。其正有理周期解 $2y_{i+1}=3^{s_i}y_i+s_i$ 的共同既约分母记作 $Q$，$\sum_i y_i$ 的既约分母记作 $Q_0$。记
+$$
+ g=\gcd(n,K),\quad M=n/g,\quad w=K/g,\quad U=2^M,\quad V=3^w,\quad \alpha=\lg3 .
+$$
+令 $t_i$ 为按时间递增的奇日，$t_{i+K}=t_i+n$，按项目定义令 $S$ 为 $t_i-in/K$ 的极差。设 $S=1$。此时可将字切成 $g$ 个长 $M$、重 $w$ 的块 $10Z,01Z$，尾字 $Z$ 一致。令 $b_j$ 为第 $j$ 块首位，$J(X)=\sum_{j&lt;g}b_jX^j$。记
+$$
+ \mathcal D=\{d&gt;1:d\mid g,\ \Phi_d\nmid J\},\qquad
+ R=\sum_{d\in\mathcal D}\varphi(d).
+$$
+$\Phi_d$ 是分圆多项式。这里 $R\ge1$，$\lg g\le R\le g-1$。
+
+**有限下界。** 下面的式子也适用于任意上述交换块，不必假定 $S=1$，也不必要求 $M,w$ 互素。只需块选择本原、两种块均出现、$U&gt;V$。
+$$
+ \boxed{\qquad
+    \frac1g\left(\frac{2\sqrt{UVR}}{3g}\right)^R
+         \le Q_0\le Q\le (U-V)(U+V)^R .
+       \qquad}                                                       \tag{1}
+$$
+
+**近临界结论。** 固定 $c&gt;0$，若
+$$
+             0&lt;n-K\alpha\le c/K,\qquad K\to\infty ,
+$$
+则 $M,w\to\infty$。初等地
+$$
+          \lg Q_0\ \ge\ \big(M/2+\tfrac12\lg(wR)-O_c(1)\big)R.          \tag{2}
+$$
+加入 Rhin 对数线性形式界后，
+$$
+ \lg Q_0\ge (M-O_c(\lg M))R,\qquad
+          \frac{\lg Q_0}{\lg Q}\ge \frac{R}{R+1}-o_c(1).             \tag{3}
+$$
+因而只要 $g\to\infty$，就有 $\lg Q_0/\lg Q\to1$。这是位数之比，不能把它解读为 $Q_0/Q\to1$。在有限部及 (2) 中没有调用对数线性形式估计。
+
+## 2　从时钟到相邻交换
+
+若 $g&gt;1$，本原性迫使 $S\ge1$。否则 $t_{i+w}-t_i$ 与整数 $M$ 相差小于 1，只能相等。若 $S=1$，从最小偏差的一枚奇日重新编号、平移使 $t_0=0$，便有
+$$
+                    iM/w\le t_i\le iM/w+1.
+$$
+恰有一类下标可以二选一。对 $i=jw$，有 $t_i=jM$ 或 $jM+1$。对 $i=jw+r,\ 0&lt;r&lt;w$，互素性给出唯一选择 $jM+\lceil rM/w\rceil$，在块内相位 2 到 $M-1$ 之间。两端偏差 0 和 1 都出现，故两种块都有，特别地 $g\ge2$。若块选择有真周期，日字也有真周期。
+
+$R$ 恰为 $b$ 及其全部循环平移在扣去均值后的有理秩。可在复数上按单位根分解平移验证，秩与有理数上相同。全部 $g$ 个平移互异，落在维数为 $R$ 的仿射空间内，挑出 $R$ 个坐标即能区分其中所有点，二元性给 $g\le2^R$。
+
+## 3　交换位置使正、反两个取值同时出现
+
+令 $Y_i=y_{iM}$。块截距中，块内第一个 1 的贡献是 $3^{w-1}$ 或 $2\cdot3^{w-1}$，其余完全相同。故
+$$
+          UY_{i+1}=VY_i+C-3^{w-1}b_i .
+$$
+令 $D=U^g-V^g$，$r=V/U$，则 $D y_i$ 均为整数，$Q\mid D$。$r$ 在模 $D$ 及其约数时取分母的逆。
+
+设 $p\mid D$，$d=\operatorname{ord}_p(r)&gt;1$。模 $p^{v_p(D)}$，因 $r-1$ 为单位，全周几何和为零，展开前式即有
+$$
+              D Y_0\equiv-3^{w-1} V^{g-1}J(r^{-1}).
+$$
+日递推使各 $D y_{iM+u}$ 模该素数幂等于 $D Y_0$ 乘上 $r^i$ 和一个块内前缀乘子。相位 $u\ne1$ 时后者不依赖 $i$，相位 1 时为 $1/2+b_i$。故
+$$
+         D\sum_j y_j \equiv -3^{w-1}V^{g-1}J(r^{-1})J(r).          \tag{4}
+$$
+特别地，该素数幂在 $Q_0$ 中的损失恰由两个取值的赋值之和决定，至多损失 $v_p(D)$ 层。这里没有用 $Q_0=1$。
+
+## 4　按素数模下的首阶去重
+
+对 $d\in\mathcal D$，记
+$$
+   A_d=U^{\varphi(d)}\Phi_d(r),\qquad
+   B_d=|\operatorname{Res}(\Phi_d,J)|
+       =\left|\prod_{\zeta\ \mathrm{本原}\ d\ \mathrm{次}}J(\zeta)\right|\ge1 .
+$$
+$A_d$ 是 $D$ 的正整数因子。若 $p\mid A_d$，则 $p\ge5$，记 $d_0=\operatorname{ord}_p(r)$。必有 $d=d_0p^j$，且 $j&gt;0$ 时 $v_p(A_d)=1$。可由
+$$
+  v_p(U^l-V^l)=
+   \begin{cases}0&amp; d_0\nmid l,\\
+     v_p(U^{d_0}-V^{d_0})+v_p(l/d_0)&amp;d_0\mid l
+   \end{cases}
+$$
+和 $U^l-V^l$ 的分圆分解按 $l$ 归纳。此处把 $A_1$ 取作 $U-V$。故舍去 $j&gt;0$ 的部分每阶至多损失 $d$ 倍。剩余部分在不同 $d$ 间两两互素，且 $d_0=d$。
+
+若 $d&gt;2$，对剩余 $p$ 记 $v=v_p(A_d)$，
+$$
+       v_+=\min(v,v_p(J(r))),\qquad v_-=\min(v,v_p(J(r^{-1}))).
+$$
+有 $v_++v_-\le v_p(B_d)$。事实上加法群 $\mathbb Z[X]/(\Phi_d,J)$ 的阶是 $B_d$，可由在 $\mathbb Z[X]/(\Phi_d)$ 上乘 $J$ 的行列式算出。向 $r,r^{-1}$ 两点取值给它到
+$\mathbb Z/p^{v_+}\times\mathbb Z/p^{v_-}$ 的满射。两点都使 $\Phi_d$ 在相应模数上归零，由 $d&gt;1$ 时多项式互反性可知。因 $d&gt;2$，两点模 $p$ 不同，用一次多项式即可插值。结合 (4)，从 $A_d$ 保留在 $Q_0$ 中的素数幂之积至少为 $A_d/(d B_d)$。
+
+若 $d=2$，互反两点重合，只能计 $B_2^2=|J(-1)|^2$。额外一份 $B_2$ 至多 $g$。相乘即得
+$$
+                 Q_0\ge \frac1g\prod_{d\in\mathcal D}\frac{A_d}{d B_d}.
+                                                                       \tag{5}
+$$
+即使两个分圆因子有公共素数，上述先按模 $p$ 的阶分组也只计一次。
+
+每枚非平凡根 $\zeta$ 满足
+$$
+              |V-U\zeta|^2=(U-V)^2+UV|1-\zeta|^2 .
+$$
+故 $A_d\ge (UV)^{\varphi(d)/2}\Phi_d(1)\ge (UV)^{\varphi(d)/2}$。逐素幂比较有 $\varphi(d)^2\ge d/2$，因为 $\varphi(p^k)^2/p^k=p^{k-2}(p-1)^2$ 只有 $p^k=2$ 时小于 1。于是 $d\le2\varphi(d)^2\le3^{\varphi(d)}$。设 $a=\sum_i b_i$，正交性给
+$$
+          \sum_{\zeta^g=1,\ \zeta\ne1}|J(\zeta)|^2=ga-a^2\le g^2/4.
+$$
+算几何平均得 $\prod B_d\le(g/(2\sqrt R))^R$。代回 (5) 即为 (1) 下界。
+
+令 $P(X)=(X-1)\prod_{d\in\mathcal D}\Phi_d(X)$。它在块平移算子 $T$ 上消去 $b$ 及常数列，故也消去 $Y$，因为 $UT-V$ 在周期空间可逆。在模 $Q$ 下 $QY_i\equiv r^i QY_0$，其中 $QY_0$ 是单位。于是 $Q$ 整除
+$$
+                |U^{R+1}P(r)|=(U-V)\prod_{d\in\mathcal D}A_d .
+$$
+因 $A_d\le(U+V)^{\varphi(d)}$，得到 (1) 上界。
+
+## 5　为什么近临界能把量级定下来
+
+近临界条件给 $0&lt;M-\alpha w\le c/(g^2w)$。$K=gw\to\infty$ 时，若 $w$ 有界则 $M$ 也有界，有限组整数对中正差有正下界，矛盾。因此 $M,w\to\infty$，且 $M=\alpha w+o(1)$。由
+$$
+       1/U\le1-V/U\le(\ln 2)(M-\alpha w)\le c\ln2/(g^2w)
+$$
+得 $2\lg g\le M-\lg w+O_c(1)$。在 (1) 中用 $\lg\sqrt{UV}=M-o(1)$ 和 $\lg g\le R$，立得 (2)。
+
+进一步引用 Rozier–Terracol v5 命题 6.3、式 (22) 转述的 Rhin 界，取整数系数 $(0,M,-w)$、高度 $M\ge2$，得到
+$$
+          M^{-13.3}\le M\ln2-w\ln3\le c\ln2/(g^2w).
+$$
+故 $\lg g=O_c(\lg M)$，(1) 直接给 (3)。没有以理论近似替代实际时钟条件。
+
+## 6　再进一层，$S=1+1/w$ 的两处可变位置
+
+**定理。** 在第 1 节近临界条件下，假设 $g\ge2$。若 $S=1+1/w$，则对充分大的 $K$ 有
+$$
+                       \lg Q_0\gg_c R_* M^{1/13.3}.                \tag{6}
+$$
+这里 $R_*$ 是下述两组块选择共同出现的非平凡频率数，取并集，$R_*\ge1$。由于 $S$ 总是 $1/w$ 的整数倍，(6) 已覆盖大于 1 的第一层。结合前几节，$g\ge2$ 时整个 $S\le1+1/w$ 区域在充分大时都不可能总和为整数。这一步用到第 5 节同一个 Rhin 估计。
+
+**两处的距离不能太小，也不能过于接近半块。** 如第 2 节从最小偏差的奇日旋转，得 $0\le t_i-iM/w\le 1+1/w$。除 $i\equiv0\bmod w$ 外，只在 $i\equiv k\bmod w$ 时有两个可能位置，其中 $1\le k&lt;w$ 唯一满足 $kM\equiv-1\bmod w$。记 $j=(kM+1)/w$。这两个可能位置是块内相位 $j,j+1$。暂不预设它们与块边界的距离。
+
+有 $jw-kM=1$。故 $(l,q)=(j,k),(M-j,w-k),(M-2j,w-2k)$ 三对均满足
+$$
+    |lw-qM|\in\{1,2\},\qquad
+           |l-\alpha q|\le\frac{2+|q|(M-\alpha w)}w\le\frac{2+c}{w}.
+$$
+它们都非零向量。充分大的 $w$ 上，系数高度 $H=\max(|l|,|q|)$ 必超过 1，否则有限多组非零线性形式不可能趋于零。又由 Rhin 界，见 Rozier–Terracol v5 式 (22) 得
+$$
+             H^{-13.3}\le |l\ln2-q\ln3|\le(2+c)\ln2/w .
+$$
+因为 $l=\alpha q+o(1)$ 且 $\alpha&gt;1$，于是
+$$
+        \min(j,M-j,|M-2j|)\gg_c M^{1/13.3}.                        \tag{7}
+$$
+特别地两对相邻位置无重叠，不会跨过块边界。若 $j&gt;M/2$，将切口改在相位 $j$，再把 $(j,k)$ 改记为 $(M-j,w-k)$。每个新块包含两对可变位置及相同的其他位置，奇重仍为 $w$。以下便有 $j&lt;M/2$ 和 $|jw-kM|=1$。
+
+**两组分圆取值。** 每一块中，在相位 $0,1$ 选 $10$ 或 $01$，并在相位 $j,j+1$ 作同样选择。其余位置固定，因为时钟限制只允许这两类下标变动。即使某一对只取一个值也可这样写。以 $b_i,c_i$ 指示第 $i$ 块两处是否选 $10$。相位 $j$ 之前恰有 $k$ 个奇日。记
+$$
+ J_0(X)=\sum_{i&lt;g}b_iX^i,\quad J_1(X)=\sum_{i&lt;g}c_iX^i,
+ \quad \mathcal D_*=\{d&gt;1:d\mid g,\ \Phi_d\nmid J_0\ \text{或}\ \Phi_d\nmid J_1\},
+ \quad R_*=\sum_{d\in\mathcal D_*}\varphi(d).
+$$
+若 $R_*=0$，两组选择均为常数，与 $g\ge2$ 和本原性矛盾。
+
+设
+$$
+ A(X)=3^k J_0(X)+2^j J_1(X),\qquad B(X)=2^j J_0(X)+3^k J_1(X).
+$$
+在第 3 节的模数下，$D\sum_i y_i$ 等于 $A(r^{-1})B(r)$ 乘一个单位。具体地，块截距可写为
+$C-3^{w-1-k}(3^k b_i+2^j c_i)$，而块内所有日相位的前缀乘子之和可写为 $C&#x27;+b_i+2^{-j}3^k c_i$。后式只有两对位置的第二日产生变化。两份常数都由全周几何和消去。
+
+若 $d\in\mathcal D_*$，$\zeta$ 为本原 $d$ 次根，则 $A(\zeta)$ 和 $B(\zeta)$ 都非零。否则例如 $A(\zeta)=0$，则 $J_0(\zeta)\ne0$ 且在 $\mathbb Z[\zeta]$ 中被 $2^j$ 整除。其非零范数绝对值至少为 $2^{j\varphi(d)}$，同时至多为 $g^{\varphi(d)}$。但由 (7) 及 $\lg g=O_c(\lg M)$ 有 $2^j&gt;g$，矛盾。$B$ 只需对调下标。
+
+第 4 节的素数分组可原样使用。每个 $A_d$ 中属于首阶 $d$ 的一枚素数幂，其在 $Q_0$ 中的损失至多是两份结式的相应赋值之和，这次分别对 $A,B$ 作单点取值即可。因 $|j-k\alpha|\le(2+c)/w$，有 $2^j+3^k\le3\cdot 2^j$。故
+$$
+ Q_0\ge\prod_{d\in\mathcal D_*}
+     \frac{A_d}{d\cdot|\operatorname{Res}(\Phi_d,A)\operatorname{Res}(\Phi_d,B)|}
+      \ \ge\ \left(\frac{\sqrt{UV}}{3(3g\,2^j)^2}\right)^{R_*}.
+$$
+取对数，每一频率至少贡献 $M-2j-2\lg g-O_c(1)$。由 (7) 第一项与第二项之差 $M-2j\gg_c M^{1/13.3}$，大于对数损失，故得 (6)。
+
+**边界。** 若 $g=1$，单块没有可利用的非平凡块频率，(6) 未给结论。$S=1+2/w$ 开始可能有三处可变位置，三处即使各自远离半块也未必都落在某个短于半块的区间内。下一问是该如何避免把正、逆两份结式都按整个跨度收费。这里只处理上述极差层，总和检测未扩展到任意近临界字。
+
+# 双标签在互素与素数公因子时钟上可直接读全
+
+**研究稿 F6。** 旧窗口稿第 1、2、7 节用窗口多项式在 $1,3$ 的二重根处理一阶标签和窗重极差 $E\le3$。这里按标签数取二项式系数，避开模小素数不能除阶乘的问题，得到全阶数版。后半段的分层与行列式判据是旧证明的移植。它和 F3 的反例共同说明最大公因子的作用。
+
+## 1　结论与时钟
+
+取本原奇偶字 $s$，长度 $n$、奇重 $K&gt;0$，$2^n&gt;3^K$。记 $2y_{i+1}=3^{s_i}y_i+s_i$ 为其有理周期，$Q$ 为共同既约分母，$Q_d$ 为所有 $\sum_i y_i\prod_{a\in J}s_{i+a}$、$|J|\le d$ 的分母最小公倍数。空集也计入。记
+$$
+       W(i,t)=\sum_{a&lt;t}s_{i+a},\qquad
+       E=\max_{0\le t&lt;n}(\max_i W(i,t)-\min_i W(i,t)),\qquad
+       g=\gcd(n,K).
+$$
+求和从 $a=0$ 起。记 $t_i$ 为奇日时刻，$S$ 为 $t_i-in/K$ 的极差。
+
+**定理。** 对每个整数 $d\ge1$，若 $g=1$ 或 $g$ 为素数，则
+$$
+                     E\le2d+1\quad\Longrightarrow\quad Q_d=Q .
+$$
+特别地，两标签足以处理 $E\le5$ 的整个范围。用奇日时钟表述，$S\le1+d\lg3$ 即为充分条件，两标签的界是 $1+2\lg3$。不要求时钟近临界。这里 $Q=1$ 的情形自然成立，没有排除真整数圈。
+
+为证 $S$ 条件，令 $\lambda=K/n$。长 $t$ 的窗口有 $u$ 枚奇日时，若 $u\ge1$，首尾相距至多 $t-1$，故 $(u-1)/\lambda-S\le t-1$。当 $u=0$ 这条也成立。窗前最近奇日与窗后首个奇日相距至少 $t+1$，故 $(u+1)/\lambda+S\ge t+1$。从而 $E\le 2+2\lambda(S-1)$。当 $S\le1+d\lg3$ 时右端严格小于 $2d+2$，因为 $\lambda&lt;1/\lg3$。
+
+## 2　高重数窗口根
+
+反设 $p\mid Q/Q_d$，则 $p\ge5$。令 $c_i=Qy_i/(Qy_0)\bmod p$ 为周期单位权，$c_0=1$。因 $Qy_{i+1}\equiv3^{s_i}Qy_i/2\bmod p$，
+$$
+       c_{i+t}=2^{-t}3^{W(i,t)}c_i.
+$$
+每个至多 $d$ 个偏移的标签乘积对 $c_i$ 加权求和都为零，对权的任意平移也如此。取
+$$
+                    P_t(X)=\sum_i c_i X^{W(i,t)}.
+$$
+对 $0\le j\le d$，$P_t(1+Z)$ 的 $Z^j$ 系数为 $\sum_i c_i\binom{W(i,t)}j$，即窗口内所有 $j$ 元偏移集标签和的总和。$P_t(3+Z)$ 相应系数为 $2^t3^{-j}\sum_i c_{i+t}\binom{W(i,t)}j$，同样为零。故
+$$
+                 (X-1)^{d+1}(X-3)^{d+1}\mid P_t(X)\quad\bmod p .
+$$
+该论证在 $p\le d$ 时仍有效。去掉最低可能幂次后次数至多 $E$，所以 $P_t$ 恒零。即对任意给定 $t$ 和 $v$ 都有
+$$
+                    \sum_{i:W(i,t)=v}c_i=0\bmod p .             \tag{1}
+$$
+
+## 3　把相对高度分成两端高度
+
+令 $a=n/g,\ k=K/g,\ r=3^k/2^a\bmod p$，则 $r^g=1$。置
+$$
+              b_i=aW(0,i)-ki,\qquad b_{i+n}=b_i .
+$$
+在环 $\mathbb F_p[T]/(T^n-1)$ 上考虑 Laurent 多项式乘积
+$$
+       \left(\sum_j T^j X^{b_j}\right)
+       \left(\sum_i c_i T^{-i} X^{-b_i}\right).
+$$
+因 $b_{i+t}-b_i=aW(i,t)-kt$，取 $T^t$ 系数后由 (1) 知此乘积恒零。
+
+实际上前一因子的任一 $X$ 系数乘后一因子的任一 $X$ 系数也都为零。确实，对 $T^n-1$ 每个不可约因子幂 $L^u$，两边所有系数的最小 $L$ 阶相加至少为 $u$，否则除去各自的公因子后在域 $\mathbb F_p[T]/L$ 上得到两个非零 Laurent 多项式之积为零。故任意选出的两系数之积都被 $L^u$ 整除。此处容许 $p\mid n$。
+
+对每个出现的高度 $b$，所有对应日期因 $b\equiv-ki\bmod a$，落在单个余位 $j_b$ 上。写成 $j_b+am$，将其 $m$ 的集合记为 $B_b\subseteq\mathbb Z/g$。其权恰为 $\kappa_b r^m$，固定的 $\kappa_b$ 为单位。取上述两端高度系数、再取 $T^{j_{b&#x27;}-j_b+au}$ 项，便有
+$$
+               \sum_{m\in B_b,\ m+u\in B_{b&#x27;}}r^m=0\bmod p
+                               \qquad(b,b&#x27;,u\ \text{任意}).     \tag{2}
+$$
+
+## 4　素数时钟上的矛盾
+
+将全部 $B_b$ 的指示行及其平移排成一个整矩阵 $V$。常数 1 行在其行空间内，因为同一余位上的高度集合形成分割。由 (2) 得
+$$
+                  V\operatorname{diag}(r^m)V^{\mathsf T}=0\bmod p.
+$$
+一方面常数行和自身配对给 $\sum_{m&lt;g}r^m=0\bmod p$，已排除 $g=1$。若 $g$ 为素数，则 $r=1$ 时 $p=g$，否则 $r$ 的阶为 $g$，于是 $p\ge g+1$。
+
+另一方面必有一个非空非满的 $B_b$，否则 $b_i$ 总以 $a$ 为周期，从相邻差可知 $s$ 也以 $a$ 为周期。因为 $g$ 是素数，这一行的所有平移在有理数上满秩。其多项式不被 $1+X+\cdots+X^{g-1}$ 整除，在 1 处也非零。取这 $g$ 行为方阵 $V_0$。上面加权矩阵的各项被 $p$ 整除，取行列式给
+$$
+      p^g\mid\det(V_0)^2,\qquad
+      0&lt;\det(V_0)^2\le |B_b|^g&lt;g^g
+$$
+其中 $r$ 取任一模 $p$ 的整数代表，行列式对角因子是单位，右端使用 Hadamard 不等式。于是 $p&lt;g$，矛盾。
+
+**边界。** F3 第 7、8 节 在 $E=2,S=1$ 时也能有 $Q_2&lt;Q$，故时钟公因子的假设不可直接删去。没有证明 $E=2d+2$ 时必然失效，也没有把仅检出非整数和恢复全部分母混为一谈。
+
+# 近临界时钟上，最小极差附近的总和几乎读全分母位数
+
+**研究稿 F7。** F5 第 6 节用物理日期衡量两处可变位置的距离。多于两处时，它们未必能同时装入短于半块的圆弧。这里按取整误差重新编号，所有可变位置都变成一个低次多项式的系数。用一个短的整数关系作第二次消元，能覆盖随字长增加的多处变化，且补上了常数频率。因此我们能估计读到的位数比例，并允许互素时钟。
+
+## 1　结论
+
+令 $s$ 是长 $n$、奇重 $K&gt;0$ 的本原二进字，$2^n&gt;3^K$。记正有理周期 $2y_{i+1}=3^{s_i}y_i+s_i$ 的共同最简分母为 $Q$，总和 $\sum_i y_i$ 的最简分母为 $Q_0$。令 $\lg=\log_2$，
+$$
+ \alpha=\lg3,\qquad g=\gcd(n,K),\quad M=n/g,\quad w=K/g,\quad
+ U=2^M,\quad V=3^w,\quad D=U^g-V^g .
+$$
+把奇日列为 $t_i$，满足 $t_{i+K}=t_i+n$。令 $S$ 为 $t_i-in/K$ 的极差。
+
+**定理。** 令 $K\to\infty$，假设 $c&gt;0$ 固定且
+$$
+                 0&lt;n-K\alpha\le c/K .
+$$
+取任意固定 $0&lt;\beta&lt;1/14.3$。若非负整数 $L=o(M^\beta)$，且
+$$
+                           S\le1+L/w,
+$$
+则
+$$
+                   \boxed{\quad \lg Q_0\sim\lg Q\sim (1+R)M .\quad} \tag{1}
+$$
+$R$ 为第 2 节所定义的非平凡活跃频率数，$0\le R\le g-1$。特别地，$\lg Q_0/\lg Q\to1$，即使 $g$ 固定甚至 $g=1$ 也成立。更精确地，
+$$
+ \begin{aligned}
+  \lg Q_0&amp;\ge(1+R)\left[M-O_{c,\beta}
+      \bigl(M^\beta\lg M+(L+1)M^{1-\beta}\bigr)\right],\\
+  \lg Q&amp;\le(1+R)(M+1).
+ \end{aligned}                                                     \tag{2}
+$$
+
+这是关于分母位数的结论。即便 $L=0$ 且 $S=1$，也不能由此推出 $Q_0=Q$，或把总和换成固定枚数的标签后必读全分母，见 F3 第 7、8 节。$M$ 是约去最大公因数之后的日长，定理没有覆盖所有固定 $S&gt;1$。这里使用的是总和的真实分母，故同时排除本范围内充分大的真整数圈。对于整数圈，项目已有更强的极差下界，新增对象是有理圈上可见的位数。
+
+## 2　用奇日的取整余量重新编号
+
+从最小偏差的奇日起算，旋转后令 $t_0=0$，即
+$$
+                     0\le wt_i-Mi\le w+L .
+$$
+因为 $0&lt;M-\alpha w\le c/(g^2 w)$，有 $w,M\to\infty$，$M=\alpha w+o(1)$。否则 $M,w$ 都有界，$g\to\infty$ 与有限个正差矛盾。以下 $L&lt;w$。取整数 $j,k$ 满足
+$$
+              jw-kM=1,\qquad 1\le k&lt;w,
+$$
+并令
+$$
+         X=2^j/3^k,\qquad Z=2^M/3^w,\quad
+     l_r=\lfloor kr/w\rfloor,\quad i_r=kr-l_rw\quad (0\le r&lt;w).
+$$
+$i_r$ 遍历 $0,\ldots,w-1$。下标 $i=i_r+aw,\ 0\le a&lt;g$ 恰对应 $wt_i-Mi\equiv r\bmod w$。因而
+$$
+                 t_{i_r+aw}=jr+(a-l_r)M+\epsilon_{r,a},
+$$
+其中 $\epsilon_{r,a}$ 是 0 或 1，且 $r&gt;L$ 时只能为 0。特别地 $\epsilon_{0,0}=0$。以上只改变奇日编号，取整位置即使靠近标称块的边界也成立。
+
+令
+$$
+ J_r(Y)=\sum_{a&lt;g}\epsilon_{r,a}Y^a,\qquad G(Y)=\sum_{a&lt;g}Y^a,
+$$
+$$
+ \mathcal D=\{1\}\cup
+ \{d&gt;1:d\mid g,\ \text{存在 }0\le r\le L\text{ 使 }\Phi_d\nmid J_r\},
+ \qquad R=\sum_{d\in\mathcal D,\ d&gt;1}\varphi(d).
+$$
+当 $g=1$ 时 $R=0$。若 $g&gt;1$，则至少有一个非常值选择列，否则 $t_{i+w}=t_i+M$ 与本原性矛盾。$\Phi_d$ 表示分圆多项式。
+
+## 3　正逆两个相位和
+
+记
+$$
+             A=\sum_{i&lt;K}2^{t_i}3^{-i},\qquad
+             B=\sum_{i&lt;K}2^{-t_i}3^i .
+$$
+对与 6 互素的模数，有理数只需把 2、3 的幂取逆。直接展开周期递推得
+$$
+       D y_0=3^{K-1}A,\qquad D\sum_i y_i\equiv 2\cdot3^{K-1}AB\bmod D . \tag{3}
+$$
+后式可令 $c_i=2^{-i}3^{\sum_{j&lt;i}s_j}$。则 $Dy_i\equiv Dy_0 c_i\bmod D$，由 $2c_{i+1}=(1+2s_i)c_i$ 且 $c_n=1\bmod D$ 得 $\sum_i c_i\equiv2\sum_{i:s_i=1}c_i=2B$。因此每个 $p\mid D$ 在 $Q_0$ 中的损失恰为 $\min(v_p(D),v_p(A)+v_p(B))$。
+
+代入第 2 节的编号，利用 $2^\epsilon=1+\epsilon$、$2^{-\epsilon}=1-\epsilon/2$，得到有理数等式
+$$
+ \begin{aligned}
+ A &amp;=G(Z)\sum_{r&lt;w} X^rZ^{-l_r}
+                +\sum_{r\le L}X^r Z^{-l_r}J_r(Z),\\
+ B &amp;=G(Z^{-1})\sum_{r&lt;w} X^{-r}Z^{l_r}
+                -\tfrac12\sum_{r\le L}X^{-r} Z^{l_r}J_r(Z^{-1}).
+ \end{aligned}                                                        \tag{4}
+$$
+令 $D_d=V^{\varphi(d)}\Phi_d(Z)$，则 $D=\prod_{d\mid g}D_d$，$D_1=U-V$。所有不在 $\mathcal D$ 内的 $d\mid g$ 对应的 $\Phi_d$ 的乘积同时整除 $G$ 和每个 $J_r$。在 (4) 第一式中提出这一乘积，再代入实际 $Z$，便由 (3) 知
+$$
+                      Q\mid\prod_{d\in\mathcal D}D_d.                 \tag{5}
+$$
+被提出的是公共多项式的整个乘积，允许不同 $D_d$ 共享素因子。由 $D_d\le (U+V)^{\varphi(d)}$ 得到 (2) 的上界。
+
+## 4　短整数关系要同时满足的两个界
+
+唯一的定量文献输入为 Rozier–Terracol v5 命题 6.3 式 (22) 转述的 Rhin 界。当 $H=\max(|a|,|b|)\ge2$ 时
+$$
+                   |a\ln2-b\ln3|\ge H^{-13.3}.
+$$
+先取 $a=M,b=w$，即
+$$
+    M^{-13.3}\le(M-\alpha w)\ln2\le c\ln2/(g^2w).
+$$
+因此 $\lg g=O_c(\lg M)$，且 $D_1=U(1-\exp(-(M-\alpha w)\ln2))\gg U M^{-13.3}$。
+
+另取 $H_0=\lfloor M^{1-\beta}\rfloor$。对 $0,w,2w,\ldots,H_0w$ 在模 $M$ 的圆周上取最近两点，得
+$$
+  1\le a\le H_0,\qquad u=aw-bM,\qquad 0&lt;|u|\le M/(H_0+1)&lt;M^\beta .     \tag{6}
+$$
+因 $(w,M)=1$ 且 $H_0&lt;M$，故 $u\ne0$。充分大时 $1\le b\le a$。此时
+$$
+          |a-\alpha b|\le\frac{|u|+b(M-\alpha w)}w
+                               \ll_c M^{\beta-1}.
+$$
+于是 $a,b\to\infty$ 且 $a\sim\alpha b$。第二次用 Rhin 界得
+$$
+       \min(a,b)\gg_c M^{(1-\beta)/13.3},\qquad
+       \min(a,b)&gt;|u|\lg g                                               \tag{7}
+$$
+对充分大 $M$ 成立。最后一步正是使用 $\beta&lt;1/14.3$ 和 $\lg g=O_c(\lg M)$ 的地方。不能只用 (6) 的小余量而允许 $a,b$ 任意小。
+
+由 $jw-kM=1$ 得 $X^w=2Z^k,\ X^M=3Z^j$，所以精确地
+$$
+                X^u=2^a3^{-b} Z^{v},\qquad v=ak-bj .                \tag{8}
+$$
+
+## 5　每个阶上构造两份非零小结式
+
+固定 $d\in\mathcal D$，取复本原 $d$ 次根 $\zeta$。设 $\sigma=+1$ 或 $-1$，分别对应 $A$ 和 $B$，用变量 $T$ 代表 $X^\sigma$。
+
+**要估计的多项式。** 若 $d&gt;1$，取
+$$
+             P_\sigma(T)=\sum_{r\le L}\zeta^{-\sigma l_r}
+                                   J_r(\zeta^\sigma)T^r .
+$$
+该多项式非零，由 $d$ 被选入及分圆多项式不可约性保证。若 $d=1$，对两个方向都取
+$$
+            P_\sigma(T)=g+(T-1)\sum_{r\le L}J_r(1)T^r .
+$$
+这个常数项为 $g-J_0(1)\ge1$。其来源是 $Z=1$ 下 $X^w=2$，故 $T=X$ 时 $(T-1)\sum_{r&lt;w}T^r=1$，而 $T=X^{-1}$ 时乘积为 $-1/2$。再把 (4) 的两式分别乘 $X-1$ 和 $-2(X^{-1}-1)$ 即得。此处的 $Z=1$ 指后文局部取值，不是实际有理数等式。
+
+去掉 $P_\sigma$ 最低的 $T$ 幂次，记结果为 $P$，则 $P(0)\ne0$。其次数 $l\le L+1$，每个系数在每个复嵌入下的绝对值均至多 $g$，常数相位的相邻系数差也满足该界。
+
+**消去 $T$。** 令 $t=|u|$。按照 (8)，若 $\sigma u&gt;0$，取
+$$
+                 F_\sigma(T)=3^b T^t-2^a\zeta^v .
+$$
+若 $\sigma u&lt;0$，取
+$$
+                 F_\sigma(T)=2^a T^t-3^b\zeta^{-v} .
+$$
+置 $\mathcal R_\sigma=\operatorname{Res}_T(F_\sigma,P)\in\mathbb Z[\zeta]$。两种情况的结式都非零。例如第一种若为零，按 $2^a$ 约化 Sylvester 行列式得到
+$$
+                   (3^b)^l P(0)^t\equiv0\bmod 2^a\mathbb Z[\zeta].
+$$
+去掉互素因子再取绝对范数，得 $2^{a\varphi(d)}\le g^{t\varphi(d)}$，与 (7) 矛盾。第二种按 $3^b$ 约化同理。这个检验也涵盖 $P$ 为常数的情形。
+
+在每个嵌入下，用 Sylvester 阵中的 $t$ 行 $P$ 及 $l$ 行 $F_\sigma$ 的长度估计得
+$$
+ \lg|\mathcal R_\sigma|
+    \le t\lg(g\sqrt{L+2})+l\lg(2^a+3^b)
+    \ll_{c,\beta} M^\beta\lg M+(L+1)M^{1-\beta}
+    .                                    \tag{9}
+$$
+以下直接记 $\mathcal E=M^\beta\lg M+(L+1)M^{1-\beta}$。$Z$ 的幂次 $v,l_r$ 不论多大，在这里都是单位根的幂，不按展开后的物理位数收费。
+
+## 6　回到真分母
+
+与 F5 第 4 节 同样，对每个 $d\in\mathcal D$，从 $D_d$ 中只取 $\operatorname{ord}_p(Z)=d$ 的那些素数的全部幂次，记乘积为 $D_d^\circ$。由奇素数提升及分圆分解，未取部分的素数满足 $d=\operatorname{ord}_p(Z)\,p^j$ 且 $j\ge1$，在 $D_d$ 中各只占一层。故 $D_d^\circ\ge D_d/d$，不同 $d$ 的所取部分两两互素。这也包括 $d=1$，此时全部保留。
+
+在环 $\mathbb Z[\zeta]$ 中可以将 $\zeta$ 送至 $Z\bmod D_d^\circ$，因为 $\Phi_d(Z)\equiv0$，且 $Z$ 为单位。由 (8)，模此数在 $T=X^\sigma$ 有 $F_\sigma(T)=0$。当 $d&gt;1$ 时 $Z-1$ 为单位且 $Z^g=1$，故 (4) 中 $G$ 项归零。于是 $P(X^\sigma)$ 与相应的 $A$ 或 $B$ 只差一个单位。$d=1$ 时 $Z=1$，且 $X-1$ 为单位，因为 $X^w=2$，上节的乘法变换仍只改变单位因子。
+
+设 $E_+=\gcd(D_d^\circ,A)$，$E_-=\gcd(D_d^\circ,B)$，有理数中的 2、3 幂均忽略。由结式的整系数组合恒等式，模 $E_\sigma$ 取值时两多项式同点为零，故 $\mathcal R_\sigma$ 亦送为零。于是
+$$
+             E_\sigma\mid
+            |\operatorname{Norm}_{\mathbb Q(\zeta)/\mathbb Q}\mathcal R_\sigma|.
+$$
+确实，绝对范数是全部共轭的乘积，均在同一环内，其中原因子已经送零。这个取值对整个 $D_d^\circ$ 的相应约数同时进行，未对每个素数重复支付范数。
+
+由 (3) 和不同阶的互素性，$Q_0$ 至少为所有 $D_d^\circ/(E_+E_-)$ 的乘积。若某素数在两边同时损失，分母的两份损失相加只会使这个下界偏小。由 (9) 两个范数的合计对数为 $O_{c,\beta}(\varphi(d)\mathcal E)$。对 $d&gt;1$ 有 $D_d\ge(UV)^{\varphi(d)/2}$，见 F5 第 4 节，因此
+$$
+        \lg D_d^\circ\ge \varphi(d)(M-o(1))-\lg d.
+$$
+因 $d\le g$，最后一项为 $O_c(\lg M)$。$d=1$ 时已由第 4 节得 $\lg D_1\ge M-O(\lg M)$。合计各项便得 (2) 下界。因 $\mathcal E=o(M)$，(1) 随即成立。
+
+## 7　只要求检出非整数时，允许更宽的极差
+
+**定理。** 保留第 1 节的近临界假设。若 $0\le L&lt;w,\ S\le1+L/w$，且 $L=o(M/\lg M)$，则
+$$
+          \boxed{\quad
+          \lg Q_0\ge M-O_c\big(\sqrt{M(L+1)\lg M}\big).
+                  \quad}                                         \tag{10}
+$$
+因此只要 $S\le1+o(1/\lg M)$，就有 $\lg Q_0\ge(1-o(1))M$。此处只取常数相位，不声称在这个更宽范围内仍有 (1)。当 $g=1$，由 $Q\le U-V$ 可同时恢复 $\lg Q_0\sim\lg Q\sim M$。
+
+**证明。** 在 $d=1$ 时，
+$$
+             P(T)=g+(T-1)\sum_{r\le L}J_r(1)T^r
+$$
+是有理整系数多项式，且在全部 $T&gt;0$ 上严格为正。因为 $0\le J_r(1)\le g$，在 $T\ge1$ 时显然，在 $0&lt;T&lt;1$ 时有 $P(T)\ge gT^{L+1}&gt;0$。
+
+改取 $H_0=\lfloor\sqrt{M\lg M/(L+1)}\rfloor$，仍如 (6) 找
+$$
+             1\le a\le H_0,\qquad 0&lt;|u|=|aw-bM|\le M/(H_0+1).
+$$
+$H_0\to\infty$ 且 $H_0&lt;M$，充分大时 $1\le b\le a$。将 $a,b,u$ 除以 $(a,b)$，保留同名，有 $(a,b)=1$ 及原有上界。第 5 节在 $\zeta=1$ 时的二项式 $F_\sigma$ 在有理数上不可约。事实上其根的复绝对值全为 $(2^a/3^b)^{\pm1/t}$，其中 $t=|u|$。若有次数为 $l&gt;0$ 的首一有理因子，它的常数项绝对值为 $(2^a/3^b)^{\pm l/t}$，故 $t\mid al,bl$。由 $(a,b)=1$ 得 $t\mid l$，只能是全因子。该二项式有正实根，而 $P$ 没有，所以两方向的结式都非零。这一步替代了原先对 $a,b$ 的下界要求。
+
+照 (9) 估计两个普通整数结式，各自对数至多
+$$
+ O_c\left(\frac{M\lg M}{H_0+1}+(L+1)H_0\right)
+      =O_c\!\left(\sqrt{M(L+1)\lg M}\right).
+$$
+这里还用到第 4 节的 $\lg g=O_c(\lg M)$。只在 $D_1=U-V$ 处套用第 6 节，即得 (10)。当 $S\le1+o(1/\lg M)$ 时，可取 $L=\max(0,w(S-1))$，它是整数且满足上述增长条件。
+
+**显式宽度。** 同一证明还给出
+$$
+        S\le1+\frac{1}{100\lg M}
+             \quad\Longrightarrow\quad
+        \lg Q_0\ge M/6
+$$
+对充分大的 $K$ 成立。取 $H_0=\lfloor32\lg M\rfloor$，$L=\max(0,w(S-1))\le M/(100\alpha\lg M)$。由第 4 节 $\lg g\le6.15\lg M+O_c(1)$，故 $\lg(g\sqrt{L+2})\le6.65\lg M+O_c(1)$。又 $|a-\alpha b|=O_c(1/H_0)$ 在约分后仍成立，故 $\lg(2^a+3^b)\le H_0+O_c(1)$。两份结式的对数合计至多
+$$
+            \left(2\left(\frac{6.65}{32}
+                  +\frac{32}{100\alpha}\right)+o_c(1)\right)M.
+$$
+括号内的常数小于 $5/6$，而 $\lg D_1\ge M-O(\lg M)$，即证。
+
+**反审边界。** 混合阶 $d&gt;1$ 时，多项式的系数带有单位根因子，正实轴论证不再适用。故 (10) 不可将右侧乘上 $1+R$。若想继续扩大极差，首先需处理 $L$ 与 $M/\lg M$ 同量级且隐常数任意的情形，区分总和检测与全部活跃阶的位数恢复。
+
+# 混合相位上的共轭约束，及三种精确分母
+
+**研究稿 F8。** F7 第 5 节保证结式非零时，要求短整数关系的物理长度超过余量和系数高度的乘积。我们改为给出每个不可约因子的最低次数。由此可把 F7 的全分母位数结论从幂次很小的余量扩大到接近线性的余量。另附不依赖近临界假设的短公式。
+
+## 1　结论和符号
+
+取长 $n$、奇重 $K&gt;0$ 的本原二进日字 $s$，$2^n&gt;3^K$，正有理圈满足 $2y_{i+1}=3^{s_i}y_i+s_i$。$Q$ 为日值共同最简分母，$Q_0$ 为总和最简分母。记 $\lg=\log_2$、$\alpha=\lg3$、$g=(n,K)$、$M=n/g$、$w=K/g$、$D=2^n-3^K$。$S$ 为奇日 $t_i$ 的 $t_i-iM/w$ 极差。沿用 F7 第 2 节的 $R$，即在某个取整余量上有非零傅里叶系数的非平凡块频率总数。
+
+**定理。** 设 $K\to\infty$、$0&lt;n-K\alpha\le c/K$，$c&gt;0$ 固定。只要
+$$
+        S\le 1+o\!\left((\lg M)^{-13.3}\right),
+$$
+便有
+$$
+                \boxed{\quad \lg Q_0\sim\lg Q\sim(1+R)M .\quad}    \tag{1}
+$$
+这里允许 $g$ 任意。更具体地，令 $L=\max(0,w(S-1))$，这是整数且 $L=o(M/(\lg M)^{13.3})$。有
+$$
+ \lg Q_0\ge(1+R)M\left[
+       1-O_c\!\left(\left(\frac{L+1}M\right)^{1/13.3}\lg M\right)\right].
+                                                                    \tag{2}
+$$
+
+当 $S$ 更大，只要求总和检出一部分分母时，仍用 F7 第 7 节的 $S\le1+1/(100\lg M)$ 和 $\lg Q_0\ge M/6$。本节结论的优势是包含所有非平凡活跃频率，且比例趋于 1。
+
+## 2　单位根系数不会把二项式拆成任意小的因子
+
+设 $E=\mathbb Q(\zeta)$，$\zeta$ 为任意单位根。$a,b,t$ 为正整数且 $(a,b)=1$，$v$ 为整数。对任一符号，以下二项式在 $E$ 上每个不可约因子的次数 $h$ 均满足 $t\mid 2h$。
+$$
+                 T^t-(2^a3^{-b})^{\pm1}\zeta^v .                   \tag{3}
+$$
+
+确实，取因子的一个根 $\rho$，置 $\lambda=N_{E(\rho)/E}(\rho)$。则
+$$
+    \lambda^t=(2^a3^{-b})^{\pm h}\zeta^{vh},\qquad
+    (\lambda\bar\lambda)^t=(2^a3^{-b})^{\pm 2h}.
+$$
+分圆域中的复共轭与全部自同构可交换，因此每个 $\sigma(\lambda\bar\lambda)$ 都是严格正实数，均为同一个有理数的正实 $t$ 次根。于是 $\lambda\bar\lambda\in\mathbb Q$。比较 2、3 赋值便得 $t\mid 2ah,2bh$，故 $t\mid 2h$。
+
+这只保证 $h\ge t/2$。例如在 $\mathbb Q(i)$ 中，$T^2-(2/9)i$ 有根 $(1+i)/3$，不能把下界直接写成 $t$。
+
+## 3　取适中的关系长度
+
+取
+$$
+             H=\left\lfloor\left(\frac{M}{16(L+1)}\right)^{1/13.3}
+                      \right\rfloor.
+$$
+则 $H/\lg M\to\infty$，且 $H&lt;M$。照 F7 第 4 节取 $1\le a\le H$、$b\in\mathbb Z$ 使 $0&lt;|aw-bM|\le M/(H+1)$。除以 $(a,b)$ 后保留同名，令 $t=|aw-bM|$。因为 $w/M\to1/\alpha$，充分大时仍有 $1\le b\le a\le H$，且 $a,b\to\infty$，否则 $\alpha$ 有理。引用 Rhin 下界，Rozier–Terracol v5 命题 6.3 式 (22)，得
+$$
+ \begin{aligned}
+     \frac{M}{H+1}\ \ge\ t
+     &amp;\ge w|a-\alpha b|-b(M-\alpha w)\\
+     &amp;\ge \frac{w}{\ln 2} H^{-13.3} - O_c(H/M)
+          &gt;2(L+1).
+ \end{aligned}                                                      \tag{4}
+$$
+最后一步用 $w&gt;M/2$ 以及 $H^{-13.3}\ge16(L+1)/M$。此处对约分后的 $a,b$ 重新估计，约分前的下界不能沿用。
+
+回到 F7 第 5 节。每个活跃阶 $d$ 上，两个符号的 $F_\sigma$ 首一化后均为 (3) 的形式，而 $P$ 非零且次数至多 $L+1$。由 (4) 及第 2 节，两份结式均非零。这就替代了 F7 式 (7) 的限制。对每一复嵌入，F7 式 (9) 的行列式估计成为
+$$
+       \lg|\mathcal R_\sigma|
+          \ll_c \frac{M\lg M}{H+1}+(L+1)H
+          \ll_c M\left(\frac{L+1}M\right)^{1/13.3}\lg M .
+$$
+这里用到了 F7 的 $\lg g=O_c(\lg M)$ 和 $1/13.3&lt;1/2$。照 F7 第 6 节对每个阶的结式取绝对范数并只保留两两互素的满阶部分，每阶损失至多上式乘 $\varphi(d)$ 再加 $O_c(\lg M)$。对活跃阶求和给出 (2)，上界 $\lg Q\le(1+R)(M+1)$ 不变，故 (1) 成立。
+
+**适用条件还能单独检查。** 若另有一列互素关系 $1\le b\le a$，满足
+$$
+      2(L+1)&lt;|aw-bM|=o(M/\lg M),\qquad (L+1)a=o(M),
+$$
+即使 $L$ 超出本定理的统一保证，以上两份结式仍给 (1)。因此继续研究更宽极差时，可先检查有无这种关系。若所有短关系在约分后都落到 $|aw-bM|\le2(L+1)$，本定理没有排除某个非平凡相位上的两多项式出现公因子。此时判断 $Q_0$ 和 $Q$ 的损失是否同步可能更有效。
+
+## 4　不依赖渐近的三种精确值
+
+仍假设 $2^n&gt;3^K$、字本原。以下只用 F7 第 2、3 节的代数式，不要求时钟近临界。
+
+|条件|$Q$|$Q_0$|
+|---|---|---|
+|$g=1,\ S&lt;1$|$D$|$D$|
+|$g=1,\ S=1+1/w,\ w\ge2$|$D/\gcd(D,7)$|$D/\gcd(D,49)$|
+|$g=2,\ S=1$|$D$|$D$|
+
+令 $jw-kM=1$、$X=2^j/3^k$，当 $w=1$ 用 $j=1,k=0$。模 $2^M-3^w$ 有 $X^w=2,\ X^M=3$，且 $X-1$ 为单位。从极差最小端的奇日起算，F7 式 (3)、(4) 的 $A,B$ 分别与 $P(X),P(X^{-1})$ 相差单位因子，其中
+$$
+                   P(T)=g+(T-1)\sum_{r\le L}J_r(1)T^r .
+$$
+
+第一行的 $P=1$。第二行恰有 $\epsilon_{0,0}=0,\ \epsilon_{1,0}=1$，故 $P(T)=T^2-T+1$ 且 $P(T^{-1})=T^{-2}P(T)$。令 $C=\gcd(D,P(X))$，有理数中的 2、3 幂作为单位。则 $X^6=1\bmod C$，从而 $C\mid\gcd(2^6-1,3^6-1)=7$。反过来，若 $7\mid D$，则 $X^M=3\bmod7$，而 3 的模 7 阶为 6，故 $X$ 模 7 阶也为 6，确有 $P(X)=0\bmod7$。所以 $C=\gcd(D,7)$。两方向各损失同样的一层，代入 F7 式 (3) 即得表中分母。因 F6 还给出 $Q_1=Q$，总和与单标签在此处的差别恰由 $49\mid D$ 决定。
+
+第三行有唯一一处取整变化，$P(T)=1+T$。$X=-1$ 模某个 $p\mid 2^M-3^w$ 会迫使 $2=(-1)^w\bmod p$，与 $p\ge5$ 矛盾。模 $2^M+3^w$ 时 $Z=2^M/3^w=-1$，故 $G(Z)=0,\ J_0(Z)=-1$，F7 式 (4) 两个方向均为单位。因这两个奇模互素，结论成立。
+
+**算例。** $n=13,K=2$，奇日在 0 和 8，给出 $S=1+1/2$。此时 $D=8183=49\cdot167$、$Dy_0=3+2^8=259=7\cdot37$，故 $Q=1169,\ Q_0=167,\ Q_1=1169$。这是读全分母与检出非整数分离的有限样例。</p>
+<h2>Limitations</h2><p class="plain">位数比趋于 1 不表示分母比趋于 1。Rhin 输入只用于更强的近临界估计。未从极差或有限标签结论推出一般分母完全恢复，也未覆盖文中条件之外的所有周期字。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · 乘法阶 · 分母下界 · 双标签 · 时钟 · 近临界</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/html/2502.00948v5" class="">https://arxiv.org/html/2502.00948v5 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T20:49:41Z">2026-12-29T20:49:41Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>337c0a796b9388a10ff93f7c32fa7e3fe036c4d837f7fe07e6c302f0d525ed41</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
