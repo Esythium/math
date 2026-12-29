@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Two parity checkpoints&#44; fourth moments at both primes and uniform Collatz interval compression](https://esythium.github.io/math/research/collatz/two-checkpoints-parity-compression/) · Research draft · Current · v1 · Collatz &#183; cycles &#183; fourth moment &#183; interval compression &#183; parity &#183; subspace theorem
+- [Uniform first&#45;passage set bounds&#44; protected coalescence&#44; and a window criterion for finite Collatz cycles](https://esythium.github.io/math/research/collatz/high-coalescence-moving-barrier/) · Research draft · Current · v1 · Collatz &#183; barrier &#183; cycles &#183; density &#183; first passage &#183; maximum coalescence
 - [A long terminal path in total variation and maximal segment growth before hitting a fixed Collatz target](https://esythium.github.io/math/research/collatz/first-hit-basin-entrance-extreme/) · Research draft · Current · v1 · Collatz &#183; extreme value &#183; first passage &#183; inverse tree &#183; maximal segmental score &#183; natural density
 - [共用中间状态与五份有限题单的全部最短精确步证书](https://esythium.github.io/math/research/arithmetic-observations/collatz-exact-steps-and-all-minimum-finite-tests/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [共同奇偶字下跨缺段的条件比例与最少精确步数](https://esythium.github.io/math/research/arithmetic-observations/collatz-exact-step-counts-and-minimum-contradiction-length/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [近临界圈的局部高度带与低点窗口分离](https://esythium.github.io/math/research/collatz/local-spacings-and-low-window-counts/) · Research draft · Current · v1 · Collatz &#183; 低点窗口 &#183; 局部高度带 &#183; 有理圈 &#183; 模板距离 &#183; 近临界
 - [闭圈标记联合秩与低点等差数列覆盖界](https://esythium.github.io/math/research/collatz/joint-rank-and-low-point-progressions/) · Research draft · Current · v1 · Collatz &#183; 低点覆盖 &#183; 正有理圈 &#183; 私有赋值 &#183; 等差数列 &#183; 联合秩
 - [本原圈近返分层与精确差四正有理圈](https://esythium.github.io/math/research/collatz/integer-near-returns-rational-cycles/) · Research draft · Current · v1 · Collatz &#183; 整数窗口 &#183; 有理周期 &#183; 正整数圈 &#183; 精确差四 &#183; 近返
-- [固定深度保护率与受保护真源的三进读数](https://esythium.github.io/math/research/collatz/protected-source-depth-and-low-odd-weight/) · Research draft · Current · v1 · Collatz &#183; 三进低位 &#183; 保护盆地 &#183; 源高度 &#183; 逆树 &#183; 首达
-- [保护门槛下的大盆地访客与尾常数变化](https://esythium.github.io/math/research/collatz/protected-basin-visitors-and-threshold-tails/) · Research draft · Current · v1 · Collatz &#183; 保护门槛 &#183; 同步性 &#183; 尾常数 &#183; 有限证书 &#183; 访客计数
 
 <!-- research:end -->
 

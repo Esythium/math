@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two parity checkpoints, fourth moments at both primes and uniform Collatz interval compression · Esythium</title>
+<meta name="description" content="Current 任意 2^M 个连续整数，令 P=⌊M/3⌋，F_t=(log₂3)J_t−t，J_t 数快捷奇输入。同时 F_P、F_(M+P) 不低于 −10⁻⁶M 的起点至多 O(2^(0.93395M)) 个。由此得到任意长 Y 区间的共同晚时刻带奇重像数及全体正周期点的 O(Y^0.93395) 界。两表改权后另得独立几何模…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/two-checkpoints-parity-compression/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Two parity checkpoints, fourth moments at both primes and uniform Collatz interval compression</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T21:39:24Z">2026-12-29T21:39:24Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任意 2^M 个连续整数，令 P=⌊M/3⌋，F_t=(log₂3)J_t−t，J_t 数快捷奇输入。同时 F_P、F_(M+P) 不低于 −10⁻⁶M 的起点至多 O(2^(0.93395M)) 个。由此得到任意长 Y 区间的共同晚时刻带奇重像数及全体正周期点的 O(Y^0.93395) 界。两表改权后另得独立几何模型的归一化四次矩增长率在 0&lt;p≤0.6175 上等于 1。</p>
+<h2>Assumptions</h2><p class="plain">引用 evelynshiao 的公开 B01 证明，固定于 b2640b80。区间界只使用有限赋值子空间定理与文内的精确有限能量证书。分开列出的几何模型结论还使用同钟等和判据 (20) 及两底不等式 (127)，其中 B01 的通用卷积估计用于 (20)。</p>
+<h2>Basis and argument</h2><p class="plain"># 40　两次检查奇重就能压缩任意整数区间
+
+
+
+## 1　可以直接使用的数值
+
+快捷映射记为 $T$。偶数除二，奇数变为 $(3x+1)/2$。记 $\rho=\lg3,\ a=1/\rho$，$\lg=\log_2$。$J_t$ 数前 $t$ 次快捷操作中的奇输入，令
+$$
+       F_t=\rho J_t-t,\qquad P=\lfloor M/3\rfloor,\quad
+       N=M+P,\qquad H=10^{-6}M .
+$$
+$M$ 为正整数。$I$ 是任意 $2^M$ 个连续整数。以下结论用经典带有限赋值子空间定理，隐常数不有效。
+
+**两次检查。** 设 $b=0.93395$，则
+$$
+    \boxed{\displaystyle
+    \#\{x\in I:F_P(x)\ge-H,\ F_N(x)\ge-H\}\ll 2^{bM}.}          \tag{211}
+$$
+不需其间每一天都满足下界。将奇操作改成 $(3x+D)/2$，$D$ 为任一固定奇整数，起点改成 $x=r+Dy$，$y$ 在任意 $2^M$ 个连续整数上变动，结论对 $D,r$ 仍一致。
+
+回到标准映射，有如下推论。
+
+* 对任意长 $Y\ge2$ 的连续非负整数区间及所有 $t\ge10^7\lg Y$，不同的 $(T^t x,J_t(x))$ 至多 $O(Y^b)$ 个。
+* 全体正周期点合计，或者一条给定的互异正整数轨道，在任意长 $Y$ 的整数区间内都至多有 $O(Y^b)$ 点。
+* 任意 $2^M$ 个连续正整数中，除至多 $O(2^{bM})$ 个外，在第 $P$ 日与第 $N$ 日中至少有一日低于其自身一半。若首区间为 $[2^M,2^{M+1})$，还可把一半换成共同门槛 $2^{\lfloor(1-10^{-7})M\rfloor}$。
+
+**来源。** 承接本项目 C 的区间压缩、av_64 的十五位证书 与 sr_81 的双端四次关系。后者此前已给出任意大于 $0.9354766657\ldots$ 的压缩指数。参照 Lyapunov Weaver 的 rStation 28、93 的实源分离和双底数切口。这里将第五辑 B02 的两份带权四次矩用在同一整块上，整块的最后一段另用二进等式。分箱的代价由块内最低点两侧的精度相加抵消。B01 引出了此次的等和计数研究。本节用到的是可单独复算的能量上界，不假设 B02 等号已经成立。
+
+## 2　所需的概率输入
+
+给独立二进字中每位 1 概率 $p=313/500$，0 概率 $q=1-p$。长 $l$ 的字 $\omega$ 的标签为
+$$
+              B_l=\sum_{j=0}^{l-1}\omega_{j+1}2^j3^{J_l-J_{j+1}} .
+$$
+设 $\varepsilon=(1,1,-1,-1)$。对四份独立的字，固定每个字有同一奇重 $k$，仍用**未归一**概率，定义
+$$
+ \mathcal E_m(l,k)=\sup_c\Pr\left(
+        J_l^{(i)}=k\ (1\le i\le4),\quad \sum_i\varepsilon_i B_l^{(i)}
+                                          \equiv c\bmod m\right).
+$$
+允许 $m=1$ 和空字。沿用第 26 节的全矩递推，代入本节新算的两份证书，置
+$$
+ u_2=1.000026,\qquad p_3=1253/2000,\quad q_3=1-p_3,\qquad u_3=1.0025714.
+$$
+有
+$$
+ \begin{aligned}
+ \mathcal E_{2^l}(l,k)&amp;\ll (u_2/2)^l,\\
+ \mathcal E_{3^k}(l,k)&amp;\ll
+     (u_3/3)^k(p/p_3)^{4k}(q/q_3)^{4(l-k)}.                    \tag{212}
+ \end{aligned}
+$$
+第一式可把 $B_l$ 除以 $3^k$ 再反转字，得到第 06 节的模 $2^l$ 表。第二式先换到成功率 $p_3$，按反转后的 $k$ 次 1 的位置 $S_i$，把 $B_l$ 除以 $2^l$，恰得 $\sum_{i\le k}3^{i-1}2^{-S_i}$。最后一个 1 之后可能还有零，丢掉 $S_k\le l$ 限制和至多为 1 的尾零概率，扩大成正几何间距表。两式中，给定移位的等和质量至多是零移位质量，用两份卷积的 Cauchy 不等式即得。已经选定的公共单位倍数只改变移位。绝不能把奇重先条件化再把分母漏掉。
+
+记
+$$
+ \begin{aligned}
+ B_0&amp;=-a\lg p-(1-a)\lg q,\\
+ d_2&amp;=1-\lg u_2,\qquad
+ d_3=1-a\lg u_3-4a\lg(p/p_3)-4(1-a)\lg(q/q_3),\\
+ d&amp;=(3d_3+d_2)/4,\qquad b_*=(4B_0-d)/3 .
+ \end{aligned}
+$$
+所用数值为
+$$
+ d_2=0.9999624904\ldots,\quad d_3=0.9977201044\ldots,\quad
+ b_*=0.9339471508\ldots,\quad
+ u_3(pq_3/(q p_3))^4&lt;1.                                       \tag{213}
+$$
+因最后一个严格不等式，$k\ge al$ 时，(212) 第二式去掉 $3^{-k}$ 以后的因子随 $k$ 增大而减小，故至多是 $2^{(1-d_3)l}$。
+
+## 3　原始整数在哪个窄区间
+
+把 $N$ 个位置分成三个连续的长 $P$ 块、$M-3P$ 个单独固定位、最后一个长 $P$ 块。每个块写成时刻 $u$ 到 $v=u+P$，局部标签 $B$ 使用本块的字。仿射展开给出
+$$
+           x\equiv-\sum_{\rm blocks} 2^u3^{-J_v}B\pmod {2^N}. \tag{214}
+$$
+中间的零到两个固定位按单步块计入。固定全部块的奇重，块外的 $J_v$ 因而已知。若用 $D,r$ 版本，把左边换成 $y+D^{-1}r$（模 $2^N$），右边完全不变。
+
+每个全字在题设区间至多对应一枚源整数。将同余除以 $2^N$，右边成为若干圆周坐标之和。各块取
+$$
+     m=N-u,\quad j=J_v,\quad Z=[-3^{-j}B]_{2^m},\qquad
+                       Q=\lfloor 2^P Z/2^m\rfloor .
+$$
+方括号是最小非负余数。被选的源坐标落在长至多 $2^{-P}$ 的圆弧内，所以四个活动块的 $Q$ 之和模 $2^P$ 只有有界多个选择。这是先量化再相加，每块不到一个单位误差。
+
+对前三块，各再固定块内 $F$ 最低的位置 $\sigma$（取第一次）与此处的奇重。这样总共有 $O((1+M)^C)$ 种形状。每种形状下，四个块的非负质量可以直接相乘，使用原来的独立位概率并保留各自限制。两次检查只看固定好的边界。记一块的未归一 $Q$ 表为 $\mu$，其加法能量为 $\mathcal A=\|\mu*\mu\|_2^2$，按模 $2^P$ 求和。Fourier 反演与四项 Hölder 给
+$$
+           \|\mu_1*\mu_2*\mu_3*\mu_4\|_\infty
+                     \le\prod_{i=1}^4\mathcal A_i^{1/4}.         \tag{215}
+$$
+最后一块有 $m=P$，$Q=Z$，由 (212) 直接得 $\mathcal A_4\ll 2^{-d_2P}$。无需假设这一块的总奇重接近典型值。
+
+## 4　前三块的相位分离
+
+任何一块内的四字量化等和，都使
+$$
+  D&#x27;=\sum_i\varepsilon_i B^{(i)},\qquad
+     D&#x27;+3^j z\equiv0\bmod2^m,\qquad |z|\le 4\cdot2^{m-P},
+$$
+其中 $z$ 是四个 $Z$ 带符号相加后减去适当的 $2^m$ 倍数。对同一形状，两个不同的可行 $D&#x27;$ 相隔必超过 $2^{P-2H}$，只要求 $M$ 足够大。
+
+证明。若不然，作差得到 $0&lt;|D&#x27;&#x27;|\le2^{P-2H}$，某个 $|z&#x27;|\le8\cdot2^{m-P}$ 使 $V=3^j z&#x27;$ 满足 $2^m\mid V+D&#x27;&#x27;$。有 $m\ge P$，且 $j\ge J_P$，因而 $3^j\ge2^{P-H}$。故 $z&#x27;\ne0$，并有 $|V/D&#x27;&#x27;|\ge2^H$。在二维整数向量 $(V,D&#x27;&#x27;)$ 上，无穷处和 3 处均用两坐标，2 处用 $V+D&#x27;&#x27;,D&#x27;&#x27;$。每处两形式线性独立，乘积满足
+$$
+ |VD&#x27;&#x27;|\ |VD&#x27;&#x27;|_3\ |(V+D&#x27;&#x27;)D&#x27;&#x27;|_2
+           \le 8\cdot2^{m-P}2^{P-2H}2^{-m}=8\cdot2^{-2H}.
+$$
+向量高度至多 $2^{5M}$。除以公因子变成本原向量，左端不会增加，右端可被固定负幂的高度界吸收。由 Schlickewei 有限赋值子空间定理（Evertse 讲义，定理 1.1），所有这些向量只能在有限条过原点直线上，和上述比值无界矛盾。这一步承接旧稿 C 第 4 节。它没有提供可用的起效长度。
+
+## 5　最低点前后分开支付，合在同一个等和条件中
+
+固定前三块之一，置 $e=\sigma-u,\ l=P-e,\ k=J_v-J_\sigma$，故 $k\ge al$。写前段和后段标签为 $B_{\rm pre},B_{\rm post}$，有
+$$
+       B=3^k B_{\rm pre}+2^e B_{\rm post},\qquad
+                     0\le B\le P\,2^{e+\rho k}.                 \tag{216}
+$$
+因为从时刻 $w$ 做奇操作的一项，对数为 $P-1+F_v-F_{w+1}$，而 $F_{w+1}\ge F_\sigma$。由分离，可能的 $D&#x27;$ 总数是 $O(P)2^{e+\rho k-P+2H}$，此处 $e+\rho k\ge P$。
+
+对每个确定的 $D&#x27;$，将整数等式分别模 $2^e$、$3^k$。前者只约束四个前段标签之和，后者只约束四个后段标签之和，另一系数是单位。现在去掉最低位置的筛选限制，保留两段的奇重。原来的未归一产品质量因而至多为
+$$
+ C(u_2/2)^e (u_3/3)^k(p/p_3)^{4k}(q/q_3)^{4(l-k)} .
+$$
+乘上可行差值数，其中的 $2^e3^k$ 全部抵消。由 (213) 与 $d_2&gt;d_3$ 可知
+$$
+   \mathcal A_i\ll P\,2^{-P+2H}2^{(1-d_2)e+(1-d_3)l}
+                     \le P\,2^{-d_3P+2H},\quad i=1,2,3 .        \tag{217}
+$$
+这一式中的两种约束来自同一份四字等式。没有对原来筛选后的前后段假设独立。
+
+由 (215)，符合条件的字总概率至多
+$M^{O(1)}2^{-dP+3H/2}$。每条字的概率倒数为
+$2^{B_0N}(p/q)^{-(J_N-aN)}\le 2^{B_0N+aH\lg(p/q)}$。
+因此所数整数的二进对数至多
+$$
+          b_* M+(3/2+a\lg(p/q))H+O(\log M) .
+$$
+线性系数严格小于 $0.93395$。这证明 (211)。在 (211) 中允许改取任意 $b&gt;b_*$，只需相应把 $H/M$ 改为充分小的固定正数。
+
+## 6　从两次检查推到任意晚的时刻
+
+对任意非负 $x$ 有
+$$
+           0\le T^t x-2^{F_t}x\le(3/2)^t-1 .
+$$
+若两次检查有一次未通过，分出发生时刻 $t=P$ 或 $N$ 及其 $J_t$。每组斜率固定，像落在长度至多 $2^{M-H}+(3/2)^N+2$ 的连续整数区间。对数向上取整为 $M&#x27;$，因 $(4/3)\lg(3/2)&lt;0.781$，有 $M&#x27;\le(1-5\cdot10^{-7})M$ 在充分大时成立。采用 $t_{\rm all}\ge 4\cdot10^6 M$，剩余时间仍至少 $4\cdot10^6 M&#x27;$。在较小的 $M&#x27;$ 上归纳，添加已固定的 $J_t$ 不增加标签个数。若 (211) 的常数为 $C_1$，归纳常数取 $C\ge 2C_1$，则所有像的个数上界是
+$$
+ C_1 2^{bM}+O(M) C 2^{b(1-5\cdot10^{-7})M}\le C2^{bM}
+$$
+对充分大 $M$ 成立，扩大 $C$ 包括小 $M$。一般 $Y$ 向上取下一二幂。任一固定时间上，全体周期点的 $T^t$ 像互异。单条互异轨道亦然。有限互异轨道段可先丢掉其末尾 $O(\lg Y)$ 项。这给出前两个推论。
+
+对 $x\ge2^{0.9M}$，若某次检查未过，则 $T^t x/x\le 2^{-H}+2^{(0.781-0.9)M}&lt;1/2$。其余小整数的总数可吸收。对 $2^M\le x&lt;2^{M+1}$，同一界的右侧乘 $2^{M+1}$ 后仍低于指定门槛。第三个推论得证。
+
+本次以五模数重做 81/128 的第 17 层，与此前记录一致。以下另给本次新参数证书与对几何模型的推论。对二进底和三进底的有限检查共用先前的推导原理。数字为有理数，指数的不等式用对数级数的有向区间核对，(211) 的线性系数在 0.93394911971842 与 0.93394911971844 之间。
+
+# 第 40 节的四次矩复算和对 B02 的回馈
+
+
+
+## 1　从有限层到所有长度
+
+给模 $b^n$ 的概率表 $\mu_n$，$b$ 为 2 或 3。用 $C_n=b^n\|\mu_n*\mu_n\|_2^2$，$A_n=C_n-C_{n-1}$。二进表由第 06 节的二进仿射递推生成，三进表由独立正几何间距生成。两者投影相容，故 $A_n$ 为本原频率上 Fourier 系数模的四次方和，非负。已知
+$$
+                  A_{j+n}\le C_j A_n .
+$$
+为清晰起见，先暴露决定低 $j$ 位的部分。每个长标签是已知平移加 $b^j$ 乘一个单位倍的独立短标签。展开四次矩，将本原频率按模 $b^n$ 分组。对每组的 $b^j$ 个提升求和，低 $j$ 位不等和则全消。等和部分的高位相位取绝对值，四个单位倍各自只置换本原频率，所以 Hölder 给 $A_n$。剩下的低位等和概率乘 $b^j$ 给 $C_j$。这证明上式，未把高位在固定低位后当成均匀。
+
+若 $A_n\le(u-1)u^{n-1}$，$u&gt;1$，则 $C_k\ll u^k$。对 $k\ge n$ 用 $C_k\le C_{k-1}+C_{k-n} A_n$ 归纳即可。故只需以下有限表。表中 $p$ 是生成这张表用的概率。
+
+|底|$p$|$n$|$A_n$ 的严格上界|$u$|
+|---|---:|---:|---:|---:|
+|2|$313/500$|15|$0.000020$|$1.000026$|
+|3|$1253/2000$|17|$0.002679255$|$1.0025714$|
+|3|$631/1000$|17|$0.003595125$|$1.0034049$|
+|3|$81/128$|17|$0.0040465$|$1.0038078$|
+
+上端 $u$ 全以有理数核对。第二、三行是新表，末行重放与旧版一致。第三行是附加核对，(211) 只需前两行。
+
+## 2　逐项复算规则
+
+**二进。** 从一元表 $[1]$ 起步。将每格 $x$ 的原整数质量乘 187 放到 $2x$，乘 313 放到 $(2x+1)/3$，取模于新表长。每步长度翻倍。记第 15 层整数表为 $V$，总质量 $D=500^{15}$。令 $M=2^{15},\ f=V*V$ 为循环整数卷积，则
+$$
+    D^4 A_{15}=M\sum f_i^2-\tfrac M2
+                      \sum_{i&lt;M/2}(f_i+f_{i+M/2})^2 .
+$$
+
+
+**三进。** 对 $p=A/B$，从 $U_0=[D]$ 起，$D=2^s$。第 $i$ 步 $M=3^i,\ R=2M/3$，新表初值全零。取 $z=1,w=D$，做 $R(1+\lceil(s+2)/R\rceil)$ 次下列更新
+$$
+ w\gets\left\lceil
+ \frac{A\mathbf1_{z\equiv1\bmod3}U_{i-1}(\lfloor z/3\rfloor)+(B-A)w}B
+ \right\rceil,\quad z\gets z/2\bmod M,\quad U_i(z)\gets w .
+$$
+每层对所有 $z$ 再验，令 $v=2z\bmod M$，
+$$
+      B U_i(z)\ge A\mathbf1_{v\equiv1\bmod3}U_{i-1}(\lfloor v/3\rfloor)
+                                      +(B-A)U_i(v).
+$$
+真实概率表满足等式，按第一步成功或等待一次分解即可。对可能的最大正偏差用 $(B-A)/B&lt;1$，由归纳得 $U_i/D$ 逐格上包真实概率。
+
+取最后 $M=3^{17}$，$f=U_{17}*U_{17}$，$L=M/3$，令
+$$
+ Z=M\sum f_i^2-L\sum_{i&lt;L}(f_i+f_{i+L}+f_{i+2L})^2,\qquad
+                E=\sum U_{17}-D.
+$$
+因为每个频率的 Fourier 系数误差至多 $E/D$，用四范数三角不等式
+$$
+                         A_{17}\le ((Z^{1/4}+M^{1/4}E)/D)^4 .
+$$
+在 $p=1253/2000$ 处取 $s=52$，得 $E=103022831$，
+$$
+                Z=1102134184138111929438137674475054102881521837233928517178634 .
+$$
+对四次根用整数开方两次并向上舍入。对 $p=631/1000,81/128$ 分别取 $s=53,56$。三张表有同样长度 $129140163$，各用五个整数模数计算全部本原频率之和。每个模数的本原根、整除、乘积上界、平方和及各阶加总都另外核对，方便从余数还原到整数。
+
+
+
+## 3　B02 的参数区间一并扩大
+
+第 26 节 (127) 允许两表另取参数。二进沿用 $a_2=631/1000,\ u_2=1.000026$，三进换成 $a_3=1253/2000,\ u_3=1.0025714$，取
+$$
+                   R=2529/1600,\qquad p_*=247/400=0.6175 .
+$$
+在 $0.59\le p\le p_*$ 上，$B_2(r,p)$ 随 $r$ 严格减小，$B_3(r,p)$ 随 $r$ 严格增大。$p_*R&lt;1$，故在 $r=R$ 两表均随 $p$ 增大。取 1600 次幂作有理数比较，得
+$$
+              B_2(R,p_*),\ B_3(R,p_*)&lt;0.999994.
+$$
+按 $r\ge R$ 取第一张表、$r\le R$ 取第二张表，第 05 节 (20) 加上小参数的原有覆盖给
+$$
+                   \boxed{\lambda(p)=1\qquad(0&lt;p\le0.6175).}
+$$
+原来的 $0.61624$ 因而可以更新。第五辑原参数 $81/128$ 仍然在外，原上界 $1.0038078$ 仍大于 1。这里没有由某个有限层断言增长率恰为 1。关键桥梁是 (20) 对全部等和表的刻画，属于纸面证明。</p>
+<h2>Limitations</h2><p class="plain">子空间定理给非有效常数。解析部分是未形式化、未外审的演绎稿。三张大表共用同一整数变换实现。没有判定几何等待成功率 81/128 处的等号，也未排除周期或逃逸。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · cycles · fourth moment · interval compression · parity · subspace theorem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/fourth-moment-calendar-graph/" class="">https://esythium.github.io/math/research/collatz/fourth-moment-calendar-graph/ ↗</a><a href="https://esythium.github.io/math/research/collatz/fourth-moment-exact-clock/" class="">https://esythium.github.io/math/research/collatz/fourth-moment-exact-clock/ ↗</a><a href="https://esythium.github.io/math/research/collatz/short-suffix-exclusion-for-geometric-fourth-moments/" class="">https://esythium.github.io/math/research/collatz/short-suffix-exclusion-for-geometric-fourth-moments/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a><a href="https://rstation.ai/problems/collatz/papers/28" class="">https://rstation.ai/problems/collatz/papers/28 ↗</a><a href="https://rstation.ai/problems/collatz/papers/93" class="">https://rstation.ai/problems/collatz/papers/93 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T21:39:24Z">2026-12-29T21:39:24Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d0598440d6113db466bc8c2e2a7e8acea7092d177ca046cb511ad6f44735cb22</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
