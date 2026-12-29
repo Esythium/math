@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [A daily integer carry graph and two certified ranges for geometric Collatz fourth moments](https://esythium.github.io/math/research/collatz/fourth-moment-calendar-graph/) · Research draft · Current · v1 · Collatz &#183; additive energy &#183; carry graph &#183; fourth moment &#183; geometric waiting times
 - [A common nonzero exit frequency and uniform odd&#45;modulus estimates at individual Collatz targets](https://esythium.github.io/math/research/collatz/inverse-nonzero-frequency/) · Research draft · Current · v1 · Collatz &#183; exponential sums &#183; first hitting &#183; inverse tree &#183; odd moduli
 - [Parity limits&#44; joint residues and small prime factors in exact Collatz first&#45;hit layers](https://esythium.github.io/math/research/collatz/first-hit-arithmetic/) · Research draft · Current · v1 · A090458 &#183; A176866 &#183; Benford law &#183; Collatz &#183; first hit &#183; parity &#183; sieve
 - [A Gaussian transition in the maximal density of a specified Collatz fibre in short intervals](https://esythium.github.io/math/research/collatz/inverse-window-transition/) · Research draft · Current · v1 · Collatz &#183; Collatz fibres &#183; Gaussian transition &#183; odd steps &#183; short intervals &#183; synchronization
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [带峰周期的同起点延长检验与线性多个长前缀见证](https://esythium.github.io/math/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [Global optima for three complete menus of daily Collatz queries](https://esythium.github.io/math/research/arithmetic-observations/collatz-minimum-daily-queries-three-complete-menus/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [Date concentration for first Collatz arrivals selected at a bounded odd&#45;step proportion](https://esythium.github.io/math/research/collatz/first-hit-slope-date-energy/) · Research draft · Current · v1 · Collatz &#183; effective number &#183; first hitting &#183; inverse tree &#183; odd steps &#183; selection
-- [Uniform local limits and the effective number of first&#45;hit dates in natural Collatz basins](https://esythium.github.io/math/research/collatz/first-hit-natural-date-energy/) · Research draft · Current · v1 · Collatz &#183; collision probability &#183; effective number &#183; first hitting &#183; inverse tree &#183; local limit &#183; singular measure
 
 <!-- research:end -->
 
