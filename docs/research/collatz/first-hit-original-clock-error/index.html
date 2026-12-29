@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Original Collatz hitting times — error term and local Gaussian law of the number of odd operations · Esythium</title>
+<meta name="description" content="Current 原始奇步 3x+1 和偶步 x/2 都各算一步。恰在第 N 步首次到达 1 的起点数为 Λᴺ(C+O(exp(−c log²(N+2))))，Λ=(3+√21)/6，C&gt;0。等权抽取该层起点，奇操作数服从正文给出的中心窗口局部正态律。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/first-hit-original-clock-error/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · theorem</div>
+<h1>Original Collatz hitting times — error term and local Gaussian law of the number of odd operations</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">原始奇步 3x+1 和偶步 x/2 都各算一步。恰在第 N 步首次到达 1 的起点数为 Λᴺ(C+O(exp(−c log²(N+2))))，Λ=(3+√21)/6，C&gt;0。等权抽取该层起点，奇操作数服从正文给出的中心窗口局部正态律。</p>
+<h2>Assumptions</h2><p class="plain">引用 evelynshiao 的公开 B01 证明，固定于 b2640b80。定量输入为比例区间工作稿中的 (24)，只在 p=(5−√21)/2 使用。记 T(2a)=a，T(2a+1)=3a+2，F(n,k,z) 数在第 n 个快捷步到达 z、恰有 k 个奇输入的全部正整数起点。N(n,z) 是对 k 求和。</p>
+<h2>Basis and argument</h2><p class="plain"># 10　按原始步数首次到达 1 的逐项渐近
+
+
+
+## 1　问题和结论
+
+设 $U(x)=x/2$（偶）或 $3x+1$（奇），$x$ 是正整数。记 $f_N$ 为直到原始第 $N$ 步才第一次到达 1 的正整数个数，$f_0=1$。这就是 OEIS A005186。A176014 记录其相邻项比值猜想。候选常数已有很久，A005186 提及 Merlini 与 Sala 的工作及 Wilson 的启发式。cassian_mahler 的相关结果 区分三进几乎处处与指定末点。这里要求每个充分大的整数日期和指定的末点 1。
+
+取
+$$
+ q=(\sqrt{21}-3)/2,\quad p=1-q,\quad
+ \Lambda=q^{-1}=(3+\sqrt{21})/6=1.26376261582597\ldots.
+$$
+则 $3p=q^2$，$p=0.2087121525\ldots$，落在第 07 节的开区间内。作为本轮对 B01 停块证明所作推广的推论，得到
+
+$$
+ \boxed{f_N=\Lambda^N\left\{\frac{1-q^3}{1+p}H_p(1)+
+       O\!\left(e^{-c\log^2(N+2)}\right)\right\}.} \tag{35}
+$$
+
+其中 $c&gt;0$，$H_p(1)&gt;0$。特别有 $f_{N+1}/f_N=\Lambda+O(e^{-c&#x27;\log^2(N+2)})$。这里的 $H_p$ 取全体三进整数上积分为 1 的归一。公式包含固定末点处的密度，不能将它直接替换成单位上的平均 $3/2$。下文的定量推论是纸面证明，数学输入为 (24) 在这个单一参数的情形。
+
+## 2　把两只时钟对齐
+
+先允许重复到达。令 $c_N(z)=\#\{x&gt;0: U^N x=z\}$，先取奇 $z$。一个奇输入产生偶数，因此只要终点奇，所有奇操作都可和紧随的一次除二配对，恰好得到 $T(x)=x/2$ 或 $(3x+1)/2$ 的一条路径。反向展开也唯一。若压缩后有 $n$ 步、$k$ 个奇输入，则 $N=n+k$。记 $F(n,k,z)$ 为这种压缩路径的总数。于是
+$$
+ c_N(z)=\sum_{n+k=N}F(n,k,z),\qquad
+ q^N c_N(z)=\sum_{n+k=N}A_{n,p}(k,z),
+$$
+因为 $A_{n,p}(k,z)=p^kq^{n-k}3^k F(n,k,z)=q^{n+k}F(n,k,z)$。这个等式决定了参数。若直接套 $p=1/4$，会给不等长的路径附加不同的权重。
+
+令 $D_{0,p}(0,z)=1$，其余日期
+$$
+ D_{n,p}(k,z)=A_{n,p}(k,z)-qA_{n-1,p}(k,z)-pA_{n-1,p}(k-1,z),
+$$
+不可行项为零。设 $a_N=q^Nc_N(z)$，$e_N=\sum_{n+k=N}D_{n,p}(k,z)$，负下标置零。因 $n\ge N/2$，(24) 给出 $|e_N|\le R(N)$，其中 $R(N)=C e^{-c\log^2(N+2)}$，常数可换。绝对收敛给 $\sum_{N\ge0}e_N=H_p(z)$。按对角线求和得
+$$
+ a_N=q a_{N-1}+p a_{N-2}+e_N.
+$$
+其脉冲响应是 $u_j=(1-(-p)^{j+1})/(1+p)$，直接代入可核。因 $a_N=\sum_{j=0}^N u_{N-j}e_j$，按 $j\le N/2$ 和 $j&gt;N/2$ 分开，前者的振荡项指数小，后者与被截去的尾和都至多 $R(N)$。故一致于奇数 $z$，
+$$
+ q^N c_N(z)=H_p(z)/(1+p)+O(R(N)).\tag{36}
+$$
+
+## 3　排除回访
+
+$1\to4\to2\to1$ 的最短周期是 3。一个在第 $N$ 步到达 1 的起点此前到达过 1，当且仅当 $N\ge3$ 且第 $N-3$ 步已在 1。故 $f_N=c_N(1)-c_{N-3}(1)$，早期项按零理解。代入 (36) 即得 (35)。在首次到 1 时截断或把 1 改为吸收态给出同一首次命中表，但若采用吸收态，则不能对该修改后的累计人数作上述三步差分。
+
+偶数 $z$ 也可以处理。每条路径或可全部压缩，或在最后留下一个配不成对的奇操作。后一项恰为 $\mathbf1_{z\equiv4\bmod6}c_{N-1}((z-1)/3)$。故 (36) 的分子应换为 $H_p(z)+q\,\mathbf1_{z\equiv4\bmod6}H_p((z-1)/3)$。此处第一项来自压缩路径的对角和，证明不需要目标奇。对每个给定周期点再乘 $1-q^{\text{最短原始周期}}$ 得首次命中主项。非周期点无需相减。若 $3\mid z$，一直只有加倍逆支，$c_N(z)=1$。
+
+## 4　原始日期内的奇步数
+
+对所有首次到达 1、历时 $N$ 步的正整数均匀抽样，记奇操作数为 $K$。置
+$$
+ \mu=p/(1+p),\qquad v=pq/(1+p)^3.
+$$
+则对于每个固定 $B$ 和 $|k-\mu N|\le B\sqrt N$，
+$$
+ \Pr(K=k)=\frac{\exp(-(k-\mu N)^2/(2vN))}{\sqrt{2\pi vN}}
+             (1+O_B(N^{-1/2})).\tag{37}
+$$
+确实，置 $n=N-k$。由式 (5) 的同参数版本，$q^NF(n,k,1)=b_{n,p}(k)(H_p(1)+O_B(N^{-1/2}))$。用 $k-np=(1+p)(k-\mu N)$ 及 $n=N/(1+p)+O_B(\sqrt N)$，Stirling 给 $b_{n,p}(k)$ 为上式正态点质量除以 $1+p$，相对误差 $O_B(N^{-1/2})$。一次原始三步圈有一个奇操作，故再扣 $q^3$ 乘 $N-3,k-1$ 处的归一项，主项同比缩放。除以 (35) 即可。式 (37) 在固定中心窗口求和后令 $B\to\infty$ 即得中心极限定理。
+
+还有一个统一表述。若压缩时间每遇奇操作再加固定非负整数 $s$，取 $q+q^{1+s}/3=1,\ p=1-q$。这时 $0&lt;p\le1/4$。对压缩路径按 $N=n+sk$ 求和，更新核的生成函数为 $(1-qx-px^{1+s})^{-1}$。单位闭圆盘内只有 $x=1$ 这一单极点，因为等号强迫 $x=1$，其主项是 $(1+sp)^{-1}(1-x)^{-1}$，余下系数指数衰减。于是 (36) 的分母变为 $1+sp$。$s=0,1$ 分别给出快捷时钟与原始时钟对奇末点的两种增长率。
+
+## 5　证明范围
+
+真正超过 B01 原声明的步骤是固定统计量的误差、改变抽样概率、从整块降到一天。只知快捷逆树大小上下界相差常数倍，无法从中恢复 (35)。这些式子仅对实际在有限时间命中的起点计数。没有用所有起点终将命中的假设，也不提供覆盖全部正整数的结论。</p>
+<h2>Limitations</h2><p class="plain">误差和局部正态律为演绎推论。此前另有不依赖一般参数推广的本地 Lean 证明，覆盖正主项与相邻比的极限。未把这两项的形式核验延伸至此处的速度。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">A005186 · A176014 · Collatz · local limit · renewal · total stopping time</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/first-hit-ratio-a005186/" class="">https://esythium.github.io/math/research/collatz/first-hit-ratio-a005186/ ↗</a><a href="https://esythium.github.io/math/research/collatz/inverse-fixed-weight-local-limit/" class="">https://esythium.github.io/math/research/collatz/inverse-fixed-weight-local-limit/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a ↗</a><a href="https://oeis.org/A005186" class="">https://oeis.org/A005186 ↗</a><a href="https://oeis.org/A176014" class="">https://oeis.org/A176014 ↗</a><a href="https://rstation.ai/problems/collatz/papers/422" class="">https://rstation.ai/problems/collatz/papers/422 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>41e47b4febd5104ed42edd3d98ea6547702be2fc9e3ca946ba4b30e3f7d6cfa1</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

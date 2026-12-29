@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact rational collisions characterize fourth-moment growth for a biased Syracuse law · Esythium</title>
+<meta name="description" content="Current 独立几何等待的 Syracuse 和在模 3ⁿ 的加法能量乘 3ⁿ，其 n 次根极限等于 1 与全部同钟同重有理等和的归一化能量根的上确界两者之大。成功率至多 0.597 时极限为 1。在 81/128 处极限小于 1.05949，若大于 1，一定存在文中给出的有限整数反证。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/fourth-moment-exact-clock/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · criterion</div>
+<h1>Exact rational collisions characterize fourth-moment growth for a biased Syracuse law</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">独立几何等待的 Syracuse 和在模 3ⁿ 的加法能量乘 3ⁿ，其 n 次根极限等于 1 与全部同钟同重有理等和的归一化能量根的上确界两者之大。成功率至多 0.597 时极限为 1。在 81/128 处极限小于 1.05949，若大于 1，一定存在文中给出的有限整数反证。</p>
+<h2>Assumptions</h2><p class="plain">引用 evelynshiao 的公开 B01 证明，固定于 b2640b80。使用其中局部卷积的严格改进引理，不要求单个等待原子至多三分之一。独立同分布、四路独立。一般归约属于数学证明，具体参数界另用下附有限整数证书。</p>
+<h2>Basis and argument</h2><p class="plain"># 05　把 B02 化成有理数精确等和的有限反证判据
+
+
+
+以下是本轮推导，借用了 B01 的通用卷积定理。Flat.lean 核对了下文所需形式的卷积估计，应用和归约是普通数学证明。本文没有判定 $81/128$ 处的最终真值。
+
+## 1　两种精确含义
+
+本节另用 $p\in(0,1)$ 为几何等待成功率，$q=1-p$。取独立等待 $\Pr(G_i=g)=pq^{g-1}$，$S_i=G_1+\cdots+G_i$。设
+$$
+ X_n=\sum_{i=1}^n 3^{i-1}2^{-S_i}\in\mathbb Z[1/2].
+$$
+模 $3^n$ 读作分母取逆。令 $\mu_n$ 为该模数下的律，$M_n=\|\mu_n*\mu_n\|_2^2$，范数对有限群**求和**。$C_n=3^nM_n$ 是 B02 的四次和。
+
+对 $t\ge n\ge1$，把 $\Pr(X_n=x,S_n=t)$ 视为有理数上的次概率表 $w_{n,t}(x)$，定义
+$$
+ E_{n,t}=\sum_{a\in\mathbb Z[1/2]}(w_{n,t}*w_{n,t})(a)^2 .
+$$
+这要求四个独立样本各自的总等待都恰为 $t$，两两之和在有理数中严格相等。没有按日期条件概率再除以行质量。每个长度为 $t$、末位为 1、共有 $n$ 个 1 的字权都是 $p^n q^{t-n}$。整数标签为 $2^tX_n=\sum 3^{i-1}2^{t-S_i}$。设这些字的有序四元组中整数标签等和的个数为 $B_{n,t}$，则
+$$
+ E_{n,t}=p^{4n}q^{4(t-n)}B_{n,t}.
+$$
+
+**定理。** 对每个这样的 $p$，
+$$
+ \boxed{\lambda(p):=\lim_n C_n^{1/n}
+   =\max\left\{1,\ \sup_{t\ge n\ge1}(3^n E_{n,t})^{1/n}\right\}.} \tag{20}
+$$
+尤其在 $81/128$，**否定答案等价于存在有限整数 $n,t$ 使**
+$$
+ 3^n 81^{4n}47^{4(t-n)} B_{n,t}&gt;128^{4t}. \tag{21}
+$$
+仅有一个 $C_n&gt;1$ 不构成反证。式 (21) 的精确性与共同终钟允许反复拼接，这是两者的区别。
+
+## 2　容易的方向与统一斜率控制
+
+下文的单位均指与 3 互素。对模 $3^m$ 的任意两单位 $u,v$，令 $\rho_m^{u,v}$ 为 $uX_m+vX&#x27;_m$ 的律。Parseval 和 Cauchy–Schwarz 给出
+$$
+ \|\rho_m^{u,v}\|_2^2
+ =3^{-m}\sum_\chi|\widehat\mu_m(u\chi)|^2|\widehat\mu_m(v\chi)|^2
+ \le M_m.
+$$
+看完前 $n$ 个等待后，余下随机项正是 $3^n2^{-S_n}X&#x27;_m$。因此对两路之和，给定任意已经出现的低 $n$ 位，高 $m$ 位的条件律是上述两单位斜率律的平移混合，二次和至多 $M_m$。这也适用于初始斜率任意的两路，条件化会改变混合权，但未来独立。于是 $M_{n+m}\le M_n M_m$，
+$$
+ \sigma=\lim_n-\frac{\log_3 M_n}{n}
+ =\sup_n-\frac{\log_3 M_n}{n}\in[0,1],\qquad\lambda=3^{1-\sigma}.
+$$
+另一方面 $E_{n,t}\le M_n$。拼接 $b$ 批同钟等和字，第二批起乘固定因子 $3^n/2^t$，得到 $E_{bn,bt}\ge E_{n,t}^b$，故 (20) 右边不大于左边。
+
+## 3　若有指数缺口，平摊的进位会造成严格损失
+
+设 $\sigma&lt;1$。对任意 $\omega&gt;0$，存在 $c&gt;0,m_0$，对 $m\ge m_0$、任意单位对 $u,v$、任意概率表 $b$ 有
+$$
+ \max b\le 3^{-\omega m}
+ \quad\Longrightarrow\quad
+ \|\rho_m^{u,v}*b\|_2^2\le3^{-(\sigma+c)m}. \tag{22}
+$$
+说明与上游的连接。按 G095.Regular，给定任何 $\beta&lt;\sigma$，取一个 $D$ 满足 $M_D\le3^{-\beta D}$。第 2 节逐低位条件化的论证说明，任意单位斜率对、任意偏移处的 $D$ 位条件块都满足这个上界，正是 $\mathrm{Regular}$。在 G047.envelope_affine 中以整族 $\rho$ 为输入、矩阶取 2 即可。也可直接使用本轮核对的 Flat.lean。该引理先按 $\sigma,\omega$ 选 $\beta&lt;\sigma$，再对上述 $D$ 给出固定 $c&gt;0$。整表只须 $\log\|\rho_m^{u,v}\|_2^2\le-(\sigma-c)m\log3$，由极限对大 $m$ 一致成立。这样保留了 $M_m\ge 3^{-\sigma m}$ 所需的余量。G043 对单个等待原子的上限不在这一卷积引理的假设中。
+
+## 4　切开双路并保留两只钟
+
+取固定大整数 $D_0$，使 $\Pr(S_n&gt;D_0 n)\le3^{-4n}$，由几何分布的指数矩可得。固定 $m=L n$，$L$ 为足够大的整数。在两只钟 $t_1,t_2\le D_0 n$ 给定时，$X_n+X&#x27;_n$ 的不同有理值模 $3^{n+m}$ 仍不同。因乘 $2^{\max(t_1,t_2)}$ 后为非负整数，严格小于 $2^{D_0 n+1}3^n$，取 $3^{Ln}&gt;2^{D_0 n+1}$。这个分离针对**和的不同数值**，不要求两条字由和唯一恢复。
+
+按低 $n$ 位 $y$ 及两只钟 $t_1,t_2$ 分行。行质量 $a$，行内去掉 $y$ 再除以 $3^n$ 的进位条件律为 $b$，模 $3^m$。此行给高位贡献
+$a\,(b*\rho_m^{2^{-t_1},2^{-t_2}})$。
+令 $p_y$ 为所有行在低位 $y$ 上的总质量。长钟行在每个 $y$ 合成一行，其高位条件律仍是平移混合，二次和至多 $M_m$。每个 $y$ 的行数不超过 $R_n=(D_0n+1)^2+1$。
+
+把短钟行内 $b$ 中质量大于 $3^{-2\omega m}$ 的格子列为重格，至多 $3^{2\omega m}$ 个。其余轻格的总质量若小于 $3^{-\omega m}$，卷积后二次和至多 $3^{-2\omega m} M_m$。否则归一化后满足 (22)。重格总质量的平方至多 $3^{2\omega m}\sum b^2$，故卷积后二次和不超过此数乘 $M_m$。按行合并的 Cauchy 损失至多 $2R_n$，而 $\sum a^2\le\sum_y p_y^2=M_n$。因此
+$$
+ M_{n+m}\le 2R_n\left[
+ M_n(3^{-(\sigma+c)m}+3^{-2\omega m}M_m)
+ +4\cdot3^{-8n} M_m
+ +3^{2\omega m}M_m\sum_{\rm short}a^2\sum b^2
+ \right]. \tag{23}
+$$
+最后一项中的和，按分离性恰为
+$\sum_{t_1,t_2\le D_0 n}\|w_{n,t_1}*w_{n,t_2}\|_2^2$。
+在共同分母的整数格上用 Fourier 的 Cauchy 或对两份自相关用 Cauchy，每对至多 $\sqrt{E_{n,t_1}E_{n,t_2}}$。所以最后这个和不超过 $R_n\max_{t\le D_0n}E_{n,t}$。
+
+固定 $L$ 后，$M_{n+m}/(M_nM_m)=3^{-o(n)}$，非重格项除以 $M_nM_m$ 后指数小。故
+$$
+ \max_{n\le t\le D_0 n}E_{n,t}\ \ge\ 3^{-(\sigma+2\omega L)n-o(n)} .
+$$
+先令 $n\to\infty$，再令 $\omega\downarrow0$。与 $E_{n,t}\le M_n$ 合用即证 (20)。如果 $\sigma=1$，第 2 节已完成证明。注意 $L$ 只依赖于 $p$ 和所选长钟截止，不随 $\omega$ 改变。
+
+## 5　有限可反证与仍缺的方向
+
+式 (20) 同时给出两侧逼近。上界取有限 $C_h^{1/h}$ 的最小值，精确计算可用几何周期折叠。下界取 1 与有限 $(3^n E_{n,t})^{1/n}$ 的最大值。两列极限相同，因而任意固定绝对误差可以由上下界相遇认证，所需规模没有给出。若 $\lambda&gt;1$，某张有限同钟整数表必能证明这一点；若 $\lambda=1$，穷举没有自然的停止证据。此判据只涉及独立几何模型，不能直接给真实轨道排逃。
+
+# 06　B02 的二进制证书与剩余参数区间
+
+沿用上节的 $p,q,E_{n,t},B_{n,t},\lambda(p)$。记 $p_0=81/128$。在 (20) 的基础上得到
+$$
+ \boxed{
+   \lambda(p)=1\ (0&lt;p\le0.597),\qquad
+   1\le \lambda(p_0)&lt;1.05949 .} \tag{22a}
+$$
+若原题在 $p_0$ 有反例，式 (21) 的任何有限反证都必须满足
+$$
+                    1.298&lt;t/n&lt;1.587 .\tag{22b}
+$$
+这是纸面归约与有限整数证书的组合。尚不排除开区间内的反例。
+
+## 1　反向使用二进位
+
+给长 $t$ 的任意二进字（末位不限）赋权 $a^{t-n}b^n$，其中 $a,b&gt;0$，$n$ 为字中 1 的个数。把整数标签 $\sum_{i=1}^n3^{i-1}2^{t-S_i}$ 除以 $3^n$ 后模 $2^t$ 读数。逐位从左向右更新就是
+$$
+    x\mapsto 2x \quad\text{或}\quad x\mapsto (2x+1)/3.
+$$
+从 0 开始，每步最低位决定最后一次选择。所有 $2^t$ 个字与余类一一对应。令 $\nu_t$ 为权表，$U_t(a,b)=\sum_x(\nu_t*\nu_t)(x)^2$ 为模 $2^t$ 的能量。表从 $\nu_0(0)=1$ 开始，按
+$$
+ \nu_{t+1}(2x)=a\,\nu_t(x),\qquad
+ \nu_{t+1}(2x+1)=b\,\nu_t(3x+1)
+$$
+生成，右侧自变量按模 $2^t$ 取值。
+
+**次乘性。** $U_{l+h}\le U_l U_h$。把四份长 $l+h$ 的字的最后 $h$ 位先固定。低 $h$ 位等和必须成立，剩余高 $l$ 位给出四个独立前缀的单位倍带常数项等和，单位分别为 $3^{-r}$，$r$ 是相应后缀的 1 数。对这个平移的等和，用 Fourier 展开取绝对值再用四项 Hölder，各单位倍仅置换频率，故加权和至多 $U_l$。对全部低位等和的后缀求和即得。
+
+**精确反证的限制。** 固定 $n,t$ 反复拼接 $L$ 次，因各段同时同重，每次拼接都保持有理等和，当然也给出二进制同余。只取这部分字得到
+$$
+   (a^{4(t-n)} b^{4n} B_{n,t})^L\le U_{Lt}\le U_L^t.
+$$
+因此若找到任何一个 $U_L\le1$，则对所有 $n,t$ 都有
+$$
+    (3^n E_{n,t})^{1/n}\le
+       3(p/b)^4(q/a)^{4(t/n-1)} U_L^{t/(Ln)} . \tag{23a}
+$$
+只有在这一步之前需要同重同钟的有理等和，把最初的三进制同余直接改成二进制同余没有依据。
+
+## 2　整数证书与算术校验
+
+取 $L=19$，下表十进小数均按**有理数**读。右列给严格上界，已把向上舍入损失计入。这里 $R=1.3161$。
+
+|$a$|$b$|$U_{19}$ 小于|用途|
+|---|---|---:|---|
+|$47/128$|$(81/128)\,1.2972$|0.999131|原参数增长率|
+|0.41|$0.59R$|0.864|左端|
+|0.403|$0.597R$|0.999751|右端|
+|0.29604|0.88812|0.998076|短等待|
+|0.43993|0.74907|0.998735|长等待|
+
+生成器 对终表**单次**向上取整 $v_x=\lceil 2^{40}\nu_{19}(x)\rceil$。所有系数非负，所以 $(\sum_x(v*v)(x)^2)/2^{160}$ 是严格可用的上估。对不同素数 $m&lt;2^{30}$，取 $2^{19}$ 次本原根，做模 $m$ 的数论变换。记 $N=2^{19}$、$F$ 为变换，分子模该素数为
+$$
+     N^{-1}\sum_j [F(j) F(-j)]^2 .
+$$
+反向分量先配对降模，避免四次方溢出。乘积小于 $2^{60}$，每项降模后再累加，和小于 $2^{49}$。所取素数乘积超过 $(\sum v_x)^4$，所以中国剩余定理唯一确定分子。记录含每一类字的取整权、素数、本原根、剩余与总分子。见原参数与右端、左端、时间边界。
+
+第二套核验 按实际字从左到右生成全排列，并逐类核对有理取整。再用不同顺序的蝶形计算正变换，逐点平方，反变换得到全部卷积系数，直接平方求和。如此复核每一个素数下的余数及整个整数界。浮点数只在选择候选及展示近似值时使用。
+
+## 3　用五组值完成证明
+
+取首行，由 (23a) 得 $\lambda(p_0)\le3/(1.2972)^4=1.059481785\ldots$。对末两行，右侧舍去 $U_L$ 因子后，分别随 $t/n$ 严格递增、递减。在 $t/n=1.298,1.587$ 处分别已小于 1。代码用 500、1000 次幂直接作整数比较，故得 (22b)。
+
+对所有 $0\le p\le0.59$，取 $a=1-p,b=Rp$。有
+$$
+ U_1=\tfrac12\{(a+b)^4+(a-b)^4\}\le1 ,
+$$
+因为关于 $p$ 凸，在两端分别为 1 与 $0.999943226\ldots$。$R^4&gt;3$，故 (20) 给出所述等号。
+
+对 $0.59\le p\le0.597$ 保留同一取法。写 $f(p)=\log U_{19}(1-p,Rp)$。展开 $U_{19}$ 是非负系数的 $p^j(1-p)^{76-j}$ 之和。对数二阶导数等于各项对数二阶导数的加权均值，加上对数一阶导数的加权方差，故 $f&#x27;&#x27;\ge-76/(0.403)^2&gt;-470$。写 $p=0.59+0.007u$，$f(p)+235p^2$ 的凸性给
+$$
+ f(p)\le(1-u)\log(0.864)+u\log(0.999751)+235(0.007)^2u(1-u)&lt;0.
+$$
+末一步用 $\log t\le t-1$ 即可。这就补齐小参数区间。
+
+**方法界限。** 由总质量及 Cauchy，$U_L\ge ((a+b)^4/2)^L$。若试图仍取 $a=47/128$、$b=(81/128)3^{1/4}$，下界的底数为 $1.03685\ldots&gt;1$，所以无论加长到何种 $L$，同一张二进表都无法给出临界值 1。下一步须保留在模 $2^t$ 时丢失的整数进位或改换输入。
+
+补充整数证书。按表中五行的次序，递推到第 19 层再逐项向上取整一次。得到的卷积平方和整数依次为
+
+1. 1460231263514193184050337102730733588011319047151
+2. 1261285740505632623311294499569006635699039908293
+3. 1461136419342040491660738789670425070794887413160
+4. 1458688552969827429914887706774293923657544460567
+5. 1459652566602527177386221829704284153596851516248
+
+各除以 2^160。可用纯整数复算。对每个 x 先递推反读 19 个选择，累计 r 次奇支，整数权为 ceil(2^40 a^(19−r) b^r)。在模 2^19 的所有 s 处取 sum_x v_x v_(s−x)，平方后再累加。加速时可在不同的素数下分别做循环卷积，再用中国剩余定理还原。</p>
+<h2>Limitations</h2><p class="plain">没有判定 81/128 处的临界等号。给定有限长度的三进制能量严格超过 1 不能直接反证。此处的二进制投影有明确下限，增加长度不足以越过该限制。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Syracuse law · additive energy · fourth moment · integer certificate</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/finite-date-clock-fourth-moment/" class="">https://esythium.github.io/math/research/collatz/finite-date-clock-fourth-moment/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c25ec1afc749687fb79d7a6f3c9c1fa4de12309919422fb2b057113f02a4e0db</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

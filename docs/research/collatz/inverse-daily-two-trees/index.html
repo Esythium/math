@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniform limits of the full and pruned Collatz inverse trees · Esythium</title>
+<meta name="description" content="Current 快捷映射的全逆树与只计模 3 单位起点的剪枝树在第 n 层乘 (3/4)ⁿ 后，分别一致趋于 H(z) 和 2H(z)/3，末点可取全体整数。H 在单位上有共同正下界和有限上界，且 H(2)=4H(1)/3。因而两种人数在单位末点上的相邻日比均一致趋于 4/3。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/inverse-daily-two-trees/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · theorem</div>
+<h1>Uniform limits of the full and pruned Collatz inverse trees</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">快捷映射的全逆树与只计模 3 单位起点的剪枝树在第 n 层乘 (3/4)ⁿ 后，分别一致趋于 H(z) 和 2H(z)/3，末点可取全体整数。H 在单位上有共同正下界和有限上界，且 H(2)=4H(1)/3。因而两种人数在单位末点上的相邻日比均一致趋于 4/3。</p>
+<h2>Assumptions</h2><p class="plain">引用 evelynshiao 的公开 B01 证明，固定于 b2640b80。计入重复到达。固定终点的两种树按实际整数起点计数。正文中的 G 编号对应上游模块，另有本地改写的引理，未附派生代码。</p>
+<h2>Basis and argument</h2><p class="plain"># 14　原权下的全树、剪枝树和逐层差分
+
+
+
+这里独立于一般参数的纸面推广。为避免对块长作额外的算术假设，只沿用 B01 中的**一个**块长。对每个整数 $x$ 以奇偶性取 $T(x)=x/2$ 或 $(3x+1)/2$，记
+$$
+ N(n,z)=\#\{x\in\mathbb Z:T^n x=z\},\qquad
+ N^*(n,z)=\#\{x:T^n x=z,\ 3\nmid x\}.
+$$
+对正 $z$，起点自动在 $[1,2^n z]$。记 $q=3/4$。
+
+## 1　已形式化的加强
+
+存在实函数 $H$，在模 3 的单位上有共同正上下界，且 $H(2)=4H(1)/3$，有
+$$
+ \boxed{\sup_{z\in\mathbb Z}\left(
+    |q^n N(n,z)-H(z)|+
+    |q^n N^*(n,z)-2H(z)/3|\right)\to0 .} \tag{52}
+$$
+Lean 入口 shortcut_integer_growth 与 shortcut_uniform_growth 直接给两种整数范围共用上述形式的误差上界。第一个入口的 $z$ 没有去掉 0 或负整数，第二个按 B01 原题正整数区间写出。辅助声明 full_and_pruned 用逆像有限集。它们和下文所引的辅助声明已在本地用 Lean 4.36.0 编译，公理仅有 propext、Classical.choice、Quot.sound。衰减速度是下文另述的纸面结论。
+
+因此 $N^*/N\to2/3$，$N(n+1,z)/N(n,z)$ 和 $N^*(n+1,z)/N^*(n,z)$ 均趋于 $4/3$，这里一致性限于 $3\nmid z$。极大、极小剪枝人数经归一化后分别趋于 $\frac23\sup H,\frac23\inf H$，上下确界都在单位上取。极大与极小之比极限至少 $4/3$。这些是 (52) 的直接推论。尤其不能将 (52) 简化成一个与 $z$ 无关的常数。非单位只有加倍路，$H=0$。
+
+## 2　超出块尾的统一可和界
+
+按逆向，从末点 $z$ 起每步用概率 $1/4$ 尝试奇支 $(2z-1)/3$，用 $3/4$ 加倍。记 $w$ 的奇位数为 $K(w)$，$L_j(w,z)$ 为前 $j$ 次奇支都整除的指示函数乘 $3^j$，$L_0=1$。只在有足够多的奇位时使用。置
+$$
+ a_{j,n}(z)=\mathbb E\left[\mathbf1_{K(w)&gt;j}
+                  \{L_{j+1}(w,z)-L_j(w,z)\}\right],\quad |w|=n.
+$$
+这就是 G000.partialLayer。逐字望远镜有
+$$
+ q^nN(n,z)=1+\sum_{j\ge0}a_{j,n}(z).
+$$
+实际只有 $j&lt;n$。G000.truncation 给出
+$$
+ |a_{j,n}(z)-\ell_j(z)|\le 9\cdot 6^j(7/8)^n,
+$$
+其中 $\ell_j$ 是 G000.level。这个估计不能直接对 $j$ 求和。
+
+由 B01 停块证明保留下来的 fast_test，只取常值检验 1，有同一 $d\ge1$ 及非负可和 $U_{j,h}$，一致于 $z$，
+$$
+ |a_{j,(h+1)d}(z)-a_{j,hd}(z)|\le U_{j,h},\qquad
+ U_{j,h}\le C\exp[-c\log^2(2+j+h)] .
+$$
+故 $g_0(j)=\sum_h U_{j,h}$ 控制全部块尾。加一天，按第一枚逆向选择分支。$j&gt;0$ 时右侧至多是原来第 $j$ 层和第 $j-1$ 层的上界之和，因为奇支代价 $3/4$。$j=0$ 时新增的项为 $(3\mathbf1_{3\mid 2z-1}-1)/4$。故递推
+$$
+ g_{r+1}(j)=g_r(j)+
+ \mathbf1_{j&gt;0}g_r(\max(j-1,0))+\mathbf1_{j=0}
+$$
+仍可和。$g=g_d$ 控制一切 $n,z$，也控制 $\ell_j$。见 Major.majorant（命名空间 Daily）。
+
+定义 $H(z)=1+\sum_j\ell_j(z)$。数值级数的控制收敛给出
+$$
+ \sum_{j\ge0}\sup_z|a_{j,n}(z)-\ell_j(z)|
+ \le E_n:=\sum_j\min\{2g(j),\,9\cdot6^j(7/8)^n\}\longrightarrow0. \tag{53}
+$$
+Lean 以一个数值上界同时控制每个 $z$，避免对无穷集合取上确界。这证明全树极限。由一步递推，$H(z)=q[H(2z)+\mathbf1_{3\mid 2z-1}H((2z-1)/3)]$。取 $z=1$ 就给出所需的两个值之比。这里只在整除时取第二项。
+
+## 3　一个恒等式同时给出奇步数和剪枝
+
+记 $\Delta_{n,j}(z)=a_{j,n+1}(z)-a_{j,n}(z)$，记 $F(n,j,z)$ 为 $N(n,z)$ 中只数奇输入恰为 $j$ 的起点。对一条逆路径再接一位。若已经有超过 $j$ 个奇位，截断命中完全不变。若不足 $j$ 个，差仍为零。只有恰好 $j$ 个且接奇位才有增量。对各条合法前缀求和有
+$$
+ 4\Delta_{n,j}(z)=q^n
+ \sum_{\substack{T^nx=z\\K_n(x)=j}}
+       (3\mathbf1_{x\equiv2\bmod3}-1). \tag{54}
+$$
+所以 $\Delta_{n,j}=q^{n+1}\{F(n+1,j+1,z)-F(n,j+1,z)-F(n,j,z)/3\}$。这正是 (4) 中的逐日差分。在 (53) 用两次三角不等式即可控制 $\sum_j\sup_z|\Delta_{n,j}|$。这个观察只需要常值检验。
+
+为计剪枝，将 (54) 中的末点换为 $z_j=z+2^{n+1}3^j$。同一组奇偶字仍然合法，起点变成 $x+2^{2n+1}\equiv x+2\bmod3$，于是恰好测试 $3\mid x$。精确得到
+$$
+ 2 q^n N(n,z)-3 q^n N^*(n,z)=4\sum_{j=0}^n\Delta_{n,j}(z_j). \tag{55}
+$$
+右侧绝对值至多 $4(E_{n+1}+E_n)$。这里不同层能自由换末点，全靠 (53) 将统一性放进求和内。Lean 的 single 和 pay 分别在字与期望上核对这一步。用递推把合法字接回所有整数的逆像有限集，再用原作者的 countStar_bounds 传递严格正上下界。得到 (52)。
+
+## 4　定量版与适用范围
+
+在纸面上，$g(j)$ 保留 $C&#x27;e^{-c&#x27;\log^2(j+2)}$ 的形状。将 (53) 分在 $j=\lfloor n/32\rfloor$，低层可用 $6^{1/32}(7/8)&lt;1$，高层取 $g$ 的尾和。因此 (52)、(53) 和 (55) 中的误差都可取对数平方的负指数。将平移中的 $2^{n+1}$ 分别换成 $0,\pm 2^{n+1}$，可以分别计三种首位余类。若要进一步把起点限制到越来越深的三进类，仍须用可见检验或其他估计。此处不将每个有限层的比例解释为固定起点的前向奇偶独立性。
+
+**对照原证。** G000 通过 $\ell_j$ 的和得到等待算子反复作用的有界性，再比较剪枝人数。这条改写直接研究有限日数的 $a_{j,n}$，把原来的部分和留到最后。它与利用 $n+k$ 原始时长的首达定理有共同的停块输入，之后的求和不同。</p>
+<h2>Limitations</h2><p class="plain">上述命题不保证任何给定起点都落到某个末点。形式化范围是两条统一极限、正上下界及 H 在 1 与 2 的关系。定量衰减与比值为数学推论。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Applegate–Lagarias · Collatz · Lean · inverse tree · pruned tree · uniform convergence</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>5a44e1fe66bc5b1d850a0d024f88a48be1e85452ae5d903fbc963afe823ee103</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

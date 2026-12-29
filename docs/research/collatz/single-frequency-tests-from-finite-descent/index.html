@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From finite-time descent counts to a narrower frequency test for bounded periodic points · Esythium</title>
+<meta name="description" content="Current 若在对数时间内未能从半开倍增区间降至下界的起点数为 $O(U^d)$，则有 $q$ 个缺前驱点的有限集合在 $Y$ 以下的点数为 $O(Y^d\log(2Y)+q\log^2(2Y))$。接入 $d=0.93325177$ 的上游估计得到 $hD(h)^{15}\le1$ 时的周期点单频判据 $|P_B(h)|^{15…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/single-frequency-tests-from-finite-descent/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · reduction</div>
+<h1>From finite-time descent counts to a narrower frequency test for bounded periodic points</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">若在对数时间内未能从半开倍增区间降至下界的起点数为 $O(U^d)$，则有 $q$ 个缺前驱点的有限集合在 $Y$ 以下的点数为 $O(Y^d\log(2Y)+q\log^2(2Y))$。接入 $d=0.93325177$ 的上游估计得到 $hD(h)^{15}\le1$ 时的周期点单频判据 $|P_B(h)|^{15}\le C h^8$。</p>
+<h2>Assumptions</h2><p class="plain">使用有限时首降输入、局部平方和下界及已公开的对数比分离不等式。具体盒高指数 6 用更强的分离界。首降到计数的转移为独立的条件推论。</p>
+<h2>Basis and argument</h2><p class="plain">有限首降估计怎样缩小周期点的单频测试
+
+设 $T$ 是正整数上的快捷映射，偶步折半，奇步 $(3x+1)/2$。令 $\alpha=\lg3$，$\lg=\log_2$，$e(x)=\exp(2\pi i x)$，$D(h)=|1-e(h\alpha)|$。沿用单频判据 [1]，记 $A_B$ 为完全留在 $[1,B]$ 的正整数圈上所有奇点的并集，$P_B(h)=\sum_{x\in A_B}e(h\lg x)$。$F_3$ 指全体正整数周期点有统一上界。
+
+1　首降输入和带缺口计数
+
+给定 $0&lt;d&lt;1$，假定充分大 $U$ 时，$U/2&lt;x\le U$ 中不能在 $O(\lg U)$ 个快捷步内到达 $[1,U/2]$ 的整数源至多 $O(U^d)$。这里时间和计数两常数均一致，无需控制中间峰值。设有限正整数集 $S$ 有 $q$ 个元素没有来自 $S$ 的 $T$ 前驱。则
+$$
+ |S\cap[1,Y]|\ll Y^d\lg(2Y)+q\lg^2(2Y)\quad(Y\ge1).\tag{1}
+$$
+
+每个有前驱的靶点选留一条入边。因 $T$ 单值，删去的恰是 $q$ 个源的出边，所余为到 $S$ 的部分单射。令 $U_j=2^{-j}Y$，在各层 $(U_j/2,U_j]$ 标出上述异常源，小到不适用假设时把余下源全标出。从任意 $x\in S\cap[1,Y]$ 开始。若起点已标出则停，否则沿保留边走到本层下界以下或恰等于下界。先遇到删边源便停在该处，包含越出 $[1,Y]$ 才遭遇它的情形。每次成功降层后可跳过若干层，继续迭代。还没有标记就一直在走的情况不可能，因为层数有限。
+
+停在第 $j$ 层标记点，所用时间至多 $O((j+1)\lg(2Y))$。停在删边源，所用时间至多 $O(\lg^2(2Y))$。对给定终点和整数步数至多有一个起点，因为保留边是部分单射。对各层求和用 $\sum_{j\ge0}(j+1)2^{-jd}&lt;\infty$，得到 (1)。若首降时间换成 $O(\lg^b(2U))$，两项相应改为 $\lg^b$ 和 $\lg^{b+1}$，下文的严格幂次不变。
+
+记 $n$ 为 $S$ 中奇点数，设 $n\ge1$。收缩真偶步并把有奇点的路径首尾闭合，奇点上得到置换 $\pi$，至多 $q$ 条虚边。写 $u_x=\lg x\bmod1$。由真边的相位误差至多 $1/(3x\ln2)$，在 $n$ 以下用 (1)，在其上对区间 $(2^j n,2^{j+1}n]$ 逐项乘 $O(2^{-j})$ 求和，得到
+$$
+ W=\sum_{x\ {\rm odd}}\min(1,n\|u_{\pi x}-u_x-\alpha\|)
+ \ll n^d\lg(2n)+q\lg^2(2n).\tag{2}
+$$
+
+2　单频等价式
+
+令 $0&lt;a&lt;\min(1-d,2/11)$。则下述命题等价于 $F_3$。存在 $C$ 使每个满足 $D(h)\le h^{-a}$ 的正整数 $h$ 和每个 $1\le B\le 2^{h^{11}}$ 均满足
+$$
+ |P_B(h)|\le C h^{(1+a)/2}.\tag{3}
+$$
+允许不截盒，也可改为单圈并把盒高换为该圈最大值。若使用 [3] 中任意 $\nu&gt;3$ 的对数比分离界，盒指数在 $a=1/15$ 时可取 6。
+
+事实上取 $a&lt;\sigma&lt;\min(1-d,2/11)$。对完整圈并 $q=0$，由 (2) 有 $4096W/n\le n^{-\sigma}$，与 [1] 的双核平方和、[4] 的 $\|j\alpha\|\gg j^{-9/2}$ 合用得
+$$
+ \sum_{1\le h\le 2n,\ \|h\alpha\|\le n^{-\sigma}}|P_B(h)|^2\ge n^2/4,
+ \qquad \#\{1\le h\le2n\mid\|h\alpha\|\le n^{-\sigma}\}\ll n^{1-\sigma}.
+$$
+故其中一个频率振幅 $\gg n^{(1+\sigma)/2}$。同一结论适用于 $q\le n^\xi$ 的开段，只需再选 $\sigma&lt;1-\xi$，并将 $P_B$ 换成所有奇输入的指数和。对整圈并，(1) 保证 $\sum_{x\in S}1/x=O(1)$。逐边相减与分离给 $|P_B(h)|\ll h^{11/2}$，故 $n$ 无界时强制频率也无界，且 $4n\le h^{11}$ 最终成立。单圈分子展开给最大点 $\le2^{4n}$，整圈并取其最大高度即可。若用 [3] 取 $\nu=25/8$，则 $n\ll h^{(25/4)/(1+\sigma)}$。在 $\sigma&gt;1/15$ 时幂次严格小于 6。故若 $F_3$ 假，就有满足频率和盒高限制而违反任意常数的例子。反向因周期点个数统一有界而显然。
+
+3　数值取法
+
+若采用 [2] 的有限时段首次下降估计 D1，即时限 $\lfloor(19/14)\lg U\rfloor$ 和 $d=0.93325177&lt;14/15$，则可令 $a=1/15$。于是对 $1\le B\le2^{h^6}$ 只需测试
+$$
+ \boxed{hD(h)^{15}\le1\quad\Longrightarrow\quad |P_B(h)|^{15}\le C h^8.}
+$$
+相比 [1] 里 $a=1/20$ 的无此输入版本，可考察更窄频段、容许更大振幅。D1 是上游假设，涉及混合矩估计、外部有限表及子空间定理，本次没有独立核对整条输入链。以上推论没有证明任何一个版本所需的上界。</p>
+<h2>Limitations</h2><p class="plain">未复核首降输入的全部外部表。没有给出排除共振所需的振幅上界。周期点有界不排除有限个非平凡圈或逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Fourier analysis · conditional bound · descent · periodic points</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-first-descent-finite-window-two-base-moment-bound/ ↗</a><a href="https://esythium.github.io/math/research/collatz/single-frequency-criterion-for-periodic-points/" class="">https://esythium.github.io/math/research/collatz/single-frequency-criterion-for-periodic-points/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>f3b8e7e93a15f20db9d921f6977d6998ed8805e05d87f03b52ab27c324299a14</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

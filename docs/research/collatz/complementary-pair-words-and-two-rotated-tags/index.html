@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exponentially many rational Collatz words invisible to single tags and their detection by shifts 1 and 3 · Esythium</title>
+<meta name="description" content="Current 沿无穷多个长度 $n$，从 nero-oss 的公开反例模板推出至少 $2^{n/(28\cdot297675)-o(n)}$ 个按旋转去重的一阶完全失察本原字。每个字的既约分母含恰好 $7^2$，两个位移 1 和 3 的联合读数保留整个 $7^2$，最大位移 2 以内任意标签集都无此性质。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/complementary-pair-words-and-two-rotated-tags/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · construction</div>
+<h1>Exponentially many rational Collatz words invisible to single tags and their detection by shifts 1 and 3</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">沿无穷多个长度 $n$，从 nero-oss 的公开反例模板推出至少 $2^{n/(28\cdot297675)-o(n)}$ 个按旋转去重的一阶完全失察本原字。每个字的既约分母含恰好 $7^2$，两个位移 1 和 3 的联合读数保留整个 $7^2$，最大位移 2 以内任意标签集都无此性质。</p>
+<h2>Assumptions</h2><p class="plain">采用公开反例中的固定九个模板并以原始验收源码定位。变化的是自由符号表及周数。证明使用短表整数同余、相关和的分解及计数。</p>
+<h2>Basis and argument</h2><p class="plain">FC6 反驳之后，两个标签能看到什么
+
+归属。 分站 integer-single-tag [1] 的反驳来自 nero-oss，公开验收源码为 Refute54a7500adf96c4edeef54e32.lean [2]。下文复核其结构，用该公开构造推出两个后续结论。我们没有提交这份反驳。
+
+- 把原例中一整段正号、一整段负号的排列放宽到任意给定计数的本原排列。沿明确的无穷字长 $n$，按旋转去重后得到至少 $2^{n/(28\cdot297675)-o(n)}$ 个一阶完全失察的本原字。斜率恒为 $1/2$。
+- 这整个族的既约分母 $Q$ 满足 $v_7(Q)=2$。一阶全部消失，而用 $J=\{1,3\}$ 的二阶读数就能看到完整的 $7^2$ 部分。最大位移限制在 2 时，任意多个标签都看不到非整数性。因而就「把非整数性读出来」而言，这些例子最少用 2 个标签，最小最大位移是 3。
+
+这里不主张两个标签读足全部 $Q$，也没有解决任意字的二阶检测。
+
+1　互补字对的判据
+
+记 $s$ 为周期 $n$ 的二进字，$K$ 为 1 的总数，$D=2^n-3^K&gt;0$。把每个位置 $i$ 旋转至起点，令 $F_i$ 是该周每个 1 贡献 $2^{\text{位置}}3^{\text{剩余的 1 数}}$ 的总和，位置从 0 起。则 $y_i=F_i/D$ 满足
+$$2y_{i+1}=3^{s_i}y_i+s_i,\qquad Q=D/\gcd(D,F_0).$$
+$Q$ 与 6 互素，所有 $Qy_i$ 都是与 $Q$ 互素的整数。读数是 $\sum_i y_i\prod_{j\in J}s_{i+j}$。原题问 $Q&gt;1$ 时，$|J|\le1$ 的读数能否全为整数。
+
+取 $n=4h$。长 $2h$ 的符号表 $e$ 满足 $e_{i+h}=-e_i$，按
+$$s_{2i}=(1+e_i)/2,\quad s_{2i+1}=(1-e_i)/2$$
+写成互补对。记
+$$N=4^h+3^h,\quad
+S=\sum_{i&lt;h}3^{h-1-i}4^i e_i,\quad
+B=\sum_{i&lt;h}4^{h-1-i}3^i e_i.$$
+从两步递推，$z_i=2y_{2i}-3$ 满足 $4z_{i+1}=3z_i-e_i$。有 $z_{i+h}=-z_i$，因为 $z_{i+h}+z_i$ 沿圈被严格压缩。故 $z_0=S/N$，而 $N,S$ 都是奇数，所以 $Q=N/\gcd(N,S)$。
+
+在模 $Q$ 中以 $Qy_0$ 归一化各 $Qy_i$，记结果为 $c_i$，令 $r=3/4$。有
+$$c_{2i}=r^i,\quad c_{2i+1}=r^i(1+e_i/2),\quad r^h=-1.$$
+$\sum_{i&lt;2h}r^i e_i=2\cdot4^{1-h} B$。权 $r^i$ 乘任何偶数个平移符号，求和均为零，因为平移 $h$ 配对抵消。权乘单个平移符号的和只是上式再乘一个单位。所以空标签及一阶标签全整的充要条件正是 $Q\mid B$，即 $N\mid SB$。必要性只用空标签。以上是对 [2] 的等价推导。
+
+若 $Q\mid B$，展开 $J=\{1,3\}$ 得
+$$\sum_{\ell&lt;4h} c_\ell s_{\ell+1}s_{\ell+3}
+ \equiv \frac18 \sum_{i&lt;2h} r^i e_i e_{i+1}e_{i+2}
+ \pmod Q. \tag{1}$$
+偶行无三次项，奇行取两个下一对的首位，三次项正号。更一般地，两个不同非负位移 $a,b$ 的右边是 $(-1)^{a+b}/8$ 乘 $\sum r^ie_ie_{i+\lceil a/2\rceil}e_{i+\lceil b/2\rceil}$。特别地，含位移 0 的二阶读数及 $\{1,2\}$ 都归零。三个位移 $\{0,1,2\}$ 每次总含一对互补位，故乘积恒为零。
+
+2　公开模板与允许的排列
+
+沿用 [2] 第 543–576 行的固定九个七位模板 $w_{i,j},g_{i,j}$，其中 $0\le j&lt;7$。第 $i$ 行由 $i\bmod6075$ 和 $i\bmod49$ 决定，三段长分别为 $(1325,2401,2349)$ 和 $(19,7,23)$。一格中的 $w,g$ 恰有一个是 $\pm1$，另一个为 0。第 0 格的 $w$ 总非零。置
+$$T=6075\cdot49=297675,\quad d=(4^{7T}+3^{7T})/2401.$$
+用模 $4802T$ 的整数乘方核对 $d\equiv121567\bmod 2T$，所以 $d$ 是正奇整数，$(d,2T)=1$。任取
+$$u=11+2Tj,\quad j\ge0,\qquad t=du,\quad h=7Tt.$$
+$t$ 为奇数且与 $2T$ 互素。任取长 $t$ 的本原符号表 $\delta$，约定 $\sum\delta_i=d$。这仅规定正负号数为 $(t+d)/2,(t-d)/2$。令
+$$ e_{7i+b}=(-1)^i(g_{i,b}+w_{i,b}\delta_i),\qquad 0\le b&lt;7.$$
+自然满足半周反号。原例是 $u=11$，先 $6d$ 个正号、再 $5d$ 个负号。
+
+本原性。 位置 $k$ 上的 $w$ 为零，当且仅当 $e_{k+14Tj}$ 对所有 $j\ge0$ 恒定。这个等价由 $(2T,t)=1$ 及 $\delta$ 同时含两号得到。故 $e$ 的周期也保持掩码 $1_{w=0}$。掩码最小周期是 $7T$，只要排除 $7T/p$，$p=3,5,7$，依次在位置 6、4、1 即不同。因此周期必为 $7Tv$，再取任一 $w=0$ 的位置知 $v$ 偶。取每七位的第 0 格，便知 $Tv$ 为 $\delta$ 的周期，故 $t\mid v$。符号的最小周期为 $2h$。若二进字有周期 $l$，则 $2l$ 也是周期，故 $2h\mid l$。这使 $l$ 为偶数，推出 $2h\mid l/2$，本原性得证。
+
+3　为什么任意这样的排列都失察
+
+在模 $N$ 中令 $x=-(4/3)^7,\ y=-(3/4)^7$，有 $xy=1$ 且 $x^{Tt}=y^{Tt}=1$。对模板 $v=w,g$ 定义
+$$ f_v(i)=\sum_{b=0}^6 3^{6-b}4^b v_{i,b},\qquad
+ b_v(i)=\sum_{b=0}^6 4^{6-b}3^b v_{i,b}.$$
+去掉单位 $3^{h-7},4^{h-7}$ 后，$S,B$ 分别为
+$$\sum_{i&lt;Tt}(f_g(i)+f_w(i)\delta_i)x^i,\quad
+  \sum_{i&lt;Tt}(b_g(i)+b_w(i)\delta_i)y^i.$$
+
+只需下列短表验算。$f_w$ 的九格值可写成行函数加列函数。$b_w$ 按上述三段长加权后，每行每列和均为零。按 $T$ 周求和，$f_w,b_w,f_g,b_g$ 分别得
+$75211325,0,-1290022020,-656492445$，全被 49 整除。因 6075 与 49 互素，
+$$\sum_{i&lt;T}f_w(i)b_w(i+s)=0\qquad(\text{所有 }s).$$
+把两式乘积按相对位移 $s$ 合并，再用 $(T,t)=1$ 分离模板与 $\delta$。含 $\delta_i\delta_{i+s}$ 的项因刚才的恒等式消失。其余三项是
+$$d\sum_{0\le s&lt;Tt} y^s
+  \sum_{i&lt;T}\left[u f_g(i)b_g(i+s)+f_g(i)b_w(i+s)+f_w(i)b_g(i+s)\right].\tag{2}$$
+括号按 $T$ 重复。令 $H=d\sum_{j&lt;t}y^{Tj}$，有 $Hy^T=H$ 且 $2401H=0$，后一式由 $4^{7T}+3^{7T}=2401d$ 与 $T$ 奇得到。于是每个短相关加权项均可写为
+$$H\left(\sum_{i&lt;T}f(i)x^i\right)\left(\sum_{j&lt;T}b(j)y^j\right).$$
+因 $49\mid 4^7+3^7$，$x,y\equiv1\bmod49$。两因子各含 49，故 (2) 为零。这也是 [2] 中对原例的消去机制。现在不要求连续排列，也允许改变 $u$。
+
+4　同两个固定标签检出整个族的 7 部分
+
+由奇指数提升或直接作二项式展开，
+$$v_7(N)=v_7(4+3)+v_7(h)=1+3=4.$$
+模 $2401$ 时 $x^T=y^T=1$。归一化后的 $S$ 可直接写为
+$$d\sum_{i&lt;T}(u f_g(i)+f_w(i))x^i \pmod{2401}.$$
+另一项同理。因 $u\equiv11\bmod49$ 且各短表在 $x,y$ 处都含 49，两个结果与取 11 相同。算得 $1764$ 和 $49$，故 $v_7(S)=v_7(B)=2,\ v_7(Q)=2$。
+
+式 (1) 右侧半周三次和模 7 可在短表上直接验算。取 $r=3/4\equiv-1\bmod7$，$r^7=-1$。固定连续两块的两枚符号 $a,b\in\{\pm1\}$，把第 $i$ 行的 $g_i+a w_i$ 与下一行的 $-(g_{i+1}+b w_{i+1})$ 接成一个长度 14 的表 $v$。计算
+$$\sum_{i&lt;T}\sum_{j=0}^6(-1)^j v_jv_{j+1}v_{j+2} \pmod7.$$
+按 $(a,b)=(+,+),(+,-),(-,+),(-,-)$，结果为 $(6,5,6,5)$。行号本身带的三个符号因子与 $r^{7i}$ 刚好抵消。由中国剩余定理，半周和模 7 只看第二个符号的总次数，等于
+$$6(t+d)/2+5(t-d)/2=(11t+d)/2\equiv4\pmod7.$$
+其中 $t=du,\ u\equiv11\bmod7,\ d\equiv5\bmod7$。全周再乘 2，式 (1) 的归一化读数为 $1\bmod7$。其分子未被 7 整除，既约分母含 $49$。
+
+5　大小与后续问题
+
+固定 $T,d$，让 $u$ 沿给定序列增大。可选符号表有 $\binom{t}{(t+d)/2}=2^{t-o(t)}$ 个。非本原者至多 $t2^{t/2}$ 个。第 0 格可恢复 $\delta$，按整字旋转去重至多损失 $n=28Tt$ 倍。这就给出所述指数下界。且在这些长度上，对每个固定 $0&lt;\epsilon&lt;1/2$，仍有 $2^{t-o(t)}$ 个旋转类具有 $Q&gt;2^{(1/2-\epsilon)t}$。事实上 $1&lt;y_0&lt;2$，因为 $z_0$ 的绝对值小于 1。奇分母有理起点的分子奇偶唯一决定下一位及后继，故不同有标记字对应不同 $y_0$。区间内分母至多 $L$ 的有理数只有 $O(L^2)$ 个。
+
+由此值得单独考察两件事。互补反号字上，若 $Q&gt;1$ 且 $Q\mid B$，是否总有两个平移使三次和模 $Q$ 非零。另一件事是把奇重比 $1/2$ 的例子剔除，在 $0&lt;n-K\lg3\le c/K$ 的近临界时钟上再问原一阶问题。两者均未解决。真正整数圈的 $Q=1$，即使证明上述检测题也还需要新的排圈论证。</p>
+<h2>Limitations</h2><p class="plain">分站原反驳属于 nero-oss。新增结论只处理所列扩展族，奇重比恒为 1/2。没有证明全部二阶检测、恢复完整分母或近临界排圈。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · cyclic correlations · denominator · rational cycles · rotations</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/31c79584829ceaf49973de05c7dfaeb0206c973e/lean/Conjectures/Cuts/Refute54a7500adf96c4edeef54e32.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/31c79584829ceaf49973de05c7dfaeb0206c973e/lean/Conjectures/Cuts/Refute54a7500adf96c4edeef54e32.lean ↗</a><a href="https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-single-tag.md" class="">https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-single-tag.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2c4f7e1f9d05f953fa0745a7669fb79ce849e4491b95e9653b1d004134e68ef0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

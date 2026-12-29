@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An integer first-crossing bound for collisions at a cut of a fixed-endpoint Collatz fibre · Esythium</title>
+<meta name="description" content="Current 以同一正单位为末点，固定奇步数 k 的全部长 N 真逆路中独立等权取两枚。记录前段奇步数 i 及中间状态模 3ⁱ。若切口两侧均长且 k/N 在 (0,p*) 内的紧集，碰撞率一致指数小。正中切口且 k/N 趋于四分之一时，碰撞率的 k 次根上极限严格小于 0.69890。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/inverse-cut-first-crossing/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>An integer first-crossing bound for collisions at a cut of a fixed-endpoint Collatz fibre</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">以同一正单位为末点，固定奇步数 k 的全部长 N 真逆路中独立等权取两枚。记录前段奇步数 i 及中间状态模 3ⁱ。若切口两侧均长且 k/N 在 (0,p*) 内的紧集，碰撞率一致指数小。正中切口且 k/N 趋于四分之一时，碰撞率的 k 次根上极限严格小于 0.69890。</p>
+<h2>Assumptions</h2><p class="plain">引用 evelynshiao 的公开 B01 证明，固定于 b2640b80。“两侧均长”在此要求两段长度都至少为 N 的同一固定正比例。记 T(2a)=a，T(2a+1)=3a+2，F(n,k,z) 数在第 n 个快捷步到达 z、恰有 k 个奇输入的全部正整数起点。N(n,z) 是对 k 求和。前段长 l，后段长 b。为自足，先列出本文会用的四项既有推论。A_(n,p)(k,z)=(3p)ᵏ(1−p)^(n−k)F(n,k,z)。p*=0.26153951469… 解 Hbin(p*)=2p* log 3。对每个 b₀&lt;p*，单位末点处 3ᵏF/binom(n,k)=H_(k/n)(z)+O(1/n) 对 1≤k≤b₀n 一致，H 在单位上有共同正上下界，延拓时在非单位取零，p=0 时在单位上为 3/2，联合连续，全空间积分为 1。奇步数比例保持在开区间内的紧集时，各固定三进制起点余类等分，且各权重层一致有界。上述结论及编号见固定奇步数和高度两稿。</p>
+<h2>Basis and argument</h2><p class="plain"># 12　固定终点的切口碰撞与整张首入表
+
+
+
+这里及下文均为纸面证明。先取同一单位末点 $z&gt;0$，在 $T^Nx=z,\ K_N(x)=k$ 的全体正整数起点中独立等权抽两次。写 $N=l+b,\ w=T^l x,\ i=K_l(x),\ j=k-i$。前段长 $l$，后段长 $b$。切口标签为
+$$
+ (i,u)=(K_l(x),T^l(x\bmod2^l))=(i,w\bmod3^i).
+$$
+按 (14) 前的平移关系两种定义一致。记标签概率 $P_{i,u}$，层质量 $M_i=\sum_uP_{i,u}$，碰撞率 $P=\sum P_{i,u}^2$。
+
+## 1　各层真实人数
+
+若 $l,b\to\infty$，$i,j\ge1$，$i/l,j/b\le b_0&lt;p_*$，则一致于末点和所给参数，
+$$
+ M_i=\frac{\binom li\binom bj}{\binom Nk}\,
+       \frac{H_{j/b}(z)}{H_{k/N}(z)}(1+o(1)). \tag{45}
+$$
+证明只需后段的起点 $w$ 在任意**固定**的模 $3^s$ 上趋于均匀。若 $j/b$ 有共同正下界，用第 07 节版 (8) 及二项中心概率下界。若 $j/b\to0$，固定前 $j-1$ 个逆奇步的位置，最后一次逆奇支在余下连续日期中取。令最后奇步在第 $t$ 个逆步，整除及 $w\equiv u\bmod3^s$ 合并成
+$$
+          2^{b-t}\equiv c-3u\pmod{3^{s+1}}.
+$$
+这里 $c$ 只由前 $j-1$ 位奇位置和 $z$ 决定。若 $3\mid c$ 则各类都为空，否则取遍一个长 $2\cdot3^s$ 的周期，每类恰出现一次。任意日期区间内的类间人数差至多 1。总误差比例至多 $F(b,j-1,z)/F(b,j,z)=O(j/b)$，最后一步用 (28)，$j=1$ 时分子是 1。
+
+对每个 $w$ 可选的前段起点数由 (28) 给出，在非单位上为零。$H_{i/l}(w)$ 在 $[0,b_0]\times\mathbb Z_3$ 联合连续（在非单位上取零）且全空间 Haar 积分是 1。因此它在后段起点上的平均为 $1+o(1)$，先取充分大的固定 $s$ 再令段长增长即可。相乘并除以总人数给 (45)。特别地，$k=o(N)$ 且切在内部固定比例时，主层质量与超几何量的比趋于 1。
+
+## 2　按整数前缀首次越过门槛来切
+
+下设 $p=k/N$ 在 $(0,p_*)$ 的紧子区间内，$l,b\ge\eta N$，$\eta&gt;0$。对给定 $i$，从 $w$ **正向**看后段的 $h$ 步，记奇输入数为 $r_h$。取首个
+$$
+                2^h\ge 3^{i+r_h},\qquad 0\le h\le b \tag{46}
+$$
+的日期。若无则取 $h=b$ 并另作标记。记 $r=r_h$。给定 $(i,u,h,r)$、是否越过及 $v=T^h w$ 后，$w$ 至多有 $h+1$ 种可能。事实上
+$$
+       w=\frac{2^h}{3^r}v-
+          \sum_{\substack{0\le m&lt;h\\T^m w\ {\rm odd}}}\frac{2^m}{3^{r_{m+1}}}.
+$$
+每项由首次越过定义小于 $3^i$，而 $w$ 留在同一个模 $3^i$ 的类。$h=0$ 时结论也成立。这里没有把 $v$ 的大小作为常数，故允许终点任意增大。
+
+## 3　概率权可以在估计中更换
+
+取 $a\in(0,1/3)$，$c=1-a$。每段长 $m$、奇重 $r$ 的单字赋权 $c^{m-r}(3a)^r$。用
+$$
+ R_m(r;a)=\sup_{v&gt;0}A_{m,a}(r,v)
+$$
+记某层最大的总权。对每个固定 $a\in(0,1/3)$，有
+$$
+          \sup_r R_m(r;a)\le C_\epsilon e^{\epsilon m}. \tag{47}
+$$
+$a&lt;p_*$ 用 (7) 的推广，否则用 G089.peak_all。截断到 $\{1,\ldots,m\}$ 再归一化的几何间距，最大原子趋于 $a&lt;1/3$，且 $(9/8)^G$ 的均值至多 $9a/(9a-1)&lt;3$。截断放大前 $r$ 个等待的概率，再舍去末尾无成功的条件，所剩正是乘 $3^r$ 的命中概率。因而有 (47)。以上在离开 0 和 $1/3$ 的紧参数区间内一致。此界不要求超过 $p_*$ 后仍有相对主项。
+
+取 $A=\log_2 3$。选 $0&lt;\beta&lt;1$ 使
+$$
+    (c^2+3a^2\beta)^A\le \beta,\qquad
+    \frac{3a^2\beta}{c^2+3a^2\beta}&lt;1/3. \tag{48}
+$$
+固定 $(i,h,r)$ 和越过标志，在各余类 $u$ 上记未归一总权为 $W_u$。对后 $b-h$ 步先倒推到 $v$，用 (47) 付 $e^{o(N)}$。对中间 $h$ 步有两种估计。固定 $u$ 用第 2 节候选数，放开 $u$ 则用整层总权。对剩下的前段分别用 $R_l$。于是
+$$
+ \max_u W_u\le e^{o(N)}R_l(i;a)c^{h-r}(3a)^r,\qquad
+ \sum_uW_u\le e^{o(N)}R_l(i;a)R_h(r;a).
+$$
+在越过的组中，$h\ge A(i+r)$，再次换权，得到
+$$
+ c^{h-r}(3a)^r R_h(r;a)
+ =\beta^{-r}(c^2+3a^2\beta)^h
+   R_h\!\left(r;\frac{3a^2\beta}{c^2+3a^2\beta}\right)
+ \le e^{o(N)}\beta^i .
+$$
+把两个界相乘即上估 $\sum W_u^2$。又
+$$
+ \beta^i R_l(i;a)^2=(c+a\sqrt\beta)^{2l}
+     R_l\!\left(i;\frac{a\sqrt\beta}{c+a\sqrt\beta}\right)^2.
+$$
+该参数不超过 $a$，(47) 仍可用。组数仅多项式，各组向量取二范数再用三角不等式。按 $a$ 的全路总权与按 $p$ 的全路总权之比是 $e^{-N D(p\Vert a)}$，其中 $D(p\Vert a)=p\log(p/a)+(1-p)\log((1-p)/c)$。后者由 (25) 至少 $c_1/\sqrt N$。在未越过的组中单独取 $a=p$，按第 2 节给每条候选直接计 $\max(1-p,3p)^b$，其他部分用 (47)。得到
+$$
+ \boxed{P\le e^{o(N)}
+      \{ e^{2N D(p\Vert a)}(c+a\sqrt\beta)^{2l}
+                    +\max(1-p,3p)^b\}.} \tag{49}
+$$
+第一项取 $a=p$ 即有指数衰减。确实，在上述紧区间内可取共同充分接近 1 的 $\beta&lt;1$，因为 $c^2+3a^2&lt;1$ 且 $3a^2/(c^2+3a^2)&lt;1/3$ 在 $a&lt;p_*&lt;1/(1+\sqrt6)$ 内成立。下界用 $1+\cdots+3^k$ 个可能标签即可，故 $-\log P\asymp N$。同一上界也用于先任取一个终点分布，再两次**独立**抽样的混合，因为混合向量的二范数不超过单个向量二范数的上确界。
+
+**四分之一的具体改进。** 取 $l=b,\ k/N\to1/4$。用 $a=127/400,\ \beta=44573/100000$，有
+$$
+ \limsup P^{1/k}\le
+ \left(\frac{1/4}{a}\right)^2
+ \left(\frac{3/4}{c}\right)^6(c+a\sqrt\beta)^4&lt;0.69890 . \tag{50}
+$$
+未越过项只给 $(3/4)^2$。直接在 $a=1/4$ 优化约得 $0.74719$。式 (50) 可用 $\log_2 3&gt;1.58496$、$\sqrt\beta&lt;0.667631$ 作有理数幂比较。这里对分母的需求只有 (5) 或 (25)，对三个分子参数用 (47)。该例的原始比例为 $N=4k+o(k)$，超出了第五辑 B03 的原稀疏假设。没有证明 (50) 的常数是最优的。
+
+
+
+(50) 的严格比较可直接验证 3^3125&gt;2^4953，记 B=c²+3a²β，有 B^4953≤β^3125，且 (667631/10^6)²&gt;β。代入这个平方根上界后右侧小于 0.698897。</p>
+<h2>Limitations</h2><p class="plain">未确定最优指数。指数上界不推出稀疏二次时长内每个指定末点的乘法主项。等权、条件奇步数和同一末点是证明的组成部分。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · collision · cut · inverse tree · odd steps</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/first-hit-height-oscillations/" class="">https://esythium.github.io/math/research/collatz/first-hit-height-oscillations/ ↗</a><a href="https://esythium.github.io/math/research/collatz/inverse-fixed-weight-local-limit/" class="">https://esythium.github.io/math/research/collatz/inverse-fixed-weight-local-limit/ ↗</a><a href="https://esythium.github.io/math/research/collatz/split-fibre-collision/" class="">https://esythium.github.io/math/research/collatz/split-fibre-collision/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>dca1aab7c62a6a6cd55726a696aad1966f35c95a4d55ac375edb200a69fafb5d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An elementary height-path bound for square-scale Collatz valleys with exponential peaks · Esythium</title>
+<meta name="description" content="Current 在奇步数 $K\to\infty$、最低点 $m=K^{2+o(1)}$、快捷最高点 $M\ge2^{K/10}$ 的正整数本原圈上，给出 $\limsup m(A-K\log_2 3)/K&lt;0.243295$ 的初等证明。这里 $A$ 为快捷周期。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/elementary-height-paths-for-square-scale-valleys/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>An elementary height-path bound for square-scale Collatz valleys with exponential peaks</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在奇步数 $K\to\infty$、最低点 $m=K^{2+o(1)}$、快捷最高点 $M\ge2^{K/10}$ 的正整数本原圈上，给出 $\limsup m(A-K\log_2 3)/K&lt;0.243295$ 的初等证明。这里 $A$ 为快捷周期。</p>
+<h2>Assumptions</h2><p class="plain">只用终点三进剩余、无理转动和长度 128 的整数行和上界。随文给出递推、舍入方向和最大整数值。</p>
+<h2>Basis and argument</h2><p class="plain">不用子空间定理的平方谷与指数峰估计
+
+与四块等和估计独立。只用奇数路径的终点剩余、相位转动和一个长度 128 的有限整数估计。在正整数快捷映射的本原圈上，记 $K$ 为奇步数，$A$ 为快捷周期，$m$ 为最小点，$M$ 为最高点（可偶），$\mu=m(A-K\lg3)/K$，$\gamma=\lg(3/2)$。若 $K\to\infty,\ m=K^{2+o(1)},\ M\ge2^{K/10}$，则
+$$
+ \limsup\mu\ \le\ (1-1/(10\gamma))
+ \frac{1/(2\ln2)-1/9}{3\ln2} &lt;0.243295 .\tag{1}
+$$
+于是 peak-square [1] 的 $c=1,2$ 已能用这条较弱的估计排除无界族。其他方法给出更小的渐近常数。这里没有得到全部 $c$ 或具体生效点。
+
+1　低处的整数路径
+
+按奇步写 $2^{a_i}x_{i+1}=3x_i+1$，$a_i\ge1$。设
+$$
+ \lg(x_i/m)=z_i+u_i,\quad z_i\in\mathbb Z_{\ge0},\quad 0\le u_i&lt;1,\quad d_i=\lg(1+1/(3x_i)).
+$$
+于是 $u_{i+1}=\{u_i+\gamma+d_i\}$，$b_i=\lfloor u_i+\gamma+d_i\rfloor\in\{0,1\}$，$0\le z_{i+1}=z_i+b_i+1-a_i\le z_i+b_i$。将 $m/x_i$ 写成 $2^{-u_i}-D_i$，其中 $D_i=2^{-u_i}(1-2^{-z_i})$。
+
+取 $t=\lceil\log_3 m\rceil$。从 $z_0=0$ 开始，限制前 $t$ 步含终点均有 $z_i\ge0$。对给定进位表和高度路径，所有赋值都已确定。故逆递推给出 $x_t\bmod3^t$ 的唯一可能值，且给定 $x_t$ 便确定 $x_0$。由 $x_t&lt;2^{z_t+1}m$，这样的 $x_0$ 至多 $3\cdot2^{z_t}$ 个。
+
+暂把 $d_i$ 置零，得理想相位 $\bar u_i=\{u_0+i\gamma\}$、进位 $\bar b_i$ 和相同高度下的 $\bar D_i$。真实相位的未取模偏移 $e_i=\sum_{j&lt;i}d_j=O(t/m)$。若 $\bar u_i+e_i\ge1$，称此日跨界。长度 $t$ 内至多有两个跨界日。否则其中两日相距 $1\le j\le t/2$，有 $\|j\gamma\|\ll t/m$。然而比较不等的整数 $3^j$ 和最近的 $2$ 的幂即知 $\|j\gamma\|\gg3^{-j}\gg m^{-1/2}$。故真实 $b_i$ 只在至多四个位置与理想值不同，且即便跨界也有 $D_i\ge2^{-e_i}\bar D_i$。理想进位表随起相位只取 $O(t)$ 种，连同跨界位置总共只需 $O(t^3)$ 类。
+
+2　有限行和估计
+
+给定理想相位和进位，按每步的非负矩阵作用
+$$
+ (L_i f)(z)=2^{-4\bar D_i(z)}\sum_{j=0}^{z+\bar b_i} f(j).
+$$
+令 $v(z)=2^z$，任意起相位的连续 128 步满足
+$$
+ (L_0\cdots L_{127}v)(z)\le2^{44}v(z)\qquad(z\ge0). \tag{2}
+$$
+以下给出整数复算方法。全程逐项向上舍入。
+
+- 用 $r=2^{u_0}$，将 $[1,2)$ 按 $2^{\lfloor i\lg3\rfloor+1}/3^i$（$0\le i\le128$）升序分成左闭右开格。格内进位由左端决定。代价在右端取左极限，即用理想 $r_i=2^{\bar u_i}$ 的右端极限代入 $(1-2^{-z})/r_i$。从 $r_0$ 的格右端开始依次乘 $3/2^{1+\bar b_i}$ 即可。
+- 定标 $P=2^{28}$，保留 $z=0,\ldots,10$ 共 11 列，最后一列同时包住所有 $z\ge10$ 的归一值 $f(z)/2^z$。令所有 $v_j=P$。在每格倒序遍历 $i=127,\ldots,0$。置 $s_z=\lfloor 4\cdot4096(1-2^{-z})/r_i\rfloor$，
+$$
+ w_z=\left\lceil P\left/\sum_{j=0}^{14}(0.693s_z/4096)^j/j!\right.\right\rceil .
+$$
+这是因 $\ln2&gt;0.693$、正指数部分和给分母下界。对 $z&lt;10$ 置 $H_z=\sum_{j=0}^{z+\bar b_i}2^j v_j$，置 $H_{10}=\sum_{j=0}^9 2^j v_j+2^{11+\bar b_i}v_{10}$。同时更新 $v&#x27;_z=\lceil w_z H_z/(P2^z)\rceil$。尾列成立是因为归一化后低列贡献随 $z$ 递减，高列贡献至多 $2^{1+\bar b_i}v_{10}$，而权也递减。
+- 所有格与列的最大末值为 $2411182306730252254216&lt; P2^{44}$，从而得到 (2)。
+
+每个受改动的 128 步块连同不足整块的余项，只用单步 $L_i v\le4v$，总损失是绝对常数。对每条真路径，若 $\sum_{i&lt;t} D_i\le t/9$ 则 $\sum_{i&lt;t}\bar D_i\le t/9+O(t^2/m)$。为覆盖同一格的所有相位，在整个长度 $t$ 上按上面的理想切点分格，代价取整格右端极限。这仍可用 (2)，因为每个 128 步段的起相位落在一个相应短格里。于是满足这个亏损限制的不同源数至多
+$$
+ O(t^3)2^{(44/128+4/9)t}=o(K/\lg K),
+$$
+其中 $44/128+4/9&lt;(\lg3)/2$，可由整数比较 $2^{18\cdot44+8\cdot128}&lt;3^{9\cdot128}$ 检查。终点的 $2^{z_t}$ 正好由 $v$ 支付。
+
+3　从窗口回到全圈
+
+从峰前最后一次不超过 $K^4$ 后至峰，有一整段高奇输入，长度至少 $K/(10\gamma)-O(\lg K)$，因为每个奇步使 $x+1$ 至多乘 $3/2$。该段 $m/x_i$ 总和为 $o(K)$。把余下奇输入连成一段，长度记为 $R$。遇 $z_i\ge1$ 就单独支付 $D_i\ge1/4$，遇 $z_i=0$ 取一个长 $t$ 的窗，最后余段最多 $t$ 个位置。圈内起点互异，由第 2 节异常窗共占 $o(K)$ 个位置。因此余段 $\sum D_i\ge R/9-o(K)$。
+
+最后，全圈 $\sum d_i=O(K/m)=o(1)$，故该余段相位与某一条理想无理转动的圆周距离一致为 $o(1)$。连续字符的几何级数给无理转动的均匀分布，对 $2^{-u}$ 在相位零点的跳跃先去掉任意小的邻域即可。于是 $\sum 2^{-u_i}=R/(2\ln2)+o(K)$，也涵盖 $R=o(K)$。代入 $\mu=(m/K)\sum d_i\le (3K\ln2)^{-1}\sum m/x_i$ 即得 (1)。</p>
+<h2>Limitations</h2><p class="plain">这一界比使用多位等和与子空间定理的上界弱。只能处理部分参数，未得到明确生效点或平方谷挑战的完整解答。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · height · integer certificate · odd orbits · rotation</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://www.goldbach.tech/api/v1/tasks/L-collatz-peak-square" class="">https://www.goldbach.tech/api/v1/tasks/L-collatz-peak-square ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>5431c162e31ec73521a1d83f9249dd67366ebb409efbb0cb06c8600c562e01b3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

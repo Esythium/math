@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truncated excess valuations near low endpoints and counts on binary Collatz arcs · Esythium</title>
+<meta name="description" content="Current 取 $N=\log_2 Y$。若每个奇终点 $y\le Y$ 可向后走 $\lfloor0.922N\rfloor$ 条真实奇边，沿途不低于 $y/C$，且赋值超过 2 的总超额至多 $N/10000$，这样的不同终点至多 $O(Y^{0.4998} C^{\log_2(32/25)})$。任意无重复的二值真弧在 $Y…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/truncated-valuations-near-low-odd-endpoints/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Truncated excess valuations near low endpoints and counts on binary Collatz arcs</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">取 $N=\log_2 Y$。若每个奇终点 $y\le Y$ 可向后走 $\lfloor0.922N\rfloor$ 条真实奇边，沿途不低于 $y/C$，且赋值超过 2 的总超额至多 $N/10000$，这样的不同终点至多 $O(Y^{0.4998} C^{\log_2(32/25)})$。任意无重复的二值真弧在 $Y$ 以下的点数为 $O(Y^{0.4999})$。另给出平方谷、临界时钟下必需的截短超额下界。</p>
+<h2>Assumptions</h2><p class="plain">截短等待后按标签宽度切块。分组分离用有限赋值子空间定理，二值三进四次矩使用两个参数的第 13 层有限整数估计。逆历史必须来自正奇整数。</p>
+<h2>Basis and argument</h2><p class="plain">低点紧邻的逆历史必须付出多少非二值赋值
+
+使用正奇数加速映射。向后读一段真轨道，写
+$$
+ x_0=y,\qquad 3x_i=2^{a_i}x_{i-1}-1,\quad a_i\ge1,\quad x_i\in 2\mathbb N+1.
+$$
+记 $\lg=\log_2,\ \alpha=\lg3,\ N=\lg Y,\ L=\lfloor0.922N\rfloor$，$E=\sum_{i=1}^L(a_i-2)_+$。只有最后 $L$ 条入边的赋值对这个量有贡献。
+
+结论一。 给定 $C\ge1$，存在这样的真实历史、且 $y\le Y,\ \min_{i\le L}x_i\ge y/C,\ E\le N/10000$ 的不同 $y$ 至多
+$$
+ O(Y^{0.4998} C^{\lg(32/25)}).\tag{1}
+$$
+常数与 $C$ 无关。每个 $y$ 可以单独选择一段历史。另在一条无重复奇数真弧或一个本原圈上，若全部赋值属于 $\{1,2\}$，则
+$$
+ \#\{x_i\le Y\}\ll Y^{0.4999}. \tag{2}
+$$
+这里无需给谷底，也允许反复出入高度带。由此 (2) 覆盖 二值圈题 [1] 中最高奇点 $M\le K^2$ 的无界族排除。它没有给出可查的小圈上界，也没有证明 高峰题 [2] 所问的上界 $M\le K^2$。
+
+结论二。 固定正整数 $c$。在本原整数圈中，若 $K$ 为奇步数，$m$ 为最小点，$A$ 为快捷周期，$K^2/c\le m\le cK^2,\ K(A-\alpha K)\ge1/c$，令 $Y=cK^2$，则
+$$
+ V=\#\{x_i\le Y\}\ge (3\ln2-1)K/c^2 .
+$$
+除 $O_c(K^{0.9996})$ 个外，这些低点前 $L$ 条奇边的超额均严格大于 $N/10000$。因而对全圈有
+$$
+ \sum_i\min((a_i-2)_+,N/10000)\ \ge (1-o(1))V/9220,\qquad
+ \#\{i:a_i\ge3\}\ge(1-o(1))V/L. \tag{3}
+$$
+这部分不要求指数峰。它排除了 peak-square [3] 中完全二值或超额集中在 $o(K/\lg K)$ 条边上的无界族。证明使用有限赋值子空间定理和两张小的整数四次矩表，阈值非有效。
+
+1　两个二值等待律
+
+取 $z_-=32/25,\ z_+=7/5,\ u_-=51/50,\ u_+=41/40$，$c_\pm=\lg z_\pm$。二值等待取 1、2 的概率为 $1/(1+z),z/(1+z)$。写 $S_i$ 为前缀等待和，$Z_j=\sum_{i=1}^j3^{i-1}2^{-S_i}\bmod3^j$，$M_j$ 为四份独立标签模等和的概率乘 $3^j$，$A_j=M_j-M_{j-1},\ M_0=1$。前缀拼接的频率重排 [4] 给 $A_{j+r}\le M_j A_r$，$r\ge1$。事实上把本原频率写成 $v+3^r w$，先对 $w$ 求和筛前缀等和，余下对 $3\nmid v$ 用四次 Hölder，各后缀乘子的单位性使其置换这组频率。
+
+第 13 层用下表严格上界，两个 $A_{13}$ 均小于 $(u-1)u^{12}$。由 $M_j\le M_{j-1}+M_{j-13}A_{13}$ 归纳得 $M_j\le4u^j$。
+
+| $z$ | $M_{13}$ 小于 | $A_{13}$ 小于 |
+|---|---:|---:|
+| $32/25$ | 1.965986 | 0.02373236 |
+| $7/5$ | 2.130044 | 0.03321918 |
+
+复算方法为令 $D=(a+b)^{13}, z=b/a,\ m_0=3^{13},d_0=m_0/3$。对全部 $2^{13}$ 个字将整数 $a^{13-j}b^j$ 填入 $Z_{13}$ 的格，$j$ 为字内 2 的数量。取该表的模 $m_0$ 循环自卷积 $f$。用 $m_0\sum f_i^2/D^4$ 计算 $M_{13}$，减去 $d_0\sum_{i&lt;d_0}(f_i+f_{i+d_0}+f_{i+2d_0})^2/D^4$ 得 $A_{13}$。并有
+$$
+ g_\pm=\lg(1+z_\pm)-(\alpha-1)c_\pm-\alpha/4+\lg u_\pm/4&lt;0.498(3\alpha/4),
+ \quad c_+-c_-&gt;0.498/4,\quad c_-&lt;0.36 .
+$$
+对 $1\le x\le3$ 用 $\ln x=2\sum_{j=0}^{51}v^{2j+1}/(2j+1)+R,\ v=(x-1)/(x+1),\ 0\le R\le2v^{105}/(105(1-v^2))$ 即可用有理数检查。
+
+2　每一块按截短的赋值来定宽
+
+取 $b=\lfloor10^{-5}N\rfloor$，先把等待截为 $a&#x27;_i=\min(a_i,2)$。从上一个切口开始，以局部下标计
+$$
+ R_j=\sum_{i=1}^j a&#x27;_i-\alpha j,\qquad
+ J(v)=\max_{0\le j\le v}\left(\alpha j+\sum_{i=j+1}^v a&#x27;_i\right)
+     =\alpha v+R_v-\min_{0\le j\le v}R_j.
+$$
+在 $J(v)$ 首次达到 $b$ 时切下一块。每步增量介于 1 和 2，因为 $J(v)=\max(J(v-1)+a&#x27;_v,\alpha v)$。完整块有 $b\le J_i&lt;b+2$，长度 $\ell_i$ 满足 $b/2\le\ell_i\le b/\alpha+1$。只用完整块，至
+$$
+ W=\alpha t-\tfrac14\sum J_i\ge N+3b
+$$
+首次成立，$t$ 为所用长度。每块增量正且小于等于 $b+2$ 的 $3/4$，故充分大时 $W\le N+4b$。确能在 $L$ 内停止，因为 $J_i\le2\ell_i$，末尾不完整块少于 $b/\alpha+1$ 步，$0.922(\alpha-1/2)&gt;1.0003$。块数 $r\le 2L/b$ 一致有界。
+
+固定切口、各块截短等待总和、达到块内最小 $R$ 的首个位置及该处的截短等待和。这只有 $N^{O(1)}$ 种。再固定超额向量 $(a_i-2)_+$，总和至多 $N/10000$，有至多 $\binom{L+\lfloor N/10000\rfloor}{\lfloor N/10000\rfloor}\le2^{0.0015N}$ 种，利用 $\binom nk\le(en/k)^k$ 及 $30000&lt;2^{15}$。各块真正的累计等待在边界已固定，以下记 $F_j=\sum_{i\le j}a_i$。
+
+3　将小整数条件转成分块等和
+
+本节的块使用全局位置 $(u,v]$。逆递推给
+$$
+ y\equiv\sum_i3^{u_i}2^{-F_{v_i}}B_i\pmod {3^t},\qquad
+ B_i=\sum_{u_i&lt;j\le v_i}3^{j-u_i-1}2^{F_{v_i}-F_j}\le\ell_i 2^{J_i+E_i},
+$$
+其中 $E_i$ 为第 $i$ 块的超额。因 $3^t&gt;Y$，每个全字给至多一个源。将块按下标模 4 分为四组。令 $w_i=b$，只对全体块的第一块、最后一块改为 $b/2$。取 $\eta=10^{-12}$。对一组内的整数 $h_i$ 满足 $|h_i|\le 2^{w_i-\eta N}$ 且不全零，则
+$$
+ \left\|\sum_i3^{u_i}2^{-F_{v_i}}h_i\right\|_{3^t}&gt;2Y \tag{4}
+$$
+对充分大 $Y$ 一致成立，范数指最小绝对代表。
+
+若不然，取无界反例列并固定块数、组及非零下标。各项的 3 进赋值 $u_i+\nu_3(h_i)$ 严格递增，且相邻差和最后一项与 $t$ 的差都趋于无穷。这里组内相邻起点至少隔 $2b$ 步，末块距终点至少 $b/2$，若非全局末块还至少隔两块的总长。故小代表 $z$ 不能为零。令 $F_*=\max F_{v_i}$，只在非零下标中取，置
+$$
+ P_0=2^{F_*}z,\quad P_i=3^{u_i}2^{F_*-F_{v_i}}h_i,\quad U=P_0-\sum P_i.
+$$
+若 $U=0$，考察最后一项。$h_i$ 必被 $2^{F_{v_i}-F_{v_{\rm prev}}}$ 整除，无前项则取 $F_{v_{\rm prev}}=0$。这个指数至少为 $w_i$，矛盾。若 $U\ne0$，则 $3^t\mid U$。实处和 2 进处取所有坐标，3 进处把 $P_0$ 换成 $U$。绝对值总乘积至多
+$$
+ |z|3^{-t}\prod |h_i|\le 2^{N+1-\alpha t+(r/4+3/4)b}\le 2^{1-2b}.
+$$
+高度至多 $2^{O(N)}$，坐标数有界，除公因子不增乘积。由有限赋值子空间定理 [5]，有固定非零整系数线性关系在无穷子列成立。用 $U+\sum P_i$ 替换 $P_0$ 后各非零项中 3 进赋值最小者唯一，矛盾。这证明 (4)。
+
+为明确计算分箱的费用，在模 $3^t$ 上用 $G(x)=(1-\|x\|_{3^t}/\lceil2Y\rceil)_+$。其 Fourier 系数非负且和为 1，$2G$ 覆盖可能的源。把每块的指数和按组相乘，再在这个 Fourier 概率下用四次 Hölder。每组的平方按各块的整数标签和 $B_i+B&#x27;_i$ 组成的向量合并。每轴分箱宽至多 $2^{w_i-\eta N}$，箱内不同向量在该概率下由 (4) 正交。箱间用 Cauchy。各块等和数记为 $\mathcal E_i$，即四字的 $B_1+B_2=B_3+B_4$，限于该块的既定分类。四组的箱数之积至多
+$$
+ 2^{\sum(J_i+E_i-w_i+\eta N)+o(N)}
+   \le 2^{E+b+r\eta N+o(N)}.
+$$
+因此每个分类贡献至多 $2^{(E+b+r\eta N)/4+o(N)}\prod\mathcal E_i^{1/4}$。
+
+4　支付每块等和代价
+
+每块内将最小 $R$ 位置之前和之后的两段长度记作 $\ell_-,\ell_+$，各段截短等待总和减 $\alpha$ 倍长度记为 $\Delta_-,\Delta_+$。则 $\Delta_+\ge0,\ J_i=\alpha\ell_i+\Delta_+$。分别给截短字配上第 1 节两个概率。先固定标有正超额的 $k$ 个位置，这些位置的实际等待已知，配以原本字母 2 的质量。未标位置分成至多 $k+2$ 段二值等待。
+
+整数等和蕴含乘共同单位 $2^{-(F_v-F_u)}$ 后的模 $3^{\ell_i}$ 等和。逐段筛前缀再对任意平移和单位乘子的余段作四次 Hölder，每个二值段长 $l$ 时的归一化四次和至多 $4u_\pm^l$。每个固定位置放宽至质量 1，至多付 3。因原分类中每个字在两段的概率分别为 $z_\pm^{\Delta_\pm+(\alpha-1)\ell_\pm}/(1+z_\pm)^{\ell_\pm}$，还原字数后得
+$$
+ \lg\mathcal E_i^{1/4}
+ \le\sum_{\pm}(\ell_\pm g_\pm-c_\pm\Delta_\pm)+1+(k/4)\lg12
+ \le0.498(\alpha\ell_i-J_i/4)-c_-(\Delta_-+\Delta_+)+1+0.9k .
+$$
+这里 $u_\pm&gt;1$ 允许将标记日也计入相应长度。由真逆递推 $F_t-\alpha t\ge\lg(x_t/y)\ge-\lg C$，截短后全体 $\Delta$ 之和至少 $-\lg C-E$。合并箱数、分类数和等和，除去 $C^{c_-}$ 后，以 $N$ 为单位的指数至多
+$$
+ 0.498(1+4\cdot10^{-5})+(1/4+0.36+0.9)/10000+0.0015+10^{-5}+o(1)&lt;0.4998.
+$$
+这给 (1)。事实上仅需停止位置有 $x_t\ge y/C$。
+
+5　免除给定谷底和回到峰高问题
+
+对一条二值互异弧或一个本原二值圈，记其 $Y$ 以下点数为 $V(Y)$。弧首不够 $L$ 条历史的点至多 $L$ 个，圈可绕过切口。其余点取 $C=(\lg Y)^6$。通过 (1) 的点至多 $O(Y^{0.4998}(\lg Y)^{6c_-})$。其余各点前 $L$ 步内必有一个点小于 $Y/C$，每个这样的点至多对应 $L$ 个后继。故
+$$
+ V(Y)\le L+O(Y^{0.4998}(\lg Y)^{6c_-})+L V(Y/(\lg Y)^6).
+$$
+因 $L(\lg Y)^{-6\cdot0.4999}=o(1)$，向小尺度归纳得 (2)。特别地，一条二值弧的长度 $K$ 若无界，最高点必有 $M\gg K^{1/0.4999}$。对二值圈按 $[2^jm,2^{j+1}m)$ 求和，得到
+$$
+ A-\alpha K\le(3\ln2)^{-1}\sum 1/x_i\ll m^{-0.5001}.
+$$
+
+最后在结论二的条件下，$\sum 1/x_i\ge3\ln2/(cK)$，其中 $x_i&gt;Y$ 的贡献至多 $1/(cK)$，每个低点至多贡献 $c/K^2$，得 $V$ 的下界。用 (1) 取 $C=c^2$，因全部历史点均至少为 $m$，给出所述例外数。每个非例外点在前 $L$ 条边上，即使逐边将超额截在 $N/10000$ 仍有合计至少 $N/10000$。任一边被数至多 $L$ 次。求和便得 (3)。</p>
+<h2>Limitations</h2><p class="plain">阈值非有效。二值弧的结论给出大长度时的峰高下界，不能给出排除二值圈所需的峰高上界。一般赋值下只控制指定的超额范围。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · odd arcs · subspace theorem · ternary moments · valuations</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/integer-energy-test-for-geometric-fourth-moments/" class="">https://esythium.github.io/math/research/collatz/integer-energy-test-for-geometric-fourth-moments/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a><a href="https://www.goldbach.tech/api/v1/tasks/L-collatz-arc-no-binary-cycle" class="">https://www.goldbach.tech/api/v1/tasks/L-collatz-arc-no-binary-cycle ↗</a><a href="https://www.goldbach.tech/api/v1/tasks/L-collatz-arc-tall-binary-cycle" class="">https://www.goldbach.tech/api/v1/tasks/L-collatz-arc-tall-binary-cycle ↗</a><a href="https://www.goldbach.tech/api/v1/tasks/L-collatz-peak-square" class="">https://www.goldbach.tech/api/v1/tasks/L-collatz-peak-square ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:53:34Z">2026-12-29T18:53:34Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bdb5507698e0eca6fcb802923972f2fbf0a18718e667ab8a1089f506fbef78ce</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

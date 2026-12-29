@@ -1,0 +1,30 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a"
+  ],
+  "tags": [
+    "Applegate–Lagarias",
+    "Collatz",
+    "Lean",
+    "inverse tree",
+    "pruned tree",
+    "uniform convergence"
+  ],
+  "previous": "",
+  "assumptions": "引用 evelynshiao 的公开 B01 证明，固定于 b2640b80。计入重复到达。固定终点的两种树按实际整数起点计数。正文中的 G 编号对应上游模块，另有本地改写的引理，未附派生代码。",
+  "basis": "# 14　原权下的全树、剪枝树和逐层差分\n\n\n\n这里独立于一般参数的纸面推广。为避免对块长作额外的算术假设，只沿用 B01 中的**一个**块长。对每个整数 $x$ 以奇偶性取 $T(x)=x/2$ 或 $(3x+1)/2$，记\n$$\n N(n,z)=\\#\\{x\\in\\mathbb Z:T^n x=z\\},\\qquad\n N^*(n,z)=\\#\\{x:T^n x=z,\\ 3\\nmid x\\}.\n$$\n对正 $z$，起点自动在 $[1,2^n z]$。记 $q=3/4$。\n\n## 1　已形式化的加强\n\n存在实函数 $H$，在模 3 的单位上有共同正上下界，且 $H(2)=4H(1)/3$，有\n$$\n \\boxed{\\sup_{z\\in\\mathbb Z}\\left(\n    |q^n N(n,z)-H(z)|+\n    |q^n N^*(n,z)-2H(z)/3|\\right)\\to0 .} \\tag{52}\n$$\nLean 入口 shortcut_integer_growth 与 shortcut_uniform_growth 直接给两种整数范围共用上述形式的误差上界。第一个入口的 $z$ 没有去掉 0 或负整数，第二个按 B01 原题正整数区间写出。辅助声明 full_and_pruned 用逆像有限集。它们和下文所引的辅助声明已在本地用 Lean 4.36.0 编译，公理仅有 propext、Classical.choice、Quot.sound。衰减速度是下文另述的纸面结论。\n\n因此 $N^*/N\\to2/3$，$N(n+1,z)/N(n,z)$ 和 $N^*(n+1,z)/N^*(n,z)$ 均趋于 $4/3$，这里一致性限于 $3\\nmid z$。极大、极小剪枝人数经归一化后分别趋于 $\\frac23\\sup H,\\frac23\\inf H$，上下确界都在单位上取。极大与极小之比极限至少 $4/3$。这些是 (52) 的直接推论。尤其不能将 (52) 简化成一个与 $z$ 无关的常数。非单位只有加倍路，$H=0$。\n\n## 2　超出块尾的统一可和界\n\n按逆向，从末点 $z$ 起每步用概率 $1/4$ 尝试奇支 $(2z-1)/3$，用 $3/4$ 加倍。记 $w$ 的奇位数为 $K(w)$，$L_j(w,z)$ 为前 $j$ 次奇支都整除的指示函数乘 $3^j$，$L_0=1$。只在有足够多的奇位时使用。置\n$$\n a_{j,n}(z)=\\mathbb E\\left[\\mathbf1_{K(w)>j}\n                  \\{L_{j+1}(w,z)-L_j(w,z)\\}\\right],\\quad |w|=n.\n$$\n这就是 G000.partialLayer。逐字望远镜有\n$$\n q^nN(n,z)=1+\\sum_{j\\ge0}a_{j,n}(z).\n$$\n实际只有 $j<n$。G000.truncation 给出\n$$\n |a_{j,n}(z)-\\ell_j(z)|\\le 9\\cdot 6^j(7/8)^n,\n$$\n其中 $\\ell_j$ 是 G000.level。这个估计不能直接对 $j$ 求和。\n\n由 B01 停块证明保留下来的 fast_test，只取常值检验 1，有同一 $d\\ge1$ 及非负可和 $U_{j,h}$，一致于 $z$，\n$$\n |a_{j,(h+1)d}(z)-a_{j,hd}(z)|\\le U_{j,h},\\qquad\n U_{j,h}\\le C\\exp[-c\\log^2(2+j+h)] .\n$$\n故 $g_0(j)=\\sum_h U_{j,h}$ 控制全部块尾。加一天，按第一枚逆向选择分支。$j>0$ 时右侧至多是原来第 $j$ 层和第 $j-1$ 层的上界之和，因为奇支代价 $3/4$。$j=0$ 时新增的项为 $(3\\mathbf1_{3\\mid 2z-1}-1)/4$。故递推\n$$\n g_{r+1}(j)=g_r(j)+\n \\mathbf1_{j>0}g_r(\\max(j-1,0))+\\mathbf1_{j=0}\n$$\n仍可和。$g=g_d$ 控制一切 $n,z$，也控制 $\\ell_j$。见 Major.majorant（命名空间 Daily）。\n\n定义 $H(z)=1+\\sum_j\\ell_j(z)$。数值级数的控制收敛给出\n$$\n \\sum_{j\\ge0}\\sup_z|a_{j,n}(z)-\\ell_j(z)|\n \\le E_n:=\\sum_j\\min\\{2g(j),\\,9\\cdot6^j(7/8)^n\\}\\longrightarrow0. \\tag{53}\n$$\nLean 以一个数值上界同时控制每个 $z$，避免对无穷集合取上确界。这证明全树极限。由一步递推，$H(z)=q[H(2z)+\\mathbf1_{3\\mid 2z-1}H((2z-1)/3)]$。取 $z=1$ 就给出所需的两个值之比。这里只在整除时取第二项。\n\n## 3　一个恒等式同时给出奇步数和剪枝\n\n记 $\\Delta_{n,j}(z)=a_{j,n+1}(z)-a_{j,n}(z)$，记 $F(n,j,z)$ 为 $N(n,z)$ 中只数奇输入恰为 $j$ 的起点。对一条逆路径再接一位。若已经有超过 $j$ 个奇位，截断命中完全不变。若不足 $j$ 个，差仍为零。只有恰好 $j$ 个且接奇位才有增量。对各条合法前缀求和有\n$$\n 4\\Delta_{n,j}(z)=q^n\n \\sum_{\\substack{T^nx=z\\\\K_n(x)=j}}\n       (3\\mathbf1_{x\\equiv2\\bmod3}-1). \\tag{54}\n$$\n所以 $\\Delta_{n,j}=q^{n+1}\\{F(n+1,j+1,z)-F(n,j+1,z)-F(n,j,z)/3\\}$。这正是 (4) 中的逐日差分。在 (53) 用两次三角不等式即可控制 $\\sum_j\\sup_z|\\Delta_{n,j}|$。这个观察只需要常值检验。\n\n为计剪枝，将 (54) 中的末点换为 $z_j=z+2^{n+1}3^j$。同一组奇偶字仍然合法，起点变成 $x+2^{2n+1}\\equiv x+2\\bmod3$，于是恰好测试 $3\\mid x$。精确得到\n$$\n 2 q^n N(n,z)-3 q^n N^*(n,z)=4\\sum_{j=0}^n\\Delta_{n,j}(z_j). \\tag{55}\n$$\n右侧绝对值至多 $4(E_{n+1}+E_n)$。这里不同层能自由换末点，全靠 (53) 将统一性放进求和内。Lean 的 single 和 pay 分别在字与期望上核对这一步。用递推把合法字接回所有整数的逆像有限集，再用原作者的 countStar_bounds 传递严格正上下界。得到 (52)。\n\n## 4　定量版与适用范围\n\n在纸面上，$g(j)$ 保留 $C'e^{-c'\\log^2(j+2)}$ 的形状。将 (53) 分在 $j=\\lfloor n/32\\rfloor$，低层可用 $6^{1/32}(7/8)<1$，高层取 $g$ 的尾和。因此 (52)、(53) 和 (55) 中的误差都可取对数平方的负指数。将平移中的 $2^{n+1}$ 分别换成 $0,\\pm 2^{n+1}$，可以分别计三种首位余类。若要进一步把起点限制到越来越深的三进类，仍须用可见检验或其他估计。此处不将每个有限层的比例解释为固定起点的前向奇偶独立性。\n\n**对照原证。** G000 通过 $\\ell_j$ 的和得到等待算子反复作用的有界性，再比较剪枝人数。这条改写直接研究有限日数的 $a_{j,n}$，把原来的部分和留到最后。它与利用 $n+k$ 原始时长的首达定理有共同的停块输入，之后的求和不同。",
+  "evidence": "deductive",
+  "kind": "theorem",
+  "level": "draft",
+  "limits": "上述命题不保证任何给定起点都落到某个末点。形式化范围是两条统一极限、正上下界及 H 在 1 与 2 的关系。定量衰减与比值为数学推论。",
+  "project": "collatz",
+  "slug": "inverse-daily-two-trees",
+  "statement": "快捷映射的全逆树与只计模 3 单位起点的剪枝树在第 n 层乘 (3/4)ⁿ 后，分别一致趋于 H(z) 和 2H(z)/3，末点可取全体整数。H 在单位上有共同正下界和有限上界，且 H(2)=4H(1)/3。因而两种人数在单位末点上的相邻日比均一致趋于 4/3。",
+  "title": "Uniform limits of the full and pruned Collatz inverse trees",
+  "version": 1,
+  "created_at": "2026-12-29T18:53:34Z",
+  "updated_at": "2026-12-29T18:53:34Z",
+  "digest": "5a44e1fe66bc5b1d850a0d024f88a48be1e85452ae5d903fbc963afe823ee103"
+}
