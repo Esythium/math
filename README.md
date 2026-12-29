@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [A long terminal path in total variation and maximal segment growth before hitting a fixed Collatz target](https://esythium.github.io/math/research/collatz/first-hit-basin-entrance-extreme/) · Research draft · Current · v1 · Collatz &#183; extreme value &#183; first passage &#183; inverse tree &#183; maximal segmental score &#183; natural density
+- [共用中间状态与五份有限题单的全部最短精确步证书](https://esythium.github.io/math/research/arithmetic-observations/collatz-exact-steps-and-all-minimum-finite-tests/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
+- [共同奇偶字下跨缺段的条件比例与最少精确步数](https://esythium.github.io/math/research/arithmetic-observations/collatz-exact-step-counts-and-minimum-contradiction-length/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [真整数弧调和权下的高度越界与上穿频率](https://esythium.github.io/math/research/collatz/true-arc-reciprocal-crossings/) · Research draft · Current · v1 · Collatz &#183; 上穿 &#183; 倒数和 &#183; 四标签能量 &#183; 真整数弧 &#183; 高度越界
 - [极差带宽与近临界时钟的谷数限制](https://esythium.github.io/math/research/collatz/shifted-peak-range-and-valley-counts/) · Research draft · Current · v1 · Collatz &#183; 四次能量 &#183; 时钟 &#183; 极差 &#183; 谷数 &#183; 近临界
 - [低谷高度下的赋值秩碰撞与幂次分散](https://esythium.github.io/math/research/collatz/power-scattering-and-denominator-rank/) · Research draft · Current · v1 · 29次幂类 &#183; Collatz &#183; 低谷 &#183; 幂次分散 &#183; 素数删减 &#183; 赋值秩
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [本原圈近返分层与精确差四正有理圈](https://esythium.github.io/math/research/collatz/integer-near-returns-rational-cycles/) · Research draft · Current · v1 · Collatz &#183; 整数窗口 &#183; 有理周期 &#183; 正整数圈 &#183; 精确差四 &#183; 近返
 - [固定深度保护率与受保护真源的三进读数](https://esythium.github.io/math/research/collatz/protected-source-depth-and-low-odd-weight/) · Research draft · Current · v1 · Collatz &#183; 三进低位 &#183; 保护盆地 &#183; 源高度 &#183; 逆树 &#183; 首达
 - [保护门槛下的大盆地访客与尾常数变化](https://esythium.github.io/math/research/collatz/protected-basin-visitors-and-threshold-tails/) · Research draft · Current · v1 · Collatz &#183; 保护门槛 &#183; 同步性 &#183; 尾常数 &#183; 有限证书 &#183; 访客计数
-- [指定奇偶前缀后的算术筛与反例三分](https://esythium.github.io/math/research/collatz/prefix-sieve-attractor-trichotomy/) · Research draft · Current · v1 · Collatz &#183; 三分判据 &#183; 吸引域密度 &#183; 奇偶前缀 &#183; 总奇重 &#183; 算术筛
-- [固定有限枚源的首次全体相遇与完整合流树](https://esythium.github.io/math/research/collatz/finite-source-first-total-meeting/) · Research draft · Current · v1 · Collatz &#183; 合流树 &#183; 多源 &#183; 密度测度 &#183; 平方自由筛 &#183; 首次相遇
-- [汇合类的全实频率衰减与指定加法和](https://esythium.github.io/math/research/collatz/confluence-class-moving-spectra/) · Research draft · Current · v1 · Collatz &#183; 双钟 &#183; 指定加法和 &#183; 汇合类 &#183; 频率估计 &#183; 首达标签
 
 <!-- research:end -->
 
