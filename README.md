@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Collatz sparse histories&#44; conditional counts and linear&#45;size certificates on true integer paths](https://esythium.github.io/math/research/arithmetic-observations/collatz-counts-for-sparse-histories-and-true-path-witnesses/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [有界整数候选集中格陪集矛盾证书的尖锐长度](https://esythium.github.io/math/research/arithmetic-observations/integer-box-coset-certificate-length/) · Research draft · Current · v1 · Helly number &#183; arithmetic observations &#183; cosets &#183; lattice
 - [Collatz 全字整性的有界窗数证书&#65292;允许每组另选共同中心](https://esythium.github.io/math/research/arithmetic-observations/collatz-window-certificates-with-independent-centres/) · Research draft · Current · v1 · Collatz &#183; finite differences &#183; integer witnesses &#183; minimal inconsistent subsystems
 - [Collatz 轨道的两路条件计数&#12289;近底权与高峰两段限制](https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/) · Research draft · Current · v1 · Collatz &#183; additive energy &#183; conditional counting &#183; near&#45;minimum visits &#183; subspace theorem
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Small Pair Certificates for Six&#45;Segment Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-small-pair-certificates/) · Research draft · Current · v1 · certificate &#183; collatz &#183; difference&#45;energy
 - [Six&#45;Segment Audit&#44; Variable Grids and Entropy](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-segment-audit-variable-grid-and-entropy/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
 - [Six&#45;Segment Dual Gap Entropy and Low&#45;Day Rates](https://esythium.github.io/math/research/arithmetic-observations/collatz-six-dual-gap-entropy-and-low-day-rates/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
-- [Multiple Projections and Higher Difference Counts](https://esythium.github.io/math/research/arithmetic-observations/collatz-multiple-projection-higher-difference-counts/) · Research draft · Current · v1 · collatz &#183; difference&#45;energy &#183; entropy
 
 <!-- research:end -->
 
