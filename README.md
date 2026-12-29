@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [真整数起点的最少调和权检验次数与最早联合排除](https://esythium.github.io/math/research/arithmetic-observations/collatz-finite-minimum-harmonic-tests/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
+- [全前缀高调和权形式字的熵下界与未中心化二范数的限制](https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-of-every-high-prefix-and-a-second-moment-limit/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [真整数两段高调和权的相位分离与条件碰撞检验](https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-separation-and-conditional-collisions/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [带峰周期的同起点延长检验与线性多个长前缀见证](https://esythium.github.io/math/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [Global optima for three complete menus of daily Collatz queries](https://esythium.github.io/math/research/arithmetic-observations/collatz-minimum-daily-queries-three-complete-menus/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [From finite&#45;time descent counts to a narrower frequency test for bounded periodic points](https://esythium.github.io/math/research/collatz/single-frequency-tests-from-finite-descent/) · Research draft · Current · v2 · Collatz &#183; Fourier analysis &#183; conditional bound &#183; descent &#183; periodic points
 - [A single&#45;frequency criterion for bounded positive Collatz cycles via a localized quadratic lower bound](https://esythium.github.io/math/research/collatz/single-frequency-criterion-for-periodic-points/) · Research draft · Current · v2 · Collatz &#183; Fejer kernel &#183; near permutation &#183; periodic points &#183; resonance
 - [A short&#45;suffix test ruling out reduced geometric Syracuse energy witnesses through length 2182](https://esythium.github.io/math/research/collatz/short-suffix-exclusion-for-geometric-fourth-moments/) · Research draft · Current · v1 · Collatz &#183; Syracuse &#183; additive energy &#183; finite certificate &#183; fourth moment
-- [Rotated single tags for rational Collatz cycles&#58; four denominator ranges and a window rank criterion](https://esythium.github.io/math/research/collatz/rotated-tags-window-rank-and-denominator-sweeps/) · Research draft · Current · v2 · Collatz &#183; Hadamard inequality &#183; cyclic words &#183; finite certificate &#183; rational cycles
-- [Nonmultiple Fourier peaks forced by exponentially high Collatz cycles and two controls for a resonance test](https://esythium.github.io/math/research/collatz/nonmultiple-resonance-and-clock-controls/) · Research draft · Current · v2 · Collatz &#183; Fourier resonance &#183; cycles &#183; mechanical words &#183; rational cycles
 
 <!-- research:end -->
 
