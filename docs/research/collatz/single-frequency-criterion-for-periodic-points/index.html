@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A single-frequency criterion for bounded positive Collatz cycles via a localized quadratic lower bound · Esythium</title>
+<meta name="description" content="Current 设 $P_B(h)$ 为盒内全部正整数圈上奇点的对数指数和，$D(h)=|1-\exp(2\pi i h\log_2 3)|$。周期点全体有界当且仅当存在统一常数 $C$，使 $h D(h)^{20}\le1$、$1\le B\le 2^{h^{11}}$ 时均有 $|P_B(h)|^{40}\le C h^{21}$…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/single-frequency-criterion-for-periodic-points/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · criterion</div>
+<h1>A single-frequency criterion for bounded positive Collatz cycles via a localized quadratic lower bound</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:19:11Z">2026-12-29T18:19:11Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">设 $P_B(h)$ 为盒内全部正整数圈上奇点的对数指数和，$D(h)=|1-\exp(2\pi i h\log_2 3)|$。周期点全体有界当且仅当存在统一常数 $C$，使 $h D(h)^{20}\le1$、$1\le B\le 2^{h^{11}}$ 时均有 $|P_B(h)|^{40}\le C h^{21}$。另给出接续缺口少于任一固定 $n^\xi,\ \xi&lt;19/20$ 时的局部平方和下界，以及 $K\Delta$ 有界的单圈线性峰。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷映射，$h$ 为正整数。计频与截盒使用公开的 $\|q\log_2 3\|\gg q^{-9/2}$ 分离界。使用更强的分离界时盒指数 11 可降至 6。置换平方和引理独立于这两条输入。</p>
+<h2>Basis and argument</h2><p class="plain">近共振题可以缩到一个频率
+
+本文给出一个强制下界和一条等价归约。缺少的是在真实整数圈上的上界。原开放题 drift-resonance [1]、已解的 drift-sparse-peak 与 drift-locking [2] 分别是起点与对照。下文的双核论证直接使用每个奇点的后继关系。
+
+1　结论
+
+记 $e(u)=\exp(2\pi i u),\ \lg=\log_2,\ \alpha=\lg3,\ D(h)=|1-e(h\alpha)|$，$\|\cdot\|$ 表示到最近整数的距离。正整数上的快捷映射 $T$ 在偶点折半，在奇点取 $(3x+1)/2$。令 $A_B$ 为完全落在 $[1,B]$ 的正整数圈中全部奇点的并集，每点一次。它正是原题从 $1,\ldots,B$ 出发、连续 $B$ 步不出盒的奇末点集。沿路 $B+1$ 个状态必有重复，反向在圈上倒数 $B$ 步即可。置
+$$P_B(h)=\sum_{x\in A_B}e(h\lg x).$$
+
+在已知的 $\|q\alpha\|\gg q^{-9/2}$ 分离界下，下列条件等价。
+
+1. $F_3$，即全体正整数周期点有统一上界。
+2. 存在一个常数 $C$，对所有正整数 $h$ 满足 $hD(h)^{20}\le1$ 以及所有 $0\le B\le 2^{h^{11}}$，有
+   $$\boxed{|P_B(h)|^{40}\le C h^{21}.}\tag{1}$$
+3. 把第 2 项中的盒高限制去掉，结论仍成立。
+
+使用 LogRatioMain 的任意 $\nu&gt;3$ 分离界 [4]，第 2 项中的 11 可换成 6。两种分离只用于计频、截盒。下文明确标出各处依赖。分离界来自公开工作，本文未重编其依赖。也可以只对每个本原圈的奇点定义 $P_C$，把 $B$ 换成该圈的最高点，以完全相同的幂次给出等价条件。
+
+这里没有平方根消去定理。若 $F_3$ 假，则会有任意大的 $h$ 和对应的盒，使 (1) 左右两边之比无界。仅考察任意一个预先固定的 $h$ 或 $B$ 都看不见这个现象。原题对所有 $B,H$ 要求一串绝对值的和为 $o(H)$，(1) 只问更窄范围内的单项是否有固定幂次上界。由 (1) 回原题要经过 $F_3$，不能把逐项界直接相加。
+
+2　相位接续给出的局部平方和下界
+
+先不使用整数性。给出一个 $n\ge1$ 元标号集上的相位 $u_i\in\mathbb R/\mathbb Z$ 和置换 $\pi$，允许相位重复。令
+$$P(h)=\sum_i e(hu_i),\qquad
+W=\sum_i\min(1,n\|u_{\pi i}-u_i-\alpha\|),\qquad
+\delta=\min(1/2,4096 W/n).$$
+对无理 $\alpha$ 有 $W&gt;0$。则
+$$\boxed{\sum_{\substack{1\le h\le 2n\\ \|h\alpha\|\le\delta}}|P(h)|^2\ge n^2/4.}\tag{2}$$
+这对单圈、若干整圈的并、可补成置换的开段都适用。
+
+证明。 取 $L=2n$，Fejér 核
+$$F_L(v)=L^{-1}\left|\sum_{a=0}^{L-1}e(av)\right|^2
+ =\sum_{|h|&lt;L}(1-|h|/L)e(hv).$$
+有 $0\le F_L\le L$，并且 $1-F_L(v)/L\le4\pi\min(1,n\|v\|)$。后者由展开 $L^2$ 项、用 $|1-e(z)|\le2\pi\|z\|$ 及平凡界得到。若 $\delta=1/2$，全频非负核只留 $i=i&#x27;$ 的对角就有 $Ln$，减去零频 $n^2$ 再除以 2，得到更强结论。
+
+若 $0&lt;\delta&lt;1/2$，用圆周三角窗
+$$G(v)=(1-\|v\|/\delta)_+=\sum_{j\in\mathbb Z}b_j e(jv),\qquad
+ b_j=\delta\left(\frac{\sin\pi j\delta}{\pi j\delta}\right)^2.$$
+$j=0$ 用连续值。这是宽 $\delta$ 的对称区间指示同自身卷积后除以 $\delta$，故所给展开绝对收敛、$b_j\ge0,\ \sum b_j=1$。设 $J=\lceil 10/\delta\rceil$，则
+$$\sum_{|j|&gt;J}b_j\le 2/(\pi^2\delta J)\le1/(5\pi^2).$$
+由置换性及截断三角不等式，
+$$\sum_i\min(1,n\|u_{\pi^j i}-u_i-j\alpha\|)\le |j| W$$
+对正负 $j$ 都成立。于是
+$$\begin{aligned}
+ \sum_{|h|&lt;L}(1-|h|/L)G(h\alpha)|P(h)|^2
+ &amp;=\sum_j b_j\sum_{i,i&#x27;} F_L(u_{i&#x27;}-u_i-j\alpha)\\
+ &amp;\ge \sum_{|j|\le J}b_j\sum_i F_L(u_{\pi^j i}-u_i-j\alpha)\\
+ &amp;\ge Ln(1-1/(5\pi^2))(1-4\pi\cdot 11/4096)&gt;3n^2/2 .
+\end{aligned}$$
+第一式中可用 $b_{-j}=b_j$。最后用了 $J\le11/\delta$。零频正好 $n^2$，正负频等量，正频权至多 1 且支撑在所列范围，即得 (2)。
+
+3　从置换转回整数
+
+令 $S$ 是有限正整数集，有 $q$ 个成员没有来自 $S$ 的 $T$ 前驱。对有前驱的每个靶点保留一条来自 $S$ 的入边，得到若干不交圈和 $q$ 条不交路径，单点也算路径。保留边的出度不超过 1，这是由 $T$ 的单值性得到的。跳过路径及圈上的偶点，把有奇点的路径各自首尾接上。于是 $n$ 个奇点上有一个置换，至多 $q$ 条虚边。每条真奇边的相位增量模 1 为
+$$\alpha+d_x,\qquad d_x=\lg(1+1/(3x))\le1/(3x\ln2).$$
+因此可用 $W\le q+\sum_{x\in S,\ x\ {\rm odd}}\min(1,n d_x)$。
+
+为给出所需的严格指数，复述 带权计数的整权版 [2]。令 $N_t=|S\cap[1,2^t]|$。对任意正整数集 $U$，$|S\cap T^{-1}U|\le |S\cap U|+q$，因为删去 $q$ 个源后所保留的边是到 $S$ 的单射。对 $U,T^{-1}U,\ldots$ 逐个应用，迭代 $t$ 步至多多出 $tq$。记 $w_t(x)$ 为前 $t$ 次输入的奇数个数。$1\le x\le 2^t$ 上每个奇偶字一次，由配对 $x,x+2^{t-1}$ 可归纳证明。故对 $z=12/7$，
+$$\sum_{1\le x\le 2^t}z^{w_t(x)}=(1+z)^t.$$
+除 $2^t&lt;4\cdot3^{w_t(x)}$ 者外，由 $2^t T^t x\le3^{w_t(x)}(x+2^t-1)$ 得 $T^t x\le2^{t-1}$。因 $3^{147}&lt;2^{233}$，例外至多 $4r^t$ 个，其中
+$$r=(1+z)z^{-147/233},\qquad 1&lt;r&lt;2^{19/20}.$$
+末一严格界可用 $19^{4660}&lt;2^{4427}7^{1720}12^{2940}$ 验算。于是 $N_t\le N_{t-1}+tq+4r^t$，给出 $N_t\ll r^t+t^2q$。在 $n$ 两侧按二倍区间求和，记 $\beta=\lg r&lt;19/20$，得到
+$$W\ll n^\beta+q\log^2(2n).\tag{3}$$
+
+开段的增量。 对任意固定 $\xi&lt;19/20$，即使 $q\le n^\xi$，也有 $W=o(n^{19/20})$。因此任意大的此类集合都必须在 $D(h)\le h^{-1/20},\ 1\le h\le 2n$ 内保留至少 $n^2/4$ 的平方和。这个方向给出强制共振，原 drift-sparse-peak [2] 使用 $q\le n^{19/40}$ 和 $nD(h)^{100}\le1$。它没有要求开段接成真正的圈。
+
+4　计频与截盒
+
+先取 $q=0$。固定 $1/20&lt;\gamma&lt;\min(1-\beta,2/11)$。充分大时 (2) 的全部支撑满足 $\|h\alpha\|\le n^{-\gamma}$，且 $hD(h)^{20}\le 1$，因为 $D(h)\le2\pi n^{-\gamma}$。下面使用 BasinAffineFit 的 log_ratio_separation [3] 即 $\|j\alpha\|\gg j^{-9/2}$。取 $R=\lfloor n^\gamma/4\rfloor$，在 $\|v\|\le n^{-\gamma}$ 时 $F_R(v)\ge 4R/\pi^2$。展开后对非零频几何级数求和，得到
+$$
+\#\{1\le h\le 2n\mid \|h\alpha\|\le n^{-\gamma}\}
+ \ll n/R+R^{-1}\sum_{1\le j&lt;R}\|j\alpha\|^{-1}
+ \ll n^{1-\gamma}+n^{(9/2)\gamma}\ll n^{1-\gamma}.
+$$
+由 (2) 至少有一个这样的 $h$ 满足
+$$|P(h)|\gg n^{(1+\gamma)/2}.\tag{4}$$
+对 $q\le n^\xi$，再令 $\gamma&lt;1-\xi$，结论不变。此处的幂次严格大于 $21/40$。
+
+若 $F_3$ 假，可取 $n=|A_B|$ 无界。把盒收紧到所含全部圈的最大状态，不改变 $n,P_B$。单圈有 $K$ 个奇输入、$A$ 个快捷步，倍率相乘得 $A\le2K$。从圈上任一点展开整周，该点分母为正整数 $2^A-3^K$，分子不超过 $(2^A-1)3^K&lt;2^{2A}$。故收紧后的 $B\le 2^{4n}$。若只用单圈，长度有界时只有有限个奇偶字，每字至多给一只圈，故一样能取 $n=K$ 无界。
+
+还需防止 $h$ 太小。由于 $q=0$，上面的 $N_t$ 界给出 $\sum_{x\in S}x^{-1}\ll1$，一致于全部整圈并。逐边相减给
+$$D(h)|P(h)|\le2\pi h\sum_{x\ {\rm odd}}d_x\ll h.$$
+由 $D(h)\ge4\|h\alpha\|$ 得 $|P(h)|\ll h^{11/2}$。结合 (4)，$h\to\infty,\ n\ll h^{11/(1+\gamma)}$，故最终 $4n\le h^{11}$。若采用 [4] 的 $\nu=25/8$，则 $|P(h)|\ll h^{25/8}$，且 $(25/4)/(1+\gamma)&lt;6$，故最终 $4n\le h^6$。由 $h\le2n$ 和 (4) 可知 $|P(h)|/h^{21/40}\to\infty$，与 (1) 冲突。反向在 $F_3$ 成立时点数统一有界，(1) 即使不截盒也成立。
+
+5　平方谷分支还有一个线性峰
+
+单圈上记 $\Delta=A-K\alpha=\sum d_x&gt;0,\ g=(A,K),\ k=K/g$。不使用分离界，必存在
+$$1\le h\le 2K,\quad \|h\alpha\|\le4096\Delta,\qquad
+  |P_C(h)|\ge \frac{K}{300\sqrt{1+K\Delta}}.\tag{5}$$
+事实上若 $g\ge4K\Delta$，取 $h=k$。按时间顺序写 $E_i=\sum_{j&lt;i}d_{x_j}$，则 $E_i-i\Delta/K$ 的极差不超过 $\Delta$，因为每段的校正和与等长平均和同在 $[0,\Delta]$。故相位乘 $k$ 后在长至多 $k\Delta\le1/4$ 的弧内，得到 $K\cos(\pi k\Delta)$ 的下界，且 $\|k\alpha\|\le\Delta/g$。这一步是原 drift-locking [2] 的特例。
+ 
+否则 $g&lt;4K\Delta$，由 (2) 可只计 $\|h\alpha\|\le4096\Delta$，因为 $W\le K\Delta$。这时 $\|hA/K\|\le4098\Delta$，而 $1\le h\le2K$ 内每个分母 $k$ 的余类出现 $2g$ 次，故可用频率数至多 $2g+4\cdot4098 K\Delta\le16400K\Delta$。与 (2) 合用即得 (5)。
+
+因此，若只研究 $K\Delta\le C$，要排除无界圈族，只需在 $\|h\alpha\|\le4096C/K,\ 1\le h\le2K$ 证明 $|P_C(h)|&lt;K/(300\sqrt{1+C})$ 对所有充分大的候选成立。$g&lt;4K\Delta$ 时频率数至多 $16400C$，其余只须检查 $k$。这是给定 $C$ 后的有界个频率。它涵盖 peak-square 的时钟约束，但完全没有使用该题要求的指数峰。这个小上界仍未证明。</p>
+<h2>Limitations</h2><p class="plain">本结果强迫大圈出现大振幅。将其排除所需的上界仍然开放。周期点有界允许有限多个非平凡圈，也没有处理逃逸。分离界引用已公开的工作。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Fejer kernel · near permutation · periodic points · resonance</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/AffineEntryTable/LogRatioMain.lean ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean ↗</a><a href="https://github.com/Esythium/goldbach-proofs/blob/67c479d65c0dc4366e07cb84175a23fd45e50431/research/proposals/collatz-round3-challenges/guides/drift.md" class="">https://github.com/Esythium/goldbach-proofs/blob/67c479d65c0dc4366e07cb84175a23fd45e50431/research/proposals/collatz-round3-challenges/guides/drift.md ↗</a><a href="https://github.com/Esythium/goldbach-proofs/blob/d85e26421826c4ab355f571fb1e00c24cccb9165/research/proposals/collatz-round3/guides/drift_plus.md" class="">https://github.com/Esythium/goldbach-proofs/blob/d85e26421826c4ab355f571fb1e00c24cccb9165/research/proposals/collatz-round3/guides/drift_plus.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:19:11Z">2026-12-29T18:19:11Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>78c88e22b0edd8d98c235a84ce18f58d8c13f1684f7fe116a5d09554218f6b39</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotated single tags for rational Collatz cycles: four denominator ranges and a window rank criterion · Esythium</title>
+<meta name="description" content="Current 对普通二进本原循环字给出的正奇分母有理圈，有四档分母和奇重比例范围，其中总和及平移 1 足以发现非整性，字长不设上限。另证窗口中存在指定的删列降秩位置时，完全失察迫使分母不超过一个显式行列式界。两者合用排除四档秩受限的字族。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/rotated-tags-window-rank-and-denominator-sweeps/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · certificate</div>
+<h1>Rotated single tags for rational Collatz cycles: four denominator ranges and a window rank criterion</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:19:11Z">2026-12-29T18:19:11Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对普通二进本原循环字给出的正奇分母有理圈，有四档分母和奇重比例范围，其中总和及平移 1 足以发现非整性，字长不设上限。另证窗口中存在指定的删列降秩位置时，完全失察迫使分母不超过一个显式行列式界。两者合用排除四档秩受限的字族。</p>
+<h2>Assumptions</h2><p class="plain">采用快捷映射和既约分母 Q&gt;1。有限部分依赖所述本地整数枚举，窗口判据本身为一般的演绎结论。第一档另在 Q≤12000 的交叠区自检。</p>
+<h2>Basis and argument</h2><p class="plain">FC6　分母范围、平移 1 与稀疏窗口
+
+分站题面 [1] 只问非整性是否能被一阶读数检出。一个字漏掉 $Q$ 的某个因子，仍可能露出非整数性。以下有限结论独立于分站验收结果。
+
+1　四个不限制字长的分母范围
+
+令 $s$ 是长 $n$ 的本原循环二进字，$K=\sum s_i&gt;0,\ D=2^n-3^K&gt;0$。记
+$$F_i=\sum_{u=0}^{n-1}s_{i+u}2^u3^{\sum_{u&lt;v&lt;n}s_{i+v}},\quad
+ Q=D/\gcd(D,F_0)&gt;1,\quad y_i=F_i/D,\quad x_i=Qy_i.$$
+有 $2x_{i+1}=(1+2s_i)x_i+Qs_i$，各 $x_i$ 都是正整数且与 $Q$ 互素。确实 $D$ 与 6 互素，旋转递推保证每个分子与 $D$ 有同一公因数。奇偶恰为 $s_i$，真周期为 $n$。以下结果用本地有限整数计算。
+
+在下表任一行中，只用总和与平移 1 已经足够。 若 $\sum_i F_i$ 被 $D$ 整除，则 $\sum_i F_i s_{i+1}$ 必不被 $D$ 整除。没有上限的是 $n$，分母与奇重比例各有上限。
+
+|分母 $Q$ 至多|奇重比例 $K/n$ 至多|实际枚举 $\min x_i\le bQ$ 中的 $b$|枚举最低点候选数|范围内本原圈数|总和整的圈数|平移 1 仍整|
+|---:|---:|---:|---:|---:|---:|---:|
+|131072|3/5|6|5,222,174,556|382,442|13|0|
+|40389|5/8|32|2,644,505,138|95,350|8|0|
+|12867|63/100|206|1,727,672,122|24,680|7|0|
+|1458|6309/10000|6434|693,254,908|1,847|6|0|
+
+表中计数针对整个 $\min x_i\le bQ$ 的计算范围，右侧有些圈会超出第二列的比例。第一行只取 $K/n\le3/5$ 时，剩 374,872 个圈，12 个总和为整。四行互有重叠，不能相加。
+
+为何能验到全部字长。 设 $z=\min x_i$。最小点必为奇数，且不被 3 整除，因为至少一个奇输入经过 $3x+Q$ 后不被 3 整除，此后一直如此。逐日相乘
+$$2^{n/K}\le 3+Q/z.$$
+对表中第二列 $a/d$，每行都满足 $(3b+1)^a&lt;2^d b^a$，故 $K/n\le a/d$ 蕴含 $z&lt;bQ$。反向只需从 $5\le Q\le Q_{\max},\ (Q,6)=1$ 和 $1\le z\le bQ,\ (z,6Q)=1$ 出发。奇到奇的后继为 $(3z+Q)/2^{v_2(3z+Q)}$。到达更小点或进入不含起点的重复段均可排除，首次回到起点就唯一确定本原字。对每个总和整者按定义重算所有 $F_i$，先检查 $D/\gcd(D,F_0)=Q$，再按实际平移逐项检测。
+
+复算细节。 快速程序仅用单个本地进程。在 $3x+Q$ 可能超过无符号 64 位或走到 8192 个奇步时输出待复查起点。首档有 1068 条，全部用任意精度整数与已访问表重新追踪，补回 5 个圈，最长补算 18,880 个奇步。其他三档没有待复查起点。没有跳过未终止路径。候选总数另用约数容斥核对。$Q\le12000,\ z\le6Q$ 的交叠区有 43,772,588 个候选和 21,797 个圈，由另一份按奇日合并已访问路径的实现得到相同计数和相同的 6 个总和整者。按逐日快步跑的小程序最初有 1 个起点到达步数上限，最终结果不依赖这份有截断的初筛。
+
+第一行过总和的 $(Q,z)$ 依次如下。它们的全部读数合起来都恢复全分母。第一张表只需要平移 1 看出非整。
+
+$$\begin{gathered}
+(19,5),(61,235),(95,23),(259,59),(275,1),(389,17),(12545,2599),\\
+(19081,113),(46057,233),(82163,719),(102625,121),(114341,16243),(128915,389).
+\end{gathered}$$
+
+2　把有限范围用于一类无限长的稀疏窗口
+
+假定全部一阶读数为整数，即
+$$\sum_i x_i\equiv\sum_i x_i s_{i+j}\equiv0\pmod Q \quad\text{对所有 }j.$$
+这组条件对 $x$ 的任意循环移位和整数线性组合都成立。给定 $1\le t&lt;n$ 与非负整数 $a$，记
+$$c_i=\sum_{0\le u&lt;t}s_{i+u},\quad U=\{i:c_i\ne a\},\quad
+ V_i=2^t x_{i+t}-3^a x_i\equiv(3^{c_i}-3^a)x_i\pmod Q.$$
+在 $U$ 外，$V_i$ 模 $Q$ 为零。在 $|c_i-a|=1$ 的位置，则是模 $Q$ 单位。
+
+只取 $U$ 中的列，组成一个以全 1 行和所有 $(s_{i+j})_{i\in U}$ 为行的零一矩阵 $M$。设有一列 $i_*$ 满足 $|c_{i_*}-a|=1$，且删去这列会降低有理秩。令 $r=\operatorname{rank}_{\mathbb Q}M$。若一阶完全失察，则
+$$Q\le r^{r/2}/2^{r-1}.\tag{10}$$
+
+证明是 $M V_U\equiv0\bmod Q$。选一个非零 $r$ 阶子式，行中包含全 1 行，列必含 $i_*$。用伴随矩阵对应该列的行乘以所选行，所得线性组合在选中列上恰为子式乘 $i_*$ 的坐标泛函。其余列是除 $i_*$ 外的基列之有理线性组合，故它在那里也为零。代入 $V_U$，该坐标为单位，遂得 $Q$ 整除子式。把全 1 行外各行乘 2 后减首行，应用 Hadamard 界就有 (10)。这一步只用整数线性组合和有理秩，没有将模素数秩等同于有理秩。
+
+合用结果。 只要有上述一列，在 $K/n\le 3/5,\ 5/8,\ 63/100,\ 6309/10000$ 四个范围，秩分别至多 $16,15,14,12$ 时没有 FC6 反例，无须另加分母上界。对 $1\le r\le16$，$\lfloor\sqrt{r^r/4^{r-1}}\rfloor$ 的这些上限分别为 $131072,40389,12867,1458$。窗口可任意长，绝大部分位置都不必是少数符号。此处较旧的单组小行列式筛选增加了任意窗口生成的稀疏列集和更大的有限覆盖，未解决一般低秩亏损情形。
+
+容易检查的特例。 若 $n=P^b$ 为素数幂，$d=n/P$，$U$ 在某个模 $d$ 余类内既包含 $|c_i-a|=1$ 的位置又漏掉至少一个位置，则该列满足删列降秩。事实上将任意有理核向量在 $U$ 外补零为 $u$。所有移位等式给出在本原 $n$ 次单位根 $\zeta$ 处
+$$\left(\sum_j s_j\zeta^j\right)\left(\sum_i u_i\zeta^{-i}\right)=0.$$
+首因子非零，否则由 $\Phi_{P^b}(X)=1+X^d+\cdots+X^{(P-1)d}$ 及次数小于 $n$ 可知 $s$ 具有周期 $d$，与本原矛盾。因此第二因子为零，同理 $u$ 在每个模 $d$ 的余类恒定。该列所在类有补零位置，所以核向量在该列必为零。这就是删列降秩条件。
+
+最小分子筛和小行列式筛沿用此前的局部分母研究 [2]。上列参数为本次扩展，数字据本地枚举。复核时可以直接按所述伪代码用任意精度整数追踪每个最低点到首次回返、首次变小或首次重复。所有达到计算截断的起点必须另行回放。</p>
+<h2>Limitations</h2><p class="plain">既没有排除所有分母，也没有证明一般的单标记检测。更高奇重比例或秩条件失效时不作推断。漏掉一个真因子与未检出整个分母有别。Q=1 的非平凡整数圈不在范围内。</p>
+<h2>Evidence</h2><p class="plain">finite</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Hadamard inequality · cyclic words · finite certificate · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-freiman-local-support-denominator-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-freiman-local-support-denominator-bounds/ ↗</a><a href="https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-single-tag.md" class="">https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-single-tag.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:19:11Z">2026-12-29T18:19:11Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>bb1fd68789189ad0ccefba4461103d8a52711ba832e1234e4d2bbc6bfd29afcf</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
