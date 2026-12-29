@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniform local limits and the effective number of first-hit dates in natural Collatz basins · Esythium</title>
+<meta name="description" content="Current 对任一固定正整数 y 且 3 不整除 y，设 b_N 是 [1,X] 内恰在第 N 步首次到 y 的起点数。在快捷与原始两种时钟下分别给出对全部日期一致的逐日高斯乘周期因子公式。有效日期数 (∑ b_N)²/∑ b_N² 除以 √log₂X 趋于正数，常数有明确严格上下界。下界是全体末点常数的下确界，且按末点的自然密度…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/first-hit-natural-date-energy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · theorem</div>
+<h1>Uniform local limits and the effective number of first-hit dates in natural Collatz basins</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T19:19:40Z">2026-12-29T19:19:40Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对任一固定正整数 y 且 3 不整除 y，设 b_N 是 [1,X] 内恰在第 N 步首次到 y 的起点数。在快捷与原始两种时钟下分别给出对全部日期一致的逐日高斯乘周期因子公式。有效日期数 (∑ b_N)²/∑ b_N² 除以 √log₂X 趋于正数，常数有明确严格上下界。下界是全体末点常数的下确界，且按末点的自然密度达到。另给日期差的相遇率和任意保留正比例质量的有界筛选后的阶。</p>
+<h2>Assumptions</h2><p class="plain">文中的 W、sr、wh、av 编号是作者以往的研究札记，本文重述全部需要的推导。正性另引 Mazur 的普通前驱正下密度。Leen 已有到 1 的调制律，另有最小值分组的奇异性工作，交叠与输入见正文。B01 用于启发差分方法。这里没有假设终将到 1。</p>
+<h2>Basis and argument</h2><p class="plain"># 17　从固定层回到自然数区间，两种时钟的逐日首达律
+
+
+
+这次在 $1\le x\le X$ 中直接计数，允许所有奇重。令 $T$ 为快捷映射，$U$ 为通常的偶步除二、奇步只做 $3x+1$ 的映射。固定 $y&gt;0$ 且 $3\nmid y$。$b_N(X)$ 数**恰于第 $N$ 步首次到 $y$** 的起点，不要求别的起点都能命中。日期从 0 起。取 $s=0$ 计 $T$，$s=1$ 计 $U$。本节沿用第 15 节的计时约定。
+
+## 1　主结论及输入
+
+设 $\lg=\log_2$，并置
+$$
+ \alpha=\lg3,\quad B=3\cdot2^s,\quad A=\lg B=\alpha+s,\quad
+ h=1-\alpha/2,\quad L=\lg X,\quad t=L/h,\quad N_0=(1+s/2)t.
+$$
+**定理。** 存在连续、上下有正常数界的 1 周期函数 $f=f_{y,s}$，使得
+$$
+ \boxed{\sup_{N\ge0}\left|
+  \sqrt t\, b_N(X)/X -
+    g_s\!\left(\frac{N-N_0}{\sqrt t}\right)
+    f\!\left(\frac{N-L}{A}\right)\right|\to0,\qquad
+  g_s(v)=\sqrt{\frac2\pi}\exp\left(-\frac{2h^2 v^2}{A^2}\right).} \tag{67}
+$$
+此外
+$$
+ \lim_{D\to\infty}\limsup_{X\to\infty}
+  \sum_{|N-N_0|&gt;D\sqrt t} b_N(X)/X=0. \tag{68}
+$$
+单日高度和日期和的误差分开证明。函数由 (77) 给出，通常只需其上下界和一、二次积分。第 18 节用相邻同步独立推导奇异性及其对振荡的影响。
+
+**来源和证据。** 这是纸面推导。B01 启发了把可求和误差从块尾提取到每日、逐奇重的做法。直接用其末端上下界不足以处理这里的参数 $1/2$。数字偏差借鉴 Leen 的条件数字方法及本项目 sr_41。高度截断及无原子证明承接 W96、W100、wh_50b。相邻结果是 wh_52a、wh_52b、W706 和 W708。旧稿中常用的奇到奇时钟与上面两种都不同。以下写全所需证明。仅正性另引 Mazur 固定目标正下密度定理，其余部分不需要先验的自然密度定理。
+
+**与外部工作的交叠。** Leen 的停时直方图论文已给到 1 的两种时钟的周期调制主项。核对所引版本的附录 B，Modulated local law 是对全部日期的绝对误差求和，Point law on almost all central clocks 给中心窗中占比趋于一的一批日期上的相对误差，Pointwise octave bound 另给单侧界。rStation 第 175 稿也在所列输入下给出按轨道最小值分组的修正律奇异性、维数及相位性质。本文单列的是任意固定单位目标、全部日期的统一局部误差及由它得到的平方和，采用逐奇重的整数差分。没有把正态律、周期调制、奇异性的现象本身列为新发现，也未排除其他版本已有重合。
+
+## 2　保留奇步数的每日误差，先对末点平均
+
+暂用 $n$ 个快捷步、$k$ 个奇输入、末点 $v&gt;0$，允许重复。令
+$$
+ B_{n,k}(v)=3^k2^{-n}\#\{x&gt;0\mid T^n x=v,\ K_n(x)=k\},\quad
+ F_{n,k}(v)=B_{n,k}(v)/v,\quad
+ \Delta_{n,k}=F_{n,k}-\tfrac12(F_{n-1,k}+F_{n-1,k-1}).
+$$
+不可能的指标为零，$F_{0,0}(v)=1/v$。$B_{n,k}$ 以 $3^k$ 为周期。以下 $\|\cdot\|_1$ 对离散读数求和，平均记 $\mathbb E$。任意固定 $D&gt;0$ 均有
+$$
+  \mathbb E_{v\bmod 3^n}\sum_k |v\Delta_{n,k}(v)|
+              \ll_D (1+n)^{-D}\qquad (n\ge1). \tag{69}
+$$
+
+证明。逆读 $n$ 个公平比特，奇支的位置为 $S_i$。合法等价于 $v\equiv R_k=\sum_{i\le k}3^{i-1}2^{-S_i}\pmod {3^k}$。正整数合法逆步没有正性损失。末比特为 0 的贡献被 $\tfrac12F_{n-1,k}$ 消去。末比特为 1 时，$S_k=n$，乘 $v$ 后余下的差正是把 $(R_k,S_k=n)$ 的质量与其模 $3^{k-1}$ 投影的三等分相减，再乘 $3^k$。这也解释了为何要一起保留总钟。下面让相邻 $S_i$ 的差为独立概率 $2^{-a}$ 的正整数间距 $a$。
+
+对于三进随机变量 $Z$，给定低 $j-1$ 位后第 $j$ 位的条件概率为 $p_0,p_1,p_2$，记
+$$
+ J_j(Z)=\mathbb E|p_0+\zeta p_1+\zeta^2p_2|^2
+       =\tfrac32\mathbb E\sum_i(p_i-1/3)^2,\quad \zeta=e^{2\pi i/3}.
+$$
+多给条件后平均偏差只增，乘单位和平移不变。两个独立变量之和先分别给出两份低位，高位进位已定，故 $J_j(Z+Z&#x27;)\le J_j(Z)J_j(Z&#x27;)$。写 $K(m,j)$ 为给出 $S_m$ 后 $J_j(R_m)$ 的平均。先给出两段各自的总钟，第二段贡献为 $3^r2^{-S_r}$ 乘一份独立的 $R_{m-r}$。于是
+$$
+   K(m,j)\le K(r,j)K(m-r,j-r),\qquad 0\le r\le m,\ r&lt;j. \tag{70}
+$$
+空段偏差为 1。特别，去掉头 $r$ 段及相应位数给上界。
+
+设 $M=\lfloor2r/\alpha\rfloor$。给定 $S_r$ 和奇整数 $D_r=2^{S_r}R_r$ 就能还原全部间距。$D_r-3^{r-1}$ 的二进阶是最后间距，剥去后递推，最后一项由总钟确定。字熵为 $2r$ 比特。$S_r$ 的熵为 $O(\log(2r))$。整数商 $\lfloor D_r/3^M\rfloor$ 的熵为 $O(\sqrt r)$，因为其加一取二进对数的期望至多
+$$
+ \mathbb E(S_r-\alpha M)_+ + \mathbb E\lg(1+R_r)=O(\sqrt r).
+$$
+这里 $\operatorname{Var} S_r=2r$，$\mathbb E R_r=r/3$。两个熵上界均可与正比于 $(1+j)^{-2}$ 的概率比较。因此给定 $S_r$，$R_r\bmod3^M$ 的熵至少为 $2r-O(\sqrt r)$。分解成逐位条件熵，用 $\lg3-\mathcal H_2(p_0,p_1,p_2)\gg\sum(p_i-1/3)^2$，得到 $\sum_{j\le M}K(r,j)\ll\sqrt r$。
+
+给定 $j$ 大，取 $r=\lfloor j/2\rfloor$，选 $j_1\in[1.1r,1.2r]$ 使 $K(r,j_1)\ll j^{-1/2}$。令 $j&#x27;=j_1-r\in[j/25,j/9]$。先丢掉开头 $j-j_1$ 日，再用 (70)，得 $K(j,j)\le Cj^{-1/2}K(j&#x27;,j&#x27;)$。迭代任意固定次数可得任意负幂。投影到低 $k-1$ 位再均分的联合 $\ell^1$ 误差至多 $\sqrt{2K(k,k)}$，包括全部总钟。对 $k\ge n/3$ 求和即够。$k&lt;n/3$ 用两份质量和与公平二项尾。$k=0$ 的差为零。证得 (69)。
+
+## 3　把平均变成每个真整数上的有符号余量
+
+令 $c(x)=1$（偶），$c(x)=3x/(3x+1)$（奇）。作用于点质量的算子
+$$
+ Q\delta_{x,k}=c(x)\,\delta_{T x,k+\mathbf1_{x\ {\rm odd}}}
+$$
+满足 $F_n=Q^nF_0$，$\Delta_n=Q^{n-1}\Delta_1$。这是因为若走 $n$ 步到 $v$，折扣乘积
+$$
+             \theta_n=\prod c(T^i x)=3^k x/(2^n v) . \tag{71}
+$$
+取充分小的固定 $\eta&gt;0$，$\ell(x)=\lfloor\eta\lg x\rfloor$。按 $n$ 首次严格超过 $\ell(x)$ 的时刻截断。设
+$$
+ E_1=\mathbf1_{\ell=0}\Delta_1,\qquad
+ E_m=\mathbf1_{\ell&lt;m}\,Q(\mathbf1_{\ell\ge m-1}\Delta_{m-1})\quad(m&gt;1).
+$$
+因 $\ell(Tx)\le\ell(x)+1$，逐步展开得到
+$$
+ \Delta_n=\mathbf1_{\ell\ge n}\Delta_n+\sum_{1\le m\le n}Q^{n-m}E_m,
+ \quad
+ \sum_m (1+m)^D\|E_m\|_1&lt;\infty\quad(D&gt;0). \tag{72}
+$$
+第二式的范数同时对 $x,k$ 求和。对 $m&gt;1$，进截止的前一状态 $x$ 满足 $2^{(m-1)/\eta}\le x&lt;2^{1+m/\eta}$，因为 $Tx\ge x/2$。在这些二进壳上求 $|\Delta_{m-1}|$，先除出 $1/x$，再按 $3^{m-1}$ 分周期，各壳长度远大于周期，(69) 用任意高次即可。$E_1$ 有限支撑。$E_m$ 中的状态 $x&lt;2^{m/\eta}$，奇重 $0\le i\le m$。
+
+固定 $v$ 时，沿一条正向轨道，若多次命中 $v$，则 $v$ 在圈上，随后每次命中多乘同一个严格小于 1 的折扣。于是
+$$
+ C_v=\sum_{j,k}|\Delta_{j,k}(v)|&lt;\infty .
+$$
+端点不在圈上时只有一次。定义 $a_n(k)=2^{-n}\binom nk$，$\Delta_{0,0}(v)=1/v$。有精确公式
+$$
+ F_{n,k}(v)=\sum_{j\le n,i}\Delta_{j,i}(v)\,a_{n-j}(k-i),\qquad
+ H(v)=\lim_n\sum_k F_{n,k}(v)=\sum_{j,i}\Delta_{j,i}(v). \tag{73}
+$$
+这里的 $H$ 已除以 $v$，与第 14 节原权函数不同。下文只在本节及紧接的日期能量计算中用此记法。
+
+## 4　以实际高度作界，包括任意晚到达
+
+把 (73) 中 $j&gt;0$ 的差分按 (72) 进一步展开，$j\le\ell(v)$ 的直接项及 $j=0$ 都只涉及有限多项。其余一项来自 $E_m(x,i_0)$ 经 $r=j-m$ 次真步到 $v$。乘数为折扣 $\theta_r$，加给奇重的数是 $i-i_0=K_r(x)$。特别有
+$$
+       j-\alpha i=m-\alpha i_0+\lg(x/v)-\lg\theta_r
+                    \le (1+1/\eta)m-\lg\theta_r. \tag{74}
+$$
+这些有符号项的绝对质量可和，而且以 $1+|j-\alpha i|$ 的任意固定次幂加权后仍可和。下侧用 $j-\alpha i\ge-\alpha m-\lg v$。同一源多次到达的折扣按几何级数衰减，任意次对数因子均可吸收。这个估计控制的是高度方向，不要求 $j$ 的一阶矩存在。
+
+以下列出三条由此直接得到的界，写 $u=n-\alpha k$。
+* $u\to+\infty$ 时，一致地有
+$$
+             \sqrt u\, |F_{n,k}(v)-H(v)a_n(k)|\longrightarrow0 .
+             \tag{75}
+$$
+* 对所有实数 $d$，$d\le n-\alpha k&lt;d+1$ 中 $F_{n,k}(v)$ 的总和有只依赖 $v$ 的上界。
+* 当 $d\to\infty$，上条中只取 $|n-d/h|&gt;R\sqrt d$ 的总和，上极限随 $R\to\infty$ 趋零。且在这个尾部，$\sqrt d\,F_{n,k}(v)$ 的上确界也如此。
+
+第一条证明中，将 $|j-\alpha i|&gt;u/2$ 的部分用任意高次加权可和压下。余下 $n-j\ge u/2$，二项原子至多 $C/\sqrt u$。固定 $j,i$ 的平移差乘 $\sqrt u$ 趋零，因 $u\le n$ 且二项分布一次平移差为 $O(1/n)$，固定步数差可写成平移平均。支配收敛即得。对后两条，先对 $a_n(k)$ 用
+$$
+ a_n(k)\le C(1+n)^{-1/2}
+              \exp\{-c(k-n/2)^2/(1+n)\}.
+$$
+每个 $n$ 最多一个 $k$，在带内 $k-n/2=(hn-d+O(1))/\alpha$。故不论 $d$ 正负，总和有界，正大 $d$ 还给高斯尾控制。对每个固定平移的带仍成立，把 (73) 的绝对系数求和即可，总和只需绝对可和。上确界也可直接用 (75)。这一步兼顾 $n$ 远大于 $d$ 的迟到路径。
+
+## 5　实数修正的支撑与无原子性
+
+固定末点，先只取在更早时刻没访问同一末点的快捷字。从末点逆读，第 $j$ 步所在正整数记 $v_j$。如有一个最短回圈，只需禁用开头整圈。也允许另外去掉若干固定长度的逆前缀。于是所有入选路径的状态互异。
+
+先有绝对常数 $\epsilon,c_0&gt;0$，使任意一段互异快捷轨道的 $\sum_{x\ge Y}1/x\ll Y^{-\epsilon}$，从而 $\theta_n\in[c_0,1]$。事实上取这段中 $x&lt;2^a$ 的状态，将它们向前推 $a$ 步，除至多 $a$ 个尾部点外仍互异。若其中 $k$ 个奇输入，则 $T^a x&lt;(4/3)3^k$，由逐步展开取每个非零平移的三次幂分子不超过 $3^{k-1}$ 即知。故落不到 $[1,2^{a-1})$ 的至多 $O(2^{(1-\epsilon)a})$ 个，因每奇偶字唯一确定 $x\bmod2^a$ 且 $\log_3 2&gt;1/2$。逐壳求和即得，可固定足够小的 $\epsilon$。以下再令 $\alpha\eta&lt;\epsilon/4$。
+
+由 (73) 的极限，$H(v)=\sum_{Tx=v}c(x)H(x)$。于是每条到达 $v$ 的长 $j$ 逆前缀在无限逆路上规定了质量 $\theta_j H(v_j)$，相容且总质量 $H(v)$。限制到保留的前缀。沿保留路径，$v_j$ 的最小可能值也趋于无穷，因为每个固定正整数到 $v$ 只有一个首达日。由上一段，$\theta_n$ 一致趋于 $\theta_\infty\in[c_0,1]$。对应的推前测度记为 $\Lambda$。
+
+这里给出无原子证明。称一批状态反链，是指一条正向轨道不能经过其中两个不同状态。对任何保留树中的反链 $\mathcal A$，位于逆深度至少 $J$，且这些点本身不在圈上时，由 (72)–(73)
+$$
+  \sum_{z\in\mathcal A}H(z)
+  \le \sum_{z\in\mathcal A}\nu(z)+o_J(1),
+         \qquad \nu(z)=\sum_k F_{\ell(z),k}(z)\le3^{\ell(z)}/z.
+$$
+直接项相加恰给 $\nu$。从 $E_m$ 来的误差绝对和，每个源至多命中一个这样的点一次，且此源必须在至少 $J$ 步后才能首次到 $v$，除非它早先已到过 $v$。后一情况不可能，因为它再途经该非周期点回到 $v$ 将形成圈。故由 (72) 的绝对可和，余量一致趋零。充分大的 $J$ 已自动排除周期点。若 $v$ 在圈上，保留树从该圈的各点分支，达到深度大于圈长后都是圈外点。
+
+称大 $z$ 不佳，若 $\lg T^{\ell(z)} z&gt;(1-h\eta/3)\lg z$。则 $\sum_{\rm 不佳}\nu(z)&lt;\infty$。确实，在 $2^a\le z&lt;2^{a+1}$ 上 $\ell$ 至多两种。$\nu$ 中除 $1/z$ 以外的因子只看 $z\bmod3^\ell$，在其上平均为 1。是否有超过 $(1/2+\varepsilon&#x27;)\ell$ 次奇输入只看 $z\bmod2^\ell$，其中 $\varepsilon&#x27;$ 足够小且固定。若不超，$T^\ell z\le 3^{(1/2+\varepsilon&#x27;)\ell}(z+2^\ell)/2^\ell$，对充分大 $a$ 不会不佳。用中国剩余定理，$6^\ell\ll 2^a$，整壳不佳质量由二项尾指数压低。对每条路径在深度至少 $J$ 后取第一个不佳点，所得点组成上述反链，故几乎每条路径只有有限个不佳点。
+
+这样的路径上，对充分大的 $j$，所有 $r&gt;j$ 有 $v_r\ge\sqrt{v_j}$。否则取第一次跌破。若 $\ell(v_r)\le r-j$，不属不佳给出 $v_{r-\ell(v_r)}&lt;v_r$，矛盾。否则由 $Tz\le2z$ 得 $\lg v_j\le(1+\eta)\lg v_r$，也矛盾。因此 $0\le\theta_j-\theta_\infty\ll v_j^{-\epsilon/2}$ 最终成立。固定任一 $\theta\in[c_0,1]$，在深度 $j$ 和位长壳 $2^a\le v_j&lt;2^{a+1}$，$\theta_j=3^k v_j/(2^j v)$ 只容许 $O(1)$ 个 $k$。要求 $|\theta_j-\theta|\ll2^{-a\epsilon/2}$ 至多剩 $O(2^{a(1-\epsilon/2)})$ 个整数。乘 $\nu$ 上界可和，随最小位长趋无穷而趋零。同层各点构成反链。由上述余量界及 Fatou，$\theta_\infty=\theta$ 的质量为零。
+
+在 $|k-n/2|\le C\sqrt n$ 上，令 $\Lambda_{n,k}$ 为 $F_{n,k}(v)$ 的保留部分按 $\theta_n$ 分布得到的测度。由 (75) 对每个固定逆前缀的后续应用中心近似，得到
+$$
+         \sup_u\left|\Lambda_{n,k}([0,u])/a_n(k)
+                        -\Lambda([0,u])\right|\to0 . \tag{76}
+$$
+固定前缀只平移固定的 $(n,k)$，折扣恰为 $\theta_j$，分母之比趋 1。每个固定深度前缀有限，$\theta_n$ 到 $\theta_j$ 的差随 $j$ 一致变小，故先得弱收敛。极限无原子给一致的分布函数收敛。
+
+## 6　末点若是偶数，原始时钟还须看半个快捷步
+
+对日期 $N$，一条首达路径由 $n$ 个完整快捷步及 $e$ 个额外原始步骤组成，$N=n+sk+e$。总有一种类型 $e=0,v=y$。仅当 $s=1,\ y\equiv4\bmod6$ 时还有 $e=1,v=(y-1)/3$，表示末尾刚做完奇步到 $y$。这里 $k$ 只数完整快捷步中的奇输入。每条原始路径的分段从起点起唯一。
+
+在每一种中删掉终点以前已命中 $y$ 的字。若 $y$ 没有正返回，无须删除。否则最早必须排查的是最后一个最短整圈，这段是否成立，只看固定长度的逆前缀，短日期单列。因而只要求在最靠近终点的至多一个圈长的快捷步及最后一步里作检查。保留字在完整步末的 $v$ 也是首次命中，否则会在更早处经过 $y$。所以每种类型都在第 5 节的范围内。反过来若给定的短逆前缀已合格，任意更长的拼接仍合格，因为只要早先经过 $y$，终点前必有一次最近的整圈。
+
+记 $a_e=v/2^e$，将相应 $\Lambda$ 乘 $a_e$、并把变量也乘 $a_e$，将一或两种结果相加为 $\mu$。这是支撑在某个 $[c_y,C_y]\subset(0,\infty)$ 上的无原子有限测度。定义
+$$
+              \boxed{f(w)=\sum_{j\in\mathbb Z}
+                 B^{w-j}\mu([0,B^{j-w}]).} \tag{77}
+$$
+连续性来自负尾为零、正尾几何可和。换元给周期 1。当 $\mu$ 非零时有共同正常数上下界。若 $y$ 为奇数，两种时钟的 $\mu$ 实际相同，因为两种时钟只能在完整步末访问奇数。
+
+## 7　由指定奇重到单日，再到全部日期
+
+设 $r=(N-L)/A$。由 (71)，
+$$
+        x/X=B^{r-k} a_e\theta_n.
+$$
+因此在每种类型和每个 $k$，对 $b_N(X)/X$ 的贡献精确为 $B^{r-k}a_e$ 乘 $\Lambda_{n,k}([0,B^{k-r}/a_e])$。若 $k-r$ 小于负的某个常数就为零。若 $|N-N_0|\le D\sqrt t$，$|k-r|\le R$，则
+$$
+  n=t+O_{D,R}(\sqrt t),\qquad
+  k-n/2=\frac{h(N-N_0)}{A}+O_R(1).
+$$
+代入 (76) 和二项局部中心极限定理，$\sqrt t\,a_n(k)=g_s((N-N_0)/\sqrt t)+o(1)$，故得 (67) 中相应的有限项。
+
+余下说明误差确实可以过和。按 $q\le k-r&lt;q+1$ 的整数 $q$ 分带，有
+$$
+              n-\alpha k=L-e-A(k-r).
+$$
+每带在单日最多一个 $k$，所有日期合计也只落在有界多个第 4 节的单位宽带中。系数至多 $C_y B^{-q}$。于是所有 $q&gt;R$ 的总质量至多 $C_y B^{-R}$。若只取单日，$q&lt;L/(2A)-2$ 时，(75) 还给每带额外的 $O(1/\sqrt L)$。更高的带用几何尾已经足够。对固定 $q$，$N=(1+s/\alpha)n-(s/\alpha)(n-\alpha k)+e$，所以第 4 节的两条尾界正好给 $|N-N_0|&gt;D\sqrt t$ 上所需的和与上确界。先截带再放宽 $D$，最后放宽带宽，得到 (67)、(68)。
+
+若 $\mu=0$，(67) 在固定中心窗逐日相加及 (68) 将推出总首达比例趋于零。Mazur 的正下密度定理排除这一点。对于原始日直接用目标 $y$。对于快捷日，取 $j\ge1$ 使 $w=(2^j y-1)/3$ 为正奇单位，利用 2 在模 9 下的阶为 6 即可。原始路径命中奇数 $w$ 时快捷路径也命中它，其后必到 $y$。证毕。
+
+**量词。** 步数 $N$ 可随 $X$ 任意大，末点 $y$ 要先固定。第 3 节的误差可和性依赖这个区别。这里没有得到移动到任意大 $y$ 时共同的相对误差。
+
+# 18　完整首达盆地的有效日期数，振荡和尖锐常数
+
+
+
+沿用第 17 节。$y$ 为固定正整数且 $3\nmid y$，$b_N(X)$ 为 $1\le x\le X$ 中恰于第 $N$ 步首次到达 $y$ 的人数，无其他筛选。记
+$$
+ P=\sum_{N\ge0}b_N,\quad Q=\sum_{N\ge0}b_N^2,\quad
+ \overline f=\int_0^1 f(u)\,du,\quad
+ \overline{f^2}=\int_0^1 f(u)^2\,du .
+$$
+$Q$ 计有序对，允许两次抽到同一枚。若目标没正返回，首达等同于到达。日期计量是快捷 $s=0$ 或原始 $s=1$，后者每次 $3x+1$ 单算一步。取 $B=3\cdot2^s,\ A=\lg B,\ h=1-(\lg3)/2$，$\lg$ 是二进对数。
+
+## 1　有效日期数的极限常数
+
+**定理（纸面）。** 各固定末点都有
+$$
+ \begin{aligned}
+ \frac P X&amp;\to d_{y,s}=\frac A h\overline f&gt;0,\\
+ \frac{\sqrt{\lg X}\,Q}{X^2}
+         &amp;\to \frac A{\sqrt{\pi h}}\,\overline{f^2},\\
+ \boxed{\frac{P^2}{Q\sqrt{\lg X}}\longrightarrow
+     C_{y,s}=\frac{\sqrt\pi\,A}{h^{3/2}}\,
+              \frac{\overline f^{\,2}}{\overline{f^2}}.}
+ \end{aligned} \tag{78}
+$$
+常数严格满足
+$$
+ \boxed{\frac{2\sqrt\pi\,(B-1)}{h^{3/2}(B+1)\ln2}
+       &lt; C_{y,s} &lt;\frac{\sqrt\pi\,\lg B}{h^{3/2}}.} \tag{79}
+$$
+左界是对全体单位末点的下确界。按 $y$ 的自然密度，几乎所有大单位末点的常数都趋于这个左界。这里是**先固定末点取 $X\to\infty$，再看常数对末点的分布**。没有声称把两个极限合并。
+
+|计时|$N_0/\lg X$|命中后的正态尺度系数|$C_{y,s}$ 下界约值|上界约值|
+|---|---:|---:|---:|---:|
+|快捷|4.81884|8.38307|27.04976|29.71720|
+|原始|7.22826|13.67219|38.64252|48.46667|
+
+正态尺度指弱极限所用的 $\sqrt{\lg X}$ 系数，不据此断言二阶矩收敛。可以直接比较两种日期能量，
+$$
+     1.30034\ldots=\frac{10}{7\ln3}
+      &lt;\frac{C_{y,1}}{C_{y,0}}&lt;\ln6=1.79175\ldots .
+$$
+若 $y$ 是偶数，两种时钟所能命中的起点集允许不同。$y=1$ 时用的是同一批起点。计算 $Q$ 必须保留单日的相位，只有正态弱收敛不能给出常数。
+
+## 2　求和、选层与日期差
+
+置 $t=(\lg X)/h,\ N_0=(1+s/2)t,\ g(v)=\sqrt{2/\pi}\exp(-2h^2v^2/A^2)$。$1/A$ 无理。对连续 1 周期函数 $F$，序列 $F((N-\lg X)/A)$ 在任意长度趋无穷的连续整数段上的平均一致趋于 $\overline F$。先用三角多项式和等比和，再一致逼近即可。在 $(N-N_0)/\sqrt t$ 的任一固定紧区间作小段分割，利用 (67) 与这条均匀性，就可把加权和乘 $1/\sqrt t$ 换成积分乘圆平均。总质量的尾由 (68) 控制，平方和的尾再乘 $\sup_N\sqrt t\,b_N/X=O_y(1)$ 即可。因
+$$
+          \int g=A/h,\qquad \int g^2=A/(h\sqrt\pi),
+$$
+得到 (78)。同一证明给出命中条件下
+$$
+ \frac{N-N_0}{\sqrt{\lg X}}\Longrightarrow
+              {\cal N}\big(0,A^2/(4h^3)\big). \tag{80}
+$$
+日期截止为 $K=N_0+v\sqrt t+o(\sqrt t)$ 时，(78) 中前两个极限分别乘 $\Phi(2hv/A)$ 和 $\Phi(2\sqrt2 hv/A)$，$\Phi$ 为标准正态分布函数。有效日期数的极限常数相应乘前者的平方除以后者。
+
+**任意选层。** 若给每个首达起点任意 $[0,1]$ 的权重，所得每日质量 $w_N$ 满足 $\sum w_N\ge\delta P$，$\delta&gt;0$ 固定，则
+$$
+             \frac{(\sum w_N)^2}{\sum w_N^2}
+                     \asymp_{y,\delta}\sqrt{\lg X}. \tag{81}
+$$
+下界因 $\sum w_N^2\le Q$。上界由 (68) 固定一个足够宽的中心窗，保证其含至少一半所留质量，再用 Cauchy。这里无须让选择只看日期。比如只留 $X/2&lt;x\le X$ 中所有命中者，第一行极限保证保留比例趋于一半。
+
+**任意日期差。** 将负日期人数补为零。对固定正整数 $l$，
+$$
+ \frac{\sum_N b_N b_{N+l}}{Q}
+     \to \frac{\int_0^1 f(u) f(u+l/A)\,du}{\int_0^1 f(u)^2\,du}&lt;1. \tag{82}
+$$
+同理，若 $l/\sqrt t\to a$ 且 $l/A\bmod1\to b$，则右端平移改成 $b$ 并再乘 $\exp(-h^2a^2/A^2)$。只需在积分中换成 $g(v)g(v+a)$，尾仍用原来一侧即可。严格小于 1 用到下文的非常数性。若等于 1，连续函数便在无理平移下不变。有相同极限的单日比值也受到限制。在任意固定正宽度的中心窗内，$b_{N+1}/b_N$ 的最小值与最大值分别趋于 $f(u+1/A)/f(u)$ 的最小与最大值。两者严格跨过 1。这与不限制高度时的相邻比极限属于不同抽样。
+
+## 3　实修正测度的性质
+
+我们需要 (77) 中 $\mu$ 连续奇异，并可得到它的精确维数为 1。无原子性已在第 17 节证明。以下给出直接证明，只需定性的相邻同步。此处的最小代表方法取自本项目 W413、W415。下面只为得到测度的奇异性，不用其中的全支撑定量覆盖输入。
+
+仍取 (76) 的固定快捷末点 $v$，及任一保留分支。写 $\mathbb P$ 为其无限逆前缀测度，$v_j$ 为第 $j$ 步整数，$k_j$ 为累计奇重，$D_j=j-\alpha k_j$。于是
+$$
+             \theta_j=2^{-D_j}v_j/v,\qquad
+             c_0\le\theta_\infty\le\theta_j\le1 .
+$$
+
+**路径上每个固定字频率都正常。** 第 17 节无原子证明的中国剩余定理步骤可对任意固定二进字使用。对长 $\ell(z)$ 的正向奇偶字，若某固定长 $r$ 的字出现频率偏离 $2^{-r}$ 超过固定正数，对等概率比特这是指数小事件，按起点模 $r$ 分类再用独立二项尾即可。于是违例状态的 $\nu$ 质量可和，第 5 节的首遇反链论证说明几乎每条路上最终没有违例。从长 $J$ 的逆路径末尾向前切去 $\ell(v_J)$ 个比特，递归切去前面一块，直到落入固定浅处。因 $v_j\to\infty$，块边界数为 $o(J)$，且 $\ell(v_j)\le\eta(j+\lg v)&lt;j$ 在深处成立。故全部 $J$ 位上的字频率趋于所给值。倒序只反转待查字，以可数交集处理全部字及精度。特别 $D_j/j\to h$ 几乎处处。
+
+**精确维数。** 同一条反链估计还说明几乎处处最终 $H(v_j)\le2\nu(v_j)$。在深度至少 $J$ 首次违反此式的点上，$H$ 的和至多二倍一致余量。取可数个递减到零的 $\eta$。任意充分小的 $\varepsilon&gt;0$，限制到对所有 $j\ge m$ 均满足 $|D_j-hj|\le\varepsilon j$ 且 $H(v_j)\le2\nu(v_j)$ 的路径，再让 $m$ 增长。该限制下
+$$
+  0\le\theta_j-\theta_\infty\le C_v 2^{-(h-\varepsilon)j},\qquad
+  \theta_j H(v_j)\le C_v 2^{-(h-\varepsilon)(1-\alpha\eta)j}.
+$$
+首式因第 $i$ 个奇支使 $\theta$ 恰减 $2^{-D_i}/(3v)$。固定 $k_j$ 后，不同 $v_j$ 的 $\theta_j$ 间距至少 $2^{-(h+\varepsilon)j}/v$。故半径 $2^{-(h-\varepsilon)j}$ 的任意球在限制测度下，质量至多
+$$
+     C_v(j+1)2^{2\varepsilon j-(h-\varepsilon)(1-\alpha\eta)j}.
+$$
+用实直线上有限测度的微分定理，限制推前测度与全推前测度的球质量之比，在前者几乎处处趋于正数。让 $m$ 增长，$\eta,\varepsilon$ 趋零，得到局部维数下限至少 1。上限几乎处处至多 1，因有界区间中质量低于 $2^{-(1+\varepsilon)j}$ 的二进格总质量可和，半径 $2^{-j}$ 的球含相应格。有限个正缩放与正测度求和仍保留此结论，用同一微分定理即可。
+
+## 4　为何维数为 1 仍然奇异
+
+沿典型路径有固定正比例的 $j\le J$ 满足
+$$
+         D_r-D_j\ge h(r-j)/2\quad(r&gt;j). \tag{83}
+$$
+取 $m_j=\min_{r\ge j}(D_r-hr/2)$。它非减，$m_J\sim hJ/2$，每次严格增加时增量至多 1 且旧起点满足 (83)。因此至少有 $hJ/3$ 个所需日期。固定足够大的整数 $R$，连续 $R$ 个逆步全偶的频率 $2^{-R}&lt;h/12$。去掉以这样一串结尾的日期及最初 $R$ 日，每个 $k_j$ 至多出现 $R$ 次。所以对应到至少 $cJ$ 个不同的正奇重。
+
+由 (83)，$\theta_\infty$ 落入 $[\theta_j-C\theta_j/v_j,\theta_j]$，其中 $C\ge1$ 取固定几何和常数。若 $v_j$ 偶，除掉全部二因子即得同一奇重、同一 $\theta_j$ 的奇起点，所给区间只会变大。因此令 $D_{k,J}^*$ 为所有奇起点 $x\le v2^J$ 在首次快捷到达 $v$ 时，奇重为 $k$ 的区间
+$$
+                [\,\theta(x)-C\theta(x)/x,\ \theta(x)\,]
+$$
+之并。几乎每条路径的 $\theta_\infty$ 最终对每个 $J$ 都落入至少 $cJ$ 个这样的并集，$1\le k\le J$。
+
+下面证明其 Lebesgue 长度总和为 $o(J)$。固定 $m$，若 $x&gt;2^m v$，则 $x,x+1$ 均不可能在 $m$ 个快捷步以内命中 $v$。若两者在 $m$ 步后同值且累计奇重相同，则 $z=(x+1)/2^a$（$a$ 为全部二进阶）为更小奇数，奇重仍为 $k$，且
+$$
+        \theta(z)=(1+1/x)\theta(x),\qquad
+        \theta(z)/z=2^a\theta(x)/x .
+$$
+因为 $x$ 奇而 $x+1$ 偶，同步时后者也已用过奇步。故 $x$ 的区间包含在 $z$ 的区间内。对每个被覆盖点取该 $k$ 下最小的代表，就只剩 $x\le2^mv$ 或未同步者。每个真整数只可能属于一个 $k$。同步失败只看 $x\bmod2^m$，记所有起点的失败比例为 $\epsilon_m$。在每个完整二进壳累加 $C/x$，故有
+$$
+   \sum_{k\le J}|D_{k,J}^*|\ll_{v,C}1+m+\epsilon_m J .
+$$
+下面给出 $\epsilon_m\to0$ 的证明。先令 $J\to\infty$ 再令 $m\to\infty$。由积分，至少被 $cJ$ 份覆盖的集合长度趋零。取这些集合的下极限，即得一个承载全部极限质量的零测集。于是 (77) 的 $\mu$ 连续奇异。
+
+## 5　所需的定性相邻同步
+
+沿用 Leen 的同步方法及 av_79。这里给一个只用定性收敛的版本。用二进 Haar 源 $X,X+1$。在每步把累计奇数较少者放在前面，写当前两数为 $Z,3^j Z+D$，其中 $j\ge0$ 是奇重差，$D$ 是普通整数。若 $D$ 偶，两者同奇偶，$j$ 不变。若 $D$ 奇，$j&gt;0$ 时按 $Z$ 偶、奇分别使 $j$ 增、减 1。$j=0$ 时变 1，必要时换序。给定已读历史后 $Z$ 仍为 Haar，因为写 $Z=2V+\epsilon$，换序或不换序后新基数都是 $V$ 的奇系数仿射像。因此每次都抛公平位。这也适用于有限停止时刻。
+
+在 $j&gt;0$ 处等待移动几乎必有限。连续 $r$ 步同奇偶要求 $(3^j-1)Z+D\equiv0\bmod 2^r$，条件概率至多 $\min(1,2^{v_2(3^j-1)-r})$。在真正移动时，$j$ 是公平游走，故几乎必回零。设回零时间为 $\sigma$。回零前在正层 $1,\ldots,l$ 所耗实际时间的期望为 $O(l^3)$，一致于初态。事实上每层 $j$ 的平均访问次数至多 $2j$，因每次有概率 $1/(2j)$ 先下行再于返回前到零。单次停留期望 $O(1+j)$ 即够。
+
+写 $z=D/3^j$。从任何初态出发，先走 $b=\lceil C\ln(2+|z|)\rceil$ 步，再等待 $j$ 回零，已经为零则不等。第一段后 $|z_b|$ 一致紧。用原两路各自的斜率 $\lambda_i=3^{K_i}2^{-i}$ 及截距 $F_i$ 表示，$|z_b|\le\lambda_b^{(1)}|z|+|F_b^{(1)}|+|F_b^{(2)}|$，换序时用 $3^j\lambda_b^{(2)}\le\lambda_b^{(1)}$。这里上标是两条初始路径。每条路径单独 Haar，故每个固定长度 $r$ 的后缀乘数都有平方根矩 $((1+\sqrt3)/(2\sqrt2))^r$。截距是各次奇输入的 $1/2$ 乘后续乘数之和，平方根矩一致有界。取 $C$ 足够大即得。
+
+第二段后的偏移也一致紧。对回零前倒数第 $l$ 步，所在层至多 $l$。从任一尚在这些正层的时刻起，两路各自的随后 $l$ 位公平，所以任一乘数超过 $2^{-c l}$ 的条件概率至多 $Ce^{-c&#x27;l}$，取小的 $c&gt;0$。对可能的时刻求和，用上段的期望访问界，得 $O(l^3 e^{-c&#x27;l})$。故除去概率可任意小的事件，所有足够长的回零后缀都指数收缩。短后缀长度有界，故整段乘数及截距都一致紧，回零偏移由同一仿射式控制。这段论证只对确定的后缀长度作联合上界，没有假设停止时刻之前的标签独立于停止条件。
+
+于是回到零层时，以至少 $1/2$ 的概率有 $|D|\le M$，$M$ 绝对固定。此时存在共同有限长度的指定位串使之同步。偶偏移取偶位折半。奇 $|D|&gt;1$ 时选第一位使新偏移 $(1\pm3D)/2$ 为奇数，再选奇位回零层，绝对值至多 $(1+3|D|)/4&lt;|D|$。$D=\pm1$ 时可依次到 $(1,2),(1,1),(0,0)$。因此每轮有共同正概率吸收，失败就从新状态起另一轮。每轮几乎必有限，故同步几乎必发生。有限步条件只看模 $2^m$，因为两个累计奇重相同时共同平移 $2^m$ 给两结果相同平移，证得 $\epsilon_m\to0$。
+
+## 6　振荡与极值
+
+令 $M=\int u^{-1}d\mu(u)&gt;0$。以 $u^{-1}d\mu(u)/M$ 为概率，记 $V=\log_B u\bmod1$。由 (77) 的几何和，除无质量的边界外
+$$
+     f(w)=M\mathbb E K_B(w+V),\qquad
+     K_B(w)=\frac{B^{\{w\}}}{B-1}.
+$$
+每个 Fourier 系数 $\widehat K_B(j)=1/(\ln B-2\pi i j)$ 都非零，而 $V$ 的律仍然连续奇异，故 $f$ 不恒定。于是 $\overline f^{\,2}&lt;\overline{f^2}$，也得 (82) 的严格性。另一方面，$\overline f=M/\ln B$，严格 Jensen 给
+$$
+       \overline{f^2}&lt; M^2\int_0^1 K_B(w)^2\,dw
+                  = M^2\frac{B+1}{2(B-1)\ln B}.
+$$
+严格性因 $V$ 非点质量，$K_B$ 在半开基本区间单射。代回即 (79)。
+
+证明下确界。考虑 $Y\le y&lt;2Y$ 的单位。任一 $x&lt;Y^\delta$ 的整条正向轨道在该带至多到达 $O(Y^{1-\epsilon})$ 个不同快捷状态，由第 17 篇第 5 节的互异段估计，发生重复后不再有新点。原始路径还可能在奇步内抵达，该种访问对应相邻的快捷状态在 $[Y/2,Y)$，同阶。取 $0&lt;\delta&lt;\epsilon$，除 $o(Y)$ 个 $y$ 外，两种时钟下所有到达路径都避开 $[1,Y^\delta)$。因而这些 $y$ 的所有首达路径均有 $1-\theta=O(Y^{-\delta\epsilon})$。若原始日另有 $e=1$ 项，则 $a_1=(y-1)/6$，其对数模 $\ln6$ 与 $\ln y$ 相差 $O(1/Y)$。所以 $V$ 的律集中在长度趋零的圆弧中。由于平移在 $L^2$ 中连续，$\overline{f^2}/M^2\to\int K_B^2$，即在密度意义达到左界。固定目标的极限顺序未变。
+
+**边界。** 这些结果对先固定一个末点、再不断增大源区间成立。正的命中密度及每只圈内的日期定律，不能给任意移动末点同一个正密度常数。也不能据此排除存在不命中 $1$ 的正整数。</p>
+<h2>Limitations</h2><p class="plain">普通数学证明，未形式化，未经外部评审。日期上的一致性不提升为对移动末点的共同相对误差。给出先固定目标后放大起点区间的定理，常数界为极限界，未给每个有限区间同样的数值界。不声称正态律、周期调制或相位奇异性现象首次出现。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · collision probability · effective number · first hitting · inverse tree · local limit · singular measure</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.5281/zenodo.23252397" class="">https://doi.org/10.5281/zenodo.23252397 ↗</a><a href="https://doi.org/10.5281/zenodo.23268755" class="">https://doi.org/10.5281/zenodo.23268755 ↗</a><a href="https://doi.org/10.5281/zenodo.23268832" class="">https://doi.org/10.5281/zenodo.23268832 ↗</a><a href="https://esythium.github.io/math/research/collatz/first-hit-ratio-a005186/" class="">https://esythium.github.io/math/research/collatz/first-hit-ratio-a005186/ ↗</a><a href="https://esythium.github.io/math/research/collatz/inverse-daily-two-trees/" class="">https://esythium.github.io/math/research/collatz/inverse-daily-two-trees/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b2640b80df0a52645eeeb1acda0f24e612e9a62a ↗</a><a href="https://rstation.ai/problems/collatz/papers/175" class="">https://rstation.ai/problems/collatz/papers/175 ↗</a><a href="https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/" class="">https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T19:19:40Z">2026-12-29T19:19:40Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1c8c81272297e9b9426de4762f97aac9c94c7c28153249b8a87bbb6155f3e160</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

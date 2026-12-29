@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Date concentration for first Collatz arrivals selected at a bounded odd&#45;step proportion](https://esythium.github.io/math/research/collatz/first-hit-slope-date-energy/) · Research draft · Current · v1 · Collatz &#183; effective number &#183; first hitting &#183; inverse tree &#183; odd steps &#183; selection
+- [Uniform local limits and the effective number of first&#45;hit dates in natural Collatz basins](https://esythium.github.io/math/research/collatz/first-hit-natural-date-energy/) · Research draft · Current · v1 · Collatz &#183; collision probability &#183; effective number &#183; first hitting &#183; inverse tree &#183; local limit &#183; singular measure
 - [A twelve&#45;bit additive energy bound for square&#45;scale valleys of integer Collatz cycles](https://esythium.github.io/math/research/collatz/twelve-bit-energy-and-square-scale-valleys/) · Research draft · Current · v2 · Collatz &#183; Fourier analysis &#183; additive energy &#183; certificate &#183; cycles &#183; subspace theorem
 - [Truncated excess valuations near low endpoints and counts on binary Collatz arcs](https://esythium.github.io/math/research/collatz/truncated-valuations-near-low-odd-endpoints/) · Research draft · Current · v2 · Collatz &#183; odd arcs &#183; subspace theorem &#183; ternary moments &#183; valuations
 - [From finite&#45;time descent counts to a narrower frequency test for bounded periodic points](https://esythium.github.io/math/research/collatz/single-frequency-tests-from-finite-descent/) · Research draft · Current · v2 · Collatz &#183; Fourier analysis &#183; conditional bound &#183; descent &#183; periodic points
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Exact integer energy tests and a cubic growth dichotomy for the geometric Syracuse law at 81&#47;128](https://esythium.github.io/math/research/collatz/integer-energy-test-for-geometric-fourth-moments/) · Research draft · Current · v2 · Collatz &#183; Syracuse &#183; additive energy &#183; fourth moment &#183; geometric distribution &#183; integer certificate
 - [A square&#45;root endpoint gap question for coprime integer Collatz arcs with an exponential peak](https://esythium.github.io/math/research/collatz/coprime-square-scale-near-return-gap/) · Research note · Current · v1 · Collatz &#183; near returns &#183; open question &#183; square&#45;scale valleys
 - [Exponentially many rational Collatz words invisible to single tags and their detection by shifts 1 and 3](https://esythium.github.io/math/research/collatz/complementary-pair-words-and-two-rotated-tags/) · Research draft · Current · v2 · Collatz &#183; cyclic correlations &#183; denominator &#183; rational cycles &#183; rotations
-- [Benford bases and singular exceptions in exact first&#45;hit layers of the Collatz map](https://esythium.github.io/math/research/collatz/first-hit-benford-bases/) · Research draft · Current · v1 · A005186 &#183; Benford law &#183; Collatz &#183; first hitting &#183; singular measure
-- [A uniform local limit for Collatz preimages from one odd step to a positive proportion](https://esythium.github.io/math/research/collatz/inverse-fixed-weight-local-limit/) · Research draft · Current · v1 · Collatz &#183; inverse tree &#183; local limit &#183; odd steps &#183; tilted probabilities
 
 <!-- research:end -->
 
