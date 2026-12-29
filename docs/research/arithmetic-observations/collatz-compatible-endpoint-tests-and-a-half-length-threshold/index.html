@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short endpoint tests for rational Collatz cycles and their missing certificates · Esythium</title>
+<meta name="description" content="Current 按最后低日检验接近有理状态且满足三进同余的整数，各窗可独立寻找。允许窗长缩到 (4/5)log₃ m 时，低区调和和仍保留常数 C=0.5589415047… 及表达式中的缺证系数。对任一固定比例大于 1/2 仍有正节省。比例不超过 1/2 时给出允许容差族内无统一正节省的有理反例。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-compatible-endpoint-tests-and-a-half-length-threshold/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Short endpoint tests for rational Collatz cycles and their missing certificates</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T18:45:00Z">2026-12-29T18:45:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">按最后低日检验接近有理状态且满足三进同余的整数，各窗可独立寻找。允许窗长缩到 (4/5)log₃ m 时，低区调和和仍保留常数 C=0.5589415047… 及表达式中的缺证系数。对任一固定比例大于 1/2 仍有正节省。比例不超过 1/2 时给出允许容差族内无统一正节省的有理反例。</p>
+<h2>Assumptions</h2><p class="plain">正有理奇输入周期满足 Λ=A ln2−K ln3 与 K^{−1} 同阶，gcd(A,K)=K^{o(1)}，区间数 o(K/log K)，各段 y_i≥m=K^{2+o(1)}。容差及读数按正文。沿用所列整数两路估计与十位证书。</p>
+<h2>Basis and argument</h2><p class="plain">I∩II.3 独立末点读数的拼接、缩窗与缺证比例
+
+此处在同一个问题里用条件计数和局部见证。结果沿用旧稿的低日和末点读数，保留缺证窗数的原系数形式，同时允许缩短查询。所用整数源证明见两路条件计数。不假设全周可以整数化。
+
+1 结论
+
+正有理奇输入按 \(2^{a_i}y_{i+1}=3y_i+1,\ a_i\ge1\) 成圈，分母与 6 互素，\(K\) 个奇输入，\(\sum a_i=A\)，\(\Lambda=A\ln2-K\ln3\asymp K^{-1}\)，\((A,K)=K^{o(1)}\)。取一周内 \(o(K/\log K)\) 个不交奇输入区间的并 \(I\)，在其上 \(y_i\ge m=K^{2+o(1)}\)。设
+\[
+ \alpha=\log_2 3,\quad q_0=\log_3 m,\quad
+ N=\lceil4q_0/3\rceil,\quad
+ \frac{11}{16}-o(1)\le w/N\le1,\quad
+ \eta=K^{-1+o(1)},\quad \bar\mu=1/(2\ln2).
+\]
+低日指 \(y_i&lt;4m\)。对 \(I\) 各段内的每一个 \(w\) 日窗 \([a,a+w)\)，若无低日，自动有证据。否则设 \(v\) 为最后低日，要求可提供一个整数 \(z\) 满足
+\[
+           |z-y_v|\le e^\Lambda\eta y_v,\qquad
+                  z\equiv y_v\bmod 3^{v-a}.                     \tag{1}
+\]
+允许各窗独立寻找。未能提供者记入 \(N_{\rm miss}\)，按滑动窗计，未经核查的窗可一并算缺。取
+\[
+      Q=67901/62000,\quad \tau=1.53,\quad
+      C=\frac{3\alpha}{4\tau}(Q-3/8)=0.559536374286\ldots .
+\]
+则
+\[
+ \boxed{\quad
+ \sum_{i\in I}\frac m{y_i}\le C|I|+(\bar\mu-C)N_{\rm miss}+o(K).
+ \quad}                                                        \tag{2}
+\]
+特别可取旧 \(w=\lfloor q_0-3\log_3\ln m\rfloor\)，或取 \(w=\lceil(11/12)q_0\rceil\)。若改窗长，须按新窗长重数缺证窗。结论也适用于只有一部分窗提供证据的情形，不要求有效生效点或 \(\eta\) 中的小阶项给出显式常数。
+
+2 两个初步界
+
+记 \(f_i=m/y_i\)。任意长 \(r\le N\) 的子区间上有 \(\sum f_i\le\bar\mu r+o(N)\)，若全高则至多 \(\bar\mu r/4+o(N)\)。确实，\(\log_2(y_i/m)\) 的小数部分按 \(\alpha\) 无理旋转，整段上扰动总量为 \(O(N/m)\)。用 \(2^{-\{x\}}\) 控制，全部高时再除以 4。连续上下包络和对固定频率的几何求和给起相一致的平均 \(\int_0^1 2^{-x}dx=\bar\mu\)。短于 \(o(N)\) 的段直接用平凡界。这些误差仅在有界个区间上相加。
+
+每个固定整数至多给 \(K^{o(1)}\) 个低日作相对误差 \(\le e^{2\Lambda}\eta\) 的见证。事实上任两个这样的日期相隔 \(l\) 个奇输入，由整圈总校正 \(\Lambda\) 和两值相近得 \(\|l\alpha\|\le K^{-1+o(1)}\)。又 \(|l(\alpha-A/K)|=O(1/K)\)。约分后 \(lA/K\) 的格距为 \((A,K)/K\)，每个格点至多重 \((A,K)\) 次。于是所需重数界成立。
+
+3 长度不定的整数片段
+
+置
+\[
+       a_*=\frac{3\alpha}{4\tau}(Q-3/4)=0.26818297\ldots&gt;1/4,
+       \qquad b_*=\frac{3\alpha}{4\tau}\frac38
+                    =0.29135340\ldots,\quad a_*+b_*=C .
+\]
+称 \(J\) 可接，若从 \(J\) 首个低日 \(u\) 至最后低日 \(v\) 有同间距的真整数段，每日相对误差至多 \(e^{2\Lambda}\eta\)，末日可偶。无低日也可接。对任一固定 \(\epsilon&gt;0\)，除至多 \(o(K)\) 个长 \(N\) 的外窗外，窗内任何可接子区间 \(J\) 都满足
+\[
+                 \sum_{i\in J} f_i\le a_*|J|+b_*N+\epsilon N.    \tag{3}
+\]
+若 \(v-u=k&lt;N/5\) 或无低日，由其余各项至多 \(1/4\) 直接得到。否则令两低日相隔 \(F\) 个快捷日，\(t=4\lfloor F/4\rfloor=\alpha k+O(1)\)。这是由两端低和总校正得出的。真整数段的快捷中间值不低于 \(m&#x27;=(1-e^{2\Lambda}\eta)m\)，起点 \(\le5m\)。令 \(L_t(x)=\sum_{j&lt;t}m&#x27;/T^jx\)。整数源估计式 (5)的同一证明给出
+\[
+       \sum_x 2^{\tau L_t(x)}
+         \le 2^{Qt+(\log_2 m-3t/4)_++o(N)}.                   \tag{4}
+\]
+这里将起点分成长度 \(2^{3t/4}\) 的平移区间，每份平移只改变 Fejér 核的中心。相位分离取标签差，不受影响。\(t\asymp N\)，\(R_j\ge-O(1)\)，其余证明原样使用，起点至多 \(5m\) 也只增加常数。望远镜与截尾给 \(\sum_{i=u}^{v-1}f_i\le3L_t(x)/4+O(1)+o(N)\)。若 (3) 失败，因 \(a_*&gt;1/4\)，则
+\[
+ \tau L_t(x)\ge (Q-3/4)t+\tfrac38\alpha N+
+                         (4\tau/3)\epsilon N-o(N).
+\]
+代回 (4) 并用 \(\log_2 m=3\alpha N/4+O(1)\)、\(t\le\alpha N+O(1)\)，异常源数至多
+\(2^{3\alpha N/8-(4\tau/3)\epsilon N+o(N)}=K^{1-c\epsilon+o(1)}\)
+其中 \(c&gt;0\)。乘上 §2 的重数和 \(N^{O(1)}\) 个可能的时长、位置、外窗，仍为 \(o(K)\)。这一步没有按窗长重复使用一条长轨道的平均界。
+
+4 有证据的位置决定能拼多长
+
+在一个其余的 \(N\) 日外窗内，记 \(\lambda=w/N\)，\(u\in[0,1]\) 是 \(N-w+1\) 个内窗中有证据的比例。目标为
+\[
+             N^{-1}\sum f_i\le\bar\mu-(\bar\mu-C)u+\epsilon+o(1).
+                                                                    \tag{5}
+\]
+若 \(u=0\)，由 §2 即得。若有一个内窗全高，节省至少 \(3\bar\mu\lambda/4-o(1)&gt;\bar\mu-C\)，亦足。下设每一有证窗有低日。
+
+从 (1) 倒推到 \(a\)，逆步为 \((2^{a_i}z-1)/3\)，每步消耗一层三进深度。倒推所得为整数且奇，实相对误差至多放大 \(\prod_i(1+1/(3y_i))\le e^\Lambda\)，故为正且误差在 §3 的范围。所有中间快捷步都实走，终点可偶。取整数 \(h=(3/8+o(1))N\) 足够大使 \(3^h&gt;8e^{2\Lambda}\eta m\)，因为 \(\log_3(\eta m)=(3/8+o(1))N\)。若相邻两个有证窗的起点为 \(a&lt;a&#x27;\)，第一窗末低日为 \(v\)，且 \(v-a&#x27;\ge h\)，则两份见证在 \(v\) 处都同余于 \(y_v\bmod 3^h\)，其差又小于 \(3^h\)，必须相等。若第二份末低日更晚，第一份的末点因相等也具有继续所需的奇性。前后可接。
+
+所有相邻处皆可接。 首个有证窗起点至末个有证窗右端形成一个可接区间 \(J\)，相邻起点差不大于 \(N-w&lt;w\)，所以没有漏掉中间的低日。其长度比例 \(s\ge\lambda+(1-\lambda)u-O(1/N)\)。由 (3) 及 §2，外窗相对 \(\bar\mu\) 的节省至少
+\[
+         (\bar\mu-a_*)s-b_*-\epsilon-o(1).
+\]
+代入 \(s\) 的下界后，关于 \(u\) 的仿射函数在 \(u=1\) 恰为 \(\bar\mu-C\)，在 \(u=0\) 至少为 \(0.0201-o(1)\)，这里暂略 \(-\epsilon\)。由两端点得 (5)。
+
+存在未通过深度检验的相邻处。 该处的间隔 \(a&#x27;-a\le(1-u)(N-w+1)+1\)，因为中间全都缺证。第一窗在 \(v\) 之后连续全高至少 \(w-(a&#x27;-a)-h\) 日，由 §2 节省至少
+\[
+     \frac{3\bar\mu}{4}\big(2\lambda-1-3/8+(1-\lambda)u\big)-o(1).
+\]
+这对 \(u\) 仍是仿射函数。在 \(u=0\) 时至少为 \(-o(1)\)，在 \(u=1\) 时至少为 \(0.1690-o(1)&gt;\bar\mu-C\)。故 (5) 也成立。负的长度下界只用作平凡下界。
+
+5 按实际缺证数合并
+
+式 (5) 的右端为 \(C+(\bar\mu-C)(1-u)+\epsilon+o(1)\)。对全部外窗求和。每个缺证的起日对每个固定偏移只被计一次，故其总权至多 1。两端遗漏总共 \(O(N)\) 乘区间数，即 \(o(K)\)。例外外窗按 1 付费。取 \(K\to\infty\)，再令 \(\epsilon\downarrow0\)，得 (2)。
+
+这给出针对共同整数的检验。例如全圈 \(m\) 为最小值，若 \(\liminf m\Delta/K\ge u_0\)，由 \(3m\Delta\ln2\le\sum_i m/y_i\) 得
+\[
+    \liminf N_{\rm miss}/K\ge
+        \max(0,(3u_0\ln2-C)/(\bar\mu-C)).
+\]
+可以对所有合格窗用尽可能多的证据。若右侧为正，仍有正比例窗口无法给出见证。不能由此推出具体形式字一定有足量证据，也不能把此结论反向当作真实轨道的构造。与旧稿的主要差别是用所有位置的密度换取可拼接长度，未用旧的 \(0.6024\) 单窗输入，未把多份独立选择的整数直接视为同一个。
+
+第二部分，附加推导和常数核查。下文原稿指第一部分。
+
+独立末点读数的接缝复核与两种缩窗结论
+
+2026-12-29。独立核查 末点读数稿 及 两路条件计数。原稿的 $11/12$ 结论通过。下面保留原缺证系数，把窗长降至 $\tfrac45\log_3 m$。另一条初等计数给出任何固定比例大于 $\tfrac12$ 时的正节省，并给出不超过半长时的有理反例。
+
+十位证书同样适用。 换用十位余类稿的 $Q=3721/3400$，(2) 仍可取 $w=\lceil4q_0/5\rceil$。此时 $C=0.5589415047\ldots$，$D_0=\mu-C=0.1624060157\ldots&lt;0.163$。除 $D_0$ 的上包外其余数值比较均沿用原界。
+
+1 对象、量词与原证明核查
+
+设 $K$ 个正有理奇输入成圈，$2^{a_i}y_{i+1}=3y_i+1$，$a_i\ge1$，$A=\sum_i a_i$，分母与 6 互素。令 $\alpha=\log_2 3,\ \Lambda=A\ln2-K\ln3\asymp K^{-1}$，假定 $(A,K)=K^{o(1)}$。只在一周内 $o(K/\log K)$ 个不交奇输入区间的并 $I$ 上要求 $y_i\ge m=K^{2+o(1)}$。取
+$$
+ f_i=m/y_i,\quad \mu=\frac1{2\ln2},\quad q_0=\log_3 m,\quad
+ N=\lceil4q_0/3\rceil,\quad \eta=K^{-1+o(1)}&gt;0 .
+$$
+低日是 $y_i&lt;4m$ 的日期。宽 $w$ 的窗自 $a$ 起，若无低日自动过关；否则以最后低日 $v$ 为末点，要求有整数 $z$ 满足
+$$
+ |z-y_v|\le e^\Lambda\eta y_v,\qquad z\equiv y_v\pmod{3^{v-a}}.       \tag{1}
+$$
+整数可逐窗另选。缺证数 $N_{\rm miss}$ 按所有完全在所选区间内的滑动窗起点计，可把未核查者一并列入缺证。下文的 $o(K)$ 允许依赖给定族和固定余量，不给生效位置。设
+$$
+ Q=67901/62000,\quad \tau=1.53,\quad p_4=\frac{3\alpha}{4\tau},
+ \quad a_*=p_4(Q-3/4),\quad b_*=3p_4/8,\quad C=a_*+b_* .
+$$
+
+原稿逐项核查。
+
+1. $\Lambda$ 是整圈 $\sum_i\ln(1+1/(3y_i))$，每项为正。任两低日若共享相对误差 $e^{2\Lambda}\eta$ 的整数见证，间隔 $l$ 满足 $\|l\alpha\|\le K^{-1+o(1)}$，因此 $\|lA/K\|\le K^{-1+o(1)}$。约分后每个格点在一周出现 $(A,K)$ 次，故同一整数作低日见证的重数为 $K^{o(1)}$。这里只用到实际成圈，没有要求 $I$ 外也有下墙。
+2. 在 $I$ 内，$\{\log_2(y_i/m)\}$ 沿无理旋转走，长度 $O(N)$ 时的累计扰动 $O(N/m)$。用连续上包络和固定非零频率的几何和，可一致地上包任意长 $r\le N$ 段的 $\sum f_i$ 为 $\mu r+o(N)$；全高时为 $\mu r/4+o(N)$。只拼有限段时误差可加。每个外窗最多有 $O(N)$ 个查询位置，不能随意把逐段 $o(N)$ 误差加 $O(N)$ 次。
+3. 逆步 $(2^{a_i}z-1)/3$ 消耗一层三进精度，输出为奇整数。相对误差放大至多 $\prod_i(1+1/(3y_i))\le e^\Lambda$。第一处接缝比较时，第一张证据在 $v$ 有 $v-a$ 层，第二张从其末低日退到 $v$ 仍有 $v-a&#x27;$ 层，故两者在 $v$ 的差为 $3^{v-a&#x27;}$ 的倍数。若 $v-a&#x27;\ge h$ 且 $3^h&gt;8e^{2\Lambda}\eta m$，它们相等。第二张若走得更远，第一张原先可偶的末值也因此为奇，足以继续。若连续多窗末低日未变，保留第一张即可，因为较早的起点给更深的三进精度。不能只据起点相近强行认为两张证据共用整数。
+4. 对任意可接子段，从首低日至末低日有 $k$ 个奇间距，快捷时长 $F=\alpha k+O(1)$，来自两端低和全周校正上界。取 $t=4\lfloor F/4\rfloor$。若 $k\ge N/5$，$t\asymp N$。各整数源都在 $[m&#x27;,5m]$，其中 $m&#x27;=(1-e^{2\Lambda}\eta)m$。中间偶状态不低于相应下一末值。按 $2^{3t/4}$ 长度分源区间、每段平移 Fejér 核，仅多付 $(\log_2 m-3t/4)_+$ 的二进指数，短频率分离仍作用在标签差上。小阶误差在 $t\asymp N$ 上一致。$t$ 有 $O(N)$ 种，位置及外窗重数也只损失 $N^{O(1)}$。固定 $\epsilon&gt;0$ 的异常源节省 $2^{\Omega(\epsilon N)}$，故可同时剔除所有坏子段涉及的 $o(K)$ 个外窗。$k&lt;N/5$ 时 $(1-a_*)/5&lt;b_*$ 足够。这个论证需要 有限赋值子空间定理 的非有效输入，不能从已证的整条长弧均值直接换窗长。
+5. 设 $A_0=\mu-a_*,\ B_0=3\mu/4,\ D_0=\mu-C$。原稿的 $w/N\ge11/16-o(1)$ 下，全接时的两个仿射端点由 $11A_0/16-b_*&gt;.0201$ 和 $A_0-b_*=D_0$ 给出。出现未通过深度检验的接缝时，两个端点由 $2(11/16)-1-3/8=0$ 和 $5B_0/16&gt;.1690&gt;D_0$ 给出。可取 $h=\lfloor\log_3(8e^{2\Lambda}\eta m)\rfloor+1=(3/8+o(1))N$。最后按所有外窗滑动，每个固定偏移最多计同一缺证起点一次。端部总损失为每区间 $O(N)$。固定 $\epsilon$ 后先令 $K$ 趋于无穷再让 $\epsilon$ 下降。上述检查适用于每个钟各选一个合格 $w$；同一证明没有声称任意逐日起点各选不同长度时仍可直接套固定偏移的结算。
+
+2 缩到五分之四仍保留全部系数
+
+结论。 保持以上条件，只要 $(3/5-o(1))N\le w\le N$，便有
+$$
+ \boxed{\quad \sum_{i\in I} f_i\le C|I|+(\mu-C)N_{\rm miss}+o(K).\quad}       \tag{2}
+$$
+这包括 $w=\lceil4q_0/5\rceil$。对同一末点，若原深度随窗长取满，三进模数的规模从 $m^{11/12+o(1)}$ 降到 $m^{4/5+o(1)}$。不得沿用旧窗长的缺证统计。对更长的窗，只须保留等右端的短后缀。若该后缀有低日，同一末点及较浅同余足够；若无低日则自动通过。这个映射除各段最前 $O(N)$ 个起点外为单射，故只证明 $w/N=3/5+o(1)$ 即可。
+
+证明有两个额外步骤。第一，在短整数片段上直接计奇偶字，同时单算一段高日。第二，对深度略不足的第一处接缝，允许两张独立见证以一个整跳差相接，计算该跳差的候选数。这个费用用来补短窗高度不足的情形，不宣称有跳差的整段是真整数轨道。
+
+以下在一个 $N$ 日外窗上工作，位置和日数均除以 $N$，日期端点的单日误差记入 $o(1)$。一个子段 $J$ 的节省记为
+$$
+ \mathcal S(J)=\big(\mu |J|-\sum_{i\in J} f_i\big)/N ,
+$$
+其中 $|J|$ 仍计实际日数。相位估计给 $\mathcal S(J)\ge-o(1)$，全高时至少为 $B_0|J|/N-o(1)$。记 $L=|J|/N$。在下述所有可接情形中，只要求从首低日至末低日存在同间距、相对误差至多 $e^{2\Lambda}\eta$ 的真整数段，最后值可偶。给定任意固定 $\epsilon&gt;0$，以下局部下界均容许 $-\epsilon-o(1)$，且统一排除 $o(K)$ 个例外外窗。
+
+2.1 普通短段及其内部的高日
+
+令 $\tau_1=7/2,\ Q_1=2.29,\ Q_H=1.076$，并记
+$$
+ p_1=\frac{3\alpha}{4\tau_1},\quad
+ c_1=p_1(Q_1-1),\quad b_1=3p_1/8,\quad
+ T_1=\mu-c_1,\quad k_1=p_1(Q_1-Q_H).
+$$
+对可接的 $L\le3/4$ 子段，允许指定一段两边紧挨低日的连续全高日，长度比例为 $H$，也可取 $H=0$。则
+$$
+                 \mathcal S(J)\ge T_1 L-b_1+k_1 H.                  \tag{3}
+$$
+
+所用的是单条字的权和，记 $p=1/\alpha$。对源高度 $z=k+\phi\ge0$，下一步高度 $z+i-p$，负层去掉。令 $M_0=1$，
+$$
+ M_{n+1}(z)=2^{\nu 3^{-z}}\big(M_n(z-p)+M_n(z+1-p)\big).
+$$
+对 $(\nu,q)=(7/2,2.29),(7/8,1.076)$ 均有 $\sup_z M_n(z)\ll2^{qn}$。采用如下独立整数证书。截断层为 22，顶层取恰在 22 和更高两种后继的最大值，位权用 22 上包。相位、1054 和 1539 步的回访及八十步正向量使用 两路证明 的同一分割，程序另以有理数递推核验。按 $2^{76}$ 定标，指数向上量化至 $2^{-42}$，二进小数各位用连续平方根上包的二幂相乘。向量全部为正，回访后缩放比上限乘回相应二幂后，直接按有理指数清幂比较。没有在有限网格上抽样代替连续相位。
+
+设首末低日间隔 $k$，快捷时长 $t=\alpha k+O(1)$。内部高段的首个奇输入至多 $6m+1$，高段截至下一低日之前共 $\alpha HN+O(1)$ 个快捷日。除降回低处前最后常数个偶日外，高段快捷状态均至少 $4m&#x27;$，因为其余偶链末点仍是高奇输入。由首高和下一低的高度界，最后一条偶链只会有常数个状态低于 $4m&#x27;$。在各段单独按最低对数路径归一，真实的 $\tau_1m&#x27;/x$ 费用在高段可用 $(\tau_1/4)3^{-z}$ 上包，其余用 $\tau_1 3^{-z}$ 上包，合计误差 $o(N)$。固定有限个边界和最低位置、奇重只损失 $N^{O(1)}$。每个奇偶字在 $[m&#x27;,5m]$ 内的整数源至多 $1+5m/2^t$ 个。故总权的二进指数至多
+$$
+ Q_1 t-(Q_1-Q_H)\alpha HN+(\log_2m-t)_++o(N).
+$$
+由于 $L\le3/4$，有 $(\log_2m-t)_+=3\alpha N/4-t+O(1)$。按实相对误差和倒数望远镜，把全快捷日的费用换成奇日，系数为 $3/4$。留出 $3\alpha N/8=\lg K+o(N)$ 的源数指数后，首末低日间的奇日总费上限正是 $c_1 k+b_1N-k_1 HN+\epsilon N$。若超出则异常源数有固定幂次节省。前后未覆盖的高日各付 $1/4&lt;c_1$，末低日另付一。$k&lt;N/10$ 时 $(1-c_1+k_1)/10&lt;b_1$ 即够。可得 (3)。高日标记必须位于真实整数片段内部，末低日之后未读的高尾不能按 (3) 的高段计价。
+
+2.2 允许一处不一致的整数末点
+
+设一段 $J$ 内首末低日间有两份真整数片段，在中间低日 $v$ 可从整数 $x_v^-$ 跳到 $x_v^+=x_v^-+d$ 再继续，二者都在相对误差界内。设已知 $d$ 的候选集合只依赖全局参数和有限个位置编号，大小至多 $2^{\alpha N\xi+o(N)}$，$\xi\ge0$。允许在 $v$ 后标记一段一直到下一个低日之前的高日，长度比例为 $H$。则
+$$
+      \mathcal S(J)\ge A_0 L-b_*-p_4\xi+
+                             (a_*-\mu/4)H .                       \tag{4}
+$$
+
+先固定跳差及其快捷位置 $r$、此前奇重 $J_r$。在一段 $t=4\lfloor F/4\rfloor$ 步的源同余中，若跳差已经发生，额外多出 $-2^r3^{-J_r}d$，直接由合成仿射式得到。可把它吸收在 Fejér 核中心。若跳差在末尾被截去的三步中，就不必加这一项。若一开始就跳，亦可直接用跳后值作源。固定标签后每个完整字仍至多在长 $2^{3t/4}$ 的平移区间中给一个源。扰动的实对数总量为 $O(\eta+N/m)=o(1)$，所以原式的归一高度上界仍可用在未标记的日期。短频率分离仍比较两标签之差。
+
+标记的高日先完全去掉权重，对它们的奇输入另按 $\mu/4$ 付费。按高段及非高段分别作倒数望远镜，端点误差只损失常数。下面说明为什么四大块能量的指数在高段可以从 $Q$ 换成 $3/4$。在每个大块内再按标记边界和原来的 $c=0,1/4$ 分片。固定各片边界的奇重，类别数仅为多项式。按单字类别对标签傅里叶和取四范数三角不等式。对每一类的四份副本依次固定前缀，则当前片上四个截距的带号和必须等于一个模 $2^{\rm 片长}$ 的已知目标，因为以后各片不影响这些位，当前片前的奇数三幂乘子可以消去。
+
+* 高段只剩分箱权。按每一步指定的位和奇偶，四次根每步的二进成本至多 $\tfrac14\lg(2^{-4c}+6(3/4)^{2c}+(3/2)^{4c})\le3/4$。
+* 未标记段的任意模目标四次根成本为 $2^{Q\,\rm 片长}$ 乘多项式。具体按源高度 $z&lt;8$ 的首末位置再分，前后高处逐位只需 $3/4+\tau/3^8&lt;Q$。中间低到低的核心的末高有界，长度 $l$ 的两标签和同余类中仅有 $O(l+1)$ 个精确整数和。两次 Cauchy 便把任意模目标相关和控制在精确等和能量的多项式倍数内。最后一个低源单步付常数。详见 净爬升稿 §2。分片没有重新索取各自的子空间分离。
+
+高段快捷时长仍为 $\alpha HN+O(1)$。总权指数于是为
+$$
+ Qt-(Q-3/4)\alpha HN+(\log_2 m-3t/4)_++\alpha N\xi+o(N).
+$$
+保留与 (3) 同样的异常源数余量，计入高段的 $\mu H/4$，给出 (4)。短于 $N/10$ 个奇间距时由 $(1-a_*+a_*-\mu/4)/10&lt;b_*$ 直接核对。所有具体跳差先计数再作并集，位置和时长只有多项式种。重复整数源的低日重数仍按 §1 处理。
+
+2.3 对合格起点分配费用
+
+令 $\lambda=w/N=0.6+o(1)$，内窗起点的允许区域是 $[0,L_0]$，其中 $L_0=1-\lambda=0.4+o(1)$。置
+$$
+ R=\frac{D_0}{2A_0}&lt;0.179,\qquad G=L_0-2R&gt;0.042 .
+$$
+只给两端 $[0,R]$ 和 $[L_0-R,L_0]$ 内的有证起点各赋 $A_0/N$，总和记为 $W$。两端带之间为长 $G$ 的中隙。所有起点都合格时总权为 $D_0+o(1)$。下证每个非例外外窗的节省 $\mathcal S$ 至少 $W-\epsilon-o(1)$。以下略写可统一吸收的 $\epsilon,o(1)$，严格的数值余量用有理数复核。用 2∑_{i&lt;120} z^{2i+1}/(2i+1) 下包 ln x，其中 z=(x−1)/(x+1)，对 x=2,3 余项至多 2z^241/(241(1−z²))。
+
+只要存在一个全高内窗，就已节省 $B_0\lambda&gt;D_0$。没有有证起点时用相位界即可。其余情形按所有有证起点先后排序。连续末低日相同者为一组。末低日不可能下降。组内保留最早一张见证，最后一个起点仍用来标记该组右端。组间取前组最后起点 $a$ 与后组最早起点 $b$，前组末低日为 $v$。若 $v-b\ge h$，按 §1 确实能接。否则称为一道断缝。连续接通的组并成一个分量。每个分量从第一起点到最后一窗的右端形成可接区间，因为全部起点跨度不超过 $N-w&lt;w$，没有漏过中间低日。跨度和权重均包括同末低日组的全部有证起点。
+
+没有断缝。 记起点包络跨度为 $s$。若包络包含整个中隙，则 $W\le A_0(s-G)$，而可接区间给出的节省至少
+$$
+ A_0(\lambda+s)-b_*=A_0(s-G).
+$$
+这是 (4) 中没有跳差或高段的情形。若包络不包含整个中隙，则 $W\le A_0\min(s,R)$。对可接区间截取前 $\min(\lambda+s,3/4)$ 的部分，用 (3) 获得
+$$
+ \mathcal S\ge 0.0425+0.283\min(s,0.15)&gt;A_0\min(s,R).
+$$
+被截去的余段按相位界处理。可接区间的任一子段都仍可接。
+
+两道或更多断缝。 只取前两道。对一道断缝令 $g=(b-a)/N$，令 $H=(a+w-1-v)/N$ 为第一窗末尾的全高长度比例。则
+$$
+                   H+g\ge\lambda-h/N=0.225+o(1).
+$$
+两道所标高尾互不交叠，因为新的末低日严格在上一组所有窗右端之后。两道无证起点空隙也不交叠。因此
+$$
+ \mathcal S\ge B_0(0.45-g_1-g_2),\qquad
+ W\le A_0(0.4-g_1-g_2).
+$$
+由 $B_0&gt;A_0$ 足够。保留两道就可以，误差没有按可能增长的断缝总数累加。
+
+恰一道断缝。 两分量的起点跨度分别为 $s_1,s_2$，$s=s_1+s_2$，有 $s+g\le0.4+o(1)$。若 $b&gt;v$，则 $H\ge\lambda-g-o(1)$，全高尾的节省已大于 $A_0s$。以下 $b\le v$。右分量的见证在 $v$ 处确实存在，且下一低日也在右分量第一窗中。两份独立整数在 $v$ 的差 $d$ 满足
+$$
+  3^{v-b}\mid d,\qquad |d|\le8e^{2\Lambda}\eta m .
+$$
+故包括零在内，跳差的候选数至多 $2^{\alpha N\xi+o(N)}$，其中
+$$
+ \xi=(h-v+b)/N=H+g-0.225+o(1).
+$$
+因 $(a_*-\mu/4)&gt;0$，可用 $H$ 代替实际持续至下一低日的较长高段。对两分量包络的全长 $\lambda+s+g$ 用 (4)，得
+$$
+ \begin{aligned}
+ \mathcal S
+ &amp;\ge A_0(\lambda+s+g)-b_*-p_4\xi+(a_*-\mu/4)H\\
+ &amp;\ge D_0-p_4(0.175-s)-(p_4-a_*+\mu/4)H\\
+ &amp;\ge 0.0255+0.776s-0.691H.                                     \tag{5}
+ \end{aligned}
+$$
+第二行用 $p_4&gt;A_0$ 和 $g\le0.4-s+o(1)$。系数留有固定余量。
+
+再分别从左右分量得到两个界。右分量取前 $\min(\lambda+s_2,3/4)$ 的部分，包含第一窗，故仍含 $v$ 及其后到下一低日的整个高段。用 (3) 得
+$$
+ \mathcal S\ge 0.0425+0.283\min(s_2,0.15)+0.412H.                 \tag{6}
+$$
+左分量先截去全高尾 $H$，余下至多取 $3/4$ 的一段用 (3)，尾部按 $B_0 H$ 收费。所得下界为
+$$
+ \mathcal S\ge
+ \begin{cases}
+ 0.0425+0.283s_1+0.257H,&amp;\lambda+s_1-H\le3/4,\\
+ 0.085+0.541H,&amp;\lambda+s_1-H&gt;3/4 .
+ \end{cases}                                                     \tag{7}
+$$
+这些都是对同一外窗的备选下界，不能把左右两份有重叠的节省直接相加。
+
+最后假设 $\mathcal S&lt;W$ 且忽略可任意缩小的统一误差。
+
+* 两包络都不包含整个中隙。令 $x=\min(R,s_1),y=\min(R,s_2)$。有 $W\le0.454(x+y)$。由 (5) 得 $0.691H&gt;0.0255+0.322(x+y)$。代入 (6) 已严格超过 $W$。这是在 $0\le x,y\le0.179$ 上的分段仿射比较，只须验 $x=0,0.179$ 及 $y=0,0.15,0.179$。
+* 有一包络包含整个中隙。此时 $W\le0.454(s-0.042)$，(5) 给 $0.691H&gt;0.0445+0.322s$。若 $s_2\ge0.07$ 就代入 (6)，否则用 $s_1&gt;s-0.07$ 和 (7)。三个仿射比较在 $s=0,0.4$ 两端均严格成立。
+
+这就证明了所需外窗不等式。按全部外窗平移，每个固定偏移的赋权总和为 $2A_0R+o(1)=D_0+o(1)$。每段两头丢弃 $O(N)$ 个位置，例外外窗总数 $o(K)$。令 $K\to\infty$ 再令 $\epsilon\downarrow0$，得到 (2)。
+
+3 半长是能否取得任意正节省的分界
+
+此处仍按 §1 的假设，取固定 $1/2&lt;\kappa\le4/3$，$w=(\kappa+o(1))q_0$。令 $\rho&gt;0$ 足够小、$\rho&lt;1/2$，使 $2\kappa(H_2(\rho)+2\rho)&lt;\alpha$，并且
+$$
+          \rho+\frac{H_2(\rho)+2\rho}{\alpha}
+                      &lt;1-\frac1{2\kappa},                        \tag{8}
+$$
+其中 $H_2$ 为二元熵。则有完全初等的弱系数版
+$$
+ \boxed{\quad
+ \sum_{i\in I} f_i\le
+   \mu |I|-\frac{\rho}{4}(|I|-N_{\rm miss})+o(K).
+ \quad}                                                         \tag{9}
+$$
+它不使用子空间定理、有限压力证书或全窗整数拼接。特别地，若相位上界已达 $\sum_I f_i=\mu|I|-o(K)$，则只要宽度超过半长一个固定比例，仅 $o(K)$ 个末点窗可给证据。
+
+证明。 记 $d_i=\lfloor\lg(y_i/m)\rfloor$，称 $d_i&gt;0$ 为升层日，数目为 $M$。相位上界改用于 $2^{-\{\lg(y_i/m)\}}$，每个升层日至少损失 $1/4$，故
+$$
+                  \sum_I f_i\le \mu|I|-M/4+o(K).
+$$
+所需的相位均匀性可把各段切成长度 $N$ 的块，余项合计 $o(K)$。
+
+每个升层日最多落在 $w$ 个窗中，故含超过 $\rho w$ 个升层日的窗至多 $M/\rho$ 个。其余窗取首个 $d_u=0$ 的日子及末低日 $v$，有 $v-u\ge(1-\rho)w-1$。从 $u$ 到 $v$，整数层每次至多升一层，因为 $\lg(y_{i+1}/y_i)\le\alpha-1+o(1)&lt;1$。给定升层位置，连续 $\ell$ 个正层的一段第一层必为 1。后面每步写作 $d_{i+1}=d_i+1-b_i$，$b_i\ge0$。这些 $b_i$ 的和至多 $\ell-1$，故可能数至多 $\binom{2\ell-2}{\ell-1}\le4^{\ell-1}$。给定 $u,v$ 的相对位置，总层序列数至多
+$$
+  2^{w(H_2(\rho)+2\rho)+o(w)} .
+$$
+对每个层序列还要恢复各奇间距。令 $\phi=\{\lg(y_u/m)\}$，则到 $u+l$ 前的累计快捷步数为
+$$
+ \left\lfloor\phi+\alpha l+E_l\right\rfloor-d_{u+l},
+ \qquad 0\le E_l=O(w/m).
+$$
+不计 $E_l$ 时相位切点仅 $O(w)$ 个。计入误差后只可能改变距整点 $O(w/m)$ 的 $o(w)$ 个位置，这对 $\phi$ 一致，由固定小邻域的无理旋转平均再令邻域缩小即得。选择这 $o(w)$ 个位置和各自的改变量只需 $2^{o(w)}$ 种。于是间距字的总数仍有上面的熵界。
+
+每个间距字决定 $y_v\bmod3^{v-u}$，因为 $2^F y_v=3^{v-u}y_u+\text{整截距}$，分母是三进单位。原见证在此较浅模数下也同余，且在 $[1,5m]$ 内。每字候选整数至多 $1+5m/3^{v-u}$。乘上字数、每个整数所见低日重数 $K^{o(1)}$、每个末低日的 $O(w)$ 个窗，得到起点数上界
+$$
+ K^{\,2\kappa(H_2(\rho)+2\rho)/\alpha+
+              \max(0,2-2\kappa(1-\rho))+o(1)} .
+$$
+这里还需所选 $\rho$ 满足 $2\kappa(H_2(\rho)+2\rho)/\alpha&lt;1$。当 $\kappa\le1$ 时它自动由 (8) 给出；$\kappa&gt;1$ 时再缩小 $\rho$，或直接用 $\kappa=1$ 的后缀。于是上式为 $o(K)$，合并升层多的窗得 (9)。
+
+半长及以下不能对所有容差保持正节省。 设 $a/q$ 为 $\alpha$ 的上侧收敛子，前一收敛子为 $b/r$，$ar-bq=1$。取
+$$
+ K=2q-r,\quad A=2a-b,\quad
+ \Delta=A-\alpha K=\frac1q+(2-r/q)(a-\alpha q).
+$$
+则 $(A,K)=1$，$1&lt;K\Delta&lt;6$。在各奇日取 $t_i=\lfloor\alpha i\rfloor$，$0\le i&lt;K$，闭合日 $t_K=A$。所有非起点的内部乘子严格大于一，末步前的乘子至少 $2^{1-\Delta}$。给定字唯一正有理闭合解的起点为
+$$
+ m=\frac{\sum_{i&lt;K}2^{-\{\alpha i\}}/3}{2^\Delta-1}\asymp K^2 .
+$$
+从末值逆推即有正确奇偶和奇分母，正向递推给模三单位，起点为严格最小值，因此本原。也可把第三枚奇日从第 3 日提前到第 2 日，保留其余日历。这样只改变一个奇日的乘子和分子求和的一项，所有奇日仍低于 $4m$。两份整截距的差为 $\pm4\cdot3^{K-3}$，与 $2^A-3^K&gt;1$ 互素，故至少一份非整数。取其中非整数的一份，用相应最小值为 $m$。各奇日的 $m/y_i$ 与原机械相位 $2^{-\{\alpha i\}}$ 只有一个位置例外，其余一致相差 $O(1/K)$。全圈和为 $\mu K+o(K)$。
+
+若 $w/q_0\le1/2+o(1)$，取 $\eta=\max(K^{-1},3^w/m)=K^{-1+o(1)}$。任意剩余类取距离 $y_v$ 最近的整数代表即可满足 (1)，所以没有缺证。全圈达到相位上界，排除了所有统一正节省。这个反例在允许的容差族内选择 $\eta$，未宣称逐一覆盖每个预先固定的临界小阶项。
+
+限制。 (2) 给同一算术见证更短的充分读取长度，(9) 给更广读数尺度上的必要升层量。两者都不能为任意形式字凭空产生末点整数证据，也没有消除证明真圈有限所需的其余步骤。</p>
+<h2>Limitations</h2><p class="plain">真正的末点整数证据需要另给。这里未将有理轨道转成真整数圈，也未排除规定容差在半长临界点仍可有改善。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · endpoint tests · harmonic weights</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/record.json" class="">https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/record.json ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T18:45:00Z">2026-12-29T18:45:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>6b0e8e811a2bae88e588fe931569825dc7d3db0ee293b5c022abb5339cf0c3b2</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
