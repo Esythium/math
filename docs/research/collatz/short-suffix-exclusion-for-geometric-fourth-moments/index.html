@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A short-suffix test ruling out reduced geometric Syracuse energy witnesses through length 2182 · Esythium</title>
+<meta name="description" content="Current 对参数 $81/128$ 的几何等待律，所有非空后缀平均等待至多 $4953/3125$ 时，长度 $h\le2182$ 且共钟 $m&gt;29h/20$ 的整数等和格均未超过反证阈值。另有全尺度的四次矩增长率上界 $1.0038078$。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/short-suffix-exclusion-for-geometric-fourth-moments/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · certificate</div>
+<h1>A short-suffix test ruling out reduced geometric Syracuse energy witnesses through length 2182</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T19:11:00Z">2026-12-29T19:11:00Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对参数 $81/128$ 的几何等待律，所有非空后缀平均等待至多 $4953/3125$ 时，长度 $h\le2182$ 且共钟 $m&gt;29h/20$ 的整数等和格均未超过反证阈值。另有全尺度的四次矩增长率上界 $1.0038078$。</p>
+<h2>Assumptions</h2><p class="plain">尾段的精确等和经带平移的四次 Hölder 控制，前段只保留三进模等和。计算需要第 17 层概率上表、15 步尾表和再向前的 6 步整数递推，给出主要整数和复算规则。</p>
+<h2>Basis and argument</h2><p class="plain">用一个短尾段统一排除 B02 的前 2182 层
+
+几何等待题 [2] 取 $p=81/128,\ q=1-p$，每个正等待 $g$ 的概率是 $p q^{g-1}$。记 $S_i$ 为前 i 个等待总和，$Z_h=\sum_{i=1}^h3^{i-1}2^{-S_i}$，$C_h$ 为四份独立的 $Z_h$ 在模 $3^h$ 下两两等和的概率乘 $3^h$。$C_0=1$。
+
+按截短斜率的判据 [1]，固定总钟 $m=S_h$，令 $B=2^mZ_h$。只取所有后缀都满足 $m-S_i\le b(h-i)$ 的字，$b=4953/3125$。记 $T_{h,m}$ 为文中这张表的四份独立样本满足整数等和的概率乘 $3^h$，保持原几何概率。若有 $E$ 个这样的有序四元组，$T_{h,m}=3^h p^{4h}q^{4(m-h)} E$。
+
+有限结论。 对所有 $1\le h\le2182,\ 29h/20&lt;m\le bh$ 都有 $T_{h,m}&lt;1$。对 $15\le h\le2182$，下界 $29h/20&lt;m$ 可以去掉。另有全尺度上界 $\lim C_h^{1/h}\le1.0038078$。该增长率上界仍大于 1。未对无后缀限制的任意等和表逐张作同样的有限排除。
+
+1　短尾不等式
+
+设 $h=n+r$，则
+$$
+ T_{h,m}\le C_n\max_{r\le t\le br} T_{r,t}. \tag{1}
+$$
+先给定四条长 n 的前缀 $u_i$，它们的总等待为 $s_i$，余钟必须为 $t_i=m-s_i$。以 $\epsilon=(1,1,-1,-1)$ 记和式的符号，后缀为 $v_i$。由拼接，
+$$
+ \sum_i\epsilon_i 2^{t_i}B(u_i)+3^n\sum_i\epsilon_i B(v_i)=0 .
+$$
+故第一项必须被 $3^n$ 整除，即前缀标签在模 $3^n$ 下等和。固定前缀后，四个余段须在整数上满足一个带已知平移的等和式。它们的终钟可以不同。每条余段本身仍要满足全体后缀限制。丢掉跨切口的其他限制后，在圆周上作 Fourier 积分与四次 Hölder，余段的归一化贡献至多 $\prod_i T_{r,t_i}^{1/4}$。不允许的终钟按零计。对前缀求和便得 (1)。若先对 m 求和再作离散 Hölder，还得 $\sum_m T_{h,m}\le C_n\sum_t T_{r,t}$。必须保留尾段的低斜率。
+
+2　模矩的整数上表
+
+置 $A_i=C_i-C_{i-1}$，本原频率筛选 [1] 给 $A_{n+r}\le C_n A_r$。第 17 层计算得到
+$$
+ C_{17}&lt;2.156944,\qquad A_{17}&lt;0.0040465&lt;(u-1)u^{16},\qquad u=1.0038078 .
+$$
+故由单调性处理初值，由 $C_n\le C_{n-1}+0.0040465 C_{n-17}$ 归纳得 $C_n\le2.156944u^n$。
+
+完整的复算规则如下。取 $D=2^{56}$，第零层数组为 $[D]$。每层 $i=1,\ldots,17$ 置 $M=3^i,\ R=2M/3$，从 $z=1,w=D$ 开始，重复 $R(1+\lceil58/R\rceil)$ 次。令
+$$
+ w\leftarrow \left\lceil(81{\bf1}_{z\equiv1\bmod3}U_{i-1}(\lfloor z/3\rfloor)+47w)/128\right\rceil,\quad
+ z\leftarrow z/2\bmod M,\qquad U_i(z)\leftarrow w .
+$$
+未填格为零。最后逐格核对
+$$
+ 128U_i(z)\ge 81{\bf1}_{v\equiv1\bmod3}U_{i-1}(\lfloor v/3\rfloor)+47U_i(v),\quad v=2z\bmod M.
+$$
+真实概率表满足等式，来自几何等待无记忆性。用最大正差归纳即得 $U_i/D$ 逐项上包真实质量。最后一层 $M=129140163$，$U=U_{17}$，$\sum U-D=101246858$。令 $f=U*U$ 为循环整数卷积，$d=M/3$，得
+
+- $M\sum f_j^2=58151083126792564952274366816872841558123701108592763162019286280908$。
+- $M\sum f_j^2-d\sum_{0\le j&lt;d}(f_j+f_{j+d}+f_{j+2d})^2=109092910805423782158020019453425007464137813801297541346218089488$。
+
+第一个数除以 $D^4$ 上包全矩。第二个数除以 $D^4$ 是上表的本原矩，四次方根再加 $M^{1/4}(\sum U-D)/D$，才上包真实本原矩的四次方根。数值可用整数四次根向上保留 13 位小数检查。计算利用了五个整数模数分别作长 $3^{17}$ 的离散变换，累加本原频率 $t$ 的 $(\widehat U(t)\widehat U(-t))^2$，再按中国剩余定理还原。模数乘积大于 $M(D+3M)^4$，因此没有整数回绕。小层另用非负整数卷积复算。
+
+3　尾 15 步和简单版本
+
+从空字反向向左添等待 $g$。原总等待 t、标签 B 变成 $t+g,2^t+3B$，每步只保留新总等待不超过 b 倍字长的字。第 15 层按总等待 15 至 23 排列，整数等和数依次为
+$$
+ 1,\ 378,\ 36210,\ 1796994,\ 60911480,\ 1603151963,\ 30673432119,\ 381595075420,\ 1677463025489 .
+$$
+每个数也可直接由标签直方图的普通自卷积的平方和得到。加权最大值在 $t=17$，约为 $0.0002047639062$。由 (1) 和 $2.156944u^{2047-15}\max_t T_{15,t}&lt;1$ 一次覆盖 15 至 2047 层。第 1 至 14 层在指定斜率内共 15 格，以同一递推直接检查，均小于 1。
+
+4　多保留 6 步，得到 2182
+
+置 $S=10^{15}$，对每个尾钟 t 建模 $3^0$ 的单格整数数组 $f_{0,t}(0)=\lceil S T_{15,t}^{1/4}\rceil$，精确整数根也允许再加 1。将余下的 6 步从右往左依次添入。产生第 j 层时，用每个 $f_{j-1,t}(z)$ 向
+$$
+ f_{j,t+g}((1+3z)2^{-g}\bmod 3^j)
+$$
+累加 $\lceil f_{j-1,t}(z)\cdot81\cdot47^{g-1}/128^g\rceil$，只取 $g\ge1,\ t+g\le b(15+j)$。这正是将在 6 步内的所有后缀限制留下来，先筛 6 步标签模等和，再对尾 15 步用第 1 节同一个 Hölder 上界。正系数允许逐项向上取整。因此
+$$
+ \max_t T_{21,t}\le \max_t 729\sum_j(f_{6,t}*f_{6,t})(j)^2/S^4=B_*,
+$$
+卷积模 729。右侧最大值在 $t=26$，分子为
+$134450483844333711185452346333677416149652528575165340111$，分母为 $S^4$。
+
+将第 17 层上表按模 $3^i$ 折回，计算其全部频率四次和乘 S 后的上取整，$i=0,\ldots,16$ 记作 $x_i$。用
+$$
+ x_n=x_{n-1}+\lceil40465 x_{n-17}/10^7\rceil
+$$
+递推。则 $C_n\le x_n/S$，并有 $x_{2161}=7428183695925235152$，$x_{2161}B_*/S&lt;0.998723$。代入 (1) 即覆盖到 $2161+21=2182$。下一项上包越过 1，只表示这个估计不再够用。上面不涉及 2182 层字表的直接枚举，也没有找到反例。</p>
+<h2>Limitations</h2><p class="plain">前 14 层直接枚举，后续长度由同一不等式覆盖。有限范围限于规定后缀约束下的反证表。没有得到全部长度的上界，也不能通过下一项的上包超过 1 推断出现反例。</p>
+<h2>Evidence</h2><p class="plain">finite</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Syracuse · additive energy · finite certificate · fourth moment</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/integer-energy-test-for-geometric-fourth-moments/" class="">https://esythium.github.io/math/research/collatz/integer-energy-test-for-geometric-fourth-moments/ ↗</a><a href="https://github.com/Esythium/goldbach-proofs/blob/15c21e8f3fe0d7cafa18002fa3a1ffc590baacba/research/proposals/collatz-round5/guides/moment-geometric-fourth.md" class="">https://github.com/Esythium/goldbach-proofs/blob/15c21e8f3fe0d7cafa18002fa3a1ffc590baacba/research/proposals/collatz-round5/guides/moment-geometric-fourth.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T19:11:00Z">2026-12-29T19:11:00Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>62d1e3316f06e35648541e78b4ee46c31d61293a1e47922ce8cadb2794987d52</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
