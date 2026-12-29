@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Integer realizability of high harmonic Collatz words and a four&#45;window estimate](https://esythium.github.io/math/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations &#183; harmonic weight &#183; parity vectors
+- [Near&#45;full&#45;length minimal contradictions and conditional laws for Collatz parity queries](https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-histories-and-essential-parity-queries/) · Research draft · Current · v1 · Collatz &#183; conditional probability &#183; minimal certificates &#183; parity vectors
 - [A005186 and A176014 &#8212; a positive asymptotic constant and the adjacent ratio for exact Collatz stopping times](https://esythium.github.io/math/research/collatz/first-hit-ratio-a005186/) · Research draft · Current · v1 · A005186 &#183; A176014 &#183; Collatz &#183; Lean &#183; inverse tree &#183; renewal &#183; total stopping time
 - [A single&#45;frequency criterion for bounded positive Collatz cycles via a localized quadratic lower bound](https://esythium.github.io/math/research/collatz/single-frequency-criterion-for-periodic-points/) · Research draft · Current · v1 · Collatz &#183; Fejer kernel &#183; near permutation &#183; periodic points &#183; resonance
 - [Rotated single tags for rational Collatz cycles&#58; four denominator ranges and a window rank criterion](https://esythium.github.io/math/research/collatz/rotated-tags-window-rank-and-denominator-sweeps/) · Research draft · Current · v1 · Collatz &#183; Hadamard inequality &#183; cyclic words &#183; finite certificate &#183; rational cycles
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [全时钟允许任取两处的三窗最小矛盾证书](https://esythium.github.io/math/research/arithmetic-observations/collatz-three-windows-sharp-for-all-pairs/) · Research draft · Current · v1 · Collatz &#183; Diophantine approximation &#183; minimal inconsistent subsystems &#183; odd parity words
 - [在整段正整数上用分离的奇偶窗口得到条件人数&#12289;单例与最小空交](https://esythium.github.io/math/research/arithmetic-observations/collatz-whole-interval-conditional-counts-and-minimal-windows/) · Research draft · Current · v1 · Collatz &#183; conditional counting &#183; integer witnesses &#183; minimal inconsistent subsystems &#183; sparse observations
 - [Collatz conditional probabilities&#44; reverse&#45;bit errors and a polynomial online predictor](https://esythium.github.io/math/research/arithmetic-observations/collatz-one-bit-posterior-and-polynomial-online-forecast/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [Collatz sparse histories&#44; conditional counts and linear&#45;size certificates on true integer paths](https://esythium.github.io/math/research/arithmetic-observations/collatz-counts-for-sparse-histories-and-true-path-witnesses/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [有界整数候选集中格陪集矛盾证书的尖锐长度](https://esythium.github.io/math/research/arithmetic-observations/integer-box-coset-certificate-length/) · Research draft · Current · v1 · Helly number &#183; arithmetic observations &#183; cosets &#183; lattice
 
 <!-- research:end -->
 
