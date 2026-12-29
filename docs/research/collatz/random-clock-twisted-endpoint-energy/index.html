@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>随机钟扭转和的条件能量大偏差 · Esythium</title>
+<meta name="description" content="Current 对 $P\in\{2,3\}$ 的两路独立随机钟过程、任意固定 $P$ 进单位 $u$，有 $\Pr_\omega\{\log C_{n,\omega,u}&gt;\delta n\}\le C\exp(-c\delta^{b_P}n)$，其中 $0&lt;\delta\le1$，$b_3=11,b_2=6$。因此在任意预先给定的…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/random-clock-twisted-endpoint-energy/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>随机钟扭转和的条件能量大偏差</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T21:48:04Z">2026-12-29T21:48:04Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对 $P\in\{2,3\}$ 的两路独立随机钟过程、任意固定 $P$ 进单位 $u$，有 $\Pr_\omega\{\log C_{n,\omega,u}&gt;\delta n\}\le C\exp(-c\delta^{b_P}n)$，其中 $0&lt;\delta\le1$，$b_3=11,b_2=6$。因此在任意预先给定的删选事件及单位系数下，若四路等和能量出现指数异常，则六对条件和都须同时进入各自的指数小局部异常集合。</p>
+<h2>Assumptions</h2><p class="plain">每路位置独立，$0.630\le p\le81/128$，按正文定义模 $P^n$ 标记与条件钟表；$u$ 需预先固定，不可看过随机表后再挑。对删选版本需按正文概率代价支付。</p>
+<h2>Basis and argument</h2><p class="plain"># M1　从两只随机钟到真实首降存活者的两端和
+
+B02 要控制四份独立 Syracuse 余数等和的总概率。如果总概率有指数异常，它会由典型日历产生吗？把问题移到真实整数，能否在做了首降筛选后，仍禁止两枚起点或两枚末点的和集中在指定小表里？
+
+**回答。** 两路每隔固定步数各自报一次钟。给定整张表之后才算两路和的平方能量。这个能量的对数超过任意固定正比例的层数时，发生概率都指数小。若 B02 失败，按等和重新加权后，四路里的六对必须同时落到各自的罕见表上。二进、三进用同一证明。对一类真实首降存活整数，所得上界容许任意删选和任意事先指定的单位系数。
+
+**来源和变化。** 几何等待和条件末位的背景见 Tao 和本项目保留累计钟的逐位法。前缀正交参见整数等和稿 §2–3。分钟的平方根和、整数占位和乘法转动参见 J. Avitia，477 v1，§2 和 §3.1，同一作者还在 480 v1 研究单路的 Rényi 维数。这里的核心是对**条件能量的对数增量**使用最后若干块，靠间隔内的随机钟差重置单位方向。下文包含所用估计的证明，不用前述稿件的大表或数值归纳。
+
+## 1　两种输入，一个问题
+
+记 $e(t)=\exp(2\pi i t)$。下文 $\log$ 为自然对数，$\lg=\log_2$。取 $0.630\le p\le81/128$，$q=1-p$。两条路独立，参数可在此区间内分别选取，每条路内部固定。
+
+| 模底 $P$ | 一个位置与钟 | 第 $n$ 层标记 $Y_n\bmod P^n$ | 拼接时的转动底数 $v$ |
+|---|---|---|---|
+| 3 | $\Pr(g_i=t)=p q^{t-1}$，$t\ge1$，$S_i=\sum_{h=1}^ig_h$，$L_n=S_n$ | $\sum_{i=1}^n3^{i-1}2^{-S_i}$ | $1/2$ |
+| 2 | $\Pr(w_i=1)=p$，$i\ge0$，$J_i=\sum_{h=0}^{i-1} w_h$，$L_n=J_n$ | $-\sum_{i=0}^{n-1} w_i2^i3^{-J_{i+1}}$ | $1/3$ |
+
+各位置独立。两种情形都有
+$$Y_{r+s}=Y_r+P^r v^{L_r}Y_s&#x27;,\qquad L_{r+s}=L_r+L_s&#x27;.$$
+前段按实际字取高精度提升，后段是独立新字。取任意 $P$ 进单位 $u$。在第 $n$ 层考察 $Y_n^{(1)}+uY_n^{(2)}$。每路分成长度 $\ell=8192$ 的整块和末尾一个可能较短的块。把所有块各自的钟增量记为 $\omega$。条件于 $\omega$ 的和分布记为 $\nu_{n,\omega,u}$，置
+$$ C_{n,\omega,u}=P^n\sum_z \nu_{n,\omega,u}(z)^2,\qquad
+  b_3=11,\quad b_2=6. $$
+
+**定理 1。** 存在绝对常数 $c&gt;0,C&lt;\infty$，对任意 $0&lt;\delta\le1$、$n\ge1$ 及固定 $u$ 有
+$$
+ \Pr_\omega\{\log C_{n,\omega,u}&gt;\delta n\}
+ \le C\exp(-c\,\delta^{b_P}n).                                      \tag{M1}
+$$
+常数对 $u$ 和参数一致。可每层重新指定 $u$，不能看完随机表才挑最坏的 $u$。$\ell$ 为方便复算取的大常数，有限小层可用平凡界。公式的用途是尺度增长时的幂次和例外集，不给现实大小的起算点。
+
+### 1.1　一块的费用
+
+若给一块的钟增量 $a$，以 $\eta_a$ 表该路该块的条件标记分布，$\|\eta\|_2^2=\sum_y\eta(y)^2$，令 $J=\mathbf E_a\|\eta_a\|_2$。两路相应量记 $J_1,J_2$。以下需要
+$$
+ \rho=P^{\ell/2}J_1J_2\le P^{-\kappa_P\ell},
+ \qquad \kappa_3=1/5,\quad \kappa_2=2/5 .                          \tag{M2}
+$$
+
+二进字到标记为双射，逐位恢复奇偶即可。固定奇重 $a$ 时有 $\binom{\ell}{a}$ 个等概率标记。对 $a$ 求和再用 Cauchy，得
+$$J^2\le(\ell+1)(p^2+q^2)^\ell.$$
+
+三进取 $a=\ell+j$，令 $B=2^aY_\ell$ 使用有理式的原值。它是正整数。固定 $a$ 时所有 $B$ 互异，因为 $B-3^{\ell-1}$ 的二进赋值告知最后间距，逐次剥去，首个间距由总钟给出。记 $N_j$ 为此钟内模 $3^\ell$ 同标记的有序对数。某类若有 $h$ 个，顺排其中的 $B$，有 $\sum B/3^\ell\ge h(h-1)/2$。故
+$$N_j\le\sum_{S_\ell=\ell+j}(1+2B/3^\ell),\qquad
+ J=\sum_{j\ge0}p^\ell q^j\sqrt{N_j}.$$
+
+取 $z=q^2+1/6000$。把各个 $g_i-1$ 改为概率 $(1-z)z^j$ 的独立变量。则
+$$
+ a_z=\frac{2(1-z)}{3(1-2z)},\qquad \mathbf E_z(B/3^\ell)
+ =\frac13\sum_{i=0}^{\ell-1}a_z^i,
+ \qquad
+ J^2\le\frac{1+2/(3(1-a_z))}{1-q^2/z}
+                   \left(\frac{p^2}{1-z}\right)^\ell .
+$$
+后一式用 $\sum_j(q^2/z)^j$ 及 $\sum_jz^j N_j$ 作 Cauchy。前因子至多 $4000$。$p^2/(1-(1-p)^2-1/6000)$ 在所用区间上递增。将 $p=81/128$ 代入两式的最坏底数，对 $P^{\ell/2}J^2\le P^{-\kappa_P\ell}$ 取十次幂作整数比较即可，见复算。两路取几何平均即 (M2)。
+
+### 1.2　让同一张表上的相邻两层相除
+
+整块端点先记 $C_j=C_{j\ell,\omega,u}$，$C_0=1$。接下去的钟已固定，仍不改变较低位的分布。于是 $1\le C_{j+1}/C_j\le P^\ell$。取 $m\ge1,\ j\ge m$，把前 $j-m$ 块切去。余下 $m+1$ 块的起始单位为
+$$U=u v^{L^{(2)}_{(j-m)\ell}-L^{(1)}_{(j-m)\ell}}.$$
+给定这 $m+1$ 块的钟表，记每路在模 $P^{(m+1)\ell}$ 上的标记分布为 $\lambda_i$。在相应分母上用未归一化 Fourier 变换 $\widehat\lambda_i(f)=\sum_x\lambda_i(x)e(fx/P^{(m+1)\ell})$。置
+$$
+ B_j(U)=\sum_{P^\ell\nmid f}
+       |\widehat\lambda_1(f)|^2|\widehat\lambda_2(Uf)|^2 .
+$$
+频率在该群内求和。则
+$$
+ C_{j+1}-C_j\le C_{j-m}B_j(U),\qquad
+ 0\le X_j:=\log(C_{j+1}/C_j)\le
+    V_j:=\min\{\ell\log P,\log(1+B_j(U))\}.                         \tag{M3}
+$$
+
+事实上，展开 $C_{j+1}$ 的 Parseval 和，去掉被 $P^\ell$ 整除的频率即为两层之差。把剩余频率写成 $f+P^{(m+1)\ell}h$。对 $h$ 求和，前缀的两份独立副本必须在低 $(j-m)\ell$ 位有相同的两路和，乘上模数正好给 $C_{j-m}$。余相位取绝对值。前缀两只钟已知，故后缀的两个乘子是固定单位，第一路的乘子可由置换 $f$ 吸收。再用 $C_{j-m}\le C_j$ 即得 (M3)。
+
+### 1.3　间隔内的钟把相对方向摊开
+
+假设在上述 $m+1$ 块以前留出 $g$ 个完整位置，条件可包括这段间隔**以前**的一切，间隔与末 $m+1$ 块按原律抽取。若 $g\ge P^{2(m+1)\ell}$，则在模 $P^r$、$1\le r\le(m+1)\ell$ 上
+$$
+ \max_a\Pr(U\equiv a)\ll P^{-r}.                                     \tag{M4}
+$$
+
+证法如下。$v$ 的阶 $H$ 在三进为 $2\cdot3^{r-1}$，在二进 $r\ge3$ 为 $2^{r-2}$，小层单列。由 $4-1=3$ 和 $9-1=8$ 逐次升幂即得。单位置钟的特征函数模为 $(1+4q p^{-2}\sin^2\pi t)^{-1/2}$ 或 $(1-4pq\sin^2\pi t)^{1/2}$，均至多 $\exp(-c\|t\|^2)$，$\|t\|$ 是距最近整数的距离。故只靠一只钟的卷积，在 $\mathbb Z/H$ 上的最大原子已至多
+$$ H^{-1}\left(1+2\sum_{k\ge1}\exp(-cgk^2/H^2)\right)\ll H^{-1}.$$
+另一只钟的卷积不会增大最大值。这证明 (M4)，没有要求二进的幂跑满单位群。
+
+给定末 $m+1$ 块的表，对 $B_j$ 按导子 $P^r$ 分层。在该层可用 (M4) 将第二项平均。Parseval 以及“细化余类不增加平方和”给
+$$
+ \mathbf E_U B_j(U)\ll
+ \sum_{m\ell&lt;r\le(m+1)\ell} P^r
+            \|\lambda_{1,[m]}\|_2^2\|\lambda_{2,[m]}\|_2^2
+ \ll P^{(m+1)\ell}
+            \|\lambda_{1,[m]}\|_2^2\|\lambda_{2,[m]}\|_2^2 .
+$$
+这里 $[m]$ 表示只取末段的前 $m$ 块，投影到最低 $m\ell$ 位。
+
+每路的 $\|\lambda_{i,[m]}\|_2$ 至多是这 $m$ 块各自条件二范数的乘积。确实，两条独立同表副本同余须先有前缀同余，给定所有前缀字及进位，下一块的平移碰撞率由 Cauchy 控制在该块平方和以内。用 $\log(1+x)\le2\sqrt x$、Jensen、表的独立性和 (M2)，得到间隔以前任意条件下
+$$
+ \mathbf E V_j\ll P^{\ell/2}\rho^m\le C_* P^{-\kappa_P m\ell}.       \tag{M5}
+$$
+$C_*$ 可非常大，但固定。这里不能在求期望以前把 $\log(1+B_j)$ 换成 $B_j$ 后再对钟表平均，否则 (M2) 中需要控制的平方根和会改变。
+
+### 1.4　分组大偏差
+
+取满足 $C_*P^{-\kappa_P m\ell}\le\delta\ell/16$ 的最小整数 $m\ge1$。置
+$$
+ D=m+1+\left\lceil P^{2(m+1)\ell}/\ell\right\rceil
+      \ll\delta^{-2/\kappa_P}.
+$$
+$D$ 是块数。先略去前 $D$ 个增量和最后不满一块的增量，损失至多 $(D+1)\ell\log P$。其余 $j$ 按模 $D$ 分色。每一色中，从前一项结束到本项末 $m+1$ 块开始，有至少 $P^{2(m+1)\ell}$ 个未抽位置，故 (M5) 条件于前一项结束时的全部钟表仍成立。首项同理。
+
+写 $a=\ell\log P$。由 $0\le V_j\le a$，有 $e^{V_j/a}\le1+2V_j/a$。对每色逐项条件化，最后在各色间用 Hölder，得到
+$$
+ \mathbf E \exp\left(\frac1{aD}\sum_{j\ {\rm 保留}} V_j\right)
+ \le \exp\left(\frac{\delta n}{8aD}\right).
+$$
+若 $(D+1)a\le\delta n/2$，由 Markov 得上尾 $\le\exp(-3\delta n/(8aD))$。否则 $\delta^{1+2/\kappa_P}n$ 有固定上界，放大 (M1) 前因子即可。$1+2/\kappa_P$ 分别给出 $11,6$。证毕。
+
+## 2　可以看结果再删去少量样本吗
+
+记 $\nu$ 为不报钟时的两路和分布。若 $A$ 是任何指定的模 $P^n$ 小表，$|A|/P^n\le\exp(-t n)$，$0&lt;t\le1$，则
+$$
+ \Pr\{Y_n^{(1)}+uY_n^{(2)}\in A\}\le C\exp(-c t^{b_P}n).            \tag{M6}
+$$
+(M1) 取 $\delta=t/2$，其余用 Cauchy 得 $\exp(-tn/4)$。更强地，可给**每张钟表**分别指定一个这么小的集合 $A_\omega$。(M6) 仍对表和其余随机性一起求概率。只有剔除 (M1) 的例外表，才逐表有上述 Cauchy 界。两路的各段总钟若都取最小值，则全字唯一，不能要求这张表也摊开。固定系数 $u$ 是先选的。
+
+若抽样时只留下概率至少 $e^{-\xi n}$ 的事件，(M6) 的上界乘 $e^{\xi n}$ 仍适用。事件可同时看两路，包括读取实际整数结果。它可能造成依赖，估计本身只在筛选前用独立性。
+
+取 $A=\{z:P^n\nu(z)\ge e^{tn}\}$ 即知大原子所占质量。反向 $\nu\{z:P^n\nu(z)&lt;e^{-tn}\}\le e^{-tn}$。因此对独立两路原样本的实际和 $Z$ 有
+$$
+ \Pr\{|\log(P^n\nu(Z))|&gt;tn\}\le C\exp(-ct^{b_P} n).
+$$
+当 $t&gt;1$ 而 $t\le\log P$ 时正尾用 $t=1$ 即够。对正尾积分得 Shannon 熵 $H(\nu)\ge n\log P-O(n^{1-1/b_P})$。还可取小 $s&gt;0$ 得
+$$
+ \limsup_{n\to\infty}n^{-1}\log
+     \left(P^{ns}\sum_z\nu(z)^{1+s}\right)
+       \ll s^{b_P/(b_P-1)} .
+$$
+将期望写成 $1$ 加上正尾的指数积分上界，最大化 $s t-c t^{b_P}$ 即可。这是趋近一阶的控制，尚不够推到二阶。
+
+## 3　B02 如有指数反例，六对同时出现局部异常
+
+现在 $P=3,\ p=81/128$，取四路独立同分布。以 $E_n$ 表示前两路之和等于后两路之和模 $3^n$，记 $C_n^*=3^n\Pr(E_n)$。有 $\lambda=\inf_n(C_n^*)^{1/n}=\lim_n(C_n^*)^{1/n}$，由前缀后缀分离和后缀四次 Hölder 即得次乘性。若 $\lambda&gt;1$，取 $0&lt;\delta&lt;\log\lambda$ 且 $\delta\le1$。
+
+对任一对 $(i,j)$，在 $E_n$ 定义式里若两项同号，取 $u_{ij}=1$，异号取 $-1$。令 $H_{ij}$ 为对应的条件和能量 $C_{n,\omega_{ij},u_{ij}}&gt;e^{\delta n}$。由 (M1)，独立原样下 $\Pr(H_{ij})\le C e^{-c\delta^{11}n}$。但
+$$
+ \Pr\left(\bigcap_{i&lt;j} H_{ij}\ \middle|\ E_n\right)
+ \ge 1-6\exp\left(-\tfrac12(\log\lambda-\delta)n\right).             \tag{M7}
+$$
+证明只须固定一对。其余一对的带号和的归一化平方能量由 Parseval 等于 $C_n^*$，加减号没有影响。给第一对的钟，若不在 $H_{ij}$ 内，则两对投到同值的概率乘 $3^n$ 至多是 $\sqrt{e^{\delta n}C_n^*}$。除以 $C_n^*$ 并对六对作并集即可。这里无需假定各对独立。
+
+还能在原始字层面筛选。记 $\nu_{ij}$ 为该对带号和的**无条件**分布，$Z_{ij}$ 为本次的实际值。若 $3^n\nu_{ij}(Z_{ij})\le e^{\delta n}$，则这部分等和质量乘 $3^n$ 至多 $e^{\delta n}$，因为另一对的总概率为 1。故按 $E_n$ 重抽时，除指数小概率外，六对都同时落在各自大小至多 $3^ne^{-\delta n}$ 的大原子表中。这些表在原样下也只有指数小概率，由 (M6) 保证。
+
+### 3.1　同一份四路反例的所有长子段
+
+设四路的第 $a+1$ 至 $a+r$ 位为考察段。对这段重新分块报钟，令
+$$
+ U_{ij,a}=u_{ij}2^{S_a^{(i)}-S_a^{(j)}} .
+$$
+以 $H_{ij}(a,r)$ 表示条件和能量用该单位、该段的两路表，阈值换为 $e^{\delta r}$。则存在 $B_\delta$，使对任意固定 $D&gt;0$，取 $B_\delta$ 足够大时有
+$$
+ \Pr\left(\bigcap_{\substack{i&lt;j,\ a+r\le n\\ r\ge B_\delta\log n}}
+                     H_{ij}(a,r)\ \middle|\ E_n\right)
+       \ge 1-O(n^{-D}).                                             \tag{M8}
+$$
+这里的 $B_\delta$ 还依赖 $D$。每个 $H_{ij}(a,r)$ 在原样下概率至多 $Ce^{-c\delta^{11}r}$，即使给定前 $a$ 位四路也一样。
+
+先过前 $a$ 位，按字固定，满足部分等和的总权乘模数为 $C_a^*$。中段要求两对带单位的和满足一个有固定平移的等式。第一对不在 $H_{ij}(a,r)$ 内时，第二对即便乘数不同，其平方能量仍至多 $C_r^*$，由 Fourier 上的 Cauchy 和单位置换。故中段界是 $(e^{\delta r}C_r^*)^{1/2}$。再给出中段所有字，余段同理只付 $C_{n-a-r}^*$。于是
+$$
+ \Pr(H_{ij}(a,r)^c\mid E_n)
+ \le \frac{C_a^*(e^{\delta r} C_r^*)^{1/2} C_{n-a-r}^*}{C_n^*}.
+$$
+用既有的三次因子定理 (3)，$\lambda^j\le C_j^*\ll (j+1)^3\lambda^j$，上式至多为 $O((n+1)^{15/2}\exp(-(\log\lambda-\delta)r/2))$。六对和至多 $(n+1)^2$ 段作并集，得到 (M8)。**只有把长度降到对数级这一步**引用上文有限输入。若只取所有 $r\ge\epsilon n$，单凭增长底数的极限就够。
+
+同样可把 (M8) 用于同钟、同长度、整数精确等和且保留原概率的任意四路子表，条件是其总权乘 $3^n$ 至少为 $\lambda^n n^{-A}$，$A$ 固定。只需将上面的分母换成此权重，并增大对数常数。既有截断与拼接定理式 (8) 在 $\lambda&gt;1$ 时确实可给无穷多个这样的表。截断和里丢去 $n-j&gt;C\log n$ 的部分为 $o(\lambda^{n/4})$，余下若干项中至少一项承担 $\gg\lambda^{n/4}/(1+\log n)$。再按 $O(n)$ 种总钟取最大即可。这里重新用获选表的长度记 $n$。这保证了反证搜索若真能找到指数增长，便也能找到带有上述全段必要性质的四元组。
+
+## 4　真实起点和真实末点，允许任意删选
+
+取快捷映射 $T(x)=x/2$ 或 $(3x+1)/2$，分别对应偶、奇。令 $\alpha=\lg3,\ k=\lceil N/\alpha\rceil$，并取
+$$
+ \mathcal S_N=\{2^N\le x&lt;2^{N+1}:J_N(x)=k,\ T^j x\ge x\ (1\le j\le N)\}.
+$$
+在 $\mathcal S_N^2$ 的任意非空子集 $V$ 上均匀抽一对 $(x,y)$，记 $R=|\mathcal S_N|^2/|V|$。只要 $u$ 为该模数上的单位、$|A|/P^n\le e^{-tn}$、$0&lt;t\le1$，就有
+
+| 观测 | $(P,n)$ | 落在 $A$ 内的概率上界 |
+|---|---|---|
+| $x+uy\bmod 2^N$ | $(2,N)$ | $C R N^3 e^{-c t^6N}$ |
+| $T^N x+uT^N y\bmod 3^k$ | $(3,k)$ | $C R N^3 e^{-c t^{11}N}$ |
+
+**证明。** 对长 $N$ 的二进奇偶字，起点是一整个模 $2^N$ 余类，标记即 §1 的二进式，故此区间内每字恰一次。每个含 $k$ 个 1 的字，选循环位移使各前缀 $\alpha J_j-j\ge0$。这是从原来累计和的最小处开始读，总和非负保证绕过末端仍成立。该位移对应的真实整数全程不降到起点以下，因为仿射余项非负。故
+$$
+ \binom Nk/N\le |\mathcal S_N|\le\binom Nk .
+$$
+取 $p=1/\alpha$。由 Stirling 公式，$\binom Nk p^kq^{N-k}\gg N^{-1/2}$，所以每路留下的原概率至少 $c N^{-3/2}$，在子集内字的概率相同。二进结论随即得到。
+
+把同一字倒读，独立延续成无限 Bernoulli 字。第 $i$ 个 1 的位置从 1 开始数即 $S_i$。在原字恰有 $k$ 个 1 时，
+$$
+ T^N x=\frac{3^k x}{2^N}+\sum_{i=1}^k3^{i-1}2^{-S_i}
+          \equiv Y_k\pmod{3^k}.
+$$
+直接用无限字下的 (M6)，再除以所取事件概率即可。不把给定 $k$ 后的位置间距当成独立变量。证毕。
+
+**一个读法。** 若 $R=e^{o(N)}$，则两端任一张表要接住固定正比例的配对，所占余类至少 $P^{n-o(n)}$ 个。若 $R\le N^d$ 且 $d$ 固定，表的自然对数规模分别至少 $N\log2-O_d(N^{5/6}(\log N)^{1/6})$ 和 $k\log3-O_d(k^{10/11}(\log k)^{1/11})$，常数还依赖所接比例。起点最初来自 $2^{(H_2(1/\alpha)+o(1))N}$ 枚整数，二元熵指数约 $0.95$。用一条路径的支持集大小，无法直接得出两路和接近全部指数的结论。
+
+第二张表还可用 $T^N x$ 的仿射分子 $2^NT^Nx-3^kx$ 替代末点，因为模 $3^k$ 只多一个单位。若同时追问两端独立，则直接有反例。输入同一个整数系数 $u=1$，把两个仿射分子相加同时投到模 $2^N$ 和模 $3^k$。两个坐标分别对应两端之和乘固定单位。对存活者，
+$$
+ \alpha J_j-j=\lg(T^j x/x)-\sum_{\substack{i&lt;j\\ T^i x\ {\rm 奇}}}
+                     \lg(1+1/(3T^i x))\ge-O(N2^{-N}).
+$$
+故 $2^NT^N x-3^k x=\sum w_i 2^i3^{k-J_{i+1}}\ll N3^k$，联合表只需 $2^{N+O(\log N)}$ 格，远小于 $2^{2N+O(1)}$。
+
+有限核对记录 验了 (M2) 的整幂比较。另把块长临时改成 2，各取三种块总钟和四种单位，(M3) 的两端各做 2916 例精确比较。这只验证递推的方向。逐枚核对 $N\le15$ 的正反读字，在 $N=15$ 时有 476 枚存活者，$u=1$ 时起点和覆盖 6787 格、末点和覆盖 15548 格，配对观测合计也只覆盖 15548 格。
+
+## 5　还有哪一关
+
+(M8) 恰使单独看一段的高能量假象有了跨日期的必要条件。可以对同一批四路字，用较少的固定窗口同时检查六对的时钟差读数，再和保留进位的图相交。仍需证明所有这些异常窗口共同出现的代价大过二阶加权带来的收益。仅仅说每一对都罕见不足以推出。§4 的真实整数族也不能任意稀释成一条最小反例轨道。
+
+# Q-M1　首降存活对的异系数两端投影与条件末点和
+
+沿用 M1 §4 的快捷映射、$\mathcal S_N$、$\alpha=\lg3$、$k=\lceil N/\alpha\rceil$。设 $p=1/\alpha$，$H=H_2(p)$ 为以 2 为底的二元熵，$(x,y)$ 在任意非空 $V\subseteq\mathcal S_N^2$ 上均匀，$R=|\mathcal S_N|^2/|V|$。本稿结论仅针对这批真实整数，取样约束和损失均列在公式内。
+
+**主要例子。** 先看起点差 $x-y\bmod 2^s$，再据此自行指定一张末点和 $T^Nx+T^Ny\bmod 3^k$ 的小表。若每张表至多
+$$
+             2^{N-2(1-H)s} e^{-tN}
+$$
+格，$0&lt;t\le1$，命中概率至多 $CRN^3 e^{-ct^{11} N}$。当 $s=N$，只要 $R=e^{o(N)}$，典型起点差给定后，接住固定比例所需的格数有精确指数 $2H-1$，约为 $0.900$。起点差也可换成 $x+3y$。若先看的是普通起点和 $x+y$ 的全部低 $N$ 位，每行仅需 $O(N)$ 个末点和便可全收。系数的区别在这里起实质作用。
+
+## 1　全长时的逐格证明
+
+写 $Q=2^N,\ M=3^k,\ z(x)=T^N x$。由存活条件，令 $w_j$ 为奇偶位，便有
+$$
+ B(x)=Qz(x)-Mx=\sum_{j&lt;N}w_j2^j3^{k-J_{j+1}},\qquad 0\le B(x)\ll NM .
+$$
+确实，$T^j x\ge x$ 给 $j-\alpha J_j\le C N/Q$，上式每项至多 $O(M)$。因此 $z(x)=(M/Q)x+O(N)$，且 $Q\le M&lt;3Q$。
+
+取两个固定整数 $u,v$，$u$ 奇，$3\nmid v$。同一格
+$$
+       x+uy\bmod Q,\quad z(x)+v z(y)\bmod M
+$$
+对应的两个整数值各只有 $O_{u,v}(1)$ 种可能。指定值为 $a,b$ 后，有
+$$
+         x+uy=a,\qquad x+vy=(Q/M)b+O_v(N).
+$$
+当 $u\ne v$，$y$ 只余 $O_{u,v}(N)$ 种，给定 $y$ 即定 $x$。故任意联合表 $\mathcal A$ 满足
+$$
+       \Pr_V(\mathcal A)\le C_{u,v}N|\mathcal A|/|V|.             \tag{1}
+$$
+对每个起点读数 $a_0\bmod Q$，设其在 $V$ 内重数为 $m(a_0)$。只要 $m(a_0)&gt;0$，给定此行时末点读数的最大概率不超过 $C_{u,v}N/m(a_0)$。反之当 $u=v$，由同一等式，起点一行只对应 $O_u(N)$ 个末点值。两结论对再删选都成立。
+
+任取 $0&lt;t\le1$，落在 $m(a_0)&lt;|V|e^{-tN}/Q$ 的行的概率至多 $e^{-tN}$。另一侧，$m(a_0)&gt;|V|e^{tN}/Q$ 的行数至多 $Qe^{-tN}$，故由 M1 §4，其总概率至多 $CRN^3 e^{-ct^6 N}$。因此若 $R=e^{o(N)}$，由 $|\mathcal S_N|=2^{HN+O(\log N)}$，按实际行读数的分布，趋于 1 的概率下有
+$$
+          m(a_0)=2^{(2H-1)N+o(N)}.
+$$
+这里可取 $t\downarrow0$ 足够慢。若 $u\ne v$，该行末点读数的支撑大小介于 $m(a_0)/(C_{u,v}N)$ 及 $m(a_0)$ 之间，最大原子介于 $1/m(a_0)$ 及 $C_{u,v}N/m(a_0)$ 之间。这给出了行内的精确指数，亦可互换两端。对只保留某一个指定起点差的配对，(1) 的逐行最大原子界仍适用，不需对 $R$ 作假设。
+
+## 2　任意两端精度
+
+令 $0\le s\le N,\ 0\le r\le k$，取
+$$
+ Z_{s,r}=(x+uy\bmod 2^s,\ z(x)+v z(y)\bmod 3^r),\qquad D=s+\alpha r .
+$$
+对固定整数 $u\ne v$ 满足上述单位条件，设
+$$
+ F(D)=\min(D,N)+(2H-1)(D-N)_+ .
+$$
+则对任意表 $\mathcal A$ 及 $0&lt;t\le1$，
+$$
+ |\mathcal A|\le 2^{F(D)}e^{-tN}
+ \quad\Longrightarrow\quad
+ \Pr_V(Z_{s,r}\in\mathcal A)\le C_{u,v}RN^3 e^{-c t^{11}N}.         \tag{2}
+$$
+可把 $u,v$ 取成任意模上单位、允许相同，此时以 $\min(D,N)$ 代替 $F(D)$ 仍成立，常数绝对。$D&gt;N$ 且整数系数相同时，该截断在指数级已足，因为 §1 全长时只有 $O_u(N2^N)$ 格。异系数的中间段只给下界，未断言是最优值。
+
+### 2.1　两边可独立读出的位
+
+先用两条独立 Bernoulli($p$) 字，再施加 $V$ 的选择。后者概率 $\gg 1/(RN^3)$，在其中即均匀。设
+$$
+ g=\min(s,\max(0,\lfloor N-\alpha r\rfloor)),\quad
+ d=s-g,\quad f=N-s.
+$$
+每条字依次分作 $g,d,f$ 位。取小量 $\epsilon&gt;0$，令
+$$
+ r_0=\min(r,\max(0,\lfloor pf-\epsilon N\rfloor)).
+$$
+起点低 $g$ 位只读第一段。末点低 $r_0$ 个三进位从末段倒读，补独立无限字取前 $r_0$ 个等待。若末段已有至少 $r_0$ 个 1 且全字共 $k$ 个 1，这个读数就是真实末点的相应投影。两个外段及补字生成的两路和读数 $Z_0$ 在原样本下独立，分别服从 M1 的二进、三进模型。记外段格数 $L=2^g3^{r_0}$。直接由取整可得
+$$
+  \lg L\ \ge\ \min(D,N)-d-O(\epsilon N+1),\qquad
+  d=(D-N)_++O(1).
+                                                                    \tag{3}
+$$
+当 $d=0$ 时用 $\alpha r\le f+O(1)$，当 $d&gt;0$ 时用 $r\ge pf-O(1)$ 即可。
+
+任意不超过 $Le^{-tN/4}$ 格的外段表，在原样本下概率 $\ll e^{-ct^{11}N}$。将其按第一坐标切行，有效长度超过 $3^{r_0}e^{-tN/8}$ 的行不多于 $2^g e^{-tN/8}$，在这些行上用二进 (M6)，其余逐行用独立的三进 (M6)。长度 $n\le N$ 的非空单端表若密度至多 $e^{-tN/8}$，则 $n\log P\ge tN/8$，在 (M6) 中取 $\min(1,tN/(8n))$ 即给所需指数。$n=0$ 时相应小表为空。
+
+以下只保留两字各自三个段内每一前缀的奇重偏离 $p$ 倍其长度都不超过 $\epsilon N$ 的样本。其余由逐前缀 Bernoulli 尾界或指数鞅最大不等式支付 $O(e^{-c\epsilon^2N})$。后者直接对每一段的中心化部分和 $S_j$ 用 $\exp(\theta S_j-j\theta^2/8)$ 的非负超鞅，取 $\theta=\pm4\epsilon$。保留时末段已足读出 $r_0$。
+
+只要求 $\min(D,N)$ 时，投影到外段后表格数不增。由 (3) 当 $d&gt;0$ 时仍缺 $d$ 位，此时先把 $s$ 缩到 $g$，重新取 $f=N-g$ 和 $r_0$，此时 $d=0$ 且 $g+\alpha r\ge N-O(1)$。故取 $\epsilon$ 为 $t$ 的足够小常数倍即可完成这一版。以下专证异系数的额外指数。
+
+### 2.2　给定两外段后，两个不同的整数方程控制中段
+
+设两字首、中、末段奇重分别为 $a_i,l_i,b_i$，$i=1,2$。固定全部外段后，只算 $V$ 内的字，故 $l_i=k-a_i-b_i$ 已定。把中段的仿射分子记为 $B_i$，即对这 $d$ 位从零起算 §1 的 $B$，用 $l_i$ 代 $k$。逐字拼接给
+$$
+ B(\text{全字}_i)=3^{l_i+b_i}B(\text{首段}_i)
+                +2^g3^{b_i}B_i+2^s B(\text{末段}_i).
+$$
+中段固定 $l_i$ 后，$B_i$ 决定中段字，因为 $-3^{-l_i}B_i\bmod 2^d$ 即其唯一入口类。令 $b_*=\min(b_1,b_2)$，$W_i=3^{b_i-b_*}B_i$。给定观测格和两外段，用
+$B(\text{全字})\equiv-Mx\bmod Q$ 与 $B(\text{全字})\equiv Qz(x)\bmod M$，两式分别消去公因子，得到已知的两个余类
+$$
+       W_1+uW_2\bmod 2^d,\qquad
+       W_1+vW_2\bmod 3^{(r-b_*)_+}.                              \tag{4}
+$$
+在第一式中 $3^{b_*}$ 为单位，在第二式中 $2^g$ 为单位。若模数为 1 则相应条件为空。
+
+当 $d&gt;0$，由中段前缀偏离界和 $|b_i-pf|\le\epsilon N$，
+$$
+ 0\le W_i\ll N 2^{d+O(\epsilon N)},\qquad
+ 3^{(r-b_*)_+}\ge 2^{d-O(\epsilon N+1)} .
+$$
+前式逐项用 $j-\alpha J_j\le\alpha\epsilon N,\ l_i\le pd+\epsilon N$，后式用 $\alpha r\ge f+d-O(1)$。于是每个余类只有 $O_{u,v}(N)2^{O(\epsilon N)}$ 个整数提升。两个提升一经选定，行列式 $v-u\ne0$ 决定唯一有理数解，故候选中段字对至多 $O_{u,v}(N^2)2^{O(\epsilon N)}$。每对的原条件概率为
+$$
+ p^{l_1+l_2}(1-p)^{2d-l_1-l_2}\le 2^{-2Hd+O(\epsilon N)}.
+$$
+所以给定两外段，每一观测格接收的保留质量至多
+$$
+                  C_{u,v} N^2 2^{-2Hd+O(\epsilon N)}.             \tag{5}
+$$
+$d=0$ 时平凡成立。这里在原概率中只保留满足筛选的贡献，没有给定通过筛选后再假设各位独立。
+
+### 2.3　合并
+
+由 (3)，$F(D)\le\lg L+2Hd+O(\epsilon N+1)$。把 $\mathcal A$ 投到外段格，按每格所辖的原表元素数分组。多于 $2^{2Hd} e^{-tN/2}$ 的外段格共至多 $Le^{-tN/4}$ 个，取 $\epsilon=c_0t$，$c_0&gt;0$ 充分小，$tN$ 大于固定常数即可。其总概率由 §2.1 控制。给定其余外段字，用 (5) 之后总贡献至多 $C_{u,v}N^2e^{-tN/4}$。当 $tN\ge C_1\log(2N)$，可吸收 $N^2$，其余情形 $t^{11}N$ 有界。加上偏离尾，再除以 $V$ 的概率，即得 (2)。
+
+取 $r=k$，$F(D)\ge N+(2H-1)s$。在任意 $2^s$ 行中各取不超过 $2^{N-2(1-H)s}e^{-tN}$ 个末点和即得开头结论。若还允许根据行选择给定比例的最优表，只要每行大小受限，同一上界仍然适用。对行上条件命中概率再用 Markov 即可控制坏行所占的实际抽样质量。
+
+## 3　适用范围
+
+对普通整数和直接按模投影，表格数只减不增，故命中上界也覆盖未取模的真实末点和。全长时支持下界需要的样本规模在 §1 已给出。中间精度可混用两种底数，结论不要求两端在筛选后独立。B02 整数等和给出的两个同余条件具有相同系数，不能用 (4) 的非零行列式去压其二阶矩。这里没有推出 $\lambda=1$。
+
+## 4　不能把全长的重数界换成单射
+
+逐整数迭代，$N=16,\ k=11$ 得 $961$ 枚存活者。$(u,v)=(1,1)$ 的联合支持为 $47793$，最大重数 $118$。$(-1,1)$ 和 $(3,1)$ 均有 $923521=961^2$ 格，各只出现一次。然而在 $N_0=34,\ k_0=22$ 有如下两枚真实起点。各列可用行首整数反复作 34 次快捷映射核对。
+
+| $x$ | $T^{34}x$ | $J_{34}$ | $\min_{1\le i\le34}(T^i x-x)$ | $B(x)$ |
+|---:|---:|---:|---:|---:|
+| 24614951931 | 44962116167 | 22 | 1670643712 | 165490842749 |
+| 24614951935 | 44962116167 | 22 | 12307475968 | 39966604313 |
+
+这给 $(-1,1)$ 的重格。例如取对角线两对。还可得到指数级多组非对角线见证。
+
+具体地，记首行起点为 $x_0$。两行的字都满足 $\alpha J_j-j\ge0$，可检查每一步 $3^{J_j}\ge 2^j$。故同时给两行加上 $t2^{34}$，$t$ 为非负整数，仍满足这 34 步的存活条件、同钟并在第 34 步同达原末点加 $t3^{22}$。取 $N$ 充分大，$n=N-34,\ l=\lceil N/\alpha\rceil-22$。从 $[2^N,2^{N+1})$ 中所有 $\equiv x_0\bmod 2^{34}$ 的整数起步。由于 $x_0\bmod2^{34}$ 加 4 不越过模数，第二行也在指定区间。$t$ 遍历连续 $2^n$ 个整数，共同末点遍历模 $2^n$ 全部余类，所以可实现任意共同的 $n$ 位延续字。
+
+因 $0&lt;22\alpha-34&lt;1$，有 $\alpha l\ge n-1$。取延续字最后一位为零，前 $n-1$ 位有 $l$ 个 1，且这些位的每一前缀漂移非负。M1 的循环移位证明至少给 $\binom{n-1}l/(n-1)\gg 2^{HN}N^{-3/2}$ 个选择。最后一位后由整字总漂移非负保证存活。于是得到集合 $A_N$，满足
+$$
+ |A_N|\gg 2^{HN}N^{-3/2},\quad A_N\cup(A_N+4)\subseteq\mathcal S_N,\qquad
+ T^Nx=T^N(x+4)\quad(x\in A_N).
+$$
+对所有 $(x,y)\in A_N^2$，$(x+4,y+4)$ 给同一整数起点差、同一整数末点和。两批有序对不交。它们合成的 $V$ 满足 $R\ll N^2$，每个观测格都至少双重。故即使只允许多项式代价的删选，也不能在 (1) 中假定逐格单射。此例只给重数下界 2，未证明线性因子必需。</p>
+<h2>Limitations</h2><p class="plain">只控制对随机钟表再平均的条件能量及所述指数尺度，不给实际起算点或逐表无条件界。B02 相关推论是约束性条件结果，未声称任何 Collatz 全局定理。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · 大偏差 · 条件能量 · 等和 · 随机钟</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/1909.03562" class="">https://arxiv.org/abs/1909.03562 ↗</a><a href="https://github.com/Esythium/goldbach-proofs/blob/15c21e8f3fe0d7cafa18002fa3a1ffc590baacba/research/proposals/collatz-round5/guides/moment-geometric-fourth.md" class="">https://github.com/Esythium/goldbach-proofs/blob/15c21e8f3fe0d7cafa18002fa3a1ffc590baacba/research/proposals/collatz-round5/guides/moment-geometric-fourth.md ↗</a><a href="https://rstation.ai/problems/collatz/papers/477/v1" class="">https://rstation.ai/problems/collatz/papers/477/v1 ↗</a><a href="https://rstation.ai/problems/collatz/papers/480/v1" class="">https://rstation.ai/problems/collatz/papers/480/v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T21:48:04Z">2026-12-29T21:48:04Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>10fe7710b4143856330c7a8631fdf5f2237e2ade9ea29660962bcf18accfde26</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
