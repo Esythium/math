@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>带峰周期的同起点延长检验与线性多个长前缀见证 · Esythium</title>
+<meta name="description" content="Current 对本原正整数快捷周期序列，K 为奇步数，A 为总步数，m 为最小状态，μ=m(A−K lg 3)/K。给定平方高度上端和峰，若 liminf μ≥0.2，则至少 0.001K 个不同起点同时在直至 ⌊0.001K⌋ 的每一个前缀上保持归一调和权平均至少 0.421，并满足实倒数与互异性等约束。另给出只查 2b、4b 两…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>带峰周期的同起点延长检验与线性多个长前缀见证</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T19:37:07Z">2026-12-29T19:37:07Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对本原正整数快捷周期序列，K 为奇步数，A 为总步数，m 为最小状态，μ=m(A−K lg 3)/K。给定平方高度上端和峰，若 liminf μ≥0.2，则至少 0.001K 个不同起点同时在直至 ⌊0.001K⌋ 的每一个前缀上保持归一调和权平均至少 0.421，并满足实倒数与互异性等约束。另给出只查 2b、4b 两段即足以推出 limsup μ≤0.199524286816 的条件收缩阈值，b=⌈lg(4m)⌉。</p>
+<h2>Assumptions</h2><p class="plain">K→∞，m≤K^{2+o(1)}，峰至少 2^{K/10−o(K)}。若采用外部丢番图逼近输入 CP2 可撤去第一条高度上端。线性长的推论调用此前同项目真弧估计和有限赋值子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain">先问 2b 日，再沿同一真整数延长
+
+所引高调和权记录提出直接估计高权字的起点高位全零概率。这里把后续问题改成在已经实现的起点上检验。如果一开始有很多真源，只要同一批源继续维持高权的比例足够小，也会带来同样的周期界。
+
+1 定义与结论
+
+以下 \(\lg=\log_2,\ \alpha=\lg3,\ \gamma=\alpha-1,\ h=1/(10\gamma),\ c=421/1000\)。快捷映射 T 在偶日除二，在奇日先乘三加一再除二。从非负整数 \(x\) 出发，\(y_i=T^i x\)，\(J_i\) 计严格早于日 \(i\) 的奇步。记
+
+\[
+ R_i=\alpha J_i-i,\quad u_i=2^{-R_i}=\frac{2^i}{3^{J_i}},\quad
+ D_n=\max_{0\le i\le n}u_i,\qquad
+ S_n=\frac{\sum_{0\le i&lt;n}u_i}{D_n}.
+\]
+
+每个长度分别求最大值。最高项可以在终日，求和不含终日。使用未取整的费用 \(S_n\)。令 \(s=2b\)，定义两批起点
+
+\[
+ \begin{aligned}
+ X_b(t)&amp;=\{0\le x&lt;2^b:D_s\le8,\ S_s\ge ts\},\\
+ Y_b&amp;=\{x\in X_b(c):D_{2s}\le8,\ S_{2s}\ge2cs\}.
+ \end{aligned}
+\]
+
+这些都是整数集合，\(t\) 是实阈值。\(Y_b\) 的第二个条件看全部 \(4b\) 日，不能把后 \(2b\) 日独立抽样，也不能直接用前后费用分别归一后的和代替。
+
+两次检验。 设有正整数本原快捷周期序列，奇步数 \(K\to\infty\)，总日数 \(A\)，最小点 \(m\le K^{2+o(1)}\)，最大点 \(M\ge2^{K/10-o(K)}\)，令
+
+\[
+ b=\lceil\lg(4m)\rceil,\quad
+ \mu=m(A-\alpha K)/K.
+\]
+
+若对某个固定 \(\eta&gt;0\) 有 \(|Y_b|\le2^{(1/2-\eta)b+o(b)}\)，则
+
+\[
+ \limsup\mu\le\frac{c\alpha(1-h)}{4\ln2}
+                 =0.19952428681554\ldots&lt;0.2.                 \tag{1}
+\]
+
+直接假设 \(|Y_b|=o(K)\) 也够。若用外部输入 CP2（每个固定 ε&gt;0 有 ‖q lg3‖ ≫_ε q^{-1-ε}），可以撤去 \(m\) 的上端假设。下文的条件尚待证明。
+
+现成的入口。 所引分散四窗估计 把相同的证明用于 \(c\le t\le0.471\)，给
+
+\[
+ \lg |X_b(t)|\le a(t)b+o(b),\qquad
+ a(t)=\frac43\left(\frac{3721}{3400}-1.53t\right).               \tag{2}
+\]
+
+这里不收取 \(1/512\) 的舍入损失。取 \(t=c\)，得 \(a(c)=0.60037568627\ldots\)。所以以下条件已经充分，分母为零时比值定义为 0。
+
+\[
+       \boxed{\quad
+       \frac{|Y_b|}{|X_b(c)|}\le2^{-0.101b+o(b)} .
+       \quad}                                                     \tag{3}
+\]
+
+式 (3) 要求对一批已经很稀少、通过第一段的真实整数取条件概率。旧的全零概率在形式字上取，两个指数的分母、总体和提问内容都不同。不能把 0.101 和 0.43 当成同一种估计再作大小比较。
+
+2 任意一组前缀检验，例外只付一天
+
+令 \(\mathcal T_b\) 为 \([1,L]\) 中任意一组非空整数长度，\(L=\max\mathcal T_b\le Cb\)，\(C\) 固定。考虑正整数 \(x&lt;m/c\) 附近可被圈访问的起点。以下集合定义不需要输入 \(m\)。先取 \(0&lt;x&lt;2^b\)，且
+
+\[
+ x&lt;2^{b-2}/c,\quad \min_{0\le u\le L}y_u&gt;2^{b-3},\quad
+ 3\nmid x,\quad y_0,\ldots,y_L\text{ 互异},\quad D_L\le2^{5/4}.
+\]
+
+置 \(m&#x27;(x)=\min(2^{b-2},y_0,\ldots,y_L)\)。再对所有 \(n\in\mathcal T_b\) 同时要求
+
+\[
+             S_n\ge cn,\qquad m&#x27;(x)\sum_{i&lt;n}1/y_i&gt;cn .
+\]
+记所得集合为 \(P_b\)。当 \(\mathcal T_b=\{s,2s\}\) 时，\(P_b\subseteq Y_b\)。只计这些更具体的例外已经够用。
+
+计费不等式。 在 §1 的周期条件下，
+\[
+     4(\ln2)\mu\le c\alpha(1-h)+(1-c)\frac{|P_b|}{K}+o(1).
+                                                                    \tag{4}
+\]
+
+第一步，换成全部快捷日。 最小值 \(m\to\infty\)，否则有界的最小点只会产生有限个本原圈。闭合乘积给 \(A=\alpha K+O(K/m)\)。在整圈上置 \(v_i=m/x_i\)。偶步使 \(v_{i+1}-v_i=v_i\)，奇步使差为 \(-v_i/3+O(1/m)\)。相加后奇输入和为全部日和的 \(3/4\) 加 \(O(K/m)\)。把闭合乘积的对数展开一次，得到
+\[
+                  4(\ln2)\mu=K^{-1}\sum_{i&lt;A}v_i+o(1).          \tag{5}
+\]
+这一步在整圈只做一次，即使后来每个窗选得很短也没有逐窗的端点费用。
+
+第二步，扣掉整段高日。 取 \(B=K^{4+2C\gamma}\)。从峰前最后一次超过它到峰后首次回到它以下，取严格在 \(B\) 之上的那段。跨界的端点相对 \(B\) 都在常数因子内。上坡每个奇步把 \(x+1\) 至多乘 \(3/2\)，故其中奇输入至少 \(hK-o(K)\)。整段首尾之比有界，对数乘积的非齐次修正为 \(O(K/B)\)，所以这段长度至少 \(\alpha hK-o(K)\) 个快捷日。其 \(v_i\) 之和为 \(o(K)\)。从 \(x&lt;m/c\) 开始，长至 \(Cb\) 的任一窗最高不超过 \((m/c+1)(3/2)^{Cb}=K^{2+2C\gamma+o(1)}\) 的上界量级，碰不到所扣高日。
+
+第三步，自适应选停下的一日。 在其余一段上从左往右走。若 \(x\ge m/c\)，只走一日，付 \(v\le c\)。若不足 \(L\) 日则作为尾部付 \(o(K)\)。否则以当前 \(x&lt;m/c\) 为起点。对 \(i\le L\) 有
+\[
+ y_i=x2^{R_i}\prod_{\substack{0\le j&lt;i\\ y_j\ {\rm 奇}}}
+                         (1+1/(3y_j))=x2^{R_i}(1+O(L/m)).
+\]
+因此 \(D_L\le c^{-1}(1+O(L/m))&lt;2^{5/4}\)，因 \(c^4&gt;1/32\)。\(m\le m&#x27;\)，\(x\) 和 \(y_i\) 的大小条件亦由 \(2^{b-3}&lt;m\le2^{b-2}\) 得到。每圈有奇步，过一次奇步以后模 3 不为零，且本原性保证全程互异。对于每个考察长度 \(n\)，在取得 \(D_n\) 处代入 \(y_i\ge m\)，便有
+\[
+             \sum_{i&lt;n}m/y_i\le S_n+O(nL/m).
+\]
+
+若某个前缀未通过，选这样一个 \(n\) 走到前缀末，付至多 \(cn+O(nL/m)\)。若所有前缀通过，只付这一个起点的 1 日，至多比正常费用多 \(1-c\)。本原性使此类起点至多出现 \(|P_b|\) 次。所有误差加起来为 \(o(K)\)，得 (4)。特别地，取 \(\mathcal T_b=\{s,2s\}\) 即证 (1)。证明不要求在一条轨道上重复抽样独立，也不要求用相同的 \(n\) 划完整圈。
+
+3 反向推论，必须有许多起点通过每一个长前缀
+
+式 (4) 的反向信息比“至少存在一个异常起点”强得多。若同一列有峰的圈满足 \(\liminf\mu\ge0.2\)，则任取上述长度集合，
+
+\[
+ \liminf |P_b|/K\ \ge\
+ \frac{4(\ln 2)/5-c\alpha(1-h)}{1-c}
+      =0.00227799138211\ldots .                                  \tag{6}
+\]
+
+还可把允许的前缀延至与圈长同阶。在同一假设下，对每个充分大的圈，有至少 \(0.001K\) 个不同起点，同时满足第 2 节所有限制，其中
+\[
+                L=\lfloor 0.001K\rfloor,\qquad
+                \mathcal T_b=\{1,\ldots,L\}.
+\]
+这一步不是把 (4) 的固定 \(C\) 直接放大。
+
+证明。 仍用 (5)，只扣 \(K^7\) 以上含最高点的那一整段。余下的线性序列长 \(N\le\alpha(1-h)K+o(K)\)。取 \(c&#x27;=0.4211\)，令
+\[
+ F_0=0,\qquad F_t=\sum_{i&lt;t}(v_i-c&#x27;),\qquad
+ U_t=\min_{t\le j\le N}F_j .
+\]
+凡 \(U_{t+1}&gt;U_t\) 就有 \(F_t=U_t\)，从日 \(t\) 到余段末尾的每一个非空前缀，\(v\) 平均值都严格大于 \(c&#x27;\)。且 \(U_{t+1}-U_t\le1-c&#x27;\)。因为 \(U_N-U_0\ge F_N\)，这样的日数至少
+\[
+ \left(\frac{4(\ln2)/5-c&#x27;\alpha(1-h)}{1-c&#x27;}-o(1)\right)K
+      =(0.00205140071357\ldots-o(1))K .
+\]
+舍去最后 \(\lfloor0.001K\rfloor\) 日，仍超过 \(0.001K\) 日。由所引首降及短回返记录的高度下界，有峰且 \(\liminf\mu\ge0.2\) 时 \(m\ge K^{1.671324-o(1)}\)，故 \(K/m=o(1)\)。上述前缀上的乘积误差一致为 \(O(K/m)\)。在 \(c&#x27;-c=0.0001\) 的固定余量内，对所有这些长度均有 \(S_n\ge cn\)。每个被选起点还满足 \(x&lt;m/c&#x27;\)，其余大小、单位、互异和 \(m&#x27;\) 条件与第 2 节一样成立。
+
+若仍有平方高度上端，对任意固定 \(0&lt;\theta&lt;1/2\)，上述结论特别覆盖 1 到 \(\lfloor2^{\theta b}\rfloor\) 的每一个长度。因此只要在所有 \(b\) 上证明通过这些前缀的不同整数起点至多 \(2^{(1/2-\eta)b+o(b)}\)，就能排除这种 \(\liminf\mu\ge0.2\) 的带峰序列。这项更长的必要条件与 (1) 的两长度充分条件要分别使用。
+
+4 优先检验哪些首段
+
+把 \(X_b(c)\) 的首段平均分档。按实际首段落入该档的整数等概率取样，每档只需验表中最后一列的条件指数。档为空就略过。
+
+| \(S_s/s\) 的范围 | 首段人数对数除 \(b\) 的上极限至多 | 续留比例的充分上界，指数另加 \(o(b)\) |
+|---|---:|---:|
+| \([0.421,0.431)\) | 0.600375687 | \(2^{-0.101b}\) |
+| \([0.431,0.441)\) | 0.579975687 | \(2^{-0.081b}\) |
+| \([0.441,0.451)\) | 0.559575687 | \(2^{-0.061b}\) |
+| \([0.451,0.461)\) | 0.539175687 | \(2^{-0.041b}\) |
+| \([0.461,0.471)\) | 0.518775687 | \(2^{-0.021b}\) |
+| \([0.471,1]\) | 0.498375687 | 无须再问 |
+
+各行用 (2) 与档内条件比例相乘，再将各档人数相加。最后一档已能无条件从待查部分去掉。 若不希望碰到极小分母，可直接检验各档续留人数。常数可由 2、3 的对数的 atanh 级数夹逼。</p>
+<h2>Limitations</h2><p class="plain">估计的是若有此类圈必须满足的条件。未证两长度续留比例的渐近上界，亦未证每圈均满足峰值、修正量或回返要求。不给周期有限性。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · arithmetic observations</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/3d1fee126e61018c2f1a2c60283cf1fec7c4ab60/docs/research/arithmetic-observations/collatz-first-drop-correction-and-short-returns/record.json" class="">https://github.com/Esythium/math/blob/3d1fee126e61018c2f1a2c60283cf1fec7c4ab60/docs/research/arithmetic-observations/collatz-first-drop-correction-and-short-returns/record.json ↗</a><a href="https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json" class="">https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T19:37:07Z">2026-12-29T19:37:07Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3cffc3d3b2203e0c70a71d4909eb52634f061e27b5104c29be20e584fc918392</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

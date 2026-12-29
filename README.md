@@ -70,6 +70,8 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [真整数两段高调和权的相位分离与条件碰撞检验](https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-separation-and-conditional-collisions/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
+- [带峰周期的同起点延长检验与线性多个长前缀见证](https://esythium.github.io/math/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [Global optima for three complete menus of daily Collatz queries](https://esythium.github.io/math/research/arithmetic-observations/collatz-minimum-daily-queries-three-complete-menus/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [Date concentration for first Collatz arrivals selected at a bounded odd&#45;step proportion](https://esythium.github.io/math/research/collatz/first-hit-slope-date-energy/) · Research draft · Current · v1 · Collatz &#183; effective number &#183; first hitting &#183; inverse tree &#183; odd steps &#183; selection
 - [Uniform local limits and the effective number of first&#45;hit dates in natural Collatz basins](https://esythium.github.io/math/research/collatz/first-hit-natural-date-energy/) · Research draft · Current · v1 · Collatz &#183; collision probability &#183; effective number &#183; first hitting &#183; inverse tree &#183; local limit &#183; singular measure
@@ -80,8 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [A short&#45;suffix test ruling out reduced geometric Syracuse energy witnesses through length 2182](https://esythium.github.io/math/research/collatz/short-suffix-exclusion-for-geometric-fourth-moments/) · Research draft · Current · v1 · Collatz &#183; Syracuse &#183; additive energy &#183; finite certificate &#183; fourth moment
 - [Rotated single tags for rational Collatz cycles&#58; four denominator ranges and a window rank criterion](https://esythium.github.io/math/research/collatz/rotated-tags-window-rank-and-denominator-sweeps/) · Research draft · Current · v2 · Collatz &#183; Hadamard inequality &#183; cyclic words &#183; finite certificate &#183; rational cycles
 - [Nonmultiple Fourier peaks forced by exponentially high Collatz cycles and two controls for a resonance test](https://esythium.github.io/math/research/collatz/nonmultiple-resonance-and-clock-controls/) · Research draft · Current · v2 · Collatz &#183; Fourier resonance &#183; cycles &#183; mechanical words &#183; rational cycles
-- [Exact integer energy tests and a cubic growth dichotomy for the geometric Syracuse law at 81&#47;128](https://esythium.github.io/math/research/collatz/integer-energy-test-for-geometric-fourth-moments/) · Research draft · Current · v2 · Collatz &#183; Syracuse &#183; additive energy &#183; fourth moment &#183; geometric distribution &#183; integer certificate
-- [A square&#45;root endpoint gap question for coprime integer Collatz arcs with an exponential peak](https://esythium.github.io/math/research/collatz/coprime-square-scale-near-return-gap/) · Research note · Current · v1 · Collatz &#183; near returns &#183; open question &#183; square&#45;scale valleys
 
 <!-- research:end -->
 
