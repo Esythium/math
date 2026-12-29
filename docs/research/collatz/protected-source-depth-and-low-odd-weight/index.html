@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固定深度保护率与受保护真源的三进读数 · Esythium</title>
+<meta name="description" content="Current 对不被 3 整除的目标 y、任意正整数 M≤y 和深度 n，令 D=ceil(log_{3/2}((y+1)/M))，则 N_n^M(y)≍F_n^M(y)≍(4/3)^n，且 0≤F_n−F_n^M≤N_n−N_n^M≪(4/3)^{n−D}，当 n&lt;D 时损失为零。另证明源高度截断可使保护率由趋一转为趋零，并给出同…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/protected-source-depth-and-low-odd-weight/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>固定深度保护率与受保护真源的三进读数</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T21:06:56Z">2026-12-29T21:06:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对不被 3 整除的目标 y、任意正整数 M≤y 和深度 n，令 D=ceil(log_{3/2}((y+1)/M))，则 N_n^M(y)≍F_n^M(y)≍(4/3)^n，且 0≤F_n−F_n^M≤N_n−N_n^M≪(4/3)^{n−D}，当 n&lt;D 时损失为零。另证明源高度截断可使保护率由趋一转为趋零，并给出同步截断、指定三进低位实现与不连续相位下的对应计数结果。</p>
+<h2>Assumptions</h2><p class="plain">快捷映射、首达时间、保护门槛与计数均按正文定义。定深主结论要求 3∤y 且 1≤M≤y，且对所有 n,y,M 一致。后续结论分别依赖各节给出的源高、目标、门槛、比例、位长和逆路概率条件，Haar 模型的零测集不得直接视为正整数例外。</p>
+<h2>Basis and argument</h2><p class="plain"># 01　定深保护率、首达和低奇重选层
+
+## 1　三个计数
+
+用快捷映射 $T$，奇输入走 $(3x+1)/2$，偶输入走 $x/2$。取正整数 $1\le M\le y$，定义
+$$
+ \begin{aligned}
+ N_n(y)&amp;=\#\{x&gt;0:T^n x=y\},\\
+ N_n^M(y)&amp;=\#\{x&gt;0:T^n x=y,\ T^i x\ge M\ (0\le i\le n)\},\\
+ F_n^M(y)&amp;=\#\{x&gt;0: \tau_y(x)=n,\ T^i x\ge M\ (0\le i\le n)\},
+ \end{aligned}
+$$
+其中 $\tau_y$ 为首达日期，允许第 0 天，未到为无穷。$F_n=F_n^1$。这些定义没有源上限，$x\le2^ny$ 自动成立。以下**定深定理**只要求 $y$ 不被 3 整除。令
+$$
+       a=3/2,\quad L=4/3,\quad
+       D=\lceil\log_a((y+1)/M)\rceil .
+$$
+则同时对所有 $n,y,M$ 有
+$$
+ \boxed{\quad N_n^M(y)\asymp F_n^M(y)\asymp L^n,\qquad
+     0\le F_n-F_n^M\le N_n-N_n^M\ll L^{n-D}.\quad} \tag{1}
+$$
+若 $n&lt;D$，损失严格为零。随 $M/y\to0$，相对损失至多为常数乘 $(M/y)^{\ln L/\ln a}$，指数不能提高。对 $M=y$ 也仍有统一正比例下界。
+
+第一项输入为 B01 原证明及入口 的 $N_n(y)\asymp L^n$。第二项为全树极限 (52) 的 $L^{-n}N_n(y)\to H(y)$，在全部正整数上一致，单位处上下有正界，非单位为零。只证损失上界和 $N_n^M$ 的下界，不需要第二项。
+
+## 2　首次逆向越界只有少量可能点
+
+从 $v_0=y$ 逆走，每步为 $v_i=2v_{i-1}$ 或在整除时 $v_i=(2v_{i-1}-1)/3$。令 $E_t$ 为首次在第 $t$ 逆步落入 $[1,M)$ 的全部 $v_t$。固定 $t$ 后末点唯一决定全路，允许中间重复。$M=1$ 时集合为空，以下设 $M\ge2$。
+
+对 $w_i=v_i+1$，逆奇支为 $w_i=(2/3)w_{i-1}$，逆偶支为 $w_i=2w_{i-1}-1\ge(3/2)w_{i-1}$。后者相对 $2/3$ 至少多乘 $(3/2)^2$。若用了 $e$ 次逆偶支，则
+$$
+                M\ge w_t\ge a^{2e-t}(y+1),
+              \qquad t\ge D+2e . \tag{2}
+$$
+记 $c_i=2/3$ 或 $2$ 为该步的线性系数。展开得到
+$$
+     w_t=2^e(2/3)^{t-e}(y+1)
+                    -\sum_{i: \,c_i=2}\prod_{j=i+1}^t c_j.
+$$
+对每个求和中的 $i$，第 $i$ 步不可能是越界步，$w_i&gt;M\ge w_t$。乘积中的实际倍率 $w_j/w_{j-1}$ 与 $c_j$ 在奇支相等，在偶支则相差因子 $1+1/w_j\le6/5$，因为该步从至少 2 加倍。故每个乘积至多 $(6/5)^e$。同一 $t,e$ 的全部 $w_t$ 落在长度 $e(6/5)^e$ 的同一区间内。这给
+$$
+           \#E_{D+r}\le
+             \sum_{0\le e\le r/2}\big(1+e(6/5)^e\big)
+             \ll(1+r)^2 (6/5)^{r/2}. \tag{3}
+$$
+重要的是右边只含超出最早可能越界日的天数 $r$。若在 $v_i$ 而非 $v_i+1$ 坐标中逐个收费，会额外数入可能很长的全奇起段。较早保护逆树稿的 (3) 已给只用最早可能日期的保障期。
+
+## 3　接上任意长度的后半棵树
+
+按首次逆越界作不交分解，有
+$$
+          N_n-N_n^M=\sum_{D\le t\le n}\sum_{x\in E_t}N_{n-t}(x). \tag{4}
+$$
+因为固定 $n$ 日的每个源只有一条正路，同一正整数即使在别的日期再次出现也不会引起重计。非单位 $x$ 有 $N_j(x)=1$。由 B01 的上界和 $\sqrt{6/5}&lt;L$，将 (3) 代入 (4) 得 (1) 的损失界。选择固定足够大的 $b_0$，自 $y$ 先逆向连续加倍 $b_0$ 次，所得 $2^{b_0}y$ 仍为单位，且 (4) 估计的损失小于 B01 下界的一半。故 $n\ge b_0$ 时 $N_n^M\gg L^{n-b_0}$，小 $n$ 直接取全偶的逆字。
+
+为取首达，先用一致收敛及 (3) 的统一尾得
+$$
+   L^{-n}N_n^M(y)=H_M(y)+o(1),\qquad
+   H_M(y)=H(y)-\sum_{t\ge D} L^{-t}\sum_{x\in E_t}H(x),
+   \qquad H_M(y)\asymp1. \tag{5}
+$$
+误差同时对 $M,y$ 一致。这里可先截断 $t\le T$，因为 (3) 的右边也不超过 $C(1+t)^2(6/5)^{t/2}$。记 $l$ 为 $y$ 在保护区内的最短正返回时间，不存在记 $\infty$。若 $y$ 在某圈但圈曾跌破门槛，也取 $\infty$。则
+$$
+ F_n^M=N_n^M-\mathbf1_{l\le n}N_{n-l}^M,\qquad
+ L^{-n}F_n^M=(1-L^{-l})H_M(y)+o(1). \tag{6}
+$$
+前一式删去最后一个整周，对 $l&gt;n/2$ 用 $O(L^{-n/2})$，其余用 (5)。有限 $l\ge1$ 时 $1-L^{-l}\ge1/4$。小 $n$ 有 $2^ny$ 在第 $n$ 天首达，故 (1) 成立。
+
+**锐度。** 取 $M=2^d,\ y=3^d-1,\ n=d$，则 $D=d$。源 $2^d-1$ 连续 $d$ 个奇输入后首次到 $y$，起始即不受保护。这一枚便给至少 $c L^{-d}$ 的相对损失。整层无权、但允许任选每个源的删留时，设每项权在 $[0,1]$ 且总权占原层的 $\eta$ 以上，最坏相对损失至多 $C L^{-D}/\eta$。在多层先按日期赋任意非负倍数再选点也成立，只需有限非零的总基准质量。这个推论的分母是放入源高度过滤**之前**的质量。
+
+## 4　低奇重、真实源高和日期同时截断
+
+以下调用项目的纸面输入，强于只用 B01 主定理。记 $K_n$ 为前 $n$ 个快捷输入的奇数数目。令 $P^M$ 为满足
+$$
+    x\le X,\quad \tau_y(x)=n\le K,\quad K_n(x)\le\beta n,
+                 \quad T^ix\ge M\ (0\le i\le n)
+$$
+的正整数源数。$P=P^1$，$X\ge y$，$K\ge0$ 可为无穷。取 $\beta$ 在 $(0,p_*)$ 的固定紧子区间，$p_*=0.2615395\ldots$ 为 $\mathcal H(p_*)=2p_*\ln3$ 的正根。设
+$$
+ \chi_p=\ln2-p\ln3,\qquad N=\min(K,\ln(X/y)/\chi_\beta),
+ \qquad
+ p=\min\{\beta,\max(1/4,(\ln2-\ln(X/y)/N)/\ln3)\}
+$$
+且 $N=0$ 时用 $p=\beta$。则
+$$
+       \boxed{\quad P^M\asymp P,\qquad
+              0\le 1-P^M/P\ll (3p)^D .\quad} \tag{7}
+$$
+特别在 $K\ge\ln(X/y)/\chi_\beta$ 时，令 $h_p=\mathcal H(p)-p\ln3$，有
+$$
+          P^M \asymp (X/y)^{h_\beta/\chi_\beta}
+                            /\sqrt{1+\ln(X/y)} .
+$$
+对保护后每一天的源再赋 $[0,1]$ 权，若保留保护样本的 $\eta&gt;0$ 比例，记各日剩余为 $c_n$，则 $(\sum c_n)^2/\sum c_n^2\ll1+\ln(1/\eta)$。最后两式由 (7) 及 B01 §16 的 (62)–(66) 直接得到。
+
+### 逐格损失
+
+在固定 $n,k$ 下令每条逆路的权为 $(3p)^k(1-p)^{n-k}$。以下 $p$ 可取上述范围覆盖的任一紧子区间。由 B01 §07 (24) 及 §16 第 2 节，给定任何正整数末点，所有奇重的总权 $\ll1$，指定一个奇重的总权 $\ll1/\sqrt{n+1}$。在单位末点且 $|k-pn|\le B\sqrt n$ 时，充分大 $n$ 有相应下界。
+
+将 (4) 中每个越界前缀赋同样乘法权。按 (2)–(3)，第 $D+r$ 日的越界总权至多
+$$
+    C(3p)^D(1+r)^2\theta^r,\qquad
+ \theta=\sup_p\max\{3p,\sqrt{(6/5)\,3p(1-p)}\}&lt;1 .
+$$
+因为 $r$ 步中的偶数次分支至多 $r/2$。于是全奇重计越界总权 $\ll(3p)^D$。只取 $k\le\beta n$ 时，可能越界的 $t$ 满足 $t/2\le t-e\le k$，故余下长度至少 $(1-2\beta)n$。由指定奇重上界得单格越界权 $\ll(3p)^D/\sqrt{n+1}$。真首达是其中的子集。
+
+真首达受保护的中心下界也成立。先取固定长 $b_0$ 的逆向倍增，把末点移至 $2^{b_0}y$。在剩余长度、同一奇重下，仍在稍宽一点的中心窗。选择 $b_0$ 使越界权的单格上界小于下界的一半，先得到允许重访的受保护中心下界。为消除重访，回到 $y$ 的受保护整层，按最短受保护返回时间 $l$ 分开估计，记一周奇重为 $j$。
+
+- 若 $l$ 很大，按 (6) 减掉的整周在单格下至多 $C\max(3p,1-p)^l\sqrt{l+1}/\sqrt{n+1}$。与已得的一致受保护中心下界相比可略。
+- 对有界 $l$，归一化中心主项统一存在。记 $b_{n,p}(k)$ 为二项点质量，将 (4) 的带权单格计数除以 $b_{n,p}(k)$。每个固定 $t,e$ 的余项由 §07 (25) 趋向 $H_p(x)$，因 $b_{n-t,p}(k-t+e)/b_{n,p}(k)\to1$ 在中心窗一致，且 $H_p$ 在参数上等度连续。后者也由 (24) 对有限层先截尾、再用有限多项式直接得出。非单位余项在中心最终为零。越界尾由前述几何界一致控制，故主项为与 $k$ 无关的正数 $H_{p,M}(y)$，有共同的正下界。(6) 减去的比例趋于 $(3p)^j(1-p)^{l-j}\le\max(3p,1-p)&lt;1$。此处的 $l$ 始终按受保护返回取值，若无受保护返回则不必减。
+
+这样得到受保护真首达中心下界。将这一界代替 §16 第 3 节的中心下界，所用格点因 $x\le y2^n3^{-k}$ 自动满足源高。该节只取 $n=\lfloor N\rfloor-4$ 及中心窗中的 $k$，所以给 $P^M\gg P$。有界 $N$ 用 $x=y$，$P$ 有界。
+
+### 把单格损失相加
+
+以下设 $N&gt;0$。若 $K=0$，只有 $x=y$。若 $X=y$，W96 的实修正界给 $n(1-\beta\lg3)\le56$，故 $n$ 有界。此时 $D&gt;n$ 的各日无损失，有损失则 $D$ 有界，(7) 的损失式也成立。
+
+写 $q=1-p$，$g=\ln(q/(3p))$，$\nu=\chi_p/\ln3$，$a_0=(\beta-p)N$，$d_0=\ln(X/y)/\ln3-\nu N$。二者非负，$g_+a_0=g_-d_0=0$，这里 $g_\pm=\max(\pm g,0)$。令
+$$
+   W=1+\min(\sqrt N,d_0,1/g_+)+\min(\sqrt N,a_0,1/g_-),
+$$
+$1/0$ 取无穷，则 §16 (66) 给 $P\asymp e^{h_pN}W/\sqrt{1+N}$。真首达前状态互异，W96 (5) 给 $x\ge2^{-56}y2^n3^{-k}$。因此 $j=pn-k$ 必须满足
+$$
+     -(\beta-p)n\le j\le d_0+\nu(N-n)+56/\lg3 .
+$$
+撤去权重的乘数为 $\exp(h_p n-g j)$。当 $n\le N$，$r=N-n$，负 $j$ 用格数、几何和、或全部越界权三者较小，至多贡献
+$$
+    C(3p)^D\frac{e^{h_p n}}{\sqrt{n+1}}
+      \left(1+\min\{\sqrt N,a_0,1/g_-\}\right).
+$$
+对非负 $j$ 同法，把 $a_0,g_-$ 换为 $d_0+\nu r+56/\lg3,g_+$，再乘 $O(e^{g_-\nu r})$。由 $h_p-g_-\nu$ 在所取区间上有正下界，求和至多 $C(3p)^D P$。若 $n&gt;N$，则 $p=\beta,\ a_0=d_0=0$，可出现的 $n-N,j$ 皆有界，同样成立。这证明 (7)。这里用了全参数的旧纸稿，并没有把 B01 的 $1/4$ 处形式化推论直接外推到其他比例。
+
+# 02　把日期换成源高度，保护率可以从趋一变为趋零
+
+## 1　同一目标的全部门槛
+
+在正整数上用 $T(2x)=x,\ T(2x+1)=3x+2$。写 $\tau_y(x)=\inf\{n\ge0:T^nx=y\}$，未命中为无穷。记
+$$
+     A_M(y;X)=\#\{1\le x\le X: \tau_y(x)&lt;\infty,\
+                        T^i x\ge M\ (0\le i\le\tau_y(x))\}.
+$$
+门槛 $M$ 是整数，始终有 $1\le M\le y$。称 $y$ 非周期，是指 $T^t y\ne y$ 对每个 $t\ge1$ 成立，容许以后进入别的周期。
+
+**移动目标定理。** 记 $\alpha=\lg3$，$\lg=\log_2$，$\rho=H_2(1/\alpha)=0.9499555\ldots$。固定实数 $\nu&gt;\rho/(1-\rho)$，例如 20。令
+$$
+  V=3^{\nu k},\qquad V\le u\le 2V,\quad6\mid u,\qquad
+  b=2^k u-1,\quad y=3^k u-1,\quad a=3/2 .
+$$
+在上述整数 $u$ 中等权取样。给定 $\epsilon&gt;0$，对充分大 $k$，至少 $1-\epsilon$ 比例的 $u$ 给出非周期 $y$，而且**同时对所有 $X\ge y$ 和所有 $M$** 有
+$$
+    \boxed{\qquad A_M(y;X)\asymp_{\nu,\epsilon}
+                        \frac X{\max(M,b)} .\qquad} \tag{8}
+$$
+只取奇起点时也成立。常数不要求有效。用以下显式小窗口给下界已经足够。令
+$$
+  L=\min\{k,\lfloor\log_a((y+1)/(M+1))\rfloor\},\quad
+  z_*=a^{-L}(y+1)-1,\quad D=\lg(X/z_*),\quad d=2-\alpha .
+$$
+窗口取 $|\tau_y-L-2D/d|\le C\sqrt{1+D}$。$z_*$ 是从 $b$ 到 $y$ 的连续奇输入链上第一枚不低于门槛的点。由
+$$
+      \max(M,b)\le z_* \le 2\max(M,b)
+$$
+可直接换算 (8)。
+
+取 $M=\lceil b\,a^{\sigma k}\rceil$，固定 $0&lt;\sigma&lt;1$。则
+$$
+   \frac{A_M(y;X)}{A_1(y;X)}
+       \asymp_{\nu,\epsilon} a^{-\sigma k},\qquad
+   \inf_{n\ge0}\frac{F_n^M(y)}{F_n(y)}
+       \ge 1-C(3/4)^{(1-\sigma)k}. \tag{9}
+$$
+右式是定深定理 (1)。没有先固定 $y$ 让 $X$ 趋于无穷。即使每个日期所删都只占极少数，被删者也能占到所有给定源高以下的访客的几乎全部。两种比例之差来自各日期内的源高截断。
+
+## 2　已有输入和可直接核对的部分
+
+用奇加速映射 $U(x)=(3x+1)/2^{v_2(3x+1)}$。从正奇单位 $y$ 逆行 $j$ 个奇步，合法间距字 $w=(s_1,\ldots,s_j)$ 对应
+$$
+ x_0=y,\quad x_i=(2^{s_i}x_{i-1}-1)/3,\quad
+ S_i=\sum_{l=1}^i s_l,\quad
+ \omega_i=3^i2^{-S_i},\quad R_i=\tfrac13\sum_{l=1}^i\omega_l,\quad
+ x_i=(y-R_i)/\omega_i .
+$$
+各 $x_i$ 要求正奇整数，$s_i\ge1$。单位表示不被 3 整除。末态可非单位。取充分小的固定 $\lambda&gt;0$ 使 $\kappa=\alpha+\lambda&lt;2$ 无理。称 $j$ 是记录，若 $S_j-\kappa j$ 严格小于所有此前的值，含 $i=0$。空字也是记录。于是长 $j$ 的记录字每个长 $r&gt;0$ 后缀的总钟严格小于 $\kappa r$。把任一到达 $y$ 的路径倒读，在全段 $S_i-\kappa i$ 唯一最低的 $j$ 处分开，余段每个前缀满足 $S&#x27;_l\ge\kappa l$，称为过筛续行。
+
+只用下列原有输入，均为普通数学证明。
+
+1. W96 §2 (5)给互异正奇路上 $\sum\lg(1+1/(3x_i))&lt;56$，故 $2^{-56}y\le y-R_j\le y$。非周期 $y$ 的任何访客抵达前都互异。
+2. W653 §3 (4)。给定 $\eta&gt;0$，可取充分小的固定 $\delta&gt;0$ 和依之足够小的 $\lambda$。令 $Y=2\cdot 3^k V$，$m=\lfloor(1-2\delta)\log_3Y\rfloor$。对任意 $s&gt;0$，除 $O_\eta((1+s^{-1})Y^{\rho+\eta})$ 个不超过 $Y$ 的正奇目标外，所有长 $j\ge m$ 的记录字权 $\omega_j$ **总和**至多 $s$。包括所有正周期点在内的允许例外可由该稿 (1) 一并删除。这个输入在所有长度求和，不能用有限深度证据代替。
+3. sr_42 的 (2)、(3)，以及W659 §1 (2)。记 $G_z(X)$ 为从正奇 $z$ 倒读过筛续行，源不超过 $X$ 的字数，包括可用的空字。若 $z$ 非周期，$G_z(X)\ll X/z$，对单位 $z$ 且 $X\ge z$ 还有 $G_z(X)\gg X/z$。此处上界可以按 W659 的证明将其中的 $d/2$ 换成这个固定 $\lambda$，因为所用的 sr_42 (3) 正是任意固定斜率版本。下界也见 W655 (3)。
+
+为写清第三项，若续行有 $h$ 个奇步、总钟 $s$，记过筛权和 $Q_{z,h}(s)$，每字权 $3^h2^{-s}$。对 $D_z=\lg(X/z)$，使 $s-\alpha h\le D_z$ 可保证源不超过 $X$，反过来只须放宽至 $D_z+56$。权转人数乘 $2^{s-\alpha h}$。由 sr_42 (3)，$Q_{z,h}$ 是几何和分布 $\pi_{h-r}$ 与相邻差 $\Delta_{z,r}$ 的卷积和，且
+$$
+   \sup_z\sum_{r,t}(1+r+t)^A|\Delta_{z,r}(t)|&lt;\infty \tag{10}
+$$
+对每个固定 $A$ 成立。这里 $r=0$ 项为零钟单位点质量，$r\ge1$ 时先按 (3) 控 $t\le10r$。对 $t&gt;10r$，枚举所有组成得 $Q_{z,r}(t)\le3^r\binom{t-1}{r-1}2^{-t}$，相邻卷积也有同级界。用 $E(3/2)^{s_1}=3$ 取指数尾可吸收所有固定多项式。独立几何和减 $\alpha h$ 有正漂移 $d$，任一长度 1 区间的期望累计访问次数有共同上界，因首次进入后隔 $l$ 步回访须新增量不超过 1，概率 $\ll e^{-cl}$。卷积后仍有这个上界。把 $s-\alpha h\le D_z+56$ 从右到左分单位区间，按 $2^{s-\alpha h}$ 求和即得 $G_z(X)\ll X/z$。
+
+下界取 $|h-D_z/d|\le\sqrt{D_z}$ 和 $s=\lfloor D_z+\alpha h\rfloor$。由 sr_42 (2) 的 $r=0$ 版本，$Q_{z,h}(s)\gg1/\sqrt{D_z}$，每个 $h$ 的人数至少为常数乘 $X/(z\sqrt{D_z})$。$D_z$ 有界时空字足够。续行自 $z$ 逆读至第 $i$ 奇点至少为 $2^{\lambda i}(z-C_\lambda)$，因为 $R_i\le1/(3(2^\lambda-1))$。因此 $z$ 充分大时全部奇点都不低于 $z$，中间偶点也不会更低。取 $z=z_*$，再接 $L$ 个奇步到 $y$，便得到 (8) 的下界及第 1 节的日期窗口。$z_*$ 为单位，在 $L=k$ 时用 $6\mid u$。由于 $y$ 非周期，整条路必然首次命中。
+
+## 3　一般目标的直接上界
+
+每个长 $j$ 记录后只付 $CX/x_j\le C\,2^{56} X\omega_j/y$。按保护条件，所有 $\omega_i\le y/M$。固定 $j,S_j$，不同记录字的正整数 $x_j$ 互异，因正向路径唯一。于是
+$$
+ x_j\in \left[\frac y{\omega_j}\left(1-\frac j{3M}\right),
+                         \frac y{\omega_j}\right],
+ \qquad
+ \sum_{\text{固定 } j,S_j}\frac1{x_j}\ll (1+j)/M .
+$$
+第二式使用 $x_j\ge 2^{-56}y/\omega_j$ 和 $\omega_j\le y/M$，不要求括号为正。短记录 $j&lt;m$ 各有 $O(1+j)$ 种 $S_j$。用 W653 令 $s=1$，就有
+$$
+       A_M(y;X)\ll \frac X M(1+\ln Y)^3 \tag{11}
+$$
+对所有 $X&gt;0,\,1\le M\le y$ 同时成立，允许 $O_\eta(Y^{\rho+\eta})$ 个正奇 $y\le Y$ 例外。先算奇源，再对 $X/2^e$ 求和就得全部源，因为目标为奇数，初始减半段不破坏保护。即使只用 (11) 和前节的下界，已足以得 (9) 中的指数分离，代价是多项式 $k^3$。以下去掉它。
+
+## 4　前三进低位接到负号系统
+
+对特定 $y=3^k u-1$，每个合法字的头 $p\le k$ 个奇日有精确恒等式
+$$
+    x_i=2^{S_i}3^{k-i}u-t_i,\qquad
+    t_0=1,\quad t_i=(2^{s_i}t_{i-1}+1)/3
+                         \quad(1\le i\le p). \tag{12}
+$$
+因此这段的整性与 $u$ 无关。$t_i$ 是正奇整数，其正向用 $U_-(t)=(3t-1)/2^{v_2(3t-1)}$。最前面连续 $\ell$ 个 $s_i=1$ 都停在 $t_i=1$。一旦离开 1 就不再回来，因为 $U_-(1)=1$。对离开后的 $r=p-\ell$ 步，终点 $t=t_p$ 唯一确定回到 1 的首次长度 $r$ 和整字。若 $r=0$，用 $t=1$ 和空字。整段权为 $a^\ell\omega_-(t)$，其中
+$$
+        \omega_-(t)=3^r2^{-\sum_{\text{离开后}}s_i}
+                        \asymp 1/t . \tag{13}
+$$
+为证上界，沿首次到 1 的负号路有 $1=t\omega_-(t)\prod_v(1-1/(3v))$，乘积遍历 $r$ 个互异的奇输入。其倒数和有绝对上界。事实上对带符号快捷映射 $T_-(2x)=x,\ T_-(2x+1)=3x+1$ 的任一有限互异路径，记 $P_h$ 为小于 $2^h$ 的状态数。删除最后至多 $h$ 项，余者向前推 $h$ 次仍互异，若奇重 $j\le(h-1)/\alpha$ 则末点 $&lt;2^{h-1}$。其余奇偶字在此带每字至多一枚，因给定奇偶字起点模 $2^h$ 唯一。故 $P_h-P_{h-1}\ll h+2^{\rho h}$，求和得倒数和有界。填回 $U_-$ 的偶步时，若重复则下一奇点也重复，所以能用此估计。由 $-\ln(1-1/(3v))\ll1/v$ 得 (13)。
+
+对固定 $h\ge0$，定义 $\mathcal D_h$ 为首次按 $U_-$ 抵达 1 的 $t$，要求从 $t$ 正读至 1 的每个长 $i$ 奇前缀的累计钟
+$$
+                S_i^-(t)&lt;\kappa i+(\kappa-1)h . \tag{14}
+$$
+空字自动允许。我们有
+$$
+           \boxed{\sum_{t\in\mathcal D_h}\omega_-(t)
+                           \ll_\kappa 1+h .} \tag{15}
+$$
+只须数 $2^l\le t&lt;2^{l+1}$ 的一带。$l&lt;C(1+h)$ 的所有带用平凡调和和。其余固定 $\kappa&lt;\kappa&#x27;&lt;2$，取 $C$ 足够大。若首次到 1 需至少 $l$ 个快捷步，前 $l$ 个快捷位里奇输入数 $\ge l/\kappa&#x27;$。这是将覆盖第 $l$ 步的最后一个奇间距也算入，使用 (14) 得到。这样的字数 $\ll2^{lH_2(1/\kappa&#x27;)}$，每字在此带至多一个起点。若总长 $s&lt;l$，则 $t\le2^s$，因为 $T_-(v)\ge v/2$，故此情形不发生。于是其余各带的倒数和指数可和。证明也给
+$$
+  \sum_{t\in\mathcal D_h,\ t\ge2^R}\omega_-(t)
+                 \ll 2^{-cR}\qquad(R\ge C(1+h)). \tag{16}
+$$
+
+## 5　跨过前 $k$ 日以后仍能同时控制所有门槛
+
+对短记录长 $j&lt;m$，取 $p=\min(j,k)$，$h=j-p$，$\ell$ 如 (12) 后所定义。若记录受保护，则最前 $\ell$ 个连续逆奇步的终点 $a^{-\ell}(y+1)-1\ge M$，因此 $\ell\le L$。其后离开 1 的 $r=p-\ell$ 步只计一次。记录要求每个长 $i+h$ 后缀的钟 $&lt;\kappa(i+h)$，删掉最后 $h$ 个至少为 1 的间距，即得 (14)。$h&gt;0$ 时，最后 $h$ 个间距的总钟 $S&#x27;$ 还须 $&lt;\kappa h$。
+
+当 $j\le k$，固定 $\ell$ 后对所有 $r\le k-\ell$ 相加，按 (15) 这些记录的总权不超过 $C a^\ell$。这里用到了同一个整数 $t$ 的首达长度唯一，故没有多付 $k$。当 $j&gt;k$，置
+$$
+  Z(u)=\sum_{\substack{k&lt;j&lt;m\\ w\text{ 记录}}}
+                         a^{-\ell(w)}\omega_j(w).
+$$
+此处先不加保护。主张 $\mathbb E_u Z(u)\ll1$。给定 $k$ 日前字和长 $h&gt;0$ 的后字，后字合法要求 $x_k=2^{S_k}u-t_k$ 在模 $3^h$ 的指定一类中，故 $u$ 也仅在一类中。因 $3^h\le3^{m-k}\le V$ 对充分大 $k$ 成立，即便取 $6\mid u$，命中比例也至多 $C3^{-h}$。乘上后字权 $3^h2^{-S&#x27;}$，只剩常数倍 $2^{-S&#x27;}$。固定 $h$ 后，所有 $\ell$ 对应 $r=k-\ell$，此时 $t\in\mathcal D_h$ 仍不重复，所以
+$$
+   \mathbb E Z
+   \ll\sum_{h\ge1}(1+h)
+       \sum_{\substack{s&#x27;_i\ge1\\\ sum s&#x27;_i&lt;\kappa h}}
+                   2^{-\sum s&#x27;_i}
+   \ll\sum_{h\ge1}(1+h)e^{-c h}&lt;\infty . \tag{17}
+$$
+最后是均值 2 的独立几何间距之下尾，使用的是精确同余计数后的辅助和。没有把同一正整数的人为后字当作独立随机变量。
+
+选择 $\eta,\zeta&gt;0$ 使 $\rho+\eta+\zeta&lt;\nu/(1+\nu)$，在 W653 取 $s=Y^{-\zeta}$，共删去 $o(V)$ 组 $u$。另由 (17) 删去 $Z&gt;C/\epsilon$ 的少数组，调整常数使总删去比例小于 $\epsilon$。对剩余每个 $u$、**所有** $M$，受保护记录总权
+$$
+   \sum_{\rm 保护记录}\omega_j
+          \ll \sum_{0\le\ell\le L}a^\ell+a^L Z(u)+Y^{-\zeta}
+          \ll_\epsilon a^L .
+$$
+由第 2 节，所有奇源贡献至多 $CXa^L/y\asymp X/z_*$。再按初始偶步求几何和即得 (8)。所用例外集既不看门槛也不看源高。
+
+## 6　限制与可迁移的部分
+
+固定阈值后的保护质量若只与 $X/y$ 同阶，仍可满足一般单位目标的正密度下界。这里损失的是相对于**该目标所有前驱**的比例。公式 (8) 还指出损失起于何处。沿长上升链，把门槛升过 $b$ 后，主贡献跟着最早还能保留的那一个链点移动。这类目标在全部正整数中很稀，不能将本定理倒读成普通目标的典型律，更不能把这种上升链强加到每条假想逃逸尾上。
+
+# 03　把源高、目标和门槛放在同一极限里
+
+## 1　日期主项
+
+沿用 02 的取样、符号及纸稿输入。特别地
+$$
+ b=2^ku-1,\quad y=3^ku-1,\quad
+ z_*=(y+1)(2/3)^L-1,\quad D=\lg(X/z_*),\quad d=2-\alpha,\quad\alpha=\lg3 .
+$$
+$L$ 是由 $y$ 逆走向 $b$ 时不跌破 $M$ 的最多步数。$X\ge y$，取全部正整数源或仅正奇源。日期可用快捷计时 $\gamma=0$，也可用原始计时 $\gamma=1$，后者每次奇输入另计一天。目标为奇数，插入的 $3x+1$ 从不成为目标或更低状态，故两种规则统计的是同一批受保护访客。
+
+令 $b_N$ 为第 $N$ 天第一次到达 $y$ 且到达以前都不低于 $M$ 的源数，$P=\sum b_N$，$Q=\sum b_N^2$。写
+$$
+ A=\alpha+\gamma,\quad B=2^A,\quad
+ N_*=(1+\gamma)L+(2+\gamma)D/d,\quad
+ w_N=(N-N_*)/\sqrt D,\quad \phi_N=(N-\lg(X/y))/A ,
+$$
+$$
+ G_A(w)=\sqrt{\frac d{4\pi}}\exp\!\left(-\frac{d^3w^2}{4A^2}\right),
+ \qquad f_A(t)=\frac{2^{-A(\lceil t\rceil-t)}}{1-2^{-A}} .
+$$
+$f_A$ 在整数处用左极限。
+
+**移动日期定理。** 给定 $\epsilon&gt;0$，在 02 的取样中，可取至少 $1-\epsilon$ 比例的 $u$，使 (8) 以及以下结论同时成立。好集只看 $k,u$，允许另依赖固定的 $\epsilon,\nu$ 及证明参数。对任意好集内的 $u$ 和任意 $M,X$，当 $k,D$ **同时趋向无穷**时，
+$$
+ \boxed{\begin{aligned}
+  \sum_{N\ge0}\left|\frac{b_N}{P}-
+             \frac{d\ln2}{\sqrt D}G_A(w_N)f_A(\phi_N)\right|&amp;=o(1),\\
+ \frac{P^2}{Q\sqrt D}&amp;\longrightarrow
+       \frac{4\sqrt{2\pi}}{d^{3/2}\ln2}\frac{B-1}{B+1}.
+ \end{aligned}} \tag{18}
+$$
+该常数是 B01 (79) 中严格左界，按两种时钟分别约 $27.05$ 与 $38.64$。那里对**每个固定目标**先令源高趋于无穷。本稿特定稀疏目标族可以随源高、门槛一起动，尺度为 $\sqrt{\lg(X/z_*)}$。例如 $X=2y$，从 $M=1$ 换成 $M=y$，有效日期数由 $\asymp\sqrt k$ 缩到有界。此时 $\sqrt{\lg X}$ 仍在增长。
+
+更一般地，$D$ 可小。任取 $0\le c_N\le b_N$，只要 $\sum c_N\ge\eta P$，$\eta&gt;0$ 固定，就有
+$$
+     \boxed{\quad
+       \frac{(\sum c_N)^2}{\sum c_N^2}
+                     \asymp_{\epsilon,\nu,\eta}\sqrt{1+D} .\quad} \tag{19}
+$$
+允许选择看路径全部信息。也就是说，占有固定比例的样本无法强制集中在远少于 $\sqrt{1+D}$ 天内。$P$ 始终是按当前门槛得到的质量。
+
+## 2　大部分记录在最早受保护链点附近
+
+采用 02 的最低日分割，先取短记录 $j&lt;m$。写 $p=\min(j,k)$，$h=j-p$，$\ell$ 为前 $p$ 个间距里最初连续 1 的个数，$t$ 为负号系统对应的末点。令 $z=x_j$。约定 $j=0$ 时 $t=1$。若这段记录受保护，则 $0\le\ell\le L$。定义
+$$
+       J=L-\ell+h+\lg t,\qquad B_z=(\lg(z/z_*))_+ .
+$$
+由 (12)–(14) 和 $S&#x27;&lt;\kappa h$（$h=0$ 时 $S&#x27;=0$），
+$$
+       B_z\ll1+J,\qquad
+       z\le y/\omega_j,\quad
+       \omega_j\gg (3/2)^\ell t^{-1}2^{-\lambda h}.
+$$
+可统一选好集使某一固定 $\theta&gt;0$ 满足
+$$
+        \sum_{\substack{j&lt;m\\\ text{受保护记录}}}
+                  (3/2)^{-L}\omega_j\,2^{\theta J}
+                     \ll_{\epsilon,\nu}1 . \tag{20}
+$$
+的确，(15)–(16) 给
+$\sum_{t\in\mathcal D_h}\omega_-(t)t^\theta
+ \ll(1+h)2^{C\theta(1+h)}$
+供充分小的 $\theta$。将 (17) 的 $Z$ 改为每项再乘 $2^{\theta h}t^\theta$，上述损失可被 $e^{-ch}$ 吸收，期望仍有界。对这一个随机变量用 Markov。$j\le k$ 时仍在每个 $\ell$ 下按 $\mathcal D_0$ 计一次。余下的 $(2^\theta/(3/2))^{L-\ell}$ 在这部分按 $\ell$ 求和，在 $j&gt;k$ 的部分直接舍去。
+
+对固定 $R$，$J\le R$ 的受保护记录称为主记录。$t\le2^R$ 者到 1 的首次长度只可能取有限多个值，$h\le R$ 且 $S&#x27;\le\kappa h$。于是主记录只有 $O_R(1)$ 枚，而且
+$$
+     j=L+O_R(1),\quad S_j=L+O_R(1),\quad z\asymp_R z_* .
+$$
+最后一式下界用 $y-R_j\ge 2^{-56}y$。主记录的整条路都在 $\gg_R b$ 的高度，因前 $\ell$ 步沿链，余下有界步每步缩小至多为原来的 $2/3$。从 $z$ 倒行的过筛延长也全都不低于 $z$，由 02 第 2 节的增长界。因此大 $k$ 时，主记录只须检查记录自身的保护条件。
+
+长记录 $j\ge m$ 在 (8) 的好集上有
+$$
+      \sum_{j\ge m}\omega_j\sqrt{1+B_z}=o(1). \tag{21}
+$$
+其中 $z\le Y^C$ 者至多 $O(\sqrt{\lg Y}\,Y^{-\zeta})$。$z&gt;Y^C$ 时，按 W650 §1 (2) 的计数，在每带 $[T,2T)$ 至多 $O(T^q)$ 个不同来源，$q=H_2(1/\kappa)&lt;1$，且 $y$ 非周期使每个来源只计一次。由 $\omega_j\le y/z$，此尾至多 $O_C(Y\sqrt{\lg Y}\,Y^{-C(1-q)})$，取 $C$ 足够大即可。
+
+## 3　任意一天的最大贡献
+
+在记录 $z$ 后接过筛奇源，记接续的奇步个数为 $H$，总快捷钟为 $S$，权和为 02 中的 $Q_{z,H}(S)$。由 (10) 的卷积，
+$$
+             Q_{z,H}(S)\ll (1+S)^{-1/2}.
+$$
+事实上 $\sup_H\pi_H(s)\ll(1+s)^{-1/2}$ 是二项最大点质量，卷积中把平移超过 $S/2$ 的项按矩控制即可。若 $z$ 为非单位，只保留空延长。
+
+设 $D_z=\lg(X/z)$。对指定接续日 $n&#x27;=S+\gamma H$，若 $n&#x27;\ge D_z/2$，则 $S\ge n&#x27;/2$。将权换成人数并除以 $X/z$ 的因子为 $2^{n&#x27;-AH-D_z}$，指数至多 56，随 $H$ 递增作几何和，故当日贡献 $\ll(X/z)/\sqrt{1+(D_z)_+}$。若 $n&#x27;&lt;D_z/2$，则几何和本身 $\ll2^{-D_z/2}$，同一结论成立。初始 $e$ 个偶步把 $X$ 换为 $X/2^e$，损失额外至多 $\sqrt{1+e}$，仍可按 $2^{-e}$ 相加。于是给定记录的任一天贡献至多
+$$
+      C\,\frac X{z_*}\frac{(3/2)^{-L}\omega_j\sqrt{1+B_z}}
+                                   {\sqrt{1+D}} , \tag{22}
+$$
+用了 $1+D\le(1+(D_z)_+)(1+B_z)$。所有天合计贡献至多 $C(X/z_*)(3/2)^{-L}\omega_j$，由 02 第 2 节。
+
+由 (20)–(22) 得 $\sup_N b_N\ll_{\epsilon,\nu}(X/z_*)/\sqrt{1+D}$。主记录以外的贡献在此界和总量界中同时为 $o_R(1)+o_k(1)$ 倍，这里先令 $k$ 大，再令 $R$ 大。后文可先只算主记录。此步控制了小质量集中在某一天导致平方和虚高的危险。
+
+## 4　同一个不连续相位
+
+固定主记录，先令 $k,D\to\infty$。若 $z$ 非单位，只有空延长和初始偶步，合计 $O_R(1+D)$，相较 $X/z_*=2^D$ 可略。其余设 $z$ 为单位，记
+$$
+       C_{\rm rec}=\lg\frac y{y-R_j},\qquad
+       E=N-\lg(X/y)-A(j+H).
+$$
+从 $z$ 继续反读，初始偶步数为 $e$。源高截断等价于 $E\le C_{\rm path}$，其中 $C_{\rm path}$ 是沿整条奇路的 $\sum\lg(1+1/(3v))$。不管延长多远，均有
+$$
+       0\le C_{\rm rec}\le C_{\rm path}=o_R(1)\quad(k\to\infty).
+$$
+因为主记录的 $j=O(k)$ 个奇点都 $\gg_R b$，过筛延长第 $i$ 个奇点都 $\gg z2^{\lambda i}$。用这两段分别求倒数和即可。对指定 $N,H,e$，有
+$$
+   S=N-e-S_j-\gamma(j+H),\qquad
+   2^{S-\alpha H-D_z}=2^{-e}2^{E-C_{\rm rec}}.
+$$
+左端是从 $Q_{z,H}(S)$ 换成相对于 $X/z$ 的人数所乘的因子。
+
+设 $\delta_k=o_R(1)$ 统一盖住 $C_{\rm path}/A$。在 $\{\phi_N\}\notin(0,\delta_k]$ 的日期，源高截断准确等价于 $H=\lceil\phi_N\rceil-j+l$，$l$ 为非负整数，另须 $H\ge0$。给定 $|w_N|\le C$ 及有界的 $e,l$，
+$$
+  H=D/d+(N-N_*)/A+O_R(1+l),\qquad
+  S-2H=-d(N-N_*)/A+O_R(1+l+e).
+$$
+这里用 $\lg(X/y)=D-(\alpha-1)L+o(1)$，所以没有随 $L$ 移动的相位误差。由 sr_42 (2)，
+$$
+       Q_{z,H}(S)=D^{-1/2}\big[ H_\lambda(z)G_A(w_N)+o(1)\big] .
+$$
+$l$ 的几何和给 $f_A(\phi_N)$，$e$ 的几何和给 $c=2$（全部源）或 $1$（奇源）。截尾可先固定 $e$，此时 $S+\gamma H\asymp D$，所以全部 $l$ 的点质量 $\ll D^{-1/2}$。$e$ 自身的尾按第 3 节 $2^{-e}\sqrt{1+e}$ 控制。
+
+在任一长度趋无穷的连续整数段上，$\phi_N\bmod1$ 对平移一致均匀分布，因为 $1/A$ 无理，对每个固定非零频率的几何和都有统一上界。用连续函数夹住区间指示，再把固定宽度放到任意小，便知上述相位例外占比趋零。由 (22)，它们在中心窗里的总贡献可略。令
+$$
+             C_M=\sum_{\substack{j&lt;m,\ \text{记录受保护}\\ 3\nmid z}}
+                                  (z_*/z)H_\lambda(z) .
+$$
+由 (20) 及 $z=z_*$ 的纯链记录，$C_M\asymp_{\epsilon,\nu}1$。于是 $b_N/(X/z_*)$ 在任一固定宽度的 $w_N$ 窗里，与
+$$
+             \frac{c C_M}{\sqrt D}G_A(w_N) f_A(\phi_N) \tag{23}
+$$
+的绝对差之和趋零。这里先把主记录的结果加总，再用 (20)–(22) 去掉 $R$。没有在相位间断点主张逐日一致的小误差。
+
+## 5　全质量与平方和
+
+W655 (3) 对每个非周期正奇单位 $z$ 的过筛续行一致适用。因其 $R&#x27;\ll_\lambda1$ 且主记录 $z\to\infty$，奇源人数除以 $X/z$ 为 $H_\lambda(z)/(d\ln2)+o(1)$。先固定 $e$ 再用 $2^{-e}$ 控尾，合并主记录及 (20)–(21) 得
+$$
+              \frac{P}{X/z_*}=\frac{c C_M}{d\ln2}+o(1).
+$$
+另一方面，$\int_{\mathbb R}G_A=A/d$，$\int_0^1 f_A=1/(A\ln2)$。用前述无理转动分段求和，(23) 的总量有同一个主项。由非负性，中心窗外的质量可随窗宽增大一致压小，故 (18) 第一式成立。再用 (22) 控制最大值，绝对差和乘最大值就能控制平方和之差。由
+$$
+    \int_{\mathbb R}G_A^2=\frac{\sqrt2 A}{4\sqrt{\pi d}},\qquad
+    \int_0^1 f_A^2=\frac{B+1}{2A\ln2(B-1)}
+$$
+即得第二式。
+
+(19) 的下界直接用最大值和 (8)。上界在 $D\to\infty$ 时，固定一个够宽的中心窗，使其含至少一半所留质量，在窗内用 Cauchy 不等式。$D$ 有界时，只需先选取 $R$ 充分大控制所丢记录，主记录中 $D_z=O_R(1+D)$，且 $\lambda H\le S-\alpha H\le D_z+56-e$，故只有有界多个日期可出现。两种情况以子列合并。这证明 (19)。
+
+**适用范围。** 结论保证一族稀疏移动目标、各自任意门槛与同时增长的源高。好集由记录估计选取，绝无任一指定目标都在好集内的保证。固定末点的日期理论单独不能推出本稿的联合极限。
+
+# 05　用一张有限逆表同时预测各门槛的真源人数与日期
+
+## 1　从给定高度以下的全部正整数抽样
+
+记 $\alpha=\lg3,\ d=2-\alpha,\ \rho=H_2(1/\alpha)=0.9499555\ldots$。快捷步的奇输入为 $(3x+1)/2$。$A_M(y;X)$ 数 $1\le x\le X$ 中首次到达 $y$，且从起点到这一天从未低于整数 $M$ 的人数。令 $Y\to\infty$，$y\in[Y/2,Y]$ 为奇数且 $3\nmid y$，$1\le M\le y$。对每个 $y$ 做下面同一张有限表。
+
+- 取 $m=\lceil\log_3Y\rceil$。从 $x_0=y$ 按 $x_i=(2^{s_i}x_{i-1}-1)/3$ 逆读正奇整数，只取正整数间距 $s_i$ 且 $S_m=\sum_{i\le m}s_i\le10m$。
+- 每份字存一对数，即最低状态 $\min_{0\le i\le m}x_i$ 与权重 $\omega_m=3^m2^{-S_m}$。对给定 $M$，把最低状态不低于 $M$ 的全部权相加，记为 $\chi=\chi(y,M)$。奇点间穿插的偶数不会更低。
+- 可以另存每份字中 $S_j-(\alpha+\lambda)j$ 唯一最低时的前缀。$\lambda&gt;0$ 取充分小的固定数，使 $\kappa=\alpha+\lambda$ 无理。只有日期计算才需把表按此前缀分组。
+
+**相对主项。** 给定任意 $\eta&gt;0$，除 $O_\eta(Y^{\rho+\eta})$ 个 $y$ 外，$\chi\gg_\eta1$，而且同时对全部 $M$ 和全部 $X&gt;0$ 有
+$$
+             A_M(y;X)\ll_\eta X\chi/y.
+$$
+若再要求 $X\ge y$ 及 $X\chi/y\ge(\ln Y)^{20}$，则
+$$
+        \boxed{\quad A_M(y;X)=\left(\frac2{d\ln2}+o_\eta(1)\right)
+                                      \frac X y\,\chi(y,M).\quad} \tag{24}
+$$
+只取奇源时把分子的 2 换成 1。允许先读整张表再选门槛和源高。这是同一批实际整数的逐目标相对估计。计算量无多项式时间的承诺。指数 20 取便于核对的数值，来自 $1/(1-\rho)=19.98\ldots$，没有最优性主张。
+
+当 $M=1$ 时，W654 (2) 已给无保护逆表与无限三进密度的逐点比较。W679 (1) 给首入某高度带的整表绝对误差，W681 讨论前后双向最低点。这里另外保留了任意到达前的门槛、给定目标的**有限源高**及相对误差。对非周期 $y$，$\chi(y,y)$ 是 W681 的严格列乘 $y$ 再截去大钟，未附加任何正向未来要求。
+
+## 2　一个例外集，所有门槛
+
+固定 $\rho&lt;q&lt;0.95$，取 $\eta$ 足够小。用 W653 (1)、(4) 的固定 $\delta,\lambda$，再安排 $H_2(1/\kappa)&lt;q$。置 $m_0=\lfloor(1-2\delta)\log_3Y\rfloor$，记 $L=\ln Y$。从 $y$ 开始逆行，在 $S_j-\kappa j$ 严格刷新最低值的第 $j$ 步切开，含空前缀。下文称这样的前缀为记录 $w$，其末点为 $z=x_j$。记录后的续行要求每一段前缀的总钟不少于 $\kappa$ 乘长度，称为过筛。由最低日的唯一性，每份字分属一个记录。
+
+删去所有周期点、所有 $\le Y^{1/3}$ 的正整数的全部后继，及全部 $j\ge m_0$ 记录总权超过 $Y^{-\zeta}$ 的 $y$。后者用 W653 (4) 时先将其误差参数缩为 $\eta/2$，再取 $0&lt;\zeta&lt;\eta/2$。三部分合计 $O_\eta(Y^{\rho+\eta})$。对剩余每个 $y$，抵达前所有状态都大于 $Y^{1/3}$，没有重复。凡 $j&lt;m_0$ 的记录都有
+$$
+ \omega_i=3^i2^{-S_i},\quad R_j=\tfrac13\sum_{i=1}^j\omega_i,\quad
+ z=\frac{y-R_j}{\omega_j},\qquad R_j/y\le j/(3Y^{1/3})=o(1).
+$$
+过筛延长有 $R&#x27;_i\le1/(3(2^\lambda-1))$，所以第 $i\ge1$ 个续行奇点至少为 $2^{\lambda i}(z-R&#x27;_i)&gt;z$。因此记录本身受保护就够了。此处对每个门槛完全相同。
+
+在深度 $m$ 的表中先去掉总钟上限，恢复的总权至多 $(9(2/3)^{10})^m$，由 sr_42 §2 的几何尾。记未限总钟时的权为 $\widetilde\chi$。$j\ge m_0$ 的记录按过筛续行的一致上界合付 $O(Y^{-\zeta})$，$j&lt;m_0$ 的续行至少还长 $m-m_0\to\infty$。用 sr_42 (3) 后的过筛总权极限，记其在单位 $z$ 处的值为 $H_\lambda(z)\asymp_\lambda1$。非单位没有正长续行。故
+$$
+   \chi=(1+o(1))\widetilde\chi
+       =(1+o(1))
+        \sum_{\substack{j&lt;m_0,\ w\ \mathrm{受保护记录}\\ 3\nmid z}}
+                      \omega_j H_\lambda(z) \gg1 . \tag{25}
+$$
+最后的下界由空记录得到，故前面两项小的绝对误差也可吸收。各短记录的**分组权之差的绝对值之和**同样是 $o(\chi)$。
+
+还需
+$$
+      \sum_{\substack{j&lt;m_0\\ w\ \mathrm{受保护记录}}}\omega_j
+                         \ll\chi , \tag{26}
+$$
+现在把非单位末点也计入。设一份正长记录的前一严格新低日在 $i$，令 $r=j-i$。前一记录是末单位，接下来的 $r-1$ 步过筛，第 $r$ 步必须有间距 1，且此前 $S&#x27;_{r-1}-\kappa(r-1)&lt;\kappa-1$，否则无法再刷新。由 W334 (2)，这种续行总权 $\ll e^{-cr}$，因为前 $r-1$ 步累计钟比 $2(r-1)$ 少线性量，有界 $r$ 放入常数即可。把每份正长记录付给它的前一记录就得到 (26)。也可在此处只用 sr_42 (3) 的卷积和任意固定阶可和矩，得超多项式尾，仍足用。
+
+## 3　把有限源高的代价改成相对误差
+
+**统一实区间。** 对任何一份 $j&lt;m_0$ 的受保护记录，
+$$
+                         R_j\ll\chi . \tag{27}
+$$
+证明沿用 W370 §1 的分支法。对每个 $1\le i\le j$，先照走 $i-1$ 步，把第 $i$ 个间距增加 2 或 4，使新状态为单位。增加 2 的变换是 $x_i\mapsto4x_i+1$，模 3 每次加 1，且新高度只增。再接过筛余字至 $m$ 日。改变位置不同即首次分歧不同，各组不交，全都仍过原门槛，贡献各自 $\gg\omega_i$。因此 $3R_j\ll\widetilde\chi\asymp\chi$。此处 (27) 同时约束**每一条**短记录的截距，分母用的是有限表自己保住的质量。
+
+**足够高的记录很少。** 由 W423 (1) 或 W527 (2)，对任意固定 $j$，限 $R_j$ 在长 $W$ 的区间、$\omega_j\le H$ 时，全部记录总权 $\ll H^{1-q}(H+W)^q$。简证是固定末钟后，不同记录的真实来源在长 $W/\omega_j$ 的同一区间。令 $l=\lfloor\lg(1+W/\omega_j)\rfloor$，正行钟若至少 $l$，前 $l$ 个快捷位的奇重至少 $l/\kappa$，按模 $2^l$ 计数。更短时按总钟及奇重直接计全部奇偶字，给定 $y$ 和字至多反出一枚整数。两者合计 $O((1+W/\omega_j)^q)$，按每次折半的 $\omega_j$ 求和即得。
+
+取 $W=C\chi$。$z&gt;2^t y/\chi$ 蕴含 $\omega_j&lt;\chi2^{-t}$。对 $t\ge0$ 按全部 $j&lt;m_0$ 求和得到
+$$
+          \frac1\chi
+          \sum_{\substack{j&lt;m_0,\ w\ \mathrm{受保护记录}\\ z&gt;2^t y/\chi}}
+                      \omega_j
+                   \ll L\,2^{-(1-q)t}. \tag{28}
+$$
+这是不用 $y/M$ 替代 $\chi$ 的关键。取
+$$
+       \frac1{1-q}&lt;\beta&lt;20,\qquad
+       \mathcal I=\{w\text{ 受保护记录}: j&lt;m_0,\ z\le yL^\beta/\chi,
+                                      \ 3\nmid z\}.
+$$
+(28) 说明超过高度线的短记录总权为 $o(\chi)$。即使每项再乘 $\sqrt{1+(\lg(z\chi/y))_+}$，仍为 $o(\chi)$，因为只多付 $O(\sqrt{1+\ln L})$，由几何尾求和可得。
+
+## 4　真实人数和有效日期数
+
+对每份记录，奇源的过筛延长数 $\ll X/z\le 2^{56}X\omega_j/y$，见 02 §2。于是 (26) 与长记录尾给全部 $X$ 的上界。下面令
+$$
+           R=X\chi/y\ge L^{20},\qquad D_z=\lg(X/z).
+$$
+未超过高度线的记录有 $D_z\ge\lg R-\beta\lg L\ge(1-\beta/20)\lg R\to\infty$。由 W655 (3)，每个 $w\in\mathcal I$ 的奇源人数为
+$$
+       (1+o(1))\frac{X}{z}\frac{H_\lambda(z)}{d\ln2}
+          =(1+o(1))\frac{X}y\frac{\omega_j H_\lambda(z)}{d\ln2}.
+$$
+这里用 $z\gg Y^{1/3}$，$R&#x27;_i$ 一致有界，故 W655 的积分分母可用 $z$ 代替。全部源按最前 $e$ 个偶步将 $X$ 改为 $X/2^e$，先固定 $e$ 再按 $2^{-e}$ 控尾，合计主项加倍。非单位 $z$ 只有空延长及初始偶步，合计 $\le1+D_z=o(2^{D_z})$。用 (25)–(28) 及长记录总权界合并即得 (24)。
+
+以上及下文同样允许任意固定 $c&gt;0$ 下的 $R\ge c L^{20}$。这只把所用下界改为 $D_z\ge(1-\beta/20)\lg R-O_c(1)\to\infty$。每个固定的初始偶步数 $e$ 也只使 $D_z$ 再减去 $e$。
+
+仍用 03 的两种时钟 $\gamma\in\{0,1\}$，$A=\alpha+\gamma$，$G_A,f_A,\phi_N$ 沿用该稿定义，$b_N$ 为第 $N$ 天首次到达且受保护的源数，$P=\sum b_N$。记 $p_w$ 为有限表里最低日前缀恰为 $w$ 的保护权占 $\chi$ 的比例。令
+$$
+       \mu_w=S_j+\gamma j+(2+\gamma)D_z/d .
+$$
+同一范围内有
+$$
+ \boxed{\quad
+   \sum_{N\ge0}\left|\frac{b_N}{P}-
+      d\ln2\, f_A(\phi_N)\sum_{w\in\mathcal I}
+               \frac{p_w}{\sqrt{D_z}}\,
+                  G_A\!\left(\frac{N-\mu_w}{\sqrt{D_z}}\right)\right|
+                                      =o(1).\quad} \tag{29}
+$$
+这是有共同相位的正态混合。相位含 $y$，不另给每个 $z$ 平移。对每个 $w$ 直接用 03 §§4–5 的过筛尾计算，把该稿的 $N_*$ 换成 $\mu_w$，$D$ 换成 $D_z$。其代数依据是
+$\lg(X/y)=D_z+S_j-\alpha j-C_{\rm rec}$，
+$C_{\rm rec}=\lg(y/(y-R_j))=o(1)$。整个修正量也一致为 $o(1)$，因短记录在 $Y^{1/3}$ 以上且只有 $O(L)$ 个奇步，余段从 $z$ 至少按 $2^{\lambda i}$ 放大。由 $D_z\to\infty$ 一致成立，单组归一后的绝对差和为统一 $o(1)$。再按 (25) 的分组权求和，故没有乘上组数。其余记录总质量为 $o(P)$，已在 (24) 的证明处理。
+
+任意 $0\le c_N\le b_N$，$\sum c_N\ge \xi P$，$\xi&gt;0$ 固定，有
+$$
+        \sqrt{\lg R}\ \ll_{\eta,\xi}\
+          \frac{(\sum c_N)^2}{\sum c_N^2}
+                   \ \ll_{\eta,\xi}\ L+\sqrt{\lg R}. \tag{30}
+$$
+下界用 03 §3 的单日界，每份记录最多贡献 $C(X/z)/\sqrt{1+(D_z)_+}$。与 $R/\sqrt{\lg R}$ 比，超过高度线者由 (28) 后的带平方根尾处理，因
+$$
+       \frac{\lg R}{1+(D_z)_+}\le1+(\lg(z\chi/y))_+.
+$$
+长记录同样用 03 (21) 的分带证法，$\chi\le3^m=O(Y)$ 只多付 $O(\sqrt{\lg Y})$。其余由 (26) 即得最大单日 $\ll R/\sqrt{\lg R}$。上界用 (29)，所有中心距 $(2+\gamma)\lg R/d$ 都是 $O(L)$，因为 $j,S_j=O(L)$、$\lg\chi=O(L)$，且 $D_z=\lg R+O(L)$。足够宽的共同窗口内有至少一半所留质量，用 Cauchy 即得。
+
+若再有 $\lg(X/y)\gg L^2$，(30) 两侧同阶。若 $\lg(X/y)/L^2\to\infty$，各中心与 $(2+\gamma)\lg(X/y)/d$ 的差都是 $o(\sqrt{\lg(X/y)})$，各宽度也相对一致。(29) 化为单一正态乘同一周期函数。用最大单日界把绝对差和转到平方和，得
+$$
+   \frac{P^2}{\sqrt{\lg(X/y)}\sum_N b_N^2}
+       \ \longrightarrow\
+          \frac{4\sqrt{2\pi}}{d^{3/2}\ln2}\frac{2^A-1}{2^A+1}.
+$$
+与 03 的稀疏目标定理相比，适用目标广得多，代价是化成单峰所需源高较大。没有将 $\lg R=O(L)$ 时的混合一概替换成单峰。
+
+## 5　边界
+
+取 $M$ 使目标成为一条持续受保护的正轨道时，$A_M$ 所计的源也永远受保护。公式 (24) 只给这些源的数量，不判定 $y$ 以后的轨道。在本证明中，小整数的全部未来与全部周期点都可以被删去。仅凭这种删除方式，不能排除任何特定的逃逸主路或大周期。对 $M=1$ 与 $M=y$ 同时读 (24) 可得相对保留率 $\chi(y,y)/\chi(y,1)$ 的相对渐近，两项都有待共同计算。
+
+# 06　每个指定的三进低位都能在受保护真源上读出
+
+## 1　一个逐点问题等价于一个允许稀疏例外的问题
+
+取 $\alpha=\lg3$。按 W423 的水平筛，给定三进单位 $v\bmod3^k$，定义
+$$
+  h_k(v;r)=\sum_{\substack{w: \ |w|=k,\ R_k\equiv v\pmod {3^k}\\
+                              2^{S_i}&gt;r3^i,\ 1\le i\le k}}
+                         3^k2^{-S_k},\qquad
+  F_k=\max_v h_k(v;1),\qquad 0&lt;r\le1 .
+$$
+这里 $w=(s_i)$ 为正整数间距，$S_i=\sum_{l\le i}s_l$，
+$R_i=\sum_{l\le i}3^{l-1}2^{-S_l}$，分母在模 $3^k$ 下可逆。$R_k\equiv v$ 是能从任何同余正奇数 $y$ 一步步逆行到第 $k$ 个正奇点的充要条件。$r=1$ 时严格与宽松水平筛相同。$h_k$ 取无限钟和，截到 $S_k\le10k$ 只损失 $O((9(2/3)^{10})^k)$。它不是正整数源数。
+
+**等价定理。** 给定实数 $p\ge0$，以下三项等价。记 $L=\ln Y$，只计 $Y/2\le y\le Y$ 的正奇单位。
+
+1. 一致于每个 $k$，$F_k\ll k^p$。
+2. 对每个 $\eta&gt;0$，除 $O_\eta(Y^{\rho+\eta})$ 个 $y$ 外，所有 $X\ge y$ 满足 $A_y(y;X)\ll_\eta (X/y)L^p$，其中 $\rho=H_2(1/\alpha)$。
+3. 存在某个 $\delta&gt;0$，除 $O(Y^{1-\delta})$ 个 $y$ 外，仅在 $X=yL^{19}$ 这一个源高上有 $A_y(y;X)\ll (X/y)L^p$。
+
+$A_y(y;X)$ 要求直到首达目标 $y$ 都不低于 $y$。第 3 项里的例外可以任意选，幂节省只须固定为正。第 1 项的最坏读数如果产生超出某个幂次的尖峰，删掉有固定幂节省的一批整数也躲不开。用全体整数中的均匀随机目标得出的典型上界未必有这份节省。
+
+## 2　固定低位以后只随机化高位
+
+取 $\nu&gt;\rho/(1-\rho)$，$Y=2\cdot3^{(1+\nu)k}$。固定任意单位 $v\bmod 3^k$，等权选
+$$
+             y\in[Y/2,Y],\qquad y\text{ 奇},\quad y\equiv v\bmod3^k .
+$$
+记 $T=h_k(v;r)$。事先给定一个可随 $k,v$ 变的有理数 $r=P/B\in(0,1]$，其中 $P,B$ 正整数，$B\le Y/(100 k3^k)$。对每个提升用 $M=\lceil r y\rceil$。则任意给定 $\epsilon&gt;0$，充分大 $k$ 时至少 $1-\epsilon$ 比例的提升满足
+$$
+ \boxed{\begin{aligned}
+     &amp;\chi(y,M)\asymp_{\nu,\epsilon} T,\\
+     &amp;A_M(y;X)\ll_{\nu,\epsilon} XT/y \qquad(X&gt;0),\\
+     &amp;A_M(y;X)\asymp_{\nu,\epsilon} XT/y
+                       \quad(X\ge y,\ XT/y\gg L^{20}).
+ \end{aligned}} \tag{31}
+$$
+最后一行允许 $XT/y\ge c L^{20}$，隐常数可另依赖固定 $c&gt;0$。同一组提升对全部 $X$ 生效。先指定的 $r$ 可以依赖 $v$，不可先看提升再选 $r$。第 4 节给同时版本。
+
+**前 $k$ 日恰是所给水平筛。** 写 $t_i=2^{S_i}/3^i$，真实逆点为 $x_i=t_i(y-R_i)$。若 $x_i\ge M$，则 $t_i&gt;r$。反向，若各 $t_i&gt;r$，则 $R_i\le k/(3r)$。当 $t_i\ge2r$ 时 $x_i\ge r y$。当 $t_i&lt;2r$ 时，
+$$
+       x_i-r y=(t_i-r)y-t_i R_i
+            \ \ge\ \frac y{B3^k}-\frac{2k}3&gt;0 .
+$$
+两种情形均可取整到 $x_i\ge M$。这也说明 $t_i=r$ 时不能擅自允许等号。
+
+**从 $k$ 日接到 $m=\lceil\log_3Y\rceil$ 日。** 下界是确定的。先对所有合法 $k$ 日字，末值若为非单位，把最后一个间距加 2，末值从 $z$ 变为 $4z+1$，成为单位且过门。单位末值保持原状。每一新字至多有两份原字，改动损失至多四倍。接固定正斜率的过筛续行至 $m$ 日，条件仍满足。事实上 $M\ge y/B\ge 50 k3^k$，所以续行以后都在门槛之上。由 sr_42 的过筛总权下界，未截大钟的 $\widetilde\chi\gg T$。$T\gg1$ 本身由相同斜率在 $k$ 日的字得到。截钟的指数尾不改变下界。
+
+对上界，固定头 $k$ 日字 $w$。写 $y=y_0+2\cdot3^k n$，其中 $n$ 取连续整数。则
+$$
+               x_k=x_k(y_0)+2^{1+S_k}n .
+$$
+因此第 $m-k$ 位以内的每个模 $3^{m-k}$ 的类，命中概率至多 $C3^{-(m-k)}$，因为 $n$ 的区间长 $\asymp Y/3^k\asymp3^{m-k}$。任意指定后字要求恰一个该模的余类。不再检查以后的保护条件，按全部后字求和，用 $\sum_{s\ge1}2^{-s}=1$，即有
+$$
+                   \mathbb E_y\widetilde\chi(y,M)\ll T. \tag{32}
+$$
+没有把同一提升上的后字当独立变量。Markov 给所需高比例上界。取 $\eta&gt;0$ 使 $\rho+\eta&lt;\nu/(1+\nu)$，则 05 (24) 的全部例外即使集中在这一柱也只占 $o(1)$。同稿证明只需 $\lg(X\chi/y)\ge20\lg L-O(1)$，所以任意固定下界常数也够。结合即得 (31)。
+
+## 3　证明等价并说明已有的指数空隙
+
+第 1 项推出第 2 项，因为 $\chi(y,y)\le h_m(y;1)$，再用 05 对所有 $X$ 的上界。第 2 项显然推出第 3 项。反过来，给定第 3 项的 $\delta$，取 $\nu$ 足够大使 $\nu/(1+\nu)&gt;1-\delta$。每个 $k$ 固定达到 $F_k$ 的 $v$，取 $r=1$。已有
+$$
+                 c k\le F_k\ll_q k^{1+q},\qquad \rho&lt;q&lt;1. \tag{33}
+$$
+这是 W423 §2、§3 的两侧界。故 $X=yL^{19}$ 时 $XF_k/y\gg_\nu L^{20}$。由 (31)，同一柱中至少一半提升有 $A_y(y;X)\gg_\nu XF_k/y$。此柱大小 $\asymp Y^{\nu/(1+\nu)}$，必有第 3 项未删掉的提升。于是 $F_k\ll L^p\asymp_\nu k^p$，证毕。
+
+稍一般地，$M$ 任意时 $\omega_i\le y/M$，用 W423 的放宽水平筛得 $\chi(y,M)\ll_q (y/M)m^{1+q}$。于是 02 (11) 的 $\ln^3 Y$ 可换成 $\ln^{1+q}Y$。此处选用初等区间指数。若另采纳 W423 原文标明的较强算术输入和 15 位整数证书，可取某个 $q&lt;0.93807$。没有复跑该证书。
+
+**最严门槛的真实下界。** 把 W423 用来证明 (33) 的机械字直接读回到整数。取 $S_i=\lceil\alpha i\rceil$，指定其模 $3^k$ 类。对上节每个奇提升，$y&lt;x_i&lt;2y$，因为 $1&lt;t_i&lt;2$、$t_i-1\ge3^{-i}$ 而 $R_i\le k/3$。每个 $x_i$ 至 $y$ 都是首达，沿途各状态 $\ge y$，奇点间的偶步也不会更小。$x_i$ 互异，因为两次出现同一点必将迫使某个 $x_j=y,\ j&gt;0$。故在 $X=2y$ 已有 $k$ 枚不同的受保护奇源，分别达于 $k$ 个不同的快捷日期。若 $y$ 非周期，则还有
+$$
+              A_y(y;X)\gg (X/y)\ln y\qquad(X\ge2y).
+$$
+事实上 $S_i-\kappa i$ 在前 $k-1$ 日下降了至少 $\lambda(k-1)-1$，一次刷新最多降低 $\kappa-1$。有 $\gg k$ 个严格新低日，每个末点仍是单位，因还可接第 $k$ 步。各自可接过筛延长，给 $\gg X/y$ 的互不相交真实源，见 02 §2。这与 W680 (1) 用不同起始移位证明的首入分布集中现象同源。此处保留 $M=y$ 与有限源高，不能据此断言有效日期数也达到 $k$，因为其余日期的人数尚可能多得多。
+
+## 4　允许看过提升再挑门槛
+
+若愿付一项损失，可同时控制整个有理数族。在 (31) 的同一柱内，取任意非空有限组 $\mathcal R$，各分母符合上述界，令 $T_{\min},T_{\max}$ 为相应 $h_k(v;r)$ 的两极值。可以删去至多 $\epsilon$ 比例的提升，使所有剩余提升对所有 $r\in\mathcal R$ 同时有
+$$
+ h_k(v;r)\ \ll\ \chi(y,\lceil r y\rceil)
+       \ \ll_\epsilon\
+      h_k(v;r)\sqrt{1+\lg(T_{\max}/T_{\min})}. \tag{34}
+$$
+右端另用 W645 (5) 的未筛密度弱二阶界。只用 (32) 则平方根换成一次方。两版均可在给定 $\epsilon$ 内同时删去 05 的例外，必要时把两处预算各取一半。
+
+证明时固定头字 $w$，令 $D_w$ 为不再检查门槛的 $m-k$ 日续行总权。按 (32) 的逐类支配及 W645，对任一 $t&gt;0$ 有 $\Pr(D_w&gt;t)\ll t^{-2}$。对提升中的任意事件 $E$，分层积分给 $\mathbb E[D_w\mathbf1_E]\ll\sqrt{\Pr(E)}$。按所有通过 $r$ 的头字乘权加总，就得到 $\Pr(\widetilde\chi&gt;u h_k(v;r))\ll u^{-2}$。这是同一个提升上的加总，不需要独立性。将 $[T_{\min},T_{\max}]$ 分成二倍带，每带只看使 $r$ 最小的一项，其 $\widetilde\chi$ 对带内其余项都较大，分母至多大一倍。联合上界给 (34)。
+
+例如 $\mathcal R$ 遍历所有允许的有理数，$T_{\max}\le3^k$ 而 $T_{\min}\gg1$，只付 $O(\sqrt k)$。若 $r\ge c&gt;0$，由 W423 只付 $O_c(\sqrt{\ln(2+k)})$。消掉这一损失需要关于同一提升下不同门槛的共同控制。对于 02 的特殊负号低位，那里另有不损失的界。</p>
+<h2>Limitations</h2><p class="plain">相对损失指数 ln(4/3)/ln(3/2) 不能提高。不同极限中门槛、源高及目标的联合取法不可互换。Haar 结论通过有限表和明确的逆路转换使用，不能直接删除整数源。所有推论的适用范围按各节所列参数保留。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · 三进低位 · 保护盆地 · 源高度 · 逆树 · 首达</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/sparse-gates-return-occupancy/" class="">https://esythium.github.io/math/research/collatz/sparse-gates-return-occupancy/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T21:06:56Z">2026-12-29T21:06:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d1d73a9524e346ebb2f42ce179604174436df79c4ed20771870af021f7b17f72</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

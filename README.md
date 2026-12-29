@@ -70,18 +70,18 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [固定深度保护率与受保护真源的三进读数](https://esythium.github.io/math/research/collatz/protected-source-depth-and-low-odd-weight/) · Research draft · Current · v1 · Collatz &#183; 三进低位 &#183; 保护盆地 &#183; 源高度 &#183; 逆树 &#183; 首达
+- [保护门槛下的大盆地访客与尾常数变化](https://esythium.github.io/math/research/collatz/protected-basin-visitors-and-threshold-tails/) · Research draft · Current · v1 · Collatz &#183; 保护门槛 &#183; 同步性 &#183; 尾常数 &#183; 有限证书 &#183; 访客计数
+- [指定奇偶前缀后的算术筛与反例三分](https://esythium.github.io/math/research/collatz/prefix-sieve-attractor-trichotomy/) · Research draft · Current · v1 · Collatz &#183; 三分判据 &#183; 吸引域密度 &#183; 奇偶前缀 &#183; 总奇重 &#183; 算术筛
+- [固定有限枚源的首次全体相遇与完整合流树](https://esythium.github.io/math/research/collatz/finite-source-first-total-meeting/) · Research draft · Current · v1 · Collatz &#183; 合流树 &#183; 多源 &#183; 密度测度 &#183; 平方自由筛 &#183; 首次相遇
+- [汇合类的全实频率衰减与指定加法和](https://esythium.github.io/math/research/collatz/confluence-class-moving-spectra/) · Research draft · Current · v1 · Collatz &#183; 双钟 &#183; 指定加法和 &#183; 汇合类 &#183; 频率估计 &#183; 首达标签
+- [两枚粗糙起点的真相遇检验与多源识别](https://esythium.github.io/math/research/collatz/coarse-witness-first-meeting/) · Research draft · Current · v1 · Collatz &#183; 合流树 &#183; 多源 &#183; 粗糙数 &#183; 逃逸 &#183; 首次相遇
+- [平衡格读数分离到达一&#12289;周期与逃逸](https://esythium.github.io/math/research/collatz/balanced-ticks-attractor-trichotomy/) · Research draft · Current · v1 · Collatz &#183; 圈分类 &#183; 平衡格 &#183; 日期窗 &#183; 自然密度 &#183; 逃逸轨道
+- [真整数窗口与不精确前史的同余对&#12289;共同平移及断步下界](https://esythium.github.io/math/research/arithmetic-observations/collatz-exact-local-windows-and-inexact-history-pairs/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [Sparse Collatz preimages in individual residue classes&#44; including long binary prefixes](https://esythium.github.io/math/research/collatz/sparse-preimage-mixed-moduli/) · Research draft · Current · v1 · Collatz &#183; Fourier coefficients &#183; binary prefixes &#183; first hitting &#183; inverse tree &#183; uniform distribution
 - [Power sums and the heaviest label at off&#45;centre cuts of sparse Collatz fibres](https://esythium.github.io/math/research/collatz/power-sums-at-off-centre-cuts/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; maximum atom &#183; power sums &#183; sparse inverse trees
 - [Bounded path coupling and a Gumbel law for the largest local growth ratio before the first visit to 1](https://esythium.github.io/math/research/collatz/path-coupling-maximal-ratio/) · Research draft · Current · v1 · Collatz &#183; coupling &#183; extreme value &#183; first hitting &#183; inverse tree &#183; maximal segmental score
 - [谷标签换边与周期分母类数下界](https://esythium.github.io/math/research/collatz/valley-switching-denominator-bounds/) · Research draft · Current · v1 · Collatz &#183; 分母类数 &#183; 换边计数 &#183; 有限真弧 &#183; 本原圈 &#183; 谷标签
-- [互补反号字的双标签检测与分母乘法阶](https://esythium.github.io/math/research/collatz/two-label-denominator-orders/) · Research draft · Current · v1 · Collatz &#183; 乘法阶 &#183; 分圆多项式 &#183; 分母检测 &#183; 双标签 &#183; 反号字
-- [逃逸轨道上的稀疏门首返与短区间占用界](https://esythium.github.io/math/research/collatz/sparse-gates-return-occupancy/) · Research draft · Current · v1 · Collatz &#183; 假想逃逸 &#183; 条件界 &#183; 稀疏门 &#183; 轨道占用 &#183; 首返
-- [几何等待模型的四阶和界与变精度进位障碍](https://esythium.github.io/math/research/collatz/geometric-wait-carry-obstructions/) · Research draft · Current · v1 · Collatz &#183; 三进单位群 &#183; 几何等待 &#183; 四阶矩 &#183; 进位模型 &#183; 钟差
-- [近临界时钟的总和分母下界与双标签读数](https://esythium.github.io/math/research/collatz/clock-denominator-visibility/) · Research draft · Current · v1 · Collatz &#183; 乘法阶 &#183; 分母下界 &#183; 双标签 &#183; 时钟 &#183; 近临界
-- [A uniform single&#45;terminal equivalent for Collatz cut collisions at quadratic times](https://esythium.github.io/math/research/collatz/quadratic-time-single-terminal-collision/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; inverse tree &#183; lifts &#183; local entropy &#183; second moment
-- [Two first&#45;entry counts determine the leading number of Collatz cut collisions](https://esythium.github.io/math/research/collatz/first-entry-two-census-collision/) · Research draft · Current · v1 · Collatz &#183; cut collision &#183; cycles &#183; first entry &#183; height
-- [允许增长空档和附加计数的逐历史真整数续字等概定理](https://esythium.github.io/math/research/arithmetic-observations/collatz-all-histories-continuations-with-growing-gaps/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [保留总奇重与真整数后史的双尺度同余筛界](https://esythium.github.io/math/research/collatz/late-event-two-scale-sieve/) · Research draft · Current · v1 · Collatz &#183; 加权线性筛 &#183; 双尺度 &#183; 同余筛 &#183; 真整数后史 &#183; 素数上界
 
 <!-- research:end -->
 
