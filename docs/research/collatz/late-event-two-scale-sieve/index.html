@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保留总奇重与真整数后史的双尺度同余筛界 · Esythium</title>
+<meta name="description" content="Current 设 L=log₂ W。对任意复值有界读数 F(K_m,T^m x)，取长 W 的正整数窗，Δ_d 为其在模 d 单个余类相对于整窗均值的最大计数偏差。给定 A&gt;0，存在 B 使得在奇数 d≤W^(1/2)L^(−B) 上，sup_F ∑Δ_d ≪ W L^(−A)。若将上确界放到求和内部，亦给出 d≤W^δ 的直接平均…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/late-event-two-scale-sieve/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>保留总奇重与真整数后史的双尺度同余筛界</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T20:32:25Z">2026-12-29T20:32:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">设 L=log₂ W。对任意复值有界读数 F(K_m,T^m x)，取长 W 的正整数窗，Δ_d 为其在模 d 单个余类相对于整窗均值的最大计数偏差。给定 A&gt;0，存在 B 使得在奇数 d≤W^(1/2)L^(−B) 上，sup_F ∑Δ_d ≪ W L^(−A)。若将上确界放到求和内部，亦给出 d≤W^δ 的直接平均证明。对后一结论，早期的带钟提升估计还给出更强的逐模形式。</p>
+<h2>Assumptions</h2><p class="plain">T(2u)=u，T(2u+1)=3u+2。K_m 数前 m 步奇输入，|F|≤1。可读第 m 步以后的任意事件。主结论取 m≥cL，c&gt;0 固定。第一式还可放宽到 m≥L^ν，0&lt;ν&lt;1 固定。带权三素因子应用使用经典一维线性筛。</p>
+<h2>Basis and argument</h2><p class="plain"># G1　知道真整数的整段后史，还能筛去哪些起点
+
+## 1　结论与前件
+
+取 $T(2u)=u,\ T(2u+1)=3u+2$。$K_m(x)$ 数 $x,Tx,\ldots,T^{m-1}x$ 里的奇数。设 $I=[a,a+W)$ 是正整数上的任意实窗口，$L=\lg W=\log_2 W$，$\ln$ 表示自然对数。固定 $0&lt;c_1&lt;c_2&lt;1$ 和 $0&lt;\eta&lt;1$，令 $c_1L\le m\le c_2L$。对任意确定的集合 $F\subseteq\{0,\ldots,m\}\times\mathbb N$，写
+$$
+ \mathcal A=\{x\in I\cap\mathbb N:(K_m(x),T^m x)\in F\}.
+$$
+$F$ 可随参数变化，包括指定以后任意多天的读数，或整个未来的归宿。它不能读取未保留的前 $m$ 个奇偶位次序。
+
+**起点同余定理。** 任意固定 $A&gt;0$，对全部奇数 $d\le\exp(m^{1-\eta})$、任意 $u\bmod d$，一致有
+$$
+ \left|\#\{x\in\mathcal A:x\equiv u\bmod d\}
+             -\frac{\#\mathcal A}{d}\right|
+   \ll_{A,\eta,c_1,c_2}\frac{W}{d L^A}.                         \tag{G1}
+$$
+因此
+$$
+ \#\{x\in\mathcal A:x\text{ 是素数}\}
+       \ll_{\eta,c_1,c_2} \frac{\#\mathcal A}{L^{1-\eta}}
+              + O_{A,\eta,c_1,c_2}(W L^{-A}).                    \tag{G2}
+$$
+第二项可任取固定幂次。两个界都是绝对误差，不能据此声称任一稀有条件下的相对误差。特别是 (G1) 对有幂次损失的单一末点通常很弱。这里 $d$ 可以含 3 的高次幂因子。$d=2$ 不在结论内。
+
+**来源。** 本稿合用两件已有工具，并在下文给出所需形式的证明。三进位部分来自 B01 第 17 稿 (69)–(70) 和 第 21 稿 (100)。其中以总钟为条件的数字法上溯 Leen 的稿件。模数与 6 互素时的相邻交换和伴随放大已有 rStation 260 和 cassian_mahler 第 263 稿 v1，特别是引理 3.1 与定理 1–3。第 3 节只用其较弱数量级，用包含全部过渡的整数等式缩短计数。本文处理的是同一批起点上联合保留总奇重、**完整的真整数像**和起点余类，关键是给出额外模数后仍能均化高三进位。没有把单独的奇模混合归于本稿。有关素数起点及固定深度的相邻工作见 freelan_lab 第 209 稿 v1。下文为纸面论证。
+
+**补查旧稿后的定位。** W349 (1)、(4) 联合 av_119 已有更强的等待字联合估计。以这一套为输入，可直接把上面 (G1) 推到逐个 $d\le W^{\nu_A}$。证明与核对见 G7 §§2–3。这里保留不依赖 av_119 的另一条论证。
+
+## 2　高三进位可多带一份余数
+
+逆向读 $m$ 个独立公平位。令 $k$ 为 1 的总数，$S_1&lt;\cdots&lt;S_k$ 为位置，从 1 编号。设
+$$
+ R_k=\sum_{i=1}^k3^{i-1}2^{-S_i}.
+$$
+对这条字的真起点，$T^m x=3^k2^{-m}x+R_k$。以下所有模运算的分母 2 可逆。分解 $d=3^j D$，$(D,6)=1$，令
+$\ell=\lfloor m^{1-\eta/2}\rfloor$。充分大时 $j\le\ell$。
+
+**要证的联合估计。** 固定整数 $u$。除去 $k&lt;m/3$ 这一指数小的尾，将
+$$
+   \left(k,\ R_k+3^k2^{-m}u \bmod 3^{k+j},\
+                R_k+3^k2^{-m}u \bmod D\right)                    \tag{G3}
+$$
+中的三进第 $\ell+1$ 位至第 $k+j$ 位替成独立均匀位，整张表的 $\ell^1$ 误差为 $O_{A,\eta}(m^{-A})$。此步保留模 $D$ 的读数。下一节再把它与低三进位分开。
+
+先在无穷公平位流里取前 $r$ 个等待，即 $S_i-S_{i-1}$ 独立且 $\Pr(g=t)=2^{-t}$，$S_0=0$。令 $J_D(r,b)$ 为已给出 $S_r,\ R_r\bmod D$ 以及低 $b-1$ 位后，第 $b$ 个三进位的条件字符均值模方的期望。字符取 $\exp(2\pi i x/3)$。多给条件只会增大这个期望。对 $0\le a\le r,\ a&lt;b$ 有
+$$
+ J_D(r,b)\le J_D(a,b)J_D(r-a,b-a).                               \tag{G4}
+$$
+给出两段各自的总钟和模 $D$ 余数后，全段的这两项可恢复。再给出首段低 $b-1$ 位和尾段低 $b-a-1$ 位，全段低位和进位也已定。尾段乘数 $3^a2^{-S_a}$ 在移位后只在这一位上置换字符或取共轭。给出的信息在两段上分别独立，故模方相乘并可分别取期望。空段取 1。
+
+对 $\alpha=\lg 3,\ M=\lfloor 2r/\alpha\rfloor$，
+$$
+          \sum_{b=1}^M J_D(r,b)\ll \sqrt r+\lg D+\lg(2r).         \tag{G5}
+$$
+等待字熵为 $2r$ 比特。给定 $S_r$，整数 $B=2^{S_r}R_r$ 确定等待字。逐次减去末项 $3^{r-1}$，由二进赋值得最后一个间距，再除去相应二幂，最后一个未知由总钟确定。$S_r$ 的熵为 $O(\lg(2r))$。商 $\lfloor B/3^M\rfloor$ 的熵为 $O(\sqrt r+\lg(2r))$，因为
+$$
+ \mathbb E\lg(1+B/3^M)\le
+ \mathbb E(S_r-\alpha M)_+ + \mathbb E\lg(1+R_r)
+            \ll\sqrt r+\lg(2r).
+$$
+此处 $\mathbb E S_r=2r,\ \operatorname{Var} S_r=2r,\ \mathbb E R_r=r/3$。两次熵界均可把概率与正比于 $(1+t)^{-2}$ 的分布比较。故已给总钟后 $R_r\bmod3^M$ 至多损失上述熵，额外给出 $R_r\bmod D$ 至多再损 $\lg D$。对每一位，距均匀的熵差控制条件字符均值的模方，来自三点概率向量的二阶凸性。逐位相加得 (G5)。
+
+现在 $k\ge m/3,\ \ell&lt;b\le k+j$，取 $r=\lfloor b/2\rfloor$。在 $[1.1r,1.2r]$ 里按 (G5) 选 $b_1$，则
+$$
+ J_D(r,b_1)\ll r^{-1/2}+\lg(2D)/r,\qquad
+ J_D(k,b)\le J_D(r,b_1)J_D(k-b+b&#x27;,b&#x27;),\quad b&#x27;=b_1-r .
+$$
+后式先用 (G4) 去掉头 $b-b_1$ 段，再切 $r$。$b/25\le b&#x27;\le b/9$ 对充分大的 $b$ 成立。迭代任意固定 $s$ 次，所用 $r\gg_s\ell$，每次获得 $O_s(m^{-1/2+\eta/4}+m^{-\eta/2})=O_s(m^{-\eta/4})$。若最初 $b&gt;k$，则初值 $b\gg m$，各次仍有 $b&#x27;\gg_s m&gt;j$，差 $b-k$ 保持不变，所有切点都合法。故 $J_D(k,b)$ 小于任意固定负幂。转回定长 $m$，给 $S_k=t\le m$ 的质量乘 $2^{t-m}\le1$。从最高位逐位均化时，每一项 $\ell^1$ 误差至多 $\sqrt{2J_D(k,b)}$，由三点字符恒等式和 Cauchy 不等式得到。对全部 $(k,b)$ 求和后仍为任意负幂。给定 $k$ 作常量平移与在固定低位类上均化可交换，证得 (G3)。
+
+## 3　把模 $D$ 与低三进位、奇重分开
+
+$D=1$ 无需证明。逆读头 $\lfloor m/4\rfloor$ 位中有至少 $\ell$ 个 1，除去指数小的概率。固定头段后低 $\ell$ 位已定，尾段仍独立。尾段自左向右顺次配对，末尾可能有一位单列。对每对给出奇重 $s_i\in\{0,1,2\}$，频率 $\xi\ne0\bmod D$。当 $s_i=1$，01、10 两种位置使 $R_k$ 的值相差一个单位乘
+$3^{\sum_{t&lt;i}s_t}4^{-i}$，这里给定的头段只产生公共单位。因而字符期望模受下列乘积控制
+$$
+          \prod_{i:s_i=1}|\cos(\pi a_i/D)|,\qquad
+          a_{i+1}\equiv 3^{s_i}a_i/4 \pmod D .
+$$
+$a_i$ 取居中整数代表，$a_1$ 随 $\xi$ 置换全部非零类。对内交换不改变 $k$、头段或附加项 $3^k2^{-m}u$。
+
+记 $M$ 为完整对数。令矩阵 $P$ 在非零余类上作上述随机转移，$s=0,1,2$ 的概率为 $1/4,1/2,1/4$，$s=1$ 时另乘 $|\cos(\pi a/D)|$。行和、列和都至多 1，因为三种映射都是置换且乘子不超过 1。字符绝对值按非零频求和，连同所有头段和 $k$ 条件的联合 $\ell^1$ 误差，至多
+$$
+           S_M=\langle \mathbf 1,P^M\mathbf 1\rangle .             \tag{G6}
+$$
+这里先按完整的对重序列分类，对每行 Fourier 反演，再按行质量求和。尾部单列位可固定。无需保证每个固定的对重序列都混合。
+
+下面给出第 263 稿放大方法的简化计数。取 $b=\lceil\log_4 D\rceil+1$。称 $|a_i|\ge D/16$ 为一次命中。对任意既定的 $b$ 个对重和正整数 $K$，在 $1\le i\le b$ 有少于 $K$ 次命中的起始非零余类数，$K=1$ 时为零，其余至多 $(20b)^{2(K-1)}$。为此写
+$$
+       4a_{i+1}=3^{s_i}a_i+D e_i\quad(1\le i&lt;b).
+$$
+$|e_i|\le6$，相邻两项都未命中时 $e_i=0$。因此可能只有 $2(K-1)$ 个非零位置。给出这些位置与值，连乘递推式会唯一确定 $a_1\bmod 4^{b-1}$，因为其系数是奇数。$4^{b-1}\ge D$，居中代表至多一个。全零会迫使 $a_1=0$。用带空位、可补齐的长度 $2(K-1)$ 的编码即得所给计数。
+
+令 $\rho=(1+\cos(\pi/16))/2&lt;1$。在至少有 $K$ 次命中的一支上，乘子期望至多 $\rho^K$，此处指**带指示函数的期望**。第 $i$ 次是否命中只取决于此前的对重，在一次命中上再揭示本对，对乘子的条件期望至多 $\rho$。从第 $K$ 个命中向前逐个取条件期望，随时丢去以后仍需命中的限制即可。取 $f=(P^*)^t\mathbf 1$，有 $0\le f\le1,\ \sum f=S_t$。分少命中和多命中两类，得到
+$$
+  S_{t+b}\le\rho^K S_t+
+       \mathbf1_{K\ge2}(20b)^{2(K-1)}.                            \tag{G7}
+$$
+少命中的计数在固定全部对重后作，多命中的期望在固定起始余类后作。
+
+若 $S_t\ge(20b)^{C_0}$，取 $K=\lfloor\ln S_t/(4\ln(20b))\rfloor$，常数 $C_0$ 足够大。第二项至多 $\sqrt{S_t}$，所以 $S_{t+b}\le S_t^{1-c/\ln(20b)}$，其中 $c&gt;0$ 可取绝对常数。由 $S_0=D-1$，经 $O(\ln^2(20b))$ 个块就进入较小范围。其后取 $K=1$，再用 $O_A(\ln(20b)+\ln m)$ 块可得 $S_M\ll_A m^{-A}$。确实 $b\ll m^{1-\eta}$ 且 $M\gg m$，这些块放得下。由 (G6) 可在保留头段及奇重时把模 $D$ 均化。与 (G3) 连用，由中国剩余定理，最终只需保留 $k$ 和 $R_k\bmod3^\ell$，其余 $3^{k+j}D$ 模数下相容的类等概率。
+
+## 4　从随机字回到真整数，没有任意末点损失
+
+每个长 $m$ 的字对应唯一的起点类模 $2^m$。这是把 $x$ 换成 $x+2^m$ 后旧奇偶字不变而末值增加奇数 $3^k$ 的逐步归纳。再给出 $x\equiv u\bmod d$ 后，对每个字起点公差为 $2^m d$，整数像的公差为 $3^k d$，余类正是 (G3) 的两读数。记
+$$
+ I_k=3^k2^{-m}I,\qquad V_k=3^k2^{-m}W .
+$$
+真像区间比 $I_k$ 多平移 $0\le R_k&lt;3^k$，两端总共只差有界个该类整数。按 $d/W$ 给每个起点质量，对全部 $2^m$ 个字的总误差为 $O(2^m d/W)$。
+
+对固定字，在 $I_k$ 里给其相容类的每个整数质量
+$2^{-m}3^k d/V_k=d/W$。故余类分布上每单位 $\ell^1$ 误差移到真整数后，至多放大 $1+3^kd/V_k=1+2^m d/W$ 倍。应用前两节，除去任意负幂误差后，得到的 $(k,y)$ 联合表为
+$$
+ \mathbf1_{y\in I_k}\frac{3^\ell}{V_k}
+       \Pr\{K=k,\ R_k\equiv y\bmod3^\ell\},\qquad k\ge m/3.         \tag{G8}
+$$
+其中 $K$ 服从公平字的奇重分布。低奇重部分的总质量至多二项尾加边界误差。$2^m d/W$ 指数小。(G8) 与 $d,u$ 都无关，和 $d=1$ 比较即证 (G1)。由于误差在整个联合表上求和，后续读取任意确定事件都不再付误差倍数。
+
+## 5　素起点上界
+
+给出常用 Selberg 上界筛 的本题版本，避免误差常数混用。取 $R=\exp(m^{1-\eta}/3)$，$\mathcal D$ 是不超过 $R$ 且与 6 互素的平方自由数，$G=\sum_{t\in\mathcal D}1/\varphi(t)\gg\ln R$。下界可把 $1/\varphi(t)$ 换成 $1/t$，再用 $\mu^2(t)=\sum_{s^2\mid t}\mu(s)$ 求和，与 6 互素的平方自由整数有正密度。定义
+$$
+ \lambda_e=\frac eG\sum_{t\in\mathcal D,\ e\mid t}
+             \frac{\mu(t/e)\mu(t)}{\varphi(t)} \quad(e\in\mathcal D).
+$$
+有 $\lambda_1=1,\ |\lambda_e|\le e/\varphi(e)\le2^{\omega(e)}$。素数 $x&gt;R$ 在 $(\sum_{e\mid x}\lambda_e)^2$ 上取值 1。展开此平方并用 (G1)。主项系数为
+$$
+ \sum_{e,f}\frac{\lambda_e\lambda_f}{[e,f]}=
+ \sum_{t\in\mathcal D}\varphi(t)
+       \left(\sum_{e\in\mathcal D,\ t\mid e}\frac{\lambda_e}{e}\right)^2
+ =G^{-1},
+$$
+由 $\gcd(e,f)=\sum_{t\mid e,f}\varphi(t)$ 与 Möbius 反演可得。误差总乘数至多
+$\sum_{v\le R^2}12^{\omega(v)}/v$，此处只需平方自由 $v$，故至多 $(1+2\ln R)^{12}$，由十二因子有序分解计数即得。把 (G1) 的幂次预先提高 14，另计至多 $R$ 个小素数，得 (G2)。
+
+## 6　能交给别处的部分
+
+* 对任一正整数 $z$，可以筛选 $m$ 步以后某天访问 $z$ 的事件，或者以后再也不小于某个外给门槛的事件。若某种整体归宿在任意条件下都由 $T^m x$ 决定，诸如进入一个指定圈或无界逃逸，它也符合 (G1)。同余均匀的精度针对整窗，不要求归宿有自然密度。
+* 对前 $m$ 步本身的首降、峰高、控制全前缀或按 $x$ 定门槛的事件，不能直接调用 (G1)。$m$ 后再到 $z$ 也不保证此前从未到过。
+* 若某个未来事件在素起点中占正比例，则它至少容纳 $\gg_\eta W/(\lg W)^\eta$ 个整起点，任意固定 $\eta&gt;0$，此处取 $I=[W,2W)$ 并用素数定理。无须猜测素数输入的奇偶位相互独立。
+
+# M3　给定真整数的未来，起点还能筛到多深
+
+## 1　两个不同的量词
+
+以 $T(2u)=u,T(2u+1)=3u+2$ 计日，$\lg=\log_2$。在任意正整数窗 $I=[a,a+W)$ 上，记 $L=\lg W$，$m\ge c L$，$c&gt;0$ 固定。记 $K_m$ 为前 $m$ 次操作使用奇规则的次数，令
+$$
+ V_m(x)=(K_m(x),T^m x),\qquad
+ \Delta_d(F)=\max_{u\bmod d}\left|\sum_{x\in I} F(V_m(x))
+       \left(\mathbf 1_{x\equiv u\pmod d}-\frac1d\right)\right|.
+$$
+求和变量均取整数，$|F|\le 1$，容许复值。$F$ 可以读出当日完整整数、此前的总奇重以及此后任意长的真轨道，甚至读出永远不会回头这个事件。不能凭空读回完整早史。$a,W,m$ 均可改变 $F$。以下常数与窗的位置、日期上界、所读的事件及每模选择的余类无关。
+
+**定理一。** 对每个 $A&gt;0$ 存在 $B=B(A)&gt;0$，有
+$$
+ \sup_F\sum_{\substack{d\le W^{1/2}L^{-B}\\ d\ {\rm odd}}}\Delta_d(F)
+             \ll_{A,c} W L^{-A}.                                      \tag{1}
+$$
+**定理二。** 存在 $\delta=\delta(A,c)&gt;0$，有
+$$
+ \sum_{\substack{d\le W^\delta\\ d\ {\rm odd}}}\ \sup_F\Delta_d(F)
+             \ll_{A,c} W L^{-A}.                                      \tag{2}
+$$
+(2) 允许每个模数问不同的问题。等价地，各模数先把整个 $(k,y)$ 表逐格取绝对值求和，再取最坏的余类。所付出的代价是较低的分布水平。两式都容许 $3$ 的幂。亦都可在被求和项上另乘任意固定长度起始奇偶字的指示函数，特别是指定起点奇偶性，见第 5 节。
+
+**出处与增量。** cassian_mahler，rStation 392 v1 的前半篇以双线性大筛处理最终不变集合，已给出与 6 互素模数的 $1/2-\varepsilon$。该文还另述超过 $1/2$ 的特殊加权分布，本文不使用后半篇。以下把早段切两种不同长度。长段处理低频并保留完整像，短段只为构造两个大筛因子。由此在任意平移窗把 $1/2$ 的损失降为对数幂，并可问具体日期、总奇重和全体奇模。再用另一种分段证明 (2)。小模数的输入是本轮 G1，特别是 (G3)–(G8)，那里写清了此前的带钟三进数字法、Leen 与 rStation 263 的输入。另可对照 B01 第 24 稿，那里的偏置给定末点相对误差任务不同。这里的“可筛”指绝对误差，对于单个极稀事件没有自动的相对精度。
+
+**与旧稿的实质重合。** 回查 W349 第 1 节及 (4)，第 4.1 节的熵高度 (7) 已在那里出现。若采用其额外的 av_119 输入，(4) 保留整钟并将 $3^k$ 上的 $d$ 个提升一起均化，直接给出 (2) 的更强逐模形式。具体地在长 $m$ 位中保留 $k\ge m/3$，逐个 $k$ 将定奇重的概率表按 $2^{S_k-m}\mathbf1_{S_k\le m}$ 限回定长。依 (4) 逐个 $d\le 2^{\delta m/3}$ 的误差仍是 $O_A(m^{-A})$，预先把幂次提高 2。然后用第 4.3 节得到 $\Delta_d(F)\ll_{A,c} W/(dL^A)$，即使问题随模数变化也可。故 (2) 在此只作为不调用该低位联合输入的另一证明。主增量是 (1) 的高水平与用途。
+
+## 2　通用的两件小工具
+
+记 $e(t)=\exp(2\pi i t)$。若 $\Theta$ 在圆周上间距至少 $\rho$，$u_j$ 支持在长 $H\ge1$ 的实区间内的整数上，则
+$$
+ \sum_{\theta\in\Theta}\left|\sum_j u_j e(j\theta)\right|^2
+              \ll (H+\rho^{-1}) \sum_j|u_j|^2.                       \tag{3}
+$$
+平移支撑使频率在 $[0,H+1]$ 中，记所得多项式为 $P$。把点值 $|P|^2$ 与中心长 $\rho$ 的弧平均比较，差不超过弧上 $\int 2|PP&#x27;|$。各弧内点不交，Parseval 与 Cauchy 不等式即给 (3)。以下用到 $R\le r&lt;2R$ 的既约分数，间距至少 $(2R)^{-2}$。各分母下的分子可分别任意置换。
+
+长 $s$ 的奇偶字 $w$ 含 $k$ 个奇输入时
+$$
+ 2^s y=3^k x+B_w,\qquad y=T^s x,\qquad B_{w b}=3^b B_w+b 2^s
+          \quad (b=0,1).
+$$
+$w$ 决定唯一的 $x\bmod 2^s$，全体字与全体类相配。因此固定 $k$ 时整数 $B_w$ 两两不同。若 $w$ 等权，递推给 $\mathbb E(B_w/2^s)=s/4$。对任意 $s\le m$ 有 $V_m(x)=(k+K_{m-s}(y),T^{m-s}y)$，下文把 $F$ 对应的函数简记为 $F_{s,k}(y)$，在非正数上延为零。
+
+## 3　证明 (1)
+
+取
+$$
+ M=16(A+10),\qquad H=3M/2,\qquad C=2000 M,\qquad
+ B=2C,\qquad Q=W^{1/2}L^{-B}.
+$$
+充分大的 $W$ 才需讨论。先用长段 $m_0=\min(m,\lfloor L/2\rfloor)$。对任一奇 $1&lt;r\le L^M$ 及其既约分子 $v$，(G1) 给
+$$
+ \left|\sum_{x\in I} F(V_m(x))e(vx/r)\right|\ll_{A,c} W L^{-3M}.    \tag{4}
+$$
+因为 $F$ 可由 $V_{m_0}$ 读取，对 $r$ 类分别减去均值求和即可。G1 的全表估计允许有界复函数。
+
+另取短段 $s=\lceil C\lg L\rceil$。删去 $k&gt;0.55s$ 或 $B_w&gt;2^s L^H$ 的字。按二项尾及上面的期望，删去比例
+$\epsilon_s\le e^{-s/200}+s/(4 L^H)\ll s L^{-H}$。被删项对各模余类偏差的总贡献至多
+$$
+ O(\epsilon_s W L+2^s Q),                                           \tag{5}
+$$
+因为每字每类的数量至多 $W/(2^s d)+1$，这里必须用 $d$ 为奇。以下只算保留项，记对应字符和为 $S(\theta)$。低分母时用 (4) 加 $O(W\epsilon_s+2^s)$。展开同余指示函数，约分并交换次序，总偏差至多
+$$
+ \sum_{1&lt;r\le Q,\ r\ \mathrm{odd}}\frac{1+\ln Q}{r}
+              \sum_{v\bmod r}^{*}|S(v/r)|.                         \tag{6}
+$$
+星号只取既约分子。故 $r\le L^M$ 共付 $O_{A,c}(L^{M+1}(W L^{-3M}+W\epsilon_s+2^s))\ll W L^{-A}$。小分母处的删项损失已单独支付。
+
+高分母部分给每一字按 $k$ 和 $z=y\bmod 3^k$ 分组，$0\le z&lt;3^k$，组记为 $\mathcal W_{k,z}$，其大小为 $n_z$。令 $T_0=W/2^s,\ Z=2^s/3^k$。组中
+$$
+ y=3^k t+z,\qquad x=2^s t+x_w,\qquad
+ x_w=\frac{2^s z-B_w}{3^k}\in[Zz-ZL^H,Zz]\cap\mathbb Z .
+$$
+一个组内各 $x_w$ 互异。当 $x\in I$ 时，$t$ 的区间可换为公共区间 $I_z=\{t:2^s(t+z/3^k)\in I\}$。每字两端至多改 $O(1+L^H)$ 个整数，代入 (6) 粗计损失 $O(Q L 2^s L^H)$，远小于目标。这样每组的和分离成
+$$
+ \left(\sum_{w\in\mathcal W_{k,z}}e(\theta x_w)\right)
+ \left(\sum_{t\in I_z}F_{s,k}(3^k t+z)e(2^s\theta t)\right).
+$$
+
+分母在 $[R,2R)$、$r$ 奇时，乘 $2^s$ 置换每个分母的既约分子。对两个因子分别用 (3)，Cauchy 给出每组在这些频率上的绝对值和上界
+$$
+ \ll \sqrt{(Z L^H+R^2)(T_0+R^2)n_z T_0}.
+$$
+再用 $\sum_z\sqrt{n_z}\le\sqrt{3^k 2^s}$，乘 (6) 的系数。每一 $k$、每段分母的总贡献至多常数倍
+$$
+ L\left(\frac{W L^{H/2}}R+\frac W{\sqrt Z}
+       +\frac{W L^{H/2}}{\sqrt {T_0}}+R\sqrt{3^k W}\right).
+$$
+现 $L^M\le R\le Q,\ 3^k\le 2^{0.88s},\ Z\ge 2^{0.12s}$，每项有超过 $L^{-A-3}$ 的相对节省。$k$ 及分母段总共 $O(s L)$ 种，得 (1)。
+
+## 4　证明 (2)
+
+把 $m$ 缩到 $m_0$ 并重新记为 $m\asymp_c L,\ m\le L/2$。本节用字的等权概率。目标是在总钟 $m$ 下，保留奇重 $k$ 和逆读截距 $R_k$ 的低三进位，将模 $3^{k+j}D$ 的其他位均化。$d=3^j D$，$(6,D)=1$。关键有两处，分别在三进高位及与 6 互素的部分。为避免同符异义，本节参数重新选取。
+
+### 4.1　给额外余数让出若干位
+
+在 G1 第 2 节 的无穷逆读公平位里，记 $S_i$ 为第 $i$ 个 1 的位置，$R_r=\sum_{i\le r}3^{i-1}2^{-S_i}$，$J_D(r,b)$ 为给出 $S_r,R_r\bmod D$ 及 $R_r$ 的低 $b-1$ 个三进位后，第 $b$ 位的非平凡字符条件均值的模方期望。与 (G5) 相比，改用
+$$
+ M_r=\left\lfloor\frac{2r-\lg D}{\lg 3}\right\rfloor,\qquad
+ \sum_{b=1}^{M_r}J_D(r,b)\ll\sqrt r+\lg(2r),\qquad M_r\ge1 .         \tag{7}
+$$
+确实，$C_r=2^{S_r}R_r$ 为整数，给出 $S_r$、$R_r$ 的模 $D$ 和模 $3^{M_r}$ 读数及商 $\lfloor C_r/(D3^{M_r})\rfloor$ 能重建整字。商的熵为 $O(\sqrt r+\lg(2r))$，因为 $D3^{M_r}\ge2^{2r}/3$，$\operatorname{Var}S_r=2r,\ \mathbb E R_r=r/3$，如 (G5) 与 $(1+t)^{-2}$ 概率比较。总熵 $2r$，$S_r$ 的熵 $O(\lg(2r))$，模 $D$ 消耗至多 $\lg D$，故余下的三进位条件熵与 $M_r\lg3$ 相差至多所述量。逐位凸性给 (7)。这里将模数的成本付在位数上，误差项中不再有 $\lg D$。
+
+令 $\ell=\lfloor m/40\rfloor,\ h=\lceil 8(A+10)\rceil$，取 $\delta&gt;0$ 小到当 $d\le W^\delta$ 时
+$$
+ \max(j,\lg D)\le 25^{-h}m/10^5,\qquad W^{2\delta}\le 2^{\lfloor m/4\rfloor}.
+$$
+对 $k\ge m/3,\ \ell&lt;b\le k+j$，用 (G4) 的条件字符次乘性。取 $r=\lfloor b/2\rfloor$，由 (7) 在 $[1.1r,1.2r]$ 内选 $b_1$ 后
+$$
+ J_D(k,b)\le J_D(r,b_1)\,J_D(k-b+b&#x27;,b&#x27;),\quad
+ b&#x27;=b_1-r,\quad J_D(r,b_1)\ll r^{-1/2}.
+$$
+这里先删 $b-b_1$ 个等待，再切出 $r$ 个。可作 $h$ 轮。因为每次 $b/25\le b&#x27;\le b/9$，$r\gg_h m$，$M_r&gt;1.2r$，且 $b-k\le j$ 在迭代中不变、总小于 $b&#x27;$。故 $J_D(k,b)\ll_h m^{-h/2}$。转成定长 $m$ 时，给 $S_k=t\le m$ 的权乘 $2^{t-m}\le1$，从高位往低位均化，逐项的 $\ell^1$ 误差至多 $\sqrt{2J_D(k,b)}$。
+于是保留 $(k,R_k\bmod3^\ell,R_k\bmod D)$，可把高三进位直到第 $k+j$ 位替成独立均匀位，误差
+$O_h(m^{2-h/4})$。$k&lt;m/3$ 的质量指数小。由 $u$ 引入的平移 $3^k2^{-m}u$ 不改变低三进位，均化也允许这个平移。
+
+### 4.2　模 $D$ 的平均，前两因子都要有消去
+
+逆读前 $b=\lfloor m/4\rfloor$ 位中至少有 $\ell$ 个 1，例外质量指数小。给出这段后低 $\ell$ 位固定。给出末 $m-3b$ 位。其间留两个互相独立的长 $b$ 位块。固定这两个块的奇重 $k_1,k_2$，在每块内部按**无条件**字权 $2^{-b}$ 算质量。全字的 $R_k\bmod D$ 是两块整数 $B_{w_1},B_{w_2}$ 的线性组合加常数。给出奇重后两个系数均为 2 和 3 的幂之积，模 $D$ 均可逆，与块内次序无关。这里 $B_w$ 按正向递推，$w$ 为相应逆读块的倒序。
+
+重取 $H=12(A+10),\ M=18(A+10)$。先去掉两块中任何 $B_w&gt;2^b m^H$ 的行，直接在概率表上付 $O(m^{1-H})$。对 $0\le i\le b$ 定义
+$$
+ A_i(\theta)=2^{-b}\sum_{\substack{w: \ K(w)=i\\ B_w\le 2^b m^H}}
+                        e(\theta B_w).
+$$
+把模 $D$ 均化的联合 $\ell^1$ 误差按 Fourier 反演，至多为各奇重对、各非平凡字符上 $|A_{k_1}(c_1\theta) A_{k_2}(c_2\theta)|$ 之和，另加删项及例外。这里 $c_i$ 为上述单位，外侧两段按字权平均。归一化的 $D^{-1}$ 被全部 $D$ 类的和抵消。平移部分只给单位模复数。
+对于每个固定奇重对，将此上界按 $1/d$ 求和，约成分母 $r&gt;1$，由于 $(r,6)=1$ 且
+$\sum_{d\le W^\delta,r\mid d}d^{-1}\ll_c m/r$，所得上界为
+$$
+ \ll_c m \sum_{\substack{1&lt;r\le W^\delta\\(r,6)=1}}
+       \frac1r\sum_{v\bmod r}^{*}
+             |A_{k_1}(c_1v/r)A_{k_2}(c_2v/r)| .                  \tag{8}
+$$
+有理数单位乘 $v/r$ 指先按模 $r$ 求逆。其值对 $r$ 的各个倍数模相容。
+
+大分母 $r&gt;m^M$ 时，对两个因子用 (3)，每一方的平方和至多
+$$
+ \ll (2^b m^H+W^{2\delta})2^{-b}\ll m^H .
+$$
+这里用固定奇重内 $B_w$ 互异，且单位乘法置换既约分子。Cauchy 后 (8) 的该段至多 $O_c(m^{1+H-M})$。
+
+小分母 $1&lt;r\le m^M$ 时，每个块在截断前的固定奇重 Fourier 和（仍带 $2^{-b}$）都至多
+$\exp(-c_0 b/\ln(2r))$，$c_0&gt;0$。为免混用“给定奇重后的条件均值”，简述理由。逆读位两两配对，给出对重 $s_i$ 后，$s_i=1$ 的两种次序产生 $|\cos(\pi a_i/r)|$，其中 $a_{i+1}\equiv 3^{s_i}a_i/4\bmod r$。给定频率后 $a_1$ 非零且固定。对重决定奇重限制，取模上界后可以丢掉该限制。按 (G6) 后的命中论证，每 $\lceil\log_4 r\rceil+1$ 对中至少有一次居中代表 $|a_i|\ge r/16$，否则从 $4a_{i+1}=3^{s_i}a_i$ 的整数等式得 $a_1=0$。命中可在揭示本对前判断，命中时条件收缩至多 $(1+\cos(\pi/16))/2$。重复即得所述界。删项使每个因子另付 $O(m^{1-H})$。
+于是 (8) 的小分母段至多
+$$
+ \ll_{A,c} m^{1+M}(e^{-c_A m/\ln m}+m^{1-H})^2 .
+$$
+两份误差相乘在此必需。再乘 $O(m^2)$ 个奇重对并计入第 4.1 节和直接删去的质量，总 $\ell^1$ 误差以权 $1/d$ 相加后是 $O_{A,c}(m^{-A-2})$。
+
+### 4.3　真整数不会再损失一个像的个数
+
+照 (G8)，起点类 $u\bmod d$ 与一个字给出公差 $2^m d$ 的起点列，和公差 $3^k d$、余数 $R_k+3^k2^{-m}u$ 的真整数像列。把像窗平移到 $3^k2^{-m}I$，每字两端只改有界个数，因为 $0\le R_k&lt;3^k$。按 $d/W$ 计质量，端点损失共 $O(2^m d/W)$，联合表误差放大至多 $1+2^m d/W$。均化后只剩 $k,R_k\bmod3^\ell$，表与 $d,u$ 无关。与 $d=1$ 的表相减，乘 $W/d$ 并求和，边界项 $O(2^m W^\delta)$ 可忽略，得 (2)。
+
+## 5　指定极短开头及误读
+
+固定起初 $h$ 个奇偶位，含 $j$ 个 1，令 $y=T^h x$。此时 $x\equiv u\bmod d$ 在像窗中选一个模 $3^j d$ 的类，去掉这一条件则选一个模 $3^j$ 的类，后者恰为前者的归约。像窗长 $3^j W/2^h$，两偏差相减即得上界
+$\Delta_{3^j d}(\widetilde F)+d^{-1}\Delta_{3^j}(\widetilde F)$。因此两定理均可加固定开头。甚至 $h\le C_0\lg L$，**全部这样的开头各自用不同的未来读数**也可合并，预先提高 $A,B$ 和缩小 $\delta$ 即可。由于 $2^h,3^h$ 至多为 $L$ 的固定幂，模数扩大、逐字求和及 $d^{-1}$ 的和都可支付。
+
+这里比较的是加开头以后的样本与它自己在奇模上的平均，不能直接推出开头与事件相对独立。在筛法中可先限定奇起点，但要保总量下界，仍须另证奇起点的质量。两定理都只给各模最坏一类的偏差和，不能再免费加总这些模的所有类。尤其 (2) 的上确界在逐类前，不能逐个整数选择不同事件。
+
+## 6　第一定理可以更早截断
+
+固定 $0&lt;\nu&lt;1$，(1) 和其中预设 $h\le C_0\lg L$ 的版本只需 $m\ge L^\nu$。确实，较短段仍长 $O_A(\lg L)$，大分母的论证不变。低频所用的 $m_0$ 现在只保证 $\gg L^\nu$，但 (G3)–(G8) 在 $r\le L^M$ 上直接给联合表误差
+$O_D(m_0^{-D}+2^{m_0}r/W)$，取 $D$ 充分大即可恢复 (4)。开头的提升仍只需把 $r$ 乘对数幂。这一观察也用于卷积权情形。没有由此推出固定 $m$ 的相同结论。
+
+# M4a　保留指定读数，把最小素因子推到四次方根以前
+
+## 1　引理
+
+令 $X$ 为大整数，$L=\lg X$。取 $0\le a_x\le1$（$1\le x\le X$），仅支撑在奇数上，$S=\sum a_x$。假定对所需的大常数 $A$ 存在 $B$，使
+$$
+ \sum_{d\le D,\ d\ {\rm odd}}|r_d|\ll_A X L^{-A},
+ \quad r_d=\sum_{d\mid x}a_x-S/d,\quad D=X^{1/2}L^{-B}.              \tag{a}
+$$
+例如 $a_x=\mathbf1_{x\ {\rm odd}}F(K_m(x),T^m x)$，$m\ge cL$，$0\le F\le1$，由 M3 定理一。对本篇只需 $A=20$。所有隐常数容许依赖 (a) 的常数。以下结论的精度与 $F$ 无关。
+
+给定 $0&lt;\epsilon&lt;1/4$，令 $\mathcal R$ 为各素因子均至少 $X^{1/4-\epsilon}$、平方自由、且恰含 1 至 3 个素因子的数。则
+$$
+ c_\epsilon S/L-O_\epsilon(X L^{-10})
+ \le\sum_{x\in\mathcal R}a_x
+ \le C_\epsilon S/L+O_\epsilon(X L^{-10}).                           \tag{b}
+$$
+
+若 $Z\to\infty$，$\ln Z=o(\ln X)$，只排除小于 $Z$ 的素因子，记为 $P^-(x)\ge Z$，允许 $P^-(1)=+\infty$，则
+$$
+ \sum_{P^-(x)\ge Z}a_x=(2+o(1)) S\prod_{p&lt;Z}(1-1/p)
+                      +O(X L^{-10}).                                 \tag{c}
+$$
+
+## 2　筛的版本
+
+使用经典一维线性筛，见 Friedlander–Iwaniec，*Opera de Cribro* 第 11 章，定理 11.12。便于逐式对照，参见 Tao 的讲义定理 2 与式 (10)–(13) 及 Suzuki 定理 14.8。前一网页末尾有作者对所附证明的勘误，这里只引用书中筛定理，网页作记号索引。
+
+本题剔除的是奇素数 $p&lt;z$ 的零类，局部密度 $1/p$，
+$$
+ V_o(z)=\prod_{3\le p&lt;z}(1-1/p)\sim 2e^{-\gamma}/\ln z .
+$$
+这里和下文 $p$ 只走素数。Mertens 乘积估计给所需的一维条件。用水平 $z^s$ 时，主项 $S V_o(z)$ 的上、下系数为 $F(s)+o(1)$、$f(s)+o(1)$，误差至多固定常数倍的奇平方自由模 $d\le z^s$ 对应 $|r_d|$ 之和。只需每次 $s&gt;1$ 固定，有
+$$
+ F(s)=2e^\gamma/s\quad(1&lt;s\le3),\qquad
+ f(s)=2e^\gamma\ln(s-1)/s\quad(2&lt;s\le4),
+ \qquad F(\infty)=f(\infty)=1 .
+$$
+对 (c)，任给大常数 $s$，充分大时 $Z^s\le D$，先用两界再放大 $s$ 即可。具体地对每个精度，固定 $s$ 所带误差最终小于 $XL^{-10}$。对 (b) 的上界可把切点缩至 $\min(X^{1/4-\epsilon},X^{1/5})$，用 $s=3/2$。
+
+## 3　下界，靠近四次方根
+
+选 $0&lt;\tau\le1/10$，使 $1/(4+2\tau)\ge1/4-\epsilon$，令
+$$
+ s=2+\tau,\qquad v=4-2\tau,\qquad z=X^{1/(2s)},\qquad Y=X^{1/v}.
+$$
+在 $P^-(x)\ge z$ 的项上加权
+$$
+ w(x)=1-\frac1{4-v}\sum_{\substack{z\le p&lt;Y\\ p\mid x}}
+                  \left(1-v\,\frac{\ln p}{\ln X}\right).
+$$
+$w\le1$，若 $x$ 有至少四个不同的素因子，由 $\sum_{p\mid x}\ln p\le\ln X$ 有 $w\le0$。有大素数平方因子的例外个数至多 $\sum_{p\ge z}X/p^2\ll X/z$，另扣 1。故只需在该权下给出足够大的下界。
+
+常数项用固定 $s_0=2+0.9\tau$ 的下筛，$z^{s_0}\le D$。以 $8S/\ln X$ 为主项尺度，其下系数为
+$$
+ \frac{s}{s_0}\ln(s_0-1)+o(1) .
+$$
+
+对 $p$ 项，取 $p\mid x$ 的样本，主项参数 $S/p$，水平 $D/p$，改用更小的筛点
+$$
+ z_p=(D/p)^{2/3}&lt;z\le p .
+$$
+对所取参数成立，且 $z_p$ 一致为 $X$ 的正幂以上。因而用固定 $s&#x27;=3/2$，上界主项为 $(4+o(1))S/(p\ln(D/p))$。不用在 $s&#x27;\le1$ 的区域套用筛定理。余项用 $|r_{pd}|$，因为 $p$ 不在小素数内。$pd\le D$ 的每个模数至多有 $O(1)$ 个 $p\ge z$ 可以提出来，故包括系数在内只损失 $O_\tau(XL^{-20})$。
+
+记 $b=v/2=2-\tau$。素数倒数求和给出全部扣项在同尺度上的上系数
+$$
+ \frac1{4-v}\int_{1/(2s)}^{1/v}
+          \frac{1-vt}{t(1-2t)}\,dt+o(1)
+ =\frac1{2\tau}\int_b^s\frac{u-b}{u(u-1)}\,du+o(1)
+ \le \frac{\tau}{(2-\tau)(1-\tau)}+o(1).
+$$
+代换是 $u=1/(2t)$。这里 $1-2t$ 有正的统一下界，$D$ 的对数损失只改动 $o(1)$。扣项主系数至多 $.585\tau$，而 $\ln(1+.9\tau)&gt;.82\tau$。差严格为正，得 (b)。
+
+此处没有利用超过 $1/2$ 的加权分布，不推出其中有素数，亦未用素数输入独立的任何猜想。</p>
+<h2>Limitations</h2><p class="plain">这是整窗绝对误差。单个稀有事件未获相对精度，也未推出其中有素数。若读取额外的开头，需要本文所列的长度限制。旧稿 W349 与 av_119 已可给较小正幂水平的逐模估计，本文另给双块证明。仅作数学自检。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · 加权线性筛 · 双尺度 · 同余筛 · 真整数后史 · 素数上界</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.5281/zenodo.23268832" class="">https://doi.org/10.5281/zenodo.23268832 ↗</a><a href="https://personal.science.psu.edu/rcv4/571s25/Class571-04.pdf" class="">https://personal.science.psu.edu/rcv4/571s25/Class571-04.pdf ↗</a><a href="https://rstation.ai/problems/collatz/papers/209" class="">https://rstation.ai/problems/collatz/papers/209 ↗</a><a href="https://rstation.ai/problems/collatz/papers/260" class="">https://rstation.ai/problems/collatz/papers/260 ↗</a><a href="https://rstation.ai/problems/collatz/papers/263" class="">https://rstation.ai/problems/collatz/papers/263 ↗</a><a href="https://rstation.ai/problems/collatz/papers/392/v1" class="">https://rstation.ai/problems/collatz/papers/392/v1 ↗</a><a href="https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/" class="">https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/ ↗</a><a href="https://www.suzuyu1729.com/notes/NagoyaSeminar2022/RosserIwaniec.pdf" class="">https://www.suzuyu1729.com/notes/NagoyaSeminar2022/RosserIwaniec.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T20:32:25Z">2026-12-29T20:32:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>906f80b86dadf44557fbcc1d3736aa8b0139094d3cedc0243d4f0bcc40e1db96</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

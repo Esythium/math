@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从长前缀超额到不同真整数的普通同余对 · Esythium</title>
+<meta name="description" content="Current 只须给有指定合格前史的不同整数中相同低位的有序对作指数上界。例如阈值 0.421、低位比例 0.597，非对角指数上界 0.59758021 将推出带峰本原周期 μ 的上极限低于 0.199524286816。还可只数每个固定日差下的远对。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-unweighted-pairs-after-a-common-history-test/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>从长前缀超额到不同真整数的普通同余对</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-29T20:32:25Z">2026-12-29T20:32:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">只须给有指定合格前史的不同整数中相同低位的有序对作指数上界。例如阈值 0.421、低位比例 0.597，非对角指数上界 0.59758021 将推出带峰本原周期 μ 的上极限低于 0.199524286816。还可只数每个固定日差下的远对。</p>
+<h2>Assumptions</h2><p class="plain">周期最小值 m≤K^{2+o(1)}，最大值至少 2^{K/10−o(K)}。同余对上界是额外待证前提。</p>
+<h2>Basis and argument</h2><p class="plain">把后续收缩改为有前史的整数之间的两两计数
+
+最初的两段推导曾改问带权三次和或扣均值的二次量。现在改动两处。第一，利用整圈上很多起点都必须通过前缀检验，把高费历史与高费未来放在不同时间。第二，用十六位估计压低前史的人数上界。现在只需数一批互异整数中有多少对低位相同。下文给出足够的数值，实际渐近计数仍未证明。
+
+1 条件与证明
+
+T 在偶数上除二，在奇数上先乘三加一再除二。J_i 计第 i 日之前的奇输入。沿用所引长前缀记录的 \(T,J_i,u_i,D_n,S_n,X_b(c)\)。特别地
+\[
+ u_i=2^i/3^{J_i},\quad D_n=\max_{i\le n}u_i,\quad
+ S_n=\sum_{i&lt;n}u_i/D_n,\quad
+ X_b(c)=\{0&lt;x&lt;2^b:D_{2b}\le8,\ S_{2b}\ge2bc\}.
+\]
+零起点在所用位长会被淘汰。考察 \(y=T^t x\)，其中 \(x\in X_b(c)\)，\(2b\le t\le b^2\)。只在已走过的 \(t\) 日上提要求。同一 \(y\) 可有许多前史，计数时只取一次。
+
+* 全部（all）。前 \(t+1\) 个状态互异，终点 \(0&lt;y&lt;2^b\)。
+* 保留下限（floor）。再要求所有状态严格大于 \(2^{b-3}\)。
+* 全部前缀（every）。再要求 \(3\nmid x\)，\(cx,cy&lt;2^{b-2}\)，\(D_t^4\le32\)。令 \(m&#x27;_t=\min(2^{b-2},x,\ldots,T^t x)\)。对每个 \(1\le i\le t\) 都要求
+\[
+            S_i\ge ci,\qquad
+            m&#x27;_t\sum_{0\le r&lt;i}1/T^r x&gt;ci .
+\]
+各前缀用同一 \(m&#x27;_t\)。
+
+任取一种所得的集合记为 \(U\)。取 \(n=\lceil\rho b\rceil\)，记
+\[
+ m_z=\#\{y\in U:y\equiv z\bmod 2^n\},\qquad
+ M=\sum_z m_z(m_z-1).
+\]
+本篇 \(M\) 指有序对数，最高状态另记 \(M_*\)。不数自己与自己，不给答案加权，也不减掉均匀分配的背景。令 \(d=\rho(1.3182-1.53c)\)。
+
+充分条件。 对下表任意一行，若能在该行参数下证明
+\[
+                     M\le2^{(1-d)b+o(b)},                         \tag{1}
+\]
+则对 \(K\to\infty\)、\(m\le K^{2+o(1)}\)、\(M_*\ge2^{K/10-o(K)}\) 的正整数本原快捷周期序列，必有
+\[
+     \limsup\mu\le \frac{c\alpha(1-h)}{4\ln 2},
+     \qquad h=1/(10(\alpha-1)),\quad\mu=m(A-\alpha K)/K.          \tag{2}
+\]
+这里 \(A\) 为总日数，\(K\) 为奇步数，\(m\) 是最低状态，\(\alpha=\lg3\)。
+
+| 首段及未来阈值 \(c\) | 低位比例 \(\rho\) | 标签指数 \(d\) | (1) 允许的指数 | (2) 的数值上界 |
+|---|---|---|---|---|
+| 0.421 | 0.597 | 0.40241979 | 0.59758021 | 0.199524286816 |
+| 0.4219 | 0.6 | 0.4036158 | 0.5963842 | 0.199950823296 |
+
+条件 (1) 甚至只须对具有 \(D_n\le8,\ S_n\ge cn\) 这一未来读数的同标签对成立。该读数由标签决定。
+
+若 \(\limsup\mu&gt;c\alpha(1-h)/(4\ln2)\)，可取固定 \(\epsilon&gt;0\) 和无穷子列，使 \(4\ln2\,\mu\) 比 \((c+2\epsilon)\alpha(1-h)\) 大一个固定正数。按 所引长前缀记录 §3 扣去含峰的 \(K^7\) 以上整段。余段长 \(N\le\alpha(1-h)K+o(K)\)，总倒数费用为 \(4K\ln2\,\mu+o(K)\)。在余段对 \(v_i=m/x_i\) 用阈值 \(c+2\epsilon\) 的后缀最小部分和论证。删掉末 \(b^2=o(K)\) 日后，仍有 \(G\) 中 \(\gg K\) 个日期，从每个日期开始至 \(b^2\) 的全部非空前缀都有 \(v\) 平均值大于 \(c+2\epsilon\)。
+
+这些日期上的状态互异、模 3 为单位，且 \(x&lt;m/(c+2\epsilon)\)。每个 \(j\le b^2\) 的乘积误差为 \(O(b^2/m)=o(1)\)，这里只用 \(b=\lceil\lg(4m)\rceil\)。故 \(D_j\le(c+2\epsilon)^{-1}(1+o(1))&lt;2^{5/4}\)，\(S_j\ge(c+\epsilon)j\)。又 \(2^{b-3}&lt;m\le2^{b-2}\)，所以 floor 与 every 的所有真实倒数检验也通过，包括以同一 \(m&#x27;_t=\min(2^{b-2},y_0,\ldots,y_t)\) 对所有 \(j\le t\) 检验。若终点日也在 \(G\)，则还满足 \(cy_t&lt;2^{b-2}\)。
+
+将余段分成长度至多 \(b^2\) 的连续块。每块从首个 \(G\) 日起的前 \(2b\) 日至多丢掉 \(2b\) 枚。其余 \(G\) 日均能由块内首个 \(G\) 日在允许时间到达。总丢失 \(O(K/b+b)=o(K)\)。因此 \(U\) 中有一批 \(W\) 大小 \(\gg K\)，每枚起点自身的未来 \(n\) 日也满足 \(D_n\le8,\ S_n\ge(c+\epsilon)n\)。这一性质只对 \(W\) 使用，无须断言 every 中所有终点的未来都高费。
+
+2 标签支持与去对角
+
+\(y\bmod2^n\) 与其前 \(n\) 日奇偶字双射，终日的 \(J_n\) 也已确定。固定最低日和该日奇重，初始相对高度确定且非负。用所引两段碰撞记录中尾段的形式标签上界 的单字证书 \(\nu=1.53,\ P_\nu\le1.3182\)，再对 \(O(n^2)\) 种最低资料求和。故 \(W\) 所占标签数 \(H\) 满足
+\[
+       H\le 2^{(d-1.53\rho\epsilon)b+O(\lg b)},\qquad
+       d=\rho(1.3182-1.53c).
+\]
+设 \(M\) 为 \(U\) 内不同元素同标签的有序对数。只在 \(W\) 上作 Cauchy 即得
+\[
+         |W|^2\le H(|W|+M),\qquad |W|\le H+\sqrt{HM}.
+\]
+因此只需 \(M\le2^{(1-d)b+o(b)}\)，临界指数允许取等号。右侧便为 \(2^{(1/2-\eta)b+o(b)}\)，其中某个固定 \(\eta&gt;0\) 来自 \(\epsilon\) 且 \(d&lt;1/2\)。这与 \(|W|\gg K\ge2^{b/2-o(b)}\) 矛盾。还可只数两端均过 \(D_n\le8,\ S_n\ge cn\) 的同标签对。
+
+令 \(Q=2302/2108,\ a=\tfrac43(Q-1.53c)\)。对两组指定参数复核如下，末列为 \(\limsup\mu\) 的上界向上截取。
+
+| \(c,\rho,R\) | \(a\) 约 | \(2a-\rho\) 约 | \(d\) | \(1-d\) | \((R+d)/2\) | 周期结论 |
+|---|---:|---:|---:|---:|---:|---:|
+| .421，.597，.5975 | .597200481 | .597400961 | .40241979 | .59758021 | .499959895 | .199524286816 |
+| .4219，.6，.596 | .595364481 | .590728961 | .4036158 | .5963842 | .4998079 | .199950823296 |
+
+两行均有 \(\max(a,2a-\rho)&lt;R&lt;1-d\)。因 \(|U|\le b^2|X_b(c)|\)，若采用新的 \(a\)，计入对角也不改变这两行的条件。\(2a-\rho\) 只是按首段规模上限估算的均匀分配指数，无法据此推出真实同余对上界。
+
+3 缩小待查的同余对
+
+以下限制可同时采用。
+
+* 对每个固定 \(j\ge1\)，只须分别估计同一 \(t=2jb\) 的后继对，无须对随 \(b\) 增长的 \(j\) 一致。按日期模 \(2b\) 分链，每链每 \(r+1\) 个位置成一组。每组内除首个 \(G\) 日外，其他 \(G\) 日都有间隔 \(2jb,\ 1\le j\le r\) 的 \(G\) 前驱。总损失至多 \(N/(r+1)+2b\)。取固定大 \(r\) 使其小于 \(|G|/2\)，再沿子列固定一个 \(j\)，仍有 \(\gg K\) 个终点。可进一步要求两前驱的 \(J_t\) 相同。因两端均在 \([m,m/c]\)，斜率 \(3^{J_t}/2^t\) 在固定正区间内，只有 \(O(1)\) 种奇重。
+* 只须估计 \(|y-y&#x27;|\ge2^{(\rho+1/2-d)b}\) 的远对。对每个 \(y\)，更近的同余整数至多 \(O(2^{(1/2-d)b})\) 枚，故在 \(W\) 上其总量与 \(|W|^2/H\) 的比至多 \(O(H2^{(1/2-d)b}/|W|)=o(1)\)，可直接吸收。两组距离指数分别为 \(0.69458021,0.6963842\)。同理可丢掉两段见证轨道 \([0,t+n]\) 彼此相交的对，本原圈上每个日期至多与 \(O(b^2)\) 个其他日期发生这类相交。
+
+4 十六位估计在这一步的作用
+
+上面的逆向证明只数反证过程中产生的点。若希望直接计算整个前史集合上的二次和并付掉对角，必须控制这批点有多少。由四窗计数和新 \(Q\)，有
+\[
+       |U|\le b^2 |X_b(c)|\le2^{ab+o(b)}.
+\]
+任何分配都要满足 \(\sum_zm_z^2\ge\max(|U|,|U|^2/2^n)\)。若人数达到目前上界的指数，均匀分到各类时，指数可做到 \(\max(a,2a-\rho)\)。这只用来检验现有上界有没有先天不足。真实分配的上界仍须证明。
+
+若能对第 2 节表格中任一行证明 \(\sum_z m_z^2\le2^{Rb+o(b)}\)，则可直接用标签数上界及 Cauchy 得出人数指数 \((R+d)/2\)，并代回 (2)。此前 \(c=0.421\) 的首段指数为 \(0.600375686\ldots\)，仅对角一项按最坏规模计算就已超过 \(0.59758021\)。新界使整个二次和的方案在这两行都有余量。这个余量不能单独推出任一行的前提。
+
+5 有限对照
+
+实测程序在 \(4\le b\le36\) 逐规模先抽出满足 \(X_b\) 的所有起点，逐日推进至重复或 \(b^2\) 日。后继按整数值去重。先计算各桶，再判未来，因而未把所求的未来结论预先塞进历史。整数倒数检验用 \(2^{120}\) 有理包络，边界不明时回退到任意精度分数。下表取 \(b=36\)，两行参数在此都读低 22 位。末列按满足未来标签的不同整数计。
+
+| \(c\) | 前史范围 | 去重终点数 | 包括对角的二次和 | 非对角有序对 | 未来也通过 |
+|---|---|---:|---:|---:|---:|
+| 0.421 | 全部 | 890,382 | 1,063,904 | 173,522 | 27,262 |
+| 0.421 | 保留下限 | 68,526 | 69,530 | 1,004 | 2,155 |
+| 0.421 | 全部前缀 | 582 | 582 | 0 | 23 |
+| 0.4219 | 全部 | 842,300 | 997,702 | 155,402 | 25,364 |
+| 0.4219 | 保留下限 | 64,485 | 65,361 | 876 | 1,971 |
+| 0.4219 | 全部前缀 | 546 | 546 | 0 | 22 |
+
+独立程序复算了这六行。两个最严格集合的低 19 位已足以区分所有终点，低 18 位仍各有同一对不同整数重合。两套记录去重前分别有 1341、1240 份前史，不能把相同终点的多份来路算成不同整数。有限结果未证明 (1)。</p>
+<h2>Limitations</h2><p class="plain">没有证明渐近同余对界。两种枚举只复算有限范围。十六位估计降低了对角项和均匀计算中的最坏规模，没有给出真实分布。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · arithmetic observations</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/7a870ded2d53a983b3afb058b4944dd374d3c1d0/docs/research/arithmetic-observations/collatz-entropy-of-every-high-prefix-and-a-second-moment-limit/record.json" class="">https://github.com/Esythium/math/blob/7a870ded2d53a983b3afb058b4944dd374d3c1d0/docs/research/arithmetic-observations/collatz-entropy-of-every-high-prefix-and-a-second-moment-limit/record.json ↗</a><a href="https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json" class="">https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json ↗</a><a href="https://github.com/Esythium/math/blob/d3222a3483b65e57277935e19757a8424a638e1d/docs/research/arithmetic-observations/collatz-paired-residues-sixteen-bits-and-peak-bound/record.json" class="">https://github.com/Esythium/math/blob/d3222a3483b65e57277935e19757a8424a638e1d/docs/research/arithmetic-observations/collatz-paired-residues-sixteen-bits-and-peak-bound/record.json ↗</a><a href="https://github.com/Esythium/math/blob/f29c37d4948544c6cd7930d35e27b584abd535e7/docs/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/record.json" class="">https://github.com/Esythium/math/blob/f29c37d4948544c6cd7930d35e27b584abd535e7/docs/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/record.json ↗</a><a href="https://github.com/Esythium/math/blob/f29c37d4948544c6cd7930d35e27b584abd535e7/docs/research/arithmetic-observations/collatz-phase-separation-and-conditional-collisions/record.json" class="">https://github.com/Esythium/math/blob/f29c37d4948544c6cd7930d35e27b584abd535e7/docs/research/arithmetic-observations/collatz-phase-separation-and-conditional-collisions/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-29T20:32:25Z">2026-12-29T20:32:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3cf3a5d9ddbc6b16192b978f0869f5e2b396523a4f9abb731c7f627c70a99d22</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

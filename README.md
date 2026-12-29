@@ -70,6 +70,11 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [保留总奇重与真整数后史的双尺度同余筛界](https://esythium.github.io/math/research/collatz/late-event-two-scale-sieve/) · Research draft · Current · v1 · Collatz &#183; 加权线性筛 &#183; 双尺度 &#183; 同余筛 &#183; 真整数后史 &#183; 素数上界
+- [双时钟下两条逃逸轨道第一次真相遇的极限律](https://esythium.github.io/math/research/collatz/first-meeting-two-clocks/) · Research draft · Current · v1 · Collatz &#183; 两时钟 &#183; 条件结果 &#183; 极限分布 &#183; 第一次相遇 &#183; 逃逸轨道
+- [从长前缀超额到不同真整数的普通同余对](https://esythium.github.io/math/research/arithmetic-observations/collatz-unweighted-pairs-after-a-common-history-test/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
+- [平方尺度整数弧的两次读数&#12289;时差恢复与相位证书](https://esythium.github.io/math/research/arithmetic-observations/collatz-two-state-clock-recovery-and-phase-certificates/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
+- [带峰周期在同一批起点上强迫的多组重复平移](https://esythium.github.io/math/research/arithmetic-observations/collatz-repeated-translations-for-many-history-lengths/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [两路条件计数保留十六位余类后的真整数弧与带峰周期界](https://esythium.github.io/math/research/arithmetic-observations/collatz-paired-residues-sixteen-bits-and-peak-bound/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 - [A daily integer carry graph and two certified ranges for geometric Collatz fourth moments](https://esythium.github.io/math/research/collatz/fourth-moment-calendar-graph/) · Research draft · Current · v1 · Collatz &#183; additive energy &#183; carry graph &#183; fourth moment &#183; geometric waiting times
 - [A common nonzero exit frequency and uniform odd&#45;modulus estimates at individual Collatz targets](https://esythium.github.io/math/research/collatz/inverse-nonzero-frequency/) · Research draft · Current · v1 · Collatz &#183; exponential sums &#183; first hitting &#183; inverse tree &#183; odd moduli
@@ -77,11 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [A Gaussian transition in the maximal density of a specified Collatz fibre in short intervals](https://esythium.github.io/math/research/collatz/inverse-window-transition/) · Research draft · Current · v1 · Collatz &#183; Collatz fibres &#183; Gaussian transition &#183; odd steps &#183; short intervals &#183; synchronization
 - [Prefix&#45;restricted Syracuse concentration and sharp subcritical exponents for Collatz windows](https://esythium.github.io/math/research/collatz/inverse-window-exponents/) · Research draft · Current · v1 · Collatz &#183; Syracuse &#183; convolution &#183; first crossing &#183; inverse tree &#183; short intervals
 - [Short&#45;period window density from first&#45;entry parity and stronger criteria for finitely many positive Collatz cycles](https://esythium.github.io/math/research/collatz/cycle-window-parity-profile/) · Research draft · Current · v1 · Collatz &#183; criterion &#183; cycles &#183; first entry &#183; inverse windows &#183; sparsity
-- [真整数起点的最少调和权检验次数与最早联合排除](https://esythium.github.io/math/research/arithmetic-observations/collatz-finite-minimum-harmonic-tests/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [全前缀高调和权形式字的熵下界与未中心化二范数的限制](https://esythium.github.io/math/research/arithmetic-observations/collatz-entropy-of-every-high-prefix-and-a-second-moment-limit/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [真整数两段高调和权的相位分离与条件碰撞检验](https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-separation-and-conditional-collisions/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [带峰周期的同起点延长检验与线性多个长前缀见证](https://esythium.github.io/math/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
-- [Global optima for three complete menus of daily Collatz queries](https://esythium.github.io/math/research/arithmetic-observations/collatz-minimum-daily-queries-three-complete-menus/) · Research draft · Current · v1 · Collatz &#183; arithmetic observations
 
 <!-- research:end -->
 
