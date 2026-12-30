@@ -70,18 +70,18 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [六段增量平方类的任意固定阶能量](https://esythium.github.io/math/research/collatz/six-window-high-moments/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [临界圈的多日共同等和与短间距日历](https://esythium.github.io/math/research/collatz/shared-integer-pair-sum-calendars/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [先限定几列再读稀有的完整轨道](https://esythium.github.io/math/research/collatz/prime-transfer-with-conditional-histories/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [First passage below a moving level&#44; maximum segment growth and the one&#45;day distribution of natural Collatz orbits](https://esythium.github.io/math/research/collatz/orbit-minimum-and-finite-horizon-ratios/) · Research draft · Current · v1 · Collatz &#183; cycles &#183; first passage &#183; limit law &#183; maximal segmental score &#183; orbit minimum
+- [四路等和的正再生归约与中间钟判据](https://esythium.github.io/math/research/collatz/geometric-clock-positive-recurrence/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [每个充分大的和上同时限定所有加数的两只钟](https://esythium.github.io/math/research/collatz/fixed-sums-exact-arrival-clocks/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [准确日期标记的实频率与整带谱](https://esythium.github.io/math/research/collatz/exact-day-real-frequency-and-spectral-bands/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [旧源前驱树计数比与终止轨的同读数现象](https://esythium.github.io/math/research/collatz/escape-tree-ratio-and-terminal-mimics/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [相邻两奇日平方类的隔离与整批重数](https://esythium.github.io/math/research/collatz/consecutive-odd-square-class-multiplicities/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
+- [非平行仿射列带奇重同步的乘积尾界](https://esythium.github.io/math/research/collatz/affine-synchronization-product-tail/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 - [同一真素数的双时钟非平凡圈判据](https://esythium.github.io/math/research/collatz/two-clock-prime-cycle-detection/) · Research draft · Current · v1 · Collatz &#183; 判据 &#183; 双时钟 &#183; 周期 &#183; 真素数
 - [真素数样本的首次相遇与完整回访转移](https://esythium.github.io/math/research/collatz/prime-transfer-first-meeting-full-return-records/) · Research draft · Current · v1 · Collatz &#183; 后史 &#183; 回访 &#183; 真素数 &#183; 首次相遇
-- [移动目标的真素数首达与共同后程](https://esythium.github.io/math/research/collatz/moving-prime-first-arrival-common-tail/) · Research draft · Current · v1 · Collatz &#183; 共同后程 &#183; 真素数 &#183; 移动目标 &#183; 首次到达
-- [任意固定多枚真素数共同访问临界目标](https://esythium.github.io/math/research/collatz/many-prime-visitors-common-critical-target/) · Research draft · Current · v1 · Collatz &#183; 临界目标 &#183; 保护线 &#183; 多访客 &#183; 真素数
-- [固定的至多两素因子源集合与全部晚事件](https://esythium.github.io/math/research/collatz/fixed-semiprime-source-future-cell-transfer/) · Research draft · Current · v1 · Collatz &#183; 两素因子 &#183; 固定源集合 &#183; 未来分布 &#183; 模数
-- [真素数首次下降前的峰值尾律与多枚访客](https://esythium.github.io/math/research/collatz/first-descent-before-peak-prime-visitors/) · Research draft · Current · v1 · Collatz &#183; 多访客 &#183; 峰值尾律 &#183; 真素数 &#183; 首次下降
-- [逃逸主路上联合访客与门槛的可和界](https://esythium.github.io/math/research/collatz/escape-main-road-joint-visitor-summability/) · Research draft · Current · v1 · Collatz &#183; 可和界 &#183; 密度修正 &#183; 访客 &#183; 逃逸主路
-- [保护门槛下的精确访客饱和阈值](https://esythium.github.io/math/research/collatz/all-integer-visitor-saturation-thresholds/) · Research draft · Current · v1 · Collatz &#183; 临界目标 &#183; 有限证书 &#183; 访客分布 &#183; 饱和门槛
-- [任意目标时钟的统一加法转移](https://esythium.github.io/math/research/collatz/uniform-target-clock-additive-transfer/) · Research draft · Current · v1 · Collatz &#183; 加法卷积 &#183; 时钟 &#183; 目标到达 &#183; 素数转移
-- [受限两因子源与仿射真素数的联合筛](https://esythium.github.io/math/research/collatz/two-factor-sources-affine-prime-forms/) · Research draft · Current · v1 · Collatz &#183; 两素因子 &#183; 仿射素数 &#183; 标签转移 &#183; 筛法
-- [三枚真素数和的完整后史联合转移](https://esythium.github.io/math/research/collatz/three-prime-histories-and-segment-pairs/) · Research draft · Current · v1 · Collatz &#183; 三变量 &#183; 同步 &#183; 后史 &#183; 真素数 &#183; 短段均方
-- [同一真相遇源对的四素数表示](https://esythium.github.io/math/research/collatz/same-meeting-four-prime-forms/) · Research draft · Current · v1 · Collatz &#183; 四线性形式 &#183; 条件计数 &#183; 真相遇 &#183; 素数
 
 <!-- research:end -->
 

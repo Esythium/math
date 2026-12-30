@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六段增量平方类的任意固定阶能量 · Esythium</title>
+<meta name="description" content="Current 线性多行不同的六段起点均不超过 $K^C$ 时，商去 $(\ln K)^{1+o(1)}$ 维后，每个固定 $h$ 的乘积类至少 $K^{h-o(1)}$ 个，等和能量至多 $K^{h+o(1)}$。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/six-window-high-moments/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>六段增量平方类的任意固定阶能量</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-30T02:13:21Z">2026-12-30T02:13:21Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">线性多行不同的六段起点均不超过 $K^C$ 时，商去 $(\ln K)^{1+o(1)}$ 维后，每个固定 $h$ 的乘积类至少 $K^{h-o(1)}$ 个，等和能量至多 $K^{h+o(1)}$。</p>
+<h2>Assumptions</h2><p class="plain">取正文六个非零段首增量，读 2、3 以外的赋值奇偶。每一起点只取一行。采用 Pell 方程和低次数多项式的矩不等式，不需 BL。</p>
+<h2>Basis and argument</h2><p class="plain"># 十三　无条件的六段乘积类和任意固定重数的加法能量
+
+## 1. 结论
+
+沿用第一节的正奇数加速映射。一次窗口从某个合法正奇数 $x$ 出发，估值字恰有六段，两端允许截断，六个段首增量非零。只记六个增量乘积在 $p&gt;3$ 上的赋值奇偶向量 $v(x)$，**不记估值字、符号、2 和 3**。各行可以读不同的字。给定一张表，行下标为 $i$，记 $v_i=v(x_i)$。允许它们来自不同轨道。下文要求 $x_i$ 两两不同，不同时从一个 $x$ 取多个截法。
+
+**定理 13。** 设 $K\to\infty$，起点至多 $K^C$，$C&gt;0$ 固定，表有 $N\asymp K$ 行。令 $\ell=\ln K$，$u=\ln\ell$。可以事后任选 $\mathbb F_2$ 上维数 $\le\ell^{1+o(1)}$ 的子空间 $B$，在商空间记 $\bar v_i=v_i+B$。特别可删任意这么多个素数，不限制素数大小。对每个固定正整数 $h$，
+
+$$
+\begin{aligned}
+\max_b\#\{i : \bar v_i=b\}&amp;\le K^{o(1)},\\
+ E_h&amp;=\#\{(i_1,\ldots,i_{2h}):\ \bar v_{i_1}+\cdots+\bar v_{i_{2h}}=0\}
+ \le K^{h+o(1)},\\
+ \#\{\bar v_{i_1}+\cdots+\bar v_{i_h}\}&amp;\ge K^{h-o(1)}.
+\end{aligned}
+\tag{31}
+$$
+
+按有序行计，允许重复下标。末项即 $h$ 个窗口的乘积类数，限制为各行互异也成立。没有删去子空间时，三个估计中的 $K^{o(1)}$ 代价均可取 $\exp(O_{C,h}(\ell/u))$。所有结论均**不需要 BL、移动式、有限仿射核对、统一有理点数界或单位方程定理**。
+
+对 $h=2$ 得到 $\ge K^{2-o(1)}$ 个不同两两乘积类，超过第五节在 BL 下给的 $K^{4/3-\epsilon}$。但这里没有把任一给定非零比值的重数压到 $o(K)$，也没有断言一条单独的窗口向量只出现一次。第七节在附加前提下保障的整圈单例性质仍然更强。
+
+**既有工作。** 旧六段稿已按坏素数数目给出固定标签重数上界，旧全字稿第 4 段已用于受限高度上的单纤维 $X^{o(1)}$ 界。下面先以两个一次因子的 Pell 方程自足重证所需版本，再用稀疏向量的偶次矩控制自由变化的比值和高重乘积。下一节另把同圈条件用于大得多的线性商。
+
+## 2. 从一个乘积类到两个一次因子
+
+设字中第 $j$ 步前的除二累计次数为 $A_j$，$B_0=0,\ B_{j+1}=3B_j+2^{A_j}$。那么
+$$
+ 2^{A_{j+1}}(x_{j+1}-x_j)=(3-2^{e_j})(3^j x+B_j)+2^{A_j}.
+$$
+同一段内增量逐次乘 $3/2^{e_j}$，故任一段有非零段首增量就没有零步。由第二节第 1 段的初等整除界，整字成本 $W\le728\lg(4x)=O_C(\ell)$，任一字由六个估值和六个段长决定，总共 $O_C((1+\ell)^{12})$ 种。不必假设估值小于 192。
+
+对各段首，把上式右边调号使斜率为正，记为 $L_j(x)=a_jx+b_j$，现将六段重新编号 $j=1,\ldots,6$。在合法非零点上均正。若两根相同，较后根的状态是对应分支的二进单位不动点。逆推迫使中间状态全部是二进单位，较早根的状态便只能反复使用原来那个指数，矛盾。这与第八节第 2 段的判据相同。于是
+$$
+ P(x)=\prod_{j=1}^6 L_j(x),\qquad
+ D_w=\prod_{j&lt;k}|a_j b_k-a_k b_j|
+$$
+均为正整数，大小 $K^{O_C(1)}$，$P$ 的平方类在 $p&gt;3$ 上就是所求向量。每个整数 $1\le m\le K^{O_C(1)}$ 满足 $\omega(m)=O_C(\ell/u)$，因为含 $t$ 个素因子时 $m\ge(t+1)!$。因此每个 $v(x)$ 最多只有 $d=O_C(\ell/u)$ 个非零坐标。
+
+固定 $w$ 及一个实际出现的向量 $v$，取 $c=\prod_{p:v_p=1}p$，下标表示向量坐标。写 $L_j(x)=d_j z_j^2$，$d_j$ 无平方因子且为正整数。任一 $p\nmid 6D_wc$ 若出现在某个 $d_j$，它必须还出现在其他 $d_k$，从而整除对应行列式，矛盾。故每个 $d_j$ 都是 $6D_wc$ 的约数。前两个 $d_j$ 至多有 $4^{\omega(6D_wc)}=\exp(O_C(\ell/u))$ 种组合。它们确定一个非退化方程
+$$
+ a_2d_1 z_1^2-a_1d_2 z_2^2=a_2 b_1-a_1 b_2\ne0 .
+\tag{32}
+$$
+固定解后 $x$ 唯一。
+
+**所用二次方程的上界。** 对正整数 $a,b$ 和非零整数 $e$，$az^2-bw^2=e$ 的系数和待计解的绝对值都在 $K^{O_C(1)}$ 时，解数至多 $\exp(O_C(\ell/u))$。乘 $a$，将 $ab$ 的平方部吸入 $w$，得到 $U^2-DV^2=M$，$D$ 正且无平方因子，$M\ne0$。若 $D=1$，分解成两因子，解数由约数个数控制。对 $|M|\le K^{O_C(1)}$，有 $\tau(|M|)\le\exp(O_C(\ell/u))$。这是因为 $p\le\sqrt\ell$ 的素因子每个至多有 $O_C(\ell)$ 种指数，而大素因子的指数总和是 $O_C(\ell/u)$，使用 $k+1\le 2^k$ 即可。
+
+若 $D&gt;1$，固定 $g=\gcd(U,V)$，共至多 $\tau(|M|)$ 种。除去 $g$，写为 $U&#x27;^2-DV&#x27;^2=M&#x27;=M/g^2$。因 $\gcd(U&#x27;,V&#x27;)=1$，有 $V&#x27;$ 模 $|M&#x27;|$ 可逆。模数 1 直接按一个类处理。于是 $U&#x27;/V&#x27;$ 模 $|M&#x27;|$ 的可能数至多 $4\cdot 2^{\omega(|M&#x27;|)}$。确实 $D$ 无平方因子，若 $p\mid D$ 且 $p^2\mid M&#x27;$ 则无解，仅取模 $p$ 时最多一解。其他奇素数的单位平方根初始至多两个，再逐阶唯一提升。奇数的平方根模 2 幂至多四个，由两奇根的和、差中至少一个只含一枚 2 得到。
+
+同一剩余类中任两解的 $U&#x27;+V&#x27;\sqrt D$ 作商并用共轭有理化后，有理项及 $\sqrt D$ 项的分子都能被 $M&#x27;$ 整除，得到 $\mathbb Z[\sqrt D]$ 内范数为 1 的单位。两嵌入均为 $K^{O_C(1)}$，且因范数非零为整数，两者绝对值也都 $\ge K^{-O_C(1)}$。若这样一个单位的实绝对值 $z$ 大于 1，则 $z+z^{-1}$ 为大于 2 的整数，故有绝对常数的乘性间隔。每一剩余类至多 $O_C(1+\ell)$ 个解，计入符号亦同。证明完成。
+
+对 (32) 应用此界，再加所有字，即得每个未投影向量的重数上界 $M_0=\exp(O_C(\ell/u))$。
+
+## 3. 稀疏素位把高重能量降至接近对角项
+
+给每个出现过的素位独立均匀符号 $\xi_p\in\{-1,1\}$。置
+$$
+ F(\xi)=\sum_{i=1}^N\prod_{p:(v_i)_p=1}\xi_p .
+$$
+这是次数至多 $d$ 的多重线性多项式。由独立性，$\mathbb E F^2$ 等于原向量的相等行对数，至多 $NM_0$。更一般的 $\mathbb E F^{2h}$ 正好是原向量的 $E_h$。
+
+这里用下面的初等偶次矩不等式，自足给出证明。对次数不超过 $d$ 的实多重线性多项式，
+$$
+ \|F\|_{2h}^2\le (2h-1)^d\|F\|_2^2 .
+\tag{33}
+$$
+从最后一个符号分解 $F=F_0+\xi F_1$。先对该符号平均，再对剩下的平均施 Hölder，不等式
+$$
+ {2h\choose 2j}\le {h\choose j}(2h-1)^j
+$$
+由约去偶数因子即得，故
+$$
+ \mathbb E F^{2h}
+ \le \left(\|F_0\|_{2h}^2+(2h-1)\|F_1\|_{2h}^2\right)^h .
+$$
+对符号数归纳，注意 $F_1$ 次数至多 $d-1$，又 $\|F\|_2^2=\|F_0\|_2^2+\|F_1\|_2^2$，即证 (33)。对本表给出
+$$
+ E_h\le (2h-1)^{dh}(NM_0)^h .
+\tag{34}
+$$
+令 $r_h(a)$ 为和等于 $a$ 的有序 $h$ 元组数。$E_h=\sum_a r_h(a)^2$，每个偏移 $b$ 的 $2h$ 重表示数 $\sum_a r_h(a)r_h(a+b)\le E_h$。再由柯西不等式得 $h$ 重和的类数至少 $N^{2h}/E_h$。若只看互异行的有序 $h$ 元组，分子换成 $(N(N-1)\cdots(N-h+1))^2$，分母仍可用原上界。
+
+## 4. 事后取商
+
+令 $t=\dim B$。可选取 $t$ 个素数坐标组成 $P$，使坐标限制在 $B$ 上单射。只需逐个用新坐标消去当前核的一个维度。于是 $B$ 内至多 $k$ 个非零坐标的向量数至多
+$$
+ D(t,k)=\sum_{j=0}^{\min(t,k)}{t\choose j}.
+$$
+对 $k=O_{C,h}(\ell/u)$、$t\le\ell^{1+o(1)}$，有 $D(t,k)=\exp(o(\ell))$，由 $t&lt;2k$ 时的 $2^t$ 界及 $t\ge2k$ 时的 $(k+1)(et/k)^k$ 界即得。用后一界时，可先将 $k$ 上调至固定常数乘 $\ell/u$。
+
+固定一个实际出现的商向量，取该商类中任一实际原行作代表。其余原行与此代表的差至多有 $2d$ 个非零坐标。故商上重数 $\le D(t,2d)M_0$。若 $2h$ 个原向量的和属于 $B$，只须考察 $D(t,2hd)$ 个偏移。结合 (34) 后的偏移界得商空间上的 $E_h\le D(t,2hd)(2h-1)^{dh}(NM_0)^h$。最后再用柯西即得 (31)。独立反审第 3 段直接在陪集上计投影，可把两处费用再缩小至 $D(t,d)$ 和 $D(t,hd)$。
+
+## 5. 对同圈任意选定的小库
+
+固定 $j\ge2$，令 $\mathcal R$ 为看到整条轨道后任意选取的 $M$ 个候选向量。允许这些候选由任意高位置、任意别的估值字产生。则
+$$
+ \#\{(i_1,\ldots,i_j):\bar v_{i_1}+\cdots+\bar v_{i_j}\in\mathcal R\}
+ \le M^{1/2}K^{j/2+o(1)} .
+\tag{35}
+$$
+这是 $\sum_{a\in\mathcal R}r_j(a)$ 的柯西界。若拿整圈所有开窗段的六段向量作候选，$M\le K$。于是有序低段对中，乘积类能在同圈任何一个段单独实现的至多 $K^{3/2+o(1)}$ 个。有序三元组相应至多 $K^{2+o(1)}$ 个。这里的同圈限制只用于候选库大小，未限制每个候选能在多少个高段上实现。
+
+还可保留候选的重数。对整圈不超过 $K$ 个位置，逐个给定候选，任意一个候选都至多有 $K^{j/2+o(1)}$ 个有序低 $j$ 元组实现。对偶数 $j$ 用第 3 节的偏移界，奇数 $j\ge3$ 时把 $j$ 分为两个正整数再用柯西。$j=1$ 时单个候选至多匹配 $K^{o(1)}$ 行，所以低段与全圈任意高伙伴的有序匹配对总数至多 $K^{1+o(1)}$。这些结论均不排除每个低段分别有一个其他实现。</p>
+<h2>Limitations</h2><p class="plain">没有证明每一非零比值重数均为次线性。也未证明每份平方类在整圈只有一次。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · 交叉方法 · 动力系统</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-30T02:13:21Z">2026-12-30T02:13:21Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>dcce524d9f4e6928304708334077d06a701cbdf8c83f9b3ee063749a73a97aa0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
