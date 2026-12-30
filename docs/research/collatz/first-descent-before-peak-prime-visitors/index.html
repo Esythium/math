@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真素数首次下降前的峰值尾律与多枚访客 · Esythium</title>
+<meta name="description" content="Current 对正号轨道，$H(x)$ 只取首次低于起点前各奇点相对起点的最大比值的上确界，$\beta=1-H_2(1/\lg3)$，$L=\ln X$。在 $(X/2,X]$ 的全部奇数源及真素数源上均有 $\Pr(H(x)\ge T)\sim C_*/T$，$C_*=0.421520596547038111\ldots$。分别…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/first-descent-before-peak-prime-visitors/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>真素数首次下降前的峰值尾律与多枚访客</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-30T02:04:48Z">2026-12-30T02:04:48Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对正号轨道，$H(x)$ 只取首次低于起点前各奇点相对起点的最大比值的上确界，$\beta=1-H_2(1/\lg3)$，$L=\ln X$。在 $(X/2,X]$ 的全部奇数源及真素数源上均有 $\Pr(H(x)\ge T)\sim C_*/T$，$C_*=0.421520596547038111\ldots$。分别要求 $T\to\infty$ 且 $T=o(X^\beta L^{3/2})$ 与 $T=o(X^\beta L^{1/2})$。</p>
+<h2>Assumptions</h2><p class="plain">普通奇数版不需素数输入。真素数峰尾版用 M8a 的 (P)，其 Prachar 短段均方以 Dirichlet GRH 为前提。多访客下界另需正文列出的保护、逆路和筛参数。</p>
+<h2>Basis and argument</h2><p class="plain"># 18　真素数首次下降前的峰和同一条轨道上的多枚素数
+
+## 1　先给单源的精确比例
+
+正号。$x$ 为奇数，$x_0=x$，$x_i$ 为第 $i$ 次走到下一个奇点的值。这里“首次下降”指真实整数第一次低于 $x$。令
+$$
+   \tau(x)=\inf\{i\ge1:x_i&lt;x\},\qquad
+   H(x)=\sup_{0\le i&lt;\tau(x)} x_i/x .
+$$
+允许无穷。写 $\alpha=\lg3$，$\rho=H_2(1/\alpha)$，$\beta=1-\rho=0.05004\ldots$，$L=\ln X$。从 $(X/2,X]$ 的全部奇数中等概率抽样，或从此窗的真素数中等概率抽样。仍以 M8a (P) 作为**素数版**的前件，普通奇数版不需该输入。有
+$$
+ \begin{array}{ll}
+      \Pr(H(x)\ge T)\sim C_*/T ,
+      &amp; T\to\infty,\quad T=o(X^\beta L^{3/2})
+                                      \quad\text{普通奇数},\\
+      \Pr(H(x)\ge T)\sim C_*/T ,
+      &amp; T\to\infty,\quad T=o(X^\beta L^{1/2})
+                                      \quad\text{真素数}.
+ \end{array}                                                       \tag{99}
+$$
+常数用 11 的倾斜律 $\Pr_*(b_i=l)=3\cdot4^{-l}$、$S_j=\sum_{i\le j}b_i$、$V_j=j\ln3-S_j\ln2$、$m_*=\ln3-\frac43\ln2$。令 $D=\inf_{j\ge1} V_j$，则
+$$
+                     C_*=\frac{\Pr_*(D&gt;0)}{m_*}
+                              \mathbb E_* (1-e^{-D})_+&gt;0 .       \tag{100}
+$$
+若读全部快捷点而非只读奇点，(99) 的常数乘 $3/2$。若按原始映射读全部点，乘 3。确因每个下降前奇点的下一步是 $(3x_i+1)/2$ 或 $3x_i+1$，随后直到下一奇点只会下降。首次实际低于 $x$ 的偶数后面即使还有偶段，也不会再抬高该次峰。故全部点的峰恰由这些奇点的最大值决定，$O(1/X)$ 的边界平移用 (99) 夹逼即可。这里没有假定所有轨道都会跌破起点。
+
+## 2　正读下界、反读上界
+
+先在自由正几何间距 $\Pr_0(b=l)=2^{-l}$ 下看乘数。设 $t=\ln T$，问 $V_j$ 能否在第一次为负以前到达 $[t,\infty)$。每个有限字的 $\Pr_0$ 质量等于 $\Pr_*$ 质量乘 $e^{-V_j}$。按首次到顶的日期拆开，相应概率乘 $T$ 为
+$$
+ \sum_{j\ge1}\mathbb E_*\!\left[
+   e^{-x}\mathbf1_{\{x=V_j-t\ge0,\
+             V_i\ge0\ (1\le i&lt;j),\
+             V_j-V_{j-i}&gt;x\ (1\le i&lt;j)\}}\right].               \tag{101}
+$$
+可额外限制 $0\le x&lt;a=\ln(3/2)$，因为最后增量至多 $a$。这时对反读上界，$i=j$ 也自动成立。
+
+固定 $l\ge1$，$t$ 大时只有 $j\ge2l$ 有贡献。两种条件都只保留前 $l$ 项，损失 $O(e^{-c l})$。确因正向第 $i&gt;l$ 项坏，须 $V_i&lt;0$。固定前 $i$ 项后，剩余走到 $[t,t+a)$ 的总访问期望一致有界，见 11 (59) 前的更新测度
+$U=\sum_{n\ge0}\mathcal L_*(V_n)$。故代价至多 $C\sum_{i&gt;l}\Pr_*(V_i&lt;0)$。反向同理，固定后 $i$ 项，坏须其增量和 $\le a$，故代价至多 $C\sum_{i&gt;l}\Pr_*(V_i\le a)$。正漂移和指数矩给所需界。
+
+现在两端各 $l$ 个间距相互独立，中部求和只剩 $U$ 的平移。写 $D_l=\min_{1\le i\le l}V_i$，则前端须 $D_l\ge0$，后端须 $x$ 小于它自己的反读 $D_l$。由 11 §2 的平移极限，对固定 $l$，截短式趋于
+$$
+         \Pr_*(D_l\ge0)\,\frac1{m_*}\mathbb E_*(1-e^{-D_l})_+ .
+$$
+这里 $D_l\le a$，端点无原子问题，随机平移由 $U$ 的单位区间上界支配。正漂移使最低值在某有限日达到，且 $3^i\ne2^{S_i}$，故 $D\ne0$ 几乎处处。令 $l\to\infty$ 得 (100)。先指定足够长一串间距 1，独立余段的下确界几乎必然有限，便有 $\Pr_*(D&gt;0)&gt;0$。因首达字互不为前缀，(101) 不重计。
+
+## 3　转回真源到哪里为止
+
+每份正向间距字到第 $j$ 个奇点的实际起点类是一个模 $2^{S_j+1}$ 的奇类。在奇源中比例的主项就是 $2^{-S_j}$。可由快捷奇偶字对应模二幂的双射验证，最后再指定到达值为奇。若截至第 $i-1$ 个奇点从未下降，真实倍率满足
+$$
+   \ln(x_i/x)=V_i+\sum_{h&lt;i}\ln(1+1/(3x_h))
+                       \in[V_i,V_i+O(i/X)].                     \tag{102}
+$$
+取 $n=\lfloor0.30 L\rfloor$、$n_1=\lfloor\log_3 X\rfloor$。
+
+**早期首次上穿。** 对 $i\le n$，$V_i&lt;0$ 时其绝对值至少 $\ln(1+3^{-i})\gg X^{-0.330}$。故 (102) 保证未跌破起点的判别与齐次乘数一致。令 $t_\pm=t\pm C L/X$，$C$ 足够大。真实的早期首次上穿事件夹在两份乘数先达 $t_+$、$t_-$ 的事件之间，都只数到 $n$。到顶字的 $2^{S_j+1}\le2\cdot 3^n\le X^{0.330}$ 对充分大 $X$ 成立，因为 $0.30\ln3&lt;0.330$。奇数样本中每条字都有一致相对 $o(1)$ 误差。素数样本中由 15 (84) 的证明将模数上限改成 $X^{0.330}$，该证明本身给 $O(X^{2/3}\ln^2X)$ 的绝对误差，不依赖这个模数。主项 $\gg X^{0.670}$，仍有严格幂次余量。对素权去掉 $\ln p$，其值在倍区间内是 $(1+O(1/L))L$。故每字的素数样本概率也是 $(1+o(1))2^{-S_j}$。相对误差在不交字之间相加不需再乘字数。
+
+**中间日期。** 若首次到达 $Tx$ 的奇点在 $n&lt;j\le n_1$，则 $t-O(L/X)\le V_j\le t+a$。特别 $2^{S_j+1}\le 3X/T$。每字在奇源中的实际比例 $\ll2^{-S_j}$，即使全按素源算也只多付 $O(L)$。而
+$$
+   \sum_{j&gt;n}\Pr_0(t-O(L/X)\le V_j\le t+a+1)
+          \ll T^{-1}\sum_{j&gt;n}\Pr_*(V_j\le t+a+1)
+          \ll T^{-1}X^{-\gamma}
+$$
+对某个 $\gamma&gt;0$ 成立。确因 $\beta/0.30&lt;m_*$，故 $t/j$ 比正漂移少一个固定正数。这个估计也控制 (101) 与两份平移门槛的无限日期尾。
+
+**更晚日期。** 只要到第 $n_1$ 个奇点还未下降，每一个快捷前缀的齐次倍率都至少 $e^{-O(L/X)}$，这是 (102) 在相邻奇点之间只需考虑末值的结果。令 $l=S_{n_1}$，则 $n_1\le l\le\alpha n_1+1$，$2^{l+1}\ll X$。长 $l$ 的奇偶字有 $n_1$ 个 1，任一前缀的奇重 $J_i\ge i/\alpha-1$。置 $p=1/\alpha$、$v=n_1-pl\ge-1$。按 12 §3 的三段计数，这种字至多
+$$
+                 C(2+v)l^{-3/2}2^{\rho l}
+                                \left(\frac{1-p}{p}\right)^v .
+$$
+具体用奇概率 $p$ 的独立位，首三分之一守住 $-1$ 的概率 $O(l^{-1/2})$，末段反读从终点守线 $O((2+v)/\sqrt l)$，中段取指定总重 $O(l^{-1/2})$。12 的停时证明允许首段初高为 1，末段初高为 $1+v$。每个字的真奇源频率上界 $O(2^{-l})$。乘回并对 $l$ 求和，以 $h=\alpha n_1-l$ 计，指数项除以 $2^{-\beta\alpha n_1}$ 后为 $(2(1-p))^h$，故几何可和。所得总比例
+$$
+                        O(X^{-\beta}L^{-3/2}).
+$$
+素数样本中先付 $O(L)$ 的平凡放大。两种比例在 (99) 的相应范围均为 $o(1/T)$。这一步没有把真整数在位长以后继续当成公平独立位。合并三段即得 (99)。
+
+## 4　单源可以同时指定一个固定的未来目标
+
+再用 M8a (C)。固定 $3\nmid z$，令 $p_z$ 是正整数最终访问 $z$ 的快捷前驱密度，见 M6a。当 $T\to\infty$、$\ln T=o(\ln X)$ 时，
+$$
+        \Pr\{H(x)\ge T,\ x\text{ 最终访问 }z\}
+                                  \sim p_z C_*/T .               \tag{103}
+$$
+普通奇源用 (C) 和密度，素数源另用 (P)。同样证明适用于有正密度且沿轨道在固定高度以上不变的任一二值标签。
+
+确实只需早期上穿字，且可收短到 $j\le\lceil8t+\sqrt L\rceil=o(L)$。在这之后到第 $n$ 日的乘数首次到达字，其总自由概率由 §3 中间日期的倾斜尾求和为 $o(1/T)$，因为 $1/8&lt;m_*$。逐字素数相对比较仍然有效。对留下的每个字，有
+$$
+         x=A l+b,\quad y=x_j=Q l+b&#x27;,\qquad
+                A=2^{S_j+1},\quad Q=2\cdot3^j ,
+$$
+其中编号 $l$ 连续且共有 $N\asymp X/A$ 项，$A,Q=X^{o(1)}$。$y$ 走过奇数倍区间的一条进程，区间为 $e^{V_j}(X/2,X]$ 加一个 $o(X)$ 的平移。这来自截距绝对值 $\le(3/2)^j$。抵达 $y$ 以前不可能已到过 $z$。记 $f(y)$ 为以后访问 $z$ 的指示，前 $\lfloor0.03L\rfloor$ 天 $y$ 的所有状态仍大于 $z$。
+
+先按 $l$ 普通平均。因为 $v_2(Q)=1$，对 $0\le h&lt;Q$ 中每个偶数，(C) 把 $f(y)$ 换成 $f(y+h)$ 的损失至多
+$O(\sqrt{(1+\ln Q)/L})+O(2^{\lfloor0.03L\rfloor}/N)=o(1)$。沿 $h$ 平均即得全奇数窗的均值，趋于 $p_z$。这里奇数密度与总密度相同，因为 $f(2x)=f(x)$ 除至多一个位置。
+
+素数版用 17 §§3–4 的单列比较，给出所需参数。在每个 $l\bmod2^{\lfloor0.03L\rfloor}$ 类内，$x$ 的进程模数仍是二幂且至多 $X^{0.03}$。由 (84)，对数素数权的均值为 $2+o(1)$，一致于这些类。取 $B=\lceil A^2 L^6\rceil=X^{o(1)}$，对每个 $1\le h\le B$ 按 (C) 把 $f(y)$ 换成 $f(y-Qh)$，加上原素权后的平均损失仍只有 $O(\sqrt{(1+\ln(QB))/L})+o(1)=o(1)$。另一方面 (P) 给
+$$
+ \mathbb E_l\left|B^{-1}\sum_{h=1}^B\lambda(A(l+h)+b)-2\right|
+                       \ll L\sqrt{A/B}+X^{-1/2+o(1)}=o(1).
+$$
+这里 $\lambda(p)=\ln p$，非素数上取零。与 17 (97) 相同，每个长 $A$ 的起点区间上增量不变，固定一个约化类，短段长 $AB$。平移损失 $O(B L/N)=o(1)$。故素权乘 $f(y)$ 在每份上穿字内的平均为 $2p_z+o(1)$。逐字比较对上下两门槛都成立，夹逼得 (103)。只在已控制的上穿字上测了未来，没有把观察日前的首次上穿当作后史表的事件。
+
+## 5　数枚真素数在各自首次下降前抵达同一高点
+
+在 16 或 17 的下界中，可以额外要求从每枚标记真素数 $x$ 到 $y$ 的全部**中间快捷值**严格位于 $(x,y)$。还可在同阶下界中计不同的起点，损失至多常数倍。需要两处换字。
+
+**靠近高点。** 在逆读停止字中，要求 $b_1=1$，从第二步起直到停止都满足 $\omega_i&gt;2$。此事件有固定正概率。先取足够长的连续间距 1，使其后正漂移游走以正概率不再落到 $\ln2$ 以下，原停止时限的失败概率仍趋零。此后有界长的调整和附加字从 $\asymp T$ 开始，所以其所有位置对充分大 $T$ 也满足 $\omega_i&gt;2$。于是逆第一奇点为 $(2y-1)/3$，直接在一个快捷日到达 $y$。逆第二奇点及以前的全部奇点 $&lt;y/2$，从其中任一奇点出发的快捷上跳也小于 $y$。故 $y$ 是严格的快捷新高。起点走到所选 $y$ 以前至多见过一枚位于 $[Y/2,Y]$ 的奇数。给定一枚起点，按实际正向出现顺序它至多能供给两枚所选 $y$。对每个目标各选一条见证链，就可用这一上界直接换回不同起点人数。
+
+**靠近起点。** 改写 16 §2 停止后的附加字。先将停止比例从 $[u/2,3u/4]$ 调到 $(u,v_0)$，其中 $1/c&lt;u&lt;v_0&lt;v&lt;s$。仍用 $p$ 个间距 2 后接 $q$ 个间距 1，允许同时固定 $p+q$、$2p+q$ 的模 $d$ 类。两式系数矩阵的行列式为 $-1$，可分别规定 $p,q$ 的类，沿这两类的非负对数增量组合仍然稠密。紧区间有限覆盖给统一长度。取 $J$ 为 16 所需的标记个数。另选一段同形字，$p,q$ 均为 $d$ 的倍数，倍率
+$$
+              1&lt;\theta=(3/4)^p(3/2)^q&lt;(v/v_0)^{1/J}.
+$$
+重复此段 $J$ 次，只在每段末尾标记。每次先降后升，段末严格刷新此前所有权的最高值，且不超过 $vT$。不同标记的两钟余类都相同，第一次调整时即可选定它们。最后仍附加一个额外间距 1 保证单位性。小素数、斜率与行列式的论证逐项保持，因为总附加长度仍有固定上界。
+
+若标记在第 $j$ 步，任一 $i&lt;j$ 有 $\omega_i&lt;\omega_j$、$R_i&lt;R_j$，故真奇点 $(y-R_i)/\omega_i&gt;(y-R_j)/\omega_j=x$。间隔中的每个偶点还大于末奇点。这样从每枚标记素数到 $y$ 以前一直没有跌回该素数，更没有提前触发首降。以上两处换字均只损固定概率或有限长度，不改变 (86) 或 (92) 的指数。
+
+**回到同一源窗。** 例如固定 $c=1$、$s=4/3$，令 $Y=TX$，只用 $3Y/4&lt;y\le Y$。实际起点都在 $(X/2,X]$。16 各柱的长度和 17 的短段均方只改常数。17 若还指定 $z$ 和余类，在这个短倍区间的正下界可用 M6a 复核 (3) 取固定窗宽、固定模，或在充分宽的中央窗直接作无理转动。于是对每个固定 $r,z$ 和同一组固定余类，存在 $\sigma&#x27;&gt;0$ 和 $K&lt;\infty$ 使对 $T\to\infty$、$T\le X^{\sigma&#x27;}$，
+$$
+ \#\{x\in(X/2,X]:x\text{ 为这种链上的第一枚所选真素数}\}
+                  \gg \frac{X}{T(\ln X)^K}.                      \tag{104}
+$$
+每条链有 $r$ 枚不同素数，彼此相隔有界个快捷日，同在各自的首次下降前抵达同一个奇数新高 $y\ge T x_i$，之后第一次访问 $z$，两钟同余可预先指定。可取 $\sigma&#x27;$ 足够小使 $T\le (TX)^\sigma$。若不指定归宿，只需 (P) 和 16 的范围。这个下界尚未达到指定 $r$ 条素数形式的预想对数阶。若希望把 (103) 的定性独立扩至固定幂次的 $T$，需先处理 $\ln Q\asymp L$ 时 (C) 的常量损失。仅让 $X$ 增大不能消除它。
+
+## 6　常数的可复算窄区间
+
+令 $q_*=\Pr_*(D&gt;0)$，$q_0=\Pr_0(V_j&lt;0\ \forall j\ge1)$。有更简洁的等式
+$$
+         C_*=\frac{q_*^2 q_0}{m_*},\qquad
+         0.421520596547038111007\ \le C_*
+                  \le\ 0.421520596547038111008 .                 \tag{105}
+$$
+事实上，在 $\Pr_*$ 的 $D&gt;0$ 事件上，设 $D$ 在第 $j\ge1$ 日取得。这个最低点唯一，因任何正长的增量和不能为零。之后始终高于最低点的概率为 $q_*$。之前须 $V_i&gt;V_j&gt;0$ 对 $1\le i&lt;j$ 成立。将头 $j$ 个间距倒读，恰好是前 $j-1$ 日为负、第 $j$ 日首次为正，末增量和仍为 $V_j$。故
+$$
+    \mathbb E_*[e^{-D}\mathbf1_{\{D&gt;0\}}]
+                  = q_* \Pr_0(\exists j\ge1: \ V_j&gt;0)=q_*(1-q_0).
+$$
+这里用到了逐字的因子 $e^{-V_j}$。代回 (100) 得等式。
+
+按日期和累计等待数作整数计数。对 $q_*$ 只保留历次 $S_i\le\lfloor\alpha i\rfloor$ 的字。对 $q_0$ 从 1 中扣去首次落到这个范围的各日概率，计算到第 $n$ 日只需 $S_i\le\lfloor\alpha n\rfloor$，总钟更大就无法在第 $n$ 日前首次进入。每个门限由 $3^i$ 的二进位长减 1 精确给出。截断后两者均是上界，各自误差至多
+$$
+      \sum_{j&gt;n}\left(\frac{\sqrt3}{2^{3/2}-1}\right)^j
+           \le20(19/20)^{n+1}.
+$$
+因为 $\mathbb E_0 e^{V_j/2}=\mathbb E_* e^{-V_j/2}$ 正是括号的 $j$ 次幂，两种越线概率均受控制。实跑取 $n=1200$，余量 $&lt;10^{-24}$。对 $\ln k$ 用 $x=(k-1)/(k+1)$ 的 $2\sum_{l\ge0}x^{2l+1}/(2l+1)$ 前 80 项及几何尾，所有运算用有理数并向外取整。另在 $1\le n\le5$ 用逐字枚举独立核过递推。这个数值区间只验证 (100) 的常数。其对真实样本的适用范围由 §§2–3 的长路控制决定。</p>
+<h2>Limitations</h2><p class="plain">两部分的适用尺度不同。多访客结论尚未达到预期的对数阶下界，也未证明任意多枚素数可保留同日同奇重同步。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · 多访客 · 峰值尾律 · 真素数 · 首次下降</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.4153/CJM-1998-031-9" class="">https://doi.org/10.4153/CJM-1998-031-9 ↗</a><a href="https://rstation.ai/problems/collatz/papers/124/v1" class="">https://rstation.ai/problems/collatz/papers/124/v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-30T02:04:48Z">2026-12-30T02:04:48Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>da165c02295264f5ad7c28b41a895ce74dda08898f4c25f2075affd36526c6cd</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

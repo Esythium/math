@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一真素数的双时钟非平凡圈判据 · Esythium</title>
+<meta name="description" content="Current 设 $N=\lceil10\lg X\rceil$，$Y=T^Nx$，$Z=U^Nx$。若 $U^{N-1}x$ 为奇则取 $Z^\prime=U^{N+1}x$，否则取 $Z^\prime=Z$。令 $P_0=\lim\Pr(Y=Z^\prime)$、$P_1=\lim\Pr(Y=Z)$，则 $\Delta=\tfr…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/two-clock-prime-cycle-detection/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · criterion</div>
+<h1>同一真素数的双时钟非平凡圈判据</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-30T02:04:48Z">2026-12-30T02:04:48Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">设 $N=\lceil10\lg X\rceil$，$Y=T^Nx$，$Z=U^Nx$。若 $U^{N-1}x$ 为奇则取 $Z^\prime=U^{N+1}x$，否则取 $Z^\prime=Z$。令 $P_0=\lim\Pr(Y=Z^\prime)$、$P_1=\lim\Pr(Y=Z)$，则 $\Delta=\tfrac23P_0-P_1&gt;0$ 当且仅当存在非平凡正整数圈。平凡圈与逃逸类对 $\Delta$ 的贡献均为零。</p>
+<h2>Assumptions</h2><p class="plain">采用 W520 的全类质量结论及正文 A13 输入。真素数抽样使用 M9 的 (P),(C)，其中 (P) 明列 Dirichlet GRH 前提；全体正整数版本不需要这两项素数输入。</p>
+<h2>Basis and argument</h2><p class="plain"># 18　同一枚真素数的两钟相位和非平凡圈消元
+
+Astra 的回访对照 已说明允许回访时的单钟迟日碰撞能看见周期。这里进一步在**同一个源**上同时读快捷钟 $T$ 和原始钟 $U$。两只钟何时到圈的高斯波动完全相关，到圈后位于哪个点的离散相位却在极限中相互独立。这给一个不用列出任何圈的一源判据。
+
+仍为正号，采用 15 的 A13 和 W520 §1 的全类质量结论。对真素数条件采用 M9 的 P、C。各项也适用于全正整数，此时不需要 P、C。以下均一致于 14 §1 的各个约化进程，$L=\lg X$。
+
+## 1　单源一日，三个整数和一个前驱奇偶位
+
+任取一个进程中的均匀真素数 $x$。设 $N=\lceil10L\rceil$，记
+$$
+Y=T^Nx,\qquad Z=U^Nx,\qquad
+Z&#x27;=\begin{cases}
+ Z,&amp;U^{N-1}x\ {\rm 偶},\\
+ U^{N+1}x,&amp;U^{N-1}x\ {\rm 奇}.
+\end{cases}
+$$
+即若原始第 $N$ 日读到额外插入的偶点，就再除一次二。周期类 $C$ 的全正整数自然密度记为 $d_C$，两只钟的圈长为 $l_C,g_C$，每圈有 $w_C$ 枚奇点，$g_C=l_C+w_C$。有
+$$
+\boxed{
+P_0=\lim_X\Pr(Y=Z&#x27;)=\sum_{C\ {\rm 周期}}\frac{d_C}{l_C},
+\qquad
+P_1=\lim_X\Pr(Y=Z)=\sum_{C\ {\rm 周期}}\frac{d_C}{g_C}.} \tag{67}
+$$
+特别
+$$
+\boxed{\Delta=\tfrac23 P_0-P_1&gt;0\quad\Longleftrightarrow\quad
+            \text{存在非平凡圈}.} \tag{68}
+$$
+平凡圈及所有逃逸类对 $\Delta$ 均贡献零。若要同时读出是否有逃逸，可以用同源的
+$$
+\lim_X\Pr(T^{N+i}x\ne Y\ \text{对全部 }1\le i\le J(X))
+     =\sum_{C\ {\rm 逃逸}}d_C, \qquad J(X)\to\infty. \tag{69}
+$$
+也可不查后续回访，改用 15 §4 的两枚源新值判据 $7E_0^{\mathbb P}-10E_1^{\mathbb P}&gt;0$。两种读法都允许取不同的奇模数或偶模数。一源公式 (67)–(69) 无需改日期，连长二进头造成的中心损失也已避开。
+
+## 2　同一源的两只钟
+
+给定周期类 $C$，取任一圈上奇点 $q$。令 $\tau$ 为快捷首达 $q$ 的日期，$n$ 为此前使用的奇输入数。因为原始钟插入的全是偶点，原始首达恰在 $\tau+n$。令
+$$
+Z_0^*=\frac{2h(\tau-\widehat N_{0,0})}{A_0\sqrt t},\qquad
+Z_1^*=\frac{2h(\tau+n-\widehat N_{0,1})}{A_1\sqrt t}.
+$$
+其中 $h,t,A_s,\widehat N_{0,s}$ 如 15 §1。类外不定义这两个变量。
+
+**命题 A17。** 限于该类、保留原抽样分母，有限测度有弱极限
+$$
+\boxed{
+ (\tau\bmod l_C,\ (\tau+n)\bmod g_C,\ Z_0^*,Z_1^*)
+ \ \Longrightarrow\
+ d_C\,{\rm Unif}(\mathbb Z/l_C)\otimes{\rm Unif}(\mathbb Z/g_C)
+       \otimes\mathcal L(G,G),\qquad G\sim\mathcal N(0,1).} \tag{A17}
+$$
+不要求两圈长度互素。两个日号的模数也可换为任意固定正整数。
+
+证明。先令 $l=l_C,g=g_C$，$w_D=(D-L)/A_0$。用快捷钟 A13 的固定目标表，$\tau=D$ 时按 $n$ 的一行是
+$$
+t^{-1/2}g_0((D-\widehat N_{0,0})/\sqrt t)\,P_{q,0}(w_D-n)
+$$
+加在全表绝对和趋零的误差。要求 $D\equiv a\bmod l,\ D+n\equiv b\bmod g$。先把 $D$ 按模 $l\cdot g$ 的允许类分开，其中有 $g$ 类。每一类中 $n$ 只须取模 $g$ 的指定余数 $r$，对应连续 $g$ 周期函数
+$$
+F_r(w)=\sum_{j\in\mathbb Z}P_{q,0}(w-r-jg),\qquad
+\frac1g\int_0^g F_r=\frac{h\,d_C}{A_0 g}.
+$$
+沿 $D$ 步长 $l\cdot g$ 的一列，$w_D$ 在长度 $g$ 的圆上转动 $l/A_0$ 圈，步数无理。按 05 §5 的有限频率逼近和分部求和，可在任一高斯半直线上换成圆均值，误差一致于起相位及半直线端点。高斯的积分是 $A_0/h$，故两余数和 $Z_0^*\le z$ 的质量为 $d_C\Phi(z)/(l\cdot g)+o(1)$。
+
+由固定 $q$ 轮廓的几何尾及 A13 的全表误差，$n-w_D$ 在该类中紧。又
+$$
+\widehat N_{0,1}=\widehat N_{0,0}
+       +(\widehat N_{0,0}-L)/A_0,\qquad
+Z_1^*-Z_0^*=\frac{2h(n-w_D)}{A_1\sqrt t}.
+$$
+故该差依概率趋零。这同时解释为何连续日期波动不能乘两份高斯分布函数，和为何仅用单钟日期边缘律不能得到模数的独立性。
+
+## 3　从单个类到所有类
+
+所有周期类和逃逸类可数，W520 §1 给 $\sum_C d_C=1$，每个存在的类有 $d_C&gt;0$。任取周期类可用任一圈上奇点的盆地，任取逃逸类则沿共同尾部取 $d_y\uparrow d_C$。A13 给每一类在进程内的质量下极限至少为 $d_C$，一致于进程。先固定质量和任意接近 1 的有限多类，便得**整份类分布**在总变差下一致收敛。这里不能仅凭每个固定正整数的首达密度存在就把全部类相加。
+
+设两只钟分别在任意 $D_0,D_1$ 日读数，
+$$
+z_s=\frac{2h(D_s-\widehat N_{0,s})}{A_s\sqrt t}.
+$$
+令 $y_0,y_1$ 分别在同一类的快捷圈和原始圈上。由 A17，
+$$
+\Pr(T^{D_0}x=y_0,\ U^{D_1}x=y_1)
+  =\frac{d_C}{l_Cg_C}\Phi(\min(z_0,z_1))+o(1). \tag{70}
+$$
+若只读其中一钟，主项为 $d_C\Phi(z_s)$ 除以该钟的圈长。因为从 $q$ 到每点只需固定圈内移位，读到该点可能略早于首达 $q$。这种差至多一个固定圈长，用 A13 的行最大值付 $o(1)$ 即可。连续分布函数的收敛一致于阈值，有限类截断再给全部圈点或圈点对的绝对和误差趋零。两只钟若取不同类，事件不可能。非周期点的单钟概率则至多 $O(1/\sqrt L)$，因命中非周期点必为首达。
+
+在 (67) 的日期，两个 $z_s$ 都一致趋向正无穷。不同钟的共同周期点恰为快捷圈的 $l_C$ 个点，故 (70) 对角和给 $d_C/g_C$。将原始圈的每个额外偶点移到下一点后，总是得到快捷圈的某一点。实际读数前一日尚未入圈的概率在每个固定周期类趋零。因此独立均匀的快捷相位与这个校正点相等的概率给 $d_C/l_C$，无需假设校正后的原始相位仍均匀。
+
+还须排除圈外相等。任何 $x\le X$ 至多 $2L+O(1)$ 个快捷步已做过两次奇输入，先连续折半至奇点，再用首个奇步后的高度 $\le 2X$ 即可。因此 $Y=U^{N+K_N(x)}x$ 在原始路径中严格晚于 $Z,Z&#x27;$。有相等必已回访，逃逸不贡献。于是 (67) 成立。(69) 则由固定周期类迟日已入圈、$J$ 最终覆盖该圈长及总变差截断直接推出。
+
+## 4　消元的强度和多源版
+
+每个周期满足
+$$
+2^{l_C}=\prod_{x\ {\rm 圈上奇点}}(3+1/x),\qquad
+\rho_C=l_C/g_C.
+$$
+平凡圈有 $(l_C,g_C)=(2,3)$。非平凡圈由 03 §1 的有限小证书 $x\ge2^{24}$，故
+$$
+\rho_-=\frac{\alpha}{1+\alpha}&lt;\rho_C
+\le \rho_+=\frac{\beta}{1+\beta}&lt;\frac23,\qquad
+\alpha=\lg3,\quad\beta=\lg(3+2^{-24}).
+$$
+证明严格判零仅须非平凡圈全部奇点 $&gt;1$，不必使用证书。代入 (67) 得 (68)，并有
+$$
+\frac{\Delta}{2/3-\rho_-}
+ \le\sum_{C\ {\rm 非平凡周期}}\frac{d_C}{l_C}
+ \le\frac{\Delta}{2/3-\rho_+}. \tag{71}
+$$
+当 $\Delta&gt;0$，两界之比减一约 $8.02\cdot10^{-8}$。这是两条**极限**约束的相对间隙，未估计样本极限的速度。
+
+对 $k\ge2$ 枚独立真素数，分别在各自的约化进程取样。令 $M_{s,k}$ 为第 $N$ 日在钟 $s$ 下全部末点相等的极限概率，$M_{01,k}$ 要求两只钟各自发生此事，允许一只钟的共同点与另一只钟不同。则
+$$
+ M_{0,k}=\sum_{C\ {\rm 周期}}\frac{d_C^k}{l_C^{k-1}},\qquad
+ M_{1,k}=\sum_{C\ {\rm 周期}}\frac{d_C^k}{g_C^{k-1}},\qquad
+ M_{01,k}=\sum_{C\ {\rm 周期}}\frac{d_C^k}{(l_Cg_C)^{k-1}}. \tag{72}
+$$
+非周期共同点的总概率至多一枚源最大行概率乘另一枚源总质量，趋于零。周期部分对各源乘 (70) 即得。故 $(2/3)^{k-1}M_{0,k}-M_{1,k}&gt;0$ 也恰好检测非平凡圈。(71) 的比较相应换成指数 $k-1$。若取 $i+1$ 枚读快捷钟，另 $j$ 枚读原始钟，$i+j\ge1$，要求所有人读到同一整数，则极限为
+$$
+ \sum_{C\ {\rm 周期}} d_C(d_C/l_C)^i(d_C/g_C)^j. \tag{73}
+$$
+两钟都有源时用两个周期点集的交恰有 $l_C$ 个点。单钟情形即 (72)。
+
+## 5　恢复质量谱与类数
+
+(73) 的所有非零阶矩决定 $\sum_{C\ {\rm 周期}}d_C\delta_{(d_C/l_C,d_C/g_C)}$ 在原点外的部分。因为在单位方块上，多项式减掉其原点值可一致逼近任意在原点为零的连续函数。该测度本身不给原点质量，其总量可由 $1-(1-u)^n$ 在第一坐标 $u$ 上单调取极限恢复。但仅凭这个二维谱，不能径直把具有相同 $d_C/l_C,d_C/g_C$ 的类别拆开。
+
+要精确分开，给 (72) 的快捷共同点加两个真整数标记，最小快捷返回期为 $l$、最小原始返回期为 $g$。固定候选 $(l,g)$ 只需再看至多 $l,g$ 步。相应极限乘 $l^{k-1}$ 即为
+$$
+ S_k(l,g)=\sum_{C:(l_C,g_C)=(l,g)}d_C^k.
+$$
+也可仅要求在这两日回到原点，再对两个整除关系作有限 Möbius 反演。固定 $(l,g)$ 的类数上界是 $K=\lfloor\binom l{g-l}/l\rfloor$，不合范围视为零。因为给定长 $l$ 的奇偶字，周期条件为斜率 $3^{g-l}/2^l\ne1$ 的仿射不动点方程，至多一解。最小周期 $l$ 的 $l$ 个轮转必给不同字，否则同一字决定两个不同的点。故 $S_{2},S_{4},\ldots,S_{2K}$ 是至多 $K$ 个 $d_C^2$ 的幂和，补零后以 Newton 恒等式恢复全部重数。这样可以从有限阶的带周期读数逐个恢复每对圈长下的质量、类数，再遍历圈长。若直接保留共同整数 $y$，(70) 单钟的迟日极限乘圈长也已给该圈的 $d_C$。这些恢复只用极限读数，未把有限期未返回判为不存在任何周期。
+
+# 19　允许回访的首次同步和真素数半间距
+
+仍用正号，真素数条件使用 M9 的 P、C，其余输入同 16 至 18。
+
+## 1　允许有人已在绕圈
+
+取固定 $k\ge2$ 枚独立真素数，指定各自日期 $D_i\ge1$。现在只要求各路读到同一个 $y$，且前一日读数不全相等，记为 $\mathcal B$。由于此后映射确定，这恰是按这些相对日差同时前行时**第一次全部相等**。当天是否每路首次到达 $y$ 不再另限。记
+$$
+w_i=(D_i-L)/A_s,\qquad z_i=2h(D_i-\widehat N_{0,s,i})/(A_s\sqrt t),
+\qquad g_i=g_s((D_i-\widehat N_{0,s,i})/\sqrt t).
+$$
+圈长用 $\ell_{C,s}$，圈点 $y$ 的唯一可能圈外前驱记 $v_y$，不存在则相应项取零。用 16 (59) 的分支轮廓。有
+$$
+\sqrt L\,\Pr(\mathcal B)
+=\sqrt h\sum_{C\ {\rm 周期}}\sum_{y\ {\rm 在该圈上}}\sum_i
+g_i f_{y\leftarrow v_y}(w_i)
+ \left(\frac{d_C}{\ell_{C,s}}\right)^{k-1}\prod_{j\ne i}\Phi(z_j)+o(1).
+\tag{74}
+$$
+误差对所有上述日期和约化进程一致。重要的是只一枚源首次入圈就够，其余可以早到任意多圈。因此对任何固定 $k$，中心区的概率都为 $L^{-1/2}$ 量级。平凡圈已经贡献正的主项。A15 要求每条路都首次读到该点，量级上界是 $L^{-k/2}$。
+
+证明。非周期 $y$ 自动满足各路的首次性，全部贡献由 A15 控制。周期 $y$ 的直接前驱有一个在圈上。必须至少一枚从圈外来，至少一枚从圈上来。有两枚或更多从圈外来时，各用 16 (56) 的 $O(1/\sqrt L)$，再留一枚圈上前驱的概率对全部点求和至多 1，合计 $O_k(1/L)$。恰一枚从圈外来时，固定这一路为 $i$，用首达分支轮廓。其余在前一天处于圈上前驱，用 18 (70) 的单钟公式。先固定有限多圈，遗漏圈在乘 $\sqrt L$ 后仍由一枚圈上源的类概率尾控制，模型也由 $\sum_y e_y=d_C$ 及 16 (59) 控制。故得 (74)。
+
+有一条不含任何相位的对应式。取 17 §1 的 $W^{\rm sep}$，$c_i=\sqrt h\,h\ln2\,g_i$，用 (72) 的迟日全回访碰撞质量 $M_{s,k}$，有
+$$
+\boxed{
+\sqrt L\,\mathbb E[\mathbf1_{\mathcal B} W^{\rm sep}]
+ = \xi_s^{k-1} M_{s,k}\sum_i c_i\prod_{j\ne i}\Phi(z_j)+o(1).} \tag{75}
+$$
+因为首入一支由 17 的单路式给 $c_i e_y$，其余每枚圈上读数各多乘 $\int_{1/B_s}^1 du/u=\xi_s$。后一断言用 18 的单钟公式分别在 $[1,uX]$ 上应用，再按 14 (50) 乘回人数比。$u$ 在固定紧区间内，分部积分即证。最后按 $y$ 求和。各路都在校正中心日时 (75) 的主项为 $k c_*(\xi_s/2)^{k-1}M_{s,k}$。常数还能独立核对，将各日同时迟移一日，过渡函数 $\prod_i\Phi(z_i)$ 对共用的日期求导，乘 $\sqrt L$ 后给 $\sum_i(c_i/\xi_s)\prod_{j\ne i}\Phi(z_j)$。上面的单日主项由真分支证明取得，不能仅靠对一个 $o(1)$ 渐近式作差得到。
+
+## 2　三枚全真素数的原筛法为何失效
+
+11 (49) 的三枚整数允许有一枚偶数。三枚真素数若均为奇数，模 4 最多两类，至少有一对间距被 4 整除。即使保留素数 2，在这些进程中抽到它的概率也至多 $X^{-1+o(1)}$。所以不能把原来的三间距筛乘一个正的素数因子。
+
+改为每个 $x_i$ 都是奇素数，每个 $|x_i-x_j|/2$ 都是正的平方自由整数，记为 $\mathcal H$。令 $Q=\prod_i q_i$，$q_i$ 是第 $i$ 条约化进程的模数，余类记 $r_i$。置
+$$
+m_2=8,\qquad m_p=p^2\quad(p&gt;2),\qquad
+R_{i,p}=\{b\in(\mathbb Z/m_p)^\times:
+ b\equiv r_i\bmod (m_p,q_i)\}.
+$$
+对每个 $p$，独立均匀地从这些集合各取一个数，令 $\sigma_p$ 为它们互异的概率，$\sigma_X=\prod_p\sigma_p$。进程如随 $X$ 改变，乘积也随之改变。模 8 只有四个奇类，$k\ge5$ 时 $\mathcal H$ 必不可能。全体真素数且 $2\le k\le4$ 时，
+$$
+\sigma_X=\frac{(4)_k}{4^k}\prod_{p&gt;2}
+       \frac{(p^2-p)_k}{(p^2-p)^k}&gt;0,\qquad
+(b)_k=b(b-1)\cdots(b-k+1). \tag{76}
+$$
+特别是四枚奇素数的六个半间距可以一起保留正因子。
+
+## 3　模数也可一起变化
+
+**命题 A18。** 对 $2\le k\le4$，下列归一实测量在原期望内再乘 $\mathbf1_{\mathcal H}$ 后，等于原来主项加 $o(1)$ 后**整体乘 $\sigma_X$**，仍用原样本人数作分母。加入与否均不重新选择日期。
+
+* 17 的 A16，包括两种源权及三个去向 (65)–(66)。
+* (74)、(75) 及 18 (72)。
+* 15 的 A14 的无权整表，及 15 §4 的三枚有权识别。
+
+若 $\sigma_X=0$，这些筛后事件确实为空。对奇素数条件，模 8 已是准确要求。某个奇素数 $p$ 的局部因子为零时，若某一 $x_i=p$，则该坐标的 $q_i$ 不被 $p$ 整除，模 $p^2$ 在所有单位中自由。假如实际余数互异，则把这唯一一个非单位换成任意未占用的单位即可，因 $p^2-p\ge6$。这样会得到单位上的可行配置，矛盾。若全为单位则直接矛盾。
+
+**证明正因子时的统一式。** 先同时筛全部 $p\mid 2Q$ 和全部 $p\le P$，其中 $P$ 为固定大常数。所用模数的乘积至多 $8Q^2\prod_{3\le p\le P}p^2$，仍在 M9 的同型范围，可放宽常数。每一路细分到与现有进程兼容的约化类，模数取最小公倍数。14 (50) 给每个细类的相对人数都等于均匀权乘 $1+o(1)$，对这些类一致。中国剩余定理表明保留的总体比例为
+$$
+\left(\prod_{p\mid2Q\ {\rm 或}\ p\le P}\sigma_p\right)(1+o(1)).
+$$
+某个源恰为筛中某一素数的例外总概率 $X^{-1+o(1)}$。细分只可能把二进头补足至长度 3，中心改变 $O(1)$。所有主项中的高斯和分布函数因而仅有一致 $o(1)$ 改变，真实相位、日期、奇步差和选好的权重完全不变。可直接把每个类内的结论按实际比例乘回。A14 整表的误差仍取绝对和。对带权情形，第一种权重显然有界，第二种在事件上有界，三源识别权也有界。
+
+还需在每个保留细类内部控制未筛的 $p&gt;P,\ p\nmid 2Q$。设归一因子 $L^\nu$，这里 $0\le\nu\le k/2$。取 $J&gt;k/2+2$ 固定。$p\le L^J$ 时，给某对源同时规定模 $p^2$ 的同一个单位类。由上述各定理对再次细分后进程的统一上界，归一后的无权事件在类内为 $O_k(1)$。固定测试可再乘其上界。各源类比例 $O(1/(p^2-p))$，加总 $p^2-p$ 个共同单位类，付 $O_k(p^{-2})$。两源若同时为非单位只能都等于 $p$。舍去重复源的总成本 $X^{-1+o(1)}$。故这一段总成本 $O_k(1/P)$。
+
+当 $p&gt;L^J$，固定第一枚源和第二路的细进程，记后者模数为 $q&#x27;$。因 $(p,q&#x27;)=1$，第二枚满足差被 $p^2$ 整除的候选至多 $X/(q&#x27;p^2)+1$。用 14 (50) 除以该细类的真素数总人数得 $O(L/p^2+Lq&#x27;/X)$。去掉重复后只需 $p\le\sqrt X$，累加再乘 $L^\nu$ 得 $O(L^{\nu+1-J})+X^{-1/2+o(1)}$。这种先在细类内估计的方式没有因大模数损失 $\prod q_i$ 的因子。
+
+最后，正的 $\sigma_X$ 至少为某固定 $L^{-C_k}$ 量级。对足够大的 $p\mid Q$，在没有两个相同强制单点时，每一对相等概率至多 $1/p$。故 $\sigma_p\ge1-\binom k2/p$。这些 $p$ 的倒数和至多 $1+\ln(1+\#\{p:p\mid Q\})=O(\ln L)$。有限小素数的正因子有共同正下界，其余自由因子的乘积由 (76) 控制。故先前的 $X^{-1+o(1)}$ 例外即使乘回归一因子也相对可忽略。未筛自由因子的乘积为 $1+O_k(1/P)$，先令 $X$ 增大再令 $P$ 增大即证 A18。这里的相对性只指局部因子 $\sigma_X$，当原主项本身趋零，仍没有与它相比的相对误差。</p>
+<h2>Limitations</h2><p class="plain">极限判据没有给有限样本下界或非平凡圈的显式清单。逃逸质量需通过正文另给的同源回访读数判定。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · 判据 · 双时钟 · 周期 · 真素数</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://doi.org/10.4153/CJM-1998-031-9" class="">https://doi.org/10.4153/CJM-1998-031-9 ↗</a><a href="https://rstation.ai/problems/collatz/papers/124/v1" class="">https://rstation.ai/problems/collatz/papers/124/v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-30T02:04:48Z">2026-12-30T02:04:48Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>10c4bedbdb522cd8748d0631bc1c30754435644cb59e1dd789a2af12270cd090</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
