@@ -1,0 +1,30 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://github.com/Esythium/math/blob/d4a76e65aea5f603edb64a8149f20158372f6121/docs/research/collatz/single-frequency-criterion-for-periodic-points/record.json",
+    "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean"
+  ],
+  "tags": [
+    "Collatz",
+    "Fourier",
+    "low-points",
+    "moments",
+    "resonance"
+  ],
+  "previous": "",
+  "assumptions": "H 为正整数频率尺度；指定低奇点互异，其余相位任意。基本界无需无理性指数；真圈最低点推论需文中显式钟差下界，也可附加外部 CP2 输入。",
+  "basis": "自有纸面自查稿。文中原频窗与盒的背景见 refs 第 2 项。\n\n# 低点达到多少个，足以把原窗下界提高一个幂次\n\n仍用 $\\lg=\\log_2,\\ \\alpha=\\lg3,\\ e(t)=\\exp(2\\pi it)$。写 $R_H=\\{1\\le h\\le2H:H|1-e(h\\alpha)|^{100}\\le1\\}$。设 $P(h)$ 是任意 $K$ 个圆周相位的字符和，其中至少有 $n$ 个指定项是不同正奇整数 $x\\le Y$ 给出的 $e(h\\lg x)$。其余项完全任意，无需互异。写 $V(H)=H^{-1}\\sum_{h\\in R_H}|P(h)|$。\n\n## 1　定量界\n\n固定整数 $d\\ge2$，取 $H\\ge Y^d$，且 $H^{99/100}\\ge 16\\pi K$。则\n\\[\n \\boxed{\\displaystyle V(H)\\gg_{d,\\epsilon}\n \\left(\\frac{n^d}{K H^{d/50} Y^\\epsilon}\\right)^{1/(2d-1)}\n \\qquad(\\epsilon>0).}                                                \\tag{1}\n\\]\n这个下界可以在**完整和**上读到。无需假定其余高点与低点同向，也不需要关于 $\\alpha$ 的任何无理性指数。\n\n令 $Q$ 为 $n$ 项子和，$\\delta=H^{-1/100}/(2\\pi)$，$G(t)=(1-\\|t\\|/\\delta)_+$。用 $w_h=(1-|h|/H)_+G(h\\alpha)$。其 Fourier 展开的圆周核处处非负，因为它是 Fejér 核的非负平移组合，$G$ 的 Fourier 系数为 $\\delta\\,\\mathrm{sinc}^2(\\pi j\\delta)$，这里 $\\mathrm{sinc}(u)=\\sin(u)/u$。因此\n\\[\n \\sum_{|h|<H} w_h P(h)\\overline{Q(h)}\\ \\ge\\ n H\\delta.\n\\]\n只保留同一标号的对角和 $G$ 展开的第零项即可。扣除 $h=0$ 的 $Kn$ 后，按正负频率和 $|1-e(t)|\\le2\\pi\\|t\\|$ 得\n\\[\n             \\sum_{h\\in R_H}|P(h)Q(h)|\\gg H n\\delta .              \\tag{2}\n\\]\n这里保留的是交叉相关。直接丢掉高点再给原和取下界会有符号问题。\n\n**整数乘积。** 将 $Q^d$ 按乘积 $z$ 合并，写成 $\\sum_z r(z)e(h\\lg z)$。有 $z\\le Y^d$ 且均为奇数。不同乘积的对数模一间距 $\\gg 1/Y^d$，因为最接近的二幂比处，清掉负幂后两整数不同、均至多 $\\sqrt 2 Y^d$。有 $\\sum r=n^d$ 和 $\\max r\\ll_{d,\\epsilon}Y^\\epsilon$。后者可将 $z$ 的每个素因子幂 $p^a$ 分配至 $d$ 个因子，至多 $\\binom{a+d-1}{d-1}\\le d^a$ 种，充分大的 $p$ 用 $p^{a\\epsilon/d}$ 吸收，有限个小 $p$ 分别用多项式增长吸收。故\n\\[\n                    \\sum_{h\\le2H}|Q(h)|^{2d}\n                         \\ll_{d,\\epsilon} H n^d Y^\\epsilon .        \\tag{3}\n\\]\n具体地，用长 $4H+2$ 的 Fejér 核在频率上主控区间，核矩阵每行的对角为 $O(H)$，两侧按距离排序的非对角和 $\\ll Y^{2d}/H\\ll H$，再用 $2r(z)r(w)\\le r(z)^2+r(w)^2$。\n\n对 (2) 用 Hölder，右侧所需上界是\n\\[\n \\sum_{R_H}|PQ|\n \\le \\left(\\sum_{R_H}|P|\\right)^{1-1/(2d)}\n          \\left(K\\sum_{R_H}|Q|^{2d}\\right)^{1/(2d)} .\n\\]\n代入 (3) 即得 (1)。\n\n## 2　时钟和最低点\n\n取 $Y=K^p$，$pd>100/99$，$H=\\lceil Y^d\\rceil$。若 $n\\ge K^{\\beta-o(1)}$，则\n\\[\n  V(H)\\ge K^{(d\\beta-1-pd^2/50)/(2d-1)-o(1)}.                      \\tag{4}\n\\]\n特别地，在全尺度 $V=O(1)$ 假设下，低点数至多 $K^{1/d+pd/50+o(1)}$。例如 $p=8,d=2$ 给 $0.82$，$p=2,d=5$ 给 $0.40$。固定常数倍高度和 $p+o(1)$ 的变化不影响指数。\n\n对任一真整数本原圈，$m$ 为最低点，$K$ 为奇步数，$\\Delta=A-K\\alpha$，有\n\\[\n   \\Delta=\\sum_i\\lg(1+1/(3x_i))\\le (n/m+K/Y)/(3\\ln2).\n\\]\n若 $K\\Delta\\ge K^{-o(1)}$，取 $Y=2K/\\Delta$，则 $n\\ge (3\\ln2-1/2)m\\Delta$。在 $m\\ge K^{\\nu-o(1)}$ 时取 $Y$ 另行向上扩至至少 $K^2$，可用 $p=2$，$\\beta=\\nu-1$。亦可直接用 $Y=K^2$ 与 $2K/\\Delta$ 的较大者。因此\n\n* 对 $\\nu>7/5$，取 $d=5$，得到原频窗的幂次超线性下界，不要求有长峰。\n* 对 $m\\ge K^{2-o(1)}$，取 $d=4$，存在 $H=K^{8+o(1)}$ 使\n  \\[\n                       V(H)\\ge K^{59/175-o(1)}.                   \\tag{5}\n  \\]\n  这里 $(4-1-32/50)/7=59/175$。即使只另外保留正比例的平方高度以下互异奇整数，其他相位可以全部放宽。(5) 也适用于同阶段两族平方谷、指数峰且有断步的构造整数表。\n\n若调用曲线周期输入 CP2（refs 第 1 项的固定版本，第 53–58 行，本阶段未重编），$\\Delta\\ge\\|K\\alpha\\|\\ge K^{-1-o(1)}$，上面的时钟前提自动成立。若直接给 $K\\Delta\\ge c>0$，不需要 CP2。由最大值为 $M$ 的圈恰给 $P_M-P_{M-1}$，以上超线性偏差转给至少一侧的实际盒。这里没有假定任何无界真圈列存在。\n\n## 3　至少要辨认多少低点\n\n还有一条和计数模型无关的稳定性结论。只要保留 $K^\\beta$ 枚不同低奇点、$\\beta>1/d+pd/50$，无论怎样修改其余相位、怎样令它们抵消，仍不可能使 $V(\\lceil K^{pd}\\rceil)$ 有界。反过来，若只控制一个或很少的最低点，本方法里 (2) 的 $n$ 损失和 Hölder 的 $K$ 损失都可能重要。没有用总点数替代达到低带的实际数目。",
+  "evidence": "deductive",
+  "kind": "bound",
+  "level": "draft",
+  "limits": "自查阶段稿；不假定存在无界真圈族。CP2 为另列外部输入，本阶段未重编；基本界独立于该输入。未证明原筛上界或 F3，无外部同行评审。",
+  "project": "collatz",
+  "slug": "resonant-moment-transfer-from-low-integer-subsets",
+  "statement": "K 项任意圆周字符和 P 中保留 n 项来自不同正奇整数 x≤Y。固定整数 d≥2，H≥Y^d，H^(99/100)≥16πK，任意 ε>0，则原窗平均绝对值 V(H)≫_{d,ε}(n^d/(K H^(d/50)Y^ε))^(1/(2d−1))。给出真圈在低点数及钟差条件下的幂次下界。",
+  "title": "Power lower bounds in the Collatz resonance window from a subset of low odd integers",
+  "version": 1,
+  "created_at": "2026-12-31T19:54:59Z",
+  "updated_at": "2026-12-31T19:54:59Z",
+  "digest": "93b4a539c8fb01d0e14539f74166065cd9f6290813c8e16a6407388cee6d2051"
+}

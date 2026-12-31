@@ -70,6 +70,9 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Collatz resonant integer tables with sparse broken steps and distinct logarithmic&#45;length windows](https://esythium.github.io/math/research/collatz/sparse-broken-integer-tables-and-distinct-windows/) · Research draft · Current · v1 · Collatz &#183; broken&#45;steps &#183; integer&#45;tables &#183; resonance &#183; valuation
+- [Power lower bounds in the Collatz resonance window from a subset of low odd integers](https://esythium.github.io/math/research/collatz/resonant-moment-transfer-from-low-integer-subsets/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; low&#45;points &#183; moments &#183; resonance
+- [Log&#45;log lower bound in the original Collatz resonance window for exponential peaks](https://esythium.github.io/math/research/collatz/resonance-window-loglog-lower-bound/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; log&#45;log &#183; peak &#183; resonance
 - [六段增量平方类的任意固定阶能量](https://esythium.github.io/math/research/collatz/six-window-high-moments/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 - [临界圈的多日共同等和与短间距日历](https://esythium.github.io/math/research/collatz/shared-integer-pair-sum-calendars/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 - [先限定几列再读稀有的完整轨道](https://esythium.github.io/math/research/collatz/prime-transfer-with-conditional-histories/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
@@ -79,9 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [准确日期标记的实频率与整带谱](https://esythium.github.io/math/research/collatz/exact-day-real-frequency-and-spectral-bands/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 - [旧源前驱树计数比与终止轨的同读数现象](https://esythium.github.io/math/research/collatz/escape-tree-ratio-and-terminal-mimics/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 - [相邻两奇日平方类的隔离与整批重数](https://esythium.github.io/math/research/collatz/consecutive-odd-square-class-multiplicities/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [非平行仿射列带奇重同步的乘积尾界](https://esythium.github.io/math/research/collatz/affine-synchronization-product-tail/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [同一真素数的双时钟非平凡圈判据](https://esythium.github.io/math/research/collatz/two-clock-prime-cycle-detection/) · Research draft · Current · v1 · Collatz &#183; 判据 &#183; 双时钟 &#183; 周期 &#183; 真素数
-- [真素数样本的首次相遇与完整回访转移](https://esythium.github.io/math/research/collatz/prime-transfer-first-meeting-full-return-records/) · Research draft · Current · v1 · Collatz &#183; 后史 &#183; 回访 &#183; 真素数 &#183; 首次相遇
 
 <!-- research:end -->
 
