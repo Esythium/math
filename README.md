@@ -70,18 +70,18 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Unit modifications of Collatz and sharp logarithmic resonance growth for a one&#45;defect arc](https://esythium.github.io/math/research/collatz/unit-perturbations-and-sharp-logarithmic-resonance-bound/) · Research draft · Current · v1 · Collatz &#183; Dirichlet&#45;kernel &#183; resonance &#183; sharpness &#183; unit&#45;perturbation
+- [Three small&#45;denominator detection scales and amplitude separation in Collatz integer tables](https://esythium.github.io/math/research/collatz/three-resonance-detection-scales-and-amplitude-separation/) · Research draft · Current · v1 · Collatz &#183; amplitudes &#183; detection&#45;scales &#183; resonance &#183; small&#45;denominators
+- [Exact product energies&#44; private prime factors and large Collatz resonance moments](https://esythium.github.io/math/research/collatz/multiplicative-energy-private-factors-and-resonance-moments/) · Research draft · Current · v1 · Collatz &#183; moments &#183; multiplicative&#45;energy &#183; private&#45;primes &#183; resonance
+- [Global logarithmic resonance amplification and criteria for Collatz period finiteness](https://esythium.github.io/math/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/) · Research draft · Current · v1 · Collatz &#183; logarithmic&#45;lower&#45;bound &#183; matching &#183; period&#45;finiteness &#183; resonance
+- [Detecting finite Collatz table defects by small&#45;denominator resonance sums](https://esythium.github.io/math/research/collatz/fixed-integer-table-defect-detection-in-resonance-windows/) · Research draft · Current · v1 · Collatz &#183; closure &#183; open&#45;arcs &#183; resonance &#183; small&#45;denominators
+- [Centered integer rounding and small&#45;denominator spectral errors in Collatz tables](https://esythium.github.io/math/research/collatz/centered-integer-rounding-and-small-denominator-errors/) · Research draft · Current · v1 · Collatz &#183; resonance &#183; rounding &#183; small&#45;denominators
 - [Collatz resonant integer tables with sparse broken steps and distinct logarithmic&#45;length windows](https://esythium.github.io/math/research/collatz/sparse-broken-integer-tables-and-distinct-windows/) · Research draft · Current · v1 · Collatz &#183; broken&#45;steps &#183; integer&#45;tables &#183; resonance &#183; valuation
 - [Power lower bounds in the Collatz resonance window from a subset of low odd integers](https://esythium.github.io/math/research/collatz/resonant-moment-transfer-from-low-integer-subsets/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; low&#45;points &#183; moments &#183; resonance
 - [Log&#45;log lower bound in the original Collatz resonance window for exponential peaks](https://esythium.github.io/math/research/collatz/resonance-window-loglog-lower-bound/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; log&#45;log &#183; peak &#183; resonance
 - [六段增量平方类的任意固定阶能量](https://esythium.github.io/math/research/collatz/six-window-high-moments/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 - [临界圈的多日共同等和与短间距日历](https://esythium.github.io/math/research/collatz/shared-integer-pair-sum-calendars/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 - [先限定几列再读稀有的完整轨道](https://esythium.github.io/math/research/collatz/prime-transfer-with-conditional-histories/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [First passage below a moving level&#44; maximum segment growth and the one&#45;day distribution of natural Collatz orbits](https://esythium.github.io/math/research/collatz/orbit-minimum-and-finite-horizon-ratios/) · Research draft · Current · v1 · Collatz &#183; cycles &#183; first passage &#183; limit law &#183; maximal segmental score &#183; orbit minimum
-- [四路等和的正再生归约与中间钟判据](https://esythium.github.io/math/research/collatz/geometric-clock-positive-recurrence/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [每个充分大的和上同时限定所有加数的两只钟](https://esythium.github.io/math/research/collatz/fixed-sums-exact-arrival-clocks/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [准确日期标记的实频率与整带谱](https://esythium.github.io/math/research/collatz/exact-day-real-frequency-and-spectral-bands/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [旧源前驱树计数比与终止轨的同读数现象](https://esythium.github.io/math/research/collatz/escape-tree-ratio-and-terminal-mimics/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [相邻两奇日平方类的隔离与整批重数](https://esythium.github.io/math/research/collatz/consecutive-odd-square-class-multiplicities/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 
 <!-- research:end -->
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centered integer rounding and small-denominator spectral errors in Collatz tables · Esythium</title>
+<meta name="description" content="Current 正有理闭圈谷高至少 cK²，以独立居中取整的块（长度 O(log K)）生成整数表。对所有循环连续区间及多项式范围频率，同时控制 P、N 与累计漂移误差；基本估计无条件。补充使用 CP2 可控制全周小分母校正的最大误差与平均误差。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/centered-integer-rounding-and-small-denominator-errors/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Centered integer rounding and small-denominator spectral errors in Collatz tables</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2026-12-31T20:04:40Z">2026-12-31T20:04:40Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">正有理闭圈谷高至少 cK²，以独立居中取整的块（长度 O(log K)）生成整数表。对所有循环连续区间及多项式范围频率，同时控制 P、N 与累计漂移误差；基本估计无条件。补充使用 CP2 可控制全周小分母校正的最大误差与平均误差。</p>
+<h2>Assumptions</h2><p class="plain">块首居中取整，块间独立，块内可完全相关；逐点相对误差 r≤K^(-2+σ)，0&lt;σ&lt;1/8。CP2 仅用于加强版，固定外部逼近指数声明见 refs。</p>
+<h2>Basis and argument</h2><p class="plain">自有纸面自查稿。下述 (1)–(6) 及分母未除的残差、适用收敛分母时的附带估计为无条件；(7) 与其余细化按原文引入外部 CP2。整数表构造的公开背景见 refs 第 3 项。
+
+# 真整数表能把闭合的频谱关系逼近到多准
+
+研究快捷 Collatz 的奇输入。用 $\lg=\log_2,\ e(t)=\exp(2\pi it),\ \alpha=\lg3,\ z=e(h\alpha),\ D(h)=|1-z|$。对正数列 $v=(v_i)_{0\le i&lt;K}$ 写
+\[
+ p_h(v_i)=e(h\lg v_i),\quad d(v_i)=\lg(1+1/(3v_i)),\quad
+ P_v(h)=\sum_i p_h(v_i),\qquad
+ N_v(h)=z\sum_i p_h(v_i)(e(hd(v_i))-1).
+\]
+定义带小分母的读数 $P^*_v(h)=N_v(h)/(1-z)$，只取正整数 $h$。若 $2^{a_i}v_{i+1}=3v_i+1$ 循环成立，$a_i$ 为整数，则 $P^*_v=P_v$。若 $x_i$ 为正奇整数，$S(x)$ 表示 $3x+1$ 的奇部，直接相减给
+\[
+ (1-z)(P_x^*-P_x)=\sum_i[p_h(S(x_i))-p_h(x_{i+1})].                 \tag{1}
+\]
+等号右端用的都是同一张表上的真后继。分母越小，检验越严。
+
+## 1　不依赖具体字的估计
+
+设 $y$ 是正有理闭圈，$y_i\ge m\ge cK^2$。将全周分成长度 $\le C\log K$ 的块，各块相互独立地选择正奇整数组 $x_i$。块内只要求
+\[
+ \mathbb E x_i=y_i,\qquad |x_i/y_i-1|\le r,\qquad r\le K^{-2+\sigma},
+ \qquad 0&lt;\sigma&lt;1/8 .                                             \tag{2}
+\]
+这允许同一块内完全相关。此节的概率结论是用于选择一张表的存在性论证。对任意固定 $L&gt;0$，以概率 $1-o(1)$，同时对每段连续循环日期 $I$ 和每个整数 $1\le h\le K^L$ 有
+\[
+ \begin{split}
+ |P_{x,I}-P_{y,I}|&amp;\ll B_I(h),\\
+ |N_{x,I}-N_{y,I}|&amp;\ll (h/m) B_I(h),\\
+ B_I(h)&amp;=h r\sqrt{|I|}\log K+h^2 r^2 |I|.
+ \end{split}                                                       \tag{3}
+\]
+下标表示和式限于 $I$，仅取非空段。常数允许依赖 $L,C,c$。取全周由闭合得
+\[
+ \boxed{|P_x^*-P_x|\ll \left(1+\frac{h}{mD(h)}\right)B_{[0,K)}(h).}    \tag{4}
+\]
+故同样控制 $P_x^*-P_y$。对真整数表本身无须假定总修正量等于时钟差。事实上以同样概率，
+\[
+ \sup_I\left|\sum_{i\in I}(d(x_i)-d(y_i))\right|
+       \ll m^{-1}(r\sqrt K\log K+Kr^2).                            \tag{5}
+\]
+若有多个预定的区间表、按高度切出的子集、余类或有界复权，只有多项式多组时，(3)、(5) 同时适用，子集和权须在抽取前确定，权模至多 1。
+
+**证明。** 令 $t=x_i/y_i-1$。在 $|t|\le1/2$ 上 $p_h(y_i(1+t))$ 的一、二阶导数模依次为 $O(h),O(h^2)$。$d(y_i(1+t))$ 及前两阶导数均为 $O(1/m)$。对乘积 $p_h(e(hd)-1)$，由 $|e(u)-1|\le 2\pi |u|$ 和乘积法则，两阶导数界分别多出因子 $h/m$。对 $d$ 本身可用 $h=1$ 并另乘 $1/m$。一阶项均值为零，二阶余项逐点绝对求和即给 (3) 的第二项。对第一项的实部或虚部，每块有 $n_b$ 个入选点时，独立的中心化块和模至多 $O(hrn_b)$，且 $\sum n_b^2\le C |I|\log K$。用有界独立和的指数尾界，超过充分大常数倍 $hr\sqrt{|I|}\log K$ 的概率至多 $K^{-L-6}$，有更多组时相应增大常数。这个尾界也可由均值零、$|X|\le a$ 时 $\mathbb E e^{sX}\le\cosh(sa)\le\exp(s^2a^2/2)$ 逐块相乘得出。合并所有频率和区间即可。全周使用 $N_y=(1-z)P_y$，开段未作此替换。证毕。
+
+## 2　经过研究台的频率筛后
+
+记 $R_H=\{1\le h\le 2H: H D(h)^{100}\le1\}$。以下 $\eta&gt;0$ 任意固定且小于 $1/6$，取 $0&lt;\sigma&lt;\eta/4$。仅有 (2) 即给
+\[
+ \max_{1\le h\le 2K^{3/2-\eta}}|P_x(h)-P_y(h)|=o(1).
+                                                                    \tag{6}
+\]
+这是**未除点数的复数和**。对这些频率的任何子集都成立。原题的绝对值和除以 $H$ 后误差最多是该上界的两倍。
+
+加强版采用分离输入
+\[
+         \forall \epsilon&gt;0,\quad \|q\alpha\|\gg_\epsilon q^{-1-\epsilon}
+         \quad(q\ge1).                                             \tag{CP2}
+\]
+对 $h\le2H$，连同零频的相位互距 $\gg_\epsilon H^{-1-\epsilon}$，因此按距零远近求和有
+$\sum_{h\le2H}1/D(h)\ll_\epsilon H^{1+\epsilon}\log(2H)$。式 (4) 给
+\[
+ \begin{split}
+ \max_{h\le 2K^{7/6-\eta}}|P_x^*(h)-P_x(h)|&amp;=o(1),\\
+ \sup_{1\le H\le K^{3/2-\eta}}\frac1H
+        \sum_{h=1}^{2H}|P_x^*(h)-P_x(h)|&amp;=o(1).                     \tag{7}
+ \end{split}
+\]
+首式最大值从 1 起取。第一行用 $h/(mD)\ll_\epsilon h^{2+\epsilon}/K^2$，得到主项幂 $3(7/6-\eta)-7/2+\sigma+O(\epsilon)&lt;0$，二阶项也趋零。第二行只损失 $1+O_\epsilon(H^{1+\epsilon}\log(2H)/K^2)$。可直接限于 $R_H$。若只取 $h\le CK$，(3)、(4) 两种复数误差均为 $O_{\delta,C}(K^{-1/2+\delta})$，任意固定 $\delta&gt;0$ 先择足够小的 $\sigma,\epsilon$。式 (1) 的未除分母残差此时为 $O_{\delta,C}((D(h)+K^{-1})K^{-1/2+\delta})$，这一句不需要 CP2。
+
+还有一处可免 CP2。若 $A/K$ 是上侧收敛分数，$\Delta=A-K\alpha$，$m\gg K/\Delta$，由连分数最佳逼近性在 $1\le h\le K$ 有 $D(h)\ge4\Delta$，故 (4) 的括号有界。多出的 $h=K+1$ 同样无碍，因 $D(K+1)$ 趋于 $|1-e(\alpha)|&gt;0$。这个版本允许 $K\Delta\to0$，不自动有 $m=O(K^2)$。
+
+**外部输入的边界。** (CP2) 在这里单列。固定源码 CurvePeriods 的定义和 irrationality_exponent（refs 第 1 项第 13–58 行） 给实无理曲线周期数的逼近指数 2。在 $\overline{\mathbb Q}[z,z^{-1}]$ 上沿 1 到 $a=2,3$ 的正线段积分 $z^{-1}dz$，在闭区间外可作非零值延拓，得到 $\ln 2,\ln 3$；域对商封闭，$\alpha$ 无理由素分解。若固定 $\epsilon&gt;0$ 有无穷多 $q$ 满足 $\|q\alpha\|&lt;q^{-1-\epsilon}$，将使逼近指数至少 $2+\epsilon$。吸收有限例外即得所用界。已核对声明及 公开的 MIT 检验记录（refs 第 2 项），未在本轮重编外部工程。抽去它不影响 (1)–(6)。
+
+## 3　整数块的实现和逻辑后果
+
+可用同一条有理轨道在每个块首的同余类。取模数 $2^{a+b+1}3^{b+1}Q$，$a$ 是块内全部奇边的赋值和，$b$ 为正整数，$Q$ 与 $6(2^A-3^K)$ 互素。在该类中取夹住有理首点的相邻两枚整数，以使均值恰等于首点的概率二选一，若本来就在格上可直接取该点。其余处逐日按真分支推进。相对误差不增，因 $y_{i+1}=(3y_i+1)/2^{a_i}$ 的常数项为正。块内均值也精确。若需每块更多选择，可取上下各 $J$ 个格点，把第 $j$ 近的下点与第 $j$ 近的上点成对，等概率选对后在对内按距离反比选点。若首点在格上则跳过自身后用对称点。单个原子的概率至多 $1/J$。只需最远代表的相对误差符合 (2)。
+
+所有这些选择都保持指定的二进赋值并保留模 $2^b3^b Q$ 的整周接续。正奇整数之间的精确边仍只保证在块内。故本结论不能用于声称整数等式全成立。配合有强振幅且受控间距的模板，就否定将原题上界延伸到仅用上述精度测试接续的整数表。这里没有否定使用零误差接续的上界。</p>
+<h2>Limitations</h2><p class="plain">自查阶段稿。概率用于存在性选择整数表，块间可有断步。不把闭合关系近似为等式。CP2 未在本阶段重编，基本式 (1)–(6) 独立于 CP2。未证明 F3 或原题在真圈上的一致上界，未外审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · resonance · rounding · small-denominators</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/d4a76e65aea5f603edb64a8149f20158372f6121/docs/research/collatz/single-frequency-criterion-for-periodic-points/record.json" class="">https://github.com/Esythium/math/blob/d4a76e65aea5f603edb64a8149f20158372f6121/docs/research/collatz/single-frequency-criterion-for-periodic-points/record.json ↗</a><a href="https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json" class="">https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json ↗</a><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean" class="">https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean ↗</a><a href="https://math.mit.edu/~drew/leopoldt/" class="">https://math.mit.edu/~drew/leopoldt/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2026-12-31T20:04:40Z">2026-12-31T20:04:40Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>6084b718285ecdde6b064d16b7ba2257eaa63e1fb5899c4093868581f90d0960</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
