@@ -1,0 +1,31 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean",
+    "https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json",
+    "https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/collatz-layer-circulation-graphs-and-frequency-tests/record.json",
+    "https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/inverse-tree-certificate-and-weighted-resonance-cycle-detection/record.json",
+    "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean"
+  ],
+  "tags": [
+    "Collatz",
+    "period-finiteness",
+    "resonance"
+  ],
+  "previous": "",
+  "assumptions": "沿用固定有限逆树权证书及所选逼近时钟条件；取初等稀疏指数 H₂(3/5)，加强指数 0.93395 须另用旧压缩结论及其证书；相关外部全尺度输入按原稿。",
+  "basis": "自有纸面自查研究稿，按主题合并，保留原有前提。旧未公开材料只作为所用输入列明。\n\n# 原窗子带的无权二阶检验\n\n把按小分母加权的检验（公开逆树及加权检验稿，见 refs）的逆平方和与 11 的逆树传播（公开逆树及加权检验稿，见 refs） 合用。新读数是原窗一个子带内的**无权**平方和。对每个起点不必在频率上取最大，最后一个版本还可直接对全部起点相加，不取阈值或最大值。\n\n## 1　单个真弧的平方和\n\n记 $\\alpha=\\lg3,\\ D(h)=|1-e(h\\alpha)|$。取 $H\\to\\infty$，正整数 $q\\le H$ 和互素的 $a,q$，满足\n\\[\n        |\\alpha-a/q|<q^{-2},\\qquad qH^{-1/100}\\to\\infty,\\qquad\n        q^{1+\\rho}/H\\to0.                                       \\tag{19}\n\\]\n$\\rho$ 可取 06（公开单层图检验稿，见 refs） 的初等值 $H_2(3/5)$。若另用所链接复核稿的区间压缩输入，可取 $\\rho=0.93395$。令 $J=\\lfloor q/2\\rfloor$，\n\\[\n     \\mathcal L=\\{1\\le h<J:D(h)\\le H^{-1/100}\\}.\n\\]\n保留任意固定截止 $M\\ge1$。$\\tau_M(x)$ 为从奇数 $x$ 迭代 $S$ 首次到达 $[1,M]$ 的时间。置\n\\[\n   E(x)=\\sum_{h\\in\\mathcal L}\n    \\left|\\frac1H\\sum_{0\\le j<\\min(H,\\tau_M(x))}e(h\\lg S^jx)\\right|^2 .\n\\]\n若保留的弧互异，则\n\\[\n                    E(x)\\ll q^{2+2\\rho}/H^2=o(1).               \\tag{20}\n\\]\n确实，$1\\le h<J$ 时 $ha$ 模 $q$ 的最小绝对剩余 $j_h$ 为正，每个值出现至多两次。$\\|h\\alpha\\|\\ge (j_h-1/2)/q\\ge j_h/(2q)$，故\n$\\sum_{1\\le h<J}D(h)^{-2}\\le(q^2/2)\\sum_{j\\ge1}j^{-2}<q^2$。\n任意互异真弧的未归一相位和乘 $D(h)$ 后至多 $O(q^\\rho)$，由 09 式 (14)（公开单层图检验稿，见 refs） 取频率上端 $q$ 得到。因此未归一弧和在 $\\mathcal L$ 上的二范数为 $O(q^{1+\\rho})$，即 (20)。只要 $E(x)>1$ 且尺度充分大，该条弧已经出现重复，给出一只避开截止的真圈。\n\n## 2　一次检出与逆树的统一起点数\n\n若有一只真圈的最小点 $m>M$ 且奇点数\n\\[\n                  K\\le qH^{-1/100}/(1000\\pi),                   \\tag{21}\n\\]\n令 $P(h)$ 为其奇点和。对 $\\delta=H^{-1/100}/(2\\pi)$，以 $1-|h|/J$ 和 $(1-\\|h\\alpha\\|/\\delta)_+$ 两个正核给权，保留自配对和后一个核的常数项，去掉零频，得到\n\\[\n   \\sum_{h\\in\\mathcal L}|P(h)/K|^2\n     \\ \\ge\\ \\frac{J\\delta}{2K}-\\frac12\n     \\ \\ge\\ \\frac{qH^{-1/100}}{12\\pi K}-\\frac12>81 .          \\tag{22}\n\\]\n尤其 $m\\le q^2$。因为真圈无端点，\n$D(h)|P(h)|/K\\le 2\\pi h/(3m\\log 2)<4q/m$，由逆平方和整个二范数至多 $4q^2/m$。\n\n取起点上端 $R$ 满足 $R/q^2\\to\\infty$ 且 $R$ 至多为 $H$ 的某个固定次幂。则充分大尺度上至少有\n\\[\n                 \\gg_M (R/m)^{4/5}\\ \\ge\\ c_M(R/q^2)^{4/5}\n                                                               \\tag{23}\n\\]\n个互异奇起点 $R/5462<x\\le R$ 沿途避开截止，$O(\\log R)$ 步内到达该圈，且全部有 $E(x)>64$。门槛允许依赖固定 $M$，但不依赖 (21) 中选的是哪条圈。\n\n为核对一致性，在 11 第 2 节（公开逆树及加权检验稿，见 refs） 取 $v=m$。指数 $1\\le a\\le6(M+2)$ 已有 $2(M+2)$ 个有效奇前驱，排掉一个圈上前驱和至多 $M$ 棵碰到低端的树，可选根 $r\\le 2^{6(M+2)}m$。因此 $r\\le R/5462$ 最终成立。逆树深度上限改为 $\\lceil200\\log R\\rceil$。未越线折扣质量\n$O(R^{1/5-200\\log(101/100)})=o(R^{-4/5})$，根权至少为常数乘 $r^{-4/5}$，得 (23)。\n\n每个这样的弧有至多 $O(\\log R)$ 项的前段，其后是若干整圈及一个不完整尾段。前尾实际和的二范数分别为 $O(q^{1+\\rho})$。用整圈均值乘尾段长度的二范数也至多为 $O(q^{1+\\rho})$，用整圈均值代替前段至多为 $O(\\sqrt q\\log R)$。除以 $H$ 后总误差为 $o(1)$。故由 (22) 和二范数三角不等式，所有这些 $E(x)>64$。\n\n## 3　两种不取最大值的读法\n\n第一种在每个起点只对 $E(x)$ 过一次阈值。取 $R=H^{1.04}$ 即满足条件，因为 $2/(1+\\rho)<1.04$。按 (19)，若没有避低真圈，充分大尺度没有任何 $E(x)>1$。若有满足 (21) 的圈，至少有 (23) 那么多个起点超过 64。沿收敛分母取 $H=\\lceil q^{1+\\rho}\\log q\\rceil$，一次可检出所有 $K\\le H^\\xi$，其中 $\\xi<1/(1+\\rho)-1/100$ 固定。这与按频率最大值的可检出指数相同。\n\n第二种连起点阈值也去掉。沿收敛分母取\n\\[\n      R=q^2\\log q,\\qquad H=\\lceil q^{2+\\rho}\\log q\\rceil,\\qquad\n      \\mathcal U_q(M)=\\sum_{\\substack{1\\le x\\le R\\\\ x\\text{ 奇}}} E(x).\n\\]\n若没有避低真圈，(20) 直接给\n\\[\n                        \\mathcal U_q(M)\\ll1/\\log q.\n\\]\n若有满足 (21) 的一只真圈，则 (23) 给\n\\[\n                        \\mathcal U_q(M)\\gg_M(\\log q)^{4/5}.\n\\]\n若该圈固定，还可保留 $(R/m)^{4/5}$ 的更强下界。于是\n\\[\n F_3\\quad\\Longleftrightarrow\\quad\n \\exists M\\ge1:\\ \\liminf_{q\\ \\text{取收敛分母}}\\mathcal U_q(M)<\\infty .\n\\]\n这个最后的等价本身可以不依赖逆树证书。对固定真圈只取一个起点 $m$，归一弧和与整圈均值的二范数之差为 $O(q^{1+\\rho}/H)=o(1)$，由 (22) 就有 $E(m)\\gg qH^{-1/100}/K\\to\\infty$。证书给出的是增长长度范围 (21) 内统一的众多起点，以及相应的 $\\gg_M(\\log q)^{4/5}$ 下界。\n\n沿这一选择，同时检出的长度包括任意固定 $\\xi<1/(2+\\rho)-1/100$ 下的全部 $K\\le H^\\xi$。第一种读法的指数更大，第二种读法只需控制完整非负二阶和，尚未独立证明任何固定 $M$ 的所需有界子列。",
+  "evidence": "conditional",
+  "kind": "criterion",
+  "level": "draft",
+  "limits": "未证明固定低端截止上的消失。逆树证书已有公开复现入口，本稿不重编或重复核算旧压缩证书。 未证明 F₃，无外部同行评审或新增形式证明。",
+  "project": "collatz",
+  "slug": "unweighted-resonance-subband-quadratic-cycle-test",
+  "statement": "将加权图检验的逆平方和与漏掉单只真圈的逆树传播合用，得到原窗子带内的无权二阶检验，包括不取频率或起点最大值的总和版本。",
+  "title": "Unweighted quadratic tests on a resonance subband",
+  "version": 1,
+  "created_at": "2027-01-01T00:57:56Z",
+  "updated_at": "2027-01-01T00:57:56Z",
+  "digest": "c8aca9e90e842357482d08bfe113739360390863d9dbd981d8d6fef8ec49948a"
+}

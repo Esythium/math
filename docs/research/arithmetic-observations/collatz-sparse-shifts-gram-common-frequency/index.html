@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparse shifts, common low frequencies and denominator bounds in cyclic Gram matrices · Esythium</title>
+<meta name="description" content="Current 对本原正有理快捷圈，令字长 A、奇重 K、α=log₂3、Δ=A−Kα&gt;0、共同最简分母 Q；C 是移位 Gram 矩阵，H_t=2(K−C_{0t})、h=min_{t≠0}H_t，S_k 是字的 Fourier 系数。置 B=log₂(A/2+K/(3Δln2))，Z=log₂Q+B。获得高度界 A/h−1&lt;log…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Sparse shifts, common low frequencies and denominator bounds in cyclic Gram matrices</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对本原正有理快捷圈，令字长 A、奇重 K、α=log₂3、Δ=A−Kα&gt;0、共同最简分母 Q；C 是移位 Gram 矩阵，H_t=2(K−C_{0t})、h=min_{t≠0}H_t，S_k 是字的 Fourier 系数。置 B=log₂(A/2+K/(3Δln2))，Z=log₂Q+B。获得高度界 A/h−1&lt;log₂ max_i(Qy_i)≤Z+αR，R 为中心化前缀和极差；逐个移位分母界 log₂Q&gt;A/h−1−B−αg−2αH_tD_t（g=gcd(A,t)，g=1 时省 αg）。若 h(1+Z)≤cA，则同一低频 k≤O(h) 约束所有 t：||kt/A||≲hH_t log(2h)/A；亦有 q≤O(h)、q∈S−S，使 q|qt|_A≲hH_t log²(2h)。此外二阶列空间秩为 |S−S|，近移位和集由固定 h 个短区间共同覆盖。</p>
+<h2>Assumptions</h2><p class="plain">正有理周期由本原字与 Δ&gt;0 确定。不加限制的界保留显式 B。整数圈的简化渐近版使用固定幂次分离对 2^A 与 3^K 的下界。</p>
+<h2>Basis and argument</h2><p class="plain"># 从二阶矩阵限制全部近移位
+
+按检验卡的范围讨论正有理快捷圈。下文 $\lg=\log_2$。取本原二元循环字 $s$，长度 $A$、重 $K\ge1$，$\alpha=\lg3$，$\Delta=A-K\alpha&gt;0$。记 $y_i$ 为满足 $2y_{i+1}=3^{s_i}y_i+s_i$ 的正有理解，$Q$ 为共同最简分母，$n_i=Qy_i$。由递推取模二，$n_i$ 的奇偶为 $s_i$，本原性使 $n_i$ 互异。令
+$$
+ C_{tu}=\sum_i s_{i+t}s_{i+u},\quad H_t=2(K-C_{0t}),\quad
+ h=\min_{t\ne0}H_t,\quad
+ S_k=\sum_{i\bmod A}s_i e^{-2\pi\mathrm i ki/A}.
+$$
+这里 $H_t$ 是与第 $t$ 个平移的汉明距离，$h&gt;0$。$|S_k|^2$ 是 $C$ 第一行的 Fourier 变换。以下主界只需 $C$，故在二阶读数满秩时直接约束行列式比的分母，降秩时仍约束原字的 $Q$。即使最低点、最高点和大峰数均未知也可使用。
+
+## 1　从匹配段到整圈高度
+
+记 $F_0=0,\ F_{i+1}-F_i=s_i-K/A$，在日期群上延拓。置 $R=\max F_i-\min F_i$，
+$$
+ B=\lg\left(A/2+\frac K{3\Delta\ln2}\right),\qquad Z=\lg Q+B.
+$$
+有
+$$
+ \boxed{\qquad A/h-1 &lt; \lg\max n_i\ \le Z+\alpha R .\qquad} \tag{1}
+$$
+左侧可换为任何一对不同日期的最长同字前缀长度。实际上若两处起首 $\ell$ 位相同，沿这段的两分子差乘以 $3^w/2^\ell$ 后仍是整数，$w$ 为共同奇重，故 $2^\ell$ 整除起首非零差，其绝对值严格小于最大分子。达到 $h$ 的平移把日期分成 $h$ 个错位日和其间的匹配段，总匹配长 $A-h$，最长至少 $A/h-1$。
+
+沿圈相乘给 $\Delta\ln2=\sum_{s_i=1}\ln(1+1/(3y_i))$，最低点 $m\le K/(3\Delta\ln2)$。任意连续段长 $\ell$、奇重 $w$，有 $\alpha w-\ell\le\alpha R$。从最低点向前展开到任一天，起首乘子及所有加项之后的乘子均至多 $2^{\alpha R}$，每一步加项至多 $1/2$，得到右侧。只有由此处转为简明渐近时才需 $B=O(\lg A)$，可用六列算术附录 (A1)的固定幂次分离。本支未重跑旧证书。保留 $B$ 的版本不用该输入。
+
+## 2　同一频率同时限制全部移位
+
+存在绝对常数 $c,C_0&gt;0$。若 $h(1+Z)\le c A$，存在一个频率 $1\le k\le C_0h$ 且 $k\le A/2$，使
+$$
+ |S_k|\gg\frac A{h\lg(2h)},\qquad
+ \boxed{\quad \|kt/A\|\ll\frac{h H_t\lg(2h)}A\quad(t\bmod A).\quad} \tag{2}
+$$
+此处 $\|\cdot\|$ 为到最近整数的距离。对真整数圈，只需 $h\lg A\le c&#x27; A$、$c&#x27;$ 足够小。可用 $C$ 确定该检验的全部输入，包括哪些频率实际消失。
+
+证明。由 (1) 有 $R\gg A/h$。把 $F$ 与非负、和为一、正比于
+$$
+ J(j)=\left|\sum_{a=0}^{N-1}e^{2\pi\mathrm i aj/A}\right|^4
+$$
+的核卷积，其中 $N=\lceil C_1 h\rceil$，$C_1$ 为充分大的绝对常数，先选它再缩小 $c$，使 $4N&lt;A$。写 $|j|_A$ 为最短循环距离。在 $|j|_A\le A/(4N)$ 上 $J(j)\gg N^4$，全域有 $J(j)\ll\min(N^4,A^4/|j|_A^4)$，故归一化后平均距离 $\ll A/N$。$F$ 每步改动至多一，卷积保留至少半个极差。核的 Fourier 支撑在 $|k|_A\le2N-2$，各归一化乘子模至多一。$F$ 的非零频率系数为 $S_k/(e^{2\pi\mathrm i k/A}-1)$。反演给
+$$
+ A/h\ll \sum_{k=1}^{2N}\frac{|S_k|}{k}\ll
+ \lg(2h)\max_{1\le k\le2N}|S_k|.
+$$
+最后 $|1-e^{2\pi\mathrm i kt/A}|\,|S_k|\le H_t$，对同一 $k$ 取全部 $t$ 得 (2)。
+
+## 3　任一移位的分母代价
+
+对 $t\ne0$ 置 $g=(A,t)$，$\lambda(k)=|1-e^{2\pi\mathrm i k/A}|$，定义
+$$
+ D_t=\frac1A\sum_{\substack{k\bmod A\\ k\ne0,\ tk\ne0\\ S_k\ne0}}
+    \frac1{\lambda(k)\lambda(tk)}.
+$$
+则有
+$$
+ \boxed{\qquad \lg Q&gt;A/h-1-B-\alpha g-2\alpha H_t D_t.\qquad} \tag{3}
+$$
+若 $g=1$ 可直接省去 $\alpha g$。先对 $s$ 在每个模 $g$ 的日期类上取平均，得到取值在 $[0,1]$ 的 $g$ 周期列，恰保留 $tk=0$ 的频率。减去 $K/A$ 后，前缀和极差至多 $g$，若 $g=1$ 则为零。其余频率由 $|S_k|\le H_t/\lambda(tk)$，在 $F$ 上再除一次 $\lambda(k)$，故极差至多 $2H_tD_t$。代回 (1) 即证。若有多枚平移可用，在每个频率上分别取 $H_t/\lambda(tk)$ 的最小值同样有效。
+
+删去 $S_k\ne0$ 条件所得 $\overline D_t$ 只依赖时钟和位移。在 $t$ 取遍全群时，固定 $k$ 的 $tk$ 在某个子群上均匀分布，除去零点后对 $\lambda(tk)^{-1}$ 的未条件化平均为 $O(\lg A)$，来自调和和。再对 $k$ 求和即得
+$$
+ \frac1A\sum_{t\bmod A}\overline D_t\ll(\lg A)^2 .
+$$
+若仅对可逆 $t$ 取平均，则仍为 $O((\lg A)^3)$，因为 $A/\varphi(A)\le1+\lg A$。后式将第 $j$ 个素因子按至少 $j+1$ 估计即可。
+
+例如对真整数圈，任给 $t$ 满足 $g\le A^{1/2}$、$\overline D_t\le(\lg A)^4$，必有
+$$
+ H_t\gg\sqrt A/(\lg A)^2 .
+$$
+这是由 $h\le H_t$ 和 (3) 解二次不等式所得。更有用的是 $h\ll A^{1/2-\eta}$ 时，对每个满足这两条时钟限制的 $t$，有 $H_t\gg A/(h\lg^4 A)$。这是逐个合格位移的约束。单说大部分位移离得远会丢掉对指定平移的限制。未排除全部移位都已有正比例不同的字。
+
+## 4　近移位在同一批位置的覆盖
+
+还可直接从最低点控制多重和集。对 $H\ge h$，令 $P_H=\{u:H_u\le H\}$，$jP_H$ 为 $j\ge1$ 次和集。则
+$$
+ |jP_H|\ll h(Z+jH+1).\tag{4}
+$$
+实际上这些和集都由同样 $h$ 个右端点、长 $O(Z+jH+1)$ 的日期区间覆盖。令 $b$ 为最低点。任意 $u$ 处的长度 $u$ 滑动奇重 $w_i$，随 $i$ 增一的改变量是 $s_{i+u}-s_i$。其正变差总计 $H_u/2$，均值为 $uK/A$，从而 $w_b-uK/A\le H_u/2$。为避免只控制整段而漏掉后缀，直接用乘积恒等式
+$$
+ \lg(y_{b+u}/m)=\alpha w_b-u+\sum_{b\le i&lt;b+u,\ s_i=1}\lg(1+1/(3y_i))\le\alpha H_u/2+\Delta.
+$$
+真整数圈的 $\Delta\ll\lg A$ 由互异正整数的倒数和给出。对一般有理圈去掉 $\Delta$ 的损失可改用下面的逐项估计。对任意两份同钟旋转字，首字从 $b$ 开始。次字在 $v$ 处的奇位向首字中 $\ge v$ 的首个奇位 $l$ 对齐，若存在则次字截距的该项不超过首字第 $l$ 项乘 $3^{H_u/2}$，因为前缀重之差至多 $H_u/2$。若不存在，次字该项至多 $2^A 3^{H_u/2}$。按整周公式除以 $2^A-3^K$，且最低点为奇日，故 $3^{K-1}\le m(2^A-3^K)$，从而
+$$
+ y_{b+u}\le A(1+3m)3^{H_u/2}.
+$$
+最低点为奇日用的是偶日后继更低。因 $H_{u+v}\le H_u+H_v$，任取达到 $h$ 的移位 $t_*$，当 $u\in jP_H$ 时，$b+u$ 与 $b+u+t_*$ 两处的分子位长均为 $O(Z+jH+1)$。按 (1) 的首段整除论证，在 $b+u$ 之后该长度内必遇到 $t_*$ 的错位。把这 $h$ 处错位平移 $-b$ 得到所述固定右端点。证毕。
+
+## 5　保留的限度
+
+全阶增广后可以得到可逆的列基，但若只套用旧稿的补阵整除，真整数圈上模数 $Q/Q_{2d}$ 已为一。谱判别式为 $\prod_{i&lt;j}(y_i-y_j)^2$，只用其整数性也未推出整圈矛盾。这里直接选择了必须有非零二进整除的日差，联用同一张 $C$ 的全部移位。旧 W310 覆盖任意平移的对数乘双对数距离，W74 在双低前提下给线性量。本稿的幂次分支不用双低前提，但带指定移位条件。与并行稿的分圆分母相比，(3) 允许 $(A,K)=1$，也没有平均分块要求。
+
+
+### 二阶差集补强
+# 降秩时仍能同时约束所有移位的分母
+
+承接 01 式 (2)。那里的 $k$ 是一个有大 Fourier 系数的日期频率。这里允许使用两个活跃频率之差，用间距把逼近误差再除以分母本身，代价为多一次对数。两个结论中的频率可以不同。
+
+## 1　只看两两相关可检验的必要条件
+
+置 $S=\{k\bmod A:S_k\ne0\}$，故 $0\in S=-S$。用 $V_d$ 表示所有至多 $d$ 个移位标签同行相乘形成的列，含常数列。$\operatorname{rank} C=|S|$，而 $V_2$ 的秩和支撑也只需 $C$ 即可读出
+$$
+ \operatorname{col}_{\mathbb C}(V_2)
+ =\operatorname{span}\{(e^{2\pi\mathrm i qi/A})_{i\bmod A}: q\in S-S\},
+ \qquad \operatorname{rank} V_2=|S-S|. \tag{8}
+$$
+确实，$V_1$ 包含 $s$ 的全部平移，分别投影到各频率知其列空间恰由 $S$ 上的字符张成。取同行乘积得到 (8)。若 $|S|&gt;A/2$，则 $S-S$ 已是全群。即使没有这一前提，也可使用以下结论。
+
+沿用 $Z=\lg Q+B$，$h=\min_{t\ne0}H_t$，$H_t=2(K-C_{0t})$。存在绝对常数 $c,C_1,C_2&gt;0$，当 $h(1+Z)\le cA$ 时，必有整数
+$$
+ 1\le q\le C_1h,\quad q\bmod A\in S-S,\qquad
+ \boxed{\quad q\,|qt|_A\le C_2\,hH_t\lg^2(2h)
+            \quad\text{对所有 }t\bmod A.\quad} \tag{9}
+$$
+亦即，用同一分母 $q$ 同时逼近所有 $t/A$，分子逐个选，误差至多 $C_2hH_t\lg^2(2h)/(Aq^2)$。对真整数圈，只要 $h\lg A\le c&#x27;A$，即须满足 (9)。例如 $h\le A^{1/2-\eta}$ 时，每一个达到 $h$ 的位移都须在同一个分母上满足
+$$
+ \left|t/A-a_t/q\right|\ll A^{-2\eta}\lg^2 A/q^2 .
+$$
+同一 $q$ 还控制全部较远的位移，按其实际 $H_t$ 放宽误差。这里不要求 $t$ 或 $q$ 为单位，故须保留 $qt=0\bmod A$ 时无需支付的例外。
+
+## 2　证明
+
+由 01 第二节 的平滑及反演步骤，可取 $N\asymp h$，$N&lt;A/2$，有
+$$
+ \sum_{k\in E}\frac{|S_k|}k\gg A/h,\qquad
+ E=\{1\le k\le N:k\bmod A\in S\}.
+$$
+定义
+$$
+ \psi(k)=\max\left(1,\ \max_{t\ne0}\frac{|kt|_A}{H_t}\right),
+ \qquad
+ \rho=\min_{\substack{1\le q\le N\\ q\bmod A\in S-S}} q\psi(q).
+$$
+非空性由 $E\ne\varnothing$ 及 $0\in S$ 保证。$\psi(k-k&#x27;)\le\psi(k)+\psi(k&#x27;)$。又 $|S_k|\le A/\psi(k)$，因为 $\lambda(kt)\ge4|kt|_A/A$ 及 $\lambda(kt)|S_k|\le H_t$，并且 $|S_k|\le K\le A$。
+
+按 $T=1,2,4,\ldots\le N$ 将 $E$ 分在 $[T,2T)$。在每箱中把 $\psi(k)$ 从小到大排为 $u_1,\ldots,u_b$。首个满足 $u_1\ge\rho/(2T)$，因 $E\subset S-S$。前 $j\ge2$ 个的任意两个日期频率之差，取正值后也在 $S-S$ 且至多 $N$，故其距离至少 $\rho/(2u_j)$。它们均在宽 $T$ 的箱中，得到
+$$
+       u_j\ge(j-1)\rho/(2T),\qquad
+       \sum_{k\in E\cap[T,2T)}\frac1{k\psi(k)}
+           \ll\frac{\lg(2T)}{\rho}.
+$$
+相加得 $1/h\ll\lg^2(2h)/\rho$，取达到 $\rho$ 的 $q$ 即证。若只在第一阶支撑上取最小值，两个频率相减后未必还在其中，这也是 (8) 所起的作用。
+
+## 3　与精确读数恢复的联系及界线
+
+当 $|S|&gt;A/2$ 时，(8) 配合上一轮的矩阵证明，给精确四阶以内读数的行列式比恢复，不要求一阶矩阵可逆。判断四阶办法是否适用只需无权二阶表。对任意 $S$，(9) 也只需要无权二阶表。它对稀疏近移位给出额外整除门槛。若每个位移本来就有正比例日数不同，前提失效。
+
+没有由 $|S|$ 单独推出 $Q&gt;1$。特别是固定短分母的情形可能恰有 $qt=0\bmod A$，小 $t$ 也会使 (9) 宽松。即使每次都能用满秩方法恢复 $Q$，这些分支仍需要另证。</p>
+<h2>Limitations</h2><p class="plain">近移位条件是实质前提，并有 qt≡0 mod A 的允许例外。谱支撑自身不推出 Q&gt;1；无一般整数圈排除。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Fourier · Gram matrix · cyclic shift · denominator</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json" class="">https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7a8fc0f53093a6c6480f2fc89b64555d3c409d972364d68e117cfd5b4edf3468</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

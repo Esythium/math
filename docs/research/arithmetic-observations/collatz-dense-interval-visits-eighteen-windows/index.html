@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eighteen-window bound for dense interval visits in Collatz trajectories · Esythium</title>
+<meta name="description" content="Current 对任意长度至多 2^h 的实区间 I，轨道日期若命中 I 且能在长至多 Rh 的连续段内与至少 C_*h 个命中日同处，则其总数为 O_R(2^{.89926h})，可将指数改为任意严格大于 .899259583649… 的常数。任一 N 日无重复段对长度 N^β（β&lt;1/σ）的任意区间命中数为 o(N)。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-dense-interval-visits-eighteen-windows/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Eighteen-window bound for dense interval visits in Collatz trajectories</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对任意长度至多 2^h 的实区间 I，轨道日期若命中 I 且能在长至多 Rh 的连续段内与至少 C_*h 个命中日同处，则其总数为 O_R(2^{.89926h})，可将指数改为任意严格大于 .899259583649… 的常数。任一 N 日无重复段对长度 N^β（β&lt;1/σ）的任意区间命中数为 o(N)。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷递推 2x_{t+1}=3^{w_t}x_t+w_t，w_t=x_t mod 2，所计日期及使用的后续日期真值两两不同。固定 R&gt;0，使用有限处子空间定理和所列四点行数学输入。</p>
+<h2>Basis and argument</h2><p class="plain"># V-a　同轨多次访问的十八窗计数
+
+## 1　结论与适用面
+
+记 $\lg=\log_2$，$\theta=\lg3$，$p=1/\theta$，$H=H_2(p)$，其中 $H_2$ 为二元熵。取正整数快捷轨道
+
+$$
+2x_{t+1}=3^{w_t}x_t+w_t,\qquad w_t=x_t\bmod2.
+$$
+
+以下只要求所计的日期及用到的后续日期上真值两两不同。因而可取整条逃逸轨道，亦可取任一有限无重复段，并只在段内选窗。
+
+**定理 1。** 设 $h\to\infty$，$I$ 是任意长至多 $2^h$ 的实区间。存在绝对常数 $C_*$，使对每个固定 $R&gt;0$，下列日期总数为
+
+$$
+ \boxed{\quad O_R(2^{.89926h}).\quad}                                      \tag{1}
+$$
+
+一个日期计入，当且仅当它命中 $I$，且在某个长至多 $Rh$ 的连续整数日段内与至少 $C_*h$ 个命中日同处一段（自己也算在内）。取遍整条轨道，只按日期去重，不对日段的个数收费。也可将 $.89926$ 改为任意严格大于
+
+$$
+ \sigma=\tfrac37\left(H+\lg 6.37675795-4p\lg1.52\right)
+          =.899259583649\ldots                                             \tag{2}
+$$
+
+的常数，允许 $C_*$ 随余量变化。全部隐常数与轨道、区间平移、观察位置无关。这里用到有限处子空间定理，未给有效起算点。
+
+**推论 2。** 任给 $\beta&lt;1/\sigma$，任一长度 $N$ 的无重复段上，均有
+
+$$
+ \boxed{\displaystyle
+ \sup_{|I|\le N^\beta}\#\{t&lt;N:x_t\in I\}=o(N).}                            \tag{3}
+$$
+
+特别地，除 $o(N)$ 日外，$x_t&gt;N^{1.11202}$。可将左侧命中放宽为从起日往后看任意固定 $B\lg N$ 日内命中，要求观察仍在同一无重复段内。于是任一逃逸轨道的峰值下指数至少 $1/\sigma&gt;1.1120259$。允许事后选择窗口及平移。
+
+证明推论时只需取 $\beta&gt;0$，非正数情形由单调性覆盖。取 $a&gt;\sigma$ 使 $a\beta&lt;1$，$h=\beta\lg N$。把 $N$ 日分成长度 $\lfloor Rh\rfloor$ 的各段与一个余段。命中至少 $C_*h$ 次的段内命中总数为 $O_R(N^{a\beta})$，其余各段的命中至多 $C_*h$。这给出上密度至多 $C_*/R$，最后令固定 $R\to\infty$。对于预看版本，密集段内每个命中日有 $O_B(\lg N)$ 个原像，仍为 $o(N)$。对稀疏段，不能把前述密度再乘 $\lg N$。改在每个长 $Rh$ 的段内检查有无定理所需的一组低窗，具体改进见 §3。 
+
+**边界。** (1) 只计在对数时间尺度上集中出现的命中。任意平移区间的一生全部访问数，包括相隔任意远的孤立访问，并未由此降到 $.89926$。结论排除在任意平移的上述长度内占正比例的逃逸分支，尚允许逃逸。
+
+## 2　上游输入与改动
+
+把同批日期在多个低位窗上的余类一起读出。下文采用 Plasma AI L15440 §§1–2 所用的分离与四点配对思想。分离、图计数和 Hölder 在此逐步重证。直接调用的数学输入有两项。
+
+* 有限处子空间定理，Corvaja–Zannier 论文印刷页 741 的有理数版本。固定维数及有限个处，每个处各取一组线性无关的固定有理线性型。若非零整数向量上全部型的相应绝对值乘积小于最大坐标绝对值的固定负幂，则解落在有限多个真有理子空间中。
+* Plasma AI L14098 §1 式 (1) 的四点行，固定提交 71b53079（见链接完整版本）。对 $A\subset\mathbb Z/2^d$，其中每个余类在头 $d$ 日有同一奇重 $j$，设 $Q_A(z,v)$ 数 $a,a+z,a+v,a+z+v$ 同在 $A$ 中的底点 $a$，允许重合。则计数测度下
+  $$
+    \|Q_A\|_6=\Big(\sum_{z,v}Q_A(z,v)^6\Big)^{1/6}
+                  \ll V^d z_0^{-4j},\quad V=6.37675795,\quad z_0=1.52.      \tag{4}
+  $$
+  这是依赖整数向量核验的局部不等式。本稿没有重新生成该向量，也不以数字实验代替 (4)。
+
+这里不调用 L15440 的最终指数。原问题中高度可以长期净增长，增量的计数与投影要额外处理。本稿在真实多次返回的那部分上，抽取 18 个有共同低水平的起日，之间高度可以大增。每个观测窗单独读出低位余类，另一次性固定很短的低位，使同一线性组合在一处为零时，全部 18 处都为零。这个步骤允许不相邻的窗口和任意位置的匹配组，也免去单独的增量坐标。代价是要有足够多次返回。
+
+## 3　从多次命中到同一批低窗
+
+以下写出稍强的定理。长至多 $Rh$ 的短段内，只要有 $L_*$ 个命中日两两相距至少 $2h$，就把段内所有命中日都标出。对每个固定 $R$，一生中被标出的命中日总数仍满足 (1)。这里 $L_*$ 为足够大的绝对常数，与 $R$ 无关。由日距贪心，$C_*=4L_*$ 足够推出定理 1。
+
+对推论 2 的预看版本，逐个检查长度为 $\lfloor Rh\rfloor$ 的分段和余段。若段内有 $L_*$ 个两两相距至少 $2h$ 的命中，则段内命中全都被标出，其预看原像在全部此类段中合计 $O_{R,B}(N^{a\beta}\lg N)$。否则从段内最早的命中起，贪心地用至多 $L_*$ 个长 $2h+1$ 的区间覆盖段内所有命中，即使其中有的因跨段见证而被标出。后一类每段的预看原像数至多 $O_{\beta,B}(L_*h)$。原像可跨段，重叠只增大上界。按段求和后令 $R\to\infty$，完成之前留下的证明。
+
+取 $\varepsilon=10^{-9}$，$\lambda=1+20\varepsilon$，$d=\lceil\lambda h/7\rceil$。令
+
+$$
+ D=\lceil2/\varepsilon\rceil,\qquad L_*=37^D .
+$$
+
+把 $I$ 扩为 $[M,M+2^h]$，若 $M\le2^h$，则正的命中值均 $\le 2^{h+1}$。此时置 $b=0$。若 $M&gt;2^h$，置 $b=\lg M-h$。对每个被标出的命中日选择一个见证短段，在该短段首次命中日重新计时，以 $y_0$ 为当日真值，$y_i=T^iy_0$，$Y_i=\lg y_i-b$。从这个首次命中日到原被标日期有 $O_R(h)$ 种偏移，故只需计不同 $y_0$。其余短段只需保留到最后一次命中。每个命中日均有 $Y_i\le h+1$。
+
+记 $K_i$ 为头 $i$ 日奇重，$S_i=\theta K_i-i$，$L_i=2^{S_i}$。有
+
+$$
+ y_i=L_i y_0+\tfrac13\sum_{0\le u&lt;i,\ w_u=1}2^{S_i-S_u},\qquad
+ Y_i-Y_0=S_i+E_i,\quad
+ E_i=\sum_{0\le u&lt;i,\ w_u=1}\lg(1+1/(3y_u)).
+                                                                         \tag{5}
+$$
+
+在这里及以后 $w$ 从新的起日算。互异正整数给 $0\le E_i\ll_R\lg(h+2)$，$E_i$ 非降。若有 $Y_i&lt;0$，则 $b&gt;0$、$Y_0\ge h$。选首次这样的 $i$，有 $S_i\le-h$ 且是新低，固定 $i,K_i$ 后由 (5) 得 $y_i$ 在长 $1+Rh$ 的区间内。固定偏移在同一无重复段上单射，所以这部分只有多项式个 $y_0$。以后假设全见证段 $Y_i\ge0$。
+
+把从首命中到末命中的日段按 $d$ 日一块分组，末块允许较短。记每块的最小 $Y$，只在记录表中保留最小值 $\le h+1$ 的块，符号为该最小值除以 $\varepsilon h$ 后取下整。充分大时符号在 $0,\ldots,D-1$ 中。日距条件保证有至少 $L_*$ 个保留块。任何长至少 $r^D$ 的 $D$ 符号有序字，都有 $r$ 次相同符号出现且首尾间无更小符号。若最小符号不足 $r$ 次，删去它形成至多 $r$ 段，归纳可知各段长最多 $r^{D-1}-1$，总长最多 $r^D-1$。
+
+取 $r=37$。在第 1、3、…、35 次对应块，各取首个最小点，记 $t_1,\ldots,t_{18}$。每个选中块与下一个选中块之间至少有一个完整的 $d$ 日块。第 36 次对应块也必完整，故最后一窗末端不晚于第 37 次的最小点。取 $c$ 为所选符号乘 $\varepsilon h$，则
+
+$$
+ c\le Y_{t_i}&lt;c+\varepsilon h,\qquad
+ Y_u\ge c\quad(t_1\le u\le t_{18}+d).                                \tag{6}
+$$
+
+中间被删的块也满足下界。固定全部 $t_i,K_{t_i},K_{t_i+d}$，相应分组数为 $h^{O_R(1)}$。若 $b=0$，有 $y_{t_1}\le2^{h+1}$。若 $b&gt;0$，则 $S_{t_1}\le1$，且此前 $S_u\ge-h-1-O_R(\lg h)$，故 (5) 使同组的 $y_{t_1}$ 位于长 $2^{h+O_R(\lg h)}$ 的区间内。即使 $M$ 无上界也成立。
+
+最后按每行 18 个整数 $y_{t_i}\bmod 2^{\lceil2\varepsilon h+\sqrt h\rceil}$ 再分组。总代价 $36\varepsilon h+o(h)$。
+
+## 4　任意七处投影同时决定位移
+
+在同一组内，取两行之差或两个行差之差，也允许行重合。记这一带号线性组合为 $\Delta$。令
+
+$$
+ a_i=t_i-t_1,\quad k_i=K_{t_i}-K_{t_1},\quad
+ B_i=3^{k_i}2^{-a_i},\quad U_i=\Delta y_{t_i},\quad X_i=U_i/B_i.
+$$
+
+各 $B_i$ 在组内固定。由 (5)、(6)，
+
+$$
+ |\lg B_i|\le\varepsilon h+O_R(\lg h),\quad
+ |X_i|\le 2^{h+O_R(\lg h)},\quad
+ |X_i-X_j|\le 2^{\varepsilon h+O_R(\lg h)}.                         \tag{7}
+$$
+
+确实，$y_{t_i}/B_i-y_{t_1}$ 是正项和，至多 $Rh$ 项，每项不超过 $2^{\varepsilon h+O_R(\lg h)}$。真值可能有很大的共同平移，线性组合系数和为零，故 $X_1$ 用真值直径控制。
+
+**分离。** 任给七个不同下标组成的集合 $O$，若在这些下标上 $2^d\mid U_i$，则全部 18 个 $U_i$ 均为零。
+
+先证至少一个被选的 $U_i=0$。若有任意大的反例，在实处取按日期相邻的六个 $X_i$ 之差及末坐标，在 2、3 处分别取七个坐标，都是线性无关的固定型。按 $|p|_p=1/p$ 归一，$|X_i|_2\le 2^{-a_i-d}$，$|X_i|_3\le3^{k_i}$。三处乘积以二为底的对数至多
+
+$$
+  h+6\varepsilon h +\sum_{i\in O}(\lg B_i-d)+O_R(\lg h)
+  \le (1+13\varepsilon)h-7d+O_R(\lg h)&lt;-6\varepsilon h.               \tag{8}
+$$
+
+同乘 $3^{\max k_i}$ 使坐标为整数，三处乘积不变，实高度至多 $2^{O_R(h)}$。由子空间定理可在无穷子列上取固定非平凡有理线性关系。
+
+逐维消元时，把原有七坐标分成依时序相邻的若干组，每组只留末坐标 $i$，其二进界仍为 $2^{-a_i-d}$，三进界为常数乘 $3^{k_j}$，$j$ 为该组首下标。初始各组都是单点。取关系中最后一个非零系数对应的末坐标 $v$，其紧前一组的末坐标记为 $u$，两组首下标分别为 $j_v,j_u$。各坐标都非零，故紧前组存在。由关系解出 $X_v$，三进界可改为常数乘 $3^{k_{j_u}}$，这是因为右端只用到更早的坐标。删除 $u$，合并这两组，重新按相邻差构造实处各型。上界对数增加至多
+
+$$
+ a_u+d-\theta k_{j_v}-\varepsilon h+O_R(\lg h)\le O_R(\lg h).
+$$
+
+末式由 $a_{j_v}\ge a_u+d$ 及 (7) 可得。这里比较的是乘积上界，某一实际实差为零也不妨碍消元。每步只在固定维数下取子列，故仍有严格负余量。最终一维非零有理坐标清分母后三处乘积至少为一，矛盾。该反证对全部可能行组同时成立，所需非有效阈值可随 $R,\varepsilon$ 改变。
+
+若 $U_i=0$，由 (7) 得所有 $|U_j|\le 2^{2\varepsilon h+O_R(\lg h)}$。末次固定的短低位使这些整数都被更大的二幂整除，故全为零。
+
+记一行的各读数为 $s_i=y_{t_i}\bmod2^d$。分离有两个同时成立的后果。
+
+1. 任七个 $s_i$ 决定一行。若两行相同读数，则 $U_1=0$，固定的 $t_1$ 及全段互异性保证起日相同。
+2. 任七个读数差决定全部 18 个读数差。这里比较的是两个行对，所用四行都在同一组内，不需要四个日期全异。
+
+## 5　把三组六窗合入一次四点矩
+
+把 18 个位置分为 $X,Y,M$，各六个。令 $A_i$ 为第 $i$ 位置所有读数的集合，$Q_i=Q_{A_i}$，$n$ 为行数。主读数为 $s=(s_X,s_Y)$。先匹配 $s_M$ 完全相同的有序行对，按主读数的位移 $z$ 计个数 $E_z$。Cauchy 给
+
+$$
+ n^2\le \prod_{i\in M}|A_i|\sum_z E_z.                               \tag{9}
+$$
+
+固定 $z$，对每个有伙伴的首行在 $s_X,s_Y$ 间画边。主读数单射，故伙伴唯一，是恰有 $E_z$ 条边的简单二部图。记 $P_X,P_Y$ 为各侧有共同邻居的有序顶点对数，含对角。则
+
+$$
+ E_z^2\le P_XP_Y .
+$$
+
+确实，固定 $x$，与它有共同邻居的顶点数至少为各邻点度数的平均。故 $P_X\ge\sum_{xy\text{ 为边}}\deg y/\deg x$，另一侧取倒比，Cauchy 即得。
+
+在 $X$ 侧，共同邻居给出一对行，位移在 $Y$ 的六窗上均为零。所有可能的 $X$ 侧位移 $v$ 在任意一个 $X$ 坐标上的投影都是单射，因另六个已知零差加起来正是七处。对每个 $v$，上下两条边各带自己的横向伙伴，故首顶点在每个位置 $i$ 都给出底点 $a$ 及 $a+z_i,a+v_i,a+z_i+v_i\in A_i$。因此
+
+$$
+ P_X\le\sum_{v}\prod_{i\in X} Q_i(z_i,v_i)
+       \le \prod_{i\in X}\Big(\sum_b Q_i(z_i,b)^6\Big)^{1/6}.
+$$
+
+右端是六项 Hölder 及刚才的单射。$Y$ 侧同理。令 $D_i(a)=\sum_b Q_i(a,b)^6$，则 $E_z\le \prod_{i\in X\cup Y}D_i(z_i)^{1/12}$。因为所有 $z$ 在 $M$ 上的补充位移均为零，任一主坐标的投影也在 $E_z&gt;0$ 的位移集上单射。再作十二项 Hölder，得
+
+$$
+ \sum_z E_z\le\prod_{i\in X\cup Y}\Big(\sum_a D_i(a)\Big)^{1/12}
+    =\prod_{i\in X\cup Y}\|Q_i\|_6^{1/2}.
+$$
+
+这就证明
+
+$$
+ \lg n\le \tfrac12\sum_{i\in M}\lg |A_i|
+             +\tfrac14\sum_{i\in X\cup Y}\lg\|Q_i\|_6.                    \tag{10}
+$$
+
+## 6　付清所有误差
+
+同一位置的各读数具有相同奇重 $j_i=K_{t_i+d}-K_{t_i}$。由 (5)、(6) 可知 $j_i\ge p(d-\varepsilon h)-O_R(\lg h)$。长 $d$ 奇偶字与起值模 $2^d$ 双射，由 $T(2u+w)=3^wu+2w$ 逐位归纳即可。令
+
+$$
+ J=-\lg(1-p),\quad Z=4p\lg z_0,\quad C=\lg V-Z.
+$$
+
+二项式估计和 $H_2$ 在 $p$ 处的切线给 $\lg |A_i|\le Hd+(J-H)\varepsilon h+O_R(\lg h)$，(4) 给 $\lg\|Q_i\|_6\le Cd+Z\varepsilon h+O_R(\lg h)$。代入 (10)，加上固定短低位和全部分组的代价，得到
+
+$$
+ \lg\#\{\text{被标出的命中日}\}\le
+ \Big(\sigma+\big[36+20\sigma+3(J-H+Z)\big]\varepsilon\Big)h+o_R(h).
+$$
+
+方括号小于 $61$，右边指数常数小于 $.899259644$，故 (1) 成立。若取任意 $a&gt;\sigma$，先选足够小的固定 $\varepsilon$，再确定 $L_*$，最后对每个固定 $R$ 取 $h\to\infty$。不能在子空间定理中让 $R$ 随 $h$ 增长。
+
+有理数复算 用 $\ln x$ 的反双曲正切展开和定向余项，另逐一检查小字的选块规则与至多 $3\times3$ 的二部图。已用 Python 3 完成该有限复算。有限小例只作反查。定理的外部依赖仍为 §2 两项。</p>
+<h2>Limitations</h2><p class="plain">只计算密集命中；未将任意远隔孤立访问的全寿命计数界降到此处的 .89926。未排除逃逸；非有效起点。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · interval visits · parity windows · subspace theorem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L14098_fewer_images_by_changing_pair_order/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L14098_fewer_images_by_changing_pair_order/_proof.md ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15440_weighted_projections_of_parity_windows/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15440_weighted_projections_of_parity_windows/_proof.md ↗</a><a href="https://www.numdam.org/item/10.5802/jtnb.517.pdf" class="">https://www.numdam.org/item/10.5802/jtnb.517.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>760e293d5aa470a1a3157e3cdb8011ecc48fac53f06899e8845ff53c261b8738</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

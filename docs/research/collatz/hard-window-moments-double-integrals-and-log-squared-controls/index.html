@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hard-window square moments, double integrals and log-squared resonance controls · Esythium</title>
+<meta name="description" content="Current 原硬窗二阶矩等价于真段计数；一次矩与双连续积分相差乘常数加 O(H)；附加多次起落几何条件强制双对数下界。构造精确正有理闭圈和整数断步表在 K^5≤H≤K^90 同时实现双对数下界，并有二阶矩主项 (c+o(1))K。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/hard-window-moments-double-integrals-and-log-squared-controls/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · synthesis</div>
+<h1>Hard-window square moments, double integrals and log-squared resonance controls</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">原硬窗二阶矩等价于真段计数；一次矩与双连续积分相差乘常数加 O(H)；附加多次起落几何条件强制双对数下界。构造精确正有理闭圈和整数断步表在 K^5≤H≤K^90 同时实现双对数下界，并有二阶矩主项 (c+o(1))K。</p>
+<h2>Assumptions</h2><p class="plain">单圈互素时钟、KΔ 或实际漂移极差条件、频带、长高段及短前段与平台条件分别保留。两种对照用固定公开分离输入 9/2，正有理与整数断步模型严格分列。</p>
+<h2>Basis and argument</h2><p class="plain">自有纸面自查研究稿，按主题合并，保留原有前提。旧未公开材料只作为所用输入列明。
+
+补充澄清：第 1 部分硬窗二阶结论也适用于 KΔ≤1 且 v_i=KB_i−iΔ 的实际极差≤1−τ（取 |j|≤τK/4，非指定项离零至少 3τ/(4K)，指定项为有符号累计漂移 B_{i,j}）。在第 3 部分，双对数下界排斥与该下界冲突的小阶上界，例如 o(H(log H)^2)，不排斥 O(H(log H)^2)。
+
+# 原题硬窗的二阶矩等价于真段计数
+
+沿用频率定位稿（同批公开稿，见 refs）的一只真圈，奇输入数 $K$，快捷步数 $A$，总漂移 $\Delta=A-K\lg3$，$P(h)=\sum_i e(h\lg x_i)$，$D(h)=|1-e(h\lg3)|$，$R_H=\{1\le h\le2H:D(h)\le H^{-1/100}\}$。这里取
+$$
+         (A,K)=1,\qquad 0&lt;K\Delta\le 1-\tau,\qquad 0&lt;\tau&lt;1.
+$$
+写 $u_i=\lg x_i\bmod1$，$\ell_i=\lg(1+1/(3x_i))$，$B_{i,j}=\sum_{0\le a&lt;j}\ell_{i+a}$，$j\ge0$，日期循环使用。
+
+## 1　结论
+
+固定 $\epsilon&gt;0$，$C_\tau$ 充分大，$K$ 充分大。若
+$$
+ C_\tau K\le H,\qquad Q=H^{1/100}\le K^{1-\epsilon},
+$$
+则
+$$
+ \boxed{\displaystyle
+     \frac1H\sum_{h\in R_H}|P(h)|^2
+       \asymp_{\tau,\epsilon}
+     \frac1Q\sum_{0\le j&lt;Q}\#\{0\le i&lt;K: H B_{i,j}\le1\}.}         \tag{1}
+$$
+包括 $j=0$。本式将原筛短比稿第 3 节（公开共钟与短比稿，见 refs）中的平滑公式换成原题硬窗和正的日期计数，并把 $H$ 下限改为常数乘 $K$。没有使用 CP2 或外部对数分离界。
+
+例如 $m=\min_i x_i\gg K/\Delta$ 且 $H Q\Delta\ll K$ 时，(1) 两边 $\asymp K$，取足够小的固定比例的 $0\le j&lt;Q$ 即可。另一端，若全部 $x_i\le C H$，则 $B_{i,j}\gg_C j/H$，两边 $\asymp_C K/Q$。两种形状都有相应的二阶矩约束。一次矩不能仅凭这个二阶矩确定。
+
+## 2　两个方向的近碰撞计数
+
+记 (1) 右边除以 $Q$ 以前的和为 $N$。固定 $a,b&gt;0$，对 $1\le L,T$，定义
+$$
+ N(L,T)=\#\{0\le i&lt;K,\ 0\le j&lt;K: \ j&lt;LQ,\ H B_{i,j}\le T\}.
+$$
+同一记号也用于正实参数。则
+$$
+       N(a,b)\asymp_{a,b}N,\qquad
+       N(L,T)\ll (1+L)(1+T)N .                                    \tag{2}
+$$
+为证此点，沿直线展开两周，用坐标 $(i/Q,H B_{0,i})$ 表示 $0\le i&lt;2K$ 的日期。两坐标同时单调。取格子边长 $a&#x27;,b&#x27;$，$0&lt;a&#x27;,b&#x27;\le1$。以半开格子内点数为 $n_J$。同格内先后两日期对应的非负日期差小于 $a&#x27;Q$，累计漂移乘 $H$ 小于 $b&#x27;$。每个有向日期对至多被读两次，故 $\sum_J n_J^2\le4N(a&#x27;,b&#x27;)$。反之每个符合 $N(L,T)$ 的日期对在此展开内，两个格子在两方向相差分别至多 $1+L/a&#x27;,1+T/b&#x27;$。对每种格位移用 $2n_Jn_{J&#x27;}\le n_J^2+n_{J&#x27;}^2$，得 $\ll (1+L/a&#x27;)(1+T/b&#x27;) N(a&#x27;,b&#x27;)$。适当选 $a&#x27;,b&#x27;$ 即得 (2)。证明也处理跨零日的窗口。
+
+## 3　同一移位只有真段可以贴近
+
+对固定 $0&lt;\kappa\le\tau/4$、$|j|\le\kappa K$，在
+$$
+                 u_{i+w}-u_i-j\alpha,\qquad 0\le w&lt;K,
+                 \qquad \alpha=\lg3
+$$
+中，除 $w\equiv j\bmod K$ 外，到最近整数的距离都 $\gg_\tau1/K$。事实上把相位写成
+$$
+    (w-j)A/K+B_{i,w}-(w-j)\Delta/K\bmod1 .
+$$
+第一项到整数至少 $1/K$，其余部分模至多 $(1+\kappa)\Delta\le(1-\tau/2)/K$。所有 $u_i$ 本身也两两相距至少 $\tau/K$，取 $j=0$ 即得。余下指定项恰是 $B_{i,j}$ 模一，其中 $B_{i,-j}=-B_{i-j,j}$。
+
+## 4　光滑上下包
+
+对每一方向取实偶、非负、光滑、紧支撑并且实线 Fourier 变换非负的函数 $U,V$，在 0 附近都严格为正。可由非负光滑偶函数各自自卷积得到。置
+$$
+ S(U,V)=\frac1H\sum_{h\in\mathbb Z}
+       U(h/H)\sum_{l\in\mathbb Z}V(Q(h\alpha-l))\,|P(h)|^2 .
+$$
+上包时取 $U,V$ 分别在 $[-2,2],[-1,1]$ 上至少为 1，因 $D(h)\ge4\|h\alpha\|$ 足以覆盖原筛。下包时把支撑分别缩入 $[-2,2],[-1/(2\pi),1/(2\pi)]$，两函数都不超过 1，此时非零频率只在原筛或其负像。最后须扣除 $h=0$ 的 $O(K^2/H)$。
+
+与原筛短比稿的展开相同，写
+$$
+ S(U,V)=\frac1Q\sum_{j\in\mathbb Z}\widehat V(j/Q)
+  \sum_{i,w}\mathcal U_H(u_{i+w}-u_i-j\alpha),\quad
+ \mathcal U_H(v)=\sum_{l\in\mathbb Z}\widehat U(H(l-v)).
+$$
+后一式通过周期化后的 Fourier 系数核对，等于 $H^{-1}\sum_h U(h/H)e(hv)$。所有项非负。对任意固定大 $r$，$\mathcal U_H(v)\ll_r(1+H\|v\|)^{-r}$，且 $H\|v\|\le b$ 时有正下界，其中 $b&gt;0$ 足够小。下包只用 $0\le j&lt;aQ$、$H B_{i,j}\le b$ 的指定项，$a$ 固定充分小，由 (2) 得 $S(U,V)\gg N/Q$。
+
+对上包，$|j|&gt;\kappa K$ 按快速衰减的系数及 $\mathcal U_H\ll1$，总贡献 $\ll_{r,\tau} K^2(Q/K)^{r-1}$。因 $N\ge K$，选 $r$ 足够大可使其 $o(N/Q)$。在较小 $|j|$ 部分，由第 3 节和按距零排序，所有非指定项合计
+$$
+               \ll_{r,\tau}K(K/H)^r .
+$$
+若 $H\ge K^{5/4}$，此项可忽略。若 $H&lt;K^{5/4}$，则 $N\gg KQ$。事实上每个 $0\le j&lt;Q$ 仅有至多 $Hj\Delta\ll HQ/K=o(K)$ 个起点不合格，因 $\sum_i B_{i,j}=j\Delta$。因此非指定项也 $\ll N/Q$。对所有指定项，$|B_{i,j}|\le\Delta&lt;1/2$，按 $|j|/Q$ 与 $H|B_{i,j}|$ 在 1 以上各分二倍档，结合 (2) 与两方向快速衰减，合计 $\ll N/Q$。负 $j$ 直接换起点计数。
+
+最后下包所需的 $O(K^2/H)$ 在 $H\ge K^{5/4}$ 时相对于 $N/Q\ge K/Q$ 的比值 $\ll K/H^{99/100}=o(1)$。更小的 $H$ 时 $N/Q\gg K$，用 $H\ge C_\tau K$ 并取 $C_\tau$ 足够大即可吸收。这就完成 (1)。
+
+## 5　不除小分母的整段差
+
+同一相位分离还给 $1\le j\le\kappa K,\ H\ge C_\tau K$ 时
+$$
+ \frac1H\sum_{H&lt;h\le2H}|(1-e(jh\alpha))P(h)|^2
+        \asymp_\tau\sum_i\min(1,H^2 B_{i,j}^2).                   \tag{3}
+$$
+此式不限原筛。用 $\sum_i e(hu_i)(e(hB_{i,j})-1)=(e(-hj\alpha)-1)P(h)$。以上包和下包分别取光滑非负权 $\phi(h/H)$，上包在 $[1,2]$ 上至少 1 且支撑在 $(1/2,3)$，下包不超过 1 且紧支在 $(1,2)$，在某个子区间为正。
+
+置 $a_i=\min(1,H B_{i,j})$。对角项除以 $H$ 与 $a_i^2$ 可比。上界直接，$H B_{i,j}$ 很小时下界用正弦比，$H B_{i,j}$ 很大时用几何和的分部求和控制余弦项。中间固定紧区间用 Riemann 和一致逼近 $\int\phi(t)|e(t H B_{i,j})-1|^2dt$，该连续函数在正参数紧区间有正下界。
+
+对 $a_i&lt;1$，把差写成
+$a_i(2\pi i h/H)\int_0^1e(h(u_i+tB_{i,j}))\,dt$，已含 $e(hu_i)$。对 $a_i=1$，直接用两端。于是异组的非对角项由至多四个快速衰减核或其平均控制，各带 $a_i a_l$。不同组的所有端点彼此距 $\gg_\tau1/K$，同侧由起点间距及终点为平移的起点得到，异侧由第 3 节得到。短段积分中的点最多再挪 $1/H$，故充分大的 $C_\tau$ 保留间距。对每个固定端点选择和积分参数，按距离排序求核的非对角行和至多 $O_{r,\tau}((K/H)^r)$，因为所用权是 $\phi$ 乘次数至多 2 的固定多项式。用 $2a_i a_l\le a_i^2+a_l^2$ 并增大 $C_\tau$ 即可吸收。
+
+**自审。** (1) 计算原筛内的无权二阶矩，(3) 则是整段频率的差分二阶矩，未把后者限制在原筛。两式都需要有空隙的时钟条件。支撑在实数上且有同样逐日接续的正有理圈仍能满足证明。此处没有把二阶矩的等价关系误作一次矩上界，更未对所有盒证明目标。
+
+---
+
+# 将原筛一次矩写成两变量的连续积分
+
+沿用硬窗二阶稿（本记录第 1 部分）的一只圈、$(A,K)=1$、$0&lt;K\Delta\le1-\tau$。把日期展开到所有整数，写 $B_i=B_{0,i}$，$B_{i+K}=B_i+\Delta$。取固定非负光滑函数 $\psi$，紧支于 $(-1,1)$，满足 $\sum_{l\in\mathbb Z}\psi(t+l)=1$。例如用半长为 $1/2$ 的对称区间指示卷积积分为 1、半宽小于 $1/4$ 的光滑核。
+
+令
+$$
+ \begin{aligned}
+   F(\beta,t)&amp;=\sum_{i\in\mathbb Z}
+                      \psi(i/K)e(i\beta+tB_i),\\
+   z_H&amp;=\pi^{-1}\arcsin(H^{-1/100}/2),\\
+   J(H)&amp;=\int_0^{2H}\int_{-z_H}^{z_H}|F(\beta,t)|\,d\beta\,dt ,
+       \qquad S(H)=\sum_{h\in R_H}|P(h)|.
+ \end{aligned}
+$$
+当 $H\ge K^2$ 时，有
+$$
+      \boxed{\qquad S(H)+H\asymp_{\tau,\psi} J(H)+H .\qquad}        \tag{1}
+$$
+这里 $\beta,t$ 各在自己的连续区间内变化。与共钟积分稿第 5 节（公开共钟与短比稿，见 refs）相比，消去了余类求和及随时间移动的筛选条件。频率域边界费用是加法 $O(H)$。此式保留目标 $o(H\log H)$ 的精度。日期在两端光滑延拓很重要，直接把 $\psi$ 换成长 $K$ 的硬截断可能引入额外的对数损失。
+
+## 1　两个方向的采样
+
+置 $v_i=KB_i-i\Delta$，它是周期 $K$ 的实数列，值域直径至多 $K\Delta\le1-\tau$。令
+$$
+          G(\xi,t)=\sum_i\psi(i/K)e(i\xi+t v_i/K).
+$$
+于是 $F(\beta,t)=G(\beta+t\Delta/K,t)$。在 $\xi=aA/K$ 时，因 $\psi$ 的周期和为 1，
+$$
+       G(aA/K,t)=\sum_{i=0}^{K-1}e(iaA/K+t v_i/K).
+$$
+若再有 $t=h\equiv a\bmod K$，该式模长恰为 $|P(h)|$。按共钟积分稿 (3)、(13)，在 $H\ge K^2$ 上已经有
+$$
+ S(H)+H\asymp_\tau I(H)+H,\qquad
+ I(H)=\frac1K\int_0^{2H}\sum_{a=0}^{K-1}
+  1_{\{\|aA/K-t\Delta/K\|\le z_H\}}\,|G(aA/K,t)|\,dt .              \tag{2}
+$$
+这里将该稿连续变量乘以 $K$ 后改记为 $t$。条件 $\theta/g&lt;1$ 在本稿取 $g=1$，其作用是让 $t$ 方向的实频率宽度留出固定空隙。下文直接处理 $\xi$ 方向，既保留加法费用也不使用额外分离界。
+
+**实际使用的较弱条件。** $0&lt;K\Delta\le1$ 且 $\max v_i-\min v_i\le1-\tau$ 已足够。为直接核对此点，固定 $a$，用 $s=t/K$，把 $G(aA/K,Ks)$ 乘 $e(-s(\max v_i+\min v_i)/2)$。所得函数 $f_a(s)$ 是一列实频率在 $[-(1-\tau)/2,(1-\tau)/2]$ 的有限指数和。取光滑函数 $\widehat\phi$ 支在 $(-1/2,1/2)$，在上述实频率区间为 1。则 $\Lambda_a=a/K+\mathbb Z$ 上的样点给
+$$
+ f_a(s)=\sum_{\lambda\in\Lambda_a}f_a(\lambda)\phi(s-\lambda),\qquad
+ f_a(\lambda)=\int_\mathbb R f_a(s)\phi(\lambda-s)\,ds .
+$$
+前式逐个频率用周期化，非零整数平移均在 $\widehat\phi$ 支撑外。后式逐项积分即可。窗口在 $s$ 上是 $0&lt;s\le2H/K$ 且 $\|aA/K-s\Delta\|\le z_H$。各 $a$ 合计端点数 $\ll K+H\Delta$，因内部端点必有 $Ks\Delta=\pm K z_H$ 模一，每个符号与整数平移确定唯一 $a$。对任意平移 $w$，每个端点至多影响 $2+|w|$ 个样点。取绝对值，将窗口在样点和积分点之间传递，误差至多常数乘
+$$
+ K(K+H\Delta)\int(2+|w|)|\phi(w)|\,dw=O_\tau(H)
+$$
+因 $|f_a|\le K,\ H\ge K^2,\ K\Delta\le1$。两向主项分别用 $\int|\phi|$ 与 $\sup_s\sum_{n\in\mathbb Z}|\phi(s-n)|$。这复得 (2)，也适用于正有理精确闭圈。
+
+## 2　消去离散格
+
+对光滑紧支撑 $\chi$，令 $D_\chi(v)=\sum_i\chi(i/K)e(iv)$，则对固定 $a&gt;0$，
+$|D_\chi(v)|\ll_{\chi,a}K(1+K\|v\|)^{-a}$，由高阶差分得到。取另一光滑紧支撑函数 $\chi$ 在 $\psi$ 的支撑恒等于 1。固定 $t$，在格点 $\xi_j=j/K$ 有
+$$
+ \begin{aligned}
+ G(\xi,t)&amp;=\frac1K\sum_{j=0}^{K-1}G(\xi_j,t)D_\psi(\xi-\xi_j),\\
+ G(\xi_j,t)&amp;=\int_{\mathbb T}G(\xi,t)D_\chi(\xi_j-\xi)\,d\xi .
+ \end{aligned}                                                    \tag{3}
+$$
+第一式利用 $e(t v_i/K)$ 是周期 $K$ 的系数，$\psi$ 延拓后再抽样不改变这些系数的各余类和。第二式直接由支撑性质得到。
+
+记 $W_t$ 为中心在 $t\Delta/K$、半宽 $z_H$ 的弧。设 $D$ 为上述任一核，有
+$$
+ \frac1K\sum_j\int_{\mathbb T}
+    |1_{W_t}(\xi_j)-1_{W_t}(\xi)|\,|D(\xi_j-\xi)|\,d\xi
+                        \ll 1/K.                                \tag{4}
+$$
+因为固定 $u=\xi-\xi_j$ 时，变化的格点数至多 $O(1+K\|u\|)$，取 $a=4$ 后积分即得。另有 $\int |D|\ll1$ 和 $\sup_\xi K^{-1}\sum_j|D(\xi-\xi_j)|\ll1$。在 (3) 两式中分别用绝对值再积分或求和。用 (4) 把窗口从一点搬到另一点，乘 $\|G\|_\infty\le K$ 后费用 $O(1)$。因 $(A,K)=1$，两种格点相同。因此对每个 $t$，
+$$
+ 1+\frac1K\sum_j1_{W_t}(\xi_j)|G(\xi_j,t)|
+       \asymp 1+\int_{\mathbb T}1_{W_t}(\xi)|G(\xi,t)|\,d\xi .
+$$
+再对 $t$ 积分并代回 $F$ 得 $I(H)+H\asymp J(H)+H$，(1) 随即成立。
+
+## 3　读出一组统一的必要检验
+
+在 (1) 的条件下，可对整圈日期作统一的局部检验。取固定光滑函数 $\omega$，紧支于 $(0,2)$，令 $\Phi(x)=\int_0^2\omega(s)e(sx)\,ds$。对任意实数 $b$，
+$$
+  \int_{-z_H}^{z_H}\left|\sum_i \psi(i/K)\Phi(H(B_i-b))e(i\beta)\right|\,d\beta
+          \ll_{\tau,\psi,\omega} 1+V(H) .                         \tag{5}
+$$
+确实，先把 $F(\beta,t)$ 乘 $e(-bt)\omega(t/H)$ 沿 $t$ 积分再除以 $H$。这个检验可以任意平移循环起点，常数不变。$b$ 可在给定整张表后选取。它把原窗绝对值和的上界转成实际修正量穿过每个厚 $1/H$ 层时，所选连续日期的低频 Fourier 范数上界。
+
+另一个方向，令
+$$
+ a_i=B_i-i\Delta/K,\qquad
+ \mathcal A=\sum_{r=1}^{K-1}\left|\frac1K\sum_{i&lt;K} a_i e(-ri/K)\right| .
+$$
+则
+$$
+              V(H)\ll_{\tau,\psi} 1+\exp(4\pi H\mathcal A).
+                                                                    \tag{6}
+$$
+固定 $t$，从 $a_i$ 减去均值只改变总相位。对 $e(t(a_i-\bar a))$ 作幂级数，周期 $K$ 的离散 Fourier 系数绝对值和至多 $\exp(2\pi |t|\mathcal A)$。$F$ 写成 $D_\psi$ 的一批平移后，沿 $\beta$ 全周积分至多常数乘该界，再用 (1)。特别是 $H\mathcal A=o(\log\log H)$ 时足够得到 $o(H\log H)$。
+
+但 $2\mathcal A\ge\max_i|\ell_i-\Delta/K|$。在真圈 $m&gt;1$ 时，最小点 $m$ 的奇后继仍不小于 $m$，故 $a_m^{\rm step}=v_2(3m+1)=1$，其后继至少 $3m/2$。于是两天的 $\ell$ 差 $\gg 1/m$，从而 $\mathcal A\gg1/m$。又 $m\ll K/\Delta$，因 $\Delta=\sum_i\ell_i\ll K/m$。当 $K\Delta\asymp1$ 时，$H\ge K^5$ 已有 $H\mathcal A\gg K^3$。因此仅依靠 (6) 不能推进到前轮的完整测试范围。这是对该上界表达式的检验，没有反向断言实际 $V$ 这么大。
+
+**边界。** 本文把剩余问题压到一张带权图像 $(i,B_i)$ 的连续 Fourier 积分上。尽管每个 $B_i$ 都是由真实整步数给出的，(1) 至 (5) 同样适用于满足时钟条件的正有理闭圈。因此尚需能用整分母约束这张图像的额外信息。
+
+---
+
+# 一段长高位运行后的多次起落会产生两个对数因子
+
+采用双连续积分稿（本记录第 2 部分）的记号。仍假设 $(A,K)=1$、$0&lt;K\Delta\le1-\tau$，$\tau&gt;0$ 固定，$H\ge K^2$，写 $Q=H^{1/100}$。这里证明一项**附加几何条件下**的一次矩下界，展示把日期与累计漂移分开处理的收益。本稿不预设真圈具备这些条件。
+
+上稿第 1 节验证过的较弱条件也适用，即 $0&lt;K\Delta\le1$，且 $v_i^*=KB_i-i\Delta$ 的实际极差至多 $1-\tau$，其余条件不变。调整循环起点后 $v_i^*$ 只改一个常数及下标，故许可条件保持。证明也适用于正有理闭圈。
+
+## 1　几何条件
+
+固定 $\delta&gt;0$。取充分小的固定 $\lambda&gt;0$ 和充分大的固定 $A_0$。若调整循环起点后，存在正整数 $R\le K/8$ 和 $J\ge K^\delta$，满足以下要求，则对充分大的 $K$，
+$$
+       \boxed{\displaystyle V(H)=H^{-1}\sum_{h\in R_H}|P(h)|
+                                 \gg_{\delta,\tau}(\log K)^2.}     \tag{1}
+$$
+
+* $[-R,0)$ 上的累计漂移 $B_0-B_{-R}\le1/H$。
+* 取 $b_0=0$，在 $[0,R/2)$ 依次排 $J$ 组相接的日期段
+  $[b_{j-1},a_j),[a_j,b_j)$，最后 $b_J\le R/2$。前一段至多 $Q$ 天，后一段 $L_j=b_j-a_j\ge K^\delta Q$ 天。均以奇日期计数。
+* 在每个后一段，$H(B_{b_j}-B_{a_j})\le\lambda$。在每个前一段，除第一组可空外，$H(B_{a_j}-B_{b_{j-1}})\ge A_0$。允许漂移更大，不要求各组等长或等间隔。
+
+长高段在本证有专门用途。它允许对日期作光滑截断后，第一批显著的时间频率之前只剩一段很缓的读数。任意平移使第一组位于循环的零日并不能代替这项要求。
+
+## 2　截取日期和时间频率
+
+在上稿取 $\psi$ 恒为 1 于 $[-1/4,1/4]$。令光滑函数 $0\le\eta\le1$ 紧支于 $(-1,1)$，在 $[-1/2,1/2]$ 为 1。按日期乘 $\eta(i/R)$ 等于在 $\beta$ 处卷积 $\sum_i\eta(i/R)e(i\beta)$，其模 $\ll_N R(1+R\|\beta\|)^{-N}$，其中 $N$ 可任意固定。取非负光滑函数 $\omega$ 紧支于 $(1/4,3/4)$，积分为 1。把
+$$
+       f_\beta(s)=\omega(s)\sum_i \eta(i/R)e(i\beta+2HsB_i)
+                           \qquad(0\le s&lt;1)
+$$
+视为圆周函数。令
+$$
+   \mathcal B=\left[K^{-\delta/2}/Q,\ 1/(100 Q)\right].
+$$
+由上稿 (1)，
+$$
+           \int_{\mathcal B}\|f_\beta\|_1\,d\beta
+                      \ll_{\tau,\eta,\omega}1+V(H).              \tag{2}
+$$
+确实 $\mathcal B\subset[0,z_H/2]$，其中 $z_H=\pi^{-1}\arcsin(1/(2Q))$。卷积核在 $|v|\ge z_H/2$ 的圆周质量 $\ll_N(R/Q)^{1-N}$，原和模至多 $K$，故由 $R/Q\ge K^\delta$ 选固定充分大 $N$ 压到 $o(1)$。在另一部分只需原来的积分。这里使用 $s=t/(2H)$。
+
+写 $v_i=2H B_i,\ \mu_j=v_{a_j}$，令 $n_j$ 为离 $\mu_j$ 最近的整数，平手任取一个。由于 $B_i$ 递增，$\mu_1\ge0$，$\mu_{j+1}-\mu_j\ge2A_0$。在前 $\lfloor J/2\rfloor$ 个平台中，除去第一项，以下两式一致成立。常数不依赖 $\lambda\le1/10$、$A_0\ge2$，充分大门槛可依赖固定 $\delta$。
+$$
+\begin{aligned}
+ |\widehat f_\beta(n_j)|
+ &amp;\ge c\left|\sum_{i=a_j}^{b_j-1}e(i\beta)\right|
+            -\frac{C(\lambda+A_0^{-2})}{\beta}-C Q-o(1),         \tag{3}\\
+ \left(\sum_{n\le n_j}|\widehat f_\beta(n)|^2\right)^{1/2}
+ &amp;\le C\sqrt{j}/\beta .                                          \tag{4}
+\end{aligned}
+$$
+这里 (4) 的求和包括所有负整数。下面说明两式。
+
+## 3　估计指定系数和前缀平方和
+
+直接展开
+$$
+          \widehat f_\beta(n)
+             =\sum_i\eta(i/R)e(i\beta)\widehat\omega(n-v_i).
+$$
+对第 $l$ 个平台，$v_i$ 都在 $[\mu_l,\mu_l+2\lambda]$ 内且递增。用几何和的分部求和，平台的全部贡献在任意 $n$ 处为
+$$
+  \widehat\omega(n-\mu_l)\sum_{i=a_l}^{b_l-1}e(i\beta)
+       +O_N\!\left(\lambda\beta^{-1}(1+|n-\mu_l|)^{-N}\right).
+$$
+这是因为 $\widehat\omega$ 及其一阶导数快速衰减，系数减去首项后的上确界与总变差均按相同的导数界付费。最前的 $[-R,0)$ 也有 $O_N(\beta^{-1}(1+|n|)^{-N})$ 上界，包含 $\eta$ 的有界变差。$|\widehat\omega(n_j-\mu_j)|\ge1/\sqrt2$，只须将积分相位以 $s=1/2$ 为中心旋转，利用 $|n_j-\mu_j|\le1/2$。在 $n=n_j$ 处，所有其他平台及最前段的合计贡献因此 $\ll A_0^{-2}/\beta$，这里用 $j\ge2$。
+
+各短段内的频率 $v_i$ 在相邻平台首频率之间，第一段在 $[0,\mu_1]$。故任意长 1 的频率区间最多收到常数乘 $Q$ 项。这批短段在每个 $n$ 处贡献 $\ll Q$。最后 $i\ge b_J$ 的未指定日期满足 $v_i\ge\mu_J$。它们在 $n\le n_j$ 时合计 $\ll_N K(1+\mu_J-n)^{-N}$，因 $\mu_J-n_j\gg J\ge K^\delta$，在此整个前缀的平方和开根为 $o(1)$。这些界证明了 (3)。
+
+再对 $n\le n_j$ 求平方和。前 $j$ 个平台的包络函数为 $\ll_N\beta^{-1}\sum_{l\le j}(1+|n-\mu_l|)^{-N}$。去掉 $\beta^{-1}$ 后，其上确界为常数，总和 $O(j)$，故平方和 $O(j)$。更后平台的包络在此前缀上 $\ll_N\beta^{-1}(1+n_j-n)^{1-N}$。最前段按同法估计。前 $j$ 个短段的绝对值包络逐点 $\ll Q$，总和 $\ll jQ$，其后短段在此前缀的包络 $\ll_N Q(1+n_j-n)^{1-N}$，因为频率不小于 $\mu_j$，且每个单位区间至多 $O(Q)$ 项。最后用 $Q\le1/\beta$，得 (4)。
+
+由 $\left|\sum_{a_j\le i&lt;b_j}e(i\beta)\right|=|\sin(\pi L_j\beta)|/|\sin(\pi\beta)|$，在 $\mathcal B$ 上对 $\beta$ 积分至少为常数乘 $\delta\log K$。具体地，取其中的完整二倍区间 $[u,2u]$，每一段 $L_j u\ge K^{\delta/2}$，故都有常数下界。先取固定足够小的 $\lambda$ 和足够大的 $A_0$，(3) 的第二项积分可吸收，第三项积分 $O(1)$。于是
+$$
+           \int_{\mathcal B}|\widehat f_\beta(n_j)|\,d\beta
+                             \gg \delta\log K .                  \tag{5}
+$$
+
+## 4　在第二方向累计
+
+为完整说明所用的一侧 Fourier 对偶法，下文直接构造测试函数。固定大整数 $B$，取所有 $m=1,\ldots,M$，使得
+$$
+           I_m=\{B^m,\ldots,B^{m+1}-1\}
+                     \subset [2,\lfloor J/2\rfloor].
+$$
+令 $N_m=|I_m|$。对固定 $\beta$，取模一复数 $z_j$ 使 $\widehat f_\beta(n_j)\bar z_j\ge0$，置
+$$
+                g_m(s)=N_m^{-1}\sum_{j\in I_m} z_j e(n_j s).
+$$
+有 $|g_m|\le1$ 和 $\|g_m\|_2=N_m^{-1/2}$。取 $h_m$ 为 $|g_m|$ 的常数 Fourier 项加上其全部负频的两倍，故 $\Re h_m=|g_m|$，$\|h_m\|_2\le\sqrt{2/N_m}$。为避免收敛疑义，$|g_m|$ 是 Lipschitz 函数，其一阶弱导数在 $L^2$，由 Cauchy–Schwarz 知 Fourier 系数绝对可和。故指数的幂级数保留非正频支撑。
+
+从 $p_0=0$ 递推 $p_m=g_m+\exp(-h_m)p_{m-1}$。由 $x+2e^{-x}\le2$ 对 $0\le x\le1$ 成立，$\|p_M\|_\infty\le2$。展开递推，
+$$
+ p_M-\sum_m g_m
+    =\sum_m g_m\left(\exp\left(-\sum_{l&gt;m}h_l\right)-1\right).
+$$
+右侧第 $m$ 项无高于 $n_{B^{m+1}-1}$ 的频率，其二范数 $\ll(BN_m)^{-1/2}$。这里用 $\Re h_l\ge0$、$|1-\exp(-z)|\le|z|$ 对 $\Re z\ge0$ 以及 $\sum_{l&gt;m}N_l^{-1/2}\ll(BN_m)^{-1/2}$。与 $f_\beta$ 取内积时，先投到对应的频率前缀，再用 (4) 得该项误差 $\ll1/(\sqrt B\,\beta)$。因此
+$$
+  2\|f_\beta\|_1
+      \ge\sum_{m=1}^M N_m^{-1}\sum_{j\in I_m}|\widehat f_\beta(n_j)|
+                          -\frac{C M}{\sqrt B\,\beta}.
+$$
+在 $\mathcal B$ 上积分。由 (5) 和 $\int_\mathcal B d\beta/\beta\le(\delta/2)\log K$，选足够大的固定 $B$ 即得下界 $\gg M\delta\log K$。又 $M\gg_\delta\log K$。代入 (2) 即得 (1)。
+
+## 5　解释与边界
+
+结论 (1) 是 $\log^2 K$，两因子来自不同方向。第一个来自连续日期段的几何和，第二个来自累计漂移分隔开的许多频率组。第 4 节只用到了前缀平方和上界，未要求各平台长度相等或各中心相位独立。这里将无控制的未来留在频率右侧，利用前缀平方和避开它。若在第一批平台之前也有许多无控制的低频读数，(4) 没有直接保证。
+
+本检验没有证明上述排列必在真圈出现，也没有证明所有满足该排列的实轨道都可整化。它提供对原筛一次矩的分支性障碍。若希望得到 $O(H\log H)$ 甚至更弱的上界，在本稿时钟范围内也须排除该排列。由 $Q K^\delta J\le K$ 知 $\log H\le100\log K$，故这里的比较有效。若只改用一般正有理闭圈，结论仍成立。要用完整分母还需进一步输入。
+
+---
+
+# 同一条有理闭圈及其整数真块都能实现双对数
+
+沿用双对数稿（本记录第 3 部分）的记号。下面对无穷多互素时钟 $A,K$，构造具有相同赋值字和相同读数规模的两种表。一个是正有理闭圈，一个是有断步的正整数表。二者对每个整数 $K^5\le H\le K^{90}$ 同时满足
+$$
+          \frac1H\sum_{\substack{1\le h\le 2H\\
+                    H|1-e(h\alpha)|^{100}\le1}}
+             \left|\sum_{i&lt;K}e(h\lg x_i)\right|
+                    \gg (\log K)^2 .                              \tag{1}
+$$
+其中 $\alpha=\lg3$，有理表时 $x_i$ 换成 $y_i$。所有赋值均为 1、2，且没有相邻的两个 1。整数表的每个 $a_i$ 都是真实的 $v_2(3x_i+1)$。相邻真块之间只允许 $o(K^{1/100})$ 的绝对误差。所用外部无理数界仅为前轮 04 (2)（前轮公开对数放大稿，见 refs）的 $\|l\alpha\|\gg l^{-9/2}$，未重编。
+
+## 1　指定许多谷底
+
+取所有充分大的上侧连分数收敛分数 $A/K$。有 $(A,K)=1$ 及
+$$
+          K^{-9/2}\ll\Delta=A-K\alpha&lt;1/K .
+$$
+令 $n=\lfloor K^{1/25}\rfloor$。将一周从日期 0 切成一段长 $\lfloor K/2\rfloor$ 的大段，再将余下日期尽量均分为 $n$ 个小段，每段长度 $\asymp K/n$。各段端点称为谷日，含最末的 $K$ 与最初的 0 视为同一日。
+
+在各谷日 $d$ 指定前缀赋值和 $s_d=\lfloor d A/K\rfloor$。在相邻两谷 $d,d+l$ 之间，令 $r=2l-(s_{d+l}-s_d)$，先排 $r$ 对 $(1,2)$，再排 $l-2r$ 枚 2。由 $r=(2-\alpha)l+O(1)$，两种部分都长正比例的 $l$，且前缀和正确。定义 $z_i=iA/K-s_i$。谷日 $0\le z_d&lt;1$。上升部分每对增量 $2A/K-3&gt;0.16$，下降部分每步减少 $2-A/K&gt;0.4$。故整段
+$$
+           z_i\ge0.07\min(i-d,d+l-i),\qquad d\le i\le d+l.       \tag{2}
+$$
+在对内第一步时增量 $A/K-1&gt;0.58$，也满足 (2)。特别 $\sum_i2^{-z_i}\asymp n$，每个完整段的贡献 $\asymp1$。
+
+## 2　精确正有理实现
+
+取
+$$
+ D_0=2^A-3^K,\qquad
+ y_0=\frac{\sum_{i&lt;K}3^{K-1-i}2^{s_i}}{D_0},\qquad
+        2^{a_i}y_{i+1}=3y_i+1 .
+$$
+正性和 $y_K=y_0$ 直接成立。循环移位后每个 $y_i$ 都是分母除 $D_0$ 的有理数，分子分母在 2、3 处均为单位，因为移位后的首项独占奇数、末项独占模 3 的单位。故各步 $v_2(3y_i+1)=a_i$。若周期更短，奇日期和总赋值和有相同的重复因子，与互素性矛盾。
+
+记 $\ell_i=\lg(1+1/(3y_i))$，$B_i=\sum_{j&lt;i}\ell_j$。由精确递推及 $s_K=A$ 得
+$$
+ \begin{aligned}
+    B_K&amp;=\Delta,\qquad
+    \lg(y_i/y_0)=z_i+B_i-i\Delta/K,\\
+    y_0&amp;=\frac{\sum_{i&lt;K}2^{-z_i+i\Delta/K}}{3(2^\Delta-1)}
+                 \asymp n/\Delta,\qquad
+    \ell_i/\Delta\asymp 2^{-z_i}/n .                              \tag{3}
+ \end{aligned}
+$$
+特别地 $\min_i y_i\gg K^{1+1/25}$，每个谷日 $y_d\ll K^{9/2+1/25}$。每个循环连续 $t\le K$ 日段的漂移总和至多 $C\Delta(t/K+1/n)$，因为每个完整段和任一局部段都只贡献 $O(\Delta/n)$，而最短段长 $\gg K/n$。
+
+于是 $v_i^*=K B_i-i\Delta$ 的极差至多 $1-\tau$，其中 $\tau&gt;0$ 固定。确实，取从最小值正向到最大值的循环弧，长 $t$。若 $t/K\le c$，由上一段的估计将 $c$ 取小，使极差至多 $1/2$。若 $t/K&gt;c$，则极差至多 $K\Delta(1-c)&lt;1-c$。故连续积分稿第 1 节（本记录第 2 部分）的实际宽度条件成立。并且所有 $\lg y_i$ 模一相隔至少 $\tau/K$，因为在互素格点上的校正是 $v_i^*/K$。
+
+## 3　同时对全部指定频段
+
+取 $w=\lceil3000\lg K\rceil$。距所有谷日均至少 $w$ 的日期由 (2)、(3) 有 $y_i\ge K^{200}$。取大段末端的谷日 $d_*$，在 $d_*-w$ 处取双对数稿的日期原点，令 $R=\lfloor K/16\rfloor$。前 $R$ 天全在大段高位，漂移总和至多 $O(K^{-199})$。
+
+此后每个小段 $[d,d+l)$ 产生两段。先取 $[d-w,d+w)$，再取 $[d+w,d+l-w)$。两者相接，且第二段的右端恰为下一组的左端。第一段的漂移至少是谷日的 $\ell_d\gg\Delta/n\gg K^{-9/2-1/25}$。第二段的漂移至多 $O(K^{-199})$，长度 $\asymp K^{24/25}$。取前 $J=\lfloor n/100\rfloor$ 个小段，这些组排在 $[0,R/2)$ 内（以新的原点计）。取 $\delta=1/50$，则
+$$
+  J\ge K^\delta,\qquad 2w\le H^{1/100},\qquad
+  K^{24/25}\gg K^\delta H^{1/100}
+                \quad(K^5\le H\le K^{90}).
+$$
+末式实际上有固定幂次余量。双对数稿第 1 节的其余条件也都有幂次余量，对任意固定要求的 $\lambda&gt;0$ 和 $A_0$ 最终同时成立。于是得到有理闭圈的 (1)。这里没有要求 $K\Delta$ 有固定正下界。
+
+## 4　同字的整数化和原筛误差
+
+采用前轮整数稿第 4 节（前轮公开整数表稿，见 refs）的真块同余法。为便于检查，令 $\sigma=1/100$，$b=\lfloor\sigma\lg K/16\rfloor$，分成长度在 $[b,2b]$ 的块。块首日 $s$，块内赋值总和 $L_s\le4b$，取与 $y_s$ 同余模
+$$
+                         W_s=2^{L_s+b+1}3^{b+1}
+$$
+的最近整数为 $x_s$。分母可逆。按原字真走至块尾，尾点暂记 $\widehat x_v$，下一块按自己的起点记录。块内差值精确为 $3^{i-s}2^{s_s-s_i}(x_s-y_s)$。所以所有日期包括虚记尾点都与 $y_i$ 模 $2^{b+1}3^{b+1}$ 相同，依次保证真赋值和每一个输出为正奇整数且与 3 互素，正性还用到下述大小界。实际有
+$$
+       \max_i |x_i-y_i|\le (3/2)^{2b}\max_s W_s=o(K^\sigma)
+$$
+因为 $5+\alpha+2(\alpha-1)&lt;16$，虚记尾点也有此界。真奇后继与下一块记录相差 $o(K^\sigma)$，回到快捷步误差至多再乘 2。完整表至多 $O(K/\lg K)$ 个断步。由 (3) 的最低点下界，这些变化在对数上是 $o(1/K)$。故仍保持 $\gg1/K$ 的相位间距，奇点互异。
+
+在距谷日少于 $w$ 的 $O(n\log K)$ 枚日期，只用两相位的单位复数差至多 2。其余日期 $y_i\ge K^{200}$，对每个 $h\le2H$ 的相位误差总和至多 $O(K H K^{\sigma-200})=o(1)$。而在每个连续 $K$ 项的频率块中，$h\alpha$ 逐点离某平移均匀格至多 $\Delta&lt;1/K$。因此原筛的总频率数 $\ll H(H^{-1/100}+1/K)$，从而
+$$
+   \frac1H\sum_{h\in R_H}|P_x(h)-P_y(h)|
+       \ll n\log K\,(H^{-1/100}+1/K)+o(1)=o(1).
+$$
+这把同一组全部 (1) 传给整数表。没有声称所有单频上的复差都趋零。
+
+## 5　精确整性在何处排除它
+
+在每个谷日之后，本字开头有 $r\gg K^{24/25}$ 对 $(1,2)$。每对的真实奇加速复合是
+$$
+         x\longmapsto (9x+5)/8,\qquad x+5\longmapsto 9(x+5)/8.
+$$
+若谷日是正整数且真走这些步，则 $8^r\mid x+5$。但 (3) 给 $y_d\ll K^{9/2+1/25}$，而整数表相应值也只有同一量级的上界，矛盾。因有理参照是这条字唯一的闭合解，任一日期若是整数，沿真赋值前推所有日期都成整数，也不可能。因此有理圈的整周分母没有消去，整数表必有真断步。
+
+这是对频谱上界路线的压力检验。两种对照都排除了相邻两个 1，并没有排除其他短词长重复。用固定两步词的长幂整除可以识别本构造。若要求保留完整整周整除，这一族不是真圈反例。原始 $F_3$ 仍未解决。
+
+---
+
+## 7　交叉核对所得的二阶矩主项
+
+取 10 的两张表。对任意固定 $c&gt;0$，令 $Q=H^{1/100}$。沿该族，一致于所有整数 $K^5\le H\le K^{90}$，有
+$$
+ \boxed{\displaystyle
+   \frac1H\sum_{\substack{1\le h\le cH\\ D(h)\le1/Q}}|P(h)|^2
+                           =(c+o(1))K.}                           \tag{1}
+$$
+这里 $c=2$ 才是原题的全窗。先证正有理圈。对固定实偶光滑紧支函数 $U,V$，令
+$$
+ S(U,V)=\frac1H\sum_{h\in\mathbb Z}U(h/H)
+           \sum_{l\in\mathbb Z}V(Q(h\alpha-l))|P_y(h)|^2 .
+$$
+沿用 07 的展开，但允许 $\widehat U,\widehat V$ 有负值。断言
+$$
+            S(U,V)/K=\widehat U(0)V(0)+o(1).                      \tag{2}
+$$
+由第 4 节分离式取 $\kappa=\tau/4$。用绝对值估计，$|j|&gt;\kappa K$ 的费用除 $K$ 后为 $O_{r,\tau}(K(Q/K)^{r-1})$，小 $|j|$ 非指定项除 $K$ 后为 $O_{r,\tau}((K/H)^r)$。因 $Q\le K^{0.9}$，取 $r&gt;11$ 均可忽略。故只剩
+$$
+ \frac1Q\sum_{|j|\le\kappa K}\widehat V(j/Q)
+                 \frac1K\sum_{i&lt;K}\mathcal U_H(B_{i,j}).
+$$
+固定 $M&gt;1$。$|j|\le MQ$ 时，跨过距谷不足 $w$ 的日期带的起点至多 $O((n+1)(2w+|j|+1))=o_M(K)$，正负日期都如此。其余起点 $H|B_{i,j}|\ll H |j|K^{-200}=o_M(1)$。故内平均一致为 $\widehat U(0)+o_M(1)$，因为 $\mathcal U_H$ 一致有界，周期化中非零整数平移在这些起点上均可略。$MQ&lt;|j|\le\kappa K$ 的贡献为 $O_r(M^{1-r})$。先让 $K$ 增大，$Q\ge K^{0.05}$ 给 Riemann 和极限，再让 $M$ 增大，得到 $\widehat U(0)\int_{\mathbb R}\widehat V=\widehat U(0)V(0)$。证得 (2)。
+
+为回到硬窗，给定任意 $\epsilon&gt;0$，以实偶非负光滑紧支函数 $U_-,U_+$ 从下、上包住 $1_{[-c,c]}$，积分与 $2c$ 之差都小于 $\epsilon$。取 $V_\pm$ 实偶非负光滑紧支，均在零附近为 1，$V_+\ge1$ 于 $[-1,1]$，$V_-\le1$ 且支于 $(-1/(2\pi),1/(2\pi))$。由 $4\|t\|\le|1-e(t)|\le2\pi\|t\|$，两组权确实从下、上包住所需双向硬窗。由 (2) 夹逼，去掉 $O(K^2/H)=o(K)$ 的零频，再按正负频均分、令 $\epsilon\downarrow0$，得有理表的 (1)。
+
+整数表直接比较。在 $h\le cH$ 时
+$$
+ \sup_h |P_x(h)-P_y(h)|\ll_c n\log K+K H K^{0.01-200}=o(\sqrt K).
+$$
+即使保留正频段内所有 $O_c(H)$ 个频率，差值的平方和除 $H$ 再开根仍为 $o(\sqrt K)$。在所选硬窗上用二范数三角不等式便传递 (1)。这一步比传递归一一次矩所需的精度宽松。10 的双对数下界和 (1) 容许同时成立，因为 $Q\le K^{0.9}$。此处没有给任意真圈推广 (1)，也未给 10 任一对象补全真整数闭合。</p>
+<h2>Limitations</h2><p class="plain">二阶矩主项只在指定两族成立；双对数下界不排除 O(H(log H)^2) 上界，且不意味着任意真实整数闭圈满足几何前提。 未证明 F₃，无外部同行评审或新增形式证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · period-finiteness · resonance</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/rotation-drift-smoothing-log-energy-and-frequency-growth/" class="">https://esythium.github.io/math/research/collatz/rotation-drift-smoothing-log-energy-and-frequency-growth/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean ↗</a><a href="https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json" class="">https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json ↗</a><a href="https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/collatz/short-product-ratios-and-common-clock-resonance-integrals/record.json" class="">https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/collatz/short-product-ratios-and-common-clock-resonance-integrals/record.json ↗</a><a href="https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json" class="">https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>4e59bf79e3229069fec6cec2c7967c729d2c9661a53c2261b53b313e04b7e220</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

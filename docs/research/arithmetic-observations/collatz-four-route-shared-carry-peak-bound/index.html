@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-route shared carry and improved conditional peak bound · Esythium</title>
+<meta name="description" content="Current 快捷映射 T(2u)=u，T(2u+1)=3u+2。沿无界正整数本原快捷圈列，奇重 K→∞，总长 A，最低 m、最高 M。令 α=log₂3，h=1/(10(α−1))，μ=m(A−αK)/K。对每一固定 p∈[1.5,2]，若 m≤K^{p+o(1)}，则 limsup μ≤α/(4ln2)·min_{(τ,Q)}[…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-four-route-shared-carry-peak-bound/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Four-route shared carry and improved conditional peak bound</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">快捷映射 T(2u)=u，T(2u+1)=3u+2。沿无界正整数本原快捷圈列，奇重 K→∞，总长 A，最低 m、最高 M。令 α=log₂3，h=1/(10(α−1))，μ=m(A−αK)/K。对每一固定 p∈[1.5,2]，若 m≤K^{p+o(1)}，则 limsup μ≤α/(4ln2)·min_{(τ,Q)}[(Q−3/(4p))/τ]，两组为 (1.23,504/527),(1.53,575/527)。若另 M≥2^{K/10−o(K)}，则右端再乘 1−h。特别 p=2 的有峰界≤0.221811853710，p=1.71 的有峰界≤0.199497409629。有峰且 liminf μ≥0.2 直接必要地有 liminf(log m/log K)≥1.7151007034673…，无需预先给高度上端。</p>
+<h2>Assumptions</h2><p class="plain">所有周期均为真实本原正整数快捷周期。渐近计数依赖固定有限赋值的子空间定理及前述四窗计数。四路有限证书的截断层为 12，两个回返长度均覆盖完整相位历程。基础界对 p 的范围及峰假设如陈述，外部 CP2 未作本次重编。</p>
+<h2>Basis and argument</h2><p class="plain"># 四路共用进位和有前史的整数
+
+从攻关表的第一、三路交界出发。这里直接改动四次矩内部的条件计数。四条路有一条带符号的和，读到一个低位时，所有允许的首位分支都要使用同一个未知高位。保住这个限制，可以排除带峰且修正量达到 \(0.2\) 的一段新的最低点范围。计数定理用本机整数证书和原有的有限赋值子空间定理证明，不含有效起算点。
+
+## 1　结果和具体增量
+
+设 \(T(2u)=u,\ T(2u+1)=3u+2\)。沿任意无界正整数本原快捷圈列，奇输入数 \(K\to\infty\)，总长 \(A\)，最低点 \(m\)，最高点 \(M_*\)。写 \(\alpha=\lg3,\ h=1/(10(\alpha-1)),\ \mu=m(A-\alpha K)/K\)。以下 \(Q\) 是四次能量指数，与有理圈公分母分开。
+
+**定理。** 对每一固定 \(1.5\le p\le2\)，若 \(m\le K^{p+o(1)}\)，则
+\[
+ \limsup\mu\le \frac{\alpha}{4\ln2}
+ \min_{(\tau,Q)}\frac{Q-3/(4p)}{\tau},
+ \qquad
+ (\tau,Q)\in\left\{\left(\frac{123}{100},\frac{504}{527}\right),
+                    \left(\frac{153}{100},\frac{575}{527}\right)\right\}.
+ \tag{1}
+\]
+另有 \(M_*\ge 2^{K/10-o(K)}\) 时，右端再乘 \(1-h\)。特别地，
+
+| 条件 | 新的上极限界（向上取整） |
+|---|---:|
+| \(p=2\) | \(0.267549792908\) |
+| \(p=2\) 且有峰 | \(0.221811853710\) |
+| \(p=1.71\) 且有峰 | \(0.199497409629\) |
+
+前两项用 \(\tau=1.53\)，第三项用 \(\tau=1.23\)。若有峰且 \(\liminf\mu\ge0.2\)，无需预给高度上端，就有
+\[
+ \boxed{\displaystyle
+ \liminf\frac{\lg m}{\lg K}
+ \ \ge\ \frac{3/4}{504/527-1.23\cdot 0.8\ln2/(\alpha(1-h))}
+ =1.715100703467\ldots .}
+\tag{2}
+\]
+否则可在 \(1.5\) 到该门槛之间固定一个更小的 \(p\)，对无穷子列用 (1) 得矛盾。旧十六位上界为有峰 \(0.222105742\)，相应下端为 \(1.6802407644\ldots\)。两者比较的是同一量词下的可证参数域。新证书不能将下端推过 2。上述有高度上端的三行及 (2) 无需外部 CP2；若另假设高度定理 m≤K^{2+o(1)}，可相应消去前两行的显式高度假设。
+
+对由本原二进字确定的正有理圈列，要求正有理实现、\(K\to\infty\)、有峰、\(\liminf\mu\ge0.2\)，以及 \(\limsup\lg m/\lg K\) 严格小于 (2) 右侧。这样的字列不能有无穷多整圈，否则向该子列应用 (2) 就矛盾。在上一轮的满秩情形，这也排除行列式比为整数的对应无穷子列。此处数的是实际轨道，同样的整数排除适用于降秩情形。
+
+## 2　按一份真实进位计数
+
+沿用两路条件计数第 2 节的单路记号。在每一条路上，起层为 \(k\in\mathbb Z_{\ge0}\)，公共相位为 \(\phi\in[0,1)\)，首位 \(i\in\{0,1\}\)。置
+\[
+ d=\mathbf1_{\phi&lt;1/\alpha},\qquad
+ \psi=\{\phi-1/\alpha\},\qquad k&#x27;=k+i-d.
+\]
+删去 \(k&#x27;&lt;0\) 的分支。一步权为 \(2^{\tau3^{-k-\phi}}(3^i/2)^e\)，\(e=0\) 或 \(1/4\)。允许在统一日期切换一次。\(J_j\) 计前 \(j\) 步奇重，
+\[
+ F_k(\omega)=3^{-k}\sum_{j&lt;n}\omega_j2^j3^{-J_{j+1}}
+     = i3^{-k-1}+2\cdot3^{-d}F_{k&#x27;}(\omega&#x27;).
+\]
+
+记四条路的符号为 \(\sigma=(1,1,-1,-1)\)。给定精确的奇分母有理数 \(C\)，数满足
+\[
+              C+\sum_{a=1}^4\sigma_a F_{k_a}(\omega_a)=0
+\tag{3}
+\]
+的四元组，权为四路乘积。当 \(C=0\) 且四路同起层时，这就是精确四次能量。对四个首位 \(i_a\)，必须有 \(C+\sum i_a\equiv0\bmod2\)。后缀仍满足 (3)，用同一个新进位
+\[
+              C&#x27;=\frac{3^d}{2}
+                 \left(C+\sum_a \sigma_a i_a3^{-k_a-1}\right).
+\tag{4}
+\]
+进位允许为负。通过奇偶检验后 \(C&#x27;\) 仍有奇分母。公式只沿满足等式的分支推，因此没有从投影的各自存在性推出共同存在性。
+
+### 降成有限个坐标
+
+取截断层 \(B=12\)，存 \(\bar k_a=\min(k_a,B)\) 与
+\[
+        e_0=B-\max_a\bar k_a,\qquad r=C\bmod 2^{e_0}.
+\]
+同号内两层降序排列，再使正号对按字典序不小于负号对。若需交换正负，须连同 \(r\) 取负。坐标数为
+\[
+ \sum_{j=0}^B2^{B-j}\left[
+ \binom{\binom{j+2}2+1}2-\binom{\binom{j+1}2+1}2\right]=112945 .
+\]
+空字用全 1 向量上包。令 \(v\) 是后缀计数的逐坐标上界。一步的上界按以下次序计算。
+
+1. 先固定哪些处于顶层的 \(k_a\) 实际超过 \(B\)。若 \(d=0\)，无须区分，因截断后子层仍在顶层。若 \(d=1\)，用 \(B+1\) 表示所有更高层，真实子层截断结果完全一样。单步奖励统一按 \(\bar k_a\) 向上估计。
+2. 设子精度为 \(e_1\)，则 \(e_1\le e_0+d\)。**先固定一份** \(C\bmod 2^{e_0+1+d}\) 的提升。若有真实超顶层，\(e_0=e_1=0\)，一位即可。超顶层的 \(3^{-k_a-1}\) 只在奇偶检验中出现，可用 1。其余逆元按所需二进精度计算。
+3. 遍历至多 8 份同奇偶首位组，删去负层。以 (4) 把这一份提升送入各自的子坐标 \(C&#x27;\bmod 2^{e_1}\)，乘以各自的四路一步权，再将所有允许首位组的结果相加。最后对上述提升、超顶层选择取最大。
+
+对每个真实 \(C\) 和真实四层，当前使用的是上述选择之一。若给每个分支另选提升，会得到可能更松的上包，本证书未核验其增长率。由 (4) 的逐分支对应及归纳，新向量确为上包。作用保序且正齐次。这条约束保留了两正两负的同一份前缀差。旧两路方法在固定两路和的余数后，合并不同首位对时用了二范数三角不等式。这里直接跟踪四路的有符号差并在同一进位下作分支加法。对不同截断参数和检验向量，未声称新算子处处支配旧算子。
+
+## 3　有限证书和全部相位
+
+取 \(p_0=1/\alpha,\ \delta=\{485p_0\},\ \xi=\{1539p_0\}\)。沿用原回访划分第 3 节，相位每步减 \(p_0\) 模一。区间 \(0,\delta)\) 分为 \([0,\xi)\)、\([\xi,\delta)\)，首返长度分别 1054、1539。借位 \(d\) 在同一段内逐日相同，取起相位左端使所有步权上包。任意起始相位到初次进入及最后余段均有常数时长上界。所用旋转比较由 [weights.py 的 check_rotation 逐项以整数幂核对。
+
+设 \(A_{\phi,e}\) 为上节一步算子。每个固定 \(e\) 先对起相位 0 的头 80 步作从末至首的整数上包，获得归一化向量 \(V\)。该向量逐坐标支配真实 80 步作用于全 1 的结果乘以某个固定正数。两段首返起始位置的头 80 步借位相同，且左端为 0 时的实权更大。故归一向量含零坐标也可用。检查两种首返积均满足
+\[
+          A_{\phi,e}\cdots A_{\{\phi-(n-1)p_0\},e}V
+                          \le 2^{4Q n}V .
+\tag{5}
+\]
+在一段任意长的历程中，最后一个完整首返的头 80 步后面的部分先用固定常数乘全 1 上包，使用该 80 步把向量转成固定倍 \(V\)，再反复用 (5)。倾斜切换时两段分别作同一估计。因此初值 \(C=0\) 的精确四次能量的四次根至多 \(O(2^{Qn})\)。另加固定末奇重、最低日等筛选只会减少能量。
+
+| \(\tau\) | \(e\) | 1054 步还原指数 | 1539 步还原指数 | 共用 \(Q\) |
+|---|---:|---:|---:|---:|
+| 1.23 | 0 | 4032 | 5886 | 504/527 |
+| 1.23 | 1/4 | 4032 | 5885 | 504/527 |
+| 1.53 | 0 | 4600 | 6714 | 575/527 |
+| 1.53 | 1/4 | 4600 | 6714 | 575/527 |
+
+有限核验逐项检查零坐标仍为零，按整数幂比较两种回访块的最大比，并使用有理包络核对常数。
+
+权重用旧权重脚本的上取整方案，四路倾斜因子改为 \((3^{\sum i_a}/16)^e\)，\(e=0,1/4\)。令 \(S=2^{24}\)。每路权小于 \(4S\)，四路向上定标连乘后不超过 \(256S\)，倾斜后不超过 \(512S\)。每层归一值不超过 \(S\)。至多八份加权和不超过 \(4096S^2=2^{60}\)，向上取整和定标移位均在 64 位范围内。按位移除二时向上取整，故正齐次性保证还原总指数后仍为真算子的上界。两套有限证书均有本机核验，未把参数试算当作解析最优性证明。
+
+## 4　将新上包用在真实整数
+
+原四窗证明式 (2) 对同一实变量上的四份余数函数作估计。该证明的式 (3) 只需精确标签等和的四次根界，及在最低日后加 \(1/4\) 倾斜的同一界。第 2 节中的 \(F_k\) 在每窗固定末奇重后，乘统一三幂即为其整数截距。因此两套新常数均可直接使用。四窗还原使用有限赋值子空间定理，故不把有限证书当作完整证明。
+
+取 \(b=\lceil\lg(4m)\rceil\)，\(s=4\lceil b/3\rceil\)。从 \(m\le y_0&lt;4m\) 出发，假设至第 \(s\) 日都不低于 \(m\)。若前 \(j\) 日含 \(J_j\) 个奇步，设 \(u_j=2^j/3^{J_j}\)，则 \(m/y_j\le u_j/\max_{r\le s}u_r+O(s/m)\)。按真源四次矩证明第 5–6 节，有
+\[
+       \sum_{\text{这些整数源}}2^{\tau\sum_{j&lt;s}m/y_j}
+                         \le 2^{Qs+o(s)}.
+\]
+若 \(m\le K^{p+o(1)}\)，取任意固定小 \(\eta&gt;0\)，平均费用超过 \((Q-3/(4p)+\eta)/\tau\) 的源至多 \(2^{(3/(4p)-\eta)s+o(s)}=O(K^{1-\eta&#x27;})\)，其中 \(\eta&#x27;&gt;0\)。因本原性，这些源占去的 \(s\) 日窗合计 \(o(K)\) 日。由奇偶倒数望远镜，窗内奇输入费用为全部费用的 \(3/4\) 加 \(O(1+s/m)\)，若含 \(k\) 个奇输入则 \(s\le\alpha k+O(1)\)。故按上端引理从低于 \(4m\) 的奇输入起贪心取窗即可。取 \(p\ge1.5\) 时，两组参数的 \(3\alpha(Q-3/(4p))/(4\tau)&gt;1/4\)，足以支付未覆盖的其他奇输入。完整窗的最大高度仍小于 \(K^4\)。峰高假设迫使至少 \(hK-o(K)\) 个奇输入超过 \(K^4\)，其费用合计 \(o(K)\)。闭合关系 \(3m(A-\alpha K)\ln2\le\sum_{\rm 奇}m/y_j\)，再让 \(\eta\downarrow0\)，即得 (1)。
+
+## 5　真正待计的共同前史
+
+采用原稿 19的 every 版本。设 \(S_j=\sum_{i&lt;j}u_i/\max_{i\le j}u_i\)，\(X_b(c)\) 为 \(0&lt;x&lt;2^b\)、\(\max_{i\le2b}u_i\le8,\ S_{2b}\ge2bc\) 的真源。给每枚终点 \(y=T^t x,\ 2b\le t\le b^2\)，要求该稿对整条前史的所有前缀检验，最后按 \(y\) 去重成 \(U\)。用参数 \(1.23\) 代入分散四窗 §2，取总费用最大的四窗，未取整费用下
+\[
+        |U|\le b^2|X_b(c)|\le 2^{a b+o(b)},\qquad
+        a=\frac43(504/527-1.23c).
+\]
+旧证明所用短窗周期延拓的最低成本 \(3/4\) 仍低于新 \(Q\)。另一端未来 \(n=\lceil\rho b\rceil\) 位用原单字证书 \(d=\rho(1.3182-1.53c)\)，这里的 1.53 不变。置 \(m_z=\#\{y\in U:y\equiv z\bmod 2^n\}\)。
+
+| \(c\) | \(\rho\) | \(a\) 上包 | \(2a-\rho\) 上包 | 所需二次和指数 \(1-d\) |
+|---:|---:|---:|---:|---:|
+| .421 | .523 | .584703 | .646405 | .64746139 |
+| .4219 | .512 | .583227 | .654453 | .655581184 |
+
+**充分条件仍未证明。** 任一行若有 \(\sum_z m_z(m_z-1)\le2^{(1-d)b+o(b)}\)，则在平方上端和有峰的条件下，按原稿 19 §1–2 的同一套真实前史、未来和 Cauchy 分组，分别有 \(\limsup\mu\le0.199524286816,\ 0.199950823296\)。因为 \(a&lt;1-d\)，包括对角项也够。新计数使得即便按目前可证的最高人数，均分情形的指数 \(2a-\rho\) 也留有余量。旧人数上界代入这两个更短位宽时没有这项余量。这里并不据此断言新判据比旧判据更易证明。
+
+一个更直接的后续量是原稿 16的 \(Y_b\)，在 \(X_b(.421)\) 上沿同一个 \(x\) 继续到 \(4b\) 日再验全窗。若 \(|Y_b|/|X_b(.421)|\le2^{-0.085b+o(b)}\)，则 \(|Y_b|\le 2^{0.499703b+o(b)}\)，也就有上表首行的周期结论。原先需要 \(0.098\) 的节省，分母始终是实际通过首段的人数。这项节省尚未取得。
+
+本稿的四路共用进位只解决了精确四次能量中怎样汇合两对字的条件。全字方法仍受第 07 稿的下限限制。对真正有前史的终点还需上表的非对角计数或其他算术约束。没有把每个真窗口可以各自实现、每条形式字有计费上界，升级为整条真整数路径的条件收缩。
+
+
+### 独立转移和数值复核
+# 四路共用进位的交叉核查
+
+核查对象为四路稿 01，正文快照 SHA-256 为 `7E2045D5521FA2F44575EA7FC0BC3BD43AF409A88E4E9AC217B5DB9C126A9F1E`。仅审本项目普通论证与整数证书。程序及输入另见逐表结果。未复编外部定理，无外部同行评审或新 Lean 验证。
+
+**结论。** 两组权重逐项通过，8 条块证书的独立实现均得到相同的归一总移位与最大比值，所有查验的有理区间吻合。原证明限定高度上端范围后，四路条件能量可按其陈述接回整数源。第 02 稿的复核及去掉模数下限的证明另见第五余类，数字附有理复算。
+
+## 1　进位是否保留全部解
+
+我用反向的符号，令 \(R=F_1+F_2-F_3-F_4=-C\)，并取同号对内升序、按字典序较小的一对为正侧。符号交换正好送 \(R\) 至 \(-R\)，同侧置换不动。相位和各路的倾斜切换日必须相同。首位差记 \(g=\sum_{a=1}^4\sigma_a i_a 3^{-k_a-1}\)。假定子表存有的标准方向与现在的一致时取 \(\epsilon=1\)，反向时取 \(-1\)。则
+\[
+ R=g+2\epsilon\,3^{-d}R&#x27; .
+\]
+这里 \(R&#x27;\) 是子表按其标准方向存储的量。偶奇性保证可作二进除法。即使两侧截断层恰好相等，两种方向都可采用，需连同对应的余数换号。真层互换后的相应路径给出保权双射。
+
+记父、子保留位数为 \(a,b\)。子层的最大值最多少 \(d\)，所以 \(b\le a+d\)。对子余数 \(z\bmod 2^b\)，所有兼容的提升恰为
+\[
+        R\equiv g+2\epsilon\,3^{-d}z\pmod{2^{b+1}}.
+\]
+在 \(2^{a+1+d}\) 内沿此等差数列逐项登记，即得反向程序的转移。对每份固定提升，每个满足奇偶性的首位组只有一个子余数，至多八支。当前的真实层和真实 \(R\) 决定其中一行，故先加该行所有分支、再对行取最大给出上界。若按支另选最有利的提升，仍会有上界，却可能大于本证书检验的算子。
+
+有层真超过 12 时，父子精度都为 0。真层比 12 大多少只会改变真实的单步权和常数项，权按层 12 取上包，常数项只读奇偶。借位为 1 时保留每个顶层恰到与超出两案，借位为 0 时这两案的截断后继相同。反向程序统一列出两位或一位的全部提升，多出的等价行在最大值中无影响。没有把不同高层误当成必须共享同一精确高度的路径。
+
+## 2　旋转、全长度和取整
+
+复验脚本对 \(3^{-\{t/\alpha\}}\) 用整数分数正反迭代。从 1 出发，前推 \(t\) 时除以 2，必要时乘 3，始终保持在 \((1/3,1]\)，反向同理。独立检查两种首返的端点、从端点出发的各日相位和所有位置的借位。区间内跃变只能出现在 \(\{j/\alpha\}\)，已查首返之前的完整边界名单。由于借位对两种块的前 80 步一致，且相位左端 0 的奖励最大，末完整块的前 80 步作用在全 1 上由参考向量的固定倍控制。将到达第一个完整块前和最后一个完整块后的有界长度收入常数即可。若没有完整块，总长度已受常数控制。发生一次倾斜切换，分别用任意长常倾斜段的全 1 界和保序正齐次性拼接，不能假定切换后的参考向量与前面的一致。
+
+两次均调用原权重发生器，重定向到复核目录内独有的临时目录。为独立核对所有权重，令 \(S=2^{24}\)，对每个整数 \(w\) 以
+\[
+ \log(w/S)\ \ge\ 2\sum_{j=0}^{35}
+       \frac{((w-S)/(w+S))^{2j+1}}{2j+1}
+\]
+取下界。用 \(2^{100}\) 定标，反复向下取整，下界仍严格超过相应的 \(\tau(\ln 2)3^{-k-\phi}\) 有理上包。这里的 \(\log\) 为自然对数。倾斜项逐一用四次幂检验。每组有 2593 个时间索引，各 13 个权，共 33709 项。这样验证不依赖原脚本如何近似指数。
+
+两程序都用 \(S\) 定标，刻意保留同一连乘取整顺序，用以比较精确最大比。原稿的 \(4S\) 单权上界与 \(2S\) 倾斜上界给出合并权至多 \(512S\)，每行最多 \(4096S^2=2^{60}\)。取整用的加数、位移及比较最大比的交叉乘法均安全。原程序有符号余数运算含负号，用当前 Windows x64 编译目标的二补码取低位。反向程序改用普通取余再补正。每次向上归一后不超过 \(S\)。整数归一化本身不必严格齐次，使用齐次性的是未取整的真实上包算子。已核对累加的移位方向和起相位索引，归一后 80 步的倍率无需带入后续比值。
+
+## 3　真整数与数值
+
+两路稿第 5–6 节把一段真整数源的四次矩先按四个块固定奇重和最低日。每个块的截距只差共同三幂就等于 \(F_k\)，最低日之后的倾斜补偿恰为 \(2^{(R_v-R_\sigma)/4}\)，不含额外的起层系数。对短频率的分离用三个赋值处的一致子空间定理，固定精度损失后再让长度趋于无穷。新证书只替代精确等和估计，不改这个次序。
+
+若 \(\tau=1.23\)，把旧稿适用的 \(p\) 范围机械照搬到 1 时，未覆盖部分的 \(1/4\) 费用会过大。当前版本限定 \(p\in[1.5,2]\)，两组参数在左端已足以覆盖 \(1/4\)。排除 \(p\) 低于新门槛的子列时可用较大的固定上端，因此不损失所需推论。排除某个正有理字列存在无穷多整圈时，应按修订后的 \(\limsup\lg m/\lg K\) 严格小于门槛理解。单有下极限小不能排除混杂的其他子列。
+
+分散四窗按四个不同时间位置作投影分离。最后非零坐标与更早项的二进阶相差正比例位长，故固定非零有理线性关系不成立。末窗若不够长，四次根的延拓损失是每位 \(3/4\)，两项新 \(Q\) 均足够。使用这份结果所得的 \(a\) 是真源人数的上指数。后继同余对里 \(1-d\) 仍来自旧单字证书，不能随四路改变其参数。由 \(a&lt;1-d\) 可吸收对角项，由 \(2a-\rho&lt;1-d\) 不能推出实际分配的上界。同源延长里的 \(0.085\) 仍要求独立的额外节省。
+
+用 \(\ln(3/2)\)、\(\ln(4/3)\) 的正级数和几何余项夹逼 \(\ln2,\ln3\)，逐项核对 bounds.json。没有引入 CP2 即可得有峰的两个上界 \(0.221811853710\)（\(p=2\)）、\(0.199497409629\)（\(p=1.71\)）。有峰且 \(\liminf\mu\ge0.2\) 时所需的高度下指数在 \(1.7151007034673\) 与 \(1.7151007034674\) 之间。上级输入为外部 CP2 时，公因子指数换算为 \(1-p_*/2&lt;0.142449649\)，本次仅核推论。
+
+## 4　实测结果与复验方法
+
+每行参考向量有 112945 个坐标，其中 109361 个为正，3584 个为零。所有原零项在施加相应回访块后仍为零。表中比值约至最简。
+
+| 参数 | 倾斜 | 1054 步总移位 | 最大比 | 1539 步总移位 | 最大比 |
+|---|---:|---:|---:|---:|---:|
+| 1.23 | 0 | 4032 | 1 | 5885 | 2 |
+| 1.23 | 1/4 | 4031 | 2 | 5885 | 1 |
+| 1.53 | 0 | 4600 | 1 | 6713 | 2 |
+| 1.53 | 1/4 | 4599 | 2 | 6713 | 2 |
+
+核验采用 Windows x64、C++17 与 CPython 3.11，断言开启。两套转移实现正向分发与反向登记；逐个倾斜参数及回访长度比较归一移位、最大有理比，并检查原零坐标仍为零。</p>
+<h2>Limitations</h2><p class="plain">有限证书的全时长推广使用旋转回返与解析四窗估计；数值边界没有有效起算点。独立反向登记复验和权重检查为本机整数核验，非外部同行评审。后继同余对的非对角上界和同源延长的额外 0.085 指数节省仍为条件判据，不排除全部正整数圈或逃逸。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · finite certificate · fourth moment · peak bound · shared carry</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/4585619df0233536587d75c142159c33a2cabe29/docs/research/arithmetic-observations/collatz-unweighted-pairs-after-a-common-history-test/record.json" class="">https://github.com/Esythium/math/blob/4585619df0233536587d75c142159c33a2cabe29/docs/research/arithmetic-observations/collatz-unweighted-pairs-after-a-common-history-test/record.json ↗</a><a href="https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json" class="">https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json ↗</a><a href="https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/record.json" class="">https://github.com/Esythium/math/blob/9a5146c423b56f1bcf3b4f2f192acdd0b9af7d2f/docs/research/arithmetic-observations/collatz-paired-residue-energy-and-two-arc-exclusion/record.json ↗</a><a href="https://github.com/Esythium/math/blob/d3222a3483b65e57277935e19757a8424a638e1d/docs/research/arithmetic-observations/collatz-paired-residues-sixteen-bits-and-peak-bound/record.json" class="">https://github.com/Esythium/math/blob/d3222a3483b65e57277935e19757a8424a638e1d/docs/research/arithmetic-observations/collatz-paired-residues-sixteen-bits-and-peak-bound/record.json ↗</a><a href="https://github.com/Esythium/math/blob/f29c37d4948544c6cd7930d35e27b584abd535e7/docs/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/record.json" class="">https://github.com/Esythium/math/blob/f29c37d4948544c6cd7930d35e27b584abd535e7/docs/research/arithmetic-observations/collatz-long-prefix-tests-and-harmonic-excess/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>565ab30f4e3b6c20e15e909e3412c39a87e6cd7c8b69b451df7bf7bd902e0fff</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

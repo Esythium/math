@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directed projection counts and spectra along arithmetic-progressions · Esythium</title>
+<meta name="description" content="Current 任意完整整数圈盒中，按 qα 过最近整数的正负符号给有向投影点数上界；正号分离不需 CP2，负号用指定 r 下界。采用 CP2 后对全高度整条等差频率给统一二阶矩节省，继而给合格原筛余类的归一一次矩估计。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/directed-projection-counts-and-arithmetic-progression-spectra/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Directed projection counts and spectra along arithmetic-progressions</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任意完整整数圈盒中，按 qα 过最近整数的正负符号给有向投影点数上界；正号分离不需 CP2，负号用指定 r 下界。采用 CP2 后对全高度整条等差频率给统一二阶矩节省，继而给合格原筛余类的归一一次矩估计。</p>
+<h2>Assumptions</h2><p class="plain">完整正整数圈并集与真奇后继。正、负号及合格模数条件分别保留，CP2 固定源码第60–64行用于全部模数推进。</p>
+<h2>Basis and argument</h2><p class="plain">自有纸面自查研究稿，按主题合并，保留原有前提。旧未公开材料只作为所用输入列明。
+
+# 正反两侧的投影计数与整条等差频率
+
+**I·α、I∩II。** 对完整整数圈并，正向漂移在有向投影下可以逐点计数。反向时专门数逆着主方向越过某一点的日期。这样可以把余类估计中的幂次写明，而且二阶估计不用先取近共振筛。先给投影结论，再按需要代入数论输入。
+
+## 1　结论
+
+设 $X$ 为有限个完整正整数圈全部奇点的并，按值去重。置
+$$
+  K=|X|,\quad u_x=\lg x\bmod1,\quad \ell_x=\lg(1+1/(3x)),
+ \quad\alpha=\lg3,\quad e(t)=\exp(2\pi it).
+$$
+$S$ 为真奇后继，$u_{Sx}=u_x+\alpha+\ell_x\bmod1$。取整数 $q\ge1$，$r=\|q\alpha\|$，正号表示 $q\alpha$ 减最近整数等于 $r$，负号表示等于 $-r$。约定 $\rho=H_2(1/\alpha)$，$H_2$ 是二元熵，也可代入经核准的更强小整数计数指数。
+
+对任意圆周弧 $I$ 有
+$$
+ \boxed{\displaystyle
+ \#\{x\in X:q u_x\in I\}
+       \ll \left(1+\frac{|I|}{r}\right)
+   \begin{cases}
+      Kr+\sum_x\min(1,q\ell_x),&amp;+;\\
+      Kr+q^{.986},&amp;-\text{ 且 }r\ge q^{-1.02}.
+   \end{cases}}\tag{1}
+$$
+第一行的和至多为 $O(q^\rho)$，也至多为 $q\Delta$，其中 $\Delta=\sum_x\ell_x$。第一行不需要 $r$ 的下界。若采用曲线周期实逼近指数 2（公开固定源码第 60–64 行，见 refs）（CP2），则所有充分大的 $q$ 均符合第二行对 $r$ 的要求，且 $r\gg q^{-1.02}$ 对所有 $q$ 成立。本轮未重编该外部证明。
+
+由此得一条整条等差频率的统一上界。采用 CP2，$1\le q\le 2K$，任意复权 $\omega_x$，$J\ge K^{1.05}$ 为整数，$h_0$ 任意实数，则
+$$
+ \boxed{\displaystyle
+    \sum_{j=0}^{J-1}\left|\sum_x\omega_x e((h_0+jq)u_x)\right|^2
+       \ll J K^{.993}\sum_x|\omega_x|^2.}\tag{2}
+$$
+对实频率固定取 $u_x\in[0,1)$，改用 $\lg x$ 只会改变初始权。特别 $K\le q\le2K$，$H\ge K^{2.06}$，$|\omega_x|\le1$ 时，每类的绝对值一次和除以 $H$ 至多 $O(K^{-.0035})$，这里取 $1\le h\le2H$ 的全部频率。每个被选择的类可用不同模数。
+
+## 2　有向覆盖
+
+正号时从 $q u_x$ 沿正向走 $r+\{q\ell_x\}$，恰到 $q u_{Sx}$，走过一整圈时照计。整批弧对任何点覆盖相同次数，因为起点和终点的多重集相等，用左闭右开约定即可。覆盖次数是总弧长，至多 $Kr+\sum_x\min(1,q\ell_x)$。每段长至少 $r$，故长 $r/2$ 的弧内起点个数至多此数。最后用01 §2（公开漂移稿，见 refs）的小整数计数及二倍求和即可。
+
+负号时从 $q u_x$ 走带号距离 $d_x=-r+\{q\ell_x\}$。以正向穿越计 $+1$，负向计 $-1$，反向段写成负的正向半开段。净覆盖次数为 $\sum d_x\ge-Kr$。对 $x&gt;2q/r$ 有 $d_x\le-r/2$。一个长 $r/4$ 的弧内所有这些起点的负向段通过同一个内侧测试点，故其数目至多 $Kr$ 加该测试点的正向穿越数。任何正向穿越均有 $x\le 2q/r$，要么 $x\le q$，要么 $q u_x$ 在测试点的 $q\ell_x$ 邻域。还要计入短弧里原本就有的 $q&lt;x\le2q/r$ 的起点。这两种情形归并为
+$$
+        q&lt;x\le 2q^{2.02},\qquad
+           \|q\lg x-\tau\|\le Cq/x .\tag{3}
+$$
+$\tau$ 是相应的固定圆周点，$C$ 是绝对常数。只需证 (3) 有 $O(q^{.986})$ 个真周期点。较小的 $x$ 用 $O(q^\rho)$ 即可。任意弧切成长不超过 $r/4$ 的小弧即给 (1)。
+
+## 3　反向穿越只能发生在少数格子
+
+这部分使用逐余类低点稿（公开整数目标稿，见 refs）的实指数格与首个下穿（公开整盒相位与同钟逼近稿，见 refs）的方法，并限制高度范围，以给出明确的幂次。全在快捷步 $T$ 下做，必要时使用完整圈的偶点。$T$ 在所有周期点上为置换。
+
+(3) 中每点都满足
+$$
+         |x-Y 2^{t/q}|\le C_1,\qquad
+ Y=2^{j+\tau/q},\quad 0\le t&lt;q,\quad j,t\in\mathbb Z.
+$$
+这来自把最近整数模 $q$ 分解，$q/x$ 乘以 $1/q$ 后给 $O(1/x)$ 相对误差。只有 $O(\lg q)$ 种 $j$。取
+$$
+             n=\lfloor .30\lg q\rfloor,\quad Q=2^n,
+             \qquad \eta=10^{-4}.
+$$
+若 $x&gt;q$，且前 $n$ 个快捷步中有一天降到 $xq^{-\eta}$ 以下，取首次这样的 $l$，奇输入数为 $w$。乘法修正给
+$$
+             T^l x=3^w2^{-l}x\exp(O(nq^\eta/x)).
+$$
+降幅使 $3^w2^{-l}&lt;q^{-\eta}$。把 $x$ 换成 $T^l x$，并把 $Y$ 乘 $3^w2^{-l}$，实逼近误差变成 $O(n)$，而 $t$ 不动。现在重复。因初始 $x\le2q^{2.02}$，反复至多常数次即进入 $\le q$ 或未来 $n$ 日不这样下穿。将变动按累计 $l,w$ 分类，只有 $O((\lg q)^2)$ 份。每份仍单射。若最终 $\le q$ 直接用全体周期点计数。其余所得 $y$ 都满足
+$$
+        y&gt;q,\qquad |y-Y&#x27; 2^{t/q}|\ll \lg q,\qquad
+       q/3\le Y&#x27;\le3q^{2.02} .\tag{4}
+$$
+每个固定 $t$ 只需付 $O(\lg q)$ 个整数。
+
+对 (4) 中未下穿的 $y$，设前 $n$ 快捷日奇次数为 $w$。仿射截距上界给
+$$
+        yq^{-\eta}\le T^n y\le 3^w2^{-n}(y+2^n).
+$$
+故 $w/n\ge .63$ 对充分大 $q$ 成立，因 $(1-\eta/.30)/\alpha&gt;.63$。奇偶字决定 $y\bmod Q$，所以可行余数集 $\mathcal R$ 满足
+$$
+        |\mathcal R|\le Q^{H_2(.63)}\le Q^{.951}.
+$$
+将每个余数扩到半径 $O(\lg q)$ 的整数邻域，得 $\mathcal R_1$，大小 $\ll Q^{.951}\lg q$。所求 $t$ 使 $Y&#x27;2^{t/q}/Q$ 距某个 $a/Q$ 不超过 $1/Q$，$a\in\mathcal R_1$。用阶数 $\lfloor Q/4\rfloor$ 的 Fejér 核在这些点上作上包，所得三角多项式常数项 $\ll|\mathcal R_1|/Q$，非零系数绝对值和 $\ll\sqrt{|\mathcal R_1|}$。后者直接用有限正交
+$\sum_{h\bmod Q}|\sum_{a\in\mathcal R_1}e(ha/Q)|^2=Q|\mathcal R_1|$
+和 Cauchy，核系数均 $O(1/Q)$。按 $t$ 平均，只需估计
+$$
+         \frac1q\left|\sum_{0\le t&lt;q}e(V 2^{t/q})\right|,
+     \qquad V=|h|Y&#x27;/Q,\quad q^{.7}/3\le V\le3q^{2.02}.
+$$
+
+当 $V\le q$，用二阶导数估计即 $\ll\sqrt V/q+1/\sqrt V$。当 $V&gt;q$，记 $\lambda=V/q^3$，取差分长度 $R=\lfloor\lambda^{-1/3}\rfloor$。移位 $l$ 的二阶导数规模为 $l\lambda$，由一次 van der Corput 不等式和二阶导数估计，归一和的平方
+$$
+ \ll R^{-1}+(R\lambda)^{1/2}+
+                     \frac1{q(R\lambda)^{1/2}} .
+$$
+归一和 $\ll \lambda^{1/6}+V^{-1/6}\ll q^{-.163}$。这里二阶估计仅用如下初等分段。若二阶导数同号且模介于 $c\Lambda,C\Lambda$，$0&lt;\Lambda&lt;1/4$，一阶导数距整数 $\le\sqrt\Lambda$ 的点落在 $O(q\Lambda+1)$ 段，每段长 $O(1/\sqrt\Lambda)$。余段上一阶导数单调，远离整数，离散分部求和给每段 $O(1/\sqrt\Lambda)$。具体是用 $e(f(t+1))-e(f(t))$ 望远镜，系数 $(e(f(t+1)-f(t))-1)^{-1}$ 在每个好段上的上界与总变差均 $O(1/\sqrt\Lambda)$，丢掉每段的端点即可。归一后正是 $O(\sqrt\Lambda+1/(q\sqrt\Lambda))$。
+
+所求比例至多
+$$
+   O\left(q^{-.0147}\lg q+q^{-.163+.14265}\sqrt{\lg q}\right).
+$$
+乘回分类代价及重数都只有固定次对数，合计 $O(q^{.986})$。这证明 (3)，从而完成两个符号的覆盖估计。
+
+## 4　从一侧覆盖到全部模数
+
+设 $J$ 个等差频率步长 $Q_*$，用 Fejér 核在频率上扩到两倍长度并把起点相位吸入权。若每个长度 $1/J$ 的弧至多含 $M$ 个 $Q_*u_x$，则
+$$
+    \sum_{0\le j&lt;J}\left|\sum_x\omega_x e((h_0+jQ_*)u_x)\right|^2
+               \ll JM\sum|\omega_x|^2 .
+$$
+因为核按相隔 $k/J$ 的小弧为 $O(J/(1+k^2))$，先按行求和即可。
+
+现在给定步长 $q\le2K$。抽屉得 $1\le l\le K^{.007}$，$\|lq\alpha\|=r_*\ll K^{-.007}$。取 $Q_*=lq$。若 $q u_x$ 在一条长 $1/J$ 的弧中，$Q_*u_x$ 全在长 $l/J$ 的弧中。CP2 给
+$$
+             l/(Jr_*)\ll K^{.007+1.007\cdot1.02-1.05}=o(1).
+$$
+由 (1) 两个符号和 $(1.007)(.986)&lt;.993$，每条原弧的点数至多 $O(K^{.993})$，有界的例外 $Q_*$ 不会在 $K\to\infty$ 时给 $r_*\to0$。直接对原步长作核估计即得 (2)。此处没有把 $l$ 份损失乘在二阶矩上。
+
+## 5　对应近共振筛的大小
+
+(2) 对整个等差数列有效。只看原筛 $R_H$ 时还可用入筛项数。特别地若 $K\le q\le 2K$，正号且 $r\le 1/K$、$r\gg K^{-1.02}$，$K^5\le H\le K^{18}$，则每个余类入筛至多 $O((H/q)H^{-1/100})$ 项。沿等差列每次相位正走 $r$，按经过整数的次数分段可得。于是 (1) 第一行和 Cauchy 给
+$$
+ \frac1H\!\sum_{\substack{h\in R_H\\ h\equiv a\bmod q}}
+                |P_X(h)|\ll H^{-1/200}
+                \sqrt{\frac{1+\min(q^\rho,q\Delta)}{K}} .
+$$
+若 $K\Delta=O(1)$，可同时删去 $O(\sqrt K H^{1/200})$ 个这样的类只付 $O(1)$。这也适用于不同类取不同合格模数。正号模数的指定范围是一项条件，没有声称每个 $K$ 都在 $[K,2K]$ 里找到这样的 $q$。另用 CP2 可按下方收敛分母取 $q=K^{1+o(1)}$ 并在上述估计中付 $K^{o(1)}$。
+
+对比时必须保留一个简单基准。若 CP2 可用，$q\asymp K$，$K^5\le H\le K^{18}$，则每类本已只有 $O((H/q)H^{-1/100})$ 个筛中频率。可取 $q\alpha$ 的首个不小于 $H^{1/100}$ 的收敛分母 $d$，由前一分母及 $\|jq\alpha\|\gg(jq)^{-1.02}$ 得 $d\ll(KH^{1/100})^{1.02}\ll H/q$，按长 $d$ 的块求和。故此范围直接用 $|P_X|\le K$ 也给每类 $O(H^{-1/100})$ 的归一上界。式 (2) 的用途是**不需筛选**就排除全高点在整条等差列上长期近满，正号小漂移版还能在原筛上得到更强的余类估计。都不能直接加遍 $\asymp K$ 个余类。</p>
+<h2>Limitations</h2><p class="plain">不保证每个 K 均在指定区间找到正号模数。逐类节省尚不能直接加遍全部余类，未给原窗一次矩的一致上界。 未证明 F₃，无外部同行评审或新增形式证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · period-finiteness · resonance</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/adaptive-digit-information-and-integer-target-frequency-tests/record.json" class="">https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/adaptive-digit-information-and-integer-target-frequency-tests/record.json ↗</a><a href="https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/whole-box-discrepancy-and-frequency-residue-bounds/record.json" class="">https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/whole-box-discrepancy-and-frequency-residue-bounds/record.json ↗</a><a href="https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/collatz/nested-drift-intervals-and-fractional-square-spectrum/record.json" class="">https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/collatz/nested-drift-intervals-and-fractional-square-spectrum/record.json ↗</a><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean" class="">https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:57:56Z">2027-01-01T00:57:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>2269bcded93635fc7e5a2a5168ba0ea34ab58cf4ba3cd9c39c86381833e2262f</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
