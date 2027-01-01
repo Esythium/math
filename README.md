@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Recovery of cyclic binary words from recurrence&#45;weighted three&#45;tag tables](https://esythium.github.io/math/research/arithmetic-observations/fc-tag-three-recovery/) · Research draft · Current · v1 · Collatz recurrence &#183; Fourier transform &#183; cyclic binary words &#183; cyclic reconstruction &#183; three&#45;tag &#183; weighted deck
 - [One&#45;sided sparse&#45;date recovery and congruence collision bounds on true Collatz cycles](https://esythium.github.io/math/research/collatz/sparse-resonant-date-recovery-and-shifted-congruence-counts/) · Research draft · Current · v1 · Collatz &#183; congruence &#183; integer&#45;interpolation &#183; sparse&#45;dates
 - [Short product ratios&#44; local square spectra and a common&#45;clock hard&#45;window resonance integral](https://esythium.github.io/math/research/collatz/short-product-ratios-and-common-clock-resonance-integrals/) · Research draft · Current · v1 · Collatz &#183; interpolation &#183; resonance &#183; short&#45;ratios &#183; square&#45;moments
 - [Nonnegative integral cycle carries and exclusion ranges for full&#45;denominator divisible subsums](https://esythium.github.io/math/research/collatz/nonnegative-cycle-carries-and-divisible-subsum-exclusion/) · Research draft · Current · v1 · Collatz &#183; denominators &#183; nonnegative&#45;carries &#183; subsum
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Curve&#45;period subspace bounds for exact Collatz arcs and denominator costs](https://esythium.github.io/math/research/collatz/curve-period-subspace-bounds-for-exact-cycle-arcs/) · Research draft · Current · v1 · Collatz &#183; curve&#45;periods &#183; denominators &#183; subspace &#183; true&#45;arcs
 - [Binary phase shifts and calendar overlap force denominators in Collatz words](https://esythium.github.io/math/research/collatz/binary-phase-shifts-and-overlap-denominator-bounds/) · Research draft · Current · v1 · Collatz &#183; calendar&#45;overlap &#183; denominators &#183; phase&#45;shifts
 - [从带权循环读数恢复 Collatz 有理圈&#65292;两个内积与六阶上界](https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/) · Research note · Corrected · v2 · Collatz &#183; cyclic reconstruction &#183; weighted moments
-- [Counting true Collatz sources in fivefold bands and synchronized eight&#45;step windows](https://esythium.github.io/math/research/collatz/true-integer-sources-in-fivefold-bands-and-eight-step-windows/) · Research draft · Current · v1 · Collatz &#183; additive&#45;energy &#183; entropy &#183; integer&#45;sources &#183; synchronized&#45;windows
 
 <!-- research:end -->
 
