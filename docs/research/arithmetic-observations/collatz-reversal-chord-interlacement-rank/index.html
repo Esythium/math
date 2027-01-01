@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclic reversal interlacement rank and long-window separated rational countermodels · Esythium</title>
+<meta name="description" content="Current 令本原正整数奇加速圈的 g|gcd(A,K) 等分行排序，C 为逐行反序数，B 为按真实日期圆及实际相邻交换次序定义的 F₂ 交错矩阵。必有 C−rank B=g−1。若不漏真反序的候选集合 P 有端点互异子族的交错秩 r，则 |P|≥g−1+r/2。构造无穷近临界时钟 gcd(A,K)=3、0&lt;Δ&lt;9/K 的正有理本…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reversal-chord-interlacement-rank/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Cyclic reversal interlacement rank and long-window separated rational countermodels</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">令本原正整数奇加速圈的 g|gcd(A,K) 等分行排序，C 为逐行反序数，B 为按真实日期圆及实际相邻交换次序定义的 F₂ 交错矩阵。必有 C−rank B=g−1。若不漏真反序的候选集合 P 有端点互异子族的交错秩 r，则 |P|≥g−1+r/2。构造无穷近临界时钟 gcd(A,K)=3、0&lt;Δ&lt;9/K 的正有理本原闭圈，候选恰两条且交错，排除整数性；并可取至少 2^{A/4} 个旋转不等价圈，同时在全部长度 L≥512log₂A 的快捷循环窗及对应长度的奇步间距窗中，不同来源同符号的单调匹配数严格小于 L−floor(L/256)，最低奇值≳K 且峰谷比指数大。</p>
+<h2>Assumptions</h2><p class="plain">整数圈反序使用同一个真实整数见证与必要局部候选。长窗反例通过自由尾位构造，限定不同源匹配、真实正有理周期。弦图公式直接给出 Cohn–Lempel 单圈等式的证明。</p>
+<h2>Basis and argument</h2><p class="plain"># 整圈反序必须满足一张二元矩阵的秩等式
+
+2027 年 1 月 1 日。本稿沿 本轮第三路 研究同一整数见证随真实日期的传递。结论是整圈必要条件。第 4 节给出无界分离族，时钟可以满足 $0&lt;A-K\lg3&lt;9/K$。没有证明整数圈有限。
+
+## 1　先把共同见证固定
+
+长 $A$、重 $K$ 的本原快捷字，$D=2^A-3^K&gt;0$。从一个奇日开始，奇时刻记为 $s_i$，$s_0=0$，$s_{i+K}=s_i+A$。令 $a_i=s_{i+1}-s_i$。由 正有理周期 的展开式，
+$$
+ F=\sum_{i=0}^{K-1}3^{K-1-i}2^{s_i},\qquad x_0=F/D,\qquad
+ 2^{a_i}x_{i+1}=3x_i+1.
+$$
+若 $D\mid F$，则各 $x_i$ 都是正奇整数，且互异。本文的二进、三进、大小比较和接续均用这同一批整数。
+
+任取 $g\mid\gcd(A,K)$，写 $K=gk,\ A=gw$。第 $j$ 行有 $g$ 个标签 $b\bmod g$，
+$$
+ t_{j,b}=s_{j+bk}-bw,\qquad Z_{j,b}=2^{t_{j,b}}x_{j+bk}.
+$$
+同一行 $Z$ 互异，由奇性和本原性即得。并且
+$$
+ Z_{j+1,b}=3Z_{j,b}+2^{t_{j,b}},\qquad
+ Z_{k,b}=2^w Z_{0,b+1}. \tag{1}
+$$
+按 $Z$ 从小到大排列。凡两列从一行到下一行改变次序，在真实的 $K$ 个奇日期组成的圆上，把这一行的两个日期连弦。共计 $C$ 条弦。若同日多次使用，则在该日沿行进方向依次开出几个位置。其顺序按下法固定。对每行把旧次序用相邻逆序对交换改成新次序，取任一最短交换序列，在该日按实际参加交换的先后排列位置。可依次把新次序的第一个、第二个、……元素左移到位，每一逆序对恰交换一次。
+
+设 $B$ 是这 $C$ 条弦的交错矩阵。主对角为零，两条弦的四个位置沿圆交替时相应元为 1，否则为 0。以下二元秩都在 $\mathbf F_2$ 上。
+
+**定理 1。** 每个这样的等分都满足
+$$
+ \boxed{\quad C-\operatorname{rank} B=g-1.\quad}                 \tag{2}
+$$
+特别地，反序数为 $g-1$ 时没有两条反序可以交错。即使两条弦不共端点，发生日期也不能独立指定。
+
+**证明。** 在时间圆每个原日期放一个标志，后接该日的全部交换位置。每条弦两端互换出口，即从任一端转到另一端原来的下一位置。取某行的一个输入标签。遇到第一次交换后，改沿另一标签继续，遇到下一个相关交换再改道。每次交换两标签时，改道恰好让输入保留原来的大小名次。行内访问的交换编号严格递增，故不会形成不经过标志的小圈。末行按 (1) 接回首行，名次同样保留。这样改道后每个名次一圈，恰有 $g$ 个圈。
+
+这里给出所需的弦图计数证明，即 Cohn–Lempel 等式的单圈形式。在原圆相邻位置之间的每段赋予一个二元数，要求沿改道后的连接保持不变。解空间维数等于改道后圈数。同一条弦两端的前后差必相同，记为 $z_e$，标志处差为零。给一个初值和所有 $z_e$ 就能沿原圆填完全表，因为每条弦出现两次。要使某端之前的值等于另一端之后的值，需两端之间连同两端的差之和为零。自身两项抵消，完整落在内部的弦也抵消，剩下恰是 $(Bz)_e$。故解空间维数为 $1+\dim\ker B$。这就证明了 (2)。
+
+## 2　从原字生成允许边，再收取秩的费用
+
+对同行两个日期 $i=j+bk,\ n=j+b&#x27;k$，若 $d=t_{j,b}-t_{j,b&#x27;}&gt;0$，交换只能使 $i$ 从较小变较大。由 (1) 必有
+$$
+ x_n=2^d x_i+c,\qquad c&gt;0\text{ 为奇数},\qquad 3c+1&lt;2^d. \tag{3}
+$$
+于是 $d\ge3,\ a_n&lt;d$。$c$ 只能是 $x_n\bmod2^d$ 的最小正代表。只读从 $n$ 起累计至少 $d$ 天的奇步间距，在末端任选零，逐步按 $(2^{a_q}x_{q+1}-1)/3$ 倒算模 $2^d$ 就可得到这个值。末端变动被二幂消去，三为单位。再检查
+$$
+                 2^{-a_{n-1}}-2^{d-a_{i-1}}-c=0\pmod3,            \tag{4}
+$$
+因为奇数递推给 $x_i\equiv 2^{-a_{i-1}}\pmod3$。
+
+用 (3) 的范围、低位和 (4) 筛出候选有向边集 $P$。也可加其他必要条件，或使用任何不漏掉真边的较大集合。选 $P$ 中任意端点两两不同的子族 $U$，在原时间圆上算交错秩 $r$，这一步不需知道重复端点的交换次序。
+
+**定理 2。** 真整数圈必须满足
+$$
+ \boxed{\quad |P|\ \ge\ g-1+r/2.\quad}                            \tag{5}
+$$
+事实上删掉 $P$ 中不发生的 $|P|-C$ 条边，最多让 $U$ 的矩阵秩损失 $2(|P|-C)$，因为每次同时删一行一列。余阵是 $B$ 的主子阵。由 (2) 得
+$$
+       C-g+1\ge r-2(|P|-C),\qquad C\ge g-1,
+$$
+即得 (5)。这里用了整圈上**同一套**交换，无法给每个滞后另选一套。
+
+更强的有限检验可以指定一批必出现且端点不重的边 $V$，这时直接有 $|P|\ge g-1+\operatorname{rank} B_V$。另外，对任意非零有向滞后 $h\bmod g$，在 $P$ 中必须有 $b&#x27;-b=h$ 的边。沿 $K$ 行比较 $Z_{j,b}$ 和 $Z_{j,b+h}$，折回首个 $k$ 行时两列遍历相同的数列集合，故两种次序都出现，至少一次从前者小变为前者大。此项与连通性见同期反序稿 §2，该稿还给出其他约束。
+
+## 3　全部奇日的一张弦图
+
+取 $\alpha=\lg3$。按同期嵌套稿 §1，令
+$$
+ I_x=[\{\lg x\},\{\lg x\}+\lg(1+1/(3x))).
+$$
+这些段不越过 1，因为 $x+1/3$ 小于下一个更大的二幂。各端点互异，任意两段或不交或严格嵌套。直接看相同二进尺度下的区间 $[x,x+1/3)$ 即知，内起点放大到较细一级后是整数，与外右端至少相距 $1/3$。若右端重合，两奇数的奇后继会相同。起点互异由奇性给出。
+
+按左端点给奇日编号 $0,\ldots,K-1$，令 $p(i)$ 为同一奇日的右端点名次。由嵌套知
+$$
+       p(i)=i+\#\{\text{严格后代}\}-\#\{\text{严格祖先}\}.
+$$
+这就是森林先序转后序。后继在此编号下的置换为
+$$
+                       S=R_A p,\qquad R_A(i)=i+A\bmod K.             \tag{6}
+$$
+确实，各右端加 $\alpha$ 再取小数部分即后继左端。总取整量为 $K\alpha+\sum_x\lg(1+1/(3x))=A$，同一角度旋转使名次统一增加此量模 $K$。
+
+现把所有嵌套对在时间圆连弦，按第 1 节的相邻交换规则从左端次序排到右端次序。改道后沿名次前进，原先的 $S$ 变成 $R_A$。因此这次 (2) 的右端是 $\gcd(A,K)-1$。即使时钟互素，这个版本仍要求交错矩阵非奇异。若有任何嵌套，就不能有一条孤立弦，且弦总数为偶数。由二元行列式展开，完美匹配数为奇数，因为含长于二的循环的排列可反转其首个长循环配对抵消。
+
+还有一条无需建矩阵的要求。记 $G=\gcd(A,K)$。全部非根的先序名次模 $G$ 至少占 $G-1$ 类。若缺少两个不同余类，在这两类名次之前全部切开。每棵树的名次是一个连续块，因而 $p$ 不跨任何切口。$R_A$ 保留两类切口之间的模 $G$ 区间。于是 (6) 有非平凡不变集，违反本原性。
+
+## 4　旧逐滞后计数放行而新秩界排除的无界族
+
+取 $g=3$，依次拼接三块奇步间距，块首分别是
+
+~~~text
+3 3 2 2 1 1 1 2 1 1 2 1 1 1 1 3 1
+1 1 1 1 3 1 1 2 1 3 2 2 1 3 2 1 1
+3 1 1 1 1 4 1 1 1 4 2 1 1 1 1 2 1
+~~~
+
+每行恰 17 步、27 日。先取 $k=17,w=27$。一般地取 $k\ge18,\ w=\lceil k\alpha\rceil$。各块末尾添**相同**的 $k-17$ 项尾串，其中 $w-k-10$ 项为 2，其余 $2k-w-7$ 项为 1。两数都非负，步数日数恰足。$K=3k,\ A=3w$，$D&gt;0$。只有两个间距为 4，彼此只隔 4 个奇步，不对踵，故整串本原。
+
+三列同一行的时刻都已扣去块首的日长。第 12 至 16 行的极差都不超过 2，之后各行时刻相同。前面的候选检验所需的低位全在旧块内，前驱也全部在旧块内。为便于手核，下表列出 $d\ge3,\ a_n&lt;d$ 后的所有对。用 $(j,b,b&#x27;)$ 表示 $i=j+bk,\ n=j+b&#x27;k$。
+
+| $j$ | $(b,b&#x27;)$ | $d$ | $c$ | 结论 |
+|---:|:---:|---:|---:|---|
+| 2 | 0,1 | 4 | 7 | 超界 |
+| 3 | 0,1 | 5 | 19 | 超界 |
+| 3 | 0,2 | 3 | 7 | 超界 |
+| 4 | 0,1 | 6 | 61 | 超界 |
+| 4 | 0,2 | 4 | 3 | 模 3 失败 |
+| 5 | 0,1 | 4 | 7 | 超界 |
+| 6 | 0,1 | 4 | 11 | 超界 |
+| 7 | 0,1 | 4 | 9 | 超界 |
+| 8 | 0,1 | 4 | 3 | 保留 |
+| 9 | 0,1 | 4 | 13 | 超界 |
+| 6 | 2,1 | 3 | 3 | 超界 |
+| 7 | 2,1 | 3 | 1 | 保留 |
+| 10 | 2,1 | 3 | 1 | 模 3 失败 |
+| 11 | 2,1 | 3 | 1 | 模 3 失败 |
+
+剩下 $(8,k+8)$ 和 $(2k+7,k+7)$。两边覆盖两个非零有向滞后，且三列连通。两次用的日格也不同。但
+$$
+                8&lt;k+7&lt;k+8&lt;2k+7,
+$$
+故交错矩阵秩为 2。式 (5) 要求至少 3 条候选边，与仅有 2 条矛盾。由此对全族得到 $D\nmid F$。这里仅比较逐滞后存在、连通及上表的局部检验，没有声称所有其他旧判据均放行。若直接比较三列的完整初末排序，也可检出这一矛盾。
+
+取 $\alpha$ 的上侧连分数收敛分数 $w/k$，有无穷多项满足 $0&lt;w/k-\alpha&lt;1/k^2$。于是 $\gcd(A,K)=3$ 且 $0&lt;A-\alpha K&lt;9/K$。两种尾符号个数均为 $k$ 的正比例，故选择数 $\binom{k-17}{w-k-10}$ 指数增长。即使除以全部 $3k$ 种起日仍为指数多类。
+
+这个短例的两处残差 $x_n-2^d x_i-c$ 分别具有 $(v_2,v_3)=(11,2),(5,2)$，所以模 27 即可同时剔除。此数值可将原递推正推模 27、逆推模 $2^{12}$ 核对，前 3 步和相应后续日数均在块内。线性深度稿 另造了不会被固定深度剔除的族。
+
+三列的尾串还可以在各自的同一对位置独立选 $12$ 或 $21$，只要各组起终日相同，中间行的极差就至多为 1。候选表不变。见独立复核中的长窗推广。
+
+## 5　证据与迁移边界
+
+脚本 与 本机重放 测试 30,584 份排列次序及 960 份尾串样本（含重复）。最短例的直接整除计算给共同分母 $264157676153700583101605$。一般证明不依赖这些有限样本。
+
+多等分脚本 和日志 覆盖 42,784 份排列及 16 个交替块有理圈。深度脚本 和日志 对 5 种长度、2 种段长参数、每组两条样本，验证实际有理闭圈的候选时刻、残差、整段入口整除、三次分圆同余和二次型整除。样本只验这些代数关系，不作为近临界或尾串比例的证明。
+
+本文采用 Cohn–Lempel 等式的单圈形式，并直接证明所需弦图计数；不使用其他大定理。
+
+若候选边足够多，(5) 可能宽松。全部真实次序已知时，(2) 也只是本原接续的必要结果。互素时钟且无嵌套时，第 3 节的矩阵为空，不产生排除。未论证所有充分长字必有某个等分或某个端点检验失效。
+
+### 独立尾串及全部长窗匹配的强化
+# 反序分离例可以同时远离全部长窗匹配
+
+对照 反序稿第 4 节 和旧 W310、W315。三个块若使用完全相同的尾串，沿块长平移只会有常数个错位。这里让三列的尾串独立，保留反序稿的全部候选和交错关系。用 $\lg$ 表示二进对数。
+
+**命题。** 存在无穷多时钟 $A=3w,\ K=3k$，其中 $\gcd(A,K)=3$，$0&lt;A-K\lg3&lt;9/K$。每个充分大的这种时钟上，至少有 $2^{A/4}$ 个旋转不等价的正有理本原圈，满足下列条件。
+
+1. 对反序稿的 $g=3$ 等分，两个方向都有候选，列图连通，两次占用的日格不同。候选恰有两条，均通过模 9 及模 $2^{d+2}$ 的仿射关系测试。它们在时间圆上交错，违反真整数圈必须满足的秩界，故 $Q&gt;1$。单用模 27 也能排除本例。
+2. 任取快捷奇偶字的两段等长循环窗，长度 $512\lg A\le L\le A$。按时间顺序一一匹配相同符号，每对要求来源日期不同。匹配数严格小于 $L-\lfloor L/256\rfloor$。奇步间距字也成立，改取 $512\lg A\le L\le K$。因此任一非零同步平移在每个这样的窗上都有超过 $L/256$ 个错位。按 W310 只在不同源、相同符号时免费，任意单调编辑的付费列数也超过 $L/256$。允许同日免费对齐时不作这一断言。
+3. 有理奇日值的最低点 $\gg K$，峰值与最低点之比至少为 $2^{cK}$，$c&gt;0$ 为绝对常数。
+
+## 保持候选表与时钟
+
+令 $\alpha=\lg3$，取 $\alpha$ 的上侧连分数收敛子 $w/k$。三个首块都采用反序稿所给 17 个间距、27 日。每个尾串需要 $m=2k-w-7$ 个 1 和 $w-k-10$ 个 2。令 $n=2w-3k-3$，则 2 的个数为 $m+n$，且 $0&lt;n&lt;m$ 对充分大 $k$ 成立。把一组 $12$ 或 $21$ 记作 $U$，单独的 $2$ 记作 $V$。每尾依次排
+$$
+ U^{m-n}(UV)^n.
+$$
+每个 $U$ 独立选方向，三列总计 $3m$ 个自由位。各组两端的奇步数、日数均固定。尾部任一行三列时差都至多 1，不能产生新候选。两个间距 4 的位置保持不变，排除重复周期。
+
+写 $E=x_n-2^d x_i-c$ 时，下标 $n$ 临时表示候选边的第二端。保留的两条边满足
+
+| $(i,n)$ | $d$ | $c$ | $v_2(E)$ | $v_3(E)$ |
+|---|---:|---:|---:|---:|
+| $(2k+7,k+7)$ | 3 | 1 | 5 | 2 |
+| $(8,k+8)$ | 4 | 3 | 11 | 2 |
+
+这些赋值可只从首块检查。往后累计 6 日或 12 日，用 $x_j=(2^{a_j}x_{j+1}-1)/3$ 倒算相应二幂余数。往前取 3 个奇步，用正向式算模 27。两端所需日期均未越过各自首块。两条弦的四个位置交替，故交错秩为 2。反序稿定理 2 要求至少 3 条候选。模 27 的更细筛表明，此对照只分离稿中明列的检验。
+
+任一正有理闭圈有 $\Delta\ln 2=\sum_x\ln(1+1/(3x))$，$\Delta=A-\alpha K$，和遍历所有奇日。每项至多 $(9/K)\ln 2$，故每个奇日值 $\gg K$。每组 $U$ 的首尾奇日相差 3 个快捷步，末值严格大于首值乘 $9/8$。因此峰谷比大于 $(9/8)^{m-n}$，其中 $m-n=(5-3\alpha)k+O(1)$。
+
+## 所有长窗的计数
+
+一个 $U$ 在快捷字上取 $110$ 或 $101$，在间距字上取 $12$ 或 $21$。各有两处由同一自由位决定，且两处符号总是相反。其余位置均为常量。以下对这两种字分别计数。
+
+将尾串分为单位 $U$ 和 $UV$，每单位长至多 5，各有一个独立自由位。任一长度 $L$ 不超过整圈的窗口，扣掉最多三个首块共 81 日，再扣掉两端的不完整单位至多 8 日，剩下至少 $(L-90)/5$ 个完整单位。若窗口在某个首块内绕回，同一首块各个被访问的部分仍互不重叠。
+
+固定两个起日、窗口长度和每窗各自删去的 $e=\lfloor L/256\rfloor$ 个位置。剩下位置按顺序逐一配对。若有同日配对，立即舍弃。若某对取同一自由位的两个不同位置，其符号必不同，也立即舍弃。其余配对若能全部相同，涉及自由位的要求均为指定一位的取值，或指定两个不同自由位的异或。只考虑这些约束涉及的自由位作图，两个自由位的异或关系连边。孤点已被指定取值，至少两点的每个连通分支至多有两种取值。因此涉及 $r$ 个自由位时，至多 $2^{3m-r/2}$ 种选择能满足全部要求。
+
+第一窗内每个完整单位若未被涉及，则两处变动位置都被删去。故
+$$
+ r\ge (L-90)/5-e/2 .
+$$
+比这更长的匹配可任意删至恰好 $L-e$ 对。两窗删除方式至多 $\binom Le^2\le 2^{20L/256}$ 种，使用 $\binom Le\le(\mathrm e L/e)^e$ 及 $\lg(256\mathrm e)&lt;10$，$e=0$ 时直接计数。固定两起日和长度后，坏方向选择所占比例至多
+$$
+ 2^{9-L/10+e/4+20L/256}\le 2^{9-L/64}.
+$$
+取两种字和所有窗口，并集所占比例至多 $2A^3\,2^{9-8\lg A}=1024A^{-5}$。最后 $3m/A\to 2/\alpha-1&gt;1/4$，由 $3^5&lt;2^8$ 即知。除以至多 $A$ 种旋转，仍有至少 $2^{A/4}$ 种好圈。证毕。
+
+此结论给出长窗编辑下界，不能排除已有的其他整数条件也能排除此族。未在真圈上证明新的普适编辑下界，未推出整数圈有限性。</p>
+<h2>Limitations</h2><p class="plain">两条候选是整数闭合假设下必须出现的候选，并非断言其为所造有理闭圈的实际反序。初短例亦可被模 27 排除；反例针对文中列出的局部检验，不反驳其他整数圈判据。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Cohn-Lempel · Collatz · interlacement matrix · long-window · reversal</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-weight-paired-block-reversal/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-equal-weight-paired-block-reversal/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/ ↗</a><a href="https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json" class="">https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>e396c0605244d37a6cf050dff62975c4d6f4bcc3d7b612ef9427f147de71e694</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

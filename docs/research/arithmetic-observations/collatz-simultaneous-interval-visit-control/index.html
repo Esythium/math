@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simultaneous interval and scale control of Collatz visits after sparse deletion · Esythium</title>
+<meta name="description" content="Current 任意 N 日无重复快捷轨段，存在同一个 N−o(N) 日期的保留集，使所有实区间 I 及固定 B≥0 的预看命中数同时 ≤N^{o(1)}(1+|I|)^σ，σ=.899259583649…。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-simultaneous-interval-visit-control/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Simultaneous interval and scale control of Collatz visits after sparse deletion</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任意 N 日无重复快捷轨段，存在同一个 N−o(N) 日期的保留集，使所有实区间 I 及固定 B≥0 的预看命中数同时 ≤N^{o(1)}(1+|I|)^σ，σ=.899259583649…。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷轨在所给 N 日段内互异；使用十八窗分离、四点证书和有限处子空间定理。预看长度为至多 B lg N。</p>
+<h2>Basis and argument</h2><p class="plain"># V-a　先删去零密度日期，再同时控制所有平移与尺度
+
+在十八窗稿的正整数快捷递推上，只要求所给的连续 $N$ 日真值 $x_t$ 两两不同，不要求此前或此后仍不重复。用 $\lg=\log_2$，沿用该稿的局部四点证书和有限处子空间定理。置
+
+$$
+ p=1/\lg3,\qquad
+ \sigma=\tfrac37\big(H_2(p)+\lg 6.37675795-4p\lg1.52\big)
+       =.899259583649\ldots .
+$$
+
+## 1　统一估计
+
+存在日期集 $E_N\subset\{0,\ldots,N-1\}$，$|E_N|=N-o(N)$。可以先选好这一个集合，再任取实区间 $I$、任意固定 $B\ge0$，同时有
+
+$$
+ \boxed{\displaystyle
+ \#\big\{t\in E_N: \ x_s\in I\text{ 对某个 } t\le s&lt;N,\ s-t\le B\lg N\big\}
+ \le N^{o(1)}(1+|I|)^\sigma .}                                      \tag{1}
+$$
+
+两处 $o$ 均可统一于初值、日段和区间。对预看时长可同时覆盖任意给定有界范围的 $B$。所选 $E_N$ 允许依赖这段实际轨道。未证明不删日期时的 (1)，尤其未把一生中任意远的孤立访问一并降到该指数。
+
+由此有三个推论。
+
+1. 对任意多个、任意平移的区间 $I_j$，只要 $\sum_j(1+|I_j|)^\sigma\le N^{1-\epsilon}$，$\epsilon&gt;0$ 固定，预看时命中其中任何一个区间的起日合计为 $o(N)$。允许看过全段后决定区间、数量和不同长度。特别地，$N^\gamma$ 个长度不超过 $N^\beta$ 的区间可用 $\gamma+\sigma\beta&lt;1$，其中 $\gamma,\beta\ge0$。仅把单区间的 $o(N)$ 界乘以区间数推不出这一点。
+2. 给定 $\beta\ge0$ 和任意划分，单元的直径均不超过 $N^\beta$，取均匀的 $N$ 日之一，记录所属单元 $Z$。其 Shannon 熵以位计至少为 $(1-\sigma\beta)_+\lg N-o(\lg N)$。这是按真值高度划分的熵，与奇间隔表的时间熵率定义不同。令 $E$ 表示日期属于 $E_N$ 的事件。先在 $E$ 内用 (1) 取 $B=0$ 得最大单元概率上界，再用 $H(Z)\ge H(Z\mid{\bf1}_E)\ge\Pr(E)H(Z\mid E)$ 即可。若 $\gamma\ge0,\ \gamma+\sigma\beta&lt;1$，任何 $N^\gamma$ 个最大的单元也只合计 $o(1)$ 的概率。
+3. 对 $E_N$ 中任一真值，半径 $D\ge1$ 以内至多有 $N^{o(1)}D^\sigma$ 个保留真值。于是对任一固定 $0&lt;q&lt;\sigma$ 和任意 $z\in\mathbb R$，
+   $$
+     \sum_{t\in E_N}(1+|x_t-z|)^{-q}\le N^{1-q/\sigma+o(1)} .
+   $$
+   在半径 $N^{1/\sigma}$ 以内按二幂环带求和，之外只用 $N$ 个点。$q=\sigma$ 时同理为 $N^{o(1)}$，因环带数的对数级损失可吸收。
+
+## 2　一个尺度的删除规则
+
+固定 $\beta&gt;0$，$h=\beta\lg N$。再固定 $0&lt;\eta&lt;10^{-5}$、$R&gt;1$ 及 $B_0\ge0$。取
+
+$$
+ d=\lceil(1+20\eta)h/7\rceil,\qquad
+ m=\lceil2/\eta\rceil,\qquad L=37^m .
+$$
+
+把 $N$ 日分成连续长 $\lfloor Rh\rfloor$ 的段与至多一个短尾段。每段再切为长 $d$ 的小块，尾块可短。只为证明先处理直接命中。对任何一段，记 $b=\min\lg x_u$，其中最低点可在所考虑日期之前或之后。该段日期分两类。
+
+* 若 $\lg x_t-b\ge h$，保留。
+* 余下的日期按 $\lfloor(\lg x_t-b)/(\eta h)\rfloor$ 分箱。每箱登记有该箱日期的小块，在最后 $L$ 个登记块中删去该箱日期。登记块不足 $L$ 个时全删此箱。
+
+删除规则不读取任何目标区间。每段中删除的日期被至多 $mL$ 个长不超过 $d$ 的块覆盖。将每一删除块向前扩张 $\lfloor B_0\lg N\rfloor$ 日，且为简便将扩张后的块中起日全删。被删起日占比至多
+
+$$
+ O_{\beta,\eta,B_0}(1/R)+O_{\beta,\eta,B_0}(h/N).                    \tag{2}
+$$
+
+常数不依赖 $R$。任何余下起日在指定预看时长内命中的日期，必是直接命中规则保留的日期。原像数至多 $1+B_0\lg N$，可在下文的 $2^{o(h)}$ 中吸收。
+
+## 3　从两侧压缩相对高日
+
+固定一个长不超过 $2^h$ 的实区间 $I$。先计落在 $I$ 的第一类日期 $t$。按同段某个最小值日 $u$ 与它的带号偏移、两日期间的奇重分组，总共 $O_R((h+1)^2)$ 种。正向累计势差写作 $S$，实际对数比减去 $S$ 是非负的 $O_R(\lg(h+2))$，这是由日期真值互异对 $\sum 1/x_j$ 取调和上界。
+
+若 $u&gt;t$，从 $t$ 到 $u$ 的仿射式为 $x_u=2^Sx_t+e$，其中 $S\le-h$，$e\ll_R h$。后一条因最小真值日在终点，每个修正项的二幂乘数至多一。固定分组后 $x_u$ 在长 $O_R(h+1)$ 的区间内。
+
+若 $u&lt;t$，则从 $u$ 到 $t$ 累计 $S\ge h-O_R(\lg(h+2))$，此时直接反解
+
+$$
+       x_u=2^{-S}x_t-\tfrac13
+              \sum_{u\le j&lt;t,\ w_j=1}2^{-S_{u,j}} ,
+$$
+
+其中 $S_{u,j}$ 是从 $u$ 到 $j$ 的势差。每个 $S_{u,j}\ge-O_R(\lg(h+2))$，因为段内没有比 $x_u$ 更小的真值。所以固定分组后 $x_u$ 所在区间长至多 $(h+2)^{O_R(1)}$。无论 $I$ 的位置多远，区间中心只由分组和 $I$ 决定。固定带号偏移使日期到 $u$ 的映射单射，因此在全 $N$ 日中第一类合格日期只有 $(h+2)^{O_R(1)}$ 个。这里计的是所有段之和，不按总段数放大。
+
+## 4　只给当前日期支付一次平移位置
+
+再计落在 $I$ 的第二类保留日期 $t$。从当天重记日期，写 $y_v=x_{t+v}$，$Y_v=\lg(y_v/y_0)+h$。直至当前大段末都有 $Y_v\ge0$。当前箱至少还有 $L$ 个较晚的登记小块，在每个这样的块里有一天满足 $Y_v\le(1+\eta)h$。这些未来日期不要求访问 $I$，也不要求访问任何其他目标。
+
+在 $t$ 所在小块之后，把每块最小 $Y$ 不超过 $(1+\eta)h$ 的小块留下记录，其余不记。最小值除以 $\eta h$ 后向下取整，至多 $m$ 种符号。由十八窗稿 §3的字引理，有 37 次同符号且中间没有更小的符号。取第 1、3、…、35 次所在小块的首个最小点为 $t_i$。第 36 次的整块留在最后一窗起点和第 37 次最低点之间，故 18 窗都可读满 $d$ 日。对某个共同水平 $c$ 有
+
+$$
+ c\le Y_{t_i}&lt;c+\eta h,\qquad
+ Y_v\ge c\ (t_1\le v\le t_{18}+d),\qquad Y_{t_1}\le(1+\eta)h .
+$$
+
+共同水平只要求在同一行的 18 处相同。按各切口和奇重分组，仍只有 $(h+2)^{O_R(1)}$ 种，且不必给出当天真值或大段的最低点。对从当天起的累计势有 $S_{t_1}\le\eta h$，此前 $S_v\ge-h-O_R(\lg(h+2))$。由仿射式，固定分组后第一处观测真值 $y_{t_1}$ 落在长至多 $2^{(1+\eta)h+O_R(\lg(h+2))}$ 的区间内。这里唯一的平移输入是 $y_0\in I$。
+
+现用十八窗稿 §§4–6，具体核对改变的一项。该稿 (7) 中 $\lg |X_i|$ 上界改为 $(1+\eta)h+O_R(\lg(h+2))$；实处相邻差、各处幂次、窗内最低点均不变。于是 (8) 的上界改为 $(1+14\eta)h-7d+O_R(\lg(h+2))$，仍有至少 $5\eta h$ 的严格余量，逐维消元仍成立。短低位冻结、七处投影、四点配对与六阶范数加总原样给出
+
+$$
+ \#\{\text{第二类保留日期命中 }I\}
+ \le 2^{(\sigma+61\eta)h+o_{R,\eta}(h)}.                             \tag{3}
+$$
+
+全程按同一组命中日后的固定偏移计数，真值仍互异。若命中位置在不同大段内，选取的未来块无须来自同一日历段，分组已固定相对偏移和奇重。不能把逐段的指数界加总来代替此步。
+
+## 5　从一个尺度到所有尺度
+
+取固定整数 $j\ge2$，同时在有限多个尺度 $\beta=k/j$，$1\le k\le 2j$ 上使用以上证明。预看参数取 $B_0=j$，令 $\eta$ 足够小使 $122\eta\le 1/j$，再分别选足够大的固定 $R$，使 (2) 的主项加总不超过 $1/j$。取充分大的 $N$，所有余项也可由 $1/j$ 的相对或指数误差控制。取各尺度保留起日集的交集。
+
+对任给 $1+|I|\le N^2$，向上选取第一个覆盖该长度的网格尺度，额外付出至多 $N^{\sigma/j}$。更大长度只要用 $\sigma&gt;1/2$ 和总日数上界即可。于是得到 $|E_{N,j}|\ge(1-2/j)N$ 和 (1) 中因子 $N^{O(1/j)}$，对所有 $0\le B\le j$ 成立。最后按各个固定 $j$ 的统一阈值取趋于无穷的对角列。没有给定 $N$ 后在子空间定理中擅自提高 $R$、维数或所需分离精度。
+
+**局限。** 各尺度的删除仅涉及每个高度箱的末 $L$ 个登记块及向前扩张部分。这可能连带删去同块内的其他日期。若想把结论升级为全寿命的孤立访问数，需有能够控制这些相距任意远的日期的额外论证。仅把固定 $R$ 的估计改成让 $R$ 随 $h$ 无界增长，会使定维分离所需的高度上界失去统一常数。</p>
+<h2>Limitations</h2><p class="plain">需删除稀疏日期，且保留集可依赖实际轨段；没有限制一生远隔孤立访问。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-dense-interval-visits-eighteen-windows/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-dense-interval-visits-eighteen-windows/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>dab2f32f4b9a60d695dad613fdb3dc0f610425980343c09949c27807d9b2913a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

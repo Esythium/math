@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sixteen pairs reveal the complete denominator of nero-oss&#x27;s FC6 counterexample · Esythium</title>
+<meta name="description" content="Current 对 nero-oss 已公开的一阶完全失察反例，Q_1=1&lt;Q_2=Q；进一步，一个与巨大门参数无关的十六对日地址表，可逐素数幂完整检出共同分母。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/fc-nero-two-tag-full-denominator/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Sixteen pairs reveal the complete denominator of nero-oss&#x27;s FC6 counterexample</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对 nero-oss 已公开的一阶完全失察反例，Q_1=1&lt;Q_2=Q；进一步，一个与巨大门参数无关的十六对日地址表，可逐素数幂完整检出共同分母。</p>
+<h2>Assumptions</h2><p class="plain">使用 nero-oss 原公开 Lean 源码的指定九格七位模板及连续正负门。原反例、模板、本原性和一阶失察归 nero-oss；沿用其结论，新增论证是二阶检出。</p>
+<h2>Basis and argument</h2><p class="plain"># nero-oss 的一阶反例，两枚标签合起来恰读全分母
+
+**归属与结论。** 原 FC6 反例、模板、本原性和一阶全部读数为整数的证明归 **nero-oss**，见公开验收源码。项目旧稿反例与双标签已证明固定偏移 $\{1,3\}$ 检出该例分母中的全部 $7^2$。本文的新结论为
+$$
+                             Q_1=1&lt;Q_2=Q.                         \tag{1}
+$$
+这里 $Q$ 是每日有理值的最简分母，$Q_j$ 是空集及至多 $j$ 个地址的全部读数的最简分母之最小公倍数。第 3 节用在同一位置相交的三个差分直接证明 $Q_2=Q$。第 4 节进一步只需一张与巨大参数 $d$ 无关的固定地址表。每个素数幂都由表中某一对地址完整检出，可以随素数改变地址。尚未断言某一对能单独读全 $Q$。
+
+## 1　核对原例
+
+记
+$$
+ R=6075,\quad C=49,\quad T=RC=297675,\quad c=7T=2083725,\quad
+ d=\frac{4^c+3^c}{2401},\quad t=11d,\quad h=7Tt.
+$$
+由源码第 1231–1270 行，模 $2401\cdot 2T$ 计算得 $d\equiv121567\bmod 2T$，故 $d$ 为正奇整数，$(t,2T)=1$。显然 $d&gt;2T$。沿用第 543–576 行的九格七位表 $w_{r,s,b},g_{r,s,b}$，不另行改写原表。行坐标 $i\bmod R$ 的三段起点为 $0,1325,3726$，列坐标 $i\bmod C$ 的三段起点为 $0,19,26$，段号均从 0 开始。简写 $w_{i,b},g_{i,b}$ 为所在段的表值。定义
+$$
+ \delta_i=\begin{cases}+1&amp;0\le i\bmod t&lt;6d,\\ -1&amp;6d\le i\bmod t&lt;t,\end{cases}
+ \qquad
+ e_{7i+b}=(-1)^i(g_{i,b}+w_{i,b}\delta_i),\quad 0\le b&lt;7 .
+$$
+此式就是源码的 $\mathrm{stream}$。因为 $Tt$ 为奇数，$e_{k+h}=-e_k$。由第 205–213 行及第 1144–1203 行，源码的日字恰为
+$$
+                 s_{2k}=(1+e_k)/2,\qquad s_{2k+1}=(1-e_k)/2 .
+$$
+
+**最小周期的独立核对。** 一格 $w=0$ 等价于该位置的符号沿位移 $14T$ 的所有平移都不变，因为 $2T$ 与 $t$ 互素，门同时取两号。故 $e$ 的任何周期都保持掩码 $\mathbf1_{\{w=0\}}$。掩码有周期 $c$，并且在位置 $6,4,1$ 分别与平移 $c/3,c/5,c/7$ 后的值不同。$3,5,7$ 是 $c$ 的全部素因子，故掩码的最小周期为 $c$。若 $cv$ 为 $e$ 的周期，取 $w=0$ 的一格即知 $v$ 偶。每七位的第 0 格处 $w$ 恒非零，故 $Tv$ 必为门周期。门的正向变号在模 $t$ 下只有一处，故 $t\mid v$。于是符号的最小周期是 $2h$。若日字有周期 $l$，则 $2l$ 也是日周期，故 $2h\mid l$。再由 $l$ 偶得 $2h\mid l/2$，最小日周期是 $4h$。
+
+## 2　把三次和还原为真实的两个日地址
+
+令 $2y_{j+1}=3^{s_j}y_j+s_j$ 为正有理周期，$Y_J=\sum_{j&lt;4h}y_j\prod_{a\in J}s_{j+a}$。按原题定义及验收结论，$Y_J$ 就是源码最后的 $B(n,s,J)/D(n,s)$，且 $Q&gt;1,\ Q_1=1$。确实，将递推迭代一周所得分母为 $D=2^{4h}-3^{2h}$，分子正是从该日开头的旋转和。$D$ 与 6 互素，递推使各日既约分母相同。令 $r=3/4$，$x_0=Qy_0$。两日递推给
+$$
+  z_k=2y_{2k}-3,\qquad 4z_{k+1}=3z_k-e_k,\qquad z_{k+h}=-z_k .
+$$
+故 $Q\mid 4^h+3^h$，$r^h=-1\bmod Q$。下文一律用模 $Q$ 的单位 $x_0$ 归一化，得
+$$
+ \frac{Qy_{2k}}{x_0}=r^k,\qquad
+ \frac{Qy_{2k+1}}{x_0}=r^k(1+e_k/2)\pmod Q.
+$$
+空标签整给 $\sum_{k&lt;2h} r^k e_k=0\bmod Q$，其任意平移也为零。偶数个符号的乘积在平移 $h$ 时与权配对抵消。于是对 $0&lt;a&lt;b&lt;2h$，
+$$
+ \frac{QY_{\{2a-1,\,2b-1\}}}{x_0}
+      =\frac18\sum_{k&lt;2h} r^k e_k e_{k+a}e_{k+b}\pmod Q.         \tag{2}
+$$
+这是因为奇行的两个日标签分别是 $(1+e_{k+a})/2,(1+e_{k+b})/2$，偶行没有三次项。
+
+因此任何三个平移的加权和都合法。先将三个偏移模 $2h$ 排序，减去最小偏移使它们为 $0,a,b$，权仅改变一个单位。若有重复则只剩一次项，已经为零。特别地，若 $U,V,W$ 各是 $e$ 的整数平移线性组合，则
+$$
+        Q/Q_2\ \bigm|\ \sum_{k&lt;2h}r^k U(k)V(k)W(k)               \tag{3}
+$$
+在模 $Q$ 的意义下成立，因为每个 $QY_J$ 都被 $Q/Q_2$ 整除。对某个 $p\mid Q$，若右边模 $p$ 非零，则展开后至少一项在模 $p$ 下非零。对应日读数的最简分母含全部 $p^{v_p(Q)}$。
+
+## 3　三个差分只剩一格
+
+令 $L$ 表示物理符号平移，$(Le)_k=e_{k+1}$。在模 $R,C,t$ 的三个坐标上，依次取 $u_1,u_2,u_3$ 的剩余类为 $(1,0,0),(0,1,0),(0,0,1)$。选偶数代表，因 $Tt$ 奇而可行。再选偶数 $v$ 使三个剩余类为 $(1325,26,6d)$。定义
+$$
+                       U=\prod_{j=1}^3(1-L^{-7u_j})e.
+$$
+在 $k=7i+b$ 处，门差先消去 $g$，行、列差只在各自的段起点处留下贡献。故 $U(k)$ 必为零，除非 $i$ 在这三轴上分别落在
+$$
+           \{0,1325,3726\},\quad\{0,19,26\},\quad\{0,6d\}.
+$$
+在所列位置，
+$$
+ U(7i+b)=(-1)^i(\delta_i-\delta_{i-1})\,A_{r,s,b},\qquad
+ A_{r,s,b}=w_{r,s,b}-w_{r-1,s,b}-w_{r,s-1,b}+w_{r-1,s-1,b},
+$$
+段号在模 3 下解释。
+
+若 $U(k)U(k+7v)$ 非零，则第一坐标在所列行起点间必须允许向前 $1325$，第二坐标必须允许向前 $26$，门必须允许向前 $6d$。逐项看上述三个小集合，唯一起点分别为 $0,0,0$，故 $i=0\bmod Tt$。在前半周 $0\le k&lt;h$ 内只剩下 $i=0$。再乘 $U(k-6)$，若 $b&lt;6$ 则到了前一块，行坐标为 $-1$，不在行起点中。只有 $k=6$ 留下。
+
+直接按原表取
+$$
+                    A_{0,0,6}=3,\quad A_{1,2,6}=3,\quad A_{0,0,0}=-4 .
+$$
+此格三项依次为 $6,-6,-8$，乘积为 $288$。后半周符号乘积反号而权也反号，所以
+$$
+         \sum_{k&lt;2h} r^k U(k)U(k+7v)U(k-6)
+                       =576\, r^6\bmod Q .                        \tag{4}
+$$
+右侧是单位。由 (3) 得 $Q_2=Q$。这个证明不需要对 $N=4^h+3^h$ 做任何因数分解，不用任何渐近估计，也不用旧稿的 $7^2$ 检测结论。
+
+
+## 4　只用十六对固定的日地址
+
+上节位移含有巨大参数 $d$。现在给出与 $d$ 无关的日地址表。分别从三组中各取一数
+$$
+        I=\{-c,0\},\qquad J=\{-2,c-2\},\qquad
+        K=\{3,10,42535,2041203\}.                                \tag{5}
+$$
+将所取三数按升序记作 $a&lt;b&lt;f$，使用这对日地址
+$$
+                 \{\,2(b-a)-1,\quad 2(f-a)-1\,\}.                \tag{6}
+$$
+共十六对，最小地址为 3，最大地址为 $4c-5=8\,334\,895$。它们都小于原日字长度。**仅这十六对的读数，最简分母之最小公倍数就等于 $Q$。**
+
+令
+$$
+       V_k=e_k+e_{k-c},\qquad
+       W_k=e_{k+3}-e_{k+10}-e_{k+42535}-e_{k+2041203}.
+$$
+考虑 $V_k V_{k+c-2} W_k$。在 $k=7i+b$ 处，$T$ 奇，故
+$$
+                 V_k=(-1)^i w_{i,b}(\delta_i-\delta_{i-T}).
+$$
+在模 $7t$ 下，$V_k$ 的支撑只可能落在两段长度为 $c$ 的区间内，分别从 $0$ 与 $7\cdot6d$ 开始。因 $d&gt;2T$，两处循环间隙都大于 $c$。要使 $V_k V_{k+c-2}\ne0$，两处只能在同一段内，于是
+$$
+               i\bmod t\in\{0,6d\},\qquad b\in\{0,1\}.            \tag{7}
+$$
+这一步只锁定了门坐标，尚未锁定 $i\bmod T$。写 $\sigma=\delta_i$，则 $\sigma=+1$ 对应 $0$，$\sigma=-1$ 对应 $6d$，且
+$$
+           V_kV_{k+c-2}=4w_{i,b}w_{i-1,b+5}.                    \tag{8}
+$$
+这是因为后一个位置在第 $i+T-1$ 块，符号 $(-1)^{T-1}$ 等于 1。
+
+在 (7) 内，$b+3&lt;7$。$W_k$ 的四项都读第 $b+3$ 格，对应的块位移为 $0,1,6076,291600$，它们都小于 $T$，故四处门值是同一 $\sigma$。这些位移在模 $R,C$ 的坐标中依次是 $(0,0),(1,1),(1,0),(0,1)$。令
+$$
+        f_\sigma(r,s,b)=g_{r,s,b}+\sigma w_{r,s,b},
+$$
+用 $A^\sigma$ 表示把第 3 节 $A$ 的 $w$ 换成 $f_\sigma$ 得出的混合差。计入 $(-1)^i$ 后，$W_k$ 正是 $(-1)^i$ 乘相应混合差，故非零时 $i+1$ 的行、列坐标都必须为段起点。若段号为 $r,s$，则
+$$
+                       W_k=(-1)^i A^\sigma_{r,s,b+3}.
+$$
+
+下表只列差分及乘积的核对量。每格的两个数依次对应 $b=0,1$，首列按 $i+1$ 的坐标标记。
+
+|行列坐标|$w_{i,b}w_{i-1,b+5}$|$A^+_{r,s,b+3}$|$A^-_{r,s,b+3}$|
+|---|---:|---:|---:|
+|$(0,0)$|$(0,0)$|$(-2,-2)$|$(0,0)$|
+|$(0,19)$|$(0,-1)$|$(2,2)$|$(0,0)$|
+|$(0,26)$|$(-1,0)$|$(0,0)$|$(0,0)$|
+|$(1325,0)$|$(1,0)$|$(0,4)$|$(0,-4)$|
+|$(1325,19)$|$(0,1)$|$(0,0)$|$(0,0)$|
+|$(1325,26)$|$(0,0)$|$(0,-4)$|$(0,4)$|
+|$(3726,0)$|$(0,0)$|$(2,-2)$|$(0,4)$|
+|$(3726,19)$|$(0,0)$|$(-2,-2)$|$(0,0)$|
+|$(3726,26)$|$(0,0)$|$(0,4)$|$(0,-4)$|
+
+因此前半周内，只有 $i=i_*$，$b=1$ 那一格存活，其中
+$$
+ i_*\equiv182249\bmod T,\qquad i_*\equiv0\bmod t,\qquad
+                 0\le i_*&lt;Tt.
+$$
+这两个同余由中国剩余定理唯一确定。按 (8)，该处乘积为 $-8(-1)^{i_*}$。两半周合并得到
+$$
+       \sum_{k&lt;2h} r^k V_kV_{k+c-2}W_k
+                        =-16(-1)^{i_*} r^{7i_*+1}\bmod Q.        \tag{9}
+$$
+它是单位。将三个因子展开恰给 (5) 的十六种选择，再用 (2) 即得所述固定地址结论。这里无须额外加入 $\{1,3\}$。结论适用于源码的连续正、负门，未将 (7) 用于任意重排的门。
+
+
+## 5　可复核范围
+
+独立脚本只读取固定版本的公开 Lean 源文件，核对 SHA-256、源码中的行列范围、两处特殊填充值、门、掩码与混合差分。第 4 节的门边界化简后，程序对两个门起点、两个格号及全部 $T$ 个低坐标作 $1\,190\,700$ 次检查，直接按四个平移求值，唯一非零项与 (9) 相同。有限核验也列出了正文所给的全部十六对日地址。
+
+这项有限核验没有展开长度 $4h$ 的日字，没有重新运行第三方 Lean 证明。第 1 节给出的原构造与一阶结论依托该公开来源，(2)–(9) 为本次推导。结论说明该反例的非整数性最少需要两枚标签才能检出，二阶表进一步恢复全部分母。它没有排除其他字在二阶仍完全失察的可能。</p>
+<h2>Limitations</h2><p class="plain">未证明某一对地址可读全 Q，也未推广为任意门重排或其他字的二阶唯一性。有限核验未展开巨大字或重跑第三方 Lean 证明。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/31c79584829ceaf49973de05c7dfaeb0206c973e/lean/Conjectures/Cuts/Refute54a7500adf96c4edeef54e32.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/31c79584829ceaf49973de05c7dfaeb0206c973e/lean/Conjectures/Cuts/Refute54a7500adf96c4edeef54e32.lean ↗</a><a href="https://github.com/Esythium/math/blob/d4a76e65aea5f603edb64a8149f20158372f6121/docs/research/collatz/complementary-pair-words-and-two-rotated-tags/record.json" class="">https://github.com/Esythium/math/blob/d4a76e65aea5f603edb64a8149f20158372f6121/docs/research/collatz/complementary-pair-words-and-two-rotated-tags/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8764f270d7405346c0badac30b56953dcd2fa11f31a1c084d2e054b55c7af830</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

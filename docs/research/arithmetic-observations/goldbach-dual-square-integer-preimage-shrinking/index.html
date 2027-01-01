@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A fixed-center dual square, integer Möbius preimage and shrinking smooth windows · Esythium</title>
+<meta name="description" content="Current 逐个大偶数，固定 1/2&lt;λ&lt;1、0&lt;ε&lt;λ−1/2，z=N^λ。用原 T 及两个积分为 1、支撑 (1,1+ε) 的实光滑窗 g,h，以 x_d=log d/log N、m_g=∫g(t)dt/t。归一化素数对相关 R_N=(m_g+m_h−m_gm_h)W+∑T(a,b)g(x_a)h(x_b)+o(1)。整数侧该…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-dual-square-integer-preimage-shrinking/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · identity</div>
+<h1>A fixed-center dual square, integer Möbius preimage and shrinking smooth windows</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">逐个大偶数，固定 1/2&lt;λ&lt;1、0&lt;ε&lt;λ−1/2，z=N^λ。用原 T 及两个积分为 1、支撑 (1,1+ε) 的实光滑窗 g,h，以 x_d=log d/log N、m_g=∫g(t)dt/t。归一化素数对相关 R_N=(m_g+m_h−m_gm_h)W+∑T(a,b)g(x_a)h(x_b)+o(1)。整数侧该方块亦等于 [P−D_g,P−D_h]_N+o(1)，P 为素性指示、D_g 为明确短因子 Möbius 权。保留背景局部乘积后 g_i 由种子缩放到宽 Δ=L^{−α}，任固定 α&lt;1/(1+8/π) 时误差 O(L^{−1+α(1+8/π)+ξ})；主项可写 W 再付 O(Δ²)。</p>
+<h2>Assumptions</h2><p class="plain">两个筛限不可混用。中央固定 w，λ、ε 固定；素数端短因子相关用 Bombieri–Vinogradov；缩窗用明确绝对筛界、Fourier 与背景积估计，无 GRH。奇异级数归一、实窗按正文。</p>
+<h2>Basis and argument</h2><p class="plain"># 04　调高筛限，所有余量压到一个小方块
+
+整条求和
+
+## 1　单方块公式
+
+保持 $N$ 偶，$L=\log N$，$0\le w\in C_c^\infty((1/3,2/3))$，$W=\int w&gt;0$。**本篇改变筛限**。固定
+$$
+  \tfrac12&lt;\lambda&lt;1,\qquad 0&lt;\epsilon&lt;\lambda-\tfrac12,\qquad
+  z=N^\lambda,\quad Q=\prod_{p\le z}p,\quad
+  \rho=\prod_{p\le z}(1-\nu_p/p).
+$$
+仍令 $\nu_p=1$ 若 $p\mid N$，否则为 2，$h(d)=\prod_{p\mid d}(p-\nu_p)^{-1}$。可取 $\lambda=.6$，$\epsilon=.01$ 或任何更小的固定正数。对 $ab\mid Q,\ (b,N)=1$，取 03 (10) 的
+$$
+ T(a,b)=\frac{\mu(ab)h(ab)}{N}
+            \sum_n w(n/N)c_a(n)c_b(N-n).
+$$
+取任意两个固定实权 $g_1,g_2\in C_c^\infty((1,1+\epsilon))$，$\int g_j=1$，$m_j=\int g_j(t)dt/t$。可取相同的非负权。写 $x_a=\log a/L$，$\gamma$ 是欧拉常数。
+
+**定理（无条件，短端平均用 Bombieri–Vinogradov）。** 逐个大偶数有
+$$
+ \boxed{\quad
+ \frac{\displaystyle\sum_{n,N-n\ {\rm prime}}w(n/N)}
+      {N\mathfrak S(N)/L^2}
+     = [1-(1-m_1)(1-m_2)]W+\sum_{a,b} T(a,b)\,g_1(x_a)g_2(x_b)+o(1),\qquad
+ \mathfrak S(N)=2\prod_{p&gt;2}(1-(p-1)^{-2})
+                  \prod_{\substack{p&gt;2\\ p\mid N}}\frac{p-1}{p-2}.
+ \quad}                                                        \tag{20}
+$$
+和式中只有 $N&lt;a,b&lt;N^{1+\epsilon}$。两端都非负时，显式主项在 $(1-\epsilon^2)W$ 与 $W$ 之间。若一端取带符号的 $m_1=1$，则恰为 Hardy–Littlewood 主项。**未证明余项是小量**。例如对非负测试，若该和 $\ge -(1-\epsilon^2)W$，即得到中央正比例下界。反之任何无表示中心序列都迫使对每组这样的测试，该和趋于 $-[1-(1-m_1)(1-m_2)]W$。
+
+仍取 $z=\sqrt N$ 会让下面式 (26) 的低片跨过平方根。改取上述 $z$ 不改变中央素数对，因为两端均在 $(z,N)$，合数仍须有素因子 $\le\sqrt N$。这是本篇能在一端用 03 的原因。和式中的 $T$ 使用新 $Q$。不将不同筛限下的同名和相加。
+
+## 2　精确的两份带符号表
+
+记
+$$
+ \mathcal T_N=\sum_{a,b}T(a,b)\delta_{(x_a,x_b)} .
+$$
+构造另一张表 $\mathcal R_N$。每个 $n$ 以权 $w(n/N)/(N\rho)$ 放入下列点质量的卷积，
+$$
+ \underset{\substack{p\mid n\\ p\le z}}{*}
+      (\delta_{(0,0)}-\delta_{(x_p,0)})
+ \quad *\!
+ \underset{\substack{p\mid N-n,\ p\nmid N\\ p\le z}}{*}
+      (\delta_{(0,0)}-\delta_{(0,x_p)}).
+$$
+重合禁类只分给第一端。空卷取原点。$\mathcal R_N$ 支撑于 $[0,1]^2$，因为选中的积分别整除 $n,N-n$。两表总质量相同，精确为左侧素数对数除以 $N\rho$。下文以 $e^{i(ux+vy)}$ 测 Fourier。
+
+令 $D_\lambda$ 为支撑在非负半轴的概率律，其变换为
+$$
+ d_\lambda(u)=\exp\left\{\int_0^\lambda
+                              (e^{iut}-1)\frac{dt}{t}\right\}.
+$$
+可将 $(0,\lambda]$ 分成二倍段，在每段以强度 $dt/t$ 取独立 Poisson 点并将全部坐标相加，期望 $\lambda$ 保证和有限。要证对每个固定 $u,v$，
+$$
+ \widehat{\mathcal T_N}(u,v)
+       -d_\lambda(u)d_\lambda(v)\widehat{\mathcal R_N}(u,v)=o(1),
+ \qquad
+ |\widehat{\mathcal T_N}|+|\widehat{\mathcal R_N}|
+       \ll_w (1+|u|+|v|)^6 .                                    \tag{21}
+$$
+第二式对频率一致，常数也可依赖 $\lambda$。所以可对任意固定光滑紧支乘积测试逐项反演，亦可把一端测试换成常数 1。这里不假设符号表的总变差一致有界。
+
+## 3　先证频率的一致多项式界
+
+令 $U=1+|u|+|v|$，称 $p\le z$ 且 $p\mid n(N-n)$ 为命中。$X_p=e^{iux_p},Y_p=e^{ivx_p}$。$\mathcal T_N$ 中每处局部因子为
+$$
+ B_p-ph(p)(1_{p\mid n}X_p+
+                 1_{p\nmid N,\ p\mid N-n}Y_p),\qquad
+ B_p=1+h(p)(X_p+1_{p\nmid N}Y_p).
+$$
+未命中时模 $\le B_p(0,0)=1+\nu_ph(p)$。命中第一端且 $p\nmid N$ 时因子为 $1-X_p+h(p)(Y_p-X_p)$，另一端对称，$p\mid N$ 时为 $1-X_p$。除以 $B_p(0,0)$ 后模均 $\le\min(2,U x_p)$。$\mathcal R_N$ 的命中因子也满足此界。两表 Fourier 绝对值均可用
+$$
+ \frac{\|w\|_\infty}{N\rho}
+       \sum_{1\le n&lt;N}\prod_{p\ {\rm 命中}}\min(2,U x_p)            \tag{22}
+$$
+控制。
+
+取 $P=N^{1/(10^4 U)}$。先给出所需的基本筛界。若 $d\le N^{.6}$ 只有 $&gt;P$ 的素因子，在模 $d$ 任一余类内，$\mathcal B$ 是 $p\le P$ 的任意子集，避开全部 $\mathcal B$ 命中的人数至多
+$$
+                   \ll (N/d)\prod_{p\in\mathcal B}(1-\nu_p/p).
+$$
+此处 $\mathcal B$ 指素数子集。为自足，写 $q_p=\nu_p/p$，乘法延拓，$R=N^{.02}$，下列变量只用 $\mathcal B$ 的平方自由积。Selberg 平方权 $l_j$ 支于 $j\le R$，$l_1=1$。展开平方，主二次型为 $\sum_{j,k}l_j l_k q_{[j,k]}$。写 $b_r=\prod_{p\mid r} q_p/(1-q_p)$，$y_r=\sum_{r\mid j}l_jq_j$，则二次型等于 $\sum_r y_r^2/b_r$。取 $y_r=\mu(r)b_r/G$，$G=\sum_{r\le R} b_r$，反演即 $l_1=1$、$|l_j|\le1/q_j\le j$，二次型为 $1/G$。完整 $b_r$ 权下 $\log r$ 的均值 $\sum_{p\in\mathcal B} q_p\log p\le 2\log P+O(1)$，故 $G\ge\tfrac12\prod_{p\in\mathcal B}(1-q_p)^{-1}$。逐个交集的误差至多 $\prod_{p\mid[j,k]}\nu_p\le jk$，总代价 $O(R^6)$，由 $N/d\ge N^{.4}$ 及 Mertens 乘积界可吸收。若 $P&lt;2$ 则直接计数。
+
+令小素数独立地以概率 $1-U x_p$ 进入 $\mathcal B$。取平均后，避开的概率恰给出小素数命中乘积。上界右侧变成
+$\ll (N/d)\prod_{p\le P}(1-q_p)$，因为 $\sum_{p\le P}q_p U x_p=O(1)$。若要求再命中一枚指定 $p_0\le P$ 并删去其权，在该处先分余类，删掉该素数后应用同一证明。右侧只多 $O(\nu_{p_0}/p_0)$，因为 $dp_0\le N^{.6001}$ 且 $1-q_{p_0}\ge1/3$。
+
+对 $P&lt;p\le z$ 的命中素数，设共 $k$ 枚，总积小于 $N^2$。任取 $\lfloor k/4\rfloor$ 枚的均匀子集，积的对数期望至多 $L/2$，故至少 $1/6$ 的子集积 $\le N^{.6}$。由二项系数或 Stirling，
+$\binom{k}{\lfloor k/4\rfloor}2^{\lfloor k/4\rfloor}\gg 2^k$。
+故 $2^k$ 可用这些命中素数积 $d\le N^{.6}$ 的 $2^{\omega(d)}$ 总和乘绝对常数控制。固定 $d$ 分 $\prod_{p\mid d}\nu_p$ 个余类用小素数界，(22) 至多
+$$
+ \ll \frac{\prod_{p\le P}(1-q_p)}{\rho}
+                \prod_{P&lt;p\le z}(1+2\nu_p/p)
+       \ll \left(\frac{\log(2z)}{\log(2P)}\right)^6\ll U^6 .
+$$
+同样若指定小素数命中并删其权，仍只多 $O(\nu_{p_0}/p_0)$。这也证明零频即双素数计数为 $O_w(N\rho)$。
+
+## 4　极限卷积
+
+将 $\mathcal T_N$ 局部因子除以 $B_p(0,0)$，与
+$$
+   \frac{B_p}{B_p(0,0)}
+   \times
+   \begin{cases}
+    1-X_p&amp;\text{命中第一端},\\
+    1-Y_p&amp;\text{命中第二端},\\
+    1&amp;\text{未命中}
+   \end{cases}
+$$
+比较。第一端差为 $X_p(B_p-B_p(0,0))/B_p(0,0)$，另一端类似。故仅在命中时有代价 $\ll U(\log p)/(p L)$。逐素数望远镜展开。$p\le P$ 部分由上一节的指定命中界，总误差 $\ll U^7\sum_p(\log p)/(p^2 L)$。当 $U$ 固定，$p&gt;P$ 至多 $2\cdot10^4 U$ 枚命中，逐项用 $O_U(1/P)$，其余因子乘积 $\le2^{2\cdot10^4 U}$，$1/\rho=O(L^2)$，仍趋零。因此只需将 $\widehat{\mathcal R_N}$ 乘上
+$$
+ \prod_{p\le z}\frac{B_p}{B_p(0,0)}
+ =\prod_{p\le z}
+       \left(1+\frac{X_p-1+1_{p\nmid N}(Y_p-1)}p\right).
+$$
+固定频率下，取对数的二次误差 $\ll_U\sum_p(\log p)^2/(p^2L^2)$，$p\mid N$ 漏去的第二端之和 $\ll_U\sum_{p\mid N}(\log p)/(pL)=o(1)$。Mertens 素数和分部给极限 $d_\lambda(u)d_\lambda(v)$。证明 (21)。
+
+## 5　显式选窗消去卷积
+
+若 $s&gt;0$，变量 $t$ 取实值，写 $J_\lambda(dt)=1_{t\ge\lambda}\,dt/t$，
+$$
+ \int e^{-st}D_\lambda(dt)
+ =\exp\int_0^\lambda(e^{-st}-1)\frac{dt}t
+ =\frac{e^{-\gamma}}{\lambda s}\exp\left(-\int_\lambda^\infty e^{-st}\frac{dt}t\right).
+$$
+最后等式可对 $s$ 求导后用 $\Gamma&#x27;(1)=-\gamma$ 确定常数。置
+$K=\sum_{j\ge0}J_\lambda^{*j}/j!$，第零项为 $\delta_0$。它局部有限，按非负测度的 Laplace 变换唯一性，有
+$$
+       D_\lambda*K=(e^{-\gamma}/\lambda)\,1_{[0,\infty)}dt.       \tag{23}
+$$
+任取 $g=g_j$，写
+$$
+ F(x)=\lambda e^\gamma\int g(x+y)K(dy),\qquad x\ge0 .
+$$
+可将右式光滑延拓到负轴并乘紧支撑截断，对非负轴不变。由 (23)，
+$$
+ \int F(x+t)D_\lambda(dt)=\int_x^\infty g(u)du=1
+                     \quad(0\le x\le1).                          \tag{24}
+$$
+由 (21) Fourier 反演及 $\mathcal R_N$ 的支撑，对任意固定光滑紧支函数 $f$ 或常数 1，
+$$
+ \sum_{a,b}T(a,b) f(x_a)(F(x_b)-1)=o(1),                          \tag{25}
+$$
+或交换两端。特别是两端都乘 $F$ 后仍给整个原始质量加 $o(1)$。由于 $2\lambda&gt;1+\epsilon$，在非负轴上仅有
+$$
+ F=F_0+F_1,\qquad F_0(x)=\lambda e^\gamma\int_\lambda^\infty
+                       g(x+t)\frac{dt}t,\qquad
+ F_1(x)=\lambda e^\gamma g(x).                                   \tag{26}
+$$
+低片 $F_0$ 支于 $[0,1+\epsilon-\lambda]$，离 $1/2$ 有固定余量。高片 $F_1$ 支于 $(1,1+\epsilon)$。
+
+## 6　常数的最终核对
+
+先写 $g_1=g_2=g$，两端不同时分别保留各自的 $F_0,F_1$。需用 03 (11)–(12) 在 $z=N^\lambda$ 下的版本。两轴各含零频为 $\lambda e^\gamma W+o(1)$，短端其余完整行的绝对值之和为 $o(1)$。推导逐项不变，$m&lt;N$ 仍至多一枚 $&gt;z$ 的素因子，$r$ 的有效范围改为 $\le (2/3)N/z$，替换 (17) 的窗截断只在 $\log r\ge(1-\lambda)L-O(1)$ 时发生，(18) 仍可支付。常数改为 $\log z/L=\lambda$。这里是本篇唯一要求 GRH 的地方。
+
+一端 $F_0$、另一端 $F$，由 (25) 及整条带得 $F_0(0)\lambda e^\gamma W+o(1)$。两端 $F_0$，因 $ab\le N^{2(1+\epsilon-\lambda)}$，直接用 (1) 非零频率快降，只余 $F_0(0)^2W+o(1)$。所以
+$$
+ \frac{\sum_{n,N-n\ {\rm prime}} w(n/N)}{N\rho}
+  =\left(2F_0(0)\lambda e^\gamma-F_0(0)^2\right)W
+       +(\lambda e^\gamma)^2\sum_{a,b}T(a,b)g(x_a)g(x_b)+o(1).
+$$
+注意 $F_0(0)/(\lambda e^\gamma)=\int g(t)dt/t$，一般**不等于** 1。由 Mertens 及 $p&gt;z$ 的局部因子尾，
+$\rho=(1+o(1))\mathfrak S(N)e^{-2\gamma}/(\lambda L)^2$。
+令 $m_g=\int g(t)dt/t$，得最终常数 $1-(1-m_g)^2$。两端权不同时同理得 $m_1+m_2-m_1m_2$。这一步是轴交叉只减一次的结果。分母改换时用 (22) 在零频的有界性。若希望某一端 $m_j=1$，在开窗内取两份支撑分离、质量均为 1 的正光滑权。其 $m$ 不同，以系数和为 1 作一次实仿射外推即可。这证明 (20)。
+
+
+
+### 整数侧 Möbius 原像与复核
+# 单方块的莫比乌斯原像与双合数等价式
+
+复核 04 的方块公式。以下按整数直接核算，短因子主项另用一次 Bombieri–Vinogradov，与 05 的整行求和 互相校验。所有结论按每个充分大的偶数 $N$ 取极限，固定测试函数，均无条件。尚无控制最后双线性相关符号的估计。
+
+## 1　等价式
+
+沿用 04 的 $L=\log N$、$z=N^\lambda$、$x_d=(\log d)/L$、$w,W,\mathfrak S(N)$，并令
+$$
+\tfrac12&lt;\lambda&lt;1,\qquad 0&lt;\epsilon&lt;\lambda-\tfrac12,\qquad
+\beta=1+\epsilon-\lambda&lt;\tfrac12 .
+$$
+取 $g,h\in C_c^\infty((1,1+\epsilon))$，实值，积分各为 1。下文 $h$ 表示第二个窗。对每个窗置
+$$
+ m_g=\int g(t)\frac{dt}{t},\qquad
+ J_g(r)=\int_{t\ge r+\lambda}g(t)\log\frac{t-r}{\lambda}\,dt,\qquad
+ D_g(n)=\sum_{d\mid n}\mu(d)J_g(x_d).
+$$
+$J_g$ 在非负半轴光滑，支撑在 $[0,\beta)$，且 $J_g&#x27;(0)=-m_g$。故 $D_g$ 只看 $d&lt;N^\beta$ 的因子。记 $P(n)$ 为素数指示，$m=N-n$，对任意两列置
+$$
+ [A,B]_N=\frac{L^2}{N\mathfrak S(N)}
+       \sum_{0&lt;n&lt;N} w(n/N) A(n)B(m).
+$$
+以 04 的分母条件 $ab\mid Q,\ (b,N)=1$ 及对应 $T(a,b)$ 记
+$$
+ \mathcal U_N(g,h)=\sum_{a,b}T(a,b)g(x_a)h(x_b).
+$$
+则有
+$$
+\boxed{\begin{aligned}
+\mathcal U_N(g,h)
+ &amp;= [P-D_g,P-D_h]_N+o(1)\\
+ &amp;= [\Lambda/L-D_g,\Lambda/L-D_h]_N+o(1)\\
+ &amp;= [P,P]_N-(m_g+m_h-m_gm_h)W+o(1).
+\end{aligned}}\tag{A}
+$$
+其中 $\Lambda$ 为 von Mangoldt 函数。第一行指出对偶方块在整数侧的具体权。第二行说明与截短 $\Lambda$ 相关的联系。第三行重得 04 的常数。证明将保留两端共用的 $p\mid N$ 的影响。
+
+## 2　将两端恢复成普通整除条件
+
+以下补足从 04 的式 (21) 到无互素附带条件的 (A) 所需的一步。04 的表 $\mathcal R_N$ 对每个 $p\mid N$ 仅在第一端记入一次命中。把它换成
+$$
+ \widetilde{\mathcal R}_N =
+ \frac{1}{N\rho}\sum_n w(n/N)
+  \sum_{\substack{d\mid(n,Q)\\ e\mid(m,Q)}}\mu(d)\mu(e)
+                      \delta_{(x_d,x_e)} .
+$$
+这次允许 $(d,e)&gt;1$。它的支撑仍在 $[0,1]^2$。在零频两表精确相等，因为每处公共命中都会消去。对每组固定频率 $u,v$，两表变换之差是 $o(1)$，且均有一致的多项式上界。
+
+具体地，用 04 §3 的 $U=1+|u|+|v|,\ P_*=N^{1/(10^4U)},\ X_p=e^{iux_p},Y_p=e^{ivx_p}$。对 $p\mid N$ 且 $p\mid n$，新因子为 $(1-X_p)(1-Y_p)$，模至多 4，$p\le P_*$ 时仍至多 $Ux_p$。其余素数同原表。故小素数随机子集和 Selberg 平方权原样适用。对 $P_*&lt;p\le z$ 共 $k$ 枚命中，令 $j=\lfloor k/4\rfloor$。沿用 04 的均匀子集估计，至少六分之一的 $j$ 元子集积不超过 $N^{.6}$。又有
+$$
+ \binom{k}{j}32^j\gg4^k ,
+$$
+因为 $-\frac14\log\frac14-\frac34\log\frac34+\frac14\log32&gt;\log4$，有限个小 $k$ 由绝对常数吸收。于是把 04 §3 的大素数放大系数 $2^{\omega(d)}$ 换成 $32^{\omega(d)}$，得到两表绝对值均受
+$$
+ \ll_w \frac{\prod_{p\le P_*}(1-\nu_p/p)}{\rho}
+           \prod_{P_*&lt;p\le z}(1+32\nu_p/p)\ll_w U^{66}
+$$
+控制。指定一枚 $p\le P_*$ 命中并删去其权，仍只多 $O(\nu_p/p)$。这两处都用到了 $N/d\ge N^{.4}$，指定命中时再分一枚小素数的余类。
+
+逐处将原表换成新表时，只有 $p\mid N$ 的命中产生差，模为 $|1-X_p|\le Ux_p$。小素数误差至多
+$$
+ \ll_w \frac{U^{67}}{L}\sum_{p\mid N}\frac{\log p}{p}
+ \ll_w U^{67}\frac{\log(2L)}{L}.
+$$
+末估在 $p\le L$ 用素数和，在 $p&gt;L$ 用 $\sum_{p\mid N}\log p\le L$。对固定 $U$，每项的大素数命中至多 $2\cdot10^4U$ 枚，其他因子之积至多 $4^{2\cdot10^4U}$。含指定 $p&gt;P_*$ 的 $n$ 至多 $N/p$ 个，且 $1/\rho\ll L^2$。故大素数总误差 $\ll_{w,U}L^2\omega(N)/P_*=o(1)$。这证得换表结论。所取 66 仅为简便的固定幂。
+
+于是由 04 (21) 及光滑窗 Fourier 反演，
+$$
+ \mathcal U_N(g,h)=
+ (\widetilde{\mathcal R}_N*(D_\lambda\otimes D_\lambda))(g\otimes h)+o(1).
+$$
+此处 $D_\lambda$ 是 04 的概率律。固定频率极限进入积分使用以上多项式界和窗变换的快降，无需带符号测度的总变差一致有界。
+
+## 3　局部密度读出因子和
+
+由 04 (23)，记 $c=e^{-\gamma}/\lambda$。在 $0\le t&lt;2\lambda$，卷积核 $K$ 仅含 $\delta_0$ 与 $1_{t\ge\lambda}\,dt/t$ 两项。先在 $[0,\lambda)$、再在 $[\lambda,2\lambda)$ 解 $D_\lambda*K=c\,dt$，得
+$$
+ D_\lambda(dt)=c\big(1-\max(0,\log(t/\lambda))\big)dt
+ \qquad(0&lt;t&lt;2\lambda).
+$$
+不存在原子，因为正测度 $D_\lambda\le D_\lambda*K$。对 $0\le r\le1$，窗位于 $(1,1+\epsilon)$ 且 $1+\epsilon&lt;2\lambda$，故
+$$
+ \int g(r+t)D_\lambda(dt)=c(1-J_g(r)).
+$$
+代回上节卷积。中央窗内 $n,m&gt;z$，每个合数至少一枚素因子 $\le\sqrt N\le z$，且 $N^\beta&lt;z$。所以
+$$
+ \sum_{d\mid(n,Q)}\mu(d)(1-J_g(x_d))=P(n)-D_g(n)
+$$
+精确成立。另一个端点同理。于是上节右边为
+$$
+ \frac{c^2}{N\rho}\sum_n w(n/N)(P(n)-D_g(n))(P(m)-D_h(m))+o(1).
+$$
+前一项整体 $O_{g,h,w}(1)$，这是多项式界积分的直接结果。由 $\rho=(1+o(1))c^2\mathfrak S(N)/L^2$ 可更换分母，得到 (A) 第一行。
+
+## 4　独立算出可控的三项
+
+有
+$$
+ [D_g,P]_N=m_g W+o(1),\quad [P,D_h]_N=m_h W+o(1),\quad
+ [D_g,D_h]_N=m_gm_h W+o(1).                                    \tag{B}
+$$
+前两式中将 $P$ 换为 $\Lambda/L$ 结论相同。这里直接使用 Bombieri–Vinogradov 的两个最大值版本，Croot 定理 1，模数只取 $d&lt;N^\beta$，$\beta&lt;1/2$ 固定。
+
+第一式先展开 $D_g$。对 $(d,N)=1$，素数 $m\equiv N\bmod d$ 的分部求和主量为
+$$
+ \frac{N}{\varphi(d)}\int\frac{w(x)}{\log(N(1-x))}\,dx .
+$$
+按 $d$ 求和的总误差 $\ll_{A,g,w}NL^{-A}$，因为各 $d$ 只有一个有界系数，合并普通素数定理时用 $\sum_{d\le N}1/\varphi(d)\ll L$。非单位类不含素数 $m&gt;N/3&gt;d$。用 $\log m/L$ 额外加权后主积分恰为 $W/L$。高次素数幂至多 $O(N^{1/2}L)$ 个，每项 $D_g(n)\ll_g \tau(n)=N^{o(1)}$，可以略去。反向同理。第三式将 $d\mid n,e\mid m$ 合并。可解当且仅当 $(d,e)\mid N$，每对主项 $NW/[d,e]$ 加 $O_w(1)$。总误差 $O_{g,h,w}(N^{2\beta})$。所需两项算术和为
+$$
+\begin{aligned}
+ \sum_{(d,N)=1}\frac{\mu(d)}{\varphi(d)}J_g(x_d)
+ &amp;=\frac{\mathfrak S(N)}L m_g+O\big(L^{-2}(\log L)^{O(1)}\big),\\
+ \sum_{(d,e)\mid N}\frac{\mu(d)\mu(e)}{[d,e]}J_g(x_d)J_h(x_e)
+ &amp;=\frac{\mathfrak S(N)}{L^2}m_gm_h+O\big(L^{-3}(\log L)^{O(1)}\big).
+\end{aligned}\tag{C}
+$$
+
+为证 (C)，对第一条的 Dirichlet 级数提出 $1/\zeta(1+s)$，第二条提出 $1/(\zeta(1+s)\zeta(1+t))$。剩余局部因子依次为
+$$
+ \frac{1-1_{p\nmid N}p^{-s}/(p-1)}{1-p^{-1-s}},
+ \qquad
+ \frac{1-p^{-1-s}-p^{-1-t}+1_{p\mid N}p^{-1-s-t}}
+      {(1-p^{-1-s})(1-p^{-1-t})}.
+$$
+二者在原点的全乘积均为 $\mathfrak S(N)$，包括 $p=2$。余下系数关于 $\log d$ 或 $\log(de)$ 的每个固定阶绝对矩均为 $(\log L)^{O(1)}$。具体在绝对系数和中给每个变量加 $\sigma=1/\log L$ 的幂。$p\nmid N$ 的局部尾至多 $O(p^{-2+2\sigma})$，$p\mid N$ 至多 $O(p^{-1+2\sigma})$。后一项在 $p\le L$ 用素数倒数和，在 $p&gt;L$ 用至多 $L/\log L$ 枚素因子，故乘积符合要求。
+
+对任意固定光滑紧支 $J$ 及 $r\ge0$，
+$$
+ \sum_{k\ge1}\frac{\mu(k)}k J(r+x_k)
+      =-\frac{J&#x27;(r)}{L}+O_J(L^{-2}).
+$$
+证明用素数定理的 Möbius 形式 $M(y)=\sum_{k\le y}\mu(k)/k\ll_A(1+\log y)^{-A}$。分部求和后左边等于 $-L^{-1}\int_0^\infty M(e^t)J&#x27;(r+t/L)\,dt$，且 $\int_0^\infty M(e^t)\,dt=1$，来自 $1/\zeta(1+s)=s+O(s^2)$。因此结论对位移 $r$ 一致。把它分别用于上述一元或二元卷积，再用 $J&#x27;_g(r)=J&#x27;_g(0)+O_g(r)$ 和绝对矩，即得 (C)，从而 (B)。
+
+由 04 (22) 零频或 Selberg 上界有 $[P,P]_N=O_w(1)$。中央素数的 $\log n/L,\log m/L$ 均为 $1+O_w(1/L)$，素数幂代价同上，故 $[\Lambda/L,\Lambda/L]_N=[P,P]_N+o(1)$。合并 (B) 得 (A) 余下两行。此证明对三个可控项都没有施用整行估计。
+
+## 5　真素数的系数与双合数形式
+
+在中央素数上 $D_g(n)=J_g(0)$ 精确成立。所以 (A) 第一行中真素数对的贡献恰为
+$$
+ (1-J_g(0))(1-J_h(0))[P,P]_N .
+$$
+若 $g,h$ 为非负窗，则 $0&lt;\log(1/\lambda)&lt;J_g(0),J_h(0)&lt;\log((1+\epsilon)/\lambda)&lt;\log2$，该系数严格为正。直接在原始 $T$ 方块中限制到真素数对也得到同一系数加 $o(1)$。事实上此时每一处都未命中，局部概率因子就是 04 §4 的 $B_p/B_p(0,0)$，其乘积收敛至两份 $D_\lambda$ 的变换。故限制后的项就是 $[P,P]_N$ 乘上述系数加 $o(1)$。其余带合数项一般不能忽略。
+
+还可对每端选固定的带符号光滑窗，同时令
+$$
+  \int g=1,\qquad \int g(t)\,dt/t=1,\qquad
+  \int g(t)\log(t/\lambda)\,dt=1.                               \tag{D}
+$$
+在开窗内取三个不同点，三列 $(1,1/t,\log(t/\lambda))$ 线性无关。把 $x=1/t$ 代入，后一个坐标是 $-\log x-\log\lambda$，严格凸。故各点附近三份足够窄、积分为 1 的正光滑窗所得矩阵仍可逆，用它解出实系数即可。这时 $D_g(p)=D_h(p)=1$ 对中央素数成立，因而
+$$
+ \boxed{\quad
+   [P,P]_N-W
+   =\mathcal U_N(g,h)+o(1)
+   =\frac{L^2}{N\mathfrak S(N)}
+       \sum_{\substack{n+m=N\\ n,m\ {\rm 均为合数}}}
+           w(n/N) D_g(n)D_h(m)+o(1).\quad}                      \tag{E}
+$$
+这是主量上的等价，未把误差细化到单个表示的尺度。事实上 (B) 已表明 (E) 的左右两侧对任何固定光滑紧支 $J_g,J_h$ 也成立，只需非负轴上支撑在 $[0,\beta)$、$\beta&lt;1/2$，各自满足 $J(0)=1,\ J&#x27;(0)=-1$。中间的对偶方块则取满足 (D) 的窗。
+
+## 6　判断边界
+
+* 对任一固定的合格窗，$\mathcal U_N(g,h)=o(1)$ 等价于同一 $w$ 的 $[P,P]_N=(m_g+m_h-m_gm_h)W+o(1)$。在 $m_g=1$ 时正是相应的中央平滑 Hardy–Littlewood 渐近式。
+* 给该方块一个严格越过 $-(m_g+m_h-m_gm_h)W$ 的固定正余量，等价于该中央窗有逐中心、主项量级的正下界。只有一个表示并不推出这一级别的下界。
+* 两组窗所得方块之差在主量上已经由两组 $m$ 决定。对这些结果作固定线性组合时，若系数和为零，未知双素数相关也一同消去。若系数和非零，仍须估计同一相关。特别地，(E) 中从支撑上消去真素数并未给出双合数和的符号。
+
+
+### 原始平滑缩窗及保留背景乘积的改进
+# 06　单方块的边长可随中心缩小
+
+沿用 04 的 $\lambda\in(1/2,1)$ 和 05 的平均模数版本，不用 GRH。下面给显式变窗范围。仍为纸面推导，按原主项语言读，未控制最后一块的下侧。
+
+## 1　变窗推论
+
+取两个固定实光滑种子 $\psi_i\in C_c^\infty((0,1))$、$\int\psi_i=1$，可都取非负。置
+$$
+ 0&lt;\alpha&lt;\frac{1}{3+8/\pi},\qquad
+ \Delta=L^{-\alpha},\qquad g_i(t)=\Delta^{-1}
+                          \psi_i((t-1)/\Delta).
+$$
+则 (20) 仍成立，保留 $m_i$ 时余项为
+$$
+            O_{\xi,\alpha}\big(L^{-1+\alpha(3+8/\pi)+\xi}\big)   \tag{27}
+$$
+对每个固定 $\xi&gt;0$ 成立。因 $m_i=1+O(\Delta)$，也可以用 $W$ 作显式主项并另付 $O(\Delta^2)$。特别取 $\alpha=.18&lt;1/(3+8/\pi)$ 时剩余和只涉及
+$$
+       N&lt;a,b&lt;N\exp((\log N)^{.82}).
+$$
+该取值的误差趋零很慢。若取 $\alpha=.13$，显式常数直接用 $W$，误差 $O(L^{-.26})$。需要的下侧控制是同一方块在同一中心上的带符号和，不能据变窗推论省略。下面给出一致性证明。
+
+## 2　保留相位模长的筛界
+
+写 $U=1+|u|+|v|$。要加强 04 (21) 中两个符号表的多项式界和逐处替换的代价。任给小固定 $\xi&gt;0$，对 $U\le L$ 有
+$$
+ |\widehat{\mathcal T_N}|+|\widehat{\mathcal R_N}|
+                  \ll_\xi U^{8/\pi+\xi}.                       \tag{28}
+$$
+此界同样适用于局部替换进行一半时、每一项先取绝对值后求和的上界。还可对一枚 $p_0\le N^{c_\xi}$ 强制命中并略去该处因子，右边多乘 $O(1/p_0)$。
+
+证明。每个 $p$ 有 $\nu_p$ 个互异禁类。仿 04 §3 将每处归一，未命中时用 1，命中某一类时用对应实数上界 $0\le b_{p,i}\le2$，可取
+$$
+      b_{p,1}\le |1-e^{iu x_p}|+O(1/p),\qquad
+      b_{p,2}\le |1-e^{iv x_p}|+O(1/p).
+$$
+再和 $U x_p$ 取小。这适用于 04 §4 中替换前、后以及 $\mathcal R_N$ 三种局部因子。第二类只在 $p\nmid N$ 出现。先去掉 $p&gt;Z=N^{c_\xi}$ 的局部因子，付至多 $2^{2/c_\xi}$，因为每个 $n(N-n)$ 的命中积小于 $N^2$。未命中也不增。归一化的 $1/\rho$ 在这段至多损失常数。
+
+给定 $0&lt;\beta&lt;.1$，稍后依 $\xi$ 选择。对每枚命中且 $b_{p,i}&gt;1$ 的素数记 $y_p=b_{p,i}-1\in[0,1]$。存在固定 $\sigma&gt;0$，使
+$$
+  \prod_p(1+y_p)\ll_\beta
+   \sum_{\substack{d\text{ 为这些素数的子积}\\ d\le N^{1-\sigma}}}
+                \prod_{p\mid d}(1+\beta)y_p .                    \tag{29}
+$$
+此式两侧分别对每个变量仿射，只需证 $y_p\in\{0,1\}$。设 1 有 $k$ 枚。选择 $q&lt;1/2$ 充分靠近 $1/2$ 使
+$-q\log q-(1-q)\log(1-q)+q\log(1+\beta)&gt;\log 2$，再取 $0&lt;\sigma&lt;1-2q$。抽 $\lfloor qk\rfloor$ 枚的对数积期望至多 $2qL$，故固定正比例的子集满足截点，Stirling 即给 (29)。小 $k$ 用 1 项补入常数。
+
+对 $b_{p,i}\le 1$ 的类则以概率 $1-b_{p,i}$ 独立禁掉。展开 (29) 后给每个 $d$ 及所选大于 1 的类固定一条模 $d$ 的进程。删掉 $p\mid d$ 处的筛条件，因为该处已选了另一类。其余按 04 §3 的平方筛，令 $R=N^{\sigma/20}$，取 $c_\xi&lt;\sigma/1000$。每处实际禁类数可取 $0,\ldots,\nu_p$，零时跳过；平方筛均值上限和误差原样成立。若另强制一处 $p_0$ 命中，则不把它列为 $d$ 中的因子，进程长度仍 $\gg N^{\sigma-c_\xi}$，费用上界 $O(1/p_0)$。取随机禁类的期望，按 $d$ 求和时去掉截点，除以 $\rho$ 后得
+$$
+ \ll_\xi \prod_{p\le Z}
+  \left(1+\frac{\sum_i b_{p,i}
+         +\beta\sum_i (b_{p,i}-1)_+}{p-\nu_p}\right).             \tag{30}
+$$
+确因未入 $d$ 时，分子在除以 $1-\nu_p/p$ 前是
+$1-\sum_i(1-b_{p,i})_+/p$，入 $d$ 时再加 $(1+\beta)\sum_i(b_{p,i}-1)_+/p$。略去 $p_0$ 时其归一分母损失至多 3。
+
+对 $\beta$ 项，$p\le N^{1/U}$ 时为零，余下对数费用至多 $2\beta\log U+O(1)$。每个端点的其余费用用
+$$
+ \sum_{p\le Z}\frac{|1-e^{iu\log p/L}|}p
+                  \le (4/\pi)\log(2+|u|)+O(1)                    \tag{31}
+$$
+控制。用素数定理分部，换成 $\int_{\log 2}^{\log Z}|1-e^{iu t/L}|\,dt/t$ 的误差有界，因为 $|u|\le L$，对数坐标上的 Lipschitz 常数至多 1，素数定理的任意负幂误差可积。变元换成 $|u|t/L$，在 1 以上用周期函数 $2|\sin(x/2)|$ 的均值 $4/\pi$ 和有界中心化原函数，得 (31)。分母由 $p-\nu_p$ 换为 $p$、局部上界中的 $O(1/p)$ 都只付常数。取 $2\beta&lt;\xi$ 得 (28)。
+
+## 3　带速度的 (21)
+
+由 (28) 的指定命中版本和 04 的逐处差，$p\le Z$ 的 Fourier 总代价
+$\ll U^{8/\pi+\xi+1}/L$。对 $p&gt;Z$ 逐项差 $\ll 1/p$，每行命中至多 $2/c_\xi$ 枚大素数，其余因子模乘积对每行至多 $2^{\omega(n(N-n))}=N^{o(1)}$，总损失 $\ll N^{-c_\xi+o(1)}$。
+
+对 04 第 4 节末尾的纯背景积，记 $r_p=(X_p-1+1_{p\nmid N}(Y_p-1))/p$。不必对每项取对数，用 $|1+r_p|,|\exp(r_p)|\le1$ 和逐项替换得误差 $\ll\sum_p|r_p|^2\ll U^2/L^2$。删去的 $p\mid N$ 第二端费用 $\ll U\log L/L$，按 $p\le L$ 和 $p&gt;L$ 分开。以素数定理分部把剩余两次和换成积分，误差 $O(U/L)$，因为对数坐标上的振幅大小 $\ll U t/L$，导数 $\ll U/L$，积分在 $0&lt;t&lt;\log 2$ 同样足够。结合 (28)，对于 $U\le L$ 得
+$$
+ |\widehat{\mathcal T_N}
+       -d_\lambda(u)d_\lambda(v)\widehat{\mathcal R_N}|
+   \ll_\xi L^{-1}\log L\,U^{1+8/\pi+\xi}
+                      +N^{-c_\xi+o(1)}.                         \tag{32}
+$$
+
+## 4　变窗的代价
+
+04 (26) 的 $F_1$ 是平移伸缩的固定种子乘常数。$F_0$ 在非负轴可由 $F_1$ 与 $\lambda\le t\le 2$ 的密度 $1/t$ 反射卷积给出。先向负轴作同一卷积、再乘固定紧支光滑权即可。于是对两片及其和，任意 $A$ 有 $|\widehat F(u)|\ll_A(1+\Delta|u|)^{-A}$，同理适用于两套种子。将 (32) 按这两种 Fourier 权积分，$U\le L$ 费用
+$$
+      \ll_\xi L^{-1}\log L\,\Delta^{-(3+8/\pi+\xi)}
+             +O(N^{-c_\xi/2}),
+$$
+$U&gt;L$ 用 04 (21) 的粗多项式界与 $\Delta L\to\infty$ 的幂速度，费用任意负对数幂。单端常数 1 的情况少一次 $\Delta^{-1}$。因此 (24)–(25) 在 (27) 误差下仍可使用。
+
+最后 $F_0(x)$ 在非负轴上一致有界，且其支撑落在 $[0,1/2-\eta]$ 的固定内段。05 及 03 (18) 确给短端整行 $O(L^{-1+o(1)})$，轴主项用定量 Mertens 与 03 (17) 也有同样误差。低片交叉部分用 (1) 快降。$N\rho$ 的渐近替换用定量 Mertens、$p&gt;z$ 的 $\sum p^{-2}$ 及 $p\mid N$ 的 $\sum_{p&gt;z}p^{-1}$，精度足够。由此得 (27)。所有常数允许依赖固定窗种子、$\lambda,\alpha,\xi,w$。
+
+
+# 保留未命中的背景乘积，缩窗指数可到 $1/(1+8/\pi)$ 以下
+
+使用 04 的两个表、05 的整行估计 和 06 的绝对上筛。将 06 第 3 节中的加法误差改写为相对误差，可以同时在两端保留一次频率衰减。
+
+**推论。** 取与 06 相同的固定 $\lambda\in(1/2,1)$、两个固定实光滑种子 $\psi_i\in C_c^\infty((0,1))$ 且 $\int\psi_i=1$。令
+$$
+  L=\log N,\qquad
+  0&lt;\alpha&lt;\frac1{1+8/\pi},\qquad
+  \Delta=L^{-\alpha},\qquad
+  g_i(t)=\Delta^{-1}\psi_i((t-1)/\Delta),\qquad
+  m_i=\int g_i(t)\,dt/t.
+$$
+则逐个大偶数、对每个固定 $\xi&gt;0$，
+$$
+ \frac{L^2}{N\mathfrak S(N)}
+ \sum_{n,N-n\ {\rm prime}} w(n/N)
+ = (m_1+m_2-m_1m_2)W
+ + \sum_{a,b}T(a,b)g_1(x_a)g_2(x_b)
+ +O_\xi\big(L^{-1+\alpha(1+8/\pi)+\xi}\big).
+ \tag{I}
+$$
+常数还可依赖 $\alpha,\lambda,w$ 和两个种子。分母条件沿用 04，$z=N^\lambda$。例如 $\alpha=.28$ 允许 $N&lt;a,b&lt;N\exp(L^{.72})$，此时幂余量很小。取 $\alpha=.18$ 且主项直接写 $W$，总误差 $O(L^{-.36})$。以上均未估计方块的符号。
+
+## 1　原上筛只付命中项
+
+记 $U=1+|u|+|v|$，$x_p=\log p/L$，$X_p=e^{iux_p},Y_p=e^{ivx_p}$，
+$$
+ r_p=\frac{X_p-1+1_{p\nmid N}(Y_p-1)}p,\qquad
+ C_p=1+r_p,\qquad C=\prod_{p\le z} C_p .
+$$
+对每个中央整数 $n$，记 $H(n)=\{p\le z:p\mid n(N-n)\}$。将 04 的 $\mathcal T_N$ 与 $C\widehat{\mathcal R_N}$ 对照。两者先提出 $1/(N\rho)$ 及 $w(n/N)$。若 $p\notin H(n)$，两者局部因子同为 $C_p$。若 $p\in H(n)$，以 $Z_p=X_p$ 表示第一端命中，以 $Z_p=Y_p$ 表示第二端命中，公共素数一律分给第一端。两者局部因子各为
+$$
+ C_p-Z_p,\qquad C_p(1-Z_p).
+$$
+它们的差是 $Z_p r_p$，模至多 $U\log p/(pL)$。其余命中因子模均由 06 §2 的 $b_{p,i}$ 控制。
+
+复核 06 的上筛时，使用的是**未命中因子全置为 1** 后的界。也就是说，对 $U\le L$、任意小固定 $\eta&gt;0$，
+$$
+ \frac1{N\rho}\sum_{0&lt;n&lt;N}|w(n/N)|
+ \prod_{p\in H(n)} b_{p,i(n,p)}\ll_\eta U^{8/\pi+\eta}.
+ \tag{II}
+$$
+强制 $p_0\le N^{c_\eta}$ 命中、去掉该处 $b_{p_0,i}$，右侧额外乘 $O(1/p_0)$。这里的 $i(n,p)$ 是所命中的禁类。
+
+核对要点如下。对于大于 1 的因子，06 (29) 的两边之差分别关于每个 $y_p\in[0,1]$ 仿射，故仅需检验顶点。若顶点有 $k$ 个 1，则 $\lfloor qk\rfloor$ 元子集的对数积期望至多 $2qL$。取 $2q&lt;1-\sigma$ 留下固定正比例的子集，取 $q$ 足够靠近 $1/2$ 使二项式熵加 $q\log(1+\beta)$ 超过 $\log2$，即得 (29)。小于等于 1 的因子按禁类独立随机上筛。已选定大因子的素数处，其余禁类必未命中，故整处删除该筛条件无额外费用。若强制一枚小素数命中，则余类长度仍至少为 $N^{\sigma-c_\eta}$ 量级，足以支付 $R^6$，其中 $R=N^{\sigma/20}$。在 06 (30) 中算绝对值时，$p$ 处新增的 $\beta$ 项仅在 $p&gt;N^{1/U}$ 出现，代价 $2\beta\log U+O(1)$。另外两端分别使用相位模长的均值 $4/\pi$，两份合计 $8/\pi$。故 (II) 及指定命中版本都保留。
+
+## 2　提出未命中乘积
+
+固定 $\alpha&lt;b&lt;1$，仅看 $U\le L^b$。此处 $|r_p|\le U\log p/(pL)=o(1)$ 一致成立。各 $C_p$ 可用近 1 的对数。先对每个 $n$ 估计
+$$
+ \sum_{p\in H(n)}|\log C_p|
+ \ll \frac UL\sum_{p\mid n(N-n)}\frac{\log p}{p}
+ \ll \frac{U\log(2L)}L=o(1).
+$$
+末估按 $p\le L$ 与 $p&gt;L$ 分开，大素数用 $\sum_{p\mid n(N-n)}\log p\le2L$。所以一致地
+$$
+ \left|\prod_{p\notin H(n),\ p\le z} C_p\right|
+ \le 2|C|.                                                     \tag{III}
+$$
+这个界也适用于逐处替换时所有中间乘积，因未命中的因子始终未变。
+
+另一方面，$\sum |r_p|^2\ll U^2/L^2$，补上 $p\mid N$ 所缺的一端至多 $O(U\log(2L)/L)$。按 06 §3 的素数定理分部，有
+$$
+ \sum_{p\le z}\frac{e^{iu x_p}-1}{p}
+ =\int_0^\lambda (e^{iut}-1)\frac{dt}{t}+O(|u|/L).
+$$
+例如在对数变量 $s=\log p$ 中振幅 $\ll |u|s/L$，导数 $\ll |u|/L$，素数定理可取任意固定负对数幂，$0&lt;s&lt;\log2$ 的缺口同阶。故
+$$
+ C=d_\lambda(u)d_\lambda(v)\big(1+O(U\log(2L)/L)\big).
+ \tag{IV}
+$$
+这里使用的是对数之差的界。相对误差由 $U\le L^b$ 保证。又
+$$
+ \log|d_\lambda(u)|=\int_0^{\lambda |u|}(\cos t-1)\frac{dt}{t}
+        =-\log(1+|u|)+O_\lambda(1)
+$$
+由余弦项在 1 以上分部积分即得。因此 $|C|\ll_\lambda 1/((1+|u|)(1+|v|))$。
+
+## 3　误差与反演
+
+先比较 $\widehat{\mathcal T_N}$ 与 $C\widehat{\mathcal R_N}$。逐处替换时以 (III) 提出未命中项，在 $p\le N^{c_\eta}$ 的部分用 (II) 的指定命中版本，总代价
+$$
+ \ll_\eta |C|\,U^{8/\pi+\eta}\frac UL\sum_p\frac{\log p}{p^2}.
+$$
+其余至多 $2/c_\eta$ 枚大命中在每行的单次差 $\ll 1/p$，其余命中因子乘积 $\le2^{\omega(n(N-n))}=N^{o(1)}$，且 $1/\rho\ll L^2$。故大命中总代价 $\ll |C| N^{-c_\eta+o(1)}$。再对 $\widehat{\mathcal R_N}$ 用 (II)，并用 (IV) 换掉 $C$，得
+$$
+ \left|\widehat{\mathcal T_N}
+       -d_\lambda(u)d_\lambda(v)\widehat{\mathcal R_N}\right|
+ \ll_\eta
+ \frac{L^{-1}\log(2L)\,U^{1+8/\pi+\eta}+N^{-c_\eta+o(1)}}
+ {(1+|u|)(1+|v|)}
+ \qquad(U\le L^b).                                               \tag{V}
+$$
+
+如 06 §4，04 的 $F_0,F_1,F$ 及两端各自种子窗的 Fourier 变换均 $\ll_A(1+\Delta |u|)^{-A}$，可取任意固定 $A$。对 $r=1+8/\pi+\eta&gt;0$，有
+$$
+ \iint_{\mathbb R^2}
+ \frac{U^r(1+\Delta|u|)^{-A}(1+\Delta|v|)^{-A}}
+ {(1+|u|)(1+|v|)}\,du\,dv
+ \ll_{A,r}\Delta^{-r}\log(2/\Delta)\qquad(A&gt;r+1).
+$$
+用 $U^r\ll_r(1+|u|)^r+(1+|v|)^r$ 后分成一维积分即可。一端测试为常数 1 时仅取另一维积分，费用也在此界内。$U&gt;L^b$ 则用 04 的粗多项式上界及 $L^b\Delta=L^{b-\alpha}$ 的幂余量，取足够多阶快降，费用可比任意指定负对数幂小。
+
+从而 04 的反演及 06 最后一步仍成立，代价是 $O_\eta(L^{-1}\log(2L)\Delta^{-1-8/\pi-\eta}\log(2/\Delta))$，另加整行估计的 $O(L^{-1+o(1)})$。让 $\eta$ 足够小，吸收对数因子，得到 (I)。改用 $W$ 作显式主项需另付 $O(\Delta^2)$。这个证明未给端点 $\alpha=1/(1+8/\pi)$。
+
+
+### 独立复核摘要
+## 5　Dickman 表和缩窗
+
+04 的归一局部未命中因子为 $C_p=1+(X_p-1+1_{p\nmid N}(Y_p-1))/p$，命中因子为 $C_p-X_p$ 或 $C_p-Y_p$。由三角不等式均满足所给命中界。Selberg 权反演中 $y_r=\mu(r)b_r/G$ 给 $l_1=1$，$|l_j|q_j\le\sum_{j\mid r}|y_r|\le1$。截断 $R=N^{.02}$ 的误差 $O(R^6)$ 相对指定一枚小素数后的进程长度 $N^{.3999}$ 仍充分小。大命中数为 $k$ 时，取 $\lfloor k/4\rfloor$ 枚的均匀子集，至少六分之一满足乘积截点。二项式熵加 $(\log2)/4$ 大于 $\log2$，足够上界 $2^k$。由此 04 (21) 的一致多项式控制可用于固定光滑测试的 Fourier 反演。
+
+对数 Laplace 变换微分给 $D_\lambda*K=(e^{-\gamma}/\lambda)\,dt$ 于非负半轴，常数可由 $\Gamma&#x27;(1)$ 定出。$2\lambda&gt;1+\epsilon$ 使高低两片分离，低片末端小于 $1/2$，两低片格点之积小于 $N^{1-c}$。一低一完整用整行估计，低低用直接快降。因为 $F_{0,i}(0)=\lambda e^\gamma m_i$，主项只能是 $m_1+m_2-m_1m_2$。固定非负窗一般小于 1。见另证的两个 Euler 积。06 的多仿射顶点、条件上筛、$8/\pi$ 指数与加强后的反演参见缩窗加强。</p>
+<h2>Limitations</h2><p class="plain">方块与同一未知 R_N 等价，未得积和单侧估计。固定距指数 1 的窗口必须使用 m_g+m_h−m_gm_h 而非 1。缩窗指数端点未证。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Dickman convolution · Goldbach · Möbius preimage · dual square · smooth window</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-dual-axis-short-row-unconditional/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-dual-axis-short-row-unconditional/ ↗</a><a href="https://wiki.math.ntnu.no/_media/ma3001/2025h/analyticnumbertheory/bombieri--vinogradov.pdf" class="">https://wiki.math.ntnu.no/_media/ma3001/2025h/analyticnumbertheory/bombieri--vinogradov.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1a0ef3ad85e53c97817380a4de5a89e2d2da48543cd85e482f5ba1c8e055af8d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

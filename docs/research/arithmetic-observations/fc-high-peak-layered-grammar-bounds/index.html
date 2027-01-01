@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layered grammar lower bounds for genuine integer peaks · Esythium</title>
+<meta name="description" content="Current 对真实无重复轨段或指定真实上升，文法每二幂长度档至多 d 种长度与奇重标记时，允许幂规则有 g≫L·2^{c_d√U}，纯二元拼接有 g≫L·2^{c_d U/lg U}。平衡纯拼接的相应长度带满足标记限制时 g≫L(lg L)^{1/(d+1)}。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/fc-high-peak-layered-grammar-bounds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Layered grammar lower bounds for genuine integer peaks</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对真实无重复轨段或指定真实上升，文法每二幂长度档至多 d 种长度与奇重标记时，允许幂规则有 g≫L·2^{c_d√U}，纯二元拼接有 g≫L·2^{c_d U/lg U}。平衡纯拼接的相应长度带满足标记限制时 g≫L(lg L)^{1/(d+1)}。</p>
+<h2>Assumptions</h2><p class="plain">正整数快捷递推，真实轨段或上升按正文条件，L=lg N、U=lg lg L，入口多项式有界；前两种输出总长≤N^C，末种要求平衡比例 κ。使用复制位移引理及定量子空间定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 真整数高峰对各长度档内文法的限制
+
+## 1　结论与范围
+
+用快捷映射 $2x_{i+1}=3^{w_i}x_i+w_i,\ w_i=x_i\bmod 2$。$\lg=\log_2$，$\alpha=\lg3$。文法为二元拼接直线文法，允许任意复用，另可允许 $Z=U^k$（$k\ge2$）只算一条规则。终端位不计。按所生成的字给每条规则标记 $(\ell,q)=(\text{长度},\text{奇重})$。同一标记可以有任意多种实际字。设每个长度档 $[2^i,2^{i+1})$ 内至多有 $d$ 种不同标记，$d$ 固定，取 $d\ge2$ 以含终端。每份文法可以不同，只考虑输出确实用到的规则。
+
+**定理。** 取 $N\to\infty$，$L=\lg N,\ U=\lg\lg L$。以下两种输入任取一种。
+
+1. 一段正整数真轨的 $N$ 个出发状态互异，入口 $\le N^{O(1)}$。文法输出含有这段奇偶字，允许在更长的字中间。
+2. 一次从 $x\le N^{O(1)}$ 到 $\lg x_{\rm peak}\ge\sigma N$ 的真实上升，$\sigma&gt;0$ 固定。文法输出含整段上升字，日期数可以与 $N$ 不同，无须假设内部互异。
+
+前两行要求输出总长至多 $N^C$，$C$ 为任意事先固定的正数；末行不限制输出总长。若文法有 $g$ 条规则，则对充分大的 $N$ 有
+
+|文法限制|规则数下界|
+|---|---|
+|每档标记数至多 $d$，允许任意幂|$g\gg_d L\,2^{c_d\sqrt U}$|
+|每档标记数至多 $d$，纯二元拼接，允许任意不平衡|$g\gg_d L\,2^{c_d U/\lg U}$|
+|每次二元拼接两儿子长度都至少是父长的 $\kappa&gt;0$ 倍，且每个带 $[\kappa h,h]$ 内至多有 $d$ 种标记，纯拼接|$g\gg_{\kappa,d} L(\lg L)^{1/(d+1)}$|
+
+这里 $c_d&gt;0$ 及前两行隐常数还允许依赖 $C$。末行只看相应长度带。若仅有二幂档条件，可在末行把 $d$ 换成 $d(2+\lceil\lg(1/\kappa)\rceil)$。例如同步二等分，若每层至多两个奇重，可直接用指数 $1/3$，见 §6。常数无意服务于小参数估算。证明使用复制位移引理中的经典定量子空间定理。
+
+对正整数真圈，若字长 $A$、奇重 $K$、谷 $m_*$、峰 $P$ 满足 $m_*\le C K^2,\ P\ge2^{\sigma K}$，则取 $N=K$ 即得三行界。任意切口下把输出串接两份，只新添一个标记，一次完整上升就在其中。这条新规则在最高长度档且长为原输出的两倍，故二幂档内上界可保持；平衡长度带的边界可直接只对下文所取 $h\ll K$ 应用。即使输出是重字也不必另计重复数。入口为固定正整数的逃逸前缀则适用第一种输入。
+
+旧稿 §8.2在没有长度档限制的文法上已给 $g\gg LU$。三行的新因子都比 $U$ 增长得快，代价是实际文法须满足表中条件。即使一条轨道可由极短程序递推，也不能据此越过这项条件。不要求假设 $m_*(A-\alpha K)\gg K$、正熵、低值日正密度或经验分布收敛。当低值日足够多时，原真峰稿另有远强于本稿的幂次界。
+
+## 2　从一个锚点同时看许多尺度
+
+令 $m$ 为一个稍后选择的随 $N$ 缓慢增大的二幂，始终 $m=L^{o(1)}$。固定输出中这份真轨的首个位置为锚点，令
+\[
+ n=2^j,\quad \sqrt N\le n\le \min(1,\sigma)N/2,\qquad
+ t=n/m,\quad h=t/m,\quad b_0=t/m^5.
+ \tag{1}
+\]
+第一种输入下取 $\sigma=1$。所用下标至少 $L/3$ 个。本节和 §§3–5 的不平衡情形按定理取输出总长不超过 $N^C$，隐常数省略 $C$。
+
+对每个尺度，从锚点读前 $n$ 日。第二种输入先把上升截到首次达到指定高度门槛处；若这段上升比 $n$ 短，则在峰日停止。若其中有一天达到 $\lg x\ge t$，在首次达到之前找最后一个 $\lg x&lt;t/4$ 的日子，从次日起取长 $t$ 的真窗 $W$。由 $x_{i+1}+1\le(3/2)(x_i+1)$ 与 $\lg(3/2)&lt;3/4$，有
+\[
+  X=x_{\rm start}\le2^{t/3},\qquad
+  \lg x_i\ge t/4\quad(0\le i&lt;t)
+ \tag{2}
+\]
+且窗口容纳在刚读的前缀内。第二种输入若 $n$ 日尚未达到 $t$，也可继续用下一个分支，因为首次到达给定高点前状态互异。
+
+若没有达到 $t$，这 $n$ 日全在弧内。因相同 $t$ 位奇偶字的两入口差被 $2^t$ 整除，而真入口皆小于 $2^t$，内部有 $n-t+1$ 种 $t$ 窗。称这样的尺度为低档。设一条规则的短儿子长为 $a_R$，幂规则取底字长。每个 $t$ 窗可归给解析树中含它的最小节点，它跨过一条缝。同一规则的所有出现至多给出 $\min(a_R,t)$ 种跨缝字，幂按首位到下一缝的距离计。$a_R&gt;4t$ 的各缝之间距离大于 $4t$，因为嵌套的内缝离本节点两端都足够远，不交节点及同一幂内也成立。故前缀内的大缝只给出至多 $n/4+t$ 种，得到
+\[
+ \sum_{R:a_R\le4t}\min(1,a_R/t)\ge m/2
+ \tag{3}
+\]
+（$m$ 足够大）。各 $t$ 是不同二幂，每条规则在左边的总贡献有绝对上界。若有 $\gg L$ 个低档，便已得 $g\gg Lm$。余下只研究 (2)。
+
+## 3　窗口怎样切成可合并计费的原料
+
+在解析树中标出每个节点的输出区间。相同长度的节点不会真包含彼此，因此这些区间互不相交。对 $W$ 先删掉位于锚点后最初 $b_0$ 日中的部分，另存作一块原始字，余窗称 $W&#x27;$。以下说内部切口，均指严格落在 $W&#x27;$ 内的儿子分界点。
+
+### 3.1　比整份前缀还长的节点
+
+令 $J_n$ 为长度大于 $n$ 且有内部切口的节点数。同一幂节点即使有很多内部缝也只记一次。对于长度 $\ell&gt;n$ 的固定标记，所有可能用到的节点必须与锚点之后的 $[0,\ell)$ 有正长交集，所以至多两个。一个固定二元节点的切口到锚点距离为 $z&gt;0$，若用到它，须有 $n/m^6\le z\le n$。故每个这样的节点最多被 $O(\lg m)$ 个 $n$ 计入。
+
+幂节点有一个额外情形。若其底长 $b\le n$，同一尺度中所有这类节点不可能互相嵌套，因为不能严格嵌在长度 $\le n$ 的儿子里。整个节点长超过 $n$，所以其中与真窗有交者至多两个。若 $b&gt;n$，内部切口在锚点后的 $[0,\min(\ell,b))$ 中仍至多一个，同一幂在所有 $n&lt;b$ 中仍由那一条缝计费。因此
+\[
+   \sum_n J_n=O(d L\lg m).
+ \tag{4}
+\]
+由此除至多 $L/20$ 个尺度外，均可假设 $J_n\le C_1(C) d\lg m$，$C_1(C)$ 为只依赖输出总长幂次上界 $C$ 的充分大常数。
+
+### 3.2　按 $h$ 停止展开
+
+从整份输出的根向下，遇到长度 $\le h$ 的节点便停止。只保留与 $W&#x27;$ 有交的部分。幂节点若自身长 $&gt;h$ 而底长 $\le b_0$，在此幂节点就停止，把交集视为一段短周期字。余下部分按以下方式收费。
+
+* 一份完整停下的字，长 $\ell\in [b_0,h]$，按对应规则合并，每种只收一次 $\ell$。所有这些费用之和至多
+\[
+     B_n=\sum_{R:b_0\le\ell_R\le h}\ell_R ,
+ \tag{5}
+\]
+其中 $\ell_R$ 是规则输出长。端点处不完整的普通字至多两块，按原长共收 $\le2h$。
+* 其余完整短字长 $&lt;b_0$，可逐份按字面长收。它们的父亲只能是二元节点，因为小底幂已提前停止。另有最初删下的一块至多 $b_0$。
+* 短周期段每段以底长 $b\le b_0$ 收费，§4 给出精确的有理式和公共分母。
+
+在长度 $(h,n]$ 的节点中，能与 $W&#x27;$ 有交的，按各档总计 $O(d(m+\lg m))$ 个。对每个固定长度 $\ell$ 至多 $t/\ell+2$ 个，按二幂档求和即可。长于 $n$ 的父亲若直接提供一个完整短儿子，必有内部缝，除非交集只在窗口端点处截断而不涉及缝，此时按边界另算常数。长于 $n$ 且底长 $\le b_0$ 的提前停止幂彼此不交，至多两份。每个中等底长 $b_0&lt;b\le h$ 的幂可能提供很多个儿子，但这些儿子只是一个规则。因此原料种数和短周期段数均为 $O_d(m)$，普通短字的总调用数至多 $O_d(m+m^5)$，二元纯拼接时仅 $O_d(m)$。在这些估计中，$b_0$ 长的儿子按普通块计也可。
+
+### 3.3　给同一原料的多个副本确定位置
+
+对 $W$ 从 0 起编号，$k(u)$ 为前 $u$ 位奇重，$U_u=2^u3^{-k(u)}$。对每个在 (5) 中收费的完整普通块，需要把它的 $U_u$ 表成同一表内少量单位的积。下述表只为这些普通块服务。单次使用的短字、边缘字和短周期端点直接并入各自的系数。
+
+1. 对所有长度位于 $[b_0,n]$ 的标记 $(\ell,q)$，列入 $2^\ell3^{-q}$。共 $O(d\lg m)$ 种。
+2. 每个有内部缝的超长节点，取第一条内部缝的 $U_z$ 作为一个额外单位。其余内部缝若有，必来自同一幂。缝间底字长若超过 $n$，内部缝就只有一条；若小于 $b_0$，本幂已整体按短周期处理；其余可由第一项的单位连乘前进。这里缝的位置以 $W$ 的起点为零。
+3. 从长于 $n$ 的节点下降到首个长度不超过 $n$ 的子树时，若子树起点在 $W&#x27;$ 内部，则由第 2 条已经给出；若在 $W&#x27;$ 左侧或恰好是左端点，这类首个子树互不交，至多一个，另列它相对 $W$ 起点的时钟。可以向左延伸，以相反指数表示反向的累计长度和奇重。若根本身不长于 $n$，直接列根的相对时钟即可。
+4. 此后沿子树向下到所取普通块，向右儿子走时，位移用父标记除以右儿子标记。幂中向第 $k+1$ 个儿子走则用底标记的 $k$ 次幂。路径中所用的每个节点长度都在 $[b_0,n]$。纯拼接时路径上节点长度严格递减，因此同一坐标的指数绝对值至多 2。允许幂时用粗界 $O_d(m^6\lg m)$ 即足够。
+
+故需要的单位个数 $r=O_d(\lg m)$，每一坐标在同种原料各次出现之间的指数跨度，纯拼接可取常数，允许幂时可取 $m^{O(1)}$。超长节点的缝位单位与普通标记单位分列，即使数值相同也不合并。若某个入口或出发切口在 $W$ 外面，其相对时钟只用输出字的长度和奇重；没有向外延伸真轨的要求。
+
+## 4　从真窗提取位移引理的行
+
+对每一段字 $V$，记 $2^\ell x_{\rm out}=3^q x_{\rm in}+F_V$。直接展开或用 $x&#x27;+1\le(3/2)(x+1)$ 得 $0\le F_V\le 3^\ell$。整窗长 $t$，所以
+\[
+ Y=2^t3^{-k(t)}x_t
+  =X+\sum_{[u,v)} U_u\,3^{-|V|_1}F_V,\qquad \nu_2(Y)\ge t.
+ \tag{6}
+\]
+这里真值 $x_i$ 从 $W$ 起计。因 (2)，各非负修正项相加后至多
+\[
+ X\left(\prod_{i:w_i=1}(1+1/(3x_i))-1\right)
+ \le X 2^{-t/8}.
+\]
+普通块可取 $C=3^{-|V|_1}F_V$，省略零项。§3.3 表中的各次位移按坐标减去最小值，提出去的共同单位乘入 $C$。单次出现的项也可全把单位乘入 $C$。这些操作保持 $h_S$ 不变，每份原料的 $h_S^+$ 至多为 $\alpha\ell$。
+
+对短周期段 $[u,v)$，从实际首位按底长 $b$ 取循环移位的模板 $Z$，周期固定点为 $\xi=F_Z/(2^b-3^{|Z|_1})$，末端相位的固定点为 $\xi&#x27;$。逐步按指定仿射分支作用把 $\xi$ 送到 $\xi&#x27;$，故 (6) 对应项恰为
+\[
+                    U_v\xi&#x27;-U_u\xi.
+\]
+两端都可能有符号，分别作一次性原料，零项略去。每端固定点的分子绝对值及分母均不超过 $3^b$。用 $U_i x_i\le 2X,\ x_i\ge 2^{t/4-1}$（含右端），每项绝对值至多 $X2^{-t/8}$。此外 $h_S^+\le\alpha b$，所有这些分母的乘积可以作为共同的 $D_0$。由 §3.2 的计数，$\lg D_0=O_d(m b_0)$，故 $(2s+1)\lg D_0=O_d(m^2 b_0)=o(t)$，其中 $s=O_d(m)$ 是全体非零原料数。
+
+所以若 $B_n\le t/2048$，则 (1)–(2) 的费用条件都满足复制位移引理，因为
+\[
+    \sum_i h_S(C_i)^+\le
+    \alpha(B_n+2h+O_d(m b_0))\le t/256 .
+\]
+所用单位及系数的局部对数绝对值只涉及 $O(n)$ 位的长度、奇重、各块分子分母，以及每个生成元的指数。这里 $O(n)$ 指对数大小的上界。可补值为 1 的单位使 $r\ge\lceil\lg m\rceil$，于是引理中 $M$ 远大于 $m$；允许幂时把 $B$ 也取到上文的多项式界。故引理规定的 $Mt,M^3t$ 两个大小界成立。若根本没有非零项，则 $Y=X$ 与 (2)、(6) 矛盾。引理的 $n$ 对应此处的 $t$。
+
+## 5　回到规则数
+
+代入位移引理 (3)，纯拼接时，$r=O_d(\lg m)$，$B=O(1)$，$D_*\le(CrB)^r$。所以在所有可能的轨道、文法、切割和位移表上，具有上述小费用表示的 $\lg t$ 数合计至多
+\[
+                 2^{\,2^{O_d((\lg m)\lg\lg m)}} .
+\]
+允许幂时 $B=m^{O(1)}$，上界改成 $2^{\,2^{O_d((\lg m)^2)}}$。参数取至多相应上限的整数，逐个相加不会改变这些界。二者分别取 $\lg m=\lfloor c_d U/\lg U\rfloor$、$\lfloor c_d\sqrt U\rfloor$，$c_d$ 充分小，两类例外数均为 $o(L)$。例外按 $\lg t$ 计与按 $j$ 计等价，因为同一 $N$ 下 $m$ 不变。
+
+若 (3) 没有在正比例尺度上成立，则 (4) 扣除少数尺度后，仍有 $\gg L$ 个 $n$ 必须满足 $B_n&gt;t/2048$。把它除以 $h=t/m$ 后相加。单条长度 $\ell_R$ 的规则在全部 $h\ge\ell_R$ 上的 $\ell_R/h$ 之和至多 2，由 (5) 得 $g\gg Lm$。
+
+此处 (4) 用的是输出长度的对数为 $O(L)$。若改成任意长输出，只保证某个子段为真轨，超长祖先的缝数没有这个估计。下面的平衡版本可去掉总长条件。
+
+## 6　平衡文法及固定前沿
+
+平衡条件下从根向下，在长度首次不超过 $h$ 时停下。每一份完整块都在 $[\kappa h,h]$ 内，左右最多两个截短块。根若不超过 $h$ 不能包含所选真窗。因而两端花费至多 $2h$，全窗共 $O_\kappa(m)$ 份，按每个规则计一次的总长度不超过
+\[
+       B&#x27;_n=\sum_{R: \kappa h\le\ell_R\le h}\ell_R .
+\]
+只在完整块之间传递位移。第一份完整块的位置单位可乘入每个系数，余下从前缀的各标记计数得到。于是 $r=d$，$B=O_\kappa(m)$，$s,t_{\rm terms}=O_\kappa(m)$。允许用 $1$ 补生成元；若 $B$ 原来很小，可在引理中取 $B=\lceil 4m/\kappa\rceil$。大小条件由此直接成立。无需计超长节点及短周期分母。
+
+只要 $B&#x27;_n\le t/2048$，位移引理的例外数至多 $2^{O_{d,\kappa}(m^{d+1})}$。取 $m$ 为不超过 $c_{d,\kappa}(\lg L)^{1/(d+1)}$ 的最大二幂，常数充分小，仍为 $o(L)$。低档及跨尺度求和同前。这里其实只需对所用各个 $h$ 在其实际停止前沿中数标记，若每个节点等分，前沿长度全为 $h$，不必把长度 $h/2$ 的标记加进来。
+
+这还给出无需先寻找文法的局部结论。把 (2) 的高窗等分成 $m$ 个长 $h$ 的字。如果最多出现 $d$ 种奇重，则除 $2^{O_d(m^{d+1})}$ 个 $\lg t$ 档外，至少有 $m/2048$ 种不同块。这里 $d$ 可以等于 1。对整个高窗，若允许在窗口两侧各丢 $h$ 位，则对剩余等长完整块，同样的下界对任意选择的偏移同时成立，初始 $m$ 取充分大。因为引理统计的是有任一小费用见证的尺度，位置可以事后选择。
+
+## 7　对照和界限
+
+对一份平衡文法，若在各个二等分层只能使用 $O(1)$ 种奇重，且总能用 $o((\lg L)^{1/(d+1)})$ 种实际块生成该层，逐层相加就和末行矛盾。例如取两个长度同为 $2^a$、奇重相同的种子，此后每层只许拼两枚上一层字，下一层任意保留 $k_i$ 个新字。长度 $2^{a+i}$ 层的全部块仍同重。若种子按字面编码，总规则数至多 $O(2^a)+\sum_i k_i$，可应用的层 $h$ 若全在种子层之上，就只在这些层用 $d=1$ 的估计。当种子长度已经超过所计层时，这条推断不适用。这个上界取决于确实提供了这样的表。它不能由“给出初值就能生成全轨”推出。
+
+高峰的外形本身不能推出这种表。例如长 $q=2^a$ 的任意前段 $V$ 后接 $1^{4q}0^{4q}$，按自由字对数增量 $\alpha w_i-1$ 看，必有线性高度上升。$V$ 可选成奇重固定为 $q/2$ 且需 $\gg q/\lg q$ 条规则的字。因为只生成长 $q$ 输出的有用文法每个幂指数至多 $q$，$g$ 条的描述数不超过 $2^{O(g\lg q)}$，而中间层二项系数至少 $2^q/(q+1)$。从一份长 $9q$ 输出的文法截取前 $q$ 位只需另加 $O(g)$ 条规则，沿一条截断路径逐层保留完整左边及至多一份残片即可。反过来 $V=(10)^{q/2}$ 也有相同高度增量及奇重，全部字只需常数条幂规则。这个对照没有要求低整数入口、真周期或实际回到原点。
+
+结论属于内部普通证明。它没有给出任意真峰的反向文法上界，没有证明所有真峰均可按固定数目的标记分层，也没有排除一般大圈或逃逸。要靠这里的冲突继续，须从新的轨道条件构造低成本的实际分层表，或让可合并的复制位移在无需文法前提下仍落在小型的单位表内。另有有限检查。</p>
+<h2>Limitations</h2><p class="plain">约束的是指定层标记结构的文法，并非一般文法。未排除大整数闭圈或逃逸。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entry-exceptional-scales-and-binary-grammar-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-low-entry-exceptional-scales-and-binary-grammar-bounds/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-true-peak-word-complexity-and-shared-exponent-cost/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-true-peak-word-complexity-and-shared-exponent-cost/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fc-copy-displacement-exceptional-scales/" class="">https://esythium.github.io/math/research/arithmetic-observations/fc-copy-displacement-exceptional-scales/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>54142e6743fd588de5a1e961314087a635f33715fea53570f6a25a1e9e819f5a</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

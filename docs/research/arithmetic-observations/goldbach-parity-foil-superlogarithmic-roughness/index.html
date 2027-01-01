@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parity foil with all short-divisor statistics and superlogarithmic roughness at the other end · Esythium</title>
+<meta name="description" content="Current 任取固定中央区间、偶数 N→∞，L=log N,u=log L，先选 z 使 u=o(log z)、log z=o(Llog u/u)。存在同一张二值表 a_y，入选均 (y,N)=1、Ω(y) 偶、P^−(N−y)&gt;z。对任意固定 δ,H,J&gt;0，所有 d≤N^{1−δ} 与 N 互素、m≤L^H、所有模 m 单位类…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-parity-foil-superlogarithmic-roughness/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · obstruction</div>
+<h1>Parity foil with all short-divisor statistics and superlogarithmic roughness at the other end</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">任取固定中央区间、偶数 N→∞，L=log N,u=log L，先选 z 使 u=o(log z)、log z=o(Llog u/u)。存在同一张二值表 a_y，入选均 (y,N)=1、Ω(y) 偶、P^−(N−y)&gt;z。对任意固定 δ,H,J&gt;0，所有 d≤N^{1−δ} 与 N 互素、m≤L^H、所有模 m 单位类及全部子区间的联合整除读数，按主项 1_{(d,m)|N−a}/φ(lcm(d,m))·∫dt/log(N−t) 的总绝对误差≪N L^{−J}。对任意固定粗糙阈值 c 与因子数 j，入选层计数/U=(1+(−1)^j)R_j(c)+o(1)。因此真奇因子层可全空，同时第一端粗糙度可达 N^{1/loglog N} 甚至 N^{sqrt(logloglog N)/loglog N}；各复合层逐中心充分门槛并未由这些统计单独强制。</p>
+<h2>Assumptions</h2><p class="plain">允许改变第一端表，不要求实际素数支撑；每个 N 单独构造。证明采用 Liouville 小模扭转和短模平均、乘法大筛、Bombieri–Vinogradov 及分组 Bonferroni 截断。</p>
+<h2>Basis and argument</h2><p class="plain"># 保持所有较小整除读数的反测
+
+本节检验 合数端判据 还能靠哪些信息推进。用经典奇偶障碍构造，对应这里的局部密度和数值门槛。对照表更改了真素数端。反测不保持变系数双素数供给、真素数支撑或其全部等差数列统计。
+
+## 1　全中心对照
+
+沿用 $1/3&lt;A&lt;B&lt;2/3$，$L=\log N$，$\mathfrak S=\mathfrak S(N,1)$，$U=(B-A)\mathfrak S N/L^2$。令 $\lambda(y)=(-1)^{\Omega(y)}$，取
+$$
+ b_N(y)=\prod_{p\mid y,\ p\nmid N}\frac{p-1}{p-2},\qquad
+ a_y=\frac{\mathfrak S}L 1_{(y,N)=1} b_N(y)(1+\lambda(y)).
+$$
+对每个足够大的偶数有 $0\le a_y\le1$ 在 $1\le y\le N$ 成立。确实 $\mathfrak S\ll\log\log N$，$b_N(y)\ll\log\log N$，两者对各素数的因子均可与 $(1-1/p)^{-1}$ 比较，剩余为收敛乘积。
+
+对任意固定 $\delta&gt;0,J&gt;0$ 都有
+$$
+ \sum_{\substack{d\le N^{1-\delta}\\(d,N)=1}}
+ \left|\sum_{AN&lt;y&lt;BN,\ d\mid y}a_y-
+       \frac{(B-A)N}{L\varphi(d)}\right|\ll_{\delta,J} N L^{-J}.
+ \tag{17}
+$$
+若 $(d,N)&gt;1$，所有项均为零，主项相应置零。甚至可将 $a_y$ 全部换成 $0,1$，同时保持 (17)，且仍无一行 $y$ 是素数。这里的主项对应对 $N-y$ 的素数指示作**对数加权后除以 $L$**。对不加权素数指示要换成对数积分，见第 3 节。
+
+把第六根或第八根门槛的 $S_j$ 改为对同一批 $y$ 累加 $a_y$，去掉 $N-y$ 是真素数的条件。所有奇数层的质量都为零，且偶数层对每个固定 $j$ 有
+$$
+ S_j/U=2R_j+o(1)\quad(j\ {\rm 偶}).
+ \tag{18}
+$$
+粗糙区间内 $b_N(y)=1+o(1)$，$y$ 与 $N$ 不互素造成的损失至多 $O(\omega(N)N/Z)=o(N/L)$，有重复因子的行数也可忽略。用 第 3.1 节的乘积盒素数计数，或先固定最小的 $j-1$ 个素因子再用素数定理数最后一个，即得 (18)。后一方法的分母 $1-\sum_{i&lt;j}t_i$ 至少是所选粗糙度，求和由素数倒数和公式给出 $R_j$。
+
+因此第六根条件下
+$$
+ W_{23}/U=W_6/U=2\log5+o(1)&gt;3.21,\qquad W_8/U\ge W_{23}/U.
+$$
+第八根条件下
+$$
+ W_{234}/U=2(\log7+G_4(8))+o(1)&gt;4.48,
+$$
+见双向整数复算。全部足够大的偶数上，该表同时未达到 式 (14)、(16) 的目标。它通过了所有这里只用基本整除统计的筛法输入，层数也符合 $4R_j$ 的逐层交换筛上界。因而把 (17) 的分布水平从 $1/2$ 提到任意固定的 $1-\delta$，仍不能单凭这组约束解决目标。该论证不涉及给定第二端合数分解后，第一端真素数的独立证明。
+
+## 2　整除统计的误差证明
+
+先记录由带任意固定对数幂误差的素数定理得到
+$$
+ \sum_{n\le x}\lambda(n)\ll_H x(\log(2x))^{-H}.
+$$
+为说明依赖，用 $\Lambda$ 表示 von Mangoldt 函数，$\mathbf1(n)=1$。由 $\mu\log=-\mu*\Lambda$ 得
+$\mu\log=-\mu*(\Lambda-\mathbf1)-1_{n=1}$。若已有 $M(x)=\sum_{n\le x}\mu(n)\ll_B x/(\log(2x))^B$，取 $K=\exp(\sqrt{\log x})$。在卷积和中先数第二因子 $k\le K$，绝对上界为
+$$
+ \ll x(\log x)^{-B}\sum_{k\le K}(\Lambda(k)+1)/k
+ \ll x(\log x)^{-B+1/2}.
+$$
+$k&gt;K$ 改为先数第一因子 $d\le x/K$，每个区间 $(K,x/d]$ 上 $\Lambda-1$ 的和用素数定理上界 $O_H((x/d)(\log K)^{-H})$。取 $H&gt;2B+4$。再由分部求和
+$M(x)\log x=\sum_{n\le x}\mu(n)\log n+\int_1^x M(t)dt/t$
+将节省提高到 $B+1/2$。从 $B=0$ 归纳，并用 $\lambda(n)=\sum_{m^2\mid n}\mu(n/m^2)$ 在 $m=x^{1/4}$ 分开，得所需界。
+
+对 $(d,N)=1$，写 $y=dm$，$X=N/d$。有
+$$
+ 1_{(m,N)=1}b_N(dm)
+ =b_N(d)\sum_{u\mid m} c_u,
+ \quad
+ c_{et}=\mu(e)\mu^2(t)\prod_{p\mid t}\frac1{p-2}
+ \quad(e\mid N,\ (t,Nd)=1).
+$$
+未列出的 $u$ 的系数为零。分解 $u=et$ 在这些限制下唯一。欧拉积给
+$$
+ \sum |c_u|/u\ll\log\log N,\qquad
+ \sum |c_u|/\sqrt u\ll 2^{\omega(N)}=N^{o(1)}.
+$$
+后式在 $t$ 处用 $1+O(p^{-3/2})$。故 $u&gt;\sqrt X$ 的各个卷积和连同相应主项尾可按
+$O(X^{3/4}N^{o(1)})$ 计。$u\le\sqrt X$ 时数 $(AX/u,BX/u)$ 中整数，取整误差 $O(1)$，带 $\lambda$ 的项用完全乘性和刚证的均值，$X\ge N^\delta$ 使其具有任意对数幂节省。常数项的主系数为
+$$
+ \mathfrak S b_N(d)\sum c_u/u
+ =\mathfrak S b_N(d)\prod_{p\mid N}(1-1/p)
+     \prod_{p\nmid Nd}(1+1/[p(p-2)])=d/\varphi(d).
+$$
+于是每份误差都为 $O_{\delta,H}((N/d)L^{-H})$，取 $H&gt;J+2$ 求和即得 (17)。上述界也对固定正比例区间内任意子区间一致，允许两个端点自由选择。
+
+## 3　不加权和整数化
+
+若与实际未加权素数指示比较，可将 $a_y$ 乘 $L/\log(N-y)$，仍在 $[0,1]$ 内。上节的子区间一致界及分部求和将 (17) 的主项换成
+$$
+ \frac{1}{\varphi(d)}\int_{AN}^{BN}\frac{dt}{\log(N-t)} .
+$$
+该乘子在中央窗一致为 $1+O(1/L)$，故 (18) 不变。
+
+在选定版本下，各位置独立以相应概率取 1，概率零的位置保持零。每个 $d\le N$ 及每个子区间的取样误差至多 $C\sqrt{(N/d)\log N}$，可以同时实现。由 Hoeffding 界对不超过 $N^3$ 个子区间和模数并合即可，$C$ 取足够大的固定值。两个粗糙度、有限多个层的总量也同时满足 $O(\sqrt{N\log N})$ 误差。于是对任意固定 $\delta&gt;0$，
+$$
+ \sum_{d\le N^{1-\delta}} C\sqrt{(N/d)\log N}
+   \ll N^{1-\delta/2}\sqrt{\log N},
+$$
+不影响 (17) 的精度。这同一份整数表不依赖于 $\delta$ 和 $J$。整数化保留了粗筛输入和无反射素数，未保证 $N-y$ 是素数。
+
+## 4　强制第一端也通过增长的小素数检验
+
+可以在旧对照上另加一项约束。令 $z=\lfloor\log\log N\rfloor$，$Q=\operatorname{lcm}(1,\dots,z)$，故由 $\log Q=\sum_{n\le z}\Lambda(n)$ 有 $Q\le L^2$ 对充分大 $N$ 成立。以下另用 B5 第 12 稿在主弧所用的任意对数幂精度的素数小模等差数列分布。
+
+**加强。** 有一张零一表，所有入选的 $N-y$ 都没有 $\le z$ 的素因子，在第 3 节未加权版本下，每个固定 $\delta,J&gt;0$ 同时有
+$$
+ \sum_{\substack{d\le N^{1-\delta}\\(d,N)=1}}
+ \sum_{a\in (\mathbb Z/Q)^\times}
+ \max_{I\subset(AN,BN)}
+ \left|\sum_{\substack{y\in I,\ d\mid y\\ N-y\equiv a\bmod Q}} a_y
+  - \frac{1_{(d,Q)\mid N-a}}{\varphi([d,Q])}
+     \int_I\frac{dt}{\log(N-t)}\right|
+ \ll_{\delta,J} N L^{-J}.
+ \tag{19}
+$$
+这里 $I$ 遍历实子区间，$[d,Q]$ 表最小公倍数。于是原 (17) 的未加权版本和每个模数 $m\le z$ 的对应分格统计均能同时保留。对照仍满足 (18)，所有奇数层仍为空。
+
+**新权。** 令
+$$
+ b&#x27;_N(y)=1_{(N-y,Q)=1}
+   \prod_{\substack{p\nmid N\\ p\le z\ \text{或}\ p\mid y}}
+                   \frac{p-1}{p-2}.
+$$
+把第 1 节中的 $b_N$ 换成 $b&#x27;_N$。暂不乘 $L/\log(N-y)$。该乘积至多为对 $yQ$ 的原乘积，故仍满足单点帽。对 $(d,N)=1$ 写 $y=dm$。固定 $a$ 时，若 $h=(d,Q)$ 不整除 $N-a$ 则无行，否则 $m$ 限于模 $Q/h$ 的一个余类，允许是非单位类。对 $p\mid N,p\le z$ 已自动有 $p\nmid y$。展开第 2 节的 $c_{et}$ 时只保留 $e,t$ 的素因子全大于 $z$ 的项。因 $u=et$ 与 $Q$ 互素，令 $m=uv$ 后 $v$ 仍限于模 $Q/h$ 的一个余类。普通计数的主因子为
+$$
+ \frac{\mathfrak S}{dQ/h}
+ \prod_{\substack{p\nmid N\\ p\le z\ \text{或}\ p\mid d}}
+    \frac{p-1}{p-2}
+ \prod_{\substack{p\mid N\\p&gt;z}}(1-1/p)
+ \prod_{\substack{p\nmid Nd\\p&gt;z}}(1+1/[p(p-2)])
+ =\frac{1}{\varphi([d,Q])}.
+$$
+确实每个 $p\mid Qd$ 的净局部因子为 $p/(p-1)$，其余为 1。权中有 $1/L$，故这一步给出 $|I|/(L\varphi([d,Q]))$。
+
+**带余类的奇偶均值。** 第 2 节中的长和只需在自变量尺度 $x\ge N^{\delta/3}$ 和模数 $q\le L^2$ 使用任意对数幂节省。先对一枚模 $q$ 的角色 $\chi$ 作完全乘性扭转。在原归纳式里将 $\mu$ 换成 $\mu\chi$，将 $\Lambda-\mathbf1$ 换成 $\Lambda\chi-1_{\chi\ {\rm 主}}\mathbf1$。非主时没有额外项，主时另有 $-(\mu\chi)*\mathbf1$，其绝对值为只含 $q$ 的素因子的整数指示，至 $x$ 的总数至多
+$$
+ \sqrt x\prod_{p\mid q}(1-p^{-1/2})^{-1}\ll \sqrt x\,q^2 .
+$$
+对 $k&gt;K=\exp(\sqrt{\log x})$，$q$ 至多是 $\log K$ 的固定幂，素数小模分布仍可任取对数幂精度，付 $\varphi(q)$ 的因子也能吸收。归纳严格按如下量词使用。假定对任意固定 $C$ 在 $q\le(\log x)^C$ 有指数 $B$ 的估计，证明 $B+1/2$ 时小 $k$ 段与分部求和使用 $C+1$ 的旧估计，分部求和在 $\sqrt x$ 以下用平凡界；大 $k$ 段取更高的固定模数幂。于是 $\mu\chi$ 与 $\lambda\chi$ 的和均有任意对数幂节省，后一项的平方分解把系数换成 $\chi(m^2)$。单位余类按角色正交，非单位余类先除去与模数的公因数，再用 $\lambda$ 的完全乘性与缩短后的单位余类界。短端点低于 $\sqrt x$ 时直接估计即可。
+
+由此第 2 节的长短分拆适用于当前余类，误差可多付 $Q$ 的任意固定幂。按第 3 节作分部求和及整数化，概率并合多出至多 $Q$ 个类，(19) 随之成立。
+
+**粗糙层没有因此改变。** 在 $P^-(y)&gt;Z$ 的行中所有素因子均为模 $Q$ 的单位。固定前 $j-1$ 个因子后，最后一枚素数的允许单位类比例恰为
+$$
+ \prod_{\substack{p\le z\\ p\nmid N}}(p-2)/(p-1).
+$$
+每个 $p\nmid N$ 只在单位群中禁掉一个模 $p$ 的类。此比例抵消 $b&#x27;_N$ 中新增的全部小素数因子。小模素数定理可在最后一枚素数上直接使用，因为其尺度至少 $N^{1/8}$，允许的端点误差对给定前缀积 $d$ 至多为 $O_H((N/d)L^{-H})$，对所有前缀求和只损一个对数及固定的模数幂。大素因子的 $b&#x27;_N$ 因子一致为 $1+o(1)$。于是 (18) 的常数保持。该对照同时满足第一端粗糙性和联合余类读数，仍然没有要求第一端是素数。
+
+
+### 超对数粗筛反例及分组容斥强化
+# 两端同时受筛时的奇偶对照
+
+以下加强原对照 §4。只沿用该稿证明的对数幂小模 Liouville 和估计、B5 第 10 稿所用的乘法大筛与素数 Bombieri–Vinogradov 定理。后者用对截止位置取最大的标准形式。实际需要的模数只有底数的 $o(1)$ 次幂。以下为项目内部普通推导，更大 $z$ 见分组加强。
+
+## 同一张表
+
+固定 $1/3&lt;A&lt;B&lt;2/3$，偶数 $N\to\infty$，$L=\log N$，$u=\log L$。选定任意 $z=z(N)$ 满足
+$$
+ u=o(\log z),\qquad \log z=o(L/u).
+$$
+例如 $z=N^{1/(u\log u)}$。可在 $AN&lt;y&lt;BN$ 选一张零一表 $a_y$，所有入选位置均有
+$$
+ (y,N)=1,\quad \Omega(y)\equiv0\pmod2,\quad P^-(N-y)&gt;z .
+$$
+对任意固定 $0&lt;\delta&lt;1$、$H,J&gt;0$，这一张表同时满足
+$$
+\sum_{\substack{d\le N^{1-\delta}\\(d,N)=1}}
+\sum_{m\le L^H}\sum_{a\in(\mathbb Z/m)^\times}
+\sup_{I\subset (AN,BN)}
+\left|\sum_{\substack{y\in I,\ d\mid y\\ N-y\equiv a\bmod m}} a_y
+ -\frac{1_{(d,m)\mid N-a}}{\varphi([d,m])}
+\int_I \frac{dt}{\log(N-t)}\right|\ll_{\delta,H,J} N L^{-J}.
+\tag{A}
+$$
+$I$ 为实子区间。任意固定 $0&lt;c&lt;1$、整数 $j\ge1$，在入选行内再要求 $P^-(y)&gt;N^c$、$\Omega(y)=j$，人数除以
+$U=(B-A)\mathfrak S(N,1)N/L^2$ 后为
+$$
+ (1+(-1)^j)R_j(c)+o(1).
+ \tag{B}
+$$
+积分 $R_j(c)$ 如相位稿 §2，空截面取零。特别可同时用 $c=1/5,1/6,1/8,8/69$。$z$ 的选取在制定这张表之前完成。这里只对每个 $N$ 分别构造，未要求各中心的第一端能拼成同一个集合。
+
+## 1　Liouville 和的短模数平均
+
+写 $\lambda(n)=(-1)^{\Omega(n)}$。若 $R=X^{o(1)}\ge1$，任意固定 $C&gt;0$ 有
+$$
+ \sum_{q\le R}\max_{a\bmod q}\max_{t\le X}
+ \left|\sum_{\substack{n\le t\\ n\equiv a\bmod q}}\lambda(n)\right|
+ \ll_C X(\log X)^{-C}.
+\tag{C}
+$$
+先考虑单位类。展开为模 $q$ 的角色和，带 $1/\varphi(q)$。本原导子 $r\le (\log X)^D$ 时，利用原对照 §4的小模扭转估计。为清除 $q$ 额外素因子，对本原角色 $\chi$ 用
+$$
+\sum_{n\le t,\ (n,q)=1}\lambda(n)\chi(n)
+=\sum_{v\mid q}\mu(v)\lambda(v)\chi(v)
+       \sum_{n\le t/v}\lambda(n)\chi(n).
+$$
+长度低于 $\sqrt X$ 直接估计，较长者有任意对数幂节省。因 $\sum_{v\mid q}1/v\ll\log X$，每相同 $r$ 的 $q=rh$ 之和用 $\varphi(rh)\ge\varphi(r)\varphi(h)$ 和 $\sum_{h\le R}1/\varphi(h)\ll\log X$，只损固定对数幂。
+
+大导子用 Dirichlet 卷积。$\lambda*\mu^2$ 是卷积单位，由每个素幂上计算即得。取 $V=X^{1/8}$，分 $\lambda=\lambda_0+\lambda_1$ 于 $n\le V$ 及 $n&gt;V$。恒等地
+$$
+ \lambda=2\lambda_0-\lambda_0*\lambda_0*\mu^2+
+ \lambda_1*(\lambda_1*\mu^2).
+$$
+非主角色 $\psi\bmod q$ 满足
+$|\sum_{n\le Y}\mu^2(n)\psi(n)|\ll\sqrt{Yq}$，由展开平方约数及 $\sum_{v\le\sqrt Y}\min(Y/v^2,q)$ 得。因而前两项各角色至多 $O(V+V\sqrt{Xq})$，总付 $X^{5/8+o(1)}$。
+
+末项取二倍区间 $m\asymp P,n\asymp Q$，系数绝对值至多 $1,\tau(n)$，$P,Q\gg V$，非空时 $PQ\ll X$。对 $q=rh$ 固定 $h$，把与 $h$ 互素条件放入系数。截断 $mn\le t$ 可统一付 $O(\log X)$ 分离变量，具体如下。取 $K=\lceil16X\rceil$，$t_0=\lfloor t\rfloor+1/2$，比较
+$\lfloor K\log m\rfloor+\lfloor K\log n\rfloor$ 与 $\lfloor K\log t_0\rfloor$。对 $X$ 大，半整数间隔保证两种比较等价。在长度超过 $8K\log(2X)$ 的整数循环群上展开这项区间指示，系数逐个绝对值上界为 $1$ 或 $1/(2\|\nu/M\|M)$，$M$ 为群长，非零频率记 $\nu$。取 $M=\lceil9K\log(2X)\rceil$ 即可。系数上界不随 $t$ 改变，每频率分成两枚定模相位，故可在逐角色取最大之后应用下述估计。
+
+对 $T&lt;r\le2T$，乘法大筛和 Cauchy 给每频率、每盒的上界
+$$
+ \ll \frac{(\log X)^2}{T\varphi(h)}
+ \sqrt{(P+T^2)P(Q+T^2)Q}
+ \ll\frac{(\log X)^2}{\varphi(h)}
+ \left(X/T+X/\sqrt V+T\sqrt X\right).
+$$
+这里 $\sum_{n\le Q}\tau(n)^2\ll Q(\log(2Q))^3$ 也可由 $\tau^2\le\tau_4$ 得到。对全部盒、频率、导子块及 $h$ 求和只再损固定对数幂，$T\ge(\log X)^D$、$T\le R$，取 $D$ 足够大。得单位类版本。
+
+一般余类先除以 $s=(a,q)$，剩下模 $q/s$ 的单位类及缩短至 $X/s$ 的求和，系数只多 $\lambda(s)$。将最大按 $s\mid q$ 的和放宽，再对 $s\le R$ 求和只多 $O(\log X)$。上述估计在 $X/s\ge X^{1-o(1)}$ 一致。这证明 (C)。
+
+## 2　无需附加乘法权的概率表
+
+令 $P(z)=\prod_{p\le z}p$，$C_z=\prod_{p\le z}(1-1/p)^{-1}$。取
+$$
+ w_y=\frac{C_z}{\log(N-y)}(1+\lambda(y))
+      1_{(N-y,P(z))=1}\,1_{(y,N)=1}.
+$$
+由 Mertens，$C_z\ll\log z=o(L)$，故最终 $0\le w_y\le1$。先去掉 $1_{(y,N)=1}$。小素数 $p\le z$ 整除 $N$ 时已自动满足 $p\nmid y$，大素数 $p\mid N$ 对固定 $d$ 的总损失至多 $O((N/d)\omega(N)/z)$，因 $(d,N)=1$。这是任意对数幂小量。
+
+固定 $d,m,a$，设 $g=(d,m)$。若 $g\nmid N-a$ 则两边均空。否则写 $y=dn$，$X=N/d\ge N^\delta$，$n$ 被限制于模 $m/g$ 的一个类。对每个 $p\le z,\ p\mid dm$ 已知 $p\nmid N-y$。其余每个 $p\le z$ 排除一类 $n\bmod p$，该类可以是零。
+
+对非负权 $1+\lambda(dn)$ 用 Bonferroni，在相邻奇偶两阶 $k=\lceil C_0 u\rceil$、$k+1$ 截断。$C_0$ 依所需误差幂选择。每项模数为 $(m/g)e$，$e$ 平方自由且与 $dm$ 互素，各项模数不同且至多 $L^Hz^{k+1}=X^{o(1)}$。普通计数误差合计 $X^{o(1)}$，含 $\lambda$ 的项由完全乘性和 (C) 共计 $\ll_E XL^{-E}$，$E$ 可任意预定。主项省略的尾至多
+$$
+ X\sum_{i\ge k}\frac{(\sum_{p\le z}1/p)^i}{i!}
+ \ll_E XL^{-E}
+$$
+因 $\sum_{p\le z}1/p\le u+O(1)$，取 $C_0$ 足够大。用分部求和放回 $C_z/\log(N-y)$。主项系数恰为
+$$
+ \frac{C_z}{d(m/g)}
+  \prod_{p\le z,\ p\nmid dm}(1-1/p)
+ =\frac1{\varphi([d,m])}(1+O(\omega(dm)/z)).
+$$
+误差指对固定 $d,m,a$ 的绝对误差 $O_E((N/d)L^{-E})$，对所有子区间一致。取 $E&gt;J+2H+3$，即给概率版本 (A)。
+
+## 3　粗糙层与整数化
+
+取 $P^-(y)&gt;N^c$。有重复因子的行 $O(N^{1-c})$，与 $N$ 不互素的损失 $O(\omega(N)N^{1-c})$，这两项可忽略。依次固定最小的 $j-1$ 个素因子，积记 $d$，余下一枚素数 $q$ 的上界 $N/d$ 至少 $N^c$，下界至少 $N^c$。$j=1$ 时权本身为零。对其余层，$p\le z$ 若整除 $N$ 则筛条件自动满足，若不整除 $N$ 则从 $q$ 去掉一个单位类。照第 2 节截断，素数 BV 对 $e\le z^{k+1}=(N/d)^{o(1)}$ 的总误差是任意对数幂小量，尾中以 $1/(p-1)$ 替代 $1/p$ 仍有同一估计。对所有前缀求和只多 $O(L)$。故原来乘积素数的总体积主项多得筛因子，合入 $C_z$ 为
+$$
+ C_z\prod_{p\le z,\ p\nmid N}(1-1/(p-1))
+   =(1+o(1))\mathfrak S(N,1)
+$$
+由 $p&gt;z$ 的收敛乘积及 $\omega(N)/z=o(1)$。乘积素数的未筛计数为 $((B-A)R_j(c)+o(1))N/L$，参见相位稿 §3.1的换元。用 $\log(N-y)\sim L$、$1+\lambda(y)=1+(-1)^j$ 得 (B)。
+
+最后独立地按 $w_y$ 取零一。对所有 $d,m\le N$、模 $m$ 的全部类、所有子区间同时要求误差 $\le C\sqrt{(N/d)\log N}$。另对按 $\Omega$ 和最小素因子阈值选出的每一层要求误差 $\le C\sqrt{N\log N}$。事件个数为 $N^{O(1)}$，Hoeffding 及并合界给出一张同时达标的表，故不依赖 $\delta,H,J,c,j$。向 (A) 添入的总误差至多 $O(N^{1-\delta/2}L^{2H+1})$。这完成构造。
+
+**边界。** 即便第一端通过上述检验，仍允许其为合数。表内全体奇层空缺，包括真反射素数层。(A) 只检验指定的整除与小模单位类，不检验第一端的实际素数支撑，也未检验变系数双素数供给。
+
+
+# 分组容斥把第一端粗糙度提升到 $N^{1/\log\log N}$
+
+在前一稿保留全部量词、同一概率权和 (A)、(B)，只把 $z$ 的范围放宽为
+$$
+ u=o(\log z),\qquad \log z=o(L\log u/u),
+ \qquad L=\log N,\quad u=\log L .
+$$
+例如可取 $z=N^{1/u}$，还允许 $z=N^{\sqrt{\log u}/u}$。结论依然属于允许改变第一端的零一表。下述分组只为控制给定粗糙度下的筛误差，不以任一固定幂为结论。
+
+**证明。** 前稿中 $C_z/\log(N-y)=o(1)$ 和大素数尾的估计继续成立。只需替换 §§2–3 的两处容斥。每处先按原稿删除自动合格的素数，把余下素数放进
+$$
+ z^{1/2^{i+1}}&lt;p\le z^{1/2^i},\qquad i=0,1,\ldots ,
+$$
+空组不计。实有组数 $b=O(u)$。任一组内 $\sum g(p)\le C_1$，其中普通计数取 $g(p)=1/p$，末素数取 $g(p)=1/(p-1)$。这是素数倒数和的 Mertens 公式及 $\sum 1/(p(p-1))&lt;\infty$ 的直接推论。末素数情形 $2\mid N$，2 已删除。
+
+取偶数 $k$ 为至少 $C_2u/\log u$ 的最小偶数。给定位置，记第 $i$ 组命中的禁类数为 $h_i$。写
+$$
+ A_i=1_{h_i=0},\qquad
+ U_i=\sum_{a=0}^k(-1)^a\binom{h_i}a,\qquad
+ D_i=\binom{h_i}{k+1}.
+$$
+由相邻两阶 Bonferroni 不等式，$0\le A_i\le U_i$，$0\le U_i-A_i\le D_i$。逐因子替换给出
+$$
+ \prod_i U_i-\sum_i D_i\prod_{\ell\ne i}U_\ell
+ \le\prod_i A_i\le\prod_i U_i .
+$$
+此步对非负权逐点有效，乘以 $1+\lambda(dn)$ 或末素数指示后仍成立。
+
+展开两端，每个平方自由积 $e$ 在每组最多含 $k+1$ 枚素数，绝对系数至多 $b+1$，且
+$$
+ \log e\le(k+1)\log z\sum_{i\ge0}2^{-i}=o(L).
+$$
+前稿 (C) 的模数 $(m/(d,m))e$ 仍然不同且 $\le (N/d)^{o(1)}$，末素数的 Bombieri–Vinogradov 平均界 也仍在可用范围内。$O(u)$ 的系数损失可提升预先要求的对数幂来吸收。乘法大筛 在 (C) 的使用无需变动。
+
+主项等于将各禁类替为相互独立、概率为 $g(p)$ 的事件后求期望得到的密度，乘上原计数尺度。此独立性只用于乘法主项。由对称和，
+$$
+ \mathbb E D_i\le\frac{C_1^{k+1}}{(k+1)!}
+ \le\left(\frac{\exp(1)C_1}{k+1}\right)^{k+1}
+ =\exp(-(C_2+o(1))u).
+$$
+因 $\mathbb E U_i\le1+\mathbb E D_i$，上下两端主项密度之差至多
+$b\exp(-(C_2+o(1))u)(1+\exp(-(C_2+o(1))u))^{b-1}$。对任意预定 $E$，先取 $C_2&gt;E+3$，就是 $O(L^{-E})$。真实乘积主密度 $\prod_p(1-g(p))$ 夹在两端之间。前稿 §2 的 $C_z$ 以及 §3 的前缀求和最多再损固定对数幂。预先提高 $E$，照原稿整数化，即得结论。
+
+参数 $k$ 只用于证明给定精度，不改变抽样概率或任选的一张合格表。故这次加强对任意固定精度及固定 $0&lt;\delta&lt;1$ 仍共用同一张表。这里没有证明固定 $z=N^\eta,\ \eta&gt;0$ 时的版本。</p>
+<h2>Limitations</h2><p class="plain">这是奇偶障碍的对照表，允许 N−y 为合数，不是实际素数分布或 Goldbach 猜想的反例。保留的仅是明列整除、较小单位类、区间及分层统计，不保证变系数双素数供给或固定幂 z=N^η 的推广。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Goldbach · Liouville · grouped inclusion-exclusion · parity obstruction · roughness</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-composite-layer-sufficient-bounds/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-composite-layer-sufficient-bounds/ ↗</a><a href="https://math.colgate.edu/~integers/aa117/aa117.pdf" class="">https://math.colgate.edu/~integers/aa117/aa117.pdf ↗</a><a href="https://www.math.fsu.edu/~aluffi/archive/paper443.pdf" class="">https://www.math.fsu.edu/~aluffi/archive/paper443.pdf ↗</a><a href="https://www.renyi.hu/~gharcos/large_sieve.pdf" class="">https://www.renyi.hu/~gharcos/large_sieve.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>efec67f2160416efcb24830de9cfd47b8c646e7f37435d69b02cc22f0f12f5f7</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

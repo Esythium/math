@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact local-factor correction and discrete-harmonic corrected dual windows · Esythium</title>
+<meta name="description" content="Current 沿用双表 T，固定 λ∈(1/2,1)。置 L=log N,B=log L。用增长阶 Taylor 多项式逐格校正 H_ab，可将剩余支撑压到 N&lt;a,b&lt;N exp(CB²)，有 R_N=W+∑T(a,b)H_ab+o(1)；另以两独立离散调和卷积校正，将距离降为 D=40B²/log B 的倍数且误差 O(L^{−…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-dual-corrected-harmonic-windows/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · identity</div>
+<h1>Exact local-factor correction and discrete-harmonic corrected dual windows</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">沿用双表 T，固定 λ∈(1/2,1)。置 L=log N,B=log L。用增长阶 Taylor 多项式逐格校正 H_ab，可将剩余支撑压到 N&lt;a,b&lt;N exp(CB²)，有 R_N=W+∑T(a,b)H_ab+o(1)；另以两独立离散调和卷积校正，将距离降为 D=40B²/log B 的倍数且误差 O(L^{−1+o(1)})。校正权实值并依赖 ab,N；相对峰高差可控但不能据此逐项绝对地去掉。</p>
+<h2>Assumptions</h2><p class="plain">同一偶数的固定筛限、中央窗和 T 表；校正权由精确局部因子变量替换或离散卷积构造。普通素数定理及短端无条件平均用于主项。</p>
+<h2>Basis and argument</h2><p class="plain"># 08　精确校正后，方块边界降到双对数的平方
+
+接 04。这次不以固定频率极限代替局部因子，先作精确的变量代换，再用控制到较高阶的素数定理矩进行局部化。所得权依赖于 $ab$ 的素因子，允许带符号。与 06 及 复核稿 04 的普通乘积窗应分别陈述。
+
+## 1　结果和显式权
+
+沿用 04 定义的 $T(a,b),Q,w,W,\rho,\mathfrak S(N),D_\lambda,d_\lambda$，固定 $1/2&lt;\lambda&lt;1$。$N$ 逐偶数趋于无穷，令
+$$
+ L=\log N,\quad B=\log L,\quad x_d=\log d/L,\quad
+ K=\lfloor B\rfloor,\quad l=\lceil100B\rceil,\qquad
+ \Delta=C_0 B^2/L
+$$
+其中 $C_0$ 是足够大的绝对常数。可改取 $\Delta=B^{2+\epsilon}/L$ 以免指定常数，$\epsilon&gt;0$ 任意固定。$g_1,g_2$ 各由一份固定非负光滑概率密度在 $[-1,1]$ 缩放到 $[-\Delta/8,\Delta/8]$，再卷积 $l$ 份 $[-\Delta/(4l),\Delta/(4l)]$ 上的均匀概率，最后平移到中心 $1+\Delta/2$。两窗均光滑，支撑于 $(1,1+\Delta)$。
+
+引入形式变量 $s,t$，记 $\kappa_p=1_{p\nmid N}$。令 $P_d(s,t)$ 是下式在原点的总次数 $\le K$ Taylor 多项式，
+$$
+ M_d(s,t)=
+ \exp\!\int_0^\lambda \frac{e^{sr}+e^{tr}-2}{r}\,dr
+ \prod_{\substack{p\le z\\ p\nmid d}}
+ \frac{1-(e^{s x_p}+\kappa_p e^{t x_p})/p}{1-\nu_p/p}.
+ \tag{38}
+$$
+令 $H_{a,b}=[P_{ab}(\partial_x,\partial_y)g_1(x)g_2(y)]_{x=x_a,y=x_b}$。**无条件**有
+$$
+ \boxed{\frac{L^2}{N\mathfrak S(N)}
+    \sum_{n,N-n\ {\rm prime}}w(n/N)
+  =W+\sum_{\substack{ab\mid Q,\ (b,N)=1\\
+                     N&lt;a,b&lt;N\exp(C_0 B^2)}}T(a,b)H_{a,b}+o(1).}
+ \tag{39}
+$$
+用替代 $\Delta$ 时上限相应为 $N\exp(L\Delta)$。$H_{a,b}$ 是实数，在该方块外精确为零。方块内一致有
+$$
+ |H_{a,b}-g_1(x_a)g_2(x_b)|\ll B^{-1}\Delta^{-2}.
+ \tag{40}
+$$
+这是相对峰高的误差。没有证明可以在 (39) 里扔掉这个误差，也未证明该和大于 $-W$ 加固定正余量。
+
+## 2　精确因子
+
+写 $X=e^{iu x_p},Y=e^{iv x_p}, Z=X+\kappa_p Y$。04 §3 的局部多项式为
+$$
+ 1+\frac{Z-p(1_{p\mid n}X+\kappa_p1_{p\mid N-n}Y)}{p-\nu_p}.
+$$
+把 $X,Y$ 同时乘 $(p-\nu_p)/(p-Z)$，该多项式精确变为
+$$
+ \frac p{p-Z}(1-1_{p\mid n}X-\kappa_p1_{p\mid N-n}Y).
+$$
+因 $|Z|&lt;p$，新式有定义。逐处相乘，补上 $\rho^{-1}$，再乘 $d_\lambda(u)d_\lambda(v)$，得到
+$$
+ d_\lambda(u)d_\lambda(v)\widehat{\mathcal R_N}(u,v)
+  =\sum_{a,b} T(a,b)e^{iux_a+ivx_b} M_{ab}(iu,iv).
+ \tag{41}
+$$
+这里 $\widehat{\mathcal R_N}$ 采用正号，$\mathcal R_N$ 是 04 §2 的不对称表。式 (38) 中漏掉的恰是 $p\mid ab$，因为换元所得每个选中处的因子抵消了总补偿因子。全实频率有 $|M_d(iu,iv)|\ll L^4$，由 $\prod_{p\le z}(1+\nu_p/p)/(1-\nu_p/p)$ 控制。
+
+以下粗界足够，
+$$
+ \sum_{a,b}|T(a,b)|\ll_w L^5,\qquad
+ \sum_{ab&gt;N^{B^2}} |T(a,b)|\ll_{w,A} L^{-A}\quad(A&gt;0).
+ \tag{42}
+$$
+把绝对值放到 $n$ 和内，每处由
+$1+h(p)(|c_p(n)|+\kappa_p|c_p(N-n)|)$ 控制。未命中时恰为 $1+\nu_ph(p)$，命中至多再乘 2。全乘积故至多 $\rho^{-1}\tau(n)\tau(N-n)$。用 Cauchy 和 $\sum_{n&lt;N}\tau(n)^2\ll NL^3$，后者也由 $\tau^2\le\tau_4$。再插入 $(ab)^{1/L}$，背景乘积至多 $\prod(1+e\nu_ph(p))\ll L^{2e}$，命中至多再乘 $2p^{1/L}$，命中处的 $p^{1/L}$ 积小于 $e^2$。在尾部有 $\exp(-B^2)$ 节省，故得 (42)。
+
+## 3　用素数定理控制增长阶数
+
+取 $U=cL/B$，$c&gt;0$ 稍后固定得足够小。设 $d\le N^{B^2},\ |u|,|v|\le U$。沿实参数 $0\le y\le1$ 取 $G(y)=\log M_d(iyu,iyv)$，原点取 0，局部对数用收敛级数。断言对 $1\le j\le K+1$，
+$$
+ \frac{|G^{(j)}(y)|}{j!}\le(C c)^j .\tag{43}
+$$
+先看对数展开中每处的 $k\ge2$ 项。各项分子含 $k$ 个指数，导数产生至多 $(kU\log p/L)^j$。由 $x^j/j!\le10^j e^{x/10}$ 与 $\sum_{p,k\ge2}\nu_p^k p^{-.9k}/k&lt;\infty$（偶数条件给 $\nu_2=1$），这部分至多 $(C U/L)^j$。
+
+$k=1$ 项若两端均全取，则同指数积分的第 $j$ 阶导数相减，除 $(i u/L)^j$ 或 $(iv/L)^j$ 外，所需为
+$$
+ \left|\sum_{p\le z}\frac{(\log p)^j}{p}e^{iyu x_p}
+      -\int_0^{\lambda L} r^{j-1}e^{iyu r/L}\,dr\right|
+   \le(Cj^2)^j .
+$$
+实际用经典素数定理 $\vartheta(e^r)=e^r+O(e^{r-b\sqrt r})$，$b&gt;0$。对差测度 $d(\vartheta(e^r)-e^r)$ 分部求和，上界由常数倍的端点项 $r^{j-1}e^{-b\sqrt r}$ 及
+$\int_0^\infty((j-1)r^{j-2}+2r^{j-1})e^{-b\sqrt r}dr$ 给出，$j=1$ 时删第一项。换元 $\sqrt r$ 即得。除以 $j!$ 后保留 $(C jU/L)^j$。
+
+漏去的素数均整除 $dN$，且 $\log(dN)\le L(1+B^2)$。对 $p\le L^4$ 用 $\sum_{p\le L^4}\log p/p\ll B$，对更大的素数用 $r^{j-1}e^{-r}$ 在 $r\ge4B$ 的递减性，得到
+$$
+ \sum_{p\mid dN}\frac{(\log p)^j}{p}
+ \ll (4B)^{j-1}\{B+L(1+B^2)L^{-4}\}.
+$$
+结合 $j\le B+1$ 即得 (43)。
+
+由 $G(0)=0$，$|G(y)|\le Cc$。在任一点取截断 Taylor 系数，指数化后第 $j$ 阶系数的模至多是
+$e^{Cc}\exp(\sum_{k=1}^j (Cc x)^k)$ 的 $x^j$ 系数，代 $x=(2Cc)^{-1}$ 给 $e^{Cc+1}(2Cc)^j$ 上界。取 $c$ 使 $2Cc&lt;e^{-60}$。于是实线 Taylor 余项满足
+$$
+ \sup_{|u|,|v|\le U}|M_d(iu,iv)-P_d(iu,iv)|\ll L^{-50}.
+$$
+原点各齐次项的界经缩放还给
+$$
+ |P_d(iu,iv)|\ll(1+K)\max(1,|u|/U,|v|/U)^K,\qquad
+ |P_d(iu,iv)-1|\ll (|u|+|v|)/U\quad(|u|,|v|\le U).
+ \tag{44}
+$$
+这里没有用复圆盘上素数定理误差的延拓。
+
+## 4　反演保持严格支撑
+
+窗变换取负号。所取卷积给
+$$
+ |\widehat g_i(u)|\ll_A(1+\Delta|u|)^{-A}
+                 \min(1,4l/(\Delta |u|))^l .
+$$
+令 $C_0$ 足够大使 $4l/(\Delta U)&lt; e^{-2}$。则乘 $\max(1,|u|/U)^K$ 后的 $L^1$ 范数为 $O(\Delta^{-1})$，且 $|u|&gt;U$ 部分为 $O(L^{-100})$，从 $l\ge100 B$ 直接可得。在 (41) 两边以两窗反演，先以 (42) 及 $|M_d|\ll L^4$ 删 $ab&gt;N^{B^2}$，再以上两节把 $M_d$ 换成 $P_d$，总误差
+$\ll L^5 L^{-50}\Delta^{-2}+o(1)=o(1)$。反演 $iu,iv$ 正是对窗求导。由于微分不扩大支撑，所有保留下来的 $ab$ 自动小于 $N^{B^2}$。这证得
+$$
+ (\mathcal R_N*(D_\lambda\otimes D_\lambda))(g_1\otimes g_2)
+    =\sum_{a,b}T(a,b)H_{a,b}+o(1).
+ \tag{45}
+$$
+(44) 最后一界与窗变换一阶绝对矩给 (40)，因为 $(\Delta U)^{-1}=O(B^{-1})$。
+
+## 5　不对称表的整数侧与可控三项
+
+为免把固定窗的换表结论误用到变动窗，直接保留重合类只给第一端的约定。对每个 $g_i$ 定义
+$$
+ J_i(r)=\int_{t\ge r+\lambda}g_i(t)\log((t-r)/\lambda)\,dt,
+ \qquad m_i=-J_i&#x27;(0)=\int g_i(t)\,dt/t .
+$$
+由 04 (23) 或 复核稿 03 §3，在 $0\le r\le1$ 有
+$\int g_i(r+y)D_\lambda(dy)=(e^{-\gamma}/\lambda)(1-J_i(r))$。所有 $J_i$ 在非负半轴支于 $[0,\beta)$，取固定 $1-\lambda&lt;\beta&lt;1/2$。由积分式 $\|J_i\|_\infty+\|J&#x27;_i\|_\infty\ll1$，且在 $[0,(1-\lambda)/2]$ 的任一固定阶导数一致有界。
+
+记 $P$ 为素数指示，$P_*(m)=1_{p\mid m,\ p\le z\Rightarrow p\mid N}$。记
+$$
+ D_1(n)=\sum_{d\mid n}\mu(d)J_1(x_d),\qquad
+ D_2(m)=\sum_{e\mid m,\ (e,N)=1}\mu(e)J_2(x_e),\qquad
+ [A,B]=\frac{L^2}{N\mathfrak S(N)}\sum_{n+m=N}w(n/N)A(n)B(m).
+$$
+在中央窗，两端均 $&gt;z$，故 (45) 左边恰是
+$e^{-2\gamma}\mathfrak S(N)/(\lambda^2 L^2\rho)$ 倍的 $[P-D_1,P_*-D_2]$。前因子趋 1。中央素数 $n$ 若整除 $N$ 则 $N/n=2$，故须单独处理 $n=N/2$。除这一个点外 $(n,N)=1$，故 $[P,P_*]=[P,P]+o(1)$，由 04 (22) 有界。下证
+$$
+ [P,D_2]=m_2 W+o(1),\quad
+ [D_1,D_2]=m_1m_2 W+o(1),\quad
+ [D_1,P_*]=m_1 W+o(1).
+ \tag{46}
+$$
+
+所需算术和如下，其中 $0\le r\le(1-\lambda)/4$，
+$$
+ \sum_{(d,N)=1}\frac{\mu(d)}{\varphi(d)}J_i(x_d+r)
+ =-\frac{\mathfrak S(N)}{L}J_i&#x27;(r)+O(L^{-2} B^{O(1)}),
+$$
+$$
+ \sum_{\substack{(d,e)=1\\ (e,N)=1}}
+     \frac{\mu(d)\mu(e)}{de}J_1(x_d)J_2(x_e)
+ =\frac{\mathfrak S(N)}{L^2}m_1m_2+O(L^{-3}B^{O(1)}).
+ \tag{47}
+$$
+沿用 复核稿 03 §4 的一元级数，二元级数则将分子换成 $1-p^{-1-s}-\kappa_p p^{-1-t}$，除 $(1-p^{-1-s})(1-p^{-1-t})$ 后在原点的乘积仍为 $\mathfrak S(N)$。剩余 Euler 系数的固定阶绝对对数矩均 $\ll B^{O(1)}$，因为以 $d^{1/B}$ 或 $(de)^{1/B}$ 加权后，$p\nmid N$ 局部尾为 $O(p^{-2+2/B})$，$p\mid N$ 为 $O(p^{-1+2/B})$，后者在 $p=L$ 处分割。对提出的 $\mu(k)/k$，分部求和恰得
+$$
+ -L^{-1}\int_0^\infty
+ \left(\sum_{k\le e^v}\frac{\mu(k)}k\right)J_i&#x27;(r+v/L)\,dv .
+$$
+括号积分为 1，各固定阶绝对矩有限，见复核稿同节。若余系数再引入位移 $x_f$，用
+$|J_i&#x27;(r+x_f+v/L)-J_i&#x27;(r)|\ll x_f+v/L$，在小位移用一致二阶导数，在其余位移用一致一阶界。各变量分别代回即证 (47)，无须控制过渡处的二阶导数。
+
+第一式 (46) 由 Bombieri–Vinogradov，Croot 定理 1 对模 $e&lt;N^\beta$ 的分部求和及 (47) 给出。第二式对 $d\mid n,e\mid m$ 用 CRT，因 $(e,N)=1$ 相容恰为 $(d,e)=1$，总取整误差 $O(N^{2\beta})$ 再乘归一化，可忽略。
+
+第三式中 $P_*(m)=1$ 时 $m=rq$，$r$ 取 $m$ 的全部支于 $p\mid N$ 的因子部分并保留重数，$q=1$ 或为 $&gt;z$ 且 $q\nmid N$ 的素数。取固定 $\xi&gt;0$ 使 $\xi&lt;(1-\lambda)/4$，$\beta&lt;(1-\xi)/2$。$r&gt;N^\xi$ 的个数至多
+$$
+ N^{1-\xi/2}\prod_{p\mid N}(1-p^{-1/2})^{-1}=N^{1-\xi/2+o(1)} .
+$$
+这里 $\omega(N)=o(L)$ 即够，$D_1(n)\ll\tau(n)=N^{o(1)}$。余下 $r\le N^\xi$ 保证 $q&gt;z$ 自动成立。由 $r$ 的选法已排除 $q\mid N$ 的素数，每个 $r$ 至多 $\omega(N)$ 个，总代价 $O(N^{\xi+o(1)})$。
+
+展开 $d\mid n$，对剩余 $q$ 写 $d=h d_0$，$h\mid{\rm rad}(r)$，$(d_0,N)=1$，则 $d\mid n$ 恰为 $q\equiv N\bar r\bmod d_0$。恢复以上删去的素数到这份展开中也仅有同样代价。对固定 $r,h$ 以 $N/r$ 施用同一 BV 定理，$d_0&lt;N^\beta$ 离平方根有固定幂距离。分部求和，除 $O_A((N/r)L^{-A})$ 外所得为
+$$
+ \frac Nr \int\frac{w(x)\,dx}{\log((1-x)N/r)}
+ \ \cdot\ \mu(h)\sum_{(d_0,N)=1}
+ \frac{\mu(d_0)}{\varphi(d_0)}J_1(x_{d_0}+x_h).
+$$
+由 (47) 内和为 $\mathfrak S(N)(m_1+O(x_h))/L+O(L^{-2}B^{O(1)})$。主项在 $r&gt;1$ 时由 $\sum_{h\mid r}\mu(h)=0$ 消去。误差可和，因为
+$\sum_{r: \,p\mid r\Rightarrow p\mid N}\tau(r)(1+\log r)/r\ll B^{O(1)}$，仍用正幂 $1/B$ 加权的 Euler 乘积。$r=1$ 给出所需 $m_1 W$。这证明 (46)。
+
+合并 (45)–(46)，得显式主项 $(m_1+m_2-m_1m_2)W=W+O(\Delta^2)$，即 (39)。此压缩保留了未知相关的全部主量，不能单由新方块的支撑窄就推出消去。
+
+
+
+
+### 离散调和卷积替代微分校正
+# 用整数调和和精确卷积，进一步收窄校正方块
+
+由 04 的双表 和 08 的局部换元 出发，将连续 Dickman 律换成两端独立的离散调和权。这样可以在很短的窗上直接用全体正整数的调和和，省去增长阶 Taylor 近似。本篇和 06 的普通乘积窗分开使用。**本篇有依赖于 $ab,N$ 的校正，未证可以去掉。**
+
+## 1　命题
+
+沿用 04 的 $T(a,b),w,W,Q,z=N^\lambda,\rho,\mathfrak S(N)$ 及 $x_d=\log d/L$。固定 $1/2&lt;\lambda&lt;1$，$N$ 遍历大偶数。取
+$$
+ L=\log N,\qquad B=\log L,\qquad
+ D=\frac{40 B^2}{\log B},\qquad \Delta=\frac DL .
+$$
+取两份固定非负 $\psi_i\in C_c^\infty((1,2))$，$\int\psi_i=1$，写
+$$
+ g_i(t)=\Delta^{-1}\psi_i((t-1)/\Delta),
+ \qquad m_i=\int g_i(t)\frac{dt}{t}.
+$$
+以下 §2 给出实权 $H_{a,b}$。无条件有
+$$
+ \boxed{\quad
+ \frac{L^2}{N\mathfrak S(N)}
+     \sum_{n,N-n\ {\rm prime}} w(n/N)
+ =W+
+ \sum_{\substack{ab\mid Q,\ (b,N)=1\\
+           N&lt;a,b&lt;N\exp(2D)}} T(a,b) H_{a,b}
+      +O(L^{-1+o(1)}).\quad}                                   \tag{1}
+$$
+误差允许依赖 $\lambda,w,\psi_1,\psi_2$。也可把 $W$ 写成 $(m_1+m_2-m_1m_2)W$。窗内有一致上界
+$$
+ |H_{a,b}|\ll\Delta^{-2},\qquad
+ |H_{a,b}-g_1(x_a)g_2(x_b)|\ll\frac{B}{D}\Delta^{-2}.
+ \tag{2}
+$$
+这是相对峰高的近似。由它逐项取绝对值还不足以将 (1) 的权换成普通乘积窗。
+
+## 2　显式离散校正
+
+用正整数对 $(j,k)$ 上的乘法卷积。局部形式变量 $X,Y$ 的单项式 $X^iY^j$ 代表质量在 $(p^i,p^j)$。各素数的局部积对应按坐标相乘的独立卷积，允许带符号系数。置
+$$
+ \kappa_p=1_{p\nmid N},\qquad \nu_p=1+\kappa_p,\qquad
+ C_p=\frac{1-\nu_p/p}{1-(X+\kappa_pY)/p},
+ \qquad
+ A_p=\frac{(1-1/p)^2}{(1-X/p)(1-Y/p)} .
+$$
+定义 $\mathcal M_{a,b}(j,k)$ 为下式的系数，
+$$
+ \mathcal M_{a,b}
+   =\prod_{\substack{p\le z\\ p\mid ab}} A_p
+     \prod_{\substack{p\le z\\ p\nmid ab}} A_p/C_p,\qquad
+ H_{a,b}=\sum_{j,k}\mathcal M_{a,b}(j,k)
+              g_1(x_{aj})g_2(x_{bk}).
+ \tag{3}
+$$
+窗给定后，(3) 中非零项只涉及 $aj,bk&lt;N\exp(2D)$。实际使用时再将 $a\le N$ 或 $b\le N$ 的整个格子置零，其代价在 §4 控制。
+
+注意 $A_p$ 是独立的两份几何概率。对 $p\nmid ab$ 则有
+$$
+ \frac{A_p}{C_p}=
+ \begin{cases}
+ \displaystyle\frac{1-1/p}{1-Y/p},&amp; p\mid N,\\ [4pt]
+ \displaystyle\frac{(1-1/p)^2}{1-2/p}
+       \left(1-\sum_{i,j\ge1}\frac{X^iY^j}{p^{i+j}}\right),
+                     &amp;p\nmid N .
+ \end{cases}                                                     \tag{4}
+$$
+第二行只有同时出现的正次幂，且 $p\ge3$。每个局部因子总质量均为 1，所有因子的绝对质量之积 $O(1)$，因为第二行的绝对质量是 $1+O(p^{-2})$。同理，若 $a,b\le N^2$，有
+$$
+ \sum_{j,k}|\mathcal M_{a,b}(j,k)|\log(jk)\ll
+ 1+\sum_{p\mid abN}\frac{\log p}p\ll B.                        \tag{5}
+$$
+末步以 $p=L$ 为分界，大者用 $\log(abN)\le5L$。由窗的峰高和一阶导数界 $\ll\Delta^{-1},\Delta^{-2}$ 以及 (5)，得到 (2)。
+
+## 3　有限素数处的精确等式
+
+记 $\mathcal R_N$ 为 04 的不对称表，现将 $(x_d,x_e)$ 上的质量写在 $(d,e)$ 上。令 $\delta_{a,b}$ 是单位点质量。则
+$$
+ \sum_{a,b}T(a,b)\,\delta_{a,b}*\mathcal M_{a,b}
+       =\mathcal R_N*\prod_{p\le z} A_p .                       \tag{6}
+$$
+可以逐个 $n$、逐处检验。令 $m=N-n$，$Z=X+\kappa_pY$，$I=1_{p\mid n}X+\kappa_p1_{p\mid m}Y$。左侧局部选中 $p\mid ab$ 与未选中 $p\nmid ab$ 的两项加起来为
+$$
+ A_p\left(\frac1{C_p}+\frac{Z-pI}{p-\nu_p}\right)
+       =A_p\,\frac{1-I}{1-\nu_p/p}.
+$$
+右侧正是 $\mathcal R_N$ 该处乘 $A_p$。这条恒等式没有频率范围或阶数限制。也保留了共同命中只计在第一端的规则。
+
+以 $\mathscr T(f,h)$ 表示 (6) 任一侧作用于 $(j,k)\mapsto f(x_j)h(x_k)$。设
+$$
+ V=\prod_{p\le z}(1-1/p),\qquad
+ f_i(x)=\sum_{\substack{p&gt;z\\ p\ {\rm prime}}}
+                      \frac{g_i(x+x_p)}p,\qquad F_i=g_i+f_i.
+$$
+取固定 $1-\lambda&lt;\beta&lt;1/2$，则对充分大的 $N$，$f_i$ 在非负轴上的支撑位于 $[0,\beta)$，且 $1+2\Delta&lt;2\lambda$。下文只在非负轴取值。由素数定理分部，对任意固定 $A&gt;0$，
+$$
+ f_i(x)=\int_\lambda^\infty g_i(x+t)\frac{dt}{t}+O_A(L^{-A}),
+ \quad |f_i(x)|\ll 1,\quad
+ f_i(x)=m_i+O(x)+O_A(L^{-A}).                                  \tag{7}
+$$
+这些估计对 $x\ge0$ 一致。第一式的变差代价至多 $O(\Delta^{-1})=O(L)$，且素数下限为 $N^\lambda$，故普通定量素数定理已足够。最后一式在 $x\le(1-\lambda)/2$ 时直接比较 $1/(t-x)$ 与 $1/t$，在其余区域用有界性。
+
+对 $d\le N$，记 $P^+(k)$ 为最大素因子，$k=1$ 计入。则
+$$
+\begin{aligned}
+ \sum_{P^+(k)\le z}\frac{F_i(x_{dk})}{k}
+   &amp;=\sum_{j\ge1}\frac{g_i(x_{dj})}{j}
+     =L+O(\Delta^{-1}e^{-D}),\\
+ \sum_{P^+(k)\le z}\frac{f_i(x_{dk})}{k}
+   &amp;=\sum_{k\ge1}\frac{f_i(x_{dk})}{k}=:A_i(d),\qquad
+             |A_i(d)|\ll L .                                  \tag{8}
+\end{aligned}
+$$
+第一式因为 $j\le N^{1+2\Delta}&lt;z^2$，其 $&gt;z$ 的素因子若有则仅一枚，拆开恰为 $g_i+f_i$。求和与积分之差由 $s\mapsto g_i(\log(ds)/L)/s$ 的总变差控制。支撑在 $s&gt;e^D$，总变差 $\ll\Delta^{-1}e^{-D}$，积分为 $L$。第二式因 $k&lt;N^\beta&lt;z$，自动光滑。对任意 $d\ge1$，$A_i(d)=0$ 若 $d\ge N^\beta$。
+
+## 4　主方块的截断
+
+按 08 (42) 的第一部分，
+$$
+ \sum_{a,b}|T(a,b)|\ll_w L^5.
+$$
+直接证明是在固定 $n$ 后逐素数把绝对值放到局部和内，未命中乘积不超过 $\rho^{-1}$，每个命中至多再乘 2，因而全乘积至多 $\rho^{-1}\tau(n)\tau(m)$。再用 Cauchy、$\tau^2\le \tau_4$ 和 $\sum_{n\le N}\tau_4(n)\ll NL^3$。同样有 $\|\mathcal R_N\|_{\rm TV}\ll_w L^5$。
+
+只须估计 $a,b&lt;N\exp(2D)&lt;N^2$，否则 (3) 自动为 0。取 $\sigma=(\log B)/(2B)$。由 (4)
+$$
+ \log\sum_{j,k}|\mathcal M_{a,b}(j,k)|(jk)^\sigma
+       \ll 1+\sum_{p\mid abN}p^{-1+\sigma}=o(B).                \tag{9}
+$$
+确因非常数的双正次幂尾为 $O(p^{-2+2\sigma})$，其余几何因子的对数代价为 $O(p^{-1+\sigma})$。在 $p\le L$ 上 $p^\sigma\le\sqrt B$，素数倒数和 $O(\log B)$。在 $p&gt;L$ 上至多 $5L/B$ 枚，各不超过 $L^{-1}\sqrt B$。故 (9) 对全部相关 $a,b$ 一致。
+
+若 $a\le N$ 或 $b\le N$，(3) 的非零项必有 $jk&gt;e^D$。由 (9) 其绝对质量至多 $e^{-\sigma D+o(B)}=L^{-20+o(1)}$。乘上 $\Delta^{-2}$ 峰高和 $O(L^5)$ 总变差，所得为 $O(L^{-13+o(1)})$。从而
+$$
+ \mathscr T(g_1,g_2)=
+ \sum_{\substack{ab\mid Q,\ (b,N)=1\\ N&lt;a,b&lt;N\exp(2D)}}
+               T(a,b)H_{a,b}+O(L^{-13+o(1)}).                 \tag{10}
+$$
+
+## 5　两端完整及两端低片
+
+设 $P(n)=1_{n\ {\rm prime}}$，$P_*(m)=1_{p\mid m,\ p\le z\Rightarrow p\mid N}$。中央窗内 $P(n)P_*(m)=P(n)P(m)$。若 $n$ 素且与 $N$ 有公共素因子，则 $N=2n$，此时 $m=n&gt;z$ 本身也是素数。其余 $n$ 素则 $(m,N)=1$。
+
+在 (6) 右侧用两次 (8) 第一行，$A_p$ 的常数乘积是 $V^2$，故
+$$
+ \mathscr T(F_1,F_2)
+ = \frac{V^2L^2}{N\rho}\sum_n w(n/N)P(n)P(m)
+    +O_A(L^{-A}) .
+ \tag{11}
+$$
+误差由 $\|\mathcal R_N\|_{\rm TV}\ll L^5$ 和 $D/B\to\infty$ 得到。此处 $V^2/\rho$ 恰为 $\mathfrak S(N)$ 在 $z$ 的部分乘积的倒数。尾积相对误差 $O(N^{-\lambda})$，因为 $\sum_{p&gt;z}p^{-2}\ll1/z$ 且 $N$ 最多一枚素因子 $&gt;z$。以此换掉 (11) 分母可用平凡计数，仍损失任意负对数幂。
+
+两低片用 (6) 左侧。若有贡献则 $a,b&lt;N^\beta$，故 $ab&lt;N^{2\beta}$。按 01 的 Poisson 式，除 $(1,1)$ 外的这些格子逐项取模也小于任意固定负对数幂。校正只乘有界的绝对质量和有界的窗。原点由 (5)、(7) 计算，
+$$
+ \mathscr T(f_1,f_2)=m_1m_2 W+O(B/L).                           \tag{12}
+$$
+
+## 6　完整与低片的两个方向
+
+用 (6) 右侧及 (8)，设
+$$
+ U_1(n)=\sum_{d\mid n}\mu(d)A_1(d),\qquad
+ U_2(m)=\sum_{\substack{e\mid m\\ (e,N)=1}}\mu(e)A_2(e).
+$$
+则
+$$
+\begin{aligned}
+ \mathscr T(F_1,f_2)
+ &amp;= \frac{V^2L}{N\rho}\sum_n w(n/N)P(n)U_2(m)+O_A(L^{-A}),\\
+ \mathscr T(f_1,F_2)
+ &amp;= \frac{V^2L}{N\rho}\sum_n w(n/N)U_1(n)P_*(m)+O_A(L^{-A}).
+\end{aligned}                                                   \tag{13}
+$$
+这里 $A_i$ 支撑短于平方根，故 $d,e\mid Q$ 自动由平方自由性保证。整数调和和 $A_i$ 中的因子 $1/k$ 允许直接消去 Euler 级数中的 $1/\zeta$。
+
+具体地，令
+$$
+ b_N(j)=\sum_{\substack{dk=j\\ (d,N)=1}}\frac{\mu(d)}{\varphi(d)k}.
+$$
+其局部级数为 $(1-1_{p\nmid N}p^{-s}/(p-1))/(1-p^{-1-s})$，在原点的全积为 $\mathfrak S(N)$。并且
+$$
+ \sum_j |b_N(j)|(1+\log j)\ll B^{O(1)} .
+$$
+在绝对值和中乘 $j^{1/B}$，$p\nmid N$ 的局部尾为 $O(p^{-2+1/B})$，$p\mid N$ 的尾为 $O(p^{-1+1/B})$，后者按 $p=L$ 分开即可。故对任意 $h\ge1$，
+$$
+ \sum_{(d,N)=1}\frac{\mu(d)}{\varphi(d)} A_i(hd)
+ =\sum_j b_N(j) f_i(x_{hj})
+ =\mathfrak S(N)m_i+
+ O\left(\frac{B^{O(1)}(1+\log h)}{L}\right).                  \tag{14}
+$$
+最后一步仅用 (7)。这是本篇与连续 Taylor 补偿不同的算术计算。
+
+第一式 (13) 对 $e&lt;N^\beta$ 展开。由 Bombieri–Vinogradov，Croot 定理 1 对模 $e$ 的单位类 $N$ 及 $w$ 分部求和，外加普通素数定理，得到
+$$
+ \sum_n w(n/N)P(n)U_2(m)=
+ N\left(\int\frac{w(x)}{\log(Nx)}dx\right)
+ \sum_{(e,N)=1}\frac{\mu(e)}{\varphi(e)}A_2(e)+O_A(NL^{-A}).
+$$
+这里 $|A_2(e)|\ll L$ 可被任意多一幂对数节省吸收。由 (14) 及 $\int w(x)/\log(Nx)\,dx=W/L+O(L^{-2})$，第一式 (13) 等于 $m_2W+O(L^{-1}B^{O(1)})$。
+
+第二式 (13) 需处理 $P_*$ 的非对称性。对每个符合 $P_*(m)=1$ 的 $m$，取 $r$ 为 $m$ 的所有整除 $N$ 的素因子部分，保留重数。则 $m=rq$，$q=1$ 或为一枚 $&gt;z$ 且不整除 $N$ 的素数。取固定 $\eta&gt;0$ 满足 $\eta&lt;1-\lambda,\ \beta&lt;(1-\eta)/2$。$r&gt;N^\eta$ 的 $m$ 至多
+$$
+ N^{1-\eta/2}\prod_{p\mid N}(1-p^{-1/2})^{-1}=N^{1-\eta/2+o(1)}.
+$$
+因 $|U_1(n)|\ll L\tau(n)=N^{o(1)}$，可略去。对 $r\le N^\eta$，中央窗使 $q&gt;z$ 自动成立。令 $d=h d_0$，其中 $h$ 只含整除 $N$ 的素数，$(d_0,N)=1$，则平方自由 $d\mid N-rq$ 恰好要求
+$$
+ h\mid{\rm rad}(r),\qquad q\equiv N\bar r\bmod d_0.
+$$
+在该展开中重新包括 $q\mid N$ 只有 $O(N^{\eta+o(1)})$ 总误差，因为每个 $r$ 至多 $\omega(N)$ 枚这样的素数，且相关 $d_0\mid N-rq$。对固定 $r,h$，按 $X=N/r$ 应用同一 BV，$d_0&lt;N^\beta$ 留有固定幂余量。未归一化总和的主部分是
+$$
+ \sum_{\substack{r\le N^\eta\\ {\rm rad}(r)\mid N}}
+ \frac Nr \int\frac{w(x)\,dx}{\log((1-x)N/r)}
+ \sum_{h\mid r}\mu(h)
+ \sum_{(d_0,N)=1}\frac{\mu(d_0)}{\varphi(d_0)} A_1(hd_0).
+$$
+每个 $r,h$ 的 BV 误差为 $O_A((N/r)L^{-A})$，可累加，因为
+$$
+ \sum_{{\rm rad}(r)\mid N}\frac{\tau(r)(1+\log r)}r
+       \ll B^{O(1)}.
+$$
+给 $r$ 乘 $r^{1/B}$ 后用同样的 Euler 矩估计即可。由 (14)，最内和的首项与 $h$ 无关。凡 $r&gt;1$，$\sum_{h\mid r}\mu(h)=0$。只余 $r=1$ 贡献 $m_1 W$ 及总误差 $O(L^{-1}B^{O(1)})$，此处已乘 (13) 的归一化因子。
+
+## 7　合并
+
+双线性展开给
+$$
+ \mathscr T(F_1,F_2)=\mathscr T(g_1,g_2)
+ +\mathscr T(f_1,F_2)+\mathscr T(F_1,f_2)-\mathscr T(f_1,f_2).
+$$
+由 (10)–(14)，显式常数是 $(m_1+m_2-m_1m_2)W$。因为两窗均积分为 1 且 $m_i=1+O(\Delta)$，常数替换误差 $O(\Delta^2)$，小于 (1) 的总误差。这证明 (1)。
+
+本篇用的精确权在原方块边界以下有可估计的尾，截断后严格落入所列范围。与 08 的有限阶微分校正相比，这里保留显式几何级数，低片主项改按整数卷积计算。方块仍与同一中心的双素数相关相差已知主项，尚缺的仍是该和的下界。</p>
+<h2>Limitations</h2><p class="plain">此处是校正权版本。原始无校正硬窗另有独立证明，不能将本稿相对峰高近似直接转为原权逐格小误差；未证明双素数正性。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Goldbach · corrected windows · harmonic convolution · local factors</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-dual-square-integer-preimage-shrinking/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-dual-square-integer-preimage-shrinking/ ↗</a><a href="https://wiki.math.ntnu.no/_media/ma3001/2025h/analyticnumbertheory/bombieri--vinogradov.pdf" class="">https://wiki.math.ntnu.no/_media/ma3001/2025h/analyticnumbertheory/bombieri--vinogradov.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b0ffee0bf84f59a53bc841f91c28830c11b9810883dfcbeb1033406044392a1e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

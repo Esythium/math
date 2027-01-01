@@ -1,0 +1,27 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-true-orbit-periodic-approximation-and-repeat-complexity/",
+    "https://esythium.github.io/math/research/arithmetic-observations/fc-copy-displacement-exceptional-scales/",
+    "https://esythium.github.io/math/research/arithmetic-observations/fc-high-peak-layered-grammar-bounds/"
+  ],
+  "tags": [
+    "Collatz"
+  ],
+  "previous": "",
+  "assumptions": "固定 0<ε<1/10、δ=ε/16，入口 X≤2^{3δt}，整窗真值≥2^{2δt}，m|t，按每网格完整等长块和残段计；时钟近线条件与修正 E 如正文。依赖复制位移有限引理。",
+  "basis": "# 真上升中有多少等长块必须不同\n\n本稿沿用真峰文法稿的快捷轨、$\\lg=\\log_2$、$\\alpha=\\lg3$。不需要事先给出文法。我们要求在高窗上看**每个单独的网格**，所得数量不能乘以偏移数来当作全体滑窗的不同种数。\n\n## 1　高窗的必要费用\n\n固定 $0<\\epsilon<1/10$，取 $\\delta=\\epsilon/16$。考虑长度 $t$ 的正整数弧，入口 $X$，满足\n\\[\n    X\\le 2^{3\\delta t},\\qquad x_i\\ge2^{2\\delta t}\\quad(0\\le i<t).\n    \\tag{1}\n\\]\n取充分大的正整数 $m$，$m\\mid t$，记 $h=t/m$。任取偏移，把窗切成连续的完整 $h$ 块和左右各不足 $h$ 的残段。完整块数为 $m$ 或 $m-1$。同一个实际二元字只记一次，所得集合为 $\\mathcal V$。若块 $V$ 的仿射截距为 $F_V$，记\n\\[\n B(V)=\n \\begin{cases}\n  \\lg F_V-\\nu_2(F_V)-\\alpha\\nu_3(F_V),&F_V>0,\\\\\n  0,&F_V=0 .\n \\end{cases}\n\\]\n在下表两种情形之一，除了右栏这么多个 $\\lfloor\\lg t\\rfloor$，均有\n\\[\n \\boxed{\\quad \\lg X+\\sum_{V\\in\\mathcal V}B(V)>(1-\\epsilon/4)t,\\qquad\n            |\\mathcal V|>(1/\\alpha-\\epsilon)m .\\quad}          \\tag{2}\n\\]\n\n|网格满足的条件|所有轨道及偏移合计的例外档数|\n|---|---|\n|完整块的奇重至多有 $d$ 种，$d\\ge1$ 固定|$2^{O_{\\epsilon,d}(m^{d+1})}$|\n|设第 $j$ 个完整块的起点距首完整块 $jh$，在这段内的奇步数为 $K_j$。某个 $\\rho\\in[0,1]$ 使 $\\max_j\\lvert K_j-\\rho jh\\rvert\\le E$，$E\\ge1$|$2^{O_\\epsilon(m^2+m\\lg(2E))}$|\n\n每档若存在**任意一条**符合相应前件却违反 (2) 的记录就计入。可为两行使用不同的例外集。$m,d,E$ 先固定，表中没有把选择 $E$ 的自由隐藏在常数里。这里的比较是有理数列的三处高度估计，不是关于随机字的典型值。\n\n**证明。** 若 $t$ 太小以致 $t2^{-2\\delta t}>2^{-\\delta t}$，直接列入初始例外档。其余情形按真峰文法稿 (6)拆开。各个修正项相加至多为 $X2^{-\\delta t}$。两个残段按各自使用位置单独收费，合计至多 $2\\alpha h$。完整块 $V$ 的系数取 $3^{-|V|_1}F_V$ 乘首完整块之前的公共单位；$F_V=0$ 则略去。其 $h_S$ 等于 $B(V)$。若没有非零项，则 $2^t\\mid X$，与 (1) 矛盾。\n\n第一行取 $d$ 枚 $2^h3^{-q}$ 为单位，不足的补 1。第 $j$ 个完整块的位移是此前各奇重的实际个数作指数，均不超过 $m$。第二行取最接近 $\\rho h$ 的整数 $a$，只用 $\\gamma=2^h3^{-a}$。对应位移是 $\\gamma^j 3^{aj-K_j}$，后面指数绝对值至多 $E+m$。没有要求两块中间的每一天都服从相同斜率。两行在复制位移引理 §6中分别用 $r=d$ 和 $r=1$，$B=m$，其余原料数和调用数都是 $O(m)$。故 $M=O_{\\epsilon,d}(m^{d+1})$ 或 $O_\\epsilon(m^2)$，式 (8) 的总档数正是表内上界。若 (2) 第一式失败，取 $m$ 充分大使 $2\\alpha/m\\le\\delta$，则 (7) 所需总费用仍至多 $(1-\\delta)t$，只能在例外中。最后 $B(V)\\le\\alpha h$，$\\lg X/t\\le3\\delta$，得第二式。\n\n## 2　若块内也服从斜率\n\n若进一步有 $0\\le\\lambda=\\alpha\\rho-1\\le\\alpha-1$，且整窗任意前缀奇重 $k_i$ 满足\n\\[\n             |k_i-\\rho i|\\le E_0,\\qquad 2\\alpha E_0+\\lg(2h)\\le \\epsilon h/4 ,\n \\tag{3}\n\\]\n则第二行取 $E=\\max(1,2E_0)$，还可得\n\\[\n          |\\mathcal V|>\\left(\\frac{1}{1+\\lambda}-\\epsilon\\right)m .\n \\tag{4}\n\\]\n确实，块内第 $i$ 位为 1 时，其对截距的贡献为 $2^i3^{q-k_V(i+1)}$，$q$ 为块奇重。该位之后长度 $h-i-1$ 的奇重至多 $\\rho(h-i-1)+2E_0$，故每项对数至多 $(1+\\lambda)h+2\\alpha E_0$。合计得 $B(V)\\le(1+\\lambda+\\epsilon/4)h$，代入 (2) 即可。这里没有把整个前缀的奇率假定成精确常数。\n\n例如，某个网格中每种完整块都至少使用两次时，最多有 $m/2$ 种完整块。由于 $1/\\alpha>.63$，在两行任一前件下这种情形都被 (2) 排除，允许很长的非周期复制串和任意事后选择的偏移。更具体地，若种数为 $r_*$，仅使用一次的块数至少 $2r_*-m$，故除例外档外至少有 $(2/\\alpha-1-2\\epsilon)m$ 个块在**这一网格中**只出现一次。位置偏移不同的副本或窗口以外的副本不受这个计数限制。\n\n## 3　从真峰取窗和不设每层标记数的二等分文法\n\n取 $N\\to\\infty,\\ L=\\lg N$。一段真轨从 $x\\le N^{O(1)}$ 上升到 $\\lg x\\ge\\sigma N$。对每个二幂 $t\\in[\\sqrt N,\\sigma N]$，首次达到 $\\lg x\\ge t$ 以前从最后一次 $\\lg x<2\\delta t$ 的次日起读 $t$ 日。因为每步上升至多 $\\lg(3/2)$ 位加上用 $x+1$ 作比较的端点误差，$2\\delta+\\lg(3/2)<1$，因此读得 (1)。这里不要求上升在 $N$ 日内结束。\n\n* 第一行取 $m$ 为不超过 $c_{\\epsilon,d}(\\lg L)^{1/(d+1)}$ 的最大二幂。\n* 第二行允许 $E=2^{(\\lg L)^\\beta}$，任意固定 $0<\\beta<1$。取 $m$ 为不超过 $c_{\\epsilon,\\beta}(\\lg L)^{\\min(1/2,1-\\beta)}$ 的最大二幂。\n\n第二行令 $u=\\lg L$，$a=\\min(1/2,1-\\beta)$。此时 $m^2+m\\lg(2E)\\le c_{\\epsilon,\\beta}^2 u^{2a}+c_{\\epsilon,\\beta}u^a(1+u^\\beta)\\le (c_{\\epsilon,\\beta}^2+2c_{\\epsilon,\\beta})u$。若改成 $E=L^\\beta$，增长的 $m$ 会使 $m\\lg(2E)$ 超过任意固定倍数的 $u$，故这种较松的前件在这里没有得到。两行各自的常数取足够小，例外总数均至多 $\\sqrt L=o(L)$，且 $m\\mid t$。**同一高度尺度上的所有峰共用这份例外集。** 这没有把某一次固定 $m$ 的有限例外误作对所有移动 $m$ 一致成立。\n\n设实际输出由严格二等分文法生成，即每一条拼接的两儿子等长，不限同一长度有多少种奇重。取任意一份包含上述真实上升的输出。若第二行的近线条件在 $\\gg L$ 个所选高窗的实际对齐网格上成立，则\n\\[\n      g\\gg_{\\epsilon,\\beta} (\\lg N)\n            (\\lg\\lg N)^{\\min(1/2,1-\\beta)}.                      \\tag{5}\n\\]\n隐常数也依赖所给的正比例。因为对齐后每个完整块都是实际文法变量的输出，长度 $h$ 间互不相同，故可把 (2) 对这些层相加。例如，整段奇步累计数偏离一条直线至多 $2^{(\\lg L)^\\beta}/2$ 就已足够，实际只须检验各自起点后的完整块切口，可以随窗改变斜率。没有把线性时钟的结论转给未满足前件的一般真轨。\n\n本稿与真逃逸固定比例稿 §§9–10不同。后者有跨偏移滑窗的不同种数和固定比例的极限，本稿在增长的分块数上控制任意一个对齐网格，另有位移表或时钟近线的前件。这里无需假定一条固定的无限逃逸轨，也没有声称固定短块的经验极限具有正熵。",
+  "evidence": "deductive",
+  "kind": "bound",
+  "level": "draft",
+  "limits": "逐单个网格计数；不乘偏移数，也不推出固定短块经验分布正熵。",
+  "project": "arithmetic-observations",
+  "slug": "fc-high-window-grid-complexity",
+  "statement": "满足高窗条件的真整数弧，在每个满足奇重种数限制或累计时钟近线条件的等长块网格上，除正文所列有限数目的对数长度档外，原料费用和不同块数分别满足 (2)，特别是 |V|>(1/lg3−ε)m。",
+  "title": "Distinct equal-length blocks on individual grids of genuine rising arcs",
+  "version": 1,
+  "created_at": "2027-01-01T01:07:08Z",
+  "updated_at": "2027-01-01T01:07:08Z",
+  "digest": "d3cd1ad0d36af5b7dcad9fbf02f7c2bd69713078f0cd7cd44608920952939d69"
+}

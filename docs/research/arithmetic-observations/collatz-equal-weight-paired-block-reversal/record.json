@@ -1,0 +1,30 @@
+{
+  "status": "current",
+  "verification": "independent-check",
+  "refs": [
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-grouped-swaps-exact-rank-denominator/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/",
+    "https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json"
+  ],
+  "tags": [
+    "Collatz",
+    "integer divisibility",
+    "paired blocks",
+    "reversal"
+  ],
+  "previous": "",
+  "assumptions": "实际正有理圈公分母 Q、配对等重、各差区间由首末不同位界定。任意不等长配对推广要求块首集合平移不变或验证正负差同时出现。",
+  "basis": "# 反序段两侧的真实整除\n\n这一步去掉 04 的素周期、相邻交换、独立驱动和各块全同重限制。仍保留一对块的共同奇重，否则相减时不能消去不同乘子。在 并行稿第 05 节 中，反序用来数压缩的奇日行之间有几天交叠。这里直接使用快捷日，比较一次反序前后所有相同位给出的二进与三进整除。\n\n## 1　逐段结论\n\n取任意本原正有理闭字，记号取 01，$n_i=Qy_i$ 是互异正整数。把 $A=RB$ 天分成 $B\\ge2$ 个连续长 $R$ 的块。起日任意，块号 $b\\bmod B$。固定 $0<j<B$，平移 $t=jR$，仅假设每块 $b$ 与块 $b+j$ 等重。不同配对可以有不同重。\n\n逐位比较原字和其 $t$ 平移。对每一有差异的块，用块内最小区间 $[\\ell_b,r_b)$ 包含全部差异，记长度 $L_b$，两份字在这个区间的共同奇重 $w_b$。从本差区间终点至下一个差区间起点的共同字长度记 $g_b$，从上一个差区间终点至本区间起点的共同字奇重记 $p_b$。中间可以跨过全同的块。则至少有一块满足\n$$\n \\boxed{\\quad Q(2^{L_b-w_b}-1)(3^{w_b}-2^{w_b})\n            \\ \\ge\\ 2^{L_b+g_b}+3^{w_b+p_b} .\\quad} \\tag{16}\n$$\n实际上两个相反方向的反序各至少一处，且每处反序都满足 (16)。\n\n证明。设 $d_i=n_{i+t}-n_i$。全体块首 $d_{Rb}$ 之和为零，且无零项。故绕一圈必有正转负和负转正各至少一次。相同奇偶位只能让差乘正数，故在块首与下一块首异号的块，其差区间两端的 $d$ 也非零异号。记这两端的差为 $d_-,d_+$。沿此前的相同位逐步递推，$3^{p_b}\\mid d_-$。沿此后的相同位递推，$2^{g_b}\\mid d_+$。把本段两条递推相减，省略下标 $b$，有\n$$\n Q\\,|F'-F|=|2^L d_+-3^w d_-|\n             =2^L|d_+|+3^w|d_-|\\ge2^{L+g}+3^{w+p}.\n$$\n在所有长 $L$、重 $w$ 的字中，截距分子 $F$ 最小于所有一置首，等于 $3^w-2^w$，最大于所有一置尾，等于 $2^{L-w}(3^w-2^w)$。这是因为把 $10$ 换为 $01$ 严格增大截距分子。相减得 (16)。\n\n## 2　同址的一段究竟要多宽\n\n若每块的差异都在一个**同址**的块内区间 $[a,a+L)$ 中，$a$ 可以任意，便有 $g_b\\ge R-L$。记任一反序块差区间重为 $w_b$。由 (16) 直接得到\n$$\n \\lg Q>g_b-(\\alpha-1)w_b,\\qquad\n \\lg Q>\\alpha p_b-(L_b-w_b),\n$$\n特别是\n$$\n \\boxed{\\quad \\lg Q> R-L-(\\alpha-1)w_b\\ \\ge\\ R-\\alpha L.\\quad} \\tag{17}\n$$\n所以正整数圈必有 $L>R/\\alpha$。若所有反序候选的区间都满足 $w_b\\le L/\\alpha+o(R)$，则真整数圈要有 $L\\ge (2-1/\\alpha)^{-1}R-o(R)$。未假定这一局部密度由全圈近临界自动给出。\n\n这也允许先拿到配对，再**仅对这些配对**检查最长连续余位的相同奇偶标签。例如在每段除前 $L$ 位外都可以有任意复杂的其他信号，只要它们在 $j$ 的配对中完全相同，且所有前 $L$ 位与各自配对等重，(17) 就适用。无需其余信号跨全部块恒定，也无需它们彼此独立。\n\n## 3　循环分块也可取消\n\n事实上只用到块首配对的日期集 $T$ 在平移 $t$ 下不变，以及从一个选定日期至下一个选定日期的两份字等重。于是块可不等长。再一般些，令 $c_i=\\sum_{0\\le r<t}s_{i+r}$，取其任一非空水平集 $T=\\{i:c_i=c\\}$。相邻两选定日期间仍配对等重，因为 $c_{i+1}-c_i=s_{i+t}-s_i$。只要 $d_i$ 在 $T$ 内两种符号都出现，就可以逐块原样应用 (16)，即使 $T$ 不在 $t$ 平移下封闭也可。若不能证明出现两种符号，不能作这种替换。\n\n这条限制对整数和有理两类都直接使用实际公共分母。与 01 第三节 的频率分支相比，本节可处理移位阶很低而前后位集中相同的情形。它仍未覆盖所有位置都分散错位的高复杂度字。\n\n### 反序处的精确奇整数证书\n记差区间权重、日长、前相同段奇重及后相同段长度为 $w,L,p,g$。设 $\\delta F=|F'-F|$。反序时有\n$$\n       Q\\delta F=3^{w+p}a+2^{L+g}b,\\qquad\n       a=|d_-|/3^p,\\quad b=|d_+|/2^g ,\n$$\n其中 $a,b$ 是正奇整数。前项由首个不同位的奇偶差立即得到。后项由下一个不同位的奇偶差及中间相同段的递推得到。特别地，若 $Q=1$，则\n$$\n 0<a<2^{L-w}3^{-p},\\qquad 0<b<3^w2^{-w-g}.\n$$\n因此 $a$ 必等于 $3^{-(w+p)}\\delta F\\bmod 2^{L+g}$ 的最小正代表，$b$ 再由上式精确确定。检验此唯一候选及其正奇性即可排除某些声称发生的反序。没有从这一局部条件推出所有字均不可能。\n\n独立核验：长 2–12 的本原正有理字按旋转去重遍历所有非零位移及等重反序段，7,534 处通过精确正奇等式。",
+  "evidence": "deductive",
+  "kind": "bound",
+  "level": "draft",
+  "limits": "没有从局部反序筛选推出所有字不可能；大小范围包含真实反序前后共同位而非未经验证的形式连接。",
+  "project": "arithmetic-observations",
+  "slug": "collatz-equal-weight-paired-block-reversal",
+  "statement": "本原正有理闭字，A=RB，固定非零 t=jR 且每块与其 t 平移配对等重。差区间长 L、重 w，其前共同段有 p 个奇位、后共同段长 g。在发生排序反转的块上，Q(2^{L−w}−1)(3^w−2^w)≥2^{L+g}+3^{w+p}。两方向各至少一处。若所有差异同址且宽 L，则真整数圈须 L>R/log₂3。更精确地，每个反序处 Q|F′−F|=3^{w+p}a+2^{L+g}b，a,b 为正奇数；Q=1 时唯一候选 a,b 有显式余数及范围测试。",
+  "title": "Reversal constraints for equally weighted paired blocks in rational Collatz cycles",
+  "version": 1,
+  "created_at": "2027-01-01T01:07:08Z",
+  "updated_at": "2027-01-01T01:07:08Z",
+  "digest": "6e404491d5db7a027b920e7711df1c78100138fa8e74fefe4b6f3b501b9c6d03"
+}

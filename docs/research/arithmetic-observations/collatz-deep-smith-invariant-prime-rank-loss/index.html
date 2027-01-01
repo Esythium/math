@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Smith invariants and many large modular rank losses from one Collatz cycle · Esythium</title>
+<meta name="description" content="Current 正整数本原快捷圈，A 日，V 非奇异整矩阵，C=VᵀV，M=Vᵀdiag(x)V，Smith 不变量 d₁|…|d_A。若 O(H) 日有正比例 H 个位长≳H 的不同奇源日，取 R=exp(c√ln H),r=floor(√H/R²)。必有 log₂d_A&gt;H^{3/2}R 或 d_{A−r+1} 含≫HR³ 枚不同…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-deep-smith-invariant-prime-rank-loss/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Deep Smith invariants and many large modular rank losses from one Collatz cycle</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">正整数本原快捷圈，A 日，V 非奇异整矩阵，C=VᵀV，M=Vᵀdiag(x)V，Smith 不变量 d₁|…|d_A。若 O(H) 日有正比例 H 个位长≳H 的不同奇源日，取 R=exp(c√ln H),r=floor(√H/R²)。必有 log₂d_A&gt;H^{3/2}R 或 d_{A−r+1} 含≫HR³ 枚不同 p&gt;HR，截断至每素数 √H/R³ 位仍合计≫H^{3/2}，且 rank_Fp M≤A−r。适用于每圈峰高 H=log₂max x，无附加峰谷假设；改用平均日高 H=A^{-1}log₂(det M/det C) 时，r=floor(A/(√H R²)) 仍成立。逐层整数矩阵事实同时有 e_i|d_i，∏(d_i/e_i)=det C。</p>
+<h2>Assumptions</h2><p class="plain">真整数周期、V 为非奇异整矩阵。除去 p|det C 的可选加强使用峰高版 A=O(H) 且 V 为零一。平均日高的下标及条件另述。</p>
+<h2>Basis and argument</h2><p class="plain"># 二阶矩阵中必须同时出现的许多降秩素数
+
+本稿把 03 的位重估计 接回 二阶 Gram 读数。$V$ 是 $A$ 阶整系数非奇异矩阵，在 $\mathbb Q$ 上可逆，列例如取自奇偶字的各平移。普通矩阵与加权矩阵为
+$$
+                    C=V^\top V,\qquad M=V^\top\operatorname{diag}(x_t)V.
+$$
+假设一圈为正整数轨道，故 $M$ 为满秩整矩阵。记其正 Smith 不变量为 $d_1\mid\cdots\mid d_A$。对一般候选字，若直接就有 $M$ 的非整数条目，整性条件已经失败。下文讨论 $M$ 的每个条目均为整数时还需要通过的检验。
+
+设在至多 $C_0 H$ 个快捷日内有至少 $\beta H$ 个不同的奇输入日，均满足 $\lg x_t\ge b H$，其中 $b,\beta,C_0$ 是正常数，$H\to\infty$。这些日子必须是原圈中不同的行，不能绕圈重用同一行。取 03 的
+$$
+                     R=\exp(c_0\sqrt{\ln H}),\qquad
+                     r=\lfloor \sqrt H/R^2\rfloor .
+$$
+
+**定理。** 上述整数圈必须满足以下两项中至少一项。
+
+1. $\lg d_A&gt;H^{3/2}R$。
+2. $d_{A-r+1}$ 含有 $\gg_{b,\beta,C_0} HR^3$ 枚大于 $HR$ 的不同素数，且这些大于 $HR$ 的素数在此不变量中连同幂次的总位长 $\gg_{b,\beta,C_0} H^{3/2}$。每一枚这样的素数 $p$ 都有 $\operatorname{rank}_{\mathbb F_p} M\le A-r$。
+
+第二项实际上在这些大素数的每份幂次只保留到 $\sqrt H/R^3$ 位时仍有该位长下界。结论对 $p\mid\det C$ 同样适用。若 $A=O(H)$ 且 $V$ 为零一矩阵，还可以把所有 $p\mid\det C$ 从第二项的计数和位长中一并排除。
+
+**整圈无需附加峰谷条件。** 对任何 $A\to\infty$ 的本原正整数圈族，取 $H=\lg\max_t x_t$。本原性及确定性迭代使 $A$ 个整数互异，故 $H\ge\lg A\to\infty$。整周迭代给
+$$
+             x_t=\frac{F_{t,t+A}}{2^A-3^K}\le3^A-2^A&lt;3^A,
+$$
+所以 $n=\lfloor H/2\rfloor&lt;A$。取达到峰顶之前的 $n$ 个源日，所有读数均至少有 $H/2$ 位，因为正整数的每一步至多翻倍。设其奇日数为 $w$，从段首至峰顶的倍率至少为 1，至多为 $2^w2^{-(n-w)}$，故 $w\ge n/2$。因此可取固定的 $b=1/2,\beta=1/5,C_0=1$，不需要低谷估计，也没有预设 $A=O(H)$。最后这个额外条件只用于从第二项主动除去 $p\mid\det C$ 的可选加强。
+
+## 1　一个整矩阵事实
+
+若 $p^\nu$ 整除至少 $r$ 个日值，就有
+$$
+                              p^\nu\mid d_{A-r+1}.                   \tag{1}
+$$
+在环 $\mathbb Z/p^\nu\mathbb Z$ 上，$M$ 的像包含于由 $V^\top$ 的至多 $A-r$ 列生成的群中。该群中被 $p$ 消去的元素至多有 $p^{A-r}$ 个。确实，有限交换群 $G$ 上乘 $p$ 的核大小等于 $|G/pG|$，而生成元数给出这个商的大小上界。另一方面，将 $M$ 化为 Smith 形的两个整可逆变换模 $p^\nu$ 仍可逆。其像中被 $p$ 消去的元素恰有
+$$
+                    p^{\#\{j:p^\nu\nmid d_j\}}
+$$
+个，每个非零对角坐标贡献一个阶 $p$ 子群。这就给出 (1)。特别 $r=1$ 时，所有日值的最小公倍数整除 $d_A$。若 $p\nmid\det C$，模 $p^\nu$ 时 $V$ 本身可逆，因而 $p^\nu$ 整除的 Smith 不变量个数恰等于它整除的日值个数。
+
+另有双向整除。若 $e_1\mid\cdots\mid e_A$ 是 $\operatorname{diag}(x_t)$ 的 Smith 不变量，根据 (1) 逐层比较得 $e_j\mid d_j$。将所有商相乘恰得 $\prod_j(d_j/e_j)=\det C$。所以对任意下标集合 $J$，有 $\prod_{j\in J}e_j\mid\prod_{j\in J}d_j\mid(\det C)\prod_{j\in J}e_j$。特别是
+$$
+         \operatorname{lcm}_t x_t\ \mid\ d_A\
+                       \mid\ (\det C)\operatorname{lcm}_t x_t.
+$$
+
+小矩阵检查 直接用各阶子式公因数求 Smith 不变量。120 个 $2$ 至 $6$ 阶零一非奇异 $V$，60 份对角表取自正整数真弧，另 60 份为任意正整数。共 4,320 次素幂计数比较，其中 $p\mid\det C$ 的 108 次有 30 次严格增加，结果见此。这里只核查整数矩阵部分。
+
+## 2　保留下来的素幂层
+
+若第一项不成立，只看题中标定的高奇日，则这些日的最小公倍数位长 $B\le\lg d_A\le H^{3/2}R$。按每层 $p^\nu\mid x_i$ 计 $\lg p$ 位，丢掉下列部分。
+
+* 全弧标定日中出现不满 $r$ 次的层，合计至多 $rB\le H^2/R$。
+* 某日整份 $\nu_p(x_i)\lg p\ge\sqrt H/R^3$ 的素幂，及一切 $p\le HR$ 的素因子。由 03，两类合计为 $O(H^2/R)$。
+
+如另有 $A=O(H)$ 且 $V$ 为零一矩阵，可将 $p\mid\det C$ 单列一份名单。由 $\det C=(\det V)^2$ 和 Hadamard 行范数界，$\lg\det C\le A\lg A\ll H\lg H=o(HR)$，这份名单也由 03 处理。
+
+把每一剩余层在各自原日的位重保留。丢掉的总位重是 $o(H^2)$，因而至少 $\beta H/2$ 日仍各有 $\ge bH/2$ 位。每一日所留各素数的幂次由低到高无空缺，因为一个高层在标定日中出现 $\ge r$ 次会使其所有低层也满足同一个下界。于是每天剩下一个真正的正因子 $z_i\mid x_i$，且由 (1) 有 $z_i\mid d_{A-r+1}$。
+
+最后重写 H188b 的短窗估计。以长 $\lambda\sqrt H$ 的区间切弧，选一个有至少 $m=\lfloor c_1\lambda\sqrt H\rfloor$ 枚上述日期的区间，其中 $c_1&gt;0$ 只依赖 $\beta,C_0$。任取这些日期中的 $m$ 枚。两日的公因子位长至多 $\alpha(\lambda\sqrt H+1)$，故其最小公倍数的位长至少
+$$
+           m b H/2-\binom m2\alpha(\lambda\sqrt H+1)
+                             \gg_{b,\beta,C_0} H^{3/2}
+$$
+（先固定足够小的 $\lambda$）。这个最小公倍数整除 $d_{A-r+1}$，每个素数最多承担 $\sqrt H/R^3$ 位，因此有 $\gg HR^3$ 枚不同素数。每枚均整除最后 $r$ 个 Smith 不变量，给出相应的模 $p$ 秩上界。证毕。
+
+## 3　整圈平均日高给出更大的秩损失
+
+还可把峰值换成一个由矩阵直接读出的量。此节取
+$$
+    H=\frac1A\lg\frac{\det M}{\det C}=\frac1A\sum_t\lg x_t,\quad
+    R=\exp(c_0\sqrt{\ln H}),\qquad
+    r=\left\lfloor\frac{A}{\sqrt H R^2}\right\rfloor .
+$$
+任一 $A\to\infty$ 的本原正整数圈族仍满足上文的两项择一，第二项取本节较深的下标 $A-r+1$，不声称能除去 $p\mid\det C$。这里 $H\ge\lg A-O(1)$ 来自日值互异，$H\le\alpha A$ 来自整周截距。因而 $r\to\infty$。
+
+确实，若 $\lg d_A\le H^{3/2}R$，根据 06 式 (4)，全圈奇输入总位重为 $AH/\alpha+O(A)$。这也直接由 $\lg x_t$ 的平方沿圈相消得到。全圈按 $\lceil H\rceil$ 日分块，块数 $O(A/H)$。每块的奇输入最小公倍数位长均不超过 $H^{3/2}R$。逐块应用 03，删去第 2 节的整份大素幂及 $p\le HR$ 的素数，总损失 $O(AH/R)$。再删去**在原圈奇输入中**出现不足 $r$ 次的层，损失至多 $r\lg d_A\le AH/R$。剩余各日仍得 $z_i\mid d_{A-r+1}$，且 $\sum_i\lg z_i\gg AH$。这里对原圈计出现次数，所以即使某份素幂在别处被整体删掉，(1) 仍可用。
+
+令 $B&#x27;$ 为所有剩余 $z_i$ 的最小公倍数位长。另按 $d=\lceil\lambda\sqrt H\rceil$ 日分块。每块由逐层两两容斥，$\sum\lg z_i\le B&#x27;+O(d^3)$，进而
+$$
+                    AH\ll (A/d+1) B&#x27;+O(A d^2).
+$$
+取足够小的固定 $\lambda$ 即得 $B&#x27;\gg H^{3/2}$，余下按第 2 节计不同素数。这里无需假定日高分布均匀。
+
+当 $H^{1/2}R=o(\lg A)$ 时，06 的整体下界 已经强迫第一项。平均日高更大时，本节仍保留较高的秩损失要求。
+
+## 4　可检验的含义
+
+在固定 $\beta,b,C_0$、具有上述高奇日且 $H\to\infty$ 的候选族中，若能证明两项必要条件对充分大的成员同时失败，就得到这些成员的 $Q&gt;1$。当原字的平移列矩阵满秩时，$\det M/\det C$ 的分母 $Q^A$ 因而大于 1。这里没有给 $c_0$、隐含常数和起算点的数值，不能据此对单张有限表作数值否决。
+
+若原列降秩，仍可改用独立的整列。对本原字，取所有含恰好 $K$ 个地址的单项式标签，其中 $K$ 为全字的一的个数，每个相位的实际支撑集给一列恰好只在该相位取 1 的指示量，选此 $A$ 列即可。这个后备办法并不声称仍只用二阶读数。
+
+本结论保留秩的分布信息，单独的 $\det M=\prod_t x_t\det C$ 只给所有不变量的乘积。若忽略第二项中的不同素数个数及小幂次截断，单用 H188b 和低重数层的上界即可给一个较弱的位长下界。新限制在于第二项的整份位长必须由超线性多的不同大素数承担。尚无一般上界阻止两项中的任一项，故没有得到所有充分长本原字的矛盾。
+
+
+独立有限核验：120 个 2 至 6 阶零一非奇异矩阵，4,320 次素幂计数；另 317 个非奇异小整矩阵由子式求 Smith 因子，模 p 奇异时 1,056 次层比较有 600 次严格增加。</p>
+<h2>Limitations</h2><p class="plain">两项必要条件尚无共同的反向上界。常数及充分大阈值未给显式数值，不能直接作为单张有限表的否决。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Smith normal form · large primes · modular rank</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-average-height-smith-entropy-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-average-height-smith-entropy-bound/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-layer-occupancy-superlogarithmic-bound/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-prime-layer-occupancy-superlogarithmic-bound/ ↗</a><a href="https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json" class="">https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1721cff602e36b74983c1921ec57e54dcf803c76eb01219e0e49900131bc7d93</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

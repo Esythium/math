@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spectral bounds on missed first-tag denominator from prefix height range · Esythium</title>
+<meta name="description" content="Current 对 g=(A,K) 为 1 或素数，令 a=A/g、m=⌊2R⌋，则 lg q≤A(lg A+(R+3)lg3)/φ(a)^{1/m}；少数合数 g 也有幂次节省。高度受限且 Q_1 较小时由窗口秩及最低点约束得候选计数。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/fc-height-range-spectral-denominator-bound/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Spectral bounds on missed first-tag denominator from prefix height range</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对 g=(A,K) 为 1 或素数，令 a=A/g、m=⌊2R⌋，则 lg q≤A(lg A+(R+3)lg3)/φ(a)^{1/m}；少数合数 g 也有幂次节省。高度受限且 Q_1 较小时由窗口秩及最低点约束得候选计数。</p>
+<h2>Assumptions</h2><p class="plain">长 A、重 K 的本原循环字，2^A&gt;3^K，R 为 w_i−Ki/A 的全幅，q 为 Q/Q_1。合数公因数仅取正文指定范围。计数使用 Rhin 对数线性形式界的公开转述。</p>
+<h2>Basis and argument</h2><p class="plain"># 从前缀高度的余弦到单标签可漏分母的位数
+
+设 $s$ 是长 $A$、重 $K&gt;0$ 的本原循环二进字，$D=2^A-3^K&gt;0$。写
+$$
+w_0=0,\quad w_{i+1}-w_i=s_i,\quad
+g=(A,K),\quad a=A/g,\quad k=K/g,\quad
+f_i=w_i-Ki/A,\quad R=\max f_i-\min f_i .
+$$
+日期延拓到全体整数。唯一的正周期解 $2y_{i+1}=3^{s_i}y_i+s_i$ 的公共最简分母为 $Q$。空标签与一阶标签 $\sum y_i,\sum y_i s_{i+t}$ 各自分母的最小公倍数为 $Q_1$。记 $q=Q/Q_1,\ \lg=\log_2$。完全失察指 $Q_1=1&lt;Q$。一般问题已有 nero-oss 的反例，详见公开验收源码。下文不依赖反例构造。
+
+## 结论
+
+1. **任意长度，时钟互素或公因数为素数。** 令 $m=\lfloor 2R\rfloor$，则 $m\ge1$ 且
+$$
+\lg q \le \frac{A\bigl(\lg A+(R+3)\lg3\bigr)}{\varphi(a)^{1/m}}. \tag{1}
+$$
+以下两条渐近推论均固定 $g=1$ 或固定素数 $g$。若 $R\le C$，令 $m_0=\lfloor 2C\rfloor$，得 $\lg q\le A^{1-1/m_0+o(1)}$。即使 $R=o(\lg A/\lg\lg A)$，也有 $\lg q=o(A)$。这些结论对 $0&lt;A-K\lg 3\le c/K$ 的近临界时钟直接适用，斜率本身无需额外假设。
+2. **少数合数公因数。** 对 $g=4,9$ 以及 $g=6$ 且 $a$ 奇，固定高度范围时仍有幂次节省，具体不等式见 (6)。这部分需要对不同素因子分开选择折叠相位，不需要原窗口矩阵满秩。
+3. **计数。** 当 $g=1$ 或素数，$R\le L$ 且 $Q_1\le B$，取 $L\ge0$、$B\ge1$，有标记候选字数 $N$ 满足
+$$
+\lg\max(1,N)\le
+\sqrt{A(\lg A+(L+3)\lg3)} + \lg B
++\tau(A)+\lg\tau(D)+O(\lg A) . \tag{2}
+$$
+这里固定 $A,K$，$\tau$ 表示正约数个数。故只要 $L=o(A)$、$\lg B=o(A)$，候选字数即为次指数。此处最低点的多项式上界可用已有的对数线性形式估计。§2 另给保留 $Z_*$ 而不使用该输入的版本。不限制高度的计数见窗口计数稿。
+
+(1) 控制的是漏掉部分的大小。如果 $Q$ 本来就小，它不能保证至少读出一枚素因子。
+
+## 1　用余弦控制标签秩
+
+把 $s$ 的全部循环平移作为行，记有理秩为 $b$。复 Fourier 变换后，$b$ 就是非零频率的个数。更一般地，设周期 $n$ 的实有理列 $u$ 的小数部分等于 $-ht/n\bmod1$，其中 $t$ 为日期，$n&#x27;=n/(h,n)&gt;1$。设 $U$ 是它的频率支撑并入常数频率，$M=\lfloor 2(\max u-\min u)\rfloor$。则
+$$
+|U|^M\ \ge\ \binom{|U|+M-1}{M}\ \ge\ \varphi(n&#x27;). \tag{3}
+$$
+若 $\varphi(n&#x27;)=1$，第二个不等式还可将右侧加 1，因为和集也含常数频率。
+
+证明时在 $[\min u,\max u]$ 上选 $\cos(2\pi x+\theta)$，使之恰有 $M$ 个零点，且避开一切样本值。零点间距 $1/2$，平移后可做到这一点，闭区间两端均可避开。取以这 $M$ 个零点为根的实多项式 $P$，选整体符号使 $P(x)\cos(2\pi x+\theta)$ 在非零点严格为正。于是
+$$
+0&lt;\sum_t P(u_t)\cos(2\pi u_t+\theta)
+=\operatorname{Re}\left(e^{i\theta}\sum_t P(u_t)e^{-2\pi iht/n}\right).
+$$
+故某个 $u^j$，$1\le j\le M$，在该阶 $n&#x27;$ 的频率上非零。$u^j$ 仍为有理列，分圆共轭立刻给出全部同阶频率。它们都在 $M$ 重和集 $M U$ 内，因为乘法对应卷积且允许添零。按多重子集计数即得 (3)。小数部分至少取 $n&#x27;$ 个等距点，故 $M\ge1$。
+
+取 $u=f$。由 $f_{i+1}-f_i=s_i-K/A$，$U$ 就是标签支撑，所以
+$$
+b \ge \varphi(a)^{1/m} .
+$$
+这个论证也允许按实际多重子集数反解更大的秩下界。它没有预设 $s$ 自己在本原频率上非零。
+
+## 2　满秩情形的分母与计数
+
+令 $c_i=3^{w_i}2^{-i}$，在模 $D$ 下作周期列。整圈截距
+$$
+F=\sum_{0\le i&lt;A}s_i2^i3^{K-1-w_i}=Dy_0
+$$
+给出 $Q=D/(D,F)$。递推说明 $Qy_i\equiv c_i Qy_0\bmod Q$，而 $Qy_0$ 与 $Q$ 互素。于是
+$$
+\sum_i c_i=\sum_i c_i s_{i+t}=0\bmod q \quad\text{对所有 }t. \tag{4}
+$$
+特别地，所有平移的 $c$ 都满足同一组等式。
+
+这里使用此前局部分母稿 §5 的窗口秩原理。为便于核查，将所需版本写出。设
+$$
+Z_{ij}=3^{w_{i+j}-\lfloor Ki/A\rfloor-\lfloor Kj/A\rfloor-\lfloor\min f\rfloor}
+\qquad(0\le i,j&lt;A).
+$$
+指数在 $[0,R+3]$。若 $Z$ 满秩，取标签矩阵一个非零 $b$ 阶子式 $M_b$，则
+$$
+q^b\mid M_b\det Z,\qquad b\lg q\le A(\lg A+(R+3)\lg3). \tag{5}
+$$
+确实，模 $q$ 下 $Z$ 与循环矩阵 $(c_{i+j})$ 只差左右两组单位对角因子。取该子式对应的 $b$ 行标签，补上子式列以外的标准基行，得行列式为 $\pm M_b$ 的整数方阵。中间插入左对角因子的逆，取任一模 $q$ 可逆的整数对角提升，再右乘 $Z$。由 (4)，最前 $b$ 行全被 $q$ 整除。按行列式取整除度并用 Hadamard 不等式即可。这里没有把模 $q$ 的秩认作有理秩。
+
+何时满秩可直接用此前稿件定理 4，也可用如下短证。$Z$ 经实数行列缩放成为 $(3^{f_{i+j}})$。对任一 $A$ 次单位根 $\zeta$，写 $\beta=\zeta^a$。令
+$$
+V_j(\beta)=\sum_{0\le h&lt;g}3^{w_{j+ha}-hk}\beta^h,\qquad
+\lambda=3^{k/a}/\zeta .
+$$
+相应 Fourier 值为 $\sum_{j&lt;a} V_j(\beta)\lambda^{-j}$，而 $\lambda^a=3^k/\beta$。若 $g=1$ 或素数，每个 $\beta$ 都有某个 $V_j(\beta)\ne0$。对 $\beta=1$ 用正性。对素数 $g$ 的非平凡根，若全部消失，每个 $j$ 的 $g$ 个系数全相等，推出 $f$ 有周期 $a$，矛盾。由 §3 的不可约性，$\lambda$ 在 $\mathbb Q(\beta)$ 上次数恰为 $a$，故相应 Fourier 值非零。满秩成立，代入 (3)、(5) 即得 (1)。只要（$a$ 奇或 $6\nmid g$）且对每个 $\beta$ 都有某个 $V_j(\beta)$ 非零，同一证明仍适用。
+
+**计数细节。** 记 $T=\sqrt{A(\lg A+(L+3)\lg3)}$。若 $b\le T$，标签谱是按阶的并集，选法至多 $2^{\tau(A)}$。固定频率支撑后，前 $b$ 个连续样本由 Vandermonde 矩阵唯一确定全列，故至多 $2^{\tau(A)+T}$ 个字。若 $b&gt;T$，则由 (5) 有 $Q\le B2^T$，而 $Q\mid D$。记 $z=\min_i y_i$，逐步相乘得
+$$
+2^{A/K}\le 3+1/z,\qquad
+z\le Z_*:=\frac{1}{2^{A/K}-3}\le\frac{K}{3(\log 2)(A-K\lg3)}.
+$$
+给定 $Q$ 和最低点正整数分子 $Qz$，因 $Q$ 奇，每日分子奇偶唯一恢复字位，故含旋转在内至多 $A\tau(D) B 2^T Z_*$ 个字。这里 $\log$ 是自然对数。这已经给出用 $\lg\max(1,Z_*)$ 代替未知常数倍 $\lg A$ 的初等版本。取 $(u_0,u_1,u_2)=(0,A,-K)$，Rozier–Terracol v5 命题 6.3 式 (22) 转述的 Rhin 估计给出 $A\log 2-K\log 3\ge A^{-13.3}$，故 $Z_*\le K A^{13.3}/3$，即得 (2)。这里核对的是该文转述，没有复证 Rhin 原定理。固定 $g$ 时 $\varphi(a)=A^{1-o(1)}$，且 $\lg\tau(D)=o(A)$，可直接用 $\tau(n)=n^{o(1)}$ 及 $n/\varphi(n)\le\tau(n)$。
+
+## 3　折叠后逐个选择相位
+
+设
+$$
+u_j=\sum_{h&lt;g} f_{j+ha},\qquad
+R&#x27;=\max_j u_j-\min_j u_j,\qquad
+a&#x27;=\frac{a}{(g,a)}&gt;1,\qquad m&#x27;=\lfloor 2R&#x27;\rfloor .
+$$
+对每个 $d\mid g$，取任一本原 $d$ 次根 $\beta$。要求以下两条。
+
+* $a$ 奇或 $6\nmid g$。
+* 若 $V_j(\beta)=0$ 对全部 $j$ 成立，则对所有 $j$，$\sum_{h&lt;g} 3^{-w_{j+ha}+hk}\beta^{-h}=0$ 也成立。
+
+则
+$$
+\boxed{\quad
+\lg q \le \lg g+
+\frac{g a\left(\lg a+2\lg g+(R+3)\lg 3\right)}{\varphi(a&#x27;)^{1/m&#x27;}}.
+\quad} \tag{6}
+$$
+第二条对 $g=4,6,9$ 自动成立。事实上，若 $d=p^v&gt;1$，将 $g$ 项先按模 $d$ 分组，再用 $\Phi_d$ 可知相差 $d/p$ 的各组有相同的正幂和。每组只有 $g/d\le3$ 项。等长且至多三项的 3 幂和唯一决定多重集，因三项发生进位只可能是三项相同，进位后仅有一项。故取倒数后各组仍相等。如果 $d=6=g$，把位置按模 2、3 分成 $2\times3$ 表。缺失本原频率等价于表为行函数加列函数，因为仅剩阶 $1,2,3$。每个矩形两条对角线的两项和相同，用同一唯一性知取倒数仍成立，所以本原频率仍缺失。$d=1$ 的前提根本不会触发。
+
+**折叠标签的秩。** 令 $s&#x27;_j=\sum_{h&lt;g}s_{j+ha}$。相位 $c&#x27;_j=\sum_{h&lt;g}c_{j+ha}$ 与 $s&#x27;$ 的所有移位配对都模 $q$ 为零，因这恰是 (4) 对 $t,t+a,\ldots,t+(g-1)a$ 求和。$u$ 的小数部分来自 $-gkj/a$，一步差为 $s&#x27;_j-gk/a$。故由 (3) 折叠标签矩阵秩 $b&#x27;\ge\varphi(a&#x27;)^{1/m&#x27;}$，且 $R&#x27;\le gR$。
+
+**不可约性。** 延用局部分母稿定理 4 的论证。在含 $\beta$ 的分圆域上，$X^a-3^k/\beta$ 若有真因子，设其次数为 $l$。根的乘积表明 $3^{kl/a}$ 属于某个分圆域。这要求 $a/(a,l)\le2$，因为更高次的正实 $3$ 次根由 Eisenstein 判别生成非正规的实域，不能在阿贝尔扩张中。故唯一可能是 $a$ 偶、$l=a/2$。在加入 $\sqrt3,\sqrt\beta$ 的分圆域上，两个半次因子各自不可约，因而在原域上可约必有 $\sqrt{3/\beta}\in\mathbb Q(\beta)$。若 $d$ 奇，可取固定 $\beta$ 且将 $\zeta_{12}$ 提至 7 次的自同构，令 $\sqrt3$ 变号而 $\sqrt\beta$ 可取在原域。若 $d$ 偶且 $3\nmid d$，可取固定 $\zeta_{2d}$ 且将 $\zeta_{12}$ 提至 5 次的自同构，结论相同。在本节假设下这两种情形已够用。
+
+**局部矩阵。** 对有非零 $V_j(\beta)$ 的 $d$，定义 $a$ 阶矩阵
+$$
+Z^{(d)}_{ij}=3^{-\lfloor ki/a\rfloor-\lfloor kj/a\rfloor-\lfloor\min f\rfloor}
+ V_{i+j}(\beta),\qquad 0\le i,j&lt;a.
+$$
+它在 $\mathbb Z[\beta]$ 上，每个共轭下矩阵元绝对值至多 $g3^{R+3}$。$V_{j+a}=3^k\beta^{-1}V_j$，故前 $a$ 个平移独立。否则将系数域上的次数小于 $a$ 的湮灭式与刚证的不可约式取最大公因式，会得序列恒零。于是 $\det Z^{(d)}\ne0$。
+
+取折叠标签矩阵的一个非零 $b&#x27;$ 阶子式 $M$。给每个 $p\mid q$，写 $e=v_p(q)$，令 $r=3^k2^{-a}$，$d=\operatorname{ord}_p r\mid g$，$p\nmid d$。由奇素数的二项式提升，
+$$
+v_p(r^d-1)=v_p(D)-v_p(g).
+$$
+取与 $r$ 模 $p$ 相同的 $p$ 进 $d$ 次根 $\beta_p$。逐次提升 $X^d-1$ 时导数是单位，故此根唯一，且 $v_p(r-\beta_p)=v_p(D)-v_p(g)$。它给出 $\mathbb Q(\beta)\to\mathbb Q_p$ 的嵌入。
+
+若 $V_j(\beta)$ 全部为零，由第二条输入逆幂和也全零。由于 $c_{i+1}^{-1}=2(1-2s_i/3)c_i^{-1}$，逐项相加得
+$$
+F=3^{K-1}\sum_i s_i c_i^{-1}
+\equiv \frac{3^K}{4}\sum_i c_i^{-1}\pmod D .
+$$
+按模 $a$ 折叠后，把 $r$ 换成 $\beta_p$ 就是上面逆幂和乘各列的 2 幂。因此 $v_p(F)\ge v_p(D)-v_p(g)$，从而 $e\le v_p(Q)\le v_p(g)$。
+
+否则在上述嵌入下，模 $p^{(e-v_p(g))_+}$，$Z^{(d)}$ 与 $(c&#x27;_{i+j})$ 只差左右两组单位对角因子。仿照 (5) 可得
+$$
+b&#x27;(e-v_p(g))_+\le v_p(M)+v_p(\det Z^{(d)}(\beta_p)).
+$$
+这里先在 $\mathbb Z_p$ 中精确取行列式，再用其代数整数范数吸收右侧第二项。其余嵌入的赋值非负，所以同一个 $d$ 分到的所有 $p$ 只需支付一次绝对范数。于是
+$$
+b&#x27;\lg\big(q/(q,g)\big)\le
+b&#x27;\lg(g\sqrt a)+\sum_{d\ {\rm active}}\varphi(d)\,a\lg(g\sqrt a\,3^{R+3}).
+$$
+上式的 active 表示存在 $j$ 使 $V_j(\beta)\ne0$ 的阶 $d$。用 $\sum_{d\mid g}\varphi(d)=g$ 及 $b&#x27;\le a$ 得 (6)。这里先提升单位根再取范数，避免把只精确到 $p^e$ 的结式代入无理由地放大到 $p^{e b&#x27;}$。
+
+## 4　适用边界
+
+* 公因数为 1、任一素数的 (1) 和 (2) 不要求折叠标签有大秩。(6) 的第二条是真实分母上的条件，不需要两类标签读数同时在逆序也为整数。
+* 对 $0&lt;A-K\lg3\le c/K$ 没有证明 $R=o(A)$，也没有证明 $Q$ 必有线性位数。因此这些界没有解决近临界一阶检测的全称命题。
+* 如果能证明逆幂同步消失或单独控制不同步的那些 $p$，则 (6) 还可用于更多公因数。四项等长 3 幂已可能有 $1+1+1+9=3+3+3+3$，所以这里至多三项的理由不能直接扩张。
+* 独立复算程序以逐字递推计算分母，以分圆整除计算标签秩，再直接代入 (3)、(5)、(6)。程序只是演算交叉检验，正文推导不依赖有限试验。</p>
+<h2>Limitations</h2><p class="plain">只控制遗漏量大小；若 Q 本来很小不保证读出素因子。非一般时钟、有限复算不代替证明。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/html/2502.00948v5" class="">https://arxiv.org/html/2502.00948v5 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-window-rank-and-general-clock-denominator/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fc-near-critical-low-visible-denominator-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/fc-near-critical-low-visible-denominator-count/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/31c79584829ceaf49973de05c7dfaeb0206c973e/lean/Conjectures/Cuts/Refute54a7500adf96c4edeef54e32.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/31c79584829ceaf49973de05c7dfaeb0206c973e/lean/Conjectures/Cuts/Refute54a7500adf96c4edeef54e32.lean ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>6b218202251fa2c2c1e6771f1be6c3ac7992b0d68dbddfe7999d0261ceff3aa3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

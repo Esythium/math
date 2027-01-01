@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiscale reversal sorting costs and exact order recovery from low bits · Esythium</title>
+<meta name="description" content="Current 对本原正有理奇加速闭圈的任意 d|g|gcd(A,K)，q=g/d，C_g、C_d 为逐行反序数，W_j 为各行的模 q 类别字。异类费用 C_g−C_d≥∑dist(W_r,W_{r+1})≥dist(W_j,W_j−1)，并有按颜色中名次与有向差的逐层极大变差下界；g=2d 时 C_{2d}−C_d≥max_j∑_…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-multiscale-reversal-sorting-cost/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Multiscale reversal sorting costs and exact order recovery from low bits</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对本原正有理奇加速闭圈的任意 d|g|gcd(A,K)，q=g/d，C_g、C_d 为逐行反序数，W_j 为各行的模 q 类别字。异类费用 C_g−C_d≥∑dist(W_r,W_{r+1})≥dist(W_j,W_j−1)，并有按颜色中名次与有向差的逐层极大变差下界；g=2d 时 C_{2d}−C_d≥max_j∑_{h=1}^{2d−1}|S_j(h)|≥max(d,max|S_j(h)|²)。给定整数闭合假设，可通过有限低位精确恢复同一行所有带符号整数差及名次，权峰行所需位长仅为行极差加 ⌈log₂K⌉+1。构造有理族使层费用≥d²。</p>
+<h2>Assumptions</h2><p class="plain">排序费用适用正有理本原闭圈；同一行带符号差的低位恢复使用整数闭合、统一尺度、严格半模差界。相邻层以约数链组织。</p>
+<h2>Basis and argument</h2><p class="plain"># 不同等分之间的反序费用与同一切点的低位恢复
+
+承整圈交错秩的记号。固定任意 $g\mid\gcd(A,K)$，$K=gk,A=gw$。用 $g$ 列的实数 $Z_{j,b}=2^{t_{j,b}}x_{j+bk}$ 逐行排序。相邻两行所有逆序对在 $k$ 行内的总数为 $C_g$。下文给出一个放大逐滞后下界的条件。排序费用适用于所有本原正有理圈。第 3 节才用整圈整除，能从有限低位预先算出指定行的全部名次，把它与整数反序候选数直接比较。
+
+## 1　每层只收新边的费用
+
+取 $d\mid g,\ q=g/d$，把列号按模 $q$ 分成 $q$ 类，各有 $d$ 项。用 $W_j$ 表示第 $j$ 行按 $Z$ 递增后写下的类别字，每类出现 $d$ 次。$W_{j+k}=W_j-1$，减法对每个字母模 $q$ 进行。
+
+写 $\mathrm{dist}(V,W)$ 表示同重多色字用相邻交换从 $V$ 变成 $W$ 的最少步数。按每种字母从左至右匹配到相同字母的对应次出现，求所得排列的逆序数即可。因为交换相同字母无益，不交换相同字母即保留出现次序，任何最短冒泡排序都可实现。
+
+**定理。** 对任一 $j$，
+$$
+ \boxed{\quad
+ C_g-C_d\ \ge\sum_{r=j}^{j+k-1}\mathrm{dist}(W_r,W_{r+1})
+       \ \ge\ \mathrm{dist}(W_j,W_j-1).\quad}                   \tag{1}
+$$
+所有同类内的反序合计恰为 $C_d$。事实上 $b=u+qv$ 时
+$$
+ t_{r,u+qv}=s_{r+uk+v(qk)}-(qw)v-wu.
+$$
+最后一项只对整类作相同缩放。把 $0\le u&lt;q$ 对应的 $q$ 小段接起，恰好是 $d$ 等分的 $qk$ 行。其余交换全是异类交换，故把相邻逆序排序投影到类别字即得第一项。第二项是三角不等式。每行总费用及同类费用都按 $k$ 周期重复。
+
+还可让不同的两类名次各自选择切点。对 $1\le r&lt;s\le d$ 和 $0&lt;c&lt;q$，记
+$$
+ f_{j,r,s,c}(u)=
+ \mathbf1\{\text{第 }j\text{ 行中，类 }u\text{ 的第 }r\text{ 小在类 }u+c
+                   \text{ 的第 }s\text{ 小之后}\}.
+$$
+则
+$$
+ C_g-C_d\ \ge\
+ g-d+\sum_{r&lt;s}\sum_{c=1}^{q-1}
+       \max_j\sum_{u\bmod q}|f_{j,r,s,c}(u+1)-f_{j,r,s,c}(u)|.      \tag{2}
+$$
+证明时给每一类按出现次序编号并沿每次异类交换保留该编号。两枚同类标签交换时，对应的颜色字没有变化，故保留其两个位置的编号。每对不同类、不同编号的相对次序变化各要一次异类交换，且唯一属于上述一对 $r&lt;s$ 与一个有向差 $c$。同一组 $r,s,c$ 的费用按行以 $k$ 为周期。固定初行 $j$，末行的比较表是初行向前移一列，给出 (2) 最后一项。相同编号间的费用另计。对每个编号，$q$ 种类别的初末排列相差一个 $q$ 循环，至少要 $q-1$ 次交换，合计 $d(q-1)=g-d$。
+
+任一 $f_{j,r,s,c}$ 都不可能全为 1，否则类 $u$ 的第 $r$ 小总大于类 $u+c$ 的第 $r$ 小，迭代不可能。因此只要有一次反序比较，该项就至少为 2。
+
+## 2　二等分层有简单的面积公式
+
+令 $g=2d$。在一行 $j$ 中记 $S_j(h)$ 为前 $h$ 名中偶列数减去奇列数。此时
+$$
+ \boxed{\quad C_{2d}-C_d\ \ge\ \max_j\sum_{h=1}^{2d-1}|S_j(h)|
+           \ \ge\ \max\{d,\ \max_{j,h}|S_j(h)|^2\}.\quad}        \tag{3}
+$$
+从字到逐位互补字，在第 $h$ 道切口左侧的偶列数净变动为 $-S_j(h)$，每步只能通过一道切口并移动一项。依出现次序移动偶列即达此费用。奇数切口至少付 1，总共 $d$ 道。路径从零开始每步增减一再回到零，达到绝对值 $B$ 至少扫过 $1+\cdots+B+(B-1)+\cdots+1=B^2$。
+
+若某一行所有偶列都排在所有奇列之前或之后，费用至少为 $d^2$，逐滞后存在只要求 $d$。更一般地，(2) 中若各类在一行均各占一段，每个 $r&lt;s,c$ 都至少给 2，总费用至少 $d^2(q-1)$。任取约数链 $1=g_0\mid g_1\mid\cdots\mid g_m$，各级差 $C_{g_i}-C_{g_{i-1}}$ 可直接相加，因为每一级只计新加入的异类对。上界也可分别只取该级的异类候选边数。
+
+例如奇步间距 $(1,1,1,1,6,1,1,4)$ 给本原正有理圈，$K=8,A=16$，$D=58975$。取 $g=4,d=2$。第 0 行的递增列号为 $(2,0,3,1)$，第 1 行为 $(2,1,3,0)$，终行为 $(1,3,2,0)$。两次异类费用都是 2，同类合计 1。故 $C_4-C_2=4$，正好达到 (3)。这里只核对排序费用，并无整数性。
+
+## 3　如何只用短窗恢复整行排序
+
+沿用同期峰后前缀界 §2的估计。令
+$$
+ \theta=A/K,\quad M=\max_i(s_i-i\theta),\quad c_i=2^{s_i-i\theta-M},
+ \quad Y_i=c_i x_i,\quad \beta=3/2^\theta&lt;1.
+$$
+由 $Y_{i+1}=\beta Y_i+2^{-\theta}c_i$，
+$$
+ Y_i=\frac{2^{-\theta}}{1-\beta^K}
+            \sum_{r=1}^K\beta^{r-1}c_{i-r}.
+$$
+各加权和都在 $\beta^{K-1}\sum c_i$ 与 $\sum c_i$ 之间，故任意二者的 $Y$ 差小于 $2^{-\theta}K$。写 $l_j=\min_b t_{j,b}$，则
+$$
+ X_{j,b}=2^{-l_j} Z_{j,b}=2^{M+j\theta-l_j}Y_{j+bk}.
+$$
+对真圈 $X_{j,b}$ 是互异整数。选整数 $L\ge1$ 使
+$$
+              2^{L-1}\ge 2^{M+j\theta-l_j-\theta}K.
+$$
+因此从全部 $X_{j,b}\bmod 2^L$ 可恢复同一行任意一对差的**带符号整数值**，取绝对值严格小于 $2^{L-1}$ 的代表即可。若没有这样的代表、出现重值或三项差不相加，就已排除。每一列所需的原始奇步间距只须自该奇日累计到 $L-(t_{j,b}-l_j)$ 天，非正时连一步也不需要。使用主稿第 2 节的逆算即可。
+
+若本行包含权峰，$M+j\theta$ 正好是本行最晚时刻，故 $L$ 只需该行极差加 $\lceil\lg K\rceil+1$。不必输入峰高，也不必计算 $D$ 或精确日值。把恢复的次序放进 (1)–(3)，再按主稿 (3)–(4) 统计异类候选边。任何一级容量不足就排除整圈。这里不可把 $X$ 改成分别取整的有理值，排序的整数差恢复恰是使用全局整除的位置。
+
+## 4　费用放大可以随等分数增加
+
+给定 $g=2d$，取充分大的 $k$，$w=\lceil k\lg3\rceil$。构造三种块，均 $k$ 奇步、$w$ 天，以块首为第 0 日。$U$ 的奇时刻为 $0,1,\ldots,k-1$，$U&#x27;$ 把 $k-1$ 换为 $k$。$V$ 的奇时刻为 $0,w-k+1,\ldots,w-1$。按 $(UV)^d$ 交替，恰把一份 $U$ 改为 $U&#x27;$。间距 2 只出现一次，故本原。
+
+从块首到下一块首的仿射映射为 $x\mapsto\lambda x+f$，其中 $\lambda=3^k/2^w&lt;1$，$f=2^{-w}\sum_i3^{k-1-i}2^{s_i}$ 用块内日号。对未修改的交替圈，偶列和奇列各有一个值，两值差为 $(f_V-f_U)/(1+\lambda)$。有 $f_V\ge3^{k-2}2^{1-k}$，$f_U=(3^k-2^k)/2^w&lt;1$。改动量 $\epsilon=f_{U&#x27;}-f_U=2^{k-1-w}$。修改后一周的周期解在各块首相对原值增加 $\epsilon\lambda^j/(1-\lambda^g)$，其中 $0\le j&lt;g$ 由距改动块末端的块数给出。全部改动量的极差小于 $\epsilon$，不论 $\lambda$ 离 1 多近。故第 0 行仍有整组偶列在奇列同一侧，(3) 迫使 $C_{2d}-C_d\ge d^2$。这里可先选任意增长的 $d$，再取足够大的上侧收敛分母 $k$，使 $A-K\lg3&lt;2d/k$ 也趋零。
+
+该族验证多层几何费用能远超逐滞后下界。它是正有理闭字，长奇跑可能另受旧整数圈判据限制。尚未证任意真圈必有高费用切点，互素时钟也没有这组非平凡等分。
+
+独立复核：* 多等分。第 1 节式 (2) 要按**颜色中的名次**计数。固定 $r,s,c$，两类之间指定编号的先后变化在任何一整轮的总费用相同，因为末行与首行相差所有类别的同时循环移位。因而各组可以独立选切点再相加。相同编号的费用另付 $d(q-1)$，无重复。二色互补的面积下界来自各道切口的净流量。令 $Y_i=c_ix_i$ 时，全部 $Y$ 的极差至多 $2^{-\theta}(\sum c_i)(1-\beta^{K-1})/(1-\beta^K)&lt;2^{-\theta}K$，故短窗恢复带符号差所需的严格半模界成立。末节单改一块造成的响应极差为 $\epsilon(1-\lambda^{g-1})/(1-\lambda^g)&lt;\epsilon$，不受接近共振影响。
+
+有限排列检查 42,336 组，覆盖 (d,q,k)=(2,2,2),(2,3,1),(3,2,1),(2,4,1)，核验逐组变差及面积界。</p>
+<h2>Limitations</h2><p class="plain">不要求全部真圈必有高费用切点。互素时钟无非平凡等分；有理反例不自动满足真整数排序恢复。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · multiscale reversals · order recovery · sorting cost</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-reversal-chord-interlacement-rank/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-reversal-chord-interlacement-rank/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/ ↗</a><a href="https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json" class="">https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>cbda3edc6a462c5933fc9c33c7f21bbaa7a913227dad98c9ef94ffff3c10fff5</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

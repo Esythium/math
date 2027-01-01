@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grouped adjacent swaps with exact ranks at every observation degree and actual denominator · Esythium</title>
+<meta name="description" content="Current 固定长 R 重 k≥1 基段，2^R&gt;3^k，取 m 处不相交相邻位对 10，令不同奇素周期 p_j 的非恒驱动列 β_j 决定第 j 处是否改为 01。B=∏p_j，A=RB，K=kB。所得字本原，r_d=rank V_d=R∑_{|J|≤d}∏_{j∈J}(p_j−1)，首次满秩阶为 m。设 w_j 为驱动重，E_…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-grouped-swaps-exact-rank-denominator/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · construction</div>
+<h1>Grouped adjacent swaps with exact ranks at every observation degree and actual denominator</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定长 R 重 k≥1 基段，2^R&gt;3^k，取 m 处不相交相邻位对 10，令不同奇素周期 p_j 的非恒驱动列 β_j 决定第 j 处是否改为 01。B=∏p_j，A=RB，K=kB。所得字本原，r_d=rank V_d=R∑_{|J|≤d}∏_{j∈J}(p_j−1)，首次满秩阶为 m。设 w_j 为驱动重，E_j=(p_j−1)/2 log₂[w_j(p_j−w_j)/(p_j−1)]，则 max(R∑ floor(log₂p_j),r_1−R−∑E_j)≤log₂Q&lt;r_1+∑log₂p_j。故全族 Q&gt;1；当 max log₂p_j=o(R) 且 ∑(p_j−1)→∞，有 log₂Q∼rank C。另构造近临界族 Δ→0，其中每个固定阶秩 o(A)，最小位移距离可取 h∼B 的数量级。</p>
+<h2>Assumptions</h2><p class="plain">本原正有理闭字的特殊独立驱动块结构；精确秩和结式界使用不同奇素周期，逐列分母整除还有一般互素本原周期的限定推广。</p>
+<h2>Basis and argument</h2><p class="plain"># 分组交换的逐阶秩与实际分母
+
+本节在一类闭合字上同时算出每个 $V_d$ 的秩和实际 $Q$ 的对数主项。单组时一阶满秩，多组时可使每个固定阶的秩都是 $o(A)$。证明直接用整圈递推的整数分子，包含分母为一的排除。检验范围不包括任意模板。
+
+## 1　命题
+
+固定一个长 $R$、重 $k\ge1$ 的二元基段，$u=2^R&gt;v=3^k$。在段内选 $m\ge1$ 个互不相交的相邻位对，每对的基准写法为 $10$。取不同奇素数 $p_1,\ldots,p_m$，各取非恒定的 $p_j$ 周期二元列 $\beta_j$，令
+$$
+ B=\prod_j p_j,\qquad A=RB,\qquad K=kB .
+$$
+依次拼接 $B$ 段。第 $b$ 段的第 $j$ 对在 $\beta_j(b)=1$ 时改为 $01$，其余不改。允许各对相隔任意长，两对也可紧挨。相位由各列自己选。此处 $R,B$ 只用于本篇。
+
+设 $V_d$ 的每列为至多 $d$ 个位移奇偶标签的同行乘积，包含常数列。$C=V^\top V$ 仍取 $V$ 为全部单标签平移。所得字本原。对一切 $d\ge1$，
+$$
+ \boxed{\quad
+ r_d=\operatorname{rank}V_d
+   =R\sum_{\substack{J\subseteq\{1,\ldots,m\}\\ |J|\le d}}
+                    \prod_{j\in J}(p_j-1).
+ \quad} \tag{10}
+$$
+特别地 $\operatorname{rank} C=r_1$，首次满秩阶数恰为 $m$。令 $w_j=\sum_{b\bmod p_j}\beta_j(b)$，
+$$
+       E_j=\frac{p_j-1}{2}\lg\!\left(\frac{w_j(p_j-w_j)}{p_j-1}\right).
+$$
+对应正有理圈的共同最简分母满足
+$$
+ \boxed{\quad
+         \max\left(R\sum_j\lfloor\lg p_j\rfloor,\ r_1-R-\sum_j E_j\right)
+             \ \le\ \lg Q\ &lt;\ r_1+\sum_j\lg p_j .
+ \quad} \tag{11}
+$$
+特别地，**任意参数均有 $Q&gt;1$**。若 $\max_j\lg p_j=o(R)$ 且 $\sum_j(p_j-1)\to\infty$，则 $\lg Q\sim\operatorname{rank} C$。在此附加假设下，$m=1$ 的满秩分支满足 $\lg\operatorname{den}(\det M/\det C)\sim A^2$。任意 $m$ 在第 $m$ 阶选可逆列基也能用二阶读数末段的行列式公式。
+
+## 2　频率如何逐阶补齐
+
+记第 $j$ 对首位在段内的零起偏移为 $a_j$，基段多项式为 $P(X)$。任取 $A$ 次单位根 $z$，令 $x=z^R$。整字多项式在该处为
+$$
+ P(z)\sum_{b&lt;B} x^b+
+      \sum_j z^{a_j}(z-1)\sum_{b&lt;B}\beta_j(b)x^b . \tag{12}
+$$
+若 $x\ne1$，只有 $x$ 的阶恰等于某个 $p_j$ 才能有非零项，且此时对应项确实非零。因为 $f_j(X)=\sum_{b&lt;p_j}\beta_j(b)X^b$ 非恒系数，不被 $1+\cdots+X^{p_j-1}$ 整除。
+
+若 $x=1$，$z=1$ 给 $K&gt;0$。设 $z\ne1$ 且 (12) 消失，则
+$$
+       BP(z)+(z-1)\sum_j z^{a_j}(B/p_j)w_j=0 .
+$$
+在 $\mathbb Z[z]$ 模 $p_j$，除第 $j$ 项外均消失，其中 $(B/p_j)w_j$ 为整数单位模 $p_j$，$z$ 也为单位。因此 $(z-1)/p_j$ 为非零代数整数。它的所有共轭模至多 $2/p_j&lt;1$，与非零整数范数矛盾。此处不必假定 $p_j\nmid R$。
+
+以频率 $\xi\bmod A$ 参数化 $z$。频率降至模 $B$，再按各 $p_j$ 作中国剩余分解，恰好至多一个非零坐标的所有频率活跃，且每一份均有全部 $R$ 个提升。特别地，这个支撑在 $\mathbb Z/A$ 中生成全群，故字本原。由03 式 (8) 的列空间论证，$V_d$ 对应活跃频率的 $d$ 重和集。模 $B$ 后恰是至多 $d$ 个非零坐标，且全部提升仍在，遂得 (10)。常数列在单标签张成中，因为标签和为 $K$。
+
+## 3　同一起点处只留一列的真差
+
+写 $Y_b=y_{Rb}$。由整段递推
+$$
+             uY_{b+1}=vY_b+F+\sum_j c_j\beta_j(b),\qquad
+             c_j=2^{a_j}3^{l_j}. \tag{13}
+$$
+这里 $F$ 是基段的截距分子，$l_j$ 是第 $j$ 对结束后的奇重。两位内 $10$ 改为 $01$ 时唯一奇位的截距项恰翻倍，所有其他项的后缀重不变，各交换的增量可相加。
+
+令 $Z_{j,b}$ 是 $uZ_{j,b+1}=vZ_{j,b}+\beta_j(b)$ 的 $p_j$ 周期解。因为全周乘子不等于一，(13) 的唯一周期解为
+$$
+ Y_b=\frac F{u-v}+\sum_j c_j Z_{j,b},\qquad
+ Z_{j,0}=\frac{N_j}{u^{p_j}-v^{p_j}},\qquad
+ N_j=\sum_{b&lt;p_j}u^b v^{p_j-1-b}\beta_j(b).
+$$
+置 $L_j=(u^{p_j}-v^{p_j})/(u-v)$。由上式直接得 $Q\mid(u-v)\prod_jL_j$，且
+$u^{p_j-1}\le L_j\le p_j u^{p_j-1}$，得到 (11) 的上界。
+
+现取同一个原圈上的整段位移 $b_j$，在模 $p_j$ 为一，在其余每个素数模下为零。令 $p=p_j$，由单步递推得到
+$$
+ Y_{b_j}-Y_0=c_j(Z_{j,1}-Z_{j,0})
+     = c_j\,\frac{\beta_j(0)L_j-N_j}{uL_j}.
+$$
+$L_j$ 与 $6$ 互素，故 $L_j/\gcd(L_j,N_j)$ 整除 $Q$。另外，各 $L_j$ 两两互素。若素数 $\ell$ 同时整除两个，则 $u/v$ 在模 $\ell$ 的阶同时整除两个不同素数，故 $u/v=1$，于是 $\ell$ 须同时整除这两个素数，矛盾。因此
+$$
+             \prod_j\frac{L_j}{\gcd(L_j,N_j)}\ \mid\ Q . \tag{14}
+$$
+关键是先对同一整圈中两天的真实日值作差，因式 $u-v$ 已精确消掉。若先把两处截距对分圆模数取模，再作差，会在 $p_j\mid u-v$ 时多出潜在损失。
+
+## 4　实际可能的约分
+
+**逐个参数的下界。** $0&lt;N_j&lt;L_j$，因为 $L_j$ 是同一正权表将 $\beta_j$ 全换成一的结果。故 (14) 的每项都大于一。还有定量版本。令 $q_j=L_j/\gcd(L_j,N_j)$，$W_b=(u-v)Z_{j,b}$，则
+$$
+             0&lt;W_b&lt;1,\qquad uW_{b+1}=vW_b+(u-v)\beta_j(b).
+$$
+$W_0=N_j/L_j$，每个 $W_b$ 都有相同的最简分母 $q_j$，因为其分母均整除 $L_j$ 且 $L_j$ 与 $uv$ 互素。若两处 $W$ 相同，递推对模 $u$ 取值可读出同样的 $\beta_j$ 位，因为 $q_j$ 是单位且 $u-v$ 与 $u$ 互素。往后逐位相同违反本原性。因此 $p_j$ 处值互异。长度 $\ell=\lfloor\lg p_j\rfloor$ 的首串只有 $2^\ell&lt;p_j$ 种。某两处首串相同，其分子差非零且被 $u^\ell$ 整除，故 $q_j&gt;u^\ell$。
+
+这一论证和 (14) 也适用于**任意两两互素的整数周期** $p_j\ge2$，各驱动列要求本原。偶数或合数周期时取 $\ell=\lfloor\lg(p_j-1)\rfloor$ 即可。此处不延伸 (10) 或下述结式界。
+
+**秩主项的下界。**
+
+$d_j=\gcd(L_j,N_j)$ 整除
+$$
+  \left|\operatorname {Res}(\Phi_p,f_j)\right|
+           =\prod_{\zeta^p=1,\ \zeta\ne1}|f_j(\zeta)| .
+$$
+因为 $v$ 可逆模 $d_j$，$u/v$ 是这两个整多项式的共同根模 $d_j$，套用整系数结式恒等式。该结式不为零已由第二节证明。Parseval 给出 $\sum_{\zeta\ne1}|f_j(\zeta)|^2=w_j(p-w_j)$，代入算术几何均值即得 $\lg d_j\le E_j$。将其用于 (14) 得 (11) 的第二个下界。若某列的一集为步长非零的连续等差段，非空非满，则结式的绝对值恰为一，因为等比求和的分子分母在遍历非平凡根时互为重排。
+
+## 5　所有固定阶同时低秩的近临界族
+
+固定 $0&lt;\gamma&lt;1$，取 $\alpha=\lg3$ 的任意趋于无穷的上侧收敛子 $R/k$，有 $0&lt;R-\alpha k\ll1/R$。令
+$$
+           m=\lfloor\sqrt{\lg R}\rfloor,\qquad X=R^{\gamma/m}.
+$$
+在 $[X^{1-1/\sqrt m},X]$ 中取不同奇素数 $m$ 枚。存在性由 $\pi(X)\gg X/\ln X$ 即得，初等证明可对 $\binom{2n}n\ge4^n/(2n+1)$ 用每素数贡献至多 $2n$，取 $n=\lfloor X/2\rfloor$。于是 $B=R^{\gamma+o(1)}$，
+$$
+ \Delta=B(R-\alpha k)\longrightarrow0,\qquad
+ r_1\sim\lg Q=R^{1+o(1)}=A^{1/(1+\gamma)+o(1)}.
+$$
+任意固定的 $d\ge1$ 有 $r_d\le R(1+\sum_j p_j)^d=R^{1+o(1)}=o(A)$。反过来首次满秩仍要恰好 $m$ 阶。
+
+可同时令最小移位汉明距 $h\asymp B$。把基段开头 $2m$ 位定成 $m$ 对 $10$，其余任意补足规定重。令 $\beta_j$ 为模 $p_j$ 非零平方的指示。每个可变位置在全部 $B$ 段中的零、一比例均至少 $1/3$。位移不是 $R$ 的倍数时，可变位置模 $R$ 的集合为真连续短段，平移后必有一点落到不变位置，故费用至少 $B/3$。位移是 $R$ 的非零倍数时，至少一组的模素数位移非零，该列同自己的平移有至少 $(p_j-3)/2$ 个不同。事实上二次特征 $\chi$ 在非零位移 $a$ 下有 $\sum_z\chi(z)\chi(z+a)=-1$，令 $z\ne-a$，作代换 $z/(z+a)$ 即得。去掉 $0,-a$ 两项即可比较指示列。反向只使一组发生平移，费用至多 $2B$。由此两侧界同时成立。
+
+## 6　范围与相邻结果
+
+并行稿的整数投影和共享阶条件已有一般整分组框架。本稿选取特殊的分组交换，基段中相隔很远的多个位置可独立变化。此时段截距恰线性相加，一次整段差可单独看见一个素周期。这里补入逐阶列空间的精确公式和 $\lg Q\sim r_1$，未将已知的整分组排除另算一次。没有证明每个低秩字都可这样分组，也没有证明一般满秩字不能形成无界整数圈。
+
+独立复核：* 矩阵 04。字符降至模 $B$ 后恰好覆盖坐标轴，全体 $R$ 个提升都存在。$z^R=1$ 处的代数整数论证不要求 $p_j\nmid R$。单独位移一列时
+$$
+ Y_{b_j}-Y_0=\frac{c_j}{uL_j}(\beta_j(0)L_j-N_j),
+$$
+故 $L_j/\gcd(L_j,N_j)\mid Q$。不同 $L_j$ 的公共素因子会迫使 $u/v=1$，再由有限几何和式迫使该素因子同时整除两个不同素数。结式估计只在素周期中使用。驱动值同分母后从模 $u$ 可恢复当前符号，首串碰撞时分子差必为 $u^\ell$ 的非零倍数。此项在一般互素本原周期中取 $\ell=\lfloor\lg(p_j-1)\rfloor$ 才不越界。</p>
+<h2>Limitations</h2><p class="plain">不覆盖任意低秩字或普通高秩字。分母排除仅对所造字族；近临界渐近和有限实验分开。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator · exact rank · grouped swaps · rational cycles</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-sparse-shifts-gram-common-frequency/ ↗</a><a href="https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json" class="">https://github.com/Esythium/math/blob/734c9cfdcacaeae5534253588547a8aa0d0beb36/docs/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:07:08Z">2027-01-01T01:07:08Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>ef0d2448e2069700ac0ba2cdabd902ad7580febff4a5e66135bf9d2857da0291</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
