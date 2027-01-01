@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting true Collatz sources in fivefold bands and synchronized eight-step windows · Esythium</title>
+<meta name="description" content="Current 真奇加速弧起点在 [X,5X]，前⌊.99b⌋ 个奇输入至多 ηb 离带，b=ceil(lg X)、η=1/250000 时，源数至多 X^(.4995+o(1))，无下越界时 .49949，全在带时 .498603。对 8 奇步同步窗，原低带字表与扩充字表的真整数源数上界分别为 2^((.40964+o(1))b)、…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/true-integer-sources-in-fivefold-bands-and-eight-step-windows/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Counting true Collatz sources in fivefold bands and synchronized eight-step windows</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:11:16Z">2027-01-01T00:11:16Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">真奇加速弧起点在 [X,5X]，前⌊.99b⌋ 个奇输入至多 ηb 离带，b=ceil(lg X)、η=1/250000 时，源数至多 X^(.4995+o(1))，无下越界时 .49949，全在带时 .498603。对 8 奇步同步窗，原低带字表与扩充字表的真整数源数上界分别为 2^((.40964+o(1))b)、2^((.4986+o(1))b)，由此给出断步数的定量下界。</p>
+<h2>Assumptions</h2><p class="plain">所有交叠日期是同一正奇整数，真奇加速递推。五倍带和八步窗分别采用正文各自的高度、时长、字表与 S 序列前提。两稿调用固定公开的四窗计数定理，该定理以有限赋值子空间定理为输入，数表由有限整数枚举核算。</p>
+<h2>Basis and argument</h2><p class="plain">以下为同源两份自有纸面自查稿，已有内部一审。有限计数方法和结果均在正文；refs 第 1 项为分散四窗定理、第 2 项为旧低带表、第 3 项为其外部有限赋值子空间输入。
+
+# 五倍带的真整数源与离带密度
+
+记 $\alpha=\lg3$，奇输入推进为 $2^{a_i}x_{i+1}=3x_i+1$，$x_i$ 为正奇整数，$a_i=v_2(3x_i+1)$。所有相邻窗交叠处都是**同一个整数**。以下上界允许真开弧，不足以直接判定 $F_3$。
+
+## 1　结论
+
+令 $X\to\infty$，$b=\lceil\lg X\rceil$，$\eta=1/250000$。满足
+$$
+x_0\in[X,5X],\qquad
+\#\{0\le i&lt;\lfloor.99 b\rfloor:x_i\notin[X,5X]\}\le\eta b
+$$
+的真整数源数至多
+$$
+                    X^{.4995+o(1)}.                            \tag{1}
+$$
+若所有奇输入都不低于 $X$，指数可取 $.49949$。若全未离带，指数可取 $.498603$。不限制赋值的逐项上界，不要求预先指定分块时钟。
+
+于是，在 $K$ 个奇点的本原真整数圈中，给定 $X\to\infty,\ X\le K^{2+o(1)}$，除 $o(K)$ 个起点外，每个长 $b$ 的连续奇输入窗都有超过 $\eta b$ 项离开 $[X,5X]$。事实上若坏窗从带外起步，首个入带日距窗首至多 $\eta b$，从该日起可应用 (1)。本原性保证整圈奇输入互异，每个这样的源至多对应 $1+\eta b$ 个窗，故例外数至多 $K^{.999+o(1)}$。累加各窗可得整圈离带比例至少 $\eta-o(1)$。取 $X=m$ 时这些离带项全高于 $5m$。更一般，可同时对至多 $K^{o(1)}$ 个给定高度应用。对单条互异真弧也可直接数全含于其中的窗。
+
+只用真路径恒等式和旧稿的分散四窗定理 §1（refs 第 1 项）。其分离步骤用有限赋值子空间定理，故 (1) 不给有效截止。新增部分是将不定时钟上的真奇输入同步为一个两层或三层的整数读数，以及对其进位逐块计数。下文附可复算的有理数界。
+
+## 2　同步同一条弧
+
+只看 $t\le .985 b$。若 $x_t&lt;X$，至多 $\eta b$ 步就会再达 $X$，因所给完整范围的尾部尚长。由 $x_{j+1}+1\le(3/2)(x_j+1)$，有
+$$
+x_t+1\ge (X+1)(2/3)^{\eta b},\qquad
+0\le\sigma_t:=\sum_{j&lt;t}\lg(1+1/(3x_j))\le B:=10b\,2^{\eta b}/X=o(1).
+$$
+取 $\phi=\lg(x_0/X)+B$，置
+$$
+h_t=\lfloor\phi+t\alpha\rfloor,\quad \theta_t=\{\phi+t\alpha\},\quad
+d_t=h_{t+1}-h_t,\quad D_t=h_t-h_0,\quad
+w_t=h_t-\sum_{j&lt;t}a_j.
+$$
+于是 $d_t\in\{1,2\}$，$a_t=d_t+w_t-w_{t+1}\ge1$，且
+$$
+ \lg(x_t/X)=w_t+\theta_t+\sigma_t-B.
+$$
+在带内 $w_t\in\{0,1,2\}$，且 $w_t=2$ 仅可能在 $\theta_t&lt;2u$，其中
+$$
+            u=2\alpha-3,\qquad v=2-\alpha,\qquad z=v-2u=8-5\alpha.
+$$
+这是因为 $\lg5-2&lt;2u$，等价于 $5&lt;81/16$。因此 (1) 同样适用于任一固定倍率 $C&lt;81/16$ 取代 5。下文只需 5。
+
+定义
+$$
+Z_t=2^{2-w_t}x_t,\qquad
+2^{d_t}Z_{t+1}=3Z_t+2^{2-w_t},\qquad
+P_t=3^t2^{-D_t}.
+$$
+带内 $Z_t$ 是整数，$Z_0$ 的奇部唯一恢复 $x_0$。带外只作有理数恒等变换。由 $Z_t=P_t Z_0 2^{\sigma_t}$，$1/2&lt;P_t&lt;2$，$Z_0\le20X$，得
+$$
+                    |Z_t-P_t Z_0|\ll b\,2^{\eta b}.             \tag{2}
+$$
+若始终 $x_t\ge X$，右端改成 $O(b)$。固定 $\phi$ 的旋转资料 $h_t,d_t$、各 $\theta_t$ 所在的有限分区只用 $O(b)$ 个类，因为每个时刻的分界点是固定有限集平移回来。后文选取的窗口位置亦只需多项式类。
+
+## 3　五步和七步的小块
+
+将机械字 $d$ 向两侧延长，按单独的 2 和配对的 $(1,2)$ 分块。这里 $d_t=1$ 恰在 $\theta_t&lt;v$，且下一个 $d$ 必为 2。一个单独的 2 位于 $t$ 当且仅当 $y=\theta_{t+1}\in[0,u)$，即 $\theta_t=v+y$ 且 $d_{t-1}=2$。从该单独的 2 到下一个单独的 2 之前，先是这一个 2，再跟两对或三对 $(1,2)$。各对的起始相位依次为 $y,y+u,y+2u$，小于 $v$ 才取该对。因 $0&lt;z&lt;u$，小块长为
+$$
+  L(y)=\begin{cases}7,&amp;0\le y&lt;z,\\ 5,&amp;z\le y&lt;u.\end{cases}
+ \qquad y_{\rm next}=(y-z)\bmod u.
+$$
+其名义时长 $D$ 分别为 11 和 8。若整块都在带内，单独的 2 处及各配对的第二日都只能取 $w=0,1$，仅前两对的首日允许取 $w=2$。故小块的候选字可如下放宽。各日 $w$ 从 0 取至下表所列的上界减 1，同时保留所有块内约束 $d_j+w_j&gt;w_{j+1}$，块间这一个约束可舍去。
+
+|奇步长 $L$|$d$|各日上界（不含）|候选数|$P,R$|
+|---|---|---|---:|---|
+|5|21212|23232|30|$3^5,2^8$|
+|7|2121212|2323222|90|$3^7,2^{11}$|
+
+由此每一小块有读数
+$$
+ R Z_{\rm end}=P Z_{\rm start}+B_L(w),\qquad
+ B_L(w)=\sum_{j&lt;L}3^{L-1-j}2^{d_0+\cdots+d_{j-1}+2-w_j}.       \tag{3}
+$$
+所有 $B_L$ 为偶数。小块边界若在带内，则 $Z$ 为偶数，即使边界前后有一侧离过带也成立。
+
+把连续 8 个小块并成一组。记组字为 $W\in\{5,7\}^8$，组总名义时长 $D(W)\le88$，整组截距 $B_W$ 用 (3) 合成。令
+$$
+ E(W)=\#\{(w_1,w_2,w_3,w_4):B_W(w_1)+B_W(w_2)
+               -B_W(w_3)-B_W(w_4)\equiv0\pmod {2^{D(W)+1}}\}.
+$$
+这里 $w_i$ 遍历放宽后的整组字。任意指定余数的四字重数也不超过 $E(W)$，因两字和余数的计数函数与其任一平移的内积至多为平方范数。这个多用的一位来自组末 $Z$ 的偶性。
+
+## 4　进位及指数证书
+
+记 $F_L(\delta)$ 为本小块四个截距的两加两减等于整数 $\delta$ 的重数。首态 $C(0)=1$，其余为零，按 $W$ 从左到右逐块更新
+$$
+              C_{\rm new}(j)=\sum_{i\in2\mathbb Z} C(i)F_L(Rj-Pi),
+                  \qquad j\in2\mathbb Z .                      \tag{4}
+$$
+末态总数恰为 $E(W)$。事实上若全组截距差被 $2^{D(W)+1}$ 整除，则任一前缀的截距差被 $2^{D_{\rm pre}+1}$ 整除。其后缀的截距差为偶数，而乘在前缀上的 3 幂是奇数。除以前缀的 $2^{D_{\rm pre}}$，所得偶进位即 (4) 中的状态。反向则直接合成。右端仅有有限支撑。
+
+给定初始 $y\in[0,u)$，取 $W(y)$ 为旋转 $y\mapsto(y-z)\bmod u$ 的连续 8 个长度标签。定义
+$$
+ \beta=\frac{1}{24\alpha}\int_0^u\lg E(W(y))\,dy
+                           &lt;0.498603.                          \tag{5}
+$$
+有限复算只用 Python 标准库，整数计算 (3)、(4)，有理数上下界核 (5)。分点是 $jz\bmod u,\ 0\le j\le8$ 及 $u$。单块的对照数为 5762、84650。按 $y$ 增序的九个组为
+$$
+\begin{array}{c|r}
+75757575&amp;13858953046397437669410081982430336\\
+75757557&amp;13566405822474700784816840687782400\\
+75755757&amp;13524635505685939514817994712111360\\
+75575757&amp;13500402340068841237239022039331072\\
+57575757&amp;13354608401940619175143228826488064\\
+57575755&amp;951628684583610191437286122279040\\
+57575575&amp;945305074437688895290487862799744\\
+57557575&amp;943032880721894161186994146205312\\
+55757575&amp;940389240068301495572104106015232
+\end{array}
+$$
+用 $0\le t=(s-1)/(s+1)\le1/3$ 展开 $\ln s$ 至奇次 31，尾项上界 $2t^{33}/(33(1-t^2))$。浮点数仅作显示。
+
+连续 $J$ 组中长 7 的小块数为 $8Jz/u+O(1)$，因每次旋转回卷恰对应一个 7。故总名义时长
+$$
+               D=8J\alpha/u+O(3),\qquad |D-8J\alpha/u|&lt;3
+$$
+（用 $8u+3z=\alpha$）。由于 $z/u$ 无理，按组的旋转步长 $-8z$ 仍无理。把有限个区间指示从上下用连续函数夹逼，连续函数由三角多项式一致逼近，非零频率的几何级数均值一致趋于零。因此对任意初相位一致有
+$$
+                \sum_{g=1}^{J}\lg E(W_g)=3\beta D+o(D).        \tag{6}
+$$
+
+## 5　四个分散的真窗
+
+取 $n=\lceil b/3\rceil,\ q=2^n,\ J=\lfloor(n-5)u/(8\alpha)\rfloor$。每窗取连续 $J$ 组，使 $D=n-O(1)$ 且 $D+1\le n$。按 $D_t=\alpha t+O(1)$，奇步跨度为 $b/(3\alpha)+O(1)$。从首个单独的 2 起固定分组。对 $j=0,1,2,3$，在 $[jb/4,jb/4+.02 b]$ 中选组首 $t$，使它以及向后 $J$ 组的末边界都在带内。候选数至少 $.02 b/56-O(1)$，每个离带日最多删两个候选，故可选。四窗互不相交，首日的 $D_t$ 间隔大于 $n$，末日小于 $.985 b$。
+
+每窗中把含有离带日的组标为坏，检查时包括两端，共至多 $2\eta b$ 个坏组，四窗合计亦然。将每窗相邻坏组并成一段。每段两端都在带内，且为单独的 2，故其 $w$ 为 0 或 1。先固定两端的 $w$，再固定整段真实赋值字。若段名义时长为 $D&#x27;$，赋值总和 $D&#x27;+w_{\rm start}-w_{\rm end}\le D&#x27;+1$。故共有至多 $2^{D&#x27;+3}$ 种选择，包括端点。固定后，这一段的合成截距是确定整数。具体地，原奇字的截距乘 $2^{2-w_{\rm start}}$ 即可。没有为穿过带外的中间有理数 $Z$ 强加整数性。
+
+四窗一共少于 $b$ 组，分类数的二进对数至多
+$$
+      [h_2(2\eta)+182\eta]b+o(b),                              \tag{7}
+$$
+其中 $h_2$ 是二元熵。第一项选坏组位置，第二项用每个坏组至多 $88+3$ 位。另按 (2) 为每个窗首固定 $\lfloor Z_t-P_t Z_0\rfloor$，合计另付 $4\eta b+o(b)$ 位，在不低于 $X$ 的情形只付 $o(b)$ 位。
+
+现在固定一类。对每窗令 $f$ 为可实现的窗首 $Z_t\bmod q$ 的指示函数。其模 $q$ 四次加法能量满足
+$$
+               E_q(f)\le 2^{O(1)}
+                      \prod_{g\ {\rm good}} E(W_g)
+                     \le 2^{3\beta n+o(b)}.                   \tag{8}
+$$
+为证第一步，对每个可实现余数固定一份真路径代表。对四个余数两加两减为零的代表组，按时间处理好组和已固定的坏段。任一组末读数均为偶数，且此前名义时长加本组时长加 1 不超过 $n$。设此前时长为 $d$，此前合成截距之四字差为 $B$。因窗首四字差被 $2^n$ 整除，故 $2^d\mid B$。设当前组的时长为 $r$，奇步数为 $\ell$，其截距差为 $\delta$，则
+$$
+             3^\ell B/2^d+\delta\equiv0\pmod {2^{r+1}} .
+$$
+此前字固定后，好组的选择至多 $E(W_g)$，坏段至多一种。全部字选完，每个窗首余数固定到模 $2^D$，故四个余数一共还有至多 $2^{4(n-D)}=2^{O(1)}$ 种。第二步由 $E(W_g)\ge1$ 和 (6)。
+
+最后使用分散四窗定理 §1（refs 第 1 项）。该定理对一段长 $2^b$ 内互异整数 $z$、四个整数读数 $Y_j$，在
+$$
+ |Y_j-3^{k_j}2^{-s_j}z-c_j|\le 2^{o(b)},\quad
+ 0\le k_j\le s_j=O(b),\quad s_{j+1}-s_j\ge n,\quad
+ |\alpha k_j-s_j|=o(b)
+$$
+及固定实平移 $c_j$ 下，给出
+$$
+    \sum_z\prod_{j=1}^4 f_j(Y_j\bmod q)
+             \le 2^{o(b)}\prod_{j=1}^4 E_q(f_j)^{1/4}.
+$$
+此处 $z=Z_0$ 可拆为常数段，$Y_j=Z_{t_j},\ k_j=t_j,\ s_j=D_{t_j}$，平移即已固定的整数部分。每类由 (8) 至多 $2^{\beta b+o(b)}$ 个源。加回 (7) 和平移分类，用 $h_2(p)\le p\lg(e/p)&lt;19p$（$p=2\eta$），合计指数
+$$
+         \beta+(182+38+4)\eta &lt; .4995 .
+$$
+其余两种情形分别去掉 4 或全部的 $\eta$ 损失。得证。
+
+## 6　边界
+
+此法排除的是高度密集的真窗。允许离带的项即使都只在 $5X$ 稍上方，已可支付所需密度。对 $X=m$，整圈最小值虽能保证没有下越界，但还没有证明完整分母和整圈闭合能迫出一个几乎不离开五倍带的正比例窗族。另有 $m$ 可能高于平方尺度的分支。故本命题不能推出无界真圈不存在，也不构成近共振上界。
+
+---
+
+# 八步同步窗的真源与断步
+
+## 1　两类可选字的统一界
+
+仍记 $\alpha=\lg3$。在 $b\to\infty$ 时，选 $1\le x_0\le2^b$ 的奇整数，真走至少 $b$ 个奇步。以 8 个奇步为一小块，每块的赋值总和 $S$ 只能取 12 或 13，块首累计时长满足
+$$
+          |s_{8j}-8j\alpha|\le C
+$$
+（$C$ 固定）。所有考虑的 $S$ 序列至多 $2^{o(b)}$ 种。逐块限制如下，以 $V_j$ 记本块前 $j$ 项赋值之和，$V_0=0$。
+
+|选择范围|限制（前缀限 $1\le j\le7$）|整数源上界|
+|---|---|---|
+|上轮低带原字表（refs 第 2 项第二部分）|每项不超过 4，$V_j\le j\alpha$|$2^{(.40964+o(1))b}$|
+|扩充字表|只要求赋值为正，$V_j\le j\alpha+3/4$|$2^{(.4986+o(1))b}$|
+
+扩充字表每个 8 步块有 194 种选择，单从字数给出的每快捷日熵为 $\lg(194)/(8\alpha)&gt;.599$。纯字计数达不到以上源数指数。
+
+**证明。** 设
+$$
+             B(v)=\sum_{j=0}^7 3^{7-j}2^{V_j}.
+$$
+一个小块使奇输入 $x$ 变成 $(3^8x+B(v))/2^S$。把每块截距的两加两减按模 $2^{S+1}$ 取零余数，重数记 $E_S$。遍历七个严格递增的内部 $V_j\in[1,S-1]$，统计两字和余数的重数再求平方和，有限枚举得到
+
+|字表|$S=12$ 字数|$E_{12}$|$S=13$ 字数|$E_{13}$|
+|---|---:|---:|---:|---:|
+|原|83|57079|77|45685|
+|扩充|194|592106|194|478334|
+
+沿用本记录第一部分 §5 的四窗计数。固定一份 $S$ 序列，令 $n=\lceil b/3\rceil$，在靠近 $0,b/4,b/2,3b/4$ 的四个小块首起窗。各窗取最大个完整小块，使其总时长 $D\le n-1$。因此 $D=n-O(1)$，各窗互不交叠且均在给定范围内。窗首 $t$ 的真输入 $x_t=3^t2^{-s_t}x_0+O_C(b)$，因为 $s_j-j\alpha=O_C(1)$ 对中间日也成立。四窗的时长参数 $s_t$ 间隔大于 $n$。
+
+固定一窗，用 $f$ 表示模 $2^n$ 可实现的窗首指示函数。每个余数固定一条实现。任一前缀在小块末端给出四个**奇数**，故四字两加两减总为偶数。这和五倍带稿 §5 中各个读数本身为偶数给出的进位条件一样。此前字固定后，当前截距差的余数固定到模 $2^{S+1}$，选择数至多 $E_S$。用 $D=n-O(1)$，得
+$$
+               E_{2^n}(f)\le2^{O(1)}\prod_{\text{窗内小块}} E_S .
+$$
+因为 $S=12$ 的比例为 $\tau+O_C(1/n)$，其中 $\tau=13-8\alpha$，由四窗定理，源数的二进对数至多
+$$
+    b\cdot\frac{\tau\lg E_{12}+(1-\tau)\lg E_{13}}{24\alpha}+o(b).
+$$
+两次代入即得。合并给定的全部 $S$ 序列只增 $o(b)$。仍依赖四窗定理所用的有限赋值子空间定理。
+
+## 2　与上轮断步表的关系
+
+对上轮的低带时钟（refs 第 2 项第二部分），每块端点取 $\lfloor8j A/K\rfloor$，$A/K=\alpha+O(1/K^2)$。任一块首处的长 $b=\lceil\lg(64K^2)\rceil$ 局部时钟均满足上面的偏差条件。即使合并所有可能初相位也仅 $O(b)$ 类，因为斜率 $A/K$ 固定，只需按各位置的取整边界划分初相位。
+
+设长 $N=8\lfloor3K/40\rfloor$ 的低带整数表按上述时钟赋字，所有块首输入互异且在 $[1,64K^2]$。先不问错误大小。若从某个块首往后整整 $8\lceil b/8\rceil$ 个奇步的字与当前整数完全接续，就能用 §1 数该块首。原表的这类块首至多 $K^{.81928+o(1)}$，扩充表也至多 $K^{.9972+o(1)}$。一个断步最多破坏 $\lceil b/8\rceil$ 个这样的块首。扣掉低带尾部不足全窗的 $O(b)$ 个位置，得断步数至少
+$$
+                 (1-o(1))\,N/b=(.3-o(1))\,K/\lg K .            \tag{1}
+$$
+将 §1 的窗首依次放在名义时长 $0,n+O_C(1),2n+O_C(1),3n+O_C(1)$，相邻间隔至少 $n$，即可把所需长弧缩到 $4b/(3\alpha)+O_C(1)$ 个奇步。仍然以完整小块为单位上取整。于是 (1) 的 $.3$ 可以换成 $9\alpha/40&gt;.3566$。
+
+上轮第 4 项的修正数下界更大，但要求了**每次改动大小上限**和**事先筛选特定高复杂度字**。这里的界适用于全部候选字，无论断步如何重置输入，并且允许扩充字表。低带的逐点互异和高度约束用在数实际块首，不要求字本身无重复。
+
+## 3　单点双向解码的初检
+
+从同一个奇点 $x$ 向未来给定 $r$ 个赋值，其总和为 $s$。则 $x$ 被固定到模 $2^{s+1}$ 的一类，因为未来端点为奇数。过去给定 $l$ 个赋值，总和为 $t$、整截距为 $B$，由 $2^t x\equiv B\pmod {3^l}$ 固定 $x\bmod 3^l$。这两种解码在一个长 $X$ 的区间最多给 $1+X/(2^{s+1}3^l)$ 个候选。过去的奇输入若存在，由 $x$ 和过去字唯一恢复。
+
+若拼接后完整字的时长 $s+t$ 与 $\lg X$ 只差常数，且 $t-\alpha l=O(1)$，则合并模数的位长与整个拼接字从首点正向解码的位长也只差常数。不能把这一回收的过去读数再独立乘一次节省。超出该长度时，一个同余类至多一解仍未控制多少类实际落回短区间。§1 和五倍带稿通过同一整数在分散日期上的真读数才对实际落点作了限制。此处只结算这种直接的双向位数估计，不否定更细的逆树约束。</p>
+<h2>Limitations</h2><p class="plain">无外部同行评审或新增形式证明。子空间定理输入非有效，不能从渐近指数读出有效截止。完整分母与整圈真闭合未导出几乎不离带的正比例窗族；八步同步约束只覆盖给定候选字表。断步下界属于允许断步的对照表；未证明 F₃。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · additive-energy · entropy · integer-sources · synchronized-windows</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json" class="">https://github.com/Esythium/math/blob/98b69feeb00981c3e6012e50280f040eec023930/docs/research/arithmetic-observations/collatz-high-harmonic-words-and-four-separated-windows/record.json ↗</a><a href="https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json" class="">https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:11:16Z">2027-01-01T00:11:16Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>cc6d2c5fa85cfb86c3a26447e7dfb82fdc03b9f5b5d69740f7afe03cb0af11ff</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
