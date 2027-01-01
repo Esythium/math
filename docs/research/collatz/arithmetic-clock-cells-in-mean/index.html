@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完整 Collatz 双钟表的切点短窗、逐中心换钟与逐格中心平均 · Esythium</title>
+<meta name="description" content="Current 完整正号整数表中，d=9,10 时每个充分大的加法中心有至少 c√log N 个不同双钟格取得双边阶 N^(d−1)/(log₂ N)^(d/2)，并可换格在指定 Lebesgue 点取得相应极限。d=6 至 10 时指定一格并在二倍中心带取平均，得到指数 1/(1−dg) 的强范数主项，g=0.09411045。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/arithmetic-clock-cells-in-mean/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · theorem</div>
+<h1>完整 Collatz 双钟表的切点短窗、逐中心换钟与逐格中心平均</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">完整正号整数表中，d=9,10 时每个充分大的加法中心有至少 c√log N 个不同双钟格取得双边阶 N^(d−1)/(log₂ N)^(d/2)，并可换格在指定 Lebesgue 点取得相应极限。d=6 至 10 时指定一格并在二倍中心带取平均，得到指数 1/(1−dg) 的强范数主项，g=0.09411045。</p>
+<h2>Assumptions</h2><p class="plain">使用完整表分壳和移动终点。逐中心换钟部分另外采用 Bondareva、Luchin、Salikhov 定理 1 的 4.116201 指数。二倍带中心平均部分不需该指数。全部目标、时间和共同偏差条件同完整表篇。</p>
+<h2>Basis and argument</h2><p class="plain">本组按 M 系列的篇内编号排列。A02 表示 L15405 的同步论证，A03 表示 L15400 的余类重抽与取整构造。W 为整数时钟推导，G23 为素数短窗同频及多维计数。编号用于交叉索引，未把其他记录的未决假设当作输入。文内按推导次序保留较弱结论，末篇说明本项达到的范围。
+
+# 用切点的实数位置平均完整双钟表
+
+2027-01-01。接 M02 和 M09。本次只试两项检验，一是切点确定的实数短区间在换钟时能否避开集中，二是完整谱经对偶性可支持何种中心平均。分别在得出可证范围和剩余缺口后收束。
+
+**结论。** 完整正号整数表有以下两种主项，均不加沿途日期上限。
+
+* **每个中心，平均钟格。** 对 $d=9,10$，使用前篇 M6 已引用的对数比无理度输入。每个充分大整数 $N$ 都有 $\gg\sqrt{\lg N}$ 个不同双钟格，格内有序互异解数**上下均为** $N^{d-1}/(\lg N)^{d/2}$ 的常数倍。更精确地，钟格平均有带确定系数的主项，且可对每个大 $N$ 选择钟格，在指定的 Lebesgue 点实现完整表的极限值。见第 3–4 节。
+* **每个尺度，平均中心。** 对 $6\le d\le10$ 无须上述无理度输入。每个二倍中心带，指定一格时有 $L^{1/(1-dg)}$ 的平均主项，$g=0.09411045$，这是对归一计数与局部平均密度的差作强范数控制。可推出密度一的中心有共同两钟均偏离理论中心 $O(1)$ 的格，满足带正下界的局部平均主项，另有 $\gg\sqrt{\lg N}$ 个放宽格。见第 5 节。
+
+M02 对 $d\ge4$ 已给每个大中心的完整表**下界**。本篇的增量在完整表的上界和极限值。它不声称对 $d&lt;11$ 的任一指定中央格、任一中心都有 M09 的逐点主项，也不声称同阶的真素数结论。
+
+## 1　量和规范
+
+沿用 M09 全部整数输入，包括 C03 的最小乘子矩、移动终点给出的严格上界和 L15405(a) 正号同步。固定一只钟 $\sigma=0,1$，分别是快捷钟和普通钟，固定正整数靶 $3\nmid y_i$ 和整数偏差 $a_i,b_i$。写
+$$
+ \alpha=\lg3,\quad A=\alpha+\sigma,\quad h=1-\alpha/2,\quad
+ c_i=2^{a_i-Ab_i},\quad n=r-\sigma k,\quad D=r-Ak,\quad
+ X=2^D,\quad v=N/X,\quad z_0=(2k-n)/\sqrt n.
+$$
+第 $i$ 个正整数源要求首达日与奇重为 $(r+a_i,k+b_i)$，普通钟的末半步照计。令 $C_N(r,k)$ 计这些有序源之和为 $N$ 的解数。用
+$$
+ F_N(r,k)=\frac{(\lg N)^{d/2}}{N^{d-1}}C_N(r,k),\qquad
+ P(z,v)=(2h/\pi)^{d/2}e^{-dz^2/2}v^{1-d}\prod_i c_i .
+$$
+对固定紧区间 $v\in[v_-,v_+]\subset(0,\infty)$，$k=\lg N/(2h)+O(\sqrt{\lg N})$，$n\sim(\lg N)/h$、$z_0=O(1)$。下文每一项也允许要求各坐标互异，总共至多另扣 $O_d(N^{d-2})$ 个解。
+
+记 $\mu_i$ 为 M02 (12) 的完整表极限，$\eta_i$ 是其按 $s\mapsto c_i s$ 的推前。下文 $G$ 表示 $\eta_1*\cdots *\eta_d$ 的密度，先作为 $L^1$ 类使用。证明并不假定 $G$ 连续或在所有取样点有限。它非负、非零，支撑为正半轴中的紧集的子集。
+
+## 2　单个切点的缩放窗、频谱和极限
+
+用 M09 的 $\kappa$。在通向第 $i$ 个目标的完整快捷段内，以 $j-\kappa J_j$ 的唯一最大处选切点 $z$。末型由从 $z$ 出发的首达唯一决定。记切点至靶段的完整快捷步数为 $l_z$，奇重为 $p_z$，含原始钟可能的最后一次奇操作。令
+$$
+ D_z=l_z-\alpha p_z,\qquad t_z=z\,2^{-D_z}.
+$$
+由 M02 (1)，$t_z\in[c_{y_i},y_i]$，于是 $2^{-D_z}\asymp1/z$。设前段到 $z$ 的快捷步数为 $j$，奇重为 $k&#x27;$。从 $z$ 逆读各奇输入日的距离为 $S_t$。切点条件给 $S_t\ge\kappa t$。由仿射展开，此源满足
+$$
+ \frac{x_i}{X}=c_i2^{-D_z}\left(z-\sum_{t\le k&#x27;}3^{t-1}2^{-S_t}\right)
+             \in[c_i t_z-C/z,\ c_i t_z]. \tag{1}
+$$
+此处 $j-\alpha k&#x27;=D+\lg c_i-D_z$，末半步只计入后段。截距和由固定几何级数控制。关键是右侧区间不依赖 $N,r,k$。给定一组切点，最小壳为 $m=\min_i\lfloor\lg z_i\rfloor$，则必要条件为
+$$
+ \left|v-\sum_i c_i t_{z_i}\right|\le C2^{-m}. \tag{2}
+$$
+
+**单切点的频谱估计。** 固定 $q&gt;3$ 和任意小 $\epsilon&gt;0$，一致于 $2^j\le z&lt;2^{j+1}$，有
+$$
+ \left\|\frac{\sqrt{1+\lg X}}{X}
+     \sum_{x: \,\text{指定格且切点为 }z} e(ux/X)\right\|_{L^q[-X/2,X/2]}
+ \ll_{q,\epsilon} 2^{-(1-1/q-\epsilon)j}. \tag{3}
+$$
+此处格由上面给出，$e(u)=e^{2\pi i u}$，固定光滑权覆盖 M02 (1) 的全部支撑即可。核实 M09 的单点用法如下。将每壳允许的切点缩至一枚，可以对每个壳各选任意一枚。一步平移新增例外仍按**所有**候选点计，保留 M09 原来的正幂节省。对被读的那一壳，更新误差的粗界只计选定的那一枚，故 M09 (4) 以前的 $\theta$ 在粗界中可换为 0。其后取 $0&lt;\theta_1&lt;\theta_2&lt;\epsilon$，所有插值和首字比较仍成立，常数不依赖选点。在 M09 §§3–5 用 $g&#x27;=1-\epsilon$，任意 $q&gt;3$ 都满足 $qg&#x27;&gt;1$。在 $U=1+\lg(1+|u|)$ 的二倍段 $[T,2T)$ 上，$j\le C_*\lg T$ 时积分 $q$ 次幂
+$\ll T^{-(q-3)/2+\epsilon&#x27;}2^{(1-qg&#x27;)j}$，$j&gt;C_*\lg T$ 时 $\ll T^{1/2}2^{(1-qg&#x27;)j}$。第二种按 $T\le2^{j/C_*}$ 求和额外付 $2^{j/(2C_*)}$，先以 $\epsilon/2$ 替代 $\epsilon$ 再取 $C_*$ 足够大即可。低频直接用 M09 (3)。这证明 (3)，并给固定切点的任意 $q&gt;3$ 一致消失积分尾。
+
+**极限分解。** 对每靶只取一枚切点或固定有限批，M02 (2) 仍成立，故 M02 (11)–(12) 得有限正测度 $\mu_{i,z}$，支撑按 (1) 限定。因 M09 (3) 的单格界，$\sqrt{1+\lg X}$ 归一后所有切点在第 $j$ 壳的总质量 $\ll2^{-gj}$。先取有限个壳，再放开，证明 $\sum_z\mu_{i,z}=\mu_i$。以任意固定有限切点组合作 $d\ge4$ 份卷积，(3) 给 M02 §7 的所需 $L^d$ 谱和一致尾。逐组得到连续非负密度及逐格主项，未用逐组正性。固定整数 $M\ge1$，各坐标都只取 $z&lt;2^M$ 的密度记 $G_M$，相应归一解数记 $F_{N,M}$。由测度正性、连续性与质量和，
+$$
+ G_M\uparrow G\quad\text{几乎处处及 }L^1,\qquad
+ F_{N,M}(r,k)=P(z_0,v)G_M(v)+o_M(1). \tag{4}
+$$
+后式对所述中央窗与正紧带一致。有限和密度给出前述 $G$ 的存在性，不需任意指定点的有限性。
+
+## 3　把短窗用于每个给定的中心
+
+本节 $d=9,10$。另用 M6 (3) 及其 Q-M6 复核 §1 所引 Bondareva、Luchin、Salikhov 定理 1，取 $\tau=4.116201$，即 $\|q\alpha\|\gg q^{-\tau}$。这里只使用该项目既有输入，不另证线性形式下界。
+
+给定 $L=\lg N$，记
+$$
+ u_k=(k-L/(2h))/\sqrt L,\qquad s_{r,k}=\lg v=L+Ak-r .
+$$
+固定实紧区间 $J,I$，内点非空，取全部 $u_k\in J,\ s_{r,k}\in I$ 的整数格。格数 $O_{J,I}(\sqrt L)$。对任意子区间 $I&#x27;\subset I$，有
+$$
+ L^{-1/2}\#\{(r,k):u_k\in J,\ s_{r,k}\in I&#x27;\}
+ \ll_{J,I}|I&#x27;|+L^{-0.12}. \tag{5}
+$$
+令 $H=\lfloor\sqrt L\rfloor$。抽屉法给既约 $p/q$，$q\le H,\ |q\alpha-p|\le1/H$，故 $q\gg H^{1/\tau}$。任意 $q$ 个连续 $k$ 的圆周相位与平移的 $q$ 等分点相差至多 $1/H$，其中落入给定弧的项数 $\ll q|I&#x27;|+1$。整段最多 $O_J(H/q)$ 块，末块补满，必要时将 $I&#x27;$ 切为有界个长度至多 1 的区间，即得 (5)，因 $1/(2\tau)&gt;0.12$。此外对任意固定连续函数 $\Psi$，
+$$
+ L^{-1/2}\sum_{u_k\in J,\ s_{r,k}\in I}\Psi(u_k,s_{r,k})
+ \longrightarrow\int_J\int_I\Psi(u,s)\,ds\,du. \tag{6}
+$$
+这只需无理转动对初相位一致等分布，在 $J$ 上先作固定细分，再取黎曼和。端点上的 $r$ 按实际个数计。
+
+**主估计。**
+$$
+ \lim_{M\to\infty}\limsup_{N\to\infty}
+ L^{-1/2}\sum_{u_k\in J,\ s_{r,k}\in I}
+        |F_N(r,k)-F_{N,M}(r,k)|=0. \tag{7}
+$$
+因计数非负，只须界住至少一枚切点在壳 $j_i\ge M$ 上的部分。$m=\min_i j_i$。对固定切点组，把一枚最小壳坐标置于 $q_1=4$，其余各取 $q_i=4(d-1)/3$，倒数和为 1。在长 $X=2^D$ 的圆上作精确加法反演，由 (3) 与 Hölder，该组的归一贡献至多
+$$
+ C\prod_i 2^{-(1-1/q_i-\epsilon)j_i}.
+$$
+因 $N/X$ 在正紧带，尺度变换只付常数。各 $j_i$ 壳内候选数 $\ll 2^{\theta j_i}$，取 $0&lt;\epsilon&lt;b-\theta$，$b=1-g$，而 (2) 对固定切点组只许 $s_{r,k}$ 落在一个长 $O(2^{-m})$ 的区间。先对每组用 (5) 再加组，得到这一列壳的平均上界
+$$
+ \ll (2^{-m}+L^{-0.12})\,
+    2^{(1-dg)m}\prod_{i&gt;1}2^{-\beta(j_i-m)},\qquad
+ \beta=g-3/[4(d-1)]&gt;0 . \tag{8}
+$$
+并列最小壳时指定下标最小者，调整排列至多付 $d$ 倍。
+
+先加 $m\le0.68\lg L$。$2^{-m}$ 部分有可和大项 $2^{-dgm}\prod_{i&gt;1}2^{-\beta(j_i-m)}$，故限制 $\max j_i\ge M$ 后随 $M\to\infty$ 趋零。另一部分全和
+$\ll L^{-0.12+0.68(1-dg)}=o(1)$。最紧的 $d=9$ 时 $0.68(1-9g)=0.104044046$。
+对 $m&gt;0.68\lg L$，不按组收费。只自由选 $d-1$ 枚，由 M09 (3) 的单格界逐壳求和，每路至多 $O(N L^{-1/2-0.68g})$ 枚，最后一枚由等式唯一确定。因此单格归一贡献 $\ll L^{1/2-0.68(d-1)g}=o(1)$，因 $0.68\cdot8g=0.511960848$。这就证明了 (7)。此处不要求不同切点的位置相隔，也不把同一上确界塞进无穷个位置积分中。
+
+## 4　逐中心的极限常数和可选格
+
+定义 $Z(u)=2h\sqrt h\,u$。因 $n=L+\alpha k-s_{r,k}$，在固定矩形内 $z_0=Z(u_k)+O(L^{-1/2})$。令
+$$
+ \mathcal F(u,s)=P(Z(u),2^s)G(2^s),\qquad
+ \mathcal F_M(u,s)=P(Z(u),2^s)G_M(2^s).
+$$
+(4)、(6)、(7) 给出逐中心平均的完整表主项
+$$
+ \boxed{
+ \lim_{N\to\infty} L^{-1/2}
+   \sum_{u_k\in J,\ s_{r,k}\in I} F_N(r,k)
+ =\int_J\!\!\int_I \mathcal F(u,s)\,ds\,du .} \tag{9}
+$$
+更强地，任取有界 Lipschitz 函数 $\psi$，两边将被加项及被积项同时作用 $\psi$，结论不变。确实先由 (7) 控制替换为有限表的平均误差，再用 (4)、(6)，最后 $\mathcal F_M\to\mathcal F$ 在矩形上 $L^1$ 收敛。可取 $\psi(t)=|t-c|$，因该函数虽无界但 Lipschitz 且 $\mathcal F$ 可积。这里的平均主项不需要逐格读取某一任意版本的 $G$。
+
+取固定 $I$ 使 $\int_I G(2^s)\,ds&gt;0$。因 $\mathcal F$ 非负、有限几乎处处，可选一个支撑于某个 $(a,b&#x27;)\subset(0,\infty)$ 的非负有界 Lipschitz 函数，其作用于 $\mathcal F$ 后积分为正。故每个大 $N$ 的 $\gg\sqrt L$ 个不同格都有 $a\le F_N\le b&#x27;$，可取每个 $k$ 至多一格，因每个 $k$ 至多 $O_I(1)$ 个 $r$。这些格离两钟理论中心至多 $O(\sqrt L)$，且 $|D-L|=O(1)$。
+
+对任一固定 $u_*$ 及任意 $s_*$ 使 $G(2^{s_*})$ 为有限 Lebesgue 点值，任意给定 $\epsilon&gt;0$，可在该点附近取半径小于 $\epsilon$ 的固定矩形，使 $\mathcal F$ 相对常值 $c=\mathcal F(u_*,s_*)$ 的平均绝对偏差小于 $\epsilon/2$。对 $|t-c|$ 用上述极限，结合 (6) 的格数，该矩形中每个大 $N$ 都有 $|F_N-c|&lt;\epsilon$ 的格。依次取 $\epsilon\downarrow0$，选格得到
+$$
+ u_k\to u_*,\qquad s_{r,k}\to s_*,\qquad
+ F_N(r,k)\to P(Z(u_*),2^{s_*})G(2^{s_*}).
+$$
+这里 $s_*$ 可使右边严格正。取 $u_*=0$ 即可把中心两钟偏差收至 $o(\sqrt L)$。未得到有界偏差时的每中心同一结论。
+
+## 5　另一种平均允许六枚加数
+
+本节 $6\le d\le10$，不用第 3 节的对数比下界。$Y\to\infty$，指定一格，$D=\lg Y+O(1)$，$k=(\lg Y)/(2h)+O(\sqrt{\lg Y})$。沿用 $X=2^D$，对 $Y\le N&lt;2Y$ 写
+$$
+ \overline G_X(N)=X\int_{(N-1/2)/X}^{(N+1/2)/X}G(t)\,dt,\qquad
+ q=\frac1{dg},\qquad q&#x27;=\frac1{1-dg}.
+$$
+此时 $1&lt;q&lt;2$。一致于这些指定格，
+$$
+ \boxed{
+ \frac1Y\sum_{Y\le N&lt;2Y}
+  |F_N(r,k)-P(z_0,N/X)\overline G_X(N)|^{q&#x27;}\longrightarrow0 .
+ } \tag{10}
+$$
+
+取 $p=dq=1/g$，用 M09 末段的严格余量。令 $A_i$ 为 $X$ 尺度、$\sqrt{1+D}$ 归一的第 $i$ 路格频谱，$[-X/2,X/2]$ 以外补零。M02 (12) 在每个紧频段给出
+$$
+ A_i(u)=(2h/\pi)^{1/2}e^{-z_0^2/2}c_i\widehat\eta_i(u)+o(1).
+$$
+完整格可加固定光滑覆盖权。由 M09 (1) 一致尾及 Fatou 得 $\widehat\eta_i\in L^p$，故上式误差的 $L^p(\mathbb R)$ 范数趋零。Hölder 给
+$$
+ \left\|\prod_i A_i-C(z_0)\widehat G\right\|_{L^q}\to0,\quad
+ C(z)=(2h/\pi)^{d/2}e^{-dz^2/2}\prod_i c_i.
+$$
+由 Hausdorff–Young，$G\in L^{q&#x27;}$。先固定 $R$，用 $1_{[-R,R]}\widehat G$ 的逆变换 $G^{[R]}$，则 $\|G^{[R]}-G\|_{q&#x27;}\to0$ 随 $R\to\infty$。对频率侧误差用长 $X$ 圆的 Hausdorff–Young，
+$$
+ \left[\frac1X\sum_{N\in\mathbb Z}
+   \left|\int_{-X/2}^{X/2} E(u)e(-Nu/X)\,du\right|^{q&#x27;}\right]^{1/q&#x27;}
+ \le\|E\|_{L^q[-X/2,X/2]} .
+$$
+令 $E=\prod A_i-C(z_0)1_{[-R,R]}\widehat G$，得到 $\frac{(1+D)^{d/2}}{X^{d-1}}C_N$ 与 $C(z_0)G^{[R]}(N/X)$ 的离散范数差先取上极限再令 $R\to\infty$ 为零。固定 $R$ 时 $G^{[R]}$ 一致 Lipschitz，可在本中心带把点值换成所列小区间平均，误差 $O_R(1/X)$。最后换回 $G$ 的小区间平均，因区间不交，Jensen 给同一离散范数差 $\le\|G^{[R]}-G\|_{q&#x27;}$。$\lg N=1+D+O(1)$ 且 $N/X$ 在正紧带内，换归一便得 (10)。不能把最后的区间平均径直换成 $G(N/X)$。
+
+**密度一的中心。** 从 (4) 取某个有限 $M$，有正紧区间 $I_0$ 使 $G_M\ge c&gt;0$。在其内部再取非退化紧区间 $I_1$。对整个 $Y\le N&lt;2Y$ 统一取 $k$ 靠近 $(\lg Y)/(2h)$ 的一段固定多枚连续整数。由无理转动的有限覆盖，段长足够大即可使每个 $N$ 都有 $r,k$ 满足 $N/X\in I_1$，所需 $r$ 对每个 $k$ 仅有固定多个，满足前述窗口。因此对任意固定误差门槛，(10) 排除 $o(Y)$ 个中心后，选定的一格都成立，门槛亦可沿对角线趋零。主项有正下界，因为 $G\ge G_M$ 几乎处处。把连续块取 $\asymp\sqrt{\lg Y}$ 个，(10) 的一致性给所有格的坏中心对数为 $o(Y\sqrt{\lg Y})$。故除 $o(Y)$ 个中心外，有 $\gg\sqrt{\lg Y}$ 个不同格均满足上述带小误差的主项及正下界。按二倍带合并得到自然密度一。
+
+这里的区间平均主项未必有统一常数上界。若要求固定双边常数，对任意固定 $\epsilon&gt;0$，可将异常中心控制为至多 $\epsilon Y$（充分大 $Y$），常数允许依赖 $\epsilon$。确实 $\sum_{N\in[Y,2Y)}|\overline G_X(N)|^{q&#x27;}\ll Y$，对有限块及多块分别用 Markov 即得。由此得到任意高密度的共同两钟有界偏差格及放宽格的固定双边阶。若取密度一并允许上常数缓慢趋于无穷，也能同时成立。
+
+## 6　未越过的边界
+
+对一个固定 $N,r,k$，(2) 只限制切点组的位置和，没有给满足这一限制的组数节省。不同切点有不受控的剩余时长，故不能把给定双钟下 $z\,2^{-D_z}$ 的整数间距直接加到全部切点上。去掉 (5) 的换钟平均后，(8) 中只剩 $2^{(1-dg)m}$，在 $d=10$ 仍增长。对 $d=8$，沿本证明欲取截止 $m=C\lg L$，须同时有 $C(1-8g)&lt;0.12$ 及 $7Cg&gt;1/2$，不能兼得。另一方面 (10) 要求 $q\le2$，$d=5$ 时不足。以上是当前估计的边界，不是对更小 $d$ 或逐点主项的否定。素权未在此稿转移。</p>
+<h2>Limitations</h2><p class="plain">均为普通整数。逐中心换钟与逐格换中心的量词不同，均未证明 d&lt;11 的逐点完整主项。密度一的表述使用局部平均，固定双边常数只保证任意高密度。 本条按普通推导自检，未完成整条独立复核。 没有外部同行评审或形式化内核验证。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · averaging · clock pairs · first passage · unfiltered</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/moving-pairing-endpoint-recursive-entropy/" class="">https://esythium.github.io/math/research/collatz/moving-pairing-endpoint-recursive-entropy/ ↗</a><a href="https://esythium.github.io/math/research/collatz/prime-orbit-single-clock-cell-fourier/" class="">https://esythium.github.io/math/research/collatz/prime-orbit-single-clock-cell-fourier/ ↗</a><a href="https://esythium.github.io/math/research/collatz/prime-representations-eleven-unfiltered-clock-cells/" class="">https://esythium.github.io/math/research/collatz/prime-representations-eleven-unfiltered-clock-cells/ ↗</a><a href="https://www.mathnet.ru/eng/cheb619" class="">https://www.mathnet.ru/eng/cheb619 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d0b413a266316431eead0bc3746d4eb599db694a771bac82b9952046a95968e8</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

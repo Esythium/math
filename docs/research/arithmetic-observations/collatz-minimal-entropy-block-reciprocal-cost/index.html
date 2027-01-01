@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reciprocal mass of large subblocks at equality in the Collatz entropy lower bound · Esythium</title>
+<meta name="description" content="Current 沿同一逃逸前缀经验极限，若高度超过 N^{a+ε} 的日期占 o(N)，好块是 s=floor(N^σ) 日中奇日倒数和≤M s^{−.4996} 的块，日期比例 ρ_N，则 h_μ≥limsup(ρ_N·σ/(a−cσ)+(1−ρ_N)/a)。若 h_μ=1/a 且 σ&gt;a/(a+c)，好块比例消失并给倒数和及最低高…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-minimal-entropy-block-reciprocal-cost/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Reciprocal mass of large subblocks at equality in the Collatz entropy lower bound</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">沿同一逃逸前缀经验极限，若高度超过 N^{a+ε} 的日期占 o(N)，好块是 s=floor(N^σ) 日中奇日倒数和≤M s^{−.4996} 的块，日期比例 ρ_N，则 h_μ≥limsup(ρ_N·σ/(a−cσ)+(1−ρ_N)/a)。若 h_μ=1/a 且 σ&gt;a/(a+c)，好块比例消失并给倒数和及最低高值限制。若 a≥1.4996、x_i=i^{a+o(1)}，则 h_μ≥1/(a−c)&gt;1/a。</p>
+<h2>Assumptions</h2><p class="plain">固定正整数快捷逃逸，各状态互异；沿同一前缀子列有平稳经验极限 μ、1≤a&lt;∞；c&gt;0 来自有限无理性度及增长预算相位引理。任意固定 σ∈(0,1)、固定好块阈值 M&gt;0，允许任意网格偏移。</p>
+<h2>Basis and argument</h2><p class="plain"># 计数下界取等时，几乎每个大子块都要消耗足够的倒数和
+
+用超平方根相位估计可以把整数余数的可辨性转为完整日字熵率的严格缺口。这里对高度假设区分逐日下界和密度上界。只控制高度上方的尾部时，少量低值仍可能破坏相位识别。
+
+## 1　结论及一个直接排除的分支
+
+固定一条正整数快捷 Collatz 逃逸，$2x_{i+1}=3^{w_i}x_i+w_i$，$w_i=x_i\bmod2$。所有 $x_i$ 互异。沿快捷日前缀 $[0,N)$ 的一条子列取日字的平稳经验极限 $\mu$，熵率 $h_\mu$ 以位每快捷日计。设 $1\le a&lt;\infty$，沿同一子列对每个 $\epsilon&gt;0$ 都有
+$$
+              \#\{i&lt;N:x_i&gt;N^{a+\epsilon}\}=o(N).
+\tag{1}
+$$
+无需整窗上界。$\lg=\log_2$。
+
+存在一个固定的 $0&lt;c&lt;1/10$，可用于以下断言。取任意固定 $\sigma\in(0,1)$，按 $s=\lfloor N^\sigma\rfloor$ 个快捷日分为不交整块 $B$，两端不足的部分略去，网格起点任意。给定固定 $M&gt;0$，把满足
+$$
+              E(B):=\sum_{\substack{i\in B\\ w_i=1}}\frac1{x_i}
+                                  \le M s^{-.4996}
+\tag{2}
+$$
+的整块叫好块。在 $[0,N)$ 中属于好块的日期比例为 $\rho_N$。有
+$$
+ \boxed{\quad h_\mu\ \ge\
+        \limsup_N\left(\rho_N\frac{\sigma}{a-c\sigma}
+                              +(1-\rho_N)\frac1a\right).\quad}
+\tag{3}
+$$
+极限只沿所考察子列。右端也可与已有的 $1/a$ 下界取大。$c$ 来自 $\lg3$ 的一个有限无理性度与增长层相位界，本文不需要具体数值。
+
+特别地，若
+$$
+                         \sigma&gt;\frac a{a+c},
+\tag{4}
+$$
+则每个正下界的好块日期比例都带来严格熵率缺口。反过来，若 $h_\mu=1/a$，则对每个满足 (4) 的固定 $\sigma&lt;1$，无论网格如何选，在均匀取一个整块时
+$$
+                s^{.4996}E(B)\xrightarrow{\Pr}+\infty .
+\tag{5}
+$$
+等价地，任意固定上限 $M$ 所覆盖的整块都只占 $o(1)$。这也适用于在 $[0,N-s]$ 上均匀选取左端的所有滑动窗口，因为可把左端按模 $s$ 分组，各偏移的估计一致。于是
+$$
+ \min_{\substack{i\in B\\ w_i=1}}x_i=o_{\Pr}(s^{1.4996}),\qquad
+      \frac{s^{1.4996}}N\sum_{\substack{i&lt;N\\ w_i=1}}\frac1{x_i}
+                           \longrightarrow+\infty .
+\tag{6}
+$$
+第二式中的求和范围还可缩到 $[\lambda N,N)$，任意固定 $0&lt;\lambda&lt;1$。若 $a\ge1.4996$ 且 $x_i=i^{a+o(1)}$，一定有
+$$
+                           h_\mu\ge\frac1{a-c}&gt;\frac1a .
+\tag{7}
+$$
+包括 $a=1.4996$ 而没有统一常数下界的情形。更一般地，(1) 加上对每个固定 $0&lt;\lambda&lt;1$ 有
+$$
+             \sum_{\lambda N\le i&lt;N,\ w_i=1}x_i^{-1}
+                               \le N^{-.4996+o(1)}
+\tag{8}
+$$
+也得到 (7)。这里的 $h_\mu$ 指完整日字，不是固定自然重置的模 3 读数熵率。
+
+## 2　取自相位稿的唯一输入
+
+相位稿 §8的局部定量版给出固定 $c_0,\delta_0&gt;0$。对任何连续 $n$ 个奇输入日，若这段的奇日真值 $X_j$ 满足 $\sum X_j^{-1}\ll n^{-.4996}$，则可删去 $O(n^{1-\delta_0})$ 个奇日，使余下任意两个不同奇日都不能共享同一允许读数
+$$
+                X_j\bmod2^m,\qquad
+                 m\in\mathbb Z_{\ge0},\quad m\ge\lg X_j-c_0\lg n.
+\tag{9}
+$$
+常数可依赖倒数和上界的固定系数。确实以 $p=1$ 取同一段的两份相位列，用该稿的增长层删点和相对差 0，余下若出现相同余数则真值相同，违背逃逸。此处无需全轨低值访问证书。幂小删点和允许正比例增长的层数均使用 $\lg3$ 的有限无理性度。取 $0&lt;c&lt;\min(c_0/2,1/10)$，固定到底。
+
+## 3　从奇日转到快捷日
+
+由 (1) 取整数 $L=(a+o(1))\lg N$，使 $x_i&lt;2^L$ 的日期占 $1-o(1)$，称它们为普通日期。令
+$$
+                  l=L-\lfloor c\lg s\rfloor .
+$$
+几乎所有整块的前四分之一内都有普通日期。失败的每个整块至少消耗 $\lfloor s/4\rfloor$ 个非常日期，故失败块的总长 $o(N)$。含有这种普通日期 $i$ 的整块，其奇输入日数 $n_B$ 至少为 $s/4$。事实上从 $i$ 到该块末端再下一日的步数 $j\ge3s/4-O(1)$，设含奇日 $k$ 个，因奇日 $3x+1\le4x$，有
+$$
+                  1\le x_{i+j}\le 2^{-j}4^k x_i&lt;2^{2k-j+L}.
+$$
+于是 $k\ge(j-L)/2&gt;s/4$ 对充分大的 $N$ 成立。
+
+现在在含上述普通日期的每个好块内，取其连续的 $n_B$ 个奇输入日。式 (2) 给出 (9) 的前件。一共删去 $O_M(s^{1-\delta_0})$ 个奇日。对块中的任一普通快捷日 $i$，设 $i+d$ 是从该日开始的首个奇输入日，所以 $d=v_2(x_i)&lt;L$ 且 $x_i=2^d x_{i+d}$。暂不使用各块的末 $L$ 个快捷日，使此奇日也在同一块。再不使用那些映到已删奇日的普通日期，代价至多 $(L+1)O_M(s^{1-\delta_0})$，因为每个普通日期的 $d$ 在 $[0,L)$。
+
+保留的普通日期上有
+$$
+       l-d&gt;\lg x_{i+d}-c\lg s\ \ge\ \lg x_{i+d}-c_0\lg n_B
+\tag{10}
+$$
+对充分大的 $N$ 成立。若 $d\ge l$，则 $x_{i+d}&lt;2^{L-l}\le s^c$。因所有真值互异，每块至多有 $s^c$ 个这样的奇日，牺牲它们在本块所对应的至多 $(L+1)s^c$ 个快捷日。余下有 $d&lt;l$，故
+$$
+     x_i\bmod 2^l=2^d\big(x_{i+d}\bmod 2^{\,l-d}\big)\ne0 .
+\tag{11}
+$$
+奇数因子使左侧的二进赋值恰等于 $d$。若两枚左侧相同，$d$ 必相同，再由 (9)–(10) 对应的奇日相同，故原快捷日相同。这证明，在同一个好块的保留日期上，$x_i\bmod 2^l$ 逐日互异。所有暂不使用的日期在全体好块中合计 $o(N)$，包括开始时的非常日期。
+
+任一长 $l$ 的快捷奇偶字 $W_l(i)=(w_i,\ldots,w_{i+l-1})$ 与 $x_i\bmod2^l$ 确切等价。若前 $l$ 个分支相同，初值差乘 $3^k$ 后被 $2^l$ 整除，故初值模 $2^l$ 相同。反向由每走一步减少一位模指直接归纳。故上段证明了每个好块内保留字互异，不需要不同好块之间互异。
+
+## 4　两个字长的熵预算
+
+在前缀上均匀抽取日期 $i$，记 $G$ 为属于好块的标签。沿使 (3) 右端取得上极限的更细子列，可取 $\rho_N\to\rho$。以 $\rho&gt;0$ 为前件，第 3 节的保留日期在 $G=1$ 内占 $1-o(1)$。由于一个字在每个整块内至多出现一次，在此保留样本上每个字的概率至多 $\lceil N/s\rceil/((\rho+o(1))N)$。条件熵不会因去掉是否保留的标签而减少，因此
+$$
+ H(W_l\mid G=1)\ge\lg s-o(\lg N)\qquad(\rho&gt;0).
+\tag{12}
+$$
+若 $\rho&lt;1$，在 $G=0$ 的普通日期上 $x_i\bmod2^L$ 已是 $x_i$ 本身，互异性给出
+$$
+ H(W_L\mid G=0)\ge\lg N-o(\lg N)\qquad(\rho&lt;1).
+\tag{13}
+$$
+这也说明不用任何分组时 $h_\mu\ge1/a$。
+
+为合并两个不同字长的下界，固定任意整数 $k&gt;0$。对每个概率有正极限的标签，在 $0\le j\le L$ 上平移 $j$ 日使该标签条件下的日期均匀分布的总变差只有 $O_\rho(L/s+L/N)=o(1)$。原因是标签的两个取值各为至多 $O(N/s+1)$ 个区间的并。把长字切为长 $k$ 的字和末尾不足 $k$ 的一段，次可加性与固定长度熵的连续性给
+$$
+ \frac{H(W_k\mid G=g)}k\ \ge\
+       \frac{H(W_{l_g}\mid G=g)}{l_g}-o(1),
+ \qquad l_1=l,\quad l_0=L ,
+$$
+误差对固定 $k$ 而言趋零。将这两式按标签概率加权，零极限权重的标签只用非负性，再用 $H(W_k)\ge H(W_k\mid G)$。先取 $N\to\infty$，再令 $k\to\infty$，由 (12)–(13) 得 (3)。
+
+(4) 使第一种标签的单日下界严格超过 $1/a$，故取等迫使每个固定 $M$ 下 $\rho_N\to0$。任意网格都可以沿反证子列选取，故收敛对网格一致。(6) 的首式用 $E(B)\le s/\min x_i$，无奇日的块按最小值无穷大处理。第二式把不交整块的下界相加，固定 $M$ 最后送到无穷。若有 (8)，每个固定 $\sigma&lt;1$ 下在 $[\lambda N,N)$ 中的坏块占用日期数至多
+$$
+          O_M(s^{1.4996}N^{-.4996+o(1)})=o(N)
+$$
+另计两个端块。令 $\lambda\downarrow0$ 即有 $\rho_N\to1$。由 (3) 再令 $\sigma\uparrow1$ 得 (7)。逐日 $x_i=i^{a+o(1)}$ 且 $a\ge1.4996$ 给出 (8)，并满足 (1)。
+
+## 5　与真实重置的关系及边界
+
+在 (8) 下，若另有 $x_i=i^{a+o(1)}$ 对应 (1)，则两行真重置稿可取充分小的深度 $\tau&lt;c_0/4$。在每个固定 $[\lambda N,N)$ 中，报告中的后日 $j=i+m_i$ 满足 $j=i+O(\lg N)$，第二行真模指 $r_j=\lg x_j-\tau\lg(j+2)+O(1)$。固定 $1/2&lt;\sigma&lt;1$，只给后日 $j$ 按整块作好坏划分。由 (8)，这个区间内坏块及端块的总长为某个 $O_\lambda(N^{1-\epsilon_\sigma})$。这里 $d=v_2(x_j)=o(\lg N)$ 对此区间一致成立，因为逐日幂次上下包络使下一奇日的位长差为 $o(\lg N)$。在 (9)–(11) 中将 $l$ 换成 $r_j$。因 $\tau&lt;c_0\sigma$，有 $r_j&gt;d$ 且 $r_j-d=\lg x_{j+d}-\tau\lg(j+2)+O(1)\ge\lg x_{j+d}-c_0\lg n_B$。允许各后日的模指不同，保留的后日 $j$ 在每个好块内由 $R&#x27;_j$ 唯一确定。同一 $j$ 只对应 $O(\lg N)$ 种 $i$，一切幂小删点乘此重数仍为幂小。可以略去末尾 $O(\lg N)$ 个起点，避免后日越过前缀。给出后日所在块的编号需 $(1-\sigma)\lg N+O(1)$ 位，再给块内候选编号只需 $O(\lg\lg N)$ 位。例外起日直接给日期，额外期望代价至多 $(\lambda+o(1))\lg N+O(1)$ 位。于是先取 $N\to\infty$ 再送 $\lambda\downarrow0$，得到
+$$
+             H(i\mid R&#x27;_{i+m_i})\le(1-\sigma)\lg N+o(\lg N).
+$$
+再令 $\sigma\uparrow1$，得到 $H(i\mid R&#x27;_{i+m_i})=o(\lg N)$，从而 $H(J_i\mid R&#x27;_{i+m_i})=o(\lg N)$。右行本身已经在一阶上定位日期。此处允许删除集依赖于 $\sigma$，实际发送的重置行及 $\tau$ 固定不动。
+
+只假设 (1) 时，(5) 允许许多比整窗短的深回撤。一般的低值访问界并没有将这些回撤的总倒数和压到 (8) 的尺度。若要从本稿排掉其余取等分支，一个充分的突破口是在某个满足 (4) 的固定尺度上，找到固定正比例的整块具有 (2) 所要求的倒数和上界。只给典型日的高度集中过不了这个条件。本文没有推出奇输入日固定重置模 3 的熵率上界。</p>
+<h2>Limitations</h2><p class="plain">结论是完整日字熵率，不是固定自然重置的模3熵率。只知高度密度上界不足以导出全面真读数可辨，严格缺口需好块质量或正文附加倒数和假设。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator · phase · residues</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-logarithmic-phase-below-three-halves/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-logarithmic-phase-below-three-halves/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-two-adaptive-resets-information/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-two-adaptive-resets-information/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1833b366c57d3fc670cf1bd9fedc83d0a9674206595e73b1f059afd837460692</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

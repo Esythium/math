@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十一枚以上真素数的未截断 Collatz 首达双钟逐格渐近公式 · Esythium</title>
+<meta name="description" content="Current 正号下固定 d≥11、时钟类型、固定非三倍数正整数目标、固定日数偏差与奇重偏差。对 k 在理论中心 O(√log N) 窗内、v=N·2^(−r+(log₂ 3+σ)k) 落在固定正紧区间内的一切格，完整首达表的有序互异素数表示数满足第 13 篇式 (1)。无沿途剩余时间限制。普通整数有第 09 篇的对应主项。第 10…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/prime-representations-eleven-unfiltered-clock-cells/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · theorem</div>
+<h1>十一枚以上真素数的未截断 Collatz 首达双钟逐格渐近公式</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">正号下固定 d≥11、时钟类型、固定非三倍数正整数目标、固定日数偏差与奇重偏差。对 k 在理论中心 O(√log N) 窗内、v=N·2^(−r+(log₂ 3+σ)k) 落在固定正紧区间内的一切格，完整首达表的有序互异素数表示数满足第 13 篇式 (1)。无沿途剩余时间限制。普通整数有第 09 篇的对应主项。第 10 篇另给平滑完整表上的十二元带符号公式。</p>
+<h2>Assumptions</h2><p class="plain">除单格与四枚篇所列输入，还用像指数 &lt;0.90588955 的最小乘子矩，由移动终点配对、局部证书和子空间定理输入。分壳穷尽所有实际命中者，绝对时间可无先验上限。无须 GRH。</p>
+<h2>Basis and argument</h2><p class="plain">本组按 M 系列的篇内编号排列。A02 表示 L15405 的同步论证，A03 表示 L15400 的余类重抽与取整构造。W 为整数时钟推导，G23 为素数短窗同频及多维计数。编号用于交叉索引，未把其他记录的未决假设当作输入。文内按推导次序保留较弱结论，末篇说明本项达到的范围。
+
+第 09 篇
+# 移动终点输入的完整首达表
+
+2027-01-01。接 02 的整数前件。**在正号完整表中，逐格主项可从 $d\ge22$ 降到 $d\ge11$。** 不加沿途剩余日数的限制。按 07 的输入 只更换候选点数，直接可得 $d\ge13$，允许实数矩阶后得 $d\ge12$。下面按记录点的高度分开求频谱，再多得到一阶。
+
+取固定 $\sigma\in\{0,1\}$，用快捷钟或原始钟。$y$ 为固定正整数，$3\nmid y$，$\xi=(r,k)$ 为首次命中日和此前奇出发次数，含原始钟可能的末半步。$f_\xi$ 是完整表指示。令 $L=1+\lg X$，$e(t)=\exp(2\pi i t)$，$w$ 是半直线上固定紧支撑 Lipschitz 权，
+$$
+ A_\xi(u)=\frac{\sqrt L}{X}\sum_{x\ge1}f_\xi(x)w(x/X)e(ux/X).
+$$
+使用 02 验过的更新、指定短首字后的模三比较、L15405(a) 的 $(2,3,0)$ 正号带奇重同步尾界，以及 C03 的 (A) 在经典零表的最小乘子矩。后者由 移动终点 及其共同族、分离、局部归纳和整数向量证书取得。见 递推反审。不调用素数估计。记
+$$
+ b=0.90588955,\qquad g=1-b=0.09411045 .
+$$
+对每个固定实数 $p&gt;1/g=20000000/1882209$，每个 $\varepsilon&gt;0$，一致于 $X\ge2$ 和 $\xi$，
+$$
+ \int_{B&lt;|u|\le X/2}|A_\xi(u)|^p\,du
+ \ll_{p,\varepsilon,w}(1+\lg B)^{-(p-3)/2+\varepsilon}
+ \qquad(B\ge2). \tag{1}
+$$
+这里 $10g=0.94110450&lt;1&lt;1.03521495=11g$。计入低频即得整个周期上一致的 $p$ 次矩上界。目标及上游参数可入常数。
+
+## 1　候选点稀疏性
+
+用 $\alpha=\lg3$。取 C03 的 $1/2&lt;s_0&lt;s&lt;b$ 和 $K$，使在任意连续 $2^m$ 个整数中，充分大 $m$ 时
+$$
+ \sum_z\min_{0\le a\le Km}(3^{J_a(z)}2^{-a})^{1-s_0}\le 2^{sm}.
+$$
+选充分小的正有理 $\lambda$，令 $\kappa=\alpha+\lambda&lt;2$，使
+$$
+ s+(1-s_0)\lambda K/\kappa&lt;b,\qquad \lambda K/\kappa&lt;b.
+$$
+每个命中者取 $n$ 个完整快捷步和可能的一次奇运算，末型记为 $\eta=0,1$，完整步末状态 $v=y$ 或 $(y-1)/3$。在 $0\le i\le n$ 中取 $i-\kappa J_i$ 唯一最大处，记 $z=T^ix$。在 $z$ 到 $v$ 长 $r&#x27;=n-i$ 的后段，任何非空前缀长 $a$ 都满足 $J_a(z)&gt;a/\kappa$，故 $R_a=2^a3^{-J_a(z)}\le2^{\lambda a/\kappa}$。
+
+记 $\mathcal Z_m$ 为全部可能的 $2^m\le z&lt;2^{m+1}$，$m\ge0$。后段长至少 $Km$ 时用最小乘子矩，候选数 $\le 2^{[s+(1-s_0)\lambda K/\kappa]m}$。短于 $Km$ 时固定 $r&#x27;,J_{r&#x27;}(z),\eta$，由
+$$
+ 0\le R_{r&#x27;}v-z=\tfrac13\sum_{a&lt;r&#x27;,\,T^az\ \text{奇}}R_a
+ \le Km\,2^{\lambda Km/\kappa}/3
+$$
+只有 $1+O(Km\,2^{\lambda Km/\kappa})$ 种。组数 $O((1+Km)^2)$，含空后段。取两指数与 $b$ 之间的固定 $\theta$，有
+$$
+ |\mathcal Z_m|\ll2^{\theta m},\quad \theta&lt;b . \tag{2}
+$$
+因此 02 §4 可直接把 $H_2(1/\kappa)$ 的计数门槛换成 $\theta$。只用 02 §§4–5 的整体界，取 $a=b$，$q=11$ 给 $d\ge13$，$q=43/4$ 给 $d\ge12$，因为 $1-1/q=39/43&gt;b$ 且 $12&gt;q+1$。以下不用这一步所得的频率尾界。
+
+## 2　分壳更新及两个矩
+
+在每个固定壳 $m$ 上取两种表。原标签表将输出限定为所选 $z\in\mathcal Z_m$，仍记首达 $(r,k)$。辅助表只读到切点的双钟 $(i+\sigma J_i,J_i)$，另保留不平移的 $(z,\eta)$。辅助标签确定原标签，因为从 $z$ 至 $y$ 的首次后段唯一。两表均满足 02 (2) 的一步平移关系，额外例外限于 $x=z$。确实，$i&gt;0$ 时去掉第一整步只从余下各项减去相同常数，所选切点不变。即使从 $Tx$ 会进入本壳而从 $x$ 未进入，也只须计入两表共用的全部 $i=0$ 者。按 (2) 合计到 $X$ 为 $O(X^\theta)$，加上目标和原始钟的半步前驱。下文所有更新常数独立于 $m$。
+
+沿用 02 (3)–(6)。给定表的标签用 $\zeta$ 表示，$P_\zeta(X)=X^{-1}\sum_{x\le X}|f_\zeta(x)|$。任取固定数
+$$
+ \theta&lt;\theta_1&lt;\theta_2&lt;b .
+$$
+我们将用到，任意固定 $0&lt;a\le1$ 都有
+$$
+ \sum_\zeta P_\zeta(X)^a\ll_a L^{(1-a)/2}2^{(\theta_1-a)m},
+ \qquad \sup_\zeta P_\zeta(X)\ll L^{-1/2}2^{(\theta_1-1)m}. \tag{3}
+$$
+特别是 $a=1$ 时全壳比例有指数节省。
+
+先对辅助表。高度参数写 $s&#x27;\in[j,j+1]$，$j\ge0$。取非负紧支撑 Lipschitz 权覆盖 $[0,1]$。记 $G_\zeta$ 为这个高度带内在频率零的更新误差绝对值上确界。由 02 (3) 有 $\sum G_\zeta\ll_D(1+j)^{-D}$。另一方面，固定 $z,i,l=J_i,\eta$，$D&#x27;=i-\alpha l\ge(1-\alpha/\kappa)i$，互异段给 $x\asymp z2^{D&#x27;}$。逆读到第 $t$ 个奇输入的累计步数 $S_t\ge\kappa t$，故 $x=2^{D&#x27;}(z-\sum_{t\le l}3^{t-1}2^{-S_t})$，括号内变化有界。这格在 $x\le C2^j$ 时有 $i=O(1+j)$，候选起点至多 $O(2^{D&#x27;})$ 枚，归一质量 $O(1/z)$。更新各项只移固定高度和双钟，故对 $0&lt;a_0&lt;1$
+$$
+ \sum_\zeta G_\zeta^{a_0}\ll (1+j)^2 2^{(\theta-a_0)m}.
+$$
+固定 $0&lt;a&lt;1$，取 $a_0&lt;a$ 充分接近 $a$，令 $t=(1-a)/(1-a_0)$，则 $t(\theta-a_0)=\theta-a+(1-\theta)(1-t)&lt;\theta_1-a$。插值并提高原衰减阶，得到
+$$
+ \sum_\zeta G_\zeta^a\ll_D(1+j)^{-D}2^{(\theta_1-a)m}. \tag{4}
+$$
+$a=1$ 时直接把粗界 $\sum G_\zeta\ll(1+j)^2 2^{(\theta-1)m}$ 与任意负幂按几何平均插值，粗界的权重取充分接近 1。底带取固定高度，只有有界的 $z$ 能出现，(4) 去掉衰减仍成立。原表由辅助表合并，平移相容，或直接对各项先取辅助分组再作粗估。其更新也有相同的 (4)。
+
+按 02 (4) 展开至固定底带，先用次可加性再加标签，单位带的二项权 $a$ 次幂和至多 $O_a(L^{(1-a)/2})$。这给 (3) 第一式。对固定输出格用 02 (5) 和 (4) 的 $a=1$，低于 $(\lg X)/2$ 的带再省 $L^{-1/2}$，高带由任意负幂求和，得第二式。所有求和可先截递推长度，未停余项按正漂移消失。
+
+## 3　分壳频带界
+
+下文只用壳上原标签表，$A_{\xi,m}$ 取对应的 $A_\xi$。对每个实数 $q\ge2$ 和 $2\le B\le X$，
+$$
+ \int_{-B}^B |A_{\xi,m}(u)|^q\,du
+ \ll_q(1+\lg B)^{1/2}2^{(1-qg)m}. \tag{5}
+$$
+证明按 02 §5 的卷积核 $K_B$，取 $2^j\ge B$，以 $E_\xi$ 记该带核平滑后更新误差的 $L^1$ 范数上确界。由 02 的分段论证，
+$$
+ \sum_\xi E_\xi\ll_D(1+j-\lg B)^{-D},\qquad
+ E_\xi\ll\sum_{\delta=0,\delta_0,\delta_1}P_{\xi-\delta}(C2^j).
+$$
+因此 $a=1-1/q$，取 $0&lt;a_0&lt;a$ 充分接近 $a$，令 $t=(1-a)/(1-a_0)$。由 (3) 与第一项插值，
+$$
+ \sum_\xi E_\xi^a
+ \ll_D (1+j)^{1/(2q)}(1+j-\lg B)^{-D} 2^{(\theta_2-a)m}.
+$$
+这里 $t(\theta_1-a_0)&lt;\theta_2-a$，且 $t(1-a_0)/2=1/(2q)$。核卷积的 $L^\infty$ 范数有界，各支格距 $\asymp2^{-j}$，故 Hausdorff–Young 控制每一格的频带 $L^q$ 范数为 $O(E_\xi^a)$。对底带 $2^j\ge B/2$ 的未作差读数则直接用 (3)，有同式而无负幂因子。
+
+若 $\lg X&gt;4(1+\lg B)$，迭代到底线 $\lg B$。对每个展开项先取频带范数，低带用 02 (5) 第二项消去 $\sqrt L$，更高带的负幂足够强，故
+$$
+ \|A_{\xi,m}\|_{L^q[-B,B]}
+ \ll_q (1+\lg B)^{1/(2q)}2^{(\theta_2-a)m}.
+$$
+若 $\lg X\le4(1+\lg B)$，直接用单格的 (3)，同一卷积给上界 $O(L^{1/(2q)}2^{-a(1-\theta_1)m})$，因 $a\theta_1\le\theta_2$ 亦足够。由 $q(\theta_2-a)&lt;1-qg$ 得 (5)。它对 $q=2$ 不必要求 $a&gt;\theta$，代价是允许随壳增长。
+
+## 4　不太高的壳上的单频节省
+
+任取固定 $C_*&gt;0$，$U=1+\lg(1+|u|)$，$|u|\le X/2$。有
+$$
+ |A_{\xi,m}(u)|\ll_{\epsilon,C_*} U^{-1/2+\epsilon}2^{-gm}
+ \quad\text{当}\quad m\le C_*\lg U . \tag{6}
+$$
+这里的限制只用于吸收更新和短首字比较的误差。$U$ 有界时用 (3)。取 $U$ 大、$0&lt;\epsilon&lt;1/4$，$v=U^{\epsilon/2}$，$s_*=\lg(1+|u|)+v$，沿用 02 §3 的共同位移。底带为 $[s_*-1,s_*]$ 或 $\lg X&lt;s_*$ 时的单点 $\lg X$。在支撑统一覆盖区间 $[1,Z]$，其中 $Z$ 为带顶高度的固定大倍数，取 $l=\lfloor U^{1-\epsilon/2}\rfloor$。任意指定首 $l$ 位字条件下，有
+$$
+ \sup_\xi\Pr(\text{壳 }m\text{ 及格 }\xi\mid\text{字})
+ \ll U^{-1/2}2^{(\theta_1-1)m}+O_D(U^{-D}),\qquad
+ \Pr(\text{壳 }m\mid\text{字})
+ \ll 2^{(\theta_1-1)m}+O_D(U^{-D}). \tag{7}
+$$
+确实该字给出的剩余起点形如 $T^lx$，为高度 $Z3^i2^{-l}$、公差 $3^i$ 的进程至多改常数个点，$i\le l$ 是字重。先剔除前 $l$ 天遇一步例外者，条件比例 $O(2^l4^lZ^{-\gamma})$。余表只按字重和长度平移。按 02 §2 再读 $\lfloor cU\rfloor$ 步，$c$ 固定充分小，$i=o(U)$，进程版总变差比较的误差任意负幂，遇例外付 $O(3^i4^{\lfloor cU\rfloor}(Z3^i2^{-l})^{-\gamma})$。由 (3) 的单格界和 $a=1$ 总和界得 (7)。第二式直接对整壳作一次比较，不逐格累加第一式的误差。
+
+位移 $a_*=\lceil1/(4\theta_{\max})\rceil$，其中 $\theta_{\max}$ 是底带内 $|u|/2^{s&#x27;}$ 最大值。两边不同步的字占比 $\ll U^{-1/2+\epsilon}$，由 L15405(a) 及 $a_*\ll2^v$。对这批字分别用 (7)，遇例外、左端点和权的变化指数小。一个位移对整个底带有效，故正和上界可在取带内上确界前固定。以 $F_{\xi,m}(s&#x27;;u)$ 表示未乘 $\sqrt L$ 的读数，得到
+$$
+ \sup_{\xi,s&#x27;}|F_{\xi,m}(s&#x27;;u)|\ll U^{-1+\epsilon}2^{-gm},\qquad
+ \sum_\xi\sup_{s&#x27;}|F_{\xi,m}(s&#x27;;u)|\ll U^{-1/2+\epsilon}2^{-gm}.
+$$
+这里 $s&#x27;$ 限在底带，任意负幂误差由 $2^{gm}\le U^{gC_*}$ 吸收。上推时用 02 (5) 两界取小，先得到 (6) 所需的底带贡献。若 $\lg X\ge4s_*$，其余带更新误差在乘回 $\sqrt L$ 后至多 $O_D(v^{1-D}+L^{3/2-D})$。若 $s_*\le\lg X&lt;4s_*$，则至多 $O_D(\sqrt U\,v^{1-D})$。提高 $D$ 均可吸收。单点情形无上推。此处没有向全部无限壳分摊无衰减的比较误差。
+
+## 5　从频带到积分尾，再到共同双钟
+
+将 $U$ 分到 $T\le U&lt;2T$ 的二倍段，$T\ge2$。每段频率取交 $|u|\le X/2$，若非空，(5) 的右边可用 $O_q(T^{1/2}2^{(1-qg)m})$，由 $B=\min(X,2^{2T})$ 即得。固定 $p&gt;1/g$，$C_* &gt; (p-2)/(2(pg-1))$。对 $m\le C_*\lg T$，留两份用 (5)，其余用 (6)，得到
+$$
+ \int_{\text{段}} |A_{\xi,m}|^p
+ \ll_{p,\varepsilon}T^{-(p-3)/2+\varepsilon}2^{(1-pg)m}.
+$$
+取 (6) 中 $\epsilon$ 充分小。对 $m&gt;C_*\lg T$，直接以 $q=p$ 用 (5)，右边为 $O_p(T^{1/2}2^{(1-pg)m})$。**先取 $p$ 次方根，再对壳求和。** $pg&gt;1$，小壳几何级数一致有界，大壳合计的 $p$ 次方 $\ll T^{1/2+C_*(1-pg)}\le T^{-(p-3)/2}$。各 $X$ 下只有有限个非空壳，界与其上限无关。再将频段按几何级数求和，取足够小 $\varepsilon$ 即证 (1)。
+
+现在完全按 02 §§6–7 使用**完整表自己的**极限测度。对固定 $d\ge11$、固定 $3\nmid y_i$ 的正整数目标、任意固定整数偏差 $a_i,b_i$，共同选定一只钟。以 $A=\alpha+\sigma,\ h=1-\alpha/2,\ L_N=\lg N,\ n=r-\sigma k,\ D=r-Ak,\ z_0=(2k-n)/\sqrt n,\ v=N2^{-D}$，$c_i=2^{a_i-Ab_i}$。完整表的极限测度 $\mu_i$ 经 $s\mapsto c_i s$ 推前为 $\eta_i$。由 (1)、低频界及 Fatou，$\widehat\eta_i\in L^d$，故 $\eta_1*\cdots*\eta_d$ 有连续非负密度 $G$，且某正半轴的非退化闭区间上 $G$ 有严格正下界。对 $k=L_N/(2h)+O(\sqrt{L_N})$、$v$ 在任意固定正紧区间内，一致有
+$$
+ \frac{L_N^{d/2}}{N^{d-1}}
+ \#\{x_1+\cdots+x_d=N,\ (\tau_i(x_i),J_i(x_i))=(r+a_i,k+b_i)\}
+ =
+ (2h/\pi)^{d/2}e^{-dz_0^2/2}v^{1-d}G(v)\prod_i c_i+o(1).
+$$
+计有序正整数解，要求互异不改变主项。于是每个大中心仍可取两钟离各自中心有界的一格，或取 $\gg\sqrt{\lg N}$ 个两钟偏移 $O(\sqrt{\lg N})$ 且 $|D-\lg N|=O(1)$ 的互异格，每格解数 $\gg N^{d-1}/(\lg N)^{d/2}$，各源 $\gg N$。
+
+这是整数结论。$4\le d\le10$ 仍可由受限表得下界，未给这些 $d$ 的完整表同型主项。按公开的 $b$ 将壳指数放宽后，$pg\le1$ 时这个放宽式不再保证几何衰减。保留严格余量可含等号。具体在 (5)–(6) 取 $g_*=(g+1-\theta_2)/2&gt;g$，因 $g_*&lt;1-\theta_2&lt;1-\theta_1$，两式仍成立，增大吸收误差的负幂阶即可。故 (1) 也适用于 $p=1/g$，尚未落实 $d=10$。
+
+第 10 篇
+# 完整首达表的平滑十二次矩与有理弧
+
+
+
+## 1　结论与前件
+
+令 $T$ 为正号快捷映射。每列选固定目标 $y_i\ge1$，$3\nmid y_i$，取快捷钟或普通钟。令 $f_i$ 为完整首达表的一格，标签同时指定首达日及奇规则次数，允许随 $X$ 变动。普通钟末半步按 02 §1 计入。这里没有沿途剩余日数的上限。固定 $0&lt;c_i&lt;C_i$，写
+$$
+ \begin{aligned}
+ L&amp;=\lg X,\qquad I_i=(c_i X,C_i X]\cap\mathbb Z,\qquad
+ B_i=\sqrt L\,\mathbf1_{I_i} f_i,\\ 
+ H&amp;=\lfloor X^\delta\rfloor,\qquad
+ g_i(x)=A_H B_i(x)=H^{-1}\sum_{0\le h&lt;H}B_i(x+h),\\ 
+ M_i(x)&amp;=\lambda(x)g_i(x),\qquad
+ \lambda(x)=(\ln x)\mathbf1_{x\ {\rm prime}}.
+ \end{aligned}
+$$
+非素数处 $\lambda=0$，$0&lt;\delta&lt;1/8$ 固定。下述结论也允许 $H=2^{\lfloor\delta L\rfloor}$，两种取法均有 $X^\delta/2\le H\le X^\delta$。取 $s_i\in\{-1,1\}$ 和任意整数 $N$，定义
+$$
+ \mathcal C(b_1,\ldots,b_{12})
+   =X^{-11}\!\!\sum_{\sum_{i=1}^{12}s_i x_i=N}\prod_{i=1}^{12} b_i(x_i),
+ \qquad
+ \mathfrak S_{12}(N)=\prod_p\left(1+\frac{c_p(N)}{(p-1)^{12}}\right),
+$$
+其中 $c_p(N)=p-1$ 当 $p\mid N$，否则 $c_p(N)=-1$。用 $\mathcal C(M)$ 简记按列取 $M_i$ 的情形，其他同理。
+
+**十二元等式。** 对固定的 $\delta$，一致于 $N$、各符号和各格，有
+$$
+ \boxed{\quad
+ \mathcal C(M)=\mathfrak S_{12}(N)\mathcal C(g)+o(1)
+              =\mathfrak S_{12}(N)\mathcal C(B)+o(1).
+ \quad} \tag{1}
+$$
+局部积由 05 (1) 给出，一致有界。$N$ 为奇数时二因子为零。非空时 $|N|\ll X$，以下只需考虑此范围。
+
+记 $\mathbb T_X=\mathbb R/(X\mathbb Z)$，取未归一长度测度，
+$$
+ e(t)=\exp(2\pi i t),\qquad \widehat b_X(u)=X^{-1}\sum_x b(x)e(xu/X).
+$$
+下标 $X$ 省略时在 $\mathbb T_X$ 上积分，$|u|$ 表示距零的圆周距离。十二列相同，六正六负且 $N=0$，立刻得到
+$$
+ \int_{\mathbb T_X}|\widehat M|^{12}
+ =\prod_p(1+(p-1)^{-11})\int_{\mathbb T_X}|\widehat B|^{12}+o(1).
+ \tag{2}
+$$
+再置
+$$
+ \mathcal R_X(Q)=\bigcup_{1\le q\le Q}
+       \bigcup_{a\bmod q,\ (a,q)=1}
+       \{aX/q+u\bmod X \mid |u|\le Q\}.
+$$
+则有
+$$
+ \boxed{\displaystyle
+ \lim_{Q\to\infty}\ \sup_{0&lt;\delta&lt;1/8}\ \limsup_{X\to\infty}\,
+       \sup_{\xi}\int_{\mathbb T_X\setminus\mathcal R_X(Q)}
+                     |\widehat M|^{12}=0 .}                \tag{3}
+$$
+$\xi$ 是该列的双标签，目标、钟制和宏观盒固定。式 (2) 的总量在同一次序下也有共同上界。这里每次先固定平滑指数再让 $X$ 趋于无穷。原位素权 $\lambda B$ 还需要单独比较。
+
+使用 09 (1) 的普通表频率尾界，因而依赖其中的移动终点估计。素数部分使用 04、05 及 G23 的多维上筛、短盒逆命题。常数按非有效处理。以下验证从这些前件到 (1)–(3) 的步骤。
+
+## 2　硬区间截取与普通节点的矩
+
+选
+$$
+ p_*=\frac{528}{47},\qquad
+ \frac1{48}+\frac{11}{p_*}=1 .
+$$
+因 $12&gt;p_*&gt;1/0.09411045$，09 (1) 对 $p=p_*,12$ 均给普通表乘任意固定紧支撑 Lipschitz 权后的整周期 $L^p$ 界及一致尾界。低频由 02 (6) 补足。下面两步把这些界传到所需节点。
+
+### 2.1　区间投影
+
+对有限三角多项式 $P(\theta)=\sum_m d_m e(m\theta)$，保留任意整数区间内的系数，所得 $L^p(\mathbb T)$ 范数 $\ll_p\|P\|_p$，这里取 $2\le p\le16$。为处理超过四的矩阶，补写 06 §3 的延伸。
+
+在一个整数阈值把 $P=P_++P_-$ 分为上下两段，$P_+^8$ 和 $P_-^8$ 的频率支撑不交。故
+$$
+ \|P_+\|_{16}^8\le\|P_+^8-P_-^8\|_2
+ \le\sum_{j=1}^8\binom8j\|P\|_{16}^j\|P_+\|_{16}^{8-j}.
+$$
+末步代入 $P_-=P-P_+$ 后展开，使用 Hölder。故 $\|P_+\|_{16}\le(2^{1/8}-1)^{-1}\|P\|_{16}$。两次半直线投影相减给区间投影。二阶由 Parseval。对 $2&lt;p&lt;16$，将投影算子记为 $S$，按 $|P|\le t$ 和其补分开，分别用十六阶和二阶，有
+$$
+ |\{|SP|&gt;2t\}|
+ \ll t^{-16}\int_{|P|\le t}|P|^{16}
+      +t^{-2}\int_{|P|&gt;t}|P|^2 .
+$$
+算子先在稠密的三角多项式上定义，两延拓在 $L^{16}$ 一致。乘 $t^{p-1}$ 后对 $t&gt;0$ 积分并换序，右侧 $\ll((16-p)^{-1}+(p-2)^{-1})\|P\|_p^p$。由变量伸缩，长 $X$ 的圆上也有同一投影界。
+
+对原始 $B$，取 $\Phi(x)=\sqrt L\, f_\xi(x)w(x/X)$，$w$ 是覆盖 $I/X$ 的固定 Lipschitz 截断，盒内等于一。在长 $X$ 圆上，
+$$
+ \widehat B=K_I*\widehat\Phi,\qquad
+ K_I(u)=X^{-1}\sum_{x\in I}e(xu/X),\qquad
+ |K_I(u)|\ll (1+|u|)^{-1}.
+$$
+卷积正是上述区间投影。对 $\widehat\Phi$ 的 $|u|&gt;R$ 部分，投影后 $L^{12}$ 范数仍一致趋零。其余部分的卷积在 $|u|&gt;Q&gt;2R$ 时由 Hölder 及几何和界至多 $O(R^{11/12}/|u|)$，十二次积分 $\ll(R/Q)^{11}$。先取大 $R$，再放大 $Q$，得到
+$$
+ \sup_\xi\|\widehat B\|_{12}\ll1,\qquad
+ \lim_{Q\to\infty}\limsup_{X\to\infty}\sup_\xi
+      \int_{|u|&gt;Q}|\widehat B(u)|^{12}\,du=0.               \tag{4}
+$$
+这一步也适用于截断切过某一格的支撑。
+
+### 2.2　取整伸缩
+
+固定 $0&lt;\chi&lt;1$。在 03 (2) 的节点
+$$
+ V(x)=\sqrt L\,\mathbf1_I(x) f_{\xi&#x27;}(\lfloor ax\rfloor),
+ \qquad a=3^{t/2+j}2^{-t},\qquad Y=aX,
+$$
+有 $Y\ge X^{(1-\chi)/2}$，且 $a=1$ 或 $0&lt;a\le X^{-\epsilon_0}$，其中 $\epsilon_0&gt;0$ 在选定首段后固定。平移后的 $\xi&#x27;$ 仍属于同一完整表。我们需要
+$$
+       \|\widehat V\|_{p_*}+\|\widehat V\|_{12}\ll 1 .         \tag{5}
+$$
+界中常数与当前舍入、投影精度无关，起效门槛可依赖这些精度。
+
+取 $\Psi(m)=\sqrt L f_{\xi&#x27;}(m)w(m/Y)$，非正整数处置零，$w$ 覆盖所有相关的 $m/Y$ 并在其上为一。写 $\mathcal F_b(\theta)=\sum_n b(n)e(n\theta)$。因 $\lg Y\gg_\chi L$，09 (1) 与低频界给
+$$
+ \|\mathcal F_\Psi\|_{L^p(\mathbb T)}\ll Y^{1-1/p}
+           \qquad(p=p_*,12).
+$$
+$a=1$ 时用 §2.1 即可。其余按 06 §2.2 取 $b(n)=\Psi(\lfloor an\rfloor)$，连续阶梯 $B_0(t)=\Psi(\lfloor at\rfloor)$，采样阶梯 $B_1(t)=b(\lfloor t\rfloor)$。两阶梯仅在 $O(1+Y)$ 个单位段可能有差，差的上界 $O(\sqrt L)$。对连续 Fourier 变换 $\mathscr F$，Plancherel 和绝对积分给
+$$
+ X^{-1/2}\|\mathscr F(B_1-B_0)\|_2\ll\sqrt{aL},\qquad
+ X^{-1}\|\mathscr F(B_1-B_0)\|_\infty\ll a\sqrt L .
+$$
+插值后 $X^{1/p-1}\|\mathscr F(B_1-B_0)\|_p=o(1)$。令 $K(z)=\int_0^1 e(zv)\,dv$，则
+$$
+ \mathscr F B_1(\theta)=K(\theta)\mathcal F_b(\theta),\qquad
+ \mathscr F B_0(\theta)=a^{-1}K(\theta/a)\mathcal F_\Psi(\theta/a).
+$$
+当 $|\theta|\le1/2$ 时 $|K(\theta)|\ge2/\pi$。第二式按 $\theta/a$ 的单位区间分块，用 $|K(z)|\ll(1+|z|)^{-1}$ 得其 $p$ 次积分 $\ll a^{1-p}Y^{p-1}=X^{p-1}$。故 $\|\mathcal F_b\|_p\ll X^{1-1/p}$。再取区间投影并乘 $X^{1/p-1}$ 得 (5)。$\epsilon_0$ 只用来使采样误差趋零。
+
+## 3　把单次误差放入四十八次矩
+
+03 的 (1)、(3)、(8) 可直接用于完整表。其 §6 对受限表使用了较低阶的矩，这里给出另一组指数。对一次更新的绝对误差 $E$，可以使
+$$
+                         \|\widehat E\|_{48}\le \eta             \tag{6}
+$$
+达到任意预定的 $\eta&gt;0$，还可同时满足任意固定的末端系数指数 $\kappa&gt;0$。各步按次序选择，记 $\ll_{\rm prev}$ 允许常数依赖前面已定的参数。
+
+**保持与舍入。** 由 03 (3)，$\|\widehat E\|_\infty\le\zeta$。把 $E$ 按该式逐点用非负节点和控制。对非负序列的偶数次 Fourier 矩，展开成同和条件后各项非负。由十二次正性、三角不等式和 (5)，$\|\widehat E\|_{12}\ll_{\rm prev}\zeta^{-2}$。因此
+$$
+ \|\widehat E\|_{48}^{48}
+ \le \|\widehat E\|_\infty^{36}\|\widehat E\|_{12}^{12}
+ \ll_{\rm prev}\zeta^{36-24}.
+$$
+取小 $\zeta$ 即可，首段保持只有两个节点。
+
+**投影。** 设本次格数为 $m$。对 $V\ge0$ 和有限权 $D$ 有
+$$
+ \|\widehat{DV}\|_{24}^2
+ \le \left(X^{-1}\sum_x |D(x)|^2 V(x)\right)\|\widehat V\|_{12}.
+ \tag{7}
+$$
+检验 $L^{24/23}(\mathbb T_X)$ 单位球中的 $g$，在 $V(x)/X$ 上用 Cauchy。另一平方因子是
+$\int\!\int g(u)\overline{g(v)}\widehat V(u-v)\,du\,dv$，由 Hölder 与 Young 至多 $\|\widehat V\|_{12}\|g\|_{24/23}^2$，因为 $2\cdot23/24=1+11/12$。这是 03 (10) 的同一论证，没有尺度因子。
+
+取 $D$ 为本次准确指示与投影之差的绝对值。由 03 (8) 及本篇 (5)、(7)，$\|\widehat{DV}\|_{24}\ll m^{-1/8}+o_m(1)$，其中 $o_m(1)$ 先固定 $m$ 再令 $X\to\infty$。由二十四次正性和前面已定的系数，$\|\widehat E\|_{24}\ll_{\rm prev} m^{-1/8}+o_m(1)$。无穷范数同样由一阶平均及 Cauchy 得到，插值到四十八次即 (6)。本次投影的逐点界 $3^m$ 没有乘在本次主误差上。
+
+## 4　平移上筛与逐列替换
+
+先推广 06 (1)。对支撑在固定正倍盒内的非负 $b_i$，有
+$$
+   \mathcal C\big((\lambda A_H b_i)_{i=1}^{12}\big)
+    \ll_\delta \int_{\mathbb T_X}\prod_{i=1}^{12}
+                           |\widehat b_i(s_i u)|\,du.            \tag{8}
+$$
+去掉全部 $\lambda$ 仍成立。展开平移，$z_i=x_i+h_i$，$0\le h_i&lt;H$。固定 $z$ 后必有 $|\sum_i s_i z_i-N|\le12H$。令 $x_1,\ldots,x_{11}$ 在各自的 $[z_i-H+1,z_i]$ 取值，$x_{12}=s_{12}(N-\sum_{i&lt;12}s_i x_i)$ 唯一确定。去掉末列的窗口限制，十二条方向为十一个坐标和一条各坐标为 $\pm1$ 的方向，两两不平行。由 G23 上筛 (1) 取 $\rho=\delta/2$，固定 $z$ 下素权和 $\ll \delta^{-12}H^{11}$。无素权则直接计点。乘 $H^{-12}$ 后只须按 $O(H)$ 个中心偏移分别估计普通和式。每个偏移 $d$ 对应的归一和式恰为
+$$
+ \int_{\mathbb T_X} e(-(N+d)u/X)
+          \prod_i\widehat b_i(s_i u)\,du .
+$$
+取绝对值即得 (8)。
+
+将十一维自由变量记为 $x$，$L_i(x)=x_i$ 当 $i&lt;12$，$L_{12}(x)=s_{12}(N-\sum_{i&lt;12}s_i x_i)$。写
+$$
+ P(x)=\prod_i\lambda(L_i(x)),\qquad \mathcal E=P-\mathfrak S_{12}(N),
+ \qquad F_b(x)=\prod_i A_H b_i(L_i(x)).
+$$
+取固定 $1/3&lt;l&lt;h&lt;\chi&lt;1$，令 $D=\lfloor X^l\rfloor$、$U=\lfloor X^h\rfloor$，$\mathcal A_D$ 为十一维自由变量向前 $[0,D)^{11}$ 的等权平均。对 $\langle R,F\rangle=X^{-11}\sum_x R(x)F(x)$ 有
+$$
+ \langle\mathcal E,F_B\rangle=
+ \langle\mathcal E,\mathcal A_D F_B\rangle
+ +\langle\mathcal E,(1-\mathcal A_D)F_B\rangle.               \tag{9}
+$$
+第一项将平均反向移到 $\mathcal E$。在 $F_B$ 的支撑上各位置都落在共同的固定正倍盒，且 $|F_B|\le L^6$。由 05 (2) 的任意负对数幂，第一项为 $o(1)$。
+
+只在第二项中用 03 的指数展开近似，先按列，列内按段，保持、舍入和投影各算一步。一次替换用 $E$ 表示该列变化的绝对值，其余十一列都可由已固定的非负节点和控制。每列各取其中一个节点 $V_j$，由 (8) 与 Hölder，费用至多
+$$
+       C_\delta\,\|\widehat E\|_{48}\prod_{j=1}^{11}
+                                      \|\widehat V_j\|_{p_*}.
+$$
+非偶数阶 $p_*$ 用在实际节点上，正性支配已在整数和式中完成。对于 $\mathcal A_D$ 中的每个固定位移 $v$，输入序列分别平移 $v_i$ 和 $-s_{12}\sum_{i&lt;12}s_i v_i$，仍支撑于固定正倍盒，Fourier 模不变。原位的 $\lambda$ 保持不动，故同一界在取平均后仍有效。
+
+由 (5)、(6)，先付 $C_\delta$ 和其余列已定的全部系数、节点数，再为当前步选精度。总步数预定有限，故任给 $\epsilon&gt;0$，可逐列选出近似 $P_i$，使第二项换成 $\langle\mathcal E,(1-\mathcal A_D)F_{(P_i)}\rangle$ 的费用至多 $\epsilon$。即使十二个原函数相同，也允许十二份不同的近似。所有更新结束后才把 $P_i$ 真正展开成指数项。
+
+## 5　冻结阶梯后对中频取幂次节省
+
+同 07 §3，每列 $P_i$ 的系数绝对和 $\le X^\kappa$。取其中一组十二项，分别为 $b_i(x_i)e(\theta_i x_i)$，其中 $|b_i|\le1$，阶梯延零且支撑在 $I_i$，跳点数 $\le X^{1-\chi+o(1)}$。系数暂时提出。
+
+在覆盖所有有贡献点的固定倍 $X$ 盒中，按边长 $U$ 的整网格盒分割，外沿可扩到整盒。对每盒将各列的值域向两端各扩 $12D+2H$，覆盖 $\mathcal A_D$ 与 $A_H$ 所有位移。某一扩大值域碰到该列阶梯跳点的盒全部删去。每个跳点影响 $O(X^{10}U)$ 个格点，因为该列有一个系数为 $\pm1$，盒内振幅 $O(U)$。按 $|\mathcal E|\ll(1+\ln X)^{12}$ 计，归一费用为 $O(X^{h-\chi+o(1)})$。
+
+剩余有贡献的盒上各位置均为固定正倍 $X$，各阶梯冻结。令
+$$
+ a_j=-s_{12}s_j\quad(1\le j\le11),\qquad
+ \xi_j=\theta_j+a_j\theta_{12},\qquad
+ m_K(\theta)=K^{-1}\sum_{0\le r&lt;K}e(r\theta).
+$$
+除了盒常数及 $e(s_{12}N\theta_{12})$ 外，剩下
+$$
+ e(\xi\cdot x)
+ \left(\prod_{i=1}^{12}m_H(\theta_i)\right)
+ \left(1-\prod_{j=1}^{11}m_D(\xi_j)\right).
+$$
+频率模一取居中代表。若某个 $\|\theta_i\|&gt;X^{-\delta/2}$，几何和给节省 $O(X^{-\delta/2})$。否则 $|\xi|_\infty\le2X^{-\delta/2}\le X^{-\delta/3}$。若 $|\xi|_\infty&lt;X^{-(h+l)/2}$，则最后括号为 $O(X^{-(h-l)/2})$。这两种节省吸收任意固定对数幂。
+
+余下范围对 $P$ 用 G23 多维中频 (1)–(4)。对目标 $j\le11$ 取 $k\ne j$，两根向量取 $e_j$ 和 $e_j-(a_j/a_k)e_k$，此处 $e_j$ 是坐标单位向量。前者消掉其余坐标方向，后者消掉第十二方向，二者都保留目标。对目标十二取 $e_1,e_2$ 即可。截距 $s_{12}N=O(X)$，每组指数项给所有盒相同的 $\xi$。故归一的逐盒绝对和有某个固定幂次节省 $O(X^{-\eta_0})$，一致于所保留的盒族及所给中心。对常数 $\mathfrak S_{12}(N)$ 沿最大频率坐标求几何和即可，节省 $O(X^{-(h-l)/2})$。
+
+从一开始就可取
+$$
+ 12\kappa&lt;\min\{\chi-h,\delta/2,(h-l)/2,\eta_0\}.
+$$
+上述节省只依赖固定区间、方向及指数，不依赖各步近似精度。总系数至多 $X^{12\kappa}$，故展开后的第二项为 $o(1)$。在 (9) 先令 $X$ 增大，再令 $\epsilon$ 任小，得 (1) 第一等式。
+
+又 $\widehat g_i(u)=m_H(-u/X)\widehat B_i(u)$。在固定有界频率区间，乘子一致趋于一，其模处处至多一。由 (4)，$\|\widehat g_i-\widehat B_i\|_{12}=o(1)$。在普通和式的精确 Fourier 积分中按列相减，用十二阶 Hölder 得 (1) 第二等式。取六正六负、同格、中心为零便得 (2)。
+
+## 6　校准全部有理弧
+
+固定 $Q$，在 $X$ 足够大时各弧互不相交。对约分的 $a/q$ 及 $|u|\le Q$，04 (2) 给
+$$
+ \widehat M(aX/q+u)=
+        \frac{\mu(q)}{\varphi(q)}\widehat B(u)+o_Q(1).
+$$
+其中 $\mu$ 为 Möbius 函数，$\varphi$ 为 Euler 函数。该式适用于先平滑 $B$ 的版本，$H\le X^\rho$ 可取固定 $\rho=1/4$。主项一致有界，由 02 (6) 即知。按分母求和，有
+$$
+ \int_{\mathcal R_X(Q)}|\widehat M|^{12}
+   =\sum_{q\le Q}\frac{\mu(q)^2}{\varphi(q)^{11}}\!
+       \int_{-Q}^Q|\widehat B(u)|^{12}\,du+o_Q(1).
+$$
+因 $\sum_{q\ge1}\mu(q)^2/\varphi(q)^{11}=\prod_p(1+(p-1)^{-11})$，与 (2) 相减，弧外积分的极限上界至多常数乘
+$$
+ \sum_{q&gt;Q}\frac{\mu(q)^2}{\varphi(q)^{11}}
+ +\limsup_{X\to\infty}\sup_\xi
+              \int_{|u|&gt;Q}|\widehat B(u)|^{12}\,du .
+$$
+右侧不含 $\delta$，并由绝对收敛和 (4) 趋零。这证明 (3)。在 (8) 中付出的 $\delta^{-12}$ 只影响近似精度的选择，没有进入最后的极限上界。
+
+因此完整表的平滑十二次频率质量全部由这些弧给出。论证仅使用双标签的 09 矩估计，不在此推断完整单日期边际也有相同矩阶，亦未将十二次矩结论降到十一次绝对矩。
+
+第 13 篇
+# M22　十一枚起，完整首达表的无条件真素数主项
+
+
+
+## 1　结论
+
+同 08 §1，$d\ge11$，固定正号、时钟、目标与偏差。现在只要求确实首次到达指定目标，不限制任何途中位置的剩余日期。固定 $v$ 的正紧区间和所列 $O$ 常数，
+$$
+ \alpha=\lg3,\quad \gamma=1-\alpha/2,\quad A=\alpha+\sigma,\quad L=\lg N,
+ \quad k=\frac L{2\gamma}+O(\sqrt L),\quad v=N2^{-r+Ak},
+ \quad n=r-\sigma k,\quad z_0=(2k-n)/\sqrt n .
+$$
+记 $\mathcal N$ 为 $p_1+\cdots+p_d=N$ 中所有互异、按顺序的真素数解，要求每列首次到达 $y_i$ 的日数为 $r+a_i$，奇规则次数为 $k+b_i$。令 $c_i=2^{a_i-A b_i}$。则一致有
+$$
+ \boxed{
+ \frac{L^{d/2}(\ln N)^d}{N^{d-1}}\#\mathcal N
+  =\mathfrak S_d(N)(2\gamma/\pi)^{d/2} e^{-d z_0^2/2}
+                  v^{1-d}G(v)\prod_i c_i+o(1).
+ }                                                               \tag{1}
+$$
+$G$ 是 09 §5 的**完整表**极限测度经 $c_i$ 伸缩后的卷积密度，局部积见 08 (3)。与受限表使用不同的 $G$。该结论仍不保证每个预定格都有正主项。选格所得正下界同 08。本篇额外用到来自第三项复核的像数和最小乘子矩界。
+
+## 2　分壳的四次矩如何增长
+
+用 09 的 $m$ 壳，记 $g=0.09411045$。对中央单格取 $X=N$，$B_m=\sqrt L f_{\xi,m}$，$B=\sum_m B_m$。所有壳在固定正倍盒内，仍可插入等于一的固定覆盖权。壳标是取 $i-\kappa J_i$ 最大处的高度 $z$ 所在的区间 $2^m\le z&lt;2^{m+1}$。一步平移的共同例外集有固定幂节省，见 09 §2。因此 01、03、04、11 及 12 (1) 的前件适用于这一格族，常数对 $m$ 一致。具体地 09 (3) 给 $X^{-1}\sum B_m\ll2^{-gm}$。
+
+对任意 $p&gt;3,\ \eta&gt;0$，有
+$$
+ \|\widehat B_m\|_p^p\ll_{p,\eta}2^{(1-pg+\eta)m}.              \tag{2}
+$$
+记录推导以免误用完整表的矩阶。令 $U=1+\lg(1+|u|)$。在 $U\le2^{\eta m}$ 内直接用 09 (5) 的 $q=p$，频段上端取 $\min(X,2^{\,2^{\eta m}})$，所得额外费用至多 $O(2^{\eta m/2})$。其余频率按 $U$ 二倍分段，在 $T\le U&lt;2T$ 且 $U&gt;2^{\eta m}$ 时，由 09 (6) 取 $C_*\ge1/\eta$，再以 (5) 的 $q=2$ 保留两份，得
+$$
+ O_{p,\eta}\big(T^{-(p-3)/2+\epsilon}2^{(1-pg)m}\big)
+$$
+其中取 $\epsilon&lt;(p-3)/2$。逐段求和即得 (2)。这也证明**固定壳**的普通 $p$ 阶尾紧性，同样的证明适用于所有格和任意固定 Lipschitz 权。
+
+固定 $p=39/10,\ \eta=1/1000,\ a=1-pg+\eta$。取一个固定足够小的 $\delta&gt;0$。由 06 (2) 对平滑后的壳用四次上界，结合 (2) 的四阶及 12 (1)，有
+$$
+                \|\widehat{\lambda B_m}\|_4^4\ll 2^{a m}.          \tag{3}
+$$
+这里 $a&gt;0$，所以 (1) 的首窗余项也能吸收。使用一次固定的 $\delta$ 是为取得 (3) 的一致常数，无须令其随 $m$ 变化。
+
+## 3　固定壳的有理弧以外没有遗失的质量
+
+对每个固定 $m$，
+$$
+ \lim_{Q\to\infty}\limsup_X
+     \|\mathbf1_{\mathbb T_X\setminus\mathcal R_X(Q)}
+                  \widehat{\lambda B_m}\|_4=0.                  \tag{4}
+$$
+验证应用 07 的条件。固定 $m$ 后，(2) 及尾估计在 $16/5$ 阶成立。对于 03 (2) 中的合成节点，其输入是缩小到 $Y$ 轴后的同一个壳标签，整段 $Y$ 轴的固定光滑覆盖可用 (2)。硬切与取整的 $16/5$ 阶界按 06 §§2–3 传递，该处仅需被伸缩的表有上述普通界，$Y\ge X^{c_0}$，模 $O(1)$ 的常数可依赖 $m$，与投影精度无关。故 03 §6 及 07 的逐列替换成立。原来的 $B_m$ 支撑由全格覆盖，普通四阶紧性已在 §2 给出。由 04 (2) 的有理点公式及 07 §4 的相减，固定壳的平滑四阶尾一致小。最后用 12 (1) 令 $\delta$ 趋零即得 (4)。这一步没把 $m$ 一致性强加给固定壳的渐近。
+
+## 4　十一阶几何求和
+
+对 $m\le20\lg L$，用 01 (16) 的空首字取 $A=5$，有
+$$
+       \|\widehat{\lambda B_m}\|_\infty
+       \le X^{-1}\sum\lambda B_m\ll 2^{-gm}+L^{1/2-5}
+                                                \ll 2^{-gm}.
+$$
+因此 (3) 给
+$$
+      \|\widehat{\lambda B_m}\|_{11}^{11}
+       \ll 2^{(a-7g)m},\qquad
+ a-7g=1+1/1000-(109/10)g=-0.024803905&lt;0.                       \tag{5}
+$$
+更高的壳直接逐点用 $\lambda\ll L$，得上确界 $\ll L2^{-gm}$，Parseval 二次积分 $\ll L^{5/2}2^{-gm}$，故
+$$
+      \|\widehat{\lambda B_m}\|_{11}^{11}
+                    \ll L^{23/2}2^{-10gm}.
+$$
+这里使用了九份上确界和一份二次积分。因 $200g&gt;23/2$，先开十一次根再对 $m&gt;20\lg L$ 求和，所得为 $o(1)$。中等高度由 (5) 给几何尾。任意固定多壳由 (4) 和上确界得十一阶弧外尾。合并可得
+$$
+ \sup_X\|\widehat{\lambda B}\|_{11}&lt;\infty,\qquad
+ \lim_{Q\to\infty}\limsup_X
+    \|\mathbf1_{\mathbb T_X\setminus\mathcal R_X(Q)}
+                   \widehat{\lambda B}\|_{11}=0.                 \tag{6}
+$$
+$\sup_X$ 指充分大尺度及所选中央格，有限初段可增大常数。十一是奇数，证明仅在**四**阶用了加法和的正性，在十一阶用的是绝对值幂与三角不等式。
+
+## 5　恢复逐格主项
+
+用 08 §2 的有理弧反演，将四阶改成十一阶。弧外取十一项用 Hölder，其余用 01 的上确界。弧上直接用 04 (2) 于整个标签，普通弧外用 09 (1)。局部积仍为 $\mathfrak S_d(N)$。普通主项使用 09 的完整表，去掉对数权及重复坐标如 08，证明 (1)。没有要求真素数完整表的四阶尾对所有壳求和。小于十一的位置数若要完整表主项，仍需另一种控制。</p>
+<h2>Limitations</h2><p class="plain">未保证每个格都有正主项。用于十一阶的壳指数在十阶不再为负。第 10 篇为独立辅助推导，主结论不依赖此篇。没有解决完整 Collatz 猜想。 关键论证经相互独立的 AI 推导及复核。 没有外部同行评审或形式化内核验证。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · discrete Fourier · eleven primes · first passage · prime sums · unfiltered</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/2411.05770v2" class="">https://arxiv.org/pdf/2411.05770v2 ↗</a><a href="https://arxiv.org/pdf/math/0405581" class="">https://arxiv.org/pdf/math/0405581 ↗</a><a href="https://esythium.github.io/math/research/collatz/moving-pairing-endpoint-recursive-entropy/" class="">https://esythium.github.io/math/research/collatz/moving-pairing-endpoint-recursive-entropy/ ↗</a><a href="https://esythium.github.io/math/research/collatz/prime-orbit-single-clock-cell-fourier/" class="">https://esythium.github.io/math/research/collatz/prime-orbit-single-clock-cell-fourier/ ↗</a><a href="https://esythium.github.io/math/research/collatz/prime-representations-four-prescribed-clock-cells/" class="">https://esythium.github.io/math/research/collatz/prime-representations-four-prescribed-clock-cells/ ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15440_weighted_projections_of_parity_windows/evidence/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15440_weighted_projections_of_parity_windows/evidence/_proof.md ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15400_prime_orbit_records/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15400_prime_orbit_records/_proof.md ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15405_balanced_merging_times_in_general_bases/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15405_balanced_merging_times_in_general_bases/_proof.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>509d8a91f09b448ec0eb9b6407d7d971077f1064f35d3b39d547c6accd732727</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-tag rank growth forced by each missed denominator prime · Esythium</title>
+<meta name="description" content="Current 对每枚 p|Q/Q_d，设 U 为常数与日字平移的张成，V 为相位平移张成。则 dim U^j≥dim U^{j−1}+dim U（2≤j≤d），d dim U+dim V≤n，min(dim U,dim V)≤n/(d+1)，包括 p|n 的重根情形。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/fc-missed-prime-multi-tag-rank-growth/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Multi-tag rank growth forced by each missed denominator prime</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对每枚 p|Q/Q_d，设 U 为常数与日字平移的张成，V 为相位平移张成。则 dim U^j≥dim U^{j−1}+dim U（2≤j≤d），d dim U+dim V≤n，min(dim U,dim V)≤n/(d+1)，包括 p|n 的重根情形。</p>
+<h2>Assumptions</h2><p class="plain">本原二元字长 n、重 K&gt;0、2^n&gt;3^K；正有理闭合日值、Q_d 是至多 d 地址读数联合分母，d≥1。空间在代数闭包特征 p 中，使用重根数字模型及 Lev 的 Kemperman 和集结构定理。</p>
+<h2>Basis and argument</h2><p class="plain"># 任意一枚漏检素数都强制模素数下的多阶秩增长
+
+给定长 $n$ 的本原二元字 $s$（有起点，含 $K&gt;0$ 个一，$2^n&gt;3^K$）。正有理闭合解、共同分母和第 $d$ 阶可见分母分别记为
+$$
+  2y_{i+1}=(1+2s_i)y_i+s_i,\qquad Q,\qquad
+  Q_d=\operatorname{lcm}_{|J|\le d}\operatorname{den}
+       \left(\sum_{i\bmod n} y_i\prod_{j\in J}s_{i+j}\right).
+$$
+空集也算。设 $p\mid Q/Q_d$，$d\ge1$。在 $\overline{\mathbb F}_p$ 上令 $U$ 为常数与 $s$ 的平移的张成，$V$ 为相位 $c$ 的平移张成，其中
+$$
+          c_i=(Qy_i)(Qy_0)^{-1}=3^{\sum_{0\le j&lt;i}s_j}2^{-i}
+                    \quad\text{在模 }p\text{ 下}.
+$$
+$U^j$ 指 $j$ 重逐位置乘积张成的空间。
+
+**定理。** 对每一枚上述 $p$，包括 $p\mid n$，有
+$$
+ \dim U^j\ge\dim U^{j-1}+\dim U\quad (2\le j\le d),\qquad
+ d\dim U+\dim V\le n,\qquad
+ \min(\dim U,\dim V)\le\frac{n}{d+1}.                             \tag{1}
+$$
+尤其 $Q_d&lt;Q$ 时只需漏掉一个很小的素因子。这里描述的是每个字的秩，不直接给出总的候选数，因为模 $p$ 的支集随字变化。
+
+## 1　重根的加法模型
+
+$p\mid 2^n-3^K$，所以 $p\ge5$，且 $Qy_i$ 在模 $p$ 下均为单位（递推和最小公分母）。于是 $U^d\perp V$，平移 $c$ 只是将所有读数地址同步平移。下文暂记 $n=mP$，$p\nmid m$，$P=p^a$。以 $i\bmod m$ 及 $i\bmod P$ 的 $a$ 个低位在前的 $p$ 进数字 $x_0,\dots,x_{a-1}$ 坐标化时间。取原始 $m$ 次单位根 $\zeta$。使用向量
+$$
+        \zeta^{\xi i} \prod_{l=0}^{a-1} x_l^{j_l},
+   \qquad (\xi,\mathbf j)\in G=\mathbb Z/m\times(\mathbb Z/p)^a.
+$$
+在每个频率 $\xi$ 的分量上依照普通整数 $j=\sum_l j_lp^l$ 排列这些基向量。任意平移不变空间在各分量上仅占一个初段，允许为空。理由是纯 $m$ 方向平移给出各频率投影，纯 $P$ 方向平移只有单一 Jordan 块（正则平移的极小多项式为 $(X-1)^P$）。每个初段都不变，因为加一只把每个数字变为自身加上依赖更低数字的函数，展开后其余单项式的最高变化位变小。每个维数下不变子空间唯一。
+
+记空间对应的指标集为其形状，$A,B$ 分别为 $U,V$ 的形状。两个此类空间逐点相乘再取线性张成时，形状恰为 $G$ 中的和集。只需验证两个数字单项式及其各自逐位向下闭包。当某位的两个指数上限为 $u,v$ 时，相加可遍历 $0,\ldots,\min(p-1,u+v)$，与模 $p$ 相加所得集合相同，乘积的更高指数由 $x^p=x$ 约化后不再新增。逐位独立，取各对单项式的并即可。特别注意，数字是**逐位**相加，不在 $\mathbb Z/P$ 上传进位。
+
+令 $\delta=(0,p-1,\ldots,p-1)$。形状为 $D$ 的空间的正交补形状为 $G\setminus(\delta-D)$。确实，频率需互反；数字各次幂的全域和在指数低于 $p-1$ 时为零。因此被列入补集的基向量都与原空间正交（若各位和均至少为 $p-1$，向下取一项即可恰好互补）。再比维数。综上，
+$$
+                        dA\cap(\delta-B)=\varnothing.                \tag{2}
+$$
+
+## 2　本原性怎样在任意商中起作用
+
+**生成。** $0\in A$，$A$ 与 $B-B$ 都生成 $G$。在 $m$ 分量上，若生成不全，则有非平凡的纯 $m$ 方向平移保持 $s$ 不变，或使 $c$ 变为自身的同一标量倍。后者也使 $s$ 不变，因为 $2c_{i+1}/c_i=1+2s_i$。两者都不可能。
+
+当 $a\ge1$ 时，本原性保证 $s$ 对最高数字的某条 $p$ 点纤维非常值。该纤维上 $s$ 为二元函数，求和非零，故插值多项式次数为 $p-1$。某个频率初段至少含 $j=(p-1)p^{a-1}$。所以 $A$ 含有平行于每个数字方向的一条完整仿射直线。对 $B$ 只需注意 $c$ 也必须依赖最高数字，否则 $s$ 有真周期。故其某初段至少含 $j=p^{a-1}$，提供每个数字方向的差。由于 $m$ 与 $P$ 互素，这就证明了生成性。
+
+**排除临界等差数列。** 对 $G$ 的任意非平凡商 $\Gamma$，设 $C$ 为 $A$ 的像。若 $C$ 是一个等差数列且公差的阶至少为 $2|C|-1$，则因含零且生成，$\Gamma$ 是由此公差生成的循环群。若 $p\mid |\Gamma|$，至少一条上述数字直线投至一个阶 $p$ 的完整陪集。循环群中包含这种陪集的连续区间需要至少 $|\Gamma|-|\Gamma|/p+1$ 个位置，超过 $(|\Gamma|+1)/2$，矛盾。
+
+余下情形 $\Gamma$ 是 $\mathbb Z/m$ 的商，设其阶为 $h$。$C$ 恰为所有时间子列 $(s_{i+jn/h})_{0\le j&lt;h}$ 的模 $p$ Fourier 支集的并再添零（可差同一个单位乘法）。这是将频率限制到阶 $h$ 子群，并用纯平移投影分离的结果。等差数列的两个端点中有一个 $b\ne0$，$2b$ 只有 $b+b$ 这一种有序表示。在某条二元子列上 $b$ 处系数非零。由子列的平方等于自身，卷积在 $2b$ 处非零，故 $2b\in C$。又有 $0\in C$，得到另一种表示 $2b+0$，矛盾。
+
+## 3　临界和集的唯一剩余位置
+
+用 Lev 的 Kemperman 定理表述，Theorem 2 及初等对 I–IV。以下形式也用于计数。令 $D,C$ 为某个非平凡商群中的两集，$C$ 是 $A$ 的像，$|D|\ge |C|$ 且 $D$ 含 $C$ 的一个平移。若 $D+C$ 无非平凡周期、未满群，且
+$$
+                      |D+C|&lt;|D|+|C|,
+$$
+则其补集包含在某一个真子群的单一陪集中。
+
+证明如下。初等 I 型因生成性及大小不可能，II 型被第 2 节排除，III 型使和集为整个群（相关陪集因生成性只能是整个群），IV 型只少单点。若原对不是初等对，则 Theorem 2 给出真商中的初等对，有指定的唯一表示和，并且两个集合各自只有指定的一块可以不是整陪集。商对仍不能为 I、II 型，IV 型没有唯一表示，故只能是 III 型，商和集全满。除该指定和所处的陪集外，每个和陪集都有一个涉及整陪集的表示，因而完全填满。结论成立。
+
+现取 $2\le j\le d$，若第一个不等式失败，即 $|jA|&lt;|(j-1)A|+|A|$，商去 $jA$ 的全部周期，所得和集无周期，仍有严格小于两像大小之和的关系。由 (2) 和 $0\in A$，它是非平凡商且和集避开 $\delta-B$ 的像。上段取 $D$ 为 $(j-1)A$ 的像，得到补集只能在单一真陪集中。但 $B-B$ 生成，矛盾。最后对 $j$ 求和并用 (2) 即得 (1)。
+
+**计数前提。** 在固定 $p$ 及固定形状下，任意连续 $\dim U$ 个字位可恢复全字。对 $V$ 则用同样长度为 $\dim V$ 的字窗，将首相位归一为 1 后先恢复整个相位，再由比值恢复字。两者都只用平移算子的首一特征多项式，故不要求无重根。若 $p$ 较小或 $p\mid n$ 时重根很深，可直接枚举形状。大素数、无重根时还要控制形状本身携带的信息。
+
+
+# 反例：一个不能推出的加强
+
+构造一个使错误加强失败的字。令 $R=\{x^2\bmod19:1\le x\le18\}$，取 $n=95,p=5$，
+$$
+s_i=\mathbf1_{\{\,i-\mathbf1_{5\mid i}\bmod19\ \in R\,\}}.
+$$
+逐日实算得该字本原，$K=45$，$Q=D=39614078302819462245938276525$。记 $Q_0$ 为空标签分母，则
+$$
+Q/Q_0=5,\qquad Q/Q_1=Q/Q_2=1.
+$$
+直接在 $\mathbb F_5$ 对常数及所有平移消元，再对基行两两点乘消元，得
+$$
+\dim U=46,\qquad \dim U^2=91&lt;92&lt;95.
+$$
+每一行二阶基在五个模 5 时间类上的和相同，故正交补恰是五位和为零的 5 周期列空间，维数 4。其形状落在纯数字子群，差集不能生成全群。这个例子排除了把 $p\mid Q/Q_d$ 弱化为仅 $p\mid Q$ 或只漏空标签的版本。它不满足原定理的相位正交假设。</p>
+<h2>Limitations</h2><p class="plain">每个字和所漏素数各自的秩约束，未直接给总候选数；形状代价在大素数时需进一步控制。n=95、K=45 的附加反例只排除把 p|Q/Q_d 弱化为 p|Q 或仅漏空标签的错误加强。它不满足原定理的相位正交假设。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator · phase · residues</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/math/0508179" class="">https://arxiv.org/pdf/math/0508179 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>9b9874b9d5fe088821e3b5db7b294dce749eee1f29e2fb904e8c02d0579f356d</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

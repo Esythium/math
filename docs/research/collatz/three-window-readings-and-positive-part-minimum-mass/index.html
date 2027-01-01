@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three window readings and positive-part minimum mass · Esythium</title>
+<meta name="description" content="Current 三次原窗读数消除未知相位并恢复最低点质量，另给单个预定乘子正部及短前缀选择。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/three-window-readings-and-positive-part-minimum-mass/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · criterion</div>
+<h1>Three window readings and positive-part minimum mass</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">三次原窗读数消除未知相位并恢复最低点质量，另给单个预定乘子正部及短前缀选择。</p>
+<h2>Assumptions</h2><p class="plain">采用既有最低点及首达律，并分别沿用本文给出的真圈和整数轨道条件。</p>
+<h2>Basis and argument</h2><p class="plain">自有纸面研究稿，各部分证明及限制按原研究阶段保留。
+
+# 三次原窗读数与无周期损失的最低点质量
+
+接短前缀平均（相关前序研究，见 refs）、最低点质量（相关前序研究，见 refs）与隔日抽样（相关前序研究，见 refs）。保留原相位和原窗，用三条线性读数消除一个未知平移峰。先沿一整段求和，再作一次非线性运算。通过从短前缀最低点重新对齐日期，这一次运算对任何固定最终周期的中心都够用。只对最低点分布与首达时刻采用 B01 第 45 节（相关前序研究，见 refs） 的输入。相位分离部分不依赖曲线周期声明、非齐次逼近或对数线性形式估计。后续单次读数（本记录对应部分）进一步减少所用乘子。
+
+## 1　三个原窗乘子
+
+令 $\alpha=\lg3$，沿任意互素逼近 $|\alpha-a/q|&lt;q^{-2}$，$q\to\infty$。取
+$$
+  H=q^4,\quad J=\lfloor H/2\rfloor,\quad
+  \delta=H^{-1/100}/(2\pi),\quad B=\lfloor q^{1/10}\rfloor .
+$$
+$\lg$ 为二底对数，$\log$ 为自然对数。记
+$$
+ G(t)=\left|J^{-1}\sum_{\ell=0}^{J-1}e(\ell t)\right|^2,\qquad
+ c_k=\operatorname{sinc}^{64}(\pi\delta k/32),\qquad
+ A_i(t)=\sum_{k\in\mathbb Z} k^{2i} c_k G(t+k\alpha)
+           \quad (i=0,1,2).
+$$
+取 $e(u)=\exp(2\pi i u)$，$\operatorname{sinc}(u)=\sin(u)/u$，$\operatorname{sinc}(0)=1$，$0^0=1$。三条都是非负实函数。
+
+具体地，取圆周上 $[-\delta/64,\delta/64]$ 的均匀概率密度，做 64 重卷积得 $g$。它支撑在 $\|t\|\le\delta$，第 $k$ 个 Fourier 系数为 $c_k$。绝对收敛允许四次逐项求导，所以
+$$
+   A_\ell(t)=\frac1J\sum_{|h|&lt;J}(1-|h|/J)e(ht)
+                          \frac{g^{(2\ell)}(h\alpha)}{(2\pi i)^{2\ell}}.
+                                                               \tag{1}
+$$
+式 (1) 中 $\ell=0,1,2$。非零频率均满足 $H|1-e(h\alpha)|^{100}\le1$，负频率与正频率合成余弦，常数项可另计。导数乘子允许带符号。
+
+对 $0\le r\le1$ 定义
+$$
+  W_r(t)=A_0(t)-2r A_1(t)+r^2 A_2(t)
+       =\sum_k (1-rk^2)^2 c_k G(t+k\alpha).
+$$
+则对所有实 $t$ 一致有
+$$
+   G(t)\le \min_{0\le r\le1}W_r(t)\le G(t)+O(q^{-3}),
+   \qquad 0\le A_0(t)\le1+O(q^{-3}).                            \tag{2}
+$$
+确实，$|k|&gt;B$ 的贡献一致至多
+$$
+    C\delta^{-64}\sum_{k&gt;B}k^{-60}
+       \ll q^{2.56}B^{-59}\ll q^{-3.34}.
+$$
+对 $|k|,|k&#x27;|\le B$ 且 $k\ne k&#x27;$，有
+$\|(k-k&#x27;)\alpha\|\ge1/q-2B/q^2\ge1/(2q)$。区间 $\|t+k\alpha\|&lt;1/(4q)$ 至多命中一项。其余项由
+$G(u)\le\min(1,(2J\|u\|)^{-2})$ 共至多
+$O(B^5q^2/J^2)=O(q^{-5.5})$。若唯一命中项为 $k_*\ne0$，取 $r=k_*^{-2}$，该项消失。若没有非零命中项，取 $r=0$。$k=0$ 项始终等于 $G(t)$，得到第一对不等式。不消项时的 $A_0$ 至多多出一个高度不超过 1 的峰，得到第二对。
+
+特别地，正奇数 $y\ne z$ 且 $y,z\le Y$ 时，
+$\|\lg(y/z)\|\gg 1/Y$。可设 $y&gt;z$，比较 $y$ 与最接近对数的二幂倍 $2^a z$，这是不等的正整数，较大者至多 $\sqrt2\,Y$。因此
+$$
+     \min_r W_r(\lg(y/z))
+                  \ll Y^2/H^2+q^{-3}.                           \tag{3}
+$$
+这一点连 $3\nmid yz$ 都不要求。若只考虑一个固定有理比，只需它不是二幂。
+
+## 2　互异真弧的初等上界
+
+设 $x_j=S^j x$ 在 $0\le j&lt;T\le H$ 中互异，$t_j=\lg(x_j/z)$，$z&gt;0$ 任意。则
+$$
+   \frac1H\sum_{j&lt;T} A_0(t_j)\ll q^{-0.9}.                      \tag{4}
+$$
+写 $d(x)=\lg(1+1/(3x))$，则 $t_{j+1}=t_j+\alpha+d(x_j)\pmod1$。
+互异性给 $\sum_{j&lt;T}d(x_j)\ll\log(2H)$。将日期按
+$$
+  \left\lfloor j/\lfloor q/2\rfloor\right\rfloor,\qquad
+  \left\lfloor 10q\sum_{a&lt;j}d(x_a)\right\rfloor
+$$
+的共同恒定段切开。两坐标不降，段数 $O(1+H/q+q\log(2H))$。同段内两个日期的旋转项间距至少 $1/(2q)$，漂移差小于 $1/(10q)$，故相位相距至少 $2/(5q)$。每个 $|k|\le B$ 在同段命中 $\|t_j+k\alpha\|&lt;1/(4q)$ 的次数为 $O(1)$。其余贡献沿用 (2) 的余项估计。故左侧至多
+$$
+    O\big(B(1+H/q+q\log(2H))/H+q^{-3}\big),
+$$
+得到 (4)。无需对互异弧的奇重另作估计。
+
+## 3　从中心重新起算抽样日
+
+取 $R\to\infty$，$\log R=o(H)$。每个壳内奇起点 $R/5462&lt;x\le R$ 等权。以
+$$
+ L=\lceil200\log R\rceil+2,\quad z_x=\min_{0\le j&lt;L}S^j x,\qquad
+ n=\lfloor0.03\lg q\rfloor,\quad D=\operatorname{lcm}(1,\ldots,n)
+$$
+作短前缀中心和抽样步长。取 $q$ 充分大，$D\le2^{3n}\le q^{0.09}$，见隔日抽样稿第 1 节（相关前序研究，见 refs）。令 $N=\lfloor(H-1)/D\rfloor$，$\tau_z=\inf\{j\ge0:S^jz&lt;z\}$。从 $z$ 重新起算，跳过零日，若有下降就停，检查全部中间日期。令
+$$
+  C_i(z)=\frac1N\sum_{\substack{1\le j\le N\\ jD&lt;\tau_z}}
+            A_i(\lg(S^{jD}z/z)),\qquad
+  U_q(z)=\min_{0\le r\le1}\{C_0(z)-2rC_1(z)+r^2 C_2(z)\}.
+                                                               \tag{5}
+$$
+当 $C_2&gt;0$ 时最优 $r=\min(1,C_1/C_2)$，否则取 $r=0$。只有三个线性总读数，所取 $r$ 对同一中心的全部日期共同使用。无条件地
+$$
+     0\le U_q(z)\le1+O(q^{-3}),\qquad
+     U_q(z)\ll q^{-0.81}\ \text{若所读完整日期互异}.             \tag{6}
+$$
+第一个界用 $r=0$，第二个界先取 $r=0$，用非负性把抽样日补成整段，再用 (4) 乘 $H/N\ll D$。
+
+对每个固定正奇数 $z$ 有
+$$
+ U_q(z)\ \longrightarrow\
+ \mathbf1_{\{z\ \text{为某一正整数本原圈的最低点}\}} .           \tag{7}
+$$
+若 $\tau_z&lt;\infty$，最终第一抽样日就已被截掉。若未来互异，用 (6)。余下情形，$z$ 最终于固定日期进入周期 $K$，且从未下降至 $z$ 以下。充分大时 $D$ 超过进入周期所需时长且 $K\mid D$，故 $S^{jD}z$ 对全部 $j\ge1$ 是同一枚固定的奇数 $y$。若 $z$ 自身在圈上，则 $y=z$，由 (2) 得 1 的极限。若 $z$ 不在圈上，则 $y\ne z$，由 (3) 得零。此步依靠跳过零日及从 $z$ 对齐时钟，共同的 $r$ 才能消去全部非零侧峰。
+
+## 4　全起点汇总
+
+设 $\pi(z)$ 是全体正整数中全程最低点为 $z$ 的自然密度，$\mu_R(z)$ 为壳内起点的短前缀中心 $z_x$ 的经验概率，偶数处的读数补零。由 B01 第 45 节式 (242)、(243)（相关前序研究，见 refs） 得
+$\sum_z|\mu_R(z)-\pi(z)|\to0$。理由为偶数的全程最低点等于其半数的最低点，先在全体起点中扣除偶数，再在奇数中扣除低壳。壳占固定正比例，快捷步首达最低点的概率时限确保 $1-o(1)$ 的起点在前 $L$ 个奇输入已经命中全程最低点。
+
+由 (6)、(7) 及 $\sum_z\pi(z)=1$，
+$$
+ \boxed{\displaystyle
+ \sum_{z\ge1}\left|\mu_R(z)U_q(z)
+     -\pi(z)\mathbf1_{\{z\ \text{是正整数周期最低点}\}}\right|
+      \ \longrightarrow\ 0.}                                   \tag{8}
+$$
+先以 (6) 替换 $\mu_R$ 为 $\pi$，再对固定概率 $\pi$ 用有界收敛即可。任意随参数变化的截止 $M$ 上，对 $z&gt;M$ 的总质量误差也一致趋零。(8) 没有除以奇周期长 $K$。如需每条真圈都有正质量，另用未来最低点密度下界（相关前序研究，见 refs） 的定点输入。
+
+## 5　界限
+
+此处恢复的是全部最低点的质量，仍允许无限多个极小的正原子。式 (5) 作了二次式最小化，不能将其称为单个预定的线性检验。特别是 $\sum\min_r W_r$ 一般严格小于 $\min_r\sum W_r$。式 (7) 对最终周期的精确对齐避开了换序，尚无独立的真圈总量上界。以上也未给原三角窗本身的非齐次分离结论。
+
+
+---
+
+# 单个原窗乘子的正部及短前缀选择
+
+沿用 02（本记录对应部分） 的 $H=q^4,J=\lfloor H/2\rfloor,\delta,B,G,c_k,g$，以及 $S,\tau_z,D,N,L$。本稿把三次读数缩成一次，给出两个使用顺序。第一种在整段求和后只取一次正部。第二种把取正部的操作完全放在短前缀内，后段仍为原三角窗（相关前序研究，见 refs）的线性读数。所有相位为实际奇数比的二底对数。记 $[u]_+=\max(u,0)$。
+
+## 1　一个带符号的预定乘子
+
+置
+$$
+ \begin{aligned}
+  P_q(t)&amp;=A_0(t)-A_1(t)
+         =\sum_{k\in\mathbb Z}(1-k^2)c_k G(t+k\alpha)\\
+   &amp;=J^{-1}\sum_{|h|&lt;J}(1-|h|/J)
+        \left(g(h\alpha)+\frac{g&#x27;&#x27;(h\alpha)}{4\pi^2}\right)e(ht).
+ \end{aligned}                                                   \tag{1}
+$$
+由 02 式 (1)，这是单个预定的实乘子，只用原窗及常数项。有对所有 $t$ 一致的单侧估计
+$$
+  P_q(t)\le G(t),\qquad
+  0\le G(t)-[P_q(t)]_+\ll q^{-3}.                              \tag{2}
+$$
+事实上 $k=0$ 项恰是 $G(t)$，其余系数非正。若 $\|t\|\ge1/(4q)$，则 $G(t)\ll q^2/J^2\ll q^{-6}$。若 $\|t\|&lt;1/(4q)$，则每一项 $1\le|k|\le B$ 都有 $\|t+k\alpha\|\ge1/(4q)$。沿用 02 式 (2) 的尾部界与主部界，全部非零项绝对值之和 $O(q^{-3})$。两种情况即得 (2)。特别地 $1-O(q^{-3})\le P_q(0)\le1$。
+
+## 2　只在汇总后取一次正部
+
+定义
+$$
+  V_q(z)=\left[\frac1N\sum_{\substack{1\le j\le N\\ jD&lt;\tau_z}}
+                         P_q(\lg(S^{jD}z/z))\right]_+ .
+$$
+始终有 $0\le V_q(z)\le1$。若截停前所读完整日期互异，先用 $P_q\le G$，再补齐所有日期。按 02 第 2 节切段，每段的 $G$ 之和 $O(1)$，所以
+$$
+                        V_q(z)\ll D/q .                          \tag{3}
+$$
+对每个固定 $z$，若其未来从未低于 $z$ 且最终进入周期，所有正抽样日最终对应同一枚固定奇数 $y$。于是这时正部就等于 $[P_q(\lg(y/z))]_+$，由 (2) 可知极限为 $\mathbf1_{y=z}$。结合 (3) 及下降即停止，有
+$$
+  V_q(z)\ \longrightarrow\
+         \mathbf1_{\{z\text{ 为正整数周期最低点}\}} .
+$$
+同 02 第 4 节，采用 B01 第 45 节（相关前序研究，见 refs） 的最低点分布和首达时限后，$\mu_R(z)V_q(z)$ 在 $\ell^1$ 中趋于 $\pi(z)\mathbf1_{\{z\text{ 为正整数周期最低点}\}}$。没有交换逐项正部与总和正部。
+
+## 3　正部只在短前缀中计算
+
+令
+$$
+  n_0=\lfloor0.03\lg \min(q,\log R)\rfloor,\qquad
+  D_0=\operatorname{lcm}(1,\ldots,n_0).
+$$
+取 $q,R$ 充分大后 $1\le n_0\le n$，$D_0\mid D$，$D_0\to\infty$，$D_0\le(\log R)^{0.09}$。在已确定头 $L$ 项中心 $z=z_x$ 后，至多再用 $D_0$ 项即能计算
+$$
+    a_q(z)=[P_q(\lg(S^{D_0}z/z))]_+ \in[0,1].
+$$
+后段只用原三角核。对 $q/3\le J&#x27;\le H$ 的整数，令
+$$
+ \begin{aligned}
+   W(t)&amp;=1+2\sum_{1\le h&lt;J&#x27;}
+            (1-h/J&#x27;)(1-\|h\alpha\|/\delta)_+\cos(2\pi ht),\\
+   T_q(z)&amp;=\frac{a_q(z)}{N}\sum_{\substack{1\le j\le N\\ jD&lt;\tau_z}}
+                W(\lg(S^{jD}z/z))/W(0).
+ \end{aligned}                                                   \tag{4}
+$$
+有 $0\le W(t)\le W(0)$，故 $0\le T_q\le1$。对于固定 $z$ 的最终周期情形，若未来从未低于 $z$，充分大时 $D_0,D$ 都超过入圈时刻且均被周期整除，故两个时钟读到同一枚固定奇数。若它是 $z$，每个后段读数都是 1，前段选择趋于 1。若它不同于 $z$，(2) 使前段选择趋于零。
+
+剩下互异弧仍有
+$$
+                        T_q(z)\ll Dq^{-0.96}.                    \tag{5}
+$$
+事实上 $W(t)/(J&#x27;\delta)=\sum_k\operatorname{sinc}^2(\pi\delta k)G_{J&#x27;}(t+k\alpha)$，其中 $G_{J&#x27;}$ 为 $G$ 换用 $J&#x27;$。各权之和 $1/\delta$，由三角函数的 Fourier 展开在零点求值得到，且 $W(0)\ge J&#x27;\delta$。在 02 第 2 节的每一段，相位间距至少 $2/(5q)$，对于任意固定平移 $u$，$\sum_j G_{J&#x27;}(t_j+u)\ll1$。这是因为按距零点远近排序，除首项外第 $a+1$ 项至多 $O((q/(J&#x27;a))^2)$。补齐日期乘以段数和 $1/(N\delta)$ 即得 (5)。因此上节的逐点与 $\ell^1$ 极限对 $T_q$ 也成立。$T_q$ 给定短前缀后对截停的占用次数线性，前缀本身含一次正部。
+
+## 4　有限尺度的误差及限制
+
+对所有 $z\le R$ 的正奇数，同时有
+$$
+  \left|T_q(z)-
+    \mathbf1_{\{z\text{ 为周期最低点且奇周期整除 }D_0\}}\right|
+       \ll q^{-3}+(2^{D_0}R/H)^2.                               \tag{6}
+$$
+若 $S^{D_0}z=z$，则 $z$ 是周期点。最低点的后续读数全为 1，若非最低点则 $\tau_z\le D_0\le D$，全部后续读数停止。若 $y=S^{D_0}z\ne z$，有 $y\le2^{D_0}R$，因为 $S(u)\le2u$。比较正奇数与二幂倍的整数间距，按 02 式 (3) 前的论证，$G(\lg(y/z))\ll (2^{D_0}R/H)^2$。再用 $T_q\le a_q\le G$ 即得 (6)。该式不需任何分布输入。例如 $R=q^{1/2}$ 时，任意在 $z\le R$ 上的经验概率对 $z^4T_q(z)$ 求平均，与相同权重的精确周期最低点指示量之差为 $O(q^{-1})$。
+
+以上证明改变了原三角窗的使用方式。式 (1) 使用带符号的导数乘子，(4) 的短前缀会直接感知一次回返。式 (6) 还原了必须收费的真实回返点，无法据此给出独立的第四矩上界。它没有证明未加选择的原三角核本身分离所有固定有理比，也没有证明 $F_3$。</p>
+<h2>Limitations</h2><p class="plain">作者自查，待独立内审；最低点质量检验仍无统一排除非平凡圈的结论。未证明 F₃，无外审。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">collatz · cycles · subspace</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/moving-minimum-inverse-trees-and-finite-resonance-moments/" class="">https://esythium.github.io/math/research/collatz/moving-minimum-inverse-trees-and-finite-resonance-moments/ ↗</a><a href="https://github.com/Esythium/math/blob/db24cd6b92561399b4a5808969195ce1ef2d9d73/docs/research/collatz/orbit-minimum-and-finite-horizon-ratios/record.json" class="">https://github.com/Esythium/math/blob/db24cd6b92561399b4a5808969195ce1ef2d9d73/docs/research/collatz/orbit-minimum-and-finite-horizon-ratios/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>624240e6dd79e1a44e123b8460b1033f3e5f5e6f23aaf8d941b6d94489e55a4c</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

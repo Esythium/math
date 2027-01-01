@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collatz 真素数轨道标记的任意固定阶转移与联合应用 · Esythium</title>
+<meta name="description" content="Current 对于固定复杂度幂零测试及同源多行实比例轨道记录，目标和分划规模 N^{o(1)}、晚期观测满足 liminf γt_i/log₂N≥1。设 W=∏_{p≤w}p、M=⌊N/W⌋、λ_{a,W}(m)=(φ(W)/W)λ(Wm+a)，a 与 W 互素。对任何固定 s≥2 有 lim_{w→∞}limsup_{N→∞}su…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/prime-record-higher-order-transfer/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · theorem</div>
+<h1>Collatz 真素数轨道标记的任意固定阶转移与联合应用</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对于固定复杂度幂零测试及同源多行实比例轨道记录，目标和分划规模 N^{o(1)}、晚期观测满足 liminf γt_i/log₂N≥1。设 W=∏_{p≤w}p、M=⌊N/W⌋、λ_{a,W}(m)=(φ(W)/W)λ(Wm+a)，a 与 W 互素。对任何固定 s≥2 有 lim_{w→∞}limsup_{N→∞}sup_{a,F}||(λ_{a,W}-1)F(W·+a)||_{U^s[M]}=0，亦有任意固定复杂度幂零相关版。只读首达名单、准确相对双钟差及基准钟固定余类且按相应整数主项居中时，带素权居中标记具有同阶小量。在固定两两不成比例的整数仿射位置上，可逐位指定裸素数、带标记素数或普通位置，推出绝对误差多位置相对计数及固定目标、汇合类、两钟联合极限。</p>
+<h2>Assumptions</h2><p class="plain">本稿使用固定有限族有理过滤幂零流形和固定度量、次次数与 Lipschitz 界；采用初等周期延拓、Green–Tao 定量 Leibman 一参数定理（与勘误一并引用）、MRTST 短窗范数、Tao–Teräväinen 相对逆定理和正交/素数线性形式输入。居中使用普通整数标签固定进程的正交性，固定归宿与时钟应用用本项目已公开的临界时钟稿。相对计数使用同一充分慢 W 的对角选择，且不把有权函数当作有界函数。各步骤的额外输入见正文。</p>
+<h2>Basis and argument</h2><p class="plain">## 幂零序列片段的周期延拓与素数滑窗
+
+本节证明两件事。任一固定复杂度的幂零序列，截出连续任意多项再周期重复，仍能用原阶数加一的 Gowers 范数控制其相关。由此，长度 $\lfloor M^{2/3}\rfloor$ 的滑窗上，可以在每个窗内另选周期、截取起点、平移及测试序列，对素数权减一的相关取上确界。结果只用普通数学论证和下列文献输入，不用 RH。这里只给 (G76) 所需的一个输入，未把短窗指数送到零。
+
+## 1　陈述与归一
+
+取有限族固定的有理过滤幂零流形 $X=G/\Gamma$ 和固定相容度量。设 $s\ge1$，取降链 $G_0=G_1=G\supseteq G_2\supseteq\cdots$，$i&gt;s$ 时 $G_i=\{1\}$，$[G_i,G_j]\subseteq G_{i+j}$，各 $G_i$ 闭且 $\Gamma\cap G_i$ 在其中余紧。允许
+$$
+ \Psi(m)=F(g(m)\Gamma),\qquad
+ \|F\|_\infty\le1,\quad \operatorname{Lip}(F)\le B .
+$$
+此处可取通常的线性轨道 $g(m)=u^m v$。也允许 $g$ 为固定有限个 $v_j^{P_j(m)}$ 的乘积，其中 $v_j\in G_{k_j}$，$P_j$ 为次数至多 $k_j$ 的整值多项式，$0\le k_j\le s$。这包括过滤的二项式展开。系数、群元和初始点均不设大小界。用多项式轨道时，$s$ 指过滤次数，单看底群的幂零步数一般不够。
+
+记 $[x]_q\in\{0,\dots,q-1\}$ 为标准余数，$q\ge1$，$b,c\in\mathbb Z$。令
+$$
+ T(n)=\Psi(b+[n-c]_q).
+ \tag{1}
+$$
+若需倒序，可把 $\Psi(m)$ 改成 $\Psi(-m)$。对任意有 $L$ 个整数的连续区间 $I$，取
+$$
+ \|f\|_{U^d[I]}^{2^d}
+ =\mathbb E_{\substack{x,h_1,\ldots,h_d\in\mathbb Z\\
+                      x+\omega\cdot h\in I\ (\forall\omega\in\{0,1\}^d)}}
+  \prod_{\omega\in\{0,1\}^d}\mathcal C^{|\omega|} f(x+\omega\cdot h),
+$$
+其中 $\mathcal C$ 为复共轭。
+
+**引理 1。** 固定 $d\ge s+1$。对每个 $\delta&gt;0$，有常数 $C_\delta$ 只依赖 $\delta,d$ 及上述固定流形、过滤、度量和 $B$，使任意 $f:I\to\mathbb C$ 满足
+$$
+ \sup_T\left|\mathbb E_{n\in I} f(n)T(n)\right|
+ \le \delta\mathbb E_{n\in I}|f(n)|+C_\delta\|f\|_{U^d[I]} .
+ \tag{2}
+$$
+可同时对 $T(n)e(P(n))$ 取上确界，其中 $e(t)=\exp(2\pi i t)$，$P$ 为次数小于 $d$ 的任意实多项式。的确，把此相位吸收进 $f$，全部整数 $d$ 阶差分为零。于是局部平均绝对值有界且相应范数趋零即足够。常数对所有 $q$ 一致，特别包括 $q\le M^{o(1)}$。
+
+## 2　截取任一模弧的有界性
+
+对循环群 $D=\mathbb Z/N\mathbb Z$，取群上的均匀概率平均及通常的 $U^j(D)$。若 $q\mid N$，令 $\pi:D\to\mathbb Z/q\mathbb Z$ 为自然投影。对任意连续余数弧 $J$，包括跨零点的弧，任意 $j\ge2$，有
+$$
+ \|a\,1_{\pi^{-1}J}\|_{U^j(D)}\le C_j\|a\|_{U^j(D)}.
+ \tag{3}
+$$
+关键是 $C_j$ 不依赖 $q,N,J$。这里保留硬截断，可避免把 $|f|$ 在模边界的质量先验假定为小。
+
+**二阶。** 写 $\widehat a(\chi)=\mathbb E_{x\in D}a(x)\overline{\chi(x)}$，频率端用计数测度。由 $\|a\|_{U^2(D)}=\|\widehat a\|_4$，只需证明截断的 Fourier $\ell^4$ 界。$q&lt;16$ 时逐点展开即可，每个单余类指示的 Fourier $\ell^1$ 范数为一。其余情形把 $J$ 分成有界多个长度 $m\le\lfloor q/16\rfloor$ 的弧。平移后考虑 $[0,m)$。
+
+取光滑函数 $\chi_0$ 于 $\mathbb R/\mathbb Z$，在 $[0,1/16]$ 为一，支撑于 $(-1/8,1/8)$。令 $a_0(x)=a(x)\chi_0(\pi(x)/q)$。由于 $\chi_0$ 的 Fourier 级数绝对可和，乘此函数对应频率平移的绝对可和组合，故 $\|\widehat a_0\|_4\ll\|\widehat a\|_4$。写 $r(x)$ 为 $\pi(x)$ 的居中代表，$-q/2\le r(x)&lt;q/2$。对 $t=0,m$，拆成
+$$
+ a_0=u+v,\qquad u=a_0\,1_{r\ge t},\quad v=a_0\,1_{r&lt;t}.
+$$
+用群上概率归一化卷积。支撑中两个余数相加均在 $(-q/4,q/4)$，故 $u*u$ 支撑于 $r\ge2t$，$v*v$ 支撑于 $r&lt;2t$。两者正交，而
+$$
+ u*u-v*v=2a_0*u-a_0*a_0 .
+$$
+由 Plancherel 和 Hölder，
+$$
+ \|\widehat u\|_4^2=\|u*u\|_2
+ \le\|u*u-v*v\|_2
+ \le 2\|\widehat a_0\|_4\|\widehat u\|_4+\|\widehat a_0\|_4^2.
+$$
+于是 $\|\widehat u\|_4\le(1+\sqrt2)\|\widehat a_0\|_4$。两阈值的 $u$ 相减就得到所需截断。
+
+**升阶。** 记 $\Delta_h a(x)=a(x+h)\overline{a(x)}$。截断后差分等于 $\Delta_h a$ 再限制到 $J\cap(J-\pi h)$ 的原像，交集至多是两条不交弧。用归纳假设、三角不等式以及
+$$
+ \|a\|_{U^j(D)}^{2^j}
+   =\mathbb E_h\|\Delta_h a\|_{U^{j-1}(D)}^{2^{j-1}}
+$$
+即得 (3)，可取 $C_j=(2C_{j-1})^{1/2}$，$j\ge3$。整个论证允许无界的 $a$。
+
+## 3　缺失顶点的连续恢复
+
+对于线性轨道，以下性质见 Green–Tao, *Linear Equations in Primes*, v2，命题 11.5，页 41，及附录 E。这里给出适用于上面过滤和全部 $d\ge s+1$ 的论证。
+
+以 $V=\{0,1\}^d$ 为顶点集，把顶点与其支撑集等同。对 $S\subseteq[d]$，$z\in G_{|S|}$，令 $[z]_S\in G^V$ 在 $\omega\supseteq S$ 处取 $z$，其余处取单位元。由这些元素生成的群记为 $H$。按 $|S|$ 递增、同层任定的全序，每个元素有唯一表示
+$$
+                      \prod_{S\subseteq[d]} [z_S]_S .
+$$
+事实上两面元的交换子是 $S\cup T$ 上的面元，系数落在 $G_{|S|+|T|}\subset G_{|S\cup T|}$。故在依次去掉最前面生成族时，余下生成族所生子群正规于当前群，可逐次收集。按序读取顶点 $S$ 的值时，新系数 $z_S$ 右乘在此前真子集的有序乘积后面，遂有唯一性。
+
+将 $H$ 逐坐标投到 $X^V$，像 $K$ 紧。逐个 $S$ 右乘 $[\gamma]_S$，$\gamma\in \Gamma\cap G_{|S|}$，保持之前顶点不变，把当前系数化到固定紧代表集内。此操作不改像，故 $K$ 是有限个紧代表集之积的连续像。又若两元素投影在除零顶点外处处相同，其逐坐标左商属于 $H$，在非零处取值于 $\Gamma$。反转全部比特保持 $H$，因反转后的 $[z]_S$ 可写成 $\prod_{T\subseteq S}[z^{(-1)^{|T|}}]_T$。于是只需考虑除最大顶点外其余值均在 $\Gamma$ 的情形。依次读取顶点，所有真子集的系数都在 $\Gamma$，最后系数属于 $G_d=\{1\}$，故最大顶点的值也在 $\Gamma$。这证明 $K$ 删去零顶点的投影单射，因紧致性其逆连续。
+
+在任意整数立方体 $m_\omega=m+\omega\cdot t$ 上，$(g(m_\omega))_\omega$ 属于 $H$。对每个因子，$P_j(m+\omega\cdot t)$ 在比特上展开成次数至多 $k_j$ 的多重线性式，各系数为整数，因其是整数点上的交替和。逐单项式写成面元即可。故存在连续恢复映射 $P_0$，由 $K$ 的其余顶点确定零顶点。
+
+由 Stone–Weierstrass 定理，在删去零顶点的紧像上，$F\circ P_0$ 能由单顶点连续函数的乘积之和一致逼近。所用代数含常数、分点且共轭封闭，因子可直接取在整个 $X$ 上的连续函数。固定 $B$ 的上述 $F$ 在一致范数下全有界，先取 $\delta/2$ 网再逐个逼近到 $\delta/2$，将因子除以其上确界，可得
+$$
+ \left|F(x_0)-\sum_\ell c_\ell\prod_{\omega\ne0} F_{\ell,\omega}(x_\omega)\right|
+ \le\delta,\qquad
+ \sum_\ell |c_\ell|\le A_\delta,\quad \|F_{\ell,\omega}\|_\infty\le1
+ \tag{4}
+$$
+对所有 $(x_\omega)\in K$ 成立。$A_\delta$ 对整个固定族一致，无须控制轨道的速度。
+
+## 4　向内选取各边并证明引理 1
+
+先设 $q\le L$。取 $N=q\lceil(2d+4)L/q\rceil$，则 $N\asymp_d L$ 且 $q\mid N$。在 $D$ 上把 $f$ 按 $I$ 的自然投影零延拓为 $a$。所有顶点都投在 $I$ 内的群立方体与 $I$ 内整数立方体一一对应。确实，先取基点及各单边顶点在 $I$ 内的代表，每条边差的绝对值小于 $L$，算出的任一顶点和其区间代表之差绝对值小于 $(d+1)L&lt;N$，且为 $N$ 的倍数。因此
+$$
+ \|a\|_{U^d(D)}=\|1_I\|_{U^d(D)}\|f\|_{U^d[I]}\le\|f\|_{U^d[I]}.
+ \tag{5}
+$$
+式 (1) 自然定义于 $D$。令 $r=[x-c]_q$。将基点分成 $J_+=\{r&lt;q/2\}$、$J_-=\{r\ge q/2\}$ 两弧，写 $a_\pm=a1_{J_\pm}$。对每种符号独立选择 $d$ 条边 $h_i$，使其模 $q$ 代表步幅为
+$$
+ t_i=\pm(u_i+v_i),\qquad
+ u_i,v_i\text{ 独立均匀取于 }\{0,\dots,m\},\qquad
+ m=\lfloor q/(8d)\rfloor ,
+$$
+再在该余类内均匀选提升。于是 $\sum_i |t_i|\le q/4$。同号半弧内每个基点都严格满足
+$$
+           [x+\omega\cdot h-c]_q=r+\omega\cdot t\in[0,q-1].
+ \tag{6}
+$$
+这也包含 $m=0$。在相应弧上，$x_\omega=g(b+[x+\omega\cdot h-c]_q)\Gamma$ 是真正的整数参数立方体像，故可用 (4)。
+
+令 $w_\pm$ 是每条边在 $D$ 的概率密度，相对于均匀概率测度。它是模 $q$ 上两个相同短弧概率密度的卷积提升，非负、平均为一，由 Parseval
+$$
+              \|\widehat w_\pm\|_1=\frac{q}{m+1}\le8d.
+ \tag{7}
+$$
+将 $\mathbb E_D a_\pm(x)T(x)$ 额外对各边按该密度平均，代入 (4)。误差至多 $\delta\mathbb E_D |a_\pm|$。各主项除系数外形如
+$$
+  \mathbb E_{(x,h)\in D^{1+d}}
+ a_\pm(x)\prod_i w_\pm(h_i)
+            \prod_{\omega\ne0} A_\omega(x+\omega\cdot h),
+ \qquad |A_\omega|\le1 ,
+$$
+其中 $A_\omega(z)=F_{\ell,\omega}(g(b+[z-c]_q)\Gamma)$。展开边权的 Fourier 级数，将每个角色写成
+$\gamma_i(h_i)=\gamma_i(x+h_i)\overline{\gamma_i(x)}$。前因子并入单边顶点，后因子并入基点。$d\ge2$ 时角色调制不改 $U^d(D)$，其余顶点范数至多为一。由 Gowers–Cauchy–Schwarz 不等式和 (7)，每项的模至多 $(8d)^d\|a_\pm\|_{U^d(D)}$。这里使用的是完整群立方体，允许同一余数或者同一顶点重复。
+
+两弧相加，以 (3)、(5) 控制后乘 $N/L$ 得 (2)。误差正是 $\delta\mathbb E_I|f|$，因为两弧不交且边权为概率密度。
+
+若 $q&gt;L$，区间 $I$ 至多分成两段，每段 $J$ 上 $T(n)=\Psi(n+\beta)$，$\beta$ 为该段常数。这一表达式在整个 $I$ 上都可用周期 $L$ 的式 (1) 表示，取 $c=\min I,\ b=c+\beta$ 即可。对 $f$ 分别乘段指示后用前面的结果。按 (5) 的等式及 (3) 在模 $N$ 上截取该段，$\|f1_J\|_{U^d[I]}\le C_d\|f\|_{U^d[I]}$。两段相加即证。
+
+## 5　真素数权的滑窗推论
+
+**推论 2。** 令 $M$ 为正整数，$L=\lfloor M^{2/3}\rfloor$，$W=\prod_{p\le w}p$，$I_y=(y,y+L]\cap\mathbb Z$。沿用 此前的高阶标记条件 的 $\lambda(n)=1_{n\ \mathrm{prime}}\log n$，设
+$$
+ f_{a,W}(n)=\frac{\varphi(W)}{W}\lambda(Wn+a)-1.
+$$
+对于引理 1 中任一固定族及固定 $d\ge s+1$，有
+$$
+ \lim_{w\to\infty}\limsup_{M\to\infty}
+ \frac1M\sum_{y=M}^{2M}
+ \max_{\substack{1\le a\le W\\ (a,W)=1}}
+ \ \sup_{\substack{T\ \text{如式}\ (1)\\ \deg P&lt;d}}
+ \left|\frac1L\sum_{n\in I_y}f_{a,W}(n)T(n)e(P(n))\right|=0 .
+ \tag{8}
+$$
+这里 $P$ 为实多项式。全部测试选择连同约化类都可依赖 $y$。把求和范围改成 $[\sigma M,CM]$ 也成立，固定 $0&lt;\sigma&lt;C&lt;\infty$，仍用同一个 $L$。
+
+**文献输入。** Matomäki、Radziwiłł、Shao、Tao、Teräväinen，Higher uniformity of arithmetic functions in short intervals II，2026 年 1 月 23 日 v2，页 7–8 的定义与定理 1.3(i)，另见页 82 的 (7.5)、(7.6) 及其后合并。其区间范数是整数上零延拓的未归一范数除以区间指示的同阶范数，和 §1 完全相同。取任意固定阶 $d$、固定 $\epsilon&gt;0,A&gt;0$，$X$ 对 $w$ 足够大，$X^{1/3+\epsilon}\le H\le X^{1-\epsilon}$。除去 $[X,2X]$ 内测度 $O_{A,\epsilon}(X\log^{-A}X)$ 的例外集，进程结论给
+$$
+  \max_{\substack{1\le a\le W\\ (a,W)=1}}
+  \|F_{a,W}\|_{U^d[(x,x+H]]}=o_{w\to\infty}(1),\qquad
+  F_{a,W}(n)=\frac{\varphi(W)}W\Lambda(Wn+a)-1 ,
+ \tag{9}
+$$
+其中 $\Lambda$ 为含素数幂的 von Mangoldt 函数。这里仅用定性界，按先固定 $w$ 再令 $X$ 足够大理解。任意对数幂的节省在例外集测度上，未要求 (9) 中范数本身有这种速率。
+
+**证明。** 取 $X=M,\ H=L,\ \epsilon=1/12,\ A=3$。整数 $H$ 使整数窗在每个 $[y,y+1)$ 内保持不变，故不满足 (9) 的整数 $y$ 至多 $O(M\log^{-3}M)+O(1)$ 个，最后一项照顾端点。令 $\rho_w\to0$ 为其余窗在 $M$ 足够大时的统一上界。对这些窗，非负性给出
+$$
+ \mathbb E_{I_y}|F_{a,W}|\le 2+\mathbb E_{I_y}F_{a,W}
+          \le 2+O_d(\rho_w).
+$$
+最后一步可由 (5) 及群上 $|\mathbb E_D a|\le\|a\|_{U^d(D)}$ 得到，取 $N=(2d+4)L$ 即可。因此引理 1 给每个好窗的含幂权相关上界
+$$
+                 \delta(2+O_d(\rho_w))+C_\delta\rho_w .
+$$
+坏窗连同上确界用 $O(1+\log(4WM))$ 即足，其对归一总和贡献在 $w$ 固定时为 $o(1)$。
+
+最后在相关和内去掉素数幂。固定 $W$ 时，$4WM$ 以下指数至少二的素数幂个数至多 $\sum_{k=2}^{\lfloor\log_2(4WM)\rfloor}(4WM)^{1/k}\ll_W \sqrt M\log M$。即使每窗全计，含幂权与真素数权的平均绝对差也至多
+$$
+               O_W\left(\frac{\sqrt M\log^2 M}{L}\right)=o(1).
+$$
+无需由这个 $L^1$ 估计推断 Gowers 范数小。先令 $M\to\infty$，再令 $w\to\infty$，上界不超过 $2\delta$，最后令 $\delta\downarrow0$。对扩展的 $y$ 范围，覆盖以有限个 $X\asymp_{\sigma,C}M$ 的二进区间，所选 $H=L$ 仍满足两端严格指数余量，素数幂计数中的常数随 $C$ 改变。证毕。
+
+**接入范围。** (8) 也控制 $\Psi(y+[h]_q)$ 一类滑窗读数，令 $n=y+h$ 并在 (1) 中取 $b=c=y$ 即可。可以乘窗外模至多一的任意系数。不应把 (8) 直接乘亚幂增长的绝对系数总和，也不应把固定复杂度替换成随 $M$ 增长的测试族。若沿一条序列使用 $w=w(M)$，须按所需固定族及容差作充分慢的对角选择。
+
+## 素数上多项式幂零轨道的大相关迫使水平共振
+
+本节证明供 (G76) 使用的一条逆命题。允许检验函数、余类、轨道及流形在每个尺度重新选取。结论只给一个非零水平角色，允许它随检验变化。将许多检验共用的部分提取出来还要另证。
+
+## 1　定理与引用范围
+
+固定正整数 $s,m$。以下存在常数 $K=K(s,m)$，与轨道系数无关。令 $X\ge3$、$A\ge2+\log(3X)$、$X\ge A^K$，取实区间 $I\subset[-AX,AX]$ 和整数
+$$
+1\le q,W\le A,\qquad |a|\le AX,\qquad b\in\mathbb Z.
+$$
+
+设 $G$ 为连通单连通幂零李群，$\Gamma$ 为余紧格。维数至多 $m$，过滤 $G=G_0=G_1\supseteq\cdots\supseteq G_{s+1}=\{1\}$ 由闭连通子群组成，满足 $[G_i,G_j]\subseteq G_{i+j}$。商上给定适应该过滤的 $A$-有理 Mal&#x27;cev 基 $\mathcal X$，使用其诱导的度量和 Haar 概率测度。按 Green–Tao，0709.3562v6，定义 1.1、2.1–2.7 的约定，有理界约束李括号结构常数的既约分子及分母，坐标 $\psi$ 为第二类坐标。令
+$$
+ g\in\operatorname{poly}(\mathbb Z,G_\bullet),\qquad
+ F:G/\Gamma\longrightarrow\mathbb C,\qquad
+ \int F=0,\qquad \|F\|_\infty+\operatorname{Lip}(F)\le A .
+$$
+多项式性意为任意 $j$ 重群差分落入 $G_j$。零维时 $F=0$，下述前件不会发生。
+
+记 $\lambda(t)=\mathbf1_{t\ {\rm prime}}\log t$，$\Lambda$ 为 von Mangoldt 函数，两者在 $t\le1$ 时取零。对
+$$
+ w(n)\in\{1,\ \lambda(Wn+a),\ \Lambda(Wn+a)\}
+$$
+中的任一整条权序列，若
+$$
+ \left|\sum_{\substack{n\in I\cap\mathbb Z\\ n\equiv b\pmod q}}
+ w(n)F(g(n)\Gamma)\right|\ge X/A ,
+ \tag{P1}
+$$
+则存在非零水平角色 $\chi:G\to\mathbb R/\mathbb Z$ 使
+$$
+ |\chi|\le A^K,\qquad
+ \max_{1\le j\le s} X^j\|\alpha_j\|_{\mathbb R/\mathbb Z}\le A^K,\qquad
+ P_\chi(n)=\chi_*(\log g(n))=\sum_{j=0}^s\alpha_jn^j .
+ \tag{P2}
+$$
+
+这里 $\chi$ 是在 $\Gamma$ 上取零的连续同态。它有唯一的整数向量 $k$ 使 $\chi(x)=k\cdot\psi(x)\pmod1$，$|\chi|=|k|_\infty$。对应实提升 $\chi_*(\log x)=k\cdot\psi(x)$ 是加性映射，因为两侧实提升在单位元处相等且 $G$ 连通。所有正次系数使用**同一个**角色，常数项无限制。将非零角色乘非零整数仍非零。若把任一素数权乘以 $\varphi(W)/W$，(P1) 只会更强。无需 $a$ 约化或 $q$ 与 $W$ 互素。
+
+**亚幂推论。** 当 $X\to\infty$，取复杂度、有理界、Lipschitz 界、$q,W,1+|a|/X$ 及 $1+\sup_{n\in I}|n|/X$ 均至多 $X^{o(1)}$，其中维数与次数仍固定。若某列和的绝对值至少为 $X^{1-o(1)}$，取 $A$ 支配各界、$X$ 除以绝对值及 $2+\log(3X)$。则沿该列充分大的每个尺度都有
+$$
+ 0&lt;|\chi|\le X^{o(1)},\qquad
+ \|\alpha_j\|_{\mathbb R/\mathbb Z}\le X^{-j+o(1)}\quad (1\le j\le s).
+$$
+这包括 $(X,2X]$ 的任意子区间、固定 $W$ 的约化类以及缓增 $W$ 的上述归一化。权为归一化素数权减 $1$ 时由三角不等式先取其中一个和，至多把 $A$ 加倍。任意一批检验共享 $A$ 时，(P2) 的高度与误差上界也可共享。
+
+**证明依据。** 使用 Green–Tao 0709.3562v6 定理 2.9 的一参数形式以及 引理 6.7 的坐标刻画。勘误 1311.6170v3 §1 解释了不等边多参数定理 8.6 的问题及一参数定理的适用性，另见 §5 对原文 §7 等处的修正。下文在二重积上依旧只取一个整数参数。双线性分解与 Green–Tao 0807.1736v4 §3、Tao–Teräväinen 2107.02158v4 §7 同源。以下重写分解、抽屉与尺度恢复步骤，不借用两文的最终正交估计，也不使用 RH、GRH 或素数定理。
+
+## 2　两个一参数工具
+
+以下 $A^{O(1)}$ 表示至多 $A^C$，$A^{-O(1)}$ 作下界时表示至少 $A^{-C}$，$C$ 只依赖 $s,m$ 和先前已固定的此类指数。每步只引入固定次幂，最后统一取 $K$ 足够大。需要某个长度大于指定的 $A^C$ 时，会说明它由 $X\ge A^K$ 或另列的分支保证。
+
+### 2.1　从长进程回到原坐标
+
+设 $u$ 是上述类型的多项式轨道，空间也可取二重积，维数至多 $2m$，有理界、零均值函数 $H$ 的 Lipschitz 范数均为 $A^{O(1)}$。设
+$$
+ \mathcal P=\{r+\ell h:1\le h\le L\},\qquad
+ 1\le\ell\le A^{O(1)},\quad r,\ell\in\mathbb Z,\quad
+ |r|+L\le T A^{O(1)},\quad T\ge1,\quad L\ge2 .
+$$
+若
+$$
+ \left|\sum_{v\in\mathcal P} H(u(v)\Gamma)\right|\ge T A^{-O(1)},
+$$
+则存在高度 $A^{O(1)}$ 的非零水平角色 $\eta$，写 $P_\eta(v)=\eta_*(\log u(v))$，有
+$$
+ \big\|[v^j]P_\eta(v)\big\|_{\mathbb R/\mathbb Z}
+ \le A^{O(1)}T^{-j}\qquad(1\le j\le s).
+ \tag{P3}
+$$
+$[v^j]$ 表示取实多项式的该次系数。
+
+事实上，由上界可知 $L\ge TA^{-O(1)}$。原函数已均值零，除以范数后偏差仍为 $A^{-O(1)}$。选 $\delta=A^{-C}\in(0,1/2)$ 严格小于偏差，且 $\delta^{-1}$ 支配基的有理界。由于 引理 6.7 对每个 Mal&#x27;cev 坐标给出的正是次数上界，仿射代入保持多项式性。用定理 2.9 得到非零 $\eta_0$，$|\eta_0|\le A^{O(1)}$，写
+$$
+ P_{\eta_0}(r+\ell h)=\sum_{i=0}^{s} c_i\binom hi,\qquad
+ \|c_i\|_{\mathbb R/\mathbb Z}\le A^{O(1)}L^{-i}\quad(i\ge1).
+$$
+实提升的二项式系数模一就是定理中的差分系数。代回 $h=(v-r)/\ell$，乘 $s!\ell^s$，得到
+$$
+ s!\ell^s P_{\eta_0}(v)
+ =\sum_{i=0}^s c_i\,\frac{s!}{i!}\ell^{s-i}
+   \prod_{t=0}^{i-1}(v-r-t\ell).
+$$
+每个 $c_i$ 所乘多项式系数均为整数，第 $j$ 次系数在 $i\ge j$ 时至多为 $A^{O(1)}T^{i-j}$。取 $\eta=s!\ell^s\eta_0$ 即得 (P3)。这一步允许截距随进程变化，已经把平移和步长全部消去。
+
+二重积取两基按过滤层交错排列，保留各自内部次序。两因子互相交换，故结构常数有理界不增，格点坐标仍是全体整数向量。按坐标路径度量的定义，两个投影都不增加距离，商上亦然。因此 $H(x,y)=F(x)\overline{F(y)}$ 的范数至多 $3A^2$，其 Haar 均值为 $|\int F|^2=0$。积上角色拆为 $\eta(x,y)=\chi(x)+\chi&#x27;(y)$，至少一边非零。
+
+### 2.2　多点近整保留小区间宽度
+
+固定 $1\le j\le s$。存在只依赖 $s$ 的 $C_0$，使下述结论成立。给定 $B\ge2$、正整数 $D\ge B^{C_0}$、$0\le\rho\le1/(100B)$ 和实数 $\alpha,\beta$。若至少 $D/B$ 个整数 $d\in[D,2D)$ 满足
+$$
+ \|\alpha d^j+\beta\|_{\mathbb R/\mathbb Z}\le\rho ,
+$$
+则有整数 $1\le u\le B^{C_0}$ 使
+$$
+ \|u\alpha\|_{\mathbb R/\mathbb Z}\le B^{C_0}\rho D^{-j}.
+ \tag{P4}
+$$
+
+**证明。** 在圆周上取 $f(x)=\max(1-10B\|x\|_{\mathbb R/\mathbb Z},0)$，它的积分为 $1/(10B)$。在 $d=1,\ldots,2D$ 上，$f(\alpha d^j+\beta)$ 的均值至少为 $0.9/(2B)$。在圆周 $\mathbb R/\mathbb Z$ 上取 $G_0=\cdots=G_j=\mathbb R$、$G_{j+1}=\{0\}$，使用 (P3) 的证明，以 $B$ 代 $A$、$T=D$，测试 $f-\int f$。于是存在 $1\le u\le B^{C_1}$ 与整数 $v$，使
+$$
+ \theta=u\alpha-v,\qquad |\theta|\le B^{C_1}D^{-j}.
+$$
+此处可以改取正 $u$。这一步尚缺 $\rho$ 因子。
+
+对每个合格 $d$，取整数 $z_d$ 使
+$$
+ |\theta d^j+u\beta-z_d|\le u\rho .
+$$
+$z_d$ 集中在以 $u\beta$ 为中心、半径至多 $2^j B^{C_1}+B^{C_1}\rho$ 的区间。故存在某个整数 $z$ 对应至少 $D/B^{C_2}$ 个不同的 $d$。只要 $C_0\ge C_2+2$，其中两端 $d_1,d_2$ 相隔至少 $D/(2B^{C_2})$。于是
+$$
+ 2u\rho\ \ge\ |\theta|\,|d_2^j-d_1^j|
+ \ \ge\ |\theta| D^{j-1}|d_2-d_1| .
+$$
+增大 $C_0$ 即得 (P4)。全程 $\beta$ 可任意大。特别地，若 $\beta\ne0$，无需把 $d_2^j-d_1^j$ 写成某个 $j$ 次幂。若 $D&lt;B^{C_0}$ 且 $\beta=0$，则任取一个合格 $d$，乘子 $d^j$ 已给 $\|d^j\alpha\|\le\rho$，把 $D^j$ 的损失归入 $B^{O_s(1)}$ 即可。
+
+## 3　先处理原变量上的 von Mangoldt 权
+
+令 $Y$ 满足 $X A^{-O(1)}\le Y\le X A^{O(1)}$，$J\subset(Y,2Y]$ 为任意子区间，$Q\le A^{O(1)}$ 为正整数，$c$ 为整数。设 $u(t)$ 是第 1 节那类轨道，令
+$$
+ f(t)=\mathbf1_{t\in J}\mathbf1_{t\equiv c\pmod Q}F(u(t)\Gamma).
+$$
+假定
+$$
+ \left|\sum_{t\ge1}\Lambda(t) f(t)\right|\ge Y A^{-O(1)} .
+ \tag{P5}
+$$
+我们将推出某个高度 $A^{O(1)}$ 的非零水平角色 $\chi$ 满足
+$$
+ \big\|[t^j]\chi_*(\log u(t))\big\|_{\mathbb R/\mathbb Z}
+       \le A^{O(1)}Y^{-j}\qquad(1\le j\le s).
+ \tag{P6}
+$$
+
+### 3.1　Vaughan 分解和系数
+
+以 $*$ 表示正整数上的 Dirichlet 卷积，$\mathbf1$ 为恒一函数，$\log(t)$ 为自然对数。取 $U=\lfloor Y^{1/3}\rfloor$，下标 $\le U$ 或 $&gt;U$ 表示截断。由 $\mathbf1*\Lambda=\log$ 和 $\mu*\mathbf1=\mathbf1_{t=1}$ 得
+$$
+ \Lambda
+ =\Lambda_{\le U}
+   +\mu_{\le U}*\log
+   -\mu_{\le U}*\Lambda_{\le U}*\mathbf1
+   +\mu_{&gt;U}*\Lambda_{&gt;U}*\mathbf1.
+ \tag{P7}
+$$
+事实上右端中间两项合为 $\mu_{\le U}*\Lambda_{&gt;U}*\mathbf1$。首项对 $J$ 无贡献。其余三项分别产生
+$$
+ \begin{split}
+ &amp;\sum_{d\le U}\mu(d)\sum_{v\ge1}(\log v) f(dv),\\
+ &amp;-\sum_{d\le U^2} a_d\sum_{v\ge1}f(dv),
+     \qquad a_d=\sum_{\substack{rs=d\\ r,s\le U}}\mu(r)\Lambda(s),\\
+ &amp;\sum_{d&gt;U}\mu(d)\sum_{v&gt;U} b_v f(dv),
+     \qquad b_v=\sum_{\substack{l\mid v\\ l&gt;U}}\Lambda(l).
+ \end{split}
+ \tag{P8}
+$$
+这里 $|a_d|\le\log d$、$0\le b_v\le\log v$，因为 $\Lambda\ge0$ 且 $\sum_{l\mid v}\Lambda(l)=\log v$。故不需除数函数的最大阶估计。第一项的 $\log v$ 可写为 $\int_1^{2Y}\mathbf1_{v\ge y}\,dy/y$，因贡献只来自 $v\le2Y$。若该项大，取某个固定 $y$ 即可，代价至多 $\log(2Y)$。此截断仅使内区间多一个端点。
+
+对 $d$ 分成 $D\le d&lt;2D$，$D$ 取二的非负整数次幂。总共 $O(\log(2Y))=A^{O(1)}$ 块，每块保留原来全部截断。按三角不等式，(P8) 至少一项的一块在去掉可能的对数后，绝对值仍为 $YA^{-O(1)}$。记 $M=Y/D$。对非空块，$f(dv)\ne0$ 只可能在 $M/2&lt;v\le2M$。前两项有 $D\le U^2$、$M\ge Y^{1/3}$。第三项有 $D&gt;U/2$ 和 $D\le2Y/(U+1)$，故 $D,M\gg Y^{1/3}$。从而每一型都有大参数 $M$，第三项还保证 $D$ 大。
+
+以下两次用到同一初等计数。若至多 $R$ 个量各自绝对值 $\le LA^{C_1}$，其绝对值之和 $\ge RL/A^{C_2}$，则至少 $R/(2A^{C_1+C_2})$ 个量的绝对值 $\ge L/(2A^{C_2})$。这由先删低于门槛的量即得。
+
+### 3.2　Type I
+
+写 $\mathcal D\subseteq[D,2D)\cap\mathbb Z$ 为保留下来的 $d$。由 (P8) 的前两型及外系数上界，至少 $D A^{-O(1)}$ 个 $d\in\mathcal D$ 有
+$$
+ \left|\sum_{v\in\mathcal P_d} F(u(dv)\Gamma)\right|\ge M A^{-O(1)}.
+$$
+这里 $\mathcal P_d$ 由 $dv\in J$、$dv\equiv c\bmod Q$、可能的 $v\ge y$ 给出，非空时是公差 $Q/(Q,d)$ 的单条进程。区间在 $(M/2,2M]$ 中，长度至少 $M A^{-O(1)}$ 个点。由 $M\ge Y^{1/3}$ 和足够大 $K$，可用 (P3)，取 $T=M$。每个这样的 $d$ 得到一个非零角色。所有候选的整数向量高度至多 $A^{O(1)}$，维数固定，共有至多 $A^{O(1)}$ 种。因此存在同一非零 $\chi$，在至少 $D A^{-O(1)}$ 个 $d$ 上同时给出
+$$
+ \|\alpha_j d^j\|_{\mathbb R/\mathbb Z}\le A^{O(1)}M^{-j}
+    \quad (1\le j\le s),\qquad
+ \alpha_j=[t^j]\chi_*(\log u(t)).
+ \tag{P9}
+$$
+
+取 $B=A^C$ 使合格数至少 $D/B$，且误差至多 $BM^{-j}$，$C$ 仅依赖已得各界。因 $M\gg Y^{1/3}$，可令 $BM^{-1}\le1/(100B)$。对每个 $j$ 用 (P4) 或其 $\beta=0$ 的小 $D$ 分支，得
+$$
+ 1\le u_j\le A^{O(1)},\qquad
+ \|u_j\alpha_j\|_{\mathbb R/\mathbb Z}\le A^{O(1)}M^{-j}D^{-j}.
+$$
+取 $\chi$ 的 $\prod_{j=1}^s u_j$ 倍，利用 $\|r x\|\le |r|\|x\|$ 对整数 $r$ 成立，且 $MD=Y$，得到 (P6)。
+
+### 3.3　Type II
+
+令 $\mathcal D=[D,2D)\cap(U,\infty)\cap\mathbb Z$，$\mathcal V=(M/2,2M]\cap(U,\infty)\cap\mathbb Z$。第三项给出
+$$
+ \left|\sum_{v\in\mathcal V} b_v
+          \sum_{d\in\mathcal D}\mu(d) f(dv)\right|\ge DM A^{-O(1)} .
+$$
+用 Cauchy–Schwarz 消掉 $b_v$，因 $\sum_{\mathcal V}|b_v|^2\le M A^{O(1)}$，有
+$$
+ \begin{split}
+ D^2 M A^{-O(1)}
+ &amp;\le\sum_{v\in\mathcal V}
+       \left|\sum_{d\in\mathcal D}\mu(d) f(dv)\right|^2\\
+ &amp;\le\sum_{d,d&#x27;\in\mathcal D}
+       \left|\sum_{v\in\mathcal V} f(dv)\overline{f(d&#x27;v)}\right|.
+ \end{split}
+$$
+每个内和至多 $M A^{O(1)}$，故至少 $D^2 A^{-O(1)}$ 个有序对的内和模不小于 $M A^{-O(1)}$。只计对角线至多 $D$ 个，因 $D\gg Y^{1/3}$，可删去。
+
+每一对上的限制 $dv,d&#x27;v\in J$ 连同 $\mathcal V$ 给一个区间。两条同余若相容，交集为一类，公差为
+$$
+ \operatorname{lcm}\!\left(Q/(Q,d),\,Q/(Q,d&#x27;)\right)\mid Q.
+$$
+故内和是沿同一整数 $v$ 对二重积轨道 $(u(dv),u(d&#x27;v))$ 及 §2.1 的函数 $H$ 求和。仍有至少 $MA^{-O(1)}$ 个点。用 (P3) 和有限维抽屉，得到固定的一对角色 $(\chi,\chi&#x27;)\ne(0,0)$，高度至多 $A^{O(1)}$，在至少 $D^2A^{-O(1)}$ 个有序对上同时满足
+$$
+ \|\alpha_j d^j+\alpha&#x27;_j(d&#x27;)^j\|_{\mathbb R/\mathbb Z}
+       \le A^{O(1)}M^{-j}\qquad(1\le j\le s),
+ \tag{P10}
+$$
+其中 $\alpha_j,\alpha&#x27;_j$ 分别是两角色在 $u(t)$ 上实提升的第 $j$ 次系数。允许交换两个坐标和全部有序对的顺序，使得 $\chi\ne0$。交换后仍保留**同一对**角色。
+
+由平均取一个 $d&#x27;_0$，使至少 $D A^{-O(1)}$ 个 $d$ 与它配对。逐次对 (P10) 用 (P4)，常数项为 $\beta_j=\alpha&#x27;_j(d&#x27;_0)^j$。此处 $B$ 的选法同 (P9)，由 $D,M\gg Y^{1/3}$ 可保证 $D\ge B^{C_0}$ 且 $BM^{-1}\le1/(100B)$。与 Type I 相同，将各次的整数乘子相乘，施于非零的 $\chi$，得到 (P6)。
+
+这个证明既不要求两角色同时非零，也不要求二者在原空间上线性独立。固定另一坐标时保留 $\beta_j$，从而不需要对两次幂差作额外的算术假定。
+
+## 4　余类、仿射换元和原命题
+
+无权情形直接以 $T=X$ 对 $I\cap(b+q\mathbb Z)$ 使用 (P3)。由 (P1) 其中至少有 $X/A^2$ 个点，足够保证长度。
+
+对素数权，作整数换元 $t=Wn+a$。为了对全部整数 $t$ 做卷积分解，先把 $\psi(g(n))$ 的各个实多项式延拓到实数自变量，定义
+$$
+ \psi(u(t))=\psi(g((t-a)/W)).
+$$
+右侧按坐标延拓理解。由引理 6.7，仿射代入不增加任何坐标次数，在 $t\in\mathbb Z$ 上仍有 $u\in\operatorname{poly}(\mathbb Z,G_\bullet)$。这一步不要求分式自变量有独立的群幂解释。原限制恰变为
+$$
+  t\in WI+a,\qquad t\equiv Wb+a\pmod{Wq}.
+$$
+没有额外的 $W$ 倍重数。所有可能贡献在 $1&lt;t\le 2A^2X$。用 $\Lambda$ 代替 $\lambda$ 的误差至多
+$$
+ O\!\left(A(2A^2X)^{1/2}\log^2(2A^2X)\right).
+$$
+因为每个指数 $k\ge2$ 至多有 $(2A^2X)^{1/2}$ 个候选底数，非空指数只有 $O(\log(2A^2X))$ 个。$K$ 够大时误差至多 $X/(4A)$。若本来就是 $\Lambda$，此步无误差。
+
+再舍掉 $t\le X/A^8$，代价至多 $A\log(2A^2X)\,X/A^8\le X/(4A)$。将余下正轴按倍长区间 $(Y,2Y]$ 分块，共 $O(\log(2A))$ 块。与 $WI+a$ 及保留范围相交后仍是区间，故其中一块满足 (P5)，$X/(2A^8)\le Y\le2A^2 X$，$Q=Wq\le A^2$。由 (P6) 取 $\chi$，记
+$$
+ \chi_*(\log u(t))=\sum_{j=0}^s \widetilde\alpha_j t^j .
+$$
+回代用的 $W,a$ 都是整数，因此对 $1\le i\le s$，
+$$
+ \begin{split}
+ \alpha_i
+ &amp;=W^i\sum_{j=i}^s\binom ji a^{j-i}\widetilde\alpha_j,\\
+ \|\alpha_i\|_{\mathbb R/\mathbb Z}
+ &amp;\le W^i\sum_{j=i}^s\binom ji |a|^{j-i}A^{O(1)}Y^{-j}
+ \le A^{O(1)} X^{-i}.
+ \end{split}
+$$
+最后一步用 $|a|\le AX$ 和 $Y\ge X/(2A^8)$。上述所有 $A$ 的指数都只由 $s,m$ 及固定次数的前序运算决定。先依次选取这些指数，最后选择 $K$ 同时覆盖 (P2) 的上界和各处长度、截断所需的下界，即完成证明。
+
+## 5　共用范围与反查
+
+**无水平障碍时的一致节省。** 固定一列空间、基和轨道。假定沿任一进一步子列都不存在满足上述亚幂推论的非零角色。则存在 $\eta&gt;0$，使充分大时每个非零角色都有
+$$
+ \max\big\{|\chi|,\ \max_{1\le j\le s}X^j\|\alpha_j\|_{\mathbb R/\mathbb Z}\big\}
+     &gt;X^\eta .
+$$
+否则依次选 $\eta=1/k$ 的例外并使 $X$ 严格增至无穷，便产生禁止的子列。让 $c=\min(1,\eta)/(2K)$，在 (P1) 中取 $A=X^c$。只要基、函数、进程及其余参数有共同亚幂上界，就同时得到所有这些和的绝对值 $&lt;X^{1-c}$。若每次另换轨道，这个 $c$ 没有自动的一致性。对共同平移 §4 中依频率重新分解得到的新轨道，可先沿假设存在的大和选出一列频率，再应用亚幂推论和有理分解 排除该列。
+
+**两处边界。** 圆周轨道 $g(n)=n/2$、$F(x)=\exp(2\pi i x)$ 在奇数类上恒为 $-1$，即使无权也有大和。必须允许非本原角色 $2$。另若省掉均值零，圆周上 $F=1$ 与 $g(n)=\sqrt2 n$ 在无权全段上有大和，而任意正整数 $k$ 满足 $\|k\sqrt2\|\gg1/k$，可由 $2k^2-l^2$ 对最近整数 $l$ 为非零整数看出。该例没有亚幂角色满足 (P2)。
+
+**有限复算。** 在本机用 Python 标准库逐项验过下列三组恒等式。对数线性组合先取指数，用正有理数作精确乘除。检查对象为 (P7) 的 $32768$ 个点值、Type II 中 $123201$ 个模数与余类组合、$1600$ 组有理仿射多项式的往返及清阶乘恒等式。这些检查只针对代数步骤。逆命题的全参数依据是上述证明，未作形式化或外部同行评审。
+
+&lt;details&gt;
+&lt;summary&gt;本机复算代码，Python 3.11 及以上，开启断言&lt;/summary&gt;
+
+```python
+from math import prod, gcd, lcm, factorial, comb
+from fractions import Fraction as Q
+from random import Random
+N=4096
+divs=[[] for _ in range(N+1)]
+for r in range(1,N+1):
+ for n in range(r,N+1,r): divs[n].append(r)
+mu=[0]*(N+1); mu[1]=1
+lam=[1]*(N+1)
+for n in range(2,N+1):
+ mu[n]=-sum(mu[r] for r in divs[n][:-1])
+ p=divs[n][1]
+ t=n
+ while t%p==0:t//=p
+ if t==1:lam[n]=p
+ assert prod(lam[d] for d in divs[n])==n
+def pw(t,m):return Q(t)**m
+c=0
+for U in [1,2,3,5,7,11,16,64]:
+ b=[prod(lam[l] for l in divs[v] if l&gt;U) for v in range(N+1)]
+ for n in range(1,N+1):
+  res=Q(lam[n] if n&lt;=U else 1)
+  for d in divs[n]:
+   if d&lt;=U:res*=pw(n//d,mu[d])
+   elif n//d&gt;U:res*=pw(b[n//d],mu[d])
+   for r in divs[d]:
+    if r&lt;=U and d//r&lt;=U:res*=pw(lam[d//r],-mu[r])
+  assert res==lam[n]
+  c+=1
+assert c == 32768
+c=0
+for q in range(1,27):
+ for a in range(q):
+  classes=[[v for v in range(q) if (d*v-a)%q==0] for d in range(q)]
+  for d in range(q):
+   for e in range(q):
+    cl=sorted(set(classes[d]).intersection(classes[e]))
+    if cl:
+     step=lcm(q//gcd(d,q),q//gcd(e,q))
+     assert q%step==0 and cl==list(range(cl[0],q,step))
+    c+=1
+assert c == 123201
+rng=Random(7602)
+c=0
+for s in range(1,9):
+ for rep in range(200):
+  coeff=[Q(rng.randint(-5000,5000),rng.randint(1,500)) for i in range(s+1)]
+  w=rng.randint(1,40);a=rng.randint(-200000,200000)
+  forward=[sum(coeff[j]*comb(j,i)*(-a)**(j-i)/w**j for j in range(i,s+1)) for i in range(s+1)]
+  backwards=[w**i*sum(forward[j]*comb(j,i)*a**(j-i) for j in range(i,s+1)) for i in range(s+1)]
+  assert backwards==coeff
+  for v in [0,1,-7,rng.randint(-10000,10000)]:
+   for i in range(s+1):
+    assert factorial(s)*w**s*prod(Q(v-a,w)-t for t in range(i))/factorial(i)==factorial(s)//factorial(i)*w**(s-i)*prod(v-a-t*w for t in range(i))
+  c+=1
+assert c == 1600
+print(&#x27;PASS 32768 123201 1600&#x27;)
+```
+
+&lt;/details&gt;
+
+## 亚幂尺度上的有理分解与换位子纤维
+
+《全列同标与高阶缺口》 式 (G76) 所需的一个几何输入。目标是让任意低频一次扭转都能使用同一份首轮分解。先检验三个容易出错的环节，即初始值无界、右乘有理代表未必保持格、积空间降维后测试可能丢失零均值。下文给出一参数证明。分解本身不需要素数估计，也不证明 (G76) 或 (G77)。
+
+## 1　命题和量词
+
+沿任意 $X\to\infty$ 的序列，以“亚幂”表示绝对值至多 $X^{o(1)}$，有理数的高度按最简分子、分母的绝对值最大者计算。维数、幂零阶和多项式的次数均有固定上界。设 $G$ 连通单连通幂零，$\Gamma$ 是余紧格，有一组 Mal’cev 基 $\mathcal X=(X_1,\ldots,X_m)$，结构常数的高度为亚幂。第二类坐标 $\psi$ 满足
+$$
+ y=\exp(t_1X_1)\cdots\exp(t_mX_m),\qquad
+ \psi(y)=(t_1,\ldots,t_m),\qquad \psi(\Gamma)=\mathbb Z^m .
+$$
+基适配一个有理过滤 $G=G_0=G_1\supseteq\cdots\supseteq G_{d+1}=\{1\}$，即每层由末尾相应个基向量张成，$[G_i,G_j]\subseteq G_{i+j}$。约定各层连通。群、格、基及轨道都可以随 $X$ 变化。群上采用使基在单位元正交归一的右不变黎曼距离，商上取相应商距离。与 Green–Tao 的度量比较见 §2。
+
+取 $g\in\operatorname{poly}(\mathbb Z,G_\bullet)$。也允许直接给出任意固定次实向量多项式 $\log g(n)$，此时按 §2 选择过滤。轨道系数大小及 $g(0)$ 不受限制。水平角色指连续同态 $\chi:H\to\mathbb R/\mathbb Z$，在所用格 $\Lambda$ 上为零。由单连通性及连续同态的提升性质，其在单位元取零的唯一实加性提升为 $\chi_*(\log y)$，其中 $\chi_*$ 是消去 $[\mathfrak h,\mathfrak h]$ 的实线性泛函，在 Mal’cev 基上的值为整数，高度取这些整数的最大绝对值。用到的非零角色包括非本原角色。
+
+**命题 1。** 可抽一条子列，使其上每个 $X$ 都有群内恒等式
+$$
+        g(n)=\varepsilon(n)h(n)\gamma(n)\qquad(n\in\mathbb Z). \tag{1}
+$$
+三个因子为有界次多项式轨道。另有以下结论。
+
+1. $(\log\varepsilon)(n)$ 的 $i$ 次幂向量系数为 $O(X^{-i+o(1)})$，包括 $i=0$。对每个固定 $C&gt;0$，
+   $$
+   \sup_{|n|\le CX}
+    \big(d(1,\varepsilon(n))+X d(\varepsilon(n+1),\varepsilon(n))\big)
+       \le X^{o(1)}. \tag{2}
+   $$
+2. 存在亚幂正整数 $D,Q_0$，使 $\log\gamma(n)$ 和 $\psi(\gamma(n))$ 两个向量多项式的所有幂系数均在 $D^{-1}\mathbb Z$，且 $\gamma(n)^{D&#x27;}\in\Gamma$ 对某个共同的亚幂正整数 $D&#x27;$ 成立。$\gamma(n+Q_0)\Gamma=\gamma(n)\Gamma$。各余类的代表 $\gamma_r\Gamma=\gamma(r)\Gamma$ 可取 $\psi(\gamma_r)\in[0,1)^m$，所有代表共用一个亚幂分母。这里对未归约的多项式系数仅控制分母。
+3. $h(0)=1$，$h(n)\in H$，其中 $H\le G$ 是连通单连通有理子群，其李代数有一组在原基中高度亚幂的有理基。可以取**同一个**亚幂指数子格 $\Gamma_0\le\Gamma$ 和 $\Lambda=H\cap\Gamma_0$，使
+   $$
+     \Lambda\subseteq H\cap\gamma_r\Gamma\gamma_r^{-1}
+                         \qquad\text{对所有 }r. \tag{3}
+   $$
+   $H\cap\Gamma$ 及 $\Lambda$ 都是余紧格。其适配诱导过滤的 Mal’cev 基、结构常数、坐标变换与在原群中的嵌入均具有亚幂有理复杂度。固定代表和任一满足 $\log z=O(X^{o(1)})$ 的左因子后，
+   $$
+            y\Lambda\longmapsto zy\gamma_r\Gamma \tag{4}
+   $$
+   是 Lipschitz 常数亚幂的良定义映射。
+4. 在**任何进一步子列**上不存在一列相对于 $\Lambda$ 的非零亚幂高度水平角色 $\chi$，使
+   $$
+   \chi_*(\log h(n))=\sum_{i=0}^d \alpha_i n^i,\qquad
+   \|\alpha_i\|_{\mathbb R/\mathbb Z}\le X^{-i+o(1)}
+                      \quad(1\le i\le d). \tag{5}
+   $$
+   以 $H\cap\Gamma$ 为格亦然。$H=\{1\}$ 时这一要求为空。
+
+**命题 2。** 在命题 1 所得子列上，任取 $s\in\mathbb Z$、$|s|\le CX$ 及 $\xi,\beta\in\mathbb R$。对
+$$
+            u(n)=\big(h(n+s),\xi n+\beta\big)
+           \quad\text{于 }(H\times\mathbb R)/(\Lambda\times\mathbb Z) \tag{6}
+$$
+再应用命题 1。允许进一步抽子列。这次的中间连通子群 $L$ 最终满射到 $H$，从而包含 $[H,H]\times\{0\}$。若 $B_0$ 是 $H/\Lambda$ 上的 Lipschitz 函数且在每条换位子纤维上平均为零，则第二次固定任一右因子余类、冻结任一左因子后，$B_0(y\Lambda)e(t)$ 在 $L$ 的相应格商上的 Haar 平均仍为零。这里 $e(t)=\exp(2\pi i t)$。首轮的 $H,\Lambda,Q_0$ 均在选择 $s,\xi,\beta$ 前确定。
+
+## 2　坐标、子格和度量
+
+采用 Green–Tao 原稿 v6，定义 2.2–2.7 的有理性与角色约定，范数在固定维数内等价。其引理 6.7 及式 (6.4) 后的说明给出第二类坐标的二项式表述。对这里的过滤，它等价于
+$$
+           \log g(n)=\sum_{i=0}^d v_i n^i,\qquad
+                        v_i\in\mathfrak g_i. \tag{7}
+$$
+确实，幂基与二项式基互换只把高次项送到同次或更低次。第一类对数坐标和第二类坐标之间的变换由有限 Baker–Campbell–Hausdorff 公式及三角反解给出。每个括号的过滤指标至少为输入指标之和，故两个方向都保持相应次数限制。常数项可视为第 $1$ 层元素。这也直接证明 (7) 对乘积、求逆以及 $n\mapsto qn+s$ 封闭。轨道若在子群内取值，其对数各项也在该子代数内，由有限点插值即知。若只给出 $\log g$ 的次数上界 $d_0\ge1$，将下中心列 $C_1=G,\ C_{j+1}=[G,C_j]$ 每层重复 $d_0$ 次，即令 $G_i=C_{\lceil i/d_0\rceil}\ (i\ge1)$，即可使用 (7)。若幂零阶为 $s$，过滤次数可取 $sd_0$。所需新基见下段。
+
+**有理运算。** 固定维数与阶数下，由嵌套基的三角性，两个坐标系的互换、群乘、取逆、共轭均是固定次多项式，有理系数高度至多为输入高度的固定次幂。对数坐标的 $\mathfrak g_i$、有理子代数的交、线性像、下中心列各层均可用固定次序的括号和有理线性代数计算。选独立列、用非零子式求逆和清分母只用有界次数的有理运算。因此所有这些操作保持亚幂高度。特别是改变基时，子代数嵌入矩阵及其在像上的左逆都可以取亚幂高度。多项式代入若只知输入系数有共同亚幂分母而分子无界，仍保持共同亚幂分母，因为项数和次数有固定上界。下文只对这些有界多组系数清分母。
+
+**子群格的基。** 以下补足 原稿附录 A，命题 A.9–A.10 在本问题所需的构造。令 $J$ 为任意上述有理连通子群，$\Gamma_*$ 是已有亚幂复杂度 Mal’cev 基的环境格。在 $\mathfrak j$ 中按给定有理过滤从深层到浅层逐层扩基，得到亚幂有理基 $Y_1,\ldots,Y_b$，各层均为尾空间，且 $[\mathfrak j,Y_i]\subseteq\operatorname{span}(Y_{i+1},\ldots,Y_b)$。记 $J_i=\exp\operatorname{span}(Y_i,\ldots,Y_b)$，$J_{b+1}=\{1\}$。指数映射为微分同胚，故这些子群闭、连通、单连通。两套坐标之间的多项式互换在原点无常数项，因而有某个共同亚幂正整数 $A$ 使
+$$
+ A\mathbb Z^b\ \subseteq\ \psi_Y(J\cap\Gamma_*)\;
+                  \subseteq\ A^{-1}\mathbb Z^b .
+$$
+左包含把 $Y$ 坐标代入环境格坐标，右包含把环境格坐标经对数及子空间左逆代回 $Y$ 坐标。
+
+从 $i=b$ 向前构造。$J_i$ 的第 $i$ 坐标是到 $\mathbb R$ 的同态，在 $J_i\cap\Gamma_*$ 上的像夹在 $A\mathbb Z$ 和 $A^{-1}\mathbb Z$ 之间，故有最小正元 $a_i\le A$。取一枚投影为 $a_i$ 的**格内提升** $u_i$，依次右乘 $\exp(A Y_j)$ 的整次幂，$j=i+1,\ldots,b$，使所有后续坐标都落入 $[0,A)$。三角性保证前面已处理的坐标不动。这样 $Z_i=\log u_i$ 的各项有理高度亚幂，首项为 $a_i Y_i$，允许有更深项。任一格点可依次左除 $u_i$ 的整数幂使首个剩余坐标为零，故 $Z_i$ 组成 $J/(J\cap\Gamma_*)$ 的 Mal’cev 基，第二类整数坐标恰为全格。相同三角归约把任意点右乘格元素送到单位坐标盒，给出余紧性。该证明也适用于 $J=G$ 更换过滤及 $J=H$ 选取适配自身下中心列的基。
+
+**度量。** 对右不变黎曼距离，右乘是等距，左乘 $z$ 的微分在右平移下是 $\operatorname{Ad}z=\exp(\operatorname{ad}\log z)$。后者是有限多项式，在亚幂大小的坐标盒内算子范数为亚幂。群同态的 Lipschitz 常数由其在单位元的微分控制，映射若相容于格，则在商上亦有同一上界。对 (4)，给 $y$ 右乘 $\lambda\in\Lambda$ 后，像在右边多出 $\gamma_r^{-1}\lambda\gamma_r\in\Gamma$，对代表取下确界即可。左因子从 $z$ 改为 $z&#x27;$ 造成的商距离至多为 $d(z,z&#x27;)$，与 $y$ 大小无关。无需假设整个 $G$ 的右乘作用在 $G/\Gamma$ 上良定义。
+
+Green–Tao 定义 2.2 的群距离由右不变链长给出，每边用差元及其逆的第二类坐标范数中的较小者。以一参数子群从右端开始逐因子左乘，黎曼距离至多为这些坐标绝对值之和，故受链距离的固定维数倍控制。反过来将任一分段光滑路径细分，右差元坐标映射在单位元的微分就是基坐标，令网格趋零得链距离至多为黎曼长度的固定维数倍。对格取下确界后仍成立。因此两种约定的切换不影响亚幂损失。
+
+## 3　从一个角色降一维
+
+在当前群 $J$ 及格 $J\cap\Gamma$ 上，记当前轨道为 $f$。先在最外层写 $g(0)=a\kappa$，其中 $\psi(a)\in[0,1)^m$，$\kappa\in\Gamma$。用 $f(n)=a^{-1}g(n)\kappa^{-1}$ 开始，则 $f(0)=1$。这里 $\kappa$ 的大小对后续没有限制。该归约也适用于 (6) 中可能很大的 $h(s)$。
+
+若存在进一步子列及非零角色满足 (5) 的同类条件，在它上面固定维数，取适配 $J_i^{\rm fil}=J\cap G_i$ 的 Mal’cev 基 $(Y_j)$。写
+$$
+        \log f(n)=\sum_{i=1}^d v_i n^i,\qquad
+        \chi_*(v_i)=p_i+\sigma_i,\quad
+        p_i\in\mathbb Z,\quad |\sigma_i|\le X^{-i+o(1)}.
+$$
+若 $\chi_*$ 在 $\operatorname{Lie}(J_i^{\rm fil})$ 上非零，取该层内一个 $Y_j$ 使 $k_j=\chi_*(Y_j)\ne0$，令 $V_i=Y_j/k_j$。否则令 $p_i=\sigma_i=0,\ V_i=0$。于是
+$$
+ \begin{aligned}
+    E(n)&amp;=\exp\Big(\sum_i \sigma_i n^i V_i\Big),&amp;
+    R(n)&amp;=\exp\Big(\sum_i p_i n^i V_i\Big),\\
+    f_1(n)&amp;=E(n)^{-1} f(n) R(n)^{-1},&amp;
+    J&#x27;&amp;=\exp(\ker\chi_*).
+ \end{aligned} \tag{8}
+$$
+所有 $V_i$ 的有理高度亚幂，所选层保证保持 (7)。实提升在乘法下严格可加，故 $\chi_*(\log f_1(n))=0$ 为实数等式。这样得到余维一的连通有理子群 $J&#x27;$，可避免用圆值角色的整个核时出现的多个连通分支。新的轨道 $f_1(0)=1$。应用 §2 于 $J&#x27;$ 即可继续。
+
+每遇到此类进一步子列就降维一次，至多 $m$ 次终止。若中途停下，则当前轨道在任何进一步子列都没有 (5) 的障碍。若降至零维，也有此结论。将分解按次序代回，
+$$
+              \varepsilon=a E_1 E_2\cdots E_k,\qquad
+              \gamma=R_k\cdots R_2 R_1\kappa .
+$$
+由有限 BCH 公式，$\log\varepsilon$ 中 $i$ 次项由指标和为 $i$ 的若干项组合而成，每项有 $X^{-i+o(1)}$ 上界。对 $|n|\le CX$ 求差及使用指数坐标上的有界次微分得 (2)。$\log\gamma$ 和 $\psi(\gamma)$ 的幂系数有共同亚幂分母，因 $p_i$ 为整数，$\kappa$ 有整数第二类坐标，且所有基嵌入的分母都受控。大整数分子不会增加所需分母。这里沿子列只作有限次选择，没有对给定精度参数调用完整因子分解的对角版本。
+
+## 4　全体右因子的共同分母、周期与共同格
+
+取 $\psi(\exp(t\log\gamma(n)))$，它是 $n,t$ 的固定次有理系数多项式，系数有共同亚幂分母 $D&#x27;$，在 $t=0$ 恒为零。取 $t=D&#x27;$ 即给出全体 $n$ 通用的有理阶数。再取
+$$
+              P(n,u)=\psi\big(\gamma(n)^{-1}\gamma(n+u)\big).
+$$
+所有系数也有共同亚幂分母 $Q_0$，且 $P(n,0)=0$，所以 $P(n,Q_0)\in\mathbb Z^m$。这给出 (1) 中右因子在**按右乘格元取商的约定 $y\Gamma$** 下所需的周期，使用的是 $\gamma(n)^{-1}\gamma(n+Q_0)\in\Gamma$。
+
+把每个 $\gamma(r)$ 右乘适当格元 $\kappa_r$ 归约到单位坐标盒。由于 $\psi(\kappa_r)$ 的各项均为整数，群乘多项式及 $\psi(\gamma(n))$ 的共同分母给出所有 $\psi(\gamma_r)$ 共用的分母 $D_1=X^{o(1)}$。这里的 $D_1$ 可取群乘多项式的系数共同分母乘 $D$ 的固定次幂，独立于 $\kappa_r$ 的高度和余类个数。继续考察
+$$
+      t\longmapsto \psi\big(\gamma_r^{-1}\psi^{-1}(t)\gamma_r\big).
+$$
+各余类的这些多项式在 $t=0$ 都为零，系数共同分母可取共轭多项式的系数共同分母乘 $D_1$ 的固定次幂，同样与 $r$ 无关。
+
+取 $T$ 为这个共同分母再乘群乘及求逆多项式系数的共同分母，令
+$$
+                   \Gamma_0=\psi^{-1}(T\mathbb Z^m).
+$$
+群乘和求逆的线性部分是加法和取负，所有高次项代入 $T\mathbb Z^m$ 后都在 $T\mathbb Z^m$，故这是子群，基为 $(T X_i)_i$。逐坐标右乘 $\exp(TX_i)$ 的整数幂可将 $\Gamma$ 的每一点归约到 $[0,T)^m$，所以指数至多 $T^m$。共轭多项式的选取保证 $\gamma_r^{-1}\Gamma_0\gamma_r\subseteq\Gamma$ 同时对所有 $r$ 成立。不需要 $\Gamma_0$ 在 $\Gamma$ 中正规。取 $\Lambda=H\cap\Gamma_0$，(3) 成立。由 §2 它有要求的基，且 $[H\cap\Gamma: \Lambda]\le[\Gamma: \Gamma_0]$。
+
+最后，若相对于 $\Lambda$ 得到 (5) 的角色，令 $b=[H\cap\Gamma: \Lambda]$。将该角色乘 $b$ 后在 $H\cap\Gamma$ 上为零。确实，角色把 $H\cap\Gamma$ 映到一个有限群，像的阶为核的指数，整除 $b$。由两套基的亚幂坐标变换，新角色仍有亚幂高度且非零，系数模一估计只乘 $b$。这违反 §3 的终止条件。相同论证适用于任一已有亚幂复杂度、亚幂指数的进一步覆盖格。至此命题 1 证毕。
+
+## 5　再分解后的投影满射
+
+在 $H$ 的诱导过滤上与 $\mathbb R_1=\mathbb R,\ \mathbb R_2=\{0\}$ 的一次过滤取积，按层交错排列两组基。格点仍恰为全体整数坐标，两因子互相交换，有理复杂度仍为亚幂。把 (6) 分解为 $u(n)=E(n)l(n)R(n)$，$l(n)\in L$。令 $\operatorname{pr}$ 表示到第一因子的投影。若在一条进一步子列上 $\operatorname{pr}L\ne H$，则 $\mathfrak p=\operatorname{pr}\operatorname{Lie}(L)$ 是 $\mathfrak h$ 的真子代数。此时
+$$
+               \mathfrak p+[\mathfrak h,\mathfrak h]\ne\mathfrak h. \tag{9}
+$$
+否则，记 $\mathfrak c_j$ 为 $\mathfrak h$ 的下中心列，从 $\mathfrak h=\mathfrak p+\mathfrak c_j$ 得
+$[\mathfrak h,\mathfrak h]\subseteq\mathfrak p+\mathfrak c_{j+1}$，由最初等式又得 $\mathfrak h=\mathfrak p+\mathfrak c_{j+1}$。从 $j=2$ 起迭代至 $\mathfrak c_j=0$ 矛盾。
+
+在 $H/\Lambda$ 的一套 Mal’cev 基中，(9) 左边是亚幂高度有理向量的张成空间。求其正交补并清分母，取得非零整向量 $k$，$|k|\le X^{o(1)}$。对应泛函 $\chi_*$ 消去换位子，故实值加性，且在格上取整数。它在 $\operatorname{pr}L$ 上严格为零。因此
+$$
+ \chi_*(\log h(n+s))=
+       \chi_*(\log\operatorname{pr}E(n))
+       +\chi_*(\log\operatorname{pr}R(n)).
+$$
+右侧第一项各 $i$ 次系数为 $O(X^{-i+o(1)})$，第二项的系数有共同亚幂分母 $A$。乘 $A$ 后再代入 $n-s$，整数多项式仍为整数系数多项式。其余各正次项至多
+$$
+   \sum_{j\ge i}\binom ji |s|^{j-i}X^{-j+o(1)}
+                       \le X^{-i+o(1)} .
+$$
+这给出 $A\chi$ 对 $h(n)$ 的 (5)，矛盾。于是最终 $\operatorname{pr}L=H$。将任意 $x,y\in H$ 提升到 $L$，其换位子在第二因子为零，在第一因子为 $[x,y]$。所以
+$$
+                        [H,H]\times\{0\}\subseteq L. \tag{10}
+$$
+这一步允许 $\xi,\beta$ 任意变化。若在抽出余类后改用 $h(qn+s)$，$q$ 为正的亚幂整数，代回 $(n-s)/q$ 时再把角色乘 $q^d$ 即可。若相应参数长度为 $X^{1+o(1)}$，有界次数下乘回尺度的损失仍为亚幂。
+
+## 6　换位子纤维的条件平均
+
+写 $C_H=[H,H]$，它是有理闭连通正规子群。取适配 $H$ 自身下中心列的亚幂复杂度 Mal’cev 基，前 $b=\dim H-\dim C_H$ 个坐标给出
+$$
+          \pi:H/\Lambda\longrightarrow
+                H/(C_H\Lambda)\simeq\mathbb R^b/\mathbb Z^b.
+$$
+每条纤维 $yC_H\Lambda/\Lambda$ 带有唯一 $C_H$ 不变概率。可将 $C_H/(C_H\cap\Lambda)$ 的 Haar 概率由 $c\mapsto yc\Lambda$ 推前，或用 $C_H$ 的左作用来描述，两者等价，因为 $C_H$ 在 $H$ 中正规。
+
+若 $B$ 的 Lipschitz 范数为亚幂，其纤维平均 $B_{\rm ab}$ 及余项 $B_0=B-B_{\rm ab}\circ\pi$ 也有亚幂 Lipschitz 范数。事实上，任意两环面点间的最短位移 $\Delta$ 可用 $\exp(\sum_{i\le b}\Delta_i Z_i)$ 提升，其中 $Z_i$ 为新基向量。该元素距单位元至多 $X^{o(1)}|\Delta|$，左乘它把一个纤维的不变概率带到另一个。右不变距离给出对应点间距离的相同上界。投影 $\pi$ 的 Lipschitz 常数也由其微分控制。特别地，$B_0$ 在每条纤维上的平均都为零。
+
+以 $\Lambda_L$ 记第二次分解的共同格，固定其任一右代表 $a=(a_H,a_{\mathbb R})$，冻结任一左因子 $z=(z_H,z_{\mathbb R})$。此时
+$$
+    a^{-1}\Lambda_L a\subseteq\Lambda\times\mathbb Z,\qquad
+    D=C_H\times\{0\}\ \triangleleft\ L .
+$$
+后者由 (10) 和正规性得到。$D$ 在 $L$ 中也有理，因而 $D\cap\Lambda_L$ 是余紧格，$D\Lambda_L$ 闭。最后一点可在适配 $L$ 内该正规子群的坐标中看出，也可利用 $L/D$ 为向量群，$\log\Lambda_L$ 投至 $\operatorname{Lie}(L)/\operatorname{Lie}(D)$ 后坐标具有共同有界分母。对 $(x,t)\in L$，先在其 $D$ 纤维上平均。被积函数为
+$$
+          B_0(z_H x c a_H\Lambda)
+                       e(z_{\mathbb R}+t+a_{\mathbb R}),\qquad (c,0)\in D .
+$$
+指数恒定。映射 $c\mapsto a_H^{-1}ca_H$ 是 $C_H$ 的自同构，将 $D\cap\Lambda_L$ 的第一坐标送入 $C_H\cap\Lambda$。它将源格商上的 Haar 概率推成 $C_H/(C_H\cap\Lambda)$ 上的 Haar 概率，因为映射满射并与左作用按该自同构相容。故第一项积分是 $z_H x a_H$ 所在换位子纤维的平均，恰为零。对 $L/\Lambda_L$ 先沿 $D$ 纤维再对底空间积分，所得即 Haar 积分。确实，分层取各纤维不变概率和底空间不变概率后，所得概率在 $L$ 左作用下不变，故由唯一性等于原 Haar 概率。这样证明了命题 2，包括右平移有理而不正规化原格的情形。若 $C_H=\{1\}$，则 $B_0$ 本来恒为零。
+
+## 7　与一参数定量判据的衔接
+
+Green–Tao 0709.3562v6 定义 2.7 和定理 2.9，第 13–14 页 的假设是 $0&lt;\delta&lt;1/2$、$N&gt;1$，给出适配过滤、结构常数高度至多 $\delta^{-1}$ 的 Mal’cev 基。若一参数多项式轨道在 $[1,N]$ 上不满足 $\delta$ 等分布，就有非零水平角色 $\eta$，其高度和
+$$
+           \max_{1\le i\le d}N^i\|c_i\|_{\mathbb R/\mathbb Z},\qquad
+           \eta_*(\log g(n))=\sum_{i=0}^d c_i\binom ni ,
+$$
+均至多 $\delta^{-O_{m,d}(1)}$ 乘只依赖维数和次数的常数。勘误 1311.6170v3 §1 说明原多参数定理 8.6 的问题不牵涉一参数定理 2.9，其 §5 另修正原文命题 5.3、7.2 和引理 7.8 等处的证明。本文即使取积群也只有一个整数自变量。§3 的构造参考原文命题 9.2 的降维步骤，对已给的角色直接在实提升上运算。§4 自证共同分母和格，未将原文引理 A.11–A.14 的单个有理点结论逐类相乘。
+
+例如在命题 1 的末层，给定任意共同亚幂上界 $A_X$，对所有步长 $1\le q\le A_X$、位于 $[-CX,CX]$ 内的进程 $P$，以及所有均值零、Lipschitz 范数至多 $A_X$ 的测试 $B$，有某个固定 $c&gt;0$ 使
+$$
+          \sup_{P,B}\frac1X\left|\sum_{n\in P}B(h(n)\Lambda)\right|
+                       \ll X^{-c}
+$$
+沿已选子列成立。否则可再取子列、进程与测试使和的模至少为 $X^{1-o(1)}$。写 $P=\{r+qj:1\le j\le N\}$，则 $N=X^{1+o(1)}$，$|r|\ll_C X$。取 $\delta^{-1}=X^{o(1)}$ 大到支配基的有理界并使归一测试的平均偏差严格大于 $\delta$。由上述一参数定理，得到 $h(r+qj)$ 的亚幂角色及二项式系数误差 $X^{-i+o(1)}$。将实提升乘 $d!q^d$ 并代回 $j=(n-r)/q$，整系数部分仍为整系数，第 $i$ 项误差传到第 $k$ 项只放大 $X^{i-k+o(1)}$，得到 (5) 的矛盾。这个 $c$ 可以依赖所选轨道列，不能跨任意一批重新分解的轨道直接共用。带素数权的逆命题另见同组第 2 稿，其亚幂结论恰与 (5) 对接。
+
+## 8　一个非交换反查
+
+在实 Heisenberg 群用坐标乘法
+$(x,y,z)(x&#x27;,y&#x27;,z&#x27;)=(x+x&#x27;,y+y&#x27;,z+z&#x27;+xy&#x27;)$，格取整数三元组。令 $D\ge3$ 为整数，$\gamma(n)=(n/D,n^2/D,0)$。全体坐标分母整除 $D$，但 $\gamma(1)^{-1}\gamma(1+D)$ 的末坐标是 $-(2+D)/D$，故 $D$ 未必是周期。一般地
+$$
+ \gamma(n)^{-1}\gamma(n+u)=
+   \left(\frac uD,\frac{2nu+u^2}{D},-\frac{n(2nu+u^2)}{D^2}\right).
+$$
+取 $u=D^2$ 即可。共轭 $\gamma(n)^{-1}(x,y,z)\gamma(n)$ 的末坐标为 $z+(xn^2-ny)/D$。所以 $(1,0,0)$ 一般不能保留，$(D\mathbb Z)^3$ 却同时适用于所有 $n$。归约时右乘整数格元，仍满足同一格包含式。
+
+本机另以有理数精确复核 $2\le D\le17$，$-2D^2\le n\le2D^2$ 的 $7152$ 组周期、单位盒代表和共同分母，并对 $0\le n&lt;D^2$ 的每个代表核对三个坐标轴的 $D$ 倍生成元，共 $5352$ 次共轭，均落入整数格。这些有限检查用于核对乘法次序。两项命题的证据是上述普通数学推导，未形式化或经外部同行评审。
+
+## 同一模数下同时平移所有低频乘积
+
+本节的模数只看原来的幂零序列。它可以依赖样本尺度，可以在取子列后选取，不能按每个待测频率分别选择。下文写“亚幂”指绝对值至多 $X^{o(1)}$，“有幂次节省”指某个固定 $c&gt;0$ 下至多 $O(X^{-c})$，不要求 $c$ 可计算。沿任意发散序列抽子列后得此类上界便足以反驳沿原序列的固定幅度下界。
+
+## 1　待证的平移引理
+
+固定正整数 $W$ 及约化类 $a$，令
+$$
+ \lambda(n)=(\ln n)\mathbf1_{n\ {\rm prime}},\quad
+ v(n)=1\quad\text{或}\quad v(n)=\frac{\varphi(W)}W\lambda(Wn+a).
+$$
+这里可取 $W=1$。给定 $X\to\infty$，每个 $X$ 给一条模不超过一、取自固定有限族有理过滤幂零流形（固定 Mal’cev 基和度量）、固定次数上界和固定 Lipschitz 上界的多项式幂零序列
+$\Psi(n)=F(g(n)\Gamma)$。固定 $0&lt;\delta&lt;1/4$ 和 $0&lt;\ell&lt;1$。可以抽子列并选取正整数 $Q=X^{o(1)}$，使
+$$
+ \sup_{\substack{|\xi|\le X^{-\delta}\\ 0\le t\le X^\ell,\ Q\mid t\\
+                     I\subset(X,2X]\ \text{区间}}}
+ \frac1X\left|\sum_{n\in I}v(n)
+    \left(\Psi(n)e(\xi n)-\Psi(n+t)e(\xi(n+t))\right)\right|
+      \ll X^{-c}
+ \tag{1}
+$$
+对某个固定 $c&gt;0$ 成立，$e(x)=\exp(2\pi i x)$。允许同时取有限个权。本节的结论只比较有权和，没有要求原序列逐点接近平移后的序列。
+
+## 2　一个共同分母
+
+先作有理分解，抽子列得到
+$$
+                 g(n)=\varepsilon(n)h(n)\gamma(n) .
+$$
+右因子模 $\Gamma$ 有亚幂周期 $Q_0$。中间因子取值于连通有理子群 $H$，对有理分解稿中的共同格 $\Lambda$ 没有亚幂水平障碍。这表示沿任何进一步子列都不存在高度亚幂的非零水平角色，使其作用在 $h(n)$ 后每个 $i\ge1$ 次幂的系数模一至多 $X^{-i+o(1)}$。这里及下文把二项式基换到普通幂时，可以将角色乘固定正整数以清除阶乘。改变到有限指数亚幂的子格也只需将角色乘一个亚幂整数。按子列固定所有维数及一个次数上界 $d\ge1$。
+
+在阿贝尔化环面 $H/([H,H]\Lambda)\simeq\mathbb R^b/\mathbb Z^b$ 的有理坐标中，写
+$$
+                 \pi h(n)=\sum_{i=0}^d \alpha_i n^i\bmod\mathbb Z^b.
+$$
+选定任意一套实提升。定义 $e_1=\delta$，$e_i=i$ 对 $2\le i\le d$。对每个常数 $u&gt;0$，收集所有满足下列条件的 $k\in\mathbb Z^b$，
+$$
+ \|k\|_\infty\le X^u,\qquad
+ \left|k\cdot\alpha_i-\frac{a_i}{q_i}\right|
+ \le X^{-e_i+u},\qquad a_i\in\mathbb Z,\quad 1\le q_i\le X^u
+ \quad(1\le i\le d).
+ \tag{2}
+$$
+分子不要求小。令 $r_X(u)$ 为这些向量在 $\mathbb Q$ 上的秩。对 $u=1/m$ 作对角子列，令每个 $m$ 对应的秩最终恒定。此最终值随 $m$ 不增，故从某个 $m_0$ 起等于同一个 $r$。再令 $m_X\to\infty$ 足够慢，使 $r_X(1/m_X)=r_X(1/m_0)=r$。在 $1/m_X$ 的集合取 $r$ 个独立向量 $k_j$ 及其有理近似 $a_{ji}/q_{ji}$。令 $\Delta$ 为这些行的一个非零 $r$ 阶子式，设
+$$
+                   Q=Q_0|\Delta|\prod_{j,i}q_{ji}.
+ \tag{3}
+$$
+$r=0$ 时空积及子式均取 1。固定维数使 $Q$ 仍是亚幂。
+
+沿任何进一步子列，任何满足 (2) 且 $u=o(1)$ 的 $k$ 最终在该行空间中。因为它属于 $1/m_0$ 的较大集合，而该集合的秩仍为 $r$。用非零子式解方程，$k=\sum_j c_jk_j$，其中 $\Delta c_j$ 是整数且 $|c_j|\le X^{o(1)}$。所以各个近似值 $\sum_j c_j a_{ji}/q_{ji}$ 的分母均整除 $Q$，误差仍为 $X^{-e_i+o(1)}$。两个亚幂分母的不同有理数间距至少 $X^{-o(1)}$，故新近似和 (2) 中给定的任何亚幂精度近似必相等。特别地，若
+$$
+ p(n)=k\cdot\pi h(n)+\xi n,\quad |\xi|\le X^{-\delta},\qquad
+ |[n^i]p-r_i|\le X^{-i+o(1)}\quad (1\le i\le d)
+ \tag{4}
+$$
+且 $\|k\|_\infty$ 与每个有理数 $r_i$ 的分母均为亚幂，则每个 $r_i$ 的分母都整除 $Q$。对一次项这里用了
+$|k\cdot\alpha_1-r_1|\le X^{-\delta}+X^{-1+o(1)}$。这个步骤避免了对亚幂多个无关分母取公倍数。
+
+## 3　从否定式抽出一个测试
+
+假设 (1) 在该子列上没有幂次节省。再抽子列就有 $I,t,\xi$ 使左侧至少 $X^{-o(1)}$。记这个正下界为 $b_X$。先按模 $Q_0$ 分开，因 $Q_0\mid t$，$\gamma(n+t)\Gamma=\gamma(n)\Gamma$。又把 $I$ 分为亚幂多个区间，将 $\varepsilon(n)$ 与 $\varepsilon(n+t)$ 都冻结到每段同一个值 $z$。确实，有理分解 给出的单步改变量是 $X^{-1+o(1)}$，而 $t\le X^\ell$。在右不变距离下右乘其余因子不放大误差。把每段长度取为 $X$ 除以充分大的亚幂数，使冻结造成的总归一误差小于 $b_X/4$，即使用 $|v|\ll_W\ln X$ 也足够。
+
+三角不等式给出至少一段及一类，记交集为 $P$，其上仍有
+$$
+ \frac1X\left|\sum_{n\in P}v(n)\left(
+     B(h(n)\Lambda)e(\xi n)- B(h(n+t)\Lambda)e(\xi(n+t))\right)\right|
+     \ge X^{-o(1)} .
+ \tag{5}
+$$
+这里 $B(y\Lambda)=F(zy\gamma_r\Gamma)$，$\gamma_r$ 是该类的有界有理代表。共同格保证定义良好，$B$ 的 Lipschitz 范数为亚幂。可允许 $P$ 子区间长比 $X$ 小一个亚幂因子。
+
+将 $B$ 在投影 $\pi$ 的各纤维上取不变概率平均，得到环面函数 $B_{\rm ab}$，写 $B=B_{\rm ab}\circ\pi+B_0$。两部分的 Lipschitz 范数均为亚幂。为看这一点，连接两个相近环面点的最短位移可提升为 $H$ 中距离单位元至多为该位移乘亚幂的元素，由有理基的坐标界即知。左乘它将一个纤维的不变概率带到另一个，且右不变度量给出逐点距离上界。于是 $B_0$ 在每条换位子纤维上的积分均为零。
+
+## 4　非交换部分对任意一次扭转都有幂次节省
+
+对 $s=0,t$ 分别考虑 $B_0(h(n+s)\Lambda)e(\xi(n+s))$。若其一在 (5) 的某个 $P$ 上有上述大和，对多项式
+$$
+                 n\longmapsto (h(n+s),\xi(n+s))
+                 \quad\text{于}\quad H\times\mathbb R
+$$
+再次使用有理分解。这一步不要求两次所得周期相同，因它只用于排除一个大和。新子群 $H&#x27;$ 向 $H$ 的投影必须满射，详见有理分解的投影论证。简言之，若投影是有理真子群，便存在非零亚幂水平角色在投影上消失。另两因子的水平坐标分别是逐步光滑和亚幂周期有理项，故这给 $h(n+s)$ 的亚幂水平障碍，作 $n\mapsto n-s$ 仍给 $h(n)$ 的障碍，因为 $|s|\le X$。满射蕴含 $H&#x27;$ 包含 $[H,H]\times\{0\}$。
+
+再像第 3 节一样按新右因子的周期分开，冻结新光滑部分。所有挑出的测试在新子群商上的 Haar 平均都是零。事实上，该子群包含换位子方向，且左侧的光滑常量只会共轭这个正规子群。对乘积测试 $B_0(y)e(u)$ 按换位子轨道先取平均，指数不变，第一因子在每个纤维上的平均都为零。右侧有理平移及更换有限覆盖格不改变投影纤维的不变概率。由此仍有大和的一段一类正好满足素数逆命题 的全部条件。于是新中间因子有亚幂水平障碍，与分解矛盾。若新子群为零维，零均值测试恒为零，同样矛盾。
+
+## 5　环面部分的相位必须被同一公差消掉
+
+因此 (5) 的大和只能来自 $B_{\rm ab}$。对该函数作多维 Fejér 平均，取亚幂截断，即可以任意给定的正亚幂倒数作一致误差。确实，每坐标的 Fejér 核在圆周上的一阶绝对矩 $O(\ln(2R)/R)$，$R$ 是截断阶数，选取 $R$ 远大于 Lipschitz 界、所需误差倒数与 $\ln X$ 的乘积的平方即可。项数和系数绝对和皆为亚幂。代入 (5) 后存在一项 $k$，使
+$$
+           X^{-1}\left|\sum_{n\in P}v(n)
+                      (e(p(n))-e(p(n+t)))\right|\ge X^{-o(1)},
+           \qquad p(n)= k\cdot\pi h(n)+\xi n .
+ \tag{6}
+$$
+至少一个单项有大和。对圆周上均值零的函数 $e(u)$ 及轨道 $p(n)$ 或 $p(n+t)$ 应用素数逆命题，得到一个非零亚幂整数乘子使全部非恒定系数模一至多 $X^{-i+o(1)}$。若是后一项，代入 $n-t$ 回到 $p(n)$，二项式展开逐项给出同样上界。于是 (4) 成立。
+
+由第 2 节，每个 $r_i$ 的分母都整除 $Q$，故 $Q\mid t$ 使 $\sum_{i\ge1} r_i((n+t)^i-n^i)$ 为整数。其余误差至多
+$$
+   \sum_{i=1}^d X^{-i+o(1)} O_d(X^{i-1}t)
+                 \le X^{\ell-1+o(1)}.
+$$
+即使乘 $O_W(\ln X)$ 也与 (6) 矛盾。这完成 (1) 的证明。
+
+共同分母选择只用亚幂向量和有限维秩。若直接允许固定正幂多个不相关的阶梯跳点，本证明的反设不能再保证抽出的和有 $X^{1-o(1)}$ 那么大。后续将先对轨道日期作对角选择以满足这一要求。
+
+## 真素数上每个固定阶的带标记转移
+
+## 1　陈述与量词
+
+写 $W=\prod_{p\le w}p$，$1\le a\le W$ 且 $(a,W)=1$，$\lambda(n)=\ln n\,\mathbf1_{n\ {\rm prime}}$，
+$$
+               \lambda_{a,W}(m)=\frac{\varphi(W)}W\lambda(Wm+a).
+$$
+$T_\pm$ 为快捷 $3x\pm1$。$\gamma=1-\frac12\lg 3$，$\lg=\log_2$。取 《实比例与任意高度》 的同源固定多行，斜率在正紧区间，截距为亚幂整数。正负号允许混用。目标高度任意，目标表与分划大小均为 $N^{o(1)}$。每行观测完整首达名单及其实际绝对双钟，还可同时记录从任何满足
+$$
+                  \liminf_{N\to\infty}\frac{\gamma t_i}{\lg N}\ge1
+ \tag{1}
+$$
+的日期起的全部状态和累计奇重。$\mathcal F_N(n)$ 为这些数据及起点分划名的任意模不超过一的测试。轨道数据及测试可依赖于 $N$，定义于全部正整数，非正行起点按空记录。分划可限制在本次取样区间。用固定包络描述表大小、截距、分划和日期的统一性。
+
+**转移定理。** 令 $M=\lfloor N/W\rfloor$。固定一个有界复杂度的多项式幂零序列族，允许任给固定次数、固定有限多个带固定 Mal’cev 度量和有理过滤的连通单连通幂零李群商及固定 Lipschitz 界，原序列模至多一。则
+$$
+ \lim_{w\to\infty}\limsup_{N\to\infty}
+  \sup_{a,\mathcal F_N,\Psi}\left|\frac1M\sum_{m\le M}
+   (\lambda_{a,W}(m)-1)\mathcal F_N(Wm+a)\Psi(m)\right|=0 .
+ \tag{2}
+$$
+对每个固定 $s\ge2$ 还可将该差对所有测试 $\Psi$ 的相关改成
+$$
+ \lim_{w\to\infty}\limsup_{N\to\infty}
+       \sup_{a,\mathcal F_N}
+ \left\|(\lambda_{a,W}-1)\mathcal F_N(W\,\cdot+a)\right\|_{U^s[M]}=0 .
+ \tag{3}
+$$
+(3) 使用相对逆定理。各步不需要 RH 或 GRH。收敛是定性的。
+
+**居中推论。** 若舍掉分划、晚期状态和绝对钟，只读 《比例轨道的精确钟差》 的 $Y$，即真实原始日首达名单、相对首达双钟的准确整数差、再附一只基准首达双钟的固定余类，则对任意 $|H_N|\le1$ 及
+$$
+ D_N=\mathbb E_{\text{整数 }1\le n\le N}\;
+       \mathbb E_{\text{独立均匀基准余类}} H_N(Y(n))
+$$
+有
+$$
+ \left\|\lambda_{a,W}(m)\big(H_N(Y(Wm+a))-D_N\big)\right\|_{U^s[M]}=o(1)
+ \tag{4}
+$$
+按 (3) 的二重极限一致成立，也可沿充分慢的 $w=w(N)\to\infty$ 一致成立。这里内均值保持名单及差值，空记录无基准。对单目标且取命中并落在指定两钟余类的指示函数时，$D_N$ 就是整数访问人数除以 $N$ 和两个模数的乘积。(4) 给出原 此前的高阶标记条件 的 (G76)，不要求原文的更短区间充分条件 (G77)。对于不作上述删减的完整记录，结论是比较两种权的差 (2)、(3)。一般没有理由把整数记录直接换成常数。
+
+## 2　轨道方面需要的两条估计
+
+先固定 $w$，在 $D=(X,2X]$ 上处理 $m$，其中 $X\asymp M$，比例先固定。设
+$$
+ f(m)=\mathbf1_D(m)\mathcal F_N(Wm+a),\qquad
+ A_R f(m)=\frac1R\sum_{j=0}^{R-1}f(m+j).
+$$
+以下记 $X^{-1}\ell^1$ 为绝对值之和除以 $X$。对每个固定 $0&lt;\delta&lt;1/16$ 令 $R=\lfloor X^{2\delta}\rfloor$，有
+$$
+ X^{-1}\sum_{m\in D}(\lambda_{a,W}(m)+1)|f(m)-A_R f(m)|
+                         \ll_W\delta^{1/4}+o(1).
+ \tag{5}
+$$
+此外存在
+$$
+ P(m)=\sum_j c_j b_j(m)e(\xi_jm),\qquad
+ \sum_j|c_j|\le X^{o(1)},\quad |b_j|\le1,\quad
+ \#\{\text{各单个 } b_j\text{ 的断点}\}\le X^{o(1)}
+ \tag{6}
+$$
+使 $f-P$ 在 $(X,3X]$ 上的 $X^{-1}\ell^1$ 趋零。约定阶梯在 $D$ 外为零，端点一并计数。
+
+下面核实这两点。先在整数轴 $(WX,2WX]$ 读同一份数据，再沿进程抽出 $Wm+a$，边界至多错两个 $m$，或把这些端点作为单点分划。对固定 $W$，无权和素权的非负误差从全轴拉回时仅损失依赖 $W$ 的常数。平移取 $Wj$，无权时每个这样的平移仍由同步估计控制。在素数上要稍加说明，《实比例与任意高度》 第 3 节 的第一次平均可以照常取全部连续 $0\le u&lt;U=\lceil\ln^3 X\rceil$，但它与按步长 $W$ 的平均相差的端点界不能直接套用。以下给出完整修正。
+
+在全轴上把第一次平均也改为平移 $Wu$，$0\le u&lt;U$。每个极短平移仍为多对数长，先前的统一上筛与两个取整候选仍适用。把素数平移 $Wu$ 的混合质量的二次和按差展开，非零差 $Wd$ 对上的上界含
+$\prod_{p\mid 2Wd}(1+2/p)$。对固定 $W$，在 $1\le d&lt;U$ 上的平均仍为 $O_W(1)$。故二次和 $O_W(1/X)$。两个平均用同一步长 $W$，短平均再作用于长平均的无穷范数误差至多 $2U/R$。这样得到 (5)。若只读首达表，固定在 $\gamma t_*/\lg(WX)$ 约为 $1/2$ 的日期即可删去过早者。若同时读晚期，(1) 保证这些记录也能恢复。将重建误差送入平均内部时，可对每个坏者按逐点素权 $O_W(\ln X)$ 估计，因 《实比例与任意高度》 第 2 节 的坏者有固定幂次节省。这些常数与下面 (6) 采用的精度无关。
+
+为证 (6)，对每个固定整数 $k\ge4$ 在 实比例记录转移 第 2、4 节取 $\alpha=1-1/k,\eta=1/(2k)$ 以及任意固定 $0&lt;\eta&#x27;&lt;\eta$。表、分划、日期均满足该参数的要求。两节所用的只是整数轴的轨道估计。令展开指数不超过 $1/k$，无权误差小于 $1/(kW)$，包括过早访问的误差。此时每个阶梯跳数至多 $(WX)^{1/k}$。拉回固定进程后断点不增，相位仍为实一次相位，绝对误差至多 $O(1/k)$。令 $k\to\infty$ 足够慢便得 (6)，不要求原估计对趋近 1 的参数有任何给定速度。
+
+## 3　同一低频乘积在权内的平移
+
+写 $\mathcal E(m)=\lambda_{a,W}(m)-1$。令 $L=\lfloor X^{2/3}\rfloor$。我们将证明，给定一列 $X,\Psi,f$，可以在子列上选同一个 $Q=X^{o(1)}$，使得 $U=A_R f$ 满足
+$$
+ \sup_{\substack{0\le t\le L\\ Q\mid t}}\frac1X
+ \left|\sum_{m\in D}\mathcal E(m)
+      \left(\Psi(m)U(m)-\Psi(m+t)U(m+t)\right)\right|=o(1).
+ \tag{7}
+$$
+这里 $w,\delta$ 固定。
+
+先把两个 $U$ 换成 $A_RP$。由 《实比例与任意高度》 的短区间上筛，任意长 $R$ 的区间上 $\lambda_{a,W}+1$ 总和为 $O_{W,\delta}(R)$，对 $m$ 作平移仍然成立。换序后代价为 $O_{W,\delta}(1)$ 乘以 (6) 的 $X^{-1}\ell^1$ 误差。因为 $t+R&lt;X$，只用 $(X,3X]$ 上的展开。
+
+对 (6) 每一项，在两个平均内将阶梯值均固定为 $b_j(m)$，跨过任一断点的费用合计至多 $X^{-1+o(1)}(R+L)\ln X=o(1)$，其中已乘入系数绝对和。将 $\xi_j$ 取在 $[-1/2,1/2]$，此时都出现乘子
+$$
+                  \rho_R(\xi_j)=R^{-1}\sum_{u=0}^{R-1}e(\xi_j u).
+$$
+当 $|\xi_j|&gt;X^{-\delta}$ 时，$|\rho_R(\xi_j)|\ll X^{-\delta}$，可全部删去，费用 $o(1)$。低频部分正是共同平移引理 式 (1) 的形式。取其中 $\ell=2/3$，先选子列和公差，再将同一幂次节省用于所有余下频率和阶梯区间。乘亚幂断点数和系数绝对和后仍为 $o(1)$。由此得到 (7)。此步骤无需将幂零序列本身展开成一次相位。
+
+## 4　把两个平移错开
+
+对 $0\le j&lt;L$，令 $t_j=Q\lfloor j/Q\rfloor$。有 $|U(m+t_j)-U(m+j)|\le2Q/R$，而 $\Psi$ 只在 $m+t_j$ 读取。平均 (7)，换元 $y=m+j$，并补齐端点，得到
+$$
+ \begin{split}
+  X^{-1}\sum_{m\in D}\mathcal E(m)\Psi(m)U(m)
+   = X^{-1}\sum_{y\in D} U(y)\,\frac1L
+      \sum_{j=0}^{L-1}\mathcal E(y-j)\Psi(y-(j\bmod Q))+o(1).
+ \end{split}
+ \tag{8}
+$$
+端点费用 $O_W(L\ln X/X)$，错开的费用 $O_W(Q\ln X/R)$。对每个 $y$，内层以 $m=y-j$ 为自变量时，测试正好是原序列在 $[y-Q+1,y]$ 上的片段按模 $Q$ 周期延拓。没有把素权限制到长度 $L/Q$ 的某个单独进程。
+
+由周期延拓引理及其长窗推论 和 $|U|\le1$，右侧绝对值的上极限至多为 $b(w)$，其中 $b(w)\to0$，与 $\delta$ 无关。平移起点由 $y-L$ 到 $y$ 的差异舍掉两端 $O(L)$ 个窗即可。结合 (5)，每个固定 $w,\delta$ 下原式的上极限不超过 $C_W\delta^{1/4}+b(w)$。严格而言，先取实现上极限的一列测试和参数，再按 (7) 抽子列，因此子列及 $Q$ 的依赖不影响这个上界。先令 $\delta\downarrow0$，再令 $w\to\infty$ 即得单段的 (2)。顶部固定层数的二进段依次处理，尾段由固定模数素数定理在 $N\to\infty$ 后控制，再任意缩小尾段。覆盖全前缀的 (2) 得证。
+
+## 5　相对逆定理及居中
+
+可直接用 Tao–Teräväinen，JEMS 2025 定理 8.3，第 49 页。对每个固定 $s\ge2$，有
+$$
+   \lim_{w\to\infty}\limsup_{N\to\infty}\ \max_a
+    \|\lambda_{a,W}-1\|_{U^{2s}[M]}=0 .
+ \tag{9}
+$$
+详见相对计数核对。也可直接展开 $2s$ 维立方体，先固定 $W$，每个顶点子集的乘积均值由同文定理 1.6 的凸域计数给出。不同顶点形式 $m+\omega\cdot h$ 两两线性无关。$p\mid W$ 的局部因子恰由 $\varphi(W)/W$ 消去，$p&gt;w$ 的局部因子为 $1+O_s(p^{-2})$，因任一单式零点比例为 $1/p$，任意两式同时为零的比例为 $1/p^2$。所以每项为 $1+o_{w\to\infty}(1)+o_{N\to\infty;w}(1)$。在固定 $W$ 时从 $\Lambda$ 改为 $\lambda$ 只损失 $O_{s,W}(M^{-1/2}(\ln M)^{O_s(1)})$。交错和给出 (9)。
+
+将 (3) 中的函数除以二，受 $\nu=(\lambda_{a,W}+1)/2$ 支配。若其 $U^s$ 范数以固定幅度 $\rho&gt;0$ 失败，可预先降低 $\rho$ 到 $1/2$ 以下。定理 8.3 所需的 $\|\nu-1\|_{U^{2s}}$ 阈值、输出序列的复杂度上界及相关正下界均只由 $s,\rho$ 决定。需要时先在固定的更高阶上作证，再用区间补零和循环群范数单调性。固定有理 Mal’cev 复杂度只需固定有限个模型，结构常数、维数和过滤数据的有理高度均有界。在每个足够大的坏 $w$ 上，由 (9) 取得所需小量，再令 $N$ 充分大，使 (2) 就这个固定族的上确界不超过该 $w$ 的内上极限加 $1/w$，且仍有范数下界。逆定理给出的相关正下界与 (2) 矛盾。这样不必将迭代极限直接误用到任意同时增长的 $(w,N)$ 上。定理 8.3 只用于由相关提升到范数，(2) 本身已在上节完成。
+
+令 $b_N(n)=H_N(Y(n))-D_N$。由 《素数全频》 第 4 节 的有限角色展开，每个分项在固定平移下稳定，二倍、三倍伸缩分别只乘指定单位根，并在任意固定比例区间宏观居中。由《前驱时钟的固定阶均匀性》 引理 3 及普通标签核对，每个固定 $W,a$ 有 $\|b_N(W\,\cdot+a)\|_{U^s[M]}=o(1)$。现在
+$$
+ \lambda_{a,W}(m)b_N(Wm+a)
+  =(\lambda_{a,W}(m)-1)b_N(Wm+a)+b_N(Wm+a).
+$$
+第一项按 (3) 应用于 $b_N/2$，第二项是普通整数估计。对任意有限多固定阶、行数和模数可取一个充分慢的 $w$ 同时奏效。用对角选择也可对所有事先列出的可数个固定要求做到这一点。于是 (4) 成立。
+
+**界限。** 对单个素数上的整份记录，本节可保留相当多的数据。把不同素数的居中统计合起来时，主项仍按真实整数联合名单和差值定义。不能将同一素数生出的几条轨道先取边际再相乘。这里没有证明 (G77)，没有得到素数上的幂次误差，也没有得到每个个体都落在某个给定目标。
+
+## 逐位指定整列真素数的轨道
+
+## 1　两种主项
+
+设 $\psi_i(\boldsymbol x)=a_i\cdot\boldsymbol x+c_{i,N}$ 为固定有限个整数仿射式，固定非零线性向量两两不成比例，常数项为 $O(N)$。凸体 $\mathcal K_N\subset[-CN,CN]^d$ 上，各式在 $[1,N]$ 中。记 $S$ 为需取素数的位置集。写
+$$
+ \lambda(n)=(\ln n)\mathbf1_{n\ {\rm prime}},\quad
+ \mathfrak S_N=\prod_p
+  \mathbb E_{\boldsymbol x\bmod p}
+       \prod_{i\in S}\frac p{p-1}\,\mathbf1_{p\nmid\psi_i(\boldsymbol x)}.
+$$
+每个位置 $i$ 从 $\psi_i$ 产生一组轨道，测试 $F_i$ 模不超过一。可依 《高阶转移》 取亚幂目标表及临界日读数，或依 《提前读数》 取 $N^{2/3-\eta}$ 以内的表和 $(1/3+\eta)(\lg N)/\gamma$ 以后的读数。测试可在同一位置看整组。
+
+**完整记录的乘积比较。** 对每一组允许的参数一致地有
+$$
+ \sum_{\boldsymbol x\in\mathcal K_N\cap\mathbb Z^d}
+       \prod_{i\in S}\lambda(\psi_i)\prod_i F_i(\psi_i)
+ =
+ \mathfrak S_N
+ \sum_{\boldsymbol x\in\mathcal K_N\cap\mathbb Z^d}\prod_i F_i(\psi_i)
+ +o(N^d).
+ \tag{1}
+$$
+右侧保留真实的**整数联合统计**。还有一个有用的推广。若一张跨位置联合表可写作
+$\mathbb E_\omega c_\omega\prod_i F_{i,\omega}$，$\mathbb E|c_\omega|\le C_0$ 固定，则同样成立。特别地，任意两列读数经过任意各自的确定性编码后相等的检验，可给每种编码值分配独立公平符号，两列符号乘积的均值就是该检验。固定多个这类等式的交、补集及固定次布尔组合也允许。测试可以随 $N$ 和中心变化。
+
+**居中标记的乘积主项。** 若各 $F_i$ 只看 此前的实比例相对双钟 的名单、准确相对双钟差和基准钟固定余类，令 $D_{i,N}$ 为该位置的普通整数名单与差值、独立均匀基准余类的平均，则
+$$
+ \sum_{\boldsymbol x\in\mathcal K_N\cap\mathbb Z^d}
+       \prod_{i\in S}\lambda(\psi_i)\prod_i F_i(\psi_i)
+ =
+ \mathfrak S_N\operatorname{vol}(\mathcal K_N)\prod_i D_{i,N}
+       +o(N^d).
+ \tag{2}
+$$
+原 此前的多位置标记计数 的 (G69) 因此无需对带标记素数位置再加“两组”条件。各个位置的目标和钟余类可以分别指定。式 (2) 同样适用于上面的有界平均，此时把 (2) 中的 $\prod_iD_{i,N}$ 换为对各位置独立抽取相应参考记录后该表的均值。不能把同一位置内部的几行当成独立样本。
+
+**证明。** 用相对计数 §§3–6 的 $\boldsymbol x=W\boldsymbol y+\boldsymbol r$ 分解。先固定 $w$，再令 $N$ 增大。按同一慢增选择即可使所需有限个阶和全部余类的误差一起趋零。每个允许的 $\boldsymbol r$ 上，依次把 $\lambda_{a,W}F_i$ 换成 $F_i$，凡要消去的位置用 (固定阶高阶转移.3) 或 《提前读数》 式 (2) 控制该差，每一其余位置单独取一组方向。相对 Cauchy–Schwarz 用 $k=\max(2,t-1)$ 阶即可，$t$ 是位置总数。每个剩余函数都受相应的 $1+\lambda_{a,W}$ 或常数支配。固定 $w$ 下，任一固定长度平移引起的 $F_i$ 的无权绝对差和为 $o(N)$，由同步和过早首达估计即得。对逐位置的差，拉回原变量每个值至多 $O(N^{d-1})$ 个原像。移动凸体一个固定向量的格点边界成本为 $O_W(N^{d-1}+1)$。因此各模 $W$ 参数类的无权联合和，分别为全体无权联合和的 $W^{-d}$ 加 $o_W(N^d)$。固定 $w$ 后才求此差，故可把该条件纳入慢增选择。允许的类数比例与提出的 $(W/\varphi(W))^{|S|}$ 合并正是 $\mathfrak S_N$ 在 $p\le w$ 的截积，其余因子为 $1+O(p^{-2})$，误差一致。这证明 (1)。
+
+对 (2) 可直接把 (固定阶高阶转移.4) 或 《提前读数》 式 (3) 放入相对计数的 (G) 第二行，第一行用普通整数证明。亦可在 (1) 的整数和上逐项用普通整数居中与广义 von Neumann 估计。两种办法都另用了已建立的无标记多元线性素数计数定理，准确来源和勘误见相对计数核对。均值推广由一致误差积分。取 $F_i=1$ 得无标记计数，当局部积和凸体归一体积有正下界时可除去总量。去掉对数权只需舍去任一需取素数的值 $&lt;N/\ln^{2t+4}N$ 的格点，在原归一化下费用 $o(1)$，余下位置的对数均与 $\ln N$ 渐近相等。
+
+## 2　指定所有位置，公差内的素数也可指定
+
+固定 $k\ge2$，令 $A=\prod_{p\le k}p$，素数 $q$ 为公差中的因子。要求
+$$
+                 q,\quad x,\ x+Aq,\ldots,x+(k-1)Aq
+$$
+全为真素数且最后一项不超过 $N$。对每个位置 $i$ 各给一个固定正三进单位 $u_i$ 及到达该点的原始步数和奇步数的两个固定余类，模数分别为 $r_i,h_i$。写 $P_u$ 为可实际到达 $u$ 的普通正号起点集，含第零日。满足每处全部要求的有序 $(x,q)$ 个数渐近于
+$$
+ \boxed{\frac{N^2}{2(k-1)A(\ln N)^{k+1}}
+    \prod_{p\le k}(1-1/p)^{1-k}
+    \prod_{p&gt;k}\frac{1-k/p}{(1-1/p)^k}
+    \prod_{i=0}^{k}\frac{d(P_{u_i})}{r_i h_i}.}
+ \tag{3}
+$$
+这里有限素数积的变量均为素数，所有因子严格正。无须猜测给定固定公差下的素数元组分布。此处线性方向为 $(0,1),(1,jA)$。$p\le k$ 只须 $q,x$ 非零，$p&gt;k$ 时固定非零 $q$ 后 $x$ 避开 $k$ 个不同余类。体积的主项为 $N^2/(2(k-1)A)$。访问密度的存在与正性见 W 的两份整数证明。由 (2) 即得 (3)，删掉相等的两处只损失 $O_k(N)$ 个格点。
+
+这加强了 《全列同标与高阶缺口》 的 (G73)、(G80) 中实际轨道的应用。固定行数，多行共用一个公差 $Aq$ 时，把首项改成各自变量即可，方向仍两两不平行。$A$ 已预定，不依赖目标的密度。一般正下密度集合没有这些高阶输入，本结论不改变 此前的高阶标记条件、此前的共公差命题 对一般集合的论断。
+
+更具体地，若只在列上施加 (2) 所容许的各自标记，记
+$$
+ T(q)=\sum_{1\le x\le N-(k-1)Aq}
+     \prod_{j=0}^{k-1}\lambda(x+jAq)
+      \left(\prod_{j=0}^{k-1}F_j(x+jAq)-\prod_{j=0}^{k-1}D_{j,N}\right).
+$$
+则 $\sum_{q\ {\rm prime}}(\ln q)|T(q)|^2=o(N^3)$。展开两排 $x,x&#x27;$，所有线性方向仍互不平行，应用 (2) 后四项主项正好消掉。故除 $o(N/\ln N)$ 枚素数外有 $T(q)=o(N)$。这是与相应公差上的实际无标记加权数比较的绝对误差。每一 $N$ 的整组测试须在对 $q$ 求和之前选定。例外公差集可依赖这些测试，不能先固定一个共同例外集再逐个公差任选测试。
+
+## 3　任一可行中心同时看四处
+
+取任意 $N\equiv1,5\bmod6$，$X=\lfloor N/4\rfloor$，$1\le x,z\le X$。令
+$$
+             (n_1,n_2,n_3,n_4)=(x,z,N-x-z,x+2z).
+$$
+四个方向均非零且互不平行。按 《同一首遇与多枚附加素数》 第 6 节 或直接排除模 $p$ 的零线，有
+$$
+ \mathfrak S(N)=4\prod_{p\ge3}
+              \frac{p^2 B_p}{(p-1)^4},
+ \qquad B_p=
+ \begin{cases}
+   (p-1)(p-3),&amp;p\mid N,\\
+   (p-2)^2+1,&amp;p\nmid N .
+ \end{cases}
+$$
+模 2 时只有 $x,z$ 都奇，模奇素数先让它们均非零，再删 $x=-2z$ 和 $x+z=N$。两线在单位方格相交恰当 $p\nmid N$。故 $\mathfrak S(N)\asymp1$ 对所有这些中心一致。
+
+若 $\mathcal A$ 是 §1 的有界乘积平均表，可同时读取**四个**位置的整份记录，且
+$$
+  \frac{(\ln X)^4}{X^2}
+    \sum_{\substack{x,z\le X\\ n_1,n_2,n_3,n_4\text{ 皆素}}}
+                          \mathcal A
+     =\mathfrak S(N)\frac1{X^2}\sum_{x,z\le X}\mathcal A+o(1).
+ \tag{4}
+$$
+若表只看居中标记，右侧的 $X^{-2}\sum\mathcal A$ 可换成四份相互独立的参考记录的期望，仍须乘 $\mathfrak S(N)$。特别可在四个位置分别指定固定三进单位目标和任意固定两钟余类，主项严格正。误差对每个允许的中心一致。等值检验可同时要求多对编码相同，给出的是绝对误差。
+
+对照 《四素数四列后史的短窗例外集》、《固定和四素数的初字与晚窗》、《单频短窗和高阶均匀的四列反例模型》。这里消除了固定中心四份乘积检验的素数假设，允许第四份也读全部保留下来的未来。起读日期要满足本节引用的门槛，任意跨列联合表没有自动得到有界乘积表示，稀有事件也不能从加性 $o(1)$ 推出相对等价。原先的早期读数、增长模数、强误差和短窗例外集结论另有用途。原 此前的高阶反例模型 的稀疏模型没有本稿所用的带轨道标记高阶转移。
+
+## 4　真正的独立归宿，以及绝对首达钟的联合极限
+
+现在每个位置只启动一条正号普通轨道。写 $z$ 为正向全轨道的最小点，$\tau$ 和 $k_0$ 为第一次达到它的快捷日和此前奇输入数。令
+$$
+        n_0=\lg N/\gamma,\qquad
+        \mathcal Z_N=\left(z,\ (\tau-n_0)/\sqrt{n_0},\
+                (k_0-n_0/2)/\sqrt{n_0},\ (\tau,k_0)\bmod m\right).
+$$
+固定整数 $m\ge1$。在 §1 的系统中，若 $\operatorname{vol}(\mathcal K_N)\mathfrak S_N\gg N^d$，按所给位置为真素数的格点等权取样。则各个位置的 $\mathcal Z_N$ **联合弱收敛到相互独立的副本**，每份极限为
+$$
+  \pi\otimes{\cal L}\left(\frac{\lg3}{2\gamma}Z,\frac{Z}{2\gamma}\right)
+          \otimes U_{m^2},\qquad Z\sim{\cal N}(0,1).
+ \tag{5}
+$$
+$\pi$ 是 W 的全局最小点分布。在每个位置内两只连续钟用同一个 $Z$，彼此相关。普通日可改用 $\tau+k_0$。舍去两个连续坐标后，联合收敛可加强为总变差。于是整条从最低点开始的未来、最终汇合类、是否逃逸、所入的圈及固定余类组成的联合分布都可用总变差。无需假设不同轨道实际上不相遇。
+
+**证明。** 先固定每个位置的最小点 $z=u$。这一事件可由对表 $[1,u]$ 的全部命中情况判定。其首次到 $u$ 的普通钟、奇钟变成快捷钟、奇钟只须一次可逆整数变换，因为最低点必奇且普通奇步插入的偶点不可能是最小值。固定一个余类角色及两个归一化实坐标的特征函数（两个固定实频率），与该事件相乘。在普通整数上，按 《素数全频》 第 4 节 的同步和伸缩证明，每个固定平移近乎不变，二倍和三倍伸缩乘上模为一的常数，允许随 $N$ 改变。除去到固定小点的早遇者就能用同样的共同增量。这里相位含除以 $\sqrt{n_0}$ 的连续部分，故 (2) 的固定余类句话不能直接套用。
+
+对任意固定比例窗，未归一的首达钟特征函数减去 (5) 在 $z=u$ 的对应积分后宏观均值为零极限。这由 W 整数极限先在 $[1,cN]$ 上应用并将归一参数换回 $N$ 得到，因中心只改 $O_c(1)$，标准差的比值趋一。若余类角色非平凡，极限积分为零。若平凡，则两个伸缩乘子趋一，减去固定常数仍满足近似伸缩关系。由 《普通标签》 引理 3 的核对 有所有固定阶的普通 $U^s$ 居中小量。先用 (1) 换掉素权，然后在整数乘积上用这些小量逐项居中，就得到各固定最小点、各角色、各实频率的特征函数乘积极限。只需 (1) 的亚幂表版本，因每个固定 $u$ 的表大小固定。
+
+将其余位置取常数测试，得每个最小点边际的逐点收敛。$\sum_u\pi(u)=1$，可先截断所有最小点至某个固定高度，再用并集界放开。有限群 Fourier 反演和特征函数连续性定理给 (5)。对可数的离散坐标，先作同一截断，有限表逐项收敛即为总变差。这一论证没有对完整的未归一化绝对日作独立性声明。
+
+## 5　回到圈和逃逸问题
+
+把 (3) 的全素数进程按符合无标记条件的有序 $(x,q)$ 等权抽样，考察列中 $k$ 个位置的轨道。$d_C$ 是各个正圈的盆地自然密度，$d_{\rm esc}$ 是逃逸概率。由 (5) 的离散推论，
+
+* $k$ 列都逃逸的概率趋于 $d_{\rm esc}^k$。
+* $k$ 列都最终周期、且彼此不相遇的概率趋于
+$$
+               k!\sum_{C_1&lt;\cdots&lt;C_k} d_{C_1}\cdots d_{C_k}.
+ \tag{6}
+$$
+  这里按各圈最小点排列，允许两行在不同日期相遇。最终周期的两轨相遇当且仅当所入的圈相同。
+* 各个非空正圈的盆地质量均严格正。故正圈有限 $F_3$ 等价于存在固定 $k\ge2$ 使 (6) 等于零。若有无穷多个正圈，则对每个固定 $k$，充分大的每个尺度下都有正比例的上述素数进程各列进入不同的圈。固定中心的四枚真素数同样可分别指定任意四个存在的归宿，即使存在逃逸类也包括在内。
+
+这给出了把特定反例类型放在多枚相互有线性关联的真素数上进行检验的方式。没有证明任何异常质量消失，也没有提供判断给定轨道逃逸的算法。</p>
+<h2>Limitations</h2><p class="plain">普通数学复核覆盖周期延拓、素数逆命题、修订有理分解与共同平移、相对逆定理接口、普通标签、相对计数及逐位指定的两种主项和归宿。纤维均值零的测试必须 Lipschitz（修订已纳入正文）。复核未重证外部定理，未作形式化或外部同行评审。整数主项保留真实名单与双钟差，不把同一源的多行视为独立。每个非空汇合类正质量，不保证每个完整记录或最低值正质量。提前至三分之一的更强规模另由短窗转移证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Gowers uniformity · joint distributions · prime orbit records · short intervals</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://annals.math.princeton.edu/2014/179-3/p08" class="">https://annals.math.princeton.edu/2014/179-3/p08 ↗</a><a href="https://arxiv.org/abs/0709.3562v6" class="">https://arxiv.org/abs/0709.3562v6 ↗</a><a href="https://arxiv.org/abs/0807.1736v4" class="">https://arxiv.org/abs/0807.1736v4 ↗</a><a href="https://arxiv.org/abs/1009.3998v5" class="">https://arxiv.org/abs/1009.3998v5 ↗</a><a href="https://arxiv.org/abs/1311.6170v3" class="">https://arxiv.org/abs/1311.6170v3 ↗</a><a href="https://arxiv.org/abs/2107.02158v4" class="">https://arxiv.org/abs/2107.02158v4 ↗</a><a href="https://arxiv.org/abs/2405.20552v2" class="">https://arxiv.org/abs/2405.20552v2 ↗</a><a href="https://arxiv.org/abs/2411.05770v2" class="">https://arxiv.org/abs/2411.05770v2 ↗</a><a href="https://arxiv.org/abs/math/0606088v2" class="">https://arxiv.org/abs/math/0606088v2 ↗</a><a href="https://content.ems.press/assets/public/full-texts/serials/jems/27/4/13625437/online/10.4171-jems-1404.pdf" class="">https://content.ems.press/assets/public/full-texts/serials/jems/27/4/13625437/online/10.4171-jems-1404.pdf ↗</a><a href="https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/critical-parity-clock-cycle-mass/record.json" class="">https://github.com/Esythium/math/blob/38d88c3080ec99be01318f3875d07b7e991afdab/docs/research/collatz/critical-parity-clock-cycle-mass/record.json ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15400_prime_orbit_records/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15400_prime_orbit_records/_proof.md ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15405_balanced_merging_times_in_general_bases/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15405_balanced_merging_times_in_general_bases/_proof.md ↗</a><a href="https://terrytao.wordpress.com/wp-content/uploads/2024/04/erratum-4.pdf" class="">https://terrytao.wordpress.com/wp-content/uploads/2024/04/erratum-4.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>49cd694c5e27c9f5a2d76ddc326c2466d9946b70482d8d875a77c01a3604e8a9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四枚以上真素数的指定加法和与共同 Collatz 首达双钟 · Esythium</title>
+<meta name="description" content="Current 正号下固定 d≥4、时钟类型、各个非三倍数正整数目标和两列任意固定整数偏差。每个充分大的 N≡d (mod 2) 都有一对距理论中心 O(1) 的共同双钟，至少 c N^(d−1)/((log₂ N)^(d/2)(ln N)^d) 组有序互异真素数解，和为 N，且每列首次命中日及奇规则数按给定偏差对齐。将窗口放到 O(…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/prime-representations-four-prescribed-clock-cells/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · theorem</div>
+<h1>四枚以上真素数的指定加法和与共同 Collatz 首达双钟</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">正号下固定 d≥4、时钟类型、各个非三倍数正整数目标和两列任意固定整数偏差。每个充分大的 N≡d (mod 2) 都有一对距理论中心 O(1) 的共同双钟，至少 c N^(d−1)/((log₂ N)^(d/2)(ln N)^d) 组有序互异真素数解，和为 N，且每列首次命中日及奇规则数按给定偏差对齐。将窗口放到 O(√log N)，可取至少 c√log N 个互斥的格。在逐点剩余日期受限的实际命中表内，全部中央格还满足末篇 (9) 的双侧渐近式。</p>
+<h2>Assumptions</h2><p class="plain">采用单格全频篇的整数前件、重抽与奇模比较、G23 多维中频、MRTST 短窗和 Green–Tao 包络筛限制估计。末者仅用于消除平滑得到受限表双侧主项。常数非有效，无须 RH 或 GRH。</p>
+<h2>Basis and argument</h2><p class="plain">本组按 M 系列的篇内编号排列。A02 表示 L15405 的同步论证，A03 表示 L15400 的余类重抽与取整构造。W 为整数时钟推导，G23 为素数短窗同频及多维计数。编号用于交叉索引，未把其他记录的未决假设当作输入。文内按推导次序保留较弱结论，末篇说明本项达到的范围。
+
+第 05 篇
+# 加法方程的长平均
+
+
+
+这里给出加法方程的直接圆周积分证明。结论在 G23 两组法的适用范围内。直接证明把每个变量放在自己的整数区间，不需要对短盒边界作 Fourier 展开。文中 $\log=\ln$，$e(u)=\exp(2\pi i u)$。
+
+## 1　四元能量和固定中心的统一形式
+
+固定 $d\ge3$，$\sigma_i\in\{-1,1\}$，取整数 $N$。在
+\[
+                \sum_{i=1}^d\sigma_i x_i=N
+\]
+上以 $x=(x_1,\ldots,x_{d-1})$ 为自由变量，写
+\[
+ L_i(x)=x_i\quad(i&lt;d),\qquad
+ L_d(x)=\sigma_d\left(N-\sum_{i&lt;d}\sigma_i x_i\right),\qquad
+ P(x)=\prod_{i=1}^d\lambda(L_i(x)),\qquad
+ \lambda(n)=\log n\,\mathbf1_{n\ {\rm prime}} .
+\]
+非正整数处令权为零。取 $0&lt;c&lt;C$、$1/3&lt;h&lt;1$ 固定，$H=\lfloor X^h\rfloor$，定义
+\[
+ \Omega=\{x\in\mathbb Z^{d-1}:cX\le L_i(x)\le CX\ (1\le i\le d)\},
+ \qquad
+ A_H^\varepsilon f(x)=H^{1-d}
+    \sum_{0\le r_1,\ldots,r_{d-1}&lt;H}
+        f(x_1+\varepsilon_1 r_1,\ldots,x_{d-1}+\varepsilon_{d-1}r_{d-1})
+\]
+其中每个 $\varepsilon_i=\pm1$。各移量独立，最后一个加数由方程确定。局部积取
+\[
+ \begin{aligned}
+ \mathfrak S_d(N)&amp;=\prod_p \beta_p(N),\\ 
+ \beta_p(N)&amp;=(1-1/p)^{-d}
+        \Pr_{x\bmod p}(\forall i,\ p\nmid L_i(x))
+    =1+\frac{(-1)^d c_p(N)}{(p-1)^d},\\ 
+ c_p(N)&amp;=\begin{cases}p-1,&amp;p\mid N,\\ -1,&amp;p\nmid N.\end{cases}
+ \end{aligned}
+ \tag{1}
+\]
+概率对 $d-1$ 个自由余类等权。事实上用模 $p$ 的加法角色计数所有非零余类解，零频贡献 $(p-1)^d/p$，非零频的每个变量贡献 $-1$，合计再加 $(-1)^d c_p(N)/p$。除以 $p^{d-1}$ 再乘归一因子给出 (1)。奇素数处 $\beta_p=1+O((p-1)^{1-d})$，且 $\beta_p\ge1-(p-1)^{1-d}&gt;0$。故部分积一致有界，$N\equiv d\bmod2$ 时 $\mathfrak S_d(N)\asymp_d1$，否则 2 处因子为零。
+
+**长平均引理。** 对任意固定 $A&gt;0$ 有
+\[
+ \boxed{\displaystyle
+ X^{1-d}\sum_{x\in\Omega}
+   \max_{\varepsilon\in\{-1,1\}^{d-1}}
+   \big|A_H^\varepsilon(P-\mathfrak S_d(N))(x)\big|
+       \ll_{A,c,C,d,h}(\log X)^{-A}.}
+ \tag{2}
+\]
+一致于 $N$ 及符号。非空时必有 $|N|\le dCX$。可取任意子集，或在外层乘任意模至多一的权，分母不变。以下按非有效估计使用，无 RH 或 GRH 前件。
+
+取 $d=4,\ \sigma=(1,1,-1,-1),\ N=0$，则 $L_4=x_1+x_2-x_3$，$P=\lambda(x_1)\lambda(x_2)\lambda(x_3)\lambda(x_1+x_2-x_3)$，且
+\[
+                  \mathfrak S_4(0)=\prod_p\left(1+\frac1{(p-1)^3}\right).
+\]
+此时 (2) 正是三维盒上 $X^{-3}$ 归一的四元能量估计。若全部 $\sigma_i=1$，即得到每个总和 $N$ 的加数版本，尤其可取 $X=N$，$d\ge4$。
+
+## 2　短窗的统一 Fourier 估计
+
+使用 Matomäki、Radziwiłł、Shao、Tao、Teräväinen 的 *Higher uniformity of arithmetic functions in short intervals II. Almost all intervals*，2411.05770v2，第 2 页式 (1.1) [来源 3]、第 3–4 页式 (1.4) 和定理 1.1(ii) [来源 3]。为区分论文的尺度和本稿的 $X$，对二进尺度 $U$ 记
+\[
+ R_U=\exp((\log U)^{1/10}),\qquad Z_U=\prod_{p&lt;R_U}(1-1/p)^{-1},
+ \qquad
+ \Lambda^\sharp_U(n)=Z_U\,\mathbf1_{p\nmid n\ \forall p&lt;R_U}.
+ \tag{3}
+\]
+令 $\Lambda$ 为含素数幂的 von Mangoldt 函数。取
+$0&lt;\eta&lt;\min(h-1/3,1-h)$，$K=A+d+4$。对每个固定的 $U^{1/3+\eta}\le M\le U^{1-\eta}$，除 $[U,2U]$ 内测度 $O_{K,\eta}(U(\log U)^{-K})$ 的左端点以外，
+\[
+ \sup_{\alpha\in\mathbb R/\mathbb Z}\ 
+ \sup_{I\subseteq (y,y+M]\ \mathrm{区间}}
+   \left|\sum_{n\in I\cap\mathbb Z}
+      (\Lambda(n)-\Lambda^\sharp_U(n))e(\alpha n)\right|
+              \le M(\log U)^{-K}.
+ \tag{4}
+\]
+在原定理取固定的一阶圆周 $\mathbb R/\mathbb Z$，$F(z)=e(z)$，$g(n)=\alpha n$，固定 $\delta$ 足够小使流形复杂度与 $F$ 的 Lipschitz 范数均在 $1/\delta$ 内。原定理对多项式轨道取上确界，星号又对窗内等差进程取上确界，因而同时包括所有实频率及任意连续子段。无需对频率另取网格或并例外集。
+
+**常数。** 此处只用定理声明，隐常数依 $K$ 按非有效处理。具体依赖可从 II，第 35 页，§3.4 [来源 3] 调用前篇的主弧定理 3.1 回溯，见 *Higher uniformity I*，第 38 页 [来源 7] 的长区间归约及第 40 页式 (3.11) 后和注 3.7 [来源 7] 对 (3.3) 所用的 Siegel–Walfisz 定理。这里不从任意对数幂的误差推断可计算的起效门槛。
+
+对每个 $x\in\Omega$ 置
+\[
+ y_i=L_i(x)-dH-1,\qquad M=2dH+1,\qquad
+ U_i=2^{\lfloor\log_2 y_i\rfloor}.
+\]
+则 $U_i\asymp X$，可取的二进尺度数有固定上界。$M$ 同时满足每个尺度所需的长度条件。窗口 $(y_i,y_i+M]$ 覆盖所有允许移量在第 $i$ 个位置的值，最后位置的总变化至多 $(d-1)(H-1)$。所有窗口都在 $[cX/2,2CX]$ 内。每一整数左端点 $y\in[U,2U)$ 对应 $[y,y+1)$ 上完全相同的整数窗口，故失败的整数左端点数至多为该尺度的测度上界。对固定位置和固定 $y_i$，自由变量至多有 $O(X^{d-2})$ 种，因为 $L_i$ 有一个系数为 $\pm1$。对各位置和各尺度求和，至多
+\[
+                         O_K(X^{d-1}(\log X)^{-K})
+ \tag{5}
+\]
+个 $x$ 有任一失败。其余称为好点。
+
+在上述任一窗口内，高次素数幂数目 $\ll (1+H/\sqrt X)\log X$。对每个 $2\le j\ll\log X$，正实 $j$ 次根函数在窗口上导数 $\ll X^{-1/2}$，所以 $j$ 次幂至多 $O(1+H/\sqrt X)$ 个。每个数的权至多 $O(\log X)$，故删去高次幂的费用是 $o_K(H(\log X)^{-K})$，对任何子段和实频率一致。于是好点的任一列、任一上述子段均有
+\[
+   \sup_\alpha\left|\sum_{n\in I\cap\mathbb Z}
+            (\lambda(n)-\Lambda^\sharp_{U_i}(n))e(\alpha n)\right|
+                        \ll_K H(\log X)^{-K}.
+ \tag{6}
+\]
+
+还需简单上界 $Z_U\ll\log X$ 及 $\sum_{p&lt;R_U}1/p\ll 1+\log\log X$。令 $s=1+1/\log R_U$。由 $1/p\le\exp(1)p^{-s}$、Euler 积和积分比较，
+\[
+ \log Z_U=\sum_{p&lt;R_U}1/p+O(1)
+       \le \exp(1)\log\zeta(s)+O(1)
+       \le \exp(1)\log(1+\log R_U)+O(1).
+\]
+将 (3) 的 $R_U$ 代入，$\exp(1)/10&lt;1$，两项上界都成立。
+
+## 3　逐次替换与圆周积分
+
+固定好点 $x$ 和移位方向 $\varepsilon$。在前 $d-1$ 个位置取整数区间
+\[
+ I_i=\{x_i+\varepsilon_i r:0\le r&lt;H,\ r\in\mathbb Z\}
+       \quad(i&lt;d),\qquad
+ I_d=[L_d(x)-dH,L_d(x)+dH]\cap\mathbb Z .
+\]
+前面的整数各取一个后，方程确定的最后整数必在 $I_d$ 内。反之，每组满足方程的区间内取值对应唯一的移量。因此对任意一元函数 $g_i$，写
+\[
+ G_i(\alpha)=\sum_{n\in I_i}g_i(n)e(\sigma_i n\alpha),
+\]
+由整数正交性恰有
+\[
+ A_H^\varepsilon\!\left(\prod_i g_i(L_i)\right)(x)
+ =H^{1-d}\int_0^1 e(-N\alpha)\prod_i G_i(\alpha)\,d\alpha.
+ \tag{7}
+\]
+给最后位置较宽的区间没有引入额外重数，且 (7) 在实圆周上直接给原等式。
+
+依次把第 $i$ 列 $\lambda$ 换为 $\Lambda^\sharp_{U_i}$。本次差项在该列取 $g_i=\lambda-\Lambda^\sharp_{U_i}$，所以 $\|G_i\|_\infty\ll_K H(\log X)^{-K}$。其他每列仍为 $\lambda$ 或该列自己的 $\Lambda^\sharp_{U_j}$，点态模至多 $O(\log X)$，故
+\[
+       \|G_j\|_\infty\ll H\log X,\qquad
+       \|G_j\|_2^2=\sum_{n\in I_j}|g_j(n)|^2\ll H(\log X)^2 .
+\]
+$d\ge3$ 保证在 $j\ne i$ 中可任选两列用 Cauchy–Schwarz，另外 $d-3$ 列用无穷范数。(7) 的本次差因此至多
+\[
+ \ll_K H^{1-d}\cdot H(\log X)^{-K}\cdot
+       H(\log X)^2\cdot(H\log X)^{d-3}
+       =O_K((\log X)^{d-1-K}).
+ \tag{8}
+\]
+对四元方程，恰好是两列平方均值和一列无穷范数。目标列换到依赖变量时也使用同一计算。
+
+## 4　不同筛限的短容斥
+
+现在固定任意 $x\in\Omega$ 及移位方向，无需好点条件。令 $R_i=R_{U_i}$、$R_-=\min_i R_i$、$R_+=\max_i R_i$、$Z=\prod_i Z_{U_i}$。取 $r$ 为自由移量盒内的均匀格点，写 $x&#x27;=x+\varepsilon r$，乘法逐坐标进行。对素数 $p&lt;R_+$ 令
+\[
+ J_p=\{i:p&lt;R_i\},\qquad
+ E_p=\{\exists i\in J_p: \ p\mid L_i(x&#x27;)\},\qquad
+ \theta_p=\Pr_{r\bmod p}(E_p).
+\]
+模 $p$ 下 $r\mapsto x&#x27;$ 为双射，故 $\theta_p$ 与自由变量的平移或正负方向无关，$\theta_p\le d/p$。模型乘积的盒均值是 $Z$ 乘所有 $E_p$ 都不发生的盒概率。
+
+令 $m=\lfloor(\log X)^{1/2}\rfloor$。对至多 $m+1$ 个筛内素数组成的集合 $J$，置 $q_J=\prod_{p\in J}p$。单个自由坐标的模 $q_J$ 分布与均匀分布的总变差至多 $q_J/H$，由每类人数与 $H/q_J$ 相差至多 1 得出。坐标独立，再用中国剩余定理，
+\[
+ \left|\Pr_{\rm 盒}\left(\bigcap_{p\in J} E_p\right)
+                       -\prod_{p\in J}\theta_p\right|
+                         \le (d-1)q_J/H .
+\]
+这些 $q_J$ 至多
+$D=R_+^{m+1}=\exp(O((\log X)^{3/5}))=X^{o(1)}$，且各集合给不同正整数，故截至 $m$ 或 $m+1$ 阶的容斥各自换成独立模型时总误差 $\ll D^2/H=X^{-h+o(1)}$。这里只对截断后的模数计数，不要求所有小素数之积小于盒长。
+
+由相邻两阶 Bonferroni 界，盒概率与独立模型概率之差至多为上述误差加独立模型两阶之差。后一项令 $\mu=\sum_{p&lt;R_+}\theta_p\ll_d1+\log\log X$，可估为
+\[
+ \sum_{|J|=m+1}\prod_{p\in J}\theta_p
+ \le\frac{\mu^{m+1}}{(m+1)!}
+ \le\left(\frac{\exp(1)\mu}{m+1}\right)^{m+1}
+ \ll_K(\log X)^{-K}.
+\]
+乘 $Z\ll(\log X)^d$ 后得到
+\[
+ A_H^\varepsilon\!\left(\prod_i\Lambda^\sharp_{U_i}(L_i)\right)(x)
+ =\prod_{p&lt;R_+}(1-1/p)^{-|J_p|}(1-\theta_p)
+              +O_K((\log X)^{d-K}).
+ \tag{9}
+\]
+
+对于 $p&lt;R_-$，右边因子就是 $\beta_p(N)$。若 $R_-\le p&lt;R_+$，则 $J_p$ 严格小于全体，所列坐标在模 $p$ 下独立均匀。确实方程中任一系数为单位，给任意 $d-1$ 个位置赋值后，剩下一处有唯一解。因此严格子集的局部因子恰为 1。于是 (9) 的主项精确地是 $\prod_{p&lt;R_-}\beta_p(N)$。由 (1) 与部分积一致有界，它和 $\mathfrak S_d(N)$ 相差
+\[
+          O_d\!\left(\sum_{p\ge R_-}(p-1)^{1-d}\right)
+                    \ll_d R_-^{2-d}\ll_K(\log X)^{-K}.
+\]
+没有除以任何可能为零的局部因子。这也解释了各列来自不同二进尺度的筛限为何不改变最终主项。
+
+## 5　结算与用法
+
+(8)、(9) 在所有好点上对每个移位方向同时成立。坏点由 (5) 计数，逐点用 $O((\log X)^d)$。总计 (2) 左边 $\ll_K(\log X)^{d-K}$，足够。由外层绝对值，若 $|F(x)|\le(\log X)^B$ 且 $B$ 固定，先把 (2) 的目标指数提高 $B$ 即可估计
+\[
+             X^{1-d}\sum_{x\in\Omega} F(x)
+                      A_H^\varepsilon(P-\mathfrak S_d(N))(x).
+\]
+这适合在换序后把轨道测试放在平均外。若轨道测试仍依赖平均内的每个移量，则本引理本身不允许将它直接提出。须有独立的换序或平移论证。边界 $L_i$ 很小的部分也应单独处理。结论不提供单个指定盒的素数渐近，亦未从长平均单独推出 M18 的稀格主项。
+
+第 06 篇
+# M　平移窗口的筛比较与取整伸缩
+
+
+
+记 $\lambda(n)=\mathbf1_{n\ {\rm prime}}\ln n$，非素数上取零。$e(t)=\exp(2\pi i t)$，$\lg=\log_2$。零延拓的有限支撑序列使用
+$$
+ \widehat b_X(u)=\frac1X\sum_{n\in\mathbb Z} b(n)e(nu/X),
+ \qquad \mathcal T_X=[-X/2,X/2].
+$$
+积分用 Lebesgue 测度。固定 $0&lt;c&lt;C$，$0&lt;\delta&lt;1$，$H=\lfloor X^\delta\rfloor$。以下各隐常数可依赖固定参数。
+
+## 1　四个短平均
+
+令 $b_i\ge0$ 为任意支撑于 $[cX,CX]$ 的有限序列，不要求有统一峰值。设
+$$
+ g_i(x)=A_H b_i(x)=\frac1H\sum_{0\le h&lt;H}b_i(x+h).
+$$
+则
+$$
+ \boxed{\quad
+ X^{-3}\sum_{x_1+x_2=x_3+x_4}\prod_{i=1}^4\lambda(x_i)g_i(x_i)
+ \ll_\delta
+ \int_{\mathcal T_X}\prod_{i=1}^4|\widehat b_{i,X}(u)|\,du .
+ \quad} \tag{1}
+$$
+左侧可加任何只缩小非负和的限制。四个 $b_i$ 不需相同。
+
+**证明。** 展开全部平移，令 $y_i=x_i+h_i$，$D(y)=y_1+y_2-y_3-y_4$。固定 $y$ 后，只有 $|D(y)|\le2(H-1)$ 才有贡献。每个 $x_1,x_2,x_3$ 都在各自的 $[y_i-H+1,y_i]$ 上，$x_4=x_1+x_2-x_3$ 唯一确定，所有 $h_i=y_i-x_i$ 也就确定。去掉对 $x_4$ 的窗口限制，仅保留其素数权。此时四条整数线性方向为
+$$
+ (1,0,0),\quad(0,1,0),\quad(0,0,1),\quad(1,1,-1).
+$$
+两两不平行，立方体边长 $H\ge X^{\delta/2}$，各形式在 $O_C(X)$ 以内。由 G23 多维上筛 (1) 取 $\rho=\delta/2$，此盒的素权乘积和 $\ll \delta^{-4}H^3$，对所有 $y$ 一致。故 (1) 左侧至多
+$$
+ \ll_\delta H^{-1}
+ \sum_{|d&#x27;|\le2(H-1)} X^{-3}
+        \sum_{D(y)=d&#x27;}\prod_i b_i(y_i).
+$$
+每个 $d&#x27;$ 的内层（含 $X^{-3}$）恰等于
+$$
+ \int_{\mathcal T_X} \widehat b_{1,X}(u)\widehat b_{2,X}(u)
+   \overline{\widehat b_{3,X}(u)\widehat b_{4,X}(u)}
+   e(-d&#x27;u/X)\,du .
+$$
+这里完整周期积分对整数等式给 $X$ 倍指示，抵消四个 $X^{-1}$ 中的一个。取绝对值后右侧不依赖 $d&#x27;$，而 $d&#x27;$ 仅 $4H-3$ 个。即得 (1)。
+
+**两个直接用途。** 若 $|B_i(x)|\le\lambda(x)g_i(x)$，则任何满足 $x_1+x_2=x_3+x_4$ 的四重和都可先按绝对值支配。对同一 $b$、$|B|\le\lambda A_Hb$，展开整周期四次矩即得
+$$
+          \|\widehat B_X\|_{L^4(\mathcal T_X)}
+                  \ll_\delta \|\widehat b_X\|_{L^4(\mathcal T_X)} . \tag{2}
+$$
+混合版本右侧可按 Hölder 继以 $\prod_i\|\widehat b_{i,X}\|_4$。若所有中心 $x_i$ 同时另限于给定子区间或给定进程，先在左侧去掉限制即可。不能直接对 $b_i$ 自身作任意截断而断言右侧不增。
+
+## 2　合成节点上的普通频谱
+
+令 $L=1+\lg X$，取固定 $\tau&gt;0$，$0&lt;a\le1$ 且 $Y=aX\ge X^\tau$。设 $f=f_\xi$ 为双钟整数前件中受限表的一格，允许日期或双钟标签随 $X$ 变化。以下只用该稿 (6)、(10) 中受限表的结论。更一般地，对任何一族非负表，若每个固定紧支撑 Lipschitz 权 $w$ 都有
+$$
+ \begin{split}
+ &amp;\sum_{1\le m\le Z} f(m)\ll Z/\sqrt{1+\lg Z}\quad(Z\ge1),\\ 
+ &amp;\int_{\mathcal T_Y}\left|
+  \frac{\sqrt{1+\lg Y}}Y
+   \sum_m f(m)w(m/Y)e(mu/Y)\right|^pdu\ll_{p,w}1
+                    \qquad(p&gt;3),
+ \end{split} \tag{3}
+$$
+则下述证明同时适用。这里 $f$ 在非正整数上取零。受限表的第二行由所引稿 (10) 取 $q=2$ 和足够小的 $\epsilon$ 得到，中心 $|u|\le2$ 则用第一行。
+
+对任意整数区间 $I\subset[cX,CX]$，任意 $|\beta|\le C_1Y$，设
+$$
+ b(x)=\sqrt L\,\mathbf1_I(x) f(\lfloor ax+\beta\rfloor).
+$$
+有
+$$
+ \boxed{\quad \|\widehat b_X\|_{L^p(\mathcal T_X)}\ll_{p,\tau,C_1}1
+           \qquad (3&lt;p\le\infty).\quad} \tag{4}
+$$
+尤其 $\beta=0$ 时不要求 $a$ 是有理数，也不要求 $a$ 距 $1$ 有空隙。乘任意单一实频相位仅使频谱平移，结论不变。若给 $b$ 乘一个离散总变差范数至多 $D$ 的权，按区间指示作分部求和，范数上界至多再乘 $D$。
+
+### 2.1　归一化与剪裁
+
+在单位圆 $\mathbb T=\mathbb R/\mathbb Z$ 上记 $\mathcal F_c(\theta)=\sum_n c(n)e(n\theta)$。对任意 $1\le p&lt;\infty$，
+$$
+ \|\widehat c_X\|_{L^p(\mathcal T_X)}
+       = X^{1/p-1}\|\mathcal F_c\|_{L^p(\mathbb T)} . \tag{5}
+$$
+取固定的紧支撑非负 Lipschitz 函数 $w$，在 $[0,C+C_1+1]$ 等于一。记 $F(m)=\sqrt L f(m)w(m/Y)$。因 $1+\lg Y\gg_\tau L$，由 (3) 得
+$$
+ \|F\|_{\ell^1}\ll Y,\qquad
+ \|\mathcal F_F\|_p\ll_p Y^{1-1/p}. \tag{6}
+$$
+对不加截取的序列 $b_*(x)=F(\lfloor ax+\beta\rfloor)$，每个 $m$ 至多有 $1+1/a$ 个原像，所以 $\|b_*\|_{\ell^1}\ll X$，已给 (4) 的无穷范数。下面只须证 $3&lt;p\le4$，更高阶由四阶和无穷范数得到。由 §3 的区间投影引理，$b=b_*\mathbf1_I$ 在这个范围只需给 $\|\mathcal F_{b_*}\|_p$ 乘有界常数。若仅求非负上界用于 (1)，也可预先给合成节点取覆盖权，在左侧放宽支撑限制。
+
+### 2.2　两种极端尺度的短证
+
+当 $a=1$，取整仅产生固定整数平移，(6) 已够。若另有 $a\le X^{-\tau&#x27;}$，$\tau&#x27;&gt;0$ 固定，且 $0\le f\le1$ 如钟格指示，可用连续阶梯
+$$
+ B(t)=F(\lfloor at+\beta\rfloor).
+$$
+以 $B_*(t)=\sum_n b_*(n)\mathbf1_{[n,n+1)}(t)$ 表示采样后的阶梯。两个阶梯只可能在跨越 $at+\beta\in\mathbb Z$ 的单位段不同，相关段至多 $O(Y+1)$ 个，模差 $O(\sqrt L)$。对 $\mathscr F B(\theta)=\int_{\mathbb R}B(t)e(t\theta)\,dt$，由 Plancherel 和积分绝对值界，
+$$
+ X^{-1/2}\|\mathscr F(B_*-B)\|_2\ll\sqrt{a L},\qquad
+ X^{-1}\|\mathscr F(B_*-B)\|_\infty\ll a\sqrt L .
+$$
+二者均趋零，故 (5) 的相应 $p$ 阶误差也趋零。令 $B_0=1/a$，$K(t)=\int_0^1 e(st)\,ds$，则
+$$
+ \mathscr F B_* = K(\theta)\mathcal F_{b_*}(\theta),\qquad
+ \mathscr F B =
+ B_0 e(-B_0\beta\theta) K(B_0\theta)\mathcal F_F(B_0\theta).
+$$
+在 $|\theta|\le1/2$ 有 $|K(\theta)|\ge 2/\pi$，而 $|K(t)|\ll(1+|t|)^{-1}$。按 $B_0\theta$ 的单位区间分块并用 (6)，得 $\|\mathscr F B\|_{L^p[-1/2,1/2]}^p\ll_p B_0^{p-1}Y^{p-1}=X^{p-1}$。这已足以处理斜率等于一或至多一个固定负幂的应用。
+
+### 2.3　全部斜率的离散证明
+
+仍取 $B_0=1/a\ge1$，记
+$$
+ d_m=\lceil B_0(m-\beta)\rceil,\qquad
+ \rho_m=d_m-B_0(m-\beta)=\{-B_0(m-\beta)\}\in[0,1).
+$$
+恰好整点时 $\rho_m=0$。取整纤维为 $d_m\le x&lt;d_{m+1}$，允许空纤维。对 $0&lt;|\theta|\le1/2$，用几何和，先拆出 $\rho_m=0$ 的连续端点部分，再合并每个端点的两项贡献，得到
+$$
+ \begin{split}
+ e(B_0\beta\theta)\mathcal F_{b_*}(\theta)
+  ={}&amp; \frac{1-e(B_0\theta)}{1-e(\theta)}
+                  \mathcal F_F(B_0\theta)\\ 
+   &amp;+\sum_{j=1}^\infty\frac{(2\pi i\theta)^j}{j!(1-e(\theta))}
+                  \mathcal F_{E_j}(B_0\theta),\\ 
+ E_j(m)={}&amp;(F(m)-F(m-1))\rho_m^j .
+ \end{split} \tag{7}
+$$
+具体地，先写成 $\sum_m F(m)(e(d_m\theta)-e(d_{m+1}\theta))/(1-e(\theta))$，将每个 $e(\rho_m\theta)$ 拆成 $1$ 和其余 Taylor 级数即可。外面相位的模为一。
+
+对第一项，前置商的模至多 $O(\min(B_0,|\theta|^{-1}))$。在 $B_0\theta\in[k-1/2,k+1/2]$ 上可界为 $O(B_0/(1+|k|))$。各块换元并用周期性，得其 $L^p[-1/2,1/2]$ 范数至多
+$$
+ \ll_p B_0^{1-1/p}\|\mathcal F_F\|_p .
+$$
+对余项，$\rho_m^j=\int_0^1 jv^{j-1}\mathbf1_{\rho_m\ge v}\,dv$ 为模一弧指示的凸平均。由 §3 的引理，
+$$
+ \|\mathcal F_{E_j}\|_p
+ \ll_p\|(1-e(\theta))\mathcal F_F(\theta)\|_p
+ \le 2C_p\|\mathcal F_F\|_p
+$$
+对 $j,B_0,\beta$ 一致。又 $\|\mathcal F_{E_j}(B_0\cdot)\|_{L^p[-1/2,1/2]}\le 2^{1/p}\|\mathcal F_{E_j}\|_p$，因为长 $B_0\ge1$ 的区间能用 $\lceil B_0\rceil$ 个完整周期覆盖。每个 Taylor 系数模 $\ll\pi^j/j!$，在 $\theta=0$ 的表观奇点已被正次幂抵消。因此整项余差范数 $\ll_p\|\mathcal F_F\|_p$。合并 (6)、(7) 得
+$$
+ \|\mathcal F_{b_*}\|_p\ll_p
+ B_0^{1-1/p}Y^{1-1/p}=X^{1-1/p}.
+$$
+最后作区间截取并用 (5)，证得 (4)。此证对中间尺度也没有对数损失。
+
+## 3　所需投影引理的初等证明
+
+设 $P(\theta)=\sum_m c_m e(m\theta)$ 为有限三角多项式，$2\le p\le4$。下列两种方式保留系数，其余置零，所得变换在 $L^p(\mathbb T)$ 上的算子范数均 $\le C_p$，对区间及实参数一致。
+
+* 保留某一整数区间内的 $m$。
+* 固定任意实数 $\gamma,\omega$ 和圆上的任一弧 $J$，保留 $\{\gamma m+\omega\}\in J$ 的 $m$。端点如何取舍可任选，但相同的余数须一起取舍。
+
+二阶直接由 Parseval。先证四阶。对整数半直线把 $P=P_++P_-$ 切开，$P_+$ 与 $P_-$ 的频率位于切点两侧。则 $P_+^2$ 和 $P_-^2$ 的频率支撑不交，因此
+$$
+ \|P_+\|_4^2=\|P_+^2\|_2\le
+ \|P_+^2-P_-^2\|_2=\|2P P_+-P^2\|_2
+       \le 2\|P\|_4\|P_+\|_4+\|P\|_4^2 .
+$$
+所以 $\|P_+\|_4\le(1+\sqrt2)\|P\|_4$。两半直线之差即可保留整数区间。
+
+对第二类投影，先在余数圆上取固定有限个单位分割函数 $\chi_j$，各支撑于长度严格小于 $1/2$ 的弧。可取中心为 $j/8$、$0\le j&lt;8$ 的三角帐篷 $(1-8\|t-j/8\|_{\mathbb R/\mathbb Z})_+$。这些函数之和为一，其 Fourier 系数绝对可和，由分段线性且连续可得系数 $O((1+|k|)^{-2})$。把 $c_m$ 乘上 $\chi_j(\gamma m+\omega)$ 的算子是平移 $P(\theta+k\gamma)$ 的绝对可和组合，所以各项范数 $\ll\|P\|_4$。
+
+现在每一项的余数都在某个长 $&lt;1/2$ 的实区间中取提升。按其中一个阈值把这些余数分成上下两段。如果上段的两个整数频率之和能等于下段的两个整数频率之和，则对应两对提升的和模一相等，因为两边都加了 $2\omega$。这两个提升和的差严格介于 $0$ 与 $1$ 之间，矛盾。故两部分平方的频率仍不交，上一段的四阶论证原样适用。一个圆弧与这一提升区间的交至多是两个区间，取有限次阈值差并合并单位分割即可。此处也覆盖有理 $\gamma$、整点和紧靠端点的情形，没有要求余数趋于均匀。
+
+最后说明中间阶。对上述任一投影 $T$，由三角多项式的稠密性，其二阶、四阶延拓在 $L^4$ 上一致。对 $2&lt;p&lt;4$，在物理变量上将 $P$ 按 $|P|\le u$ 及其补分开，分别用四阶与二阶估计，再用 Chebyshev 得
+$$
+ |\{\theta:|TP(\theta)|&gt;2u\}|
+ \ll u^{-4}\int_{|P|\le u}|P|^4
+     +u^{-2}\int_{|P|&gt;u}|P|^2 .
+$$
+乘 $u^{p-1}$ 并在 $u&gt;0$ 积分。换序后第一项给 $\|P\|_p^p/(4-p)$，第二项给 $\|P\|_p^p/(p-2)$，左边为常数倍的 $\|TP\|_p^p$。这证明了所需投影界。
+
+## 4　使用边界
+
+在 (1) 右侧以四个满足 (4) 的合成节点作输入，四次 Hölder 给统一常数。乘非负平滑截断、固定有限次分段或作有界系数绝对和的线性组合时可保留相应的范数控制，须实际支付分段数或系数绝对和。四阶估计 (2) 还可用于被正权控制的复杂测试。这里 (4) 的 $p&gt;3$ 是**无素权**结论。由 (2) 只能直接得到**带素权**四次矩界，尚需其他论证才能把它降低到 $3&lt;p&lt;4$，或者证明四次矩在频率尾部一致趋零。
+
+第 07 篇
+# M20　平滑单格的四次矩没有额外的频率质量
+
+
+
+## 1　要证的等式
+
+在 $X$ 尺度，$L=\lg X$。令 $B_i=\sqrt L\,\mathbf1_I f_i$，$1\le i\le4$，$I=(cX,CX]$。$f_i$ 来自 02 的固定受限表，格指标可以各自变化。固定任意小 $0&lt;\delta&lt;1/8$，取 $H=\lfloor X^\delta\rfloor$，
+$$
+ g_i(x)=H^{-1}\sum_{a=0}^{H-1} B_i(x+a),\qquad
+ M_i(x)=\lambda(x)g_i(x).
+$$
+令 $x_4=x_1+x_2-x_3$，对 $x=(x_1,x_2,x_3)\in\mathbb Z^3$ 写
+$$
+ \mathcal C(b_1,b_2,b_3,b_4)=X^{-3}\sum_x\prod_i b_i(x_i),\qquad
+ S_4=\prod_p(1+(p-1)^{-3}).
+$$
+则有
+$$
+ \boxed{\ \mathcal C(M_1,M_2,M_3,M_4)
+                  = S_4\mathcal C(g_1,g_2,g_3,g_4)+o(1).\ }         \tag{1}
+$$
+$\delta$ 固定后取 $X\to\infty$，不要求余项有给定速度。四个 $B_i$ 可以相同。取四个相同时，等式左边是 $\int_{-X/2}^{X/2}|\widehat M(u)|^4\,du$，其中 $\widehat M=X^{-1}\sum_x M(x)e(ux/X)$。只用局部筛会多出一个 $\delta^{-4}$ 费用，故**等式**比某个依赖 $\delta$ 的四次矩上界强。
+
+## 2　保留长平均，先只换中间项
+
+置 $P(x)=\prod_i\lambda(x_i)$，$\mathcal E=P-S_4$，$F(x)=\prod_i g_i(x_i)$。取固定
+$$
+ 1/3&lt;l&lt;h&lt;\chi&lt;1,\qquad D=\lfloor X^l\rfloor,\quad U=\lfloor X^h\rfloor .
+$$
+对三个自由变量令 $\mathcal A_D$ 为向前 $[0,D)^3$ 整数平移平均。写 $\langle E,F\rangle=X^{-3}\sum E(x)F(x)$。有
+$$
+ \langle\mathcal E,F\rangle
+    =\langle\mathcal E,\mathcal A_D F\rangle
+          +\langle\mathcal E,(1-\mathcal A_D)F\rangle .               \tag{2}
+$$
+第一项将平均反向移至 $\mathcal E$，用 05 (2) 的任意负对数幂。$F$ 受 $L^2$ 控制，其支撑使四个位置皆在固定正倍盒内，故该项为 $o(1)$。该方程局部积正是 $S_4$，因为每个素数模上，四个非零等权余数的带符号和取零的归一密度为 $1+(p-1)^{-3}$。
+
+第二项中，**按列，列内按段**用 03 的展开，先选任意小的固定系数指数 $\kappa&gt;0$，只作用于平滑前的 $B_i$。待证可将第二项中的四个 $B_i$ 逐一换成它们的展开 $P_i$，归一损失小于任给 $\epsilon&gt;0$。已换的各列和未换的其余列，都逐点由先前固定的有限节点正组合控制。后续精度只能依赖已固定的参数。以下核清误差。
+
+在一步替换中用 $E$ 代表变化量的绝对值，其他三列各取一个正上界节点 $V_j$。未平移部分直接用 06 (1)，常数部分同理（或直接展开平移），得
+$$
+ \ll_\delta\int_{-X/2}^{X/2}|\widehat E(u)|\prod_{j=1}^3|\widehat V_j(u)|\,du
+ \le C_\delta\|\widehat E\|_{16}\prod_j\|\widehat V_j\|_{16/5}.        \tag{3}
+$$
+有 $\mathcal A_D$ 的部分可先对每个固定平移用同一估计。自由变量平移 $v$ 使四列分别移 $v_1,v_2,v_3,v_1+v_2-v_3$，对应的四个输入序列各自平移，支撑仍在固定正倍盒中，Fourier 模不变。素数权仍在原 $x_i$ 上。故 (3) 一致，不需要对 $D^3$ 个平移求和付费。
+
+所有节点有 $16/5$ 阶一致界，见 06 (4)，其缩放系数为一或 $X^{-c_0+o(1)}$，节点实际尺度大于 $X^{(1-\chi)/2}$。由 03 (9) 可使当前第一因子任小。先付已固定的常数、节点数与 $C_\delta$，再为这一步选精度，接着进入下一步。段数预先已定。**不把以后才出现的节点数乘到前面已经扣完的误差上。** 因此替换的总费用可小于 $\epsilon$，如所断言。
+
+## 3　冻结阶梯与相位
+
+现在只看四列的指数展开，每列绝对系数和 $\le X^\kappa$，每项阶梯模 $\le1$、跳点数 $X^{1-\chi+o(1)}$。将三个自由坐标按边长 $U$ 的网格分盒（末端按整盒向外覆盖）。对于一组四项，将盒内四个位置的范围沿两次平移再扩大 $4D+2H$。任一扩大范围碰到该列跳点的盒均删去。每个跳点涉及 $O(X^2 U)$ 个格点，因为四方向均有一坐标系数为 $\pm1$。归一费用
+$$
+               O(X^{4\kappa+h-\chi+o(1)}).
+$$
+各项阶梯均延零且支撑在 $I$，故其余有贡献的整盒上四位置皆 $\asymp X$。每列阶梯冻结。写
+$$
+ m_K(\theta)=K^{-1}\sum_{j=0}^{K-1}e(\theta j),\qquad
+ \xi=(\theta_1+\theta_4,\theta_2+\theta_4,\theta_3-\theta_4).
+$$
+四个平滑和 $1-\mathcal A_D$ 共同给出乘子
+$$
+       \prod_{i=1}^4 m_H(\theta_i)
+           \left(1-\prod_{j=1}^3m_D(\xi_j)\right),
+$$
+其余为盒常数乘 $e(\xi\cdot x)$。若任一 $\|\theta_i\|&gt;X^{-\delta/2}$，则已得 $O(X^{-\delta/2})$。否则 $\max_j\|\xi_j\|\le 2X^{-\delta/2}$。若此最大值小于 $X^{-(h+l)/2}$，第二因子为 $O(X^{-(h-l)/2})$。
+
+剩余范围由 G23 多维中频 给某固定幂次节省，取其高端为 $X^{-\delta/3}$。四个方向的任意三个线性无关，故对任一目标，其余可分为二加一，满足两组条件。引理针对跨盒共用的 $\xi$，允许各盒分别取绝对值，恰合这里的阶梯。对常数 $S_4$ 直接沿最大频率坐标作几何和也有幂节省。故取 $4\kappa$ 严格小于所有所用的节省指数，付清全部系数后仍为 $o(1)$。固定 $\delta$ 令 $\epsilon$ 任小即得 (1)。
+
+## 4　四次矩全部由有理点附近给出
+
+以下只取 $I$ 覆盖一枚中央双钟格的整个支撑，故可用 02 (10) 的一致尾估计。写 $\mathbb T_X=\mathbb R/(X\mathbb Z)$，用未归一 Lebesgue 测度。令
+$$
+ \mathcal R_X(Q)=\bigcup_{\substack{1\le q\le Q\\ 0\le a&lt;q,\ (a,q)=1}}
+      \{aX/q+u\bmod X \mid |u|\le Q\}.
+$$
+则
+$$
+ \lim_{Q\to\infty}\limsup_{X\to\infty}
+         \int_{\mathbb T_X\setminus\mathcal R_X(Q)}
+                          |\widehat M(u)|^4\,du=0 .                    \tag{4}
+$$
+该式的内极限上界可对所有固定 $0&lt;\delta&lt;1/8$ 再取上确界，然后才让 $Q\to\infty$。没有在 $X\to\infty$ 之前对 $\delta$ 取上确界。
+
+确实 $\widehat g(u)=m_H(-u/X)\widehat B(u)$，由普通表四次矩紧性，整周期四次积分与普通 $B$ 的差为 $o(1)$。故 (1) 表明总量为
+$$
+     S_4\int_{\mathbb T_X}|\widehat B|^4+o(1).
+$$
+另一方面固定 $Q$ 时各弧最终互斥。由 04 (2)，弧内的总量为
+$$
+       \sum_{q\le Q}\frac{\mu^2(q)}{\varphi(q)^3}
+                      \int_{-Q}^Q|\widehat B(u)|^4\,du+o_Q(1).
+$$
+级数的和恰为 $S_4$，普通表积分有一致上界且尾部一致小。因此两者相减给 (4)，上界中只剩与 $\delta$ 无关的两项尾误差。这里必须控制第四次矩的**全部质量**。全频最大误差趋零再加某个四次矩上界本身并不推出 (4)。
+
+第 08 篇
+# M20　每个合格中心，四枚以上真素数可同时指定首达日和奇重
+
+
+
+## 1　定理
+
+固定正号 Collatz 映射。取快捷钟 $\sigma=0$ 或普通钟 $\sigma=1$。快捷钟对奇数一步作 $(3x+1)/2$，普通钟拆成两步。令
+$$
+ \alpha=\lg3,\quad \gamma=1-\alpha/2,\quad A=\alpha+\sigma,\quad L=\lg N .
+$$
+固定 $d\ge4$，逐位置给定正整数目标 $y_i$，$3\nmid y_i$，以及任意固定整数偏差 $a_i,b_i$。首达日 $\tau_i$ 从第零日计，$J_i$ 数到达前用过的奇规则数，普通钟末次若只作奇规则也计入。
+
+**无条件结论。** 每个充分大的 $N\equiv d\pmod2$ 都有整数 $r,k$，使
+$$
+ \left|r-\frac{1+\sigma/2}{\gamma}L\right|\le C,\qquad
+ \left|k-\frac{L}{2\gamma}\right|\le C ,
+$$
+并有至少
+$$
+                c\,\frac{N^{d-1}}{L^{d/2}(\ln N)^d}                 \tag{1}
+$$
+组有序、两两不同的真素数 $p_i\ge c&#x27;N$，同时满足
+$$
+ \sum_{i=1}^d p_i=N,\qquad
+     \tau_i(p_i)=r+a_i,\qquad J_i(p_i)=k+b_i.                         \tag{2}
+$$
+若把两个误差窗换成 $C\sqrt L$，保留 $|r-Ak-L|\le C$，则可取 $\gg\sqrt L$ 个不同的 $(r,k)$，每个都给出 (1)，解集互斥。上述常数只依赖预定数据，起算点按非有效处理。特别可取四个目标均为 1、全部偏差为零，得到**每个充分大偶数的四枚不同素数加数，从各自的起点到第一次到 1 所用的快捷步数和奇规则次数完全一致**。这个实例只使用实际命中者。
+
+使用的外部定理包括 MRTST 的短窗估计 [来源 3] 和其后文的逆命题，经 G23 及 04、05 输入。重抽使用 L15405(a) [来源 8] 的平衡同步界及 L15400 的数字构造，详见 A02、A03。用 W 的整数时钟和正性，独立于 C 的指数改进。去掉了原 M18 真素数部分经 M15 调用的 Dirichlet GRH。这里证明真素数**下界**，下面的双侧渐近首先是平滑表的结论。
+
+## 2　平滑表的主项
+
+采用 02 §§6–7 的受限首达表，固定充分大的 $B_0,\nu$，使每个目标的极限测度非零。该表只留在每个完整快捷步位置 $z$ 上剩余日数 $\le B_0+\nu\lg z$ 的实际命中者。以下对
+$$
+ k=L/(2\gamma)+O(\sqrt L),\quad
+ n=r-\sigma k,\quad D=r-Ak,\quad
+ v=N2^{-D}\in K,\quad z_0=(2k-n)/\sqrt n,
+$$
+一致，其中 $K$ 为任意预定的正半轴紧区间。取 $X=N$。记
+$$
+ B_i(x)=\sqrt L\,\mathbf1_{\{\text{第 }i\text{ 受限格 }(r+a_i,k+b_i)\}}(x),
+ \quad g_i=A_H B_i,\quad M_i=\lambda g_i,\quad H=\lfloor N^\delta\rfloor ,
+$$
+固定 $0&lt;\delta&lt;1/8$。所有支撑都在某个共同正倍盒内，这是 02 (1) 的确定性结论。记
+$$
+ \mathcal T_N(F_1,\ldots,F_d)=N^{1-d}\sum_{\sum_i x_i=N}\prod_i F_i(x_i).
+$$
+则
+$$
+ \mathcal T_N(M_1,\ldots,M_d)
+       =\mathfrak S_d(N)\,\mathcal T_N(B_1,\ldots,B_d)+o(1),\qquad
+ \mathfrak S_d(N)=
+    \prod_p\left(1+\frac{(-1)^d c_p(N)}{(p-1)^d}\right),                \tag{3}
+$$
+其中 $c_p(N)=p-1$ 当 $p\mid N$，否则 $-1$。
+
+证明用 $\mathbb T_N=\mathbb R/(N\mathbb Z)$ 的未归一积分，$\widehat F(u)=N^{-1}\sum F(x)e(ux/N)$。精确等式为
+$$
+ \mathcal T_N(F_1,\ldots,F_d)=
+               \int_{\mathbb T_N}\prod_i\widehat F_i(u)e(-u)\,du .
+$$
+由 07 (4)，四个因子可先限制在分母及偏差均 $\le Q$ 的有理弧并集 $\mathcal R_N(Q)$，其外用 Hölder 和四次矩尾。多余的 $d-4$ 个因子取一致上确界，由 01 (4) 连同平移给出。每个固定有理弧写 $u=aN/q+s$，用 04 (2) 得
+$$
+ \widehat M_i(aN/q+s)=\frac{\mu(q)}{\varphi(q)}\widehat B_i(s)+o_Q(1),
+       \qquad |s|\le Q .
+$$
+对 $a$ 求和给 Ramanujan 和 $c_q(N)=\sum_{a\bmod q,\ (a,q)=1}e(-Na/q)$。令 $Q$ 增大，$\sum_q\mu(q)^d c_q(N)/\varphi(q)^d$ 一致绝对收敛，展开 Euler 积即为 (3)。剩下的普通 Fourier 积分用 02 (10) 的四阶尾界延长到整个周期。因此 (3) 对每个固定 $\delta$ 成立。二因子在合格中心为 2，其他因子偏差至多 $(p-1)^{1-d}$，故此积有一致正下界和上界。
+
+## 3　从平均位置返回实际命中
+
+单有 (3) 可能把某个位置附近的命中者误算为该位置本身。为此令
+$$
+ E_i(x)=M_i(x)\,\mathbf1_{\{B_i(x)=0\}}.
+$$
+有 $0\le E_i\le M_i$，由 04 (3) 对平移取平均，
+$$
+             \|\widehat E_i\|_\infty\le N^{-1}\sum_x E_i(x)
+                                    \ll\sqrt\delta+o(1).              \tag{4}
+$$
+常数不随 $\delta$ 增大。由四次正性，
+$\|\widehat E_i\|_4\le\|\widehat M_i\|_4$。后者由 07 (1) 与普通表四次界知，对每个固定 $\delta$ 的极限上界有一个共同常数。**无需证明 $\widehat E_i$ 自身的四次尾紧性。**
+
+确实，将 $\mathcal T_N$ 中一项替为 $E_i$。在 $\mathcal R_N(Q)$ 上，积分由 (4) 及其余上确界至多 $O_Q(\sqrt\delta)+o_Q(1)$。其外取 $\widehat E_i$ 和另三项用四阶 Hölder，后者的尾由 07 (4) 一致小，其他项取上确界。因此
+$$
+ \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+    \mathcal T_N(M_1,\ldots,M_{i-1},E_i,M_{i+1},\ldots,M_d)=0 .        \tag{5}
+$$
+准确次序是给定误差先选 $Q$ 使各固定 $\delta$ 的弧外极限上界小，再选充分小的固定 $\delta$ 压弧内，最后令 $N$ 增大。
+
+逐点有 $0\le M_i-E_i\le\lambda B_i$，因为命中时 $B_i=\sqrt L$ 且 $g_i\le\sqrt L$。乘开或取并集上界，(3)–(5) 给
+$$
+ \mathcal T_N(\lambda B_1,\ldots,\lambda B_d)
+       \ \ge\ \mathfrak S_d(N)\mathcal T_N(B_1,\ldots,B_d)-o(1).        \tag{6}
+$$
+左侧没有 $\delta$，故此处可写为负部一致趋零。这一步没有将 $M_i$ 和 $\lambda B_i$ 之差的另一侧强行估成同一代价。
+
+## 4　选共同双钟
+
+由 02 (13)，若 $c_i=2^{a_i-A b_i}$，$\eta_i$ 为相应正测度按 $c_i$ 伸缩，$G$ 为 $\eta_1*\cdots*\eta_d$ 的连续密度，则
+$$
+ \mathcal T_N(B_1,\ldots,B_d)
+    =(2\gamma/\pi)^{d/2} e^{-d z_0^2/2}v^{1-d}G(v)\prod_i c_i+o(1).
+$$
+选一段 $G$ 有正下界的非退化闭区间作 $K$。由无理转动 $Ak\bmod1$ 的有限覆盖，每段足够长且长度固定的连续整数 $k$ 都有一项使 $L+Ak-r\in\lg K$，$r$ 是适合的整数。先在 $L/(2\gamma)$ 旁选一段，再在 $O(\sqrt L)$ 内选 $\gg\sqrt L$ 段不交块，分别得到定理两种窗。右侧一致正下界经 (6) 保留。重复坐标至多 $O_d(N^{d-2})$ 个原始解，计入全部对数并归一后仍为 $o(1)$。每个素数解的对数权乘积为 $(1+o(1))(\ln N)^d$，钟格权为 $L^{d/2}$，得 (1)–(2)。完整表包含所得子集。
+
+这个推导只要求一个满足余日限制的正密度来源。它既不说明所有轨道都到达指定目标，也不允许交换量词改为预先给定 $(r,k)$ 后要求任意大的中心。对一条假设存在的异常轨道，可照 原 M18 §6 指定两种不同父点，再把末步补回，从而去掉那个推论里的素数假设。仍缺少能使这些表示与异常轨道不相容的反向上界。
+
+第 11 篇
+# M　指定钟格上短区间筛的高矩
+
+
+
+## 1　结论
+
+固定偶数 $d\ge4$。写 $\epsilon_i=1$ 当 $1\le i\le d/2$，$\epsilon_i=-1$ 当 $d/2&lt;i\le d$。记 $L=\lg X$，$\lambda(n)=(\ln n)\mathbf1_{n\ {\rm prime}}$，非素数上取零。对整数 $H\ge1$ 取非负根
+$$
+ K_H(y)^d=H^{1-d}
+ \sum_{\substack{0\le h_1,\ldots,h_d&lt;H\\ \sum_i\epsilon_i h_i=0}}
+            \prod_{i=1}^d\lambda(y-h_i).
+$$
+固定 $0&lt;c&lt;C$，取任一整数区间 $I\subset[cX,CX]$。设 $f$ 为 01 §1 的一个非负钟格，写
+$$
+ B(x)=\sqrt L\,\mathbf1_I(x) f(x),\qquad m_B=X^{-1}\sum_x B(x)\ll1.
+$$
+对任意固定正整数 $k$、任意固定 $A&gt;0$，有
+$$
+ \boxed{\quad
+ X^{-1}\sum_{y\in\mathbb Z}B(y+v)K_H(y)^{dk}
+       \ll_{d,k,A} m_B+L^{-A}\ll_{d,k,A}1 .
+ \quad} \tag{1}
+$$
+一致于所有整数 $|v|\le X^{3/10}$、$\exp(L^{1/10})\le H\le X^{1/5}$、区间和格指标。常数还可依赖 $c,C$ 及固定表族的参数。只使用 01 (2) 的奇模比较和普通格质量界，不需要 RH、GRH 或长度 $H$ 的素数定理。
+
+具体包括 02 §§1–2 的受限和完整表，以及 09 §2 每个单壳 $m$ 的原格或辅助格。后者一步截断需连同所有壳在切点 $i=0$ 的源一起排除，按 09 (2) 合计 $O(Z^\theta)$ 于 $x\le Z$，$\theta&lt;1$。其余例外只有固定目标及末半步前驱。辅助格的标记 $(z,\eta)$ 无须平移，给定标记、切点双钟后原首达标签唯一，故普通单格质量由完整表一格控制。这样 01 可取统一的例外指数与常数。若只求 (1) 的最终常数界，亦可由非负性直接放大到完整表一格。
+
+## 2　固定互异位移的上筛
+
+令 $r=dk$，先给定互异整数 $0\le h_1,\ldots,h_r&lt;H$，暂不要求加法等式。记
+$$
+ \Delta=\prod_{i&lt;j}(h_i-h_j),\qquad
+ W(\Delta)=\prod_{\substack{p&gt;2r\\ p\mid\Delta}}(1+C_r/p),
+$$
+$C_r$ 为充分大的固定常数。我们证明
+$$
+ X^{-1}\sum_y B(y+v)\prod_{i=1}^r\lambda(y-h_i)
+   \ll_{r,A}m_B W(\Delta)+L^{-A}. \tag{2}
+$$
+设 $A_0=A+4r+2$。在 01 (2) 取 $t=0$、精度 $A_0$，得某个 $0&lt;\tau&lt;1/4$。变量换成 $x=y+v$ 后，每个奇数 $q\le X^\tau$、每个余类 $b$ 都有
+$$
+ X^{-1}\sum_{y\equiv b\bmod q}B(y+v)
+       =\frac{m_B}{q}
+           +O_{A_0}\left(\frac{L^{1/2-A_0}}{q}\right).
+ \tag{3}
+$$
+这里的 $q^{-1}$ 也在误差中，允许对禁类分别求和。
+
+取 $R=\lfloor X^{\tau/2}\rfloor$，只筛素数 $2r&lt;p\le R$。令 $\Omega_p=\{h_i\bmod p:1\le i\le r\}$，$\rho(p)=|\Omega_p|$，$g(p)=\rho(p)/p$，$w(p)=g(p)/(1-g(p))$。在这些素数生成的平方自由数上作乘法延拓，单位值取一。令 $\Omega_q$ 为所有 $p\mid q$ 禁类的交，按中国剩余定理有 $\rho(q)$ 个余类，$\Omega_1$ 为全集。下文筛变量均为这种平方自由数。
+
+**平方上界。** 写
+$$
+ G=\sum_{a\le R}w(a),\qquad
+ s_j=\frac{1}{Gg(j)}
+       \sum_{\substack{a\le R\\ j\mid a}}\mu(a/j)\mu(a)w(a)
+       \qquad(j\le R).
+$$
+则 $s_1=1$，$|s_j|\le1$。后者由
+$$
+ |s_j|G=\prod_{p\mid j}(1+w(p))
+             \sum_{\substack{b\le R/j\\ (b,j)=1}}w(b)
+ \le G
+$$
+得到，因为展开积后每个数 $b$ 乘 $j$ 的任一因子仍 $\le R$ 且不重复。又
+$$
+ \sum_{j,l\le R}s_js_lg([j,l])
+ =\sum_{a\le R}w(a)^{-1}
+       \left(\sum_{\substack{j\le R\\ a\mid j}}s_jg(j)\right)^2
+ =\frac1G . \tag{4}
+$$
+第一步用 $1/g((j,l))=\sum_{a\mid(j,l)}1/w(a)$，第二步用 Möbius 反演，内和为 $\mu(a)w(a)/G$。这里 $[j,l]$ 表示最小公倍数。
+
+支撑内各 $y-h_i\asymp X$，充分大时均大于 $R$。若全部为素数，则 $y$ 避开所有 $\Omega_p$，故 $\sum_{j\le R}s_j\mathbf1_{\Omega_j}(y)=1$。其他点上其平方非负。以 $B(y+v)/X$ 加权展开平方，交条件为 $\Omega_{[j,l]}$，$[j,l]\le R^2\le X^\tau$。由 (3)、(4)，全素数指示的加权和至多
+$$
+ \frac{m_B}{G}
+ +O_{A_0}\left(L^{1/2-A_0}
+             \sum_{q\le R^2}3^{\omega(q)}\frac{\rho(q)}q\right).
+$$
+对给定 $q$，每个素因子有三种分给 $j,l$ 的方法。平方自由数上 $3^{\omega(q)}\rho(q)\le (3r)^{\omega(q)}=\tau_{3r}(q)$，右端是有序 $3r$ 重因子分解数。对应调和和至多 $(1+\ln R^2)^{3r}$。恢复 $r$ 枚对数权至多再乘 $O_r(L^r)$，总误差 $\ll_A L^{-A}$。
+
+**主项。** 取 $Z=R^{1/(8r)}$，考虑有限积 $\prod_{2r&lt;p\le Z}(1+w(p))$ 的各展开项 $w(a)$。按这些权归一取平均，
+$$
+ \mathbb E\ln a=\sum_{2r&lt;p\le Z}g(p)\ln p
+             \le r\sum_{p\le Z}\frac{\ln p}p
+             \le 2r\ln Z=\tfrac14\ln R .
+$$
+末个不等式由 $\lfloor Z/p\rfloor\ge Z/(2p)$ 及
+$\sum_{p\le Z}\lfloor Z/p\rfloor\ln p\le\ln(\lfloor Z\rfloor!)$。故至少四分之三权重来自 $a\le R$，从而
+$$
+ G\ge\tfrac34\prod_{2r&lt;p\le Z}(1-g(p))^{-1}.
+$$
+$p\nmid\Delta$ 时 $\rho(p)=r$，$1-g(p)\le(1-1/p)^r$。其余素数有 $1-g(p)\le (1-1/p)^r(1+C_r/p)$，因为 $p&gt;2r$。由有限 Euler 积
+$\prod_{p\le Z}(1-1/p)^{-1}\ge\sum_{n\le Z}1/n\ge\ln Z$，得到
+$$
+                   G\gg_r(\ln R)^r/W(\Delta).
+$$
+$\ln R\asymp_{r,A}\ln X$，故足以支付全部对数权，(2) 成立。
+
+## 3　加法等式下的局部积平均
+
+将 $K_H(y)^{dk}$ 展开为 $k$ 组独立的 $d$ 元等和，每组最后一项取为
+$$
+ h_{a,d}=\sum_{i=1}^{d-1}\epsilon_i h_{a,i}\qquad (1\le a\le k).
+$$
+总计 $D=(d-1)k$ 个自由变量在 $[0,H)\cap\mathbb Z$。保留所有末项也在此区间的配置。外层归一恰为 $H^{-D}$，为整个自由盒的平均。把各位移重编号为 $h_1,\ldots,h_r$。
+
+任意两项之差是非零线性形式，某个系数为 $\pm1$ 或 $\pm2$。确实跨组变量不交，同组末项使用所有 $d-1\ge3$ 个自由变量，不可能与任何自由项恒等。固定其余变量可见有任意一对相等的配置共 $O_r(H^{D-1})$ 个。这些项直接按 $\lambda\ll L$ 计，归一贡献
+$$
+            \ll_r m_B L^r/H \ll_{r,A}m_B L^{-A}.
+$$
+这需要 $H$ 一致快于任意固定对数幂，指定下限足够。
+
+对其余配置用 (2)。令 $\mathcal V$ 表示末项合法且所有位移互异，$J=\binom r2$，$\mathbb E$ 为自由盒平均。写
+$$
+ W_0(t)=\prod_{\substack{p&gt;2r\\ p\mid t}}(1+C_r/p)
+ \quad(t\ne0),\qquad W_0(0)=0.
+$$
+在 $\mathcal V$ 上有 $W(\Delta)\le\prod_{i&lt;j} W_0(h_i-h_j)$。由 Hölder 只须对每一对证明
+$$
+          \mathbb E\big[\mathbf1_{\mathcal V}W_0(h_i-h_j)^J\big]\ll_r1 .
+$$
+取 $C&#x27;_r$ 使 $(1+C_r/p)^J\le1+C&#x27;_r/p$。记 $t=h_i-h_j$，在 $\mathcal V$ 上 $0&lt;|t|&lt;H$。展开积可将所求均值界为
+$$
+ \sum_{\substack{q\le H\ {\rm 平方自由}\\ p\mid q\Rightarrow p&gt;2r}}
+      \frac{(C&#x27;_r)^{\omega(q)}}q\Pr(q\mid t).
+$$
+这里先用非零差限制 $q\le H$，再把计数放大到整个自由盒。上面的非零系数模每个 $q$ 均为单位，固定其余自由变量可得 $\Pr(q\mid t)\le1/q+1/H\le 2/q$。故总和至多
+$$
+              2\prod_{p&gt;2r}(1+C&#x27;_r/p^2)\ll_r1 .
+$$
+于是 (2) 的主项平均为 $O_{r,A}(m_B)$，余项平均为 $O_{r,A}(L^{-A})$。合并重复项便得 (1)。
+
+## 4　移位平均、二倍层与单壳
+
+若 $s&gt;0$ 固定且 $0&lt;\eta&lt;1$，选整数 $k$ 使 $dk\ge s/\eta$。在质量 $B(y+v)/X$ 上用 Hölder 和 (1)，得
+$$
+ X^{-1}\sum_y B(y+v)K_H(y)^s
+       \ll_{s,\eta,d}m_B^{1-\eta}. \tag{5}
+$$
+这里 $m_B=0$ 时式子直接成立，否则先得 $m_B^{1-s/(dk)}$，再用 $m_B\ll1$。特别对 09 (3) 的任何单壳格，此式右端可界为
+$O(2^{-(1-\eta)(1-\theta_1)m})$。这一推论不累加 (1) 的逐壳余项。即便不用壳衰减，(1) 的最终常数也与壳号无关。
+
+对任意非负组合 $V(y)=\sum_v c_v B(y+v)$，若 $\sum c_v\le2$、$|v|\le X^{3/10}$，则对所有 $j\ge0$ 有
+$$
+ X^{-1}\sum_{K_H(y)\ge 2^j}V(y)
+           \ll_{d,k} 2^{-jdk}. \tag{6}
+$$
+每个平移先分别使用 (1)，再取加权平均。特别 $d=4,k=30$ 给 $120$ 次矩，适用于 12 §4 从首个短窗至末个二幂窗的每一层。这里允许任意选择一个 $H$ 并使用同一常数。式中没有将 $\sup_H$ 放入 $y$ 的和内。
+
+## 5　附带的逐点界
+
+在固定正倍盒 $y\asymp X$ 及上述长度范围内，还可以取
+$$
+                        K_H(y)\ll_d\frac{\ln X}{\ln H}.
+$$
+这条较粗界不参与 (1) 或 (6)。以下直接用 $H$ 作筛尺度，以明确 $\ln H/\ln X$ 趋零时的常数。
+
+保留 $d-1$ 个自由位移，去掉末项的区间限制。各 $y-h_i$ 仍在固定正倍盒。其线性部为各坐标的负单位向量和 $(-\epsilon_1,\ldots,-\epsilon_{d-1})$，任意两根在每个素域上线性无关。因此模 $p&gt;2d$ 至少一项为零的比例 $g(p)$ 满足
+$$
+ d/p-\binom d2/p^2\le g(p)\le d/p .
+$$
+取 $R=\lfloor H^{1/8}\rfloor$，以这些 $g(p)$ 按 §2 构造筛权，禁集改为自由变量的向量余类。公式 (4) 完全不变，主项 $1/G\ll_d(\ln H)^{-d}$，因为 $1-g(p)\le (1-1/p)^d(1+O_d(p^{-2}))$，且小素数积截断仍可用 $Z=R^{1/(8d)}$。对任意平方自由 $q\le R^2$，自由盒模 $q$ 的分布与均匀分布的总变差至多 $(d-1)q/H$，由单坐标逐类计数和乘积分布即得。故展开平方所付总误差
+$$
+ \ll_d H^{-1}\sum_{q\le R^2}3^{\omega(q)}q
+ \ll_d R^4(1+\ln R)^3/H
+ \ll_d(\ln H)^{-d}.
+$$
+各素数值均大于 $R$，恢复对数权再开 $d$ 次根即得。筛权及误差只用 $H$ 自身趋于无穷，无须为变化的短窗指数另设起效阈值。
+
+第 12 篇
+# M21　真实素数的指定钟格与平滑表在四次矩中接近
+
+
+
+## 1　结论与输入
+
+令 $X\to\infty,\ L=\lg X,\ I=(cX,CX]$，$B(x)=\sqrt L\,\mathbf1_I(x)f(x)$，$f$ 是 03 §1 所述单格，取指示函数。令
+$$
+ A_HF(x)=H^{-1}\sum_{0\le h&lt;H}F(x+h),\quad
+ \widehat F(u)=X^{-1}\sum_x F(x)e(ux/X),\quad
+ \mathbb T_X=\mathbb R/(X\mathbb Z).
+$$
+取未归一 Lebesgue 测度。设 $3&lt;p&lt;4$，$\|\widehat B\|_p^p\le D_p$，此常数可随格及 $X$ 变化。对 $0&lt;\delta&lt;1/8$ 固定及 $H_*=2^{\lfloor\delta L\rfloor}$，
+$$
+ \boxed{
+ \|\widehat{\lambda(B-A_{H_*}B)}\|_4
+ \ll_p L^{-3/32}+D_p^{1/4}\delta^{(4-p)/16}.
+ }                                                               \tag{1}
+$$
+隐常数允许依赖固定格族、$p,c,C$。适用条件还包括 11 的高矩，本稿只需 $p=39/10$ 及 $K_H^{120}$，一般 $p$ 时取足够大的固定矩阶。$X$ 充分大可依赖 $\delta$。本篇允许 $H_*$ 取二幂，因此使用 07 时将其中 $H$ 改成 $H_*$。该文只用 $H\asymp X^\delta$、几何和上界和定长平均，所有估计不变。
+
+对受限表，$D_p$ 有统一上界。于是 08 (6) 的左、右两边相差 $o(1)$。比起一次删去未命中的下界，本篇还控制了被平均稀释的真实命中者。这个改进额外使用 Green–Tao 的筛限制估计。
+
+## 2　两个低成本原则
+
+**平移的连续尺度。** 04 (3) 的证明直接给
+$$
+  X^{-1}\sum_x(1+\lambda(x))|B(x)-B(x+v)|
+                  \ll \left(\frac{1+\lg(2+|v|)}{L}\right)^{1/2}
+         \qquad (|v|\le X^{1/8}).                               \tag{2}
+$$
+首字长度取同一 $\lfloor\tau L\rfloor$。未同步的字比例是右侧，按 01 (3)、(4) 对两端分别计数，硬切和遇例外误差为固定负幂。特别是 (2) 的常数对随 $X$ 缩小的 $\lg H/L$ 有效。
+
+**正性与一个非偶次矩。** 若 $0\le b\le V$，有
+$$
+       \|\widehat b\|_4^4\le \|\widehat V\|_p^p
+                              (X^{-1}\sum b)^{4-p}.              \tag{3}
+$$
+确实展开四次积分为正的加法和，只把其中三项换成 $V$。所得上界由 Hölder 至多 $\|\widehat V\|_p^3\|\widehat b\|_{p/(p-3)}$。利用 $p/(p-3)&gt;4$，在四阶和上确界之间插值，除去共同幂次即得 (3)，零范数时直接成立。这不需要非偶次 Fourier 范数满足正性。
+
+## 3　把素数权移入局部加法能量
+
+设 $H\ge\exp(L^{1/10})$，$H\le X^{1/8}$。对 $y\asymp X$ 令
+$$
+ K_H(y)^4=H^{-3}\!\!\sum_{\substack{0\le h_i&lt;H\\ h_1+h_2=h_3+h_4}}
+                       \prod_i\lambda(y-h_i).
+$$
+任取支撑在固定正倍盒内的非负 $b$，则
+$$
+               \|\widehat{\lambda A_H b}\|_4^4
+                              \le 4\|\widehat{bK_H}\|_4^4 .      \tag{4}
+$$
+展开左侧，记 $y_i=x_i+h_i$。固定四个 $y_i$ 后，要求
+$$
+       h_1+h_2-h_3-h_4=y_1+y_2-y_3-y_4=:d&#x27;.
+$$
+故 $|d&#x27;|\le 2(H-1)$。对内层 $h_i$ 的乘积和，用模一圆上的 Fourier 反演表示这条等式，每列为 $\sum_{0\le h&lt;H}\lambda(y_i-h)e(\pm\theta h)$。Hölder 四次上界正是 $H^3\prod_i K_H(y_i)$，与 $d&#x27;$ 无关。连同 $H^{-4}$ 后只余 $H^{-1}$。逐个 $d&#x27;$ 将外层 $y_i$ 的带偏移加法和反演，取绝对值得 $\|\widehat{bK_H}\|_4^4$，共少于 $4H$ 种，即证。此处不对同一根小窗要求素数定理。
+
+## 4　两层平滑之间的差
+
+令 $H&#x27;=rH\le X^{1/8}$，$r$ 为正整数。置
+$$
+ b(x)=\frac1r\sum_{a=0}^{r-1}|B(x)-B(x+aH)|,\qquad
+ V(x)= B(x)+\frac1r\sum_{a=0}^{r-1}B(x+aH).
+$$
+由精确分块，
+$$
+ |A_H B-A_{H&#x27;}B|\le A_H b,\quad 0\le b\le V,\quad
+ X^{-1}\sum b\ll\sqrt{\tau&#x27;},\quad
+ \|\widehat V\|_p^p\le 2^p D_p,\qquad \tau&#x27;=\frac{1+\lg H&#x27;}{L}.
+$$
+平均质量使用 (2)。按 11，对所需任意大固定 $s$ 为四的倍数有
+$$
+               X^{-1}\sum_y V(y)K_H(y)^s\ll_s1.                 \tag{5}
+$$
+特别是各平移项可以逐个使用，常数不依赖 $r$。这一点使节省不损失 $\tau&#x27;^{-1}$ 的因子。
+
+把 $b$ 分成 $K_H&lt;2$ 及 $2^j\le K_H&lt;2^{j+1}$ 的部分，分别为 $b_0,b_j$。对 $j\ge1$ 由 (5) 和质量界，
+$$
+       X^{-1}\sum b_j\ll_s\min(\sqrt{\tau&#x27;},2^{-js})
+                                \le (\tau&#x27;)^{1/4}2^{-js/2}.
+$$
+对 $j=0$ 也有末式。用四次正性、三角不等式、(3) 得
+$$
+ \|\widehat{bK_H}\|_4
+ \le \sum_{j\ge0}2^{j+1}\|\widehat{b_j}\|_4
+ \ll_p D_p^{1/4}(\tau&#x27;)^{(4-p)/16}
+              \sum_{j\ge0}2^{j(1-s(4-p)/8)} .
+$$
+取 $s&gt;8/(4-p)$。结合 (4) 及四次正性得
+$$
+ \|\widehat{\lambda(A_HB-A_{H&#x27;}B)}\|_4
+        \ll_p D_p^{1/4}(\tau&#x27;)^{(4-p)/16}.                     \tag{6}
+$$
+当左边是有符号函数时，正性指先在展开的加法和内逐项取绝对值。
+
+## 5　由真实点到首个短窗
+
+令 $a_0=\lceil 2L^{1/10}\rceil,\ H_0=2^{a_0}\ge\exp(L^{1/10})$，取 $J=B-A_{H_0}B$。由 (2)，
+$$
+ \|\widehat{\lambda J}\|_\infty
+       \le X^{-1}\sum\lambda |J|\ll L^{-9/20},\qquad
+ X^{-1}\sum\lambda |J|^2\ll L^{1/20},
+$$
+第二式用 $|J|\le\sqrt L$。此处用 Green–Tao, Restriction theory of the Selberg sieve, Prop. 3.1(i) [来源 4] 及 Prop. 4.2 (4.8) [来源 4]，
+$$
+              \|\widehat{\lambda J}\|_3
+                     \ll (X^{-1}\sum_x\lambda(x)|J(x)|^2)^{1/2}.
+$$
+具体取整数长度 $M=\lceil 2(C+1)X\rceil$，单式 $F(n)=n$，筛限 $R=\lfloor M^{1/20}\rfloor$。支撑内所有素数大于 $R$，故其包络 $\beta_R\gg\ln R\gg\lambda$。在 (4.8) 取 $a_n=\lambda(n)J(n)/\beta_R(n)$ 于这些素数，其他皆零。换元 $u=X\theta$ 并用 $M\asymp X$，恰给所用归一式。于是
+$$
+            \|\widehat{\lambda J}\|_4^4
+              \le\|\widehat{\lambda J}\|_\infty
+                         \|\widehat{\lambda J}\|_3^3
+                    \ll L^{-9/20+3/40}=L^{-3/8}.              \tag{7}
+$$
+
+从 $a_0$ 开始每次翻倍指数，最后一步如有需要截到 $\lfloor\delta L\rfloor$，各窗长均为二幂且相邻相除为整数。由 (6) 求和，末次可能非倍增，其余 $\tau&#x27;$ 的正次幂成可和的几何级数，总和 $\ll_p\delta^{(4-p)/16}$。加上 (7) 的四次根即得 (1)。参数选定及分层的全部中间估计一致，未将只对固定 $\delta$ 的素数渐近用于这些缩小的中间窗。
+
+## 6　真正单格的四次矩与逐中心主项
+
+在 08 §§1–2 的中央受限格上，$D_{39/10}=O(1)$，由 02 (10) 得到。先固定 $\delta$ 用 07 §4，再以 (1) 令 $\delta\downarrow0$。得到
+$$
+ \lim_{Q\to\infty}\limsup_X
+   \int_{\mathbb T_X\setminus\mathcal R_X(Q)}
+                      |\widehat{\lambda B}|^4=0,\qquad
+ \int_{\mathbb T_X}|\widehat{\lambda B}|^4
+       =S_4\int_{\mathbb T_X}|\widehat B|^4+o(1).              \tag{8}
+$$
+支撑可取覆盖全格的固定正倍盒，四次范数有统一上界。对 $d\ge4$ 可在乘积中每次换掉一个平滑因子，用四个四阶、其余上确界，后者由 01 控制。故 08 (3) 对**未经平滑的真素数受限格**成立。具体地，令 $N=X,\ c_i=2^{a_i-A b_i}$，$G$ 取受限表的连续卷积密度，则
+$$
+ \frac{(\lg N)^{d/2}(\ln N)^d}{N^{d-1}}
+     \#\{\text{满足 08 (2) 的互异素数解，且各列沿途合格}\}
+    =\mathfrak S_d(N)(2\gamma/\pi)^{d/2}e^{-d z_0^2/2}
+                     v^{1-d}G(v)\prod_i c_i+o(1).             \tag{9}
+$$
+所有记号和中央窗同 08。即使右侧主项为零，式中绝对误差也一致趋零。受限表逐列包含于真实完整表。完整表的逐格双侧渐近另须处理沿途剩余日数没有上界的部分。</p>
+<h2>Limitations</h2><p class="plain">四枚下界仅用真实命中者，不等于完整表在四枚时的双侧渐近。不能交换选钟格与给定中心的先后，也没有证明所有素数轨道均收敛。 关键论证经相互独立的 AI 推导及复核。 没有外部同行评审或形式化内核验证。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Gowers norms · additive energy · first hit · first passage · four primes · prime sums</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/2204.03754" class="">https://arxiv.org/pdf/2204.03754 ↗</a><a href="https://arxiv.org/pdf/2411.05770v2" class="">https://arxiv.org/pdf/2411.05770v2 ↗</a><a href="https://arxiv.org/pdf/math/0405581" class="">https://arxiv.org/pdf/math/0405581 ↗</a><a href="https://esythium.github.io/math/research/collatz/joint-prime-record-local-counting/" class="">https://esythium.github.io/math/research/collatz/joint-prime-record-local-counting/ ↗</a><a href="https://esythium.github.io/math/research/collatz/prime-orbit-single-clock-cell-fourier/" class="">https://esythium.github.io/math/research/collatz/prime-orbit-single-clock-cell-fourier/ ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15400_prime_orbit_records/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15400_prime_orbit_records/_proof.md ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15405_balanced_merging_times_in_general_bases/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15405_balanced_merging_times_in_general_bases/_proof.md ↗</a><a href="https://github.com/plasma-ai/collatz/tree/71b53079bf1e9524b1e8b6272414136e5109a76c" class="">https://github.com/plasma-ai/collatz/tree/71b53079bf1e9524b1e8b6272414136e5109a76c ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:24:35Z">2027-01-01T01:24:35Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1a0520ab4b616973bbf8adae824189952a2d32788e42d5c17523d84f1fece586</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
