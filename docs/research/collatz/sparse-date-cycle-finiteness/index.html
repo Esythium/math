@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collatz 正圈有限性的任意稀疏日期判据及方向界 · Esythium</title>
+<meta name="description" content="Current 记 T 为快捷映射，ρ=log₂3，b=.905893。条件输入为任意 2^m 个连续整数经 Km 日的最大不同像数 O(2^{sm})（固定 K、s&lt;b）。令 P_n 为最短快捷周期≤n 的正周期点集。在 [2^n,2^{n+1}) 中任意长 n 的整数窗口内，W 数第 n 日在 P_n 中的起点，W_= 数该日同到…">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/sparse-date-cycle-finiteness/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · criterion</div>
+<h1>Collatz 正圈有限性的任意稀疏日期判据及方向界</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:48:21Z">2027-01-01T00:48:21Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">记 T 为快捷映射，ρ=log₂3，b=.905893。条件输入为任意 2^m 个连续整数经 Km 日的最大不同像数 O(2^{sm})（固定 K、s&lt;b）。令 P_n 为最短快捷周期≤n 的正周期点集。在 [2^n,2^{n+1}) 中任意长 n 的整数窗口内，W 数第 n 日在 P_n 中的起点，W_= 数该日同到某一枚 P_n 的起点，W_+ 数第 n+2 日首次进入 P_n 的起点。三者各自对窗口最大化，第二者还对靶点最大化。任取严格递增正整数 A_j→∞、B_j≥A_j，令 i_j=⌊log₂A_{j-1}/(ρb)⌋、J(n,i)=3^{-i}binom(⌈log₂n+ρi⌉,i)。对上述任一 W_•，正周期点总数有限当且仅当每个充分晚的段 [A_j,B_j] 内存在整数 n 使 W_•(n,n)≤J(n,i_j)。若 R=limsup log₂B_j/log₂A_{j-1}&lt;∞，阈值可换成 n^{Γ(1/(ρbR))}，Γ(c)=(1+ρc)H₂(c/(1+ρc))-ρc。对 [2^{7j},2^{9j}]、相邻日期对数比趋于 1、n_j=2^{2^j}，分别可取幂 .75950、.82324、.64010。另每只本原圈（按旋转一次）快捷步数 A、奇重 K 的漂移 Δ=A-ρK&gt;0 满足 Σ_C Δ^b&lt;∞，既约奇重≤Q 的不同方向数为 o(Q^{b/(1+b)})，其中 b/(1+b)∈(.47531157310510,.47531157310511)。</p>
+<h2>Assumptions</h2><p class="plain">由 Plasma AI L15440 的零改动图像压缩及其本次连续配额的改进可供输入。论证仅需正周期点集合在 [1,M] 中的规模 O(M^s)，它由周期点在任意迭代下单射立即推出。参数满足 c_H=1/(ρb)&lt;c_3=1/(3-ρ)。短窗逆树下界使用此处重新推导的普通整数论证。</p>
+<h2>Basis and argument</h2><p class="plain">短窗下界如下。任意 3∤y、3^k≤y&lt;2·3^k、i+3≤k≤n/5、0≤i≤c_3 log₂ n，充分大 n 时，存在一所需窗口中至少 cJ(n,i) 个起点第 n 日同到 y。先取 m=⌈log₂n+ρi⌉-C₀ 的奇偶字，重 i，逆前缀奇重用超几何尾控制，使至少半数字的仿射偏移由绝对常数限制。固定足够大的 C₀，使源的放缩后跨度≤n/2。每字的合法整数末点落在一个模 3^i 类，故至少 3^{-i}binom(m,i)/2 个合格字共用一类。余下 n-m 日从 y 逆走 k-i 次奇支，先走 k-i-3 支利用模 9 最短等待保持三进单位，每支≤4 日。末三支留 N≥n/6 日，给三支间隔分别选在互不重叠长 Ω(n) 段内并保持模 18，2^{18}≡1 mod 27 保证整除。改动步数得到 w=w_*-Σ_{h=1}^3 3^{h-1}b_h f(u_h)，f(u)=((2^{18})^u-1)/27。f 置换每个模 3^e，完整单位频率 Fourier 和≤√(27·3^e)，由平方展开并利用 f(v+u)-f(u)=f(v)(1+27f(u))。连续选择段的非平凡字符均值≤C√(3^e)ln(2·3^e)/n。按字符阶数分组，低阶 e≤2 贡献 O(1/n)，其余总误差 O(3^i(3^{i/2}ln(2·3^i)/n)^3)=o(1)，因 ρc_3&lt;1.13，故命中所需类。取整恒等式 ⌊x/2^n⌋=⌊T^nx/3^k⌋ 保证各源位于规定壳。
+
+若正圈有限，三个统计在第 n 日末点皆有固定上界，前 n 日奇重因此有统一上界 D₀。长 n 窗内前 ⌈log₂n⌉ 位单射，W_•≪(1+log₂n)^{D₀}。二项阈值当 i_j→∞、i_j≤c_H log₂n 时超过任意固定对数幂（小 i 用 (log₂n/(3i))^i，大 i 用 Stirling）。反向取任意高本原圈最高点 M，k=⌊log₃M⌋。周期≤C&#x27;2^{ρsk}。取首个 A_j 超过这一上界，则 k≥(log₂A_{j-1})/(ρs)-O(1)、k+2≤n/5。最高点 M 或圈内前驱 (2M-1)/3 给所需三进层，首次入圈统计可使用相应的 4M 或四倍前驱，高于圈最高点的中间偶数确保两日首入。选 c_H&lt;c&#x27;&lt;min(c_3,1/(ρs))，用 i&#x27;=⌊c&#x27;log₂A_{j-1}⌋ 的短窗下界。Stirling 一致给 log₂J(n,i)=log₂n·Γ(i/log₂n)-.5log₂i+O(1)，Γ&#x27; 在 0&lt;c≤c_3 有正下界。故 J(n,i&#x27;)/J(n,i_j) 在整段一致趋于无穷。有限 R 时同样由严格 c&#x27; 余量吸收 Stirling 损失，到达所述精确幂端点。沿圈逐步取对数得 Δ=Σ_{奇点 x} log₂(1+1/(3x))。由幂次次可加及周期点计数 O(M^s) 的分壳和，对 s&lt;t≤1 得 Σ_C Δ^t≪1。漂移≥u 的圈至多 O(u^{-s}) 只，因为含数值≤1/u 的圈由点数界控制，其余的漂移总和≪u^{1-s}。将 (A,K)=h(a,k) 既约，d=a-ρk。k≤Q 且 d≥t 的方向至多 O(t^{-s})，余下按 H/2&lt;k≤H 分组，分数落在长 2t/H 的区间内且间隔≥1/H²，每组至多 1+2tH。取 t=Q^{-1/(1+s)} 得 O(Q^{s/(1+s)})=o(Q^{b/(1+b)})，且按方向的 Σ k^{-b/(1+b)}&lt;∞。数值重算使用有理对数上下界，本次输入 b=.905893 的 c_H∈(.69647271098403,.69647271098404)，三个 Γ 下端点分别 .75950050408475、.82324640689406、.64010240435603。</p>
+<h2>Limitations</h2><p class="plain">判据没有给出任一真实窗口满足所述上界的独立动力学理由。方向有限计数和逐圈漂移可和均依赖明确的周期点压缩输入。任意稀疏列不能自动使用同一个固定正幂阈值。普通数学推导和本机独立 AI 算术检查，未形式化或外部同行审阅，未证明正圈有限或排逃。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · cycle drift · cycle finiteness · parity words · sparse dates</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15440_weighted_projections_of_parity_windows/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15440_weighted_projections_of_parity_windows/_proof.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:48:21Z">2027-01-01T00:48:21Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>7c28dfadf3268c9aaf9292a4df5afd707c5391c398aed3802dfbf8168c8abb58</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finite inverse-tree certificate and weighted resonance tests for detecting a single Collatz cycle · Esythium</title>
+<meta name="description" content="Current 模 3^8 的有限正权证书给逆树扩张及避开低端的单只真圈传播，构造全起点、全频率二阶平均的 F₃ 等价消失检验；小分母加权图检验另可同时检出奇点数至 H^0.4973 的合格真圈。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/inverse-tree-certificate-and-weighted-resonance-cycle-detection/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · criterion</div>
+<h1>Finite inverse-tree certificate and weighted resonance tests for detecting a single Collatz cycle</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:48:21Z">2027-01-01T00:48:21Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">模 3^8 的有限正权证书给逆树扩张及避开低端的单只真圈传播，构造全起点、全频率二阶平均的 F₃ 等价消失检验；小分母加权图检验另可同时检出奇点数至 H^0.4973 的合格真圈。</p>
+<h2>Assumptions</h2><p class="plain">有限逆树权由纯整数递推和 13122 行不等式验证。全整数尺度依赖公开分离界，沿收敛分母版本分列；加权图的进一步改善依赖旧区间压缩或 CP2。</p>
+<h2>Basis and argument</h2><p class="plain">同源自有纸面自查稿，保留各部分原前提。未公开旧推导只作为输入，不收入其原稿。
+
+第一部分的有限证书本次在本机重新生成并与原保存权和系数逐项比对，13122 行均通过。下附不需任何数据文件的独立复现程序。
+
+# 一只真圈的逆树传播与全起点二阶平均
+
+目标是让漏掉的**任意单只**真圈被总平均读出。第一步在逆树上同时控制起点个数、到圈日期和低端禁令。第二步在同一层原窗内取得一批频率，每个起点都在这批频率上给出大值。最终测试不取起点最大值，也不取频率最大值。
+
+## 1　有限正权
+
+令 $s=4/5,\ b=3^8=6561,\ \lambda=101/100$。有一个在模 $b$ 的非 3 倍数余类上取正整数值的函数 $w$，使每个奇数 $y\ge1,\ 3\nmid y$ 都满足
+\[
+ \boxed{\displaystyle
+ \sum_{\substack{1\le a\le14\\ x=(2^ay-1)/3\ \text{为整数}\\ 3\nmid x}}
+        (3/2^a)^s w(x)\ \ge\ \lambda w(y) .}                   \tag{16}
+\]
+这里 $w$ 的参数均按模 $b$ 读取。以下为可复核的有限整数证明。
+
+取 $D=10^8$，$c_a$ 为使 $c_a^5 2^{4a}\le D^5 3^4$ 的最大非负整数。初值 $w_0(r)=10^6$ 在单位类上成立，其他类记零。重复 80 次
+\[
+ w_{j+1}(r)=
+ \min_{y\in\{r,r+b,r+2b\}}
+   \left\lfloor D^{-1}\sum_{\substack{1\le a\le14\\
+         2^ay\equiv1\ (3)\\ 2^ay\not\equiv1\ (9)}}
+       c_a\, w_j((2^ay-1)/3)\right\rfloor,\qquad 3\nmid r .
+\]
+用 $w=w_{80}$。实际核验直接遍历 $1\le y&lt;3b,\ 3\nmid y$，对每行检查
+$100\sum c_a w((2^ay-1)/3)\ge101D w(y)$。因选支和子参数模 $b$ 由 $y\bmod 3b$ 决定，覆盖所有正整数单位类。$c_a/D\le(3/2^a)^s$，故推出 (16)。
+
+本机 有限计算的生成程序 用整数生成、验证并回读 有限计算的输出。共核验 13122 行，非零权在 $597127$ 与 $28606352$ 之间，最小行比为
+$109047295681451/107668850000000&gt;101/100$，一处取到的余类为 217。全程不需要用浮点近似决定不等式。这个子引理依赖所列有限验算，未形式化。
+
+## 2　能够避开低端的快速逆像
+
+固定 $M\ge1$，假设一条正整数真圈 $\Gamma$ 的最小点超过 $M$。则充分大 $H$ 上有至少 $c_{\Gamma,M}H^{4/5}$ 个互异正奇数 $x\le H$，满足从 $x$ 迭代奇后继 $S$ 永远大于 $M$，且在 $O(\log H)$ 步之内进入 $\Gamma$。还可要求 $x&gt;H/5462$。
+
+证明如下。任选圈上奇点 $v$。其形如 $r=(2^a v-1)/3$ 的奇前驱中，有无穷多个整数且 $3\nmid r$。在模 6 的指数类中，奇偶性先给出 3 个整值类，模 9 排除其中一个。圈上仅一个前驱，其他每个这样的 $r$ 都在圈外。以这些圈外前驱为根的全部逆像子树互不相交，因为每个点第一次进圈前的末点唯一。至多 $M$ 棵树能碰到 $[1,M]$。固定另一棵树的根 $r$。其后在树中向外只用 (16) 允许的子点。这一步不需要先给出进入任何其他圈的判定。
+
+不同节点对应不同整数，因为第一次进圈的时间唯一，且给定子点时其父点和指数均唯一。取
+$U(y)=w(y)y^{-s}$。每个子点 $x=(2^ay-1)/3$ 都满足 $x&lt;2^ay/3$，故
+\[
+                 \sum_{x\text{ 为 }y\text{ 的子点}}U(x)
+                         \ge\lambda U(y).
+\]
+从根开始，首次超过 $Z=H/5462$ 时停止该支，或在深度 $J=\lceil 100\log H\rceil$ 停止，取 $H$ 充分大使 $r\le Z$。叶子 $\ell$ 的折扣权 $\lambda^{-\operatorname{depth}(\ell)}U(\ell)$ 相加至少为 $U(r)&gt;0$。未越线的深度 $J$ 叶子贡献至多
+\[
+   \lambda^{-J}(\max w)\sum_{n\le Z}n^{-4/5}
+        \ll H^{1/5-100\log(101/100)}=o(1).
+\]
+越线叶子 $Z&lt;\ell\le(2^{14}/3)Z&lt;H$，每个贡献至多 $(\max w)Z^{-4/5}$。故其数目 $\gg_{\Gamma,M}H^{4/5}$。它们至多经 $J+1$ 个奇步就到圈，且避开了整个低端。
+
+## 3　同一层内的共同频率
+
+取
+\[
+   D(h)=|1-e(h\lg3)|,\qquad
+   W_H(h)=\min(1,H^{1/50}D(h))\,(1-H^{1/100}D(h))_+ .
+\]
+非零权只用原题硬窗。若圈有 $K$ 个奇点 $y_j$，则有至少 $c_\Gamma H^{99/100}$ 个 $1\le h\le H$ 同时满足
+\[
+            H^{-1/50}\le D(h)\le\tfrac12 H^{-1/100},
+            \qquad \|h\lg y_j\|\le1/12\quad(1\le j\le K).       \tag{17}
+\]
+沿 $\lg3$ 的逼近分母 $H$ 完全初等。取全部大整数 $H$ 时仅沿用 08 第 3 节（同批公开稿，见 refs） 所述单对数分离输入。具体地，在该节的三角核积中取 $\delta=H^{-1/100}/(4\pi)$，$\epsilon=1/12$，得下界 $H^{99/100}(1/12)^K/(4\pi)$。每项至多 1，去掉 $D(h)&lt;H^{-1/50}$ 的 $O(H^{49/50}+H^{8/9})$ 项并取正半轴即得。常数依赖这条固定圈，门槛也依赖它。
+
+在 (17) 的每个频率上，$W_H(h)\ge1/2$，且全部圈上奇点的余弦值至少 $\cos(\pi/6)$。因此第 2 节的**同一批**起点在这些频率上读任意 $L\gg H$ 个奇步，余弦平均都至少为 $1/2$，只损失进入前 $O(\log H)$ 项。
+
+另外，若在 08（同批公开稿，见 refs） 的单层图取任意充分大的 $Q$ 使全部圈上奇点小于 $N$，这整批频率都在同一条简单圈上给出平均实权至少 $\cos(\pi/6)$。特别当 $Q=2^H$ 时，一旦超过该固定圈的门槛，以后每层都出现至少 $c_\Gamma H^{99/100}$ 个这样的读数，而含任一高端标签的图圈全部只有 $O(H^{-0.009049\ldots})$ 的平均振幅。沿逼近分母时只对所选层断言。
+
+## 4　不用最大值的二阶平均
+
+置 $L=\lceil H^{9/8}\rceil$，$\tau_M(x)=\inf\{j\ge0:S^jx\le M\}$，未到取无穷。令
+\[
+   Z_{x,H}(h;M)=\frac1L
+      \sum_{0\le j&lt;\min(L,\tau_M(x))} e(h\lg S^j x).
+\]
+定义可直接按有限整数弧读出的非负数
+\[
+ \boxed{\displaystyle
+ \mathcal E_H(M)=H^{-179/100}
+     \sum_{\substack{1\le x\le H\\ x\text{ 奇}}}
+     \sum_{h=1}^H W_H(h)^2\,|Z_{x,H}(h;M)|^2.}                 \tag{18}
+\]
+在固定 $M$ 下有下列二分。
+
+* 若每个真圈都碰到 $[1,M]$，则 $\mathcal E_H(M)\ll H^{2\rho-2}=o(1)$，$\rho=H_2(3/5)$。
+* 若有一只真圈避开 $[1,M]$，则 $\mathcal E_H(M)\gg_{\Gamma,M}1$。依第 3 节的取值范围，这一方向在逼近分母上无须外部输入，在全部大整数上用一个已注明的分离输入。
+
+第一项中，所有保留的弧都互异，一旦弧内出现重复，就已经形成一个避开截止的圈。于是 09 式 (14)（同批公开稿，见 refs） 和 $W_H(h)\le H^{1/50}D(h)$ 逐项给
+$|W_H(h)Z_{x,H}(h;M)|\ll H^{\rho+1/50-9/8}$。只计至多 $H^2$ 对，所得指数为
+$2-179/100+2(\rho+1/50-9/8)=2\rho-2$。这一步甚至无需统计窗内频数。第二项中，第 2、3 节给出至少常数乘 $H^{4/5+99/100}$ 对，每项至少 $1/16$，即得。
+
+所以沿逼近分母有
+\[
+       F_3\quad\Longleftrightarrow\quad
+       \exists M\ge1:\ \liminf_H\mathcal E_H(M)=0,
+\]
+用所述单对数分离时可直接取全部整数 $H$。式 (18) 允许大量起点和频率失败，只要整体二阶平均足够小。它确实能反推单只真圈的存在与否，但没有证明某个固定 $M$ 上所需的消失估计。
+
+---
+
+# 按小分母加权的原窗图检验
+
+承接 单层图（同批公开稿，见 refs）、高端圈估计（同批公开稿，见 refs） 和 真弧测试（同批公开稿，见 refs）。测试仍在原近共振窗内，只改频率的可选范围和实边权。在一次长度 $H$ 的测试中能同时检出奇点数至 $H^{0.4973}$ 的任一合格真圈。若采用旧区间压缩估计，指数可超过 $1/2$。两项均可沿无穷多尺度得到，附加逼近输入可覆盖全部足够大尺度。仍须独立判断能否对某个固定低端截止始终排除阳性。
+
+## 1　参数与权
+
+写 $e(t)=\exp(2\pi it)$，$\alpha=\lg3$，$D(h)=|1-e(h\alpha)|$。用 $\rho$ 表示下式的任一可用指数
+\[
+     \#\{x\le Y:x\text{ 在一条互异奇点真弧上}\}\ll Y^\rho .
+\]
+取 $0.93\le\rho&lt;1$。由 06 第 2 节（同批公开稿，见 refs） 可无条件用 $\rho=H_2(3/5)=0.97095059\ldots$。若另采用 B01 第 40 节 的区间压缩推论，可用 $\rho=0.93395$。后者依赖有限赋值子空间定理与旧四次矩证书，本次核对了声明和有限互异轨道段的适用处，未重算旧证书。两者均可用于互异奇点真弧，因为补入的偶点若重复会产生重复的下一奇点。
+
+令 $H\to\infty$，选择正整数 $q\le H$ 和与 $q$ 互素的整数 $a$，满足
+\[
+  |\alpha-a/q|&lt;q^{-2},\qquad q H^{-1/100}\to\infty,\qquad
+                         q^{1+\rho}/H\to0 .                       \tag{1}
+\]
+取 $J=\lfloor q/2\rfloor$，只读 $1\le h&lt;J$，且 $D(h)\le H^{-1/100}$。允许四方向 $\phi\in\{\Re,-\Re,\Im,-\Im\}$，边权取
+\[
+                w_{h,\phi}(x)=qD(h)\,\phi(e(h\lg x)).
+\]
+令 $1\le M&lt;2^H$ 为整数。下列三项都对频率、方向、允许对象取平均权的上确界，并把零加入候选。
+
+* $G$ 用 $Q=2^H$ 的单层图，删除低标签 $x\le M$，取有向简单圈。
+* $C$ 用最低点大于 $M$ 的正整数本原真圈，按奇输入平均。
+* $T$ 用 $M&lt;x\le H^{1.04}$ 的奇整数出发，真实奇加速映射 $S(x)=\operatorname{odd}(3x+1)$ 的头 $H$ 个输入全部大于 $M$，按这 $H$ 项平均。
+
+不必直接计算 $C$。以下对所有上述 $M$ 一致成立。
+\[
+ \boxed{\quad |G-C|+|T-C|
+        \ll q^{1+\rho}/H+q^2 H^{-1.04}+q^2\,2^{-H/4}=o(1).\quad}    \tag{2}
+\]
+若有最低点大于 $M$ 的真圈，其奇点数满足
+\[
+              1\le K\le \frac{q H^{-1/100}}{1000\pi},             \tag{3}
+\]
+则 $C&gt; 5$，因而 $G,T&gt;1$。反向，任一测试超过 1 都必有最低点大于 $M$ 的真圈。具体说，过线的简单圈只能是低端的真圈，过线的真弧必已发生重复。各陈述以 (1) 下足够大的尺度为准。
+
+## 2　误差
+
+由计数假设对二倍区间求和，任一互异奇点真弧都有 $\sum_x\min(1,q/x)\ll q^\rho$。单步相位式沿弧相加，两端点合计至多 2，得
+\[
+     D(h)\left|\sum_{x\ {\rm 在弧上}}e(h\lg x)\right|
+               \le 2+O\left(\sum_x\min(1,q/x)\right)\ll q^\rho .
+\]
+所以互异弧的未归一化权和至多 $O(q^{1+\rho})$。图中含有 $x\ge N$ 标签的简单圈，$N$ 取最接近 $Q/3$ 的整数，用 06 的跳转间隔和同一分段，段内换用这个计数估计，得归一平均权
+\[
+        O(q^{1+\rho}/H+q^2 N^{-1/4}+q^2/N).
+\]
+最后一项是逐顶点匹配误差。其余简单圈都是真圈。真弧一旦重复，前段和末尾不足一圈部分均可用互异弧估计，中间完整周期的平均不超过 $C$。这给 $G,T$ 的上界以及过线必有真圈的断言。
+
+反向，$K&gt;H$ 的真圈由互异弧估计给出可忽略上界。最低点 $m&gt;H^{1.04}$ 的真圈用无端点的逐步式，归一平均权至多 $O(q^2/m)$。因 $2/(1+\rho)\le2/1.93&lt;1.04$，这也趋零。余下真圈从 $m$ 出发，全部状态不超过 $(3/2)^H(H^{1.04}+1)&lt;N$，故每圈的奇输入依次给出图的简单圈。真弧测试从 $m$ 连读 $H$ 项，末段和及用全圈平均替代的末段和都为 $O(q^{1+\rho})$，因为全圈权和也满足互异弧估计。遂得 (2)。
+
+## 3　不删除窄内窗
+
+设 $P(h)$ 是固定一只满足 (3) 的圈的奇输入相位和，$\delta=H^{-1/100}/(2\pi)$，$g_\delta(t)=(1-\|t\|/\delta)_+$。以 Fejér 核和 $g_\delta$ 的非负 Fourier 系数保留对角线及常数项，
+\[
+ \sum_{|h|&lt;J}(1-|h|/J)g_\delta(h\alpha)|P(h)|^2\ge J\delta K .
+\]
+去除零频只损 $K^2$。对 $1\le h&lt;J$，$ha$ 模 $q$ 的最小绝对剩余值记为 $j$，同一 $j$ 至多出现两次，且 $j\ge1$。因为 $h&lt;q/2$，有 $\|h\alpha\|\ge(j-1/2)/q\ge j/(2q)$。于是
+\[
+      \sum_{1\le h&lt;J}D(h)^{-2}
+         \le\frac{q^2}{2}\sum_{j\ge1}j^{-2}&lt;q^2 .
+\]
+若此圈的最大平均权为 $W$，四方向的最大值至少为模的 $1/\sqrt2$，故 $g_\delta(h\alpha)&gt;0$ 的正频率有 $|P(h)|^2\le 2K^2 W^2/(qD(h))^2$。计入负频得
+\[
+            J\delta K-K^2\le4 K^2 W^2 .
+\]
+由 $J\ge q/3$ 及 (3) 即得 $W&gt;5$。证明不要求供不同真圈使用的频率相同。保留极窄内窗并同时按 $D(h)$ 给权，是扩大检出范围的关键。
+
+## 4　尺度及结论边界
+
+沿任意无穷列收敛分母 $q$，取 $H=\lceil q^{1+\rho}\log q\rceil$ 即满足 (1)。因而式 (3) 覆盖每个固定
+\[
+         \xi&lt;\frac{1}{1+\rho}-\frac1{100}
+\]
+下 $K\le H^\xi$ 的整段。右侧对以上两种 $\rho$ 分别为 $0.49736938\ldots$ 和 $0.50707644\ldots$。若另采用 CP2（固定 CP2 声明，见 refs），相邻收敛分母满足 $q_{\rm next}\le q^{1+o(1)}$。对全部整数 $H$ 取不超过 $H^{1/(1+\rho)}/\log H$ 的最后一枚收敛分母，同样满足 (1)，指数范围不变。仅沿前述子列时不需要 CP2。
+
+固定 $M$ 后，$\min(1,G)$ 和 $\min(1,T)$ 在 (1) 的尺度上都有零一极限。若没有超过截止的真圈，(2) 令其趋零。若有，任取一只固定真圈即可使 (3) 最终成立。故 $F_3$ 等价于存在一个固定 $M$ 使该极限为零。这是检验条件。对真正的低端圈仍需上界，某一个尺度未过线也只会排除给定的长度范围。
+
+## 有限证书公开复现程序（Python 3，无第三方库、无文件读写）
+
+```python
+from fractions import Fraction
+b = 3**8
+D = 10**8
+units = [r for r in range(1,b) if r%3]
+c = [0]
+for a in range(1,15):
+    lo,hi=0,2*D
+    while hi-lo&gt;1:
+        k=(lo+hi)//2
+        if k**5*2**(4*a)&lt;=D**5*3**4:
+            lo=k
+        else:
+            hi=k
+    c.append(lo)
+    assert lo**5*2**(4*a)&lt;=D**5*3**4
+    assert (lo+1)**5*2**(4*a)&gt;D**5*3**4
+def row(y):
+    result=[]
+    for a in range(1,15):
+        x,rem=divmod(2**a*y-1,3)
+        if rem==0 and x%3:
+            result.append((c[a],x%b))
+    return result
+rows={r:[row(r+j*b) for j in range(3)] for r in units}
+w=[10**6 if r%3 else 0 for r in range(b)]
+for _ in range(80):
+    new=[0]*b
+    for r in units:
+        new[r]=min(sum(k*w[x] for k,x in case) for case in rows[r])//D
+    w=new
+assert all(w[r]&gt;0 for r in units)
+ratios=[]
+for y in range(1,3*b):
+    if y%3:
+        left=sum(k*w[x] for k,x in row(y))
+        right=D*w[y%b]
+        assert 100*left&gt;=101*right
+        ratios.append((Fraction(left,right),y))
+print(len(ratios),min(ratios),min(w[r] for r in units),max(w))
+```
+
+期望：13122 行，最小行比 109047295681451/107668850000000，余类 217，非零权最小 597127，最大 28606352。此为有限整数校验，未用证明助手。</p>
+<h2>Limitations</h2><p class="plain">本次已独立重生成全部权与系数，逐行校验并与本机原保存结果比对相符。该有限证书只支撑逆树传播引理；尚缺固定低端截止的消失估计。 未证明 F₃，无外部同行评审或新增形式证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · period-finiteness · resonance</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/collatz-layer-circulation-graphs-and-frequency-tests/" class="">https://esythium.github.io/math/research/collatz/collatz-layer-circulation-graphs-and-frequency-tests/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean ↗</a><a href="https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json" class="">https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json ↗</a><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean" class="">https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:48:21Z">2027-01-01T00:48:21Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>13fe3dc77d201ba6e0fd772b5fb03fef32c04a28fd419c8134b0cf0bf4150417</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

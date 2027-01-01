@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single-layer circulation graphs, high-label errors and frequency tests · Esythium</title>
+<meta name="description" content="Current 截断加法表转成单层环流图与线性优化，分析高端误配、实权优化收敛率、原筛单频零一极限及有限长度真弧检验，另给固定低层的假圈。报告有限图的整数证书判据及取值范围。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/collatz-layer-circulation-graphs-and-frequency-tests/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · synthesis</div>
+<h1>Single-layer circulation graphs, high-label errors and frequency tests</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:48:21Z">2027-01-01T00:48:21Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">截断加法表转成单层环流图与线性优化，分析高端误配、实权优化收敛率、原筛单频零一极限及有限长度真弧检验，另给固定低层的假圈。报告有限图的整数证书判据及取值范围。</p>
+<h2>Assumptions</h2><p class="plain">使用正文定义的单层图、截断层与标签；部分全尺度断言依赖固定公开分离界，沿所选收敛分母版本分列。有限图核验为 308124 个组合及29组最优平均权。</p>
+<h2>Basis and argument</h2><p class="plain">同源自有纸面自查稿，保留各部分原前提。未公开旧推导只作为输入，不收入其原稿。
+
+# 截断的单层环流图
+
+前稿截断使用每个下标的两种递推。此处给出同一可行集的单层图，含边界自由量，适用于非负实值或整数。图的边只取决于 $Q$，并不假设存在真圈。
+
+## 1　图与表
+
+设 $Q\ge8$ 为二幂，令
+\[
+ D=\lfloor(2Q-3)/3\rfloor,\qquad N=\lfloor D/2\rfloor+1.
+\]
+即 $3N=Q-1$ 或 $Q+1$。顶点为 $N\le n&lt;2N$。对任意 $w&gt;0$，取唯一 $2^k w\in[3N,6N)$，定义
+$v(w)=\lfloor2^k w/3\rfloor$。
+从以下每个标签 $x$ 放一条边 $v(x)\to v(3x+1)$，重边保留。
+
+* 低标签是 $1&lt;x&lt;Q,\ \gcd(x,6)=1$。
+* 顶层标签是 $Q\le x&lt;2Q$ 的全体整数。
+
+任取非负权 $c(x)$，令
+\[
+ B(n)=\sum_{x}c(x)\sum_{k\ge0}{\bf1}_{[2^kn,2^k(n+1))}(x),
+             \qquad 1\le n&lt;2Q .
+\]
+则 $B(1)=\sum c(x)$。这在标签权与满足 04 第 1 节（同批公开稿，见 refs） 所列二叉条件的截断表之间给出双射。逆映射为低标签 $c(x)=p(x)$，顶层标签 $c(x)=B(x)$。这一步既可取实权也可取整权。
+
+**定理。** 再加两组纯递推，恰好等价于上述有向图每个顶点的总入权等于总出权。特别地，非负整值解由若干有向简单圈的边计数相加得到。
+
+## 2　逐格证明
+
+对一般 $n\ge1$ 令 $\mathcal I_n$ 为将 $[3n,3n+3)$ 模二幂缩放后得到的圆周半开区间。记 $T_n$ 是 $x$ 相位落入该区间的标签总权，$J_n$ 是 $3x+1$ 相位落入的总权。每个相位在单格内至多出现一次。细分时
+\[
+ T_n=T_{2n}+T_{2n+1},\qquad J_n=J_{2n}+J_{2n+1}.
+\]
+设 $1\le n\le D$，$z=\lfloor3n/2\rfloor+1=2^a y$，$y$ 奇，$3\nmid y$，$z&lt;Q$。则
+\[
+\begin{split}
+   T_n&amp;=L_3B(n)+p(y),\\
+   J_n&amp;=B(n)+\sum_{\substack{1\le i\le a\\ 3\mid 2^iy-1}}
+                  p((2^iy-1)/3).
+\end{split}                                                     \tag{5}
+\]
+第一式中已达 $3n$ 的标签缩小二幂进入三格，贡献 $L_3B$。较小标签需乘一个正次二幂。若它能进入，因其原值至多 $(3n+2)/2&lt;Q$，它必须是低标签，故不能进入 $3n$，只能到达 $2z$。其原值恰为 $y$，而 $p(1)=0$ 自动排掉 1。第二式中 $x\ge n$ 时，$3x+1$ 缩小二幂进入三格正好等价于 $x$ 缩小同一次幂进入 $[n,n+1)$。若 $x&lt;n$，进入时只能有 $2^k(3x+1)=2z,\ k\ge1$，必为低标签。因 $x$ 奇，$3x+1$ 偶，改用 $i=a+1-k$ 得所列和式。
+
+由 (5)，$T_n=J_n$ 正好是 04 的式 (4)（同批公开稿，见 refs） 在 $f(z)=Y(n)$ 的读数。因此两组纯递推推出 $1\le n\le D$ 全部格相等。反过来这些格相等时，只取 $z$ 奇数的格就得到 $Y(n)=p(z)$，等价于两组纯递推。
+
+当 $D$ 为奇数时，$N\le n&lt;2N$ 是 $n\le D$ 的最细一整层。若 $D$ 为偶数，最后一个格 $D+1$ 的相等可由其父格 $D/2$ 和左兄弟格 $D$ 相减得到。反向从整层相等可上推所有 $n\le D$。因此纯递推等价于这一整层的 $T_n=J_n$，也就是环流条件。非负环流分解只需从任一正边沿正边续走至顶点重复，扣去该简单圈上最小边权后重复，每次至少少一条正边。整权保持整数。
+
+## 3　低端是真接续，顶层允许误配
+
+每个顶点恰对应一个低于 $Q$ 且与 6 互素的奇数，暂时把 1 也计入。事实上 $2z=2\lfloor3n/2\rfloor+2$ 是 $(3n,3n+3)$ 中唯一的偶数，且 $3\nmid z$。由 $3N=Q\pm1$，有 $z&lt;Q$ 或 $z=Q$。后一种只可能在 $3N=Q+1$ 的末格，且其奇部为 1。反向，任取 $y&lt;Q$ 奇且与 6 互素，归到 $[3N,6N)$ 时须乘至少一次 2，因为 $3N=Q-1$ 时唯一可能不乘的 $y=Q-1$ 被 3 整除。它就落在该格唯一允许的偶数上。故 $v$ 在这批奇数上为双射。
+
+如果某两条连续边的标签为 $x,y&lt;Q$ 且 $3x+1&lt;6N$，则 $v(3x+1)=v(y)$ 迫使 $y=S(x)$。因为 $3x+1$ 归入该段时不需要除以 2，仍是偶数且与 3 互素，唯一性适用。更一般地只要 $S(x)&lt;Q$ 且 $y&lt;Q$，由 $v(S(x))=v(y)$ 和双射性也得到真接续。
+
+任意相邻边都有
+\[
+  \big\|\lg y-\lg(3x+1)\big\|\le\lg(1+1/N),
+\]
+但仅凭误差式不足以逆推在同一格。保留原图时，无需预先给出本原字，就能直接分清整值末层是否有自由质量。
+
+## 4　两个精确优化读数
+
+第一，若只给 $B(1)=1$ 和实值条件，$B(2)$ 是对边权 $1_{\{\text{二进前缀为 }2\}}(x)$ 的期望。其最大值正好是图中的最大平均圈权，可由简单圈达到。使用整数权、最小根质量这一目标时，最小值正好等于图的最短有向圈长。禁止某些低点 $p(x)&gt;0$ 等于直接删掉那些低标签边。上稿的强制完成给出短圈不会无限期由顶层误配支撑的显式阈值。
+
+第二，图上根质量固定为 $K$ 的整数环流给出一组标签，按重数取
+$P(h)=\sum c(x)e(h\lg x)$。每个整数 $h$ 都有
+\[
+ \left|(1-e(h\alpha))P(h)-
+ e(h\alpha)\sum c(x)e(h\lg x)
+       \big(e(h\lg(1+1/(3x)))-1\big)\right|
+ \le 2\pi |h|K\lg(1+1/N).
+\]
+这由逐顶点匹配入边与出边并求和得到。真圈时左边严格为零。若仅取 $Q$ 为多项式高度，右边可以在给定多项式频段上很小，但原窗含有小分母，且这仍是对同一加一差的约束。图的关键额外信息在于同一层每一格的入出完全平衡以及低端唯一性，尚未导出原窗的一致和上界。
+
+---
+
+# 顶层误配的代价与实值优化的收敛率
+
+采用 05 的图（本记录第 1 部分）。把一条有向简单圈的边标签按圈序记成 $x_i$，长度 $L$。凡含有 $x_i\ge N$ 的简单圈称为高端圈。其余圈由 $S(x_i)&lt;Q$ 及低标签唯一性直接得到真整数接续。高端圈中也可能有真圈。这样划分是为了把 $N\le x&lt;Q$ 且 $S(x)\ge Q$ 的可能误配一并覆盖。
+
+记 $\alpha=\lg3$，$w(x)$ 为二进制前缀是 2 的指示，$\rho=H_2(3/5)&lt;1$，其中 $H_2$ 为以 2 为底的二元熵。置
+\[
+ C_0=8\left(1+\frac{2}{1-2^{-(1-\rho)}}\right),
+ \qquad t=\lg N.
+\]
+对 $t\ge32$ 的所有高端圈同时成立
+\[
+ \boxed{\quad \frac1L\sum_i\min(1,H/x_i)
+        \le \frac{16C_0 H^\rho}{t}+\frac{H}{N^{1/4}}\qquad(H\ge1).\quad} \tag{6}
+\]
+由此得截断实值优化的收敛率，具体在第 4 节。重点在于允许单层图中出现跳到顶层的配对，不把它当成真边。
+
+## 1　跳到顶层后，一段时间之内不能返回低处
+
+取 $R=N^{1/2}$。若某边 $x_0\le R$，其下一标签 $x_1$ 要么是 $u=S(x_0)$，要么 $x_1\ge Q$。这是因为 $u\le2R&lt;Q$，且低标签所在格唯一。
+
+在 $x_1\ge Q$ 的情形，对 $1\le j\le\lfloor t/8\rfloor$ 有
+\[
+             x_j\ \ge\ \frac{N}{8(4/3)^{j-1}}&gt;R .                 \tag{7}
+\]
+证明时沿圈可重复取下标，这一结论本身就排除了过早返回。对正实数 $b,c$ 令
+$d(b,c)=2^{\|\lg(b/c)\|}-1$。由三角不等式，$1+d$ 满足乘法形式的三角界。若 $b,c$ 是两个模二幂不同的正整数，则
+\[
+          d(b,c)\ge 1/\max(b,c).
+\]
+因为将两者之一乘非负次二幂达到最优比较后，较小者不超过原两数的最大者，两整数至少相差 1。
+
+置 $d_j=d(x_j,3^{j-1}u)$，$e_j=\max(d_j,1/x_j,1/N)$。格内比值至多 $1+1/N$，故 $e_1\le1/N$，而
+\[
+    d_{j+1}\le (1+e_j)(1+e_j/3)(1+1/N)-1=:b_j.
+\]
+若 $b_j&lt;1/(3^j u)$，则 $e_{j+1}\le b_j$。事实上当 $x_{j+1}\ge Q$ 时显然。否则 $x_{j+1}$ 与 3 互素而 $3^j u$ 被 3 整除，故上述整数分离强迫 $1/x_{j+1}\le d_{j+1}$。
+
+归纳证明只要 $4^{j-1}u\le N/64$ 就有 $e_j+3/N\le8(4/3)^{j-1}/N$。在归纳步中先计算候选上界而不预设 $e_{j+1}\le b_j$。因 $e_j\le1$，
+\[
+       b_j+3/N\le(4/3)(e_j+3/N)(1+e_j).
+\]
+从 $e_1+3/N\le4/N$ 连乘到本步，之前各 $e_i$ 之和小于 $24(4/3)^j/N$，在 $4^j u\le N/64$ 时小于 $\log2$。故
+$b_j+3/N\le 8(4/3)^j/N&lt;1/(3^j u)$，可以使用整数分离，归纳完成。$u\le2R$ 和 $t\ge32$ 保证了 (7) 所需的全部范围。
+
+## 2　真正的连续段
+
+一条奇后继真弧若奇点互异，则
+\[
+                \sum_{x\ \text{在弧上}}\min(1,H/x)\le C_0 H^\rho.
+                                                               \tag{8}
+\]
+这是项目内真弧截断倒数和估计的一种较弱常数版本。为明确依赖，在这里给出证明。把相邻奇点之间的快捷偶步补齐，首尾奇点都保留。所有快捷状态互异，因为重复的偶点会给出相同的下一奇点。
+
+取 $n\ge1$，除去末尾不足 $n$ 步的至多 $n$ 个点。范围 $1\le x\le 2^n$ 内，前 $n$ 个快捷奇偶位逐字至多出现一次。固定低 $j$ 位后将 $x$ 增加 $2^j$ 不变前 $j$ 个奇偶位，并使第 $j$ 步输出相差奇数 $3^{w_j}$，归纳即得。其中 $w_j$ 为前 $j$ 步奇输入数。$w_n&gt;3n/5$ 的总数至多 $2^{\rho n}$，来自二项式权 $(3/5)^{w_n}(2/5)^{n-w_n}$ 求和。$w_n\le3n/5$ 时仿射展开给
+$T^nx\le 3^{w_n}(x+2^n-1)/2^n&lt;2\cdot3^{3n/5}$。这些像互异，且 $(3/5)\alpha&lt;\rho$，故这一层共至多 $4\cdot2^{\rho n}$ 个点。$n=0$ 时同界显然。用最小二幂 $D&#x27;\ge H$，先计到 $D&#x27;$ 的点，再对 $[2^jD&#x27;,2^{j+1}D&#x27;)$ 乘 $H/(2^jD&#x27;)$ 求和，得到 (8)。
+
+## 3　分段
+
+按圈序取 $x_i\le R$ 的各个极大连续段。因为含有高端边，必有间隔，各段内部均为真弧。顶点互异保证对应奇点互异。只看至少碰到一次 $N^{1/4}$ 以下的段。
+
+若这段的最后一条边之后是真后继离开 $R$，则从碰到低点开始至离开 $R$ 至少需要 $t/8$ 步，由 $S(x)+1\le(3/2)(x+1)$ 即得。将这些步数计给这一段。若末端跳到 $Q$ 以上，则 (7) 保证其后至少 $\lfloor t/8\rfloor$ 个标签均大于 $R$，将它们计给这一段。各段计入的步数不重合，每段至少用了 $t/16$ 步。因此这类段至多 $16L/t$ 个，逐段用 (8)。其余标签逐点付 $H/N^{1/4}$，得到 (6)。
+
+## 4　最大平均权的定量分离
+
+固定整数低端截止 $M\ge1$，只考虑 $Q&gt;M$，删去图中 $x\le M$ 的低标签边。令
+\[
+   \lambda_Q(M)=\max_{\text{有向简单圈}}\frac1L\sum_i w(x_i).
+\]
+由 05（本记录第 1 部分），这是保留低端禁令、取 $B(1)=1$ 的实值截断表上 $B(2)$ 的最大值。它随二幂 $Q$ 递增而不增。真实的低点大于 $M$ 的任何圈均可直接截断其前缀表，故 $\lambda_Q(M)\ge A/K-1$，不要求该真圈的所有点均小于 $Q$。连续表 $B(n)=\lg(1+1/n)$ 给出 $\lambda_Q(M)\ge\alpha-1$。
+
+对每一标签 $x$ 令 $k(b)=\lfloor\lg(b/3)\rfloor$，$\theta(b)=\{\lg(b/3)\}$。精确地
+\[
+       k(3x+1)-k(x)=1+w(x).
+\]
+因为 $\lfloor\lg(x+1/3)\rfloor=\lfloor\lg x\rfloor$，而 $k(x)$ 由 $x$ 的首两位决定。所有标签均大于 1。每个三格的左端为 3 的倍数，区间 $[3n,3n+3)$ 内没有严格内部的 $3\cdot 2^a$。所以同格的 $\theta$ 在实直线上相差至多 $\lg(1+1/N)$，无需跨 0。沿圈相加得到
+\[
+ \left|1+\frac1L\sum_iw(x_i)-\alpha
+        -\frac1L\sum_i\lg(1+1/(3x_i))\right|\le\lg(1+1/N).
+\]
+特别地每条高端圈的平均权至多 $\alpha-1+E_N$，其中
+\[
+ E_N=\lg(1+1/N)+
+        \frac{16C_0/t+N^{-1/4}}{3\log 2}.
+\]
+定义
+\[
+ \Lambda(M)=\sup\big(\{\alpha-1\}\cup
+       \{A_\Gamma/K_\Gamma-1:\min\Gamma&gt;M\}\big)
+\]
+时 $\Gamma$ 遍历全部正整数本原真圈。于是
+\[
+  \boxed{\quad\Lambda(M)\le\lambda_Q(M)
+       \le \max\{\Lambda(M),\,\alpha-1+E_N\}.\quad}              \tag{9}
+\]
+这是上面两类圈的分离。若某次 $\lambda_Q(M)&gt;\alpha-1+E_N$，该最优简单圈必全在低端，直接给出真圈，之后所有二幂尺度最优值恒定。若 $\Lambda(M)&gt;\alpha-1$，则充分大的尺度必达到这种情况。没有这种真圈时实值截断最优值相对 $\alpha-1$ 至多为 $O(1/\log Q)$。
+
+因此 $F_3$ 等价于存在一个固定 $M$ 使 $\lambda_Q(M)-(\alpha-1)=O(1/\log Q)$。这还是一个无穷尺度要求。有限次看到上界带以内的值不能证明不存在真圈，显式常数也没有作实用化优化。
+
+## 5　高端圈的频率约束
+
+置 $P(h)=\sum_i e(h\lg x_i)$，$D(h)=|1-e(h\alpha)|$。由逐格匹配的相位误差和 (6)，对所有非零整数 $h$，
+\[
+  \frac{D(h)|P(h)|}{L}
+     \ll |h|^\rho/\log Q+|h|/Q^{1/4}.
+\]
+这有利于低频，仍带 $D(h)$。对没有高端边的真圈，分段所需的间隔可能为空，不能将上式直接套用于任意大的 $Q$。这正是未能排除的分支。
+
+---
+
+# 单层图的有限核验
+
+用本机 Python 3.11 的标准库执行 有限计算的生成程序，输出 有限计算的输出，随后同一次运行从磁盘回读核对。没有调用计算服务器。下面均为有限检查，论文中的全参数结论仍以推导为准。
+
+对 $Q=8,16,\ldots,512$ 每个允许标签分别赋单位权，逐个 $1\le n\le \lfloor(2Q-3)/3\rfloor$ 检查 05 第 2 节（本记录第 1 部分） 的差额、父格合并及两组纯递推对应的符号，共 308124 个标签与下标组合。
+
+对 $Q=8,16,\ldots,4096$，分别保留低标签 $x&gt;M$，其中 $M\in\{1,\min(11,Q-1),Q-1\}$，相同选项合并。29 组最大平均权均有两个整数证书。设报告的有理数为 $p/q$。下界证书逐边列出简单圈，直接求平均，并用该圈重建 $B$ 回验两组纯等式。上界证书为整数顶点势 $V$，对每条允许边 $u\to v$ 核对
+\[
+                V(v)\ge V(u)+q\,w(x)-p .
+\]
+沿任意有向圈相加即得平均权至多 $p/q$。势的数组从顶点 $N$ 起按升序排列。
+
+| $Q$ | $M=1$ | $M=11$ | 仅顶层标签 |
+|---:|---:|---:|---:|
+| 8 | 2/3 | 未取 | 2/3 |
+| 16 | 2/3 | 2/3 | 2/3 |
+| 32 | 5/8 | 3/5 | 3/5 |
+| 64 | 5/8 | 3/5 | 3/5 |
+| 128 | 3/5 | 3/5 | 16/27 |
+| 256 | 3/5 | 3/5 | 10/17 |
+| 512 | 3/5 | 13/22 | 27/46 |
+| 1024 | 3/5 | 13/22 | 17/29 |
+| 2048 | 3/5 | 13/22 | 24/41 |
+| 4096 | 3/5 | 10/17 | 103/176 |
+
+这些数是 $B(2)/B(1)$，加 1 后才与 $A/K$ 比较。$M=1$ 的 $3/5$ 从 128 到 4096 保持不变，但 4096 的下界证书含 5120 等顶层标签。这种有限平台不能直接认作真圈。所有上述 $Q$ 也远小于 06（本记录第 2 部分） 取显式粗常数时的适用门槛。较早的 有限计算的生成程序 是浮点探索，表长参数对应 $2Q$ 附近，为控制计算量在小网格后主动停止，与这里的整数证书无依赖关系。
+
+---
+
+# 原窗单频实权的零一极限
+
+下述判据只在一张显式有限有向图上优化单频实边权。每个尺度只取一个频带，频带是原题近共振窗的子集。与 06（本记录第 2 部分） 的时钟分离不同，这里两个可能的极限有固定的间隔，不依赖最短未排周期。尚未证明存在截止使结果落到零侧。
+
+## 1　测试
+
+固定整数 $M\ge1$。对每个整数 $H\ge3$ 置 $Q=2^H&gt;M$，用 05 第 1 节（本记录第 1 部分） 的单层图，删除所有 $x\le M$ 的低标签边。具体地，$N$ 为最接近 $Q/3$ 的整数，把 $b&gt;0$ 乘二幂归入 $[3N,6N)$ 后除以 3 取下整，得到顶点 $v(b)$。边为
+\[
+   v(x)\longrightarrow v(3x+1),\qquad
+   \begin{cases}
+    M&lt;x&lt;Q,\quad \gcd(x,6)=1,\quad\text{或}\\
+    Q\le x&lt;2Q.
+   \end{cases}
+\]
+取 $\alpha=\lg3,\ D(h)=|1-e(h\alpha)|,\ e(t)=\exp(2\pi i t)$，令
+\[
+ \mathcal W_H=\{1\le h\le H:H^{-1/50}\le D(h)\le H^{-1/100}\}.
+\]
+该窗满足原题 $HD(h)^{100}\le1$。设
+\[
+ \mathcal R_H(M)=
+ \max_{h\in\mathcal W_H}\ \max_{\mathcal C}
+        \frac1{|\mathcal C|}\sum_{x\text{ 为 }\mathcal C\text{ 的边}}
+                 \cos(2\pi h\lg x),
+                                                               \tag{10}
+\]
+其中 $\mathcal C$ 遍历有向简单圈，空频带取零。图中总有圈，例如顶层每个顶点都有可用标签，也可用纯连续表给出的非零环流。这个最大值等价于在非负实环流上取总质量 1 后作线性优化，再在频率上取最大值。无需输入任何候选真圈。
+
+**定理。** 记 $\rho=H_2(3/5)=0.97095059\ldots$。
+
+1. 若所有正整数真圈均碰到 $[1,M]$，则 $|\mathcal R_H(M)|\ll H^{\rho+1/50-1}=o(1)$。
+2. 若存在一条最小点大于 $M$ 的正整数真圈，奇点数为 $K$，则沿 $\alpha$ 的任意充分大既约逼近分母 $H$ 满足 $|\alpha-a/H|&lt;H^{-2}$ 时，
+\[
+                    \mathcal R_H(M)\ge 1-2\pi^2 H^{-1/(100K)}.
+                                                               \tag{11}
+\]
+这样的 $H$ 无穷多。采用前轮 04 第 1 节所列 $9/2$ 分离输入（前轮公开对数放大稿，见 refs） 时，(11) 对全部充分大 $H$ 成立。这里没有重编该外部证明，不使用多对数的联合定量逼近。
+
+所以沿逼近分母存在严格的零一极限。采用上述单对数比分离输入时，全部整数 $H$ 上都有
+\[
+ \boxed{\displaystyle
+ \lim_{H\to\infty}\mathcal R_H(M)=
+ \begin{cases}
+ 0&amp;\text{若没有最小点超过 }M\text{ 的真圈},\\
+ 1&amp;\text{若至少有一条这样的真圈}.
+ \end{cases}}                                                   \tag{12}
+\]
+特别地，$F_3$ 等价于存在固定 $M$ 使 $\liminf_H\mathcal R_H(M)&lt;1$。只沿逼近分母读数时这一等价完全初等。
+
+## 2　有大标签时逐频消失
+
+若图的简单圈有某个标签至少为 $N$，用 06 式 (6)（本记录第 2 部分） 和图中同格配对误差，得到
+\[
+ \frac{D(h)}{|\mathcal C|}
+ \left|\sum_{x\in\mathcal C} e(h\lg x)\right|
+ \ll H^\rho/\log Q+H/Q^{1/4}\qquad(1\le h\le H).
+\]
+在 $\mathcal W_H$ 上除以 $D(h)\ge H^{-1/50}$，且 $\log Q=H\log 2$，右侧变为 $O(H^{\rho+1/50-1})$。若没有大标签，$x&lt;N$ 使 $S(x)&lt;Q$，低端顶点的唯一性迫使所走每条接续都是真实的奇后继，因此得到最小点大于 $M$ 的真圈。在第 1 种情形这种分支不存在。
+
+## 3　固定真圈能在同一窗内接近满和
+
+固定一条最小点大于 $M$ 的真圈，奇点 $x_1,\ldots,x_K$。它们对所有充分大 $Q$ 都小于 $N$，在图上给出互异顶点的一条简单圈。只需同一个 $h$ 令其全部相位接近 0。
+
+对 $0&lt;r&lt;1/2$ 记 $g_r(t)=(1-\|t\|/r)_+$。这是长度 $r$ 的区间指示自相关除以 $r$，傅里叶系数非负且绝对可和，常数项为 $r$。置
+\[
+      \delta=(2\pi)^{-1}H^{-1/100},\qquad
+      \epsilon=H^{-1/(200K)} .
+\]
+在充分大 $H$ 上 $\epsilon&lt;1/2$。由 Fejér 核非负，只保留各因子的常数项就有
+\[
+ \sum_{|h|&lt;H}(1-|h|/H)g_\delta(h\alpha)
+               \prod_{j=1}^K g_\epsilon(h\lg x_j)
+ \ \ge\ H\delta\epsilon^K=(2\pi)^{-1}H^{197/200}.
+\]
+每个频率贡献至多 1。若 $D(h)&lt;H^{-1/50}$，则 $\|h\alpha\|&lt;H^{-1/50}/4$。沿所述逼近分母，长度 $H$ 的一块内这些频率至多 $O(H^{49/50}+1)$ 个，因为 $ha/H$ 是均匀网格，块内相对平移误差小于 $1/H$。两侧加零频仍是 $o(H^{197/200})$。
+
+在全整数 $H$ 上若用 $\|q\alpha\|\gg q^{-9/2}$，取 Dirichlet 逼近 $q\le\sqrt H,\ |q\alpha-a|\ll H^{-1/2}$，约为互素后仍满足这两条，且 $q\gg H^{1/9}$。分成长度 $q$ 的块，每块按相对平移比较均匀网格，末尾不足一块另计。所得频数
+$O(H^{49/50}+H/q+q)=o(H^{197/200})$。
+
+因此至少有一项可取 $1\le h&lt;H$，$D(h)\ge H^{-1/50}$，同时 $D(h)\le2\pi\|h\alpha\|\le H^{-1/100}$ 且 $\|h\lg x_j\|\le\epsilon$ 对所有 $j$ 成立。逐项 $\cos(2\pi h\lg x_j)\ge1-2\pi^2\epsilon^2$，即 (11)。整个下界不需要这些对数之间线性无关。
+
+## 4　只用连续权的版本
+
+若要完全避免判断实数是否恰等于窗边界，可在所有 $1\le h\le H$ 上给余弦边权乘
+\[
+ \min(1,H^{1/50}D(h))\ (1-H^{1/100}D(h))_+.
+\]
+第 2 节同样给出高端圈的消失界。第 3 节改取 $\delta=(2\pi)^{-1}H^{-1/100-1/500}$，$\epsilon=H^{-1/(500K)}$，正核下界为常数乘 $H^{1-1/100-2/500}$，仍超过被删掉的 $O(H^{49/50}+H^{8/9})$。在命中项上乘子至少为 $1-H^{-1/500}$，所以零一极限不变。此版本每个固定 $H$ 的全部边权可作带误差的有理近似，最大平均权的误差不超过逐边一致误差。图规模仍随 $H$ 指数增长。
+
+## 5　未过的部分
+
+这里的高端圈估计用到了三格精确匹配和低端真边。只给相位误差上限而不要求低端唯一匹配，不能据此划出真实连续段。反向用的是一个固定真圈，充分大 $H$ 的门槛依赖它。式 (12) 还没有提供任何固定截止的零侧证明，因而没有给出原题各盒上未归一化的 $o(H\log H)$ 上界。
+
+---
+
+# 单频检验的多项式长度真弧版
+
+将 08（本记录第 4 部分） 的单层图压缩为有界起点的真弧测试。还可以对一整个随 $H$ 增长的周期长度范围同时证明检出。测试和结论仍是判据，未知的是某个固定 $M$ 后是否最终消失。
+
+## 1　三个量的统一误差
+
+保留
+$\mathcal W_H=\{1\le h\le H:H^{-1/50}\le D(h)\le H^{-1/100}\}$，
+$D(h)=|1-e(h\alpha)|,\ \alpha=\lg3$。
+令
+\[
+       \rho=H_2(3/5),\qquad \gamma=1-\rho-1/50=0.0090494\ldots,
+       \qquad R=H^{103/100}.
+\]
+取 $1\le M&lt;2^H$。用实线性形式 $\phi(z)=\Re z$，也可同时允许 $\phi\in\{\Re,-\Re,\Im,-\Im\}$，三种量采用同一选择。每种量均把零纳入最大值的候选，空集也取零。
+
+* $G_H(M)$ 为 08 式 (10)（本记录第 4 部分） 的正部，若允许四种方向则再在四个方向取最大。
+* $C_H(M)$ 取所有最小点超过 $M$ 的正整数本原真圈，逐个用
+$\phi(K^{-1}\sum_{x\in\Gamma\text{ 奇}} e(h\lg x))$，再对圈、$h\in\mathcal W_H$ 和允许方向取上确界。这里 $K$ 每次为该圈的奇点数。
+* $T_H(M)$ 只取奇数 $M&lt;x\le R$。令 $x_i=S^i x$，$S(x)=\operatorname{odd}(3x+1)$。要求 $x_i&gt;M$ 对 $0\le i&lt;H$ 成立，不要求返回。取
+\[
+            \phi\left(\frac1H\sum_{i=0}^{H-1} e(h\lg x_i)\right)
+\]
+在起点、$h\in\mathcal W_H$ 和允许方向的最大值。
+
+则对所有充分大的 $H$ 和所有所述 $M$ 同时有
+\[
+        \boxed{\quad |G_H(M)-C_H(M)|+|T_H(M)-C_H(M)|
+                         \ll H^{-\gamma}.\quad}                 \tag{13}
+\]
+除原窗外，若在 $1\le h\le H$ 使用 08 第 4 节的连续乘子（本记录第 4 部分），(13) 同样成立。因而每个固定 $M$ 下真弧检验与图检验有相同的零一极限。真弧检验不需要预先找出周期，也不需要图中指数多个顶点。
+
+## 2　证明
+
+任意互异奇点真弧 $x_0,\ldots,x_{r-1}$ 满足
+\[
+  D(h)\left|\sum_{i&lt;r}e(h\lg x_i)\right|
+     \le2+O\left(\sum_{i&lt;r}\min(1,H/x_i)\right)
+     \ll H^\rho,\qquad 1\le h\le H.                           \tag{14}
+\]
+首式由 $e(h\lg x_{i+1})=e(h\alpha)e(h\lg x_i)e(h\lg(1+1/(3x_i)))$ 逐项相减，只剩两个端点。末式是 06 式 (8)（本记录第 2 部分）。整圈时同样成立。除窗内的 $D(h)$ 后无论 $r$ 多长，未归一化的弧和至多 $O(H^{1-\gamma})$。使用连续乘子时，乘子除以 $D(h)$ 同样至多为 $H^{1/50}$。
+
+对 $T_H$ 中的真弧，若有重复，则重复前有互异的前段，随后若干完整周期，末尾至多一个不完整周期。前后两段分别用 (14)。因 $H$ 个读数均大于 $M$，出现整周期时它必是 $C_H(M)$ 中的真圈。无重复时直接用 (14)。这给 $T_H\le C_H+O(H^{-\gamma})$，即使放开起点上限也成立。
+
+对 $C_H$ 中的真圈，$K&gt;H$ 时由 (14) 可忽略。最小点 $m&gt;R$ 时，直接在整圈用 $\sum_i H/x_i\le KH/m$，得到模除以 $K$ 后至多 $O(H^{1+1/50}/m)=O(H^{-1/100})$。余下 $K\le H,\ m\le R$ 时从 $m$ 出发读满 $H$ 步。末尾不足一圈的实际和由 (14) 为 $O(H^{1-\gamma})$，而用整圈平均值乘这段长度来替代也至多为同一量级。这给 $C_H\le T_H+O(H^{-\gamma})$。
+
+图中所有含有大于等于 $N$ 的标签的圈都已由 08 第 2 节（本记录第 4 部分） 排到 $O(H^{-\gamma})$ 内，其余为真圈。故 $G_H\le C_H+O(H^{-\gamma})$。反过来上段未被忽略的真圈全部满足
+\[
+             x_i+1\le (3/2)^H(R+1)&lt;N,\qquad N\sim 2^H/3.
+\]
+由低标签的顶点唯一性，它们逐个都出现在图中，给出逆向估计。
+
+## 3　一次测试可覆盖多少长度
+
+本节取四方向和硬子窗。沿 08（本记录第 4 部分） 的逼近分母 $H$，或沿用其中单对数分离输入取全部大整数 $H$。有绝对常数 $c&gt;0$，使若存在最小点大于 $M$、奇点数
+\[
+                         1\le K\le c H^{1/100}                  \tag{15}
+\]
+的真圈，则 $C_H(M)\gg K^{-1/2}$，进而 $T_H(M),G_H(M)\gg K^{-1/2}$。这里 $H$ 的充分大门槛不依赖 $K,M$。
+
+事实上令 $\delta=H^{-1/100}/(2\pi)$，$P(h)$ 为该圈的和，$g_\delta$ 为 08（本记录第 4 部分） 的三角函数。由两次非负核，保留自配对及 $g_\delta$ 常数项，
+\[
+       \sum_{|h|&lt;H}(1-|h|/H)g_\delta(h\alpha)|P(h)|^2
+                    \ge H\delta K .
+\]
+删去 $D(h)&lt;H^{-1/50}$ 的项，含零频，共损失至多 $O(H^{49/50}K^2)$，取 (15) 中 $c$ 充分小可保留至少一半。其余项均在正负硬子窗，非零权项至多 $O(H^{99/100})$ 个，两种计数都由 08 第 3 节（本记录第 4 部分） 的网格比较得到。因此某个正频率有 $|P(h)|\gg\sqrt K$。取四方向中最大的，至少保留模的 $1/\sqrt2$。再用 $\gamma&gt;1/200$ 吸收 (13) 的误差。
+
+例如将阈值取成 $H^{-7/1000}$。在上述取值范围的充分大 $H$ 上，只要有 (15) 的真圈，$T_H(M)$ 必高于阈值；若 $T_H(M)$ 高于阈值，则必有最小点大于 $M$ 的真圈，且某个命中起点的 $H$ 步内已发生重复。后一方向由 (14) 即得，不需分离输入。两个方向没有把阈值以下的一次观测解释成全部长度的排除。
+
+## 4　范围
+
+连续权时，测试至固定精度仅需多项式数量的整数起点、日期及频率，每个轨道值的位数为 $O(H)$。并非要求实际扫描巨大门槛下的全图。等价检验有意使用了归一化平均及固定低端截止，不能直接当成原题所有盒上未归一化的和界。
+
+---
+
+# 任意固定单层及所有较低层的舍入障碍
+
+04（同批公开稿，见 refs） 允许截断随 $K$ 增长。反过来问，能否在固定单层用全部加法等式、二叉非负整数性、精确时钟与逐格近似连续表的条件，就排除所有更长原始游走？下述构造给出否定结论。它不涉及后来高层的真实奇接续。
+
+## 1　逐格同时舍入
+
+给定二幂 $Q\ge8$。令 $A/K$ 为 $\alpha=\lg3$ 的既约上逼近，$\Delta=A-K\alpha$，并满足
+\[
+                      0&lt;\Delta&lt;1/Q.
+\]
+每个固定 $Q$ 都有无穷多这样的 $K$，如取上方的连分数收敛分数。取圆周点
+$t_i=t_0+iA/K\bmod1,\ 0\le i&lt;K$。这是一组等分点。可以取 $t_0$ 使每个 $t_i$ 都不落入任何
+\[
+                   [\lg n-\Delta/K,\lg n]\bmod1,\qquad 1\le n\le Q .
+\]
+因为在 $t_0$ 上坏集长度之和至多 $Q\Delta&lt;1$。另可避开下面所用的有限个格端点。
+
+定义 $B(n)$ 为这些点落入圆周半开格 $[\lg n,\lg(n+1))\bmod1$ 的个数，$n=1$ 时取整圆。则
+\[
+ B(1)=K,\qquad |B(n)-K\lg(1+1/n)|&lt;1\quad(n\ge1).
+\]
+二叉细分恰好分割每格，所以 $p=(1-L_2)B=0$。三叉细分的并是原格转动 $\alpha$。等分点在平移 $A/K$ 下不变，故三叉格的计数等于原格反向平移 $\Delta/K$ 后的计数，两个边界都没有越过点。因而
+$Y=(1-L_3)B=0$ 对 $1\le n&lt;Q$ 成立。特别地 04（同批公开稿，见 refs） 要求的两组纯递推在总表长 $2Q-1$ 内全部成立。对任何较小二幂 $Q&#x27;$ 直接截取同一张表也成立。
+
+前缀 2 的格为 $[0,\alpha-1)$。等分点在 $[0,A/K-1)$ 中恰有 $A-K$ 个。若有点落在两者之差 $[\alpha-1,A/K-1)$，反向平移 $A/K$ 后就在 $[-\Delta/K,0)$，这已由 $n=1$ 排除。因此
+\[
+                         B(2)=A-K .
+\]
+
+## 2　同一顺序给出整层闭游走
+
+在 05 的图（本记录第 1 部分） 取 $x_i=\lfloor Q2^{t_i}\rfloor$，$0\le t_i&lt;1$。都是顶层标签，且各个标签的重数恰是 $B$ 在顶层对应格的值。对任意实数 $r\in[Q,2Q)$，有 $v(\lfloor r\rfloor)=v(r)$。若 $3N=Q-1$，这由未缩放边界及除 2 后的原边界均为整数得到。若 $3N=Q+1$，唯一可能需要乘 2 的 $[Q,Q+1)$ 统一落入最后一个顶点，因为 $2Q=6N-2$。
+
+又有 $v(3x_i+1)=v(3Q2^{t_i})$，因为三倍后在 $[3x_i,3x_i+3)$，缩小二幂所用的全部边界都是 3 的倍数。顶点相位分割的边界为 $\lg(3n)$，$N\le n\le2N$。$t_i+\alpha$ 与 $t_i+A/K$ 之间若夹有某个 $\lg(3n)$，则 $t_i$ 落入第 1 节禁止的 $[\lg n-\Delta/K,\lg n]$，这不可能。因此
+\[
+                     v(3x_i+1)=v(x_{i+1}).
+\]
+同一顺序对全部较低层也成立。若标签字有真周期 $d\mid K$，则前缀 2 计数 $A-K$ 是 $K/d$ 的倍数，与 $(A,K)=1$ 矛盾。故这是周期恰为 $K$ 的闭游走，虽然顶点和标签允许重复。
+
+## 3　所排除的推理
+
+按 $K$ 先选上方收敛分数时有 $\Delta&lt;1/K$，所以这些现象甚至可同时覆盖全部 $Q\le K$。任何固定低端禁令 $x\le M&lt;Q$ 的低标签均未使用。等分点也给出了全部格的严格小于 1 的舍入误差。因此这些条件的任意合取都不能凭一个固定截断给出全长度禁止。
+
+这里的 $p$ 在截断内为零，而 $B$ 的正质量全在末层以标签形式读出。往更深处延长时不再保证三叉等式。没有构造奇整数的真圈、未给出整圈分母整除，也没有排除利用其他约束作单层判别的可能。</p>
+<h2>Limitations</h2><p class="plain">有限图只核列示 Q,M，记录内保留计算范围、算法和证书条件，未在本次重新生成全部早先图证书。固定层级模拟圈未必是真圈。 未证明 F₃，无外部同行评审或新增形式证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · period-finiteness · resonance</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/collatz-prefix-tables-decomposition-and-integral-completion/" class="">https://esythium.github.io/math/research/collatz/collatz-prefix-tables-decomposition-and-integral-completion/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean ↗</a><a href="https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json" class="">https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:48:21Z">2027-01-01T00:48:21Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>90881dc49d8279de71f38935ccd92825279b766ccef64b2791387a93d9b92022</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
