@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [Exact denominators of cyclotomic tests and denominator recovery by folding Collatz words](https://esythium.github.io/math/research/collatz/cyclotomic-test-denominators-and-folding-recovery/) · Research draft · Current · v1 · Collatz &#183; cyclotomic &#183; denominators &#183; folding &#183; periodic&#45;words
 - [Sparse input transpositions preserving local Collatz congruence&#44; valuations and predecessor trees](https://esythium.github.io/math/research/collatz/sparse-input-transpositions-preserving-local-collatz-structure/) · Research draft · Current · v1 · Collatz &#183; congruence &#183; predecessor&#45;trees &#183; resonance &#183; sparse&#45;transpositions
 - [Global logarithmic resonance amplification and criteria for Collatz period finiteness](https://esythium.github.io/math/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/) · Research draft · Corrected · v2 · Collatz &#183; logarithmic&#45;lower&#45;bound &#183; matching &#183; period&#45;finiteness &#183; resonance
 - [Unit modifications of Collatz and sharp logarithmic resonance growth for a one&#45;defect arc](https://esythium.github.io/math/research/collatz/unit-perturbations-and-sharp-logarithmic-resonance-bound/) · Research draft · Current · v1 · Collatz &#183; Dirichlet&#45;kernel &#183; resonance &#183; sharpness &#183; unit&#45;perturbation
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Power lower bounds in the Collatz resonance window from a subset of low odd integers](https://esythium.github.io/math/research/collatz/resonant-moment-transfer-from-low-integer-subsets/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; low&#45;points &#183; moments &#183; resonance
 - [Log&#45;log lower bound in the original Collatz resonance window for exponential peaks](https://esythium.github.io/math/research/collatz/resonance-window-loglog-lower-bound/) · Research draft · Current · v1 · Collatz &#183; Fourier &#183; log&#45;log &#183; peak &#183; resonance
 - [六段增量平方类的任意固定阶能量](https://esythium.github.io/math/research/collatz/six-window-high-moments/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
-- [临界圈的多日共同等和与短间距日历](https://esythium.github.io/math/research/collatz/shared-integer-pair-sum-calendars/) · Research draft · Current · v1 · Collatz &#183; 交叉方法 &#183; 动力系统
 
 <!-- research:end -->
 
