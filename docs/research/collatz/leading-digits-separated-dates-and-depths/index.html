@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leading digits at separated dates and depths on positive Collatz arcs · Esythium</title>
+<meta name="description" content="Current 在奇输入均至少 M 的长正整数弧上，二进取连续奇输入，三进取连续全部输入。对长度至少 M^λ 的样本，给出指定有效数字与 Benford 模型的总变差幂次误差。固定多组日期和深度按 T2 分离时，给出同底的联合分布。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/leading-digits-separated-dates-and-depths/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Leading digits at separated dates and depths on positive Collatz arcs</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在奇输入均至少 M 的长正整数弧上，二进取连续奇输入，三进取连续全部输入。对长度至少 M^λ 的样本，给出指定有效数字与 Benford 模型的总变差幂次误差。固定多组日期和深度按 T2 分离时，给出同底的联合分布。</p>
+<h2>Assumptions</h2><p class="plain">λ&gt;0 固定。位置个数、总读长、深度及分离余量满足 T 与 T2 的条件，抽样前确定。采用两对数的有限幂次下界及有限赋值子空间定理。 涉及双侧估计 (A1) 的推论取 |h log₂3−u|&gt;1/(24480 h^4.7) 为输入，h 为正整数，u 为整数。相关积分与双侧估计见所列 Math Collab 记录。</p>
+<h2>Basis and argument</h2><p class="plain">历史阶段稿 · 2026 年 12 月 13 日。下文保留原节号与数学记号。快捷映射在偶数上折半，在奇数上取 (3x+1)/2。字母编号标识原稿，跨稿引用按题名或编号标示。
+
+# T　任意极差的真圈在二进和三进有效数字上的一致分布
+
+2026 年 12 月 13 日。主路线 I，关联 I∩II。本篇处理大值状态的**有效数字**，即从最高位起数的数字。对最低位奇偶字得到的熵率见 L。两者不能混用。
+
+## 1　任意短弧定理
+
+以下 $b=2$ 或 3，$M\to\infty$ 是下界。对正实数 $x$ 记
+\[
+  s_b(x)=b^{\{\log_b x\}}\in[1,b),\qquad
+  d_{b,j}(x)=\lfloor b^j s_b(x)\rfloor\bmod b,\qquad j\ge 0 .
+\]
+$j=0$ 为首个非零数字，采用终止后补零的约定。令 $\mathsf B_b$ 为 $s=b^U$ 的分布，其中 $U$ 在 $[0,1)$ 上均匀，即密度 $1/(s\ln b)$。称为 Benford 律。
+
+考察快捷 Collatz 的一个正整数轨道片段。不要求本原、成圈或斜率条件。要求所用的奇输入均不小于 $M$。在二进制取连续奇输入为样本，在三进制取连续全部输入为样本。固定 $\epsilon\in(0,1)$，$\lambda&gt;0$。存在 $c,\sigma&gt;0$（只依赖 $\epsilon,\lambda$），对任何这样的、长至少 $M^\lambda$ 的样本段和任意位置集合
+\[
+       I\subseteq\{0,\ldots,\lfloor(1-\epsilon)\log_b M\rfloor\},
+               \qquad |I|\le c\lg M
+\]
+都有
+\[
+ \boxed{\quad
+ d_{\rm TV}\big(\operatorname{law}_{\rm dates}(d_{b,j}(x):j\in I),
+                    \operatorname{law}_{s\sim\mathsf B_b}(d_{b,j}(s):j\in I)\big)
+                  \ll_{\epsilon,\lambda} M^{-\sigma}. \quad}            \tag{1}
+\]
+这里样本日期均匀选，位置集合按整段指定，不能在看见抽到的日期后更换。按有限状态空间定义，总变差距离是概率绝对差之和的一半。常数可选得满足 $c\lg b&lt;\sigma/2$。因此每个有效指定模式都有相对误差 $O(M^{-\sigma/2})$。若 $\min I\ge \epsilon&#x27;\log_b M$，其中 $\epsilon&#x27;&gt;0$，则 Benford 边缘可进一步换成独立均匀的 $b$ 进数字，仍有幂次相对误差（指数可以减小）。这里及下文 $\lg=\log_2$。
+
+取本原圈最小值 $m$ 为 $M$，因为乘积式与算术下界 (A1) 给 $m\ll K^{5.7}$，两套日历的**全圈**以及任意长至少 $m^{1/10}$ 的对应日期段均满足 (1)，不依赖极差、时钟互素、OpenAI 输入或新的子空间定理。若有无穷多圈，互不相交保证沿去重的族 $m\to\infty$。本篇只需 (A1) 那样的某个有限幂次。为免误读，$c$ 不主张具有可实际计算的大数值。
+
+## 2　两套日历
+
+在任意一次快捷奇步，写 $\delta(x)=\log_b(1+1/(3x))$。偶步没有此项。若按奇输入编号，并沿用 $t_j$ 为奇出现时刻，二进制有
+\[
+       \log_2 x_j=\log_2 x_0+j\alpha-t_j+\sum_{i&lt;j}\delta(x_i),
+             \qquad \alpha=\log_2 3 .
+\]
+三进制按全部输入编号，$J_t$ 是之前的奇输入次数，故
+\[
+        \log_3 x_t=\log_3 x_0-t/\alpha+J_t+
+                               \sum_{i&lt;t,\;x_i\ {\rm odd}}\delta(x_i).
+\]
+偶步可以极长。第一式的整数 $t_j$ 和第二式的整数 $J_t$ 取小数部分时完全消失。因此对任一长度 $L$ 的相应日期段，从段首相位 $\gamma$ 起，有
+\[
+        \log_b x_j\equiv\gamma+j\beta+u_j\pmod1,\qquad
+              0\le u_j\ll L/M,\qquad
+     \beta=\alpha\ (b=2),\quad \beta=-1/\alpha\ (b=3).             \tag{2}
+\]
+式 (A1) 对两者都给 $\|h\beta\|\gg h^{-4.7}$。对倒数，只需把距 $h/\alpha$ 最近的整数乘以 $\alpha$，此整数与 $h$ 同阶。
+
+取 $a=\min(\lambda/2,\epsilon/8,1/20)$。可以把整段分成长在 $[M^a,3M^a]$ 的整数个日期的段。只需证明每段的一致结论，故下文均取 $L$ 在此范围。与无扰动相位相比，除距整数 $O(L/M)$ 的点外，尾数改变至多 $O_b(L/M)$。这样的越缝点至多一个，因为 $L^{5.7}=o(M)$ 及上述间距下界。
+
+## 3　多项式范围内的全部 Fourier 频率
+
+写 $e(y)=\exp(2\pi i y)$，$z_b(v)=(b^v-1)/(b-1)$。对任意固定 $B&gt;0$，有 $\delta_B&gt;0$，使
+\[
+ \sup_{\gamma\in\mathbb R,\ 1\le |q|\le L^B,\ q\in\mathbb Z}
+ \left|L^{-1}\sum_{0\le j&lt;L}e(q z_b(\{\gamma+j\beta\}))
+                 -\int_0^1 e(q z_b(v))\,dv\right|
+                         \ll_B L^{-\delta_B}.                       \tag{3}
+\]
+我们给出基本差分证明，以明确不需要高频随机性假设。
+
+**低频。** 取互素的 $v,w$ 使 $1\le v\le\sqrt L,\ |v\beta-w|\le 2/\sqrt L$，由抽屉原理得。下界给 $v\gg L^{.5/4.7}$。每连续 $v$ 项可以同从段首平移后的均匀网格逐项配对，圆周误差不超过 $2/\sqrt L$。整段因此有区间差异 $O(v^{-1}+v/L)=O(L^{-.1})$。被积函数变差为 $O_b(|q|)$，分部求和处理 $|q|\le L^{.02}$。
+
+**高频。** 再按抽屉原理另选 $1\le h\le L^{.001}$，使 $s=\|h\beta\|\le2L^{-.001}$，另有 $s\gg L^{-.0047}$。按 $j\bmod h$ 分组，每组相位沿圆周以有符号的步长 $\pm s$ 行进。按跨缝切开，每组首尾至多损失 $O(s^{-1})$ 项，全部损失之比 $O(h/(Ls))$ 为负幂。每一整圈段长度 $P=s^{-1}+O(1)$，其相位函数可写成
+\[
+          f(y)=q\, z_b(c\pm sy),\qquad 0\le c\pm sy\le1.
+\]
+取 $k=\lceil\log_{1/s}|q|+1/4\rceil$。由于 $|q|&gt;L^{.02}$，充分大时 $k\ge 3$ 且 $k\le C_B$。对整个连续区间，
+\[
+ c_k |q|s^k\le |f^{(k)}(y)|\le C_k |q|s^k,\qquad
+                 s^{5/4}\le |q|s^k\le s^{1/4}.
+\]
+用 $k-2$ 次 van der Corput 差分，每个步长在 $[1,H]$ 内，$H=\lfloor P^{1/(16k)}\rfloor$。对任一差分后的相位 $g$，积分公式给二阶导数同号，大小在 $\Lambda$ 与 $C_k&#x27;\Lambda$ 之间，其中
+\[
+          P^{-5/4}\ll_k\Lambda= c_k |q|s^k\prod h_i
+                                   \ll_k P^{-3/16}.
+\]
+故相应二阶和除以 $P$ 后为 $O_k(\Lambda^{1/2}+P^{-1}\Lambda^{-1/2})=O_k(P^{-3/32})$。
+
+所用二阶估计可这样证明。$g&#x27;$ 单调，将距整数不超过 $\sqrt\Lambda$ 的部分及两端相交的单位格删去，最多删 $O_k((P\Lambda+1)(1+\Lambda^{-1/2}))$ 项。剩下 $O_k(P\Lambda+1)$ 段中，每段的一步相位差单调并落在两个连续整数之间、距端点至少 $\sqrt\Lambda$。写
+\[
+ e(g(j))=\frac{e(g(j+1))-e(g(j))}{e(g(j+1)-g(j))-1}.
+\]
+分部求和，分母倒数的端值及沿该弧的总变差均为 $O(\Lambda^{-1/2})$，故有上述估计。差分回推每次只用
+\[
+ \left|P^{-1}\sum u_j\right|^2
+        \ll H^{-1}+\max_{1\le h\le H}
+                         \left|P^{-1}\sum u_{j+h}\overline{u_j}\right| ,
+\]
+它由零延拓、对 $H$ 个平移求平均与 Cauchy 直接得到。因为 $k$ 固定有界，得到 $O_B(P^{-c_B&#x27;})$ 的归一化估计，且 $P\gg L^{.001}$。积分部分换元后对光滑密度分部积分为 $O(1/|q|)$，得到 (3)。
+
+把 (2) 的扰动放回，设 $\mu$ 是实际样本 $z=(s_b(x)-1)/(b-1)$ 的分布，$\nu$ 是对应的 Benford 分布。由 (3) 取 $B=2/a$，对 $Q=\lfloor M^{1-\epsilon/2}\rfloor$，有某个 $\xi&gt;0$ 使
+\[
+                 |\widehat\mu(q)-\widehat\nu(q)|\ll M^{-\xi}
+                          \qquad (|q|\le Q).                       \tag{4}
+\]
+确实，除一个可能跨缝的日期外，误差是 $O(QL/M)$，另付 $O(1/L)$。这里 $\xi$ 可以非常小。
+
+## 4　任取不连续数字
+
+下面给出从 (4) 到任意散布数字的一步。令 $p=\max I$（空集无事可证），$R=(b-1)b^p$。在 $z\in[0,1)$ 上，指定模式的指示函数 $F$ 在每个 $[j/R,(j+1)/R)$ 上等于 $f(j)$。因为 $s=1+(b-1)z$，$j$ 的首位取值 $0,\ldots,b-2$，对应实际首位减 1，其余数字原样保留。傅里叶系数一律按概率归一化。
+
+**离散 Fourier 系数绝对值和。** 从首位取值是否符合开始。把正的指定位置按顺序列成 $p_1&lt;\cdots&lt;p_t$，$p_0=0$，$g_i=p_i-p_{i-1}$。在已处理的 $r$ 个格上增加 $g$ 位，末位要求为 $a_0$，则
+\[
+ f_{\rm new}(b^g j+w)=f_{\rm old}(j)\,1_{w\equiv a_0\pmod b},
+               \qquad 0\le w&lt;b^g .
+\]
+因此 $\widehat f_{\rm new}(q)$ 是 $\widehat f_{\rm old}(q\bmod r)$ 乘以
+\[
+                  b^{-g}\sum_{w\equiv a_0\ (b)} e(-qw/(rb^g)).
+\]
+将 $q=v+\ell r$ 中的 $v$ 固定，$0\le\ell&lt;b^g$。后因子绝对值至多
+$\min(1/b,\ 1/(2b^g\|(\ell+v/r)/b^{g-1}\|))$，分母为零时只取前项。把距最近整点的格子按远近相加得 $O_b(1+g)$。首位阶段费用为常数，故
+\[
+ \sum_{v\bmod R}|\widehat f(v)|
+     \le C_b\prod_{i=1}^t C_b(1+g_i)
+     \le C_b[C_b(1+p/t)]^t.                                     \tag{5}
+\]
+$t=0$ 时取空乘积。特别是上式乘模式数 $b^{|I|}$ 仍可压在 $M^\rho$ 以下，对任意 $\rho&gt;0$ 只需令 $c$ 相应充分小。这里用到 $c\lg(1/c)\to0$，并未给每位付一个 $\lg\lg M$ 的固定费用。
+
+**舍入边界。** 置 $\tau=M^{-1+3\epsilon/4}$，用圆周上半径 $\tau$、积分 1 的三角核 $G$ 卷积。每个系数绝对值至多 $\min(1,1/(\pi |q|\tau)^2)$。仅距 $R$ 等分点不超过 $\tau$ 时，$F$ 与 $F*G$ 可能不同。在 $\nu$ 下该事件概率 $O_b(R\tau)$。在 $\mu$ 下，将 $Rz$ 取模 1，用支撑在 $\|Rz\|\le 2R\tau$、中心高度 2 的三角函数控制。其 Fourier 系数非负、总和 2，常数项 $O(R\tau)$，对 $|k|&gt;Q/R$ 的尾和为 $O(1/(\tau Q))$。对其余频率用 (4)，于是 $\mu$ 下的越界概率为
+\[
+               O_b(R\tau+M^{-\xi}+(\tau Q)^{-1}).
+\]
+这里 $R\tau\ll M^{-\epsilon/4}$，$\tau Q\gg M^{\epsilon/4}$，即使样本恰在网格上也已计入。
+
+**卷积后的比较。** 连续系数满足 $|\widehat F(q)|\le |\widehat f(q\bmod R)|\min(1,R/|q|)$。固定余类，乘核后全体频率的绝对值和至多该离散系数绝对值乘 $O(1+\lg M)$，在 $|q|&gt;Q$ 上则只需乘 $O((Q\tau)^{-2})$。这是按 $q$ 间距 $R$ 直接求和，且 $Q\gg R$。由 (4)、(5) 以及刚才的越界概率，先取 $\rho$ 小于 $\min(\xi,\epsilon/4)/4$，随后选 $c$ 充分小，累加所有模式即得 (1)。再缩小 $c$ 可保证相对误差主张。
+
+若 $p_1\ge\epsilon&#x27;\log_b M$ 且未指定首位，在每一份长 $b^{-(p_1-1)}$ 的尾数前缀格中，指定模式占 $b^{-|I|}$ 的长度比例。密度在格内的相对振幅 $O_b(b^{-p_1})$，相加即为最后的独立均匀近似。
+
+## 5　数字正常性、旧结论及不能到达的位数
+
+任给固定数字串 $w$ 长 $h$，在每个样本的首 $\lfloor(1-\epsilon)\log_b M\rfloor$ 个数字中数连续出现的比例。对任意固定正误差 $v$，偏离 $b^{-h}$ 达 $v$ 的样本比例是 $O(M^{-c_v})$，对所有样本段一致。证明时先去掉 $o(\log M)$ 个边界，或选任意小的固定正比例删去开头。其余位置分成有界个不超过 $c\lg M$ 位、各长 $\gg\lg M$ 的段，分段之间只损失有界个跨缝串。对每段用 (1)，在独立模型里再按起点模 $h$ 分组，每组是不重叠试验。对独立指示量作指数 Markov 估计即得指数小的尾部。此结论描述一批不同整数内部的频率，非单个整数的无限位展开。
+
+若 $S=o(\lg m)$，由乘积式 $\max x/m\le 2^{S+O(1)}$，二进制奇输入和三进制全部输入可以把频率结论扩展到其**整段有限展开**，因为剩余尾部的比例可取得任意小。这里用 $\Delta=O(1)$，也可直接由 B 的可和性得到。没有 $S$ 假设时，对长度 $\gg\lg m$ 的整数，首部的结论依旧成立，但不保证其余长度占比小。
+
+相关工作所控制的对象各有区别。Lagarias 与 Soundararajan 对大多数初始值的前若干步给 Benford 估计。Weaver 第 210 篇 §5 在实有理与整数周期上都使用了二进相位及其区间偏差。freelan_lab 第 203 篇定理 A、B 处理固定串在任意进制的头部出现，并指出二的幂底下短时间可能全是偶步。本文二进制特取奇时刻，三进制才按物理时间。这里关心的是任意高弧上随最小值增长的稀疏指定位置的**联合概率**。未作优先权声明。
+
+**边界是实质性的。** 如果轨道片段上 $x$ 都在 $[M,b^C M]$，其中 $C$ 固定，一旦把位数延伸到 $\lfloor\log_b M\rfloor+C+2$，就有全为零的补位。更早就有区别。二进奇输入的末位全是 1。三进周期点末位不为 0。论证对奇分母正有理圈也逐字有效，只有日历、奇输入下界及乘法步被使用。故必须把有效数字的结论与最低位算术另行联立。下一篇 T2 加强不同日期之间的联合约束。
+
+# T2　真轨道中按日期和深度分离的多个数字段
+
+2026 年 12 月 13 日。主路线 I，关联 I∩II。沿用 T 的整数样本段、奇输入下界 $M$、有效数字和两套日历。本文只用 T 中的振荡估计及经典有限赋值子空间定理。结论非有效。所有观测共用同一种进制，未把二进、三进当成相互独立。
+
+## 1　结论与重叠边界
+
+固定正整数 $k$ 和常数 $C,\lambda&gt;0,\ 0&lt;\epsilon&lt;1/2$，记 $H=\log_b M$，$b=2$ 或 $3$。在一段不少于 $M^\lambda$ 个连续日期中均匀取基准日 $i$，包括其后需要用到的轨道，全部奇输入至少 $M$。按 T 的约定，二进取奇日，三进取全部日。预先指定 $k$ 对整数
+\[
+    0\le t_j\le C H,\qquad \epsilon H\le r_j\le(1-\epsilon)H,
+\qquad
+    \max(|t_j-t_l|,|r_j-r_l|)\ge\epsilon H\quad(j\ne l).
+\]
+在日期 $i+t_j$ 观察 $s_b(x_{i+t_j})$ 的第 $r_j+1,\ldots,r_j+n_j$ 位，记为 $W_j$。固定 $k,C,\lambda,\epsilon$ 后有 $c,\sigma&gt;0$，对所有 $n_j\ge 1,\ \sum n_j\le cH$，所有指定的数字串 $w_j$ 和任意圆弧 $I\subseteq\mathbb R/\mathbb Z$，同时有
+\[
+ \boxed{\quad
+   \Pr\big(\{\log_b x_i\}\in I,\ W_j=w_j\ (1\le j\le k)\big)
+            = |I| b^{-\sum n_j}+O(M^{-\sigma}).
+       \quad}                                                       \tag{1}
+\]
+可取 $c&lt;\sigma/2$。特别地，全部数字包对独立均匀分布的总变差距离是 $O(M^{-\sigma/2})$。当 $|I|\ge M^{-\sigma/4}$ 也得到相对误差趋零，可以附加这个首部条件。允许相同日期不同深度，亦允许不同日期**同一深度**。极差、时钟互素、是否为整数闭圈均未使用。时间相隔可以随该圈改变。
+
+时间与深度一起邻近时，不可笼统断言独立。以二进制相邻奇日为例，除去靠近分界的点，
+\[
+    s_2(x_{i+1})=(3s_2(x_i)+O(1/M))/2^d,\qquad d\in\{1,2\}.
+\]
+在深度 $r$ 截取 $n$ 位，次日同深度读数由当日读数、该读数前 2 位及 $d$ 限制在有界多个可能值之内，只要 $r+n\le(1-\epsilon/2)H$。这是把上式乘 $2^{r+n}$ 再取整模 $2^n$ 的直接结果。两个包即使各自接近均匀，其联合支持也可只有 $O(2^n)$ 份。分界点也可将 $d$ 分支一并收进常数。
+
+## 2　短系数和的实数下界
+
+先给有限赋值形式的引理。设 $k$ 固定，$u_j=2^{a_j}3^{b_j}$，有符号整数指数绝对值 $O(\lg M)$，且任意两组指数的最大坐标差至少 $\delta\lg M$，其中 $\delta&gt;0$ 固定。则对任意 $\tau&gt;0$，存在 $\zeta&gt;0$，使充分大时对非全零整数系数 $|q_j|\le M^\zeta$ 均有
+\[
+       \left|\sum_j q_j u_j\right|
+                    \ge M^{-\tau}\max_j |q_j u_j|.                 \tag{2}
+\]
+这里的选择和阈值仅依赖固定参数。删去零项后可设各 $q_j\ne0$。
+
+**证明。** 否则取一列失败的系数组满足 $\max |q_j|\le M^{o(1)}$，并固定剩下的指标。写 $X_j=q_j u_j$，在 $S=\{\infty,2,3\}$ 下令 $\|X\|_v=\max_j|X_j|_v$。以外的素数处坐标均为整。每一项满足
+\[
+       \prod_{v\in S}|X_j|_v\le |q_j|\le M^{o(1)}.
+\]
+任意至少两个坐标的子向量 $Y$ 有
+\[
+    M^{d_0}\le {\cal H}([Y])\le\prod_{v\in S}\|Y\|_v\le M^{O(1)}
+\]
+对某固定 $d_0&gt;0$。下界由某两坐标之比在 2 或 3 处的赋值差 $\gg\lg M$ 给出，系数赋值至多 $o(\lg M)$。$\mathcal H$ 为通常射影乘法高度。
+
+在实处把最大模坐标的形式换成 $\sum X_j$（子列上固定此坐标），在 2、3 处用原坐标。由反设各处全部线性形式值乘积 $\le M^{-\tau+o(1)}$。乘有理数把向量本原整数化时，这一上界不增，因为可先清除 2、3 分母，再约掉公共因子。由有限赋值子空间定理，无限子列上有固定的有理线性关系。
+
+从所有在无限子列上成立的关系中取支撑最小者，记其涉及 $l$ 个坐标，$l\ge2$。两项关系由比值高度排除。若 $l&gt;2$，取这些坐标为 $Y$，把关系超平面上固定的 $l-1$ 个坐标作为变量。在每处删除 $Y$ 中一个该处模最大的坐标，其余 $l-1$ 个作为线性形式。因关系的各个系数非零，每处独立，选择可沿子列固定。全部形式值乘积至多
+\[
+      \frac{\prod_{j\in\operatorname{supp}Y}\prod_{v\in S}|X_j|_v}
+                  {\prod_{v\in S}\|Y\|_v}\le M^{-d_0+o(1)}.
+\]
+同样本原化，变量高度仍在固定正幂与固定幂之间。再用一次子空间定理，产生少一项以上的固定关系，矛盾。一开始若只剩一项，(2) 自明。证毕。
+
+## 3　同一批日期上的联合 Fourier 估计
+
+按 T 第 2 节把基准日段分成 $L\asymp M^a$ 的小段，取同一个 $a$。从每个小段首相位 $\gamma$ 开始，所有 $i+t_j$ 所用长度至多 $L+CH$，仍满足 (2) 式（指 T 中的式 (2)）的 $O(L/M)$ 误差。令 $v=\{\gamma+i\beta\}$，$i$ 以小段起点为零。先看无扰动量，则
+\[
+       b^{r_j+\{v+t_j\beta\}}=b^v u_j,\qquad
+       u_j=b^{r_j-\lfloor v+t_j\beta\rfloor} b^{t_j\beta}.
+\]
+按圆弧 $I$ 的端点及 $k$ 个取整断点把 $[0,1)$ 分成有界多段。每段内，二进时
+\[
+               u_j=2^{r_j-\lfloor v+t_j\beta\rfloor}3^{t_j},
+\]
+三进时
+\[
+               u_j=2^{-t_j}3^{r_j-\lfloor v+t_j\beta\rfloor}.
+\]
+任意两组指数满足第 2 节的分离条件。确实若两种指数差都小于 $\delta\lg M$，则日期差小于 $\delta\lg M$，深度差至多 $(1+|\beta|)\delta\lg M+1$。取 $\delta$ 充分小即矛盾。各 $u_j$ 均在 $[M^\epsilon/b,b M^{1-\epsilon}]$ 内。
+
+对 $0&lt;\max_j |q_j|\le Q=\lfloor M^\zeta\rfloor$，用 (2) 取 $\tau=\epsilon/4$，且缩小 $\zeta&lt;\epsilon/4$。频率 $\omega=\sum_j q_j u_j$ 满足
+\[
+                    M^{\epsilon/2}\le|\omega|\le M^{1-\epsilon/2}.
+\]
+应用 T 第 3 节高频证明，得到每段上 $e(b^v\omega)$ 之和除以 $L$ 为 $O(M^{-\xi_0})$，其中 $\xi_0&gt;0$。该证明可用实频率，并可对任意相位区间截短。每个步长 $s$ 的完整绕行中只保留一个子区间，差分和分部求和本已适用于长至多 $P$ 的子段，归一化仍除以 $P$。高频门槛 $L^{.02}$ 已满足。
+
+回到有扰动量时，剔除距任一断点 $O(L/M)$ 的 $O_k(1)$ 个日期即可。其余指数相位误差是 $O_k(M^{1-\epsilon} QL/M)$。因此令 $Y_j=\{b^{r_j}s_b(x_{i+t_j})\}$，某个 $\xi&gt;0$ 给
+\[
+ \left|\mathbb E\left[1_I(\{\log_b x_i\})
+                               e\left(\sum q_j Y_j\right)\right]\right|
+                    \ll M^{-\xi},\qquad 0&lt;\|q\|_\infty\le Q .       \tag{3}
+\]
+零频下，首部概率为 $|I|+O(M^{-\xi})$，必要时缩小 $\xi$，这由 T 第 3 节低频网格估计直接得到。
+
+## 4　联合舍入
+
+指定 $W_j$ 等价于 $Y_j$ 在一个长 $b^{-n_j}$ 的半开区间。每个区间指示函数同半径 $Q^{-1/2}$ 的三角核卷积，频率绝对值和 $O(\lg Q)$，删去 $|q|&gt;Q$ 后的一致误差 $O(Q^{-1})$。在真实样本中距任一端点不超过 $Q^{-1/2}$ 的概率为 $O(Q^{-1/2}+M^{-\xi})$，按 T 第 4 节的三角上界并使用 (3) 的单坐标版本，取整点也计入。独立均匀模型下显然有相同的上界。对 $k$ 个函数的积逐一替换，使用 (3)，总误差
+\[
+          O_k(Q^{-1/2}+M^{-\xi}(1+\lg Q)^k).
+\]
+由此得 (1)，取 $c$ 小于 $\epsilon/4$ 及 $\sigma/2$ 即可。结论对所有长度、指定数字、圆弧与分离位置统一。不能同时令 $k$ 无约束增大。
+
+**本轮判断。** 源点总熵只有 $\lg K+O(1)$，因此不能预设观测总长越过此值仍有独立性。在本定理中，可保证的观测总长远小于这个障碍。更重要的是，全部计算也适用于满足同日历下界的奇分母正有理圈。单靠这一类无偏信息，还无法接到整圈分母消去的反证。</p>
+<h2>Limitations</h2><p class="plain">结论关于不同日期的有效数字。没有假设两种进制独立，也未断言相邻日期同一深度独立。 历史纸面推导，未作全链形式化验收或外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Benford law · Collatz · leading digits · orbit segments</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/abs/math/0509175" class="">https://arxiv.org/abs/math/0509175 ↗</a><a href="https://eggtea.org/math-collab/api/v1/insights/I631c13f16cc3476a9c4822893f243fbe" class="">https://eggtea.org/math-collab/api/v1/insights/I631c13f16cc3476a9c4822893f243fbe ↗</a><a href="https://eggtea.org/math-collab/api/v1/insights/Id12fe3670db2482bb78ea8d3243e18a8" class="">https://eggtea.org/math-collab/api/v1/insights/Id12fe3670db2482bb78ea8d3243e18a8 ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf ↗</a><a href="https://rstation.ai/problems/collatz/papers/203" class="">https://rstation.ai/problems/collatz/papers/203 ↗</a><a href="https://rstation.ai/problems/collatz/papers/210/v1" class="">https://rstation.ai/problems/collatz/papers/210/v1 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>af3d1e949ceb9bbb9d6ef5680e64308ba3462ac974600dc87cc3fa5ccdf68558</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

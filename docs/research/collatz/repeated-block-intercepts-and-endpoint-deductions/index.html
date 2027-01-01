@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repeated block intercepts and two endpoint deductions on integer Collatz arcs · Esythium</title>
+<meta name="description" content="Current 沿长度 a 的正整数开弧，若起始位长 O(a)、全程位长至少 ca，切为有界段数，将相同字且入口位长相差 o(a) 的各段分组，则长度上界中各组截距去除指定素因子后的位长只计一次。V3 给出端点双向扣除与移动区间版本。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/repeated-block-intercepts-and-endpoint-deductions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Repeated block intercepts and two endpoint deductions on integer Collatz arcs</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">沿长度 a 的正整数开弧，若起始位长 O(a)、全程位长至少 ca，切为有界段数，将相同字且入口位长相差 o(a) 的各段分组，则长度上界中各组截距去除指定素因子后的位长只计一次。V3 给出端点双向扣除与移动区间版本。</p>
+<h2>Assumptions</h2><p class="plain">c&gt;0 固定，所用素集固定且含 2、3，使用有限赋值子空间定理。双端版的精确分解、实处小量及移位按 V3 另定。</p>
+<h2>Basis and argument</h2><p class="plain">历史阶段稿 · 2026 年 12 月，回返研究阶段。下文保留原节号与数学记号。快捷映射在偶数上折半，在奇数上取 (3x+1)/2。字母编号标识原稿，跨稿引用按题名或编号标示。
+
+# V2　互异长字的截距只计一次
+
+I∩II，第 R06 项。主结果是有间隙的重复字计数。允许被拷贝的**字本身长度为整段的正比例**，允许相隔任意字，次序任意。这里用的是实整数开弧。只用经典 Schlickewei 有限赋值子空间定理，Evertse 讲义第 9 章定理 9.2，不需要新的曲线周期数、Vojta 或多元 abc 声明。常数和阈值非有效。与 wh_03 之间的区别见第 5 节。
+
+## 1　命题
+
+记 $\lg=\log_2$，$x_t=T^t(x)$ 是长度 $a\to\infty$ 的正整数快捷 Collatz 弧。设
+\[
+       \lg x=O(a),\qquad \min_{0\le t\le a}\lg x_t\ge c a,\qquad c&gt;0.       \tag{1}
+\]
+固定段数上界，任意切成相邻的非空字。每个出现位置 $I=[u,v)$ 满足
+\[
+  2^{v-u}x_v=3^{J_v-J_u}x_u+F_I,\qquad
+  F_I=\sum_{\substack{u\le t&lt;v\\ \omega_t=1}}2^{t-u}3^{J_v-J_{t+1}},
+\]
+$\omega_t$ 是第 $t$ 位，$J_t$ 为它之前的一的个数。按字面相同把这些段分组，可以再细分。若两段归入同一组，要求
+\[
+                    |\lg x_u-\lg x_{u&#x27;}|=o(a).                       \tag{2}
+\]
+单独出现的间隙无需 (2)，也不要求所有段有同一长度或奇步数。
+
+固定有限素集 $\mathcal P\supseteq\{2,3\}$。令 $r_{\mathcal P}(F)$ 表示去掉全部 $\mathcal P$ 内素因子后的部分，$r_{\mathcal P}(0)=1$。对每个 $l\in\mathcal P$ 中的奇素数独立指定固定整数 $h_l$，令
+\[
+              J(x)=\sum_{l\in\mathcal P,\ l\ne2}v_l(x+h_l)\lg l .
+\]
+式 (1) 保证充分大时各数非零。对每组记一次 $F_g$。则
+\[
+ \boxed{\qquad a\le\lg x-J(x)+\sum_g\lg r_{\mathcal P}(F_g)+o(a).\qquad} \tag{3}
+\]
+不要求这些状态互异。这里并不预设各组截距之间的线性或代数独立性。
+
+**窄高度的直接结论。** 若 $\operatorname{range}_{t\le a}\lg x_t=o(a)$，每组长度为 $l_g$、出现 $n_g$ 次，则
+\[
+             \boxed{\quad \sum_g(n_g-1)l_g\le\lg x-J(x)+o(a).\quad}  \tag{4}
+\]
+确实 $F_I\le |I|2^{|I|+\max_{u\le t\le v}\lg(x_v/x_t)}$，逐项直接用 $3^{J_v-J_t}x_t\le2^{v-t}x_v$ 即得。式 (3) 中第 1 份相同字至多收费 $l_g+o(a)$。其后所有副本合计均须由起点位数支付。若只选若干不相交的重复位置，可把剩余间隙各自单列。对互异窄高度弧，(4) 还可去掉 (1) 的最低位数要求。若最低位数沿子列为 $o(a)$，任意两份相同字长 $l$ 给 $2^l\mid x_u-x_{u&#x27;}\ne0$，故 $l=o(a)$。又 $J(x)\le\lg x+o(a)$ 对 $x$ 指数大时由下文同一子空间定理对 $(x,1)$ 即得，$x$ 位数为 $o(a)$ 时只要略去 $x+h_l=0$ 的项即可。
+
+## 2　辅助的单位线性组合
+
+以下都只在反例子列上工作，段数、分组、零截距模式已固定。对有限个正有理 $2,3$ 单位序列 $u_i=2^{b_i}3^{d_i}$，$|b_i|+|d_i|=O(a)$，可抽子列使任二之比要么恒定，要么指数差向量的范数趋于无穷。后一种情形对每对都成立时，任意固定的非零有理系数组合（略去零系数）满足
+\[
+        \left|\sum_i c_i u_i\right|\ge 2^{-o(a)}\max_i |u_i| .       \tag{5}
+\]
+给出证明以说明一致性的来源。
+
+先排除在无穷多个指标上成立的同一个非平凡有理系数关系。否则取最少项的固定关系，限制在满足它的子列上。项数不能为 1 或 2。再选两个数在某个地方 $v=\infty,2,3$ 之比小于等于 $2^{-c_0 H}$，其中 $H$ 是本组最大的两两指数差的 $1$ 范数，$H\to\infty$，$c_0&gt;0$ 固定。可直接在 2 或 3 处选。把所有项同除一个单位后，各项高度 $2^{O(H)}$。从坐标中删掉该处较小的一项，在 $v$ 处以原固定关系表达这一项，用它替换较大的一项。其余各处用原坐标。形式仍独立，所有形式值之积至多 $2^{-c_0 H}$，因为每个单位的三处绝对值之积为 1。可用公共 $2,3$ 单位清分母，整坐标高度仍为 $2^{O(H)}$，乘积不变。子空间定理给更少项的关系在无穷多项上成立，矛盾。最后若 (5) 在某子列损失 $2^{-\epsilon a}$，在实处将最大项换成该组合，另两处不换，完全同理得到一个禁止的固定关系。单项情形直接成立。
+
+## 3　让多份等式共用同一组副坐标
+
+置 $P_I=2^u3^{J_a-J_v}$，$M=3^{J_a}x$。有
+\[
+            2^a x_a=M+\sum_I P_I F_I .                               \tag{6}
+\]
+两点特别重要。第一，逐段除以 $M$ 后
+\[
+        \frac{P_IF_I}{M}
+          =\prod_{t&lt;u,\ \omega_t=1}\left(1+\frac1{3x_t}\right)
+             \left\{\prod_{u\le t&lt;v,\ \omega_t=1}
+                      \left(1+\frac1{3x_t}\right)-1\right\}
+          \ll a\,2^{-ca}.                                          \tag{7}
+\]
+第二，同组两位置的 $P_I/P_{I&#x27;}$ 的实对数为 $o(a)$。因为两段有相同奇步数，比值为 $2^{u-u&#x27;}3^{J_{u&#x27;}-J_u}$，其对数等于 $\lg(x_{u&#x27;}/x_u)+o(1)$。这一步只要求同一份字的各次出现满足 (2)。
+
+每组取一个代表 $I_g$。用所有 $P_I/P_{I_g}$ 作生成元，忽略零截距组。对整数 $j\ge0$，令 $\mathcal U_j$ 是这些生成元非负幂乘积、总次数至多 $j$，把比值为固定有理数的乘积视为一类，每类留一代表。只需预先固定有限阶数 $j\le j_*$，按第 2 节抽子列使这个约定无歧义。若生成元数为 $s$，则
+\[
+       1=|\mathcal U_0|\le|\mathcal U_j|\le(j+1)^s .
+\]
+给定任意固定 $\epsilon&gt;0$，选 $j_*$ 足够大，使 $(1+\epsilon)^{j_*}&gt;(j_*+1)^s$。因此有某个固定 $j&lt;j_*$ 使
+\[
+                        |\mathcal U_{j+1}|\le(1+\epsilon)|\mathcal U_j|. \tag{8}
+\]
+各代表的高度都是 $2^{O_\epsilon(a)}$，实大小都是 $2^{o(a)}$。不是让维数随 $a$ 增长。
+
+每个 $u\in\mathcal U_j$ 用一份 $u$ 倍的 (6)。列出以下坐标
+\[
+ \begin{array}{ll}
+     uM, &amp;u\in\mathcal U_j,\\
+     u3^{J_a}, &amp;u\in\mathcal U_j,\\
+     vP_{I_g}F_g, &amp;v\in\mathcal U_{j+1},\quad F_g\ne0.
+ \end{array}                                                       \tag{9}
+\]
+后两行称为副坐标。每份等式右端恰为一个主坐标加若干副坐标的**固定有理**线性组合，包括替换同类代表时的常数。每个主坐标恰有自己的一条等式。关键在于同一 $F_g$ 即使出现多次也至多用 $|\mathcal U_{j+1}|$ 个副坐标。
+
+## 4　降维和计价
+
+在 (9) 的坐标空间中选维数最小且含无穷多个这些向量的有理子空间，限制在相应子列上。其上任何固定有理关系都不含主坐标。否则含主坐标部分除以 $M$ 由 (5) 至少为 $2^{-o(a)}$，全部副坐标由 (7)、(1) 至多 $2^{-ca+o(a)}$，矛盾。因此可保留全部主坐标，再选部分副坐标成基。每个被舍去的副坐标是保留副坐标的固定有理组合。以下提到的原副坐标全部按此表达。
+
+在实处使用这组基。2 处把每个主坐标替换为相应的整条 (6) 乘 $u$，即取值为 $u2^a x_a$ 的形式。每个指定奇素数 $l$ 处把每个主坐标换成 $u3^{J_a}(x+h_l)$。每一处对主坐标的系数阵均为单位阵，故形式全部独立。每个主坐标在实处和各有限处的贡献之积至多
+\[
+                     x\,2^{-a-J(x)} .
+\]
+这里 $u$ 是单位，3 处正好消掉 $3^{J_a}$，2 处没有额外向源点的 2 进估值收费。每个所选辅助单位坐标的乘积为 1，每个所选第 3 行坐标贡献恰为 $r_{\mathcal P}(F_g)$。故全部形式值之积至多
+\[
+    \left(x2^{-a-J(x)}\right)^{|\mathcal U_j|}
+              \left(\prod_g r_{\mathcal P}(F_g)\right)^{|\mathcal U_{j+1}|}. \tag{10}
+\]
+用一个公共 $2,3$ 单位清分母。乘积不变，整坐标高度仍为 $2^{O_\epsilon(a)}$。若 (3) 差一个固定正比例的 $a$，因 $\sum_g\lg r_{\mathcal P}(F_g)\le\alpha a$，从一开始选定足够小的 $\epsilon$，(8)、(10) 给指数小的乘积。有限赋值子空间定理迫使所选基坐标满足一个非零固定关系于无穷多项，违反最小性。维数为 1 时直接用非零整数的乘积公式。故 (3) 成立。最后，不需要对 $\epsilon$ 的所有取值同时抽一条子列，任何固定比例反例先选这一次所需的 $\epsilon$ 即可。
+
+## 5　适用范围与加强
+
+* 可在 (3) 的分段中另许固定个短模板的幂，每个模板长度 $o(a)$，直接按 wh_03 第 2 节 换成两个有符号边界项，代价 $o(a)$。各边界主系数的实比值至多 $2^{-ca+o(a)}$。先取公共分母 $C$，$\lg C=o(a)$，(9) 全乘 $C$，每份幂的边界项在每条等式单列，不参加生成元。所增坐标数固定，所有增加的代价合计仍是 $o(a)$，降维相同。因此 (4) 的左端可再加上这些幂的**完整**总长。第 1 节去掉最低位数的简化仅适用于原 (4)，此处若最低位数 $o(a)$ 且状态互异，每个短模板幂长度也只能是 $o(a)$，理由见 wh_03 式 (4) 的整除。
+* 举例，$ABACBC$ 为三个不同字各出现两次。在窄高度弧上要求 $|A|+|B|+|C|\le\lg x+o(a)$。逐对只检验同余最多给 $\max(|A|,|B|,|C|)\le\lg x+o(a)$。若 $\lg x\sim N$，三字各长 $.4N+O(1)$，分别低于 $N$，合计仍被 (4) 禁止。此为必要条件强度的比较，没有声称存在分别通过所有其他检验的真弧。
+* 对 $K$ 个奇输入、$\operatorname{range}\lg x_t=o(\lg K)$、$W_C=K^{-\lambda+o(1)}$ 的真圈，任意固定 $C_0&gt;0$，每个 $\lfloor C_0\lg K\rfloor$ 位窗的上述合计至多 $(1+\lambda+o(1))\lg K$。这是从同一整数读取、计重复内容的限制。窗口足够长时 M6 本身连单个整窗的读取都不满足。也不能从 (4) 反推有同一条整数轨道实现一族高复杂度字。
+* 无法把所有单个位直接分成两组来套 (3)，因为坐标维数必须先固定。若同组起点对数相差正比例的 $a$，第 3 节的乘数可能将副项放大到主项大小，此时仍有 wh_03 式 (9) 的逐次计费。不对一般高熵弧或 F₃ 下结论。
+
+# V3　同一弧的双端扣除与移动高度区间
+
+I∩II，R08–R10。这个证明也独立给出 V2。本节一路使用经典有限赋值子空间定理，不用外部新声明。不预设某个真圈族存在。
+
+## 1　把全部实际小项一次列出
+
+沿正整数快捷开弧 $x_t=T^t x$，$0\le t\le a$，$a\to\infty$，$\lg x=O(a)$。写 $k$ 为整段奇步数，$M=3^k x$。取固定有限素集 $\mathcal P\supseteq\{2,3\}$。对每个 $l\in\mathcal P$ 取有理 $h_l$，可以随弧变，但分子分母位数均为 $o(a)$。规定
+\[
+  J_{\rm in}=\sum_{l\in\mathcal P\setminus\{2\}}v_l(x+h_l)\lg l,\qquad
+  J_{\rm out}=v_2(x_a+h_2).
+\]
+取一份**精确**等式
+\[
+                  2^a x_a=M+\sum_g\sum_{i\in I_g}B_{ig}G_g .         \tag{1}
+\]
+组数、各组项数有固定上界。$G_g$ 是非零整数，$\lg|G_g|=O(a)$。$B_{ig}$ 是乘以小有理数的有理 $\mathcal P$ 单位，小有理数指分子分母位数均 $o(a)$，单位指只含 $\mathcal P$ 中素因子的正有理数、各指数绝对值 $O(a)$。符号可放在小有理数内。忽略零项。用子列固定各下标并使下列实处速率都有极限。假设存在 $c&gt;0$ 使
+\[
+ \liminf\frac{\min(\lg x,\lg x_a)}a\ge c,\qquad
+ \lambda_{ig}=\lim\frac1a\lg\left|\frac{B_{ig}G_g}{M}\right|\le-c . \tag{2}
+\]
+因此两个平移后端点均非零。对每组取
+\[
+   L_g(c)=\frac1c\,{\rm length}\left(\bigcup_{i\in I_g}
+                                [\lambda_{ig},\lambda_{ig}+c]\right).
+\]
+总在 $[1,|I_g|]$ 内。令 $r_{\mathcal P}$ 指去掉全部指定素因子的绝对值。则
+\[
+ \boxed{\quad
+   a+J_{\rm in}+J_{\rm out}
+          \le \lg x+\sum_g L_g(c)\lg r_{\mathcal P}(G_g)+o(a).
+       \quad}                                                       \tag{3}
+\]
+式中 $J_{\rm in},J_{\rm out}$ 都在同一弧上扣除。某项平移不需要可直接取 0，舍去其非负贡献。这里 $o(a)$ 依赖固定精度、项数、速率极限及 $\mathcal P$ 等定性参数，不能当成已知函数。
+
+## 2　按实处指数选择一批等式
+
+对每个 $g$ 固定一项 $i_0$，把全部比值 $B_{ig}/B_{i_0g}$ 作为生成元。设这些生成元共 $s$ 个。记 $\mathcal A_j$ 为次数不超过 $j$ 的单项式列表，含 1。固定 $\epsilon&gt;0$ 后只看 $j\le j_*$，$(1+\epsilon)^{j_*}&gt;(j_*+1)^s$。每个单项式 $u$ 的速率 $\beta(u)=\lim a^{-1}\lg |u|$ 存在，且实处及所有 $\mathcal P$ 处绝对值之积至多 $2^{o(a)}$。
+
+将最大列表的实际取值向量限制在含无穷多项的最小维有理子空间上，以下沿相应子列。对每个子列表选出极大无固定有理关系的坐标作基，其余由固定有理线性组合给出。在任意更小的无穷子列上，基坐标之间也无固定非零关系，否则违反最小性。任一组这样的基坐标和固定非零有理系数满足
+\[
+             \left|\sum c_u u\right|\ge
+                       2^{-o(a)}\max_{c_u\ne0}|u| .                 \tag{4}
+\]
+否则取损失 $2^{-\epsilon&#x27; a}$ 的子列，保留非零系数项，在实处将固定的最大项换成该组合，其余各处用坐标。所有值之积 $\le 2^{-\epsilon&#x27;a+o(a)}$。整坐标化只需一个 $\mathcal P$ 单位和 $2^{o(a)}$ 的公分母，乘积仍指数小，整高度 $2^{O(a)}$。由 有限赋值子空间定理 必有固定有理关系，矛盾。单项直接成立。
+
+因此可按各速率分开选基。否则某个跨层的固定关系，把最高非零层先用本层的基表示，其非零组合由 (4) 不能被低层抵消。各层内部固定依赖已被剔除。记 $D_j(t)$ 为 $\mathcal A_j$ 在速率 $t$ 层的基数，$D_j=\sum_t D_j(t)$，有限个 $t$。有 $1\le D_j\le(j+1)^s$，故存在 $j&lt;j_*$ 使 $D_{j+1}\le(1+\epsilon)D_j$。
+
+任取 $0&lt;w&lt;c$。对实数 $z$，只用 $\mathcal A_j$ 中速率位于 $[z,z+w]$ 的基单项式 $u$，记数目为 $d(z)$。原式 (1) 对每个这样的 $u$ 乘一次。在第 $g$ 组，所需新乘子 $uB_{ig}/B_{i_0g}$ 属于 $\mathcal A_{j+1}$，速率位于
+\[
+     z+\bigcup_{i\in I_g}
+       [\lambda_{ig}-\lambda_{i_0g},\,\lambda_{ig}-\lambda_{i_0g}+w].
+\]
+令 $e_g(z)$ 为 $\mathcal A_{j+1}$ 在这些层的基数之和。于是右边的该组可用至多 $e_g(z)$ 个副坐标 $v B_{i_0g}G_g$ 表示，系数都是固定有理数。即使两个乘子的比值只有亚指数高度而不恒定，此处也没有把它们当成同一个坐标。
+
+## 3　从一批等式到双端估值
+
+对每份等式列主坐标 $uM$，再列第 2 节的全部副坐标。加上可能用到的辅助坐标 $u3^k h_l$（各奇素数）和 $u2^a h_2$，为零者略去。所有副坐标和辅助坐标单独除以 $M$ 后至多 $2^{(z+w-c)a+o(a)}$。组内这由所选层直接计算。对末端辅助坐标用 $2^a/M=(1+O(2^{-ca+o(a)}))/x_a$。主坐标的任何固定非零组合除以 $M$ 后至少为 $2^{za-o(a)}$，由 (4)。所以对整个向量再作最小有理子空间抽取，保留全部主坐标，并可选出部分副、辅助坐标成基。被丢掉的副、辅助坐标仍由保留的副、辅助坐标表示。
+
+实处用该基。在 2 处每个主坐标换成 $u$ 倍的 (1) 右端再加 $u2^a h_2$，即 $u2^a(x_a+h_2)$。在奇素数 $l$ 处换成 $u3^k(x+h_l)$。每处均为固定有理形式，主坐标的系数阵为单位阵。每个主坐标的实处和有限处合计至多
+\[
+                    2^{\lg x-a-J_{\rm in}-J_{\rm out}+o(a)} .
+\]
+辅助坐标合计 $2^{o(a)}$，每个副坐标最多付 $2^{o(a)}r_{\mathcal P}(G_g)$。如第 2 节清分母，代价 $2^{o(a)}$。若
+\[
+    d(z)\,(a+J_{\rm in}+J_{\rm out}-\lg x)
+                &gt; \sum_g e_g(z)\lg r_{\mathcal P}(G_g)+\epsilon&#x27; a    \tag{5}
+\]
+于无穷多项成立，其中 $\epsilon&#x27;&gt;0$ 固定，则同一子空间定理与最小性矛盾。维数 1 用乘积公式。对 $d(z)=0$ 右侧非负，本无 (5)。由于只有有限种层选择，不等式反向加 $o(a)$ 可统一用于所有 $z$；若有反例，只需先固定其中一种选择。这里无须对不可数多组同时抽子列。
+
+## 4　积分时每个分量计一次
+
+有
+\[
+ \int_{\mathbb R}d(z)\,dz=wD_j,\qquad
+ \int_{\mathbb R}e_g(z)\,dz=wL_g(w)D_{j+1}.
+\]
+每个速率点进入第一种区间的参数长为 $w$，进入第二种区间并的参数长为 $wL_g(w)$。各区间支撑在固定有界范围内。对 (5) 的反向式积分，除以 $wD_j$ 得
+\[
+ a+J_{\rm in}+J_{\rm out}-\lg x
+       \le (1+\epsilon)\sum_g L_g(w)\lg r_{\mathcal P}(G_g)+o(a).
+\]
+若 (3) 有固定比例的反例，先取 $w$ 足够接近 $c$，再取足够小的 $\epsilon$ 即矛盾。$L_g(w)$ 对 $w&gt;0$ 连续，所有项数固定。至此没有对维数增长的子空间定理作任何假设。
+
+## 5　落到真实重复、线性表示与端点
+
+**相同字、不同高度。** 若整段 $\min\lg x_t\ge ca$，用 V2 的 (6) 展开。(2) 由真实弧的正项比值保证。同组位置的 $\lambda$ 之差就是其起点对数高度反向之差除以 $a$ 的极限。因而若同一组的起点极限高度 $\lim\lg x_u/a$ 升序为 $z_1\le\cdots\le z_r$，则
+\[
+                  L_g(c)=1+\sum_{i&lt;r}\min(1,(z_{i+1}-z_i)/c).        \tag{6}
+\]
+零截距不收费。真正的节省只要求相邻拷贝的对数高差小于最低点位数，不要求该差为零。用正比例最低点是充分条件，若端点和每项的实比值已知，可直接用 (2)。
+
+**截距的低维表示。** 固定 $d$，取窄高度弧 $\operatorname{range}\lg x_t=o(a)$，$\lg x\ge ca$。等分成 $d$ 块，长 $n=a/d$。设实际截距恰有表示
+\[
+                 F_i=\sum_{g=1}^r b_{ig} G_g+E_i ,\quad 1\le i\le d, \tag{7}
+\]
+$0\le r\le d$，$G_g,E_i$ 整数，$|G_g|,|E_i|\le2^{n+o(a)}$，$b_{ig}$ 为分子分母位数 $o(a)$ 的有理数。把 (7) 代入 (1)。每个 $G_g$ 所在的所有非零项实速率相同，因为 $\lg(2^{(i-1)n}3^{k-J_{in}})=\alpha k-n+o(a)$。每个余项有自己的组。因此
+\[
+          a+J_{\rm in}+J_{\rm out}
+       \le \lg x+\sum_{g=1}^r\lg r_{\mathcal P}(G_g)
+                    +\sum_{i=1}^d\lg r_{\mathcal P}(E_i)+o(a).        \tag{8}
+\]
+零项按 0 位收费。若 $E_i=0$，有 $(d-r)n+J_{\rm in}+J_{\rm out}\le\lg x+o(a)$。若只有 $d-r$ 个余项、各自大小至多 $2^{(1-\beta)n}$，则左侧的 $(d-r)n$ 改为 $(d-r)\beta n$。这里不要求各 $F_i$ 相同。例如每组三个标签互异且满足 $F_1+F_3=2F_2$，各组三项只付两份。命题限制的是这种结构能在同一份整数弧内出现多少次。
+
+由此对真实 $F_i$ 的**小系数零关系**也能计维数。若有 $s$ 个线性无关的行向量，整系数绝对值 $\le2^{o(a)}$，都与 $(F_i)$ 正交，在固定 $d$ 维中按非零子式消元，得 $d-s$ 个原截距作基，系数仍是上述小有理数。于是
+\[
+                          sn+J_{\rm in}+J_{\rm out}\le\lg x+o(a).     \tag{9}
+\]
+在门槛有固定余量时，禁止范围自动含某个固定正指数的系数。确切地，预先固定 $d,c$、端点和状态的线性位数上界、素集、平移（例如均为 0）、要求的违例比例 $\delta&gt;0$。存在 $\xi&gt;0$ 使得充分大时，$\operatorname{range}\lg x_t\le\xi a$ 且系数绝对值 $\le 2^{\xi a}$ 仍不可能有 $sn+J_{\rm in}+J_{\rm out}&gt;\lg x+\delta a$。否则对 $\xi=1/j$ 逐个取越来越大的反例给 (9) 的反例。没有给出 $\xi$ 的数值。固定维数不可略。
+
+**同时看源和终端。** 各 $h_l$ 可以独立选取。例如 $h_2=1$ 时 $J_{\rm out}$ 恰为终端起还可连续走的奇步数，终端偶时为 0。$h_2=0$ 时它是偶跑剩余长度。若起点之前连有 $r$ 个奇步，则 $3^r\mid x+1$，$h_3=1$ 可收取 $\alpha r$。两者可与 (9) 中的小系数关系合用，但不能把同一段重复收费。凡不增加位数而想把极长整圈闭合加到 (8) 右边，都要说明闭合产生的全部余项、系数和状态如何符合 (1)–(2)。举例，单凭乘积式 $Dx=F$，把 $D$ 本身当成小乘子是不合法的。
+
+## 6　对调和主层的实际意义
+
+若一份主层 $Y=K^{\lambda+b+o(1)}$ 上的点，其某个 $a=C\lg K+O(1)$ 的真窗始终留在 $K^{\lambda+b+o(1)}$，$\lambda+b&gt;0$，则 (9) 给
+\[
+                    s/d\le(\lambda+b)/C
+                 - (J_{\rm in}+J_{\rm out})/(C\lg K)+o(1).
+\]
+对于 $C$ 很大，除很小份额外，真实截距必须没有给定规模的小系数关系。这里逐窗有效，包含 $b=0,\lambda&gt;0$。若窗内高度变化正比例，则 (6) 仍可用来衡量实际复制的代价。若只有 $O(\lg K)$ 日真窗，但窗长刚等于或低于其起点位数，(9) 可能完全没有内容。对真正高熵、不同截距无上述算术关系的窗口，尚无相反方向的普遍强制；对多数调和重量能否落在这些窗口上也没有否定。</p>
+<h2>Limitations</h2><p class="plain">允许有间隙的重复。段数增长、入口高度不同阶时不能直接沿用单次计费。 历史纸面推导，未作全链形式化验收或外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · integer arcs · repeated blocks · subspace theorem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>dd8570547ef9abe05e1be233a6793f4071761ed959a5e4eedd0e2b684d6bae8b</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

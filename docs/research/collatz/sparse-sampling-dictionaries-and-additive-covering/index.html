@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparse sampling, parity dictionaries and additive covering on integer Collatz paths · Esythium</title>
+<meta name="description" content="Current 对同一正整数快捷轨道，若每 p 步取样共 L+1 次且所有样本≤2^H，L=⌈H¹³⌉，则样本的 s 位奇偶前缀字典满足 s&lt;E+1000|𝒟|(B+⌈log₂(2H)⌉)。并给出不同取样长度下用样本与整数余项加减覆盖整个区间的结果。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/sparse-sampling-dictionaries-and-additive-covering/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Sparse sampling, parity dictionaries and additive covering on integer Collatz paths</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对同一正整数快捷轨道，若每 p 步取样共 L+1 次且所有样本≤2^H，L=⌈H¹³⌉，则样本的 s 位奇偶前缀字典满足 s&lt;E+1000|𝒟|(B+⌈log₂(2H)⌉)。并给出不同取样长度下用样本与整数余项加减覆盖整个区间的结果。</p>
+<h2>Assumptions</h2><p class="plain">H 充分大，1≤p,s≤H 为整数。B 控制取样位置的乘子偏差，E 控制整段最大下降。R2 使用正文引用的对数下界。 涉及双侧估计 (A1) 的推论取 |h log₂3−u|&gt;1/(24480 h^4.7) 为输入，h 为正整数，u 为整数。相关积分与双侧估计见所列 Math Collab 记录。</p>
+<h2>Basis and argument</h2><p class="plain">历史阶段稿 · 2026 年 12 月 13 日。下文保留原节号与数学记号。快捷映射在偶数上折半，在奇数上取 (3x+1)/2。字母编号标识原稿，跨稿引用按题名或编号标示。
+
+# R　稀疏观测能区分长路径
+
+**更短的观察长度。** $p\le H$ 时，R2及独立加强 将 $L$ 的必要上界改为 $\ll H(1+H/h)(\lg H/\lg\lg H)^3$。单路径字典另去掉配对重复的要求。
+
+2026 年 12 月 13 日。I∩II。最初想用 Q 的临界数量 获得共同短关系，再找两条长期相同的固定段。实际证明可从**这一对路径本身**取得递推。没有概率假设，不需要预知样本量，也不需要 $\mu(\log_2 3)=2$。对数以 2 为底，$\alpha=\lg3$，$\|x\|$ 是距最近整数的距离。
+
+## 1　整数向量定理
+
+$H\ge1,\ B\ge0,\ p\ge1$，其中 $p$ 是整数。设 $L+1$ 个采样位置 $0\le i\le L$，取整数 $a_i,b_i$，$a_0=b_0=0$，令
+\[
+   |a_i-ip|\le B,\qquad |\alpha b_i-ip|\le B,\qquad
+                      u_i=3^{b_i}2^{-a_i}.                     \tag{1}
+\]
+设有非零整数 $w_i$ 满足
+\[
+ \begin{split}
+             &amp;|w_i|\le2^H,\qquad
+           |w_i/u_i-w_0|\le2^{-h}\quad(0\le i\le L),\\
+             &amp;100(B+\lg(H+2))\le h\le H,\qquad
+                       R=\lceil4H/h\rceil+3 .
+ \end{split}                                                     \tag{2}
+\]
+**定理 R。** 若 $L\ge8R$，则
+\[
+ \boxed{\quad \min_{1\le r\le R}\|rp/\alpha\|
+                              \ \le\ 100 H/L .\quad}            \tag{3}
+\]
+特别，借用已有算术附录式 (A1)，必有
+\[
+                       L&lt;10^{10}H(pR)^{4.7}.                   \tag{4}
+\]
+若采用 $\mu(\alpha)=2$，右边还可换成 $\ll_\epsilon H(pR)^{1+\epsilon}$。实际试验可对 $1\le r\le R$ 直接检验 (3)。结论容许 $H$ 为统一上界，且只依赖 (1) 的真实前缀，并未要求每步时钟相同。
+
+## 2　先在有理数域取得低秩
+
+设 $f_i=w_i/u_i$。考虑矩阵
+\[
+          (f_{i+j})_{0\le i\le R,\ 0\le j\le L-R}.
+\]
+任取 $r=R+1$ 列，将各行乘 $u_i$、各列乘 $u_j$。所得方阵行列式 $\mathcal D$ 若非零，必有
+\[
+                            \lg|\mathcal D|\ge-8Br .
+\]
+因为每项 $w_{i+j}u_i u_j/u_{i+j}$ 的分母只含 2、3 之幂，指数分别不超过 $\lfloor3B\rfloor$ 和 $\lfloor3B/\alpha\rfloor$，所有条目可用同一分母。此时给定 $B$ 可以是实数。另一方面，在原方阵内把其余各列减去第一列，首列绝对值至多 $2^{H+1}$，其他列至多 $2^{1-h}$。行列式展开后加回缩放因子得
+\[
+     \lg|\mathcal D|\le H-(r-1)h+r+r\lg r+4Br .
+\]
+$R+1\le8H/h$，(2) 保证右端严格小于 $-8Br$。故所有满行子式为零。
+
+取一份非零的有理行关系，首末非零下标为 $e,e+s$。因各 $f_i\ne0$，$1\le s\le R$。它在 $j=0,\ldots,L-R$ 上给 $f_{e+j},\ldots,f_{e+j+s}$ 的齐次递推。用前 $s$ 项向两侧延拓，得到双边有理序列 $g$，满足
+\[
+            g_j=f_{e+j}\quad (0\le j\le L-R+s).
+\]
+取这个延拓的首一最小湮灭多项式，次数 $1\le r\le s$，常数项非零。于是
+\[
+          \det(g_{n+i+j})_{0\le i,j&lt;r}=c^n\det(g_{i+j})_{0\le i,j&lt;r},
+                          \qquad c\in\mathbb Q^\times .
+\]
+这是相邻状态列的伴随矩阵行列式。首个行列式不为零，否则某个次数小于 $r$ 的非零多项式作用于 $g$ 后前 $r$ 项为零，按双向递推将处处为零，与最小性冲突。这一步用到了实际秩，未假定首个找到的关系已经最短。
+
+## 3　只看 3 进赋值
+
+令 $n=\lfloor L/2\rfloor$。在 $t=0,n$ 处定义
+\[
+   D_t= u_{e+t}^{\,r}
+           \left(\prod_{i&lt;r}u_i\right)^2
+                         \det(g_{t+i+j})_{0\le i,j&lt;r}.
+\]
+$L\ge8R$ 保证所用项都在实测段内。缩放后的条目为
+\[
+              w_{e+t+i+j}\,
+               \frac{u_{e+t}u_i u_j}{u_{e+t+i+j}} .
+\]
+共同分母至多 $2^{8B}$，也只含 2 和 3。与第 2 节一样，用 (2) 先在未缩放矩阵里作列差，得
+\[
+      \lg |D_t|\le H-(r-1)h+r+r\lg r+6Br,\qquad
+             D_t\ne0,\qquad |v_3(D_t)|\le 10H .
+\]
+最后一式由分母 $\le 2^{8Br}$、$r\le8H/h$ 以及分子为非零整数直接得到。相除便有
+\[
+    D_n/D_0=c^n(u_{e+n}/u_e)^r,\quad
+       |n v_3(c)+r(b_{e+n}-b_e)|\le20H.
+\]
+故 $n\|rp/\alpha\|\le20H+2Br/\alpha$。用 $n\ge L/3$ 即得 (3)。这里不需要判别复根，也不用对伴随矩阵的整性作假设。
+
+若 $L\ge10^{10}H(pR)^{4.7}$，最近整数 $k$ 满足 $1\le k\le 2pR$。由 (3)，$|k\alpha-rp|\le100\alpha H/L$，与 $|k\alpha-rp|&gt;1/(24480\,k^{4.7})$ 矛盾。若有 $\mu(\alpha)=2$，则对每个固定 $\epsilon&gt;0$ 有 $|k\alpha-rp|\gg_\epsilon k^{-1-\epsilon}$，同理得到前述版本。
+
+## 4　实际路径的读法
+
+设 $x_t,y_t$ 为两条正整数快捷路径，考察非负时刻 $a_i$，令 $T=\max_i a_i&gt;0$。设
+
+* 在每个 $a_i$，两条路径之前的奇步总数同为 $b_i$，时刻和总数满足 (1)；
+* 两条路径在每个 $a_i$ 开始的 $s$ 个快捷奇偶位完全相同（$s$ 为正整数），$x_{a_i},y_{a_i}\le2^H$，且 $x_0\ne y_0$；
+* 在 $0\le t&lt;T$ 内，令 $J_t(x)$ 为前 $t$ 步的奇数总数，取
+\[
+          E=\max_{0\le t&lt;T}\max(t-\alpha J_t(x),t-\alpha J_t(y)).
+\]
+若
+\[
+          h=\min\{H,\ s-E-\lg(2T+2)\}
+                           \ \ge\ 100(B+\lg(H+2)),               \tag{5}
+\]
+则 (3)、(4) 对这对路径成立。允许来自不同的圈，也可以是同圈的不同位移。这里甚至允许一般整数路径，式 (5) 本身将避免采样日之前合流。
+
+确实，$s$ 位相同给 $2^s\mid x_{a_i}-y_{a_i}$，这是快捷奇偶字与源余类的三角双射。令
+\[
+                       w_i=2^{-s}(x_{a_i}-y_{a_i}).
+\]
+对每条路径逐步展开有
+\[
+        x_{a_i}/u_i=x_0+\frac13\sum_{\substack{0\le t&lt;a_i\\ x_t\ {\rm 奇}}}
+                                        2^{\,t-\alpha J_t(x)} .
+\]
+相减再除以 $2^s$，按 $E$ 的定义得到 (2) 的误差估计。$w_0$ 是非零整数，而 $2^{-h}&lt;1$ 迫使所有 $w_i$ 都非零。也可只统计在两份展开中未抵消的项。
+
+**单路径变体。** 若各 $x_{a_i}$ 都被 $2^s$ 整除，则直接用 $w_i=2^{-s}x_{a_i}$ 得到同样结论。若各 $x_{a_i}+1$ 被 $2^s$ 整除，用 $x+1$ 变量，奇步为纯 $3/2$ 乘法，偶步有 $1/2$ 驱动，证明相同。更一般地，若存在整系数 $b\ne0,c$，满足全部 $b x_{a_i}+c\equiv0\bmod2^s$ 且不为零，置 $w_i=(b x_{a_i}+c)/2^s$。在高度加上 $\lg(2+|b|+|c|)$，在 (5) 中再减 $\lg(2+|b|+|c|)+2B+2$ 即可，因为 $|\lg u_i|\le2B$。
+
+## 5　可读范围和直接排除类
+
+以下令 $H\to\infty$，$p\le H$，$L=\lceil H^{11}\rceil$。该取值保留余量。只要 (5) 满足，$R=O(H)$，(4) 在充分大时即不可能。若还有 $h\gg p$（此处指 $h\ge c_0p$，$c_0&gt;0$ 固定），则 $pR\ll H$，可直接取 $L=\lceil H^6\rceil$。采用 $\mu(\alpha)=2$ 时后一种情形可取 $L=\lceil H^{2+\epsilon}\rceil$，任意固定 $\epsilon&gt;0$。下面列出无需这一输入的两种情形。
+
+### 5.1　每段超过 $1-1/\alpha$ 的前缀固定
+
+设 $\lg H=o(p)$，时钟取 $a_i=ip$，满足 $|\alpha b_i-ip|=o(p)$，$L=\lceil H^6\rceil$。每个 $p$ 位块的 0 的个数为 $(1-1/\alpha)p+o(p)$。块内从起点起每个 0 将 $t-\alpha J_t$ 增 1，奇步只减不增。因此
+\[
+                    E\le(1-1/\alpha)p+o(p).
+\]
+若 $s\ge(1-1/\alpha+\epsilon)p$，$\epsilon&gt;0$ 固定，则 (5) 满足并有 $h\gg p$。于是两条不同的整数周期路径，不能在全部这些块上同时具有同一奇数数目和同一规定长度的前缀。其余奇偶位完全不读。也不要求两条路径在这些自由部分有相同的最小值或变化方式。
+
+### 5.2　极差受控时可以只读很少几位
+
+若在全区间两条路径都满足 $|\alpha J_t-t|\le B$，则 $E\le B$。例如取 $B=o(p)$，$p\le H$，$\lg H=o(p)$，$L=\lceil H^{11}\rceil$。只读每个 $p$ 位块内的奇步总数以及开头
+\[
+                   s=\left\lceil 200(B+\lg(H+2))\right\rceil
+\]
+个快捷位即可区分任意这样的周期起点。总数作为一项整数记录，不等同于知道哪些位置为奇数。这里 $\lg(2T+2)\le 13\lg(H+2)$ 对充分大 $H$ 成立，故 (5) 满足，且 $s/p\to0$。如果按更大的 $H$ 计算，读出的位数及门槛随之改变。
+
+对一条实际本原圈，若 $S=o(\lg K)$ 且沿族趋于无穷，则可取 $H=O(\lg K)$。具体说 $\eta\gg K^{-5.7}$，又
+\[
+      \eta K\ln2=\sum_{i&lt;K}\ln(1+1/(3x_i))\le K/(3\min x_i).
+\]
+最小奇输入至多 $O(K^{5.7})$。任意两奇输入间的对数比绝对值至多 $S+K\eta$，由分段乘积式，偶状态至多比某个奇输入多 1 比特。整圈 $K\eta=o(1)$ 由 B 稿 得。由奇时刻反解，在任意不超过整圈的物理区间有 $|\alpha J_t-t|\le O(1+S+K\eta)$。也可直接把区间两头移动到相邻奇时刻，用最大奇间距 $\le \theta+S$。故取 $B=O(1+S)$，再选 $p\le H$、$B+\lg H=o(p)$，对本原圈全部起点同时有效。
+
+## 6　对 M 的逐段结论和整类真圈
+
+令 $p=2r$，考虑循环字中一长段**普通配对**
+\[
+               F_j\,D_j,\quad |F_j|=|D_j|=r .
+\]
+$F_j$ 是任意恰有 $r/2$ 个 1 的字，$D_j$ 由其 1 的数目 $d_j$ 唯一指定，可以是机械字，也可以换成任意两个固定字。设
+\[
+              d_j=\lfloor (j+1)p\rho+\xi\rfloor
+                        -\lfloor jp\rho+\xi\rfloor-r/2 .
+\]
+其中 $\xi$ 任意。截出从 $D_j$ 开始的块 $D_j F_{j+1}$。连续 $L$ 块的奇数总数和 $Lp\rho$ 相差不到 1，且任何长度 $L+1$ 的 $d_j,\ldots,d_{j+L}$ 一共至多 $L+2$ 种。确实，各个前缀和只由起始相位在圆上相对于 $L+1$ 个断点的位置决定，断点处取右值。故一段 $3L+O(1)$ 对内，必有两处起点相同地读出 $L+1$ 个 $D_j$ 及各自的块奇数总数。
+
+**直接的真圈排除。** 若整条正整数本原圈上 $K\to\infty$，$\rho=K/A$，上述排列覆盖全圈而仅在一处有 $O(p)$ 位例外，$\lg\lg K=o(p)$ 且 $p=O(\lg K)$，就得到矛盾。事实上 $S=O(p)$，由第 5 节末尾的高度论证可取 $H=C\lg K\ge p$。取 $L$ 为足够大常数乘 $H^{5.7}$ 后向上取整。$|\alpha\rho-1|=(A-\alpha K)/A=o(1/A)$，故各截段都满足 $B=O(1)$。两处起点在同一本原圈上，不可能合流。$s=p/2$ 严格超过 $(1-1/\alpha)p$，第 5.1 节给 $R=O(H/p)$，与 (4) 矛盾。这里不对自由块作任何 de Bruijn、熵率、预设概率或前后独立的要求。更一般地，只要同样的长段及其采样状态高度界出现，局部矛盾即成立。
+
+**M 的任意单段。** 采用 M 的具体有理构造，$u=\lg K$，$r\asymp\sqrt u$。对每个固定 $C&gt;0$，有常数 $C&#x27;&gt;0$，当 $K$ 充分大时，从任意 $1\le x\le K^C$ 出发的真实快捷整数路径，均不能复现 M 中任一长度 $\lceil C&#x27;u^{6.2}\rceil$ 的连续奇偶字。换言之，若 $V(J)$ 为能从该高度内某个整数起点复现 $J$ 步的日期数，则
+\[
+                       \boxed{V(\lceil C&#x27;u^{6.2}\rceil)=0.}     \tag{6}
+\]
+采纳 $\mu(\alpha)=2$ 时，指数可换为 $2.5+\epsilon$。若 $C&gt;2$，M 的正面构造同时给 $V(\lfloor2u-u^{4/5}\rfloor)=A$。
+
+**证明。** 设有一条实现路径。其每个前缀的 $\alpha J_t-t=O(r+1)$，由 M 的整对计数及 $A-\alpha K=O(1/K)$。按第 4 节的展开，沿途状态至多
+\[
+                         (K^C+C&#x27;u^{6.2}+1)\,2^{O(r+1)}.
+\]
+可取 $H=(C+2)u$。在实现窗口内删去接缝、首对和末尾的特殊部分，选取较长的一侧。在普通部分取 $L=\lceil C_1H^{5.7}\rceil$，$C_1$ 为足够大的固定常数。增大 $C&#x27;$ 可容纳连续 $3L+O(1)$ 对，另在两处起点各自的最后一个采样日后保留至少 $t+2$ 个完整普通对，其中 $t=\lceil\log_b M_{\rm pairs}\rceil=O(\sqrt u)$ 是 M 中的 de Bruijn 阶数。按本节开头取得两个不同的起点。
+
+两处路径若在开始时相等，或在某个采样日相等，则后续两边共同可见的奇偶字相等。两处以同一对内位置对齐，下一批连续 $t$ 个普通自由大字母因而相同。它们在 de Bruijn 循环中的起点不同且都未跨过特殊部分，不可能相同。故即使不要求路径在整数圈上，仍有每处采样的差非零。两段满足第 5.1 节条件，故 $R=O(H/p)$，(4) 给 $L\le C_2 H^{5.7}$。取 $C_1&gt;C_2$ 矛盾。$\mu=2$ 时先用 $1+\epsilon/2$ 的逼近指数代入 (4) 的改进，再乘 $p=O(\sqrt H)$ 即可。所有常数的依赖次序为先取高度系数和 $R$ 的常数，再取 $C_1$，最后取 $C&#x27;$。充分大阈值可依赖这些常数。
+
+**限制。** 该结论没有处理从 $N-o(N)$ 延长至任意 $(1+\epsilon)N$ 的全部中间尺度。M2 取 $r=o(\lg u)$，即使 $E$ 极小也不能直接达到 (5) 对 $h$ 的要求。若用 M2 中逐对任选的附加交换位，还需重新计固定段的模板数。由稀疏观测单射也不能直接排除所有高复杂度真圈，因为允许观察的总长度可以远超 $N$。
+
+# R2　任意采样的多赋值行列式与平方时长
+
+2026 年 12 月 13 日。I∩II。不使用 OpenAI 新算术输入。R 的定理和符号 保留，另设 $p\le H$。则有
+\[
+               \boxed{\quad
+           L\ll H(1+H/h)\,(\lg(2H))^3 .
+                          \quad}                               \tag{1}
+\]
+对 $h\ge c p$、$c&gt;0$ 固定的情形，物理时长 $Lp\ll_c H^2(\lg(2H))^3$。特别地，M 的任意段结论改进为
+\[
+       \boxed{\quad V(\lceil C&#x27; u^2(\lg(2u))^3\rceil)=0,
+                           \qquad u=\lg K .\quad}               \tag{2}
+\]
+这里 $V$ 的定义和起点 $1\le x\le K^C$ 同 R 第 6 节，$C&#x27;$ 可依赖固定的 $C$。原稿的有限 $L$ 试验 (3) 仍可对某些时钟给出更好的界。这里要控制的是任意采样，不需额外的机械相位假设。
+
+以下若 (1) 不成立，取 $L/(H(1+H/h)(\lg(2H))^3)\to\infty$ 的反例序列。R 式 (4) 中指数为 $4.7$ 的旧算术界已排除 $H$ 有界，故 $H\to\infty$。保留第一个证明里的 $f,g,e,R,r$，并置
+\[
+        H_0=\lg |w_0|,\quad n=\lfloor L/2\rfloor,\qquad
+                 U=\operatorname{diag}(u_0,\ldots,u_{r-1}).
+\]
+$0\le H_0\le H$。这里的 $r$ 是**最小递推次数**。首个非零 $r$ 阶行列式也须满足 R 第 3 节上下界，其中首列高度 $H$ 可换成 $H_0$。于是
+\[
+        r(h-14B-1-\lg r)\le H_0+h,\qquad
+                 r\le 2(1+H_0/h).                              \tag{3}
+\]
+最后一步由 $r\le R$ 和 $100(B+\lg(H+2))\le h$ 对充分大的 $H$ 成立。
+
+## 1　一次控制所有子式
+
+令 $Z$ 为有理伴随矩阵，使 $A_t=(g_{t+i+j})_{0\le i,j&lt;r}=A_0 Z^t$。它可逆。置
+\[
+                X_t=u_{e+t}\,U A_t U,\qquad t=0,n.
+\]
+$X_t$ 的任意子式都有有理高度（最简分子分母绝对值最大者的二进对数）$O(H)$。事实上，前稿缩放后的共同分母为 $2,3$ 的幂的乘积且至多 $2^{8B}$。任取 $j$ 阶子式，先把缩放因子提出，再在原矩阵里用同样的首列减法，绝对值至多
+\[
+                 2^{H_0-(j-1)h+j+j\lg j+6Bj}.
+\]
+对应分母至多 $2^{8Bj}$。$r=O(1+H/h)$ 保证**全部**子式若再乘以同一整数 $D\le2^{O(H)}$ 都为整数，绝对值也至多 $2^{O(H)}$。该整数可用条目共同分母的 $r$ 次幂。
+
+由逆矩阵的互补子式公式，$X_0^{-1}$ 的各子式是 $X_0$ 互补子式除以其非零行列式再乘符号。因此 $X_0^{-1}$ 各子式同样具有一个 $2^{O(H)}$ 的公共分母，通分后绝对值至多 $2^{O(H)}$。对 $X_0^{-1}X_n$ 展开乘积子式，每式至多 $2^r$ 项，便知该矩阵及其逆的所有子式也具有这个性质。
+
+记 $Z$ 的特征根为 $\gamma_i$（计重），并在每一个赋值处取相应代数闭包中的根。因
+\[
+               X_0^{-1}X_n=\frac{u_{e+n}}{u_e}U^{-1}Z^n U ,
+\]
+它在每处的特征根为 $\lambda_i=(u_{e+n}/u_e)\gamma_i^n$。对 $v=\infty$ 取通常绝对值，素数 $\ell$ 处取 $|x|_\ell=\ell^{-v_\ell(x)}$。对每个 $v$，任意 $j$ 个特征根的乘积都是第 $j$ 外幂的特征值。其矩阵项正是刚估计的子式。以特征向量绝对值最大的坐标估计，实或复处至多再乘 $2^r$，非阿基米德处无此代价。先取模大于 1 的全部根，再对逆矩阵同样做，得
+\[
+                  \sum_{i\le r}|\lg|\lambda_i|_v|\ll H.
+                                                                    \tag{4}
+\]
+该上界在每处一致。故
+\[
+ \begin{array}{rl}
+  \sum_i|\lg|\gamma_i||&amp;\ll H/n,\quad v=\infty,\\
+  \sum_i|v_2(\gamma_i)-p|&amp;\ll H/n,\\
+  \sum_i|v_3(\gamma_i)+p/\alpha|&amp;\ll H/n,\\
+  \sum_i|v_\ell(\gamma_i)|&amp;\ll H/n\quad(\ell\ne2,3).
+ \end{array}                                                       \tag{5}
+\]
+这里先将 $\lg |u_{e+n}/u_e|=O(B)$、$a_{e+n}-a_e=pn+O(B)$、$b_{e+n}-b_e=pn/\alpha+O(B)$ 代入。所有 $O(rB)$ 的分子误差都已是 $O(H)$。
+
+## 2　一个范数归一化
+
+在一个有限处，把全部 $\gamma_i$ 按赋值相同分组。每组若有 $m$ 项、公值 $a$，则 $ma$ 为整数。这也可不经 Newton 多边形直接证。按赋值递增排到一组末端，所有这几项的乘积是对应初等对称式中唯一赋值最小的一项，故其赋值为有理数域内的整赋值。相邻两次相减即可。
+
+因此 (5) 迫使每根的 2 进赋值恰为 $p$，在 2、3 以外的每个有限处均为零。若 3 处有两组不同，重数 $m_1,m_2$，公值 $a_1,a_2$，则
+\[
+  \sum_i|v_3(\gamma_i)+p/\alpha|
+  \ge \min(m_1,m_2)|a_1-a_2|\ge 1/r.
+\]
+而 $n/(rH)\to\infty$，矛盾。所以 3 处也只有一个公值。
+
+取任一不可约因子，次数 $q\le r$，一根 $\gamma$，范数 $F=N_{\mathbb Q(\gamma)/\mathbb Q}(\gamma)$。由上文，对某个整数 $k$ 有
+\[
+                 F=\pm 2^{pq}3^{-k},\qquad
+                 \zeta=\gamma^q/F\ \text{为代数单位}.
+\]
+因为在每个有限处该因子全部根的赋值相同，$\zeta$ 及其倒数的共轭均有限处整。另由 (5)
+\[
+         |\lg|F||\ll H/n,\qquad
+         \lg M(\zeta)\le
+                 \sum_{i\ {\rm 在此因子}}\max(0,q\lg|\gamma_i|-\lg|F|)
+                           \ll qH/n .                           \tag{6}
+\]
+$M$ 是绝对 Mahler 测度。若 $\zeta$ 次数下降，上式对嵌入求和只会多算。
+
+使用 Voutier 论文第 3 页定理，任意次数不超过 $r$ 的非单位根代数单位满足 $\lg M\gg (\lg(2r))^{-3}$。次数至少 3 时直接读定理，二次非单位根的整单位用二次式判别，有绝对正余量，一次单位只有 $\pm1$。由 (6) 及反例假设，$\zeta$ 必为单位根。这一处也可改用项目初等测度界，将 (1)、(2) 中的 3 次对数改为 4 次。另见等距子列的独立证明。
+
+## 3　与近常量不相容
+
+因此每一根都满足
+\[
+                   |\lg|\gamma||= |pq-k\alpha|/q .
+\]
+由 (6)，充分大时 $1\le k\le 2pq$。由 R 引用的双侧式 及 $q\le r\le H,\ p\le H$，
+\[
+             |\lg|\gamma||\gg (pq)^{-4.7}/q\gg H^{-10.4}.
+\]
+故对充分大的 $H$，所有根都满足
+\[
+             \frac{|1-\gamma|}{1+|\gamma|}
+            \ \ge\ \frac{|1-|\gamma||}{1+|\gamma|}
+            \ \ge\ H^{-12}.
+\]
+将最小多项式 $P(X)=\prod_i(X-\gamma_i)$ 用于 $g$ 的实测首 $r+1$ 项。每项与 $w_0$ 相差至多 $2^{-h}$，故
+\[
+   2^{H_0}|P(1)|\le2^{-h}\|P\|_1
+                           \le2^{-h}\prod_i(1+|\gamma_i|).
+\]
+于是 $H_0+h\le 12r\lg H$，与 (3) 和 $h\ge100\lg(H+2)$ 矛盾。(1) 成立。将 R 第 6 节的 $L$ 换成足够大常数倍 $H(1+H/p)(\lg(2H))^3$，再乘 $p$ 并留相同的对齐余量，即得 (2)。
+
+量级改善来自不同赋值的统一约束。这里只在 $h$ 大于对数门槛时给出平方物理时长；$h$ 很小、采样钟偏差大、固定前缀没有反复出现时没有相同结论。
+
+# S　单条整数路径的字典规模与线性表示下界
+
+2026 年 12 月 13 日。I∩II。本篇的 S 是篇序。下文另用 $S_{\rm osc}$ 表示奇时刻偏差极差。本篇不要求整圈，不要求两条路径相遇，不要求有很多整数实现，也不要求固定部分的先后顺序有任何规律。只需 R 的整数向量定理 和旧的双对数逼近下界。这个版本保留宽松的取样时长，优先压低对字典本身的要求。
+
+## 1　定理和读法
+
+设 $H$ 充分大，$p,s$ 为 $[1,H]$ 内整数，令
+\[
+       L=\lceil H^{13}\rceil,\qquad T=pL,\qquad
+       t=\lceil\lg(2H)\rceil,\qquad \alpha=\lg3 .
+\]
+设 $x_0,x_1,\ldots$ 为同一条正整数快捷轨道。$J_n$ 为前 $n$ 步中奇输入的数目，$X_i=x_{ip}$。给出
+\[
+ \max_{0\le i\le L}X_i\le2^H,\quad
+ B=\max_{i\le L}|\alpha J_{ip}-ip|,\qquad
+ E=\max_{0\le n\le T}(n-\alpha J_n).
+\]
+$B$ 只看每个取样点，$E$ 看两次取样之间可能的下降。令 $\mathcal D$ 为这 $L+1$ 个位置各自开始的 $s$ 位快捷奇偶字构成的集合。最后一个字可在 $T$ 之后读取。等价地，$|\mathcal D|$ 就是这些 $X_i\bmod 2^s$ 的不同余类数。
+
+**定理 S1。** 统一有
+\[
+                \boxed{\quad s&lt;E+1000|\mathcal D|(B+t).\quad}    \tag{1}
+\]
+块长可任取。特别在 $p\to\infty,\ \lg H=o(p),\ B=o(p)$ 时，若
+$s\ge(1-1/\alpha+\epsilon)p$，则这些前缀至少有
+$\gg_\epsilon p/(B+\lg H)$ 种。因为每块的 0 数为 $(1-1/\alpha)p+O(B)$，所以 $E\le(1-1/\alpha)p+O(B)$。若给出了更强的块中最低点下界，则只读取更短的前缀也可以。
+
+**定理 S2。** 设对某个整数 $d\ge1$，任取固定的整数向量 $Y\in\mathbb Z^d$，有
+\[
+       X_i\equiv c_i\cdot Y+\varepsilon_i\pmod{2^s},\qquad
+       c_i\in\mathbb Z^d,\quad \|c_i\|_\infty\le2^\tau,\quad
+                 |\varepsilon_i|\le 2^{E_0},                     \tag{2}
+\]
+其中 $E_0,\tau\ge0$，误差为整数。生成元任意大，系数、误差可随每个位置任意变化。若 $X_i\ge2^s$ 在 $H\le i\le L-H$ 内至少有一处成立，则
+\[
+         \boxed{\quad
+          s&lt;\max(E,E_0)+1000d(B+\tau+t).
+                 \quad}                                         \tag{3}
+\]
+故一个位置无关的小字典，即使允许小整数线性组合，亦受到限制。S1 对单纯字典不需要大状态条件。
+
+## 2　做一组很小的实线性形式
+
+假设 (3) 的右端不超过 $s$。置 $W=B+\tau+t,\ E_*=\max(E,E_0)$，于是 $1000dW\le s-E_*$，特别 $d\le H$。先不使用大状态条件。
+
+用一个共同的取整日历
+\[
+ b_i=\lfloor ip/\alpha\rfloor,\quad u_i=3^{b_i}2^{-ip},\quad
+ C=\lceil B+2\rceil,\quad e_i=C+b_i-J_{ip},\quad
+          y_i=3^{e_i}X_i,\quad v_i=3^{e_i}c_i .
+\]
+此处 $0\le e_i\le2B+4$，$1/3&lt;u_i\le1$。校正后
+\[
+          \frac{y_i}{u_i}=3^C\left(x_0+\frac13
+                \sum_{\substack{n&lt;ip\\ x_n\ {\rm 奇}}}2^{n-\alpha J_n}\right).
+\]
+因此任意两处 $y_i/u_i$ 之差绝对值至多 $2^{E+20W}$。这是因为 $\lg(2T+2)\le 15t$ 对充分大的 $H$ 成立。并有 $\lg |y_i|\le H+5W$，$\|v_i\|_\infty\le 2^{6W}$。
+
+令 $M=\lceil4H/t\rceil\le H$。存在非零整数向量 $(h_j)_{0\le j\le M}$，满足
+\[
+        \max_j|h_j|\le 2^t,\qquad
+        \left|\sum_{j=0}^M h_j u_j\right|\le 2^{-2H}.
+\]
+确实，枚举 $0,\ldots,2^t$ 的 $(M+1)$ 份系数，超过 $2^{4H}$ 个和都在长度 $(M+1)2^t$ 的区间内，用抽屉后相减即可。这里甚至允许和为零。
+
+对 $0\le i\le L-M$，令
+\[
+       \delta_{ij}=b_{i+j}-b_i-b_j\in\{0,1\},\qquad
+       A_i=\sum_{j=0}^M h_j3^{1-\delta_{ij}} v_{i+j}\in\mathbb Z^d .
+\]
+于是有
+\[
+       \|A_i\|_\infty\le2^{10W},\qquad
+       |A_i\cdot Y|_{2^s}\le2^{E_*+30W},                        \tag{4}
+\]
+$|\cdot|_{2^s}$ 表示模 $2^s$ 最小绝对值。事实上 $3^{1-\delta_{ij}}u_{i+j}=3u_i u_j$。用 $y_i/u_i$ 作共同主项，前述抽屉消去后的主项绝对值小于 1，各项余差乘 $h_j$ 求和后至多 $2^{E+24W}$。再按 $y_{i+j}\equiv v_{i+j}\cdot Y+3^{e_{i+j}}\varepsilon_{i+j}$ 计入误差即可。这里实际应用于所有平移的是**同一个**短关系，时钟校正只需小整数乘子。
+
+## 3　为什么这些行必须覆盖中间所有采样行
+
+令 $j_0,j_1$ 为 $h$ 的首末非零下标，置
+\[
+          I=[j_0,L-M+j_1]\cap\mathbb Z,\qquad
+          \mathcal V=\operatorname{span}_{\mathbb Q}\{A_i\}.
+\]
+断言每个 $v_l,\ l\in I$ 都属于 $\mathcal V$。这个结论包含 $\mathcal V$ 没有张成 $\mathbb Q^d$ 的情况。
+
+否则能找到整数列向量 $z$，使 $A_i z=0$ 对每个 $i$ 成立，而某个 $v_l z\ne0$，并有 $\|z\|_\infty\le 2^{12dW}$。取极大无关行及同规模的可逆列子式，逐次把各自由坐标取为子式行列式且其他自由坐标为零，以 Cramer 法则解主元。这些解张成核。所有所需子式按 (4) 和 $d\le H$ 都至多 $2^{12dW}$。秩为零时直接用坐标列。
+
+置 $q_l=v_l z$，则 $|q_l|\le2^{20dW}\le 2^H$，而 $f_l=q_l/u_l$ 在 $I$ 上满足精确的有理递推
+\[
+                      \sum_{j=0}^M h_j u_j f_{i+j}=0
+                   \qquad(0\le i\le L-M).                       \tag{5}
+\]
+这由 $3^{1-\delta_{ij}}=3u_i u_j/u_{i+j}$ 直接得到。若 $j_0=j_1$，则 $q_l$ 在 $I$ 上全为零，已经矛盾。否则双向延拓 $f_{j_0},\ldots,f_{L-M+j_1}$，其非零性保证最小递推次数 $1\le r\le M$，且首个 $r$ 阶 Hankel 行列式非零。允许个别 $q_l=0$，用到的只是整段非零。
+
+依 R 第 2、3 节 的同一伴随矩阵公式，设 $n=\lfloor L/2\rfloor$，$a=0,n$ 时
+\[
+      D_a=u_{j_0+a}^{\,r}\Big(\prod_{i&lt;r}u_i\Big)^2
+                         \det(f_{j_0+a+i+j})_{0\le i,j&lt;r}.
+\]
+有 $D_n/D_0=\lambda^n(u_{j_0+n}/u_{j_0})^r$，$\lambda$ 为某非零有理数。缩放后的各条目为 $q_{j_0+a+i+j}$ 乘 $1,1/3,1/9$ 之一，因为三个实数和的下取整与三个下取整的和相差至多 2。故
+\[
+                 |v_3(D_a)|=O(r(H+\lg r))=O(H^2).
+\]
+没有在这里假设 $f_l$ 接近常数。对比 $a=0,n$ 的赋值，得到
+\[
+                     \|rp/\alpha\|\ll H^2/L\ll H^{-11}.
+\]
+但 $1\le rp\le H^2$，由算术附录 (A1) 左边 $\gg H^{-9.4}$。充分大时矛盾，断言成立。
+
+## 4　统一通分，排除剩下的空间
+
+取前节同一极大无关行的一个非零列子式，记其绝对值为 $\Delta$，空子式取 1。则 $1\le\Delta\le 2^{12dW}$。对 $l\in I$，$\Delta v_l$ 均是这组行的整数线性组合，每个系数绝对值至多 $2^{12dW}$，再用一次 Cramer 法则即可。由 (4)、(2) 有
+\[
+                    |\Delta y_l|_{2^s}\le 2^{E_*+50dW}.
+\]
+取此余类的小代表 $z_l&#x27;$，令 $w_l=(\Delta y_l-z_l&#x27;)/2^s$，则 $w_l$ 是整数，绝对值至多 $2^{2H}$。更重要的是
+\[
+      \max_{l,k\in I}|w_l/u_l-w_k/u_k|
+                    \le 2^{-s+E_*+55dW}\le 2^{-945dW}.          \tag{6}
+\]
+若 $w_l$ 有一个非零，则全部非零。在 $I$ 首端重起，时钟为 $ip,\ b_{j_0+i}-b_{j_0}$，故 R 中的偏差常数可取 2，比例为 $u_{j_0+i}/u_{j_0}$。由 (6) 可在 R 中取高度 $2H$、精度 $h&#x27;=400dW$，均满足其限制。$|I|-1\ge L-H$，而 R 式 (4) 只许 $O(H^{10.4})$，矛盾。
+
+所以 $w_l$ 全为零，得到
+\[
+              X_l\le |\Delta y_l|\le2^{E_*+50dW}&lt;2^s
+                             \quad(l\in I).                     \tag{7}
+\]
+$[H,L-H]\cap\mathbb Z\subset I$，这与 S2 所要求的一处大状态矛盾。整个证明只有这里用了这一条件。
+
+## 5　字典版无需大状态
+
+对 S1 的反例，以全部首字余类构成 $Y$，每个 $c_i$ 为一个坐标单位向量，$\tau=E_0=0,\ d=|\mathcal D|$。那么 (7) 仍成立。$I$ 内各 $X_l$ 自己就是余类的标准代表，故只有至多 $d$ 种。取中段开头的 $d+1$ 个采样必有两项相同。自该处起轨迹具有周期 $\ell=j p$，其中 $1\le j\le d\le H$。重复块中奇步的数目记作 $k$，有 $1\le k\le\ell\le H^2$，因为正整数不可能仅靠除以 2 回来。向后续方向重复至少 $L/(2H)$ 个整块，两个采样端的偏差条件给
+\[
+                |\alpha k-\ell|\le4 B H/L\ll H^{-11}.
+\]
+这再与 (A1) 矛盾。因此 S1 无条件成立。
+
+## 6　意义与直接使用
+
+1. **任意次序的两段交替。** $p=2r,\ \lg H=o(r),\ p\le H$。只要每 $p$ 步的累积奇数数目跟 $\lfloor ip/\alpha\rfloor$ 相差 $O(1)$，其余自由位可以任意。每对开头的 $r$ 位至少有 $\gg r/\lg H$ 种。即使只固定两三种短模板后让各对任意选择，整段也不能做成上述足够长的整数轨道。这里用的是 $1/2&gt;1-1/\alpha$。若沿本原圈有 $K\to\infty$，采样处高度为 $K^{O(1)}$，只需多对数长度的普通部分。第 1 节的 $\lg H$ 此时只有 $\lg\lg K+O(1)$。在 R 第 6 节 所用配对中，这移除了“先找到两处连续相同的确定部分”的条件，代价是需要更长的样本。
+2. **窄极差的稀疏观测。** 对满足 $S_{\rm osc}=o(\lg K)$ 的真圈，取 $H=C\lg K$，由 R 第 5.2 节 有 $B,E=O(1+S_{\rm osc})$。所有状态的高度对数至少 $\lg K-o(\lg K)$，因为至少 $K$ 个互异奇输入，且对数高度极差不超过 $S_{\rm osc}+O(1+K\eta)$。于是对任意起点，任意 $p\le H$，任取 $s=\lfloor\lambda\lg K\rfloor,\ 0&lt;\lambda&lt;1$，有
+\[
+       |\mathcal D|\gg_\lambda
+                     \frac{\lg K}{1+S_{\rm osc}+\lg\lg K}.
+\]
+若这些余类均在同一 $d$ 个生成元的小整数组合附近，系数绝对值至多 $2^\tau$，误差至多 $2^{(1-\epsilon)s}$，则
+\[
+          d\,(1+S_{\rm osc}+\tau+\lg\lg K)
+                           \gg_{\epsilon,\lambda}\lg K .
+\]
+全部结论对每个上述长度的实测窗口各自成立。取 $p&gt;s$ 可让观测之间留出长间隔。
+3. **边界。** (1) 只要求这个有限窗口中有足够多种前缀。取 $|\mathcal D|\gg s/\lg H$ 的模型很容易。若 $E$ 达到 $s$、时钟误差在块长量级、或 $s\ll\lg H$，(1) 可以不给出信息。S2 里的大状态条件用于排除“所有状态已经小到等于这些小余差”的情形。本篇没有从每个真圈中强迫出一个低复杂度区间。
+
+# S2　用稀疏取样加减覆盖完整整数区间
+
+2026 年 12 月 13 日。I·α，I∩II。这是 R2 的加法后果，沿用 S 复核时用小实数乘所有状态的想法。此处 S2 为篇名，与 S 第 1 节 中的定理 S2 分开。
+
+## 1　结论
+
+设 $x$ 是一条正整数快捷轨道，$H$ 充分大，$1\le p\le H$ 是整数。取
+\[
+ L=\lceil H^2(\lg(2H))^4\rceil,\quad T=Lp,\quad X_i=x_{ip},\quad
+ M=\max_{i\le L} X_i\le 2^H .
+\]
+沿用 $B=\max_{i\le L}|\alpha J_{ip}-ip|,\ E=\max_{t\le T}(t-\alpha J_t)$，$\alpha=\lg 3$。那么
+\[
+ \boxed{\quad [0,M]\cap\mathbb Z
+   \subseteq\left\{e+\sum_{i=0}^L n_i X_i:
+     e,n_i\in\mathbb Z,\quad |e|+\sum_i |n_i|\le
+             2^{O(1+E+B+\lg H)}\right\}.\quad}                 \tag{1}
+\]
+可以只取 $O(H^2(\lg(2H))^3/(1+B+\lg H))$ 个样本乘足够大常数。允许整数 $e$ 的作用是补足小余数。如果还允许使用轨道上任意一个奇输入 $z$ 及其后继，则 $e=e(2T_{\rm Col}(z)-3z)$ 可换成这两个状态的组合，乘数总和只多常数倍。
+
+对任意满足 $S_{\rm osc}=o(\lg K)$ 的本原真圈族，取 $H=C\lg K$。由 R 第 5.2 节 知 $M\ge K^{1-o(1)}$，$B+E=O(1+S_{\rm osc})$。于是**每个**起点、**每个**步长 $p\le H$ 都可只取这些多对数个状态及一对相邻的奇步状态，用总量 $K^{o(1)}$ 的加减，表示从 1 到 $M$ 的每个整数。若 $S_{\rm osc}=O(\lg\lg K)$，加减总量也为多对数级。
+
+## 2　小频率由行列式处理
+
+取 $h=100(B+\lg(H+3))$。若 $h&gt;H$，直接令 $e$ 为目标数即可。否则令
+\[
+       \delta=2^{-h-2B-E}/(16T+16).
+\]
+对任意非零模 $M$ 频率，令 $\lambda=a/M$ 是其绝对值最小的代表，$0&lt;|\lambda|\le1/2$。则
+\[
+                \max\bigl(|\lambda|,\ \max_{i\le L}\|\lambda X_i\|\bigr)
+                          \ge\delta .                           \tag{2}
+\]
+否则以 $w_i$ 为最接近 $\lambda X_i$ 的整数，令 $u_i=3^{J_{ip}}2^{-ip}$。由 R 的实际路径展开，
+\[
+       \left|\frac{w_i}{u_i}-w_0\right|
+          \le (2^B+1)\delta+\delta T2^E/3&lt;2^{-h}.
+\]
+在 $X_i=M$ 处有 $w_i=a\ne0$，故 $w_0\ne0$，其他各处也非零。又 $|w_i|\le2^H$。R2 给 $L\ll H(1+H/h)(\lg(2H))^3$，矛盾。改用所说的缩短样本版时，只须令所取倍数严格大于该上界常数。若 $M=1$ 无需此论证。
+
+## 3　所有剩余类同时生成
+
+对字母 $b\in\{1,X_0,\ldots,X_L\}$（可计重复），取一个独立均匀的整系数 $N_b\in[0,U)$，$U=\lceil 4/\delta\rceil$。随机和在频率 $\lambda$ 的 Fourier 系数绝对值为各因子
+\[
+       \left|\frac1U\sum_{j=0}^{U-1}\exp(2\pi i j\lambda b)\right|
+       \le \min\left(1,\frac{1}{2U\|\lambda b\|}\right)
+\]
+的乘积。零分母取右端 1。由 (2)，非零频率至少一个因子不超过 $1/8$。独立加 $\lceil H\rceil+1$ 次，全部非零 Fourier 系数绝对值之和小于 1。因此每个模 $M$ 的类都有正概率出现。所得非负组合的总系数至多 $(L+2)U(\lceil H\rceil+1)$。对目标 $0\le x\le M$，从与之同余的组合中加减所需整数倍的 $M$，系数总和至多再翻倍加一。$M$ 本身就在样本里。代入 $\delta,L,T$ 便是 (1)。
+
+## 4　试金石的限制
+
+$p=1$ 时相邻轨道已经给出更直接的结构。若所有 $\|\lambda x_i\|$ 和 $|\lambda|$ 都小于 $1/10$，对应最近整数 $w_i$ 满足 $2w_{i+1}=3^{\omega_i}w_i$，因为两边之差为整数且小于 1。长度超过 $H$ 后只有零解。于是上述 Fourier 论证以常数 $\delta$ 即可进行。隔开取样时，直接展开要付 $2^p$，$p$ 可与 $H$ 同阶；本篇改用整条取样序列。长加减覆盖并不等于二重和集有同样估计，更没有证明同一圈不可能有这种覆盖。</p>
+<h2>Limitations</h2><p class="plain">覆盖允许小整数余项，字典结论依赖 B 与 E。未证明所有整数周期都有小偏差。 历史纸面推导，未作全链形式化验收或外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · additive covering · parity dictionary · sparse sampling</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1211.3110" class="">https://arxiv.org/pdf/1211.3110 ↗</a><a href="https://eggtea.org/math-collab/api/v1/insights/I631c13f16cc3476a9c4822893f243fbe" class="">https://eggtea.org/math-collab/api/v1/insights/I631c13f16cc3476a9c4822893f243fbe ↗</a><a href="https://eggtea.org/math-collab/api/v1/insights/Id12fe3670db2482bb78ea8d3243e18a8" class="">https://eggtea.org/math-collab/api/v1/insights/Id12fe3670db2482bb78ea8d3243e18a8 ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>21143eebf9289e76dcf8a74fd5482f94886bea65d30399c4016fc7342adb6bcf</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

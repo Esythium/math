@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A five-dimensional exclusion for Collatz clock errors and quadratic approximants · Esythium</title>
+<meta name="description" content="Current 令 α=log₂3，c=ln 2，固定 1≤s&lt;t。当 K 趋于无穷时，整数 0&lt;L≤K、|B|≪K 和整系数二次式 P，不能同时满足首项系数绝对值为 K^{s+o(1)}、|P′(α)|≤K^{o(1)}、|P(α)|≤K^{-1+o(1)} 及 |B−αL−cP(α)|≤K^{-t+o(1)}。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/five-dimensional-clock-quadratic-exclusion/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · lemma</div>
+<h1>A five-dimensional exclusion for Collatz clock errors and quadratic approximants</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">令 α=log₂3，c=ln 2，固定 1≤s&lt;t。当 K 趋于无穷时，整数 0&lt;L≤K、|B|≪K 和整系数二次式 P，不能同时满足首项系数绝对值为 K^{s+o(1)}、|P′(α)|≤K^{o(1)}、|P(α)|≤K^{-1+o(1)} 及 |B−αL−cP(α)|≤K^{-t+o(1)}。</p>
+<h2>Assumptions</h2><p class="plain">采用曲线周期域整数子空间定理，有限处取空集。另用 Gelfond–Schneider 定理。</p>
+<h2>Basis and argument</h2><p class="plain">历史阶段稿 · 2026 年 12 月 20 日。下文保留原节号与数学记号。快捷映射在偶数上折半，在奇数上取 (3x+1)/2。字母编号标识原稿，跨稿引用按题名或编号标示。
+
+# H147a　钟差与二次项同时缩小的五维排除
+
+本稿使用比无理度 2 **更强**的已列外部输入。对指定 \(\alpha=\lg3\)，记 \(c=\ln2\)。
+
+## 1　输入的确切形式
+
+采用 OpenAI 固定版 ApproximationAndSubspace.lean 第 186–200 行 的 integer_subspace，有限素数表取空。它说，对任意固定 \(d\ge2\)，取 d 个线性无关的 d 元线性形式，系数属于文中曲线周期域，任意固定 \(\epsilon&gt;0\)，所有满足
+\[
+              0\ne X\in\mathbb Z^d,\quad
+           \prod_{i=1}^d |L_i(X)|\le\|X\|_\infty^{-\epsilon}
+\]
+的整数点落入有限多个真有理线性子空间。实数 \(\ln2,\ln3\) 来自同一光滑仿射曲线 \(\mathbb G_m\) 上从 1 到 2、3 的 \(dt/t\)，故 c、\(\alpha=\ln3/\ln2\) 及所用的多项式均在系数域。另由 Gelfond–Schneider 定理，\(\alpha\) 超越，因为无理且 \(2^\alpha=3\)。全篇不需要 \(\ln2,\ln3\) 的代数独立性。这里只核对固定版本的定理、系数和门槛，未在本次重编其依赖或将下述推论形式化。
+
+## 2　五维引理
+
+设 \(1\le s&lt;t\) 固定。沿 \(K\to\infty\) 不可能有整数 \(B,L\) 及
+\(P(X)=uX^2+vX+w\in\mathbb Z[X]\)，同时满足
+\[
+ \begin{array}{rl}
+   0&lt;L\le K,\quad |B|\ll K,\qquad
+           &amp; |u|=K^{s+o(1)},\\
+   |P&#x27;(\alpha)|\le K^{o(1)},\qquad
+           &amp; |P(\alpha)|\le K^{-1+o(1)},\\
+        &amp;|B-\alpha L-cP(\alpha)|\le K^{-t+o(1)} .              \tag{1}
+ \end{array}
+\]
+可将 c 换成任意固定曲线周期系数。s 的写法意在允许二次项系数的高度高于 K。
+
+**证明。** 在有理五维空间以 \((B,L,u,v,w)\) 为坐标，记 \(D=B-\alpha L,\ F=D-cP(\alpha)\)。若有这样的序列，取维数最小且含无穷多项的固定有理子空间 V，限制到该子列。V 在后三坐标的投影必须满三维。事实上
+\[
+          v/u\to-2\alpha,\qquad w/u\to\alpha^2
+\]
+由多项式和导数界直接得，任何有理投影关系都会违反 \(\alpha\) 的超越性。
+
+**即使在 V 上，\(D,P(\alpha)\) 也必须线性无关。** 在一组有理基上读，它们两行的坐标分别在 \(\operatorname{span}_{\mathbb Q}\{1,\alpha\}\) 和 \(\operatorname{span}_{\mathbb Q}\{1,\alpha,\alpha^2\}\) 中。后一行的坐标在 \(\mathbb Q\) 上确实张满三维，因为后三坐标投影满。前一行非零，因为 \(L&gt;0\) 的实际整数点使 D 非零。非零复标量相乘保持一行坐标的有理维数，两行不能成比例。因此 \(F,P(\alpha)\) 的限制仍独立。
+
+在 V 上从
+\[
+                     F,\ P(\alpha),\ L,\ u,\ P&#x27;(\alpha)
+\]
+取一个保留前两行的基。这五行在全空间独立，故能完成。沿子列的乘积至多
+\[
+           K^{-t-1+o(1)} K^{1+s+o(1)}
+                =K^{-(t-s)+o(1)} .                              \tag{2}
+\]
+少用后三行只会省去非负的**上界指数**。将 \(V\cap\mathbb Z^5\) 用固定整格基写成 \(\mathbb Z^{\dim V}\)，全部系数仍在曲线周期域，输入范数 \(\le K^{s+o(1)}\)，因 u 无界而趋于无穷。取例如 \(\epsilon=(t-s)/(3s)\)，式 (2) 达到第 1 节门槛。有限多个更低维有理空间覆盖无穷多点，与 V 的选择矛盾。
+
+这里用到的是对有理退化空间保留**两枚**短线性形式。仅在五维应用一次定理、写下某个未指定的有理关系还不够。</p>
+<h2>Limitations</h2><p class="plain">需在退化有理子空间上保留两个独立短形式。无理性指数 2 单独不能代替本证明的输入，未从任意周期构造这些近似。 历史纸面推导，未作全链形式化验收或外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Diophantine approximation · curve periods · subspace theorem</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/curve-period-subspace-bounds-for-exact-cycle-arcs/" class="">https://esythium.github.io/math/research/collatz/curve-period-subspace-bounds-for-exact-cycle-arcs/ ↗</a><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean" class="">https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean ↗</a><a href="https://mathworld.wolfram.com/GelfondsTheorem.html" class="">https://mathworld.wolfram.com/GelfondsTheorem.html ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T18:43:25Z">2027-01-01T18:43:25Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>c7d99e11778696f9df33b54453b34c8e085c333e26604daeed0af09c05df41d0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
