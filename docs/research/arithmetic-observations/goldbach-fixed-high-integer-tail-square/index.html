@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixed high integer tail via product-restricted short sums: costs and bypasses · Esythium</title>
+<meta name="description" content="Current 采用固定截止和平滑整数短和，平方高尾可仅乘严格保证总乘积&gt;Y 的区间。首段 θ&lt;2κ/3=.55750023…，随后复用显式公式续译。给出固定读数模型的区分能力、费用和开放中间量时的反测。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-high-integer-tail-square/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Fixed high integer tail via product-restricted short sums: costs and bypasses</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">采用固定截止和平滑整数短和，平方高尾可仅乘严格保证总乘积&gt;Y 的区间。首段 θ&lt;2κ/3=.55750023…，随后复用显式公式续译。给出固定读数模型的区分能力、费用和开放中间量时的反测。</p>
+<h2>Assumptions</h2><p class="plain">Y=floor(T^a)，0&lt;a&lt;1，固定整数 d≥2，保留坐标满足正文裁剪及高度范围。平方方案 d=2；所述费用界针对生成固定高尾。</p>
+<h2>Basis and argument</h2><p class="plain"># I　固定高整数尾的平方方案、费用和反测
+
+主稿以 ζ 的幂在输入零点上多重消失来取得早段的整数系数。本文给一个只用普通整数短和的实现。平方版本在计算中可以把每一次双因子相乘都限制在已保证乘积 $&gt;Y$ 的一对区间内。首段能取任意固定 $\theta&lt;2\kappa/3=0.55750023\ldots$，其余标签仍用原来的显式公式续译。
+
+以下区分三种问题。
+
+1. **固定读数。** 给定同一受损复表，每个保留坐标只把同一截止、同一权、同一高尾的 $d$ 个 Taylor 系数交给解码器。§1–§3 证明这一步可以只处理总乘积 $&gt;Y$ 的项。§4 证明，在把低头视为独立未知整数的这一模型里，极少数真点通常不够。
+2. **任意改窗或任意加测。** 若可访问中间矩再换窗口，任意一枚伪点即可取出指定的整数系数，见主稿 §6.1。若可在自选的充足多伪点查询同一高尾，函数方程又可用于读头，见 §5。这些计算不需收到的真点。
+3. **只用原来的显式公式平移观测。** 高整数尾是额外的解析算子。以下没有把它证明为该类平移观测的推论。尤其不能把固定读数模型中的信息下界迁移为一般的判素复杂度下界。
+
+## 1　普通整数短和
+
+$L=\log T$，$d\ge2$ 固定，$Y=\lfloor T^a\rfloor$，$a&lt;1$ 固定。用 $z=-(\rho-1/2)/\mathrm i$，$w(z)=1/2-\mathrm i z$。这次除主稿的裁剪条件外，再要求 $|\Re z|\ge\sqrt T$。Riemann–von Mangoldt 公式给出由此另外损失的真实代表至多 $O(\sqrt T\log T)$。将主稿 (13) 的固定余量略缩小即可。
+
+给定任意固定 $A&gt;0$，取充分大整数 $J$。取 $0\le\chi\le1$，在 $[0,1]$ 上等于 1，在 $[2,\infty)$ 上为 0。在 $1&lt;u&lt;2$ 令
+$$
+  \chi(u)=\frac{\int_u^2(v-1)^J(2-v)^J\,dv}
+                    {\int_1^2(v-1)^J(2-v)^J\,dv}.
+$$
+它是 $C^J$ 的分片有理系数多项式。对保留坐标及其一个固定小邻域，令
+$$
+  D_T(w)=\sum_{m\le2T}\chi(m/T)m^{-w}.
+$$
+则
+$$
+  (D_T-\zeta)^{(h)}(w)=O_{A,d}(T^{-A}),\qquad 0\le h\le d.           \tag{1}
+$$
+
+**证明。** 设 $\xi=1-\chi$。先在 $\Re w&gt;1$ 对 $\xi(x/T)x^{-w}$ 的正半轴函数作零延拓并用 Poisson 求和，得
+$$
+ \zeta(w)-D_T(w)
+  =T^{1-w}\sum_{k\in\mathbb Z}
+       \int_1^\infty \xi(u)u^{-w}e^{-2\pi\mathrm i kTu}\,du.       \tag{2}
+$$
+$k=0$ 时的积分延拓为
+$$
+               \frac1{w-1}\int_1^2 \xi&#x27;(u)u^{1-w}\,du .
+$$
+$k\ne0$ 的积分只对指数 $e^{-2\pi\mathrm i kTu}$ 分部积分两次，剩下的导数在 $\Re w&gt;0$ 的任一紧子集上一致可积，求和按 $k^{-2}$ 收敛。因此 (2) 在 $\Re w&gt;0,\ w\ne1$ 成立。
+
+现在令 $w=\sigma+\mathrm i t$，$1/8\le\sigma\le7/8$，$\sqrt T/2\le|t|\le T+3$。零频用 $\log u$ 换元，分部积分 $J-1$ 次，计入 $(w-1)^{-1}$ 后为 $O_J(|t|^{-J})$。非零频把相位合并成 $2\pi kTu+t\log u$，其导数的绝对值至少 $4|k|T$。导数倒数的第 $h$ 阶导数为 $O_h((|k|T)^{-1}u^{-h})$，振幅 $\xi(u)u^{-\sigma}$ 的相应导数为 $O_{h,J}(u^{-\sigma-h})$。故分部积分 $J$ 次后绝对值是 $O_J((|k|T)^{-J})$。下端的各边界项因截断而消失，上端用 $\sigma&gt;0$。计入 $T^{1-\sigma}$，取 $J&gt;2A+10$ 即够。对稍小的区域用固定半径圆盘上的 Cauchy 公式得到 (1)。
+
+## 2　每个实际观测坐标的指定读数
+
+令
+$$
+ x_m(z)=\chi(m/T)m^{-w(z)},\qquad
+ H(z)=\sum_{\substack{m_1,\ldots,m_d\le2T\\ m_j\ge1,\ \prod m_j&gt;Y}}
+                      \prod_j x_{m_j}(z).
+$$
+定义 $[H]_{z_i,j}=H^{(j)}(z_i)/j!$。各节点只输出 $0\le j&lt;d$ 的这些值。因 $Y&lt;T$，
+$$
+             \sum_{n\le Y}d_d(n)n^{-w(z)}+H(z)=D_T(w(z))^d .        \tag{3}
+$$
+在匹配点，右侧前 $d$ 个 Taylor 系数为所需任意小的固定负幂。事实上 (1) 中的 $A$ 可先取充分大，$D_T$ 的固定次导数由逐项绝对和给出 $T^{O_d(1)}$ 界，坐标误差的影响用一次微分控制。这给出主稿 (8)、(12)的全部内容。主稿 §4–§5 仅依赖 (12)，故整个结论不变。
+
+### 2.1　平方时无需构造任何低乘积
+
+设 $d=2$，$U=\lfloor\sqrt Y\rfloor$，$S_k(z)=\sum_{m=k}^{2T}x_m(z)$。直接用
+$$
+                H(z)=S_{U+1}(z)^2+
+                  2\sum_{m=1}^{U} x_m(z) S_{1+\lfloor Y/m\rfloor}(z). \tag{4}
+$$
+
+第一块的两个因子均大于 $\sqrt Y$。余下的每对中恰有一个较小因子 $m\le U$，另一个因子大于 $Y/m$。故 (4) 的两块互不重叠，且任一项展开后只含乘积 $&gt;Y$ 的整数对。边界 $\lfloor Y/m\rfloor$ 可用单调移动的指针和比较 $m k&gt;Y$ 取得，$Y$ 对整段判决只固定一次。没有对每个待判 $n$ 询问 $m\mid n$，也没有逐项建立低乘积的系数表。计算时对 $x_m$ 同时保存值和一阶导数 $\mathrm i(\log m)x_m$，对 (4) 用乘法法则。每个坐标只需 $O(T)$ 个标量求值与算术操作，全部被加数的绝对值之和为 $T^{O(1)}$。取足够大的固定倍 $L$ 个工作位就能保证任意指定负幂误差。
+
+### 2.2　任意固定幂次
+
+可把整数元组按从小到大排列，对相等值作重数校正。更直接地，维护未定的有序位置集合、每个位置的下界和当前剩余截止 $Y&#x27;$。若有 $e$ 个未定位置，先处理所有未定值均大于 $\lfloor (Y&#x27;)^{1/e}\rfloor$ 的部分，为 $e$ 个带下界尾和的乘积。余下按最小未定值 $m\le\lfloor (Y&#x27;)^{1/e}\rfloor$ 和取得它的最小位置编号分组。编号更小的未定位置须至少取 $m+1$，更大的至少取 $m$，同时保留原下界。固定该 $m$ 后以 $Y&#x27;&#x27;=\lfloor Y&#x27;/m\rfloor$ 递归。只剩一个位置时直接查带下界且大于 $Y&#x27;$ 的尾和。
+
+每次递归均可先算返回的高尾，再与当前单因子相乘。未进入尾和的固定因子序列总乘积不超过 $Y$。深度至多 $d$，节点数为 $O_d(Y(1+\log Y)^{d-1})$，因为乘积不超过 $Y$ 的 $h$ 元组数至多 $Y(1+\log Y)^{h-1}$，可对最后一项计数后用调和和上界。每节点除子调用外只处理 $O_d(1)$ 次短 Taylor 多项式操作。预先为每个下界算好尾和，故每坐标运算数为 $O_d(T+Y(1+\log Y)^{d-1})=O_{a,d}(T)$。这个版本在递归中仍会访问一些乘积不超过 $Y$ 的**部分**元组。整个 $d$ 元组对读数的贡献只在总乘积大于 $Y$ 时形成。要求连两个低因子也不作组合时可用 (4)。
+
+## 3　平方版本整张表的近线性高尾计算
+
+若更看重总费用，可把所有坐标上的 (4) 一次算完。按算术结构分块，仍只对满足总乘积大于 $Y$ 的两组因子做卷积。与 (4) 相比，本节允许在计算中保存较大乘积所在频格的中间值。近线性上界仅覆盖生成高尾，**不含**主稿的线性规划和后面的逐项译码。
+
+取网格分母 $T$。把 $T\log m$ 舍入到整数 $k_m$，只需误差不超过 1。$m=1$ 固定取 0。写 $e_m=T\log m-k_m$。对 $T\log(Y+1/2)$ 也取误差不超过 1 的整数 $k_*$。对任意两个因子 $m,n$，由于 $T/(3Y)\to\infty$，有
+$$
+                  mn&gt;Y\quad\Longleftrightarrow\quad k_m+k_n&gt;k_* . \tag{5}
+$$
+舍入不需要判断超越数是否恰逢半格。令 $P$ 为固定大常数倍 $\lceil L\rceil$，构造
+
+$$
+   A_k(u)=\sum_{k_m=k}\frac{\chi(m/T)}{\sqrt m}
+                      \sum_{h=0}^{P}\frac{e_m^h u^h}{h!}.
+$$
+
+只生成 $k&gt;k_*$ 的
+$$
+       C_{k,j}=[u^j]\sum_{v+w=k}A_v(u)A_w(u),\qquad 0\le j\le P.
+$$
+
+**只做高区间卷积。** 取 $N_0\asymp T L$ 为二的幂，超过 $4\max_m k_m+10$。在索引方形 $[0,N_0/2)^2$ 上递归四分。若整块 $v+w\le k_*$，不进入任何乘法。若整块 $v+w&gt; k_*$，用补零 FFT 作这两个一维子区间的卷积并累加。若与分界相交则四分，到单格一定能判。第 $j$ 层至多 $O(2^j)$ 个方块需再分，因为斜分界线穿过的行列总数至多这个量级。这一层计算的子卷积长度总和为 $O(N_0)$。对多项式的 $P+1$ 个系数直接作 $O(P^2)$ 次标量卷积，全部为 $O(P^2N_0\log^2 N_0)$ 次算术操作。没有用整段卷积同时取得低输出。
+
+**求值。** 式 (5) 和指数 Taylor 级数给出
+$$
+       H(z)=\sum_{k&gt;k_*}e^{\mathrm i zk/T}
+                    \sum_{j=0}^P C_{k,j}(\mathrm i z/T)^j
+                         +O(T^{-A}) .                               \tag{6}
+$$
+这是对全部保留节点的固定小邻域一致的估计。指数余项只需处理 $|z(e_m+e_n)/T|\le4$，而 $\sum_{k,j}|C_{k,j}|\ll T$，其余指数的最大模不超过 $T^{O(1)}$。$P$ 取充分大即可。
+
+令 $t_b=2\pi T b/N_0$，$-N_0/2\le b&lt;N_0/2$。给节点选一个 $|\Re z_i-t_b|\le1$ 的网点。令
+$$
+     L_{b,j,h}=\sum_{k&gt;k_*} C_{k,j} e^{2\pi\mathrm i bk/N_0}
+                  \frac{(\mathrm i k/T)^h}{h!},\qquad 0\le h\le P_1 .
+$$
+每对 $j,h$ 只需一次 $N_0$ 点 FFT。取 $P_1$ 为充分大的固定倍 $\lceil L\rceil$。把 (6) 的右侧换成
+$$
+          \sum_{j=0}^P\sum_{h=0}^{P_1}
+              L_{b,j,h} (\mathrm i z/T)^j(z-t_b)^h .                \tag{7}
+$$
+由于 $|(z-t_b)k/T|\ll L$，在节点半径 $1/10$ 的盘上指数余项可做到任意固定负幂。用 Cauchy 公式，或直接对 (7) 作一次微分，同时得到两项读数。实际只在已给节点交付读数，中间的 Fourier 网点只用于多点求值。
+
+**位数。** 所有 FFT 的长度是 $T^{O(1)}$，每一级蝶形只放大至多固定倍的绝对误差，级数为 $O(\log T)$。即使对若干块的输出直接逐项累加，块数与系数绝对和也都只花 $T^{O(1)}$ 的误差因子。各个 $e_m^h/h!$ 和 $(k/T)^h/h!$ 可用逐项递推，误差放大至多 $e^{O(L)}$，因为任意连续一段递推系数之积不超过 $C^j L^j/j!$。指数、单位根和对数的参数可先化到有界范围，取固定大倍 $L$ 位时用基本级数即可。普通整数和节点的一次读入、选定网格后的一维卷积、FFT 及多点代入，共用 $O(T(\log T)^{C})$ 位操作，另加原始输入位长的读入及一次舍入费用。常数可依赖 $A,a$。因输入匹配误差和舍入均可控制在任意指定负幂内，(3) 的应用不变。
+
+**内部频格的旁路。** 即使没有保存低乘积，若允许任意访问本节的 $C_{k,0}$，又有绕开坐标的办法。对 $2\le n\le Y$，取最小 $j$ 使 $N=2^jn&gt;Y$。则 $Y&lt;N\le2Y&lt;T$，所有分解的截断权都是 1。将 $|k-\operatorname{round}(T\log N)|\le3$ 的 $C_{k,0}$ 相加，得到 $d_2(N)/\sqrt N$。确实，别的整数乘积与 $N$ 的对数间距乘 $T$ 至少 $T/(2Y+1)\to\infty$，两因子的格点误差合计至多 2。若 $v$ 是 $n$ 中 2 的指数，则 $d_2(n)=d_2(N)(v+1)/(v+j+1)$。这又说明快速高尾的内部系数不能当作无关信息自由交给解码器。只需 (4) 的直接实施时可以避免这些中间量。
+
+## 4　指定读数下的有限精度障碍
+
+将固定高尾交给一个独立的插值问题。对给定 $z_i$，只知道
+
+$$
+ \left|\left[H+\sum_{n\le Y}a_n n^{-w(\cdot)}\right]_{z_i,j}\right|
+                   \le T^{-E}\qquad(0\le j&lt;d),                       \tag{8}
+$$
+
+其中 $0\le a_n\le Y^d$ 为未知整数，$a_1=1$。只要求辨认 $a_n=d$ 的位置。$E&gt;0$ 固定。假定真实头 $a_n=d_d(n)$ 在给定的 $t$ 个节点上以误差 $\le T^{-E}/2$ 满足 (8)，节点在主稿的裁剪范围内。给定真表中的任意 $t$ 个足够准确的匹配点都可这样处理。
+
+**断言。** 若 $t\le c_{a,d,E}Y/\log T$，则在完全相同的节点和高尾上有另一组整数满足 (8)，且至少一个 $a_n=d$ 的标签不同。
+
+采用原阶段稿的内部数学自检中提出的加权变体。对所有 $2\le n\le Y$，令 $b_n=\max(1,d_d(n)-d)$，它们只用于构造对照。对每个 $S\subseteq\{2,\ldots,Y\}$，将
+$$
+   \left(\left[\sum_{n\in S} b_n n^{-w(\cdot)}\right]_{z_i,j}
+                                     \right)_{i\le t,\,j&lt;d}
+$$
+看作 $2dt$ 维实向量。各坐标模至多 $Y^d(1+\log Y)^d$，因为给定前 $d-1$ 个因子后最后因子唯一，$d_d(n)\le Y^{d-1}$。按边长 $T^{-E}/4$ 分格，格数至多 $\exp(C_{d,E}t\log T)$，小于 $2^{Y-1}$。两不同子集落在同一格。取其加权指示之差 $\Delta_n\in\{-b_n,0,b_n\}$，必要时整组变号使至少一项为负。于是 $d_d(n)+\Delta_n$ 仍在要求的整数盒内，导数条件的变化小于 $T^{-E}/2$。在任一负项，若原值是 $d$ 就降为 $d-1$，若原值大于 $d$ 就降为 $d$。故至少一个标签改变。
+
+这是**有限精度低头模型**中的信息下界。这个扰动头一般没有 ζ 的 Euler 乘积，也不保证仍是另一个全局函数的真实重根表。若恢复者另外使用低头就是标准除数函数的定义，或要求两种真相都必须是同一个已知 ζ 的零点，上述下界均不适用。
+
+## 5　自选坐标会改变问题
+
+本节记录一个反面检验，来自本轮对主稿的独立审读。即使不改 (3) 的高尾窗口，若可以在足够多自选点上取得它的值，也可消去对输入真点的依赖。
+
+写 $w=1/2+\mathrm i t$，$t\in[T/2,T]$，
+$A(w)=\sum_{n\le Y}d_d(n)n^{-w}$。由 (1)、(3)，
+$H(-t)=\zeta(w)^d-A(w)+O(T^{-B})$，$B$ 可预定。用 ζ 的函数方程 $\zeta(w)=\mathcal X(w)\zeta(1-w)$，$\mathcal X(w)=\pi^{w-1/2}\Gamma((1-w)/2)/\Gamma(w/2)$，有
+
+$$
+ \mathcal X(w)^d\overline{H(-t)}-H(-t)=
+        A(w)-\mathcal X(w)^d\overline{A(w)}+O(T^{-B}).              \tag{9}
+$$
+
+选固定、支撑在 $(1/2,1)$ 内且积分为 1 的非负光滑权 $\psi$。乘 $n^{\mathrm i t}\psi(t/T)$ 对 $dt/T$ 积分。正向部分的 $m=n$ 项给 $d_d(n)/\sqrt n$，其余相位导数模至少 $1/Y$，分部积分 $J&#x27;$ 次得 $O_{J&#x27;}((Y/T)^{J&#x27;})$。镜像项相位对 $t$ 的导数由带导数的 Stirling 公式给出
+$$
+        \log(nm)-d\log(t/(2\pi))+O_d(1/T)
+              \le -(d-2a)L+O_d(1).
+$$
+因 $d\ge2$ 且 $a&lt;1$，相位一致非驻。以 $t/T$ 为变量，高阶相位导数为 $O_{j,d}(T)$，反复分部积分得 $O_{J&#x27;,d}(T^{-J&#x27;})$。总系数模低于 $T^{d+1}$，故取足够大的固定 $J&#x27;,B$ 后，结果乘 $\sqrt n$ 即可舍入。权可以用足够高阶分片多项式代替。按 (3) 逐项求导，被积函数导数以 $T$ 的多项式为上界，所以多项式细度的人工格点便已足够。这些点都可以不是真零点。
+
+这个反测的要点是**自选输入位置**。按 (8) 只在给定的极少数节点上读数，与在稠密人工坐标网格上读取同一解析函数，所得资料有实质差别。独立反测进一步把所需的自选坐标数压至不超过 $Y$。若把给定表替换为人为构造的另一张表，并允许自选转换和函数方程处理，这个算子本身也会退化。故这里的强容错结论是对接受任意给定的受损真表、在其坐标上做固定高尾运算的恢复规则而言。它不提供自由算术模型中真点的必要性证明。
+
+## 6　判断
+
+平方方案通过了“低乘积不进入高尾算式”的检验，尤其可以直接用 (4) 避免生成低整数的因数对及高阶矩。完整的自由算术模型仍有 §5 的旁路。对仅用原始表平移显式公式、不引入固定高尾运算的首段，本文不作越过半数的结论。实际规模上，主要未解决的费用在高尾之外的判决和续译。
+
+短表有限证书给出平方方案对给定 22 点、目标 $n\le9$ 的完整有限判决，未验证大表的渐近门槛。</p>
+<h2>Limitations</h2><p class="plain">固定高尾属于额外解析算子；若自由更改窗或选点，其低头可直接恢复，固定模型下界不能迁移到一般判素复杂度。有限验证只覆盖 22 点、n≤9。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">prime indicators · robust decoding · spectral recovery · zeta zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-damaged-zeta-table-root-jets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-damaged-zeta-table-root-jets/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-high-tail-self-chosen-coordinate-bypass/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-high-tail-self-chosen-coordinate-bypass/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-twenty-two-root-damage-finite-jets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-twenty-two-root-damage-finite-jets/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>97e05ef4c15cdd72ac291853b3d0cdb3437ab0a5dbb9e17d87207b98df8a5da9</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

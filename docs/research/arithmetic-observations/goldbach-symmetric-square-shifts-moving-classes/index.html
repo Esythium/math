@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Symmetric prime square shifts in prescribed moving congruence classes · Esythium</title>
+<meta name="description" content="Current 对偶数 M、指定加数类 a_0 和合法素数参数类 b_0，R=ceil(M^{1/6+ε})，几乎每个相应参数类中的素数 r 给出 ≫T_d(d/(φ(d)log M))² 个同一 p，使 n=M-p 为规定粗陈氏补数且 n±6r² 同为素数。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-symmetric-square-shifts-moving-classes/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Symmetric prime square shifts in prescribed moving congruence classes</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">对偶数 M、指定加数类 a_0 和合法素数参数类 b_0，R=ceil(M^{1/6+ε})，几乎每个相应参数类中的素数 r 给出 ≫T_d(d/(φ(d)log M))² 个同一 p，使 n=M-p 为规定粗陈氏补数且 n±6r² 同为素数。</p>
+<h2>Assumptions</h2><p class="plain">固定 ε,D,E，0&lt;ε&lt;1/4；d≤log^D M，|I|≥M/log^E M，(a_0(M-a_0),d)=1，(b_0((M-a_0)²−36b_0^4),d)=1。使用旧池下界及 MRSTT 幂零序列短段估计。常规阈值 .205；采用固定层谱稿及其上游筛法可升至 .266。</p>
+<h2>Basis and argument</h2><p class="plain"># 对称平方邻点保留指定加数和参数的同余类
+
+以下是短半径稿的加强，复用该稿的有界测试、主函数和消元。新增的短段输入改用 MRSTT 关于幂零序列的估计。加数同余类与素数参数同余类都可随中心变化。
+
+## 1　陈述
+
+设 $M$ 为充分大的指定偶数，$L=\log M$，$R=\lceil M^{1/6+\epsilon}\rceil$，$0&lt;\epsilon&lt;1/4$ 固定。任给固定 $D,E&gt;0$，可取
+$$
+  d\le L^D,\qquad I\subset[0,M],\qquad J=|I|\ge M L^{-E},
+        \qquad (a_0(M-a_0),d)=1 .
+$$
+记 $n_0=M-a_0$，取任意满足
+$$
+                   (b_0(n_0^2-36b_0^4),d)=1                         \tag{1}
+$$
+的类 $b_0\bmod d$。若给定 $a_0$ 后不存在这样的类，不作断言。以 $\rho_\ell=\#\{0,M\bmod\ell\}$ 记
+$$
+ T_d=\frac{J}{dL^2}
+ \prod_\ell\frac{1-\rho_\ell/\ell}{(1-1/\ell)^2}
+ \prod_{\ell\mid d}(1-\rho_\ell/\ell)^{-1},
+      \qquad \kappa_d=d/\varphi(d).
+$$
+
+**定理。** 对素数 $r\in[R,2R)$，$r\equiv b_0\bmod d$，除去 $o(R/(\varphi(d)\log R))$ 枚外，
+$$
+ \#\left\{p\in I\cap\mathbb P:
+   \begin{array}{l}
+    p\equiv a_0\bmod d,\quad n=M-p&gt;1,\quad
+       \mu^2(n)=1,\quad 1\le\Omega(n)\le2,\quad P^-(n)\ge M^\beta,\\
+     n-6r^2,\ n+6r^2\in\mathbb P
+   \end{array}\right\}
+      \gg_{\epsilon,D,E} T_d(\kappa_d/L)^2 .                         \tag{2}
+$$
+取 $\beta=.205$ 用第二轮双重筛 C (1)。若采用本轮固定层谱估计及其引入的原筛步骤 (1)，可取 $\beta=.266$，此时沿用原下界的严格大于。后者是对该独立输入的推论，本稿不再核验其分散和数值部分。
+
+(2) 的所有常数与小量对参数选择一致，例外集允许随 $d,a_0,b_0,I$ 改变。由Siegel–Walfisz 这是所给参数类中相对比例趋于零。这里并不对多项对数个这样的例外集取并。“指定加数”仅指指定其模类与区间，具体素数由结论给出。若只问 $d=1$，不需要本稿新增的短段输入，直接用短半径稿，将下界来源换成对应版本即可。
+
+## 2　每个多项对数模类上的短段 Gowers 估计
+
+所用原文是 MRSTT v2 式 (1.1)、式 (1.4) 与 Theorem 1.1(ii)、Proposition 7.3 与 §7.1 的等差列换元。下文重新验证适合较大模数的主函数条件。
+
+取 $X$ 与 $M$ 相差至多固定对数幂因子，$W=\prod_{\ell\le w}\ell$，$w$ 固定后 $M$ 充分大。设
+$$
+  W\mid m&#x27;,\qquad m&#x27;\le L^{D&#x27;},\quad (u,m&#x27;)=1,\qquad
+           X^{1/3+\eta}\le H_0=m&#x27; N_0\le X^{1-\eta},
+$$
+其中 $D&#x27;,\eta&gt;0$ 固定，$u\in[X,2X]$ 为整数起点。记 $\theta=\varphi(m&#x27;)/m&#x27;$。在 $k\in[N_0]$ 上，对任意固定 $j\ge2$ 及 $A&gt;0$，除 $O_{w,A}(X L^{-A})$ 个起点外，
+$$
+            \|\theta\Lambda&#x27;(u+m&#x27; k)-1\|_{U^j([N_0])}=o(1).            \tag{3}
+$$
+小量按先使 $M$ 对 $w$ 充分大，再使 $w\to\infty$ 计。允许固定 $m&#x27;,H_0$ 后分别取坏集。输入的精度并非 $L^{-A}$ 的范数界。
+
+**幂零序列。** 令 $z=\exp((\log X)^{1/10})$，$\Lambda^\sharp$ 取 MRSTT (1.1) 的筛模型（素数 $&lt;z$）。任一固定复杂度的幂零序列 $F(g(k)\Gamma)$ 可在该子列上写成 $F(\tilde g(u+m&#x27; k)\Gamma)$，同原文 §7.1。可由多项式序列的 Taylor 展开将参数换成 $(n-u)/m&#x27;$，幂零群中用实数幂延拓多项式坐标，复杂度要求不限制多项式序列的系数。选 Theorem 1.1(ii) 中最大值的等差数列 $\{u+m&#x27; k:1\le k\le N_0\}$，其结论在除所述比例外的起点上给出
+$$
+ \left| \mathbb E_{k\in[N_0]}
+   \theta(\Lambda-\Lambda^\sharp)(u+m&#x27; k) F(g(k)\Gamma)\right|
+                      \ll m&#x27;L^{-A&#x27;} .
+$$
+$A&#x27;$ 可任取。原定理对实起点给测度例外，整数段长度为整数时，相应上确界在单位段上不变。选 $A&#x27;$ 吸收 $m&#x27;$ 和要求的坏起点数。具体地，按 MRSTT Definitions 2.6–2.7，每个 $w$ 先列维数、滤过次数及有理结构高度至多 $w$ 的有限种标准坐标下的流形，单位 Lipschitz 球按一致范数取 $1/w$ 网，合并坏起点只付 $O_w(1)$ 倍。网的误差由下段得到的一阶绝对矩控制。高次素数幂数目至多 $O((1+H_0/\sqrt X)\log X)$，除以 $N_0$ 有固定幂节省，故可换成 $\Lambda&#x27;$。
+
+**两种主函数。** 对 $\theta\Lambda&#x27;(u+m&#x27; k)$ 用短半径稿 §4 的单因子函数，斜率改为 $m&#x27;$，$\omega$ 改为 $\theta$，$Z$ 取充分小固定幂。立方体上，$\ell\mid m&#x27;$ 时自动为单位，其余素数大于 $w$，任两顶点线性无关。傅里叶计算相同，在区间中归一化各整数立方体的平均，得某主函数 $\nu_1$ 满足
+$$
+      \theta\Lambda&#x27;(u+m&#x27; k)\ll\nu_1(k),\qquad
+      \|\nu_1-1\|_{U^{2j}([N_0])}=o(1),\quad \mathbb E\nu_1=1+o(1).
+$$
+这里主函数的常数固定，$m&#x27;$ 所含素数的欧拉补偿为 $\theta^{-1}$。在截断频率下小素数局部极限的总误差 $\ll(\log Z)^{-1/2}\sum_{\ell\mid m&#x27;}\log\ell/\ell=o(1)$，不要求 $m&#x27;$ 固定。所用约数积长度由 $N_0$ 的固定幂余量吸收。
+
+第二种主函数取 $\nu_2(k)=\theta\Lambda^\sharp(u+m&#x27; k)$ 本身。$m&#x27;$ 的每个素因子都 $&lt;z$，故 $\nu_2$ 中只保留 $w&lt;\ell&lt;z,\ell\nmid m&#x27;$。任意选定 $2j$ 维立方体的一部分顶点，计算这些位置 $\nu_2$ 的乘积平均。对每个素数，禁掉至少一个所选顶点被该素数整除的事件。其概率至多 $2^{2j}/\ell$。按所选素数的个数截断容斥至相邻的奇偶整数 $\asymp(\log X)^{1/10}$。所有模数、项数均 $\le\exp(O_j((\log X)^{1/5}))$，用短半径稿 §4 的格点比较，可将截断式换成独立局部模型，误差小于任意负对数幂。若截断次数为 $k_0$，绝对尾界可用 $(C_j\log\log z)^{k_0}/k_0!$，足以吸收外面的 $(\log z)^{O_j(1)}$。局部任两个顶点独立，归一化的全避概率为 $1+O_j(\ell^{-2})$。由此有
+$$
+          \|\nu_2-1\|_{U^{2j}([N_0])}=o(1),\qquad\mathbb E\nu_2=1+o(1).
+$$
+同样可取 $j$ 阶。对 $\theta(\Lambda&#x27;-\Lambda^\sharp)(u+m&#x27; k)$ 除以一个充分大的固定常数后，$(\nu_1+\nu_2)/2$ 为主函数。由 MRSTT Proposition 7.3 和幂零序列估计，其 $U^j$ 范数为 $o(1)$。再加上 $\nu_2-1$，得到 (3)。更明确地，在 Proposition 7.3 中取 $\eta_w\ge1/w$，盖住两种主函数的 $U^{2j}$ 误差且 $\eta_w\to0$。已入清单的流形对单位 Lipschitz 球有网误差 $O(1/w)$，网点上的对数误差按固定 $w$ 也可压到 $1/w$。未入清单的固定流形复杂度参数 $C&gt;w$ 时，一阶绝对矩给 $O(1)\le O(C\eta_w)$，符合该命题对流形的常数依赖。对一般 Lipschitz 函数按范数缩放。这样取双极限不依赖有效逆定理常数。
+
+
+## 3　把模数放进两个变量
+
+令 $m=dW,\ \sigma=\varphi(m)/m$，不要求 $(d,W)=1$。沿短半径稿 (2) 改为
+$$
+ r=mv+b,\quad n=m(t_0+x)+a,\quad P(v)=mv^2+2bv,\quad
+ K=\lceil2R/m\rceil,\quad N=100mK^2,\quad
+ G=\mathbb Z/N\mathbb Z,\quad H=m G.
+$$
+$a,b$ 取 $[m]$ 中的代表，$a\equiv n_0\bmod d,\ b\equiv b_0\bmod d$，并要求
+$$
+                     (b\,a(M-a)(a-6b^2)(a+6b^2),m)=1 .
+$$
+$Q_i,B,A$ 中的 $\omega$ 全换为 $\sigma$，原先的 $S_w$ 换为
+$$
+             S_m=\prod_{\ell\nmid m}(1-\rho_\ell/\ell)(1-1/\ell)^{-2}.
+$$
+先把 $I$ 内缩到 $[M/L^{E+2},M-M/L^{E+2}]$，仍有 $(1-o(1))J$ 的长度。只取其内部块，长度为 $O(R^2)$ 的原尺度边界可以丢弃。于是两加数的对数均为 $L+O_E(\log L)$，所有起点至少为 $M/(2L^{E+2})$。在每个 $H$ 陪集，原素数变量步长为 $m^2$，长度在原整数尺度为 $mN\asymp R^2$。对 $m&#x27;=m^2$ 用 (3) 再作短半径稿 §3.1 末的循环化，得该稿 (4)。相应起点按二倍段覆盖只需 $O_E(\log L)$ 段；所有陪集与平移取并至多多项对数费用，故坏的 $t_0$ 个数仍可压至 $O_{w,A}(M L^{-A})$，$A$ 任意。短半径稿 §3.2 的 KKL 结论用相同常数，因为 $N/m=100K^2$。
+
+主函数平均另有一处必须核实。原证明允许扔掉整除 $W^{O(1)}$ 大小非零系数的例外素数。对大小可能为 $L^{O(1)}$ 的 $b$，仅凭大小不能同样处理。这里有一个独立于 $b$ 的核对。
+
+消元中每个 $x$ 平移，略去常数项以后，始终是下列两类项的有界整系数线性组合：
+$$
+    z_j,\ m y_j;\qquad
+    m V(v,\mathbf e)^2+2b V(v,\mathbf e),                            \tag{4}
+$$
+其中 $z_j$ 来自独立的 $G$ 平移，$m y_j$ 来自 $H$ 平移。$V$ 是选定的单个初始参数坐标加若干个消元平移坐标，所涉及的变量与前两种变量不交。每个 $V$ 的系数只取 $0,1$。初始式显然如此，每次换轴只作减法，每次复制只把旧参数坐标换成新参数坐标加一个全新的单独变量。两支使用不同的新增变量。整数代表的绕回只改变常数。
+
+比较任意两个平移，它们的差若含 $z_j$ 或 $my_j$ 的非零倍数，对 $\ell\nmid m$ 且 $\ell&gt;w$ 必为非常数模多项式，因倍数有固定上界。否则剩下 $\sum_i u_i(mV_i^2+2bV_i)$。若其二次部分恒为零，则对每一坐标 $j$，由于 $V_i$ 的系数 $d_{ij}$ 取 $0,1$，
+$$
+                 \sum_i u_i d_{ij}=\sum_i u_i d_{ij}^2=0 .
+$$
+故一次部分也为零，与两平移之差非常数矛盾。若有非零二次系数，它为 $m$ 乘以有界非零整数，在 $\ell\nmid m,\ell&gt;w$ 上仍非零。参数项两两不平行也只需检验有界整数子式。因而不必把 $b$ 的素因子当作例外扔掉。
+
+$\ell\mid m$ 时所有因子均为单位，内部重合同前计入 $S_m$。压缩频率下的欧拉误差如 §2。格点体积误差中 $K\gg M^{1/6+\epsilon} L^{-O(1)}$ 留正幂，区域个数与次数仍固定。由此短半径稿 §§4–7 原样给出加权模型替换 (3)（该稿编号），对所有上述允许类一致。
+
+## 4　恢复局部因子
+
+假设某列参数中有至少 $\xi R/(\varphi(d)\log R)$ 个坏素数，$\xi&gt;0$ 固定。把它们按模 $m$ 细分，在某个允许的 $b$ 类中有
+$$
+                       |\mathcal B|\ge \xi R/(\varphi(m)\log R).
+$$
+这里 $r&gt;m$，且单位类提升数为 $\varphi(m)/\varphi(d)$。由 (1)，$\ell\mid d$ 的合法性已定。对 $\ell\le w,\ \ell\nmid d$，令 $\rho_\ell^*=\#\{0,M,\pm6b^2\bmod\ell\}$。固定 $b$ 后允许的 $a$ 总数为
+$$
+       H_a=\frac m d \prod_{\ell\mid m,\ \ell\nmid d}
+                                    (1-\rho_\ell^*/\ell).
+$$
+即使 $\ell\mid(d,W)$，重叠幂提升也已计入 $m/d$。
+
+记 $T_m$ 为 $T_d$ 中 $d$ 换 $m$ 而使用相同位置区间。对每个 $a$ 由旧筛下界至少有常数乘
+$$
+                T_m=\frac{J S_m}{m(\sigma L)^2}
+$$
+枚旧加数。按短半径稿 §8 平移网格。坏块内部损失 $O_{w,A}(M L^{-A})$ 个整数位置，边界损失 $O(N)$，均可忽略。故好块合计 $\sum A\gg J/m$。总参与块长 $O(J/m)$，加权平均的局部 $o(1)$ 误差在求和时不会付 $M/J$ 的额外损失。又 $\sigma\log R\,|\mathcal B|\gg\xi K$。照原稿去权，单个 $a$ 至少提供常数乘
+$$
+                         |\mathcal B|\,T_m/(\sigma L)^2
+$$
+个配对。最后，
+$$
+ \frac{H_a T_m \sigma^{-2}}{T_d \kappa_d^2}
+  =\prod_{\ell\mid m,\ \ell\nmid d}
+       \frac{1-\rho_\ell^*/\ell}{1-\rho_\ell/\ell}
+                         (1-1/\ell)^{-2}\gg1 ,
+$$
+因为各项正且大素数部分 $\ge1-O(\ell^{-2})$。总配对数与预设的足够小固定下界常数矛盾，得到 (2)。所有证明对依赖 $M$ 的 $d,a_0,b_0,I$ 一致，$\xi$ 只影响 $w$ 与起算点。
+
+## 5　适用边界
+
+* $d=5$、$n_0\equiv\pm1\bmod5$ 时，对任意单位 $b_0$，$6b_0^2\equiv\pm1\bmod5$，所以没有合法参数。不能在 (2) 要求任意给定参数模类都可用。
+* $d$ 若为固定正幂大小，§2 的幂零序列对数节省不能直接吸收压缩费用。本稿不能替代分行绝对误差中大素数模的串接。反过来，分行证明的定量短段输入要求更长的位移半径。
+* 若采用 $\beta=.266$ 那条独立输入，双部图判据的 B 也可单独提高。将该处 $T/4000$ 换 $T/400$，$.205$ 换 $.266$，$.795$ 换 $.734$，线性参数取 $R=\lceil M^{.734}\rceil$，平方参数不变。上筛、各行模型和剥除轻顶点均只需旧池粗数条件和总量下界。该替换不主张自动得到长半径稿 A 中任意负对数幂的例外界。</p>
+<h2>Limitations</h2><p class="plain">例外集依赖此次选类，不要求多组例外集的并很小。指定的是加数类与区间；若不存在合法参数类没有断言。未证明原中心有真表示。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Goldbach · sieve · specified center</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/2411.05770v2" class="">https://arxiv.org/pdf/2411.05770v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-classes-and-interval-sieve-41-200/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-classes-and-interval-sieve-41-200/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-sieve-133-500-fixed-level/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-sieve-133-500-fixed-level/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-common-addend-short-symmetric-square-shifts/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-common-addend-short-symmetric-square-shifts/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-shifts-rowwise-absolute-error/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-shifts-rowwise-absolute-error/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-symmetric-shifts-and-factor-row-degrees/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-symmetric-shifts-and-factor-row-degrees/ ↗</a><a href="https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/" class="">https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>3e40bb036fffcf5866ade6fcac5bbad1cc3b23666200b1e092f42f447643c9c3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

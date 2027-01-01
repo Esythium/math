@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absolute rowwise errors for polynomial shifts at a prescribed center · Esythium</title>
+<meta name="description" content="Current 在正文参数范围内，每个 q 可有任意一份同余类和有界权 u_q(n)。以其为行，指定多个非零互异位移系数 c_i，对全部 (q,r) 格子的真素数乘积相对局部筛模型误差绝对和 ≪_B MR(log M)^{-B}，B 可任意固定。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-polynomial-shifts-rowwise-absolute-error/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Absolute rowwise errors for polynomial shifts at a prescribed center</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在正文参数范围内，每个 q 可有任意一份同余类和有界权 u_q(n)。以其为行，指定多个非零互异位移系数 c_i，对全部 (q,r) 格子的真素数乘积相对局部筛模型误差绝对和 ≪_B MR(log M)^{-B}，B 可任意固定。</p>
+<h2>Assumptions</h2><p class="plain">d∈{1,2}，Y=hR^d，M^{5/8+η}≤Y≤M^{1−η}，M^η≤Q≤RM^{−η}，h≤log^D M，q 为 [Q,2Q) 素数；行权不随 r 改变。使用 KKL、Teräväinen 的 5/8+ε 短段定量 Gowers 界及相关预稿。</p>
+<h2>Basis and argument</h2><p class="plain"># 指定偶数的对称位移与分行绝对误差
+
+本稿给出一个可以单独复用的估计。旧条件可以随素数模 $q$ 任意改变，甚至每个 $q$ 事先选一份不同的加数表。新中心有一个公用的位移参数，正负两侧用**同一枚**旧加数。结论控制每个 $(q,r)$ 格子绝对值的总和，允许各行有不同的坏参数集。这里 $q$ 不必来自反设。与指定中心缺行的联系见应用稿。
+
+外部解析输入采用以下公开稿，未独立复证。
+
+* Kravitz–Kuca–Leng, Quantitative concatenation for polynomial box norms, Theorem 1.6 及 Corollary 2.1 的重述及证明，下称 KKL。
+* Teräväinen, Quantitative Gowers uniformity of the primes in intervals of length $X^{5/8+\varepsilon}$, v2, Theorem 1.1，下称 T。使用小于任意固定对数幂的误差，借助经典 Siegel 定理，门槛非有效。
+* 无分行版本亦可直接用 Matthiesen–Teräväinen–Wang, Proposition 3.1 对参数权的处理。若 $h$ 随 $M$ 增长，在该命题中取参数长度 $\lceil 2Y^{1/d}\rceil$，以参数权补零，使支撑落在固定倍长度的 $d$ 次方内。参数长度比和最高系数损失均至多固定对数幂。下文沿用其先消参数权的做法，分行后另保留步长。
+
+## 1　结论
+
+$M$ 为大整数，$L=\log M$。给定 $d\in\{1,2\}$，互异非零固定整数 $c_1,\ldots,c_s$，固定 $s\ge1$，记 $c_0=0$。取正整数 $h\le L^{D}$，正整数 $R$，写
+$$
+ Y=hR^d,\qquad M^{5/8+\eta}\le Y\le M^{1-\eta},\qquad
+ M^\eta\le Q\le R M^{-\eta},                                      \tag{1}
+$$
+$\eta&gt;0,D&gt;0$ 固定。令 $n\in I\subset[M/4,3M/4]$，$I$ 为任意区间。每个素数 $q\in[Q,2Q)$ 任给一类 $a_q\bmod q$，及任意复权 $|u_q(n)|\le1$。记
+$$
+ \Lambda&#x27;(x)=1_{\mathbb P}(x)\log x,\quad
+ V_z(x)= \prod_{\ell\le z}(1-1/\ell)^{-1}1_{(x,\prod_{\ell\le z}\ell)=1},
+ \qquad z=L^A
+$$
+其中 $\ell$ 跑素数，$V_z$ 中的指示只乘一次。定义
+$$
+ E_{q,r}=\sum_{\substack{n\in I\cap\mathbb Z\\ n\equiv a_q\bmod q}}
+ u_q(n)\left\{\prod_{i=1}^s\Lambda&#x27;(n+c_i h r^d)
+                         -\prod_{i=1}^s V_z(n+c_i h r^d)\right\}.
+$$
+
+**定理 1.** 对每个固定 $B&gt;0$，只要固定 $A$ 充分大，就有
+$$
+ \boxed{\qquad \sum_{Q\le q&lt;2Q,\ q\ {\rm prime}}\ 
+                  \sum_{R\le r&lt;2R}|E_{q,r}|\ll_B MR L^{-B}.\qquad}        \tag{2}
+$$
+可将一切 $q$ 的条件换为单行 $q=1$。参数 $r$ 在 (2) 里跑整数，故可随行限制在任意素数子集。隐常数允许依赖上文固定的量。$A$ 大小取决于误差目标和这些固定量，不取决于权。一个格子的 $u_q$ 不许随 $r$ 改变，不过可根据所有素性表事后选取，包括在每行分别取使绝对误差和最大的权。
+
+下面的辅助论证中，“小于任意对数幂”均指对每个固定 $B$ 有 $\ll_B L^{-B}$ 的上界，相应 Gowers 阶数和精度先选好，最后再取 $A$。
+
+## 2　平方步长方向的摊开
+
+设 $j=1$ 或 $2$，$Q,H\ge M^{\eta_0}$，$Q^j H\le M^{C_0}$，$\eta_0,C_0$ 固定，$Q,H$ 可取整数。独立均匀取 $k$ 个整数 $q_i\in[Q,2Q)$，再给定它们，独立均匀取整数 $m_i\in[-H_i,H_i]$，$H_i=H(q_i)\asymp H$。则对于充分大的固定 $k=k(\eta_0,C_0)$，
+$$
+ \mathbb E_{\bf q}\sup_{x\in\mathbb Z}
+ \Pr_{\bf m}\left(\sum_{i=1}^k q_i^j m_i=x\mid{\bf q}\right)
+                           \ll (Q^jH)^{-1}.                             \tag{3}
+$$
+对所有项乘同一个非零整数，左侧不变。这里平均遍历的是全部整数模，不要求素数上的指数和。
+
+**初等逼近。** 设 $0&lt;\delta\le1$，长 $Q$ 的整段上有至少 $\delta Q$ 个 $n$ 满足 $\|n\theta+\gamma\|\le e$，$\|\cdot\|$ 为到最近整数的距离。若 $Q$ 充分大于 $\delta^{-2}$ 且 $e$ 充分小于 $\delta$，有
+$$
+ 1\le u\ll\delta^{-1},\qquad \|u\theta\|\ll e/(\delta^2 Q).              \tag{4}
+$$
+确实，取成功点中相邻小间隔 $u\le 2/\delta$，则 $\beta=\|u\theta\|\le2e$。若 $\beta=0$ 已成。否则每个模 $u$ 类沿圆周以步长 $\pm\beta$ 前进，成功总数
+$\ll(Q\beta+u)(1+e/\beta)\ll Qe+ue/\beta$，给出 (4)。
+
+现在若 $\|q^2\alpha\|\le e$ 有至少 $\delta Q$ 个解，则在 $Q$ 充分大于 $\delta^{-C}$、$e$ 充分小于 $\delta^C$ 时，
+$$
+    1\le v\ll\delta^{-C},\qquad \|v\alpha\|\ll \delta^{-C}e/Q^2.          \tag{5}
+$$
+对成功点取有序正差，计数即知 $\gg\delta^2 Q$ 个差 $b$ 各有 $\gg\delta^2Q$ 对成功点。对 $\|(2bq+b^2)\alpha\|\le2e$ 用 (4)，每个这样的 $b$ 给 $u\ll\delta^{-2}$ 使 $\|2ub\alpha\|\ll e\delta^{-4}/Q$。至少 $\gg\delta^4 Q$ 个 $b$ 取相同的 $u$，再用一次 (4) 即得 (5)，其中 $C$ 为绝对常数，可放大。
+
+令
+$$
+  S(\alpha)=\mathbb E_{Q\le q&lt;2Q}
+    \min(1,C_1/(H\|q^j\alpha\|)).
+$$
+常数 $C_1$ 足以控制每个 $m_i$ 的归一化几何和。若 $S\ge\delta$，则至少 $\delta/2$ 比例的 $q$ 满足 $\|q^j\alpha\|\le 2 C_1/(H\delta)$。对 $\delta\ge M^{-\sigma}$，固定 $\sigma&gt;0$ 充分小时可用 (4) 或 (5)。按分母取并，利用 $\alpha\mapsto v\alpha\bmod 1$ 保测，
+$$
+  |\{\alpha\in[0,1]:S(\alpha)\ge\delta\}|
+                   \ll \delta^{-C&#x27;}/(Q^j H).
+$$
+取 $k&gt;C&#x27;+1$ 且 $\sigma k&gt;C_0+1$，分层积分得 $\int_0^1 S^k\ll(Q^j H)^{-1}$。给定模数组后对卷积作傅里叶反演，取绝对值再平均，各 $q_i$ 独立，恰由该积分控制，得 (3)。
+
+## 3　从分行盒范数到普通 Gowers 范数
+
+对 $\mathbb Z$ 上有限支撑 $f$，记 $\Delta_t f(x)=f(x+t)\overline{f(x)}$。非空有限多重集 $H_1,\ldots,H_m$ 的盒量记为
+$$
+ \mathcal B(f;H_1,\ldots,H_m)=
+ \mathbb E_{\substack{b_i,b_i&#x27;\in H_i\\ 1\le i\le m}}
+       \sum_x \Delta_{b_1-b_1&#x27;}\cdots\Delta_{b_m-b_m&#x27;}f(x).
+$$
+这是 KKL 的盒范数的 $2^m$ 次方，非负。$\|f\|_{U^j(\mathbb Z)}^{2^j}$ 用不归一化的全整数立方体和，区间范数以区间指示的同一范数相除。
+
+设 $|f|\le1$，支撑在一段 $J$ 上，$|J|\asymp Y$。以下 $m$ 和每个方向的形式均固定。对每个整数 $q\in[Q,2Q)$，方向多重集 $H_{i,q}$ 各取以下一种
+$$
+  q\cdot[\pm N_q],\quad N_q\asymp Y/Q;
+ \qquad
+  c h q^d\cdot[\pm K_q^d],\quad K_q\asymp R/Q .                       \tag{6}
+$$
+其中 $[\pm H]=[-H,H]\cap\mathbb Z$，$c$ 是固定非零整数，允许重复方向。若存在固定 $C_2$ 使
+$$
+ \mathbb E_{Q\le q&lt;2Q}\mathcal B(f;H_{1,q},\ldots,H_{m,q})
+                         \ge Y L^{-C_2},                             \tag{7}
+$$
+则存在固定 $j\ge2,C_3$ 使 $\|f\|_{U^j(J)}\gg L^{-C_3}$。阶数界仅需依赖方向数和 $\eta$。
+
+**证明。** 将 $J$ 平移入 $[N]$，$N\asymp Y$。各多重集对称且位于 $[-C N,C N]$。选足够大的固定二次幂 $k$ 使 (3) 对 (6) 全部适用。对 (7) 用 KKL Corollary 2.1。其结论是，有固定 $t$，独立均匀取 $q_1,\ldots,q_t$ 后，以所有
+$$
+ H_{i,q_{a_1}}+\cdots+H_{i,q_{a_k}},
+      \qquad 1\le a_1&lt;\cdots&lt;a_k\le t,\qquad 1\le i\le m              \tag{8}
+$$
+为方向的盒量平均 $\gg Y L^{-C_4}$，其中 $C_4$ 固定。这里是多重集和，每个方向内下标不同，故能使用 (3)。两类方向的条件最大点质量期望分别 $\ll1/Y$ 和 $\ll h/Y$。由 Markov 和固定次数的并集，除 $O(L^{-C_4-2})$ 比例外每个 (8) 的最大点质量都 $\le L^{C_5}/Y$，$C_5$ 取足够大。每组盒量至多 $|J|$。故存在一个满足点质量界而盒量仍 $\gg YL^{-C_4}$ 的组。
+
+记组内方向数为 $m&#x27;$，各差分分布为 $\nu_i$，则 $\|\nu_i\|_\infty\le L^{C_5}/Y$，$\sum_t\nu_i(t)=1$。Cauchy 给出
+$$
+ \begin{split}
+ \mathcal B^2
+ &amp;\le (L^{C_5}/Y)^{m&#x27;}\sum_{t_1,\ldots,t_{m&#x27;}}
+      \left|\sum_x \Delta_{t_1}\cdots\Delta_{t_{m&#x27;}} f(x)\right|^2\\
+ &amp;= (L^{C_5}/Y)^{m&#x27;}\|f\|_{U^{m&#x27;+1}(\mathbb Z)}^{2^{m&#x27;+1}} .
+ \end{split}                                                        \tag{9}
+$$
+用 $\|1_J\|_{U^{m&#x27;+1}(\mathbb Z)}^{2^{m&#x27;+1}}\asymp Y^{m&#x27;+2}$ 即得。单行 $q=1$ 时各方向本身的最大点质量已 $\ll h/Y$，直接用 (9)。
+
+这一论证没有把 $q^2$ 当成关于 $q$ 的多线性多项式。所用 KKL 的两处分别控制单个多项式配置及一般对称多重集，(3) 负责两者之间的非线性步长。
+
+
+## 4　逐格取绝对值
+
+将 $I$ 划为长度至多 $Y$ 的块，总数 $\ll M/Y$。固定其中一个块 $I_0$，取长 $\asymp Y$ 的整区间 $J$ 包含 $I_0$ 及所有 $I_0+c_ihr^d$。可取 $J\subset[M/8,7M/8]$。对支撑于 $J$ 的 $1$ 有界函数 $f_1,\ldots,f_s$，若
+$$
+ \sum_{q\ {\rm prime}}\sum_{R\le r&lt;2R}
+  \left|\sum_{\substack{n\in I_0\\ n\equiv a_q\bmod q}}
+       u_q(n)\prod_{i=1}^s f_i(n+c_ihr^d)\right|
+                         \ge Y R L^{-C_6},                            \tag{10}
+$$
+其中 $q\in[Q,2Q)$，则对每个 $i&gt;0$，有固定 $j,C_7$ 使
+$$
+             \|f_i\|_{U^j(J)}\gg L^{-C_7}.                            \tag{11}
+$$
+此处可对所有 $u_q$、$a_q$ 保持同一常数。
+
+取 $0\le a_q&lt;q$，写 $n=a_q+qt,\ r=b+qv$，$0\le b&lt;q$。置 $K_q=\lceil 2R/q\rceil$，有 $1\le v\le K_q$，外加区间限制交给参数权。固定 $q,b$，设
+$$
+ \begin{aligned}
+ g_0(t)&amp;=u_q(a_q+qt)1_{I_0}(a_q+qt),\\
+ g_i(t)&amp;=f_i(a_q+qt+c_i h b^d),\\
+ P_i(v)&amp;=c_i h\{(b+qv)^d-b^d\}/q.
+ \end{aligned}
+$$
+$P_i$ 为整系数多项式，其最高系数为 $c_i h q^{d-1}$，各系数绝对值 $\le C hq^{d-1}$。$g_i$ 包括 $g_0$ 同时平移后支撑在 $[N_q]$，取 $N_q=\lceil C&#x27;Y/q\rceil$，$C&#x27;$ 取足够大。确实 $h b^d\le Y$。于是 $K_q\asymp R/Q$ 至少为固定正幂，$K_q^d\ll N_q/(C hq^{d-1})$。这核对了 KKL Theorem 1.6 的系数、支撑及两项长度条件，包括在阈值取固定负对数幂时的下限。
+
+为每个 $v$ 选择 $|\theta(v)|\le1$ 的相位实现绝对值，区间外取零。记
+$$
+ S_{q,b}=\frac1{N_q}\mathbb E_{v\in[K_q]}
+     \theta(v)\sum_t g_0(t)\prod_{i&gt;0}g_i(t+P_i(v)).
+$$
+取相位使其非负。由 $\sum_{q,b}N_qK_q\ll YR$、各 $N_qK_q\asymp YR/Q^2$ 和 $S_{q,b}\le1$，(10) 意味着 $\gg Q^2 L^{-C_8}$ 个 $(q,b)$ 上 $S_{q,b}\gg L^{-C_8}$，某固定 $C_8$ 可用。下面固定其中一个。
+
+对 $v$ 用 Cauchy，再按两个 $t$ 的差 $l$ 重写平方，得到
+$$
+ S_{q,b}^2\le
+ \frac1{N_q}\sum_{|l|\le N_q}
+ \left|\frac1{N_q}\mathbb E_{v\in[K_q]}
+   \sum_t\Delta_lg_0(t)\prod_{i&gt;0}\Delta_lg_i(t+P_i(v))\right|.
+$$
+故 $\gg N_q L^{-C_9}$ 个 $l$ 的内绝对值至少 $L^{-C_9}$。对这些 $l$ 用 KKL Theorem 1.6，得到对每个指定的 $i&gt;0$，
+$$
+ \mathcal B\left(\Delta_l g_i;\
+ \{(c_i-c_{i&#x27;})h q^{d-1}\cdot[\pm K_q^d]:
+                   0\le i&#x27;\le s,\ i&#x27;\ne i\}^{\times t_0}\right)
+                        \gg N_q L^{-C_{10}},                          \tag{12}
+$$
+$t_0$ 为只依赖 $d,s$ 的固定重复数。各系数差非零，所有相关次数都等于 $d$。加上方向 $[\pm2N_q]$ 后，两个独立均匀选点的差在上述每个 $l$ 处质量 $\gg1/N_q$。用其余 $l$ 的盒量非负，得去掉 $\Delta_l$、增添此方向后的 $g_i$ 盒量 $\gg N_q L^{-C_{11}}$。
+
+把方向全乘以 $q$，这恰为 $f_i$ 在基点限制于
+$$
+                    n\equiv a_q+c_i h b^d\pmod q
+$$
+的盒量，所有差分都不离该类。每个类的部分盒量非负，因为可以先沿此类将 $f_i$ 拉回整数轴。$q$ 为素数且远大于 $|c_i|h$，故对固定 $q$ 每个类至多被 $d$ 个 $b$ 命中。把所有成功 $(q,b)$ 相加，再补上非素数 $q$ 的非负盒量，除以整数模数个数。下界为 $\gg Q^2 L^{-C_8} (Y/Q)L^{-C_{11}}/Q$，即 (7)，对应方向正是 (6)。套用 §3 得 (11)。单行 $q=1$ 时只有 $b=0$，直接用 (12) 和 (9)，无需扩展整数模平均。
+
+## 5　代入素数
+
+在上述 $J$ 上，对任意预先指定的有限组 $j\ge2$ 及 $C_{12}&gt;0$，取固定 $A$ 充分大，则
+$$
+                  \|\Lambda&#x27;-V_z\|_{U^j(J)}
+                               \ll L^{-C_{12}}.                       \tag{13}
+$$
+按 (1) 有 $J=(X,X+H]$，$X\asymp M$，$X^{5/8+\eta/2}\le H\le X$，$z=L^A\le\exp((\log X)^{1/10})$。T 给 $\Lambda$ 与其 Siegel 修正模型之差的范数 $\ll z^{-2^{-j-2}}+\exp(-(\log X)^{c})$。若修正存在，导子 $f\le z$，由经典 Siegel 定理及其对素数余项的用途 有 $1-\beta\gg_A f^{-1/(2A)}\gg L^{-1/2}$，故 $x^{\beta-1}\le\exp(-c_A\sqrt L)$ 在 $J$ 一致成立。利用 $\sup V_z\ll\log z$ 即可去掉修正。高次素数幂至多 $O(\sqrt M L)$ 个，除以 $|J|$ 有固定幂节省。立方体总和把一个顶点限制到该支撑，其余顶点用 $O(L)$，说明以 $\Lambda&#x27;$ 代 $\Lambda$ 的损失也比任意负对数幂小。这证明 (13)。
+
+对 (2) 的两个乘积望远镜展开，每项有一个 $\Lambda&#x27;-V_z$。所有函数限制在 $J$ 上再除以 $3L$ 后皆为 $1$ 有界。若某块某项的绝对误差和超过 $Y R L^{-B}$，则可以取 $C_6=B+s+2$ 用 (10)。把 (13) 的误差指数取得大于 (11) 中的 $C_7+2$，导出矛盾。最后按块与有限多项求和即得 (2)。
+
+**可扩展部分。** 若每个 $c_i h r^2$ 改成 $h(c_i r^2+d_i r)+e_i$，$d_i$ 为固定整数，$|e_i|\ll Y$，且最高系数仍互异非零，证明只需把 $g_i$ 中的平移改为 $h(c_i b^2+d_i b)+e_i$，$P_i(v)$ 增加 $h d_i v$。模 $q$ 纤维仍至多二重。若 $|e_i|\gg Y$ 而各目标区间仍在 $[M/8,7M/8]$，可把常数平移全部吸收到各自的 $f_i$ 中，逐一平移范数区间。若最高系数相同，(12) 中出现更短方向，上述证明不覆盖这种情形。
+
+**边界。** 不能再加一个 $c_i=0$ 并把它当作待替换的素性。零位移与 $g_0$ 平行，$u_q$ 可以专门选在素数的补集。也不能把每行 $r$ 子集任意换成每个 $n$ 独有的 $r$ 子集，后者已经不能写成 (10)。本定理采用较长的位移区间来保留上述分行绝对值，对小于 $M^{5/8}$ 的半径未给出同样的结论。</p>
+<h2>Limitations</h2><p class="plain">每行权可后选，但不能逐 n 改选 r；未证明零位移或更短半径的同一结论。门槛非有效。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Goldbach · sieve · specified center</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/2405.12190" class="">https://arxiv.org/pdf/2405.12190 ↗</a><a href="https://arxiv.org/pdf/2407.08636" class="">https://arxiv.org/pdf/2407.08636 ↗</a><a href="https://arxiv.org/pdf/2610.03707v2" class="">https://arxiv.org/pdf/2610.03707v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-symmetric-shifts-and-factor-row-degrees/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-symmetric-shifts-and-factor-row-degrees/ ↗</a><a href="https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/" class="">https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>b3908b130e6f97ff28a064b65c40796ad73fbc9b168cd8b7121e1482da6f6f32</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

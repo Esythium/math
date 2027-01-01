@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finite numerical failure to beat the four-point flat-visit benchmark · Esythium</title>
+<meta name="description" content="Current 记录八角模4与六角模4、8的有限向量试算。已计算的五个列示试验代回总指数为 .90488687、.90465786、.90495943、.90539870、.90533402，均未跨越已证平坦基准 .899259583649…。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-higher-local-moment-negative-numerical-trials/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · experiment</div>
+<h1>Finite numerical failure to beat the four-point flat-visit benchmark</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">记录八角模4与六角模4、8的有限向量试算。已计算的五个列示试验代回总指数为 .90488687、.90465786、.90495943、.90539870、.90533402，均未跨越已证平坦基准 .899259583649…。</p>
+<h2>Assumptions</h2><p class="plain">采用正文的有限提升空间放宽、对称规范化、固定模数和迭代设置。依赖高阶投影归约及公开四点范数递推思路；浮点计算。</p>
+<h2>Basis and argument</h2><p class="plain"># 增加匹配次数的有限数值负试验
+
+本项沿用高阶局部矩投影归约的符号、平坦窗设定和数值试金石 .899259583649…；仅记录实际有限数值试验。
+
+## 4　浮点检验与封存范围
+
+试算按四点范数递推的思路，保存每个非根位置的相对三幂指数模 $M/2$ 和截距模 $M$。首日分支 $\epsilon$ 下，第 $i$ 位置奇偶 $\epsilon_i=(\epsilon+d_i)\bmod2$，后继为
+
+$$
+ h&#x27;_i=h_i+\epsilon_i-\epsilon,\qquad
+ d&#x27;_i=\frac{3^{\epsilon_i}(d_i+M\beta_i)+\epsilon_i-3^{h&#x27;_i}\epsilon}{2}\pmod M .
+$$
+
+把提升位 $\boldsymbol\beta$ 放宽到同一二元线性空间的任意陪集。八角取三元二进线性函数在七个非零点的值，六角取 $(v,a,a+v,b,b+v)$。每一陪集内部升 $q$ 次方再求和，陪集间取最大。八角按 $\operatorname{AGL}(3,2)$ 和换根规范化，六角按三对的置换及各对交换规范化。这是对允许提升空间的对称放宽，没有宣称所有这些排列均逐字保持原来的整数线性等式。$M=4$ 八角共 2868 类，$M=4,8$ 六角分别 1107、771478 类。
+
+|试验|阶数|局部系数临界值（向下截取）|试算值|代回的总指数|
+|---|---:|---:|---:|---:|
+|八角 $M=4$|4|1.45420571|1.48234217|.90488687|
+|八角 $M=4$|5|1.32185157|1.34776329|.90465786|
+|八角 $M=4$|6|1.23361548|1.26021478|.90495943|
+|六角 $M=8$|5|1.33742344|1.35952425|.90539870|
+|六角 $M=8$|6|1.24749748|1.26875802|.90533402|
+
+表中目标数向下截取。实测只在给定迭代轮数、参数及放宽方式下未过线，没有排除更优向量、其他倾斜参数或其他投影。特别是最后两行仍有可见的迭代误差，连同误差的较低端也未达到试金石。由于没有跨过四点平坦值，本轮停止扩大模数和向量规模。重启输入是可保持更多提升间关系的递推，或改变 (1)、(2) 中需要支付的匹配宽度。不能把小于一般轨道的 $.905893$ 一类试算值直接用于孤立访问，(1)、(2) 此处都在平坦窗口使用。
+
+有限数值试验的实现环境如下。Python 用 NumPy 和 Python 3.11，C++ 用 MSVC 2022、OpenMP 两线程。没有整数证书依赖这些试验。
+
+
+
+
+
+另作无偶间隔的单表有限试算。该试算只用了模 128、有 40 步迭代的粗网格，并不及已有的严格整数证书，故不作为任何结论的输入。
+
+## 其它实际浮点结果
+
+采用同一试算程序，以下为去掉运行时间的参数和数值记录，均不作为严格证书。
+
+八角模4
+
+orbits 2868 raw 2097152
+q 3 z 1.353147386069197 C 1.7130253562623623 V 15.087882143046954
+q 4 z 1.3049230300259107 C 1.4823421701080517 V 10.70624200504306
+q 5 z 1.2827312909617437 C 1.3477632872542173 V 8.943867685443072
+q 6 z 1.2530711781740589 C 1.2602147768419056 V 7.479781809576437
+
+六角模4
+
+orbits 1107 raw 32768
+r 3 M 4 q 3 z 1.4471422039323272 C 1.751359198967235 V 13.640787345580392 a 0.9128175633359741
+r 3 M 4 q 4 z 1.4036122542295382 C 1.5139453684594193 V 10.30762524509203 a 0.9103617127562882
+r 3 M 4 q 5 z 1.3690443529949703 C 1.3743439575655112 V 8.514085017396164 a 0.909515281095048
+r 3 M 4 q 6 z 1.3463191586648378 C 1.283149040915782 V 7.5018148907520965 a 0.9094457415121266
+r 3 M 4 q 7 z 1.3309556470050299 C 1.2196904662816 V 6.873760712564089 a 0.9098837768586596
+r 3 M 4 q 8 z 1.3117512574302699 C 1.1730765879654157 V 6.298937604155424 a 0.9105148569902449
+
+六角模8
+
+orbits 771478 / 33554432
+q 5 z 1.42 C 1.35929308735 1.35952425446 a 0.9053986969
+q 6 z 1.39 C 1.26707259146 1.26875801881 a 0.90533402091
+q 5 z 1.39 C 1.35959547342 1.35961314264 a 0.90542338806
+
+无偶间隔单表粗网格
+
+2.5 (0.4968732641387175, 144)
+2.6666666666666665 (0.4921727092419587, 141)
+2.75 (0.4904770574873364, 138)
+2.8 (0.48966343564770815, 138)
+2.8333333333333335 (0.4892394403563768, 138)
+2.9 (0.48863937093263815, 135)
+3 (0.48804065037050226, 135)
+3.1 (0.48822350079171245, 135)</p>
+<h2>Limitations</h2><p class="plain">这只是给定有限状态和迭代设置下的负试验，未排除更优向量、其它倾斜参数或投影，末两项还有迭代误差。没有整数严格证书。</p>
+<h2>Evidence</h2><p class="plain">numerical</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · finite projection · phase readout</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-higher-local-moment-projection-reductions/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-higher-local-moment-projection-reductions/ ↗</a><a href="https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L14098_fewer_images_by_changing_pair_order/_proof.md" class="">https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L14098_fewer_images_by_changing_pair_order/_proof.md ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>8fa3c85f9ef74fd6ef5758b75b3bdef3e9a19d51b8d23597cd9fe20fd8e668f3</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

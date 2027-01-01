@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sustained equality of two arbitrary four-date sums forces equal-weight segments and clock divisibility · Esythium</title>
+<meta name="description" content="Current 本原正有理快捷圈中，任意两个不交四元日期集 P,N 若对每个 t 有 ∑_{i∈P} y_{t+i}=∑_{i∈N}y_{t+i}，可将八日标为 F₂³ 两侧奇偶顶点。每天奇偶为常值或仅取其中一坐标位/反色，三轴均出现；各方向极大段八路等重，段界状态为三项坐标函数加常数。g=gcd(A,K)，每对日期 K(i−j)=0…">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/collatz-arbitrary-eight-dates-cancellation-clock/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · classification</div>
+<h1>Sustained equality of two arbitrary four-date sums forces equal-weight segments and clock divisibility</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">本原正有理快捷圈中，任意两个不交四元日期集 P,N 若对每个 t 有 ∑_{i∈P} y_{t+i}=∑_{i∈N}y_{t+i}，可将八日标为 F₂³ 两侧奇偶顶点。每天奇偶为常值或仅取其中一坐标位/反色，三轴均出现；各方向极大段八路等重，段界状态为三项坐标函数加常数。g=gcd(A,K)，每对日期 K(i−j)=0 mod A，差子群阶 B|K；段界所选日期之间精确有同一时钟比例。八奇偶列秩恰好 4，任一本原 A 阶活跃频率排除此恒等式。奇素因子个数≥3−min(2,v₂(B))，最小 B=12，给显式 48 日实现。</p>
+<h2>Assumptions</h2><p class="plain">八日互异、两侧无重叠，恒等式对整个正有理闭圈每个时移成立。使用八日 Walsh/等重分类及新双侧换向、时间 Fourier 证明，不要求日期来自直和子盒或额外极差。</p>
+<h2>Basis and argument</h2><p class="plain"># 两组任意四个日期持续等和，日期差的阶必须整除奇步数
+
+这篇放宽八个日期的等重分段定理中对日期排列的要求。全篇无分布、极差或大定理前提。沿用长 \(A\)、重 \(K&gt;0\) 的本原正有理快捷圈记号。特征均取复特征。
+
+## 定理
+
+令两个四元集 \(P,N\subset\mathbb Z/A\) 不相交，八个日期任意。若
+\[
+             \sum_{i\in P}y_{t+i}=\sum_{i\in N}y_{t+i}
+                          \qquad(t\in\mathbb Z/A),                \tag{1}
+\]
+则有以下结论。
+
+* 可以把八个日期一一标成 \(\tau(x)\)，\(x\in\mathbf F_2^3\)，使两侧为偶、奇顶点。每一天的八个奇偶或全同，或仅为某一坐标位或其反色。每一坐标都用到。忽略公共日后按所用坐标分极大连续段，各段八路等重。每个段界的八个状态为常数加三个坐标各自的函数。
+* \(g=(A,K)\)。任两个所选日期 \(i,j\) 必满足
+\[
+               K(i-j)=0\bmod A,\qquad i-j\in (A/g)\mathbb Z/A.       \tag{2}
+\]
+等价地，八个日期生成的差子群的阶 \(B\) 必须整除 \(K\)。在换向时，任两个所选日期之间走 \(d\) 天必恰有 \(Kd/A\) 个奇日。在段内，对本段所用坐标同值的任两路也成立。
+* 八个奇偶列在 \(\mathbb Q\) 上的秩恰为 4。若 \(V\) 在任一本原 \(A\) 阶频率非零，就不可能有 (1)。差子群阶 \(B\) 的奇素因子个数至少为 \(3-\min(2,v_2(B))\)。特别地，若 \(g\) 互素于 2 且至多有两个不同素因子，或 \(g\) 是素数幂，或 \(g=2p^j\) 且 \(p\) 是奇素数，则没有 (1)。最小可能的差子群阶为 12，下面有实现例。
+
+## 1　两边各自只读一位
+
+同第一篇第一节，只需这八个日期本身的等和与次日等和，就能由模 4、正性和互异性推出两侧奇项数相同，只能为 0、2、4。将两侧**各自**任意标为 \(\mathbf F_2^2\)。每个非常值日，两侧的奇偶都是该侧某个非平凡字符确定的二分，允许反色，因为四点的六种二元切分正好用尽。现在需要证明两边的三种二分有一个固定的对应关系。
+
+用 \(Z=2y+1\)。在任一侧展开 \(Z=m+\sum_{p\ne0}v(p)\chi_p\)，归一因子为 \(1/4\)。两侧常数 \(m\) 每天相同。每侧的三个非平凡系数的绝对值两两不同，否则相应两个字符相同或相反的那一对顶点会有相同的状态。所有系数二进整，且当天的奇偶由方向 \(p\) 决定时，恰有 \(v(p)\) 是单位。常值日则恰有常数项是单位。这由同一逆公式
+\[
+ Z_t=(2Z_{t+1}-1)(2+\sigma\chi_p)/3
+\]
+向后迭代得到，这里 \((-1)^{s_t}=\sigma\chi_p\)。
+
+两侧某日使用 \(p,q\)，则
+\(\sigma_Pv_P(p)=\sigma_Nv_N(q)\)，这是两侧次日常数相等的要求。该等式在次日的同两项也成立，因为两侧各自的更新为
+\(v&#x27;(p)=v(p)-\sigma_P m/2\) 及对应式。其后的公共日保持两项绝对值相等。因此在下一非常值日，一边继续同一方向当且仅当另一边也继续。继续时两个符号的相对方向不变，因为新日正在用的系数是单位。两边的换向时间完全一致。
+
+## 2　没有交叉换向
+
+在任一真正的换向日，旧方向和新方向对应的两对绝对值均相等，方向各异。用同名 \(p,r\) 分别表示旧、新方向，第三方向记作 \(p+r\)。在两边各自平移四点标签，可同时使两组系数有符号地相等。此时 \(r\) 段的两侧奇偶规则完全相同，包含反色的安排。设两侧在段入口的 \((p,p+r)\) 两项分别为 \((x,z)\) 和 \((x,\tilde z)\)。\(z\ne\tilde z\)，否则两边状态逐一相同。
+
+该段长度 \(L\)，两支奇重 \(a,b\)。同第一篇的段映射，段末两边这两项之差为
+\[
+             (W(z-\tilde z),U(z-\tilde z)),\qquad
+          U=(3^a+3^b)/2^{L+1},\quad W=(3^a-3^b)/2^{L+1}.
+\]
+若下次一边用 \(p\)、另一边用 \(p+r\)，段末两项之差**都**是二进单位，各自只有一边为奇。但 \(a=b\) 时 \(W=0\)，\(a\ne b\) 时
+\(v_2(3^a-3^b)\ne v_2(3^a+3^b)\)，两差不可能同为单位。故没有交叉换向。本论证可从一个换向日依次沿整圈推进。换向确实存在，若一侧只用一种二分，则该侧有两天以后的奇偶完全一致。
+
+于是两边三种非零方向有一个全程固定的双射。它必来自 \(\mathbf F_2^2\) 上可逆线性变换，因为任意两个不同非零向量之和就是第三个。对齐标签并用第三位标明左右两侧，八点奇偶每天都是仿射式，且两侧的分界字符没有单独出现。将分界字符经可逆线性换元标为 \(111\)，便可直接使用第一篇第二至四节（不需要完整直积）。所得固定基的三个向量和为 \(111\)。再换到此基的坐标，即得定理第一项。每个非零方向发生等重段，段内两种反色的次数相等且为正。于是常数和三条单坐标字符均在八列的行空间中，秩恰为 4。
+
+## 3　从等重段得到同一时钟
+
+取 \(\rho=K/A\) 和任一实值周期函数
+\(u(t+1)-u(t)=s_t-\rho\)。取 \(\epsilon_j=(-1)^{x_j}\)。每日记
+\[
+ s_{t+\tau(x)}=a_0(t)+\sum_{j=1}^3a_j(t)\epsilon_j,\qquad
+ u(t+\tau(x))=b_0(t)+\sum_{j=1}^3 b_j(t)\epsilon_j .
+\]
+第二式成立，因为高次字符项的逐日差为零，且沿一周期平均也为零。每个 \(b_j\) 均值为零且一阶差为 \(a_j\)。由每段等重，所有段界上 \(b_j\) 有同一个常值 \(C_j\)。在非 \(j\) 的整段内，\(b_j\) 恒等于 \(C_j\)。仅凭回到同一常值，还不能推出这个常值为零。
+
+固定 \(j\ne l\)。凡 \(a_l(t)\ne0\)，有 \(b_j(t)=C_j\)，因而
+\[
+           C_j\sum_t a_l(t)^2=\sum_t b_j(t)a_l(t)^2 .              \tag{3}
+\]
+证明右侧严格等于零。对任意时间频率 \(z^A=1\) 且 \(\widehat s(z)\ne0\)，沿时间展开可知
+\[
+      P_z(x):=z^{\tau(x)}\ \in\ E=\operatorname{span}_{\mathbb C}
+                         \{1,\epsilon_1,\epsilon_2,\epsilon_3\}.
+\]
+因为 \(P_z\) 处处模为 1，所用系数在实平面上两两正交。这由 \(|P_z|^2\) 中六个非常值字符的系数均为零得到。因此它至多使用两项。\(a_l\) 的频率支撑恰是 \(P_z\) 在 \(\epsilon_l\) 处非零的这些 \(z\)，\(b_j\) 的支撑同理（无常数频率）。
+
+若两个 \(P_z,P_w\) 都使用 \(\epsilon_l\)，它们的积 \(P_{zw}\) 倘若仍属于 \(E\)，就不能含有 \(\epsilon_j\)。事实上要出现 \(\epsilon_j\)，一个因子必须另含常数而另一个另含 \(\epsilon_j\)，这样 \(\epsilon_l\epsilon_j\) 的系数为唯一非零乘积，矛盾。因此 \(b_j\) 的任何频率都不能与 \(a_l\) 的两个频率相乘得到 1，复共轭也保持支撑。由时间正交，(3) 右端为零。每个 \(l\) 真正出现，故 \(C_j=0\)。
+
+于是每个段界的 \(u(t+\tau(x))\) 八值相等。由 \(u(t+d)-u(t)=k(t,d)-\rho d\) 立即得到 (2) 和段界精确奇重。段内只有该段方向的系数可能非零，同向同值两路的结论随之成立。
+
+## 4　所需的素因子
+
+如有本原 \(A\) 阶频率活跃，\(P_z\) 应取八个不同值，而上面的至多两项只能取至多四个值，矛盾。
+
+差子群为阶 \(B\) 的循环群。把 \(\tau(x)-\tau(0)=(A/B)t(x)\) 以 \(t(x)\in\mathbb Z/B\) 表示。本原性保证 \(s\) 的活跃字符的限制在该子群上能分开所有点，否则 \(s\) 有更短周期。因此，对每个 \(p^e\Vert B\)，至少有一个活跃字符的限制阶含 \(p^e\)。把它取适当幂即可读出 \(t(x)\bmod p^e\)。
+
+原有的至多两项可写为 \(\epsilon_a(C+D\epsilon_b)\)，其中 \(\epsilon_a\) 可为常数，\(\epsilon_b\) 是某个二元线性式的符号。要抽取奇素数幂部分，若原限制阶为偶，取幂指数必为偶，前置符号消失；若原限制阶为奇，则函数不可能取一对相反值，故本来就只依赖一位。每个奇素数幂最多区分两值。二素数幂最多区分四值，阶仅 2 时最多两值。八个 \(t(x)\) 互异，乘法计数给出所需下界。
+
+## 5　阶 12 可以实现
+
+取 \(B=12,H=4,A=48,K=24\)。第 \(b\in\mathbb Z/12\) 块按下式写四位
+\[
+             f(b),\ 1-f(b),\ r(b),\ 1-r(b),\qquad
+  f(b)=\mathbf1_{b\bmod 4\in\{2,3\}},\quad r(b)=\mathbf1_{3\mid b}.
+\]
+四位中每一对都是 01 或 10，斜率一律 \(3/4\)。取 \(b\bmod4\) 的四个值，配以 \(b\bmod3=0,1\) 这两个值，按中国剩余定理取八个块首。把模 4 的四值用 \((f(b),f(b+1))\) 编码，第三位是 \(b\bmod3\)。随整体平移，每一对奇偶或公共，或只取三位中的一位，且反色一次。由第一篇的逆命题，两组状态始终等和。该字本原，因为四步平移下的块周期为 12，而 \(A=48\) 的任一真因子 \(v\) 都满足 \(v/(v,4)&lt;12\)。八个块首差生成 12 阶子群。这个例子不是正整数圈。
+
+## 6　小于四项的边界
+
+在任一时移下，若两侧各至多三项（允许重复，项数相同），删去公共日期。等和与下一步等和仍要求两侧奇项数相同，因为差为 4 的倍数。若同为 1 或各只留一个偶项，立刻得到同一日期。故每一天只能整体同奇或整体同偶，违反互异性。这样三项和（包括重项）不会有非平凡的整圈恒等式。
+
+更一般地，两边各至多五项时，奇项数若差 4，少的一边必为零奇项或多的一边必全奇。前一种违背正性，后一种由总和相同而多的一边奇项之和不小于另一边，也不可能满足 \(\sum\pm s_i(2n_i+Q)=0\)。所以必有同系数的奇偶恒等式，满秩 \(V\) 下尤其不可能。八日分类本身只对八个互异日期作了证明。</p>
+<h2>Limitations</h2><p class="plain">显式 B=12 是正有理例。少于四项的边界另述；八日分类不自动扩为有重项的八日或一般更多日期，也未给整数性结论。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">independent-check</p>
+<h2>Keywords</h2><p class="keywords">Collatz · Walsh · additive equality · clock divisibility · eight dates</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-eight-date-equal-weight-segments/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-eight-date-equal-weight-segments/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/collatz-global-clock-three-axis-separation/" class="">https://esythium.github.io/math/research/arithmetic-observations/collatz-global-clock-three-axis-separation/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>5b908f587e710643ce3b24f92e279c9d19205f26e22eb371b3e98d39e30ca97e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

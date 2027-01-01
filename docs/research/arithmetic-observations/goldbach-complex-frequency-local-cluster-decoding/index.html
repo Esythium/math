@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single complex spectral translation sequence with arbitrarily close coordinates · Esythium</title>
+<meta name="description" content="Current 允许复坐标且近点任意贴近；对每格不同坐标数按正文裁剪，利用一次复指数和序列，若 θ&lt;dκ/(d+1) 且 θ&lt;a&lt;min(1,d(κ−θ))，恢复至 Y=floor(T^a) 的全部标签，数据 O(T log T) 项、每项 O(log T) 位。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-complex-frequency-local-cluster-decoding/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · algorithm</div>
+<h1>Single complex spectral translation sequence with arbitrarily close coordinates</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">允许复坐标且近点任意贴近；对每格不同坐标数按正文裁剪，利用一次复指数和序列，若 θ&lt;dκ/(d+1) 且 θ&lt;a&lt;min(1,d(κ−θ))，恢复至 Y=floor(T^a) 的全部标签，数据 O(T log T) 项、每项 O(log T) 位。</p>
+<h2>Assumptions</h2><p class="plain">κ=.83625035…，固定 d≥2，T 充分大，匹配误差≤T^{-C}，两侧未配去重支撑之和≤θN，低高度/窄带/小格裁剪按正文。用复局部簇矩及公开整数移位滤子。</p>
+<h2>Basis and argument</h2><p class="plain"># I　单一复谱平移序列的恢复，包含任意近点
+
+实频序列稿利用实轴上的平方模，必须先投影到实轴。本稿用解析平移直接检验局部残差，允许全部保留坐标为复数。既不用共轭频率读数，也不需要逐点的函数值和导数。主要困难是复相位可能使一组距离极近的读数相消。§3 给出所需的统一检验。文末区分本稿的轻度采集预处理与完整表版本。
+
+## 1　定理与资料
+
+令 $L=\log T,\ l=\lceil\log_2 T\rceil,\ N=T\log T/\pi$，令
+$$
+    \kappa=\frac32-\frac12\left(\frac12+
+                    \frac1{\sqrt2}\cot(1/\sqrt2)\right)
+                  =0.83625035\ldots .
+$$
+取固定整数 $d\ge2$、正常数 $\theta$ 和有理数 $a$，满足
+$$
+       \theta&lt;\frac{d\kappa}{d+1},\qquad
+       \theta&lt;a&lt;\min\{1,d(\kappa-\theta)\},\qquad
+       Y=\lfloor T^a\rfloor.                                      \tag{1}
+$$
+
+给出幂次稿 §1的受损双侧 ζ 表。改取 $z=-(\rho-1/2)/\mathrm i$，观测也取同一个负号。匹配未知，匹配坐标误差 $\le T^{-C_1}$。未配真点和未配观测点**分别**去重后的支撑数为 $p_t,p_o$，要求 $p_t+p_o\le\theta N$，整表副本数 $O(TL)$。一次替换通常收两个名额。
+
+**定理。** 有固定 $A,B,C_1,C_2,C_3&gt;0$，使对充分大的整数 $T$，可用下列单次采集，确定性地恢复 $2\le n\le Y$ 的全部素数指示。
+
+1. 只保留观测中 $\sqrt T\le|\Re z|\le T+1,\ |\Im z|\le A/l$ 的坐标。合并完全相同的坐标。按实部划成半开小格 $[j/l,(j+1)/l)$，删去含有超过 $B$ 个不同复坐标的小格。余下的复点集记为 $\Omega$。参数和删点规则均不依赖未知匹配。
+2. 交给译码器的唯一观测资料为
+$$
+       S_j=\sum_{u\in\Omega} e^{\mathrm i j u/(32T)}
+                      +O(T^{-C_2}),\qquad
+         |j|\le C_3 T l,\quad j\in\mathbb Z .                      \tag{2}
+$$
+在这一式中 $u$ 是实际保留的复坐标。没有改为实高度。译码器看不到 $\Omega$、逐点的 ζ 函数读数、高尾值或其导数。它还可使用公开的 $T$、固定参数、§4 的整数移位规则和已译出的标签系数。
+3. 位操作数为 $T$ 和原始输入位长的多项式。每个 $S_j$ 只需 $O(L)$ 位，所交时间序列有 $O(TL)$ 个位置。
+
+例如 $\theta=1/2$ 时可取 $d=2,\ a=0.55$。一般 $\theta&lt;\kappa$ 时可取足够大的固定 $d$。在幂次稿定理 1的 $X,T$ 与精度下，恢复前缀以后对同一份未删小格的原表调用旧稿定理 3，得到至 $2X$ 的全部素数标签。没有用本稿的低精度时间序列代替后段所需的实际复表。
+
+### 1.1　证明时选出的代表
+
+固定 $\varepsilon&gt;0$ 和有理 $0&lt;\lambda&lt;1/4$，使
+$$
+                 d(\kappa-\varepsilon-\theta)&gt;(1+\lambda)a .
+$$
+依幂次稿 §2，可在真实复表选出至少 $(\kappa-\varepsilon/3)N$ 个间隔 $\ge c/L$ 的真点，其虚部模不超过 $A/(2l)$。此结论用 Lamzouri 引理 3.2 的二次矩和 Selberg 窄带估计的显式版本，并在 Hermitian 算子中作近点压缩。匹配像的间隔仍 $\ge c/(2L)$，未配真支撑至多损失 $p_t$ 个，删去低高度另损失 $O(\sqrt T L)$。每个宽 $1/l$ 的格子至多含 $C_{A,c}$ 个匹配代表。删密格之前不同坐标数不超过真根总数加 $p_o$，因此过密格数为 $O(TL/B)$。取 $B$ 充分大，可在 $\Omega$ 的匹配点里保留一个分离子集 $\mathcal T$，
+$$
+     m=\#\mathcal T\ge(\kappa-\varepsilon)N-p_t .                   \tag{3}
+$$
+有匹配副本的位置称为好点，余下为坏点，数目 $k_*\le p_o$。合并相同坐标不会损失两个不同代表。$\mathcal T,k_*$ 均不提供给算法。
+
+## 2　固定带宽的解析乘子
+
+置 $P=T^3,\ H=Tl,\ D=(1+\lambda)T$。令 $r\ge4$ 为稍后确定的固定大整数。沿用实频稿 §3的圆弧 $\mathcal A$、矩形 $\mathcal R$ 及 $J(z)=(z^2-D^2)/H^2$。令 $Z=e^{\mathrm iz/P},\ q=e^{-r/P}$，将圆盘因子推广为
+$$
+            B_u(Z)=\frac{q(Z-e^{\mathrm i u/P})}
+                              {1-q^2 e^{-\mathrm i\bar u/P} Z}.
+                                                                    \tag{4}
+$$
+这里 $u$ 可为复数。对任意子集 $\mathcal U\subseteq\Omega$，每个点赋予次数 $m_u\in\{1,\ldots,d\}$，定义
+$$
+          V_{\mathcal U}(z)=\prod_{u\in\mathcal U}
+                                  B_u(e^{\mathrm iz/P})^{m_u}.
+$$
+
+**统一界。** 在 $\Im z\ge-r$ 上 $|V_{\mathcal U}|\le1$。作为 $Z$ 的函数，它在 $|Z|\le e^{3r/(2P)}$ 上解析并有模 $\le T^{C}$，其中 $C$ 只依赖固定参数。确实，$B_u$ 是以 $qZ$ 为自变量、零点为 $q e^{\mathrm i u/P}$ 的圆盘因子。圆周上 $|qZ|&gt;1$，有
+$$
+       |B_u(Z)|^2
+        =1+\frac{(1-|q e^{\mathrm i u/P}|^2)(|qZ|^2-1)}
+                   {|1-q^2 e^{-\mathrm i\bar u/P}Z|^2}.
+$$
+因 $|\Im u|\le A/l=o(1)$，分母的径向项至少 $c_r/P^2$，角向项至少 $c\Delta_u^2/P^2$，$\Delta_u$ 为 $P\arg Z-\Re u$ 到 $2\pi P\mathbb Z$ 的距离。故增量 $O_r((1+\Delta_u^2)^{-1})$，每个宽度 1 的距离带至多 $O(Bl)$ 个节点。求和即得。一旦固定 $F&gt;0$，存在 $J_F=\lceil C_F Pl\rceil$ 使
+$$
+       V_{\mathcal U}(z)=\sum_{v=0}^{J_F} b_v e^{\mathrm i v(z+\mathrm i)/P}
+                             +O(T^{-F}),\quad
+            |b_v|\le1,\quad \Im z\ge-r .                            \tag{5}
+$$
+这是 $Z$ 的 Taylor 截断，系数在 $|Z|=e^{r/P}$ 上估计后再乘 $e^{v/P}$，仍至多 1。余项由较大半径界给出。归一化为 $e^{\mathrm i v(z+\mathrm i)/P}$ 的好处在于，当 $\Im z\ge-1$ 时所有测试字符的模至多 1，不随最末频率增大。
+
+**比较解所需的弧界。** 对实际坏点各取 $d$ 次，归一化至 $\mathrm iH$ 处等于 1，记为 $U_*$。令 $s_*=dk_*r/H$。则
+$$
+           \sup_{\Im z\ge-r}|U_*|\le e^{2s_*+o(1)},\qquad
+                 \sup_{\mathcal A}|JU_*|\le20e^{s_*}.
+                                                                    \tag{6}
+$$
+对 $|z|\le4H,\ \Im z\ge-r$，(4) 与 $(z-u)/(z-\bar u+2\mathrm i r)$ 的模之比为 $1+O(H/P)$，在共同零点取延拓。全部对数误差 $O_d(TLH/P)=o(1)$。用幂次稿 (15)中虚部 $o(1)$ 的估计即得。将 (5) 用于归一化前的乘积，除以其中心值，只多花与 $T$ 无关的固定常数。
+
+## 3　簇内不可抵消的解析矩检验
+
+这是从实频到复谱所需的替换。下述估计只用于证明，不需要算法找出任何簇。
+
+**引理。** 固定 $E&gt;0$、$C_0&gt;0$。设复函数 $R$ 在 $\Omega$ 上模至多 $T^{C_0}$，在每个点的半径 $1/L$ 邻域内满足 $|R&#x27;|\le T^{C_0}$。存在固定 $E&#x27;,C&#x27;$，使若
+$$
+          \left|\sum_{u\in\Omega}
+                       e^{\mathrm i v(u+\mathrm i)/P}R(u)\right|
+                     \le T^{-E&#x27;},\qquad
+              0\le v\le \lceil C&#x27;Pl\rceil,                         \tag{7}
+$$
+则在所有 $u\in\Omega$ 有 $|R(u)|\le T^{-E}$。节点不需最小间距。若 $\Omega$ 为空，结论为空。
+
+**证明。** 假设 $|R(x)|&gt;T^{-E}$。取整数 $K&gt;E+C_0+5$。距离 $x$ 不超过 $T^{-K}$ 的点至多 $3B$ 个，因为实部只落入至多三个小格。考察 $3B+1$ 个彼此不交的环
+$$
+     T^{-K-3j-3}&lt;|u-x|\le T^{-K-3j},\qquad j=0,\ldots,3B .
+$$
+至少有一空环。记其外径为 $\rho=T^{-K-3j}$，内簇 $\mathcal C$ 取 $|u-x|\le\rho T^{-3}$ 的点。簇外距离大于 $\rho$。令 $V=V_{\Omega\setminus\mathcal C}$，每个外点次数取 1。
+
+先下界 $|V(x)|$。实部差小于 $1/l$ 的点只有 $O(B)$ 个，外点距离都超过 $T^{-K-9B}$，每个因子对 $-\log|V(x)|$ 的贡献为 $O_{K,B,r}(L)$。把较远的点按 $j/l\le|\Re(u-x)|&lt;(j+1)/l,\ j\ge1$ 分组，每组至多 $O(B)$ 个。由 (4) 与其有理近似，远点贡献合计至多
+$$
+      C B\sum_{j\ge1}\log(1+C_r l^2/j^2)+o(1)=O_{B,r}(L).
+$$
+所以 $|V(x)|\ge T^{-C_6}$，$C_6$ 固定。
+
+其次，对 $u\in\mathcal C$ 有 $V(u)/V(x)=1+o(1)$。这是因为每个外因子沿 $[x,u]$ 的对数导数为 $O_r(1+\rho^{-1})$，可直接微分 (4)，分子的零点和最近周期副本到线段的距离至少 $\rho/2$，分母的极点离线段为固定正距离。乘上线段长度并对 $O(TL)$ 个因子求和，得 $O_r(TL\,T^{-3})=o(1)$。又由导数假设，$R(u)/R(x)=1+o(1)$。所有内簇项因此同相到相对 $o(1)$，外簇项恒为零。特别地，
+$$
+            \left|\sum_{u\in\Omega} V(u) R(u)\right|
+                       \ge\tfrac12 T^{-C_6-E}.                     \tag{8}
+$$
+
+取 $F&gt;C_6+E+C_0+10$，用 (5) 的近似替换 $V$。替换误差至多 $|\Omega|T^{C_0-F}$。其余至多 $(J_F+1)T^{-E&#x27;}$，只须取 $C&#x27;=C_F$ 和 $E&#x27;&gt;C_6+E+10$。这与 (8) 矛盾。证毕。
+
+条件 (7) 使用的是解析指数和。若把 $R$ 当成各点上彼此独立的任意误差，本引理不成立。两枚极近的点可取相反值，使全部有限频带的矩任意小。这里决定性的一步是簇内用的同一个函数有导数上界。
+
+## 4　判决算法
+
+### 4.1　滤子及待拟合函数
+
+取 $w(z)=1/2-\mathrm i z$。本文用实频稿 (7)–(10)完全相同的固定移位、已译项和未知量。为方便复查，重列如下。$\chi$ 为短和稿 §1中固定的平滑截断，$a_j=d_d(j)$ 为有序 $d$ 元正因子计数，$a_1=1$。按 $n=2,\ldots,Y$ 递增，设 $j&lt;n$ 的系数均已判对。对候选 $0\le b\le Y^d$ 定义
+
+$$
+\begin{aligned}
+ \mathcal H(z)&amp;=\sum_{\substack{1\le m_1,\ldots,m_d\le2T\\
+                                     \prod m_\alpha&gt;Y}}
+       \left(\prod_{\alpha=1}^d\frac{\chi(m_\alpha/T)}{\sqrt{m_\alpha}}\right)
+                       e^{\mathrm i z\sum_\alpha\log m_\alpha},\\
+ P_b(z)&amp;=b+n^{w(z)}\left(\mathcal H(z)+\sum_{j&lt;n}a_j j^{-w(z)}\right),\\
+ f(z)&amp;=\sum_{n\le j\le Y}a_j(j/n)^{-w(z)}=a_n+g(z).
+\end{aligned}                                                       \tag{9}
+$$
+
+$\mathcal H$ 只描述位移和权，不逐点求值。严格 $&gt;Y$ 的指数表可以按短和稿 §2的分块生成。$d=2$ 时采用该稿 (4)，双因子乘积小于等于 $Y$ 的项不进入计算。$f,g$ 只用于证明。对保留的任一好点，利用短和稿 (1)–(3)，可使 $P_b+(f-b)$ 的前 $d$ 个 Taylor 系数小于任意指定的固定负幂。确实，
+$$
+           P_b+(f-b)=n^{w(z)}
+                \left(\sum_{m\le2T}\chi(m/T)m^{-w(z)}\right)^d .
+$$
+好点靠近真实复零点，满足 $|\Re z|\ge\sqrt T$、$|\Im z|\le A/l$。将平滑阶和匹配精度取足后，普通整数短和逼近 ζ，真点处的幂至少有 $d$ 重零。此处需要的导数阶至多 $d$，不需要 ζ 导数下界。
+
+令 $J_0=\lceil C_4 P l\rceil$，频率上限为 $C_4 l+1$。取与实频稿相同的未知量
+
+$$
+ U(z)=\sum_{v=0}^{J_0} u_v e^{\mathrm i vz/P},\qquad
+ V(z)=\sum_{v=0}^{J_0}\sum_{n&lt;j\le Y}
+                v_{v,j} e^{\mathrm i z(v/P+\log(j/n))}.
+                                                                    \tag{10}
+$$
+
+在 $n=Y$ 时 $V=0$。各系数的实虚部都限制在 $[-T^{d+2},T^{d+2}]$。向量 $\mathbf c$ 由这些系数组成，维数 $&lt;T^5$，$\|\mathbf c\|_1\le T^{d+8}$。$T$ 足够大时指数不依赖 $C_4$。
+
+### 4.2　实际计算的线性矩
+
+写
+$$
+        R_h(z)=[V+UP_b]_{z,h},\qquad h=0,\ldots,d-1,
+$$
+其中 $[F]_{z,h}=F^{(h)}(z)/h!$。三个所需事实如下。
+
+1. 对实轴距离至多 $(A+2)/L$ 的点，
+$$
+             |R_h|+|R_h&#x27;|\le T^{C_0},\qquad C_0=20(d+2).
+$$
+实际频率至多 $C_5 L$，$C_5$ 是固定数。指数项的模在此条带内至多 $e^{C_5(A+2)}$，故可用一个固定次幂吸收。其余只需用系数盒、总维数和 (9) 的逐项绝对和界，求固定阶导数仅多付 $(1+C_5 L)^d$。因此引理所需的 $C_0$ 可在 $C_4$ 之前选定。
+2. 取 §3 给出的 $C&#x27;,E&#x27;$。对每个 $h$ 和 $0\le v\le\lceil C&#x27;Pl\rceil$，需控制
+$$
+        M_{v,h}=\sum_{u\in\Omega}
+                          e^{\mathrm i v(u+\mathrm i)/P} R_h(u).     \tag{11}
+$$
+它对 $\mathbf c$ 线性。若某列在 $R_h(z)$ 中展开为 $\sum_\alpha b_\alpha e^{\mathrm i z\omega_\alpha}$，则该列的矩系数恰为
+$$
+            e^{-v/P}\sum_\alpha b_\alpha S(v/P+\omega_\alpha),
+     \qquad S(t)=\sum_{u\in\Omega}e^{\mathrm i t u}.                \tag{12}
+$$
+全部平移绝对值为 $O(L)$。算法只按右侧做线性组合。无须先求出 $\Omega$、任何一项 $R_h(u)$ 或任何一个 $\mathcal H(u)$。若把 (9) 的 $b,a_j$ 视为符号，则在它们的每个单项式上，(12) 都是预定的观测线性组合。
+3. 可从 (2) 得到每个矩系数的有理近似，精度达到任意预先指定的固定负幂。取 $p$ 个相邻格点，均距目标时间不超过 $p/(32T)$，其中 $p$ 为充分大的固定倍 $l$。因 $\Im u=O(1/L)$，在 $O(L)$ 时间范围内
+$$
+             |S^{(p)}(t)|\le C|\Omega|(2T)^p.
+$$
+故和实频稿 §4.3一样，插值绝对余项至多 $2C|\Omega|(e/16)^p$，权模总和至多 $(4e)^p$。系数及频率舍入可用一次微分界和逐项绝对和控制。把所有频率近似和有理插值权预先固定，再对输入的有理 $S_j$ 精确作线性组合，不需对数据作第二次非线性舍入。各列模和是多项式，按顺序取 $p,C_3,C_2$ 即可。采集端在 $O(L)$ 时间内的指数模也一致有界。
+
+### 4.3　有理约束
+
+按 $k=0,\ldots,|\Omega|$ 递增测试，每个 $k$ 遍历整数 $0\le b\le Y^d$，取最早一次有解的任一 $b$。$|\Omega|$ 由 $S_0$ 舍入得到。令 $B_1=\lceil40(d+2)/(1-a)\rceil,\ s=dkr/H$。以矩系数误差至多 $T^{-E&#x27;-d-15}$ 的有理近似形成 $\widetilde M_{v,h}$。除前述系数盒，施加
+
+$$
+\begin{array}{ll}
+   |U(\mathrm iH)-1|_\square,\ |V(\mathrm iH)|_\square\le1/40,\\
+   |\widetilde M_{v,h}|_\square\le T^{-E&#x27;}/4
+                         &amp;(0\le h&lt;d,\ 0\le v\le\lceil C&#x27;Pl\rceil),\\
+   |JU|_\square,\ |J^{B_1+1}V|_\square\le100e^s
+                         &amp;(\mathcal A\text{ 的网点}),\\
+   |U|_\square\le100e^{2s},\quad
+   |V|_\square\le100T^{d+1}Y^r e^{2s}
+                         &amp;(\partial\mathcal R\text{ 的网点}).
+\end{array}                                                         \tag{13}
+$$
+
+$|\cdot|_\square$ 表示实虚部绝对值的最大者。矩行以外的参数、网点、舍入和复模转换照实频稿 §5.1，因为 (10) 的非负频率和盒界完全相同。中心的精确复模误差分别小于 $1/20$，边界的精确复模界只须把 100 换成 500。矩行由 $\|\mathbf c\|_1\le T^{d+8}$ 得 $|M_{v,h}|\le T^{-E&#x27;}$，故任意可行解都使
+$$
+             |R_h(u)|\le T^{-E}\qquad(u\in\Omega,\ 0\le h&lt;d) .     \tag{14}
+$$
+(14) 的依据是 §3 解析矩引理。逆向只须每点残差 $\le T^{-E&#x27;-5}$，因为 (11) 中的归一化测试字符在 $\Omega$ 上模至多 1。
+
+## 5　可行性与排错
+
+取真实 $k=k_*$、$b=a_n$。按 (5)、(6) 截断 $U_*$ 得 $U_0$，用 $U=U_0$、$V=U_0 g$ 作比较解。改写为 (10) 的基时，每个 $u_v$ 由 (4) 在 $|Z|=1$ 的界给出 $O_{d,r}(1)$，$v_{v,j}=u_v a_j\sqrt{n/j}$，故满足系数盒。弧、矩形及中心界照实频稿 §5.3。坏点上 $U_*$ 至少有 $d$ 重零，$U_0$ 的误差用截断界和固定小半径 Cauchy 估计。好点用 (9) 的幂消失。取截断精度、平滑阶和匹配精度充分大，全部 $R_h$ 小于 $T^{-E&#x27;-5}$。于是 (13) 必在某个 $k\le k_*$ 通过。
+
+反设通过的 $b$ 有错。令 $\Delta=a_n-b$，$|\Delta|\ge1$，取
+$$
+         F(z)=\big(V(z)-U(z)(g(z)+\Delta)\big)/\Delta .
+$$
+(13)、(14)、(9) 给出
+$$
+\begin{aligned}
+ |F(\mathrm iH)|&amp;\ge4/5,\qquad
+       \sup_{\mathcal A}|J^{B_1+1}F|\le C e^s,\qquad
+       \sup_{\mathcal R}|F|\le C T^{d+1}Y^r e^{2s},\\
+       |[F]_{u,h}|&amp;\le T^{-E+1} \qquad(u\in\mathcal T,\ 0\le h&lt;d).
+\end{aligned}
+$$
+最后一行只在分离匹配代表上用。所有数值都符合幂次稿 (18)–(19)，其中 $C$ 与 $r$ 无关。该稿 §5.2 的 Hermite 校正与 §5.3 的圆弧估计只用这些界及 $\mathcal T$ 的间距、窄带与数目。因此由 (3) 和 $k\le p_o$ 得
+$$
+ \frac{TL}{\pi H}\big(d(\kappa-\varepsilon-\theta)
+                -(1+\lambda)a\big)r
+         \le C+\frac{(1+\lambda)TL}{\pi H}(d+1)+o(1).
+$$
+这与选择充分大的固定 $r$ 矛盾。递增归纳即得 $a_n=d_d(n)$，从 $a_n=d$ 读出素数指示。
+
+参数先后为 $d,a,\varepsilon,\lambda,A,B$，再取 $r$、幂次稿的误差指数 $E$ 和本稿的 $C_0$。随后取空环常数、$C_6,E&#x27;,C&#x27;$，再确定比较解截断所需精度及 $C_4$、平滑阶和匹配精度，最后选时间插值与精度常数。近簇引理只把固定指数提高到另一个固定指数。$C_0$ 在前，$C_4$ 在后，没有要求带宽先依赖它自己。各级枚举、移位次数和有理线性规划规模均为 $T$ 的多项式。
+
+## 6　边界和对照
+
+* 对所有已保留的采集点，仅 (2) 输入译码器。从这些点恢复的证明不直接作用于任意自选点。单个保留的实点也属于本稿允许的复坐标。取 $n=2$，用 $d$ 个正频率精确拟合这个位置的前 $d$ 个 Taylor 系数，即实频稿 §7的对照。此时 (11) 的每个矩都为零，因而每个候选都通过。若取最小通过者，它会判错。
+* 在原算法上方另开放任意人工取点、任意重组移位系数，自然可以离开本稿的判决规则。已知的相应旁路见短和稿 §§3、5与自选点证明。本稿陈述一条真实受损数据上的确定性恢复规则，不主张一般算术运算的谱信息下界。
+* 本稿的采集仍依赖逐小格密度裁剪。§3 的空环检验在无局部点数界时不能直接使用给出的常数。保留全部重数的加强稿分别处理证明用消零乘子的带宽和剩下代表的近点数，不能仅在 (3) 中把删点损失去掉。</p>
+<h2>Limitations</h2><p class="plain">后段须回原来的未裁剪复表与充分高精度；此版本仍依赖逐格密度裁剪，不能推出无局部限流结果。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">prime indicators · robust decoding · spectral recovery · zeta zeros</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1910.08274" class="">https://arxiv.org/pdf/1910.08274 ↗</a><a href="https://arxiv.org/pdf/2609.02882v2" class="">https://arxiv.org/pdf/2609.02882v2 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-damaged-zeta-table-root-jets/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-damaged-zeta-table-root-jets/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-high-integer-tail-square/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-high-integer-tail-square/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-high-tail-self-chosen-coordinate-bypass/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-fixed-high-tail-self-chosen-coordinate-bypass/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-full-complex-multiset-single-sequence-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-full-complex-multiset-single-sequence-decoding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-frequency-single-sequence-decoding/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-real-frequency-single-sequence-decoding/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-critical-bandwidth-and-frequency-band-damage/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-spectrum-critical-bandwidth-and-frequency-band-damage/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>40056bed15f0d9b31fe9f67679a7bfd6676237940f56fbe520531eb393192434</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

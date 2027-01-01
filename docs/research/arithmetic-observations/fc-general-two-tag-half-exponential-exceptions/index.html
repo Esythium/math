@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Half-exponential exceptional bound for any two-tag denominator loss · Esythium</title>
+<meta name="description" content="Current 固定长度 n、重 K，即使不要求本原，一切 Q_2&lt;Q 的标记字计数对数≤nH_2(K/n)/2+O(√n lg^{3/2}(2n))。内部密度范围读全二阶分母的比例至少 1−2^{-nH/2+o(n)}。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/fc-general-two-tag-half-exponential-exceptions/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · bound</div>
+<h1>Half-exponential exceptional bound for any two-tag denominator loss</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">固定长度 n、重 K，即使不要求本原，一切 Q_2&lt;Q 的标记字计数对数≤nH_2(K/n)/2+O(√n lg^{3/2}(2n))。内部密度范围读全二阶分母的比例至少 1−2^{-nH/2+o(n)}。</p>
+<h2>Assumptions</h2><p class="plain">K&gt;0，2^n&gt;3^K，日值为正周期递推解，Q_2 为至多两自由地址及空标签读数的联合分母。计数任何遗漏素幂层。</p>
+<h2>Basis and argument</h2><p class="plain"># 任意日字中，双标签漏掉任一层分母的例外数
+
+固定 $n,K$，$K&gt;0$，$2^n&gt;3^K$，令 $H=H_2(K/n)$ 为二元熵。对任意长 $n$、重 $K$ 的二元日字，以
+$$
+        2y_{i+1}=3^{s_i}y_i+s_i,\qquad
+        L_J=\sum_{i\bmod n}y_i\prod_{a\in J}s_{i+a}
+$$
+定义正有理闭合解及带地址读数。日值的共同既约分母为 $Q$，空集及至多两个地址的所有 $L_J$ 的既约分母的最小公倍数为 $Q_2$。不要求最短周期。
+
+**定理。** 以 $\lg=\log_2$，对有起点的日字有统一界
+$$
+        \lg\max(1,\#\{s:Q_2&lt;Q\})\le
+                  \tfrac12 nH + O(\sqrt n\,\lg^{3/2}(2n)).
+        \tag{1}
+$$
+这里 $Q/Q_2$ 可以只有一个小素因子，不要求总和或一阶读数为整数。对任意固定的内部密度范围，字数为 $2^{nH+O(\lg n)}$，因而二阶读全分母的比例至少为 $1-2^{-nH/2+o(n)}$。$Q=1$ 的实际整数圈自动是读全的，不能由 (1) 排除。
+
+反号字和门字的计数已经给出了以自由符号数计算的半指数上界。那里由反号结构把权变为几何数列，适合限制在非常稀的模板族内。在这里，真实相位随日字变化。办法是同时用它的全部平移，并在相位支集很小时反过来从相位恢复字。
+
+## 1　两个平移空间
+
+若 $Q_2&lt;Q$，取 $p\mid Q/Q_2$。$p$ 是 $2^n-3^K$ 的素因子，$p\ge5$，共有至多 $n$ 个可能的 $p$。在模 $p$ 下令
+$$
+        c_i=(Qy_i)(Qy_0)^{-1}\equiv 3^{\sum_{j&lt;i}s_j}2^{-i}\pmod p.
+$$
+这是单位列，周期为 $n$。在 $\overline{\mathbb F}_p$ 上令 $U$ 为 $s$ 的全部平移及常数列的线性张成，$V$ 为 $c$ 的全部平移的线性张成。由 $Q L_J=0\bmod p$ 对 $|J|\le2$ 成立，所有
+$$
+           \sum_{i\bmod n} u_i u&#x27;_i v_i=0,
+                       \qquad u,u&#x27;\in U,\ v\in V .                    \tag{2}
+$$
+确实，平移 $c$ 后仅将两个地址同时移动。由 $1\in U$，有 $U\subseteq V^\perp$。取 $v=c$，因各坐标是单位，双线性型非退化，故 $\dim U\le n/2$。
+
+以下取 $n=mP$，$P=p^{v_p(n)}$。沿用计数引理 §1中的群分解。在每个 $\xi^m=1$ 的分量上，两空间都只能占据同一个单 Jordan 块的初始若干层。记 $U$ 占据的层数为 $r_\xi$，$V$ 的为 $t_\xi$。$t_\gamma&gt;0$ 时，$V$ 含纯向量 $\gamma^i$，由 (2) 得
+$$
+                     r_\xi+r_{(\gamma\xi)^{-1}}\le P.
+                     \tag{3}
+$$
+这个式子不要求 $p\nmid n$。
+
+## 2　相位有许多不同活跃根时
+
+设 $b=\lceil\sqrt{n\lg(2n)}\rceil$。当至少有 $b$ 个根满足 $t_\gamma&gt;0$ 时，按计数引理 §1 指明其中 $b$ 个，(3) 就给出 $b$ 条相同形式的对合。贪心删点的证明仅用这些对合和 $|I|\le n/2$，不要求产生对合的是 $U$ 自身。故 $U$ 可由 $2^{O(b\lg(2n))}$ 个维数至多 $n/2$ 的空间覆盖，每个 $U$ 整体落入其中某一个空间。将每个位置集按 Jordan 链向下裁成其中最长的初始段，仍覆盖所有 $U$，且不会增加维数。这样得到的是平移不变的覆盖空间。
+
+对任意维数 $r$ 的平移不变空间，其每个向量由任意连续 $r$ 项唯一确定。因为前移算子限制到这个空间上有次数 $r$ 的首一特征多项式，给出向前递推，周期性再覆盖全圈。在同一空间中的合格字上取均匀分布，每个这样的窗的联合熵即为字数的二进对数，且至多为各位置边际熵之和。平均窗起点并用凹性给出上界 $rH$。代入 $r\le n/2$ 即得所需计数。
+
+## 3　相位只有少数不同活跃根时
+
+若 $t_\gamma&gt;0$ 的根不到 $b$ 个，直接列出这些根的序号和各 $t_\gamma$。不管 $P$ 多大，空间 $V$ 的可能数仍只有 $2^{O(b\lg(2n))}$。固定一个可能的 $V$，记 $r=\dim V$。
+
+* 当 $r&gt;n/2$ 时，用 $s\in V^\perp$。正交补平移不变，维数 $n-r&lt;n/2$，用第 2 节窗口计数即得。
+* 当 $r\le n/2$ 时，给定任意连续 $r$ 个字位，令对应首日的相位为 1，用 $2c_{i+1}=(1+2s_i)c_i$ 先算出一段相位。在这个起点归一化后的相位仍属于同一 $V$，因为平移和非零整体倍乘均保持 $V$。由期内 $r$ 项恢复全部相位，再从 $2c_{i+1}/c_i$ 恢复全部字位，因 $1,3$ 模 $p$ 不同。故同一个熵计数仍给上界 $rH$。
+
+合并两种情况及可能的 $p$ 即得 (1)。值得注意的是，只在相位的大支集情形真正用到了二阶标签。小支集分支从空标签与一阶的方程就能得出同样的限制。
+
+**互补的量词。** 各阶小分母计数在 $Q_2$ 次指数或 $\lg(Q/Q_2)\ge\sqrt{n\lg(2n)}$ 时对本原字给出 $nH/3+o(n)$ 上界，内部密度时严格改进 (1) 的主项。本稿不限制漏量，不以任一分母阈值为前提。</p>
+<h2>Limitations</h2><p class="plain">不要求遗漏分母很大或低阶读数整数，短周期允许；Q=1 的整数闭圈自动读全，不能据计数排除。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · denominator recovery</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/arithmetic-observations/fc-all-clock-all-tag-small-denominator-count/" class="">https://esythium.github.io/math/research/arithmetic-observations/fc-all-clock-all-tag-small-denominator-count/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/fc-two-tag-half-exponential-exceptions/" class="">https://esythium.github.io/math/research/arithmetic-observations/fc-two-tag-half-exponential-exceptions/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>15a078a0e6428aa9ddd97ce655642c03effd6d2dff34ae47ac82863586193b4e</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

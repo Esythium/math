@@ -1,0 +1,28 @@
+{
+  "status": "current",
+  "verification": "self-checked",
+  "refs": [
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-phase-drift-disjoint-matching/",
+    "https://esythium.github.io/math/research/arithmetic-observations/collatz-unrestricted-fractional-differences-and-visit-bounds/"
+  ],
+  "tags": [
+    "Collatz",
+    "finite projection",
+    "phase readout"
+  ],
+  "previous": "",
+  "assumptions": "两列旋转与曲线前件沿用相位匹配稿；V_p 为相邻漂移增量绝对值的 p 次幂之和。对固定逃逸余数层 m_i≥lg X_i−C、C 固定。",
+  "basis": "# 以漂移的幂次和计算近读数的时间跨度\n\n本稿沿用不交匹配证明的两列圆周点、曲线 $f$、紧区间、允许读数和误差尺度。区别是轨道上很少的较大漂移不再按大小本身收费。设 $0<p\\le1$ 固定，\n$$\n \\lambda=\\frac p{1+p},\\qquad\n V_p=\\sum_{j<N-1}|\\epsilon_{j+1}-\\epsilon_j|^p+\n               \\sum_{i<N-1}|\\epsilon'_{i+1}-\\epsilon'_i|^p ,\n \\qquad L=\\lg(2N).\n$$\n\n## 1　结论\n\n相位稿式 (1) 的假设可换成\n$$\n                       V_p\\ll N^{-p\\lambda}L^{-50}.                \\tag{1}\n$$\n此时最大不交匹配仍为 $o(N)$，仍可删掉 $o(N)$ 个下标消灭所有曲线附近的边。$p<1$ 时这是一个适合大跳动集中在少数位置的条件，未声称对所有漂移都优于普通总变差条件。\n\n对任一固定逃逸，若全轨低值访问有 $X^{b+o(1)}$ 上界，$0<b<1$，则相位稿式 (6)的真差结论可用\n$$\n     \\boxed{\\quad 0<\\beta<\\frac{1+b}{1+b+b^2},\\qquad\n                    0<\\gamma<\\frac1b-\\beta .\\quad}                 \\tag{2}\n$$\n即在任意连续 $N$ 个奇日内，可一次删去 $o(N)$ 日，使对余下任意两个不同日期、任意允许层\n$$\n |i-j|\\le N^\\beta,\\quad |R_i-R_j|\\le N^\\gamma\n       \\quad\\Longrightarrow\\quad X_i-X_j=R_i-R_j .\n$$\n这里 $X_i$ 为奇日真值，$R_i=X_i\\bmod2^{m_i}$，可逐日任取整数 $m_i\\ge0$ 且 $m_i\\ge\\lg X_i-C$，$C$ 固定。初等 $b=.9655$ 给 $(.678,.357)$。采用六行访问证书的上游结果可留出余量取 $b=.92823$，给\n$$\n               (\\beta,\\gamma)=(.691,.386),\\quad (.69,.387).\n$$\n同一上游的 $\\beta$ 极限为 $.69116\\ldots$，这里没有取等。没有证明这条时间界最优，也没有证明真逃逸必违反真差条件。\n\n## 2　哪些步骤改变\n\n在前稿中仍用 $K=NL^8,\\ K_1=KL$，改置 $M=N^\\lambda L^{-25}$。由 $p\\le1$，\n$$\n               V\\le V_p^{1/p}\\ll N^{-\\lambda}L^{-50/p}.\n$$\n在前稿 (9) 重配时间点，每对核的 $L^1$ 代价现在取\n$$\n O\\big(\\min(1,K|\\epsilon_{j+h}-\\epsilon_j|)\\big)\n       \\ll K^p\\sum_{l=j}^{j+h-1}|\\epsilon_{l+1}-\\epsilon_l|^p .\n$$\n因此对每侧仍有\n$$\n \\sum_k |1-e(kh\\omega)|^2|\\widehat G(k)|^2\n            \\ll h(1+K^p V_p)\\ll hM\n$$\n因为 $p-p\\lambda=\\lambda$。前稿 §3 中非例外频率的估计、二倍分档与高配高的积分估计全部保持，所用的 $M\\le N^{1/2}L^{-25}$ 仍成立。\n\n若遇最大例外尺度 $U$，有一组既约 $a/q$ 使\n$$\n   1\\le q\\le\\min(U,L^8\\sqrt U),\\qquad\n   0<\\delta=|q\\omega-a|\\le\\frac{ML^8}{N\\sqrt U},\\qquad U\\le2K_1.\n\\tag{3}\n$$\n这里的 $a$ 是有理数的分子，不是初相。若 $N\\delta\\ge1/L$，则 $\\sqrt U\\le ML^9$，故 $q\\le ML^{17}$。特别地 $LqV=o(1)$，另有 $U\\delta=o(1)$。前稿 §4.2 的展开实坐标、删点 $O(qV/\\delta)=o(N)$ 及低频卷积界适用。\n\n剩下的 $N\\delta<1/L$ 情形只能保证 $q\\le N^{1/2}O(L^{25/2})$。此时 $qV$ 可能很大，不能再把全部轨道一次放到一张格上。\n\n## 3　接近有理角时只需覆盖很少的弧\n\n设 $N\\delta<1/L$，则 $q\\to\\infty$。令 $H=\\lfloor\\sqrt q\\rfloor$。把每列中从 $\\omega$ 到 $a/q$ 的线性差并入原漂移，记为 $\\rho_j$。将时间分成连续片，使每片上 $\\rho_j$ 离片首值不超过 $1/(qH)$。可令两列的片数之和 $J$ 满足\n$$\n                 J\\ll 1+(qH)^p V_p+HN\\delta.                      \\tag{4}\n$$\n确实每步按 $\\min(1,qH|\\rho_{j+1}-\\rho_j|)$ 收费，累计费用将超过 $1/2$ 时就从新位置另开一片。每次切断连同跨片一步至少消耗 $1/2$，而片内总变差至多 $1/(2qH)$。对原漂移收 $p$ 次幂，对线性部分只按一次幂计即得 (4)。\n\n关键是\n$$\n                       J=o(H),\\qquad qJ=o(N).\n\\tag{5}\n$$\n第一式中需检查 $q^p H^{p-1}V_p\\to0$。若 $3p-1\\le0$ 即清楚，否则用\n$$\n    q^p H^{p-1}\\ll q^{(3p-1)/2},\\qquad\n   p\\lambda-\\frac{3p-1}{4}=\\frac{(1-p)^2}{4(1+p)}\\ge0 .\n$$\n由 (3) 的 $q$ 上限及 (1) 的对数余量得证。第二式由 $qH\\le q^{3/2}=o(N)$ 得到。\n\n固定源列的一片，将其相位写成移位格点 $z_s=\\{c+s/q\\}$ 加 $O(1/(qH))$，$s=aj\\bmod q$。由相位稿式 (2)，若有任何目标列见证，则 $z_s$ 落在原紧区间稍大的固定紧邻域 $D'$ 内，并且\n$$\n                            \\{q f(z_s)\\}\\in\\mathcal B .\n$$\n这里 $\\mathcal B$ 为不超过 $J$ 条长 $O(1/H)$ 的弧之并，每个目标片只给一条弧，因为乘 $q$ 后格点的整数部分消掉。原容差 $1/(NL^9)$ 乘 $q$ 后为 $o(1/H)$，由 $qH=o(N)$ 即知。弧与相位片都可随样本长度任意变化。\n\n对任意移位 $c$，满足上式的 $s$ 只有 $o(q)$ 个。证明如下。用次概率测度\n$$\n                 \\nu=\\frac1q\\sum_{s: \\ z_s\\in D'}\n                               \\delta_{\\{q f(z_s)\\}} .\n$$\n对 $1\\le |l|\\le H$ 有 $|\\widehat\\nu(l)|\\ll\\sqrt{|l|/q}$。确实将 $s$ 按折返切成至多两段，相位 $lqf(z_s)$ 的相邻差单调，每步变化量绝对值在 $[c_1|l|/q,C_1|l|/q]$。删去邻差距整数小于 $\\theta=\\sqrt{|l|/q}$ 的位置，至多损失 $O((1+|l|)(1+q\\theta/|l|))=O(\\sqrt{|l|q})$ 项。余项在 $O(1+|l|)$ 个整数间隙内望远镜，每段 $O(1/\\theta)$。归一化后得所需上界。\n\n令 $F_H$ 是积分为 1 的 Fejér 核，频率限于 $|l|<H$。于是\n$$\n               \\|\\nu*F_H\\|_2^2\\ll 1+\\sum_{l=1}^{H}l/q\\ll1 .\n$$\n每个落在 $\\mathcal B$ 的点都把固定正比例的质量送入 $\\mathcal B$ 的 $1/H$ 邻域，因为 $F_H(y)\\gg H$ 对 $\\|y\\|\\le1/(4H)$ 成立。这个邻域的测度为 $O(J/H)=o(1)$，Cauchy 得 $\\nu(\\mathcal B)\\ll\\sqrt{J/H}=o(1)$。\n\n最后，长 $B$ 的一个源片内，每个 $s$ 至多使用 $1+B/q$ 次。对所有源片相加，可能参与任何匹配的源日期总数至多 $o(q)(J+N/q)=o(N)$。这一支甚至不要求见证互异。与 §2 合并即得 (1) 的相位结论。\n\n## 4　回到同一条真轨\n\n取 $b<p<1$ 充分接近 $b$，令 $\\lambda=p/(1+p)$。全轨有 $\\sum_i X_i^{-p}<\\infty$。奇日相位的漂移为 $\\lg(1+1/(3X_i))\\ll1/X_i$。对 $s=\\lceil N^\\beta\\rceil$，借相邻两块的并覆盖时距至多 $s$ 的配对。若一双块不能在常数 1 下使用 (1)，其消耗的 $\\sum_iX_i^{-p}$ 至少为 $(2s)^{-p\\lambda}\\lg^{-50}(4s)$ 的固定倍数。故所有坏块日期数至多\n$$\n                       O(s^{1+p\\lambda}\\lg^{50}(4s))=o(N)\n$$\n因为 (2) 保证 $\\beta(1+p\\lambda)<1$。其余双块各自使用相位匹配删点与非零曲率转化。最后如前稿 §6一样在整窗删去 $X_i<N^{d_0}$ 的日期，其中 $\\beta+\\gamma<d_0<1/b$，就得 (2)。此处按全轨求和的是每一步的 $p$ 次幂，没有把一整块的漂移先相加再提升幂次。",
+  "evidence": "deductive",
+  "kind": "theorem",
+  "level": "draft",
+  "limits": "少量大跳动集中时适用，不声称所有漂移情形全面改善；未证明最优或真逃逸必违反约束。",
+  "project": "arithmetic-observations",
+  "slug": "collatz-phase-variation-power-sum",
+  "statement": "将相位匹配的总变差条件换成 V_p≪N^{-p²/(1+p)}lg(2N)^{-50}，0<p≤1，仍得 o(N) 不交匹配与共同删日。真轨低值计数指数 b 给 β<(1+b)/(1+b+b²)，γ<1/b−β 的近余数真差结论。",
+  "title": "Power-sum phase variation and a longer true-readout time span",
+  "version": 1,
+  "created_at": "2027-01-01T01:15:56Z",
+  "updated_at": "2027-01-01T01:15:56Z",
+  "digest": "2d33b8225b8546bb0a76dd83e35c188f70194a2ead007452f0f4dced0c1e04b2"
+}

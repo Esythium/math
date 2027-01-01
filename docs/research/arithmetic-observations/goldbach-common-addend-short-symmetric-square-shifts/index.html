@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common Chen addends for symmetric prime square shifts at short radius · Esythium</title>
+<meta name="description" content="Current 给定充分大偶数 M，取 I=[M/4,M/2]、R=ceil(M^{1/6+ε})。几乎每个 [R,2R) 素数 r 有 ≫𝔖(M)M/(log M)^4 个同一素数 p，使 n=M-p 为规定粗平方自由陈氏补数且 n±6r² 同时为素数。若仅要求粗且平方自由，半径指数可降至 7/40 加固定余量。">
+<link rel="canonical" href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-common-addend-short-symmetric-square-shifts/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">arithmetic-observations · Research draft · theorem</div>
+<h1>Common Chen addends for symmetric prime square shifts at short radius</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">给定充分大偶数 M，取 I=[M/4,M/2]、R=ceil(M^{1/6+ε})。几乎每个 [R,2R) 素数 r 有 ≫𝔖(M)M/(log M)^4 个同一素数 p，使 n=M-p 为规定粗平方自由陈氏补数且 n±6r² 同时为素数。若仅要求粗且平方自由，半径指数可降至 7/40 加固定余量。</p>
+<h2>Assumptions</h2><p class="plain">0&lt;ε&lt;1/4 固定，P^−(n)≥M^.205、1≤Ω(n)≤2 的旧池由前轮陈氏筛提供；使用 MRSTT 定性短段 Gowers 与例外起点界、KKL 盒范数、相对化论证。粗数短尺度版本另依赖线性稿与 Alweiss–Luo 短筛。</p>
+<h2>Basis and argument</h2><p class="plain"># 半径 $M^{1/3+\varepsilon}$ 内共用同一对 $(p,r)$ 的正负平方邻点
+
+给定充分大偶数 $M$，$I=[M/4,M/2]$，$L=\log M$。记
+$$
+ \mathfrak S(M)=\prod_\ell(1-\rho_\ell/\ell)(1-1/\ell)^{-2},
+ \qquad \rho_\ell=\#\{0,M\bmod\ell\},
+$$
+$\ell$ 遍历素数。以 $\mathcal P$ 表示满足以下条件的素数 $p\in I$：
+$n=M-p$ 平方自由、$1\le\Omega(n)\le2$、$P^-(n)\ge M^{.205}$。
+
+**定理。** 固定 $0&lt;\epsilon&lt;1/4$，$R=\lceil M^{1/6+\epsilon}\rceil$。在 $[R,2R)$ 中除 $o(R/\log R)$ 枚以外的每个素数 $r$，有
+$$
+ \boxed{\quad
+ \#\{p\in\mathcal P: M-p-6r^2,\ M-p+6r^2\in\mathbb P\}
+              \gg_\epsilon \mathfrak S(M) M/L^4 .\quad}                \tag{1}
+$$
+取 $\epsilon$ 为半径指数所留余量的一半即得标题的尺度。这个估计对指定 $M$ 一致。两侧参数和加数完全相同。若 $M$ 没有 Goldbach 表示，(1) 中每个中点 $M-p$ 都由两枚不同大素数相乘得到。这里没有推出原中心有真表示。
+
+与较长半径稿相比，(1) 只给定性例外比例，未断言分行绝对误差。两条证明互相独立。
+
+## 1　依赖及思路
+
+* 指定类的旧池下界用双重筛稿 C (1)，这里只需每个固定模数，且下界常数以给定归一化为准。主函数构造参照前一轮线性稿 §4.2。
+* Matomäki–Radziwiłł–Shao–Tao–Teräväinen, Theorem 1.3(i)，下称 MRSTT。只用几乎全部起点上任意固定阶的定性 Gowers 估计及坏起点数的任意负对数幂界。这两项精度不同。
+* Kravitz–Kuca–Leng, Theorem 1.6，下称 KKL。保留其结论中的算术级数方向。输入函数先限为 $1$ 有界。
+* 相对化的思路来自 Tao–Ziegler, Polynomial patterns in the primes, §§3–4。下文另证所需的特殊版本，以同时处理指定中心的双因子筛权、素数参数任意子集和短段。外部结果未独立复证。
+
+基本困难是 $p$ 为素且 $M-p$ 粗这一稀疏池要付两次对数。直接上有界函数的不等式会把这些对数付进定性误差。这里先证明专门用于**主函数减一**的抵消，随后将有界测试扩展到所需的稀疏权。整个过程不以短段中任意对数幂精度的 Gowers 范数界为前提。
+
+## 2　局部坐标
+
+固定大 $w$，令
+$$
+ W=\prod_{\ell\le w}\ell,\quad \omega=\varphi(W)/W,\quad
+ S_w=\prod_{\ell&gt;w}(1-\rho_\ell/\ell)(1-1/\ell)^{-2}.
+$$
+先使 $M$ 对固定的 $w$ 充分大，再让 $w$ 趋于无穷。下文未另注明的 $o(1)$ 都按此顺序，常数可依赖 $\epsilon$。有 $S_w\gg1$。
+
+固定 $1\le a,b\le W$ 满足
+$$
+                   (b\,a(M-a)(a-6b^2)(a+6b^2),W)=1.
+$$
+在一个局部块中写
+$$
+ \begin{gathered}
+  r=Wv+b,\qquad n=W(t_0+x)+a,\qquad
+  K=\lceil 2R/W\rceil,\qquad N=100 W K^2,\qquad G=\mathbb Z/N\mathbb Z,\\
+  H=W G,\qquad P(v)=Wv^2+2bv,\qquad
+  c_0=0,\quad c_1=6,\quad c_2=-6,\qquad a_i=a+c_i b^2 .
+ \end{gathered}                                                       \tag{2}
+$$
+$x$ 取 $[N]=\{1,\ldots,N\}$ 中的代表，$v\in[K]$，$t_0$ 为整数。要求块内两加数及其有关平移都位于 $[M/8,7M/8]$，实际只用 $n$ 靠近 $M-I$ 的块。若 $N/4&lt;x\le3N/4$，则 $x+c_iP(v)$ 不绕回，
+$$
+                  n+c_i r^2=W(t_0+x+c_iP(v))+a_i.
+$$
+在整个 $G$ 定义
+$$
+  Q_i(x)=\omega\Lambda&#x27;(W(t_0+x)+a_i),\quad i=1,2,
+  \qquad \Lambda&#x27;(m)=1_{\mathbb P}(m)\log m.
+$$
+取
+$$
+ \begin{split}
+ A(x)&amp;=\frac{(\omega L)^2}{S_w}
+          1_{\{N/4&lt;x\le3N/4,\ M-n\in\mathcal P\}},\\
+ B(v)&amp;=\omega\log R\,1_{\{Wv+b\in\mathcal B\}},
+                 \qquad \mathcal B\subset [R,2R)\cap\mathbb P .
+ \end{split}
+$$
+目标是在好块上一致证明
+$$
+ \mathbb E_{x\in G,\,v\in[K]}
+     A(x)B(v) Q_1(x+c_1P(v)) Q_2(x+c_2P(v))
+       =(\mathbb E_x A)(\mathbb E_v B)+o(1).                           \tag{3}
+$$
+好块条件只关乎 $Q_i$ 的范数。$\mathcal B$ 完全任意。所有函数取实值即可。
+
+## 3　子群上的范数
+
+对 $j\ge2$ 定义
+$$
+ \|f\|_{U_H^j}^{2^j}
+     =\mathbb E_{x\in G,\,\mathbf y\in H^j}
+        \prod_{\alpha\in\{0,1\}^j}\mathcal C^{|\alpha|}
+                    f(x+\alpha\cdot\mathbf y)
+$$
+其中 $\mathcal C$ 表示复共轭。它是各个 $H$ 陪集上通常 Gowers 范数的 $2^j$ 次幂平均后开根。因而三角不等式、线性相位不变性、立方体 Cauchy–Schwarz 不等式均成立，最后一项可先逐陪集用，再对陪集用 Hölder。
+
+### 3.1　好块
+
+对每个固定 $j$ 和任意 $D&gt;0$，在相关范围的 $t_0$ 中，除 $O_{w,D}(M L^{-D})$ 个外，
+$$
+                     \|Q_i-1\|_{U_H^j}=o(1),\qquad i=1,2.             \tag{4}
+$$
+注意这里给定 $x\bmod W$ 后原整数步长为 $W^2$。
+
+为证 (4)，先固定 $w&#x27;&gt;w$，可按 $w$ 取得很大。对 $X=Wt_0+a_i$，在整区间 $(X,X+WN]$ 上用 MRSTT 第一条结论估计 $\Lambda-V_{w&#x27;}$，其中
+$V_z(m)=\prod_{\ell\le z}(1-1/\ell)^{-1}1_{(m,\prod_{\ell\le z}\ell)=1}$。
+长度 $WN\asymp M^{1/3+2\epsilon}$，有正幂余量。起点可用固定个二倍段覆盖。长度为整数，各整起点的范数值在相应半开单位段上不变，故坏起点个数有给定界。用 $\Lambda&#x27;$ 代 $\Lambda$，因各高次幂的相邻间隔，在此区间中高次素数幂数目 $\ll(1+WN/\sqrt M)\log M$，在立方体中限制一顶点即损失可忽略。
+
+在这个整数区间内指定模 $W^2$ 的一类，将相应函数限制于此类再压缩坐标。未归一化的整数 Gowers 范数在压缩前后相等，因立方体所有顶点同类迫使每个差均为 $W^2$ 的倍数。限制时指示的有限傅里叶展开绝对系数和为 1，故该步不增加未归一化范数。归一化损失 $O_j((W^2)^{(j+1)/2^j})$，可通过先定 $W$ 再选 $w&#x27;$ 使最终误差趋零。
+
+压缩后 $\omega V_{w&#x27;}-1$ 的区间范数也趋零。在 $w&lt;\ell\le w&#x27;$ 处，整数立方体任两个不同顶点给两个线性无关的仿射主部，局部任意一部分顶点的归一化乘积均值为 $1+O_j(\ell^{-2})$。固定 $w&#x27;$ 后，整数立方体区域的周期均值趋于这些局部均值之积，可按各坐标逐一分剩余类。展开各顶点的减一，常数项抵消，范数的 $2^j$ 次方 $\ll_j 1/w+o_{M\to\infty;w&#x27;}(1)$。
+
+最后将长 $N/W$ 的整数区间改为同长度循环群。对任意长 $n_0$ 区间函数，把零延拓嵌入 $\mathbb Z/(C_j n_0)\mathbb Z$，取整数 $C_j&gt;2j+2$，所有顶点落在原支撑的立方体可唯一展开到整数立方体。按比例归一化，区间范数控制这个零延拓的群范数。在大群里相加 $C_j$ 个整段平移，即从模 $n_0$ 的群拉回原函数，三角不等式仅损 $O_j(1)$。逐陪集应用给出 (4)。
+
+### 3.2　有界函数的检验
+
+以下讨论与素性无关。存在固定的 $J\ge2$，对任意固定 $\delta&gt;0$，若 $|F_i|,|b_0|\le1$ 且
+$$
+ \left|\mathbb E_{x\in G,\,v\in[K]} b_0(v)
+       \prod_{i=0}^2 F_i(x+c_iP(v))\right|\ge\delta,
+$$
+则对 $i=1,2$，
+$$
+                       \|F_i\|_{U_H^J}\gg_\delta 1 .                  \tag{5}
+$$
+这里下界和阶数独立于 $W$。
+
+先对 $v$ 及 $x\bmod W$ 用 Cauchy，展开内部陪集平均的平方，即知有 $\gg_\delta1$ 比例的 $l\in H$ 满足
+$$
+  |\mathbb E_{x,v}\prod_i\Delta_l F_i(x+c_iP(v))|\gg_\delta1,
+       \qquad \Delta_l F(x)=F(x+l)\overline{F(x)}.
+$$
+将 $\Delta_l F_0$ 限制于整段 $[N]$，其余 $\Delta_lF_i$ 周期延拓后乘 $\psi(x/N)$，$\psi$ 为取值于 $[0,1]$ 的固定光滑函数，在 $[-1,2]$ 为 1，支撑于 $[-2,3]$。这不改变上式。整体平移到 $[6N]$，用 KKL Theorem 1.6，参数长度 $K$，系数界取 $12W$，满足 $K\ll(N/(12W))^{1/2}$ 和关于 $\delta$ 的下限。输出对每个目标函数有固定阶 $m$ 的盒量下界 $\gg_\delta N$。每个方向形如
+$(c_i-c_{i&#x27;})W\cdot[-K^2,K^2]$，以多重集均匀取两点作差。盒量按基点求和且按方向差平均。
+
+把支撑及这些方向嵌入 $G&#x27;=\mathbb Z/(C_m N)\mathbb Z$，取固定整数 $C_m$ 充分大，所有有关差之和均不会造成额外绕回。对 $H&#x27;=WG&#x27;$，各差分分布的密度相对 $H&#x27;$ 均匀分布 $\ll_m1$，因为 $N/W=100K^2$。对每个 $x\bmod H&#x27;$ 先按 $H&#x27;$ 取基点平均，再对陪集和方向取 Cauchy，盒量除以 $|G&#x27;|$ 后的平方至多常数乘以
+$$
+ \mathbb E_{a\in G&#x27;/H&#x27;,\,\mathbf t\in (H&#x27;)^m}
+       \left|\mathbb E_{x\in a+H&#x27;}
+              \Delta_{t_1}\cdots\Delta_{t_m}g(x)\right|^2
+                   =\|g\|_{U_{H&#x27;}^{m+1}}^{2^{m+1}},
+$$
+其中 $g$ 为光滑截断后的目标函数。将 $\psi$ 作周期 $C_m$ 的光滑延拓，傅里叶系数绝对可和，故乘截断在这个范数上有一致界。去截断后的函数从 $G$ 拉回，范数正是 $\|\Delta_l F_i\|_{U_H^{m+1}}$。对 $l\in H$ 平均即得 (5)，取 $J=m+2$。
+
+
+## 4　筛主函数及其联合平均
+
+用小的固定 $\gamma&gt;0$，令 $Z=M^\gamma$。下文只会用有限种有界复杂度的乘积，先按 §3.2 的 $J$ 确定这些乘积中因子数的固定上限，再取 $\gamma$ 充分小，且 $\gamma&lt;\min(.205,1/6)$。取光滑实函数 $\chi$ 支撑于 $[-1,1]$，$\chi(0)=1$。定义
+$$
+  C_k=\int_0^\infty|\chi^{(k)}(t)|^2\frac{t^{k-1}}{(k-1)!}\,dt,\qquad
+  \nu_F(u)=\frac{(\omega\log Z)^k}{C_k S(F)}
+      \left(\sum_{\substack{d\mid F(u)\\ d\le Z}}
+              \mu(d)\chi\left(\frac{\log d}{\log Z}\right)\right)^2 .
+$$
+若 $F=0$，每个正整数均视为约数。有三种选项。
+
+* 以 $n(x)=W(t_0+x)+a$ 计，$F_0(x)=n(x)(M-n(x))$，$k=2,\ S(F_0)=S_w$。
+* $F_i(x)=W(t_0+x)+a_i$，$i=1,2$，$k=1,\ S(F_i)=1$。
+* $F_B(v)=Wv+b$，$k=1,\ S(F_B)=1$。
+
+各相应主函数写成 $\nu_0,\nu_i,\nu_B$，前三个 $x$ 函数按 $[N]$ 的定义周期延拓，$\nu_B$ 按整数定义。所有量在实际支撑上有
+$$
+              A\ll\nu_0,\qquad Q_i\ll\nu_i,\qquad B\ll\nu_B.           \tag{6}
+$$
+隐常数不随 $w,M$ 改变。取相应的 $1+\nu$ 可控制减一后的函数或有界函数。
+
+下面列明联合平均的范围，避免将有界复杂度与任意复杂度混用。变量含 $x\in G$，还可有独立的 $G$ 变量、$H$ 变量（写成 $W$ 乘以长 $N/W$ 的整数变量），以及长度 $\asymp K$ 的若干整段变量。考察以下两种因子：
+
+1. $\nu_i(x+T_\alpha)$，$i$ 允许为 $0,1,2$，$T_\alpha$ 是其余变量的整系数多项式，次数至多 2。按 $G$ 上的加法取值。两两 $T_\alpha-T_{\alpha&#x27;}$ 为非常数多项式。
+2. $\nu_B(U_\beta)$，$U_\beta$ 为上述短变量的线性式，线性部分两两不成比例，在这里实际都形如某个变量加若干个新变量。
+
+数目及变量数有固定上限，所有多项式的非常数项系数为 $W^{O(1)}$，$T_\alpha=O(N)$，$U_\beta=O(K)$。允许再乘一个取值 $0,1$ 的区域指示，由固定有界个次数有界的多项式不等式给定。则联合乘积的归一化平均等于区域比例加 $o(1)$。特别是若其中至少一个因子改为 $\nu-1$，其余为 $\nu$、$1+\nu$、$\nu-1$ 或 1，平均为 $o(1)$。本段的固定上限不涉及任意多项式逼近的次数。
+
+**核验。** 先分 $O(1)$ 个绕回情形，使每个 $x+T_\alpha$ 对应整数减去固定倍 $N$。各区域固定其余坐标后，每个单坐标切片为有界多个整段的并。对权中每个约数取定，设所有约数最小公倍数为 $d$。用模 $d$ 全部剩余类平均代替格点平均，在每个坐标用切片逐一将其剩余类换成独立均匀类，归一化误差 $\ll d/K$。更具体地，对每个给定的剩余类向量，逐坐标由限制该类改为乘 $1/d$，每一步在该坐标的条件计数误差 $O(1)$，其余尚受限坐标各有 $\ll$ 该坐标长度除以 $d$ 种选择。最后相加至多 $d^{\dim}$ 个向量即得。若有 $m_0$ 个主函数，各自两个约数，$d\le Z^{2m_0}$，总误差 $\ll L^{O(1)}Z^{4m_0}/K=o(1)$。
+
+对 $\ell\le w$ 所有线性因子自动为单位。对 $\ell&gt;w$，单组根率分别为 $\rho_\ell/\ell$ 或 $1/\ell$。两组同时有根的概率为 $O(1/\ell^2)$，除非某个非零的非常数系数或子式被 $\ell$ 整除。确实，两个 $x$ 组先比较各自可能的根，得到 $T_\alpha-T_{\alpha&#x27;}$ 等于某常数的方程，非零多项式零点比例 $\ll 1/\ell$，再取 $x$ 付 $1/\ell$。$x$ 组与参数组可先定参数，两个参数组由线性无关处理。所有例外素数均整除一个大小 $\le W^{O(1)}$ 的非零整数，故其倒数和 $O(\log W/(w\log w))=o(1)$。在例外处改用 $O(1/\ell)$。旧组内部的重合素数 $\ell\mid M$ 已在 $\rho_\ell$ 中单独计算，不能称其积 $\le W^{O(1)}$。
+
+为写明归一化，按线性稿 §4.2 的傅里叶计算令 $\chi(t)=\int g(y)e^{-(1+iy)t}\,dy$，$g$ 为 Schwartz 函数，每组两频率对应 $z_j=(1+iy_j)/\log Z$ 及 $z&#x27;_j$。绝对展开界为 $(\log Z)^{O(1)}$，因每素数误差的绝对和 $\ll \ell^{-1-1/\log Z}$。故可忽略 $|y_j|,|y&#x27;_j|&gt;\sqrt{\log Z}$ 的尾部。每个 $\ell&gt;w$ 的局部因子为
+$$
+ 1+\sum_j \frac{\rho_{\ell,j}}{\ell}
+       (-\ell^{-z_j}-\ell^{-z&#x27;_j}+\ell^{-z_j-z&#x27;_j})
+        +O(\ell^{-2})+O(1_{\ell\ {\rm 例外}}/\ell),
+$$
+$\rho_{\ell,j}$ 为单组根数。与
+$$
+            \prod_j\left(
+  \frac{\zeta(1+z_j+z&#x27;_j)}{\zeta(1+z_j)\zeta(1+z&#x27;_j)}
+                       \right)^{k_j}
+$$
+比较，全局比值为 $(1+o(1))\prod_j\omega^{-k_j}S(F_j)$。对不重合素数只需平方倒数和，内部重合时扣去精确零频因子后额外误差 $\ll\log\ell/(\ell\sqrt{\log Z})$，而 $\sum_{\ell\mid M}\log\ell/\ell\ll(\log L)^2$。小素数先固定 $w$ 取极限。各 zeta 比的首项为
+$(1+iy_j)(1+iy&#x27;_j)/((1+i(y_j+y&#x27;_j))\log Z)$，相对误差 $O((\log Z)^{-1/2})$。以 $k_j$ 次幂积分，用分母的 Laplace 表示得 $C_{k_j}/(\log Z)^{k_j}$。所有归一化因子相消，结论成立。
+
+## 5　消去任意测试因子后保留主函数减一
+
+为避免在稀疏量上直接使用 (5)，先证一个只需 §4 的抵消结论。以 $v$ 表示一个或多个彼此独立的长 $K$ 变量，所有额外变量称为辅助变量。以下的消元是多项式遍历定理中常用的 PET 操作，此处只需二次式。
+
+考虑含若干个
+$$
+                          f_\alpha(x+T_\alpha(v))                     \tag{7}
+$$
+的乘积，$T_\alpha$ 可含辅助变量，满足 §4 的差值条件。$v$ 的纯二次齐次部分称为该项的二次部分。每个 $f_\alpha$ 或为任意受 $1+\nu_i$ 控制的函数（待消项），或只为 $1+\nu_i$、$\nu_i$、$\nu_i-1$ 等指定函数。还可乘参数因子 $\nu_B(U_\beta)$、$\nu_B(U_\beta)-1$ 或 $1+\nu_B(U_\beta)$，其初始形式为不同的 $v_j$ 各一次。允许区间指示。满足以下二者之一时，平均 $o(1)$：
+
+* 某个或多个 $x$ 项为 $\nu_i-1$，且其二次部分与所有待消项的二次部分都不同。这里保留的减一项彼此可有相同二次部分。
+* 有参数因子 $\nu_B(v_j)-1$。此时全部 $x$ 项都可以列为待消项。
+
+所有非保留的指定 $x$ 项只需是非负主函数、它加一或常数 1。应用中若有其他带号函数，均列为待消项。
+
+**消元。** 若没有待消项，由 §4 即得。否则选待消项之一为轴，先用循环平移把 $x$ 坐标改到该项，所有 $T_\alpha$ 因而同时减去轴多项式。将现在不依赖 $v$ 的全部 $x$ 项提出，合积记 $F$，其模由相应主函数加一之积 $U$ 控制（可带固定常数）。这些项中没有需要保留的减一项。其余积带参数因子及区间指示，记 $D(v)$。在每个参数坐标内用平移平均，形如
+$$
+ \mathbb E_{v\in V} D(v)
+       =\frac{|V&#x27;|}{|V|}\mathbb E_{z\in V&#x27;}
+                    \mathbb E_{e\in[K]^{\dim v}}1_V(z+e)D(z+e),
+$$
+$V$ 为当前盒子，$V&#x27;$ 包含 $V-[K]^{\dim v}$，边长仍为 $O(K)$ 且 $\gg K$。区域限制放到 $D$ 内即可。外侧对 $x$、辅助变量和 $z$ 用带权 Cauchy。由于 $\mathbb E U=O(1)$，原平均的模平方至多固定倍的
+$$
+          \mathbb E\, U\,1_V(z+e)1_V(z+e&#x27;)D(z+e)\overline{D(z+e&#x27;)}.    \tag{8}
+$$
+这里 $e,e&#x27;$ 彼此独立并列入辅助变量，$z$ 接替 $v$。$U$ 各项以后按指定的非负项处理。某一步若它们再次不依赖参数，仍只保留一份主函数，不对它们平方。
+
+各分支内部两两差非常数保持成立。跨分支时每个带 $z$ 的多项式在其独有的 $e$ 或 $e&#x27;$ 上也非常数，故不会与另一分支或 $U$ 相同到常数。不同参数因子仍以不同 $z_j$ 或不同平移变量区分，线性部分两两不成比例。指定减一项在两支都留下。对 $x$ 项来说，二次部分只经历全体共同相减，平移 $v\mapsto z+e$ 不改变二次部分。因此保留项与待消项之间的二次部分差始终非零。所有变量范围、次数、系数、绕回幅度符合 §4。每次循环平移只增加固定种绕回情况，仍可分固定有限个半代数区域；整段 $N$ 的绕回只改多项式常数项。固定步骤只增加固定常数。
+
+**终止。** 先固定一类二次部分相同的待消项，连续在该类内选轴直至其待消项耗尽。类内两项之差关于 $v$ 至多一次。再按它们关于 $v$ 的线性系数（允许依赖辅助变量）分组。轴所在的整组都不再依赖 $v$，一次消去。该类其余组在 (8) 复制时，线性系数不随平移改变，因为减去轴后只余一次式。因此该类的组数严格减少，且不会有其它类转入。其它类虽可增殖，每次仍然有限且有仅依赖初始项数的上界。每处理完一类，二次部分类数减少。故固定步后无待消项，最后用 §4 的带号抵消，再逐步回推。这也解释了筛限 $\gamma$ 可事先取得充分小。
+
+
+## 6　把有界测试的结论转给稀疏输入
+
+固定一个目标 $i=1$ 或 2，记 $f=Q_i-1$。考虑任意
+$$
+  D(x)=\mathbb E_{v\in[K]} b_0(v)
+                \prod_{j\ne i}g_j(x+(c_j-c_i)P(v)),                   \tag{9}
+$$
+其中 $j\in\{0,1,2\}$。本节先要求 $|g_j|,|b_0|\le1$。在 (4) 的好块上要证
+$$
+                               \mathbb E_x f D=o(1).                  \tag{10}
+$$
+
+### 6.1　以子群立方体测试逼近
+
+令 $\Phi$ 遍历以下实值函数
+$$
+       \Phi(x)=\mathbb E_{\mathbf y\in H^J}
+                \prod_{0\ne\alpha\in\{0,1\}^J}
+                      b_\alpha(x+\alpha\cdot\mathbf y),
+                                  \qquad |b_\alpha|\le1 .
+$$
+它们包括常数 1，符号可反转。任意固定多个 $\Phi$ 的乘积仍在它们的凸包内。事实上，在各自独立的 $\mathbf y$ 中同时加同一个独立均匀的 $\mathbf t\in H^J$。固定原来的 $\mathbf y$，把同一顶点的所有平移函数相乘后再对 $\mathbf t$ 平均即成。
+
+取 $\delta&gt;0$ 固定。存在一个由 $\Phi$ 组成、绝对系数和 $O_\delta(1)$ 的线性组合 $D_*$，使
+$$
+                    |D_*|\le2,\qquad \|D-D_*\|_2\ll\sqrt\delta .       \tag{11}
+$$
+证明对任意 $|F|\le1$，若 $|\langle F,D\rangle|\ge\delta$，由 (5) 和移回目标坐标，有 $\|F\|_{U_H^J}\gg_\delta1$。选所有 $b_\alpha=F$，得某个 $|\langle F,\Phi\rangle|\gg_\delta1$。故对任意实函数 $F$，由齐次性有
+$$
+ |\langle F,D\rangle|
+ \le\delta\|F\|_\infty+C_\delta\sup_\Phi|\langle F,\Phi\rangle|.
+$$
+内积均用概率平均。有限维凸分离给 $D=D_0+E$，$D_0$ 是绝对系数和 $\le C_\delta$ 的线性组合，$\|E\|_1\le\delta$。在 $[-C_\delta,C_\delta]$ 用多项式误差 $\le\delta$ 一致逼近截断到 $[-1,1]$ 的函数，作用于 $D_0$。因 $|D|\le1$，结果距 $D$ 的 $L^1$ 误差至多 $2\delta$，且模至多 2。用上面的凸包性质展开即得 (11)。这一步不会将多项式次数带进 §4 的主函数数目。
+
+### 6.2　排除在主函数支撑上放大的误差
+
+对 $\nu=\nu_i$，下列三个平均均为 $o(1)$，对有界测试一致：
+$$
+ \mathbb E(\nu-1)\Phi,\qquad
+ \mathbb E(\nu-1)D\Phi,\qquad
+ \mathbb E(\nu-1)D^2.                                                \tag{12}
+$$
+第一项由立方体 Cauchy–Schwarz 及 $\|\nu-1\|_{U_H^J}=o(1)$ 得到。后者把立方体展开，用 §4，所有不同顶点的差为非常数。第二项同理只需 $\|(\nu-1)D\|_{U_H^J}=o(1)$。展开此立方体时，每个顶点的 $D$ 用独立变量 $v_\alpha$。第三项则用两个独立变量 $v_1,v_2$。
+
+为明确两项中参数权的处理，先把各个 $b_0(v_j)$ 提到外层，对全体 $v_j$ 用 Cauchy。模平方至多
+$$
+           \mathbb E_{\bf v}
+                      |\mathbb E_{x,\mathbf y}F(x,\mathbf y,{\bf v})|^2
+$$
+其中 $F$ 是去掉参数权后的积，第三项没有 $\mathbf y$。将内平方写成两份独立的 $(x,\mathbf y)$ 与 $(x+z,\mathbf y&#x27;)$，$z\in G$ 均匀。所有需要保留的 $\nu-1$ 的平移均不含 $\bf v$ 的二次部分。各待消项则含非零的 $(c_j-c_i)W v_\alpha^2$ 或相应的 $v_1^2,v_2^2$。坐标相同而来自两个副本时，平移差含 $z$。同一副本中，不同立方体顶点以 $\mathbf y$ 区分，同一顶点不同方向或独立参数以不同的二次式区分。故满足 §5 的第一种条件，得到 $o(1)$。这证明 (12)。
+
+由 (11)、(12) 和 $\Phi$ 的乘积性质，
+$$
+ \mathbb E(1+\nu)|D-D_*|^2=2\mathbb E |D-D_*|^2+o_\delta(1)
+                                   \ll\delta+o_\delta(1).
+$$
+因为 $|f|\ll1+\nu$ 且 $\mathbb E(1+\nu)=O(1)$，可在 (10) 中把 $D$ 换为 $D_*$，代价 $O(\sqrt\delta)+o_\delta(1)$。对 $D_*$ 中每个 $\Phi$，立方体 Cauchy–Schwarz 和 (4) 直接给 $\langle f,\Phi\rangle=o(1)$。先使 $w$ 趋于无穷（其间始终 $M$ 对 $w$ 足够大），再使 $\delta$ 趋零，得 (10)。
+
+## 7　允许其余坐标也稀疏
+
+保持 $f=Q_i-1$。在 (9) 的其余三个位置，分别允许函数的绝对值从 $\le1$ 改为 $\le1+\nu_j$ 或参数位置的 $\le1+\nu_B$。固定倍数可事先提出。对这些稀疏位置的个数作归纳，零个时为 §6。
+
+选一个新允许的位置 $z$，将整个平均以该坐标 $u$ 为基点写为 $\mathbb E_u g_z(u)F(u)$。$F$ 包含目标 $f$。按归纳假设，换掉新位置的 $g_z$ 为任意有界函数，平均为 $o(1)$。取 $F$ 的符号，故 $\mathbb E|F|=o(1)$。只需再证
+$$
+                \mathbb E|F|^4=O(1),\qquad
+                \mathbb E(\nu_z-1)|F|^2=o(1).                         \tag{13}
+$$
+由插值即有 $\mathbb E |F|^2=o(1)$，再由 (13) 及带权 Cauchy 得原平均为 $o(1)$。
+
+**新位置是 $x$ 坐标之一。** 设为 $j\ne i$，则
+$$
+ F(u)=\mathbb E_v b_0(v)
+                 \prod_{k\ne j}g_k(u+(c_k-c_j)P(v)),\quad g_i=f.
+$$
+四次矩用四个独立参数，所有因子由正主函数加一控制，同一参数下的不同 $x$ 因子以不同二次系数区分，四个参数的主函数也各自独立，§4 给出上界。第二式和 §6.2 的第三项相同，只是 $b_0$ 可能稀疏。此时在 $v_1,v_2$ 上用带权 Cauchy，以 $(1+\nu_B(v_1))(1+\nu_B(v_2))$ 控制参数权，均值 $O(1)$。余下平方展开后在 §5 里多出这两个非负参数因子，各出现一次。保留的 $\nu_j-1$ 仍与全部待消项的二次部分不同，故得 (13)。
+
+**新位置是参数。** 此时
+$$
+                 F(v)=\mathbb E_x\prod_{k=0}^2 g_k(x+c_kP(v)).
+$$
+第四矩中取四个独立基点，可以写成 $x,x+z_1,x+z_2,x+z_3$，各平移差均非常数，故仍由 §4 控制。第二式中有两个独立基点 $x,x+z$，参数位置为 $\nu_B(v)-1$。用 §5 第二种条件消去全部 $x$ 项即可。
+
+归纳结束。先以 $f=Q_1-1$、另一位置仍用 $Q_2$，再以 $f=Q_2-1$、另一位置改为 1，利用 (6) 得到 (3)。
+
+## 8　回到给定偶数
+
+反设存在某固定 $\xi&gt;0$，有一串 $M$ 各有 $\ge\xi R/\log R$ 枚素数 $r$ 在 (1) 中低于一个待定的固定下界常数。选定充分大的 $w$（可依赖 $\xi$），取坏参数最多的单位类 $b\bmod W$，记该类坏素数为 $\mathcal B$。则
+$$
+          |\mathcal B|\ge \xi R/(\varphi(W)\log R),\qquad
+          \sum_{v\in[K]} B(v)=\omega\log R\,|\mathcal B|\gg\xi K.
+$$
+允许的 $a\bmod W$ 是避开 $0,M,\pm6b^2$ 全部类的那些。有
+$$
+  \#\{a\ {\rm 允许}\}
+    \gg W\omega^4
+       \prod_{\ell\le w}(1-\rho_\ell/\ell)(1-1/\ell)^{-2}.             \tag{14}
+$$
+在 $2,3$ 处新根不增加，$\ell\ge5$ 至多增加两个根，局部额外归一因子至少 $1-O(\ell^{-2})$ 且均正。
+
+固定此类 $a$。对 $p\equiv M-a\bmod W$ 用 C (1)；相应的 $n$ 满足 $n\equiv a\bmod W$。旧池加数总数至少
+$$
+                      c\,\frac{M S_w}{W(\omega L)^2}                  \tag{15}
+$$
+其中 $c&gt;0$ 不依赖 $w$。用连续的块内部 $N/4&lt;x\le 3N/4$ 覆盖这些 $n$ 对应的整数 $(n-a)/W$，网格步长 $N/2$。把网格起点在模 $N/2$ 上平均，由 §3.1 存在一种选择使所有坏块的内部合计至多 $O_{w,D}(M L^{-D})$ 个整数位置。边界若舍去两块，只多损 $O(N)$。$D$ 足够大时 (15) 保留固定比例，所以好块合计 $\sum A\gg M/W$。在这些好块上使用 (3) 并按块求和，得
+$$
+ \sum_{\text{好块}}\sum_{x,v}
+       A(x)B(v)Q_1(x+6P(v))Q_2(x-6P(v))
+ \ge c&#x27;\,\frac{M}{W}\,\omega\log R\,|\mathcal B|-o(1)\frac{MK}{W}.
+$$
+取 $w$ 足够大、$M$ 再足够大可吸收误差。每个非零项使用同一对 $(p,r)$，权至多常数乘 $(\omega L)^4\omega\log R/S_w$。各块内部不重叠，故每个 $a$ 给出
+$\gg|\mathcal B| M S_w/(W(\omega L)^4)$ 对。用 (14) 求和，得 $\gg|\mathcal B|\mathfrak S(M) M/L^4$ 对，隐常数不依赖 $\xi$。预先将失败阈值固定在此常数以下，即有矛盾，得 (1)。
+
+## 9　核查重点和限制
+
+1. (4) 用两层小素数截断。直接从一个 $o_{w\to\infty}(1)$ 估计除以模 $W^2$ 的密度没有依据。
+2. (5) 的 $W$ 步长保留到子群上，不损失随 $W$ 增长的常数。各辅助变量只在计数格点时展开，全部 $O(W^{O(1)})$ 的系数费用均放在 $M$ 的门槛及例外素数和内。
+3. 归纳中的筛主函数只用到固定多个因子。多项式逼近的次数可以很大，因子数不随它增长，理由是同一子群的立方体测试乘积仍是这类测试的凸组合。
+4. 不能再添一个位移系数 $0$ 的真素数测试。它会同旧池在相同坐标上，(5) 的最高系数差及 §5 中分别保留和消去的条件都会失效。本稿也未把全部允许的 $o(1)$ 误差改成任意对数幂，因此不推出较长半径稿的逐格结论。
+
+## 10　只要求原补数为粗数时的短段推论
+
+如果在原中心只要求 $P^-(M-p)&gt;M^{\gamma_0}$，可在较小的补数尺度上运用同一证明。取 $Y=\lceil4M^{21/40}\rceil$，$p\in(M-7Y/4,M-5Y/4]$，令 $R=\lceil Y^{1/6+\epsilon}\rceil$。存在 $\gamma_0&gt;0$，对 $[R,2R)$ 中除 $o(R/\log R)$ 枚以外的每个素数 $r$，有
+$$
+  \#\{p\in(M-7Y/4,M-5Y/4]\cap\mathbb P:
+       P^-(M-p)&gt;M^{\gamma_0},\quad M-p\pm6r^2\in\mathbb P\}
+                          \gg_\epsilon Y/L^4 .
+$$
+可同时令 $M-p$ 平方自由。半径指数为 $7/40$ 加任意固定小的正余量。这个推论额外使用线性稿 §4.1 式 (21)，该式依赖 Alweiss–Luo Theorem 2.3 及其 §5 筛权构造。
+
+在给定的每个允许模 $W$ 类上，(21) 给 (15) 中把分子 $M$ 换成 $Y$ 后的下界。筛主函数中的 $Z$ 取足够小的固定幂，保证 $Z&lt;M^{\gamma_0}$ 且 $Z^{4m_0}=o(K)$。内部重合素数仍按 $M$ 而非 $Y$ 计算；$n$ 及其两侧平移、MRSTT 所用的起点和整段网格总长则改为 $Y$ 尺度。$Y$ 是 $M$ 的固定幂，对数归一化只差常数，素数权上界仍可用 $L$。否则各步及允许类计数不变。最后 $n$ 有平方因子的可选整数至多 $O(Y M^{-\gamma_0}+\sqrt Y)$，由平方因子必须大于 $M^{2\gamma_0}$ 逐个计数即可剔除。这一推论不保证 $n$ 至多有两个素因子。</p>
+<h2>Limitations</h2><p class="plain">两侧共用 p,r。未推出原中心 n 为素数或原中心 Goldbach 表示；不能将位移零点加入同样消元，也未给任意负对数幂下的分行误差。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Goldbach · sieve · specified center</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://arxiv.org/pdf/1603.07817" class="">https://arxiv.org/pdf/1603.07817 ↗</a><a href="https://arxiv.org/pdf/1707.05437" class="">https://arxiv.org/pdf/1707.05437 ↗</a><a href="https://arxiv.org/pdf/2407.08636" class="">https://arxiv.org/pdf/2407.08636 ↗</a><a href="https://arxiv.org/pdf/2411.05770" class="">https://arxiv.org/pdf/2411.05770 ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-classes-and-interval-sieve-41-200/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-classes-and-interval-sieve-41-200/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-common-addends-and-adaptive-deletion/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-chen-common-addends-and-adaptive-deletion/ ↗</a><a href="https://esythium.github.io/math/research/arithmetic-observations/goldbach-symmetric-shifts-and-factor-row-degrees/" class="">https://esythium.github.io/math/research/arithmetic-observations/goldbach-symmetric-shifts-and-factor-row-degrees/ ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>d07960c1b2502193859694b0650e8207926c1722eeea94918e1ac12996dfac13</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

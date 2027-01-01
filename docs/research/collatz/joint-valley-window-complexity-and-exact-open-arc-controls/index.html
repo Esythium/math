@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joint valley window complexity and exact integer open-arc controls · Esythium</title>
+<meta name="description" content="Current 临界完整时钟与很小余弧调和量迫使多谷两翼合看有线性多个难以按给定仿射规则复制的固定正比例窗口，允许局部修改；无需预设模板。构造互不相交的真整数开弧，局部斜率、时钟主量和低复制复杂度匹配至相对 o(1)，但没有整圈接续。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/joint-valley-window-complexity-and-exact-open-arc-controls/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Joint valley window complexity and exact integer open-arc controls</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">临界完整时钟与很小余弧调和量迫使多谷两翼合看有线性多个难以按给定仿射规则复制的固定正比例窗口，允许局部修改；无需预设模板。构造互不相交的真整数开弧，局部斜率、时钟主量和低复制复杂度匹配至相对 o(1)，但没有整圈接续。</p>
+<h2>Assumptions</h2><p class="plain">固定 r 个逐日不交的真段及相应低谷高度、KL=K^{o(1)}、给定尾项幂指数；采用联合幂外因子稿中的 CPS 与 Gelfond–Schneider 输入，具体窗口长度和比较条件如正文。</p>
+<h2>Basis and argument</h2><p class="plain">自有纸面自查研究稿，按主题保留各部分的精确前提与证明，旧私人材料仅标明所用输入，不收入其原稿。
+
+# 多谷补弧迫使各翼合看有线性多个难以复制的窗
+
+2027-01-01。接 cps2/02（同批公开稿，见 refs） 的外整数费用，采用其 CPS 及 Gelfond–Schneider 输入，核对见行列式反审（项目内核对）。**不预设任一翼由有限个模板、幂字或低代数秩的截距组成。** 下文给真圈的一项必要条件。第 6 节给与精确时钟主量相合的整数开弧，区分单谷局部限制与完整圈的联合限制。
+
+## 1　量词和结论
+
+设一只正整数本原快捷圈或互不重复的这类圈的并，奇输入共 $K\to\infty$ 枚，快捷日共 $A$ 天，$N=\lg K$，$\alpha=\lg3$，$L=A\ln2-K\ln3&gt;0$，$KL=K^{o(1)}$。选固定 $r$ 份逐日不交的真段 $V_iU_i$，接缝正整数 $m_i\le K^B$，每翼长度 $O(N)$。翼外奇输入集合为 $R$，设对固定 $\beta&gt;0$ 有
+$$
+ \sum_{x\in R}\frac1x\le K^{-1-\beta+o(1)},\qquad
+ \delta_i=\frac{\lg m_i-|U_i|-\alpha|V_i|_1}{N},\qquad
+ \Lambda=\frac{\beta}{r}-\sum_i(\delta_i)_+ .
+$$
+$|W|_1$ 为奇重。令 $W$ 是这些翼的奇偶字按任意次序串联的字，各翼内部正读，长度 $M=O(N)$。下面只在 $W$ 上比较窗口，**拼接处不要求为真步**，全部算术输入仍取原来各自的真端点。
+
+对 $1\le k\le M$，令 $P_W(k)$ 为不同长 $k$ 因子数。对任意固定 $\kappa&gt;0$，一致于 $\kappa N\le k\le M$，有
+$$
+       \boxed{\qquad
+       P_W(k)\ \ge\
+          \min\big(M-k+1,\ \Lambda N/\alpha-o(N)\big).
+       \qquad}                                                     \tag{1}
+$$
+若只数单翼内部的窗口，右端可减去 $(2r-1)(k-1)$。当 $\liminf\Lambda&gt;0$，所有充分小的固定正比例尺度上，单翼内部合看也有与该比例无关的正比例个数。更强的第 2–4 节允许用前缀截距的仿射比较代替原样复制，也容许有界处局部修改。
+
+这里有一个不依赖模板的充分条件直接给尾项下界。设 $M/N$ 有固定正下界，且沿一列趋零的正常数 $c$ 有
+$$
+                \limsup_{K\to\infty} P_W(\lfloor cN\rfloor)/N
+                             \ \longrightarrow\ 0 .
+$$
+则
+$$
+                  K\sum_{x\in R}x^{-1}
+                   \ \ge\ K^{-r\sum_i(\delta_i)_+-o(1)} .          \tag{2}
+$$
+反设有固定正余量，取子列使各 $\delta_i$ 收敛，选固定 $\beta&gt;0$ 使该列的 $\Lambda$ 离零有正余量，即与 (1) 矛盾。比如各翼在这些尺度有 $O(k)$ 种内部因子就够了，未要求总修改位数有界。这里的 $k$ 每次为固定正比例，未声称对任意给定的 $k=o(N)$ 都有 (1)。
+
+## 2　允许在前缀上作仿射比较
+
+记 $W$ 第 $t$ 位为 $p_t$，$J(t)=\sum_{j&lt;t}p_j$，定义
+$$
+  M_t=2^t3^{-J(t)},\quad
+  Y_t=\sum_{j&lt;t}M_jp_j/3,\quad
+  P_s(u)=\frac{Y_{s+u}-Y_s}{M_s}.
+$$
+从起点 $s$ 取长 $u$ 子字 $G$，则 $P_s(u)=F_G/3^{|G|_1}$，采用 $2^{|G|}y=3^{|G|_1}x+F_G$ 的约定。这些恒等式对串联字也成立。
+
+给定固定正整数 $b$ 和固定 $C$。两个长 $k$ 窗，起点 $t&lt;s$，若有同一个非零有理数 $a$，$\nu_2(a)=0$，使对每个 $0\le u\le k$ 都有
+$$
+       P_s(u)-aP_t(u)=\sum_{j=1}^{b} c_{ju}2^{e_{ju}}3^{f_{ju}},
+       \qquad |e_{ju}|,|f_{ju}|\le CN ,                           \tag{3}
+$$
+则允许把后窗指向前窗。所有 $a,c_{ju}$ 的最简分子绝对值和分母均至多 $K^{o(1)}$，小量对全表一致，允许 $c_{ju}=0$。指数取整数。各对可独立选择，不要求传递。原样复制取 $a=1$，右边全零。
+
+取所有有更早见证的后窗，记它们的并为 $D$，未覆盖日为 $E=[0,M)\setminus D$。也可只用任意子族，允许其中窗口的长度在 $[\kappa N,M]$ 内各异。结论为
+$$
+          \boxed{\qquad
+           |E|+(\alpha-1)\sum_{t\in E}p_t
+                        \ \ge\ \Lambda N-o(N).
+          \qquad}                                                  \tag{4}
+$$
+尤其 $|E|\ge\Lambda N/\alpha-o(N)$。固定 $k$ 时，不与更早窗口满足 (3) 的全部起点两两不可如此比较，其个数至少为 (1) 的右边。因而若给窗口着色，同色的每对都满足 (3)，色数也满足 (1)。对每个固定正余量 $\eta$，把 (4) 右边放宽成 $(\Lambda-\eta)N$ 后，可以用某个固定的 $K^\epsilon$ 替换 (3) 中全部 $K^{o(1)}$ 高度界。否则取 $\epsilon\downarrow0$、$K\to\infty$ 的违反列。此处为统一起见，外部前提也须固定上界和趋零误差，或沿已给定的真圈列使用。
+
+## 3　复制、短移和不重复计费
+
+采用 sv_212 §2（旧论证的所用部分，不收入原稿） 的未覆盖集合方法。先取按包含关系极小的目标窗覆盖 $D$。若有三个窗口共用某一日，左端最左和右端最右的至多两窗已覆盖第三窗，所以每日至多覆盖两次。所取窗数至多 $2M/(\kappa N)$。按所有所选目标端点、原翼边界切成有界多个原子段。每个被覆盖的原子段绑定一个选中目标窗及其见证。反设 (4) 有固定正量的违反，沿子列固定上述有限归属，使每个见证的步移 $p=s-t$ 满足 $p/N$ 收敛。
+
+以下 $\mathbb F$ 为 cps2/02 的系数域 $\mathbb Q(A,K,c_j)$，$c_j$ 取有限个所需二三幂和次幂高度的数。先按下面的计算列完全部查询，再固定这些生成元并稳定有理关系。记 $\equiv$ 表示两项之差在 $\mathbb F$ 中。只作加减和乘除 $\mathbb F$ 的非零元素。凡在目标内查询 $s\le x&lt;y\le s+k$，两次 (3) 相减就有
+$$
+    Y_y-Y_x\equiv T(Y_{y-p}-Y_{x-p}),\qquad
+                         T=aM_s/M_t,\quad \nu_2(T)=p.             \tag{5}
+$$
+只须为这次查询的两个端点将 (3) 用到的数加入生成元，无须把所有 $u$ 同时加入。
+
+* 若 $p/N$ 有正极限，把查询移到左边，遇原子边界即切开。所有此类步移的最小值至少是 $N$ 的一个固定正倍，故沿任一递归支路，右端点只须移动有界多次。每次分支数有界。这里允许源与目标重叠。
+* 若 $p=o(N)$，直接移项得
+$$
+ (1-T)(Y_y-Y_x)\equiv
+             T\big((Y_x-Y_{x-p})-(Y_y-Y_{y-p})\big).
+$$
+右端两个长度 $p$ 的短增量都在 $\mathbb F$ 内，每份只须加入一枚 $O(p+1)$ 位的短截距和相关二三幂。$1-T\ne0$ 由 $\nu_2(T)=p&gt;0$ 保证，故所求增量也在 $\mathbb F$ 内。整个大窗无须逐步迭代一个可能随样本变化的短比例。
+
+从原来各翼的增量开始计算。所有在未覆盖原子段内结束的查询，将其端点在该段内统一细分。最终得到划分 $E$ 的固定有界多个子段 $G$。选取其非零整数 $F_G$ 为外整数。各翼的 $a_i,b_i$ 全是 1 及这些外整数的 $\mathbb F$ 线性组合，因为 $Y_v-Y_u=M_u F_{[u,v)}/3^{J(v)-J(u)}$。查询树大小在所取子列上有界，故可再抽子列固定其形状、消去零项，所有表达式都是固定有理函数。无须事先统一各条违反子列的递归深度。算术端只用到每个种子一份，可合并相同种子，亦可剥去固定有限素集中的因子。
+
+长 $g$、奇重 $w$ 的子段有 $F_G\le g 2^g(3/2)^w$，因为第 $j$ 个奇日位置 $t_j$ 从 0 起算时 $t_j\le g-1-(w-j)$，此项为 $2^{t_j}3^{w-j}$。因此可用
+$$
+   \Omega\le N^{-1}\left(|E|+(\alpha-1)\sum_{t\in E}p_t\right)+o(1).
+$$
+若取非零 $F_G$ 去掉二三因子后的整数，还可将该片费用改为
+$$
+       \max_{1\le j\le w}\{t_j-t_1+\alpha(w-j)\}+O(\lg(1+w)).
+$$
+每次细分后单独算，不预设合并费用单调。由 cps2/02 (1) 得 $\beta\le r(\sum_i(\delta_i)_++\Omega)+o(1)$，即 (4)。
+
+固定 $k$ 时，有更早见证的后窗若共 $q&gt;0$ 个，则 $|D|\ge k+q-1$，故 $M-k+1-q\ge|E|$。若无任何见证，则全部 $M-k+1$ 个起点均可保留。这证明 (1) 及第 2 节的不可比版本。
+
+## 4　局部改动、稀疏证据与旧稿的关系
+
+允许两窗删去同一批相对位置的至多 $b$ 个区间，总长至多 $\xi k$，保留处逐位相同。前后奇重无须匹配。也可允许在**不同位置**删区间，只要剩余部分按原序配对，且每对中源的位置严格早于目标的位置。后一种约定避免重叠窗仅凭删去两端就把同一段指向自己。
+
+对此仍取第 3 节的原始极小覆盖，先选覆盖再删区间。目标删去长度合计至多 $2\xi M$。每份见证的对齐段数有固定上界，因为总断点数有界。对每个保留片，用 (5) 的原样复制情形，步移是该片自己的正整数。证明 (4) 时最多再向左边增加 $2\alpha\xi M$。故 (1) 中的 $\Lambda N/\alpha$ 可改为 $\Lambda N/\alpha-2\xi M$。同样的代价允许每一对保留片各自满足 (3)。若只在若干首日测试 (3)，(4) 仍适用于实际检出的后窗并，但没有把未测试的日子当作已排除的匹配。
+
+* H71b（旧论证的所用部分，不收入原稿） 已用前缀仿射比较，允许稀疏加权抽样。它处理入口位长与测试窗同阶而实际高段长度可远大于窗长的情形，所用交换恒等式和有理下降不依赖临界钟。本文只在总字长与窗长比有界时提取，短移以 (5) 的两端消去即可，不替换其长高段或稀疏抽样结论。
+* H87a（旧论证的所用部分，不收入原稿） §§2–3 的图压缩已有精确字库及短回路幂。sv_212（旧论证的所用部分，不收入原稿）、sv_213（旧论证的所用部分，不收入原稿）、H88b（旧论证的所用部分，不收入原稿） 已有未覆盖日、最小覆盖、原样复制、同位置改动和无尾损转计数。本文复用这些段落，不把精确复制的组合提取当成新结论。上述真弧的主要数值来源是弧长超过入口位长。这里用完整时钟的 $\beta/r-\sum_i(\delta_i)_+$ 取代这一差，跨不相邻的翼共用相同种子，且允许 (3)。
+* sv_282（旧论证的所用部分，不收入原稿） 的重分配和环路式可读实际外素与两向可搬的幂。它要求所选尺度上固定多项和有界指数。未选的长余弧可有 $\asymp K$ 天，直接按其全部二三指数不能在 $N=\lg K$ 尺度满足该条件。本文以 $KL=K^{o(1)}$ 和余弧调和量承接它。没有把整组人工拼起来的 $W$ 当作一条真整数长弧。
+
+## 5　可以事后选择段端，内缝自身不改变缺额
+
+令 $z_i$ 为第 $i$ 份真段 $V_iU_i$ 的首日值，$d_i=|V_iU_i|$。精确读 $V_i$ 得
+$$
+        \delta_i=\frac{\lg z_i-d_i+L(V_i)/\ln2}{N}
+                 =\frac{\lg z_i-d_i}{N}+o(1).
+$$
+所以只移动内缝，主阶缺额不变。向右多取 $g$ 日使该缺额减少 $g/N$，向左扩展一段奇重 $w$ 的字则减少 $\alpha w/N+o(1)$。尤其向左只加纯偶段不能改善它。可把整份真段都作一翼，取内缝为入口。只要各入口为多项式高度、长度 $O(N)$，任何内点也为多项式高度。可在给定整圈后事先遍历各段端点及拼接次序，选取使下式大的组合，再对它使用 (1)、(4)。
+$$
+  \frac1r\min\!\left(B_0,-\log_K\left(K\sum_{x\in R}x^{-1}\right)\right)
+              -\sum_i\left(\frac{\lg z_i-d_i}{N}\right)_+ .        \tag{6}
+$$
+这里 $B_0&gt;0$ 任意固定，余量为零时用 $B_0$。具体地，固定 $r$、高度和长度上界、$\kappa$ 与 $B_0$ 后，可将 $\Lambda$ 换成 (6)，对所有选择一致成立。否则选违反子列使被截断的指数、各缺额都收敛。指数极限非正时结论平凡，正时用该极限作 $\beta$，即与上文矛盾。这一选择不保证延长总是有利，尤其新增部分自身也可能供给大量不同窗口。
+
+例如 $r\ge2$ 固定，设每谷前段 $V_i$ 长 $(2/3+o(1))N$、后段 $U_i$ 长 $(1/2+o(1))N$，缝值 $m_i=K^{1+o(1)}$。沿各翼离开缝值向左、向右的对数高度分别为 $j/4+o(N)$、$j/3+o(N)$，误差一致。于是每段入口、出口均为 $K^{7/6+o(1)}$，且 $d_i=(7/6+o(1))N$，全部 $\delta_i=o(1)$。假设余弧上任一奇日 $t$ 满足
+$$
+     \lg x_t\ge 7N/6+c\,{\rm dist}(t,\{\text{相邻两段端点}\})-o(N)
+$$
+其中 $c&gt;0$ 固定，距离按余弧从两端取小。这里每个使用中的圈都选有真段，余弧数有界。两向几何求和给 $\beta=1/6$。也可以直接假设同一调和尾界。于是在这些谷的合字上各固定小尺度均有至少
+$$
+            \left(\frac{1}{6\alpha r}-o(1)\right)N
+$$
+个两两不能按 (3) 合并的窗。若只计每翼内部，扣去第 1 节的跨界窗上限。
+
+在这个参数点，单座谷入口的位长与弧长相等，纯局部长度超额为零。每翼合计至少有一枚离缝 $o(N)$ 日的奇输入，因斜率与长纯偶段不相容。该奇输入大小为 $K^{1+o(1)}$，故每次只选一座谷，其他谷使得余弧仍有 $K^{-1-o(1)}$ 量级，得不到任何固定正 $\beta$。因此这里的正比例强制同时利用了完整时钟与多座谷，不能靠同一参数上逐谷套用补弧公式读出。
+
+## 6　临界位置有精确整数开弧
+
+为核对上节的界，下面生成任意固定 $r\ge2$ 条各自完全真走、互不碰到的正整数弧。它们的时钟主量可以匹配至相对 $o(1)$，但不声称这些弧嵌入同一条圈或其空缺能真接续。选无界整数 $A,K$ 使 $1\ll KL\ll1$。例如取任一上侧收敛分数 $a/q$，$\Delta_0=a-q\alpha$，$t=\lceil(q\Delta_0)^{-1/2}\rceil$，$A=ta,\ K=tq$。则 $1\le K(A-K\alpha)&lt;4$。此步无需外部无理数指数。
+
+取 $d=\lfloor2N/3\rfloor,\ \ell=\lfloor N/2-\sqrt N\rfloor$。$V,U$ 分别取长度 $d,\ell$ 的机械字，第 $j$ 位为
+$$
+ \lfloor(j+1)\rho\rfloor-\lfloor j\rho\rfloor,\qquad
+       \rho_V=\frac3{4\alpha},\qquad \rho_U=\frac4{3\alpha}.
+$$
+各连续小段实际奇重与长度乘相应密度相差不到 1。任一固定长度 $k$ 的内部因子至多 $k+1$ 种，因为改变起相位只在 $\{-j\rho\}$、$0\le j\le k$ 的分点处改变字，端点按右连续取。所有谷共用这两份字，任意串联的 $P_W(k)\ll_r k$。令 $a_U=F_U/3^{|U|_1},\ b_V=F_V/2^d$。由首个、末个奇日各距相应缝有界和两方向几何求和，$a_U,b_V\asymp1$。同样估计对各前缀 $U$、各后缀 $V$ 的相应截距给一致上界。
+
+缝值 $m$ 只须满足两条同余
+$$
+     3^{|U|_1}m+F_U\equiv0\pmod{2^\ell},\qquad
+                    2^d m-F_V\equiv0\pmod{3^{|V|_1}} .
+$$
+它们给一条公差 $D=2^\ell3^{|V|_1}\asymp K2^{-\sqrt N}$ 的整数进程。取
+$$
+         m_* = b_V+\frac{a_U+b_V}{e^{L/r}-1}\asymp K.
+$$
+从 $[m_*+N^4D,m_*+2N^4D]$ 取进程上的 $r$ 个值。入口 $(2^dm-F_V)/3^{|V|_1}$ 和出口 $(3^{|U|_1}m+F_U)/2^\ell$ 均为整数。任一中间值从左读分母只含 2，从右读分母只含 3，故也是整数，逐步整性强制输入奇偶与给定字相合。由真实仿射公式，向右 $j$ 日的值为 $2^{j/3+O(1)}(m+O(1))$，向左 $j$ 日为 $2^{j/4+O(1)}(m-O(1))$。所以全为正且具有上节所需的斜率和高度。
+
+可同时避开以下两类例外。
+
+1. 以进程的整数位置作变量，一条弧从入口起第 $j$ 日的斜率为 $2^{d+\ell-j}3^{w_j}$，$w_j$ 为此前的奇重。不同日期斜率不同，故同弧内相等及与已选弧的任一相等共排除 $O_r(N^2)$ 个整数位置。
+2. 令 $h=\lceil\sqrt N\rceil$。对每个 $5\le p\le N$ 的素数、每个日期，斜率模 $p^h$ 可逆，因 $p^h&gt;N^4+2$ 而至多排除一个位置以免 $p^h$ 整除。总计 $O_r(N^2)$。入口的大三阶、出口的大二阶各至多排除一个位置，因为相应斜率也是单位。其余日期的三阶由最近已走的奇步清掉或沿纯偶前缀不变，二阶由到下一奇步的距离或末尾纯偶段长度再加出口二阶控制。机械字的纯偶段长度有界，故所有日期在任何固定有限素表内都只含 $o(N)$ 位因子。
+
+因此 $N^4+O(1)$ 个候选足够。第二项说明即便计入固定外素和首末大赋值，也没有在这条临界开弧上重新产生固定比例的局部费用。对任何内部子弧也有 $\lg x_j\ge d+\ell-j-o(N)$，直接从入口位长及每一步至多降 1 得到。
+
+最后 $g(m)=\ln((m+a_U)/(m-b_V))$ 有 $g(m_*)=L/r$，在上述范围及其与 $m_*$ 之间 $-g&#x27;(m)\asymp K^{-2}$。故这批整数弧实际满足
+$$
+       0&lt;L-\sum_{i=1}^r L(V_iU_i)\asymp
+                       K^{-1}N^4 2^{-\sqrt N}=K^{-1-o(1)} .
+$$
+在 $\delta_i=o(1)$、低窗口复杂度时，(2) 的主指数为零。上述真弧把正的补弧预算压到了相对 $o(1)$，尚未压到固定负幂。因而仅用这些局部真弧和主量渐近等式仍保有实际自由度。这里没有构造真圈、没有证明真圈必有低复杂度，也没有推出 $F_3$。
+
+## 7　有限交叉核算
+
+本机运行 check_joint_windows.py（本机有限校验方法），SHA-256 前 16 位为 EF1D0995A9EBC387。对九位字的原样复制窗，按有理数精确核了 4800 条短移端点恒等式。另以 $r=2$、$K$ 的二进位数 4101、$d=2733,\ \ell=1986$ 为一例，逐步按整数核了两端同余、全部输入奇偶和 9440 枚含出口的正整数值两两不同。时钟的寻找与实数比较采用 2850 位十进精度，得到 $KL\approx0.75407622$、$(L-\sum_i L(V_iU_i))/L\approx5.63342\cdot10^{-7}$。后两项只是数值诊断。脚本不检验所有固定素数的渐近限制，不证明所选有理近似的连分数最优性，不验证闭合或极限断言。</p>
+<h2>Limitations</h2><p class="plain">开弧的有限核算仅为所列参数，不核闭合、极限或所有固定素数的渐近断言。完整圈的联合必要条件与局部真开弧反测严格区分；未证明 F₃，无外审。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · period-finiteness · resonance</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/joint-valley-seams-and-shared-exterior-factor-costs/" class="">https://esythium.github.io/math/research/collatz/joint-valley-seams-and-shared-exterior-factor-costs/ ↗</a><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean" class="">https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T01:15:56Z">2027-01-01T01:15:56Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>74c974c388f4df5c480d6fcce31663a7663f79aeab7373d3ffb9789fe36ee098</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
