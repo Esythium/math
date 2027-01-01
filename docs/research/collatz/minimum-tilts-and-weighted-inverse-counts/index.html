@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interval compression and weighted inverse counts by tilting at block minima · Esythium</title>
+<meta name="description" content="Current 长 Y 的任意非负整数区间上，t≥10⁶log₂Y 时，(T^t x,J_t(x)) 的不同取值数为 O(Y^.9403)。另一方向，长 Y 整数区间中的正奇终点按 2^{−80E} 加权后，总量为 O(Y^.4987)。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/minimum-tilts-and-weighted-inverse-counts/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Interval compression and weighted inverse counts by tilting at block minima</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T18:52:05Z">2027-01-01T18:52:05Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">长 Y 的任意非负整数区间上，t≥10⁶log₂Y 时，(T^t x,J_t(x)) 的不同取值数为 O(Y^.9403)。另一方向，长 Y 整数区间中的正奇终点按 2^{−80E} 加权后，总量为 O(Y^.4987)。</p>
+<h2>Assumptions</h2><p class="plain">Y≥2，J_t 为前 t 步奇重。E 是所有以该点结束、长 ⌈10⁶log₂Y⌉ 的真实加速奇步历史中 Σ(a_j−2)₊ 的最小值，a_j 是二进估值。无历史则权为零。使用经典有限处子空间定理和有限能量证书。</p>
+<h2>Basis and argument</h2><p class="plain">历史阶段稿 · 2026 年 12 月 13 日。本次归档在临时目录复算了所用主证书，输出与原记录一致。这里只列方法与关键界，不附运行日志。有限检查只涉及推导中的数值部分。下文保留原节号与数学记号。快捷映射在偶数上折半，在奇数上取 (3x+1)/2。字母编号标识原稿，跨稿引用按题名或编号标示。
+
+# C　按块内最低点换权与全区间压缩
+
+2026 年 12 月 13 日。I 与 I∩II。先给一条通用换权法，再应用于没有任何限制的快捷奇偶字。本稿和逆向估值稿都只使用经典有限赋值子空间定理和显式有限检查，常数非有效，均不要求 $\mu(\log_2 3)=2$。
+
+## 1　通用换权法
+
+设一段从 $u$ 到 $v$ 的日期带有偏差 $R_j$，$\sigma$ 是其在 $u,\ldots,v$ 上的第一个最低点。若上界先按两个子段上固定总数分类，每个子段可以分别用指数权 $c$ 给出开四次根后的能量费用
+\[
+          2^{g(c)\ell-c(R_{\rm end}-R_{\rm start})},
+\]
+而相位分箱额外只需支付 $2^{(R_v-R_\sigma)/4}$，则取 $c_1-c_0\ge1/4$，前段用 $c_0$，后段用 $c_1$，费用至多为
+\[
+     2^{\max(g(c_0),g(c_1))(v-u)-c_0(R_v-R_u)}.                 \tag{1}
+\]
+因为额外的指数恰为 $(1/4+c_0-c_1)(R_v-R_\sigma)\le0$。相邻块余项望远镜相消，最低点不需要靠近块首，前、后两段均可为空。选取四个块内的最低位置和对应总数只需多项式多种分类。本法要求能量估计在换权后仍成立。下文用逐位二进整性实现，逆向估值稿用分段三进余类实现。
+
+## 2　原始二进字
+
+$\alpha=\log_2 3$。设 $I$ 是任意长 $Y\ge2$ 的连续非负整数区间，$T$ 为快捷映射，$J_j$ 计前 $j$ 步的奇输入数。设
+\[
+ g(c)=\tfrac14\log_2(1+6\cdot3^{2c}+3^{4c})-c,\qquad
+ q_0=\tfrac43\max(g(.335),g(.585))=.94025074962\ldots .
+\]
+
+**定理。** 对任何 $q&gt;q_0$，存在 $D(q)$，在所有 $t\ge D(q)\log_2 Y$ 有
+\[
+ \#\{(T^t x,J_t(x)):x\in I\}\ll_q Y^q .
+ \tag{2}
+\]
+因此全体正周期点在 $I$ 中合计至多 $O_q(Y^q)$ 个。可直接用 $q=.9403,\ D=10^6$。同一 $q$ 还控制正整数在前 $4\lceil(\log_2Y)/3\rceil$ 步中未低于自身一半的起点数。这里的两种时间要求不同。
+
+沿用本轮原始字第一次证明的源点余类和短频率矩。第 3 节至第 6 节给出全部变化。直接以最低点付费后，无需两个上界插值。
+
+## 3　保留条件和幅度
+
+先用 $Y=2^N,\ N=3n$，考察 $A=4n$ 个快捷步，$\omega_j=1$ 表奇步。记
+\[
+    R_j=\alpha J_j-j.
+\]
+先只计 $R_j\ge-\epsilon N\ (0\le j\le A)$ 的保留字，$0&lt;\epsilon&lt;.001$。切成四个长度 $n$ 的连续块。每块 $[u,v)$ 固定两端的 $J$ 以及 $\sigma,J_\sigma$。分类数为 $N^{O(1)}$。块标签
+\[
+ B=\sum_{u\le j&lt;v}\omega_j 2^{j-u}3^{J_v-J_{j+1}}
+\]
+只用本块的字。仿射展开给
+\[
+       x\equiv-\sum_{\text{四块}}2^u3^{-J_v}B\pmod{2^A}.
+\]
+非零项的二进对数为 $n-1+R_v-R_{j+1}$，故
+\[
+                 0\le B\le n 2^{n+R_v-R_\sigma}.               \tag{3}
+\]
+需要的是**本块**最低点，直接替换为全路径的粗下界会失去 (1) 的消去。
+
+## 4　分离与四次矩
+
+记 $\xi(h)=(2^u3^{-J_v}h\bmod 2^A)/2^A$。对充分大 $N$，
+\[
+      0&lt;|h|\le 2^{n-2\epsilon N}
+          \quad\Longrightarrow\quad \|\xi(h)\|&gt;100Y/2^A.        \tag{4}
+\]
+否则用 $Z=2^u z,\ |Z|\le100Y$ 表示该余类，$P=3^{J_v}z,\ P-h=2^{A-u} w$。$2^{A-u}\ge2^n&gt;|h|$ 故 $z\ne0$，而 $3^{J_v}=2^{v+R_v}\ge2^{n-\epsilon N}$，故 $|P/h|\ge 2^{\epsilon N}$。在原点以外对 $(P,h)$，无穷处和 3 处选两坐标，2 处选 $(P-h,h)$。六形式值之积至多
+\[
+ |P h|3^{-J_v}2^{u-A}\le100Y|h|2^{-A}\le100\,2^{-2\epsilon N}.
+\]
+本原化只减小或保持，上界高度 $2^{4N}$，高度因比值趋于无穷而趋于无穷。带有限赋值子空间定理迫使只有有限多条直线，矛盾。形式选择固定，阈值与区间位置无关。
+
+令 $L=\lfloor2^A/(8Y)\rfloor$。在每块内用 $F(a)=\sum_B e^{2\pi i a\xi(B)}$，所有标签按字计重。对目标余类区间平移 Fejér 核 $L^{-1}|\sum_{j&lt;L}e^{2\pi i j t}|^2$，在该弧取值至少 $L/4$。每全字至多给一个区间输入。展开、取绝对值、做四次 Hölder，固定类的起点数至多
+\[
+ 4\prod_{\rm blocks}\left(L^{-1}\sum_{|a|\le L}|F(a)|^4\right)^{1/4}.
+\]
+将 $F^2$ 按整数标签和合并。由 (3)，这些和可分为 $O(n)2^{R_v-R_\sigma+2\epsilon N}$ 个宽 $2^{n-2\epsilon N}$ 的箱。单箱内不同和的相位间距由 (4) 大于 $1/L$。展开平均平方模，以圆周两侧第 $j$ 个邻点的几何和上界 $O(1/j)$ 和 $2ab\le a^2+b^2$，得 $O(1+\ln L)$ 乘该箱系数平方和。对所有箱用一次 Cauchy 不等式。记 $E$ 为本块按字计重的 $B_1+B_2=B_3+B_4$ 四元组数，得到
+\[
+        L^{-1}\sum_{|a|\le L}|F(a)|^4
+               \ll n^2 2^{R_v-R_\sigma+2\epsilon N} E.          \tag{5}
+\]
+
+## 5　最低点换权的实现
+
+同时从最低二进位往高处读四个字。给定块的奇步总数与四个已读前缀，旧项完全确定。当前每个新增非零项除以所在位的二幂后是奇数。满足标签关系必须使四个新位的和符合由旧项决定的奇偶性。给每个 1 乘权 $z&gt;0$，四位所有允许选择的权和至多
+\[
+        \max(1+6z^2+z^4,4z+4z^3)=1+6z^2+z^4 .
+\]
+这是因为差为 $(1-z)^4$。不能补足总数的部分直接舍弃。对前段 $[u,\sigma)$ 取 $z=3^{c_0}$，后段 $[\sigma,v)$ 取 $z=3^{c_1}$，每条字的两段奇步数都已固定。按前缀归纳再除去权重即得
+\[
+ \tfrac14\log_2 E\le g(c_0)(\sigma-u)+g(c_1)(v-\sigma)
+       -c_0(R_\sigma-R_u)-c_1(R_v-R_\sigma).
+\]
+取 $c_0=.335,\ c_1=.585$，由 (1)、(5) 得四块合计的二进对数上界
+\[
+           q_0 N-c_0 R_A+2\epsilon N+O(\log N)
+           \le (q_0+2.335\epsilon)N+O(\log N).
+\]
+分类数已吸收。取 $\epsilon$ 足够小即得指数 $q&#x27;&lt;q$。例如 $\epsilon=10^{-5}$ 时 $q_0+2.335\epsilon&lt;.9403$。有理证书逐项用二分和正项级数外包。一般 $Y$ 向上扩为 $2^{3n}$，长度至多扩大 8 倍。一个正整数 $x$ 尚未低于一半时，乘积式给 $R_j\ge-1-2j/(3x\ln2)$。除去 $O(1/\epsilon)$ 个小数后，在上述时间范围均符合保留条件。
+
+## 6　从保留字到全部区间
+
+对非保留字，按第一次 $R_j&lt;-\epsilon N$ 的 $j$ 和 $J_j$ 分组。每组像 $T^j(x)$ 的乘法系数固定，仿射余项在 $[0,(3/2)^j-1]$。因此该组的像落在长
+\[
+      2^{(1-\epsilon)N}+(3/2)^{4n}+2
+\]
+以内的整数区间，向上取到三的整数倍指数 $N&#x27;$ 后 $N&#x27;\le(1-\epsilon/2)N$，因为 $\tfrac43\log_2(3/2)&lt;.781$。固定时刻标签对随时间只会合并。对 $t\ge D_0 N$ 在 $N$ 上归纳，其中 $D_0&gt;8/(3\epsilon)$，于是 $t-j\ge D_0 N&#x27;$。已知 $J_j$，可在较小区间对剩余时间使用归纳，故总数至多
+\[
+ C_1 2^{q&#x27;N}+C_2 N^2 C 2^{q(1-\epsilon/2)N}\le C 2^{qN}
+\]
+对充分大 $N$ 成立。小范围扩大 $C$，一般 $Y$ 取 $D=2D_0$ 即可。$q=.9403$ 时 $D_0=500000$ 足够。
+
+**对 B 的替换。** 单条例外斜率稿的 (3)、(6)、(7)、(8) 现在可以取 $s=.9403$。$K\le B$ 的实际时钟数，删至多一条既约斜率后为 $O(B^{.48462})$，不限制实际倍数。无需删例外且采用上轮自含 5.7 界时为 $O(B^{.69491})$，采用项目更强的 5.055 时为 $O(B^{.66275})$。若接受 $\mu(\alpha)=2$，全部不同实际时钟数为 $O(B^{.48462})$，所有原始圈计重为 $o(B^{.9403})$。末者取 $q_0&lt;q&lt;.9403$ 再选算术误差。此处未把数值本身视为 F₃ 的证据，重要的是换权法不要求中间波动小，故也能用于另一种逆读问题。
+
+# D　对任意大估值计价与低处回访
+
+2026 年 12 月 13 日。I∩II。讨论真实正奇输入 $y$。不假设极差上界，甚至不要求已成周期。无条件部分只依赖经典带有限赋值子空间定理和下述有限整数证书。隐常数非有效。与按块内最低点换权合读。
+
+## 1　定理及含义
+
+记一次加速奇步为 $x\mapsto(3x+1)/2^{a}$，$a=v_2(3x+1)\ge1$。对整数长度 $Y\ge2$ 置
+\[
+   L(Y)=\lceil10^6\log_2Y\rceil,\qquad
+   E_\ell(y)=\min\sum_{j=1}^\ell(a_j-2)_+ .
+\]
+最小值取遍所有以 $y$ 结束的 $\ell$ 步正奇整数弧，$a_1$ 为最后一步的估值，$a_j$ 按逆读顺序记。无此种历史时取 $+\infty$。若每点指定一条真实历史，下式对这条历史的费用仍成立。
+
+**定理 D。** 对任意位置的 $Y$ 个连续整数 $I$，
+\[
+             \boxed{\quad
+ \sum_{\substack{y\in I\\ y&gt;0\ \mathrm{odd}}}
+               2^{-80 E_{L(Y)}(y)}\ll Y^{.4987} .\quad}                 \tag{1}
+\]
+特别是过去这么多奇步仅用估值 1、2 的不同终点数 $\ll Y^{.4987}$。该计数对所有历史同时取并，包括来自不同周期和同一周期的不同位置。它也适用于有任意大估值的历史，只是按实际超出 2 的总量降低权重。
+
+项目旧稿的二元逆读熵为 .6177244…，旧稿按最小值保护及异常出现次数求和。本稿改用临界三进四次能量，并在每段偏差的最低点改变权重。权重之差必须足以支付相位分箱的开销，这是跨过平方根界的关键。无条件的周期推论及采用 $\mu(\alpha)=2$ 的附加意义详见第 6、7 节。
+
+## 2　一个可独立复算的三进模能量证书
+
+令 $\alpha=\log_2 3,\ p=\alpha-1$。对逆读字 $\mathbf a=(a_1,\ldots,a_n)$，$F_j=\sum_{l=1}^j a_l$，在 $\mathbb Z/3^n\mathbb Z$ 中取
+\[
+        H_n(\mathbf a)=\sum_{j=1}^n 3^{j-1}2^{-F_j}.
+\]
+同一符号在适当模数下也指不约去余类的有理和。先限 $a\in\{1,2\}$，给 1、2 分别乘正整数权 $u,v$。令 $\mathcal E_n(u,v)$ 为满足
+\[
+             H_n^{(1)}+H_n^{(2)}-H_n^{(3)}-H_n^{(4)}
+                                  \equiv0\pmod{3^n}
+\]
+的有序四字的权重总和，权重在所有日期和四份字上相乘。按模数做 Fourier 反演，这是单字加权特征和的归一化四次绝对矩。由 Hölder，把四个标签各乘任意单位并把目标零换为任意余类后，仍以 $\mathcal E_n(u,v)$ 为上界。因每个单位只是频率置换。这条上界允许在已知前缀后重新开始估计。
+
+**状态递推。** 四份字读到 $j$ 时，把各自累积估值写作 $F^{(l)}_j$，令 $M=\max_l F^{(l)}_j,\ d_l=M-F^{(l)}_j$，并置
+\[
+  h=2^M 3^{-j}\sum_{l=1}^4 \epsilon_l H_j^{(l)},\qquad
+                 (\epsilon_1,\epsilon_2,\epsilon_3,\epsilon_4)=(1,1,-1,-1).
+\]
+保留 $h$ 为整数的状态。全字通过模检验必然使所有中间 $h$ 为整数，因尚未读的项均有额外的 3 因子，二幂分母可逆。起点为零。下一步读取四个新估值 $b_l$ 时更新
+\[
+   r=\max_l(b_l-d_l),\quad d&#x27;_l=d_l+r-b_l,\quad
+          h&#x27;=(2^r h+\sum_l\epsilon_l 2^{d&#x27;_l})/3 .
+\]
+若 $h&#x27;$ 非整数则舍弃。转移权为 $u^{4-i}v^i$，$i$ 是新估值中 2 的个数。可在同号侧各自交换次序，也可交换两侧同时将 $h$ 变号。程序选一个代表，所有有序选择均计入转移。
+
+**上界截断。** 若 $\max d&#x27;_l&gt;9$ 或 $|h&#x27;|&gt;610$，转回零状态，仍保留转移费用。理由是从任一合法状态起，接下来的 $t$ 天只需检验
+\[
+                h&#x27;+\sum_l\epsilon_l2^{d&#x27;_l}H_t^{(l)}
+                                       \equiv0\bmod 3^t .
+\]
+这些系数均为单位，故真实可延拓总权至多为从零重新开始的 $\mathcal E_t$。从剩余步数零开始归纳，反复重启始终给上界。重启并非假设不同段的真实字独立。
+
+**有限认证。** 状态程序生成 153526 个可达代表。主证书用整数运算从末端全 1 向量递推 112 次，取初始零状态的分量 $U$。对二进对数用有理数外包。令 $z=v/u$。实际得到的两个上界如下。
+
+| $(u,v)$ | $(\log_2 U/112-4\log_2 u-4p\log_2 z)/\alpha$ 所在区间 |
+|---|---|
+| $(17,21)$ | $(1.49563526506,1.49563526507)$ |
+| $(17,25)$ | $(1.49476000410,1.49476000411)$ |
+
+另以不合并的单字余类分布直接卷积，对 $n=1,\ldots,8$ 比较精确零差能量，另作小截断的支配检验。短例只用于核对代码，取代无界状态的依据是上面的重启不等式。
+
+## 3　由有限二元证书允许全部正整数估值
+
+现在对任意 $a\ge1$ 取单字母权重
+\[
+          w_z(a)=z^{a-1}2^{-80(a-2)_+},
+                 \qquad z\in\{21/17,25/17\}.
+\]
+仍以 $\mathcal E_j(w_z)$ 记相应的四字加权零差。对 $b=112$，只用 1、2 时单字质量是 $(1+z)^b$，能量开四次根介于 $(1+z)^b3^{-b/4}$ 和 $U^{1/4}/17^b$ 之间，下界只用零频率。含有 $a\ge3$ 的新增字的总质量至多
+\[
+     b D(1+z+D)^{b-1},\qquad D=\sum_{a\ge3}w_z(a)
+                   =\frac{z^2 2^{-80}}{1-z2^{-80}} .
+\]
+由整数证书的有理不等式，此量小于 $2^{-20}(1+z)^b3^{-b/4}$。Fourier 空间的四范数至多增加这份质量，故
+\[
+              \mathcal E_b(w_z)\le3^{1.496b} z^{4pb}.         \tag{2}
+\]
+无穷字母上的级数均绝对收敛，可先截有限再取极限。
+
+对连续 $\ell$ 步，从左到右按 112 步分段。固定已读前缀，下一段开头的四个缩放系数分别为 $2^{-F_j^{(l)}}$，均为单位；指定的余类由前缀决定。由同样的 Hölder 上界可逐段使用 (2)，长度不足 112 的余段用总质量四次方。因此
+\[
+           \mathcal E_\ell(w_z)\le C\,3^{1.496\ell}z^{4p\ell}. \tag{3}
+\]
+更一般地，若第一段使用 $z_0=21/17$，第二段使用 $z_1=25/17$，按分段长度分别应用 (3) 再相乘即可。这一步允许更换权重，也允许在一处给定的段界以前、以后具有不同的平均估值。
+
+## 4　对一个平移区间计数
+
+先设 $Y=3^{3n}$，$N=\log_2Y=3n\alpha$，$t=4n$，$\epsilon=10^{-5}$。给定 $y$ 和一条过去至少 $t$ 步的真实弧，逐步逆读，$a_i,F_i$ 如第 2 节。令 $R_j=F_j-j\alpha$。最先处理
+\[
+             R_j\ge-\epsilon N\quad (0\le j\le t).
+ \tag{4}
+\]
+给每份字的权为 $\prod_{j=1}^t 2^{-80(a_j-2)_+}$。若每个 $y$ 取一条历史，前 $t$ 日的超额总量大于 $N/10$ 的点合计贡献 $\le Y2^{-8N}$。其余字有 $F_t\le2t+N/10$。切成四个长度 $n$ 的块，每块 $[u,v)$ 使用估值 $a_{u+1},\ldots,a_v$。固定 $F_u,F_v$ 和 $R$ 在 $[u,v]$ 达到最小的首位置 $\sigma$ 及 $F_\sigma$。所有分类合计为 $N^{O(1)}$。块标签为
+\[
+           B=\sum_{j=u+1}^v3^{j-1-u}2^{F_v-F_j}.
+\]
+此时 $B=2^{F_v-F_u}H_n$，$H_n$ 按本块计算，且
+\[
+     B\le n3^n2^{R_v-R_\sigma},\qquad
+     y\equiv\sum_{\rm blocks}3^u2^{-F_v}B\pmod{3^t}.          \tag{5}
+\]
+每全字在原区间中至多给一个 $y$。实际计价点的标签和因而能由所有合同字的加权计数上界控制。
+
+**短频率分离。** 在 $0&lt;|h|\le 3^n 2^{-2\epsilon N}$ 上，
+\[
+       \left\|\frac{3^u2^{-F_v}h\bmod 3^t}{3^t}\right\|&gt;100Y/3^t .
+\]
+若失败，取代表 $Z=3^u z,\ |Z|\le100Y$，$P=2^{F_v}z,\ P-h=3^{t-u}w$。$3^{t-u}\ge3^n&gt;|h|$ 保证 $z\ne0$，而 $2^{F_v}\ge3^n2^{-\epsilon N}$ 给 $|P/h|\ge2^{\epsilon N}$。无穷处与 2 处用两坐标，3 处用 $(P-h,h)$。六个值的积至多
+\[
+            |Ph|2^{-F_v}3^{u-t}\le100Y|h|3^{-t}
+                          \le100\cdot2^{-2\epsilon N}.
+\]
+本原化后高度至多 $2^{4N}$，比值迫使高度发散且避开任何有限条直线。带有限赋值子空间定理给矛盾。这只对已控制 $F_t$ 的分支使用。该定理没有给出本稿数值起点。
+
+以长度 $\lfloor3^t/(8Y)\rfloor$ 的 Fejér 核照C 稿第 4 节平移、分箱。各字带正权，故展开及几何和估计完全相同。箱数为 $O(n)2^{R_v-R_\sigma+2\epsilon N}$。记 $E$ 为四份块字满足整数标签和相等时的权重总和，权暂时只含超额惩罚，不含 $z$。固定类全区间加权起点数的上界为
+\[
+            N^{O(1)}\prod_{\rm blocks}
+                       2^{(R_v-R_\sigma+2\epsilon N)/4}E^{1/4}.
+\]
+
+**分段换权。** $F_v-F_u$ 在四份字中相同，故整数等式蕴含四个 $H_n$ 的模 $3^n$ 零差。用第 3 节在前后两段分别加权，由固定段总数再把权重除掉。令 $c_i=\log_2 z_i$，则
+\[
+ E^{1/4}\ll 3^{1.496n/4}
+              2^{-c_0(R_\sigma-R_u)-c_1(R_v-R_\sigma)} .
+\]
+因为 $c_1-c_0=\log_2(25/21)&gt;1/4$，按 C 稿 (1) 消去分箱的起伏费用，四块首尾相加仅留 $-c_0R_t\le c_0\epsilon N$。全部分类及截去的大超额合计给
+\[
+      O\!\left(N^{O(1)}
+          2^{[1.496/3+(2+c_0)\epsilon]N}\right)=O(2^{s&#x27;N})
+                  \quad\text{某固定 }s&#x27;&lt;.4987 .              \tag{6}
+\]
+这里 $c_0&lt;.4$。即使 $R_t$ 非常大也只会改善右侧。
+
+## 5　第一次跌破时缩小区间
+
+给每个 $y$ 选一条在要求时长内实现最小费用的历史。若不存在，贡献为零。对 (4) 失败者，以第一次 $R_j&lt;-\epsilon N$ 的 $j$ 及 $F_j$ 分类。由于 $F_j&lt;\alpha j$，共 $O(N^2)$ 类。逆向展开得到
+\[
+       x_{-j}=2^{R_j}y-\frac13\sum_{i=1}^j 2^{R_j-R_i}.
+\]
+每一项 $2^{R_j-R_i}\le1$，故同类全部 $x_{-j}$ 位于长度至多 $Y^{1-\epsilon}+j/3+2$ 的连续整数区间内，与位置无关。即使每条历史选法不同，同类中不同 $y$ 的 $x_{-j}$ 也必互异，因为从同一起点走 $j$ 奇步只有一个结果。
+
+将新区间长度向上扩到 $3^{3n&#x27;}$，对充分大 $N$ 有 $N&#x27;=3\alpha n&#x27;\le(1-\epsilon/2)N$。先对所有历史长度至少 $\lceil D_0N\rceil$ 归纳，$D_0=500000$ 给 $D_0(N-N&#x27;)&gt;4n$。放掉头 $j$ 天的惩罚只会使每个权重增大，剩余长度仍足以套用归纳。取 $s=.4987$，(6) 加上所有非保留组的归纳上界为
+\[
+        C_1 2^{s&#x27;N}+C_2N^2 C2^{s(1-\epsilon/2)N}\le C2^{sN}.
+\]
+小区间扩大常数。一般 $Y$ 向上取到最近的 $3^{3n}$，用 $2D_0$ 代替 $D_0$ 即够。这证明 (1)。长时间系数取值为便于证明，没有进行优化。
+
+## 6　低处短弧、任意周期族和总超额
+
+设某一有限族真实周期的全部奇状态为 $\mathcal X$，$V=\#(I\cap\mathcal X)$，$b$ 为这批圈中 $a_i\ge3$ 的次数，$E=\sum_i(a_i-2)_+$。在各圈中循环向前追溯 $L=L(Y)$ 日。若 $V&gt;0$，Jensen 与每个日期被重复计算恰好 $L$ 次给
+\[
+      V 2^{-80LE/V}\ \le\
+      \sum_{y\in I\cap\mathcal X}2^{-80\sum_{\text{过去 }L\text{ 日}}(a_i-2)_+}
+                   \ \ll Y^s .                                 \tag{7}
+\]
+右边常数与族无关。重复绕圈仍成立。若只看不含异常的窗口，每一个异常至多影响 $L$ 个日期，故
+\[
+   V\ll Y^s+L b,\qquad
+   V\ll_\delta Y^{s+\delta}+E\quad(\forall\delta&gt;0).             \tag{8}
+\]
+后一式由 (7) 在 $V&gt;C Y^{s+\delta}$ 时取对数得到。第一式不因某一次估值极大而多罚，此时可取两种估计较优者。
+
+全部最小值不小于 $H\ge2$ 时，按 $[2^jH,2^{j+1}H)$ 相加，$0&lt;\delta&lt;1-s$，
+\[
+     \boxed{\quad
+        \sum_C W_C\ll_\delta H^{s+\delta-1}
+                         +\min\{ b(1+\log H),E\}/H .\quad}        \tag{9}
+\]
+若 $b=0$ 可令 $\delta=0$。该估计同时控制任意多条圈，不要求它们的时钟或极差可比。对于 $b=0$ 的全部周期，取有限族再取上确界，还得弱型估计 $\sup_{t&gt;0}t^s\#\{C:b_C=0,\ \Delta_C\ge t\}&lt;\infty$（用 B 稿 (4) 的同一分层），$\sum_C\Delta_C^q&lt;\infty$ 对每个 $q&gt;s$ 成立。
+
+## 7　F₃ 方面的作用与缺口
+
+以下在明确使用 $\mu(\log_2 3)=2$ 时，调用B 第 4 节所列外部输入。对任意无限族，$W_C\gg_\epsilon K^{-1-\epsilon}$，$m=\min x_i\ll_\epsilon K^{2+\epsilon}$。
+
+1. **不限制极差，全部估值仅 1、2。** 不用 $\mu=2$ 就有 $\max x_i\gg K^{1/s}$，因 $K\ll (\max x_i)^s$。接受 $\mu=2$ 后 (9) 还迫使 $m\le K^{1/(1-s)+o(1)}$。因此
+\[
+    \frac{\max x_i}{m}\ge K^{1/s-1/(1-s)-o(1)},\qquad
+              S\ge(1/s-1/(1-s)-o(1))\log_2 K .
+\]
+第二步因为任意一段的 $\log_2 x_i+d_i$ 变化不超过整圈 $\Delta=o(1)$。这里 $1/s&gt;2.0052,\ 1/(1-s)&lt;1.99482$，差大于 $.0104$。故 **$S\le .0104\log_2K$ 且全部估值至多 2 的圈条件性有限**。这包括任意固定极差，以及该对数上界内极差趋于无穷的族。并且在可能剩余的无限族内，$x_i\le K^{2.004}$ 的奇输入数至多 $O(K^{.9993948})$。这批少数点却贡献 $1-o(1)$ 的调和量，因为更高点之和至多 $K^{-1.004}$。由 B 稿，全部此类圈的计数 $N_{12}(B)\ll_\epsilon B^{.4987+\epsilon}$，实际时钟数 $M_{12}(B)\ll B^{s/(1+s)}$。
+2. **允许例外。** 固定 $0\le v&lt;1$，若 $E\le K^v$ 或 $b\le K^v$，(8) 给 $\max x_i\ge K^{1/s-o(1)}$。这里对 $b$ 的版本，若最大值超多项式则该下界直接成立，否则 $Lb=o(K)$。由 (9) 得
+\[
+              m\le K^{\max(1/(1-s),\,1+v)+o(1)} .
+\]
+因此极差小于 $[1/s-\max(1/(1-s),1+v)-\epsilon]\log_2K$ 的子类条件性有限。只求 $S\le .005\log_2 K$ 时，即便 $E=o(K)$ 或 $b=o(K/\log K)$，直接用 $m\le K^{2+o(1)}$ 和 (8) 也会矛盾。等价地，在该对数极差带中，充分大圈必同时有 $E\gg K,\ b\gg K/\log K$。对于 $v=.99$，上述更强的 $.0104\log_2 K$ 界仍适用。
+3. **无条件部分的边界。** 本文没有证明所有估值仅 1、2 的正整数圈只有有限多个。即使有外部逼近结论，少数低点携带几乎全部调和量、高位停留很久、极差比对数下界更大的族仍待排除。任意估值的加权式 (1) 只控制低超额的历史，不能把很小的权重一律改为 1。</p>
+<h2>Limitations</h2><p class="plain">常数非有效。后文使用额外无理性指数条件的周期推论须分别采用所列输入。 历史纸面推导，未作全链形式化验收或外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · fourth moment · interval counts · inverse histories</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/harmonic-budget-one-exceptional-slope/" class="">https://esythium.github.io/math/research/collatz/harmonic-budget-one-exceptional-slope/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T18:52:05Z">2027-01-01T18:52:05Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>68c7655614f8d1c9fee74b71fc6cf1d71dde0ad4471c2367eb518eaa0f97b8bc</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

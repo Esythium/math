@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A third absolute moment obstruction at bandwidth seven thirds · Esythium</title>
+<meta name="description" content="Current 在带宽 7/3 的原生局部全字模型中，三次绝对矩的以 3 为底对数除以块长 m，极限下界严格大于 1.0029。由此限制分成三个等长块后分别使用该矩的计数方法。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/third-moment-obstruction-at-seven-thirds/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · obstruction</div>
+<h1>A third absolute moment obstruction at bandwidth seven thirds</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T18:52:05Z">2027-01-01T18:52:05Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">在带宽 7/3 的原生局部全字模型中，三次绝对矩的以 3 为底对数除以块长 m，极限下界严格大于 1.0029。由此限制分成三个等长块后分别使用该矩的计数方法。</p>
+<h2>Assumptions</h2><p class="plain">m→∞，斜率趋于 log₂3，任意起相位，按原稿的局部邻接条件取全部合法颜色列。首先使用圆周均匀概率测度，推广时须满足正文的 Fourier 条件。</p>
+<h2>Basis and argument</h2><p class="plain">历史阶段稿 · 2026 年 12 月 13 日。本次归档在临时目录复算了所用主证书，输出与原记录一致。这里只列方法与关键界，不附运行日志。有限检查只涉及推导中的数值部分。下文保留原节号与数学记号。快捷映射在偶数上折半，在奇数上取 (3x+1)/2。字母编号标识原稿，跨稿引用按题名或编号标示。
+
+# N　三次绝对矩在 $S=7/3$ 处已越过三等块所需门槛
+
+2026 年 12 月 13 日。主路线 I·β。这是证明方法的负向证据。即使固定极差取旧四等块方法已处理的 $7/3$，同样的局部字模型若切作三个等长块，逐块取三次绝对矩，已不足以超过平方根。结论不会排除用同一分块保留跨块相消、选择真圈子集或改变矩估计。此前 全三色稿 对 $S=3$ 的限制更普遍，只用对角和零频则未能达到这里的 $S=7/3$。
+
+## 1　局部字模型
+
+$\alpha=\log_2 3$，$m\to\infty,\ \theta\to\alpha$，取任意起相位 $r_0\in[0,1)$。按**正向**读
+\[
+ D_i=1+[r_i&lt;\theta-1],\quad r_{i+1}=r_i+D_i-\theta,\quad
+ F_0=0,\quad F_{i+1}=F_i+D_i .
+\]
+独立考虑所有内部合法颜色列
+\[
+ 0\le e_i\le h_i=1+[r_i\le1/3],\qquad
+                    e_{i+1}\ge e_i+1-D_i .
+\]
+约定 $e_i$ 为整数，$0\le i&lt;m$。置
+\[
+ B_i=2^{F_i}3^{m-1-i},\quad
+ P(t)=\sum_{\boldsymbol e} \mathrm e\left(t\sum_i 2^{e_i}B_i\right),
+                 \qquad \mathrm e(v)=\exp(2\pi\mathrm i v).
+\]
+从旧稿逆序的起相位还原到第一枚奇输入的相位，标签恰如此式，方向倒转也倒转邻接不等式。
+
+**定理。** 对圆周均匀概率测度，有
+\[
+     \liminf_{m\to\infty}\frac1m\log_3\int|P(t)|^3\,dt
+                          &gt; 1.0029.                                \tag{1}
+\]
+结论对任意变化的起相位一致。若 $\theta-\alpha=o(1)$，则 $B_i\le 3^{m+o(m)}$。对任意概率 $\nu$，若其 Fourier 系数非负实且
+\[
+   \sum_{|b|\le 10\sum_i B_i}\widehat\nu(b)\le3^{o(m)},              \tag{2}
+\]
+则把 $dt$ 换成 $d\nu$，(1) 仍成立。只需总量的次指数上界。该条件包含模 $3^m$ 或模 $2^{F_m}$ 的均匀网格，亦含第 5 节的短频率。允许首末固定有限多位的可延拓条件。若 $S\ge7/3$ 并放宽全部颜色，保留下述共同子族，(1) 也适用于不另加边界条件的更大和。
+
+## 2　正权对偶和零频
+
+取 $i&lt;m-1$ 上的正三角多项式
+\[
+     g_i(z)=1+2\sum_{s=1}^{10} a_{i,s}\cos(2\pi s z),
+                     \qquad G(t)=\prod_{i=0}^{m-1}g_i(B_i t/3).
+\]
+最后一项 $g_{m-1}=1$，因此 $G$ 是整数频率多项式。取权只按下表，以 $r_i$ 归属区间选择。表内为 $(s,1000a_{i,s})$，未列者为 0。区间左闭右开，仅 $1/3$ 归第一行。断点的选择不影响极限平均。
+
+| 左界 | 右界 | $(D_i,h_i)$ | 非零正频率及权 |
+|---|---|---|---|
+| 0 | $1/3$ | $2,2$ | $(4,143),(6,63),(10,101)$ |
+| $1/3$ | $2-\theta$ | $2,1$ | 空 |
+| $2-\theta$ | $\theta-1$ | $2,1$ | $(3,17)$ |
+| $\theta-1$ | $1/3+2-\theta$ | $1,1$ | $(2,63),(4,44),(5,63),(6,1)$ |
+| $1/3+2-\theta$ | $1/3+\theta-1$ | $1,1$ | $(2,96),(3,190),(5,126),(6,17),(9,8)$ |
+| $1/3+\theta-1$ | 1 | $1,1$ | $(2,148),(3,171),(5,171)$ |
+
+所有 $a_{i,s}$ 非负，正频率之和不超过 $1/2$，故 $g_i\ge0$。用 $a_i(0)=1,\ a_i(\pm s)=a_{i,s}$ 表示 Fourier 系数。取 $M$ 为 $|P|^2G$ 的常数项，$V$ 为 $G^3$ 的常数项。Hölder 给
+\[
+  \int|P|^3\,d\nu\ \ge\
+  \frac{(\int |P|^2G\,d\nu)^{3/2}}{(\int G^3\,d\nu)^{1/2}}
+   \ \ge\ 3^{-o(m)}(M^3/V)^{1/2}.                                 \tag{3}
+\]
+下界分子的所有 Fourier 系数非负，可只计零频。分母中 $G^3$ 非负使任一系数至多为常数项，频率绝对值至多 $10\sum B_i$，由 (2) 即可。均匀测度无损失。只有分子用到了颜色字，故增添字只会改善此下界。
+
+## 3　精确进位与统一的最大系数
+
+把所有频率先乘以 3，常数项不变。读到 $i$ 前，给下一对颜色 $e,f$ 记向量 $v_i(e,f,z)$。它计入所有可分别接上 $e,f$ 的长度 $i$ 前缀，暂不限制下一颜色本身的相位。每个位置的 Fourier 选择为 $s_j$，权为 $a_j(s_j)$，要求
+\[
+ \sum_{j&lt;i}2^{F_j}3^{i-1-j}
+        \left(3(2^{e_j}-2^{f_j})+s_j\right)=2^{F_i}z .               \tag{4}
+\]
+只记整数 $z$。下一读步即
+\[
+   3z+3(2^e-2^f)+s_i=2^{D_i}z&#x27;,
+\quad 0\le e,f\le h_i,\qquad
+ j\ge e+1-D_i,\ k\ge f+1-D_i ,
+\]
+由 $(e,f,z)$ 到 $(j,k,z&#x27;)$。初值 $v_0(e,f,z)=[z=0]$。不满足整除的项以后不可能恢复，因为后续新项均含 $2^{F_i}$，旧项只乘 3。分母向量 $w_i(z)$ 取 $3z+s_i=2^{D_i}z&#x27;$，权为 $a_i*a_i*a_i$，初值 $[z=0]$。
+
+定义
+\[
+             M_i=v_i(1,1,0),\qquad V_i=w_i(0).
+\]
+在所取带宽中，当前颜色若为 2，必有 $D_i=2$，故 1 可以跟在任何合法前缀之后。于是 $M_m=M,\ V_m=V$。所有时刻均有
+\[
+               0\le v_i(e,f,z)\le M_i,\qquad
+                    0\le w_i(z)\le V_i .                           \tag{5}
+\]
+事实上 $v_i$ 是两份前缀多项式的带权相关的 Fourier 系数，因子是按 (4) 的频率缩放后的前缀 $g$ 乘积，逐点非负。用带权 Cauchy，其绝对值至多为相应 $v_i(e,e,0),v_i(f,f,0)$ 的几何平均。两者均由放开前缀接续条件的 $M_i$ 控制，因求和非负。分母同理或直接用常数项。每个前缀都可同时接一对 1，取 $s_i=0$，所以 $M_{i+1}\ge M_i$，且 $V_{i+1}\le8 V_i$。后者由全部转移权之和至多 $g_i(0)^3\le8$ 或对前缀积分得出。因而每步的
+\[
+           C_i=\frac{(M_{i+1}/M_i)^3}{9(V_{i+1}/V_i)}
+\]
+至少为 $1/72$。这个粗界可在所有落入边界误差区的相位上使用。
+
+## 4　计算 22 步历史比值
+
+证书算逐步下界，不将无限进位截断。固定一步 $i\ge22$，取 $i-22$ 到 $i$ 共 23 个类型。令 $a$ 为由第 $i+1$ 层的中心坐标往前推 23 步得到的列，$b$ 为第 $i$ 层中心往前推 22 步的列。中心坐标在分子取 $(1,1,0)$，分母取 0，以星号表示。两列从一个落点往前推，每一步的先前进位若存在就是
+\[
+     z=(2^{D_i}z&#x27;-s_i)/3-(2^e-2^f)
+\]
+或分母中省去末项的形式。故列支撑有限。分别用 (5) 把起层向量除以其中心值，得 $0\le q_t\le1,\ q_*=1$。相应的实际一步增长比为 $a\cdot q/(b\cdot q)$，并有
+\[
+ \frac{a_*}{b_*}
+   -\frac{\sum_t(a_* b_t-a_t b_*)_+}{b_*^2}
+ \ \le\ \frac{a\cdot q}{b\cdot q}\ \le\
+ \frac{a_*}{b_*}
+   +\frac{\sum_t(a_t b_*-a_* b_t)_+}{b_*^2}.                       \tag{6}
+\]
+直接通分并用 $b\cdot q\ge b_*&gt;0$ 即得。分子用左端，分母用右端。计算时每个 $a_i$ 放大 1000 倍，分母的立方卷积相应放大 $1000^3$ 倍，组合成 $C_i$ 的下界时恰抵消。
+
+**算术及平均。** 在 $\alpha&#x27;=15849625007/10^{10}$ 下，把 6 个相位断点按 $j\alpha&#x27;$ 平移，$0\le j\le22$。得到 50 段，把每段中点的 23 字类型代入 (6)，组合下界在 $0.545313$ 和 $2.145916$ 之间。$\alpha&#x27;&lt;\alpha&lt;\alpha&#x27;+10^{-10}$。对于真实 $\alpha$，类型可能变化的总长度至多
+\[
+             \mathcal D=2\cdot23\cdot6\cdot24\cdot10^{-10}.
+\]
+在这些位置用 $1/72$ 代替，故对数积分损失最多 $6\mathcal D$，因 $\ln(72\cdot 5/2)&lt;6$。对数用有理数级数 $2\sum_{j&lt;16} t^{2j+1}/(2j+1)$，$t=(z-1)/(z+1)$，余项绝对值至多 $2|t|^{33}/(33(1-t^2))$。向下取整后再计上这个损失，计算给出自然对数的积分下界
+\[
+     \frac{1000447449541157417}{150000000000000000000}&gt;0.0065 .
+\]
+
+对任意 $\theta\to\alpha$，长段上的相位等分布一致于起相位。这甚至不必用 $m|\theta-\alpha|=o(1)$，因为固定非零频率 $j$ 的几何和均值模至多 $2/(m|1-\mathrm e(j\theta)|)$，对阶梯函数从上下用连续函数逼近即可。断点移动只影响任意小的固定邻域。舍掉起始 22 步和末步，以 $1/72$ 作保守值，于是
+\[
+          \liminf \frac1m\ln\left(\frac{M^3}{9^m V}\right)
+                                      \ge 0.0065 .
+\]
+由 $\ln3&lt;1.099$ 和 (3) 得 (1)。
+
+若有固定首尾条件，先保留两端兼容的短字。向内至多再付固定长度，确保可与中间任意首尾衔接。具体地，首端可在每个 $D=2$ 时下降一色，其余保持，若当前为 2 则下一步可立即降至 1。降到 0 后可随意上升。末端同样由任一允许的中段末色在固定步数内降至 0 再接指定短字。基本步 1 不相邻。连接字可以依赖首末色，为避免附加相位影响分子的配对，按中段首末色分类。中段全字的 $M$ 是有限多个分组之间的相关之和，Cauchy 说明至少一组的自相关达到 $M$ 的固定比例。在这组两侧固定同样的连接字，便可只保留该组贡献。中段统一伸缩标签时，$G$ 和 $P$ 同时作相同伸缩，总频率支撑仍在 (2) 的范围内。若原问题在全部边界条件中只选取某个稀薄词集，则要重新核对这个放宽。
+
+## 5　短频率及非等长的三块
+
+沿旧稿第 3 和 4 节选短频率测度
+\[
+      \nu=\frac1L\sum_{|j|&lt;L}(1-|j|/L)\,\delta_{j\xi},\qquad
+      \widehat\nu(b)=\left|L^{-1}\sum_{j=0}^{L-1}\mathrm e(j b\xi)\right|^2.
+\]
+若对所有 $0&lt;|b|\le 20\sum B_i$ 有 $\|b\xi\|\ge c/L$，则按圆周距离排序，用 $\widehat\nu(b)\le\min(1,1/(4L^2\|b\xi\|^2))$ 立即得 (2)。只要上述分离对 $0&lt;|b|\le3^{m-\epsilon m}$ 对任一固定小 $\epsilon&gt;0$ 最终成立，也够用。把频率区间按此宽度分箱，每箱排序总和 $O_c(1)$，箱数 $3^{\epsilon m+o(m)}$，最后令 $\epsilon\downarrow0$。
+
+例如取 $X\to\infty,\ x=\log_3 X$，$T=O(x)$ 个奇步，$T|\theta-\alpha|=o(1)$，$L=\lfloor3^T/(8X)\rfloor$。在逆读次序中块位置为 $[u,v)$，$m=v-u\asymp x$，$\xi=(3^u2^{-F_v^{\rm rev}}\bmod3^T)/3^T$，其中 $F_v^{\rm rev}=v\theta+O(1)$ 为该逆向日历的累计基本步数。当 $m\le T-x+o(x)$，上述较短差值的分离成立。若有代表 $Z=3^u z,\ |Z|\ll X$，置 $P&#x27;=2^{F_v^{\rm rev}}z$。则 $P&#x27;\equiv b\bmod3^{T-u}$。$P&#x27;$ 和 $P&#x27;-b$ 均非零，因为 $|b|\le3^{(1-\epsilon)m}$，而 $3^{T-u}$ 和 $2^{F_v^{\rm rev}}$ 都至少为常数乘 $3^m$。在无穷、2 处用 $(P&#x27;,b)$，3 处用 $(P&#x27;-b,b)$。相应乘积至多常数乘 $X3^{(1-\epsilon)m-T}$，指数趋零。高度至多 $3^{O(x)}$，$v_2(P&#x27;)-v_2(b)\to\infty$ 排除固定直线，故与有限赋值子空间定理矛盾。
+
+**结论还覆盖不等长的三块。** 使用上述分离所需的长度范围，三块长度 $m_i$ 总和为 $T-o(x)$，各 $m_i\le T-x+o(x)$，因此 $T\ge 3x/2-o(x)$。每块用三次绝对矩并作 Hölder，所得三个三次范数的乘积至少是
+\[
+                3^{1.0029\, T/3-o(x)}
+                              \ge X^{0.50145-o(1)} .
+\]
+个别块若长度 $o(x)$，只用其范数至少为 1 即可，由 $\widehat\nu\ge0$ 和非空合法字得到。共同平移 Fejér 核引入的单位相位取绝对值后也消失。未收紧的矩和若用矩形截断，数值只会更大。对 $p_i$ 不相等、超出分离长度、在取绝对值前使用相消、按全局可延拓性筛掉字等改变，以上结论没有一并覆盖。
+
+探索程序及自动寻权程序只用于找到候选，证明使用前述整数证书。</p>
+<h2>Limitations</h2><p class="plain">不能推断真实整数周期上也有这一矩下界。跨块相消、真圈子集和其他估计仍须单独研究。 历史纸面推导，未作全链形式化验收或外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · absolute moments · local words · method limitations</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T18:52:05Z">2027-01-01T18:52:05Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>75272d858defe838724cb09c3c4428e276a1230bc95f9b453bc63aaaac55d449</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

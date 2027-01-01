@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A uniform parity entropy gap across all height levels · Esythium</title>
+<meta name="description" content="Current 以 A 个日期均匀抽样，正整数值 z_i 的重数为 m_i，令 ℓ_i=log₂(A/m_i)，u_i=ℓ_i/max{ℓ_i,log₂z_i}。存在绝对 ε&gt;0，使 1≤k=o(log₂A) 时 k 位奇偶熵满足 H_k/k≥(1+ε)平均(u_i)−o(1)。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/uniform-entropy-gap-across-heights/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>A uniform parity entropy gap across all height levels</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T18:52:05Z">2027-01-01T18:52:05Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">以 A 个日期均匀抽样，正整数值 z_i 的重数为 m_i，令 ℓ_i=log₂(A/m_i)，u_i=ℓ_i/max{ℓ_i,log₂z_i}。存在绝对 ε&gt;0，使 1≤k=o(log₂A) 时 k 位奇偶熵满足 H_k/k≥(1+ε)平均(u_i)−o(1)。</p>
+<h2>Assumptions</h2><p class="plain">W1274 的两类日历。其一为互异正整数圈或不交开弧，开弧数≤A^.94，补边为置换。其二为精确正有理圈，0&lt;A−Klog₂3→0，最近整数错位≤A^{1/2+o(1)}。使用 U 的能量界、有限处子空间定理和文中所引局部引理。</p>
+<h2>Basis and argument</h2><p class="plain">历史阶段稿 · 2026 年 12 月，回返研究阶段。下文保留原节号与数学记号。快捷映射在偶数上折半，在奇数上取 (3x+1)/2。字母编号标识原稿，跨稿引用按题名或编号标示。
+
+# W1257　不限峰高时按整数的实际重数保留能量幂次节省
+
+I∩II，292。接 ag_247、ag_248。以 U 的实频率估计为输入。本篇**去掉全部峰高与极差上限**，不假设 y 由真圈换出，也不用 $\mu(\lg3)=2$。
+
+## 1　结论与局部计费
+
+$A$ 日、K 奇的精确正有理快捷圈 y，$\alpha=\lg3,\ 0&lt;\Delta=A-\alpha K\to0^+$。$z_i=\operatorname{nint}(y_i)$，$s_i$ 是原字。取
+\[
+ H=\#\{i:z_i\bmod2\ne s_i\}\le A^{1/2+o(1)},\quad
+ m(z)=\#\{i:z_i=z\},\quad W_z=\sum_{i:z_i=z}a_i,\quad
+          \delta=2^{-152},\quad \delta&#x27;=\delta/2 .
+\]
+任意复数日期权，$e(v)=\exp(2\pi\mathrm i v)$。对 $F(t)=\sum_i a_i e(tz_i)$ 有
+\[
+ \boxed{\begin{split}
+   \int_0^1|F(t)|^4dt &amp;\ll A^{1-\delta}\Big(\sum_z|W_z|^2\Big)^2 ,\\
+   \int_0^1|F(t)|^4dt &amp;\ll
+       \left(\sum_z (A/m(z))^{(1-\delta&#x27;)/2}|W_z|^2\right)^2 .
+ \end{split}}                                                    \tag{1}
+\]
+第二条右边还可以用 $A^{1-\delta&#x27;}(\sum_i m(z_i)^{(1+\delta&#x27;)/2}|a_i|^2)^2$。第一条已对任一互异代表表有效。若重数有界，任意日期权得到 U 原指数。**没有**把任意重数的日期当成互异整数。
+
+在每条未错位的连续段，按 W829 相邻内部断边的源点高度沿日期严格增加。每对距离 d、奇重 w，有
+\[
+          \lg(y_j/y_i)\ge\alpha w-d\gg d^{-4.7}.
+\]
+因此在每段内只计源点 $\lg y_i\le V$ 的断边，形成初始子列，初始高度为正（$\min y\to\infty$）。对各段共用总日数 A，以凸性计费，连同接触错位的边，总数
+\[
+            B_{\le V}\ll H+(A^{4.7} H V)^{1/5.7}.               \tag{2}
+\]
+$H=0$ 时循环严格增长不可能，所有边真，(2) 也成立。采用 $V=A^{.075}$，右边 $O(A^{.93})$。这是较直接套用全极差的差别。低点 $[1,Y]$ 的重数计数也由 ag_247 (7) 得
+\[
+  \#\{i:z_i\le Y\}\ll
+     m_*Y^{H_2(1/\alpha)}+
+     (H+(A^{4.7}H(1+\lg Y))^{1/5.7})(1+\lg Y)^2,\quad
+          m_*=\max_z m(z).                                     \tag{3}
+\]
+在每一层只做 $O(1+\lg Y)$ 步，所走的真实 y 从 $\le Y+1$ 出发，按 $2y_{i+1}\le3y_i+1$ 只达 $\lg y\ll1+\lg Y$。故只用相应的 (2) 即可。递归对 $Y/2$ 继续，允许目标集合按原日历重复访问。
+
+## 2　把日期分开，保留重复值的来源
+
+仍取 $V=A^{.075}$。看 $\lg y_i&gt;V/2$ 的极大连续段，凡触及 $\lg y_i&gt;V$ 的整段都归入高部，其余日期归入低部。每次单步对数变化绝对值至多 1，跨到高部再切回的边界有 $O(1+A/V)$ 条；完整圆周无边界也可以。高部各处 $y_i&gt;2^{V/2}$。低部各处 $y_i\le2^V$，切掉接触错位、内部断边和两部之间的边，花 $O(A^{.93})$ 个口。低部保留**全部**日期及其整数，含孤点。
+
+两个部的逐值重数写 $m_L(z),m_H(z)$，和是 $m(z)$。每个实际出现的 z 分给重数较大的一部，平手任选，并将全部复权 $W_z$ 都计到该部。于是对被分到的部重数至少 $m(z)/2$。以下用于证明的图与谱仍取各部完整日期，不删掉失去权重的值。由 ag_247 (4) 的相邻同值旋转间隔，
+\[
+         m(z)^{5.7}\ll K^{4.7}\Delta,\qquad
+                 A/m(z)\gg A^{1/5.7}.                           \tag{4}
+\]
+它只用了同一 z 的相邻日期之间的实对数修正与全部日期倒数和 $O(\Delta)$，无 V 依赖。
+
+## 3　低部的图
+
+对低部的互异值，只要一个目标整数被未剪的真边击中，就任选一条这样的入边。每个源整数只有唯一 T 像，选出的图为部分单射。没有未剪入边的值至多剪口数，故图是互异周期和 $O(A^{.93})$ 条互异整数开弧。ag_248 (3) 取总数上界 $D_*=A$，要求开弧数 $\le D_*^{.94}$，得 (1) 第一条。
+
+为用 (1) 第二条，在低部内重做 ag_247 §§4 的窄格分组。具体把各低部弧用任意假边接成圈（只用于望远），并剪去这些边。写 $L=\lg(2A)$。每个值 z 的 m 次低部出现中，若有 a 次未剪出边，$m_L(Tz)\ge a$，沿真边 $\lg m_L$ 的**下降**总量至多
+$a\lg(m/a)\le (m-a)/\ln2$，零项从略。剪口各付 L，循环总升幅等于总降幅，故按 $1/L$ 宽的平移网格切 $\lg m_L$，可令格间切口与原剪口合计
+\[
+                        B&#x27;\ll A^{.93}L^2 .
+\]
+在格最小重数 b、格中值数 $D_b$、格内出剪口 $B_b$ 下，$b\le m_L(z)\le 2^{1/L}b$。取保留至少 $4/5$ 份出边的源，两个这样的源不能指向同一目标。所得部分单射的开弧数至多 $5B_b/b$，且
+\[
+ D_b\le R_b=A/b,\quad 5 B_b/b\ll R_b^{.93} L^2,\quad
+                      R_b\gg A^{1/5.7}.
+\]
+对每格用 ag_248 (3)，点数上界取 $\lceil R_b\rceil$，得到四范数至多 $C R_b^{(1-\delta)/4}\|W^{(b)}\|_2$。下节会为高部也得到此式。
+
+## 4　高部直接看精确有理轨道
+
+高部不剪内部断边。全部高部日期（保留重数）都有有效数字 $\sigma_i=3^{\{\log_3 z_i\}}$。有
+\[
+    A^{-1}\left|\sum_{i\text{ 高}} e(v\sigma_i)\right|
+           \ll A^{-2^{-150}}
+                  \quad(A^{.003}\le |v|\le A^{1.004}).            \tag{5}
+\]
+因为 $\lg y_i&gt;V/2$，分成长 $P=\lfloor A^{.045}\rfloor$ 的相继窗，每段不足 P 的尾部合计 $O((1+A/V)P)=O(A^{.97})$。窗内 $\log_3 y$ 绕圆转角为 $-1/\alpha+O(2^{-V/2})$，从 y 更换成 z 再付 $O(2^{-V/2})$ 的逐项误差。纯转角 P 天最小间隔 $\gg P^{-4.7}$，故至多一处越缝，其余实相位总扰动按单项 $\ll A^{1.004}P2^{-V/2}$ 计算。用 U §7 及 原估计 §2 的纯旋转界即得 (5)。不按最高值付误差，也未用 z 在高部真走。若全圈高，可从任一处切开。相位的起始值可依窗任取。
+
+高部中任取一批 $m_H(z)\ge b$ 的**不同值**，取 $R_b=A/b$。只在其中一个三进箱 $[B,3B)$ 上放权 $v_z$，$\sum_z|v_z|^2=1$，其余值权为零。将每个值的权平均分到所有高部出现上，日期权二范数平方至多 $1/b$。若
+\[
+       F_B(t)=\sum_{z}v_z e(tz/B),
+\]
+则对于一个长 $A^{1.004}$ 频率区间内间隔 $\ge A^{.003}$ 的 J 个点，有
+\[
+          \sum_{j\le J}|F_B(t_j)|^2
+              \le R_b\{1+O(J A^{-2^{-150}})\}.                  \tag{6}
+\]
+这里在全部高部日期上用向量 $A^{-1/2}(e(-t_j\sigma_i))_i$。向量范数至多 1，箱内 $\sigma_i=z_i/B$，箱外不放权。Gram 界的非对角项由 (5) 给出。
+
+取阈值 $R_b^{(1-\delta)/2}$。极大分离集在此阈值以上有 $O(R_b^\delta)$ 个点，因 $R_b^\delta\le A^\delta$。以 B 为周期，在足够长实区间取均值得大值集的占比
+\[
+                          \ll R_b^\delta A^{-1.001}.
+\]
+$\|F_B\|_\infty^2\le R_b$，而周期二次积分的均值为 1，用的是**值权**的正交性。故四次均值
+\[
+              \ll R_b^{1-\delta}+R_b^{2+\delta}A^{-1.001}
+                         \ll R_b^{1-\delta}.
+\]
+转回整数 $z$ 的单位周期四次积分，按 U §4 只配对最大值与对侧同箱或相邻箱的两个位置，Cauchy 合并所有箱。常数不计箱数。这给整批高部值的四范数界 $C R_b^{(1-\delta)/4}\|W\|_2$。
+
+在上式中对整个高部取 $b=1$，与 §3 第一条合并即得 (1) 第一式。另按 $b\le m_H(z)&lt;2b$ 的二幂格取高部值，与 §3 的低部窄格在一起，只有 $O(L^2)$ 格。由 (4) 知
+$\sum_b R_b^{-(\delta-\delta&#x27;)/2}=O(1)$，对各四范数应用三角不等式及 Cauchy 即得 (1) 第二式。被赋权值的 $R_b\asymp A/m(z)$，所以没有在交界重复处损失重数。
+
+**特别情形。** $H=0$ 时若是短真圈的重复，重数权本来就需保留。若 $\max y$ 超任何多项式，高部未必非空，因为阈值取的是 $2^{A^{.075}}$，两部覆盖仍成立。推论是任一类有界重数、少错位的精确表自身就有日期权能量上界。若想以低能量分开真圈换出的表和一般精确表，仅此上界不会做到这一点。
+
+# W1271　删去若干高处远足仅收每段末点超过段内最低点的费用
+
+I∩II，294。把 多段删码 §2 的截距费用按**每一段自己的实际字**结算。该稿已有固定多个缺口的代数工具与小极差强化。这里需要保留大幅升降，特别是删去一整次走高又返回的弧，不能按逐步上升量收费。接 ag_258、ag_259。
+
+## 1　不随位置变化的分离检验
+
+令 $L\to\infty$ 是参照位数，$B&gt;1,\ \eta&gt;0,\ J$ 固定。比较若干真实快捷整数弧，等长 $n\le BL$，互异起点在该批弧中的末点也互异。源整数 $x$ 位于某个**共同**等差级数 $x_0+3^r[0,2^N)\cap(x_0+3^r\mathbb Z)$，$0\le r,N\le BL$ 为整数。通常用 $1\le x\le2^N$，即 $x_0=1,r=0$。删去至多 J 个间隔 $[p_j,q_j)$，末个至 n 及相邻两段之间留 $\lceil\sqrt L\rceil$ 日。保留日集 R。写 $z_t=T^t x$，
+\[
+             g_j=\lg z_{q_j}-\min_{p_j\le t\le q_j}\lg z_t.
+\]
+在每个类中预给 $g_j\le G_j$，若
+\[
+                       |R|\ge N+\sum_jG_j+\eta L,               \tag{1}
+\]
+则在所有充分大的 L 上，保留字及各空档的奇步数**唯一决定**源。起算点只依固定参数，非有效。
+
+证明。令 $J_t$ 为 t 日之前的累计奇步数，$B_j$ 为空档自身的整数截距，记 $d_j=q_j-p_j$。由展开，
+\[
+ B_j=\sum_{p_j\le t&lt;q_j,\;s_t=1}2^{t-p_j}3^{J_{q_j}-J_{t+1}}
+         \le d_j\,2^{d_j-1+g_j}.                              \tag{2}
+\]
+因为单项除 $2^{d_j-1}$ 是从 $t+1$ 到 $q_j$ 的齐次乘子，不超过 $z_{q_j}/z_{t+1}$。此处没有近似误差，不必就最小高度先给幂次下界。
+
+若两个源 $x,x&#x27;$ 记录相同，$x-x&#x27;=3^r b\ne0$，$|b|&lt;2^N$。写
+\[
+  P=3^{J_n+r}b,\qquad
+  Q_j=2^{p_j}3^{J_n-J_{q_j}}(B&#x27;_j-B_j),\qquad
+  P-\sum_j Q_j=2^n(z_n-z&#x27;_n)\ne0 .
+\]
+删掉 $Q_j=0$ 的坐标；全部为零时 $2^n\mid b$ 已矛盾。各非零 $Q_j$ 的二进阶属于 $[p_j,q_j)$，因为固定奇重时截距模 $2^{d_j}$ 区分原字。确实两字第一次不同的位置给二进阶，那一项的系数是奇数。对坐标 $(P,Q_1,\ldots)$，实处、3 处取原坐标，2 处将首坐标换成 $P-\sum Q_j$。三处各自形式独立，值乘积至多
+\[
+ |b|\,2^{-n}\prod_{j:Q_j\ne0}|B&#x27;_j-B_j|
+       \le O_{B,J}(L^J)2^{N-|R|+\sum G_j}
+       \le 2^{-\eta L/2}.
+\]
+高度 $\le2^{O_{B,J}(L)}$，约去最大公因子不增三处乘积。在每一种固定维数用有限赋值子空间定理，只能有有限多个固定真有理子空间。在一个固定非零整系数线性关系里，将 P 换成上述差及各 $Q_j$ 之和。非零系数中最小二进阶的一项唯一，因二进阶的各区间相隔至少 $\sqrt L$，固定系数只改变常数，末差的二进阶又至少 n。矛盾。若使用该定理的严格高度门槛，可先注意高度有界时非零二进高阶末差本身已不可能。证毕。
+
+## 2　同一有限图的所有起日
+
+采用 W1257–W1259 及 ag_255、ag_259 的日历。第一种是 A 个互异正整数的部分单射真图，开弧数至多 $A^{.94}$，补接成置换。第二种是精确正有理快捷母圈，$0&lt;\Delta\to0$，全部快捷日普通最近整数奇偶错位数 $H\le A^{1/2+o(1)}$，可读母字或最近整数的奇偶。$L=\lg A,\ m_i$ 为整数 $z_i$ 的全表重数，$\ell_i=\lg(A/m_i)$。第一种 $m_i=1$。两种都有 $\ell_i\ge dL,\ d=.1$（充分大时）。第二种用 W1257 的实际重数与低部真图。除 $O_B(A^{1-\sigma_0})$ 个日期外，对出现 $\lg z_i\le BL$ 的任一长度 $\le BL$ 窗及其所有内部窗，均可沿部分单射真图读，窗内 $\ell$ 振幅 $\le1/\lg(2A)$，$z_t&gt;2^{dL}$。详细剪口见 ag_259 §2–3。可在固定 B 时把窗口前后各多扩大 B 倍 L 日，始终只损多项式于 L 的因子。
+
+取任意预给 $A^{o(1)}$ 套 k 字次概率 Q，$\max k=o(L)$，允许从全表产生。令
+\[
+            c_i=-\lg Q(w_{i,k})/k
+\]
+为从 i 起读 k 字的日均费用。对固定 $B,J,\eta$，再删 $O_{B,J,\eta}(A^{1-\sigma})$ 个日期后，以下检验对所有可用的起日、字典和空档同时成立：
+\[
+ |R|-\sum_j g_j \ge \lg z_i+\eta L
+   \quad\Longrightarrow\quad
+        \sum_{t\in R}c_{i+t}\ge\ell_i-\eta L-2(J+1)k .           \tag{3}
+\]
+这里起点高度对数与窗长 $\le BL$。取 $r=0,N=\lceil\lg z_i\rceil,G_j=\lceil g_j\rceil$，若需可把 §1 的 B 放大。舍入后保留 $\eta L/2$ 余量。按各保留连续块在长度内完整容纳的 k 字给费用桶，上界取 $\lceil\sum c+2k\rceil$。每桶字数至多相应二次幂。证明为按 k 种对齐各取不交整块并报剩余头尾，积权之和至多 1；取几何平均后求和仍至多 1，内含块各计一次，头尾最多花 $2k$。因此 (3) 的失败者只用 $2^{\lceil\ell_i\rceil-\eta L+O_J(1)}$ 种保留记录乘多项式于 L 的项数。每组起点按 §1 唯一，再按 $2A2^{-\lceil\ell_i\rceil}$ 计重数上限。实际末点在同一真图上互异，故此处不能将不同弧任意改成可能合流的入口库。求并仍有幂次余量。
+
+## 3　传到实时间
+
+在任意固定长 $T_0 L$ 的真窗，取 $t=\mathrm{日期}/L$，以 $\lg z_i/L$ 为高度 h，累计成本除以首日的 $\ell$。给定 $0\le c_i\le C$，两条折线在固定有界高度范围有一致 Lipschitz 界。沿各固定 J 和 $\eta&gt;0$ 检验通过的对角列，任何局部一致极限 $h,C_0$ 都满足，对任意有限空档，
+\[
+        |R|-\sum_{(p,q)}\big(h(q)-\min_{[p,q]}h\big)&gt;h(a)
+         \quad\Longrightarrow\quad \int_R C_0&#x27;(t)\,dt\ge1 .    \tag{4}
+\]
+先合并相邻空档，末端空档直接截去，余下各保护距离为固定正量。取整回 (3) 即可，实端点均用同一列。在后文只需要上方同高远足可免费跳过，另需一般空档的费用以控制无穷小步。若把 $g_j$ 直接换成逐时正变差，(4) 的前提会变强，ag_258 §5 的反例说明这样减弱检验会丢失系数 1。
+
+# W1272　按倒数位长抽时的精确余量与整份未来费用
+
+I∩II，294。承 W1271 §3 及 ag_258。以下仅为连续实分析。以初始高度缩放后，允许高度下界、上界、成本上界分别变化。为此给出不要求这些界统一的三条估计。
+
+## 1　设定和两个时钟
+
+固定 $[0,T]$ 上的正函数 h，Lipschitz 常数至多 1。非负费用 c 在该区间有界可测，满足 W1271 (4)。即在任一 $[t,b]$ 上删去有限多个不交空档 $(p,q)$ 后余集为 R，若
+\[
+      D(R)=|R|-\sum g(p,q)&gt;h(t),\qquad
+                   g(p,q)=h(q)-\min_{[p,q]} h ,
+\]
+则 $\int_R c\ge1$。允许首尾空档，长度和积分均不看端点。相接空档可并，因为 $g(p,r)\le g(p,q)+g(q,r)$。取
+\[
+ F(t,y)=\min\left(1,\inf_{\ b\le T,\ R\subset[t,b],\ D(R)\ge y}
+                          \int_R c\right),\qquad y\ge0.
+\]
+空下确界给 1。只取前述有限空档方案。$F(t,0)=0$，关于 y 单调，$y&gt;h(t)$ 时为 1。令
+\[
+ \begin{split}
+ J(t)&amp;=\int_0^\infty(1-F(t,y))\,dy,\qquad 0\le J(t)\le h(t),\\
+ s(t)&amp;=\int_0^t \frac{dr}{h(r)},\qquad S=s(T),\\
+ f_s(v)&amp;=F(t,v h(t)),\quad 0&lt;v&lt;1,\qquad
+ q(s)=J(t)/h(t)=1-\int_0^1 f_s(v)\,dv .
+ \end{split}
+\]
+剖面 $f_s$ 取为 $L^1(0,1)$ 等价类。以下 t、s 一一对应。斜率 $a(s)=d(\ln h(t))/ds=h&#x27;(t)$，$b(s)=h(t)c(t)$。
+
+## 2　时间和长度的联合控制
+
+对 $0&lt;d\le T-t$，
+\[
+ \begin{split}
+ F(t+d,(y-d)_+)&amp;\le F(t,y)
+     \le \int_t^{t+d} c+F(t+d,(y-d)_+),\\
+ F(t,y)&amp;\le F(t+d,y+g(t,t+d)).
+ \end{split}                                                    \tag{1}
+\]
+左边是截去首 d 日，若截入空档，剩下的空档终点不变、最低点只升。右边依次为先留 d 日、先开一个空档。全都允许截顶。特别
+\[
+       -d\le J(t+d)-J(t)\le g(t,t+d)\le d .                    \tag{2}
+\]
+前向和后向分别用 $F(t,y)\le F(t+d,y+d)$ 与 $F(t+d,y)\le F(t,y+d)$，积分得 $\int_0^\infty|F(t+d,y)-F(t,y)|dy\le2d$。再调节积分变量的伸缩，对单调且值在 $[0,1]$ 的函数，其相应 $L^1$ 差由水平集长度变化上界。故 $s\mapsto f_s$ 关于 $L^1$ 距离为绝对常数 Lipschitz。具体地，先付 $2d/h(t)$，再付 $d/h(t)$；细分后求和可取常数 3。这也给所需的可测性；若直接使用单调函数的点值，可在积分中用其右连续版。
+
+定义
+\[
+                D_0(t)=h(t)c(t)-1-J&#x27;(t).
+\]
+以下恒有 $D_0\ge0$ 几乎处处，且
+\[
+ \boxed{\quad b(s)=1+q&#x27;(s)+a(s)q(s)+D_0(t),\qquad
+              0\le b(s)-D_0(t)=1+J&#x27;(t)\le2 .\quad}             \tag{3}
+\]
+证明非负性时令 $M=h(t+d)+d\ge h(t)$，将 (1) 第一行的上界余量
+\[
+     V_d(t,y)=\int_t^{t+d}c+F(t+d,(y-d)_+)-F(t,y)
+\]
+在 $0\le y\le M$ 上积分，得到
+\[
+ \begin{split}
+ 0\le\int_0^M V_d(t,y)\,dy
+    &amp;=M\int_t^{t+d}c-d-J(t+d)+J(t)\\
+    &amp;=\int_t^{t+d}D_0(r)\,dr+\int_t^{t+d}(M-h(r))c(r)\,dr .
+ \end{split}                                                    \tag{4}
+\]
+且 $0\le M-h(r)\le 2d$。除 d 取极限即可。上界 2 来自 (2)，不依赖原费用上界。
+
+**整份剖面的余量。** 对 $0&lt;Y\le h(t)$ 且 $t+Y\le T$，有
+\[
+ 0\le\int_0^Y\left(\int_t^{t+y}c(r)\,dr-F(t,y)\right)dy
+                         \le\int_t^{t+Y}D_0(r)\,dr .           \tag{5}
+\]
+事实上按网格宽 $d=Y/n$ 连用 (1)，每一步只用于 $y&gt;jd$ 的部分，最后一步的整格成本上界覆盖实际尾段。第 j 步的剩余 y 长度至多 $Y-jd\le h(t+jd)$，故可用 (4) 的全积分上界。逐步余量望远后右边多付至多 $2d\int_t^{t+Y}c$。令 n 趋无穷即证。左边非负由直接保留整段。该式避免在二维区域上取 F 的弱导数。
+
+## 3　所有等高远足的合计
+
+设 $w(s)=\ln h(t)$，$V=\max w-\min w$。对任一水平 x，将 $\{w&gt;x\}$ 的不触两端连通分支写成 $(u,v)$，其两端等高且上方远足免费。由 (1)
+\[
+                  f_u\le f_v,\qquad
+                  \|f_u-f_v\|_1=q(u)-q(v).
+\]
+定义 $\mathcal E$ 为将这些差对每层求和再按 $dx$ 积分的值。对任意有界 Lipschitz 实值函数 $\Phi$（自变量为剖面，距离为 $L^1$），
+\[
+ \begin{split}
+ \int_0^S a(s) q(s)\,ds &amp;\ge \mathcal E-V,\\
+ \left|\int_0^S a(s)\Phi(f_s)\,ds\right|
+        &amp;\le\operatorname{Lip}(\Phi)\,\mathcal E
+                            +2\|\Phi\|_\infty V .               \tag{6}
+ \end{split}
+\]
+这是将 $w-\min w$ 按超水平集分解后分部积分。对内部分支，第一式精确给 $q(u)-q(v)$；第二式的端点差绝对值按第一式的差计。每层接触左右边界的分支至多两个，第一式只会有一枚负项，绝对值至多 1。无限多个内部分支可按可加积分处理，沿时间的各被积函数 Lipschitz。也可以从每个分支中枚举第一个有理数定出端点。
+
+由 (3)–(6)，
+\[
+           \int_0^T c\,dt
+              \ge S+\mathcal E+\int_0^S D_0(t(s))\,ds-1-V .     \tag{7}
+\]
+此为 ag_258 的系数 1 结论并保留两份非负量。以后若 $S\to\infty,\ V=o(S),\ \int c\le(1+o(1))S$，则两份余量都为 $o(S)$，而且**斜率在给定整份归一剖面后均值趋零**，含义为每个固定 $\Phi$ 的 (6) 左边除 S 趋零。并不要求每次上升后在一个短窗内便出现对应的回落。
+
+# W1273　全层平均接近一时在起点自身位长内强制恒高匀费
+
+I∩II，294。沿用 W1272 的连续条件及记号。这里给出一个与高度范围无关的刚性结论。它要处理的困难是普通日期中有限高度部分的比例可在每轮定性估计后另趋零。即使起日向越来越高处移去，按倒数位长抽时仍能固定同一局部精度。
+
+## 1　陈述
+
+给一列有限区间、正的 1-Lipschitz 高度 h 及各自有界的非负费用 c，满足 W1271 (4)。不要求各区间上费用有公共上界，也不要求高度有公共下界或上界。假设
+\[
+ S=\int_0^Tdt/h(t)\to\infty,\qquad
+ V=\ln(\max h/\min h)=o(S),\qquad
+                        \int_0^T c(t)\,dt\le(1+o(1))S .       \tag{1}
+\]
+按 $dt/(S h(t))$ 抽一点 $t_0$，令 $h_0=h(t_0)$。对每个固定 $R&gt;0$，依概率有
+\[
+ \begin{split}
+ &amp;[t_0-R h_0,t_0+R h_0]\subset[0,T]\quad\text{以趋一概率成立},\\
+ &amp;\sup_{|x|\le R}\left(
+     |h(t_0+xh_0)/h_0-1|
+    +\left|\int_{t_0}^{t_0+xh_0}c(r)\,dr-x\right|
+                                  \right)\longrightarrow 0 .   \tag{2}
+ \end{split}
+\]
+在第二式的定义区间不足时将误差记为无穷。此处衡量的是累计费用，未主张瞬时密度逐点接近定值。
+
+## 2　用 s 作抽样时钟
+
+在 $s\in[0,S]$ 上定义
+\[
+   a(s)=h&#x27;(t),\quad b(s)=h(t)c(t),\quad
+     d(s)=D_0(t),\qquad \bar b(s)=b(s)-d(s)=1+J&#x27;(t)\in[0,2].
+\]
+由 W1272 (7)，$\int_0^S d=o(S)$，$\int_0^S\bar b=S+o(S)$。取均匀 $s_0\in[0,S]$，在它附近看三条路径
+\[
+ A_0(v)=\int_{s_0}^{s_0+v}a,\qquad
+ B_0(v)=\int_{s_0}^{s_0+v}\bar b,\qquad
+                           f_{s_0+v}\ \in L^1(0,1).
+\]
+边缘不足处先常值延拓。三者 Lipschitz 常数分别至多 1、2、3。剖面取值于 $[0,1]$ 单调函数的 $L^1$ 紧集（按等长分区取阶梯近似，误差至多网格宽）。因此任一子列可再取按局部一致拓扑弱收敛的子列，记极限为 $(A,B,f)$，对 A、B 用增量平移，对 f 用普通平移。均匀初时意味着极限律平稳。每个固定 v 窗内 d 的积分依概率趋零，由非负性及 Fubini。故成本原函数换回 b 也有同一极限。
+
+记 $a_*=A&#x27;,\ b_*=B&#x27;$，平稳性使时刻 0 几乎必然是两者的 Lebesgue 点和原函数可微点。由平稳及有界性，
+\[
+ \mathbb E b_*(0)=1,\qquad
+             \mathbb E\{a_*(0)\mid f_0\}=0 .                  \tag{3}
+\]
+第一式按单位时间积分即可。为证明第二式，对任一有界 Lipschitz 函数 $\Phi$ 用 W1272 (6) 除 S。随机中心处改成平均 $\int_0^1\Phi(f_{s_0+v})\,dA_0(v)$ 只付 $O(\|\Phi\|_\infty/S)$。此泛函对所用拓扑连续，因为 A 的变差一致有界、被积函数一致收敛，可先用阶梯和再逼近。故极限期望为零。平稳性恢复零时刻的期望；有界 Lipschitz 函数决定紧度量空间上的有限符号测度，得到 (3)。这一步用到了原表中可能相离很远的两端，未假设局部极限中仍看得到每一次远足的另一头。
+
+## 3　还原实际长度与普通费用
+
+对极限路径令
+\[
+  x(v)=\int_0^v e^{A(w)}\,dw,\qquad H(x(v))=e^{A(v)},\quad
+                              C(x(v))=B(v).
+\]
+定义域为 $x(\mathbb R)$，允许一端为有限端点。这里 H 只是连续高度。它是 1-Lipschitz，$H(0)=1$，$0\le C&#x27;(x)\le2/H(x)$ 几乎处处。记 $F_x(y)=f_v(y/H(x))$，$0&lt;y&lt;H(x)$。有
+\[
+              F_x(y)=C(x+y)-C(x)\quad(0&lt;y&lt;H(x)),              \tag{4}
+\]
+按单调函数的连续代表理解。并对 $z&gt;x$、$0&lt;y&lt;H(x)$、$y+g(x,z)&lt;H(z)$ 有
+\[
+ F_x(y)\le F_z(y+g(x,z)),\qquad
+                     g(x,z)=H(z)-\min_{[x,z]}H.                \tag{5}
+\]
+
+以下说明在局部极限中何以仍可使用这些等式。有限样本相同换元给 $x(v)=(t(s_0+v)-t_0)/h_0$，H 正是高度除 $h_0$，C 用 b 时正是以 $t_0$ 为原点的费用原函数。在极限上，对每个 v 和每个 $0&lt;\theta&lt;1$，因 $|A&#x27;|\le1$，$x(v+r)-x(v)\ge H(x(v))(1-e^{-r})$，故读至 $x(v)+\theta H(x(v))$ 只需增加有界的 s 时间。一切局部收敛都可在此范围内使用。W1272 (5) 除以该处物理高度，右边成为
+\[
+         \int_{v}^{v+r&#x27;} d(s_0+w)e^{A_0(w)-A_0(v)}\,dw=o_P(1)
+\]
+（$0\le r&#x27;\le-\ln(1-\theta)$）。因此对每个有理 v、$\theta$，在极限中 $f_v(u)$ 与 $C(x(v)+uH(x(v)))-C(x(v))$ 在 $0&lt;u&lt;\theta$ 的 $L^1$ 差为零。由连续性扩到全部 v 和所有 $\theta&lt;1$，证明 (4)。同理先对有理 v、w 的两端在有严格余量的 y 区间上积分传递 W1272 (1) 的前跳条件。变量伸缩、平移的 $L^1$ 连续性来自剖面单调有界，局部 H 有正下界。再用 (4) 的连续性即得 (5)。以上可等价地在局部一致拓扑上对可数测试依次取闭条件极限，不存在逐样本选取无穷未来方案的要求。
+
+## 4　带符号斜率的排除
+
+对几乎每条极限路径，$H&#x27;(0)=a_*(0)$ 且 $C&#x27;(0)=b_*(0)$。首项所用换元导数为 1。由 (4)
+\[
+           b_*(0)=\lim_{y\downarrow0} F_0(y)/y
+\]
+是**给定剖面即可测**的数。需要时用 $2\int_0^r F_0(y)dy/r^2$ 的极限定义，避开点值。
+
+在 (5) 取 $x=0,z\downarrow0$。有 $g(0,z)=(a_*(0))_+ z+o(z)$，因可微性的误差对整段 $[0,z]$ 一致。用 (4)，对几乎每个 $0&lt;y&lt;1$ 取差商，
+\[
+        b_*(0)\le(1+(a_*(0))_+)\,C&#x27;(y).
+\]
+在 $[0,\theta]$ 上积分后令 $\theta\uparrow1$，用 $F_0\le1$，得
+\[
+                 b_*(0)\le 1+(a_*(0))_+ .                    \tag{6}
+\]
+若 $b_*(0)&gt;1$，则 $a_*(0)&gt;0$。这一事件由剖面决定，故与 (3) 冲突，概率为零。再由 $\mathbb E b_*(0)=1$，有 $b_*(0)=1$ 几乎必然。用平稳性、Fubini 及绝对连续性得 $B(v)\equiv v$，即 $C&#x27;(y)=1/H(y)$，后者可处处取连续代表。
+
+若 $a_*(0)&lt;0$，则上面的差商不等式迫使 $C&#x27;(y)\ge1$ 在 $0&lt;y&lt;1$ 成立，且由 $H&#x27;(0)&lt;0$ 在靠近零的正长度区间严格大于 1。这样 $F_0(1-)&gt;1$，矛盾。故 $a_*(0)\ge0$，再用 (3) 得 $a_*(0)=0$ 几乎必然。于是 $A(v)\equiv0$。局部极限只能是
+\[
+                 x(v)=v,\quad H=1,\quad C(x)=x,\quad f_v(u)=u .
+\]
+每一子列均然。对任给 R，先在 $|v|\le R+1$ 传回三个原函数的收敛，极限物理区间严格越过所需两端。换元求逆即 (2)。
+
+**边界。** 在未重标的平稳有限高度路径上，ag_260 可直接以等高两支微分得刚性。这里的极限允许原高度整体向无穷漂移，并不以其本身有平稳概率为前提。所需全局限制是 (1) 第二条，整个高度范围的对数相对于总倒数时间可忽略。
+
+# W1274　所有高度层同时取得统一严格熵差
+
+I∩II，294。结合 W1271–W1273 与 ag_262。在 ag_259 的系数 1 和 ag_261 的有限高度正质量情形之上，取得与高度分布无关的固定乘数。主输入为 U 的加法能量、固定维有限赋值子空间定理、W1257 的实际重数和部分单射图。此处给普通数学证明，非有效，未作同行验收。
+
+## 1　定理
+
+令 $A\to\infty,\ L=\lg A$。使用 W1271 §2 两种日历之一。
+
+* 第一种有 A 枚互异正整数，处于一个或多个正整数本原圈或互不相交的真实开弧，开弧数至多 $A^{.94}$，首尾缺边任意补成置换。$z_i$ 为该整数，$m_i=1$。读其奇偶。
+* 第二种为精确正有理快捷圈，$0&lt;\Delta=A-K\lg3\to0$，普通最近整数错位数 $H\le A^{1/2+o(1)}$，$z_i$ 为普通最近整数，$m_i$ 为它在全部 A 日的出现次数。读原奇偶字，或另一次统一改读 $z_i$ 的奇偶。未要求最大分母、互素或峰高限制。
+
+写
+\[
+       \ell_i=\lg(A/m_i),\qquad
+              u_i=\ell_i/\max(\ell_i,\lg z_i).
+\]
+$H_k$ 是均匀选全表一日后，从该日起读 k 位的 Shannon 熵。$\mathcal H_{i,r}(k)$ 是在从 i 起的 r 日中均匀选一日起读 k 位的经验熵，可跨过所取窗的末端并按置换重复绕行。存在同一个绝对常数 $\epsilon_*&gt;0$ 使
+\[
+       \boxed{\quad\frac{H_k}k\ \ge\
+              (1+\epsilon_*)\frac1A\sum_i u_i-o(1),
+                         \qquad 1\le k=o(L).\quad}              \tag{1}
+\]
+此外任给 $R_A/L\to\infty,\ 2^{k_A}=o(L)$，除 $o(A)$ 个起点外，同时对所有整数 $r\ge R_A,\ 1\le k\le k_A$ 有
+\[
+       \boxed{\quad\frac{\mathcal H_{i,r}(k)}k\ \ge\
+              (1+\epsilon_*)\frac1r\sum_{t&lt;r} u_{i+t}-o(1).\quad} \tag{2}
+\]
+末尾改在窗内循环读，分布只改 $O(k/r)$ 总变差，每位熵损失 $o(1)$。同样给出任何平稳弱极限的熵率下界，为 (1) 右侧主项沿相应子列的上极限。$o(1)$ 是**加性**误差。若右侧平均趋零，未保证相对误差趋零。
+
+## 2　为所有高度选同一乘数
+
+取 ag_262 中的绝对精度 $\zeta&gt;0$。称在某 $t_0$ 出现平坦段，若 $[t_0,t_0+2h_0]\subset[0,T]$ 且
+\[
+      \sup_{0\le x\le 2}
+      \left(|h(t_0+xh_0)/h_0-1|+
+              \left|\int_{t_0}^{t_0+xh_0}c-x\right|\right)&lt;\zeta/10 ,
+                    \qquad h_0=h(t_0).
+\]
+对 W1272 的连续数据，若无平坦段，则有绝对 $\epsilon_*&gt;0,\ C_*&lt;\infty$，
+\[
+       \int_0^T c\,dt\ \ge\
+               (1+\epsilon_*) S-C_*(1+V),\qquad
+ S=\int_0^T dt/h,\quad V=\ln(\max h/\min h).                    \tag{3}
+\]
+否则取 $\epsilon_*=1/n,\ C_*=n$ 的反例，非负成本即迫 $S\to\infty,V=o(S)$，由 W1273 (2) 甚至依概率出现平坦段。矛盾。此处不需要 h 或 c 的统一上界，也未将原高度质心固定在任何一个有限比例区间。以后可令 $\epsilon_*\le1$。
+
+## 3　固定窗的成本不等式
+
+对事先给出的任意 $A^{o(1)}$ 套 k 字次概率 Q，$\max k=o(L)$，先令
+\[
+                0\le c_i=-\lg Q(w_{i,k})/k\le C
+\]
+有固定上界 C。固定 $d=.1,\ T&gt;2,\ n=\lfloor TL\rfloor$。任给固定 $\eta&gt;0$，除 $o(A)$ 个起点外，对所有这些费用同时有
+\[
+ \frac1n\sum_{t&lt;n} c_{i+t}\ \ge\
+    \frac{1+\epsilon_*}{n}\sum_{t&lt;n} u_{i+t}
+             -\frac{C_*(1+\ln(1+T/d))}{T}-\eta .               \tag{4}
+\]
+证明。若全窗上 $\lg z_i&gt;ML$，其中 $M&gt;3/\eta$ 固定，则右边非正。否则窗口内有一处有界高度。第一种日历排去遇补口者。第二种先按精确 y 的逐步对数变化界覆盖两侧，保证整窗处于 W1257 的低部，再按其图排去未配对端、错位日等例外。均可用 W1271 §2 的准备步骤，限在 $dL\le\lg z\le(M+T+3)L$ 的真窗中，同一窗 $\ell$ 的振幅至多 $1/\lg(2A)$。按 $B&gt;M+3T+10$ 固定所有日历参数及必要扩窗范围，平坦检验本身允许用更大的固定 B。
+
+若 (4) 在正比例起日失败，取一列失败窗，在每一内部起点同时满足 W1271 (3) 的所有固定数目空档、任意固定正余量的检验，且无 ag_262 的平坦检验所禁止的起点。具体是逐 j 用 $J\le j$、余量 $1/j$，对固定 j 先选 A 足够大排去各类幂次例外及 $O(TL)$ 个平移后仍有失败窗；同时保证 $jk/L\to0$。因 (3) 的固定输入可用更小的余量，同一对角序列即可。没有让子空间定理的维数跟随单项试验增长。
+
+依 W1271 §3 记 $\lambda=\lim\ell_i/L\in[d,1]$，高度按 L 缩放，成本原函数按首日 $\ell_i$ 缩放，取收敛子列。极限 $h,c$ 满足连续删段条件，$h\ge d,\ \operatorname{Lip} h\le1$。若出现上述平坦段，取 $t_0 L$ 就近整数日为源，以该日对数高度向上取整为 N。则 $N/L\to h_0$，ag_262 中守卫、三小块及加长块五个端点均落在平坦段内（最后一端 $&lt;1.5N$）。高度误差小于 $\zeta N$，成本误差小于 $\zeta\ell_{\rm 源}$，这由一致收敛及整段 $\ell$ 的稳定性直接得到，违反 ag_262。故 (3) 适用，$V\le\ln(1+T/d)$，于是
+\[
+  \lim\frac1L\sum_{t&lt;n}c_{i+t}
+    =\lambda\int_0^T c
+    \ge (1+\epsilon_*)\int_0^T\frac{\lambda}{\max(\lambda,h)}\,dt
+                          -C_*(1+\ln(1+T/d)).
+\]
+右侧积分等于 $\lim L^{-1}\sum_{t&lt;n}u_{i+t}$。这与失败余量 $\eta$ 冲突。关键是 (3) 和平坦精度均在固定 T、M、B 之前给定。这里没有用近似式把 $o(N)$ 当成 $o(L)$。
+
+## 4　全部长窗及真实熵
+
+对 (1)，用全表经验分布 p，取 $Q=(1-\xi)p+\xi 2^{-k}$，$\xi&gt;0$ 固定可任意小。单日费用至多 $1+\lg(1/\xi)$，全表平均不超过 $H_k/k-\lg(1-\xi)/k$。平均所有起点的 (4)，用置换不变性以及 $u_i\le1$，再令 T 大、$\eta,\xi$ 小即得。各 $k\le k_{\max}=o(L)$ 可一起取。
+
+对 (2)，固定 $0&lt;\xi&lt;1$。对任意经验概率 p，取 $m=\lceil2^k/\xi\rceil$ 及
+\[
+          Q(w)=\frac{1+\lfloor m p(w)\rfloor}{m+2^k}.
+\]
+这是次概率，且 $Q\ge p/(1+\xi)$。全部可能取整向量按坐标和至多 m 计，总数 $\le(C_1/\xi)^{2^k}$。故对所有 $k\le k_A$ 可在 (4) 同时使用，单日成本上界仅依 $\xi$。设异常起点集 E 为 $o(A)$。除 $o(A)$ 个起点外，对所有 r，E 在其前 r 日的比例均为 $o(1)$。这是有限置换上的单侧极大界。每圈若有长于一周的窗超比例阈值 $\beta$，全周密度至少 $\beta/2$。否则从超阈短窗由长到短选不交者，起点集被所选窗向前等长扩大后覆盖，总大小至多 $2|E|/\beta$。取 $\beta\downarrow0$ 足够慢。
+
+由此把 (4) 沿任一可用 r 日窗的每个起点平均，得到相同结论，坏日损失 $o(1)$，两端多付 $O_{\xi}(n/r)=o(1)$。再对这份 r 窗的经验分布选 Q，窗内平均成本至多 $\mathcal H_{i,r}(k)/k+\lg(1+\xi)/k$。各参数按任意固定误差选好后作慢对角，得到 (2)。
+
+## 5　含义与必要误差
+
+正整数本原圈中 $m_i=1$，全部实际高度按日期可相加，含不同高度层之间的运动。若还知 $z_i\le A^{P}$，$P\ge1$ 固定，(1) 给 $(1+\epsilon_*)/P-o(1)$；有许多较低点时右侧更大。此处未给实用的 $\epsilon_*$ 数值。若所有正整数本原圈中存在 $A\to\infty$ 的一列，不能由该式直接排除。低点在调和权中占主导时，可能只占普通日期的趋零比例。这里的 $1/\lg z$ 与 $1/z$ 是两个不同的权。
+
+按 av_219 的边界检查，互异开弧 $2^A,2^{A-1},\ldots,2$，最后补接一次。每位皆偶，左边为零，右侧平均约为 $(\lg A)\ln A/A$ 且严格正，故加性 $o(1)$ 一般不能删去。M179 只给每个标记两侧的短弧，开口数可远超这里所给的幂次上限；不得用本稿排除那一模型。</p>
+<h2>Limitations</h2><p class="plain">误差是加性的。权重按位长和重数定义，不能换成 1/x。保留原推导中的跨稿依赖，未收齐所有前置引理。 历史纸面推导，未作全链形式化验收或外部同行评审。</p>
+<h2>Evidence</h2><p class="plain">deductive</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · additive energy · height distribution · parity entropy</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/papers/C05/" class="">https://esythium.github.io/math/papers/C05/ ↗</a><a href="https://esythium.github.io/math/research/collatz/shared-integer-pair-sum-calendars/" class="">https://esythium.github.io/math/research/collatz/shared-integer-pair-sum-calendars/ ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T18:52:05Z">2027-01-01T18:52:05Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>1e9238286a02b5c74d7dbe0b43edc53cf806e75f0928a6474858529a52ef6993</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
