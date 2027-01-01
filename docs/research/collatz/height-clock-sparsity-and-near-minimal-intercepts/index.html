@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock sparsity, low points and near-minimal intercepts of Collatz cycles · Esythium</title>
+<meta name="description" content="Current 按时钟公因子和指数峰给真圈低点限制；稀疏谷首三偶步与末次除二给精细截距下界；对接近全奇截距及另有给定谷底真字和高峰几何条件的真圈，给出占用时钟档及圈数的对数计数界。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/height-clock-sparsity-and-near-minimal-intercepts/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Clock sparsity, low points and near-minimal intercepts of Collatz cycles</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:29:54Z">2027-01-01T00:29:54Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">按时钟公因子和指数峰给真圈低点限制；稀疏谷首三偶步与末次除二给精细截距下界；对接近全奇截距及另有给定谷底真字和高峰几何条件的真圈，给出占用时钟档及圈数的对数计数界。</p>
+<h2>Assumptions</h2><p class="plain">四稿使用各自的真本原圈前提。第一稿依赖既有十二次平移矩整数源估计及此前有限常数复核，后续增强分别依赖有限赋值子空间定理、对数分离或 CP2，详见正文。</p>
+<h2>Basis and argument</h2><p class="plain">以下为同源自有纸面自查稿，完整保留各自条件与推导。涉及公开外部定理的依赖按正文列明；此前未公开的输入仅以所用声明标记，不收入其原稿。
+
+# 时钟公因子与指数峰的低点限制
+
+I·β，I∩II。本文把十二次平移矩（既有整数源估计，作为本稿输入）的整数源估计移到任意位置的短区间，再按真圈同一条时钟分组。所用常数来自初相复核（既有整数源估计，作为本稿输入）第一节。前两节不用 $\alpha$ 的无理性指数输入。
+
+## 1　结论
+
+快捷映射在奇数上给 $(3x+1)/2$，偶数上给 $x/2$。取正整数本原圈列，奇日数 $K\to\infty$，总日数 $A$，最低点 $m$，最高点 $M$，置
+\[
+ \alpha=\lg 3,\quad\gamma=\alpha-1,\quad g=(A,K),\quad
+ \Delta=A-\alpha K,\quad \mu=m\Delta/K,
+ \qquad \tau=1.49,\quad Q=1.076460135,\quad r=37/48.
+\]
+若 $g\ge K^{a-o(1)}$，$\lg(M/m)\ge bK-o(K)$，其中 $0\le a\le1,\ 0\le b\le\gamma$，则
+\[
+ \boxed{\displaystyle
+        \limsup\mu\ \le\ \frac{\alpha}{4\tau\ln2}
+                         (Q-ra)(1-b/\gamma).}                 \tag{1}
+\]
+没有预设最低点上界。特别在 $b=0.1$ 时得到下表，数值均向上舍入。
+
+|时钟公因子指数下界 $a$|$\limsup\mu$ 上界|
+|---:|---:|
+|0.50|0.219802572|
+|0.581|0.199942862|
+|0.59|0.197736227|
+|0.60|0.195284411|
+|0.63|0.187928963|
+|0.70|0.170766250|
+
+因此 $b=0.1$ 且 $\liminf\mu\ge0.2$ 时，
+\[
+ \limsup\frac{\lg g}{\lg K}
+ \le\frac{Q-0.2(4\tau\ln2)/(\alpha(1-0.1/\gamma))}{r}
+ &lt;0.580766954.
+\]
+对任意 $o(K/\lg K)$ 个互不交叠的连续奇日段之并 $I$，令 $H_I$ 数其中 $x&gt;mK$ 的奇日。实际证明了
+\[
+       \sum_{i\in I}\frac m{x_i}\le C_a(|I|-H_I)+o(K),
+       \qquad C_a=\frac{3\alpha}{4\tau}(Q-ra).                 \tag{2}
+\]
+
+## 2　证明
+
+**只按区间长度计费。** 先设 $m\gg K$，即 $m\ge cK$，$c&gt;0$ 固定。对长度不超过 $B K$ 的任意整数区间 $J$，$B$ 固定，取
+\[
+    \ell=\left\lceil\lg((B+2)K)/37\right\rceil,\qquad
+    n=12\ell,\quad s=4n,\quad Y=2^{37\ell}.
+\]
+对 $y_0\in J\cap[m,5m)$、直到第 $s$ 步始终不低于 $m$ 的所有真整数起点，有一致估计
+\[
+       \sum_{y_0}2^{\tau\sum_{j&lt;s}m/y_j}\le 2^{Qs+o(s)}.       \tag{3}
+\]
+具体说明原证明（既有整数源估计，作为本稿输入）中随区间改变的地方。记 $J_j$ 为前 $j$ 步奇重，$R_j=\alpha J_j-j$，则 $R_j\ge-\lg5-O(s/m)$，$m/y_j\le2^{\min_i R_i-R_j}+O(s/m)$，总指数误差 $O(s^2/m)=o(1)$。这一常数下界代替原来的 $-2-O(s/m)$，所有子块端点仍满足 $R_j\ge-O(1)$。全字确定 $y_0\bmod 2^s$，而 $|J|&lt;2^s$，仍至多有一个源。
+
+取 $J$ 的左端点 $z$。原证明第二节中，模 $2^s$ 的三角核 $G(u)=(1-\|u\|_{2^s}/(2Y))_+$ 改成 $G(u-z)$，它在 $J$ 上至少为 $1/2$。作 Fourier 展开后，逐频率先取绝对值，平移产生的单位复因子消失，再对原来非负、和为一的 Fourier 系数作四次 Hölder。这样每个大块的第四矩仍用**未平移**的 $G$，故原式 (3) 的差变量 $h,w$ 仍满足
+\[
+       h\equiv 3^{J_v}w\pmod {2^{s-u}},\qquad |w|\le 2^{37\ell+1-u}.
+\]
+这里 $[u,v)$ 是大块。原第三节的三变量分离只用 $37\ell+n-s-\ell=0$、$R_j\ge-O(1)$ 和各段奇重至多段长。所用整数向量的高度只涉 $w,h$、前缀标签差和累计奇重，**不含 $z$**。其后第四至六节的十二次平移矩和初相常数原样适用，得到 (3)。此处依赖原稿的有限赋值子空间定理及有限进位算子证书，非有效。
+
+**用同一圈分组。** 以最低点为第零日，记所有快捷状态为 $y_t$。定义
+\[
+   N_t=A J_t-Kt,\qquad
+   E_t=\sum_{i&lt;t,\ y_i\ {\rm 奇}}\lg(1+1/(3y_i))-\frac{J_t}{K}\Delta .
+\]
+整圈乘积给 $0&lt;\Delta\le K/(3m\ln2)$，且
+\[
+          \lg(y_t/m)=N_t/K+E_t,\qquad |E_t|\le\Delta.
+\]
+于是 $y_t\in[m,5m)$ 时，$|N_t|\ll_c K$，且
+\[
+          |y_t-m2^{N_t/K}|\le 5m(2^\Delta-1)\ll_c K .
+\]
+每个 $N_t$ 是 $g$ 的倍数。故近底起点可用 $O_c(K/g)$ 个长 $O_c(K)$ 的平移区间覆盖。此处即使标签的首尾重合，也只在 $0\le t&lt;A$ 数互异状态。若整圈某个低点独立换了起点，便没有理由共用 $m$ 与这一个 $E_t$ 公式。
+
+固定 $\eta&gt;0$。将 (3) 用于上述各组，所有满足
+\[
+      \tau\sum_{j&lt;s}m/y_{t+j}&gt;(Q-ra+\eta)s
+\]
+的近底起点至多有
+\[
+        O_c(K/g)\,2^{(ra-\eta+o(1))s}
+        \le K^{1-\eta/r+o(1)}
+\]
+枚，因 $s=(1/r+o(1))\lg K$。若指数右端小于零，最终无此种起点。
+
+**从局部回到全程。** 沿 $I$ 的每段从第一枚未计且低于 $5m$ 的奇日取连续 $s$ 个快捷步。越过该段时余下至多 $s+1$ 枚奇日另计，所有尾部和异常窗合计 $o(K)$ 枚。整窗若有 $k$ 枚奇日，$s\le\alpha k+O(1)$。又 $y_j+1\le(5m+1)(3/2)^s&lt;mK$，因 $\gamma/r&lt;0.76$。由偶步和奇步分别求 $m/y$ 的相邻差，望远镜相加得
+\[
+        \sum_{\text{窗内奇日}}\frac m{y_j}
+          =\frac34\sum_{\text{窗内全日}}\frac m{y_j}+O(1+s/m).
+\]
+故每个正常窗的奇日费用不超过 $(C_a+3\alpha\eta/(4\tau))k+O(1+s/m)$。所有整窗数 $O(K/s)$。跳过的奇日若不高于 $mK$，每枚费用至多 $1/5&lt;C_1$，这里 $C_1$ 指 $a=1$ 时的值。高于 $mK$ 者合计 $O(1)$。取上极限再令 $\eta\downarrow0$ 即得 (2)。
+
+若 $m=o(K)$，由互异直接有 $\sum_{\rm 奇}m/x\le 1+m\ln(1+K/m)=o(K)$。任取子列再抽列，分成此情形与 $m\gg K$，故 (2) 无最低点条件。峰前最后一次越过 $mK$ 后，奇步使 $y+1$ 至多乘 $3/2$，偶步只降，因此全圈 $H\ge bK/\gamma-o(K)$。整圈有 $3m\Delta\ln2\le\sum_{\rm 奇}m/x$。代入 (2) 即证 (1)。
+
+## 3　适用范围
+
+若采用前轮 04（前轮公开对数放大稿，见 refs）的外部输入 $\|q\alpha\|\gg q^{-9/2}$，令 $q=K/g$，可得 $m\ll q^{11/2}$。于是 (1) 中相对峰高条件可改为 $M\ge2^{bK-o(K)}$。正文不需要重编或证明这个外部声明。
+
+若另已知 $m\le K^{p+o(1)}$，$p\ge1$ 固定，则在 (3) 取 $Y$ 略大于 $5m$ 的上界、只用一个区间，给 (1) 中的 $a$ 另一个可选值 $1/p$。两者可取较大者。只用上述 $9/2$ 分离界时，譬如 $a=0.6$ 只推出 $p=2.2$，有 $1/p&lt;0.6$。若采用更强的外部 CP2（CP2 固定源码，见 refs）则 $m\le q^{2+o(1)}$，这时对 $\mu$ 有正下界的族必有 $a\le1/2$，而 $1/(2(1-a))&gt;a$。因此本文分组没有改善采用 CP2 后的已有全圈结论。互素钟、$\mu\to0$、次指数峰仍未排除。本文没有推出近共振上界。
+
+有理数复算只核验新换算的常数、$C_1&gt;1/5$ 与 $\gamma/r&lt;0.76$。旧进位算子及无理性指数声明均未重验。
+
+---
+
+# 稀疏谷的首三次偶步和末次除二
+
+I·β，I∩II。沿用本轮定义，取真圈最低点为 $m=x_0$。记 $\gamma=\lg3-1,\ r=2/3=2^{-\gamma}$，写
+\[
+       n=m+1=2^t u,\quad u\ \text{奇},\qquad
+       L=m(2^\Delta-1)-1,\qquad a_*=a_{K-1}.
+\]
+最低点是奇数，且不被 3 整除，因为每个奇输入都有圈上前驱 $2^a m=3x+1$。这里 $L\to0$ 涵盖逼近全奇上升给出的最小截距的情形。只给 $m\Delta\to1/\ln2$ 并不指定趋近速率。
+
+## 1　两个不同的系数
+
+若 $u=1$，必有 $t$ 奇。对
+\[
+                h=v_2(3^{t+1}+7)-3\ge0
+\]
+有以下首尾同时成立的有限不等式
+\[
+ \boxed{\quad n^\gamma L\ \ge\
+    \frac73+\frac83 r^h+n^\gamma2^{\Delta-a_*}
+                  -12 n^\gamma r^K.\quad}                       \tag{1}
+\]
+若 $u\ne1$，则
+\[
+ \boxed{\quad n^\gamma L\ \ge\
+            \frac73\,3^\gamma-4n^\gamma r^K.\quad}               \tag{2}
+\]
+第二个常数为 $4.4368508\ldots$。因此沿任意 $\lg m=o(K)$ 的真圈列都有 $\liminf n^\gamma L\ge7/3$。若上极限严格小于第二个常数，则最终 $m=2^t-1$ 且 $t$ 为奇数。若 $n^\gamma L\to7/3$，有
+\[
+         h\longrightarrow\infty,\qquad a_*-\gamma t\longrightarrow+\infty .
+\]
+此时 $a_*$ 还是偶数，由 $2^{a_*}m\equiv1\bmod3$ 得出。第一个条件强迫 $t$ 集中在越来越窄的二进余类。具体说，$h\ge H$ 恰限定奇数 $t$ 模 $2^{H+1}$ 的一类。事实上 $9$ 模 $2^{H+3}$ 的阶为 $2^H$，由反复平方 $v_2(9^{2^j}-1)=3+j$ 直接得出。故其幂遍历所有 $1\bmod8$ 的单位，解 $9^{(t+1)/2}\equiv-7\bmod 2^{H+3}$ 即可。
+
+## 2　精确式
+
+记第 $j$ 枚奇输入之前已经走过 $s_j$ 个快捷步，奇输入从 $j=0$ 开始编号。自最低点出发将所有偶输入按先后编号 $i=0,1,\ldots$，记其前已有 $J_i$ 次奇输入。闭合分母给出
+\[
+ \begin{split}
+  1+L
+   &amp;=\frac{(2^A-3^K)m}{3^K}
+     =\sum_{j&lt;K}\frac{2^{s_j}}{3^{j+1}}
+     =\sum_{j&lt;K}\frac{r^j}{3}\,2^{s_j-j},\\
+  L&amp;=-r^K+\sum_{i=0}^{A-K-1}2^i(r^{J_i}-r^K).               \tag{3}
+ \end{split}
+\]
+第二行把 $2^{s_j-j}-1$ 拆成此前各个偶步的 $2^i$ 之和。最后一段纯除二的各项为零。每项非负，故只保留前 $k$ 个偶步就有
+\[
+               L\ge\sum_{i&lt;k}2^i r^{J_i}-2^k r^K.             \tag{4}
+\]
+若所用偶步越过周末，按原映射继续取 $J_i$，则增加的 $2^i(r^{J_i}-r^K)$ 非正，式 (4) 仍成立。
+
+还可在 (4) 上加 $2^{\Delta-a_*}-2^{k-1}r^K$。确实第 $K-1$ 枚奇输入的完整贡献为 $2^{s_{K-1}}/3^K=2^{\Delta-a_*}$，把全奇基准也算入，前 $k$ 枚偶日分配给这枚奇输入的贡献至多 $2^{K-1+k}/3^K$。若差值为负，直接用 (4)。
+
+## 3　同一整数确定前三次偶步
+
+按快捷日写 $z=x+1$。奇输入时 $z$ 变为 $3z/2$，偶输入时变为 $(z+1)/2$。因此第一次偶步前恰有 $J_0=t$ 枚奇输入，该偶步源的 $z=3^t u$。以下都按实际整除进行。
+
+* 若 $u=1$，$3\nmid m$ 迫使 $t$ 奇，$3^t\equiv3\bmod8$。第一偶步后 $z=(3^t+1)/2$ 的二进阶恰为 1，故 $J_1=t+1$。第二偶步后 $z=(3^{t+1}+7)/8$，故 $J_2=t+1+h$。代回 (4) 取 $k=3$ 并加上末项修正，即为 (1)。
+* 若 $u=3,9,11$，则 $3^tu\equiv1$ 或 $3\bmod8$。第一偶步后至多走一次奇步便再逢偶步，所以 $J_1\le t+1$。式 (4) 给 $L\ge(7/3)r^t-4r^K$。
+* 若 $u=5,7$，则 $3\nmid m$ 分别迫使 $t$ 偶、$t$ 奇，两种都有 $3^t u\equiv5\bmod8$，故 $J_1=t$。式 (4) 给 $L\ge3r^t-4r^K$。
+* 若 $u\ge13$，只用第一偶步便有 $L\ge r^t-2r^K$。这里 $13^\gamma&gt;(7/3)3^\gamma$，因为 $3^{12}&gt;2^{19}$ 给 $\gamma&gt;7/12$，且 $13^7 3^5&gt;7^{12}$。
+
+由 $n^\gamma r^t=u^\gamma$ 得 (2)。同一证明对任意 $u$ 都保留
+\[
+                        L\ge 2^{-\gamma t}-2r^K.               \tag{5}
+\]
+
+## 4　首个系数的严格余量
+
+沿 $\lg m=o(K)$ 的无界真圈列，对每个固定 $\varepsilon&gt;0$ 最终都有
+\[
+                    n^\gamma L&gt;7/3+n^{-\varepsilon}.             \tag{6}
+\]
+这一步另用有限赋值子空间定理的两维式（有限赋值子空间定理，见 refs）第五节，未重验外部定理。仅需 $h=o(t)$。若 $h\ge c t$ 无穷多次，对整数向量 $(X,Y)=(3^{t+1},7)$，实处和三进处用两坐标，二进处用 $X+Y,Y$，三处线性形式绝对值之积至多 $7\cdot2^{-ct}$。坐标互素，高度为 $3^{t+1}$。定理给有限条有理直线，与坐标比值无界矛盾。于是 (1) 中 $r^h=n^{-o(1)}$，而 $n^\gamma r^K$ 小于 $n$ 的任意固定负幂。结合 (2) 得 (6)。只用 (1)–(5) 时不需要这个非有效输入。
+
+## 5　边界和检查
+
+若采用前轮 04（前轮公开对数放大稿，见 refs）中 $\|q\alpha\|\gg q^{-9/2}$ 的外部声明，闭合乘积给 $m\ll K^{11/2}$，自动满足 $\lg m=o(K)$。在 $K\Delta$ 固定正上下界时也直接有 $m\ll K^2$。本文没有证明真圈能达到 $7/3$ 或另一常数。固定多项前缀检验无法把第一常数改大，因为每个 $H$ 都有任意大的奇数 $t$ 令 $h\ge H$，(3) 中前三次偶步的正项在乘 $n^\gamma$ 后趋向 $7/3$。这些真正的整数开弧没有给定终点，也没有闭合。
+
+小例脚本以整数运算在 21867 条 128 奇步的真开弧上核对 (3) 的截距展开、首两步分类、加上末项后的三步估计及其中 30 条 $u=1$ 示例，另验 $1\le H\le13$ 的单余类结论。开弧中用实际截距替代 $(2^A-3^K)m$，未假定开弧的末点回到 $m$。没有新验圈或重算前轮 06 的构造。06 只保证 $m\Delta\to1/\ln2$，它的计量本身没有给出这里要求的幂次速度。
+
+---
+
+# 接近全奇截距的真圈时钟有多稀
+
+I·β，I∩II。接首三次偶步稿（本记录第 2 部分）。记 $K,A,m$ 为奇日数、总日数、最低点，$\alpha=\lg3,\ \gamma=\alpha-1$。置
+\[
+  n=m+1,\quad t=v_2(n),\quad \Delta=A-\alpha K,\quad
+  L=m(2^\Delta-1)-1,\quad
+  \beta_0=\frac{2\gamma}{2+\gamma}=0.45258877\ldots .
+\]
+
+## 1　计数结论
+
+固定 $0&lt;c&lt;C$ 和 $B&gt;0$，在所有正整数本原圈中只数满足
+\[
+                 c\le K\Delta\le C,\qquad L\le Bn^{-\beta}       \tag{1}
+\]
+的圈。按旋转只计一次。称某个二倍档被占用，指至少一只这样的圈有 $2^j\le K&lt;2^{j+1}$。以下取 $X\ge16$。
+
+1. $\beta&gt;\gamma$ 时只有有限多只。$\beta=\gamma$ 时，$K\le X$ 的真圈总数为 $O(\log\log X)$，允许任意时钟公因子。
+2. $\beta_0&lt;\beta\le\gamma$ 时，$K\le X$ 的占用二倍档数为 $O((\log X)^{2/3})$。若只数 $(A,K)$ 有固定上界的圈，真圈总数也有这个上界。这包含互素时钟。
+3. 若另采用外部 CP2（CP2 固定源码，见 refs）的 $\|q\alpha\|\gg_\varepsilon q^{-1-\varepsilon}$，第 2 项的两个上界均改成 $O(\log\log X)$。
+
+前两项都不用 CP2、子空间定理或有限计算证书。这里允许任意峰高。特别覆盖 $\lg M\ge bK$ 的真峰子类。稀疏计数仍容许无穷多只。
+
+## 2　由真圈得到整数平面上的点
+
+沿无界圈列 $m\to\infty$，因为同一个最低点只给一只本原圈。乘积式给 $m\le K/(3\Delta\ln2)\ll K^2$。由首三次偶步稿（本记录第 2 部分）的 (5) 与 $t\le\lg n$，
+\[
+               n^{-\gamma}-2(2/3)^K\le L\le Bn^{-\beta}.
+\]
+立即排除 $\beta&gt;\gamma$。以后取 $\beta_0&lt;\beta\le\gamma$，记 $\theta=\beta/\gamma$。由同一式得
+\[
+   n\asymp K,\qquad 2^t\gg n^\theta,\qquad
+   n\Delta=\frac1{\ln2}+E,\qquad n^{-\gamma}\ll E\ll n^{-\beta}.       \tag{2}
+\]
+确实 $\Delta=\lg(1+(1+L)/(n-1))$，故 $E=L/\ln2+O(1/n)$，且 $K\Delta$ 有固定正上下界。
+
+把每只圈变成整数点
+\[
+              (U,V)=(nK,nA),\qquad V-\alpha U=1/\ln2+E .
+\]
+这两个坐标同时含有因子 $2^t$。这是对同一整数首段和同一圈完整截距的联用，只靠 $m\asymp K$ 不会自动有此因子。
+
+取固定小 $\delta&gt;0$ 使
+\[
+              2+2\delta-\beta&lt;2\theta.                         \tag{3}
+\]
+这样的 $\delta$ 存在恰因 $\beta&gt;\beta_0$。在每个足够大的区间
+\[
+                       Y\le n\le Y^{1+\delta}                    \tag{4}
+\]
+内，**所有这些整数点都在同一条直线上**。任取三点，两条差向量的行列式非零时绝对值至少为 $2^{2\min t_i}\gg Y^{2\theta}$。从第二列减去第一列的 $\alpha$ 倍，常数 $1/\ln2$ 在取差后消失，由 (2) 得绝对值至多 $O(Y^{2+2\delta-\beta})$。这与 (3) 矛盾。
+
+## 3　极限指数 $\beta=\gamma$
+
+此时 $u=n/2^t=O(1)$。故每个固定倍数区间 $[Z,RZ]$ 内可能的 $n$ 只有 $O_R(1)$ 个，也只有这么多只真圈。对同一 (4) 中按 $n$ 递增的三只圈，若 $n_2\ge R n_1,\ n_3\ge R n_2$，取固定 $R$ 足够大，可同时保证
+\[
+             U_{i+1}\ge4U_i,\qquad E_{i+1}\le E_i/4 .
+\]
+这是 $U_i\asymp n_i^2,\ E_i\asymp n_i^{-\gamma}$ 的直接结果。相邻两段斜率
+$(E_{i+1}-E_i)/(U_{i+1}-U_i)$ 的绝对值就严格递减，与共线矛盾。因此 (4) 内可用至多两个固定倍数区间覆盖。更精确，任何上述相隔充分远的三只圈必满足
+\[
+                   n_3^2\gg n_1^\alpha n_2.                    \tag{5}
+\]
+事实上展开三点行列式为三项 $U_iV_j-U_jV_i$，各项均含因子 $2^{t_i+t_j}$，故非零时绝对值至少 $\gg n_1 n_2$。另一方面该行列式至多 $O(n_3^2 n_1^{-\gamma})$，给出 (5)。
+
+将 $\lg Y$ 每次乘 $1+\delta$，用 $O(\log\log X)$ 个 (4) 即可覆盖 $K\le X$ 的所有足够大圈。得第 1 项。
+
+## 4　共线时的公约数
+
+回到一般的 $\beta_0&lt;\beta\le\gamma$。从同一 (4) 中选择若干只圈，按 $n$ 递增且相邻比至少为充分大的固定 $R$。它们的时钟比 $A_i/K_i$ 两两不同。因为若比值相同，则 $K_i\Delta_i=K_i^2(A_i/K_i-\alpha)$，所以 $K_i$ 的比值有固定上界，继而 $n_i$ 的比值也有固定上界。
+
+至多一只时不必讨论。否则取本原整数 $P,Q$ 和非零整数 $d$，使共同直线为
+\[
+                      P U-Q V=d,\qquad (P,Q)=1 .
+\]
+直线若过原点，时钟比就相等，故 $d\ne0$。用两点相减取本原法向量，$|P|+|Q|\ll Y^{2+2\delta}$，因此 $\lg(2|d|)=O(\lg Y)$。令
+\[
+           b_i=|P K_i-Q A_i|=|d|/n_i .
+\]
+这是同一 $|d|$ 的若干正约数，且 $b_i/b_{i+1}\ge R$。对 $i&lt;j$ 有
+\[
+ \boxed{\quad
+   (b_i,b_j)\le |K_i A_j-K_j A_i|
+      =|K_i\Delta_j-K_j\Delta_i|\ll \frac{n_j}{n_i}
+      =\frac{b_i}{b_j}. \quad}                                  \tag{6}
+\]
+取两条有符号等式分别消去 $P,Q$，左侧公因子同时整除 $P$ 和 $Q$ 乘该非零行列式，故整除行列式本身。其大小上界用 (1)–(2)。
+
+**约数计数引理。** 若 $b_1&gt;\cdots&gt;b_l$ 都整除正整数 $D$，$b_i/b_{i+1}\ge R&gt;1$，且 $(b_i,b_j)\le C_0 b_i/b_j$ 对每个 $i&lt;j$ 成立，则
+\[
+                           l\ll_{R,C_0}(\lg(2D))^{2/3}.          \tag{7}
+\]
+令 $Z=\lg(2D)$，可设 $C_0\ge1$。$\lg b_i\le Z^{2/3}$ 的部分由间距直接得到。余下按 $T\le\lg b_i&lt;2T$ 分层，$T=2^j Z^{2/3}$，$j\ge0$，仅需 $T\le Z$。每层切成宽 $w=T^2/(100 Z)$ 的小区间，个数 $O(Z/T)$。充分大 $Z$ 时 $\lg C_0\le w$。从一个小区间取 $k=\lceil 2Z/T\rceil$ 个约数，则
+\[
+  Z&gt;\lg\operatorname{lcm}(b_{i_1},\ldots,b_{i_k})
+    \ge kT-\binom{k}{2}(w+\lg C_0)
+    \ge 2Z-9Z/100 .
+\]
+矛盾。中间不等式按素数逐个比较，最小公倍数的指数至少为各指数之和减去两两较小指数之和。末步用了 $k\le3Z/T$。每层至多 $O((Z/T)^2)$ 项，等比求和即得 (7)。
+
+由 (6)–(7)，(4) 中相隔固定倍数选出的代表至多 $O((\lg Y)^{2/3})$ 只。从小到大贪心选，所有 $n$ 都落在代表开始的固定倍数区间中。每个这样的区间只占 $O(1)$ 个 $K$ 二倍档。按第 3 节所述覆盖，$(\lg Y)^{2/3}$ 组成等比数列，故总和 $O((\log X)^{2/3})$。
+
+## 5　有界时钟公因子与额外无理度输入
+
+对 $Z\le K&lt;2Z$，所有分数 $A/K$ 落在长 $O(Z^{-2})$ 的区间中，两个不同值相距至少 $1/(4Z^2)$。因此只有常数个不同值。若 $(A,K)$ 有固定上界，每个值也只有常数个整数对 $(A,K)$。固定时钟时，由 (2) 可能的两个 $n$ 相差至多 $O(Z^{1-\beta})$，但它们都是同一枚 $\gg Z^\theta$ 的二幂的倍数，$\theta&gt;1-\beta$，故最终只有一个 $n$。这也给出了每个固定时钟至多一只符合 (1) 的大圈。第 2 项得证。
+
+另采用 CP2 时，不必用 (6)–(7)。取两只 $n_2\ge R n_1$ 的圈，$R$ 足够大使 $U_2&gt;U_1$。置 $H=2^{\min(t_1,t_2)}\gg n_1^\theta$，$q=(U_2-U_1)/H\ge1$。则
+\[
+           q\ll n_2^2/H,\qquad
+           q^{-1-\varepsilon}\ll_\varepsilon\|q\alpha\|
+                      \le|E_2-E_1|/H\ll n_1^{-\beta}/H.
+\]
+因此
+\[
+          n_2^{2+2\varepsilon}
+                  \gg_\varepsilon n_1^{\beta+(2+\varepsilon)\theta}.
+\]
+固定充分小的 $\varepsilon$，右侧指数大于 $2+2\varepsilon$。相隔 $R$ 倍的代表就必须按大于一的固定幂增长。由第 5 节首段的计数得到第 3 项。本文未复编该外部声明。
+
+## 6　不设固定上界的临界钟
+
+在 $\beta=\gamma$ 的结论中还可保留 $K\Delta$ 的缓慢增长。若把 (1) 的时钟条件换为
+\[
+                  1/F(n)\le K\Delta\le F(n),\qquad
+                  F(n)\ge1,\qquad F(n)=n^{o(1)},
+\]
+则 $K=n^{1+o(1)}$，且 (2) 中 $E\asymp n^{-\gamma}$、$u=O(1)$ 仍成立。事实上 $K\Delta\ge 1/F(n)$ 与乘积上界先给 $n\ll K^2 F(n)$，故 $\lg n=O(\lg K)$，再按原证明得到 $n\Delta\asymp1$。在 (3) 留固定严格余量，共线结论仍成立。
+
+在每个 (4) 内按 $K\Delta$ 的二倍档再分组，同一组内 $U_i/n_i^2$ 的最大最小比有统一上界，故第 3 节的斜率比较仍可用统一的 $R$。每个组只有常数只圈，(4) 中总数为
+\[
+              O\big(1+\sup_{Y\le n\le Y^{1+\delta}}\lg F(n)\big).
+\]
+这给 $K\le X$ 的真圈总数 $o(\log X)$。若 $F(n)\le(\log n)^{O(1)}$，则至多 $O((\log\log X)^2)$ 只。
+
+第 6 节的时钟增长允许前轮 06（前轮公开换位稿，见 refs）慢增长构造的标度，不包含对其截距趋近速率的断言。该构造改变若干步，原映射的 $L$ 展开和 $t$ 整除不同时成立。反过来，本文只限制给定速率的候选真圈有多稀，不能从 $m\Delta\to1/\ln2$ 推出这种速率，更没有排掉所有线性指数峰。
+
+---
+
+# 任意谷底字与一座高峰的时钟计数
+
+I·β，I∩II。承时钟计数稿（本记录第 3 部分）。现在把含最低点的真字单独保留，允许各圈自行选取其长度和内容，甚至不要求最低点是这段的端点。无需假设 $m\Delta$ 趋于 $1/\ln2$。
+
+## 1　几何条件
+
+一只正整数本原快捷圈有 $K$ 个奇日，时钟 $A$，$\Delta=A-K\alpha$，$\alpha=\lg3,\ \gamma=\alpha-1$。从某个奇数 $x$ 出发按顺序分成两段 $E,V$，读完 $E$ 到 $y$，读完 $V$ 回到 $x$。两段均为该圈真实连续字。固定 $0&lt;c&lt;C$，$0&lt;\kappa&lt;1$ 和 $0\le \sigma&lt;\gamma$。
+
+下面是一组不涉及截距近似值的充分条件。
+
+* $c\le K\Delta\le C$，$x\asymp K$，$V$ 至多有 $\sigma\lg K$ 个快捷日。
+* 令 $n=x+1$，$t=v_2(n)$。要求 $t\ge\lg n-O(1)$，即 $n$ 的奇数部分有统一上界。设 $E$ 有 $k\ge\kappa K$ 枚奇输入，按先后记为 $x_0=x,\ldots,x_{k-1}$。
+* 对 $t\le j&lt;k$，有
+\[
+           x_j\ \ge\ c_0 n^{1+\gamma}
+                     2^{\delta_0\min(j-t,k-1-j)}                 \tag{1}
+\]
+  其中 $c_0,\delta_0&gt;0$ 固定。该条件允许高处任意多次转向，只要求每一枚实际奇输入高于相应下界。由中间日期可知确有线性指数峰。
+
+那么 $K\le X$ 的这类真圈总数为 $O(\log\log X)$，$X\ge16$。不限制 $(A,K)$。还可把 (1) 换成
+\[
+                       \sum_{t\le j&lt;k} n/x_j\ll n^{-\gamma}.       \tag{2}
+\]
+所有隐含常数在所计的族中统一。这里没有证明任意指数峰都满足上述谷段、首段和两侧的条件。
+
+## 2　归一化的双段等式
+
+对任意快捷字 $W$ 用 $2^{|W|}z&#x27;=3^{|W|_1}z+F_W$ 定义非负整数截距。令 $d=|V|,\ w=|V|_1,\ e=|E|$，置
+\[
+             q=1+F_V/2^d,\qquad B_E=F_E/3^k,\qquad L_E=B_E-1 .
+\]
+由 $2^e y=3^k x+F_E$ 和 $2^d x=3^w y+F_V$ 同时消去 $y$，得
+\[
+   x(2^\Delta-1)=B_E+2^\Delta(q-1),\qquad
+   n(1-2^{-\Delta})=q+2^{-\Delta}L_E.                            \tag{3}
+\]
+因此 $1\le q\ll1$，后一上界直接由首式、$B_E\ge0$ 和 $x\asymp K$ 得到，与 $d$ 无关。
+
+前 $t$ 日都为奇源。设 $s_j$ 为 $E$ 上第 $j$ 枚奇日的快捷位置，则
+\[
+ L_E=-(2/3)^t+\sum_{j=t}^{k-1}\frac{2^{s_j}}{3^{j+1}},
+ \qquad
+ \frac{2^{s_j}}{3^{j+1}}=
+       \frac{x}{3x_j}\prod_{i&lt;j}\left(1+\frac1{3x_i}\right).
+\]
+后一乘积在 $[1,2^\Delta]$ 内，因全圈恰好给 $2^\Delta$，每因子大于 1。由 (2) 得 $L_E\ll n^{-\gamma}$。另一方向由首步展开（本记录第 2 部分）中 (3)–(5) 对实际 $E$ 的截距部分直接给
+\[
+                  L_E\ge 2^{-\gamma t}-2(2/3)^k
+                             \ge n^{-\gamma}-2(2/3)^k.           \tag{4}
+\]
+这两步不要求 $E$ 本身回返。
+
+## 3　有理平面上的面积
+
+更一般，可只假设 $c\le K\Delta\le C$、$k\ge\kappa K$、$q\ll1$、$L_E\le C_1 n^{-\gamma}$，并要求 $n/q$ 的最简正分母 $p$ 满足 $p\le K^{\sigma+o(1)}$。允许 $V$ 任意长。由 $B_E\ge0$ 和 (3) 的第一式先得 $x\ll K$，由 (4) 和第二式再得 $n\asymp K$。这里若 $t&gt;k$，(4) 右侧为负，仍由 $L_E\ge-(2/3)^k$ 成立。随后即知 $t&lt;k$。由 (4) 反推出 $u=n/2^t=O(1)$。
+
+记 $q=a/2^l$ 既约，$l\le d$，$a\ll2^l$。令 $z=n/q$，则
+\[
+         z\asymp n,\qquad p\mid a,\qquad
+         p\ll2^l,\qquad v_2(z)\ge t+l-O(1).
+\]
+只要 $d\le\sigma\lg K$，以上的分母条件自动成立。这也说明为什么可以只限制约分后的分母。若 $l&gt;0$，分子 $a$ 必为奇数。若 $l=0$，分子 $a$ 可以是偶数，此时因 $a\ll1$ 至多损失常数位。
+
+取有理点 $(U,V&#x27;)=(zK,zA)$。由 (3) 得其相对固定直线的误差
+\[
+ V&#x27;-\alpha U=\frac1{\ln2}+D,\qquad
+ D=\frac{L_E}{q\ln2}+O(1/n)\asymp n^{-\gamma},
+ \qquad U\asymp n^2.                                            \tag{5}
+\]
+考虑 $Y\le n\le Y^{1+\varepsilon}$ 的任意三点，$\varepsilon$ 为待定的固定小正数。令 $\mathcal A$ 为两条差向量的行列式。按 (5)，
+\[
+                     |\mathcal A|\ll Y^{2+2\varepsilon-\gamma}.
+\]
+若非零，乘 $p_1p_2p_3$ 后得到非零整数。将其展开成三个双点行列式的和，每一项的二进阶至少为
+\[
+      2\lg Y+\min_{i&lt;j}(\lg p_i+\lg p_j)-O(1).
+\]
+确实 $v_2(z_i)\ge\lg n_i+\lg p_i-O(1)$，乘其余正整数不会减小二进阶。因此
+\[
+              |\mathcal A|\gg\frac{Y^2}{\max_i p_i}
+                       \ge Y^{\,2-\sigma(1+\varepsilon)-o(1)}.     \tag{6}
+\]
+这一步只损最大的一份分母。取 $2\varepsilon+\sigma(1+\varepsilon)&lt;\gamma$，即与上界矛盾。故此范围内的有理点共线。
+
+同时钟计数稿（本记录第 3 部分）第三节，三个 $n$ 若依次相隔充分大的固定倍数，$U$ 逐次增至至少四倍，$D$ 逐次降到至多四分之一，两相邻割线的斜率不同。故只能落在两个固定倍数区间中。每个区间只有有界多种 $n=2^t u$，因为 $u=O(1)$。给定 $x=n-1$ 即确定其本原圈，在同一圈上择取一个满足条件的 $x$ 即可。让 $\lg Y$ 逐次乘 $1+\varepsilon$，总计 $O(\log\log X)$，证毕。
+
+## 4　较慢接近时的共线限制
+
+若把第 3 节上界改成 $L_E\ll n^{-\beta}$，$\beta_0=2\gamma/(2+\gamma)&lt;\beta\le\gamma$，令 $\theta=\beta/\gamma$，则 $2^t\gg n^\theta$。取
+\[
+                     0\le\sigma&lt;\beta+2\theta-2 .
+\]
+式 (6) 的分子变为 $Y^{2\theta}$，上界变为 $O(Y^{2+2\varepsilon-\beta})$，故仍有同一个短幂区间内的全部有理点共线。此时 $u$ 可能无界，$D$ 也不再与一个固定幂可比，不能直接沿用上一节最后的计数。
+
+若 $p=2^{O((\lg K)^{2/3})}$，则有 $O((\log X)^{2/3})$ 个占用二倍档，不要求 CP2。按时钟计数稿（本记录第 3 部分）第四节选相隔充分大固定倍数的代表。共线方程写为 $P U-Q V&#x27;=d_0/d_1$，$(P,Q)=1$，右侧既约且非零。由用两点作差并清分母，$\lg(2|d_0|)\ll\lg Y$。仍有 $b_i=|P K_i-Q A_i|\asymp|d_0/d_1|/n_i$，且两两满足该稿的公因子界 (6)，只改固定常数。由于 $z_i b_i=|d_0/d_1|$，$b_i/(b_i,p_i)$ 整除 $|d_0|$。
+
+为明确最后的损失，用常数倍 $\lg Y$ 作旧引理的 $Z$，上包 $\lg(2|d_0|)$。令 $P_0=\max_i\lg p_i=O(Z^{2/3})$，先删去 $\lg b_i\le\max(2P_0,Z^{2/3})$ 的 $O(Z^{2/3})$ 项。余下在每层 $T\le\lg b_i&lt;2T$ 保持同一分组，$w=T^2/(100Z)$，取 $k=\lceil 4Z/T\rceil$。任一小组若有 $k$ 项，则所取 $b_i/(b_i,p_i)$ 的最小公倍数对数至少为
+\[
+            k(T-P_0)-\binom{k}{2}(w+\lg C_0)
+                  \ge 2Z-25Z/100&gt;Z ,
+\]
+因为 $T\le Z+P_0$，当 $T&gt;Z$ 可把该层起点改取 $Z$，其余层同前。于是同样逐层求和即可。这里要求第 3 节的分母条件，$p=2^{O((\lg K)^{2/3})}$ 本身已足够。没有把占用档数改成任意谷底字对应的真圈总数。
+
+## 5　证据范围
+
+本稿用整数与有理数的普通推导，没有调用外部无理度声明。条件 (1) 没有规定两翼上各奇输入之间隔几次除二。只凭高峰存在，仍无法保证这种两翼下界或首串长度。计数外推若只保留多项式近似的 $n/q$，会丢掉 (6) 中的二进阶。若 $V$ 中有不按原式接续的步骤，(3) 的精确等式也不能直接使用。</p>
+<h2>Limitations</h2><p class="plain">已在项目内审阅。主计数仅覆盖具体截距速度、钟差或谷峰形状假设的圈族，不能外推全部本原圈；外部声明未重编，无外审或 F₃ 证明。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · clock-sparsity · intercepts · valleys</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean ↗</a><a href="https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json" class="">https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json ↗</a><a href="https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/sparse-input-transpositions-preserving-local-collatz-structure/record.json" class="">https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/sparse-input-transpositions-preserving-local-collatz-structure/record.json ↗</a><a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean" class="">https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean ↗</a><a href="https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf" class="">https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:29:54Z">2027-01-01T00:29:54Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>4cd848b487d8a9b3acb39eaa3c057d18f8ccd1a7aea1a85ad5d6fa73bb6177a0</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low-frequency winding, rational controls and integer arc phase savings · Esythium</title>
+<meta name="description" content="Current 精确闭圈低频离满和由绕数损失和各段倒数均值方差约束；有界高度比的正有理圈与整数断步表可使全部小倍频同时近满，且长窗互异。另一方面真实整数开弧在 h/m 小时的小弧和一定整数频率族有正幂节省。">
+<link rel="canonical" href="https://esythium.github.io/math/research/collatz/low-frequency-winding-exact-arcs-and-rational-controls/">
+<link rel="alternate" type="application/json" href="record.json">
+<link rel="icon" href="../../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../../"><img width="37" height="37" src="../../../mark.svg" alt="">Esythium</a>
+<a href="../../../">Papers</a><a href="../../">Research</a><a href="../../index.json">JSON</a></nav></header>
+<main>
+<article class="paper research-entry">
+<a class="back" href="../../">← All research records</a>
+<div class="eyebrow">collatz · Research draft · bound</div>
+<h1>Low-frequency winding, rational controls and integer arc phase savings</h1>
+<div class="byline"><span class="status current">Current</span> · Version 1 · Updated <time datetime="2027-01-01T00:29:54Z">2027-01-01T00:29:54Z</time></div>
+<div class="reading"><div class="copy"><h2>Statement</h2><p class="plain">精确闭圈低频离满和由绕数损失和各段倒数均值方差约束；有界高度比的正有理圈与整数断步表可使全部小倍频同时近满，且长窗互异。另一方面真实整数开弧在 h/m 小时的小弧和一定整数频率族有正幂节省。</p>
+<h2>Assumptions</h2><p class="plain">第一部分允许正实闭圈；第二部分的构造使用指定互素时钟及偏差；第三部分对真整数弧使用旧短段高次卷积的单幂次估计（正文重述其所需输入）及对数分离界，部分结论独立于这些输入。</p>
+<h2>Basis and argument</h2><p class="plain">以下为同源自有纸面自查稿，完整保留各自条件与推导。涉及公开外部定理的依赖按正文列明；此前未公开的输入仅以所用声明标记，不收入其原稿。
+
+# 小频绕数、各段倒数均值与接近满和的频数
+
+接短真弧的相位检验（同阶段公开逐频稿，见 refs），这里处理 $h/m$ 很小的另一侧。所得上界是一只圈的高次矩及离满和差距，未给原窗的一次矩。
+
+## 1　闭合的几何代价
+
+设奇步 $2^{a_i}x_{i+1}=3x_i+1$，$a_i\ge1$ 为整数，$x_i&gt;0$，下标模 $K$。取最低点 $m$，总时钟 $A=\sum_i a_i$，$g=(A,K)$，$\alpha=\lg3$，$e(t)=\exp(2\pi\mathrm i t)$。置
+$$
+ d_i=m\lg(1+1/(3x_i)),\quad
+ \mu=\frac1K\sum_i d_i=\frac{m(A-K\alpha)}K,\quad
+ P(h)=\sum_i e(h\lg x_i),\quad E(h)=1-\frac{|P(h)|}K .
+$$
+令
+$$
+ V_L=\frac1K\sum_i\left|\frac1L\sum_{j=0}^{L-1}d_{i+j}-\mu\right|^2
+              \qquad(1\le L\le K).
+$$
+对任一整数 $h&gt;0$ 满足 $w=h/m\le1/24$，有绝对常数下界
+$$
+\boxed{\quad E(h)\gg
+ \min\!\left(1,\frac{\operatorname{dist}(hA,K\mathbb Z)}{Kw}\right)
+       +\max_{1\le L\le K}\left(\frac{Lw}{1+Lw}\right)^2V_L .\quad} \tag{1}
+$$
+第一项中绕数损失是一次幂。第二项同步控制从单步直至整圈的全部均值。
+
+**证明。** 总有 $0&lt;d_i\le1/(3\ln2)&lt;1/2$，所以只需考虑 $E=E(h)\le1/2$。取整数 $r$ 使 $\beta=h\alpha-r\in[-1/2,1/2]$，令 $u_i=h\lg x_i\bmod1$。真步给出
+$$
+        u_{i+1}=u_i+p_i \pmod1,\qquad p_i=\beta+w d_i.
+$$
+求和有
+$$
+     4|\beta|\,|P(h)|\le |1-e(h\alpha)|\,|P(h)|
+        \le 2\pi K w\mu .
+$$
+故 $|\beta|\le\pi w/2$，$|p_i|\le3w\le1/8$。在单位圆上按有符号步长 $p_i$ 连线，整条曲线的绕数为
+$$
+                      W=\sum_i p_i=hA-rK\in\mathbb Z .
+$$
+取 $\tau$ 使 $P(h)=|P(h)| e(\tau)$，则
+$$
+ \frac1K\sum_i (1-\cos(2\pi(u_i-\tau)))=E.
+$$
+距 $\tau$ 至少 $1/4$ 的起点至多 $KE$ 个。每条穿过对面圆弧 $\{\|t-\tau\|\ge3/8\}$ 的线段都要从这样一个起点出发。该弧长度 $1/4$，弧内除端点外每一点的有向通过次数为 $W$，可直接在实轴提升后把相应的整数部分差求和。因此
+$$
+                \operatorname{dist}(hA,K\mathbb Z)/4
+                     \le |W|/4\le 3wKE .                         \tag{2}
+$$
+
+再取 $l\le l_0=\lfloor1/(12w)\rfloor$，实和 $p_i+\cdots+p_{i+l-1}$ 的绝对值至多 $1/4$，故不发生模一折返。按 $i$ 的均匀概率取二范数，有
+$$
+   \left\|\sum_{j&lt;l}p_{i+j}\right\|_2
+       \le \tfrac14\|e(u_{i+l})-e(u_i)\|_2
+       \le \tfrac12\sqrt{2E}.
+$$
+这里 $j$ 从 0 起。一般长 $L$ 只需拼接至多 $1+24Lw$ 段，三角不等式给同样倍数。左端去均值只会变小，去均值后恰为 $Lw\sqrt{V_L}$。平方整理并与 (2) 合用，得到 (1)。
+
+## 2　正比例低日和高峰
+
+假设 $m\to\infty$，固定 $B\ge1,\ v&gt;0$，有至少 $vK$ 枚 $x_i\le Bm$，则 $\mu\gg_{B,v}1$ 且 $V_1\gg_{B,v}1$。后一断言可直接比较相邻两日。若 $a_i=1$，则 $x_{i+1}/x_i\ge3/2$；若 $a_i\ge2$，则该比值至多 $3/4+1/(4m)$。用 $d_i=m/(3x_i\ln2)+O(1/m)$，在低起点总有 $|d_{i+1}-d_i|\gg_B1$。其全圈均方至多 $4V_1$。
+
+设 $M_{\rm odd}=\max x_i,\ D=\lg(M_{\rm odd}/m)$，$D$ 足够大（只依赖 $B,v$）。则
+$$
+             K-|P(h)|\gg_{B,v}
+              K w^2+D\min\{1,(Dw)^2\}.                           \tag{3}
+$$
+事实上 $x_{i+1}+1\le(3/2)(x_i+1)$ 保证 $D\le K\lg(3/2)+O(1)$，且峰前含峰的连续 $\lfloor D/2\rfloor$ 枚奇输入皆大于 $m2^{D/2}$。在这段内部可取 $\gg D$ 个长 $L=\lfloor D/5\rfloor$ 的窗，均有 $d$ 平均不超过 $\mu/2$。故 $V_L\gg_{B,v}D/K$，代入 (1) 即证。若用快捷峰，紧前奇输入至少为峰值的 $2/3-O(1/M_{\rm odd})$ 倍，只差有界对数。
+
+特别在 $D\ge aK$、$a&gt;0$ 固定时，$m/K\le h\le m/24$ 的每个整数频率都满足
+$$
+                           |P(h)|\le(1-c_{a,B,v})K.              \tag{4}
+$$
+无公因子或小钟差条件。对真整数圈若调用前轮 04 式 (2)（前轮公开对数放大稿，见 refs） 的外部输入 $\|K\alpha\|\gg K^{-9/2}$，则 $m\ll K^{11/2}$，因 $0&lt;A-K\alpha\le K/(3m\ln2)$。于是 (4) 覆盖整个 $K^5\le h\le m/24$。该步只使用上述外部界，没有重编其证明。
+
+## 3　频率计数和随阶数下降的矩界
+
+回到 §1 的一般假设。取任意整数 $H\ge K/g$，$2H\le m/24$，置 $w_0=H/m$。由 (2)，对 $0\le u\le1/2$，
+$$
+   \#\{H\le h\le2H:E(h)\le u\}\ll H(uw_0+g/K).                  \tag{5}
+$$
+确实 $\|hA/K\|\le24u w_0$，而每 $K/g$ 个连续整数频率在这个圆周上恰取一次分母为 $K/g$ 的等分格。这里特意保留恰好整倍频的费用 $g/K$。
+
+对所有实数 $q\ge2$，一致有
+$$
+       \sum_{H\le h\le2H}|P(h)|^q
+            \ll H K^q\left(\frac{H}{qm}+\frac gK\right).         \tag{6}
+$$
+隐常数与 $q$ 无关。令 $N(t)=\#\{H\le h\le2H: |P(h)|\ge tK\}$。在 $1/2\le t\le1$ 取 (5) 的 $u=1-t$。在 $0&lt;t&lt;1/2$，由 §1 的望远镜估计得 $\|h\alpha\|\ll w_0/t$，又 $hA/K=h\alpha+w\mu$，故 $N(t)\ll H(w_0/t+g/K)$。分段积分 $q\int_0^1 t^{q-1}N(t)\,dt$ 得 (6)，用到 $q\int_0^1 t^{q-1}(1-t)\,dt=1/(q+1)$ 及 $2^{1-q}q/(q-1)\ll1/q$。
+
+若再满足 (4) 的前提且 $H\ge m/K$，在 (6) 中可另乘 $O_{a,B,v}(\exp(-c&#x27;_{a,B,v}q))$，对 $q\ge4$ 用一半次数应用 (4)，余下用 (6)，有界次数可调整常数。
+
+## 4　未覆盖的情况
+
+本稿依赖逐步同一读数与整周闭合。除引用 $m$ 的外部上界处，实正数真弧同样给出相应的推导。若没有峰，且 $E(h)\to0,\ w=o(1)$，则除了绕数条件，所有 $L\gtrsim1/w$ 的倒数滑动均值都必须在均方意义下接近整圈平均。尚未证明这一均匀性和完整分母整除不能并存。式 (6) 也不能令 $q$ 降到 1 来宣称近共振一次矩为小阶。
+
+---
+
+# 全部小倍频同时接近满和的有理圈与断步表
+
+本稿检验小频绕数下界（本记录第 1 部分）在没有指数峰时还缺什么。使用上轮整数表 §2（前轮公开整数表稿，见 refs）的互素时钟，但全程重新选择赋值字。上轮有指数峰，现将整圈压在有界高度比内，控制**每一处**累计倒数的偏差。
+
+## 1　结论
+
+令 $\alpha=\lg3$，$A,K$ 为互素正整数，$0&lt;\Delta=A-K\alpha\le2/K$。上轮 §2 以连分数证明有无界多的时钟甚至满足 $1/3\le K\Delta\le2$。以下结论对每只充分大的所给时钟都成立。
+
+至少有 $2^{.05K}$ 份不同的字 $a_0,\ldots,a_{K-1}\in\{1,2,3\}$，总和为 $A$，长 $\lceil180\lg K\rceil$ 的循环赋值窗两两不同。每份都给出严格接续的正**有理数**闭圈
+$$
+ 2^{a_i}y_{i+1}=3y_i+1,\qquad m=y_0=\min_i y_i
+              \sim K/(6\ln2\,\Delta),\qquad \max_i y_i&lt;4m.
+$$
+可以使每份都含非平凡约分后的分母。对整数 $h&gt;0$ 写
+$$
+              P(h)=\sum_{i&lt;K}e(h\lg y_i),\quad e(t)=\exp(2\pi\mathrm i t).
+$$
+在同一份表上对所有 $1\le h\le m/24$ 同时有
+$$
+\boxed{
+\begin{array}{ll}
+ 1-|P(h)|/K\asymp (h/m)^2,&amp;K\mid h,\\
+ |P(h)|/K\ll h/m,&amp;K\nmid h.
+\end{array}}                                                      \tag{1}
+$$
+特别是 $h=K$ 的相对差 $O(K^{-2})$。若 $h=Kj\le m/24$，则 $|1-e(h\alpha)|\le2\pi j\Delta\ll h/m$。这些频率满足原筛还须检查 $H|1-e(h\alpha)|^{100}\le1$；例如对 $H=h=K$ 一定成立。
+
+此外，任取固定整数深度 $l\ge1$。同一批字均有互异正奇整数表 $x_i=y_i+O_l(1)$，$x_K=x_0$，满足 $a_i=v_2(3x_i+1)$，每个中心前后各 $l$ 步有相同赋值字的真整数弧。整数表保留 (1) 的第一行上界和第二行，隐常数可依赖 $l$。这些短弧在交叠日期上不必是同一整数。更具体地，对任意正奇整数表 $z_i$，只要 $z_0\le K^7$ 且使用同一真实赋值字，便有
+$$
+               \sum_{i&lt;K}\left|z_{i+1}-\frac{3z_i+1}{2^{a_i}}\right|
+                    &gt; .003 K .                                   \tag{2}
+$$
+不要求 $z_K=z_0$。因上述 $x_i$ 单次修正有界，至少 $\gg_l K$ 处出现断步。
+
+## 2　分组与前缀
+
+设 $\beta=A/K,\ \theta_i=\{i\beta\},\ d_i=\lfloor(i+1)\beta\rfloor-\lfloor i\beta\rfloor$。$d_i=1$ 时下一项为 2。将 $d$ 从首项开始分成 $(1,2)$ 对和单个 2。首组是 $(1,2)$，末项是 2，不需要跨过断口分组。共 $A-K$ 组。逐组给每个位置配同一个 $w_i=0$ 或 1，首组取 0，约定 $w_K=w_0=0$。定义
+$$
+        s_i=\lfloor i\beta\rfloor-w_i,\qquad a_i=s_{i+1}-s_i .
+$$
+每个 $d_i=1$ 后 $w_{i+1}=w_i$，故 $1\le a_i\le3$，有 $s_0=0,s_K=A$。
+
+设
+$$
+         F_j=\sum_{i&lt;j}\frac{2^{s_i}}{3^i},\qquad
+          \frac{2^{s_i}}{3^i}=2^{-\theta_i-w_i+i\Delta/K}.
+$$
+对每组看 $F_j-j/2$ 从组首到组末的改变量。$w=0$ 时必在 $[.1,.7]$，$w=1$ 时必在 $[-.7,-.1]$，充分大 $K$ 一致成立。事实上 $(1,2)$ 首相位 $\theta&lt;2-\beta$，忽略 $1+O(1/K)$ 的乘子，其 $w=0$ 组和为 $2^{-\theta}(1+2^{1-\beta})$，范围趋于 $[5/4,5/3]$。单独的 2 处 $2-\beta\le\theta&lt;\beta-1$，和的范围趋于 $[2/3,3/4]$。改为 $w=1$ 便减半。目标分别是 1 和 $1/2$。
+
+按 1 起算组号，每个 10 的倍数组完全自由。其余组看组首偏差，非正时选 0，正时选 1。首组自动选 0。自由组前偏差的绝对值至多 $.7$，自由组后至多 $1.4$。若超过 $.7$，每个非自由组至少消去 $.1$，回到 $.7$ 内就不会在非自由组越界。算上组内单步，得到
+$$
+                           |F_j-j/2|\le 3                          \tag{3}
+$$
+对 $0\le j\le K$ 一致成立。有 $\lfloor(A-K)/10\rfloor&gt;(.058+o(1))K$ 个自由位。各选择通过 $a$ 唯一可辨，因为 $s_0=0$，由 $s_i$ 可恢复 $w_i$。
+
+## 3　真有理闭合与全部倍频
+
+取
+$$
+  m=\frac{F_K}{3(2^\Delta-1)},\qquad
+  y_i=\frac{3^i}{2^{s_i}}(m+F_i/3).
+$$
+这是整圈有理闭合的唯一解。由 (3) 有 $m\sim K/(6\ln2\,\Delta)$，且对所有 $i$，
+$$
+  \lg(y_i/m)=\theta_i+w_i+\varepsilon_i,\qquad
+  \varepsilon_i=\lg\left(1+(2^\Delta-1)\frac{F_i}{F_K}\right)
+                        -i\Delta/K=O(\Delta/K+\Delta^2)=O(1/m).    \tag{4}
+$$
+最后用 $\Delta\le2/K$。各 $\theta_i$ 是 $1/K$ 格上的全排列，非零相位离两端都至少 $1/K$，而 $1/m=O(K^{-2})$。因此 $y_0$ 确为最小值，最大值小于 $4m$，任意两项的相位距离至少 $1/(2K)$。
+
+若 $K\mid h$，则 $e(h\lg(y_i/m))=e(h\varepsilon_i)$，沿实轴取投影得到 (1) 第一行的上界。同一行下界用小频稿 §2（本记录第 1 部分） 的 $V_1\gg1$ 和 (1) 式，不需高峰。若 $K\nmid h$ 则 $\sum_i e(h\theta_i)=0$，由 (4) 的一阶误差得第二行。
+
+每个 $y_i$ 的整周分母形式为
+$$
+      (2^A-3^K)y_i=
+       \sum_{j=0}^{K-1}3^{K-1-j}2^{a_i+\cdots+a_{i+j-1}},
+$$
+其中空和为 0。分母与分子都和 6 互素，故可在任意二、三幂模数上读出真同余。整数性一旦对一项成立，下一项也成立，因为它至多引入二幂分母，而整周式除尽了 2。下节用 (2) 保证所取各字至少有非平凡剩余分母。
+
+## 4　保留高复杂度和线性修正
+
+独立等概率取自由位。对两个不同循环窗首，长 $n=\lceil180\lg K\rceil$ 的逐项比较因两处跨缝至多拆成三个线性比较段，取长至少 $n/3$ 的一段。两条线性段始终有一条的日期在后，将它记为后段。后段中每逢 $i+1$ 是自由组首，比较 $a_i=d_i+w_i-w_{i+1}$ 与早段相应的 $a_{i&#x27;}$，就要求该自由位取至多一个值。$i&#x27;&lt;i$，因此揭示该位时早段相应读数已经确定，即使两段交叠亦然。自由组首间距至多 20 个位置，首尾遗漏至多常数个。比较全相等的概率至多 $2^{-n/60+O(1)}$。共 $O(K^2)$ 对，故以 $1-o(1)$ 的比例保留全部循环窗互异。
+
+再去掉不满足 (2) 的字。指定正奇种子与各整数修正量 $c_i$ 后，按真实赋值推进，至多决定一份字。不满足 (2) 的总数至多
+$$
+ K^7\,2^{.03K}\left(\sum_{c\in\mathbb Z}2^{-10|c|}\right)^K
+      =K^7\,2^{.03K}(1025/1023)^K&lt;2^{.034K}.
+$$
+因此仍有至少 $2^{.05K}$ 份。用前轮 04 式 (2)（前轮公开对数放大稿，见 refs） 的外部输入 $\|K\alpha\|\gg K^{-9/2}$ 得 $m\ll K^{11/2}$，故真整数闭合会违反 (2)。若只用 $1/3\le K\Delta\le2$ 的无界时钟族，则 $m\ll K^2$ 初等成立，无须这一输入。
+
+## 5　固定深度整数化
+
+令 $Q=2^{3l+1}3^{l}$，选最靠近 $y_i$ 且与之模 $Q$ 同余的整数 $x_i$。规定 $x_K=x_0$。由 §3 这些余类均可读，且是 2、3 单位。误差至多 $Q/2$，故 $x_i$ 仍为互异正奇整数，$x_0$ 最小。每次向前至多损失三个二进位，逐步逆读 $(2^{a_i}x_{i+1}-1)/3$ 每次只损失一个三进位。由同余归纳，前后各 $l$ 步的真读数都是奇整数且同一份赋值字成立。一步实误差放大至多 $8/3$ 倍，固定深度所有项仍为正。每一处当前 $x_i$ 的真实赋值特别等于 $a_i$。该表相对 (4) 只多出 $O_l(1/m)$，得所述相位上界。各步的整数修正至多 $(1+3/2)Q/2$，再由 (2) 得断步数的线性下界。
+
+此处没有为不同短弧分配不同的中心表，但从不同中心重读同一天可以得到不同整数。因而这些读数不能接成真实整数圈。上述好钟只保证 $m\gg K^2$，未证明有 $m\gg K^5$ 的无界好钟。本稿说明小频相对差的平方量级可在真有理闭圈达到，不能据此推断原题 $K^5$ 以上的频段也有这些无界对照。
+
+## 6　单个样例
+
+本机标准库脚本取 $A=24727,K=15601,l=1$，自由位使用固定种子 20270101。整数运算核对全部前缀 (3)、有理递推的首尾闭合、全带界、赋值以及整数表余数。912 个自由位给出一份样例，长 2508 的 15601 个循环窗全异，最低点约分后分母位长为 24712，整数表首点为 142911167。该次所选舍入有 11208 处断步，总绝对修正为 270246，最大单次绝对值为 48。这是一次有理圈和舍入表的有限检查，不是对样例字的所有可选整数修正求最小值；一般的 (2) 来自上面的指数计数筛选。
+
+---
+
+# 小频相位弧的整数幂节省
+
+与各倍频近满的有理对照（本记录第 2 部分）比较。在 $h/m$ 小的一侧，整数性与同一天之后的真后继，能把小频绕数稿（本记录第 1 部分）给出的平方差再提高一个正幂。证明只用真开弧，不要求有指数峰，也不要求有闭合时钟。
+
+## 1　结论
+
+记 $\alpha=\lg3$，$e(t)=\exp(2\pi\mathrm i t)$，$\|t\|$ 为到最近整数的距离。固定 $p\ge1,\ 0&lt;\eta\le1$。存在 $\delta=\delta(p,\eta)&gt;0$，使以下结论一致成立。
+
+设 $x_0,\ldots,x_{N-1}$ 是一条连续的真奇输入弧，
+$$
+ 2^{a_i}x_{i+1}=3x_i+1,\quad x_i\in\mathbb N\ \text{为奇数},\quad
+ a_i=v_2(3x_i+1),\quad x_i\ge m,\quad 1\le m\le N^p.
+$$
+假定这些奇输入互异；若 $m\ge N^{3/4}$，可取消互异条件。对所有整数 $1\le h\le mN^{-\eta}$，所有实数 $\tau$，
+$$
+\boxed{\quad
+ \#\left\{0\le i&lt;N: \ x_i\le mN^\delta,\quad
+       \|h\lg x_i-\tau\|\le (h/m)N^\delta\right\}
+                   \ll_{p,\eta} N^{1-\delta}.                    \tag{1}
+ \quad}
+$$
+这里的低点上限也允许一个幂次的增加。于是对至少有 $vN$ 个 $x_i\le Bm$ 的真弧，$B,v&gt;0$ 固定，记 $P(h)=\sum_i e(h\lg x_i)$，有
+$$
+             1-\frac{|P(h)|}{N}\gg_{p,\eta,v,B}
+                              (h/m)^2 N^{2\delta}.              \tag{2}
+$$
+确实，取相位和的方向为 $\tau$，除 (1) 的例外外，每个低点的投影亏损均 $\gg((h/m)N^\delta)^2$。该断言在 05（本记录第 2 部分） 的**真有理闭圈**上就会失败，甚至在四倍带、长 $\lceil180\lg K\rceil$ 的循环赋值窗全异、各自有固定深度局部真读数的整数断步表上也会失败。取 $h=N=K$，$\eta=1/2$，$1/3\le K\Delta\le2$ 即可。
+
+## 2　实指数参考列和少数可行余数
+
+使用旧稿 W1181 §3 式 (5)（既有单幂次短段卷积估计，作为本稿输入，下文重述所用声明） 的**一个幂次**版本。给定 $0&lt;\nu&lt;1$，存在 $\chi=\chi(\nu,p)&gt;0$，使对任何长度在 $[N^\nu,2N]$ 的整数区间 $Q$、任意 $\gamma$、
+$$
+      |\beta-\alpha|\le N^{-1/2},\qquad N^{1/2}\le Y\le N^{p+2},
+$$
+有一致估计
+$$
+     \left|\frac1{|Q|}\sum_{j\in Q}e\big(Y\,2^{\{\gamma+j\beta\}}\big)\right|
+                                  \ll N^{-\chi}.                \tag{3}
+$$
+这一步只对**完整整数区间**用，不在任意筛选集上假设消去。外部数论输入是 $\alpha$ 的有限逼近指数，可取前轮 04 式 (2)（前轮公开对数放大稿，见 refs） 的 $\|q\alpha\|\gg q^{-9/2}$，没有重编其外部证明。
+
+为明确移动斜率的适用性，重述单幂证明。取 $a=\min(\nu,1/2)/200$，用抽屉取 $q\le N^a$，$\|q\beta\|\le 2N^{-a}$。由 $q|\beta-\alpha|\le N^{a-1/2}$ 得 $P=1/\|q\beta\|$ 在 $N^a/2$ 和 $O(N^{9a/2})$ 之间。沿模 $q$ 分列，按相位过整点切段，残段总比例为 $O(qP/|Q|)$。每个整段长 $P+O(1)$，相位函数是 $f(t)=Y\,2^{c\pm t/P}$，指数在 $[0,1]$。令 $k=\lceil\log_P Y+1/4\rceil$，则 $3\le k=O_{\nu,p}(1)$，$|f^{(k)}|\asymp_k YP^{-k}$，$P^{-5/4}\le YP^{-k}\le P^{-1/4}$。作 $k-2$ 次差分，步长不超过 $H=\lfloor P^{1/(16k)}\rfloor$，最后的二阶导数绝对值与 $YP^{-k}$ 乘各正步长之积相当，介于常数乘 $P^{-5/4}$ 和常数乘 $P^{-3/16}$ 之间。传统二阶导数和界以 $P$ 归一后为 $O(\sqrt{\Lambda}+1/(P\sqrt{\Lambda}))=O(P^{-3/32})$，$\Lambda$ 为相应导数尺度。每次差分还原取平方根并加对角 $O(1/H)$，固定有限次后仍省正幂。具体的归一化和残段论证见所引旧稿。允许 $\beta$ 有理。
+
+现在取
+$$
+   \nu=\eta/4,\quad 0&lt;c&lt;\min(\chi/4,\nu/4,1/100),\quad
+   \delta=c/1000,\quad n=\lfloor c\lg N\rfloor,\quad Q_0=2^n.
+$$
+在所有起点中舍掉最后 $n$ 个奇输入。对 $x_i\le mN^\delta$ 作 $n$ 个快捷步，终点至少 $m$，因为途中偶输入不低于下一奇输入。令 $J$ 为这 $n$ 步的奇输入数。用仿射展开得到
+$$
+      m\le T^n x_i\le 3^J 2^{-n}\,(x_i+2^n).
+$$
+事实上截距各项至多 $3^J 2^t,\ t=0,\ldots,n-1$。在 $m\ge N^{3/4}$ 时，
+$$
+ J\ge\frac{n-\delta\lg N-O(1)}{\alpha}\ge .62 n.
+$$
+每份快捷奇偶字至多对应一个起点余数模 $2^n$，由仿射式中 $3^J$ 为奇数即得。因此所有低起点落在同一张余数清单 $\mathcal R$ 中，且
+$$
+                 |\mathcal R|\le\sum_{j\ge .62n}\binom nj
+                    \le 2^{H_2(.62)n}\le Q_0^{.96}.             \tag{4}
+$$
+这里使用的是实际起点按真实映射前进，不能用另一个临时选择的起点代替。
+
+## 3　将小弧命中化成实数格点检测
+
+若 $m&lt;N^{3/4}$，则只数互异整数即得 (1)。以下设 $m\ge N^{3/4}$，记 $w=h/m\le N^{-\eta}$，$E$ 为 (1) 左边未舍掉的命中位置。若无两个命中位置间距 $\le N^\delta$，则已得所需。否则取其中一对，位置差为 $l\in[1,N^\delta]$。真步遍历这段给
+$$
+              \|l h\alpha\|\le 2w N^\delta+O(lw).
+$$
+取最近整数 $q$，固定
+$$
+              \beta=q/(lh),\qquad
+              |\beta-\alpha|\ll N^\delta/m\le N^{-1/2}.         \tag{5}
+$$
+将 $[0,N)$ 分为长在 $[N^\nu,3N^\nu]$ 之间的整数区间，并在每个区间 $Q$ 中按模 $l$ 分类。有命中的类取其中一个锚点 $i$。对同类任一命中 $j$，定义从 $i$ 到 $j$ 的赋值总和 $s(i,j)$，往回取负。真步给出
+$$
+  h\left(\lg(x_j/x_i)-(j-i)\beta+s(i,j)\right)
+                              =O(N^\nu w N^\delta)=o(1).
+$$
+左端模一就是两命中相位之差，因为 $l\mid(j-i)$。所以它的**实绝对值**至多 $2wN^\delta$。于是
+$$
+                \lg(x_j/m)=\gamma+j\beta-s(i,j)+O(N^\delta/m),
+                 \qquad \gamma=\lg(x_i/m)-i\beta.
+$$
+在本类中，所有命中都满足
+$$
+           |x_j-m2^b\,2^{\{\gamma+j\beta\}}|\ll N^{2\delta}       \tag{6}
+$$
+的某一整数档 $-1\le b\le 1+\delta\lg N$。额外的 $N^\delta$ 来自低带上端。
+
+对固定档和固定 $r\in\mathcal R$，要使 (6) 且 $x_j\equiv r\bmod Q_0$，必须有
+$$
+           \left\|\frac{m2^b\,2^{\{\gamma+j\beta\}}-r}{Q_0}\right\|
+                         \le C_0 N^{2\delta}/Q_0
+$$
+其中 $C_0$ 是固定常数。现在把 $j$ 放宽到**整个** $Q$，用阶数 $M=\lfloor Q_0/(8C_0N^{2\delta})\rfloor$ 的 Fejér 核 $M^{-1}|\sum_{k&lt;M} e(kt)|^2$ 上包。在所需小弧内核值至少 $M/4$。每个非零频率的 (3) 中 $Y=|k|m2^b/Q_0$ 均在要求范围内。因此命中比例至多
+$$
+                 O\big(N^{2\delta}/Q_0+N^{-\chi}\big).
+$$
+须把 $l$ 个类、$O(\lg N)$ 个档和 (4) 中的余数都加回，故原区间内的总比例至多
+$$
+       O\left(N^\delta(1+\lg N)\,Q_0^{.96}
+                       \big(N^{2\delta}/Q_0+N^{-\chi}\big)\right)
+                         \ll N^{-\delta}.
+$$
+对所有区间相加，连同首个间距检验和尾部 $n$ 个舍弃项，得 (1)。
+
+## 4　等差频率和适用边界
+
+取固定低点子集 $S\subseteq\{i:x_i\le mN^\delta\}$，允许复权 $|\omega_i|\le1$。任给实数 $h_0$，整数步长 $1\le q\le mN^{-\eta}$，若整数 $J\ge m/q$，则
+$$
+     \sum_{j=0}^{J-1}\left|\sum_{i\in S}\omega_i
+                     e((h_0+jq)\lg x_i)\right|^2
+              \ll J\,|S|\, N^{1-\delta}.                        \tag{7}
+$$
+展开平方。固定 $i$，据 (1) 至多 $O(N^{1-\delta})$ 份 $i&#x27;$ 使 $\|q\lg(x_{i&#x27;}/x_i)\|\le(q/m)N^\delta$，每份几何和至多 $J$。其余份各至多 $O(m/(qN^\delta))\ll JN^{-\delta}$。即得 (7)。若 $J\ge c_0m/q$，$c_0&gt;0$ 固定，只改变隐常数。特别是幅度至少 $\lambda N$ 的项至多 $O_\lambda(JN^{-\delta})$ 个。
+
+式 (7) 同样排除 05（本记录第 2 部分） 的对照。取 $N=K,\ h_0=0,\ q=K,\ J=\lceil m/K\rceil$，样本取全体、权全为 1，则前 $c_lJ$ 项各有振幅至少 $K/2$，其中 $c_l&gt;0$ 可根据固定局部深度选得足够小。所以该对照的二阶和至少为常数乘 $JK^2$。
+
+用 $N=K$ 的整数圈，外部有限逼近界给 $m\ll K^{11/2}$。若低点有固定正比例且 $K^5\le h\le mK^{-\eta}$，(2) 得 $K-|P(h)|\gg K^{2\delta}$。式 (7) 对每一条等差列一致，但加遍所有列或所有频率仍有规模损失。没有获得所求一致 $o(H\log H)$，也没有证明无界整数圈必须含固定比例的低点。</p>
+<h2>Limitations</h2><p class="plain">真实逐步接续、断步表与有理闭字的前提分开。尚未把低频或固定频率族的界推广成原筛一次矩上界，未证明 F₃。外部证明未重编，无外审。</p>
+<h2>Evidence</h2><p class="plain">conditional</p>
+<h2>Verification</h2><p class="plain">self-checked</p>
+<h2>Keywords</h2><p class="keywords">Collatz · integer-arcs · low-frequency · rational-controls · winding</p></div>
+<aside aria-label="Record information">
+<a href="record.json" class="primary">Record · JSON</a><h3>References</h3><a href="https://esythium.github.io/math/research/collatz/low-point-phase-arcs-and-fixed-amplitude-frequency-counts/" class="">https://esythium.github.io/math/research/collatz/low-point-phase-arcs-and-fixed-amplitude-frequency-counts/ ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean" class="">https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/559515e9ed27059fe90456dd146bab8e277937d8/lean/Conjectures/Collatz/BasinAffineFit.lean ↗</a><a href="https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json" class="">https://github.com/Esythium/math/blob/2f9565409386366dda503763d2c7b35f11494d27/docs/research/collatz/global-logarithmic-amplification-and-period-finiteness-criteria/record.json ↗</a><a href="https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json" class="">https://github.com/Esythium/math/blob/f0cb5f28088f5eca0d72a396cca2afd0d335c68a/docs/research/collatz/sparse-broken-integer-tables-and-distinct-windows/record.json ↗</a>
+<h3>Version information</h3>
+<p>Created <time datetime="2027-01-01T00:29:54Z">2027-01-01T00:29:54Z</time></p>
+<p class="fingerprint">Content fingerprint: <code>464d53bffe475362b1dd88c09c76bf72b7a187016102154067e140e258c2dde2</code></p>
+<p class="fingerprint">Previous version: <code>—</code></p>
+</aside></div>
+</article></main>
+<footer><div><strong>Esythium</strong><span>Independent mathematical research</span></div>
+<div><a href="../../index.json" class="">Research index · JSON</a><a href="../../../papers.json" class="">Papers index · JSON</a></div>
+<p>The Esythium collection includes AI-assisted research notes and stage drafts. Check each statement&#x27;s assumptions, evidence, verification and limitations. Inclusion implies no peer review or independent validation.</p></footer>
+</body></html>
