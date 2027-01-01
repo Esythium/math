@@ -70,6 +70,7 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 
 <!-- research:start -->
 
+- [从带权循环读数恢复 Collatz 有理圈&#65292;两个内积与六阶上界](https://esythium.github.io/math/research/arithmetic-observations/collatz-weighted-cyclic-moments-two-grams/) · Research note · Current · v1 · Collatz &#183; cyclic reconstruction &#183; weighted moments
 - [Counting true Collatz sources in fivefold bands and synchronized eight&#45;step windows](https://esythium.github.io/math/research/collatz/true-integer-sources-in-fivefold-bands-and-eight-step-windows/) · Research draft · Current · v1 · Collatz &#183; additive&#45;energy &#183; entropy &#183; integer&#45;sources &#183; synchronized&#45;windows
 - [Sparse multiplicative relations across arbitrary valleys on a true Collatz arc](https://esythium.github.io/math/research/collatz/sparse-products-across-arbitrary-valleys-and-short-ratio-groups/) · Research draft · Current · v1 · Collatz &#183; gcd &#183; height &#183; sparse&#45;products &#183; valuation
 - [Primitive rational Collatz words with identical cyclotomic denominators and different full denominators](https://esythium.github.io/math/research/collatz/identical-cyclotomic-denominators-distinct-full-denominators/) · Research draft · Current · v1 · Collatz &#183; cyclotomic &#183; denominators &#183; folding &#183; rational&#45;cycles
@@ -81,7 +82,6 @@ Browse [research records](https://esythium.github.io/math/research/) or use the 
 - [Exact product energies&#44; private prime factors and large Collatz resonance moments](https://esythium.github.io/math/research/collatz/multiplicative-energy-private-factors-and-resonance-moments/) · Research draft · Current · v1 · Collatz &#183; moments &#183; multiplicative&#45;energy &#183; private&#45;primes &#183; resonance
 - [Detecting finite Collatz table defects by small&#45;denominator resonance sums](https://esythium.github.io/math/research/collatz/fixed-integer-table-defect-detection-in-resonance-windows/) · Research draft · Current · v1 · Collatz &#183; closure &#183; open&#45;arcs &#183; resonance &#183; small&#45;denominators
 - [Centered integer rounding and small&#45;denominator spectral errors in Collatz tables](https://esythium.github.io/math/research/collatz/centered-integer-rounding-and-small-denominator-errors/) · Research draft · Current · v1 · Collatz &#183; resonance &#183; rounding &#183; small&#45;denominators
-- [Collatz resonant integer tables with sparse broken steps and distinct logarithmic&#45;length windows](https://esythium.github.io/math/research/collatz/sparse-broken-integer-tables-and-distinct-windows/) · Research draft · Current · v1 · Collatz &#183; broken&#45;steps &#183; integer&#45;tables &#183; resonance &#183; valuation
 
 <!-- research:end -->
 
